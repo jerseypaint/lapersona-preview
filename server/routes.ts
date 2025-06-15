@@ -1659,6 +1659,66 @@ export async function registerRoutes(app: Express): Promise<Server> {
     }
   });
 
+  // Affiliate redirect endpoint like Lyst's model
+  app.get("/redirect/:productId/:retailerId", async (req, res) => {
+    try {
+      const productId = parseInt(req.params.productId);
+      const retailerId = parseInt(req.params.retailerId);
+      const userId = (req as any).user?.claims?.sub;
+      
+      // Get product and retailer info
+      const product = await storage.getProduct(productId, userId);
+      const retailer = await storage.getRetailer(retailerId);
+      
+      if (!product || !retailer) {
+        return res.status(404).json({ message: "Product or retailer not found" });
+      }
+
+      // Find the specific product-retailer relationship
+      const productRetailers = await storage.getProductRetailers(productId);
+      const targetRetailer = productRetailers.find(pr => pr.retailerId === retailerId);
+      
+      if (!targetRetailer) {
+        return res.status(404).json({ message: "Product not available at this retailer" });
+      }
+
+      // Record affiliate interaction for commission tracking
+      if (userId) {
+        await storage.recordInteraction({
+          productId,
+          userId,
+          interactionType: 'affiliate_click',
+          metadata: {
+            retailerId,
+            price: targetRetailer.price,
+            commission: retailer.apiIntegration?.commission || 20,
+            userAgent: req.headers['user-agent'],
+            referer: req.headers.referer,
+            timestamp: new Date().toISOString()
+          }
+        });
+      }
+
+      // Build tracking URL with affiliate parameters
+      const trackingUrl = new URL(targetRetailer.url);
+      trackingUrl.searchParams.set('ref', 'fashionsense');
+      trackingUrl.searchParams.set('utm_source', 'fashionsense');
+      trackingUrl.searchParams.set('utm_medium', 'affiliate');
+      trackingUrl.searchParams.set('utm_campaign', 'product_click');
+      trackingUrl.searchParams.set('fs_product', productId.toString());
+      trackingUrl.searchParams.set('fs_retailer', retailerId.toString());
+      
+      // Log for revenue tracking
+      console.log(`Affiliate redirect: Product ${productId} → ${retailer.name} (${retailer.apiIntegration?.commission || 20}% commission)`);
+      
+      // Redirect to retailer website with tracking
+      res.redirect(302, trackingUrl.toString());
+    } catch (error) {
+      console.error("Affiliate redirect error:", error);
+      res.status(500).json({ message: "Redirect failed" });
+    }
+  });
+
   // Search route
   app.get("/api/search", async (req, res) => {
     try {

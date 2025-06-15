@@ -4,7 +4,6 @@ import { Button } from "@/components/ui/button";
 import { Badge } from "@/components/ui/badge";
 import { Card, CardContent } from "@/components/ui/card";
 import { useToast } from "@/hooks/use-toast";
-import { affiliateTracker, type TrackingLink } from "@/lib/affiliateTracking";
 import { apiRequest } from "@/lib/queryClient";
 import type { ProductWithDetails } from "@shared/schema";
 
@@ -16,7 +15,6 @@ interface ProductCardProps {
 
 export default function ProductCard({ product, onWishlistToggle, showAffiliateInfo = false }: ProductCardProps) {
   const [isWishlistLoading, setIsWishlistLoading] = useState(false);
-  const [trackingLinks, setTrackingLinks] = useState<Record<number, TrackingLink>>({});
   const { toast } = useToast();
 
   const handleWishlistToggle = async () => {
@@ -48,33 +46,20 @@ export default function ProductCard({ product, onWishlistToggle, showAffiliateIn
     }
   };
 
-  // Generate affiliate tracking links for each retailer
-  const handleBuyClick = async (retailerId: number, originalUrl: string) => {
-    try {
-      // Check if we already have a tracking link for this retailer
-      if (!trackingLinks[retailerId]) {
-        const trackingLink = await affiliateTracker.generateTrackingLink(
-          product.id,
-          retailerId,
-          originalUrl
-        );
-        setTrackingLinks(prev => ({ ...prev, [retailerId]: trackingLink }));
-      }
-
-      const link = trackingLinks[retailerId];
-      await affiliateTracker.redirectToRetailer(link, product.id, retailerId);
-      
-      if (showAffiliateInfo) {
-        toast({
-          title: "Affiliate Link Generated",
-          description: `Commission: ${link.commissionRate}% from ${link.retailerName}`,
-          duration: 2000,
-        });
-      }
-    } catch (error) {
-      console.error("Error generating affiliate link:", error);
-      // Fallback to direct link if affiliate tracking fails
-      window.open(originalUrl, '_blank');
+  // Direct redirect to retailer like Lyst's model
+  const handleBuyClick = (retailerId: number) => {
+    // Direct redirect through our tracking endpoint
+    const redirectUrl = `/redirect/${product.id}/${retailerId}`;
+    window.open(redirectUrl, '_blank');
+    
+    if (showAffiliateInfo) {
+      const retailer = product.retailers.find(r => r.retailerId === retailerId);
+      const commission = retailer?.retailer.apiIntegration?.commission || 20;
+      toast({
+        title: "Redirecting to Retailer",
+        description: `Commission: ${commission}% from ${retailer?.retailer.name}`,
+        duration: 2000,
+      });
     }
   };
 
@@ -176,7 +161,7 @@ export default function ProductCard({ product, onWishlistToggle, showAffiliateIn
           {primaryRetailer && (
             <Button 
               className="w-full mb-2 bg-gradient-to-r from-purple-600 to-pink-600 hover:from-purple-700 hover:to-pink-700"
-              onClick={() => handleBuyClick(primaryRetailer.retailerId, primaryRetailer.url)}
+              onClick={() => handleBuyClick(primaryRetailer.retailerId)}
             >
               <ShoppingBag className="w-4 h-4 mr-2" />
               Buy at {primaryRetailer.retailer.name}
@@ -196,7 +181,7 @@ export default function ProductCard({ product, onWishlistToggle, showAffiliateIn
                   variant="outline"
                   size="sm"
                   className="w-full text-xs"
-                  onClick={() => handleBuyClick(retailer.retailerId, retailer.url)}
+                  onClick={() => handleBuyClick(retailer.retailerId)}
                 >
                   {retailer.retailer.name} - ${retailer.price}
                   <ExternalLink className="w-3 h-3 ml-1" />
