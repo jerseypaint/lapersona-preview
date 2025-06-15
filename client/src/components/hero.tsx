@@ -1,14 +1,18 @@
 import { Button } from "@/components/ui/button";
 import { Link } from "wouter";
+import crossingOverVideo from "@assets/asset%2Fe65e1bb40aab843c85f321d399f01b5be7da2ea5d1e727f9775eb192dace9328_1750011009663.mp4";
 
 export default function Hero() {
   return (
     <section className="relative h-96 md:h-[600px] overflow-hidden bg-black">
-      {/* Background Image */}
-      <img
-        src="https://images.unsplash.com/photo-1469334031218-e382a71b716b?ixlib=rb-4.0.3&auto=format&fit=crop&w=2000&h=1200"
-        alt="Luxury fashion background"
+      {/* Background Video */}
+      <video
+        autoPlay
+        muted
+        loop
+        playsInline
         className="absolute inset-0 w-full h-full object-cover z-0"
+        src={crossingOverVideo}
       />
       
       {/* Dark overlay */}
