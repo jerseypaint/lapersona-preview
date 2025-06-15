@@ -9,16 +9,32 @@ export default function Hero() {
     const video = videoRef.current;
     if (!video) return;
 
-    const handleCanPlay = () => {
+    console.log('Hero video setup starting');
+
+    const handleLoadedData = () => {
+      console.log('Hero video: data loaded');
       setVideoLoaded(true);
-      video.play().catch(() => {
-        // Autoplay failed, but video is ready
-        setVideoLoaded(true);
+      video.play().catch((error) => {
+        console.error('Hero video autoplay failed:', error);
+        setVideoLoaded(true); // Still show as loaded even if autoplay fails
       });
     };
 
-    video.addEventListener('canplay', handleCanPlay);
-    return () => video.removeEventListener('canplay', handleCanPlay);
+    const handleError = (e: Event) => {
+      console.error('Hero video error:', e);
+      const videoElement = e.target as HTMLVideoElement;
+      if (videoElement?.error) {
+        console.error('Video error details:', videoElement.error);
+      }
+    };
+
+    video.addEventListener('loadeddata', handleLoadedData);
+    video.addEventListener('error', handleError);
+    
+    return () => {
+      video.removeEventListener('loadeddata', handleLoadedData);
+      video.removeEventListener('error', handleError);
+    };
   }, []);
 
   return (
