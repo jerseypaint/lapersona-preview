@@ -1,18 +1,69 @@
 import { Button } from "@/components/ui/button";
+import { useRef, useEffect, useState } from "react";
 
 export default function Hero() {
+  const videoRef = useRef<HTMLVideoElement>(null);
+  const [videoError, setVideoError] = useState(false);
+  const [videoLoaded, setVideoLoaded] = useState(false);
+
+  useEffect(() => {
+    const video = videoRef.current;
+    if (!video) return;
+
+    const handleCanPlay = () => {
+      console.log("Video can play");
+      setVideoLoaded(true);
+      video.play().catch((error) => {
+        console.error("Video play failed:", error);
+      });
+    };
+
+    const handleError = (e: Event) => {
+      console.error("Video error:", e);
+      const target = e.target as HTMLVideoElement;
+      if (target?.error) {
+        console.error("Video error details:", target.error);
+      }
+      setVideoError(true);
+    };
+
+    const handleLoadStart = () => {
+      console.log("Video load started");
+    };
+
+    video.addEventListener('canplay', handleCanPlay);
+    video.addEventListener('error', handleError);
+    video.addEventListener('loadstart', handleLoadStart);
+
+    return () => {
+      video.removeEventListener('canplay', handleCanPlay);
+      video.removeEventListener('error', handleError);
+      video.removeEventListener('loadstart', handleLoadStart);
+    };
+  }, []);
+
   return (
     <section className="relative h-96 md:h-[600px] overflow-hidden bg-black">
       {/* Background Video */}
       <video 
+        ref={videoRef}
         className="absolute inset-0 w-full h-full object-cover"
         autoPlay
         muted
         loop
         playsInline
+        preload="auto"
       >
         <source src="/crossing-over.mp4" type="video/mp4" />
+        Your browser does not support the video tag.
       </video>
+
+      {/* Video Error Fallback */}
+      {videoError && (
+        <div className="absolute inset-0 bg-gradient-to-br from-purple-900 via-blue-900 to-indigo-900">
+          <div className="absolute inset-0 bg-gradient-to-t from-black/60 via-transparent to-black/40"></div>
+        </div>
+      )}
 
       {/* Content Overlay */}
       <div className="absolute inset-0 bg-black bg-opacity-40 flex items-center justify-center">
