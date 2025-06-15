@@ -263,33 +263,57 @@ export default function Landing() {
       </section>
 
       {/* CTA Section */}
-      <section className="container mx-auto px-4 py-20 text-center">
-        <div className="max-w-3xl mx-auto">
-          <h2 className="text-4xl md:text-5xl font-bold mb-6">
-            Ready to Elevate Your Style?
+      <section className="relative z-10 container mx-auto px-4 py-20 text-center">
+        <motion.div 
+          className="max-w-4xl mx-auto"
+          initial={{ opacity: 0, y: 20 }}
+          animate={{ opacity: 1, y: 0 }}
+          transition={{ duration: 0.8, delay: 1.8 }}
+        >
+          <h2 className="text-5xl md:text-7xl font-bold mb-8 leading-tight">
+            <span className="bg-gradient-to-r from-cyan-400 via-purple-400 to-pink-400 bg-clip-text text-transparent">
+              Begin Your Fashion
+            </span>
+            <br />
+            <span className="text-white">Revolution Today</span>
           </h2>
-          <p className="text-xl text-gray-600 mb-8">
-            Join FashionSense today and experience luxury shopping like never before
+          <p className="text-xl md:text-2xl text-gray-300 mb-12 max-w-3xl mx-auto leading-relaxed">
+            Join the future of luxury fashion discovery. Experience AI-powered search, 
+            real-time price tracking, and access to millions of products from global retailers.
           </p>
-          <Button 
-            onClick={() => window.location.href = '/api/login'}
-            size="lg" 
-            className="bg-black hover:bg-gray-800 text-white px-8 py-4 text-lg"
-          >
-            Get Started Now
-            <ArrowRight className="ml-2 h-5 w-5" />
-          </Button>
-        </div>
+          
+          <div className="flex flex-col sm:flex-row items-center justify-center gap-6">
+            <Button 
+              onClick={() => window.location.href = '/api/login'}
+              size="lg" 
+              className="bg-gradient-to-r from-cyan-600 to-purple-600 hover:from-cyan-700 hover:to-purple-700 text-white px-12 py-4 text-lg font-semibold"
+            >
+              <Sparkles className="mr-2 h-5 w-5" />
+              Start Discovery
+              <ArrowRight className="ml-2 h-5 w-5" />
+            </Button>
+            
+            <Button 
+              onClick={() => window.location.href = '/products'}
+              variant="outline"
+              size="lg"
+              className="border-2 border-white/30 text-white hover:bg-white/10 px-12 py-4 text-lg font-semibold"
+            >
+              Explore Products
+            </Button>
+          </div>
+        </motion.div>
       </section>
 
       {/* Footer */}
-      <footer className="border-t bg-white/50 backdrop-blur-sm">
-        <div className="container mx-auto px-4 py-8 text-center text-gray-600">
-          <div className="flex items-center justify-center space-x-2 mb-4">
-            <div className="w-6 h-6 bg-black rounded"></div>
-            <span className="font-semibold">FashionSense</span>
+      <footer className="relative z-10 border-t border-white/10 bg-black/50 backdrop-blur-sm">
+        <div className="container mx-auto px-4 py-12 text-center">
+          <div className="flex items-center justify-center space-x-2 mb-6">
+            <div className="w-8 h-8 bg-gradient-to-br from-cyan-500 to-purple-500 rounded-lg"></div>
+            <span className="text-2xl font-bold text-white">FashionSense</span>
           </div>
-          <p>&copy; 2024 FashionSense. Luxury fashion intelligence platform.</p>
+          <p className="text-gray-400 mb-4">The world's most advanced luxury fashion marketplace</p>
+          <p className="text-gray-500 text-sm">&copy; 2024 FashionSense. Powered by AI and innovation.</p>
         </div>
       </footer>
       
