@@ -20,6 +20,9 @@ import SmartFabricScanner from "@/pages/smart-fabric-scanner";
 import BlockchainAuth from "@/pages/blockchain-auth";
 import AIStylist from "@/pages/ai-stylist";
 import VisualItemDiscovery from "@/pages/visual-item-discovery";
+import AdvertisingDashboard from "@/pages/advertising-dashboard";
+import SubscriptionCheckout from "@/pages/subscription-checkout";
+import LiveFashionShows from "@/pages/live-fashion-shows";
 
 function Router() {
   const { isAuthenticated, isLoading } = useAuth();
