@@ -324,27 +324,6 @@ export default function Landing() {
             </HolographicCard>
           </div>
         </motion.div>
-
-          <HolographicCard className="text-center p-8 group hover:scale-105 transition-all duration-300">
-            <div className="w-16 h-16 bg-gradient-to-r from-gray-600 to-black rounded-2xl flex items-center justify-center mx-auto mb-6 group-hover:rotate-12 transition-transform">
-              <Sparkles className="h-8 w-8 text-white" />
-            </div>
-            <h3 className="text-2xl font-bold text-white mb-4">Style Intelligence</h3>
-            <p className="text-gray-300 leading-relaxed">
-              Personalized recommendations powered by machine learning that understand your unique fashion taste
-            </p>
-          </HolographicCard>
-
-          <HolographicCard className="text-center p-8 group hover:scale-105 transition-all duration-300">
-            <div className="w-16 h-16 bg-gradient-to-r from-gray-800 to-gray-600 rounded-2xl flex items-center justify-center mx-auto mb-6 group-hover:rotate-12 transition-transform">
-              <Search className="h-8 w-8 text-white" />
-            </div>
-            <h3 className="text-2xl font-bold text-white mb-4">Global Discovery</h3>
-            <p className="text-gray-300 leading-relaxed">
-              Access 10 million+ products from luxury retailers worldwide with instant price comparison
-            </p>
-          </HolographicCard>
-        </motion.div>
       </section>
 
       {/* Brands Showcase */}
