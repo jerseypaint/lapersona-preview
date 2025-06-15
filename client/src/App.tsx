@@ -23,6 +23,8 @@ import VisualItemDiscovery from "@/pages/visual-item-discovery";
 import AdvertisingDashboard from "@/pages/advertising-dashboard";
 import SubscriptionCheckout from "@/pages/subscription-checkout";
 import LiveFashionShows from "@/pages/live-fashion-shows";
+import MarketIntelligence from "@/pages/market-intelligence";
+import RevenueOptimization from "@/pages/revenue-optimization";
 
 function Router() {
   const { isAuthenticated, isLoading } = useAuth();
