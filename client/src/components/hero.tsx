@@ -48,9 +48,8 @@ export default function Hero() {
         loop
         playsInline
         preload="auto"
-      >
-        <source src="/video/crossing-over.mp4" type="video/mp4" />
-      </video>
+        src="/crossing-over.mp4"
+      />
 
       {/* Video Loading Overlay */}
       {!videoLoaded && (
