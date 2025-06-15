@@ -2,6 +2,7 @@ import type { Express } from "express";
 import { createServer, type Server } from "http";
 import { storage } from "./storage";
 import { setupAuth, isAuthenticated } from "./replitAuth";
+import { seedFashionData } from "./seedFashionData";
 import fs from "fs";
 import path from "path";
 import { z } from "zod";
@@ -1667,6 +1668,20 @@ export async function registerRoutes(app: Express): Promise<Server> {
       res.json(products);
     } catch (error) {
       res.status(500).json({ message: "Failed to perform search" });
+    }
+  });
+
+  // Database seeding endpoint
+  app.post("/api/seed-fashion-data", async (req, res) => {
+    try {
+      await seedFashionData();
+      res.json({ 
+        message: "Fashion data seeded successfully",
+        timestamp: new Date().toISOString()
+      });
+    } catch (error) {
+      console.error("Seeding error:", error);
+      res.status(500).json({ message: "Failed to seed fashion data" });
     }
   });
 
