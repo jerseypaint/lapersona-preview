@@ -12,6 +12,13 @@ import Profile from "@/pages/profile";
 import Wishlist from "@/pages/wishlist";
 import PriceAlerts from "@/pages/price-alerts";
 import NotFound from "@/pages/not-found";
+import VirtualCloset from "@/pages/virtual-closet";
+import VirtualTryOn from "@/pages/virtual-tryon";
+import SocialFeed from "@/pages/social-feed";
+import VisualSearch from "@/pages/visual-search";
+import SmartFabricScanner from "@/pages/smart-fabric-scanner";
+import BlockchainAuth from "@/pages/blockchain-auth";
+import AIStylist from "@/pages/ai-stylist";
 
 function Router() {
   const { isAuthenticated, isLoading } = useAuth();

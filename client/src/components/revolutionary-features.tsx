@@ -58,6 +58,51 @@ export default function RevolutionaryFeatures() {
         "Outfit sharing community",
         "Trending hashtags"
       ]
+    },
+    {
+      id: "visual-search",
+      title: "Visual Search Engine",
+      description: "Find any fashion item by uploading a photo with AI-powered recognition",
+      icon: TrendingUp,
+      href: "/visual-search",
+      badge: "Beta",
+      badgeColor: "bg-cyan-500",
+      highlights: [
+        "Photo-based product search",
+        "Style similarity matching",
+        "Cross-retailer comparison",
+        "Real-time camera search"
+      ]
+    },
+    {
+      id: "fabric-scanner",
+      title: "Smart Fabric Scanner",
+      description: "Quantum-level fabric analysis for authenticity and performance insights",
+      icon: Zap,
+      href: "/smart-fabric-scanner",
+      badge: "Future",
+      badgeColor: "bg-emerald-500",
+      highlights: [
+        "Molecular fabric analysis",
+        "Authenticity verification",
+        "Performance metrics",
+        "Care instructions"
+      ]
+    },
+    {
+      id: "blockchain-auth",
+      title: "Blockchain Authentication",
+      description: "Immutable proof of authenticity using advanced blockchain technology",
+      icon: Crown,
+      href: "/blockchain-auth",
+      badge: "Secure",
+      badgeColor: "bg-amber-500",
+      highlights: [
+        "Blockchain verification",
+        "Ownership history",
+        "Counterfeit detection",
+        "Investment tracking"
+      ]
     }
   ];
 
@@ -134,7 +179,7 @@ export default function RevolutionaryFeatures() {
                   </div>
                   
                   <div className="grid md:grid-cols-2 gap-6">
-                    <Card className="border-yellow-200 bg-gradient-to-br from-yellow-50 to-orange-50">
+                    <Card className="border-yellow-200 bg-gradient-to-br from-yellow-50 to-orange-50 cursor-pointer hover:shadow-lg transition-shadow" onClick={() => window.location.href = '/ai-stylist'}>
                       <CardHeader>
                         <CardTitle className="flex items-center">
                           <Zap className="h-5 w-5 mr-2 text-yellow-600" />
@@ -143,10 +188,10 @@ export default function RevolutionaryFeatures() {
                       </CardHeader>
                       <CardContent>
                         <p className="text-sm text-gray-600 mb-4">
-                          Get personalized styling advice from our AI fashion expert trained on celebrity stylists' knowledge.
+                          Chat with Sophia, your AI fashion expert trained on celebrity stylist expertise for personalized advice.
                         </p>
                         <Badge variant="outline" className="border-yellow-500 text-yellow-700">
-                          Premium Only
+                          Available Now
                         </Badge>
                       </CardContent>
                     </Card>
