@@ -4,10 +4,20 @@ import {
   Category, InsertCategory,
   Product, InsertProduct, ProductWithDetails,
   ProductRetailer, InsertProductRetailer,
-  User, InsertUser,
+  User, InsertUser, UpsertUser,
   Wishlist, InsertWishlist,
   PriceAlert, InsertPriceAlert,
-  SearchFilters
+  UserInteraction, InsertUserInteraction,
+  OutfitSuggestion, InsertOutfitSuggestion, OutfitWithProducts,
+  UserPurchaseHistory, UserProfile,
+  SearchFilters, AIRecommendationRequest
+} from "@shared/schema";
+import { db } from "./db";
+import { eq, and, desc, asc, sql, inArray, gt, lt, like, or } from "drizzle-orm";
+import { 
+  brands, retailers, categories, products, productRetailers, 
+  users, wishlist, priceAlerts, userInteractions, outfitSuggestions,
+  userPurchaseHistory, priceHistoryLog, aiRecommendations
 } from "@shared/schema";
 
 export interface IStorage {
@@ -27,336 +37,246 @@ export interface IStorage {
   createCategory(category: InsertCategory): Promise<Category>;
 
   // Products
-  getProducts(filters?: SearchFilters): Promise<ProductWithDetails[]>;
-  getProduct(id: number): Promise<ProductWithDetails | undefined>;
-  getProductBySlug(slug: string): Promise<ProductWithDetails | undefined>;
+  getProducts(filters?: SearchFilters, userId?: string): Promise<ProductWithDetails[]>;
+  getProduct(id: number, userId?: string): Promise<ProductWithDetails | undefined>;
+  getProductBySlug(slug: string, userId?: string): Promise<ProductWithDetails | undefined>;
   createProduct(product: InsertProduct): Promise<Product>;
-  getTrendingProducts(): Promise<ProductWithDetails[]>;
-  getNewProducts(): Promise<ProductWithDetails[]>;
-  getProductsByCategory(categoryId: number): Promise<ProductWithDetails[]>;
-  getProductsByBrand(brandId: number): Promise<ProductWithDetails[]>;
+  getTrendingProducts(userId?: string): Promise<ProductWithDetails[]>;
+  getNewProducts(userId?: string): Promise<ProductWithDetails[]>;
+  getProductsByCategory(categoryId: number, userId?: string): Promise<ProductWithDetails[]>;
+  getProductsByBrand(brandId: number, userId?: string): Promise<ProductWithDetails[]>;
+  getRecommendedProducts(userId: string, limit?: number): Promise<ProductWithDetails[]>;
 
   // Product Retailers
   getProductRetailers(productId: number): Promise<(ProductRetailer & { retailer: Retailer })[]>;
   createProductRetailer(productRetailer: InsertProductRetailer): Promise<ProductRetailer>;
 
   // Users
-  getUser(id: number): Promise<User | undefined>;
+  getUser(id: string): Promise<User | undefined>;
   getUserByEmail(email: string): Promise<User | undefined>;
   createUser(user: InsertUser): Promise<User>;
+  upsertUser(user: UpsertUser): Promise<User>;
+  getUserProfile(id: string): Promise<UserProfile | undefined>;
 
   // Wishlist
-  getWishlist(userId: number): Promise<ProductWithDetails[]>;
+  getWishlist(userId: string): Promise<ProductWithDetails[]>;
   addToWishlist(wishlist: InsertWishlist): Promise<Wishlist>;
-  removeFromWishlist(userId: number, productId: number): Promise<boolean>;
+  removeFromWishlist(userId: string, productId: number): Promise<boolean>;
+  isProductWishlisted(userId: string, productId: number): Promise<boolean>;
 
   // Price Alerts
-  getPriceAlerts(userId: number): Promise<(PriceAlert & { product: ProductWithDetails })[]>;
+  getPriceAlerts(userId: string): Promise<(PriceAlert & { product: ProductWithDetails })[]>;
   createPriceAlert(priceAlert: InsertPriceAlert): Promise<PriceAlert>;
   removePriceAlert(id: number): Promise<boolean>;
+
+  // User Interactions
+  recordInteraction(interaction: InsertUserInteraction): Promise<UserInteraction>;
+
+  // AI Features
+  getOutfitSuggestions(userId: string): Promise<OutfitWithProducts[]>;
+  createOutfitSuggestion(outfit: InsertOutfitSuggestion): Promise<OutfitSuggestion>;
+  generateAIRecommendations(request: AIRecommendationRequest): Promise<ProductWithDetails[]>;
+
+  // Price Tracking
+  updateProductPrices(): Promise<void>;
+  getPriceHistory(productRetailerId: number): Promise<Array<{ price: string; date: string }>>;
 }
 
-export class MemStorage implements IStorage {
-  private brands: Map<number, Brand> = new Map();
-  private retailers: Map<number, Retailer> = new Map();
-  private categories: Map<number, Category> = new Map();
-  private products: Map<number, Product> = new Map();
-  private productRetailers: Map<number, ProductRetailer> = new Map();
-  private users: Map<number, User> = new Map();
-  private wishlist: Map<number, Wishlist> = new Map();
-  private priceAlerts: Map<number, PriceAlert> = new Map();
-  private nextIds = {
-    brand: 1,
-    retailer: 1,
-    category: 1,
-    product: 1,
-    productRetailer: 1,
-    user: 1,
-    wishlist: 1,
-    priceAlert: 1,
-  };
-
-  constructor() {
-    this.initializeData();
-  }
-
-  private initializeData() {
-    // Initialize with luxury fashion brands
-    const luxuryBrands = [
-      { name: "Gucci", slug: "gucci", isLuxury: true, description: "Italian luxury fashion house" },
-      { name: "Prada", slug: "prada", isLuxury: true, description: "Italian luxury fashion house" },
-      { name: "Balenciaga", slug: "balenciaga", isLuxury: true, description: "Spanish luxury fashion house" },
-      { name: "Valentino", slug: "valentino", isLuxury: true, description: "Italian luxury fashion house" },
-      { name: "Cartier", slug: "cartier", isLuxury: true, description: "French luxury jewelry and watches" },
-      { name: "Chanel", slug: "chanel", isLuxury: true, description: "French luxury fashion house" },
-      { name: "Dior", slug: "dior", isLuxury: true, description: "French luxury fashion house" },
-      { name: "Versace", slug: "versace", isLuxury: true, description: "Italian luxury fashion house" },
-      { name: "Nike", slug: "nike", isLuxury: false, description: "American athletic apparel" },
-      { name: "Adidas", slug: "adidas", isLuxury: false, description: "German athletic apparel" },
-    ];
-
-    luxuryBrands.forEach(brand => {
-      const id = this.nextIds.brand++;
-      this.brands.set(id, { id, ...brand, logo: null, website: null });
-    });
-
-    // Initialize retailers
-    const retailerData = [
-      { name: "Net-A-Porter", website: "https://net-a-porter.com", isPartner: true },
-      { name: "Farfetch", website: "https://farfetch.com", isPartner: true },
-      { name: "SSENSE", website: "https://ssense.com", isPartner: true },
-      { name: "Mr Porter", website: "https://mrporter.com", isPartner: true },
-      { name: "Matches Fashion", website: "https://matchesfashion.com", isPartner: true },
-    ];
-
-    retailerData.forEach(retailer => {
-      const id = this.nextIds.retailer++;
-      this.retailers.set(id, { id, ...retailer, logo: null });
-    });
-
-    // Initialize categories
-    const categoryData = [
-      { name: "Women", slug: "women", parentId: null, image: "https://images.unsplash.com/photo-1487222477894-8943e31ef7b2?ixlib=rb-4.0.3" },
-      { name: "Men", slug: "men", parentId: null, image: "https://images.unsplash.com/photo-1617137984095-74e4e5e3613f?ixlib=rb-4.0.3" },
-      { name: "Accessories", slug: "accessories", parentId: null, image: "https://images.unsplash.com/photo-1553062407-98eeb64c6a62?ixlib=rb-4.0.3" },
-      { name: "Handbags", slug: "handbags", parentId: 1, image: null },
-      { name: "Shoes", slug: "shoes", parentId: null, image: null },
-      { name: "Watches", slug: "watches", parentId: 3, image: null },
-      { name: "Dresses", slug: "dresses", parentId: 1, image: null },
-      { name: "Sneakers", slug: "sneakers", parentId: 5, image: null },
-    ];
-
-    categoryData.forEach(category => {
-      const id = this.nextIds.category++;
-      this.categories.set(id, { id, ...category });
-    });
-
-    // Initialize products with luxury items
-    const productData = [
-      {
-        name: "GG Marmont Matelassé Shoulder Bag",
-        slug: "gg-marmont-matelasse-shoulder-bag",
-        description: "Crafted from soft matelassé chevron leather",
-        brandId: 1, // Gucci
-        categoryId: 4, // Handbags
-        images: ["https://images.unsplash.com/photo-1584917865442-de89df76afd3?ixlib=rb-4.0.3"],
-        colors: ["Black", "Red", "Pink"],
-        sizes: ["One Size"],
-        gender: "Women",
-        isNew: false,
-        isTrending: true,
-        rating: "4.8",
-        reviewCount: 128,
-      },
-      {
-        name: "Triple S Clear Sole Sneakers",
-        slug: "triple-s-clear-sole-sneakers",
-        description: "Chunky sneakers with clear sole",
-        brandId: 3, // Balenciaga
-        categoryId: 8, // Sneakers
-        images: ["https://images.unsplash.com/photo-1549298916-b41d501d3772?ixlib=rb-4.0.3"],
-        colors: ["White", "Black", "Grey"],
-        sizes: ["36", "37", "38", "39", "40", "41", "42", "43", "44"],
-        gender: "Unisex",
-        isNew: false,
-        isTrending: true,
-        rating: "4.6",
-        reviewCount: 89,
-      },
-      {
-        name: "Rockstud Spike Leather Mini Dress",
-        slug: "rockstud-spike-leather-mini-dress",
-        description: "Mini dress in soft nappa leather",
-        brandId: 4, // Valentino
-        categoryId: 7, // Dresses
-        images: ["https://images.unsplash.com/photo-1515372039744-b8f02a3ae446?ixlib=rb-4.0.3"],
-        colors: ["Black", "Red"],
-        sizes: ["XS", "S", "M", "L"],
-        gender: "Women",
-        isNew: true,
-        isTrending: false,
-        rating: "4.9",
-        reviewCount: 67,
-      },
-      {
-        name: "Tank Must de Cartier Watch",
-        slug: "tank-must-de-cartier-watch",
-        description: "Iconic rectangular watch case",
-        brandId: 5, // Cartier
-        categoryId: 6, // Watches
-        images: ["https://images.unsplash.com/photo-1524592094714-0f0654e20314?ixlib=rb-4.0.3"],
-        colors: ["Gold", "Silver"],
-        sizes: ["One Size"],
-        gender: "Unisex",
-        isNew: false,
-        isTrending: true,
-        rating: "4.7",
-        reviewCount: 203,
-      },
-    ];
-
-    productData.forEach(product => {
-      const id = this.nextIds.product++;
-      this.products.set(id, { 
-        id, 
-        ...product, 
-        createdAt: new Date(),
-      });
-    });
-
-    // Initialize product retailers with prices
-    const productRetailerData = [
-      // GG Marmont Bag
-      { productId: 1, retailerId: 1, price: "1890.00", originalPrice: "2360.00", isOnSale: true, url: "https://net-a-porter.com/product/1" },
-      { productId: 1, retailerId: 2, price: "1950.00", originalPrice: "2360.00", isOnSale: true, url: "https://farfetch.com/product/1" },
-      { productId: 1, retailerId: 3, price: "2100.00", originalPrice: null, isOnSale: false, url: "https://ssense.com/product/1" },
-      
-      // Balenciaga Sneakers
-      { productId: 2, retailerId: 1, price: "895.00", originalPrice: null, isOnSale: false, url: "https://net-a-porter.com/product/2" },
-      { productId: 2, retailerId: 2, price: "895.00", originalPrice: null, isOnSale: false, url: "https://farfetch.com/product/2" },
-      { productId: 2, retailerId: 3, price: "920.00", originalPrice: null, isOnSale: false, url: "https://ssense.com/product/2" },
-      { productId: 2, retailerId: 4, price: "895.00", originalPrice: null, isOnSale: false, url: "https://mrporter.com/product/2" },
-      { productId: 2, retailerId: 5, price: "910.00", originalPrice: null, isOnSale: false, url: "https://matchesfashion.com/product/2" },
-      
-      // Valentino Dress
-      { productId: 3, retailerId: 1, price: "3490.00", originalPrice: null, isOnSale: false, url: "https://net-a-porter.com/product/3" },
-      { productId: 3, retailerId: 2, price: "3490.00", originalPrice: null, isOnSale: false, url: "https://farfetch.com/product/3" },
-      
-      // Cartier Watch
-      { productId: 4, retailerId: 1, price: "2750.00", originalPrice: "3100.00", isOnSale: true, url: "https://net-a-porter.com/product/4" },
-      { productId: 4, retailerId: 2, price: "2890.00", originalPrice: "3100.00", isOnSale: true, url: "https://farfetch.com/product/4" },
-      { productId: 4, retailerId: 3, price: "2800.00", originalPrice: "3100.00", isOnSale: true, url: "https://ssense.com/product/4" },
-      { productId: 4, retailerId: 4, price: "2750.00", originalPrice: "3100.00", isOnSale: true, url: "https://mrporter.com/product/4" },
-    ];
-
-    productRetailerData.forEach(pr => {
-      const id = this.nextIds.productRetailer++;
-      this.productRetailers.set(id, { 
-        id, 
-        ...pr, 
-        inStock: true,
-        lastUpdated: new Date(),
-      });
-    });
-  }
-
+export class DatabaseStorage implements IStorage {
   async getBrands(): Promise<Brand[]> {
-    return Array.from(this.brands.values());
+    return await db.select().from(brands);
   }
 
   async getBrand(id: number): Promise<Brand | undefined> {
-    return this.brands.get(id);
+    const [brand] = await db.select().from(brands).where(eq(brands.id, id));
+    return brand;
   }
 
   async createBrand(brand: InsertBrand): Promise<Brand> {
-    const id = this.nextIds.brand++;
-    const newBrand: Brand = { id, ...brand };
-    this.brands.set(id, newBrand);
+    const [newBrand] = await db.insert(brands).values(brand).returning();
     return newBrand;
   }
 
   async getRetailers(): Promise<Retailer[]> {
-    return Array.from(this.retailers.values());
+    return await db.select().from(retailers);
   }
 
   async getRetailer(id: number): Promise<Retailer | undefined> {
-    return this.retailers.get(id);
+    const [retailer] = await db.select().from(retailers).where(eq(retailers.id, id));
+    return retailer;
   }
 
   async createRetailer(retailer: InsertRetailer): Promise<Retailer> {
-    const id = this.nextIds.retailer++;
-    const newRetailer: Retailer = { id, ...retailer };
-    this.retailers.set(id, newRetailer);
+    const [newRetailer] = await db.insert(retailers).values(retailer).returning();
     return newRetailer;
   }
 
   async getCategories(): Promise<Category[]> {
-    return Array.from(this.categories.values());
+    return await db.select().from(categories);
   }
 
   async getCategory(id: number): Promise<Category | undefined> {
-    return this.categories.get(id);
+    const [category] = await db.select().from(categories).where(eq(categories.id, id));
+    return category;
   }
 
   async createCategory(category: InsertCategory): Promise<Category> {
-    const id = this.nextIds.category++;
-    const newCategory: Category = { id, ...category };
-    this.categories.set(id, newCategory);
+    const [newCategory] = await db.insert(categories).values(category).returning();
     return newCategory;
   }
 
-  private async enrichProductWithDetails(product: Product): Promise<ProductWithDetails> {
-    const brand = this.brands.get(product.brandId)!;
-    const category = this.categories.get(product.categoryId)!;
-    const retailers = await this.getProductRetailers(product.id);
+  private async enrichProductWithDetails(product: Product, userId?: string): Promise<ProductWithDetails> {
+    // Get brand
+    const [brand] = await db.select().from(brands).where(eq(brands.id, product.brandId));
     
-    const prices = retailers.map(r => parseFloat(r.price));
+    // Get category
+    const [category] = await db.select().from(categories).where(eq(categories.id, product.categoryId));
+    
+    // Get retailers with pricing
+    const productRetailerResults = await db
+      .select({
+        id: productRetailers.id,
+        productId: productRetailers.productId,
+        retailerId: productRetailers.retailerId,
+        price: productRetailers.price,
+        originalPrice: productRetailers.originalPrice,
+        isOnSale: productRetailers.isOnSale,
+        inStock: productRetailers.inStock,
+        url: productRetailers.url,
+        lastUpdated: productRetailers.lastUpdated,
+        priceHistory: productRetailers.priceHistory,
+        retailer: retailers
+      })
+      .from(productRetailers)
+      .innerJoin(retailers, eq(productRetailers.retailerId, retailers.id))
+      .where(eq(productRetailers.productId, product.id));
+
+    const retailersData = productRetailerResults.map(r => ({
+      id: r.id,
+      productId: r.productId,
+      retailerId: r.retailerId,
+      price: r.price,
+      originalPrice: r.originalPrice,
+      isOnSale: r.isOnSale,
+      inStock: r.inStock,
+      url: r.url,
+      lastUpdated: r.lastUpdated,
+      priceHistory: r.priceHistory,
+      retailer: r.retailer
+    }));
+
+    // Calculate price range
+    const prices = retailersData.map(r => parseFloat(r.price));
     const minPrice = Math.min(...prices).toFixed(2);
     const maxPrice = Math.max(...prices).toFixed(2);
+
+    // Check if wishlisted
+    let isWishlisted = false;
+    let hasPriceAlert = false;
+    
+    if (userId) {
+      const [wishlistItem] = await db
+        .select()
+        .from(wishlist)
+        .where(and(eq(wishlist.userId, userId), eq(wishlist.productId, product.id)));
+      isWishlisted = !!wishlistItem;
+
+      const [priceAlertItem] = await db
+        .select()
+        .from(priceAlerts)
+        .where(and(eq(priceAlerts.userId, userId), eq(priceAlerts.productId, product.id), eq(priceAlerts.isActive, true)));
+      hasPriceAlert = !!priceAlertItem;
+    }
 
     return {
       ...product,
       brand,
       category,
-      retailers,
+      retailers: retailersData,
       minPrice,
       maxPrice,
+      isWishlisted,
+      hasPriceAlert
     };
   }
 
-  async getProducts(filters: SearchFilters = {}): Promise<ProductWithDetails[]> {
-    let products = Array.from(this.products.values());
+  async getProducts(filters: SearchFilters = {}, userId?: string): Promise<ProductWithDetails[]> {
+    let query = db.select().from(products);
+    const conditions = [];
 
     // Apply filters
     if (filters.query) {
-      const query = filters.query.toLowerCase();
-      products = products.filter(p => 
-        p.name.toLowerCase().includes(query) ||
-        p.description?.toLowerCase().includes(query)
+      conditions.push(
+        or(
+          like(products.name, `%${filters.query}%`),
+          like(products.description, `%${filters.query}%`)
+        )
       );
     }
 
     if (filters.brandIds?.length) {
-      products = products.filter(p => filters.brandIds!.includes(p.brandId));
+      conditions.push(inArray(products.brandId, filters.brandIds));
     }
 
     if (filters.categoryIds?.length) {
-      products = products.filter(p => filters.categoryIds!.includes(p.categoryId));
+      conditions.push(inArray(products.categoryId, filters.categoryIds));
     }
 
     if (filters.gender) {
-      products = products.filter(p => p.gender === filters.gender);
+      conditions.push(eq(products.gender, filters.gender));
     }
 
     if (filters.isNew) {
-      products = products.filter(p => p.isNew);
+      conditions.push(eq(products.isNew, true));
     }
 
     if (filters.isTrending) {
-      products = products.filter(p => p.isTrending);
+      conditions.push(eq(products.isTrending, true));
     }
 
     if (filters.colors?.length) {
-      products = products.filter(p => 
-        p.colors.some(color => filters.colors!.includes(color))
-      );
+      // This would need a more complex JSON query in production
+      conditions.push(sql`${products.colors} && ${JSON.stringify(filters.colors)}`);
     }
 
     if (filters.sizes?.length) {
-      products = products.filter(p => 
-        p.sizes.some(size => filters.sizes!.includes(size))
-      );
+      conditions.push(sql`${products.sizes} && ${JSON.stringify(filters.sizes)}`);
     }
 
+    if (conditions.length > 0) {
+      query = query.where(and(...conditions));
+    }
+
+    // Apply sorting
+    if (filters.sortBy) {
+      switch (filters.sortBy) {
+        case 'newest':
+          query = query.orderBy(desc(products.createdAt));
+          break;
+        case 'rating':
+          query = query.orderBy(desc(products.rating));
+          break;
+        // Price sorting will be handled after enrichment
+      }
+    }
+
+    // Apply pagination
+    const limit = filters.limit || 20;
+    const offset = ((filters.page || 1) - 1) * limit;
+    query = query.limit(limit).offset(offset);
+
+    const productResults = await query;
+    
     // Enrich with details
     const enrichedProducts = await Promise.all(
-      products.map(p => this.enrichProductWithDetails(p))
+      productResults.map(p => this.enrichProductWithDetails(p, userId))
     );
 
-    // Apply price filters after enrichment
-    let filteredProducts = enrichedProducts;
+    // Apply price-based sorting and filtering
+    let finalProducts = enrichedProducts;
+
     if (filters.minPrice !== undefined || filters.maxPrice !== undefined) {
-      filteredProducts = enrichedProducts.filter(p => {
+      finalProducts = enrichedProducts.filter(p => {
         const minPrice = parseFloat(p.minPrice);
         if (filters.minPrice !== undefined && minPrice < filters.minPrice) return false;
         if (filters.maxPrice !== undefined && minPrice > filters.maxPrice) return false;
@@ -365,182 +285,428 @@ export class MemStorage implements IStorage {
     }
 
     if (filters.onSale) {
-      filteredProducts = filteredProducts.filter(p => 
+      finalProducts = finalProducts.filter(p => 
         p.retailers.some(r => r.isOnSale)
       );
     }
 
-    // Apply sorting
-    if (filters.sortBy) {
-      switch (filters.sortBy) {
-        case 'price_asc':
-          filteredProducts.sort((a, b) => parseFloat(a.minPrice) - parseFloat(b.minPrice));
-          break;
-        case 'price_desc':
-          filteredProducts.sort((a, b) => parseFloat(b.minPrice) - parseFloat(a.minPrice));
-          break;
-        case 'newest':
-          filteredProducts.sort((a, b) => b.createdAt.getTime() - a.createdAt.getTime());
-          break;
-        case 'rating':
-          filteredProducts.sort((a, b) => parseFloat(b.rating) - parseFloat(a.rating));
-          break;
-      }
+    // Price-based sorting
+    if (filters.sortBy === 'price_asc') {
+      finalProducts.sort((a, b) => parseFloat(a.minPrice) - parseFloat(b.minPrice));
+    } else if (filters.sortBy === 'price_desc') {
+      finalProducts.sort((a, b) => parseFloat(b.minPrice) - parseFloat(a.minPrice));
     }
 
-    // Apply pagination
-    const page = filters.page || 1;
-    const limit = filters.limit || 20;
-    const start = (page - 1) * limit;
-    const end = start + limit;
-
-    return filteredProducts.slice(start, end);
+    return finalProducts;
   }
 
-  async getProduct(id: number): Promise<ProductWithDetails | undefined> {
-    const product = this.products.get(id);
+  async getProduct(id: number, userId?: string): Promise<ProductWithDetails | undefined> {
+    const [product] = await db.select().from(products).where(eq(products.id, id));
     if (!product) return undefined;
-    return this.enrichProductWithDetails(product);
+
+    // Record user interaction if userId provided
+    if (userId) {
+      await this.recordInteraction({
+        userId,
+        productId: id,
+        interactionType: 'view',
+        duration: 0
+      });
+    }
+
+    return this.enrichProductWithDetails(product, userId);
   }
 
-  async getProductBySlug(slug: string): Promise<ProductWithDetails | undefined> {
-    const product = Array.from(this.products.values()).find(p => p.slug === slug);
+  async getProductBySlug(slug: string, userId?: string): Promise<ProductWithDetails | undefined> {
+    const [product] = await db.select().from(products).where(eq(products.slug, slug));
     if (!product) return undefined;
-    return this.enrichProductWithDetails(product);
+
+    if (userId) {
+      await this.recordInteraction({
+        userId,
+        productId: product.id,
+        interactionType: 'view',
+        duration: 0
+      });
+    }
+
+    return this.enrichProductWithDetails(product, userId);
   }
 
   async createProduct(product: InsertProduct): Promise<Product> {
-    const id = this.nextIds.product++;
-    const newProduct: Product = { 
-      id, 
-      ...product, 
-      createdAt: new Date(),
-    };
-    this.products.set(id, newProduct);
+    const [newProduct] = await db.insert(products).values(product).returning();
     return newProduct;
   }
 
-  async getTrendingProducts(): Promise<ProductWithDetails[]> {
-    const trending = Array.from(this.products.values()).filter(p => p.isTrending);
-    return Promise.all(trending.map(p => this.enrichProductWithDetails(p)));
+  async getTrendingProducts(userId?: string): Promise<ProductWithDetails[]> {
+    const productResults = await db
+      .select()
+      .from(products)
+      .where(eq(products.isTrending, true))
+      .limit(8);
+
+    return Promise.all(
+      productResults.map(p => this.enrichProductWithDetails(p, userId))
+    );
   }
 
-  async getNewProducts(): Promise<ProductWithDetails[]> {
-    const newProducts = Array.from(this.products.values()).filter(p => p.isNew);
-    return Promise.all(newProducts.map(p => this.enrichProductWithDetails(p)));
+  async getNewProducts(userId?: string): Promise<ProductWithDetails[]> {
+    const productResults = await db
+      .select()
+      .from(products)
+      .where(eq(products.isNew, true))
+      .orderBy(desc(products.createdAt))
+      .limit(8);
+
+    return Promise.all(
+      productResults.map(p => this.enrichProductWithDetails(p, userId))
+    );
   }
 
-  async getProductsByCategory(categoryId: number): Promise<ProductWithDetails[]> {
-    const products = Array.from(this.products.values()).filter(p => p.categoryId === categoryId);
-    return Promise.all(products.map(p => this.enrichProductWithDetails(p)));
+  async getProductsByCategory(categoryId: number, userId?: string): Promise<ProductWithDetails[]> {
+    const productResults = await db
+      .select()
+      .from(products)
+      .where(eq(products.categoryId, categoryId))
+      .limit(20);
+
+    return Promise.all(
+      productResults.map(p => this.enrichProductWithDetails(p, userId))
+    );
   }
 
-  async getProductsByBrand(brandId: number): Promise<ProductWithDetails[]> {
-    const products = Array.from(this.products.values()).filter(p => p.brandId === brandId);
-    return Promise.all(products.map(p => this.enrichProductWithDetails(p)));
+  async getProductsByBrand(brandId: number, userId?: string): Promise<ProductWithDetails[]> {
+    const productResults = await db
+      .select()
+      .from(products)
+      .where(eq(products.brandId, brandId))
+      .limit(20);
+
+    return Promise.all(
+      productResults.map(p => this.enrichProductWithDetails(p, userId))
+    );
+  }
+
+  async getRecommendedProducts(userId: string, limit = 10): Promise<ProductWithDetails[]> {
+    // Get user's AI recommendations
+    const recommendations = await db
+      .select({
+        productId: aiRecommendations.productId,
+        score: aiRecommendations.score
+      })
+      .from(aiRecommendations)
+      .where(eq(aiRecommendations.userId, userId))
+      .orderBy(desc(aiRecommendations.score))
+      .limit(limit);
+
+    if (recommendations.length === 0) {
+      // Fallback to trending products
+      return this.getTrendingProducts(userId);
+    }
+
+    const productIds = recommendations.map(r => r.productId);
+    const productResults = await db
+      .select()
+      .from(products)
+      .where(inArray(products.id, productIds));
+
+    const enrichedProducts = await Promise.all(
+      productResults.map(p => this.enrichProductWithDetails(p, userId))
+    );
+
+    // Add recommendation scores
+    return enrichedProducts.map(p => ({
+      ...p,
+      recommendationScore: recommendations.find(r => r.productId === p.id)?.score
+    }));
   }
 
   async getProductRetailers(productId: number): Promise<(ProductRetailer & { retailer: Retailer })[]> {
-    const productRetailers = Array.from(this.productRetailers.values())
-      .filter(pr => pr.productId === productId);
-    
-    return productRetailers.map(pr => ({
-      ...pr,
-      retailer: this.retailers.get(pr.retailerId)!,
+    const results = await db
+      .select({
+        id: productRetailers.id,
+        productId: productRetailers.productId,
+        retailerId: productRetailers.retailerId,
+        price: productRetailers.price,
+        originalPrice: productRetailers.originalPrice,
+        isOnSale: productRetailers.isOnSale,
+        inStock: productRetailers.inStock,
+        url: productRetailers.url,
+        lastUpdated: productRetailers.lastUpdated,
+        priceHistory: productRetailers.priceHistory,
+        retailer: retailers
+      })
+      .from(productRetailers)
+      .innerJoin(retailers, eq(productRetailers.retailerId, retailers.id))
+      .where(eq(productRetailers.productId, productId));
+
+    return results.map(r => ({
+      id: r.id,
+      productId: r.productId,
+      retailerId: r.retailerId,
+      price: r.price,
+      originalPrice: r.originalPrice,
+      isOnSale: r.isOnSale,
+      inStock: r.inStock,
+      url: r.url,
+      lastUpdated: r.lastUpdated,
+      priceHistory: r.priceHistory,
+      retailer: r.retailer
     }));
   }
 
   async createProductRetailer(productRetailer: InsertProductRetailer): Promise<ProductRetailer> {
-    const id = this.nextIds.productRetailer++;
-    const newProductRetailer: ProductRetailer = { 
-      id, 
-      ...productRetailer,
-      lastUpdated: new Date(),
-    };
-    this.productRetailers.set(id, newProductRetailer);
+    const [newProductRetailer] = await db.insert(productRetailers).values(productRetailer).returning();
     return newProductRetailer;
   }
 
-  async getUser(id: number): Promise<User | undefined> {
-    return this.users.get(id);
+  async getUser(id: string): Promise<User | undefined> {
+    const [user] = await db.select().from(users).where(eq(users.id, id));
+    return user;
   }
 
   async getUserByEmail(email: string): Promise<User | undefined> {
-    return Array.from(this.users.values()).find(u => u.email === email);
+    const [user] = await db.select().from(users).where(eq(users.email, email));
+    return user;
   }
 
   async createUser(user: InsertUser): Promise<User> {
-    const id = this.nextIds.user++;
-    const newUser: User = { 
-      id, 
-      ...user, 
-      createdAt: new Date(),
-    };
-    this.users.set(id, newUser);
+    const [newUser] = await db.insert(users).values(user).returning();
     return newUser;
   }
 
-  async getWishlist(userId: number): Promise<ProductWithDetails[]> {
-    const wishlistItems = Array.from(this.wishlist.values())
-      .filter(w => w.userId === userId);
-    
-    const products = await Promise.all(
-      wishlistItems.map(w => this.getProduct(w.productId))
-    );
-    
-    return products.filter(p => p !== undefined) as ProductWithDetails[];
+  async upsertUser(userData: UpsertUser): Promise<User> {
+    const [user] = await db
+      .insert(users)
+      .values(userData)
+      .onConflictDoUpdate({
+        target: users.id,
+        set: {
+          ...userData,
+          updatedAt: new Date(),
+        },
+      })
+      .returning();
+    return user;
   }
 
-  async addToWishlist(wishlist: InsertWishlist): Promise<Wishlist> {
-    const id = this.nextIds.wishlist++;
-    const newWishlist: Wishlist = { 
-      id, 
-      ...wishlist, 
-      createdAt: new Date(),
+  async getUserProfile(id: string): Promise<UserProfile | undefined> {
+    const user = await this.getUser(id);
+    if (!user) return undefined;
+
+    // Get counts
+    const [wishlistCount] = await db
+      .select({ count: sql<number>`count(*)` })
+      .from(wishlist)
+      .where(eq(wishlist.userId, id));
+
+    const [priceAlertsCount] = await db
+      .select({ count: sql<number>`count(*)` })
+      .from(priceAlerts)
+      .where(and(eq(priceAlerts.userId, id), eq(priceAlerts.isActive, true)));
+
+    const [outfitsCount] = await db
+      .select({ count: sql<number>`count(*)` })
+      .from(outfitSuggestions)
+      .where(eq(outfitSuggestions.userId, id));
+
+    // Get purchase history
+    const purchaseHistory = await db
+      .select()
+      .from(userPurchaseHistory)
+      .where(eq(userPurchaseHistory.userId, id))
+      .orderBy(desc(userPurchaseHistory.purchaseDate))
+      .limit(10);
+
+    return {
+      ...user,
+      wishlistCount: wishlistCount.count,
+      priceAlertsCount: priceAlertsCount.count,
+      outfitsCount: outfitsCount.count,
+      purchaseHistory
     };
-    this.wishlist.set(id, newWishlist);
-    return newWishlist;
   }
 
-  async removeFromWishlist(userId: number, productId: number): Promise<boolean> {
-    const item = Array.from(this.wishlist.values())
-      .find(w => w.userId === userId && w.productId === productId);
-    
-    if (item) {
-      this.wishlist.delete(item.id);
-      return true;
-    }
-    return false;
-  }
+  async getWishlist(userId: string): Promise<ProductWithDetails[]> {
+    const wishlistItems = await db
+      .select({ productId: wishlist.productId })
+      .from(wishlist)
+      .where(eq(wishlist.userId, userId));
 
-  async getPriceAlerts(userId: number): Promise<(PriceAlert & { product: ProductWithDetails })[]> {
-    const alerts = Array.from(this.priceAlerts.values())
-      .filter(a => a.userId === userId && a.isActive);
-    
-    const enrichedAlerts = await Promise.all(
-      alerts.map(async alert => ({
-        ...alert,
-        product: (await this.getProduct(alert.productId))!,
-      }))
+    if (wishlistItems.length === 0) return [];
+
+    const productIds = wishlistItems.map(w => w.productId);
+    const productResults = await db
+      .select()
+      .from(products)
+      .where(inArray(products.id, productIds));
+
+    return Promise.all(
+      productResults.map(p => this.enrichProductWithDetails(p, userId))
     );
-    
-    return enrichedAlerts.filter(a => a.product !== undefined);
+  }
+
+  async addToWishlist(wishlistItem: InsertWishlist): Promise<Wishlist> {
+    const [newWishlistItem] = await db.insert(wishlist).values(wishlistItem).returning();
+    return newWishlistItem;
+  }
+
+  async removeFromWishlist(userId: string, productId: number): Promise<boolean> {
+    const result = await db
+      .delete(wishlist)
+      .where(and(eq(wishlist.userId, userId), eq(wishlist.productId, productId)));
+    return result.rowCount > 0;
+  }
+
+  async isProductWishlisted(userId: string, productId: number): Promise<boolean> {
+    const [item] = await db
+      .select()
+      .from(wishlist)
+      .where(and(eq(wishlist.userId, userId), eq(wishlist.productId, productId)));
+    return !!item;
+  }
+
+  async getPriceAlerts(userId: string): Promise<(PriceAlert & { product: ProductWithDetails })[]> {
+    const alerts = await db
+      .select()
+      .from(priceAlerts)
+      .where(and(eq(priceAlerts.userId, userId), eq(priceAlerts.isActive, true)));
+
+    const alertsWithProducts = await Promise.all(
+      alerts.map(async (alert) => {
+        const product = await this.getProduct(alert.productId, userId);
+        return {
+          ...alert,
+          product: product!
+        };
+      })
+    );
+
+    return alertsWithProducts.filter(a => a.product);
   }
 
   async createPriceAlert(priceAlert: InsertPriceAlert): Promise<PriceAlert> {
-    const id = this.nextIds.priceAlert++;
-    const newPriceAlert: PriceAlert = { 
-      id, 
-      ...priceAlert, 
-      createdAt: new Date(),
-    };
-    this.priceAlerts.set(id, newPriceAlert);
+    const [newPriceAlert] = await db.insert(priceAlerts).values(priceAlert).returning();
     return newPriceAlert;
   }
 
   async removePriceAlert(id: number): Promise<boolean> {
-    return this.priceAlerts.delete(id);
+    const result = await db.delete(priceAlerts).where(eq(priceAlerts.id, id));
+    return result.rowCount > 0;
+  }
+
+  async recordInteraction(interaction: InsertUserInteraction): Promise<UserInteraction> {
+    const [newInteraction] = await db.insert(userInteractions).values(interaction).returning();
+    return newInteraction;
+  }
+
+  async getOutfitSuggestions(userId: string): Promise<OutfitWithProducts[]> {
+    const outfits = await db
+      .select()
+      .from(outfitSuggestions)
+      .where(eq(outfitSuggestions.userId, userId))
+      .orderBy(desc(outfitSuggestions.createdAt));
+
+    const outfitsWithProducts = await Promise.all(
+      outfits.map(async (outfit) => {
+        const productResults = await db
+          .select()
+          .from(products)
+          .where(inArray(products.id, outfit.productIds));
+
+        const enrichedProducts = await Promise.all(
+          productResults.map(p => this.enrichProductWithDetails(p, userId))
+        );
+
+        return {
+          ...outfit,
+          products: enrichedProducts
+        };
+      })
+    );
+
+    return outfitsWithProducts;
+  }
+
+  async createOutfitSuggestion(outfit: InsertOutfitSuggestion): Promise<OutfitSuggestion> {
+    const [newOutfit] = await db.insert(outfitSuggestions).values(outfit).returning();
+    return newOutfit;
+  }
+
+  async generateAIRecommendations(request: AIRecommendationRequest): Promise<ProductWithDetails[]> {
+    // This is a simplified implementation
+    // In production, this would use ML models for better recommendations
+    
+    if (!request.userId) {
+      // Return trending products for anonymous users
+      return this.getTrendingProducts();
+    }
+
+    // Get user's interaction history
+    const interactions = await db
+      .select({ productId: userInteractions.productId })
+      .from(userInteractions)
+      .where(eq(userInteractions.userId, request.userId))
+      .groupBy(userInteractions.productId)
+      .orderBy(desc(sql`count(*)`))
+      .limit(5);
+
+    if (interactions.length === 0) {
+      return this.getTrendingProducts(request.userId);
+    }
+
+    // Get products from the same brands/categories as user's viewed products
+    const viewedProductIds = interactions.map(i => i.productId);
+    const viewedProducts = await db
+      .select({ brandId: products.brandId, categoryId: products.categoryId })
+      .from(products)
+      .where(inArray(products.id, viewedProductIds));
+
+    const brandIds = [...new Set(viewedProducts.map(p => p.brandId))];
+    const categoryIds = [...new Set(viewedProducts.map(p => p.categoryId))];
+
+    // Find similar products
+    const recommendedProducts = await db
+      .select()
+      .from(products)
+      .where(
+        and(
+          or(
+            inArray(products.brandId, brandIds),
+            inArray(products.categoryId, categoryIds)
+          ),
+          sql`${products.id} NOT IN (${viewedProductIds.join(',')})`
+        )
+      )
+      .limit(request.includeOutfits ? 6 : 10);
+
+    return Promise.all(
+      recommendedProducts.map(p => this.enrichProductWithDetails(p, request.userId))
+    );
+  }
+
+  async updateProductPrices(): Promise<void> {
+    // This would implement real-time price updates from retailer APIs
+    // For now, it's a placeholder that would be called by a scheduled job
+    console.log('Price update job would run here');
+  }
+
+  async getPriceHistory(productRetailerId: number): Promise<Array<{ price: string; date: string }>> {
+    const history = await db
+      .select({
+        price: priceHistoryLog.price,
+        date: priceHistoryLog.createdAt
+      })
+      .from(priceHistoryLog)
+      .where(eq(priceHistoryLog.productRetailerId, productRetailerId))
+      .orderBy(desc(priceHistoryLog.createdAt))
+      .limit(30);
+
+    return history.map(h => ({
+      price: h.price,
+      date: h.date?.toISOString() || new Date().toISOString()
+    }));
   }
 }
 
-export const storage = new MemStorage();
+export const storage = new DatabaseStorage();
