@@ -26,7 +26,7 @@ import SocialFeed from "@/pages/social-feed";
 // import SubscriptionCheckout from "@/pages/subscription-checkout";
 // import LiveFashionShows from "@/pages/live-fashion-shows";
 // import MarketIntelligence from "@/pages/market-intelligence";
-// import RevenueOptimization from "@/pages/revenue-optimization";
+import RevenueOptimization from "@/pages/revenue-optimization";
 // import SocialFashionChallenges from "@/pages/social-fashion-challenges";
 // import ThreeDFashionStudio from "@/pages/3d-fashion-studio";
 import VideoTest from "@/pages/video-test";
@@ -77,7 +77,7 @@ function Router() {
           {/* <Route path="/subscription-checkout" component={SubscriptionCheckout} /> */}
           {/* <Route path="/live-fashion-shows" component={LiveFashionShows} /> */}
           {/* <Route path="/market-intelligence" component={MarketIntelligence} /> */}
-          {/* <Route path="/revenue-optimization" component={RevenueOptimization} /> */}
+          <Route path="/revenue-optimization" component={RevenueOptimization} />
           {/* <Route path="/social-fashion-challenges" component={SocialFashionChallenges} /> */}
           {/* <Route path="/3d-fashion-studio" component={ThreeDFashionStudio} /> */}
           <Route path="/video-test" component={VideoTest} />
