@@ -1,0 +1,428 @@
+import { useState } from "react";
+import { useParams, Link } from "wouter";
+import { useQuery } from "@tanstack/react-query";
+import { ProductWithDetails } from "@/lib/types";
+import Header from "@/components/header";
+import Footer from "@/components/footer";
+import ProductCard from "@/components/product-card";
+import { Button } from "@/components/ui/button";
+import { Badge } from "@/components/ui/badge";
+import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
+import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select";
+import { Separator } from "@/components/ui/separator";
+import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
+import { 
+  Heart, 
+  Star, 
+  Bell, 
+  Share2, 
+  ChevronLeft, 
+  ChevronRight, 
+  Store, 
+  TrendingDown,
+  Shield,
+  Truck,
+  ArrowLeft,
+  ExternalLink
+} from "lucide-react";
+
+export default function ProductDetail() {
+  const { slug } = useParams();
+  const [selectedImage, setSelectedImage] = useState(0);
+  const [selectedColor, setSelectedColor] = useState("");
+  const [selectedSize, setSelectedSize] = useState("");
+  const [isWishlisted, setIsWishlisted] = useState(false);
+
+  const { data: product, isLoading, error } = useQuery({
+    queryKey: [`/api/products/slug/${slug}`],
+    enabled: !!slug,
+  });
+
+  const { data: relatedProducts = [] } = useQuery({
+    queryKey: [`/api/brands/${product?.brandId}/products`],
+    enabled: !!product?.brandId,
+  });
+
+  if (isLoading) {
+    return (
+      <div className="min-h-screen bg-white">
+        <Header />
+        <div className="container mx-auto px-4 sm:px-6 lg:px-8 py-8">
+          <div className="animate-pulse">
+            <div className="grid grid-cols-1 lg:grid-cols-2 gap-12">
+              <div className="space-y-4">
+                <div className="aspect-square bg-gray-200 rounded-lg"></div>
+                <div className="flex space-x-2">
+                  {[...Array(4)].map((_, i) => (
+                    <div key={i} className="w-20 h-20 bg-gray-200 rounded"></div>
+                  ))}
+                </div>
+              </div>
+              <div className="space-y-6">
+                <div className="h-8 bg-gray-200 rounded w-3/4"></div>
+                <div className="h-6 bg-gray-200 rounded w-1/2"></div>
+                <div className="h-12 bg-gray-200 rounded w-1/3"></div>
+                <div className="h-40 bg-gray-200 rounded"></div>
+              </div>
+            </div>
+          </div>
+        </div>
+        <Footer />
+      </div>
+    );
+  }
+
+  if (error || !product) {
+    return (
+      <div className="min-h-screen bg-white">
+        <Header />
+        <div className="container mx-auto px-4 sm:px-6 lg:px-8 py-8">
+          <div className="text-center py-12">
+            <h1 className="text-2xl font-bold text-gray-900 mb-4">Product Not Found</h1>
+            <p className="text-gray-600 mb-6">The product you're looking for doesn't exist or has been removed.</p>
+            <Link href="/products">
+              <Button>Browse All Products</Button>
+            </Link>
+          </div>
+        </div>
+        <Footer />
+      </div>
+    );
+  }
+
+  const productData = product as ProductWithDetails;
+  const bestPrice = productData.retailers.reduce((best, current) => 
+    parseFloat(current.price) < parseFloat(best.price) ? current : best
+  );
+  const hasDiscount = bestPrice.isOnSale && bestPrice.originalPrice;
+  const relatedProductsFiltered = (relatedProducts as ProductWithDetails[])
+    .filter(p => p.id !== productData.id)
+    .slice(0, 4);
+
+  const handleWishlistToggle = () => {
+    setIsWishlisted(!isWishlisted);
+  };
+
+  const handlePriceAlert = () => {
+    // In a real app, this would open a modal or form to set up price alerts
+    alert("Price alert feature would be implemented here");
+  };
+
+  return (
+    <div className="min-h-screen bg-white">
+      <Header />
+      
+      <main className="container mx-auto px-4 sm:px-6 lg:px-8 py-8">
+        {/* Breadcrumb */}
+        <nav className="flex items-center space-x-2 text-sm text-gray-600 mb-8">
+          <Link href="/" className="hover:text-premium-gold">Home</Link>
+          <span>/</span>
+          <Link href="/products" className="hover:text-premium-gold">Products</Link>
+          <span>/</span>
+          <Link href={`/products?categoryIds=${productData.categoryId}`} className="hover:text-premium-gold">
+            {productData.category.name}
+          </Link>
+          <span>/</span>
+          <span className="text-gray-900">{productData.name}</span>
+        </nav>
+
+        {/* Back Button */}
+        <Link href="/products">
+          <Button variant="ghost" className="mb-6">
+            <ArrowLeft className="h-4 w-4 mr-2" />
+            Back to Products
+          </Button>
+        </Link>
+
+        <div className="grid grid-cols-1 lg:grid-cols-2 gap-12">
+          {/* Product Images */}
+          <div className="space-y-4">
+            <div className="relative aspect-square rounded-lg overflow-hidden bg-gray-100">
+              <img
+                src={productData.images[selectedImage] || productData.images[0] || "https://images.unsplash.com/photo-1441986300917-64674bd600d8?ixlib=rb-4.0.3"}
+                alt={productData.name}
+                className="w-full h-full object-cover"
+              />
+              
+              {/* Image Navigation */}
+              {productData.images.length > 1 && (
+                <>
+                  <Button
+                    variant="ghost"
+                    size="icon"
+                    className="absolute left-4 top-1/2 transform -translate-y-1/2 bg-white/80 hover:bg-white"
+                    onClick={() => setSelectedImage(Math.max(0, selectedImage - 1))}
+                    disabled={selectedImage === 0}
+                  >
+                    <ChevronLeft className="h-4 w-4" />
+                  </Button>
+                  <Button
+                    variant="ghost"
+                    size="icon"
+                    className="absolute right-4 top-1/2 transform -translate-y-1/2 bg-white/80 hover:bg-white"
+                    onClick={() => setSelectedImage(Math.min(productData.images.length - 1, selectedImage + 1))}
+                    disabled={selectedImage === productData.images.length - 1}
+                  >
+                    <ChevronRight className="h-4 w-4" />
+                  </Button>
+                </>
+              )}
+
+              {/* Badges */}
+              <div className="absolute top-4 left-4 flex flex-col gap-2">
+                {hasDiscount && (
+                  <Badge className="bg-premium-gold text-luxury-black">
+                    -{Math.round((1 - parseFloat(bestPrice.price) / parseFloat(bestPrice.originalPrice!)) * 100)}% OFF
+                  </Badge>
+                )}
+                {productData.isNew && (
+                  <Badge variant="destructive">New In</Badge>
+                )}
+                {productData.isTrending && (
+                  <Badge variant="secondary" className="bg-blue-100 text-blue-800">Trending</Badge>
+                )}
+              </div>
+            </div>
+
+            {/* Thumbnail Images */}
+            {productData.images.length > 1 && (
+              <div className="flex space-x-2 overflow-x-auto">
+                {productData.images.map((image, index) => (
+                  <button
+                    key={index}
+                    className={`flex-shrink-0 w-20 h-20 rounded-lg overflow-hidden border-2 ${
+                      selectedImage === index ? 'border-premium-gold' : 'border-gray-200'
+                    }`}
+                    onClick={() => setSelectedImage(index)}
+                  >
+                    <img
+                      src={image}
+                      alt={`${productData.name} ${index + 1}`}
+                      className="w-full h-full object-cover"
+                    />
+                  </button>
+                ))}
+              </div>
+            )}
+          </div>
+
+          {/* Product Info */}
+          <div className="space-y-6">
+            {/* Brand and Rating */}
+            <div className="flex items-center justify-between">
+              <Link href={`/products?brandIds=${productData.brandId}`}>
+                <Badge variant="outline" className="text-sm font-medium hover:bg-gray-100 cursor-pointer">
+                  {productData.brand.name}
+                </Badge>
+              </Link>
+              <div className="flex items-center space-x-2">
+                <div className="flex items-center">
+                  <Star className="h-4 w-4 text-yellow-400 fill-current" />
+                  <span className="ml-1 text-sm font-medium">{productData.rating}</span>
+                </div>
+                <span className="text-sm text-gray-500">({productData.reviewCount} reviews)</span>
+              </div>
+            </div>
+
+            {/* Product Name */}
+            <h1 className="text-3xl font-playfair font-bold text-gray-900">
+              {productData.name}
+            </h1>
+
+            {/* Price */}
+            <div className="space-y-2">
+              <div className="flex items-center space-x-3">
+                <span className="text-3xl font-bold text-gray-900">
+                  ${bestPrice.price}
+                </span>
+                {hasDiscount && (
+                  <span className="text-xl text-gray-500 line-through">
+                    ${bestPrice.originalPrice}
+                  </span>
+                )}
+                {parseFloat(productData.minPrice) === parseFloat(bestPrice.price) && (
+                  <Badge className="bg-green-100 text-green-800">Best Price</Badge>
+                )}
+              </div>
+              <p className="text-sm text-gray-600">
+                Price comparison across {productData.retailers.length} retailers
+              </p>
+            </div>
+
+            {/* Description */}
+            {productData.description && (
+              <div>
+                <h3 className="text-lg font-semibold mb-2">Description</h3>
+                <p className="text-gray-700 leading-relaxed">{productData.description}</p>
+              </div>
+            )}
+
+            {/* Colors */}
+            {productData.colors.length > 0 && (
+              <div>
+                <h3 className="text-lg font-semibold mb-3">Color</h3>
+                <div className="flex flex-wrap gap-2">
+                  {productData.colors.map((color) => (
+                    <Button
+                      key={color}
+                      variant={selectedColor === color ? "default" : "outline"}
+                      size="sm"
+                      onClick={() => setSelectedColor(color)}
+                      className="min-w-[80px]"
+                    >
+                      {color}
+                    </Button>
+                  ))}
+                </div>
+              </div>
+            )}
+
+            {/* Sizes */}
+            {productData.sizes.length > 0 && productData.sizes[0] !== "One Size" && (
+              <div>
+                <h3 className="text-lg font-semibold mb-3">Size</h3>
+                <div className="flex flex-wrap gap-2">
+                  {productData.sizes.map((size) => (
+                    <Button
+                      key={size}
+                      variant={selectedSize === size ? "default" : "outline"}
+                      size="sm"
+                      onClick={() => setSelectedSize(size)}
+                      className="min-w-[60px]"
+                    >
+                      {size}
+                    </Button>
+                  ))}
+                </div>
+              </div>
+            )}
+
+            {/* Action Buttons */}
+            <div className="flex space-x-4">
+              <Button
+                onClick={handleWishlistToggle}
+                variant={isWishlisted ? "default" : "outline"}
+                className="flex-1"
+              >
+                <Heart className={`h-4 w-4 mr-2 ${isWishlisted ? 'fill-current' : ''}`} />
+                {isWishlisted ? 'Wishlisted' : 'Add to Wishlist'}
+              </Button>
+              <Button onClick={handlePriceAlert} variant="outline">
+                <Bell className="h-4 w-4 mr-2" />
+                Price Alert
+              </Button>
+              <Button variant="outline" size="icon">
+                <Share2 className="h-4 w-4" />
+              </Button>
+            </div>
+
+            {/* Features */}
+            <div className="grid grid-cols-1 sm:grid-cols-3 gap-4 pt-6 border-t">
+              <div className="flex items-center space-x-2 text-sm text-gray-600">
+                <Shield className="h-4 w-4 text-premium-gold" />
+                <span>Authenticity Guaranteed</span>
+              </div>
+              <div className="flex items-center space-x-2 text-sm text-gray-600">
+                <Truck className="h-4 w-4 text-premium-gold" />
+                <span>Free Shipping</span>
+              </div>
+              <div className="flex items-center space-x-2 text-sm text-gray-600">
+                <TrendingDown className="h-4 w-4 text-premium-gold" />
+                <span>Price Tracking</span>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        {/* Retailer Comparison */}
+        <div className="mt-16">
+          <Card>
+            <CardHeader>
+              <CardTitle className="flex items-center">
+                <Store className="h-5 w-5 mr-2" />
+                Price Comparison
+              </CardTitle>
+            </CardHeader>
+            <CardContent>
+              <div className="overflow-x-auto">
+                <table className="w-full">
+                  <thead>
+                    <tr className="border-b">
+                      <th className="text-left py-3 px-4">Retailer</th>
+                      <th className="text-left py-3 px-4">Price</th>
+                      <th className="text-left py-3 px-4">Status</th>
+                      <th className="text-left py-3 px-4">Action</th>
+                    </tr>
+                  </thead>
+                  <tbody>
+                    {productData.retailers
+                      .sort((a, b) => parseFloat(a.price) - parseFloat(b.price))
+                      .map((retailer, index) => (
+                      <tr key={retailer.id} className="border-b hover:bg-gray-50">
+                        <td className="py-3 px-4">
+                          <div className="font-medium">{retailer.retailer.name}</div>
+                        </td>
+                        <td className="py-3 px-4">
+                          <div className="flex items-center space-x-2">
+                            <span className="font-semibold">${retailer.price}</span>
+                            {retailer.isOnSale && retailer.originalPrice && (
+                              <span className="text-sm text-gray-500 line-through">
+                                ${retailer.originalPrice}
+                              </span>
+                            )}
+                            {index === 0 && (
+                              <Badge className="bg-green-100 text-green-800 text-xs">
+                                Best Price
+                              </Badge>
+                            )}
+                          </div>
+                        </td>
+                        <td className="py-3 px-4">
+                          <Badge variant={retailer.inStock ? "secondary" : "destructive"}>
+                            {retailer.inStock ? "In Stock" : "Out of Stock"}
+                          </Badge>
+                        </td>
+                        <td className="py-3 px-4">
+                          <Button
+                            size="sm"
+                            className="bg-luxury-black text-white hover:bg-gray-800"
+                            onClick={() => window.open(retailer.url, '_blank')}
+                            disabled={!retailer.inStock}
+                          >
+                            Shop Now
+                            <ExternalLink className="h-3 w-3 ml-1" />
+                          </Button>
+                        </td>
+                      </tr>
+                    ))}
+                  </tbody>
+                </table>
+              </div>
+            </CardContent>
+          </Card>
+        </div>
+
+        {/* Related Products */}
+        {relatedProductsFiltered.length > 0 && (
+          <div className="mt-16">
+            <div className="flex items-center justify-between mb-8">
+              <h2 className="text-2xl font-playfair font-bold text-gray-900">
+                More from {productData.brand.name}
+              </h2>
+              <Link href={`/products?brandIds=${productData.brandId}`}>
+                <Button variant="outline">View All</Button>
+              </Link>
+            </div>
+            <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
+              {relatedProductsFiltered.map((product) => (
+                <ProductCard key={product.id} product={product} />
+              ))}
+            </div>
+          </div>
+        )}
+      </main>
+
+      <Footer />
+    </div>
+  );
+}
