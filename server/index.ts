@@ -3,6 +3,7 @@ import { registerRoutes } from "./routes";
 import { setupVite, serveStatic, log } from "./vite";
 import { seedFashionData } from "./seedFashionData";
 import { seedAffiliateData } from "./seedAffiliateData";
+import { ProductApiService } from "./productApiIntegrations";
 import path from "path";
 
 const app = express();

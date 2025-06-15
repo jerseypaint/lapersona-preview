@@ -3,11 +3,14 @@ import { useQuery } from "@tanstack/react-query";
 import { useLocation } from "wouter";
 import Header from "@/components/header";
 import Footer from "@/components/footer";
-import ProductCard from "@/components/product-card";
 import SearchFiltersComponent from "@/components/search-filters";
 import { ProductWithDetails, SearchFilters } from "@/lib/types";
 import { Button } from "@/components/ui/button";
-import { Grid, List, Loader2 } from "lucide-react";
+import { Grid, List, Loader2, Sparkles, Zap } from "lucide-react";
+import { GlassCard } from "@/components/glass-card";
+import { FuturisticProductGrid } from "@/components/futuristic-product-card";
+import { SEOHead } from "@/components/seo-head";
+import { motion } from "framer-motion";
 
 export default function Products() {
   const [location] = useLocation();
@@ -166,15 +169,7 @@ export default function Products() {
 
             {/* Products Grid */}
             {!isLoading && (products as ProductWithDetails[]).length > 0 && (
-              <div className={`grid gap-6 ${
-                viewMode === 'grid' 
-                  ? 'grid-cols-1 sm:grid-cols-2 xl:grid-cols-3 2xl:grid-cols-4' 
-                  : 'grid-cols-1'
-              }`}>
-                {(products as ProductWithDetails[]).map((product) => (
-                  <ProductCard key={product.id} product={product} />
-                ))}
-              </div>
+              <FuturisticProductGrid products={products as ProductWithDetails[]} />
             )}
 
             {/* Empty State */}
