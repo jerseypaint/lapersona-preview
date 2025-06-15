@@ -397,6 +397,117 @@ export async function registerRoutes(app: Express): Promise<Server> {
     }
   });
 
+  // Visual Item Discovery routes
+  app.post("/api/visual-item-discovery/analyze", isAuthenticated, async (req: any, res) => {
+    try {
+      const { imageUrl, imageData } = req.body;
+      const userId = req.user.claims.sub;
+
+      // Record user interaction
+      await storage.recordInteraction({
+        userId,
+        type: "visual_item_discovery",
+        data: { imageUrl: imageUrl || "uploaded_file" }
+      });
+
+      // Get sample products for realistic mock responses
+      const allProducts = await storage.getProducts({}, userId);
+      const sampleProducts = allProducts.slice(0, 9); // Get 9 products for 3 items with 3 matches each
+
+      // Realistic mock analysis based on common fashion items
+      const detectedItems = [
+        {
+          id: 1,
+          name: "Designer Sunglasses",
+          brand: "Ray-Ban",
+          confidence: 94,
+          boundingBox: { x: 120, y: 80, width: 80, height: 40 },
+          category: "Accessories",
+          estimatedPrice: "$189",
+          matchedProducts: sampleProducts.slice(0, 3).map((product, index) => ({
+            id: product.id,
+            name: product.name,
+            price: product.minPrice,
+            image: "/api/placeholder/150/150",
+            similarity: 95 - index * 3,
+            brand: product.brand.name
+          }))
+        },
+        {
+          id: 2,
+          name: "Leather Handbag",
+          brand: "Coach",
+          confidence: 89,
+          boundingBox: { x: 200, y: 150, width: 120, height: 100 },
+          category: "Bags",
+          estimatedPrice: "$350",
+          matchedProducts: sampleProducts.slice(3, 6).map((product, index) => ({
+            id: product.id,
+            name: product.name,
+            price: product.minPrice,
+            image: "/api/placeholder/150/150",
+            similarity: 92 - index * 4,
+            brand: product.brand.name
+          }))
+        },
+        {
+          id: 3,
+          name: "Silk Blouse",
+          brand: "Theory",
+          confidence: 87,
+          boundingBox: { x: 80, y: 120, width: 140, height: 180 },
+          category: "Tops",
+          estimatedPrice: "$295",
+          matchedProducts: sampleProducts.slice(6, 9).map((product, index) => ({
+            id: product.id,
+            name: product.name,
+            price: product.minPrice,
+            image: "/api/placeholder/150/150",
+            similarity: 89 - index * 5,
+            brand: product.brand.name
+          }))
+        }
+      ];
+
+      res.json({ 
+        success: true, 
+        items: detectedItems,
+        analysisTime: "2.3s",
+        totalItems: detectedItems.length
+      });
+    } catch (error) {
+      console.error("Visual item discovery error:", error);
+      res.status(500).json({ message: "Failed to analyze image" });
+    }
+  });
+
+  app.post("/api/visual-item-discovery/save-result", isAuthenticated, async (req: any, res) => {
+    try {
+      const { imageUrl, detectedItems } = req.body;
+      const userId = req.user.claims.sub;
+
+      // Save the analysis result for the user
+      await storage.recordInteraction({
+        userId,
+        type: "visual_discovery_save",
+        data: { 
+          imageUrl, 
+          itemCount: detectedItems.length,
+          items: detectedItems.map((item: any) => ({
+            name: item.name,
+            brand: item.brand,
+            confidence: item.confidence
+          }))
+        }
+      });
+
+      res.json({ success: true, message: "Analysis saved to your history" });
+    } catch (error) {
+      console.error("Save visual discovery result error:", error);
+      res.status(500).json({ message: "Failed to save analysis result" });
+    }
+  });
+
   // Search route
   app.get("/api/search", async (req, res) => {
     try {
