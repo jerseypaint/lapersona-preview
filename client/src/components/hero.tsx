@@ -1,57 +1,11 @@
 import { Button } from "@/components/ui/button";
 import { Link } from "wouter";
-import { useEffect, useRef, useState } from "react";
 
 export default function Hero() {
-  const videoRef = useRef<HTMLVideoElement>(null);
-  const [videoLoaded, setVideoLoaded] = useState(false);
-  const [videoError, setVideoError] = useState(false);
-
-  useEffect(() => {
-    const video = videoRef.current;
-    if (!video) return;
-
-    const handleLoadedData = () => {
-      setVideoLoaded(true);
-      video.play().catch(() => setVideoError(true));
-    };
-
-    const handleError = () => setVideoError(true);
-
-    video.addEventListener('loadeddata', handleLoadedData);
-    video.addEventListener('error', handleError);
-
-    return () => {
-      video.removeEventListener('loadeddata', handleLoadedData);
-      video.removeEventListener('error', handleError);
-    };
-  }, []);
-
   return (
     <section className="relative h-96 md:h-[600px] overflow-hidden bg-black">
-      {/* Background Video */}
-      <video
-        ref={videoRef}
-        autoPlay
-        muted
-        loop
-        playsInline
-        preload="auto"
-        className="absolute inset-0 w-full h-full object-cover z-0"
-        style={{ opacity: videoLoaded && !videoError ? 1 : 0 }}
-      >
-        <source src="/video/crossing-over" type="video/mp4" />
-      </video>
-
-      {/* Fallback background when video not loaded */}
-      {(!videoLoaded || videoError) && (
-        <div 
-          className="absolute inset-0 w-full h-full bg-cover bg-center z-0"
-          style={{
-            backgroundImage: "url('https://images.unsplash.com/photo-1469334031218-e382a71b716b?ixlib=rb-4.0.3&auto=format&fit=crop&w=2000&h=1200')"
-          }}
-        />
-      )}
+      {/* Background Animation */}
+      <div className="absolute inset-0 w-full h-full z-0 crossing-over-bg"></div>
       
       {/* Dark overlay */}
       <div className="absolute inset-0 bg-gradient-to-r from-black/60 to-transparent z-10"></div>
