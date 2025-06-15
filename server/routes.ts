@@ -199,6 +199,16 @@ export async function registerRoutes(app: Express): Promise<Server> {
       if (req.query.categoryIds) {
         filters.categoryIds = (req.query.categoryIds as string).split(',').map(Number);
       }
+      
+      // Handle category filtering by slug
+      if (req.query.category) {
+        const categorySlug = req.query.category as string;
+        const categories = await storage.getCategories();
+        const category = categories.find(c => c.slug === categorySlug);
+        if (category) {
+          filters.categoryIds = [category.id];
+        }
+      }
       if (req.query.gender) filters.gender = req.query.gender as string;
       if (req.query.minPrice) filters.minPrice = parseFloat(req.query.minPrice as string);
       if (req.query.maxPrice) filters.maxPrice = parseFloat(req.query.maxPrice as string);

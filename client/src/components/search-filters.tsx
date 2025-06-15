@@ -164,14 +164,14 @@ export default function SearchFiltersComponent({
           </CardHeader>
           <CardContent>
             <Select
-              value={filters.gender || ""}
-              onValueChange={(value) => handleFilterChange('gender', value || undefined)}
+              value={filters.gender || "all"}
+              onValueChange={(value) => handleFilterChange('gender', value === "all" ? undefined : value)}
             >
               <SelectTrigger>
                 <SelectValue placeholder="All Genders" />
               </SelectTrigger>
               <SelectContent>
-                <SelectItem value="">All Genders</SelectItem>
+                <SelectItem value="all">All Genders</SelectItem>
                 <SelectItem value="Women">Women</SelectItem>
                 <SelectItem value="Men">Men</SelectItem>
                 <SelectItem value="Unisex">Unisex</SelectItem>

@@ -32,6 +32,13 @@ export default function Products() {
     if (params.get('isTrending') === 'true') urlFilters.isTrending = true;
     if (params.get('onSale') === 'true') urlFilters.onSale = true;
     if (params.get('sortBy')) urlFilters.sortBy = params.get('sortBy') as SearchFilters['sortBy'];
+    
+    // Handle category filtering by slug
+    if (params.get('category')) {
+      const categorySlug = params.get('category')!;
+      // We'll need to map the category slug to ID via the categories query
+      urlFilters.categorySlug = categorySlug;
+    }
 
     setFilters(urlFilters);
   }, [location]);

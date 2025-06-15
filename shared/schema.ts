@@ -389,6 +389,7 @@ export type SearchFilters = {
   query?: string;
   brandIds?: number[];
   categoryIds?: number[];
+  categorySlug?: string;
   gender?: string;
   minPrice?: number;
   maxPrice?: number;
