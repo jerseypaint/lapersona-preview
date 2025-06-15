@@ -28,7 +28,7 @@ export default function Profile() {
     purchaseHistory: []
   };
 
-  const profileData = Object.keys(profile).length > 0 ? profile : mockProfile;
+  const profileData = (profile && typeof profile === 'object' && Object.keys(profile).length > 0) ? profile : mockProfile;
 
   if (isLoading) {
     return (
@@ -52,28 +52,28 @@ export default function Profile() {
             <CardContent className="p-8">
               <div className="flex items-center space-x-6">
                 <Avatar className="h-20 w-20">
-                  <AvatarImage src={profile?.profileImageUrl || ""} />
+                  <AvatarImage src={profileData?.profileImageUrl || ""} />
                   <AvatarFallback className="text-xl">
-                    {profile?.firstName?.[0]}{profile?.lastName?.[0]}
+                    {profileData?.firstName?.[0]}{profileData?.lastName?.[0]}
                   </AvatarFallback>
                 </Avatar>
                 <div className="flex-1">
                   <h1 className="text-3xl font-bold mb-2">
-                    {profile?.firstName} {profile?.lastName}
+                    {profileData?.firstName} {profileData?.lastName}
                   </h1>
-                  <p className="text-gray-600 mb-4">{profile?.email}</p>
+                  <p className="text-gray-600 mb-4">{profileData?.email}</p>
                   <div className="flex items-center space-x-4">
                     <Badge variant="outline" className="flex items-center gap-2">
                       <Heart className="h-4 w-4" />
-                      {profile?.wishlistCount || 0} Items
+                      {profileData?.wishlistCount || 0} Items
                     </Badge>
                     <Badge variant="outline" className="flex items-center gap-2">
                       <Bell className="h-4 w-4" />
-                      {profile?.priceAlertsCount || 0} Alerts
+                      {profileData?.priceAlertsCount || 0} Alerts
                     </Badge>
                     <Badge variant="outline" className="flex items-center gap-2">
                       <Package className="h-4 w-4" />
-                      {profile?.outfitsCount || 0} Outfits
+                      {profileData?.outfitsCount || 0} Outfits
                     </Badge>
                   </div>
                 </div>

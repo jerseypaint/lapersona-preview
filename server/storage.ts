@@ -121,7 +121,7 @@ export class DatabaseStorage implements IStorage {
   }
 
   async createCategory(category: InsertCategory): Promise<Category> {
-    const [newCategory] = await db.insert(categories).values(category).returning();
+    const [newCategory] = await db.insert(categories).values([category]).returning();
     return newCategory;
   }
 
@@ -334,7 +334,7 @@ export class DatabaseStorage implements IStorage {
   }
 
   async createProduct(product: InsertProduct): Promise<Product> {
-    const [newProduct] = await db.insert(products).values(product).returning();
+    const [newProduct] = await db.insert(products).values([product]).returning();
     return newProduct;
   }
 
@@ -456,7 +456,7 @@ export class DatabaseStorage implements IStorage {
   }
 
   async createProductRetailer(productRetailer: InsertProductRetailer): Promise<ProductRetailer> {
-    const [newProductRetailer] = await db.insert(productRetailers).values(productRetailer).returning();
+    const [newProductRetailer] = await db.insert(productRetailers).values([productRetailer]).returning();
     return newProductRetailer;
   }
 
@@ -471,7 +471,7 @@ export class DatabaseStorage implements IStorage {
   }
 
   async createUser(user: InsertUser): Promise<User> {
-    const [newUser] = await db.insert(users).values(user).returning();
+    const [newUser] = await db.insert(users).values([user]).returning();
     return newUser;
   }
 
@@ -629,7 +629,7 @@ export class DatabaseStorage implements IStorage {
   }
 
   async createOutfitSuggestion(outfit: InsertOutfitSuggestion): Promise<OutfitSuggestion> {
-    const [newOutfit] = await db.insert(outfitSuggestions).values(outfit).returning();
+    const [newOutfit] = await db.insert(outfitSuggestions).values([outfit]).returning();
     return newOutfit;
   }
 
