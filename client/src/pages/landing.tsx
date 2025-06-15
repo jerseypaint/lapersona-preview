@@ -1,5 +1,6 @@
 import { Button } from "@/components/ui/button";
-import { ArrowRight, Star, Heart, Bell, Zap } from "lucide-react";
+import { ArrowRight, Star, Heart, Bell, Zap, Camera, Users, Shirt, Sparkles } from "lucide-react";
+import RevolutionaryFeatures from "@/components/revolutionary-features";
 
 export default function Landing() {
   return (
@@ -154,6 +155,9 @@ export default function Landing() {
           <p>&copy; 2024 FashionSense. Luxury fashion intelligence platform.</p>
         </div>
       </footer>
+      
+      {/* Revolutionary Features Component */}
+      <RevolutionaryFeatures />
     </div>
   );
 }
