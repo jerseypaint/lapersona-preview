@@ -32,6 +32,7 @@ import VisualSearch from "@/pages/visual-search";
 // import SocialFashionChallenges from "@/pages/social-fashion-challenges";
 // import ThreeDFashionStudio from "@/pages/3d-fashion-studio";
 import VideoTest from "@/pages/video-test";
+import Categories from "@/pages/categories";
 
 function Router() {
   // Temporarily disable auth to fix infinite loop
