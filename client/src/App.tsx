@@ -71,6 +71,7 @@ function Router() {
           <Route path="/virtual-tryon" component={VirtualTryOn} />
           <Route path="/social-feed" component={SocialFeed} />
           <Route path="/visual-search" component={VisualSearch} />
+          <Route path="/categories" component={Categories} />
           {/* <Route path="/smart-fabric-scanner" component={SmartFabricScanner} /> */}
           {/* <Route path="/blockchain-auth" component={BlockchainAuth} /> */}
           {/* <Route path="/ai-stylist" component={AIStylist} /> */}
