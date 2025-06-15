@@ -1,11 +1,73 @@
 import { Button } from "@/components/ui/button";
 import { Link } from "wouter";
+import { useEffect, useRef, useState } from "react";
 
 export default function Hero() {
+  const videoRef = useRef<HTMLVideoElement>(null);
+  const [videoLoaded, setVideoLoaded] = useState(false);
+  const [videoError, setVideoError] = useState(false);
+
+  useEffect(() => {
+    const video = videoRef.current;
+    if (!video) return;
+
+    const handleLoadedData = () => {
+      console.log('Video loaded successfully');
+      setVideoLoaded(true);
+      video.play().catch((error) => {
+        console.error('Video autoplay failed:', error);
+        setVideoError(true);
+      });
+    };
+
+    const handleError = (e: Event) => {
+      console.error('Video loading error:', e);
+      setVideoError(true);
+    };
+
+    const handleCanPlay = () => {
+      console.log('Video can play');
+      setVideoLoaded(true);
+    };
+
+    video.addEventListener('loadeddata', handleLoadedData);
+    video.addEventListener('error', handleError);
+    video.addEventListener('canplay', handleCanPlay);
+
+    // Force load
+    video.load();
+
+    return () => {
+      video.removeEventListener('loadeddata', handleLoadedData);
+      video.removeEventListener('error', handleError);
+      video.removeEventListener('canplay', handleCanPlay);
+    };
+  }, []);
+
   return (
     <section className="relative h-96 md:h-[600px] overflow-hidden bg-black">
-      {/* Background Animation */}
-      <div className="absolute inset-0 w-full h-full z-0 crossing-over-bg"></div>
+      {/* Background Video */}
+      <video
+        ref={videoRef}
+        autoPlay
+        muted
+        loop
+        playsInline
+        preload="auto"
+        className="absolute inset-0 w-full h-full object-cover z-0"
+        style={{ 
+          opacity: videoLoaded && !videoError ? 1 : 0,
+          transition: 'opacity 0.5s ease-in-out'
+        }}
+      >
+        <source src="/video/crossing-over" type="video/mp4" />
+        Your browser does not support the video tag.
+      </video>
+
+      {/* Fallback background when video not loaded */}
+      {(!videoLoaded || videoError) && (
+        <div className="absolute inset-0 w-full h-full z-0 crossing-over-bg"></div>
+      )}
       
       {/* Dark overlay */}
       <div className="absolute inset-0 bg-gradient-to-r from-black/60 to-transparent z-10"></div>

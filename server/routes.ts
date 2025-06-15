@@ -1508,45 +1508,33 @@ export async function registerRoutes(app: Express): Promise<Server> {
     }
   });
 
-  // Direct video streaming endpoint
+  // Simple video file serving endpoint
   app.get('/video/crossing-over', (req, res) => {
     try {
       const videoPath = path.join(process.cwd(), 'attached_assets', 'asset%2Fe65e1bb40aab843c85f321d399f01b5be7da2ea5d1e727f9775eb192dace9328_1750011009663.mp4');
       
       if (!fs.existsSync(videoPath)) {
+        console.log('Video file not found at:', videoPath);
         return res.status(404).send('Video not found');
       }
 
-      const stat = fs.statSync(videoPath);
-      const fileSize = stat.size;
-      const range = req.headers.range;
-
-      if (range) {
-        const parts = range.replace(/bytes=/, "").split("-");
-        const start = parseInt(parts[0], 10);
-        const end = parts[1] ? parseInt(parts[1], 10) : fileSize - 1;
-        const chunksize = (end - start) + 1;
-        const file = fs.createReadStream(videoPath, { start, end });
-        const head = {
-          'Content-Range': `bytes ${start}-${end}/${fileSize}`,
-          'Accept-Ranges': 'bytes',
-          'Content-Length': chunksize,
-          'Content-Type': 'video/mp4',
-        };
-        res.writeHead(206, head);
-        file.pipe(res);
-      } else {
-        const head = {
-          'Content-Length': fileSize,
-          'Content-Type': 'video/mp4',
-          'Accept-Ranges': 'bytes',
-        };
-        res.writeHead(200, head);
-        fs.createReadStream(videoPath).pipe(res);
-      }
+      console.log('Serving video file from:', videoPath);
+      res.setHeader('Content-Type', 'video/mp4');
+      res.setHeader('Accept-Ranges', 'bytes');
+      res.setHeader('Cache-Control', 'public, max-age=31536000');
+      
+      const stream = fs.createReadStream(videoPath);
+      stream.pipe(res);
+      
+      stream.on('error', (error) => {
+        console.error('Stream error:', error);
+        if (!res.headersSent) {
+          res.status(500).send('Error streaming video');
+        }
+      });
     } catch (error) {
-      console.error('Video streaming error:', error);
-      res.status(500).send('Error streaming video');
+      console.error('Video endpoint error:', error);
+      res.status(500).send('Error accessing video');
     }
   });
 
