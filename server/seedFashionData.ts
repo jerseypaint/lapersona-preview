@@ -20,6 +20,201 @@ export async function seedFashionData() {
       }
     },
     {
+      name: "Louis Vuitton",
+      slug: "louis-vuitton",
+      description: "French luxury fashion house and leather goods company",
+      logo: "https://logos-world.net/wp-content/uploads/2020/04/Louis-Vuitton-Logo.png",
+      isLuxury: true,
+      website: "https://us.louisvuitton.com",
+      apiIntegration: {
+        provider: "lv_api",
+        enabled: true,
+        commission: 9.2
+      }
+    },
+    {
+      name: "Gucci",
+      slug: "gucci",
+      description: "Italian luxury fashion and leather goods brand",
+      logo: "https://logos-world.net/wp-content/uploads/2020/04/Gucci-Logo.png",
+      isLuxury: true,
+      website: "https://www.gucci.com",
+      apiIntegration: {
+        provider: "gucci_api",
+        enabled: true,
+        commission: 8.8
+      }
+    },
+    {
+      name: "Prada",
+      slug: "prada",
+      description: "Italian luxury fashion house",
+      logo: "https://logos-world.net/wp-content/uploads/2020/04/Prada-Logo.png",
+      isLuxury: true,
+      website: "https://www.prada.com",
+      apiIntegration: {
+        provider: "prada_api",
+        enabled: true,
+        commission: 8.0
+      }
+    },
+    {
+      name: "Hermès",
+      slug: "hermes",
+      description: "French luxury goods manufacturer",
+      logo: "https://logos-world.net/wp-content/uploads/2020/04/Hermes-Logo.png",
+      isLuxury: true,
+      website: "https://www.hermes.com",
+      apiIntegration: {
+        provider: "hermes_api",
+        enabled: true,
+        commission: 10.5
+      }
+    },
+    {
+      name: "Dior",
+      slug: "dior",
+      description: "French luxury fashion house",
+      logo: "https://logos-world.net/wp-content/uploads/2020/04/Dior-Logo.png",
+      isLuxury: true,
+      website: "https://www.dior.com",
+      apiIntegration: {
+        provider: "dior_api",
+        enabled: true,
+        commission: 8.7
+      }
+    },
+    {
+      name: "Versace",
+      slug: "versace",
+      description: "Italian luxury fashion company",
+      logo: "https://logos-world.net/wp-content/uploads/2020/04/Versace-Logo.png",
+      isLuxury: true,
+      website: "https://www.versace.com",
+      apiIntegration: {
+        provider: "versace_api",
+        enabled: true,
+        commission: 7.5
+      }
+    },
+    {
+      name: "Balenciaga",
+      slug: "balenciaga",
+      description: "Spanish luxury fashion house",
+      logo: "https://logos-world.net/wp-content/uploads/2020/04/Balenciaga-Logo.png",
+      isLuxury: true,
+      website: "https://www.balenciaga.com",
+      apiIntegration: {
+        provider: "balenciaga_api",
+        enabled: true,
+        commission: 8.3
+      }
+    },
+    {
+      name: "Saint Laurent",
+      slug: "saint-laurent",
+      description: "French luxury fashion house",
+      logo: "https://logos-world.net/wp-content/uploads/2020/04/Saint-Laurent-Logo.png",
+      isLuxury: true,
+      website: "https://www.ysl.com",
+      apiIntegration: {
+        provider: "ysl_api",
+        enabled: true,
+        commission: 8.1
+      }
+    },
+    {
+      name: "Bottega Veneta",
+      slug: "bottega-veneta",
+      description: "Italian luxury fashion house",
+      logo: "https://logos-world.net/wp-content/uploads/2020/04/Bottega-Veneta-Logo.png",
+      isLuxury: true,
+      website: "https://www.bottegaveneta.com",
+      apiIntegration: {
+        provider: "bv_api",
+        enabled: true,
+        commission: 8.4
+      }
+    },
+    {
+      name: "Valentino",
+      slug: "valentino",
+      description: "Italian luxury fashion house",
+      logo: "https://logos-world.net/wp-content/uploads/2020/04/Valentino-Logo.png",
+      isLuxury: true,
+      website: "https://www.valentino.com",
+      apiIntegration: {
+        provider: "valentino_api",
+        enabled: true,
+        commission: 7.8
+      }
+    },
+    {
+      name: "Givenchy",
+      slug: "givenchy",
+      description: "French luxury fashion and perfumes house",
+      logo: "https://logos-world.net/wp-content/uploads/2020/04/Givenchy-Logo.png",
+      isLuxury: true,
+      website: "https://www.givenchy.com",
+      apiIntegration: {
+        provider: "givenchy_api",
+        enabled: true,
+        commission: 7.9
+      }
+    },
+    {
+      name: "Dolce & Gabbana",
+      slug: "dolce-gabbana",
+      description: "Italian luxury fashion house",
+      logo: "https://logos-world.net/wp-content/uploads/2020/04/Dolce-Gabbana-Logo.png",
+      isLuxury: true,
+      website: "https://www.dolcegabbana.com",
+      apiIntegration: {
+        provider: "dg_api",
+        enabled: true,
+        commission: 7.6
+      }
+    },
+    {
+      name: "Tom Ford",
+      slug: "tom-ford",
+      description: "American luxury fashion brand",
+      logo: "https://logos-world.net/wp-content/uploads/2020/04/Tom-Ford-Logo.png",
+      isLuxury: true,
+      website: "https://www.tomford.com",
+      apiIntegration: {
+        provider: "tomford_api",
+        enabled: true,
+        commission: 8.9
+      }
+    },
+    {
+      name: "Celine",
+      slug: "celine",
+      description: "French luxury fashion house",
+      logo: "https://logos-world.net/wp-content/uploads/2020/04/Celine-Logo.png",
+      isLuxury: true,
+      website: "https://www.celine.com",
+      apiIntegration: {
+        provider: "celine_api",
+        enabled: true,
+        commission: 8.2
+      }
+    },
+    {
+      name: "Off-White",
+      slug: "off-white",
+      description: "Italian luxury streetwear brand",
+      logo: "https://logos-world.net/wp-content/uploads/2020/04/Off-White-Logo.png",
+      isLuxury: true,
+      website: "https://www.off---white.com",
+      apiIntegration: {
+        provider: "offwhite_api",
+        enabled: true,
+        commission: 7.3
+      }
+    },
+    {
       name: "Burberry",
       slug: "burberry",
       description: "British luxury fashion house with iconic trench coats",
@@ -115,29 +310,54 @@ export async function seedFashionData() {
   // Seed categories
   const categoryData = await db.insert(categories).values([
     {
-      name: "Sunglasses",
-      slug: "sunglasses",
-      description: "Designer sunglasses and eyewear"
+      name: "Handbags",
+      slug: "handbags",
+      description: "Luxury handbags, purses, and designer bags"
     },
     {
-      name: "Watches",
-      slug: "watches", 
-      description: "Luxury and fashion watches"
+      name: "Shoes",
+      slug: "shoes",
+      description: "Designer shoes, heels, sneakers, and boots"
     },
     {
-      name: "Bags & Accessories",
-      slug: "bags-accessories",
-      description: "Handbags, wallets, and fashion accessories"
-    },
-    {
-      name: "Hats",
-      slug: "hats",
-      description: "Designer hats and headwear"
+      name: "Clothing",
+      slug: "clothing",
+      description: "Designer clothing, dresses, suits, and apparel"
     },
     {
       name: "Jewelry",
       slug: "jewelry",
-      description: "Fashion and luxury jewelry"
+      description: "Fine jewelry, watches, and luxury accessories"
+    },
+    {
+      name: "Sunglasses",
+      slug: "sunglasses",
+      description: "Designer sunglasses and luxury eyewear"
+    },
+    {
+      name: "Watches",
+      slug: "watches", 
+      description: "Luxury watches and timepieces"
+    },
+    {
+      name: "Accessories",
+      slug: "accessories",
+      description: "Belts, scarves, wallets, and luxury accessories"
+    },
+    {
+      name: "Beauty",
+      slug: "beauty",
+      description: "Luxury cosmetics, skincare, and fragrances"
+    },
+    {
+      name: "Men's",
+      slug: "mens",
+      description: "Men's luxury fashion and accessories"
+    },
+    {
+      name: "Women's",
+      slug: "womens",
+      description: "Women's luxury fashion and accessories"
     }
   ]).returning();
 

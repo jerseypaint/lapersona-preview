@@ -35,6 +35,21 @@ export default function Header({ onSearch }: HeaderProps) {
   };
 
   const navigationCategories = {
+    "Luxury Categories": [
+      { name: "Handbags", path: "/products?category=handbags" },
+      { name: "Shoes", path: "/products?category=shoes" },
+      { name: "Clothing", path: "/products?category=clothing" },
+      { name: "Jewelry", path: "/products?category=jewelry" },
+      { name: "Sunglasses", path: "/products?category=sunglasses" },
+      { name: "Watches", path: "/products?category=watches" },
+    ],
+    "Designer Collections": [
+      { name: "Women's", path: "/products?category=womens" },
+      { name: "Men's", path: "/products?category=mens" },
+      { name: "Accessories", path: "/products?category=accessories" },
+      { name: "Beauty", path: "/products?category=beauty" },
+      { name: "All Products", path: "/products" },
+    ],
     "AI & Tech": [
       { name: "AI Stylist", path: "/ai-stylist" },
       { name: "Virtual Try-On", path: "/virtual-tryon" },
@@ -50,7 +65,8 @@ export default function Header({ onSearch }: HeaderProps) {
     "Social & Community": [
       { name: "Social Feed", path: "/social-feed" },
       { name: "Challenges", path: "/social-fashion-challenges" },
-      { name: "Discover Products", path: "/products" },
+      { name: "Price Alerts", path: "/price-alerts" },
+      { name: "Wishlist", path: "/wishlist" },
     ],
     "Business Tools": [
       { name: "Market Intelligence", path: "/market-intelligence" },
