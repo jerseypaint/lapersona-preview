@@ -1,9 +1,16 @@
 import { useState } from "react";
 import { Link, useLocation } from "wouter";
-import { Search, Heart, Bell, ShoppingBag, User, Menu } from "lucide-react";
+import { Search, Heart, Bell, ShoppingBag, User, Menu, ChevronDown } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Badge } from "@/components/ui/badge";
+import {
+  DropdownMenu,
+  DropdownMenuContent,
+  DropdownMenuItem,
+  DropdownMenuTrigger,
+  DropdownMenuSeparator,
+} from "@/components/ui/dropdown-menu";
 import { useAuth } from "@/hooks/useAuth";
 
 interface HeaderProps {
@@ -27,23 +34,30 @@ export default function Header({ onSearch }: HeaderProps) {
     }
   };
 
-  const featureNavigation = [
-    { name: "Home", path: "/" },
-    { name: "Products", path: "/products" },
-    { name: "AI Stylist", path: "/ai-stylist" },
-    { name: "Virtual Try-On", path: "/virtual-tryon" },
-    { name: "Visual Search", path: "/visual-search" },
-    { name: "Smart Scanner", path: "/smart-fabric-scanner" },
-    { name: "Virtual Closet", path: "/virtual-closet" },
-    { name: "3D Studio", path: "/3d-fashion-studio" },
-    { name: "Blockchain Auth", path: "/blockchain-auth" },
-    { name: "Live Shows", path: "/live-fashion-shows" },
-    { name: "Social Feed", path: "/social-feed" },
-    { name: "Challenges", path: "/social-fashion-challenges" },
-    { name: "Market Intel", path: "/market-intelligence" },
-    { name: "Ad Dashboard", path: "/advertising-dashboard" },
-    { name: "Revenue Ops", path: "/revenue-optimization" },
-  ];
+  const navigationCategories = {
+    "AI & Tech": [
+      { name: "AI Stylist", path: "/ai-stylist" },
+      { name: "Virtual Try-On", path: "/virtual-tryon" },
+      { name: "Visual Search", path: "/visual-search" },
+      { name: "Smart Scanner", path: "/smart-fabric-scanner" },
+    ],
+    "Fashion Tools": [
+      { name: "Virtual Closet", path: "/virtual-closet" },
+      { name: "3D Studio", path: "/3d-fashion-studio" },
+      { name: "Blockchain Auth", path: "/blockchain-auth" },
+      { name: "Live Shows", path: "/live-fashion-shows" },
+    ],
+    "Social & Community": [
+      { name: "Social Feed", path: "/social-feed" },
+      { name: "Challenges", path: "/social-fashion-challenges" },
+      { name: "Discover Products", path: "/products" },
+    ],
+    "Business Tools": [
+      { name: "Market Intelligence", path: "/market-intelligence" },
+      { name: "Ad Dashboard", path: "/advertising-dashboard" },
+      { name: "Revenue Optimization", path: "/revenue-optimization" },
+    ]
+  };
 
   const isActivePath = (path: string) => {
     return location === path;
@@ -143,21 +157,35 @@ export default function Header({ onSearch }: HeaderProps) {
         </div>
       </header>
 
-      {/* Feature Navigation Bar */}
+      {/* Feature Navigation Bar with Dropdowns */}
       <div className="bg-gray-50 border-b border-gray-200">
         <div className="container mx-auto px-4 sm:px-6 lg:px-8">
-          <div className="flex items-center space-x-1 py-2 overflow-x-auto">
-            {featureNavigation.map((item) => (
-              <Link key={item.path} href={item.path}>
-                <a className={`flex items-center space-x-2 px-3 py-2 rounded-lg text-sm font-medium whitespace-nowrap transition-colors ${
-                  isActivePath(item.path)
-                    ? "bg-purple-100 text-purple-700 shadow-sm"
-                    : "text-gray-600 hover:text-purple-600 hover:bg-white"
-                }`}>
-                  <span>{item.name}</span>
-                </a>
-              </Link>
+          <div className="flex items-center space-x-6 py-2">
+            <Link href="/" className="text-sm font-medium text-gray-600 hover:text-purple-600">
+              Home
+            </Link>
+            
+            {Object.entries(navigationCategories).map(([category, items]) => (
+              <DropdownMenu key={category}>
+                <DropdownMenuTrigger className="flex items-center space-x-1 text-sm font-medium text-gray-600 hover:text-purple-600 focus:outline-none">
+                  <span>{category}</span>
+                  <ChevronDown className="h-3 w-3" />
+                </DropdownMenuTrigger>
+                <DropdownMenuContent className="w-56">
+                  {items.map((item) => (
+                    <DropdownMenuItem key={item.path} asChild>
+                      <Link href={item.path} className="w-full">
+                        {item.name}
+                      </Link>
+                    </DropdownMenuItem>
+                  ))}
+                </DropdownMenuContent>
+              </DropdownMenu>
             ))}
+            
+            <Link href="/products" className="text-sm font-medium text-gray-600 hover:text-purple-600">
+              Browse All
+            </Link>
           </div>
         </div>
       </div>
@@ -179,19 +207,32 @@ export default function Header({ onSearch }: HeaderProps) {
               </div>
             </form>
 
-            {featureNavigation.map((item) => (
-              <Link key={item.path} href={item.path}>
-                <a
-                  className={`block px-3 py-2 rounded-lg transition-colors ${
-                    isActivePath(item.path)
-                      ? "bg-purple-100 text-purple-700"
-                      : "text-gray-700 hover:bg-gray-100"
-                  }`}
-                  onClick={() => setIsMenuOpen(false)}
-                >
-                  {item.name}
-                </a>
-              </Link>
+            <Link href="/">
+              <a className="block px-3 py-2 rounded-lg transition-colors text-gray-700 hover:bg-gray-100" onClick={() => setIsMenuOpen(false)}>
+                Home
+              </a>
+            </Link>
+
+            {Object.entries(navigationCategories).map(([category, items]) => (
+              <div key={category} className="space-y-1">
+                <div className="px-3 py-2 text-sm font-semibold text-gray-800 bg-gray-50 rounded-lg">
+                  {category}
+                </div>
+                {items.map((item) => (
+                  <Link key={item.path} href={item.path}>
+                    <a
+                      className={`block px-6 py-2 rounded-lg transition-colors ${
+                        isActivePath(item.path)
+                          ? "bg-purple-100 text-purple-700"
+                          : "text-gray-600 hover:bg-gray-100"
+                      }`}
+                      onClick={() => setIsMenuOpen(false)}
+                    >
+                      {item.name}
+                    </a>
+                  </Link>
+                ))}
+              </div>
             ))}
           </div>
         </div>

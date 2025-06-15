@@ -1,0 +1,26 @@
+How Lyst Makes Money
+Primary Revenue Stream: Lyst monetizes its platform through a robust affiliate revenue model. The company earns a commission on sales generated through its site by directing traffic to the websites of its partner retailers What is Lyst's business model? | Vizologi. Here's how:
+
+Commission-Based Model: Their primary revenue stream is affiliate commissions — for every transaction completed through a referral from Lyst, they receive a commission VizologiGlossy. Lyst's main source of revenue is commission, and brands can compete for better spots in Lyst's feed based on how much commission they're willing to pay on specific products or categories How the LVMH-backed aggregator Lyst does business - Glossy.
+Dynamic Commission Structure: This works by giving all Lyst brands a dashboard that shows how much commission — 20 percent, 25 percent — would be needed in order to have a competitive spot in the feed. It's like surge pricing for fashion: A trending category like sneakers, for instance, would require a higher commission fee How the LVMH-backed aggregator Lyst does business - Glossy.
+Additional Revenue: Additionally, Lyst offers premium visibility services to brands, providing tailored marketing solutions to boost brand awareness What is Lyst's business model? | Vizologi.
+
+How the Backend Tracking Works
+Technical Foundation: Lyst hosts retailer inventory on the product level, either from site scrapes or product feeds, and when a customer clicks a product they are taken to that product on the retailer website Lyst affiliate publisher spotlight | Awin.
+Tracking Methods Used:
+
+Unique Tracking Links: Each affiliate gets a unique URL containing special parameters identifying them when a visitor clicks through to your website Affiliate Tracking: What It Is & Which Method Fits Your Brand?. When someone clicks a product on Lyst, they're redirected through a tracking link that contains Lyst's affiliate ID.
+Cookie-Based Tracking: Traditionally affiliate marketing is powered by cookies, which is a piece of technology that interacts with a web browser to store information such as user preferences, login details or registration information What is affiliate link tracking and how to use it? | Awin. When a user uses these links, the affiliate ID is included in that user's cookies. Thus, when a customer purchases a product or completes any business action, like creating an account, on the site using an affiliate link, the action is attributed to the affiliate partner Affiliate Tracking: What It Is and How To Do It Right.
+Server-to-Server Tracking: When a customer makes a purchase, your system sends a notification to a unique URL from the affiliate network. This message shares key details about the transaction and the affiliate who should get credit Affiliate Tracking: What It Is & Which Method Fits Your Brand?.
+
+Backend Process:
+
+User clicks product on Lyst → Redirected through tracking URL
+Cookie/tracking data stored linking user to Lyst's affiliate ID
+User completes purchase on retailer's site
+Retailer's system notifies Lyst of the conversion
+Lyst receives commission (typically 16-25% depending on competition)
+Lyst feeds customer and competitor data (anonymized) back to its brand and retail partners How the LVMH-backed aggregator Lyst does business - Glossy
+
+Why It Works: Lyst's is an inventory-free model (i.e. it doesn't buy stock like other intermediaries such as Net-a-Porter) and it works on an affiliate basis Lyst’s partnerships chief on the state of fashion ecommerce, so they don't need to handle inventory, shipping, or customer service - they just facilitate the connection and take a commission on successful sales.
+The key insight is that Lyst essentially operates as a sophisticated affiliate marketing platform disguised as a fashion search engine, using advanced tracking technology to ensure they get credited (and paid) for every sale they drive to their retail partners.RetryClaude can make mistakes. Please double-check cited sources.Researchbeta Sonnet 4
