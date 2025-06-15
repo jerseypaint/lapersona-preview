@@ -25,6 +25,7 @@ import SubscriptionCheckout from "@/pages/subscription-checkout";
 import LiveFashionShows from "@/pages/live-fashion-shows";
 import MarketIntelligence from "@/pages/market-intelligence";
 import RevenueOptimization from "@/pages/revenue-optimization";
+import VideoTest from "@/pages/video-test";
 
 function Router() {
   const { isAuthenticated, isLoading } = useAuth();
@@ -62,6 +63,7 @@ function Router() {
       <Route path="/blockchain-auth" component={BlockchainAuth} />
       <Route path="/ai-stylist" component={AIStylist} />
       <Route path="/visual-item-discovery" component={VisualItemDiscovery} />
+      <Route path="/video-test" component={VideoTest} />
       <Route component={NotFound} />
     </Switch>
   );
