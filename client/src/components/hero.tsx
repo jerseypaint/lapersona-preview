@@ -15,6 +15,7 @@ export default function Hero() {
         className="w-full h-full object-cover"
       >
         <source src={backgroundVideo} type="video/mp4" />
+        <source src="https://ipfs.pixura.io/ipfs/QmTwFz1ejaRmgQCru1erGzNBSzAkVJmSo6RyD9Y1pxaa6G/CrossingOver.mp4" type="video/mp4" />
         {/* Fallback image for browsers that don't support video */}
         <img
           src="https://images.unsplash.com/photo-1469334031218-e382a71b716b?ixlib=rb-4.0.3&auto=format&fit=crop&w=2000&h=1200"
