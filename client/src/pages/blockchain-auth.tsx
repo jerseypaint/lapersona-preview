@@ -358,7 +358,7 @@ export default function BlockchainAuth() {
                       </div>
                       <div className="flex items-center justify-between">
                         <span>Response Time:</span>
-                        <span className="text-green-600">< 1s</span>
+                        <span className="text-green-600">&lt; 1s</span>
                       </div>
                     </div>
                   </CardContent>

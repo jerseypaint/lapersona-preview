@@ -48,6 +48,13 @@ function Router() {
       )}
       <Route path="/products" component={Products} />
       <Route path="/products/:slug" component={ProductDetail} />
+      <Route path="/virtual-closet" component={VirtualCloset} />
+      <Route path="/virtual-tryon" component={VirtualTryOn} />
+      <Route path="/social-feed" component={SocialFeed} />
+      <Route path="/visual-search" component={VisualSearch} />
+      <Route path="/smart-fabric-scanner" component={SmartFabricScanner} />
+      <Route path="/blockchain-auth" component={BlockchainAuth} />
+      <Route path="/ai-stylist" component={AIStylist} />
       <Route component={NotFound} />
     </Switch>
   );

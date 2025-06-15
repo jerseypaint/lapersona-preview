@@ -11,7 +11,7 @@ import { useToast } from "@/hooks/use-toast";
 import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
 import { Dialog, DialogContent, DialogHeader, DialogTitle, DialogTrigger } from "@/components/ui/dialog";
 import { Avatar, AvatarFallback, AvatarImage } from "@/components/ui/avatar";
-import { Heart, MessageCircle, Share2, Camera, Users, Trophy, Zap, Crown, Fire } from "lucide-react";
+import { Heart, MessageCircle, Share2, Camera, Users, Trophy, Zap, Crown, Flame } from "lucide-react";
 import Header from "@/components/header";
 import { isUnauthorizedError } from "@/lib/authUtils";
 
@@ -356,7 +356,7 @@ export default function SocialFeed() {
                     <div className="aspect-[3/4] bg-gray-100 rounded-t-lg relative overflow-hidden">
                       <div className="absolute top-3 left-3 z-10">
                         <Badge className="bg-red-500 text-white">
-                          <Fire className="h-3 w-3 mr-1" />
+                          <Flame className="h-3 w-3 mr-1" />
                           Trending
                         </Badge>
                       </div>

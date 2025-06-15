@@ -12,7 +12,7 @@ import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
 import { Avatar, AvatarFallback, AvatarImage } from "@/components/ui/avatar";
 import { 
   Bot, MessageCircle, Sparkles, Crown, Camera, Calendar, 
-  MapPin, Thermometer, Star, ShoppingBag, Zap, Gift
+  MapPin, Thermometer, Star, ShoppingBag, Zap, Gift, CheckCircle
 } from "lucide-react";
 import Header from "@/components/header";
 import { isUnauthorizedError } from "@/lib/authUtils";
@@ -21,7 +21,7 @@ export default function AIStylist() {
   const { user, isAuthenticated } = useAuth();
   const { toast } = useToast();
   const [chatMessage, setChatMessage] = useState("");
-  const [chatHistory, setChatHistory] = useState([
+  const [chatHistory, setChatHistory] = useState<any[]>([
     {
       type: "ai",
       message: "Hello! I'm Sophia, your personal AI stylist. I'm trained on the expertise of top celebrity stylists and have access to the latest luxury fashion trends. How can I help you look absolutely stunning today?",
