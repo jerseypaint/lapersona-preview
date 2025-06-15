@@ -4,6 +4,7 @@ import { motion } from "framer-motion";
 import { SEOHead } from "@/components/seo-head";
 import { GlassCard, HolographicCard } from "@/components/glass-card";
 import RevolutionaryFeatures from "@/components/revolutionary-features";
+import videoBackground from "@assets/AdobeStock_429063991 (1)_1750017915775.mov";
 
 export default function Landing() {
   return (
@@ -25,43 +26,31 @@ export default function Landing() {
         }}
       />
       
-      {/* Futuristic Background */}
-      <div className="absolute inset-0 bg-gradient-to-br from-purple-900/30 via-black to-cyan-900/30" />
-      <div className="absolute inset-0 bg-[radial-gradient(ellipse_80%_80%_at_50%_-20%,rgba(120,119,198,0.4),rgba(255,255,255,0))]" />
-      
-      {/* Animated Particles */}
-      <div className="absolute inset-0">
-        {[...Array(50)].map((_, i) => (
-          <motion.div
-            key={i}
-            className="absolute w-1 h-1 bg-white rounded-full opacity-40"
-            style={{
-              left: `${Math.random() * 100}%`,
-              top: `${Math.random() * 100}%`,
-            }}
-            animate={{
-              y: [0, -100, 0],
-              opacity: [0.4, 0.8, 0.4],
-            }}
-            transition={{
-              duration: 3 + Math.random() * 2,
-              repeat: Infinity,
-              delay: Math.random() * 2,
-            }}
-          />
-        ))}
+      {/* Video Background */}
+      <div className="fixed inset-0 z-0">
+        <video
+          className="w-full h-full object-cover"
+          autoPlay
+          muted
+          loop
+          playsInline
+        >
+          <source src={videoBackground} type="video/mp4" />
+        </video>
+        {/* Black overlay for better text visibility */}
+        <div className="absolute inset-0 bg-black/60" />
       </div>
 
       {/* Header */}
-      <header className="border-b border-white/10 bg-black/50 backdrop-blur-sm sticky top-0 z-50">
+      <header className="border-b border-white/20 bg-black/80 backdrop-blur-sm sticky top-0 z-50">
         <div className="container mx-auto px-4 py-4 flex items-center justify-between">
           <div className="flex items-center space-x-2">
-            <div className="w-8 h-8 bg-gradient-to-br from-cyan-500 to-purple-500 rounded-lg"></div>
+            <div className="w-8 h-8 bg-white rounded-lg"></div>
             <h1 className="text-2xl font-bold tracking-tight text-white">FashionSense</h1>
           </div>
           <Button 
             onClick={() => window.location.href = '/api/login'}
-            className="bg-gradient-to-r from-cyan-600 to-purple-600 hover:from-cyan-700 hover:to-purple-700 text-white px-6 py-2"
+            className="bg-white hover:bg-gray-200 text-black px-6 py-2 font-semibold"
           >
             Sign In
           </Button>
@@ -77,8 +66,8 @@ export default function Landing() {
             animate={{ opacity: 1, scale: 1 }}
             transition={{ duration: 0.8, delay: 0.2 }}
           >
-            <Brain className="w-12 h-12 text-cyan-400" />
-            <Sparkles className="w-8 h-8 text-purple-400" />
+            <Brain className="w-12 h-12 text-white" />
+            <Sparkles className="w-8 h-8 text-white" />
           </motion.div>
           
           <motion.h1 
@@ -87,7 +76,7 @@ export default function Landing() {
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.8 }}
           >
-            <span className="bg-gradient-to-r from-cyan-400 via-purple-400 to-pink-400 bg-clip-text text-transparent">
+            <span className="text-white">
               The Future of
             </span>
             <br />
@@ -95,7 +84,7 @@ export default function Landing() {
           </motion.h1>
           
           <motion.p 
-            className="text-xl md:text-2xl text-gray-300 mb-12 max-w-4xl mx-auto font-light leading-relaxed"
+            className="text-xl md:text-2xl text-white mb-12 max-w-4xl mx-auto font-light leading-relaxed"
             initial={{ opacity: 0 }}
             animate={{ opacity: 1 }}
             transition={{ duration: 0.8, delay: 0.4 }}
@@ -114,7 +103,7 @@ export default function Landing() {
             <Button 
               onClick={() => window.location.href = '/api/login'}
               size="lg" 
-              className="bg-gradient-to-r from-cyan-600 to-purple-600 hover:from-cyan-700 hover:to-purple-700 text-white px-12 py-4 text-lg font-semibold"
+              className="bg-white hover:bg-gray-200 text-black px-12 py-4 text-lg font-semibold"
             >
               <Sparkles className="mr-2 h-5 w-5" />
               Start Discovery
@@ -125,7 +114,7 @@ export default function Landing() {
               onClick={() => window.location.href = '/visual-search'}
               variant="outline"
               size="lg"
-              className="border-2 border-cyan-400/50 text-cyan-400 hover:bg-cyan-400/10 px-12 py-4 text-lg font-semibold"
+              className="border-2 border-white text-white hover:bg-white hover:text-black px-12 py-4 text-lg font-semibold"
             >
               <Camera className="mr-2 h-5 w-5" />
               Try Visual Search
@@ -140,19 +129,19 @@ export default function Landing() {
             transition={{ duration: 0.8, delay: 0.8 }}
           >
             <div className="text-center">
-              <div className="text-3xl md:text-4xl font-bold text-cyan-400 mb-2">10M+</div>
+              <div className="text-3xl md:text-4xl font-bold text-white mb-2">10M+</div>
               <div className="text-gray-400 text-sm">Products</div>
             </div>
             <div className="text-center">
-              <div className="text-3xl md:text-4xl font-bold text-purple-400 mb-2">500+</div>
+              <div className="text-3xl md:text-4xl font-bold text-white mb-2">500+</div>
               <div className="text-gray-400 text-sm">Luxury Brands</div>
             </div>
             <div className="text-center">
-              <div className="text-3xl md:text-4xl font-bold text-pink-400 mb-2">99%</div>
+              <div className="text-3xl md:text-4xl font-bold text-white mb-2">99%</div>
               <div className="text-gray-400 text-sm">AI Accuracy</div>
             </div>
             <div className="text-center">
-              <div className="text-3xl md:text-4xl font-bold text-yellow-400 mb-2">2s</div>
+              <div className="text-3xl md:text-4xl font-bold text-white mb-2">2s</div>
               <div className="text-gray-400 text-sm">Search Speed</div>
             </div>
           </motion.div>
@@ -182,7 +171,7 @@ export default function Landing() {
           transition={{ duration: 0.8, delay: 1.2 }}
         >
           <HolographicCard className="text-center p-8 group hover:scale-105 transition-all duration-300">
-            <div className="w-16 h-16 bg-gradient-to-r from-cyan-500 to-purple-500 rounded-2xl flex items-center justify-center mx-auto mb-6 group-hover:rotate-12 transition-transform">
+            <div className="w-16 h-16 bg-gradient-to-r from-gray-800 to-black rounded-2xl flex items-center justify-center mx-auto mb-6 group-hover:rotate-12 transition-transform">
               <Brain className="h-8 w-8 text-white" />
             </div>
             <h3 className="text-2xl font-bold text-white mb-4">AI Visual Search</h3>
