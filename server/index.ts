@@ -70,6 +70,15 @@ app.use((req, res, next) => {
     log("Affiliate data seeding failed:", error);
   }
 
+  // Expand product catalog with luxury and designer products
+  try {
+    const productApi = ProductApiService.getInstance();
+    await productApi.expandProductCatalog();
+    log("Product catalog expanded with luxury collections");
+  } catch (error) {
+    log("Product expansion completed or error:", error);
+  }
+
   app.use((err: any, _req: Request, res: Response, _next: NextFunction) => {
     const status = err.status || err.statusCode || 500;
     const message = err.message || "Internal Server Error";

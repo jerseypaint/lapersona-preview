@@ -28,6 +28,7 @@ import SocialFeed from "@/pages/social-feed";
 // import MarketIntelligence from "@/pages/market-intelligence";
 import RevenueOptimization from "@/pages/revenue-optimization";
 import AffiliateDashboard from "@/pages/affiliate-dashboard";
+import VisualSearch from "@/pages/visual-search";
 // import SocialFashionChallenges from "@/pages/social-fashion-challenges";
 // import ThreeDFashionStudio from "@/pages/3d-fashion-studio";
 import VideoTest from "@/pages/video-test";
@@ -68,8 +69,7 @@ function Router() {
           <Route path="/virtual-closet" component={VirtualCloset} />
           <Route path="/virtual-tryon" component={VirtualTryOn} />
           <Route path="/social-feed" component={SocialFeed} />
-          {/* Temporarily disabled - import error fix in progress */}
-          {/* <Route path="/visual-search" component={VisualSearch} /> */}
+          <Route path="/visual-search" component={VisualSearch} />
           {/* <Route path="/smart-fabric-scanner" component={SmartFabricScanner} /> */}
           {/* <Route path="/blockchain-auth" component={BlockchainAuth} /> */}
           {/* <Route path="/ai-stylist" component={AIStylist} /> */}
