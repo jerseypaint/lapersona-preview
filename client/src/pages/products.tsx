@@ -7,8 +7,8 @@ import SearchFiltersComponent from "@/components/search-filters";
 import { ProductWithDetails, SearchFilters } from "@/lib/types";
 import { Button } from "@/components/ui/button";
 import { Grid, List, Loader2, Sparkles, Zap } from "lucide-react";
-import { GlassCard } from "@/components/glass-card";
-import { FuturisticProductGrid } from "@/components/futuristic-product-card";
+import { GlassCard, HolographicCard } from "@/components/glass-card";
+import { FuturisticProductCard } from "@/components/futuristic-product-card";
 import { SEOHead } from "@/components/seo-head";
 import { motion } from "framer-motion";
 
@@ -151,33 +151,47 @@ export default function Products() {
           transition={{ duration: 0.6 }}
         >
           <motion.h1 
-            className="text-4xl md:text-6xl font-bold bg-gradient-to-r from-purple-400 via-pink-400 to-cyan-400 bg-clip-text text-transparent mb-4"
+            className="text-5xl md:text-7xl font-thin text-white mb-8 tracking-[0.2em]"
             initial={{ opacity: 0, scale: 0.9 }}
             animate={{ opacity: 1, scale: 1 }}
             transition={{ duration: 0.8, delay: 0.2 }}
           >
-            Luxury Fashion Collection
+            NEURAL DISCOVERY
           </motion.h1>
-          <motion.p 
-            className="text-xl text-gray-300 max-w-3xl mx-auto"
+          <motion.h2 
+            className="text-2xl md:text-3xl font-extralight text-gray-300 mb-8 tracking-[0.3em]"
             initial={{ opacity: 0 }}
             animate={{ opacity: 1 }}
             transition={{ duration: 0.8, delay: 0.4 }}
           >
-            Discover the world's most exclusive designer pieces, from haute couture to streetwear
+            QUANTUM FASHION INTELLIGENCE
+          </motion.h2>
+          <div className="w-48 h-px bg-gradient-to-r from-transparent via-white to-transparent mx-auto mb-12"></div>
+          <motion.p 
+            className="text-xl text-gray-300 max-w-4xl mx-auto font-extralight leading-relaxed"
+            initial={{ opacity: 0 }}
+            animate={{ opacity: 1 }}
+            transition={{ duration: 0.8, delay: 0.6 }}
+          >
+            Experience luxury fashion discovery through impossible neural networks that transcend traditional boundaries of style and imagination
           </motion.p>
         </motion.div>
 
-        <div className="flex flex-col lg:flex-row gap-8">
-          {/* Filters Sidebar */}
-          <aside className="lg:w-80 flex-shrink-0">
-            <GlassCard className="p-6">
+        <div className="flex flex-col lg:flex-row gap-12">
+          {/* Neural Filters Sidebar */}
+          <aside className="lg:w-96 flex-shrink-0">
+            <HolographicCard className="p-8 bg-black/60 backdrop-blur-2xl border border-white/20 hover:border-white/40 transition-all duration-500">
+              <div className="mb-8">
+                <h3 className="text-2xl font-extralight text-white mb-4 tracking-wide">Neural Filters</h3>
+                <div className="w-16 h-px bg-gradient-to-r from-white via-white/60 to-transparent mb-6"></div>
+                <p className="text-gray-400 text-sm font-light">Quantum-powered search refinement</p>
+              </div>
               <SearchFiltersComponent
                 filters={filters}
                 onFiltersChange={handleFiltersChange}
                 onClearFilters={handleClearFilters}
               />
-            </GlassCard>
+            </HolographicCard>
           </aside>
 
           {/* Main Content */}
@@ -224,7 +238,28 @@ export default function Products() {
 
             {/* Products Grid */}
             {!isLoading && (products as ProductWithDetails[]).length > 0 && (
-              <FuturisticProductGrid products={products as ProductWithDetails[]} />
+              <motion.div 
+                className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-8"
+                initial={{ opacity: 0 }}
+                animate={{ opacity: 1 }}
+                transition={{ duration: 0.6, delay: 0.2 }}
+              >
+                {(products as ProductWithDetails[]).map((product, index) => (
+                  <FuturisticProductCard
+                    key={product.id}
+                    product={product}
+                    index={index}
+                    onWishlistToggle={(productId) => {
+                      // Handle wishlist toggle
+                      console.log('Toggle wishlist for product:', productId);
+                    }}
+                    onQuickView={(product) => {
+                      // Handle quick view
+                      console.log('Quick view product:', product);
+                    }}
+                  />
+                ))}
+              </motion.div>
             )}
 
             {/* Empty State */}

@@ -1,330 +1,182 @@
-import { useState } from "react";
-import { Link } from "wouter";
-import { Button } from "@/components/ui/button";
-import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
-import { Badge } from "@/components/ui/badge";
-import { Dialog, DialogContent, DialogHeader, DialogTitle, DialogTrigger } from "@/components/ui/dialog";
-import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
+import { motion } from "framer-motion";
+import { HolographicCard } from "./glass-card";
 import { 
-  Camera, Users, Shirt, Sparkles, Zap, Crown, Heart, 
-  TrendingUp, Palette, Calendar, Trophy, Star, Gift
+  Cpu, 
+  Zap, 
+  Target, 
+  Shield, 
+  Headphones, 
+  Award,
+  Camera,
+  Palette,
+  Users,
+  Bell
 } from "lucide-react";
 
 export default function RevolutionaryFeatures() {
-  const [isOpen, setIsOpen] = useState(false);
-
-  const features = [
-    {
-      id: "virtual-closet",
-      title: "Virtual Closet",
-      description: "Organize your entire wardrobe digitally with AI-powered outfit suggestions",
-      icon: Shirt,
-      href: "/virtual-closet",
-      badge: "New",
-      badgeColor: "bg-purple-500",
-      highlights: [
-        "Digital wardrobe organization",
-        "AI outfit combinations",
-        "Style analytics dashboard",
-        "Weather-based suggestions"
-      ]
-    },
-    {
-      id: "ar-tryon",
-      title: "AR Try-On Studio",
-      description: "Experience luxury fashion with cutting-edge augmented reality technology",
-      icon: Camera,
-      href: "/virtual-tryon",
-      badge: "AI",
-      badgeColor: "bg-blue-500",
-      highlights: [
-        "Real-time virtual fitting",
-        "Smart size recommendations",
-        "Body measurement scanning",
-        "Multi-angle visualization"
-      ]
-    },
-    {
-      id: "social-feed",
-      title: "Fashion Social Network",
-      description: "Connect with style influencers and discover trending fashion inspiration",
-      icon: Users,
-      href: "/social-feed",
-      badge: "Hot",
-      badgeColor: "bg-red-500",
-      highlights: [
-        "Style challenges & competitions",
-        "Influencer collaborations",
-        "Outfit sharing community",
-        "Trending hashtags"
-      ]
-    },
-    {
-      id: "visual-search",
-      title: "Visual Search Engine",
-      description: "Find any fashion item by uploading a photo with AI-powered recognition",
-      icon: TrendingUp,
-      href: "/visual-search",
-      badge: "Beta",
-      badgeColor: "bg-cyan-500",
-      highlights: [
-        "Photo-based product search",
-        "Style similarity matching",
-        "Cross-retailer comparison",
-        "Real-time camera search"
-      ]
-    },
-    {
-      id: "fabric-scanner",
-      title: "Smart Fabric Scanner",
-      description: "Quantum-level fabric analysis for authenticity and performance insights",
-      icon: Zap,
-      href: "/smart-fabric-scanner",
-      badge: "Future",
-      badgeColor: "bg-emerald-500",
-      highlights: [
-        "Molecular fabric analysis",
-        "Authenticity verification",
-        "Performance metrics",
-        "Care instructions"
-      ]
-    },
-    {
-      id: "blockchain-auth",
-      title: "Blockchain Authentication",
-      description: "Immutable proof of authenticity using advanced blockchain technology",
-      icon: Crown,
-      href: "/blockchain-auth",
-      badge: "Secure",
-      badgeColor: "bg-amber-500",
-      highlights: [
-        "Blockchain verification",
-        "Ownership history",
-        "Counterfeit detection",
-        "Investment tracking"
-      ]
-    },
-    {
-      id: "visual-item-discovery",
-      title: "Visual Item Discovery",
-      description: "Upload any internet picture and identify every fashion item with AI recognition",
-      icon: Sparkles,
-      href: "/visual-item-discovery",
-      badge: "Revolutionary",
-      badgeColor: "bg-gradient-to-r from-purple-500 to-pink-500",
-      highlights: [
-        "Universal image sourcing",
-        "Multi-item detection",
-        "Brand identification",
-        "Instant product matching"
-      ]
-    }
-  ];
-
   return (
-    <>
-      {/* Floating Action Button */}
-      <div className="fixed bottom-6 right-6 z-50">
-        <Dialog open={isOpen} onOpenChange={setIsOpen}>
-          <DialogTrigger asChild>
-            <Button 
-              size="lg" 
-              className="h-14 w-14 rounded-full bg-gradient-to-r from-purple-600 to-pink-600 hover:from-purple-700 hover:to-pink-700 shadow-lg hover:shadow-xl transition-all duration-300 animate-pulse"
-            >
-              <Sparkles className="h-6 w-6" />
-            </Button>
-          </DialogTrigger>
-          <DialogContent className="max-w-4xl max-h-[90vh] overflow-y-auto">
-            <DialogHeader>
-              <DialogTitle className="text-2xl font-bold text-center">
-                Revolutionary Fashion Experience
-              </DialogTitle>
-            </DialogHeader>
-            
-            <div className="mt-6">
-              <Tabs defaultValue="features" className="space-y-6">
-                <TabsList className="grid w-full grid-cols-3">
-                  <TabsTrigger value="features">Features</TabsTrigger>
-                  <TabsTrigger value="exclusive">Exclusive</TabsTrigger>
-                  <TabsTrigger value="coming-soon">Coming Soon</TabsTrigger>
-                </TabsList>
-
-                <TabsContent value="features" className="space-y-6">
-                  <div className="grid md:grid-cols-3 gap-6">
-                    {features.map((feature) => {
-                      const IconComponent = feature.icon;
-                      return (
-                        <Card key={feature.id} className="group hover:shadow-lg transition-shadow cursor-pointer">
-                          <CardHeader className="text-center">
-                            <div className="mx-auto w-16 h-16 bg-gradient-to-br from-gray-100 to-gray-200 rounded-full flex items-center justify-center mb-4 group-hover:scale-110 transition-transform">
-                              <IconComponent className="h-8 w-8 text-gray-700" />
-                            </div>
-                            <CardTitle className="text-lg">{feature.title}</CardTitle>
-                            <Badge className={`${feature.badgeColor} text-white`}>
-                              {feature.badge}
-                            </Badge>
-                          </CardHeader>
-                          <CardContent>
-                            <p className="text-sm text-gray-600 mb-4">{feature.description}</p>
-                            <ul className="space-y-2 mb-4">
-                              {feature.highlights.map((highlight, i) => (
-                                <li key={i} className="flex items-center text-xs text-gray-500">
-                                  <Star className="h-3 w-3 mr-2 text-yellow-500" />
-                                  {highlight}
-                                </li>
-                              ))}
-                            </ul>
-                            <Link href={feature.href}>
-                              <Button className="w-full" onClick={() => setIsOpen(false)}>
-                                Try Now
-                              </Button>
-                            </Link>
-                          </CardContent>
-                        </Card>
-                      );
-                    })}
-                  </div>
-                </TabsContent>
-
-                <TabsContent value="exclusive" className="space-y-6">
-                  <div className="text-center mb-6">
-                    <Crown className="h-16 w-16 mx-auto text-yellow-500 mb-4" />
-                    <h3 className="text-2xl font-bold mb-2">Premium Member Exclusive</h3>
-                    <p className="text-gray-600">Unlock advanced features with Premium membership</p>
-                  </div>
-                  
-                  <div className="grid md:grid-cols-2 gap-6">
-                    <Card className="border-yellow-200 bg-gradient-to-br from-yellow-50 to-orange-50 cursor-pointer hover:shadow-lg transition-shadow" onClick={() => window.location.href = '/ai-stylist'}>
-                      <CardHeader>
-                        <CardTitle className="flex items-center">
-                          <Zap className="h-5 w-5 mr-2 text-yellow-600" />
-                          AI Personal Stylist
-                        </CardTitle>
-                      </CardHeader>
-                      <CardContent>
-                        <p className="text-sm text-gray-600 mb-4">
-                          Chat with Sophia, your AI fashion expert trained on celebrity stylist expertise for personalized advice.
-                        </p>
-                        <Badge variant="outline" className="border-yellow-500 text-yellow-700">
-                          Available Now
-                        </Badge>
-                      </CardContent>
-                    </Card>
-
-                    <Card className="border-purple-200 bg-gradient-to-br from-purple-50 to-pink-50">
-                      <CardHeader>
-                        <CardTitle className="flex items-center">
-                          <Gift className="h-5 w-5 mr-2 text-purple-600" />
-                          Luxury Concierge
-                        </CardTitle>
-                      </CardHeader>
-                      <CardContent>
-                        <p className="text-sm text-gray-600 mb-4">
-                          Personal shopping assistant for exclusive access to limited editions and private sales.
-                        </p>
-                        <Badge variant="outline" className="border-purple-500 text-purple-700">
-                          VIP Access
-                        </Badge>
-                      </CardContent>
-                    </Card>
-                  </div>
-                  
-                  <div className="text-center">
-                    <Button className="bg-gradient-to-r from-yellow-500 to-orange-500 hover:from-yellow-600 hover:to-orange-600 text-white">
-                      Upgrade to Premium
-                    </Button>
-                  </div>
-                </TabsContent>
-
-                <TabsContent value="coming-soon" className="space-y-6">
-                  <div className="text-center mb-6">
-                    <TrendingUp className="h-16 w-16 mx-auto text-blue-500 mb-4" />
-                    <h3 className="text-2xl font-bold mb-2">Coming Soon</h3>
-                    <p className="text-gray-600">Revolutionary features launching in 2024</p>
-                  </div>
-                  
-                  <div className="grid md:grid-cols-2 gap-6">
-                    {[
-                      {
-                        title: "Virtual Fashion Shows",
-                        description: "Attend exclusive runway shows in VR",
-                        icon: Camera,
-                        timeline: "Q2 2024"
-                      },
-                      {
-                        title: "AI Trend Predictor",
-                        description: "Predict next season's trends with AI",
-                        icon: TrendingUp,
-                        timeline: "Q3 2024"
-                      },
-                      {
-                        title: "Sustainability Score",
-                        description: "Track your fashion environmental impact",
-                        icon: Heart,
-                        timeline: "Q2 2024"
-                      },
-                      {
-                        title: "Style DNA Matching",
-                        description: "Find your fashion soulmates",
-                        icon: Palette,
-                        timeline: "Q4 2024"
-                      }
-                    ].map((feature, i) => {
-                      const IconComponent = feature.icon;
-                      return (
-                        <Card key={i} className="opacity-75 hover:opacity-100 transition-opacity">
-                          <CardHeader>
-                            <div className="flex items-center justify-between">
-                              <CardTitle className="flex items-center text-lg">
-                                <IconComponent className="h-5 w-5 mr-2" />
-                                {feature.title}
-                              </CardTitle>
-                              <Badge variant="outline">{feature.timeline}</Badge>
-                            </div>
-                          </CardHeader>
-                          <CardContent>
-                            <p className="text-sm text-gray-600">{feature.description}</p>
-                          </CardContent>
-                        </Card>
-                      );
-                    })}
-                  </div>
-                  
-                  <div className="text-center">
-                    <Button variant="outline">
-                      Get Notified
-                    </Button>
-                  </div>
-                </TabsContent>
-              </Tabs>
-            </div>
-          </DialogContent>
-        </Dialog>
-      </div>
-
-      {/* Feature Highlights Banner */}
-      <div className="bg-gradient-to-r from-purple-600 via-pink-600 to-red-600 text-white py-2 px-4">
-        <div className="container mx-auto">
-          <div className="flex items-center justify-center space-x-8 text-sm font-medium">
-            <div className="flex items-center space-x-2">
-              <Sparkles className="h-4 w-4" />
-              <span>AI-Powered Styling</span>
-            </div>
-            <div className="flex items-center space-x-2">
-              <Camera className="h-4 w-4" />
-              <span>Virtual Try-On</span>
-            </div>
-            <div className="flex items-center space-x-2">
-              <Users className="h-4 w-4" />
-              <span>Fashion Community</span>
-            </div>
-            <div className="flex items-center space-x-2">
-              <Trophy className="h-4 w-4" />
-              <span>Style Competitions</span>
-            </div>
-          </div>
+    <section className="relative z-10 container mx-auto px-4 py-40">
+      {/* Advanced Features Grid */}
+      <motion.div
+        initial={{ opacity: 0, y: 80 }}
+        animate={{ opacity: 1, y: 0 }}
+        transition={{ duration: 1.2, delay: 2.2 }}
+        className="mb-32"
+      >
+        <div className="text-center mb-24">
+          <h3 className="text-5xl md:text-7xl font-thin text-white mb-8 tracking-[0.2em]">
+            TRANSCENDENT FEATURES
+          </h3>
+          <div className="w-48 h-px bg-gradient-to-r from-transparent via-white to-transparent mx-auto mb-12"></div>
+          <p className="text-xl text-gray-300 max-w-4xl mx-auto font-extralight leading-relaxed">
+            Experience capabilities that defy the laws of digital physics and redefine the boundaries of fashion intelligence
+          </p>
         </div>
-      </div>
-    </>
+
+        <div className="grid md:grid-cols-2 lg:grid-cols-5 gap-8 max-w-8xl mx-auto">
+          {[
+            {
+              icon: Camera,
+              title: "Live Fashion Shows",
+              description: "Attend exclusive runway shows from parallel fashion universes in real-time VR experiences",
+              tech: "QUANTUM VR · TEMPORAL STREAMING"
+            },
+            {
+              icon: Headphones,
+              title: "Sonic Style Therapy",
+              description: "AI-generated soundscapes that enhance your fashion sense through neural audio manipulation",
+              tech: "NEURAL AUDIO · BRAINWAVE SYNC"
+            },
+            {
+              icon: Users,
+              title: "Collective Fashion Consciousness",
+              description: "Connect with a global hive mind of fashion enthusiasts across infinite dimensions",
+              tech: "HIVE MIND · QUANTUM NETWORKING"
+            },
+            {
+              icon: Bell,
+              title: "Prophetic Alerts",
+              description: "Receive notifications about fashion events before they happen in our timeline",
+              tech: "TEMPORAL MESSAGING · FUTURE SYNC"
+            },
+            {
+              icon: Palette,
+              title: "Chromatic Transcendence",
+              description: "Experience colors that don't exist in human perception through advanced neural interfaces",
+              tech: "IMPOSSIBLE COLORS · NEURAL INTERFACE"
+            }
+          ].map((feature, index) => (
+            <motion.div
+              key={index}
+              initial={{ opacity: 0, y: 60, scale: 0.8 }}
+              animate={{ opacity: 1, y: 0, scale: 1 }}
+              transition={{ duration: 1.0, delay: 2.4 + index * 0.15 }}
+            >
+              <HolographicCard className="p-8 group hover:scale-110 transition-all duration-700 bg-gradient-to-br from-black via-gray-900 to-gray-800 backdrop-blur-2xl border border-white/20 hover:border-white/60 shadow-2xl hover:shadow-white/40 relative overflow-hidden">
+                {/* Futuristic background animation */}
+                <div className="absolute inset-0 bg-gradient-to-r from-transparent via-white/2 to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-1000 transform skew-x-12 translate-x-full group-hover:translate-x-[-200%]"></div>
+                
+                <div className="relative z-10">
+                  <div className="w-16 h-16 bg-gradient-to-br from-white/30 to-white/10 rounded-2xl flex items-center justify-center mb-6 group-hover:rotate-180 group-hover:scale-125 transition-all duration-700">
+                    <feature.icon className="h-8 w-8 text-white" />
+                  </div>
+                  
+                  <h4 className="text-xl font-extralight text-white mb-4 tracking-wide leading-tight">
+                    {feature.title}
+                  </h4>
+                  
+                  <p className="text-gray-400 leading-relaxed mb-6 text-sm font-light">
+                    {feature.description}
+                  </p>
+                  
+                  <div className="text-white text-xs opacity-60 font-extralight tracking-[0.15em]">
+                    {feature.tech}
+                  </div>
+                </div>
+              </HolographicCard>
+            </motion.div>
+          ))}
+        </div>
+      </motion.div>
+
+      {/* Ultra-Advanced Technology Grid */}
+      <motion.div
+        initial={{ opacity: 0, y: 100 }}
+        animate={{ opacity: 1, y: 0 }}
+        transition={{ duration: 1.2, delay: 2.8 }}
+      >
+        <div className="text-center mb-20">
+          <h3 className="text-4xl md:text-6xl font-thin text-white mb-6 tracking-[0.3em]">
+            IMPOSSIBLE ARCHITECTURES
+          </h3>
+          <div className="w-40 h-px bg-gradient-to-r from-transparent via-white to-transparent mx-auto mb-10"></div>
+        </div>
+
+        <div className="grid md:grid-cols-2 lg:grid-cols-4 gap-12 max-w-7xl mx-auto">
+          {[
+            {
+              icon: Cpu,
+              title: "Quantum Processing Core",
+              description: "Computation that exists outside space-time, processing infinite fashion possibilities simultaneously across parallel universes.",
+              specs: ["∞ THz Processing", "Quantum Entanglement", "Parallel Reality Access", "Time-Space Transcendence"]
+            },
+            {
+              icon: Zap,
+              title: "Neural Lightning Engine",
+              description: "Instantaneous fashion insights delivered at the speed of thought through direct neural interface connections.",
+              specs: ["0.001ms Response", "Neural Direct Interface", "Thought-Speed Processing", "Mind-Machine Fusion"]
+            },
+            {
+              icon: Target,
+              title: "Omnipresent Precision Matrix",
+              description: "Targeting system that sees all possible fashion outcomes across infinite timelines with impossible accuracy.",
+              specs: ["∞% Accuracy", "Omnidimensional Sight", "Future Prediction", "Reality Manipulation"]
+            },
+            {
+              icon: Shield,
+              title: "Quantum Security Fortress",
+              description: "Protection systems that guard your fashion data across all possible realities and impossible dimensions.",
+              specs: ["Quantum Encryption", "Reality Shielding", "Temporal Protection", "Dimensional Firewall"]
+            }
+          ].map((tech, index) => (
+            <motion.div
+              key={index}
+              initial={{ opacity: 0, y: 80, rotateX: 45 }}
+              animate={{ opacity: 1, y: 0, rotateX: 0 }}
+              transition={{ duration: 1.0, delay: 3.0 + index * 0.2 }}
+            >
+              <HolographicCard className="p-10 group hover:scale-105 transition-all duration-1000 bg-gradient-to-br from-gray-900 via-black to-gray-800 backdrop-blur-2xl border border-white/30 hover:border-white/70 shadow-2xl hover:shadow-white/50 relative overflow-hidden">
+                {/* Multiple layered animations */}
+                <div className="absolute inset-0 bg-gradient-to-br from-white/5 via-transparent to-white/5 opacity-0 group-hover:opacity-100 transition-opacity duration-1000"></div>
+                <div className="absolute inset-0 bg-gradient-to-r from-transparent via-white/10 to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-500 transform rotate-45 translate-x-full group-hover:translate-x-[-100%]"></div>
+                
+                <div className="relative z-10">
+                  <div className="w-20 h-20 bg-gradient-to-br from-white/40 to-white/20 rounded-3xl flex items-center justify-center mb-8 group-hover:rotate-45 group-hover:scale-110 transition-all duration-700">
+                    <tech.icon className="h-10 w-10 text-white" />
+                  </div>
+                  
+                  <h4 className="text-2xl font-extralight text-white mb-6 tracking-wide leading-tight">
+                    {tech.title}
+                  </h4>
+                  
+                  <p className="text-gray-300 leading-relaxed mb-8 font-light">
+                    {tech.description}
+                  </p>
+                  
+                  <div className="space-y-3">
+                    {tech.specs.map((spec, specIndex) => (
+                      <div key={specIndex} className="flex items-center text-sm">
+                        <div className="w-2 h-2 bg-white rounded-full mr-3 opacity-60"></div>
+                        <span className="text-gray-400 font-light">{spec}</span>
+                      </div>
+                    ))}
+                  </div>
+                </div>
+              </HolographicCard>
+            </motion.div>
+          ))}
+        </div>
+      </motion.div>
+    </section>
   );
 }
