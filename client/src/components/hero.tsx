@@ -60,7 +60,7 @@ export default function Hero() {
           transition: 'opacity 0.5s ease-in-out'
         }}
       >
-        <source src="/video/crossing-over" type="video/mp4" />
+        <source src="/assets/crossing-over.mp4" type="video/mp4" />
         Your browser does not support the video tag.
       </video>
 
