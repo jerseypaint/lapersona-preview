@@ -94,14 +94,14 @@ export default function Header({ onSearch }: HeaderProps) {
                     </Button>
                   </Link>
 
-                  <Link href="/wishlist">
-                    <Button variant="ghost" size="sm" className="relative">
+                  <Button variant="ghost" size="sm" className="relative" asChild>
+                    <Link href="/wishlist">
                       <Heart className="h-5 w-5" />
                       <Badge className="absolute -top-1 -right-1 h-4 w-4 rounded-full bg-red-500 text-white text-xs flex items-center justify-center">
                         12
                       </Badge>
-                    </Button>
-                  </Link>
+                    </Link>
+                  </Button>
 
                   <Button variant="ghost" size="sm" className="relative">
                     <ShoppingBag className="h-5 w-5" />
@@ -110,14 +110,14 @@ export default function Header({ onSearch }: HeaderProps) {
                     </Badge>
                   </Button>
 
-                  <Link href="/profile">
-                    <Button variant="ghost" size="sm" className="flex items-center space-x-2">
+                  <Button variant="ghost" size="sm" className="flex items-center space-x-2" asChild>
+                    <Link href="/profile">
                       <User className="h-5 w-5" />
                       <span className="hidden lg:inline text-sm">
-                        {user?.firstName || "Account"}
+                        Account
                       </span>
-                    </Button>
-                  </Link>
+                    </Link>
+                  </Button>
                 </>
               ) : (
                 <div className="flex items-center space-x-2">

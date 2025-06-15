@@ -93,7 +93,7 @@ export class DatabaseStorage implements IStorage {
   }
 
   async createBrand(brand: InsertBrand): Promise<Brand> {
-    const [newBrand] = await db.insert(brands).values(brand).returning();
+    const [newBrand] = await db.insert(brands).values([brand]).returning();
     return newBrand;
   }
 
@@ -107,7 +107,7 @@ export class DatabaseStorage implements IStorage {
   }
 
   async createRetailer(retailer: InsertRetailer): Promise<Retailer> {
-    const [newRetailer] = await db.insert(retailers).values(retailer).returning();
+    const [newRetailer] = await db.insert(retailers).values([retailer]).returning();
     return newRetailer;
   }
 

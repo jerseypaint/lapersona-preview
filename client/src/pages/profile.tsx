@@ -11,10 +11,24 @@ import { Link } from "wouter";
 export default function Profile() {
   const { user } = useAuth();
   
-  const { data: profile, isLoading } = useQuery({
+  const { data: profile = {}, isLoading } = useQuery({
     queryKey: ["/api/user/profile"],
     enabled: !!user,
   });
+
+  // Mock profile data for development since auth is temporarily disabled
+  const mockProfile = {
+    profileImageUrl: null,
+    firstName: "Fashion",
+    lastName: "User",
+    email: "user@fashionsense.com",
+    wishlistCount: 12,
+    priceAlertsCount: 5,
+    outfitsCount: 8,
+    purchaseHistory: []
+  };
+
+  const profileData = Object.keys(profile).length > 0 ? profile : mockProfile;
 
   if (isLoading) {
     return (
