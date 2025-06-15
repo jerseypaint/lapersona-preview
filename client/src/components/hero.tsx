@@ -1,28 +1,62 @@
 import { Button } from "@/components/ui/button";
 import { Link } from "wouter";
-import backgroundVideo from "@assets/asset%2Fe65e1bb40aab843c85f321d399f01b5be7da2ea5d1e727f9775eb192dace9328_1750011009663.mp4";
+import { useState, useEffect, useRef } from "react";
 
 export default function Hero() {
+  const [videoLoaded, setVideoLoaded] = useState(false);
+  const [videoError, setVideoError] = useState(false);
+  const videoRef = useRef<HTMLVideoElement>(null);
+
+  useEffect(() => {
+    const video = videoRef.current;
+    if (video) {
+      const handleCanPlay = () => {
+        setVideoLoaded(true);
+        video.play().catch(() => setVideoError(true));
+      };
+      
+      const handleError = () => {
+        setVideoError(true);
+      };
+
+      video.addEventListener('canplay', handleCanPlay);
+      video.addEventListener('error', handleError);
+      
+      return () => {
+        video.removeEventListener('canplay', handleCanPlay);
+        video.removeEventListener('error', handleError);
+      };
+    }
+  }, []);
+
   return (
-    <section className="relative h-96 md:h-[600px] overflow-hidden">
-      {/* Background Video with Overlay */}
-      <div className="absolute inset-0 bg-gradient-to-r from-black/50 to-transparent z-10"></div>
-      <video
-        autoPlay
-        muted
-        loop
-        playsInline
-        className="w-full h-full object-cover"
-      >
-        <source src={backgroundVideo} type="video/mp4" />
-        <source src="https://ipfs.pixura.io/ipfs/QmTwFz1ejaRmgQCru1erGzNBSzAkVJmSo6RyD9Y1pxaa6G/CrossingOver.mp4" type="video/mp4" />
-        {/* Fallback image for browsers that don't support video */}
-        <img
-          src="https://images.unsplash.com/photo-1469334031218-e382a71b716b?ixlib=rb-4.0.3&auto=format&fit=crop&w=2000&h=1200"
-          alt="Luxury fashion background"
-          className="w-full h-full object-cover"
-        />
-      </video>
+    <section className="relative h-96 md:h-[600px] overflow-hidden bg-black">
+      {/* Background Video */}
+      {!videoError && (
+        <video
+          ref={videoRef}
+          autoPlay
+          muted
+          loop
+          playsInline
+          preload="metadata"
+          className="absolute inset-0 w-full h-full object-cover z-0"
+          style={{ opacity: videoLoaded ? 1 : 0 }}
+        >
+          <source src="https://ipfs.pixura.io/ipfs/QmTwFz1ejaRmgQCru1erGzNBSzAkVJmSo6RyD9Y1pxaa6G/CrossingOver.mp4" type="video/mp4" />
+        </video>
+      )}
+      
+      {/* Fallback image */}
+      <img
+        src="https://images.unsplash.com/photo-1469334031218-e382a71b716b?ixlib=rb-4.0.3&auto=format&fit=crop&w=2000&h=1200"
+        alt="Luxury fashion background"
+        className="absolute inset-0 w-full h-full object-cover z-0"
+        style={{ opacity: (videoError || !videoLoaded) ? 1 : 0 }}
+      />
+      
+      {/* Dark overlay */}
+      <div className="absolute inset-0 bg-gradient-to-r from-black/60 to-transparent z-10"></div>
       
       {/* Content */}
       <div className="absolute inset-0 flex items-center justify-start z-20">
