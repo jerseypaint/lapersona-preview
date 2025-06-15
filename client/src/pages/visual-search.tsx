@@ -3,7 +3,7 @@ import { motion } from "framer-motion";
 import { Camera, Upload, Sparkles, Zap, Search, Brain } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { GlassCard, HolographicCard } from "@/components/glass-card";
-import { FuturisticProductGrid } from "@/components/futuristic-product-card";
+import { FuturisticProductCard } from "@/components/futuristic-product-card";
 import { SEOHead } from "@/components/seo-head";
 import Header from "@/components/header";
 import Footer from "@/components/footer";

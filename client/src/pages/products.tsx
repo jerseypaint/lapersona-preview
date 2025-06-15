@@ -180,7 +180,7 @@ export default function Products() {
         <div className="flex flex-col lg:flex-row gap-12">
           {/* Neural Filters Sidebar */}
           <aside className="lg:w-96 flex-shrink-0">
-            <HolographicCard className="p-8 bg-black/60 backdrop-blur-2xl border border-white/20 hover:border-white/40 transition-all duration-500">
+            <div className="p-8 bg-black/60 backdrop-blur-2xl border border-white/20 hover:border-white/40 transition-all duration-500 rounded-xl">
               <div className="mb-8">
                 <h3 className="text-2xl font-extralight text-white mb-4 tracking-wide">Neural Filters</h3>
                 <div className="w-16 h-px bg-gradient-to-r from-white via-white/60 to-transparent mb-6"></div>
@@ -191,48 +191,68 @@ export default function Products() {
                 onFiltersChange={handleFiltersChange}
                 onClearFilters={handleClearFilters}
               />
-            </HolographicCard>
+            </div>
           </aside>
 
           {/* Main Content */}
           <div className="flex-1">
-            {/* Results Header */}
-            <div className="flex items-center justify-between mb-6">
+            {/* Neural Results Header */}
+            <div className="flex items-center justify-between mb-12">
               <div>
-                <h1 className="text-2xl font-playfair font-bold text-gray-900">
-                  {filters.query ? `Search results for "${filters.query}"` : 'All Products'}
+                <h1 className="text-3xl font-extralight text-white tracking-wider mb-3">
+                  {filters.query ? `NEURAL SCAN: "${filters.query.toUpperCase()}"` : 'QUANTUM CATALOG'}
                 </h1>
                 {!isLoading && (
-                  <p className="text-gray-600 mt-1">
-                    {(products as ProductWithDetails[]).length} products found
+                  <p className="text-gray-400 text-lg font-light tracking-wide">
+                    {(products as ProductWithDetails[]).length} DIMENSIONAL ITEMS DETECTED
                   </p>
                 )}
               </div>
 
-              {/* View Toggle */}
-              <div className="flex items-center space-x-2">
+              {/* Quantum View Controls */}
+              <div className="flex items-center space-x-4">
+                <div className="flex bg-black/40 backdrop-blur-xl border border-white/20 rounded-xl p-1">
+                  <Button
+                    variant={viewMode === 'grid' ? 'default' : 'outline'}
+                    size="sm"
+                    onClick={() => setViewMode('grid')}
+                    className="bg-transparent border-none text-white hover:bg-white/10"
+                  >
+                    <Grid className="h-4 w-4" />
+                  </Button>
+                  <Button
+                    variant={viewMode === 'list' ? 'default' : 'outline'}
+                    size="sm"
+                    onClick={() => setViewMode('list')}
+                    className="bg-transparent border-none text-white hover:bg-white/10"
+                  >
+                    <List className="h-4 w-4" />
+                  </Button>
+                </div>
                 <Button
-                  variant={viewMode === 'grid' ? 'default' : 'outline'}
+                  variant="outline"
                   size="sm"
-                  onClick={() => setViewMode('grid')}
+                  className="bg-black/40 border-white/20 text-white hover:bg-white/10"
                 >
-                  <Grid className="h-4 w-4" />
-                </Button>
-                <Button
-                  variant={viewMode === 'list' ? 'default' : 'outline'}
-                  size="sm"
-                  onClick={() => setViewMode('list')}
-                >
-                  <List className="h-4 w-4" />
+                  <Sparkles className="h-4 w-4 mr-2" />
+                  Neural Mode
                 </Button>
               </div>
             </div>
 
-            {/* Loading State */}
+            {/* Quantum Loading State */}
             {isLoading && (
-              <div className="flex items-center justify-center py-12">
-                <Loader2 className="h-8 w-8 animate-spin text-premium-gold" />
-                <span className="ml-2 text-gray-600">Loading products...</span>
+              <div className="flex flex-col items-center justify-center py-20">
+                <div className="relative">
+                  <div className="absolute inset-0 bg-gradient-to-r from-white/20 to-white/5 rounded-full animate-pulse"></div>
+                  <Loader2 className="h-12 w-12 animate-spin text-white relative z-10" />
+                </div>
+                <span className="mt-6 text-white font-light tracking-wider">SCANNING DIMENSIONAL CATALOG...</span>
+                <div className="flex space-x-1 mt-4">
+                  <div className="w-2 h-2 bg-white/60 rounded-full animate-pulse"></div>
+                  <div className="w-2 h-2 bg-white/40 rounded-full animate-pulse delay-100"></div>
+                  <div className="w-2 h-2 bg-white/20 rounded-full animate-pulse delay-200"></div>
+                </div>
               </div>
             )}
 
@@ -262,17 +282,33 @@ export default function Products() {
               </motion.div>
             )}
 
-            {/* Empty State */}
+            {/* Neural Empty State */}
             {!isLoading && (products as ProductWithDetails[]).length === 0 && (
-              <div className="text-center py-12">
-                <h3 className="text-lg font-semibold text-gray-900 mb-2">No products found</h3>
-                <p className="text-gray-600 mb-4">
-                  Try adjusting your filters or search terms
-                </p>
-                <Button onClick={handleClearFilters} variant="outline">
-                  Clear All Filters
-                </Button>
-              </div>
+              <motion.div 
+                className="text-center py-20"
+                initial={{ opacity: 0, y: 20 }}
+                animate={{ opacity: 1, y: 0 }}
+                transition={{ duration: 0.6 }}
+              >
+                <div className="mb-8">
+                  <div className="w-24 h-24 mx-auto mb-6 bg-gradient-to-br from-white/10 to-white/5 rounded-full flex items-center justify-center">
+                    <Zap className="h-12 w-12 text-white/60" />
+                  </div>
+                  <h3 className="text-2xl font-extralight text-white mb-4 tracking-wide">
+                    NO DIMENSIONAL MATCHES DETECTED
+                  </h3>
+                  <p className="text-gray-400 mb-8 font-light max-w-lg mx-auto">
+                    The quantum neural network found no fashion items matching your search parameters in this dimensional space
+                  </p>
+                  <Button 
+                    onClick={handleClearFilters} 
+                    className="bg-white/10 border border-white/20 text-white hover:bg-white/20 backdrop-blur-xl"
+                  >
+                    <Zap className="h-4 w-4 mr-2" />
+                    Reset Neural Filters
+                  </Button>
+                </div>
+              </motion.div>
             )}
           </div>
         </div>
