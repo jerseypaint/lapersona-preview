@@ -181,7 +181,7 @@ export default function Landing() {
           </HolographicCard>
 
           <HolographicCard className="text-center p-8 group hover:scale-105 transition-all duration-300">
-            <div className="w-16 h-16 bg-gradient-to-r from-purple-500 to-pink-500 rounded-2xl flex items-center justify-center mx-auto mb-6 group-hover:rotate-12 transition-transform">
+            <div className="w-16 h-16 bg-gradient-to-r from-gray-700 to-gray-900 rounded-2xl flex items-center justify-center mx-auto mb-6 group-hover:rotate-12 transition-transform">
               <Zap className="h-8 w-8 text-white" />
             </div>
             <h3 className="text-2xl font-bold text-white mb-4">Real-Time Alerts</h3>
@@ -191,7 +191,7 @@ export default function Landing() {
           </HolographicCard>
 
           <HolographicCard className="text-center p-8 group hover:scale-105 transition-all duration-300">
-            <div className="w-16 h-16 bg-gradient-to-r from-pink-500 to-yellow-500 rounded-2xl flex items-center justify-center mx-auto mb-6 group-hover:rotate-12 transition-transform">
+            <div className="w-16 h-16 bg-gradient-to-r from-gray-600 to-black rounded-2xl flex items-center justify-center mx-auto mb-6 group-hover:rotate-12 transition-transform">
               <Sparkles className="h-8 w-8 text-white" />
             </div>
             <h3 className="text-2xl font-bold text-white mb-4">Style Intelligence</h3>
@@ -201,7 +201,7 @@ export default function Landing() {
           </HolographicCard>
 
           <HolographicCard className="text-center p-8 group hover:scale-105 transition-all duration-300">
-            <div className="w-16 h-16 bg-gradient-to-r from-yellow-500 to-orange-500 rounded-2xl flex items-center justify-center mx-auto mb-6 group-hover:rotate-12 transition-transform">
+            <div className="w-16 h-16 bg-gradient-to-r from-gray-800 to-gray-600 rounded-2xl flex items-center justify-center mx-auto mb-6 group-hover:rotate-12 transition-transform">
               <Search className="h-8 w-8 text-white" />
             </div>
             <h3 className="text-2xl font-bold text-white mb-4">Global Discovery</h3>
@@ -260,13 +260,13 @@ export default function Landing() {
           transition={{ duration: 0.8, delay: 1.8 }}
         >
           <h2 className="text-5xl md:text-7xl font-bold mb-8 leading-tight">
-            <span className="bg-gradient-to-r from-cyan-400 via-purple-400 to-pink-400 bg-clip-text text-transparent">
+            <span className="bg-gradient-to-r from-white via-gray-300 to-gray-500 bg-clip-text text-transparent">
               Begin Your Fashion
             </span>
             <br />
             <span className="text-white">Revolution Today</span>
           </h2>
-          <p className="text-xl md:text-2xl text-gray-300 mb-12 max-w-3xl mx-auto leading-relaxed">
+          <p className="text-xl md:text-2xl text-white mb-12 max-w-3xl mx-auto leading-relaxed">
             Join the future of luxury fashion discovery. Experience AI-powered search, 
             real-time price tracking, and access to millions of products from global retailers.
           </p>
@@ -275,7 +275,7 @@ export default function Landing() {
             <Button 
               onClick={() => window.location.href = '/api/login'}
               size="lg" 
-              className="bg-gradient-to-r from-cyan-600 to-purple-600 hover:from-cyan-700 hover:to-purple-700 text-white px-12 py-4 text-lg font-semibold"
+              className="bg-white hover:bg-gray-200 text-black px-12 py-4 text-lg font-semibold"
             >
               <Sparkles className="mr-2 h-5 w-5" />
               Start Discovery
@@ -286,7 +286,7 @@ export default function Landing() {
               onClick={() => window.location.href = '/products'}
               variant="outline"
               size="lg"
-              className="border-2 border-white/30 text-white hover:bg-white/10 px-12 py-4 text-lg font-semibold"
+              className="border-2 border-white text-white hover:bg-white hover:text-black px-12 py-4 text-lg font-semibold"
             >
               Explore Products
             </Button>
@@ -295,10 +295,10 @@ export default function Landing() {
       </section>
 
       {/* Footer */}
-      <footer className="relative z-10 border-t border-white/10 bg-black/50 backdrop-blur-sm">
+      <footer className="relative z-10 border-t border-white/10 bg-black/80 backdrop-blur-sm">
         <div className="container mx-auto px-4 py-12 text-center">
           <div className="flex items-center justify-center space-x-2 mb-6">
-            <div className="w-8 h-8 bg-gradient-to-br from-cyan-500 to-purple-500 rounded-lg"></div>
+            <div className="w-8 h-8 bg-gradient-to-br from-gray-400 to-gray-600 rounded-lg"></div>
             <span className="text-2xl font-bold text-white">FashionSense</span>
           </div>
           <p className="text-gray-400 mb-4">The world's most advanced luxury fashion marketplace</p>
