@@ -1,16 +1,27 @@
 import { Button } from "@/components/ui/button";
 import { Link } from "wouter";
+import backgroundVideo from "@assets/asset%2Fe65e1bb40aab843c85f321d399f01b5be7da2ea5d1e727f9775eb192dace9328_1750011009663.mp4";
 
 export default function Hero() {
   return (
     <section className="relative h-96 md:h-[600px] overflow-hidden">
-      {/* Background Image with Overlay */}
+      {/* Background Video with Overlay */}
       <div className="absolute inset-0 bg-gradient-to-r from-black/50 to-transparent z-10"></div>
-      <img
-        src="https://images.unsplash.com/photo-1469334031218-e382a71b716b?ixlib=rb-4.0.3&auto=format&fit=crop&w=2000&h=1200"
-        alt="Luxury fashion model in designer clothing"
+      <video
+        autoPlay
+        muted
+        loop
+        playsInline
         className="w-full h-full object-cover"
-      />
+      >
+        <source src={backgroundVideo} type="video/mp4" />
+        {/* Fallback image for browsers that don't support video */}
+        <img
+          src="https://images.unsplash.com/photo-1469334031218-e382a71b716b?ixlib=rb-4.0.3&auto=format&fit=crop&w=2000&h=1200"
+          alt="Luxury fashion background"
+          className="w-full h-full object-cover"
+        />
+      </video>
       
       {/* Content */}
       <div className="absolute inset-0 flex items-center justify-start z-20">
