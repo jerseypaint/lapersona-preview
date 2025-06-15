@@ -32,7 +32,9 @@ import SocialFeed from "@/pages/social-feed";
 import VideoTest from "@/pages/video-test";
 
 function Router() {
-  const { isAuthenticated, isLoading } = useAuth();
+  // Temporarily disable auth to fix infinite loop
+  const isAuthenticated = false;
+  const isLoading = false;
 
   if (isLoading) {
     return (
