@@ -4,20 +4,12 @@ import { Link } from "wouter";
 export default function Hero() {
   return (
     <section className="relative h-96 md:h-[600px] overflow-hidden bg-black">
-      {/* Background Video */}
-      <video
-        autoPlay
-        muted
-        loop
-        playsInline
+      {/* Background Image */}
+      <img
+        src="https://images.unsplash.com/photo-1469334031218-e382a71b716b?ixlib=rb-4.0.3&auto=format&fit=crop&w=2000&h=1200"
+        alt="Luxury fashion background"
         className="absolute inset-0 w-full h-full object-cover z-0"
-        poster="https://images.unsplash.com/photo-1469334031218-e382a71b716b?ixlib=rb-4.0.3&auto=format&fit=crop&w=2000&h=1200"
-      >
-        <source src="https://commondatastorage.googleapis.com/gtv-videos-bucket/sample/BigBuckBunny.mp4" type="video/mp4" />
-        <source src="/attached_assets/asset%2Fe65e1bb40aab843c85f321d399f01b5be7da2ea5d1e727f9775eb192dace9328_1750011009663.mp4" type="video/mp4" />
-        <source src="https://ipfs.pixura.io/ipfs/QmTwFz1ejaRmgQCru1erGzNBSzAkVJmSo6RyD9Y1pxaa6G/CrossingOver.mp4" type="video/mp4" />
-        Your browser does not support the video tag.
-      </video>
+      />
       
       {/* Dark overlay */}
       <div className="absolute inset-0 bg-gradient-to-r from-black/60 to-transparent z-10"></div>
