@@ -52,6 +52,14 @@ app.use((req, res, next) => {
 (async () => {
   const server = await registerRoutes(app);
 
+  // Seed fashion data on startup
+  try {
+    await seedFashionData();
+    log("Fashion data seeded successfully");
+  } catch (error) {
+    log("Fashion data already exists or seeding failed:", error);
+  }
+
   app.use((err: any, _req: Request, res: Response, _next: NextFunction) => {
     const status = err.status || err.statusCode || 500;
     const message = err.message || "Internal Server Error";
