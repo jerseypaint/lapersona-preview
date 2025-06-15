@@ -2,6 +2,7 @@ import express, { type Request, Response, NextFunction } from "express";
 import { registerRoutes } from "./routes";
 import { setupVite, serveStatic, log } from "./vite";
 import { seedFashionData } from "./seedFashionData";
+import { seedAffiliateData } from "./seedAffiliateData";
 import path from "path";
 
 const app = express();
@@ -58,6 +59,14 @@ app.use((req, res, next) => {
     log("Fashion data seeded successfully");
   } catch (error) {
     log("Fashion data already exists or seeding failed:", error);
+  }
+
+  // Seed affiliate data for revenue tracking
+  try {
+    await seedAffiliateData();
+    log("Affiliate tracking data seeded successfully");
+  } catch (error) {
+    log("Affiliate data seeding failed:", error);
   }
 
   app.use((err: any, _req: Request, res: Response, _next: NextFunction) => {
