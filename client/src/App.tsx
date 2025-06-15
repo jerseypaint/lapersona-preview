@@ -4,6 +4,7 @@ import { QueryClientProvider } from "@tanstack/react-query";
 import { Toaster } from "@/components/ui/toaster";
 import { TooltipProvider } from "@/components/ui/tooltip";
 import { useAuth } from "@/hooks/useAuth";
+import Header from "@/components/header";
 import Home from "@/pages/home";
 import Products from "@/pages/products";
 import ProductDetail from "@/pages/product-detail";
@@ -25,6 +26,8 @@ import SubscriptionCheckout from "@/pages/subscription-checkout";
 import LiveFashionShows from "@/pages/live-fashion-shows";
 import MarketIntelligence from "@/pages/market-intelligence";
 import RevenueOptimization from "@/pages/revenue-optimization";
+import SocialFashionChallenges from "@/pages/social-fashion-challenges";
+import ThreeDFashionStudio from "@/pages/3d-fashion-studio";
 import VideoTest from "@/pages/video-test";
 
 function Router() {
@@ -42,30 +45,42 @@ function Router() {
   }
 
   return (
-    <Switch>
-      {!isAuthenticated ? (
-        <Route path="/" component={Landing} />
-      ) : (
-        <>
-          <Route path="/" component={Home} />
-          <Route path="/profile" component={Profile} />
-          <Route path="/wishlist" component={Wishlist} />
-          <Route path="/price-alerts" component={PriceAlerts} />
-        </>
-      )}
-      <Route path="/products" component={Products} />
-      <Route path="/products/:slug" component={ProductDetail} />
-      <Route path="/virtual-closet" component={VirtualCloset} />
-      <Route path="/virtual-tryon" component={VirtualTryOn} />
-      <Route path="/social-feed" component={SocialFeed} />
-      <Route path="/visual-search" component={VisualSearch} />
-      <Route path="/smart-fabric-scanner" component={SmartFabricScanner} />
-      <Route path="/blockchain-auth" component={BlockchainAuth} />
-      <Route path="/ai-stylist" component={AIStylist} />
-      <Route path="/visual-item-discovery" component={VisualItemDiscovery} />
-      <Route path="/video-test" component={VideoTest} />
-      <Route component={NotFound} />
-    </Switch>
+    <>
+      <Header />
+      <main>
+        <Switch>
+          {!isAuthenticated ? (
+            <Route path="/" component={Landing} />
+          ) : (
+            <>
+              <Route path="/" component={Home} />
+              <Route path="/profile" component={Profile} />
+              <Route path="/wishlist" component={Wishlist} />
+              <Route path="/price-alerts" component={PriceAlerts} />
+            </>
+          )}
+          <Route path="/products" component={Products} />
+          <Route path="/products/:slug" component={ProductDetail} />
+          <Route path="/virtual-closet" component={VirtualCloset} />
+          <Route path="/virtual-tryon" component={VirtualTryOn} />
+          <Route path="/social-feed" component={SocialFeed} />
+          <Route path="/visual-search" component={VisualSearch} />
+          <Route path="/smart-fabric-scanner" component={SmartFabricScanner} />
+          <Route path="/blockchain-auth" component={BlockchainAuth} />
+          <Route path="/ai-stylist" component={AIStylist} />
+          <Route path="/visual-item-discovery" component={VisualItemDiscovery} />
+          <Route path="/advertising-dashboard" component={AdvertisingDashboard} />
+          <Route path="/subscription-checkout" component={SubscriptionCheckout} />
+          <Route path="/live-fashion-shows" component={LiveFashionShows} />
+          <Route path="/market-intelligence" component={MarketIntelligence} />
+          <Route path="/revenue-optimization" component={RevenueOptimization} />
+          <Route path="/social-fashion-challenges" component={SocialFashionChallenges} />
+          <Route path="/3d-fashion-studio" component={ThreeDFashionStudio} />
+          <Route path="/video-test" component={VideoTest} />
+          <Route component={NotFound} />
+        </Switch>
+      </main>
+    </>
   );
 }
 
