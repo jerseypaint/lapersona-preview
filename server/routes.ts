@@ -22,8 +22,13 @@ export async function registerRoutes(app: Express): Promise<Server> {
     try {
       const videoPath = path.join(process.cwd(), 'attached_assets', 'crossing-over.mp4');
       
+      // Set CORS headers for video
+      res.setHeader('Access-Control-Allow-Origin', '*');
+      res.setHeader('Access-Control-Allow-Methods', 'GET, HEAD, OPTIONS');
+      res.setHeader('Access-Control-Allow-Headers', 'Range');
       res.setHeader('Content-Type', 'video/mp4');
       res.setHeader('Accept-Ranges', 'bytes');
+      res.setHeader('Cache-Control', 'public, max-age=3600');
       
       if (!fs.existsSync(videoPath)) {
         return res.status(404).send('Video not found');
@@ -44,6 +49,7 @@ export async function registerRoutes(app: Express): Promise<Server> {
           'Accept-Ranges': 'bytes',
           'Content-Length': chunksize,
           'Content-Type': 'video/mp4',
+          'Access-Control-Allow-Origin': '*',
         });
         
         const stream = fs.createReadStream(videoPath, { start, end });
@@ -52,7 +58,8 @@ export async function registerRoutes(app: Express): Promise<Server> {
         res.writeHead(200, {
           'Content-Length': fileSize,
           'Content-Type': 'video/mp4',
-          'Accept-Ranges': 'bytes'
+          'Accept-Ranges': 'bytes',
+          'Access-Control-Allow-Origin': '*',
         });
         
         const stream = fs.createReadStream(videoPath);
@@ -62,6 +69,14 @@ export async function registerRoutes(app: Express): Promise<Server> {
       console.error('Video serving error:', error);
       res.status(500).send('Server error');
     }
+  });
+
+  // Handle OPTIONS requests for video
+  app.options('/video/crossing-over.mp4', (req, res) => {
+    res.setHeader('Access-Control-Allow-Origin', '*');
+    res.setHeader('Access-Control-Allow-Methods', 'GET, HEAD, OPTIONS');
+    res.setHeader('Access-Control-Allow-Headers', 'Range');
+    res.status(200).end();
   });
 
   // Auth middleware

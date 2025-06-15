@@ -9,10 +9,38 @@ export default function Hero() {
 
   useEffect(() => {
     const video = videoRef.current;
-    if (!video) return;
+    if (!video) {
+      console.log('Video ref not found');
+      return;
+    }
+
+    console.log('Setting up video event listeners');
+    console.log('Video src:', video.src);
+
+    // Test if the video URL is accessible
+    fetch('/video/crossing-over.mp4', { method: 'HEAD' })
+      .then(response => {
+        console.log('Video URL test response:', response.status, response.headers.get('content-type'));
+        if (!response.ok) {
+          console.error('Video URL not accessible:', response.status);
+          setVideoError(true);
+        }
+      })
+      .catch(error => {
+        console.error('Video URL fetch failed:', error);
+        setVideoError(true);
+      });
+
+    const handleLoadStart = () => {
+      console.log('Video load started');
+    };
+
+    const handleLoadedMetadata = () => {
+      console.log('Video metadata loaded');
+    };
 
     const handleLoadedData = () => {
-      console.log('Video loaded successfully');
+      console.log('Video data loaded successfully');
       setVideoLoaded(true);
       video.play().catch((error) => {
         console.error('Video autoplay failed:', error);
@@ -22,6 +50,10 @@ export default function Hero() {
 
     const handleError = (e: Event) => {
       console.error('Video loading error:', e);
+      const videoElement = e.target as HTMLVideoElement;
+      console.error('Video error details:', videoElement?.error);
+      console.error('Video network state:', videoElement?.networkState);
+      console.error('Video ready state:', videoElement?.readyState);
       setVideoError(true);
     };
 
@@ -30,17 +62,28 @@ export default function Hero() {
       setVideoLoaded(true);
     };
 
+    const handleProgress = () => {
+      console.log('Video loading progress');
+    };
+
+    video.addEventListener('loadstart', handleLoadStart);
+    video.addEventListener('loadedmetadata', handleLoadedMetadata);
     video.addEventListener('loadeddata', handleLoadedData);
     video.addEventListener('error', handleError);
     video.addEventListener('canplay', handleCanPlay);
+    video.addEventListener('progress', handleProgress);
 
     // Force load
+    console.log('Forcing video load');
     video.load();
 
     return () => {
+      video.removeEventListener('loadstart', handleLoadStart);
+      video.removeEventListener('loadedmetadata', handleLoadedMetadata);
       video.removeEventListener('loadeddata', handleLoadedData);
       video.removeEventListener('error', handleError);
       video.removeEventListener('canplay', handleCanPlay);
+      video.removeEventListener('progress', handleProgress);
     };
   }, []);
 
