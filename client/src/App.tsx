@@ -27,6 +27,7 @@ import SocialFeed from "@/pages/social-feed";
 // import LiveFashionShows from "@/pages/live-fashion-shows";
 // import MarketIntelligence from "@/pages/market-intelligence";
 import RevenueOptimization from "@/pages/revenue-optimization";
+import AffiliateDashboard from "@/pages/affiliate-dashboard";
 // import SocialFashionChallenges from "@/pages/social-fashion-challenges";
 // import ThreeDFashionStudio from "@/pages/3d-fashion-studio";
 import VideoTest from "@/pages/video-test";

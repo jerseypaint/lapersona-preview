@@ -80,6 +80,51 @@ export async function registerRoutes(app: Express): Promise<Server> {
     res.status(200).end();
   });
 
+  // Affiliate redirect endpoint - BEFORE auth setup
+  app.get('/redirect/:productId/:retailerId', async (req, res) => {
+    try {
+      const productId = parseInt(req.params.productId);
+      const retailerId = parseInt(req.params.retailerId);
+      
+      // Get product and retailer info
+      const product = await storage.getProduct(productId);
+      if (!product) {
+        return res.status(404).send('Product not found');
+      }
+      
+      const retailer = product.retailers.find(r => r.retailerId === retailerId);
+      if (!retailer) {
+        return res.status(404).send('Retailer not found for this product');
+      }
+      
+      // Track the affiliate click
+      try {
+        await storage.recordInteraction({
+          productId,
+          userId: req.user?.claims?.sub || 'anonymous',
+          interactionType: 'affiliate_click',
+          metadata: {
+            retailerId,
+            retailerName: retailer.retailer.name,
+            price: retailer.price,
+            url: retailer.url
+          }
+        });
+      } catch (error) {
+        console.log('Failed to track interaction:', error);
+      }
+      
+      // Redirect to retailer with tracking
+      const trackingUrl = retailer.url + (retailer.url.includes('?') ? '&' : '?') + 
+        `utm_source=fashionsense&utm_medium=affiliate&utm_campaign=product_${productId}`;
+      
+      res.redirect(302, trackingUrl);
+    } catch (error) {
+      console.error('Redirect error:', error);
+      res.status(500).send('Redirect failed');
+    }
+  });
+
   // Auth middleware
   await setupAuth(app);
 

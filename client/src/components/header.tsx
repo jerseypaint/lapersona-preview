@@ -36,22 +36,23 @@ export default function Header({ onSearch }: HeaderProps) {
 
   const navigationCategories = {
     "Luxury Categories": [
-      { name: "Handbags", path: "/products?category=handbags" },
-      { name: "Shoes", path: "/products?category=shoes" },
-      { name: "Clothing", path: "/products?category=clothing" },
-      { name: "Jewelry", path: "/products?category=jewelry" },
-      { name: "Sunglasses", path: "/products?category=sunglasses" },
-      { name: "Watches", path: "/products?category=watches" },
+      { name: "Handbags", path: "/products?categorySlug=luxury-handbags" },
+      { name: "Shoes", path: "/products?categorySlug=designer-shoes" },
+      { name: "Clothing", path: "/products?categorySlug=luxury-clothing" },
+      { name: "Jewelry", path: "/products?categorySlug=fine-jewelry" },
+      { name: "Sunglasses", path: "/products?categorySlug=designer-sunglasses" },
+      { name: "Watches", path: "/products?categorySlug=luxury-watches" },
     ],
     "Designer Collections": [
-      { name: "Women's", path: "/products?category=womens" },
-      { name: "Men's", path: "/products?category=mens" },
-      { name: "Accessories", path: "/products?category=accessories" },
-      { name: "Beauty", path: "/products?category=beauty" },
+      { name: "Women's", path: "/products?categorySlug=womens-luxury" },
+      { name: "Men's", path: "/products?categorySlug=mens-luxury" },
+      { name: "Accessories", path: "/products?categorySlug=luxury-accessories" },
+      { name: "Beauty", path: "/products?categorySlug=beauty-cosmetics" },
       { name: "All Products", path: "/products" },
     ],
     "AI & Tech": [
       { name: "AI Stylist", path: "/ai-stylist" },
+      { name: "Affiliate Dashboard", path: "/affiliate-dashboard" },
       { name: "Virtual Try-On", path: "/virtual-tryon" },
       { name: "Visual Search", path: "/visual-search" },
       { name: "Smart Scanner", path: "/smart-fabric-scanner" },
