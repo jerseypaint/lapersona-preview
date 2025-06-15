@@ -79,6 +79,7 @@ function Router() {
           {/* <Route path="/live-fashion-shows" component={LiveFashionShows} /> */}
           {/* <Route path="/market-intelligence" component={MarketIntelligence} /> */}
           <Route path="/revenue-optimization" component={RevenueOptimization} />
+          <Route path="/affiliate-dashboard" component={AffiliateDashboard} />
           {/* <Route path="/social-fashion-challenges" component={SocialFashionChallenges} /> */}
           {/* <Route path="/3d-fashion-studio" component={ThreeDFashionStudio} /> */}
           <Route path="/video-test" component={VideoTest} />
