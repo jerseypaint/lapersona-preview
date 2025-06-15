@@ -11,34 +11,39 @@ export default function Hero() {
     if (!video) return;
 
     const handleCanPlay = () => {
-      console.log("Video can play");
       setVideoLoaded(true);
-      video.play().catch((error) => {
-        console.error("Video play failed:", error);
-      });
+      // Force play for autoplay with user interaction fallback
+      const playPromise = video.play();
+      if (playPromise !== undefined) {
+        playPromise.catch((error) => {
+          console.warn("Autoplay prevented, user interaction required:", error);
+        });
+      }
     };
 
     const handleError = (e: Event) => {
-      console.error("Video error:", e);
       const target = e.target as HTMLVideoElement;
       if (target?.error) {
-        console.error("Video error details:", target.error);
+        console.error("Video error:", target.error.message);
       }
       setVideoError(true);
     };
 
-    const handleLoadStart = () => {
-      console.log("Video load started");
+    const handleLoadedData = () => {
+      setVideoLoaded(true);
     };
 
     video.addEventListener('canplay', handleCanPlay);
+    video.addEventListener('loadeddata', handleLoadedData);
     video.addEventListener('error', handleError);
-    video.addEventListener('loadstart', handleLoadStart);
+
+    // Attempt to load the video
+    video.load();
 
     return () => {
       video.removeEventListener('canplay', handleCanPlay);
+      video.removeEventListener('loadeddata', handleLoadedData);
       video.removeEventListener('error', handleError);
-      video.removeEventListener('loadstart', handleLoadStart);
     };
   }, []);
 

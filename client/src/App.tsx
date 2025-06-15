@@ -16,18 +16,19 @@ import NotFound from "@/pages/not-found";
 import VirtualCloset from "@/pages/virtual-closet";
 import VirtualTryOn from "@/pages/virtual-tryon";
 import SocialFeed from "@/pages/social-feed";
-import VisualSearch from "@/pages/visual-search";
-import SmartFabricScanner from "@/pages/smart-fabric-scanner";
-import BlockchainAuth from "@/pages/blockchain-auth";
-import AIStylist from "@/pages/ai-stylist";
-import VisualItemDiscovery from "@/pages/visual-item-discovery";
-import AdvertisingDashboard from "@/pages/advertising-dashboard";
-import SubscriptionCheckout from "@/pages/subscription-checkout";
-import LiveFashionShows from "@/pages/live-fashion-shows";
-import MarketIntelligence from "@/pages/market-intelligence";
-import RevenueOptimization from "@/pages/revenue-optimization";
-import SocialFashionChallenges from "@/pages/social-fashion-challenges";
-import ThreeDFashionStudio from "@/pages/3d-fashion-studio";
+// Temporarily disabled to fix import errors
+// import VisualSearch from "@/pages/visual-search";
+// import SmartFabricScanner from "@/pages/smart-fabric-scanner";
+// import BlockchainAuth from "@/pages/blockchain-auth";
+// import AIStylist from "@/pages/ai-stylist";
+// import VisualItemDiscovery from "@/pages/visual-item-discovery";
+// import AdvertisingDashboard from "@/pages/advertising-dashboard";
+// import SubscriptionCheckout from "@/pages/subscription-checkout";
+// import LiveFashionShows from "@/pages/live-fashion-shows";
+// import MarketIntelligence from "@/pages/market-intelligence";
+// import RevenueOptimization from "@/pages/revenue-optimization";
+// import SocialFashionChallenges from "@/pages/social-fashion-challenges";
+// import ThreeDFashionStudio from "@/pages/3d-fashion-studio";
 import VideoTest from "@/pages/video-test";
 
 function Router() {
@@ -64,18 +65,19 @@ function Router() {
           <Route path="/virtual-closet" component={VirtualCloset} />
           <Route path="/virtual-tryon" component={VirtualTryOn} />
           <Route path="/social-feed" component={SocialFeed} />
-          <Route path="/visual-search" component={VisualSearch} />
-          <Route path="/smart-fabric-scanner" component={SmartFabricScanner} />
-          <Route path="/blockchain-auth" component={BlockchainAuth} />
-          <Route path="/ai-stylist" component={AIStylist} />
-          <Route path="/visual-item-discovery" component={VisualItemDiscovery} />
-          <Route path="/advertising-dashboard" component={AdvertisingDashboard} />
-          <Route path="/subscription-checkout" component={SubscriptionCheckout} />
-          <Route path="/live-fashion-shows" component={LiveFashionShows} />
-          <Route path="/market-intelligence" component={MarketIntelligence} />
-          <Route path="/revenue-optimization" component={RevenueOptimization} />
-          <Route path="/social-fashion-challenges" component={SocialFashionChallenges} />
-          <Route path="/3d-fashion-studio" component={ThreeDFashionStudio} />
+          {/* Temporarily disabled - import error fix in progress */}
+          {/* <Route path="/visual-search" component={VisualSearch} /> */}
+          {/* <Route path="/smart-fabric-scanner" component={SmartFabricScanner} /> */}
+          {/* <Route path="/blockchain-auth" component={BlockchainAuth} /> */}
+          {/* <Route path="/ai-stylist" component={AIStylist} /> */}
+          {/* <Route path="/visual-item-discovery" component={VisualItemDiscovery} /> */}
+          {/* <Route path="/advertising-dashboard" component={AdvertisingDashboard} /> */}
+          {/* <Route path="/subscription-checkout" component={SubscriptionCheckout} /> */}
+          {/* <Route path="/live-fashion-shows" component={LiveFashionShows} /> */}
+          {/* <Route path="/market-intelligence" component={MarketIntelligence} /> */}
+          {/* <Route path="/revenue-optimization" component={RevenueOptimization} /> */}
+          {/* <Route path="/social-fashion-challenges" component={SocialFashionChallenges} /> */}
+          {/* <Route path="/3d-fashion-studio" component={ThreeDFashionStudio} /> */}
           <Route path="/video-test" component={VideoTest} />
           <Route component={NotFound} />
         </Switch>
