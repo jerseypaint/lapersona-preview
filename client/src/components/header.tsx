@@ -5,6 +5,9 @@ import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Badge } from "@/components/ui/badge";
 import { Sheet, SheetContent, SheetTrigger } from "@/components/ui/sheet";
+import { useAuth } from "@/hooks/useAuth";
+import { Avatar, AvatarFallback, AvatarImage } from "@/components/ui/avatar";
+import { DropdownMenu, DropdownMenuContent, DropdownMenuItem, DropdownMenuTrigger } from "@/components/ui/dropdown-menu";
 
 interface HeaderProps {
   onSearch?: (query: string) => void;
@@ -14,6 +17,7 @@ export default function Header({ onSearch }: HeaderProps) {
   const [searchQuery, setSearchQuery] = useState("");
   const [isMenuOpen, setIsMenuOpen] = useState(false);
   const [location] = useLocation();
+  const { user, isAuthenticated } = useAuth();
 
   const handleSearch = (e: React.FormEvent) => {
     e.preventDefault();
@@ -102,35 +106,71 @@ export default function Header({ onSearch }: HeaderProps) {
             </Sheet>
 
             {/* Desktop Icons */}
-            <div className="hidden sm:flex items-center space-x-4">
-              <Button variant="ghost" size="icon" className="relative">
-                <Heart className="h-5 w-5" />
-                <Badge
-                  variant="secondary"
-                  className="absolute -top-2 -right-2 bg-premium-gold text-luxury-black text-xs h-5 w-5 flex items-center justify-center p-0"
-                >
-                  3
-                </Badge>
-              </Button>
+            {isAuthenticated && (
+              <div className="hidden sm:flex items-center space-x-4">
+                <Link href="/wishlist">
+                  <Button variant="ghost" size="icon" className="relative">
+                    <Heart className="h-5 w-5" />
+                  </Button>
+                </Link>
 
-              <Button variant="ghost" size="icon" className="relative">
-                <Bell className="h-5 w-5" />
-                <Badge
-                  variant="destructive"
-                  className="absolute -top-2 -right-2 text-xs h-5 w-5 flex items-center justify-center p-0"
-                >
-                  2
-                </Badge>
-              </Button>
+                <Link href="/price-alerts">
+                  <Button variant="ghost" size="icon" className="relative">
+                    <Bell className="h-5 w-5" />
+                  </Button>
+                </Link>
 
-              <Button variant="ghost" size="icon">
-                <ShoppingBag className="h-5 w-5" />
-              </Button>
-            </div>
+                <Button variant="ghost" size="icon">
+                  <ShoppingBag className="h-5 w-5" />
+                </Button>
+              </div>
+            )}
 
-            <Button className="bg-luxury-black text-white hover:bg-gray-800 rounded-full px-6">
-              Sign In
-            </Button>
+            {/* User Menu */}
+            {isAuthenticated ? (
+              <DropdownMenu>
+                <DropdownMenuTrigger asChild>
+                  <Button variant="ghost" className="relative h-8 w-8 rounded-full">
+                    <Avatar className="h-8 w-8">
+                      <AvatarImage src={user?.profileImageUrl || ""} />
+                      <AvatarFallback>
+                        {user?.firstName?.[0]}{user?.lastName?.[0]}
+                      </AvatarFallback>
+                    </Avatar>
+                  </Button>
+                </DropdownMenuTrigger>
+                <DropdownMenuContent className="w-56" align="end" forceMount>
+                  <Link href="/profile">
+                    <DropdownMenuItem>
+                      <User className="mr-2 h-4 w-4" />
+                      Profile
+                    </DropdownMenuItem>
+                  </Link>
+                  <Link href="/wishlist">
+                    <DropdownMenuItem>
+                      <Heart className="mr-2 h-4 w-4" />
+                      Wishlist
+                    </DropdownMenuItem>
+                  </Link>
+                  <Link href="/price-alerts">
+                    <DropdownMenuItem>
+                      <Bell className="mr-2 h-4 w-4" />
+                      Price Alerts
+                    </DropdownMenuItem>
+                  </Link>
+                  <DropdownMenuItem onClick={() => window.location.href = '/api/logout'}>
+                    Sign Out
+                  </DropdownMenuItem>
+                </DropdownMenuContent>
+              </DropdownMenu>
+            ) : (
+              <Button 
+                onClick={() => window.location.href = '/api/login'}
+                className="bg-black text-white hover:bg-gray-800 rounded-full px-6"
+              >
+                Sign In
+              </Button>
+            )}
           </div>
         </div>
       </div>
