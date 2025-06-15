@@ -17,6 +17,50 @@ import {
 } from "@shared/schema";
 
 export async function registerRoutes(app: Express): Promise<Server> {
+  // Serve the crossing over video directly - BEFORE auth setup
+  app.get('/video/crossing-over.mp4', (req, res) => {
+    const path = require('path');
+    const fs = require('fs');
+    const videoPath = path.join(process.cwd(), 'attached_assets', 'crossing-over.mp4');
+    
+    res.setHeader('Content-Type', 'video/mp4');
+    res.setHeader('Accept-Ranges', 'bytes');
+    
+    if (!fs.existsSync(videoPath)) {
+      return res.status(404).send('Video not found');
+    }
+
+    const stat = fs.statSync(videoPath);
+    const fileSize = stat.size;
+    const range = req.headers.range;
+
+    if (range) {
+      const parts = range.replace(/bytes=/, "").split("-");
+      const start = parseInt(parts[0], 10);
+      const end = parts[1] ? parseInt(parts[1], 10) : fileSize - 1;
+      const chunksize = (end - start) + 1;
+      
+      res.writeHead(206, {
+        'Content-Range': `bytes ${start}-${end}/${fileSize}`,
+        'Accept-Ranges': 'bytes',
+        'Content-Length': chunksize,
+        'Content-Type': 'video/mp4',
+      });
+      
+      const stream = fs.createReadStream(videoPath, { start, end });
+      stream.pipe(res);
+    } else {
+      res.writeHead(200, {
+        'Content-Length': fileSize,
+        'Content-Type': 'video/mp4',
+        'Accept-Ranges': 'bytes'
+      });
+      
+      const stream = fs.createReadStream(videoPath);
+      stream.pipe(res);
+    }
+  });
+
   // Auth middleware
   await setupAuth(app);
 
