@@ -103,6 +103,21 @@ export default function RevolutionaryFeatures() {
         "Counterfeit detection",
         "Investment tracking"
       ]
+    },
+    {
+      id: "visual-item-discovery",
+      title: "Visual Item Discovery",
+      description: "Upload any internet picture and identify every fashion item with AI recognition",
+      icon: Sparkles,
+      href: "/visual-item-discovery",
+      badge: "Revolutionary",
+      badgeColor: "bg-gradient-to-r from-purple-500 to-pink-500",
+      highlights: [
+        "Universal image sourcing",
+        "Multi-item detection",
+        "Brand identification",
+        "Instant product matching"
+      ]
     }
   ];
 

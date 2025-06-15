@@ -19,6 +19,7 @@ import VisualSearch from "@/pages/visual-search";
 import SmartFabricScanner from "@/pages/smart-fabric-scanner";
 import BlockchainAuth from "@/pages/blockchain-auth";
 import AIStylist from "@/pages/ai-stylist";
+import VisualItemDiscovery from "@/pages/visual-item-discovery";
 
 function Router() {
   const { isAuthenticated, isLoading } = useAuth();
@@ -55,6 +56,7 @@ function Router() {
       <Route path="/smart-fabric-scanner" component={SmartFabricScanner} />
       <Route path="/blockchain-auth" component={BlockchainAuth} />
       <Route path="/ai-stylist" component={AIStylist} />
+      <Route path="/visual-item-discovery" component={VisualItemDiscovery} />
       <Route component={NotFound} />
     </Switch>
   );
