@@ -192,6 +192,105 @@ export const aiRecommendations = pgTable("ai_recommendations", {
   createdAt: timestamp("created_at").defaultNow(),
 });
 
+// Advertising and monetization tables
+export const advertisingCampaigns = pgTable("advertising_campaigns", {
+  id: serial("id").primaryKey(),
+  name: varchar("name").notNull(),
+  brandId: integer("brand_id").notNull(),
+  budget: decimal("budget", { precision: 10, scale: 2 }).notNull(),
+  spent: decimal("spent", { precision: 10, scale: 2 }).default("0"),
+  impressions: integer("impressions").default(0),
+  clicks: integer("clicks").default(0),
+  conversions: integer("conversions").default(0),
+  revenue: decimal("revenue", { precision: 10, scale: 2 }).default("0"),
+  status: varchar("status").notNull().default("active"),
+  startDate: timestamp("start_date").notNull(),
+  endDate: timestamp("end_date").notNull(),
+  targetAudience: json("target_audience"),
+  adPlacements: text("ad_placements").array(),
+  createdAt: timestamp("created_at").defaultNow(),
+  updatedAt: timestamp("updated_at").defaultNow(),
+});
+
+export const affiliatePrograms = pgTable("affiliate_programs", {
+  id: serial("id").primaryKey(),
+  partnerId: integer("partner_id").notNull(),
+  commissionRate: decimal("commission_rate", { precision: 5, scale: 2 }).notNull(),
+  trackingCode: varchar("tracking_code").unique().notNull(),
+  status: varchar("status").notNull().default("active"),
+  terms: text("terms"),
+  paymentSchedule: varchar("payment_schedule").notNull(),
+  minimumPayout: decimal("minimum_payout", { precision: 8, scale: 2 }),
+  createdAt: timestamp("created_at").defaultNow(),
+});
+
+export const affiliateTransactions = pgTable("affiliate_transactions", {
+  id: serial("id").primaryKey(),
+  affiliateProgramId: integer("affiliate_program_id").notNull(),
+  productId: integer("product_id").notNull(),
+  userId: varchar("user_id"),
+  saleAmount: decimal("sale_amount", { precision: 10, scale: 2 }).notNull(),
+  commissionAmount: decimal("commission_amount", { precision: 8, scale: 2 }).notNull(),
+  transactionId: varchar("transaction_id").unique().notNull(),
+  status: varchar("status").notNull().default("pending"),
+  createdAt: timestamp("created_at").defaultNow(),
+});
+
+export const premiumSubscriptions = pgTable("premium_subscriptions", {
+  id: serial("id").primaryKey(),
+  userId: varchar("user_id").notNull(),
+  tier: varchar("tier").notNull(),
+  price: decimal("price", { precision: 8, scale: 2 }).notNull(),
+  status: varchar("status").notNull().default("active"),
+  stripeSubscriptionId: varchar("stripe_subscription_id").unique(),
+  currentPeriodStart: timestamp("current_period_start").notNull(),
+  currentPeriodEnd: timestamp("current_period_end").notNull(),
+  features: json("features"),
+  createdAt: timestamp("created_at").defaultNow(),
+  updatedAt: timestamp("updated_at").defaultNow(),
+});
+
+export const adPlacements = pgTable("ad_placements", {
+  id: serial("id").primaryKey(),
+  name: varchar("name").notNull(),
+  location: varchar("location").notNull(),
+  size: varchar("size").notNull(),
+  basePrice: decimal("base_price", { precision: 8, scale: 2 }).notNull(),
+  impressions: integer("impressions").default(0),
+  clicks: integer("clicks").default(0),
+  revenue: decimal("revenue", { precision: 10, scale: 2 }).default("0"),
+  isActive: boolean("is_active").default(true),
+  targetingOptions: json("targeting_options"),
+  createdAt: timestamp("created_at").defaultNow(),
+});
+
+export const sponsoredContent = pgTable("sponsored_content", {
+  id: serial("id").primaryKey(),
+  campaignId: integer("campaign_id").notNull(),
+  contentType: varchar("content_type").notNull(),
+  title: varchar("title").notNull(),
+  description: text("description"),
+  imageUrl: varchar("image_url"),
+  targetUrl: varchar("target_url").notNull(),
+  impressions: integer("impressions").default(0),
+  clicks: integer("clicks").default(0),
+  engagements: integer("engagements").default(0),
+  isActive: boolean("is_active").default(true),
+  createdAt: timestamp("created_at").defaultNow(),
+});
+
+export const revenueAnalytics = pgTable("revenue_analytics", {
+  id: serial("id").primaryKey(),
+  date: timestamp("date").notNull(),
+  source: varchar("source").notNull(),
+  revenue: decimal("revenue", { precision: 10, scale: 2 }).notNull(),
+  impressions: integer("impressions").default(0),
+  clicks: integer("clicks").default(0),
+  conversions: integer("conversions").default(0),
+  metadata: json("metadata"),
+  createdAt: timestamp("created_at").defaultNow(),
+});
+
 // Schemas
 export const insertBrandSchema = createInsertSchema(brands).omit({ id: true });
 export const insertRetailerSchema = createInsertSchema(retailers).omit({ id: true });
@@ -203,6 +302,13 @@ export const insertWishlistSchema = createInsertSchema(wishlist).omit({ id: true
 export const insertPriceAlertSchema = createInsertSchema(priceAlerts).omit({ id: true, createdAt: true });
 export const insertUserInteractionSchema = createInsertSchema(userInteractions).omit({ id: true, createdAt: true });
 export const insertOutfitSuggestionSchema = createInsertSchema(outfitSuggestions).omit({ id: true, createdAt: true });
+export const insertAdvertisingCampaignSchema = createInsertSchema(advertisingCampaigns).omit({ id: true, createdAt: true, updatedAt: true });
+export const insertAffiliateProgramSchema = createInsertSchema(affiliatePrograms).omit({ id: true, createdAt: true });
+export const insertAffiliateTransactionSchema = createInsertSchema(affiliateTransactions).omit({ id: true, createdAt: true });
+export const insertPremiumSubscriptionSchema = createInsertSchema(premiumSubscriptions).omit({ id: true, createdAt: true, updatedAt: true });
+export const insertAdPlacementSchema = createInsertSchema(adPlacements).omit({ id: true, createdAt: true });
+export const insertSponsoredContentSchema = createInsertSchema(sponsoredContent).omit({ id: true, createdAt: true });
+export const insertRevenueAnalyticsSchema = createInsertSchema(revenueAnalytics).omit({ id: true, createdAt: true });
 
 // User authentication types
 export type UpsertUser = typeof users.$inferInsert;
@@ -231,6 +337,22 @@ export type InsertOutfitSuggestion = z.infer<typeof insertOutfitSuggestionSchema
 export type UserPurchaseHistory = typeof userPurchaseHistory.$inferSelect;
 export type PriceHistoryLog = typeof priceHistoryLog.$inferSelect;
 export type AIRecommendation = typeof aiRecommendations.$inferSelect;
+
+// Advertising and monetization types
+export type AdvertisingCampaign = typeof advertisingCampaigns.$inferSelect;
+export type InsertAdvertisingCampaign = z.infer<typeof insertAdvertisingCampaignSchema>;
+export type AffiliateProgram = typeof affiliatePrograms.$inferSelect;
+export type InsertAffiliateProgram = z.infer<typeof insertAffiliateProgramSchema>;
+export type AffiliateTransaction = typeof affiliateTransactions.$inferSelect;
+export type InsertAffiliateTransaction = z.infer<typeof insertAffiliateTransactionSchema>;
+export type PremiumSubscription = typeof premiumSubscriptions.$inferSelect;
+export type InsertPremiumSubscription = z.infer<typeof insertPremiumSubscriptionSchema>;
+export type AdPlacement = typeof adPlacements.$inferSelect;
+export type InsertAdPlacement = z.infer<typeof insertAdPlacementSchema>;
+export type SponsoredContent = typeof sponsoredContent.$inferSelect;
+export type InsertSponsoredContent = z.infer<typeof insertSponsoredContentSchema>;
+export type RevenueAnalytics = typeof revenueAnalytics.$inferSelect;
+export type InsertRevenueAnalytics = z.infer<typeof insertRevenueAnalyticsSchema>;
 
 // Enhanced types for API responses
 export type ProductWithDetails = Product & {
