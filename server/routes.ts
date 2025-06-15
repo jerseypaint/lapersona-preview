@@ -1548,6 +1548,106 @@ export async function registerRoutes(app: Express): Promise<Server> {
     }
   });
 
+  // Affiliate tracking routes (Lyst-style monetization)
+  app.post("/api/affiliate/generate-link", async (req, res) => {
+    try {
+      const { productId, retailerId, originalUrl, clickId, sessionId, fingerprint } = req.body;
+      
+      // Get retailer commission rate
+      const retailer = await storage.getRetailer(retailerId);
+      if (!retailer) {
+        return res.status(404).json({ message: "Retailer not found" });
+      }
+      
+      const commissionRate = retailer.apiIntegration?.commission || 20; // Default 20%
+      
+      // Generate tracking URL with affiliate parameters
+      const trackingParams = new URLSearchParams({
+        fs_click: clickId,
+        fs_product: productId.toString(),
+        fs_retailer: retailerId.toString(),
+        fs_commission: commissionRate.toString(),
+        utm_source: 'fashionsense',
+        utm_medium: 'affiliate',
+        utm_campaign: 'product_discovery'
+      });
+      
+      const trackingUrl = `${originalUrl}${originalUrl.includes('?') ? '&' : '?'}${trackingParams.toString()}`;
+      
+      res.json({
+        originalUrl,
+        trackingUrl,
+        clickId,
+        commissionRate,
+        retailerName: retailer.name
+      });
+    } catch (error) {
+      console.error("Error generating affiliate link:", error);
+      res.status(500).json({ message: "Failed to generate tracking link" });
+    }
+  });
+
+  app.post("/api/affiliate/track-click", async (req, res) => {
+    try {
+      const { productId, retailerId, clickId, sessionId, fingerprint, referrerUrl, deviceInfo } = req.body;
+      
+      // Record click for attribution
+      await storage.recordInteraction({
+        productId,
+        userId: req.user?.claims?.sub || null,
+        interactionType: 'affiliate_click',
+        metadata: {
+          clickId,
+          retailerId,
+          sessionId,
+          fingerprint,
+          referrerUrl,
+          deviceInfo,
+          timestamp: new Date().toISOString()
+        }
+      });
+      
+      res.json({ success: true, clickId });
+    } catch (error) {
+      console.error("Error tracking click:", error);
+      res.status(500).json({ message: "Failed to track click" });
+    }
+  });
+
+  app.get("/api/affiliate/commission-rates", async (req, res) => {
+    try {
+      const { categoryId } = req.query;
+      const retailers = await storage.getRetailers();
+      
+      // Return commission rates by retailer
+      const commissionRates: Record<number, number> = {};
+      retailers.forEach(retailer => {
+        commissionRates[retailer.id] = retailer.apiIntegration?.commission || 20;
+      });
+      
+      res.json(commissionRates);
+    } catch (error) {
+      console.error("Error fetching commission rates:", error);
+      res.status(500).json({ message: "Failed to fetch commission rates" });
+    }
+  });
+
+  app.post("/api/affiliate/track-conversion", async (req, res) => {
+    try {
+      const { clickId, saleAmount, orderId } = req.body;
+      
+      // Find the original click interaction
+      // In a real implementation, you'd query affiliate_transactions table
+      // For now, we'll log the conversion
+      console.log("Conversion tracked:", { clickId, saleAmount, orderId });
+      
+      res.json({ success: true, conversionId: `conv_${Date.now()}` });
+    } catch (error) {
+      console.error("Error tracking conversion:", error);
+      res.status(500).json({ message: "Failed to track conversion" });
+    }
+  });
+
   // Search route
   app.get("/api/search", async (req, res) => {
     try {

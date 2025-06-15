@@ -1,122 +1,227 @@
 import { useState } from "react";
-import { ProductWithDetails } from "@/lib/types";
-import { Card, CardContent } from "@/components/ui/card";
+import { Heart, ExternalLink, ShoppingBag, Star, TrendingUp } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { Badge } from "@/components/ui/badge";
-import { Heart, Star, Store } from "lucide-react";
-import { Link } from "wouter";
+import { Card, CardContent } from "@/components/ui/card";
+import { useToast } from "@/hooks/use-toast";
+import { affiliateTracker, type TrackingLink } from "@/lib/affiliateTracking";
+import { apiRequest } from "@/lib/queryClient";
+import type { ProductWithDetails } from "@shared/schema";
 
 interface ProductCardProps {
   product: ProductWithDetails;
+  onWishlistToggle?: (productId: number, isWishlisted: boolean) => void;
+  showAffiliateInfo?: boolean;
 }
 
-export default function ProductCard({ product }: ProductCardProps) {
-  const [isWishlisted, setIsWishlisted] = useState(false);
+export default function ProductCard({ product, onWishlistToggle, showAffiliateInfo = false }: ProductCardProps) {
+  const [isWishlistLoading, setIsWishlistLoading] = useState(false);
+  const [trackingLinks, setTrackingLinks] = useState<Record<number, TrackingLink>>({});
+  const { toast } = useToast();
 
-  const handleWishlistToggle = (e: React.MouseEvent) => {
-    e.preventDefault();
-    e.stopPropagation();
-    setIsWishlisted(!isWishlisted);
+  const handleWishlistToggle = async () => {
+    setIsWishlistLoading(true);
+    try {
+      if (product.isWishlisted) {
+        await apiRequest("DELETE", `/api/wishlist/${product.id}`);
+        onWishlistToggle?.(product.id, false);
+        toast({
+          title: "Removed from wishlist",
+          description: `${product.name} has been removed from your wishlist.`,
+        });
+      } else {
+        await apiRequest("POST", "/api/wishlist", { productId: product.id });
+        onWishlistToggle?.(product.id, true);
+        toast({
+          title: "Added to wishlist",
+          description: `${product.name} has been added to your wishlist.`,
+        });
+      }
+    } catch (error: any) {
+      toast({
+        title: "Error",
+        description: error.message || "Failed to update wishlist",
+        variant: "destructive",
+      });
+    } finally {
+      setIsWishlistLoading(false);
+    }
   };
 
-  const getBestPrice = () => {
-    return product.retailers.reduce((best, current) => 
-      parseFloat(current.price) < parseFloat(best.price) ? current : best
-    );
+  // Generate affiliate tracking links for each retailer
+  const handleBuyClick = async (retailerId: number, originalUrl: string) => {
+    try {
+      // Check if we already have a tracking link for this retailer
+      if (!trackingLinks[retailerId]) {
+        const trackingLink = await affiliateTracker.generateTrackingLink(
+          product.id,
+          retailerId,
+          originalUrl
+        );
+        setTrackingLinks(prev => ({ ...prev, [retailerId]: trackingLink }));
+      }
+
+      const link = trackingLinks[retailerId];
+      await affiliateTracker.redirectToRetailer(link, product.id, retailerId);
+      
+      if (showAffiliateInfo) {
+        toast({
+          title: "Affiliate Link Generated",
+          description: `Commission: ${link.commissionRate}% from ${link.retailerName}`,
+          duration: 2000,
+        });
+      }
+    } catch (error) {
+      console.error("Error generating affiliate link:", error);
+      // Fallback to direct link if affiliate tracking fails
+      window.open(originalUrl, '_blank');
+    }
   };
 
-  const bestPrice = getBestPrice();
-  const hasDiscount = bestPrice.isOnSale && bestPrice.originalPrice;
+  const primaryRetailer = product.retailers[0];
+  const hasMultipleRetailers = product.retailers.length > 1;
 
   return (
-    <Link href={`/products/${product.slug}`}>
-      <Card className="group bg-white rounded-lg overflow-hidden shadow-sm hover:shadow-xl transition-all duration-300 cursor-pointer hover-lift">
-        <div className="relative overflow-hidden">
+    <Card className="group hover:shadow-lg transition-all duration-300 border-0 bg-white/80 backdrop-blur-sm">
+      <div className="relative">
+        {/* Product Image */}
+        <div className="aspect-[3/4] overflow-hidden rounded-t-lg">
           <img
-            src={product.images[0] || "https://images.unsplash.com/photo-1441986300917-64674bd600d8?ixlib=rb-4.0.3"}
+            src={product.imageUrl || "/api/placeholder/300/400"}
             alt={product.name}
-            className="w-full h-64 object-cover group-hover:scale-105 transition-transform duration-300"
+            className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-300"
           />
           
-          {/* Wishlist Button */}
-          <Button
-            variant="ghost"
-            size="icon"
-            className="absolute top-3 right-3 bg-white/80 rounded-full opacity-0 group-hover:opacity-100 transition-opacity"
-            onClick={handleWishlistToggle}
-          >
-            <Heart
-              className={`h-4 w-4 ${
-                isWishlisted ? "fill-red-500 text-red-500" : "text-gray-700"
-              }`}
-            />
-          </Button>
-
-          {/* Badges */}
-          <div className="absolute bottom-3 left-3 flex flex-col gap-1">
-            {hasDiscount && (
-              <Badge className="bg-premium-gold text-luxury-black text-xs font-semibold">
-                -{Math.round((1 - parseFloat(bestPrice.price) / parseFloat(bestPrice.originalPrice!)) * 100)}%
-              </Badge>
-            )}
-            {product.isNew && (
-              <Badge variant="destructive" className="text-xs font-semibold">
-                New In
-              </Badge>
-            )}
+          {/* Overlay Badges */}
+          <div className="absolute top-3 left-3 flex flex-col gap-2">
             {product.isTrending && (
-              <Badge variant="secondary" className="bg-blue-100 text-blue-800 text-xs font-semibold">
+              <Badge variant="secondary" className="bg-purple-100 text-purple-700 border-purple-200">
+                <TrendingUp className="w-3 h-3 mr-1" />
                 Trending
               </Badge>
             )}
-          </div>
-        </div>
-
-        <CardContent className="p-4">
-          {/* Brand and Rating */}
-          <div className="flex items-center justify-between mb-2">
-            <span className="text-xs text-gray-500 uppercase tracking-wide font-medium">
-              {product.brand.name}
-            </span>
-            <div className="flex items-center text-xs text-gray-400">
-              <Star className="h-3 w-3 text-yellow-400 mr-1 fill-current" />
-              {product.rating} ({product.reviewCount})
-            </div>
-          </div>
-
-          {/* Product Name */}
-          <h3 className="font-semibold text-gray-900 mb-2 line-clamp-2">
-            {product.name}
-          </h3>
-
-          {/* Pricing */}
-          <div className="flex items-center justify-between mb-3">
-            <div className="flex items-center space-x-2">
-              <span className="text-lg font-bold text-gray-900">
-                ${bestPrice.price}
-              </span>
-              {hasDiscount && (
-                <span className="text-sm text-gray-500 line-through">
-                  ${bestPrice.originalPrice}
-                </span>
-              )}
-            </div>
-            
-            {/* Price Status */}
-            {parseFloat(product.minPrice) === parseFloat(bestPrice.price) && (
-              <Badge variant="secondary" className="bg-green-100 text-green-800 text-xs">
-                Best Price
+            {product.isNew && (
+              <Badge variant="secondary" className="bg-green-100 text-green-700 border-green-200">
+                New
+              </Badge>
+            )}
+            {showAffiliateInfo && primaryRetailer && (
+              <Badge variant="secondary" className="bg-orange-100 text-orange-700 border-orange-200">
+                {primaryRetailer.retailer.apiIntegration?.commission || 20}% Commission
               </Badge>
             )}
           </div>
 
-          {/* Retailer Info */}
-          <div className="text-xs text-gray-500 flex items-center">
-            <Store className="h-3 w-3 mr-1" />
-            Available at {product.retailers.length} retailer{product.retailers.length !== 1 ? 's' : ''}
+          {/* Wishlist Button */}
+          <Button
+            variant="ghost"
+            size="sm"
+            className="absolute top-3 right-3 bg-white/80 backdrop-blur-sm hover:bg-white/90"
+            onClick={handleWishlistToggle}
+            disabled={isWishlistLoading}
+          >
+            <Heart
+              className={`w-4 h-4 ${
+                product.isWishlisted ? "fill-red-500 text-red-500" : "text-gray-600"
+              }`}
+            />
+          </Button>
+        </div>
+
+        <CardContent className="p-4">
+          {/* Brand & Product Name */}
+          <div className="mb-2">
+            <p className="text-sm font-medium text-gray-600 mb-1">{product.brand.name}</p>
+            <h3 className="font-semibold text-gray-900 line-clamp-2 group-hover:text-purple-600 transition-colors">
+              {product.name}
+            </h3>
           </div>
+
+          {/* Price Range */}
+          <div className="mb-3">
+            {product.minPrice === product.maxPrice ? (
+              <p className="text-lg font-bold text-gray-900">${product.minPrice}</p>
+            ) : (
+              <p className="text-lg font-bold text-gray-900">
+                ${product.minPrice} - ${product.maxPrice}
+              </p>
+            )}
+            {product.retailers.length > 1 && (
+              <p className="text-xs text-gray-500">
+                Available at {product.retailers.length} retailers
+              </p>
+            )}
+          </div>
+
+          {/* Ratings */}
+          {product.rating && (
+            <div className="flex items-center gap-1 mb-3">
+              <div className="flex">
+                {[...Array(5)].map((_, i) => (
+                  <Star
+                    key={i}
+                    className={`w-3 h-3 ${
+                      i < Math.floor(product.rating!)
+                        ? "fill-yellow-400 text-yellow-400"
+                        : "text-gray-300"
+                    }`}
+                  />
+                ))}
+              </div>
+              <span className="text-xs text-gray-600">({product.rating})</span>
+            </div>
+          )}
+
+          {/* Primary Buy Button */}
+          {primaryRetailer && (
+            <Button 
+              className="w-full mb-2 bg-gradient-to-r from-purple-600 to-pink-600 hover:from-purple-700 hover:to-pink-700"
+              onClick={() => handleBuyClick(primaryRetailer.retailerId, primaryRetailer.url)}
+            >
+              <ShoppingBag className="w-4 h-4 mr-2" />
+              Buy at {primaryRetailer.retailer.name}
+              <ExternalLink className="w-3 h-3 ml-2" />
+            </Button>
+          )}
+
+          {/* Additional Retailers */}
+          {hasMultipleRetailers && (
+            <div className="space-y-1">
+              <p className="text-xs font-medium text-gray-600 mb-2">
+                Also available at:
+              </p>
+              {product.retailers.slice(1, 3).map((retailer) => (
+                <Button
+                  key={retailer.id}
+                  variant="outline"
+                  size="sm"
+                  className="w-full text-xs"
+                  onClick={() => handleBuyClick(retailer.retailerId, retailer.url)}
+                >
+                  {retailer.retailer.name} - ${retailer.price}
+                  <ExternalLink className="w-3 h-3 ml-1" />
+                </Button>
+              ))}
+              {product.retailers.length > 3 && (
+                <p className="text-xs text-gray-500 text-center">
+                  +{product.retailers.length - 3} more retailers
+                </p>
+              )}
+            </div>
+          )}
+
+          {/* Affiliate Revenue Info (for admin/debugging) */}
+          {showAffiliateInfo && primaryRetailer && (
+            <div className="mt-3 p-2 bg-gray-50 rounded text-xs">
+              <p className="font-medium text-gray-700">Revenue Potential:</p>
+              <p className="text-gray-600">
+                Commission: {primaryRetailer.retailer.apiIntegration?.commission || 20}% 
+                ({(parseFloat(primaryRetailer.price) * (primaryRetailer.retailer.apiIntegration?.commission || 20) / 100).toFixed(2)})
+              </p>
+            </div>
+          )}
         </CardContent>
-      </Card>
-    </Link>
+      </div>
+    </Card>
   );
 }

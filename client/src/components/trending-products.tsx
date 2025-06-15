@@ -1,5 +1,5 @@
 import { useQuery } from "@tanstack/react-query";
-import { ProductWithDetails } from "@/lib/types";
+import { ProductWithDetails } from "@shared/schema";
 import ProductCard from "./product-card";
 import { Button } from "@/components/ui/button";
 import { ArrowRight } from "lucide-react";
