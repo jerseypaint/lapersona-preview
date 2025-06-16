@@ -205,30 +205,20 @@ export default function ModernCategoryShowcase() {
 
           {/* Bottom CTA */}
           <motion.div
-            initial={{ opacity: 0, y: 50, scale: 0.8 }}
-            animate={{ opacity: 1, y: 0, scale: 1 }}
-            transition={{ duration: 1.2, delay: 1.0, type: "spring" }}
-            className="text-center mt-24 relative"
+            initial={{ opacity: 0, y: 30 }}
+            animate={{ opacity: 1, y: 0 }}
+            transition={{ duration: 0.8, delay: 0.8 }}
+            className="text-center mt-16"
           >
-            {/* Neural Network Background */}
-            <div className="absolute inset-0 -m-8 rounded-3xl neural-network"></div>
-            
-            <div className="relative z-10 p-12">
-              <p className="cyber-text text-2xl mb-10 max-w-2xl mx-auto">
-                QUANTUM LEAP INTO THE FUTURE OF FASHION
-              </p>
-              <Link href="/products">
-                <Button className="cyber-gradient text-white font-bold px-16 py-6 rounded-3xl text-2xl tracking-widest futuristic-hover shadow-2xl border-4 border-cyan-400/50 hover:border-pink-400/50 transition-all duration-700">
-                  <span className="hologram-text">ENTER THE MATRIX</span>
-                  <motion.div
-                    animate={{ x: [0, 10, 0] }}
-                    transition={{ repeat: Infinity, duration: 2 }}
-                  >
-                    <ArrowRight className="w-8 h-8 ml-4" />
-                  </motion.div>
-                </Button>
-              </Link>
-            </div>
+            <p className="refined-text text-lg mb-8 max-w-2xl mx-auto">
+              Can't find what you're looking for? Explore our complete collection of luxury fashion
+            </p>
+            <Link href="/products">
+              <Button className="elegant-gradient text-white font-semibold px-12 py-4 rounded-xl text-lg polished-hover shadow-xl">
+                View All Products
+                <ArrowRight className="w-6 h-6 ml-2" />
+              </Button>
+            </Link>
           </motion.div>
         </div>
       </section>
