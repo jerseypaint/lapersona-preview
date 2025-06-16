@@ -67,31 +67,31 @@ export default function ProductCard({ product, onWishlistToggle, showAffiliateIn
   const hasMultipleRetailers = product.retailers.length > 1;
 
   return (
-    <Card className="group hover:shadow-lg transition-all duration-300 border-0 bg-white/80 backdrop-blur-sm">
+    <Card className="group luxury-card hover-lift animate-fade-in-up rounded-xl overflow-hidden">
       <div className="relative">
         {/* Product Image */}
-        <div className="aspect-[3/4] overflow-hidden rounded-t-lg">
+        <div className="aspect-[3/4] overflow-hidden">
           <img
-            src={product.imageUrl || "/api/placeholder/300/400"}
+            src={product.images?.[0] || "/api/placeholder/300/400"}
             alt={product.name}
-            className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-300"
+            className="w-full h-full object-cover group-hover:scale-110 transition-all duration-500 ease-out"
           />
           
           {/* Overlay Badges */}
-          <div className="absolute top-3 left-3 flex flex-col gap-2">
+          <div className="absolute top-4 left-4 flex flex-col gap-2">
             {product.isTrending && (
-              <Badge variant="secondary" className="bg-purple-100 text-purple-700 border-purple-200">
+              <Badge className="glassmorphism text-white font-poppins font-medium shadow-lg">
                 <TrendingUp className="w-3 h-3 mr-1" />
                 Trending
               </Badge>
             )}
             {product.isNew && (
-              <Badge variant="secondary" className="bg-green-100 text-green-700 border-green-200">
+              <Badge className="bg-gradient-to-r from-emerald-500 to-teal-500 text-white font-poppins font-medium shadow-lg border-0">
                 New
               </Badge>
             )}
             {showAffiliateInfo && primaryRetailer && (
-              <Badge variant="secondary" className="bg-orange-100 text-orange-700 border-orange-200">
+              <Badge className="gradient-gold text-black font-poppins font-medium shadow-lg border-0">
                 {primaryRetailer.retailer.apiIntegration?.commission || 20}% Commission
               </Badge>
             )}
@@ -101,13 +101,13 @@ export default function ProductCard({ product, onWishlistToggle, showAffiliateIn
           <Button
             variant="ghost"
             size="sm"
-            className="absolute top-3 right-3 bg-white/80 backdrop-blur-sm hover:bg-white/90"
+            className="absolute top-4 right-4 glassmorphism hover:bg-white/20 rounded-full w-10 h-10 p-0 hover-glow"
             onClick={handleWishlistToggle}
             disabled={isWishlistLoading}
           >
             <Heart
-              className={`w-4 h-4 ${
-                product.isWishlisted ? "fill-red-500 text-red-500" : "text-gray-600"
+              className={`w-5 h-5 transition-all duration-300 ${
+                product.isWishlisted ? "fill-red-500 text-red-500 animate-pulse" : "text-white"
               }`}
             />
           </Button>
