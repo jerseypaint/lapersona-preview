@@ -97,16 +97,16 @@ export default function Header({ onSearch }: HeaderProps) {
             </Link>
 
             {/* Search Bar - Desktop */}
-            <div className="hidden md:flex flex-1 max-w-md mx-8">
+            <div className="hidden md:flex flex-1 max-w-lg mx-8">
               <form onSubmit={handleSearch} className="w-full">
                 <div className="relative">
-                  <Search className="absolute left-3 top-1/2 transform -translate-y-1/2 text-gray-400 h-4 w-4" />
+                  <Search className="absolute left-4 top-1/2 transform -translate-y-1/2 text-gray-500 dark:text-gray-400 h-5 w-5" />
                   <Input
                     type="text"
-                    placeholder="Search products, brands..."
+                    placeholder="Search luxury products, designer brands..."
                     value={searchQuery}
                     onChange={(e) => setSearchQuery(e.target.value)}
-                    className="pl-10 pr-4 py-2 w-full border-gray-300 rounded-lg focus:ring-2 focus:ring-purple-500 focus:border-transparent"
+                    className="pl-12 pr-4 py-3 w-full glassmorphism border-2 border-white/30 dark:border-gray-600/50 rounded-xl focus:ring-2 focus:ring-premium-gold focus:border-premium-gold premium-text backdrop-blur-md shadow-lg"
                   />
                 </div>
               </form>
