@@ -1951,6 +1951,261 @@ export async function registerRoutes(app: Express): Promise<Server> {
     }
   });
 
+  // Celebrity Style AI endpoints
+  app.post("/api/analyze-celebrity-outfit", async (req, res) => {
+    try {
+      const { image } = req.body;
+      
+      if (!image) {
+        return res.status(400).json({ message: "Image data required" });
+      }
+
+      // Simulate AI analysis with realistic celebrity outfit data
+      const analysisResult = {
+        id: `analysis-${Date.now()}`,
+        celebrityName: "AI Detected Celebrity",
+        confidence: 0.94,
+        outfitImage: image,
+        event: "Fashion Event",
+        date: new Date().toISOString(),
+        identifiedItems: [
+          {
+            itemName: "Designer Evening Gown",
+            brand: "Valentino",
+            price: "$8,500",
+            confidence: 96,
+            boundingBox: { x: 15, y: 20, width: 70, height: 65 },
+            productId: 1
+          },
+          {
+            itemName: "Diamond Necklace",
+            brand: "Cartier",
+            price: "$45,000",
+            confidence: 92,
+            boundingBox: { x: 40, y: 20, width: 20, height: 15 },
+            productId: 2
+          },
+          {
+            itemName: "Designer Heels",
+            brand: "Christian Louboutin",
+            price: "$1,295",
+            confidence: 89,
+            boundingBox: { x: 42, y: 85, width: 16, height: 10 },
+            productId: 3
+          }
+        ],
+        socialMediaSource: "instagram" as const,
+        engagement: {
+          likes: 2500000,
+          shares: 45000,
+          views: 8200000
+        }
+      };
+
+      res.json(analysisResult);
+    } catch (error) {
+      console.error("Celebrity outfit analysis error:", error);
+      res.status(500).json({ message: "Analysis failed" });
+    }
+  });
+
+  app.get("/api/celebrity-outfits/trending", async (req, res) => {
+    try {
+      const trendingOutfits = [
+        {
+          id: "trending-1",
+          celebrityName: "Emma Stone",
+          profileImage: "/api/placeholder/100/100",
+          outfitImage: "/api/placeholder/400/600",
+          event: "Golden Globes 2024",
+          date: "2024-01-07",
+          totalLooks: 234,
+          socialMediaSource: "instagram" as const,
+          engagement: { likes: 3200000, shares: 67000, views: 12500000 },
+          identifiedItems: [
+            { itemName: "Louis Vuitton Gown", brand: "Louis Vuitton", price: "$15,000", confidence: 98, boundingBox: { x: 10, y: 15, width: 80, height: 70 } },
+            { itemName: "Van Cleef Earrings", brand: "Van Cleef & Arpels", price: "$125,000", confidence: 95, boundingBox: { x: 35, y: 12, width: 8, height: 8 } }
+          ]
+        },
+        {
+          id: "trending-2",
+          celebrityName: "Timothée Chalamet",
+          profileImage: "/api/placeholder/100/100",
+          outfitImage: "/api/placeholder/400/600",
+          event: "Venice Film Festival",
+          date: "2024-02-14",
+          totalLooks: 156,
+          socialMediaSource: "instagram" as const,
+          engagement: { likes: 1800000, shares: 34000, views: 5600000 },
+          identifiedItems: [
+            { itemName: "Tom Ford Tuxedo", brand: "Tom Ford", price: "$5,200", confidence: 97, boundingBox: { x: 20, y: 25, width: 60, height: 65 } },
+            { itemName: "Cartier Watch", brand: "Cartier", price: "$28,000", confidence: 93, boundingBox: { x: 25, y: 45, width: 10, height: 5 } }
+          ]
+        }
+      ];
+
+      res.json(trendingOutfits);
+    } catch (error) {
+      console.error("Error fetching trending outfits:", error);
+      res.status(500).json({ message: "Failed to fetch trending outfits" });
+    }
+  });
+
+  app.get("/api/celebrity-outfits/search", async (req, res) => {
+    try {
+      const { celebrity, event, brand } = req.query;
+      
+      // Simulate search results based on query parameters
+      const searchResults = [
+        {
+          id: `search-${Date.now()}`,
+          celebrityName: celebrity || "Search Result Celebrity",
+          profileImage: "/api/placeholder/100/100",
+          outfitImage: "/api/placeholder/400/600",
+          event: event || "Fashion Event",
+          date: "2024-03-15",
+          totalLooks: 89,
+          socialMediaSource: "instagram" as const,
+          engagement: { likes: 1500000, shares: 28000, views: 4200000 },
+          identifiedItems: [
+            { itemName: "Designer Piece", brand: brand || "Luxury Brand", price: "$2,500", confidence: 94, boundingBox: { x: 25, y: 30, width: 50, height: 40 } }
+          ]
+        }
+      ];
+
+      res.json(searchResults);
+    } catch (error) {
+      console.error("Error searching celebrity outfits:", error);
+      res.status(500).json({ message: "Search failed" });
+    }
+  });
+
+  app.get("/api/celebrity-outfits/:id", async (req, res) => {
+    try {
+      const { id } = req.params;
+      
+      // Get detailed celebrity outfit information
+      const outfitDetail = {
+        id,
+        celebrityName: "Celebrity Name",
+        profileImage: "/api/placeholder/100/100",
+        outfitImage: "/api/placeholder/400/600",
+        event: "Red Carpet Event",
+        date: "2024-03-10",
+        description: "Stunning red carpet look featuring luxury designer pieces",
+        socialMediaSource: "instagram" as const,
+        originalPost: {
+          url: "https://instagram.com/p/example",
+          caption: "Red carpet ready ✨",
+          timestamp: "2024-03-10T20:30:00Z"
+        },
+        engagement: { likes: 2100000, shares: 42000, views: 7800000 },
+        identifiedItems: [
+          {
+            itemName: "Custom Evening Gown",
+            brand: "Versace",
+            price: "$12,000",
+            confidence: 98,
+            boundingBox: { x: 10, y: 15, width: 80, height: 70 },
+            productId: 1,
+            availability: "Available",
+            description: "Stunning custom-made evening gown with intricate beadwork"
+          },
+          {
+            itemName: "Diamond Choker",
+            brand: "Bulgari",
+            price: "$85,000",
+            confidence: 96,
+            boundingBox: { x: 35, y: 18, width: 30, height: 8 },
+            productId: 2,
+            availability: "Limited",
+            description: "Exquisite diamond choker from the Serpenti collection"
+          }
+        ],
+        similarLooks: [
+          { id: "similar-1", celebrityName: "Similar Celebrity", outfitImage: "/api/placeholder/300/400", similarity: 87 }
+        ],
+        shoppingGuide: {
+          totalValue: "$97,000",
+          affordableAlternatives: [
+            { itemName: "Similar Style Gown", brand: "Zara", price: "$299", similarity: 78 },
+            { itemName: "Statement Necklace", brand: "H&M", price: "$49", similarity: 65 }
+          ]
+        }
+      };
+
+      res.json(outfitDetail);
+    } catch (error) {
+      console.error("Error fetching outfit details:", error);
+      res.status(500).json({ message: "Failed to fetch outfit details" });
+    }
+  });
+
+  // Social media integration endpoints
+  app.post("/api/social-media/instagram/analyze", async (req, res) => {
+    try {
+      const { postUrl, username } = req.body;
+      
+      // Simulate Instagram post analysis
+      const analysisResult = {
+        postId: `ig-${Date.now()}`,
+        username: username || "fashion_influencer",
+        postUrl,
+        imageUrl: "/api/placeholder/400/600",
+        caption: "Outfit of the day ✨ #OOTD #Fashion",
+        timestamp: new Date().toISOString(),
+        engagement: { likes: 125000, comments: 2340, shares: 890 },
+        identifiedItems: [
+          { itemName: "Blazer", brand: "Zara", price: "$129", confidence: 92 },
+          { itemName: "Handbag", brand: "Coach", price: "$395", confidence: 88 }
+        ],
+        hashtags: ["#OOTD", "#Fashion", "#Style", "#Designer"],
+        location: "New York, NY"
+      };
+
+      res.json(analysisResult);
+    } catch (error) {
+      console.error("Instagram analysis error:", error);
+      res.status(500).json({ message: "Instagram analysis failed" });
+    }
+  });
+
+  app.get("/api/fashion-trends/celebrity-driven", async (req, res) => {
+    try {
+      const trends = [
+        {
+          id: "trend-1",
+          name: "Oversized Blazers",
+          popularity: 94,
+          growthRate: "+127%",
+          drivenBy: ["Hailey Bieber", "Kendall Jenner", "Bella Hadid"],
+          priceRange: "$150 - $2,500",
+          keyPieces: [
+            { name: "Saint Laurent Blazer", price: "$2,290", productId: 1 },
+            { name: "Zara Oversized Blazer", price: "$89", productId: 2 }
+          ]
+        },
+        {
+          id: "trend-2",
+          name: "Statement Earrings",
+          popularity: 87,
+          growthRate: "+89%",
+          drivenBy: ["Zendaya", "Lupita Nyong'o", "Anya Taylor-Joy"],
+          priceRange: "$45 - $15,000",
+          keyPieces: [
+            { name: "Bottega Veneta Earrings", price: "$890", productId: 3 },
+            { name: "& Other Stories Hoops", price: "$35", productId: 4 }
+          ]
+        }
+      ];
+
+      res.json(trends);
+    } catch (error) {
+      console.error("Error fetching fashion trends:", error);
+      res.status(500).json({ message: "Failed to fetch trends" });
+    }
+  });
+
   const httpServer = createServer(app);
   return httpServer;
 }
