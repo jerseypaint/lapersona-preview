@@ -113,26 +113,30 @@ export default function ProductCard({ product, onWishlistToggle, showAffiliateIn
           </Button>
         </div>
 
-        <CardContent className="p-4">
+        <CardContent className="p-6">
           {/* Brand & Product Name */}
-          <div className="mb-2">
-            <p className="text-sm font-medium text-gray-600 mb-1">{product.brand.name}</p>
-            <h3 className="font-semibold text-gray-900 line-clamp-2 group-hover:text-purple-600 transition-colors">
+          <div className="mb-4">
+            <p className="brand-name text-sophisticated-blue dark:text-white/80 mb-2 tracking-wider">
+              {product.brand.name}
+            </p>
+            <h3 className="product-title text-gray-900 dark:text-white line-clamp-2 group-hover:text-premium-gold transition-all duration-300 text-shadow">
               {product.name}
             </h3>
           </div>
 
           {/* Price Range */}
-          <div className="mb-3">
+          <div className="mb-4">
             {product.minPrice === product.maxPrice ? (
-              <p className="text-lg font-bold text-gray-900">${product.minPrice}</p>
+              <p className="price-tag text-xl text-gray-900 dark:text-white gradient-gold bg-clip-text text-transparent">
+                ${product.minPrice}
+              </p>
             ) : (
-              <p className="text-lg font-bold text-gray-900">
+              <p className="price-tag text-xl text-gray-900 dark:text-white gradient-gold bg-clip-text text-transparent">
                 ${product.minPrice} - ${product.maxPrice}
               </p>
             )}
             {product.retailers.length > 1 && (
-              <p className="text-xs text-gray-500">
+              <p className="premium-text text-xs text-gray-500 dark:text-gray-400 mt-1">
                 Available at {product.retailers.length} retailers
               </p>
             )}
@@ -140,39 +144,39 @@ export default function ProductCard({ product, onWishlistToggle, showAffiliateIn
 
           {/* Ratings */}
           {product.rating && (
-            <div className="flex items-center gap-1 mb-3">
+            <div className="flex items-center gap-2 mb-4">
               <div className="flex">
                 {[...Array(5)].map((_, i) => (
                   <Star
                     key={i}
-                    className={`w-3 h-3 ${
-                      i < Math.floor(product.rating!)
-                        ? "fill-yellow-400 text-yellow-400"
-                        : "text-gray-300"
+                    className={`w-4 h-4 ${
+                      i < Math.floor(parseFloat(product.rating || "0"))
+                        ? "fill-premium-gold text-premium-gold"
+                        : "text-gray-300 dark:text-gray-600"
                     }`}
                   />
                 ))}
               </div>
-              <span className="text-xs text-gray-600">({product.rating})</span>
+              <span className="premium-text text-sm text-gray-600 dark:text-gray-400">({product.rating})</span>
             </div>
           )}
 
           {/* Primary Buy Button */}
           {primaryRetailer && (
             <Button 
-              className="w-full mb-2 bg-gradient-to-r from-purple-600 to-pink-600 hover:from-purple-700 hover:to-pink-700"
+              className="w-full mb-3 gradient-luxury text-white font-poppins font-medium py-3 rounded-xl hover-lift shadow-lg border-0 text-shadow"
               onClick={() => handleBuyClick(primaryRetailer.retailerId)}
             >
-              <ShoppingBag className="w-4 h-4 mr-2" />
+              <ShoppingBag className="w-5 h-5 mr-2" />
               Buy at {primaryRetailer.retailer.name}
-              <ExternalLink className="w-3 h-3 ml-2" />
+              <ExternalLink className="w-4 h-4 ml-2" />
             </Button>
           )}
 
           {/* Additional Retailers */}
           {hasMultipleRetailers && (
-            <div className="space-y-1">
-              <p className="text-xs font-medium text-gray-600 mb-2">
+            <div className="space-y-2">
+              <p className="premium-text text-sm font-medium text-gray-600 dark:text-gray-300 mb-3">
                 Also available at:
               </p>
               {product.retailers.slice(1, 3).map((retailer) => (
@@ -180,15 +184,15 @@ export default function ProductCard({ product, onWishlistToggle, showAffiliateIn
                   key={retailer.id}
                   variant="outline"
                   size="sm"
-                  className="w-full text-xs"
+                  className="w-full glassmorphism border-2 border-gray-200 dark:border-gray-600 hover:border-premium-gold dark:hover:border-premium-gold font-poppins font-medium rounded-lg hover-glow"
                   onClick={() => handleBuyClick(retailer.retailerId)}
                 >
                   {retailer.retailer.name} - ${retailer.price}
-                  <ExternalLink className="w-3 h-3 ml-1" />
+                  <ExternalLink className="w-4 h-4 ml-1" />
                 </Button>
               ))}
               {product.retailers.length > 3 && (
-                <p className="text-xs text-gray-500 text-center">
+                <p className="premium-text text-sm text-gray-500 dark:text-gray-400 text-center mt-2">
                   +{product.retailers.length - 3} more retailers
                 </p>
               )}
@@ -197,11 +201,11 @@ export default function ProductCard({ product, onWishlistToggle, showAffiliateIn
 
           {/* Affiliate Revenue Info (for admin/debugging) */}
           {showAffiliateInfo && primaryRetailer && (
-            <div className="mt-3 p-2 bg-gray-50 rounded text-xs">
-              <p className="font-medium text-gray-700">Revenue Potential:</p>
-              <p className="text-gray-600">
+            <div className="mt-4 p-3 gradient-card rounded-lg border shadow-sm">
+              <p className="font-poppins font-medium text-gray-700 dark:text-gray-300 text-sm">Revenue Potential:</p>
+              <p className="premium-text text-gray-600 dark:text-gray-400 text-sm">
                 Commission: {primaryRetailer.retailer.apiIntegration?.commission || 20}% 
-                ({(parseFloat(primaryRetailer.price) * (primaryRetailer.retailer.apiIntegration?.commission || 20) / 100).toFixed(2)})
+                (${(parseFloat(primaryRetailer.price) * (primaryRetailer.retailer.apiIntegration?.commission || 20) / 100).toFixed(2)})
               </p>
             </div>
           )}
