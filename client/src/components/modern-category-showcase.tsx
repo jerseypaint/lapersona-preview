@@ -163,40 +163,42 @@ export default function ModernCategoryShowcase() {
                   </div>
 
                   {/* Content */}
-                  <div className="space-y-4">
-                    <div>
+                  <div className="flex flex-col h-full">
+                    <div className="flex-1">
                       <h3 className="polished-heading text-2xl mb-3 group-hover:accent-text transition-all duration-300">
                         {category.name}
                       </h3>
-                      <p className="refined-text leading-relaxed">
+                      <p className="refined-text leading-relaxed mb-4">
                         {category.description}
                       </p>
-                    </div>
 
-                    {/* Featured Brands */}
-                    <div className="flex flex-wrap gap-2">
-                      {category.featured.map((brand, brandIndex) => (
-                        <motion.span
-                          key={brand}
-                          initial={{ opacity: 0, scale: 0 }}
-                          animate={{ opacity: 1, scale: 1 }}
-                          transition={{ delay: index * 0.1 + brandIndex * 0.05 }}
-                          className="px-3 py-1 sophisticated-gradient text-white text-sm font-medium rounded-full shadow-md hover:scale-105 transition-transform duration-200"
-                        >
-                          {brand}
-                        </motion.span>
-                      ))}
+                      {/* Featured Brands */}
+                      <div className="flex flex-wrap gap-2 mb-6">
+                        {category.featured.map((brand, brandIndex) => (
+                          <motion.span
+                            key={brand}
+                            initial={{ opacity: 0, scale: 0 }}
+                            animate={{ opacity: 1, scale: 1 }}
+                            transition={{ delay: index * 0.1 + brandIndex * 0.05 }}
+                            className="px-3 py-1 sophisticated-gradient text-white text-sm font-medium rounded-full shadow-md hover:scale-105 transition-transform duration-200"
+                          >
+                            {brand}
+                          </motion.span>
+                        ))}
+                      </div>
                     </div>
 
                     {/* Action Button */}
-                    <Link href={`/products?category=${category.id}`}>
-                      <Button 
-                        className="w-full elegant-gradient text-white font-semibold py-3 rounded-xl polished-hover shadow-lg border-0 transition-all duration-300"
-                      >
-                        <span>Explore Collection</span>
-                        <ArrowRight className={`w-5 h-5 ml-2 transition-transform duration-300 ${hoveredCard === category.id ? 'translate-x-1' : ''}`} />
-                      </Button>
-                    </Link>
+                    <div className="mt-auto">
+                      <Link href={`/products?category=${category.id}`}>
+                        <Button 
+                          className="w-full elegant-gradient text-white font-semibold py-3 rounded-xl polished-hover shadow-lg border-0 transition-all duration-300"
+                        >
+                          <span>Explore Collection</span>
+                          <ArrowRight className={`w-5 h-5 ml-2 transition-transform duration-300 ${hoveredCard === category.id ? 'translate-x-1' : ''}`} />
+                        </Button>
+                      </Link>
+                    </div>
                   </div>
                 </div>
               </motion.div>
