@@ -67,17 +67,17 @@
   --ring: hsl(0, 0%, 9%);
   --radius: 0.75rem;
   
-  /* Futuristic Theme Colors */
-  --neon-blue: hsl(210, 100%, 50%);
-  --cyber-purple: hsl(280, 100%, 70%);
-  --electric-cyan: hsl(180, 100%, 50%);
-  --plasma-pink: hsl(320, 100%, 75%);
-  --hologram-green: hsl(120, 100%, 50%);
-  --void-black: hsl(0, 0%, 0%);
-  --space-gray: hsl(220, 20%, 10%);
-  --quantum-white: hsl(0, 0%, 100%);
-  --neural-silver: hsl(0, 0%, 85%);
-  --matrix-glow: hsla(120, 100%, 50%, 0.3);
+  /* Polished Theme Colors */
+  --deep-navy: hsl(220, 35%, 15%);
+  --slate-blue: hsl(220, 20%, 25%);
+  --warm-gray: hsl(220, 10%, 40%);
+  --soft-white: hsl(0, 0%, 98%);
+  --cream: hsl(45, 30%, 96%);
+  --gold-accent: hsl(45, 80%, 65%);
+  --rose-accent: hsl(350, 50%, 70%);
+  --sage-green: hsl(120, 15%, 60%);
+  --platinum: hsl(0, 0%, 88%);
+  --charcoal: hsl(220, 20%, 20%);
 }
 
 .dark {
@@ -155,96 +155,95 @@
     background-clip: text;
   }
 
-  .futuristic-heading {
-    font-family: 'Inter', sans-serif;
-    font-weight: 900;
-    letter-spacing: 2px;
-    line-height: 1.1;
-    background: linear-gradient(45deg, var(--neon-blue), var(--electric-cyan), var(--cyber-purple));
-    -webkit-background-clip: text;
-    -webkit-text-fill-color: transparent;
-    background-clip: text;
-    text-shadow: 0 0 20px rgba(0, 255, 255, 0.5);
-    animation: glow-pulse 2s ease-in-out infinite alternate;
-  }
-
-  .cyber-text {
-    font-family: 'Inter', sans-serif;
+  .polished-heading {
+    font-family: 'Playfair Display', serif;
     font-weight: 700;
     letter-spacing: 1px;
-    background: linear-gradient(135deg, var(--plasma-pink), var(--cyber-purple));
+    line-height: 1.2;
+    background: linear-gradient(135deg, var(--deep-navy), var(--slate-blue));
     -webkit-background-clip: text;
     -webkit-text-fill-color: transparent;
     background-clip: text;
-    text-shadow: 0 0 15px rgba(255, 0, 255, 0.4);
+    text-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
   }
 
-  .holographic-card {
+  .refined-text {
+    font-family: 'Inter', sans-serif;
+    font-weight: 500;
+    letter-spacing: 0.5px;
+    color: var(--warm-gray);
+    line-height: 1.6;
+  }
+
+  .premium-card {
     background: linear-gradient(135deg, 
-      rgba(0, 0, 0, 0.95) 0%, 
-      rgba(20, 20, 40, 0.9) 50%, 
-      rgba(0, 0, 0, 0.95) 100%);
-    backdrop-filter: blur(30px);
-    border: 2px solid transparent;
-    border-image: linear-gradient(45deg, var(--neon-blue), var(--cyber-purple), var(--electric-cyan)) 1;
+      var(--soft-white) 0%, 
+      var(--cream) 50%, 
+      var(--soft-white) 100%);
+    backdrop-filter: blur(20px);
+    border: 1px solid var(--platinum);
     border-radius: 24px;
     box-shadow: 
-      0 0 30px rgba(0, 255, 255, 0.3),
-      0 0 60px rgba(255, 0, 255, 0.2),
-      inset 0 1px 0 rgba(255, 255, 255, 0.1);
-    transition: all 0.6s cubic-bezier(0.23, 1, 0.32, 1);
+      0 20px 40px rgba(0, 0, 0, 0.08),
+      0 8px 16px rgba(0, 0, 0, 0.04),
+      inset 0 1px 0 rgba(255, 255, 255, 0.8);
+    transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
     position: relative;
     overflow: hidden;
   }
 
-  .holographic-card::before {
+  .premium-card::before {
     content: '';
     position: absolute;
     top: 0;
     left: -100%;
     width: 100%;
     height: 100%;
-    background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.1), transparent);
-    transition: left 0.8s;
+    background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.3), transparent);
+    transition: left 0.6s ease;
   }
 
-  .holographic-card:hover {
-    transform: translateY(-15px) rotateX(5deg) rotateY(5deg) scale(1.05);
+  .premium-card:hover {
+    transform: translateY(-8px) scale(1.02);
     box-shadow: 
-      0 0 50px rgba(0, 255, 255, 0.6),
-      0 0 100px rgba(255, 0, 255, 0.4),
-      0 40px 80px rgba(0, 0, 0, 0.3);
-    filter: brightness(1.2);
+      0 32px 64px rgba(0, 0, 0, 0.12),
+      0 16px 32px rgba(0, 0, 0, 0.08),
+      inset 0 1px 0 rgba(255, 255, 255, 0.9);
+    border-color: var(--gold-accent);
   }
 
-  .holographic-card:hover::before {
+  .premium-card:hover::before {
     left: 100%;
   }
 
-  .cyber-gradient {
-    background: linear-gradient(135deg, var(--neon-blue), var(--cyber-purple), var(--electric-cyan));
+  .elegant-gradient {
+    background: linear-gradient(135deg, var(--deep-navy), var(--slate-blue));
   }
 
-  .plasma-gradient {
-    background: linear-gradient(135deg, var(--plasma-pink), var(--cyber-purple));
+  .luxury-gradient {
+    background: linear-gradient(135deg, var(--gold-accent), var(--rose-accent));
   }
 
-  .matrix-gradient {
-    background: linear-gradient(135deg, var(--hologram-green), var(--electric-cyan));
+  .sophisticated-gradient {
+    background: linear-gradient(135deg, var(--charcoal), var(--warm-gray));
   }
 
-  .quantum-gradient {
-    background: linear-gradient(135deg, var(--void-black), var(--space-gray));
+  .subtle-gradient {
+    background: linear-gradient(135deg, var(--platinum), var(--soft-white));
   }
 
-  .neon-text {
-    color: var(--electric-cyan);
-    font-weight: 700;
-    text-shadow: 
-      0 0 10px currentColor,
-      0 0 20px currentColor,
-      0 0 40px currentColor;
-    animation: neon-flicker 3s ease-in-out infinite alternate;
+  .accent-text {
+    color: var(--gold-accent);
+    font-weight: 600;
+    text-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+  }
+
+  .polished-hover {
+    transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+  }
+
+  .polished-hover:hover {
+    transform: translateY(-4px) scale(1.02);
   }
 
   .sophisticated-glow {
