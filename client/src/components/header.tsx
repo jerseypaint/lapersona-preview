@@ -83,15 +83,15 @@ export default function Header({ onSearch }: HeaderProps) {
   return (
     <>
       {/* Main Header */}
-      <header className="sticky top-0 z-50 glassmorphism border-b border-white/20 dark:border-gray-800/50 shadow-lg">
+      <header className="sticky top-0 z-50 bg-white/95 backdrop-blur-lg border-b border-gray-100 shadow-lg">
         <div className="container mx-auto px-4 sm:px-6 lg:px-8">
           <div className="flex items-center justify-between h-20">
             {/* Logo */}
             <Link href="/" className="flex items-center group">
-              <h1 className="brand-logo text-3xl gradient-luxury bg-clip-text text-transparent hover:scale-105 transition-transform duration-300 text-shadow-lg">
+              <h1 className="brand-logo text-3xl hover:scale-105 transition-transform duration-300 text-shadow-modern">
                 FashionSense
               </h1>
-              <Badge className="ml-3 gradient-gold text-black font-poppins font-bold text-xs px-3 py-1 rounded-full shadow-lg">
+              <Badge className="ml-3 gradient-electric text-white font-inter font-bold text-xs px-3 py-1 rounded-full shadow-lg">
                 PREMIUM
               </Badge>
             </Link>
