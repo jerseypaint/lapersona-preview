@@ -114,10 +114,10 @@ export default function ModernCategoryShowcase() {
             transition={{ duration: 0.8 }}
             className="text-center mb-16"
           >
-            <h2 className="elegant-heading text-5xl md:text-6xl text-white mb-6 text-shadow-elegant">
+            <h2 className="elegant-heading text-5xl md:text-6xl text-black mb-6 font-bold">
               Discover Categories
             </h2>
-            <p className="premium-text text-xl text-gray-300 max-w-3xl mx-auto leading-relaxed">
+            <p className="premium-text text-xl text-gray-800 max-w-3xl mx-auto leading-relaxed font-semibold">
               Explore our curated collections of luxury fashion, each category meticulously selected for exceptional quality and style
             </p>
           </motion.div>
@@ -175,7 +175,7 @@ export default function ModernCategoryShowcase() {
                       {category.featured.map((brand) => (
                         <span
                           key={brand}
-                          className="px-3 py-1 bg-gray-100 text-gray-700 text-sm font-medium rounded-full"
+                          className="px-3 py-1 bg-gray-800 text-white text-sm font-semibold rounded-full shadow-sm"
                         >
                           {brand}
                         </span>
@@ -204,7 +204,7 @@ export default function ModernCategoryShowcase() {
             transition={{ duration: 0.8, delay: 0.8 }}
             className="text-center mt-16"
           >
-            <p className="premium-text text-lg text-gray-300 mb-8">
+            <p className="premium-text text-lg text-gray-800 mb-8 font-semibold">
               Can't find what you're looking for? Explore all categories
             </p>
             <Link href="/products">

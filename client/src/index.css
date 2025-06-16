@@ -157,17 +157,19 @@
 
   .elegant-heading {
     font-family: 'Playfair Display', serif;
-    font-weight: 600;
+    font-weight: 700;
     letter-spacing: 0.5px;
     line-height: 1.2;
     color: var(--pure-black);
+    text-shadow: 0 2px 4px rgba(255, 255, 255, 0.5);
   }
 
   .premium-text {
     font-family: 'Inter', sans-serif;
-    font-weight: 500;
+    font-weight: 600;
     letter-spacing: 0.01em;
-    color: var(--medium-gray);
+    color: var(--charcoal);
+    text-shadow: 0 1px 2px rgba(255, 255, 255, 0.3);
   }
 
   .luxury-card {
@@ -205,10 +207,9 @@
   }
 
   .monochrome-text {
-    background: linear-gradient(135deg, var(--pure-black), var(--dark-gray));
-    -webkit-background-clip: text;
-    -webkit-text-fill-color: transparent;
-    background-clip: text;
+    color: var(--pure-black);
+    font-weight: 700;
+    text-shadow: 0 2px 4px rgba(255, 255, 255, 0.4);
   }
 
   .sophisticated-glow {
