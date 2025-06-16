@@ -123,72 +123,81 @@ export default function ModernCategoryShowcase() {
           </motion.div>
 
           {/* Categories Grid */}
-          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
+          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-8">
             {categories.map((category, index) => (
               <motion.div
                 key={category.id}
-                initial={{ opacity: 0, y: 50 }}
-                animate={{ opacity: 1, y: 0 }}
+                initial={{ opacity: 0, y: 100, rotateY: -30, scale: 0.8 }}
+                animate={{ opacity: 1, y: 0, rotateY: 0, scale: 1 }}
                 transition={{ 
-                  duration: 0.6, 
-                  delay: index * 0.1,
-                  ease: [0.21, 1.11, 0.81, 0.99]
+                  duration: 1.2, 
+                  delay: index * 0.15,
+                  type: "spring",
+                  stiffness: 80
                 }}
-                className="group"
+                className="group futuristic-hover"
                 onMouseEnter={() => setHoveredCard(category.id)}
                 onMouseLeave={() => setHoveredCard(null)}
               >
-                <div className="premium-category-card sophisticated-glow h-full">
+                <div className="holographic-card quantum-border h-full p-8">
                   {/* Image */}
-                  <div className="relative h-48 mb-6 rounded-xl overflow-hidden">
+                  <div className="relative h-56 mb-8 rounded-2xl overflow-hidden">
                     <img
                       src={category.image}
                       alt={category.name}
-                      className="w-full h-full object-cover transition-transform duration-700 group-hover:scale-110"
+                      className="w-full h-full object-cover transition-all duration-1000 group-hover:scale-125 filter group-hover:brightness-125 group-hover:saturate-150"
                     />
-                    <div className="absolute inset-0 bg-gradient-to-t from-black/30 to-transparent"></div>
+                    
+                    {/* Holographic Scan Effect */}
+                    <div className="absolute inset-0 bg-gradient-to-r from-transparent via-cyan-400/30 to-transparent opacity-0 group-hover:opacity-100 transform -skew-x-12 translate-x-full group-hover:-translate-x-full transition-all duration-1500"></div>
+                    
+                    {/* Neural Grid Overlay */}
+                    <div className="absolute inset-0 bg-gradient-to-br from-blue-500/20 via-transparent to-purple-500/20 opacity-0 group-hover:opacity-100 transition-opacity duration-700"></div>
                     
                     {/* Icon Overlay */}
-                    <div className="absolute top-4 right-4 w-12 h-12 gradient-monochrome rounded-full flex items-center justify-center text-white shadow-lg">
+                    <div className="absolute top-4 right-4 w-16 h-16 cyber-gradient rounded-full flex items-center justify-center text-white shadow-2xl border-2 border-cyan-400/50 group-hover:animate-spin">
                       {category.icon}
                     </div>
                     
                     {/* Item Count Badge */}
-                    <Badge className="absolute bottom-4 left-4 glass-minimal text-gray-800 font-semibold">
+                    <Badge className="absolute bottom-4 left-4 quantum-gradient text-white font-bold px-4 py-2 rounded-full border border-cyan-400/50 shadow-lg">
                       {category.itemCount}
                     </Badge>
                   </div>
 
                   {/* Content */}
-                  <div className="space-y-4">
+                  <div className="space-y-6">
                     <div>
-                      <h3 className="elegant-heading text-2xl mb-2 group-hover:monochrome-text transition-all duration-300">
+                      <h3 className="hologram-text text-3xl mb-4 group-hover:neon-text transition-all duration-500">
                         {category.name}
                       </h3>
-                      <p className="premium-text leading-relaxed">
+                      <p className="cyber-text text-lg leading-relaxed">
                         {category.description}
                       </p>
                     </div>
 
                     {/* Featured Brands */}
-                    <div className="flex flex-wrap gap-2">
-                      {category.featured.map((brand) => (
-                        <span
+                    <div className="flex flex-wrap gap-3">
+                      {category.featured.map((brand, brandIndex) => (
+                        <motion.span
                           key={brand}
-                          className="px-3 py-1 bg-gray-800 text-white text-sm font-semibold rounded-full shadow-sm"
+                          initial={{ opacity: 0, scale: 0 }}
+                          animate={{ opacity: 1, scale: 1 }}
+                          transition={{ delay: index * 0.1 + brandIndex * 0.05 }}
+                          className="px-4 py-2 cyber-gradient text-white text-sm font-bold rounded-full shadow-xl border border-cyan-400/50 hover:scale-110 transition-transform duration-300"
                         >
                           {brand}
-                        </span>
+                        </motion.span>
                       ))}
                     </div>
 
                     {/* Action Button */}
                     <Link href={`/products?category=${category.id}`}>
                       <Button 
-                        className="w-full gradient-monochrome text-white font-semibold py-3 rounded-xl elegant-hover shadow-lg border-0 group-hover:shadow-xl transition-all duration-300"
+                        className="w-full cyber-gradient text-white font-bold py-4 rounded-2xl futuristic-hover shadow-2xl border-2 border-cyan-400/50 group-hover:border-pink-400/50 transition-all duration-500 text-lg tracking-wider"
                       >
-                        <span>Explore Collection</span>
-                        <ArrowRight className={`w-5 h-5 ml-2 transition-transform duration-300 ${hoveredCard === category.id ? 'translate-x-1' : ''}`} />
+                        <span className="group-hover:neon-text">ENTER MATRIX</span>
+                        <ArrowRight className={`w-6 h-6 ml-3 transition-all duration-500 ${hoveredCard === category.id ? 'translate-x-2 rotate-12' : ''}`} />
                       </Button>
                     </Link>
                   </div>
@@ -199,20 +208,30 @@ export default function ModernCategoryShowcase() {
 
           {/* Bottom CTA */}
           <motion.div
-            initial={{ opacity: 0, y: 30 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.8, delay: 0.8 }}
-            className="text-center mt-16"
+            initial={{ opacity: 0, y: 50, scale: 0.8 }}
+            animate={{ opacity: 1, y: 0, scale: 1 }}
+            transition={{ duration: 1.2, delay: 1.0, type: "spring" }}
+            className="text-center mt-24 relative"
           >
-            <p className="premium-text text-lg text-gray-800 mb-8 font-semibold">
-              Can't find what you're looking for? Explore all categories
-            </p>
-            <Link href="/products">
-              <Button className="gradient-monochrome text-white font-semibold px-12 py-4 rounded-xl text-lg elegant-hover shadow-xl">
-                View All Products
-                <ArrowRight className="w-6 h-6 ml-2" />
-              </Button>
-            </Link>
+            {/* Neural Network Background */}
+            <div className="absolute inset-0 -m-8 rounded-3xl neural-network"></div>
+            
+            <div className="relative z-10 p-12">
+              <p className="cyber-text text-2xl mb-10 max-w-2xl mx-auto">
+                QUANTUM LEAP INTO THE FUTURE OF FASHION
+              </p>
+              <Link href="/products">
+                <Button className="cyber-gradient text-white font-bold px-16 py-6 rounded-3xl text-2xl tracking-widest futuristic-hover shadow-2xl border-4 border-cyan-400/50 hover:border-pink-400/50 transition-all duration-700">
+                  <span className="hologram-text">ENTER THE MATRIX</span>
+                  <motion.div
+                    animate={{ x: [0, 10, 0] }}
+                    transition={{ repeat: Infinity, duration: 2 }}
+                  >
+                    <ArrowRight className="w-8 h-8 ml-4" />
+                  </motion.div>
+                </Button>
+              </Link>
+            </div>
           </motion.div>
         </div>
       </section>
