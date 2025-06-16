@@ -67,17 +67,17 @@
   --ring: hsl(0, 0%, 9%);
   --radius: 0.75rem;
   
-  /* Monochromatic Theme Colors */
-  --pure-black: hsl(0, 0%, 0%);
-  --charcoal: hsl(0, 0%, 13%);
-  --dark-gray: hsl(0, 0%, 20%);
-  --medium-gray: hsl(0, 0%, 45%);
-  --light-gray: hsl(0, 0%, 71%);
-  --silver: hsl(0, 0%, 85%);
-  --platinum: hsl(0, 0%, 93%);
-  --pure-white: hsl(0, 0%, 100%);
-  --smoke: hsl(0, 0%, 98%);
-  --ivory: hsl(0, 0%, 99%);
+  /* Futuristic Theme Colors */
+  --neon-blue: hsl(210, 100%, 50%);
+  --cyber-purple: hsl(280, 100%, 70%);
+  --electric-cyan: hsl(180, 100%, 50%);
+  --plasma-pink: hsl(320, 100%, 75%);
+  --hologram-green: hsl(120, 100%, 50%);
+  --void-black: hsl(0, 0%, 0%);
+  --space-gray: hsl(220, 20%, 10%);
+  --quantum-white: hsl(0, 0%, 100%);
+  --neural-silver: hsl(0, 0%, 85%);
+  --matrix-glow: hsla(120, 100%, 50%, 0.3);
 }
 
 .dark {
@@ -155,61 +155,96 @@
     background-clip: text;
   }
 
-  .elegant-heading {
-    font-family: 'Playfair Display', serif;
-    font-weight: 700;
-    letter-spacing: 0.5px;
-    line-height: 1.2;
-    color: var(--pure-black);
-    text-shadow: 0 2px 4px rgba(255, 255, 255, 0.5);
-  }
-
-  .premium-text {
+  .futuristic-heading {
     font-family: 'Inter', sans-serif;
-    font-weight: 600;
-    letter-spacing: 0.01em;
-    color: var(--charcoal);
-    text-shadow: 0 1px 2px rgba(255, 255, 255, 0.3);
+    font-weight: 900;
+    letter-spacing: 2px;
+    line-height: 1.1;
+    background: linear-gradient(45deg, var(--neon-blue), var(--electric-cyan), var(--cyber-purple));
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+    text-shadow: 0 0 20px rgba(0, 255, 255, 0.5);
+    animation: glow-pulse 2s ease-in-out infinite alternate;
   }
 
-  .luxury-card {
+  .cyber-text {
+    font-family: 'Inter', sans-serif;
+    font-weight: 700;
+    letter-spacing: 1px;
+    background: linear-gradient(135deg, var(--plasma-pink), var(--cyber-purple));
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+    text-shadow: 0 0 15px rgba(255, 0, 255, 0.4);
+  }
+
+  .holographic-card {
     background: linear-gradient(135deg, 
-      var(--pure-white) 0%, 
-      var(--smoke) 50%, 
-      var(--platinum) 100%);
-    backdrop-filter: blur(20px);
-    border: 1px solid var(--silver);
+      rgba(0, 0, 0, 0.95) 0%, 
+      rgba(20, 20, 40, 0.9) 50%, 
+      rgba(0, 0, 0, 0.95) 100%);
+    backdrop-filter: blur(30px);
+    border: 2px solid transparent;
+    border-image: linear-gradient(45deg, var(--neon-blue), var(--cyber-purple), var(--electric-cyan)) 1;
     border-radius: 24px;
     box-shadow: 
-      0 20px 40px rgba(0, 0, 0, 0.08),
-      0 8px 16px rgba(0, 0, 0, 0.04);
-    transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+      0 0 30px rgba(0, 255, 255, 0.3),
+      0 0 60px rgba(255, 0, 255, 0.2),
+      inset 0 1px 0 rgba(255, 255, 255, 0.1);
+    transition: all 0.6s cubic-bezier(0.23, 1, 0.32, 1);
+    position: relative;
+    overflow: hidden;
   }
 
-  .luxury-card:hover {
-    transform: translateY(-8px) scale(1.02);
+  .holographic-card::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: -100%;
+    width: 100%;
+    height: 100%;
+    background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.1), transparent);
+    transition: left 0.8s;
+  }
+
+  .holographic-card:hover {
+    transform: translateY(-15px) rotateX(5deg) rotateY(5deg) scale(1.05);
     box-shadow: 
-      0 32px 64px rgba(0, 0, 0, 0.12),
-      0 16px 32px rgba(0, 0, 0, 0.08);
-    border-color: var(--dark-gray);
+      0 0 50px rgba(0, 255, 255, 0.6),
+      0 0 100px rgba(255, 0, 255, 0.4),
+      0 40px 80px rgba(0, 0, 0, 0.3);
+    filter: brightness(1.2);
   }
 
-  .gradient-monochrome {
-    background: linear-gradient(135deg, var(--pure-black), var(--charcoal));
+  .holographic-card:hover::before {
+    left: 100%;
   }
 
-  .gradient-silver {
-    background: linear-gradient(135deg, var(--silver), var(--platinum));
+  .cyber-gradient {
+    background: linear-gradient(135deg, var(--neon-blue), var(--cyber-purple), var(--electric-cyan));
   }
 
-  .gradient-smoke {
-    background: linear-gradient(135deg, var(--smoke), var(--ivory));
+  .plasma-gradient {
+    background: linear-gradient(135deg, var(--plasma-pink), var(--cyber-purple));
   }
 
-  .monochrome-text {
-    color: var(--pure-black);
+  .matrix-gradient {
+    background: linear-gradient(135deg, var(--hologram-green), var(--electric-cyan));
+  }
+
+  .quantum-gradient {
+    background: linear-gradient(135deg, var(--void-black), var(--space-gray));
+  }
+
+  .neon-text {
+    color: var(--electric-cyan);
     font-weight: 700;
-    text-shadow: 0 2px 4px rgba(255, 255, 255, 0.4);
+    text-shadow: 
+      0 0 10px currentColor,
+      0 0 20px currentColor,
+      0 0 40px currentColor;
+    animation: neon-flicker 3s ease-in-out infinite alternate;
   }
 
   .sophisticated-glow {
@@ -241,14 +276,109 @@
     transform: translateY(-4px) scale(1.02);
   }
 
-  .monochrome-shadow {
+  .cyber-shadow {
     box-shadow: 
-      0 10px 40px rgba(0, 0, 0, 0.08),
-      0 4px 16px rgba(0, 0, 0, 0.04);
+      0 0 20px rgba(0, 255, 255, 0.4),
+      0 0 40px rgba(255, 0, 255, 0.3),
+      0 20px 60px rgba(0, 0, 0, 0.5);
   }
 
-  .text-shadow-elegant {
-    text-shadow: 0 2px 4px rgba(0, 0, 0, 0.08);
+  /* Futuristic Animations */
+  @keyframes glow-pulse {
+    0% { text-shadow: 0 0 20px rgba(0, 255, 255, 0.5); }
+    100% { text-shadow: 0 0 30px rgba(0, 255, 255, 0.8), 0 0 40px rgba(255, 0, 255, 0.6); }
+  }
+
+  @keyframes neon-flicker {
+    0%, 19%, 21%, 23%, 25%, 54%, 56%, 100% {
+      text-shadow: 
+        0 0 10px currentColor,
+        0 0 20px currentColor,
+        0 0 40px currentColor;
+    }
+    20%, 24%, 55% {
+      text-shadow: none;
+    }
+  }
+
+  @keyframes hologram-shift {
+    0% { transform: translateX(0) rotateY(0deg); }
+    25% { transform: translateX(-2px) rotateY(1deg); }
+    50% { transform: translateX(2px) rotateY(-1deg); }
+    75% { transform: translateX(-1px) rotateY(0.5deg); }
+    100% { transform: translateX(0) rotateY(0deg); }
+  }
+
+  @keyframes matrix-rain {
+    0% { transform: translateY(-100%); opacity: 0; }
+    10% { opacity: 1; }
+    90% { opacity: 1; }
+    100% { transform: translateY(100vh); opacity: 0; }
+  }
+
+  @keyframes cyber-float {
+    0%, 100% { transform: translateY(0px) rotate(0deg); }
+    50% { transform: translateY(-20px) rotate(2deg); }
+  }
+
+  @keyframes quantum-pulse {
+    0% { box-shadow: 0 0 0 0 rgba(0, 255, 255, 0.7); }
+    70% { box-shadow: 0 0 0 30px rgba(0, 255, 255, 0); }
+    100% { box-shadow: 0 0 0 0 rgba(0, 255, 255, 0); }
+  }
+
+  @keyframes neural-scan {
+    0% { background-position: 0% 50%; }
+    50% { background-position: 100% 50%; }
+    100% { background-position: 0% 50%; }
+  }
+
+  .futuristic-hover {
+    transition: all 0.6s cubic-bezier(0.23, 1, 0.32, 1);
+    animation: cyber-float 6s ease-in-out infinite;
+  }
+
+  .futuristic-hover:hover {
+    transform: translateY(-25px) rotateX(10deg) rotateY(10deg) scale(1.08);
+    animation: quantum-pulse 2s infinite, hologram-shift 4s ease-in-out infinite;
+  }
+
+  .neural-network {
+    position: relative;
+    overflow: hidden;
+  }
+
+  .neural-network::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    background: 
+      radial-gradient(circle at 20% 80%, rgba(0, 255, 255, 0.1) 0%, transparent 50%),
+      radial-gradient(circle at 80% 20%, rgba(255, 0, 255, 0.1) 0%, transparent 50%),
+      radial-gradient(circle at 40% 40%, rgba(0, 255, 0, 0.05) 0%, transparent 50%);
+    animation: neural-scan 8s ease-in-out infinite;
+    pointer-events: none;
+  }
+
+  .quantum-border {
+    position: relative;
+    border: 2px solid transparent;
+    background: linear-gradient(var(--space-gray), var(--space-gray)) padding-box,
+                linear-gradient(45deg, var(--neon-blue), var(--cyber-purple), var(--electric-cyan), var(--plasma-pink)) border-box;
+    animation: quantum-pulse 3s infinite;
+  }
+
+  .hologram-text {
+    background: linear-gradient(45deg, var(--electric-cyan), var(--cyber-purple), var(--neon-blue));
+    background-size: 200% 200%;
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+    animation: neural-scan 3s ease-in-out infinite;
+    filter: drop-shadow(0 0 10px rgba(0, 255, 255, 0.5));
   }
 
   .premium-category-card {

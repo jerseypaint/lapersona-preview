@@ -105,20 +105,20 @@ export default function ModernCategoryShowcase() {
       </video>
       <div className="video-overlay"></div>
 
-      <section className="relative py-24 z-10">
+      <section className="relative py-24 z-10 neural-network">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           {/* Header */}
           <motion.div
-            initial={{ opacity: 0, y: 30 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.8 }}
-            className="text-center mb-16"
+            initial={{ opacity: 0, y: 50, rotateX: -30 }}
+            animate={{ opacity: 1, y: 0, rotateX: 0 }}
+            transition={{ duration: 1.2, type: "spring", stiffness: 100 }}
+            className="text-center mb-20"
           >
-            <h2 className="elegant-heading text-5xl md:text-6xl text-black mb-6 font-bold">
-              Discover Categories
+            <h2 className="futuristic-heading text-6xl md:text-8xl mb-8 tracking-wider">
+              DISCOVER CATEGORIES
             </h2>
-            <p className="premium-text text-xl text-gray-800 max-w-3xl mx-auto leading-relaxed font-semibold">
-              Explore our curated collections of luxury fashion, each category meticulously selected for exceptional quality and style
+            <p className="cyber-text text-2xl max-w-4xl mx-auto leading-relaxed">
+              Enter the future of luxury fashion. Each category represents a quantum leap in style and innovation.
             </p>
           </motion.div>
 
