@@ -33,11 +33,10 @@ import VisualSearch from "@/pages/visual-search";
 // import ThreeDFashionStudio from "@/pages/3d-fashion-studio";
 import VideoTest from "@/pages/video-test";
 import Categories from "@/pages/categories";
-import CelebrityStyle from "@/pages/celebrity-style";
 
 function Router() {
-  // Allow public access to all features
-  const isAuthenticated = true; // Set to true for public demo access
+  // Temporarily disable auth to fix infinite loop
+  const isAuthenticated = false;
   const isLoading = false;
 
   if (isLoading) {
@@ -72,7 +71,6 @@ function Router() {
           <Route path="/virtual-tryon" component={VirtualTryOn} />
           <Route path="/social-feed" component={SocialFeed} />
           <Route path="/visual-search" component={VisualSearch} />
-          <Route path="/celebrity-style" component={CelebrityStyle} />
           <Route path="/categories" component={Categories} />
           {/* <Route path="/smart-fabric-scanner" component={SmartFabricScanner} /> */}
           {/* <Route path="/blockchain-auth" component={BlockchainAuth} /> */}
