@@ -92,116 +92,130 @@ export default function ModernCategoryShowcase() {
   const [hoveredCard, setHoveredCard] = useState<number | null>(null);
 
   return (
-    <section className="py-24 bg-gradient-to-br from-warm-cream via-white to-gray-50">
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-        {/* Header */}
-        <motion.div
-          initial={{ opacity: 0, y: 30 }}
-          animate={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.8 }}
-          className="text-center mb-16"
-        >
-          <h2 className="modern-heading text-5xl md:text-6xl gradient-text mb-6">
-            Discover Categories
-          </h2>
-          <p className="sleek-text text-xl text-gray-600 max-w-3xl mx-auto leading-relaxed">
-            Explore our curated collections of luxury fashion, each category meticulously selected for exceptional quality and style
-          </p>
-        </motion.div>
+    <>
+      {/* Background Video */}
+      <video
+        className="video-background"
+        autoPlay
+        muted
+        loop
+        playsInline
+      >
+        <source src="https://player.vimeo.com/external/434045526.sd.mp4?s=c27eecc69fabf10848fc94fa11235abe1e861c97&profile_id=164&oauth2_token_id=57447761" type="video/mp4" />
+      </video>
+      <div className="video-overlay"></div>
 
-        {/* Categories Grid */}
-        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
-          {categories.map((category, index) => (
-            <motion.div
-              key={category.id}
-              initial={{ opacity: 0, y: 50 }}
-              animate={{ opacity: 1, y: 0 }}
-              transition={{ 
-                duration: 0.6, 
-                delay: index * 0.1,
-                ease: [0.21, 1.11, 0.81, 0.99]
-              }}
-              className="group"
-              onMouseEnter={() => setHoveredCard(category.id)}
-              onMouseLeave={() => setHoveredCard(null)}
-            >
-              <div className="category-card interactive-glow h-full">
-                {/* Image */}
-                <div className="relative h-48 mb-6 rounded-16 overflow-hidden">
-                  <img
-                    src={category.image}
-                    alt={category.name}
-                    className="w-full h-full object-cover transition-transform duration-700 group-hover:scale-110"
-                  />
-                  <div className="absolute inset-0 bg-gradient-to-t from-black/20 to-transparent"></div>
-                  
-                  {/* Icon Overlay */}
-                  <div className={`absolute top-4 right-4 w-12 h-12 ${category.gradient} rounded-full flex items-center justify-center text-white shadow-lg`}>
-                    {category.icon}
+      <section className="relative py-24 z-10">
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+          {/* Header */}
+          <motion.div
+            initial={{ opacity: 0, y: 30 }}
+            animate={{ opacity: 1, y: 0 }}
+            transition={{ duration: 0.8 }}
+            className="text-center mb-16"
+          >
+            <h2 className="elegant-heading text-5xl md:text-6xl text-white mb-6 text-shadow-elegant">
+              Discover Categories
+            </h2>
+            <p className="premium-text text-xl text-gray-300 max-w-3xl mx-auto leading-relaxed">
+              Explore our curated collections of luxury fashion, each category meticulously selected for exceptional quality and style
+            </p>
+          </motion.div>
+
+          {/* Categories Grid */}
+          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
+            {categories.map((category, index) => (
+              <motion.div
+                key={category.id}
+                initial={{ opacity: 0, y: 50 }}
+                animate={{ opacity: 1, y: 0 }}
+                transition={{ 
+                  duration: 0.6, 
+                  delay: index * 0.1,
+                  ease: [0.21, 1.11, 0.81, 0.99]
+                }}
+                className="group"
+                onMouseEnter={() => setHoveredCard(category.id)}
+                onMouseLeave={() => setHoveredCard(null)}
+              >
+                <div className="premium-category-card sophisticated-glow h-full">
+                  {/* Image */}
+                  <div className="relative h-48 mb-6 rounded-xl overflow-hidden">
+                    <img
+                      src={category.image}
+                      alt={category.name}
+                      className="w-full h-full object-cover transition-transform duration-700 group-hover:scale-110"
+                    />
+                    <div className="absolute inset-0 bg-gradient-to-t from-black/30 to-transparent"></div>
+                    
+                    {/* Icon Overlay */}
+                    <div className="absolute top-4 right-4 w-12 h-12 gradient-monochrome rounded-full flex items-center justify-center text-white shadow-lg">
+                      {category.icon}
+                    </div>
+                    
+                    {/* Item Count Badge */}
+                    <Badge className="absolute bottom-4 left-4 glass-minimal text-gray-800 font-semibold">
+                      {category.itemCount}
+                    </Badge>
                   </div>
-                  
-                  {/* Item Count Badge */}
-                  <Badge className="absolute bottom-4 left-4 bg-white/90 text-gray-800 font-semibold">
-                    {category.itemCount}
-                  </Badge>
-                </div>
 
-                {/* Content */}
-                <div className="space-y-4">
-                  <div>
-                    <h3 className="modern-heading text-2xl text-gray-900 mb-2 group-hover:gradient-text transition-all duration-300">
-                      {category.name}
-                    </h3>
-                    <p className="sleek-text text-gray-600 leading-relaxed">
-                      {category.description}
-                    </p>
-                  </div>
+                  {/* Content */}
+                  <div className="space-y-4">
+                    <div>
+                      <h3 className="elegant-heading text-2xl mb-2 group-hover:monochrome-text transition-all duration-300">
+                        {category.name}
+                      </h3>
+                      <p className="premium-text leading-relaxed">
+                        {category.description}
+                      </p>
+                    </div>
 
-                  {/* Featured Brands */}
-                  <div className="flex flex-wrap gap-2">
-                    {category.featured.map((brand) => (
-                      <span
-                        key={brand}
-                        className="px-3 py-1 bg-gray-100 text-gray-700 text-sm font-medium rounded-full"
+                    {/* Featured Brands */}
+                    <div className="flex flex-wrap gap-2">
+                      {category.featured.map((brand) => (
+                        <span
+                          key={brand}
+                          className="px-3 py-1 bg-gray-100 text-gray-700 text-sm font-medium rounded-full"
+                        >
+                          {brand}
+                        </span>
+                      ))}
+                    </div>
+
+                    {/* Action Button */}
+                    <Link href={`/products?category=${category.id}`}>
+                      <Button 
+                        className="w-full gradient-monochrome text-white font-semibold py-3 rounded-xl elegant-hover shadow-lg border-0 group-hover:shadow-xl transition-all duration-300"
                       >
-                        {brand}
-                      </span>
-                    ))}
+                        <span>Explore Collection</span>
+                        <ArrowRight className={`w-5 h-5 ml-2 transition-transform duration-300 ${hoveredCard === category.id ? 'translate-x-1' : ''}`} />
+                      </Button>
+                    </Link>
                   </div>
-
-                  {/* Action Button */}
-                  <Link href={`/products?category=${category.id}`}>
-                    <Button 
-                      className={`w-full ${category.gradient} text-white font-semibold py-3 rounded-xl bounce-hover shadow-lg border-0 group-hover:shadow-xl transition-all duration-300`}
-                    >
-                      <span>Explore Collection</span>
-                      <ArrowRight className={`w-5 h-5 ml-2 transition-transform duration-300 ${hoveredCard === category.id ? 'translate-x-1' : ''}`} />
-                    </Button>
-                  </Link>
                 </div>
-              </div>
-            </motion.div>
-          ))}
-        </div>
+              </motion.div>
+            ))}
+          </div>
 
-        {/* Bottom CTA */}
-        <motion.div
-          initial={{ opacity: 0, y: 30 }}
-          animate={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.8, delay: 0.8 }}
-          className="text-center mt-16"
-        >
-          <p className="sleek-text text-lg text-gray-600 mb-8">
-            Can't find what you're looking for? Explore all categories
-          </p>
-          <Link href="/products">
-            <Button className="gradient-electric text-white font-semibold px-12 py-4 rounded-xl text-lg bounce-hover shadow-xl">
-              View All Products
-              <ArrowRight className="w-6 h-6 ml-2" />
-            </Button>
-          </Link>
-        </motion.div>
-      </div>
-    </section>
+          {/* Bottom CTA */}
+          <motion.div
+            initial={{ opacity: 0, y: 30 }}
+            animate={{ opacity: 1, y: 0 }}
+            transition={{ duration: 0.8, delay: 0.8 }}
+            className="text-center mt-16"
+          >
+            <p className="premium-text text-lg text-gray-300 mb-8">
+              Can't find what you're looking for? Explore all categories
+            </p>
+            <Link href="/products">
+              <Button className="gradient-monochrome text-white font-semibold px-12 py-4 rounded-xl text-lg elegant-hover shadow-xl">
+                View All Products
+                <ArrowRight className="w-6 h-6 ml-2" />
+              </Button>
+            </Link>
+          </motion.div>
+        </div>
+      </section>
+    </>
   );
 }
