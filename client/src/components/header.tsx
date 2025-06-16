@@ -83,15 +83,15 @@ export default function Header({ onSearch }: HeaderProps) {
   return (
     <>
       {/* Main Header */}
-      <header className="sticky top-0 z-50 bg-white/95 backdrop-blur-lg border-b border-gray-100 shadow-lg">
+      <header className="sticky top-0 z-50 glass-minimal border-b border-gray-200 shadow-lg">
         <div className="container mx-auto px-4 sm:px-6 lg:px-8">
           <div className="flex items-center justify-between h-20">
             {/* Logo */}
             <Link href="/" className="flex items-center group">
-              <h1 className="brand-logo text-3xl hover:scale-105 transition-transform duration-300 text-shadow-modern">
+              <h1 className="brand-logo text-3xl hover:scale-105 transition-transform duration-300 text-shadow-elegant">
                 FashionSense
               </h1>
-              <Badge className="ml-3 gradient-electric text-white font-inter font-bold text-xs px-3 py-1 rounded-full shadow-lg">
+              <Badge className="ml-3 gradient-monochrome text-white font-inter font-bold text-xs px-3 py-1 rounded-full shadow-lg">
                 PREMIUM
               </Badge>
             </Link>
@@ -100,13 +100,13 @@ export default function Header({ onSearch }: HeaderProps) {
             <div className="hidden md:flex flex-1 max-w-lg mx-8">
               <form onSubmit={handleSearch} className="w-full">
                 <div className="relative">
-                  <Search className="absolute left-4 top-1/2 transform -translate-y-1/2 text-gray-500 dark:text-gray-400 h-5 w-5" />
+                  <Search className="absolute left-4 top-1/2 transform -translate-y-1/2 text-gray-500 h-5 w-5" />
                   <Input
                     type="text"
                     placeholder="Search luxury products, designer brands..."
                     value={searchQuery}
                     onChange={(e) => setSearchQuery(e.target.value)}
-                    className="pl-12 pr-4 py-3 w-full glassmorphism border-2 border-white/30 dark:border-gray-600/50 rounded-xl focus:ring-2 focus:ring-premium-gold focus:border-premium-gold premium-text backdrop-blur-md shadow-lg"
+                    className="pl-12 pr-4 py-3 w-full glass-minimal border-2 border-gray-200 rounded-xl focus:ring-2 focus:ring-pure-black focus:border-pure-black premium-text backdrop-blur-md shadow-lg"
                   />
                 </div>
               </form>

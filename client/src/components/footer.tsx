@@ -37,13 +37,13 @@ export default function Footer() {
   ];
 
   return (
-    <footer className="bg-luxury-black text-white py-16">
+    <footer className="bg-pure-black text-white py-16 relative z-10">
       <div className="container mx-auto px-4 sm:px-6 lg:px-8">
         <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-8 mb-12">
           {/* Company Info */}
           <div>
-            <h3 className="text-2xl font-playfair font-bold mb-4">FashionSense</h3>
-            <p className="text-gray-300 mb-6">
+            <h3 className="elegant-heading text-2xl text-white mb-4">FashionSense</h3>
+            <p className="premium-text text-gray-300 mb-6">
               Your premium fashion destination. Compare prices across 17,000+ brands
               and discover your perfect style.
             </p>
@@ -53,7 +53,7 @@ export default function Footer() {
                   key={social}
                   variant="ghost"
                   size="icon"
-                  className="text-gray-300 hover:text-premium-gold"
+                  className="text-gray-300 hover:text-white elegant-hover"
                 >
                   <div className="h-5 w-5" />
                 </Button>
@@ -64,13 +64,13 @@ export default function Footer() {
           {/* Footer Links */}
           {footerSections.map((section) => (
             <div key={section.title}>
-              <h4 className="text-lg font-semibold mb-4">{section.title}</h4>
-              <ul className="space-y-2 text-gray-300">
+              <h4 className="elegant-heading text-lg text-white mb-4">{section.title}</h4>
+              <ul className="space-y-2">
                 {section.links.map((link) => (
                   <li key={link.name}>
                     <Link
                       href={link.href}
-                      className="hover:text-white transition-colors"
+                      className="premium-text text-gray-300 hover:text-white elegant-hover transition-colors"
                     >
                       {link.name}
                     </Link>
@@ -84,17 +84,17 @@ export default function Footer() {
         {/* Newsletter */}
         <div className="border-t border-gray-800 pt-8 mb-8">
           <div className="text-center">
-            <h4 className="text-xl font-semibold mb-4">Stay in Style</h4>
-            <p className="text-gray-300 mb-6">
+            <h4 className="elegant-heading text-xl text-white mb-4">Stay in Style</h4>
+            <p className="premium-text text-gray-300 mb-6">
               Get the latest fashion trends and exclusive deals delivered to your inbox
             </p>
             <div className="flex flex-col sm:flex-row max-w-md mx-auto gap-3">
               <Input
                 type="email"
                 placeholder="Enter your email"
-                className="flex-1 bg-gray-800 border-gray-700 focus:ring-premium-gold text-white"
+                className="flex-1 bg-charcoal border-dark-gray focus:ring-white focus:border-white text-white placeholder-gray-400"
               />
-              <Button className="bg-premium-gold text-luxury-black hover:bg-yellow-400 rounded-full px-8">
+              <Button className="gradient-monochrome text-white hover:bg-charcoal rounded-full px-8 elegant-hover">
                 Subscribe
               </Button>
             </div>
@@ -103,16 +103,16 @@ export default function Footer() {
 
         {/* Bottom Bar */}
         <div className="border-t border-gray-800 pt-8 flex flex-col md:flex-row justify-between items-center">
-          <p className="text-gray-400 text-sm">
+          <p className="premium-text text-gray-400 text-sm">
             © 2024 FashionSense. All rights reserved.
           </p>
           <div className="flex items-center space-x-6 mt-4 md:mt-0">
-            <span className="text-gray-400 text-sm">We accept:</span>
+            <span className="premium-text text-gray-400 text-sm">We accept:</span>
             <div className="flex space-x-3">
               {["visa", "mastercard", "amex", "paypal"].map((payment) => (
                 <div
                   key={payment}
-                  className="w-8 h-5 bg-gray-300 rounded flex items-center justify-center text-xs text-gray-600"
+                  className="w-8 h-5 bg-silver rounded flex items-center justify-center text-xs text-charcoal font-medium"
                 >
                   {payment.slice(0, 2).toUpperCase()}
                 </div>

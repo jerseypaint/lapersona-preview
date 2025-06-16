@@ -67,7 +67,7 @@ export default function ProductCard({ product, onWishlistToggle, showAffiliateIn
   const hasMultipleRetailers = product.retailers.length > 1;
 
   return (
-    <Card className="group vibrant-card interactive-glow animate-fade-in-up overflow-hidden border-0">
+    <Card className="group luxury-card sophisticated-glow animate-fade-in-up overflow-hidden border-0">
       <div className="relative">
         {/* Product Image */}
         <div className="aspect-[3/4] overflow-hidden rounded-t-3xl">
@@ -80,18 +80,18 @@ export default function ProductCard({ product, onWishlistToggle, showAffiliateIn
           {/* Overlay Badges */}
           <div className="absolute top-4 left-4 flex flex-col gap-2">
             {product.isTrending && (
-              <Badge className="gradient-electric text-white font-inter font-medium shadow-lg border-0 rounded-full">
+              <Badge className="gradient-monochrome text-white font-inter font-medium shadow-lg border-0 rounded-full">
                 <TrendingUp className="w-3 h-3 mr-1" />
                 Trending
               </Badge>
             )}
             {product.isNew && (
-              <Badge className="gradient-emerald text-white font-inter font-medium shadow-lg border-0 rounded-full">
+              <Badge className="gradient-silver text-black font-inter font-medium shadow-lg border-0 rounded-full">
                 New
               </Badge>
             )}
             {showAffiliateInfo && primaryRetailer && (
-              <Badge className="gradient-gold text-white font-inter font-medium shadow-lg border-0 rounded-full">
+              <Badge className="gradient-smoke text-black font-inter font-medium shadow-lg border-0 rounded-full">
                 {primaryRetailer.retailer.apiIntegration?.commission || 20}% Commission
               </Badge>
             )}
@@ -101,13 +101,13 @@ export default function ProductCard({ product, onWishlistToggle, showAffiliateIn
           <Button
             variant="ghost"
             size="sm"
-            className="absolute top-4 right-4 glassmorphism-modern hover:bg-white/30 rounded-full w-12 h-12 p-0 bounce-hover shadow-lg"
+            className="absolute top-4 right-4 glass-minimal hover:bg-white/30 rounded-full w-12 h-12 p-0 elegant-hover shadow-lg"
             onClick={handleWishlistToggle}
             disabled={isWishlistLoading}
           >
             <Heart
               className={`w-5 h-5 transition-all duration-300 ${
-                product.isWishlisted ? "fill-coral-pink text-coral-pink" : "text-white"
+                product.isWishlisted ? "fill-red-500 text-red-500" : "text-gray-600"
               }`}
             />
           </Button>
@@ -116,10 +116,10 @@ export default function ProductCard({ product, onWishlistToggle, showAffiliateIn
         <CardContent className="p-6">
           {/* Brand & Product Name */}
           <div className="mb-4">
-            <p className="sleek-text text-sm font-semibold gradient-text mb-2 uppercase tracking-wide">
+            <p className="premium-text text-sm font-semibold monochrome-text mb-2 uppercase tracking-wide">
               {product.brand.name}
             </p>
-            <h3 className="modern-heading text-lg text-gray-900 line-clamp-2 group-hover:gradient-text transition-all duration-300">
+            <h3 className="elegant-heading text-lg line-clamp-2 group-hover:monochrome-text transition-all duration-300">
               {product.name}
             </h3>
           </div>
@@ -127,16 +127,16 @@ export default function ProductCard({ product, onWishlistToggle, showAffiliateIn
           {/* Price Range */}
           <div className="mb-4">
             {product.minPrice === product.maxPrice ? (
-              <p className="text-2xl font-bold gradient-text">
+              <p className="text-2xl font-bold monochrome-text">
                 ${product.minPrice}
               </p>
             ) : (
-              <p className="text-2xl font-bold gradient-text">
+              <p className="text-2xl font-bold monochrome-text">
                 ${product.minPrice} - ${product.maxPrice}
               </p>
             )}
             {product.retailers.length > 1 && (
-              <p className="sleek-text text-sm text-gray-500 mt-1">
+              <p className="premium-text text-sm mt-1">
                 Available at {product.retailers.length} retailers
               </p>
             )}
@@ -151,20 +151,20 @@ export default function ProductCard({ product, onWishlistToggle, showAffiliateIn
                     key={i}
                     className={`w-4 h-4 ${
                       i < Math.floor(parseFloat(product.rating || "0"))
-                        ? "fill-amber-gold text-amber-gold"
+                        ? "fill-gray-800 text-gray-800"
                         : "text-gray-300"
                     }`}
                   />
                 ))}
               </div>
-              <span className="sleek-text text-sm text-gray-600">({product.rating})</span>
+              <span className="premium-text text-sm">({product.rating})</span>
             </div>
           )}
 
           {/* Primary Buy Button */}
           {primaryRetailer && (
             <Button 
-              className="w-full mb-3 gradient-electric text-white font-inter font-semibold py-3 rounded-xl bounce-hover shadow-lg border-0"
+              className="w-full mb-3 gradient-monochrome text-white font-inter font-semibold py-3 rounded-xl elegant-hover shadow-lg border-0"
               onClick={() => handleBuyClick(primaryRetailer.retailerId)}
             >
               <ShoppingBag className="w-5 h-5 mr-2" />
