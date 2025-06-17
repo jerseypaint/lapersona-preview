@@ -1,4 +1,4 @@
-import { pgTable, text, serial, integer, boolean, decimal, timestamp, json, varchar, index } from "drizzle-orm/pg-core";
+import { pgTable, text, serial, integer, boolean, decimal, timestamp, json, varchar, index, real } from "drizzle-orm/pg-core";
 import { createInsertSchema } from "drizzle-zod";
 import { z } from "zod";
 
@@ -214,13 +214,24 @@ export const advertisingCampaigns = pgTable("advertising_campaigns", {
 
 export const affiliatePrograms = pgTable("affiliate_programs", {
   id: serial("id").primaryKey(),
+  name: varchar("name", { length: 255 }).notNull(),
   partnerId: integer("partner_id").notNull(),
   commissionRate: decimal("commission_rate", { precision: 5, scale: 2 }).notNull(),
+  premiumCommissionRate: decimal("premium_commission_rate", { precision: 5, scale: 2 }),
   trackingCode: varchar("tracking_code").unique().notNull(),
   status: varchar("status").notNull().default("active"),
+  tier: varchar("tier", { length: 50 }).default("standard"),
+  apiEndpoint: varchar("api_endpoint", { length: 500 }),
+  trackingMethod: varchar("tracking_method", { length: 50 }).default("pixel"),
+  averageOrderValue: decimal("average_order_value", { precision: 10, scale: 2 }),
+  conversionRate: decimal("conversion_rate", { precision: 5, scale: 3 }),
+  cookieWindow: integer("cookie_window").default(30),
+  volumeBonuses: json("volume_bonuses"),
+  exclusivePerks: json("exclusive_perks"),
   terms: text("terms"),
   paymentSchedule: varchar("payment_schedule").notNull(),
   minimumPayout: decimal("minimum_payout", { precision: 8, scale: 2 }),
+  lastOptimized: timestamp("last_optimized"),
   createdAt: timestamp("created_at").defaultNow(),
 });
 
