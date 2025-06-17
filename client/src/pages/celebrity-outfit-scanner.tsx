@@ -55,10 +55,10 @@ export default function CelebrityOutfitScanner() {
     queryKey: ['/api/celebrity-outfits/scan', searchQuery, selectedCelebrity, selectedBrand, selectedPlatform],
     queryFn: async () => {
       const params = new URLSearchParams();
-      if (searchQuery) params.append('celebrity', searchQuery);
-      if (selectedCelebrity) params.append('celebrity', selectedCelebrity);
-      if (selectedBrand) params.append('brand', selectedBrand);
-      if (selectedPlatform) params.append('platform', selectedPlatform);
+      if (searchQuery && searchQuery !== 'all') params.append('celebrity', searchQuery);
+      if (selectedCelebrity && selectedCelebrity !== 'all') params.append('celebrity', selectedCelebrity);
+      if (selectedBrand && selectedBrand !== 'all') params.append('brand', selectedBrand);
+      if (selectedPlatform && selectedPlatform !== 'all') params.append('platform', selectedPlatform);
       
       const response = await fetch(`/api/celebrity-outfits/search?${params}`);
       return response.json();
@@ -126,7 +126,7 @@ export default function CelebrityOutfitScanner() {
                   <SelectValue placeholder="Select Celebrity" />
                 </SelectTrigger>
                 <SelectContent>
-                  <SelectItem value="">All Celebrities</SelectItem>
+                  <SelectItem value="all">All Celebrities</SelectItem>
                   <SelectItem value="rihanna">Rihanna</SelectItem>
                   <SelectItem value="kimkardashian">Kim Kardashian</SelectItem>
                   <SelectItem value="selenagomez">Selena Gomez</SelectItem>
@@ -140,7 +140,7 @@ export default function CelebrityOutfitScanner() {
                   <SelectValue placeholder="Filter by Brand" />
                 </SelectTrigger>
                 <SelectContent>
-                  <SelectItem value="">All Brands</SelectItem>
+                  <SelectItem value="all">All Brands</SelectItem>
                   <SelectItem value="hermes">Hermès</SelectItem>
                   <SelectItem value="chanel">Chanel</SelectItem>
                   <SelectItem value="gucci">Gucci</SelectItem>
@@ -153,7 +153,7 @@ export default function CelebrityOutfitScanner() {
                   <SelectValue placeholder="Platform" />
                 </SelectTrigger>
                 <SelectContent>
-                  <SelectItem value="">All Platforms</SelectItem>
+                  <SelectItem value="all">All Platforms</SelectItem>
                   <SelectItem value="instagram">Instagram</SelectItem>
                   <SelectItem value="tiktok">TikTok</SelectItem>
                   <SelectItem value="twitter">Twitter</SelectItem>
