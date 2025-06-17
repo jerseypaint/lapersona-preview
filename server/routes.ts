@@ -10,6 +10,8 @@ import { seedFashionData } from "./seedFashionData";
 import { db } from "./db";
 import { userInteractions } from "@shared/schema";
 import { and, eq, gte } from "drizzle-orm";
+import { premiumAffiliateSystem } from "./premiumAffiliateSystem";
+import { revenueTracker } from "./revenueTracking";
 import fs from "fs";
 import path from "path";
 import { z } from "zod";
@@ -2439,6 +2441,66 @@ export async function registerRoutes(app: Express): Promise<Server> {
     } catch (error) {
       console.error('Video endpoint error:', error);
       res.status(500).send('Error accessing video');
+    }
+  });
+
+  // Premium affiliate system routes for highest-paying luxury partnerships
+  app.post("/api/premium-affiliates/initialize", async (req, res) => {
+    try {
+      await premiumAffiliateSystem.initializePremiumPrograms();
+      res.json({ 
+        success: true, 
+        message: "Premium affiliate programs with luxury designers initialized",
+        programs: ["NET-A-PORTER VIP", "Mytheresa Platinum", "Browns Fashion Pro", "Farfetch Elite"]
+      });
+    } catch (error) {
+      res.status(500).json({ error: "Failed to initialize premium programs" });
+    }
+  });
+
+  app.get("/api/premium-affiliates/revenue-projections", async (req, res) => {
+    try {
+      const projections = await premiumAffiliateSystem.getRevenueProjections();
+      res.json(projections);
+    } catch (error) {
+      res.status(500).json({ error: "Failed to get revenue projections" });
+    }
+  });
+
+  app.post("/api/premium-affiliates/optimize", async (req, res) => {
+    try {
+      const optimization = await premiumAffiliateSystem.optimizeCommissionRates();
+      res.json(optimization);
+    } catch (error) {
+      res.status(500).json({ error: "Failed to optimize commission rates" });
+    }
+  });
+
+  app.get("/api/premium-affiliates/benefits", async (req, res) => {
+    try {
+      const benefits = await premiumAffiliateSystem.getTopTierBenefits();
+      res.json(benefits);
+    } catch (error) {
+      res.status(500).json({ error: "Failed to get premium benefits" });
+    }
+  });
+
+  app.get("/api/premium-affiliates/tracking", async (req, res) => {
+    try {
+      const tracking = await premiumAffiliateSystem.implementAdvancedTracking();
+      res.json(tracking);
+    } catch (error) {
+      res.status(500).json({ error: "Failed to get tracking information" });
+    }
+  });
+
+  // Revenue optimization routes
+  app.get("/api/revenue/optimization", async (req, res) => {
+    try {
+      const optimizationTips = revenueTracker.getRevenueOptimizationTips();
+      res.json(optimizationTips);
+    } catch (error) {
+      res.status(500).json({ error: "Failed to get optimization tips" });
     }
   });
 

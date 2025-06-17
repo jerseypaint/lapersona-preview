@@ -190,25 +190,26 @@ export class PremiumAffiliateSystem {
       try {
         const existing = await db.select()
           .from(affiliatePrograms)
-          .where(eq(affiliatePrograms.name, affiliate.name))
+          .where(eq(affiliatePrograms.trackingCode, `PREM_${affiliate.name.replace(/\s+/g, '_').toUpperCase()}`))
           .limit(1);
 
         if (existing.length === 0) {
           await db.insert(affiliatePrograms).values({
-            name: affiliate.name,
-            retailerId: 1, // Default retailer for now
+            partnerId: 1,
             commissionRate: affiliate.premiumCommission.toString(),
-            cookieWindow: affiliate.cookieWindow,
-            isActive: true,
+            premiumCommissionRate: affiliate.premiumCommission.toString(),
+            trackingCode: `PREM_${affiliate.name.replace(/\s+/g, '_').toUpperCase()}`,
+            status: 'active',
             tier: affiliate.tier,
             apiEndpoint: affiliate.apiEndpoint,
             trackingMethod: affiliate.trackingMethod,
             averageOrderValue: affiliate.averageOrderValue.toString(),
-            conversionRate: affiliate.conversionRate,
+            conversionRate: affiliate.conversionRate.toString(),
+            cookieWindow: affiliate.cookieWindow,
             volumeBonuses: affiliate.volumeBonuses,
             exclusivePerks: affiliate.exclusivePerks,
-            paymentTerms: affiliate.paymentTerms,
-            minimumPayout: affiliate.minimumPayout
+            paymentSchedule: affiliate.paymentTerms,
+            minimumPayout: affiliate.minimumPayout.toString()
           });
         }
       } catch (error) {

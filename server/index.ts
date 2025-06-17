@@ -6,6 +6,7 @@ import { seedAffiliateData } from "./seedAffiliateData";
 import { ProductApiService } from "./productApiIntegrations";
 import { productAggregator } from "./productAggregationService";
 import { marketplaceService } from "./marketplaceIntegrations";
+import { premiumAffiliateSystem } from "./premiumAffiliateSystem";
 import path from "path";
 
 const app = express();
