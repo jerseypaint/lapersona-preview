@@ -28,6 +28,7 @@ import SocialFeed from "@/pages/social-feed";
 // import MarketIntelligence from "@/pages/market-intelligence";
 import RevenueOptimization from "@/pages/revenue-optimization";
 import AffiliateDashboard from "@/pages/affiliate-dashboard";
+import RevenueDashboard from "@/pages/RevenueDashboard";
 import VisualSearch from "@/pages/visual-search";
 // import SocialFashionChallenges from "@/pages/social-fashion-challenges";
 // import ThreeDFashionStudio from "@/pages/3d-fashion-studio";
@@ -82,6 +83,7 @@ function Router() {
           {/* <Route path="/market-intelligence" component={MarketIntelligence} /> */}
           <Route path="/revenue-optimization" component={RevenueOptimization} />
           <Route path="/affiliate-dashboard" component={AffiliateDashboard} />
+          <Route path="/revenue-dashboard" component={RevenueDashboard} />
           {/* <Route path="/social-fashion-challenges" component={SocialFashionChallenges} /> */}
           {/* <Route path="/3d-fashion-studio" component={ThreeDFashionStudio} /> */}
           <Route path="/video-test" component={VideoTest} />
