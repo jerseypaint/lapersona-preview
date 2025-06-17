@@ -469,10 +469,8 @@ export class MarketplaceIntegrationService {
           colors: productData.colors,
           sizes: productData.sizes || [],
           materials: productData.materials || [],
-          sku: productData.sku,
           isNew: productData.isNew || false,
           isTrending: productData.isTrending || false,
-          onSale: productData.onSale || false,
           gender: productData.gender || "unisex"
         });
 
@@ -482,9 +480,9 @@ export class MarketplaceIntegrationService {
           retailerId: await this.getOrCreateRetailer(retailerName),
           price: productData.price,
           originalPrice: productData.originalPrice || productData.price,
-          affiliateUrl: productData.affiliateUrl,
+          url: productData.affiliateUrl || `https://${retailerName.toLowerCase().replace(/\s+/g, '')}.com/product/${product.id}`,
           inStock: true,
-          lastChecked: new Date()
+          isOnSale: productData.onSale || false
         });
 
         // Track affiliate program
@@ -508,13 +506,14 @@ export class MarketplaceIntegrationService {
 
     const newRetailer = await storage.createRetailer({
       name: retailerName,
-      slug: retailerName.toLowerCase().replace(/\s+/g, '-'),
       website: `https://${retailerName.toLowerCase().replace(/\s+/g, '')}.com`,
-      description: `Premium fashion retailer ${retailerName}`,
       logo: `https://logo.clearbit.com/${retailerName.toLowerCase().replace(/\s+/g, '')}.com`,
-      isActive: true,
-      commission: 8.5,
-      affiliateId: `${retailerName.toLowerCase().replace(/\s+/g, '')}_affiliate_123`
+      isPartner: true,
+      apiIntegration: {
+        provider: retailerName,
+        enabled: true,
+        commission: 8.5
+      }
     });
 
     return newRetailer.id;

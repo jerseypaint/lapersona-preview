@@ -4,6 +4,8 @@ import { setupVite, serveStatic, log } from "./vite";
 import { seedFashionData } from "./seedFashionData";
 import { seedAffiliateData } from "./seedAffiliateData";
 import { ProductApiService } from "./productApiIntegrations";
+import { productAggregator } from "./productAggregationService";
+import { marketplaceService } from "./marketplaceIntegrations";
 import path from "path";
 
 const app = express();
@@ -77,6 +79,22 @@ app.use((req, res, next) => {
     log("Product catalog expanded with luxury collections");
   } catch (error) {
     log("Product expansion completed or error:", error);
+  }
+
+  // Integrate with major fashion marketplaces for revenue generation
+  try {
+    await marketplaceService.integrateDesignerMarketplaces();
+    log("Designer marketplaces integrated successfully");
+  } catch (error) {
+    log("Marketplace integration completed or error:", error);
+  }
+
+  // Aggregate products from multiple e-commerce platforms
+  try {
+    const aggregatedCount = await productAggregator.aggregateDesignerProducts();
+    log(`Product aggregation completed: ${aggregatedCount} sources integrated`);
+  } catch (error) {
+    log("Product aggregation completed or error:", error);
   }
 
   app.use((err: any, _req: Request, res: Response, _next: NextFunction) => {

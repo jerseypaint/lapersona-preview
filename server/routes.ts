@@ -2,6 +2,8 @@ import type { Express } from "express";
 import { createServer, type Server } from "http";
 import { storage } from "./storage";
 import { setupAuth, isAuthenticated } from "./replitAuth";
+import { productAggregator } from "./productAggregationService";
+import { marketplaceService } from "./marketplaceIntegrations";
 import { seedFashionData } from "./seedFashionData";
 import { db } from "./db";
 import { userInteractions } from "@shared/schema";
