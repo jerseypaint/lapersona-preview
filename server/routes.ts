@@ -12,6 +12,7 @@ import { userInteractions } from "@shared/schema";
 import { and, eq, gte } from "drizzle-orm";
 import { premiumAffiliateSystem } from "./premiumAffiliateSystem";
 import { revenueTracker } from "./revenueTracking";
+import { celebrityOutfitScanner } from "./celebrityOutfitScanner";
 import fs from "fs";
 import path from "path";
 import { z } from "zod";
@@ -2501,6 +2502,59 @@ export async function registerRoutes(app: Express): Promise<Server> {
       res.json(optimizationTips);
     } catch (error) {
       res.status(500).json({ error: "Failed to get optimization tips" });
+    }
+  });
+
+  // Celebrity outfit scanner routes
+  app.get("/api/celebrity-outfits/scan", async (req, res) => {
+    try {
+      const celebrityId = req.query.celebrity as string;
+      const outfits = await celebrityOutfitScanner.scanCelebrityOutfits(celebrityId);
+      res.json(outfits);
+    } catch (error) {
+      res.status(500).json({ error: "Failed to scan celebrity outfits" });
+    }
+  });
+
+  app.get("/api/celebrity-outfits/search", async (req, res) => {
+    try {
+      const query = {
+        celebrity: req.query.celebrity as string,
+        brand: req.query.brand as string,
+        itemType: req.query.itemType as string,
+        platform: req.query.platform as string,
+        priceRange: req.query.minPrice && req.query.maxPrice ? {
+          min: parseInt(req.query.minPrice as string),
+          max: parseInt(req.query.maxPrice as string)
+        } : undefined
+      };
+      
+      const results = await celebrityOutfitScanner.searchCelebrityOutfits(query);
+      res.json(results);
+    } catch (error) {
+      res.status(500).json({ error: "Failed to search celebrity outfits" });
+    }
+  });
+
+  app.get("/api/celebrity-outfits/trending", async (req, res) => {
+    try {
+      const trending = await celebrityOutfitScanner.getTrendingCelebrityItems();
+      res.json(trending);
+    } catch (error) {
+      res.status(500).json({ error: "Failed to get trending items" });
+    }
+  });
+
+  app.get("/api/celebrity-outfits/profile/:celebrityId", async (req, res) => {
+    try {
+      const celebrityId = req.params.celebrityId;
+      const profile = await celebrityOutfitScanner.getCelebrityStyle(celebrityId);
+      if (!profile) {
+        return res.status(404).json({ error: "Celebrity not found" });
+      }
+      res.json(profile);
+    } catch (error) {
+      res.status(500).json({ error: "Failed to get celebrity profile" });
     }
   });
 

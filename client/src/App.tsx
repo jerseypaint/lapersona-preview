@@ -34,6 +34,7 @@ import VisualSearch from "@/pages/visual-search";
 // import ThreeDFashionStudio from "@/pages/3d-fashion-studio";
 import VideoTest from "@/pages/video-test";
 import Categories from "@/pages/categories";
+import CelebrityOutfitScanner from "@/pages/celebrity-outfit-scanner";
 
 function Router() {
   // Temporarily disable auth to fix infinite loop
@@ -84,6 +85,7 @@ function Router() {
           <Route path="/revenue-optimization" component={RevenueOptimization} />
           <Route path="/affiliate-dashboard" component={AffiliateDashboard} />
           <Route path="/revenue-dashboard" component={RevenueDashboard} />
+          <Route path="/celebrity-outfit-scanner" component={CelebrityOutfitScanner} />
           {/* <Route path="/social-fashion-challenges" component={SocialFashionChallenges} /> */}
           {/* <Route path="/3d-fashion-studio" component={ThreeDFashionStudio} /> */}
           <Route path="/video-test" component={VideoTest} />
