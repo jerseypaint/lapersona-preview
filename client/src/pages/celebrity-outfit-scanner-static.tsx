@@ -479,24 +479,24 @@ export default function CelebrityOutfitScanner() {
                         <div className="space-y-6">
                           <h4 className="text-white font-medium text-sm tracking-widest uppercase border-b border-gray-800 pb-3">Featured Items</h4>
                           {outfit.items.slice(0, 3).map((item, i) => (
-                            <div key={i} className="p-6 bg-black border border-gray-700 rounded-none space-y-4">
+                            <div key={i} className="p-6 bg-white border border-gray-300 rounded-none space-y-4">
                               <div className="flex items-center justify-between">
-                                <span className="text-white text-sm font-light tracking-wide">{item.brand} {item.type}</span>
-                                <Badge className="bg-white text-black text-xs rounded-none px-3 py-1 font-medium tracking-widest uppercase">
+                                <span className="text-black text-sm font-light tracking-wide">{item.brand} {item.type}</span>
+                                <Badge className="bg-black text-white text-xs rounded-none px-3 py-1 font-medium tracking-widest uppercase">
                                   {item.confidence}%
                                 </Badge>
                               </div>
                               
                               {item.price && (
                                 <div className="flex items-center justify-between">
-                                  <span className="text-gray-400 text-xs font-light tracking-widest uppercase">Price</span>
-                                  <span className="text-white font-light text-sm">${item.price.toLocaleString()}</span>
+                                  <span className="text-gray-600 text-xs font-light tracking-widest uppercase">Price</span>
+                                  <span className="text-black font-light text-sm">${item.price.toLocaleString()}</span>
                                 </div>
                               )}
                               
                               {item.purchaseLinks && item.purchaseLinks.length > 0 && (
                                 <div className="space-y-3">
-                                  <span className="text-gray-400 text-xs font-light tracking-widest uppercase">Shop At</span>
+                                  <span className="text-gray-600 text-xs font-light tracking-widest uppercase">Shop At</span>
                                   <div className="flex flex-wrap gap-3">
                                     {item.purchaseLinks.slice(0, 3).map((link, linkI) => (
                                       <a
@@ -504,11 +504,11 @@ export default function CelebrityOutfitScanner() {
                                         href={link.url}
                                         target="_blank"
                                         rel="noopener noreferrer"
-                                        className="inline-flex items-center gap-2 px-4 py-2 bg-white text-black text-xs rounded-none hover:bg-gray-200 transition-colors font-medium tracking-widest uppercase"
+                                        className="inline-flex items-center gap-2 px-4 py-2 bg-black text-white text-xs rounded-none hover:bg-gray-800 transition-colors font-medium tracking-widest uppercase"
                                       >
                                         <ShoppingBag className="w-3 h-3" />
                                         {link.retailer}
-                                        {link.price && <span className="text-black/70">• {link.price}</span>}
+                                        {link.price && <span className="text-white/70">• {link.price}</span>}
                                       </a>
                                     ))}
                                   </div>
