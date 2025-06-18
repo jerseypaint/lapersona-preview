@@ -146,72 +146,424 @@ export default function CelebrityOutfitScanner() {
 
   return (
     <div className="min-h-screen bg-black relative overflow-hidden">
-      {/* Premium Background Effects */}
-      <div className="absolute inset-0 bg-gradient-to-br from-white/3 via-black to-white/3"></div>
+      {/* Ultra-Advanced Holographic Background */}
+      <div className="absolute inset-0 bg-gradient-to-br from-white/8 via-black via-black to-white/8"></div>
+      
+      {/* Dynamic Particle System */}
       <div className="absolute inset-0">
-        <div className="absolute top-0 left-1/4 w-96 h-96 bg-white/5 rounded-full blur-3xl animate-pulse"></div>
-        <div className="absolute bottom-0 right-1/4 w-96 h-96 bg-white/8 rounded-full blur-3xl animate-pulse delay-1000"></div>
-        <div className="absolute top-1/2 left-1/2 transform -translate-x-1/2 -translate-y-1/2 w-64 h-64 bg-white/5 rounded-full blur-2xl animate-bounce"></div>
+        {Array(40).fill(0).map((_, i) => (
+          <motion.div
+            key={i}
+            className="absolute w-1 h-1 bg-white/60 rounded-full shadow-lg shadow-white/20"
+            style={{
+              left: Math.random() * 100 + '%',
+              top: Math.random() * 100 + '%'
+            }}
+            animate={{
+              x: [0, (Math.random() - 0.5) * 200],
+              y: [0, (Math.random() - 0.5) * 200],
+              opacity: [0, 1, 0],
+              scale: [0, 1.5, 0]
+            }}
+            transition={{
+              duration: 6 + Math.random() * 4,
+              repeat: Infinity,
+              delay: Math.random() * 3,
+              ease: "easeInOut"
+            }}
+          />
+        ))}
       </div>
       
-      {/* Elegant Grid Overlay */}
+      {/* Advanced Orbital Elements */}
+      <div className="absolute inset-0">
+        <motion.div 
+          className="absolute top-0 left-1/4 w-[500px] h-[500px] bg-gradient-to-br from-white/15 via-white/8 to-transparent rounded-full blur-3xl"
+          animate={{
+            scale: [1, 1.6, 1],
+            opacity: [0.4, 0.9, 0.4],
+            rotate: [0, 360],
+            x: [0, 120, 0],
+            y: [0, -80, 0]
+          }}
+          transition={{ duration: 25, repeat: Infinity, ease: "easeInOut" }}
+        />
+        <motion.div 
+          className="absolute bottom-0 right-1/4 w-[600px] h-[600px] bg-gradient-to-br from-white/20 via-white/10 to-transparent rounded-full blur-3xl"
+          animate={{
+            scale: [1.3, 1, 1.8],
+            opacity: [0.5, 1, 0.5],
+            rotate: [360, 0],
+            x: [0, -100, 0],
+            y: [0, 100, 0]
+          }}
+          transition={{ duration: 30, repeat: Infinity, ease: "easeInOut" }}
+        />
+        <motion.div 
+          className="absolute top-1/2 left-1/2 transform -translate-x-1/2 -translate-y-1/2 w-[400px] h-[400px] bg-gradient-to-br from-white/12 via-white/6 to-transparent rounded-full blur-2xl"
+          animate={{
+            scale: [1, 1.4, 1],
+            opacity: [0.3, 0.8, 0.3],
+            rotate: [0, 180, 360]
+          }}
+          transition={{ duration: 20, repeat: Infinity, ease: "linear" }}
+        />
+        
+        {/* Additional floating elements */}
+        <motion.div 
+          className="absolute top-1/4 right-1/3 w-32 h-32 bg-gradient-to-br from-white/25 to-transparent rounded-full blur-xl"
+          animate={{
+            y: [0, -40, 0],
+            opacity: [0.6, 1, 0.6],
+            scale: [1, 1.4, 1]
+          }}
+          transition={{ duration: 10, repeat: Infinity, ease: "easeInOut" }}
+        />
+        <motion.div 
+          className="absolute bottom-1/3 left-1/5 w-24 h-24 bg-gradient-to-br from-white/20 to-transparent rounded-full blur-lg"
+          animate={{
+            x: [0, 50, 0],
+            opacity: [0.4, 1, 0.4],
+            scale: [1, 1.8, 1]
+          }}
+          transition={{ duration: 14, repeat: Infinity, ease: "easeInOut" }}
+        />
+      </div>
+      
+      {/* Quantum Matrix Grid */}
       <motion.div 
-        className="absolute inset-0 opacity-10"
-        animate={scanningEffect ? { opacity: [0.1, 0.3, 0.1] } : {}}
-        transition={{ duration: 2 }}
+        className="absolute inset-0 opacity-25"
+        animate={scanningEffect ? { 
+          opacity: [0.25, 0.7, 0.25],
+          scale: [1, 1.03, 1]
+        } : {}}
+        transition={{ duration: 2.5 }}
       >
-        <div className="grid grid-cols-20 grid-rows-20 h-full w-full">
-          {Array(400).fill(0).map((_, i) => (
-            <div key={i} className="border-white/10 border-[0.5px]"></div>
+        <div className="grid grid-cols-32 grid-rows-24 h-full w-full">
+          {Array(768).fill(0).map((_, i) => (
+            <motion.div 
+              key={i} 
+              className="border-white/20 border-[0.3px] relative overflow-hidden"
+              animate={{
+                opacity: [0.15, 0.4, 0.15],
+                borderColor: ['rgba(255,255,255,0.2)', 'rgba(255,255,255,0.6)', 'rgba(255,255,255,0.2)']
+              }}
+              transition={{
+                duration: 5,
+                repeat: Infinity,
+                delay: (i % 32) * 0.05,
+                ease: "easeInOut"
+              }}
+            >
+              {Math.random() > 0.97 && (
+                <motion.div
+                  className="absolute inset-0 bg-gradient-to-br from-white/40 to-white/10 rounded-full"
+                  animate={{
+                    scale: [0, 1.2, 0],
+                    opacity: [0, 1, 0],
+                    rotate: [0, 360]
+                  }}
+                  transition={{
+                    duration: 3,
+                    repeat: Infinity,
+                    delay: Math.random() * 6
+                  }}
+                />
+              )}
+              {Math.random() > 0.98 && (
+                <motion.div
+                  className="absolute inset-0 bg-white/30"
+                  animate={{
+                    opacity: [0, 1, 0]
+                  }}
+                  transition={{
+                    duration: 0.1,
+                    repeat: Infinity,
+                    delay: Math.random() * 8
+                  }}
+                />
+              )}
+            </motion.div>
           ))}
         </div>
       </motion.div>
+      
+      {/* Advanced Scanning Beams */}
+      <motion.div
+        className="absolute inset-0 bg-gradient-to-r from-transparent via-white/15 to-transparent w-6 opacity-80 shadow-2xl shadow-white/20"
+        animate={{
+          x: [-300, window.innerWidth + 300]
+        }}
+        transition={{
+          duration: 7,
+          repeat: Infinity,
+          ease: "linear"
+        }}
+      />
+      <motion.div
+        className="absolute inset-0 bg-gradient-to-b from-transparent via-white/10 to-transparent h-4 opacity-60"
+        animate={{
+          y: [-200, window.innerHeight + 200]
+        }}
+        transition={{
+          duration: 9,
+          repeat: Infinity,
+          ease: "linear",
+          delay: 2
+        }}
+      />
+      
+      {/* Holographic Interference Pattern */}
+      <div className="absolute inset-0 opacity-8 mix-blend-screen">
+        <motion.div 
+          className="w-full h-full bg-gradient-to-r from-white via-transparent via-transparent to-white"
+          animate={{
+            opacity: [0.05, 0.15, 0.05]
+          }}
+          transition={{
+            duration: 3,
+            repeat: Infinity,
+            ease: "easeInOut"
+          }}
+        />
+      </div>
+      
+      {/* Geometric Accent Lines */}
+      <div className="absolute inset-0 pointer-events-none">
+        <motion.div
+          className="absolute top-1/4 left-0 w-full h-[1px] bg-gradient-to-r from-transparent via-white/30 to-transparent"
+          animate={{
+            opacity: [0.3, 0.8, 0.3],
+            scaleX: [0.8, 1.2, 0.8]
+          }}
+          transition={{
+            duration: 4,
+            repeat: Infinity,
+            ease: "easeInOut"
+          }}
+        />
+        <motion.div
+          className="absolute bottom-1/4 left-0 w-full h-[1px] bg-gradient-to-r from-transparent via-white/30 to-transparent"
+          animate={{
+            opacity: [0.3, 0.8, 0.3],
+            scaleX: [1.2, 0.8, 1.2]
+          }}
+          transition={{
+            duration: 4,
+            repeat: Infinity,
+            ease: "easeInOut",
+            delay: 2
+          }}
+        />
+      </div>
 
       <div className="relative z-10 container mx-auto px-4 py-8">
-        {/* Premium Header */}
+        {/* Ultra-Premium Holographic Header */}
         <motion.div 
-          className="text-center mb-12"
-          initial={{ opacity: 0, y: -50 }}
+          className="text-center mb-16 relative"
+          initial={{ opacity: 0, y: -80 }}
           animate={{ opacity: 1, y: 0 }}
-          transition={{ duration: 1 }}
+          transition={{ duration: 1.5, ease: "easeOut" }}
         >
-          <div className="flex items-center justify-center mb-6">
+          {/* Holographic Title Container */}
+          <div className="relative">
+            {/* Background glow */}
             <motion.div
-              animate={{ rotate: 360 }}
-              transition={{ duration: 3, repeat: Infinity, ease: "linear" }}
-              className="mr-4"
-            >
-              <Scan className="w-12 h-12 text-white" />
-            </motion.div>
-            <h1 className="text-6xl font-bold bg-gradient-to-r from-white via-white to-white bg-clip-text text-transparent font-mono tracking-wider">
-              CELEBRITY SCANNER
-            </h1>
-            <motion.div
-              animate={{ scale: [1, 1.2, 1] }}
-              transition={{ duration: 2, repeat: Infinity }}
-              className="ml-4"
-            >
-              <Sparkles className="w-12 h-12 text-white" />
-            </motion.div>
+              className="absolute inset-0 bg-gradient-to-r from-white/10 via-white/20 to-white/10 blur-3xl rounded-full"
+              animate={{
+                scale: [1, 1.2, 1],
+                opacity: [0.3, 0.6, 0.3]
+              }}
+              transition={{ duration: 4, repeat: Infinity, ease: "easeInOut" }}
+            />
+            
+            <div className="flex items-center justify-center mb-8 relative z-10">
+              {/* Rotating Scanner Icon */}
+              <motion.div
+                animate={{ 
+                  rotate: [0, 360],
+                  scale: [1, 1.1, 1]
+                }}
+                transition={{ 
+                  rotate: { duration: 4, repeat: Infinity, ease: "linear" },
+                  scale: { duration: 2, repeat: Infinity, ease: "easeInOut" }
+                }}
+                className="mr-6 relative"
+              >
+                <Scan className="w-16 h-16 text-white drop-shadow-lg shadow-white/50" />
+                <motion.div
+                  className="absolute inset-0 bg-white/20 rounded-full blur-lg"
+                  animate={{
+                    scale: [1, 1.5, 1],
+                    opacity: [0.5, 0.8, 0.5]
+                  }}
+                  transition={{ duration: 2, repeat: Infinity, ease: "easeInOut" }}
+                />
+              </motion.div>
+              
+              {/* Enhanced Title with Holographic Effect */}
+              <motion.h1 
+                className="text-7xl font-bold bg-gradient-to-r from-white via-white to-white bg-clip-text text-transparent font-mono tracking-[0.3em] relative"
+                animate={{
+                  textShadow: [
+                    '0 0 20px rgba(255,255,255,0.5)',
+                    '0 0 40px rgba(255,255,255,0.8)',
+                    '0 0 20px rgba(255,255,255,0.5)'
+                  ]
+                }}
+                transition={{ duration: 3, repeat: Infinity, ease: "easeInOut" }}
+              >
+                CELEBRITY SCANNER
+                {/* Holographic overlay lines */}
+                <motion.div
+                  className="absolute inset-0 bg-gradient-to-r from-transparent via-white/30 to-transparent h-[2px] top-1/2"
+                  animate={{
+                    x: [-100, 800],
+                    opacity: [0, 1, 0]
+                  }}
+                  transition={{ duration: 3, repeat: Infinity, ease: "linear" }}
+                />
+              </motion.h1>
+              
+              {/* Pulsing Sparkles */}
+              <motion.div
+                animate={{ 
+                  scale: [1, 1.3, 1],
+                  rotate: [0, 180, 360]
+                }}
+                transition={{ 
+                  scale: { duration: 2.5, repeat: Infinity, ease: "easeInOut" },
+                  rotate: { duration: 6, repeat: Infinity, ease: "linear" }
+                }}
+                className="ml-6 relative"
+              >
+                <Sparkles className="w-16 h-16 text-white drop-shadow-lg shadow-white/50" />
+                <motion.div
+                  className="absolute inset-0 bg-white/20 rounded-full blur-lg"
+                  animate={{
+                    scale: [1, 1.5, 1],
+                    opacity: [0.5, 0.8, 0.5]
+                  }}
+                  transition={{ duration: 2.5, repeat: Infinity, ease: "easeInOut", delay: 0.5 }}
+                />
+              </motion.div>
+            </div>
           </div>
-          <motion.p 
-            className="text-white text-xl font-light tracking-wide font-sans"
+          
+          {/* Enhanced Subtitle with Typewriter Effect */}
+          <motion.div
             initial={{ opacity: 0 }}
             animate={{ opacity: 1 }}
-            transition={{ delay: 0.5, duration: 1 }}
+            transition={{ delay: 1, duration: 1.5 }}
+            className="mb-8"
           >
-            ADVANCED AI-POWERED FASHION INTELLIGENCE SYSTEM
-          </motion.p>
-          <div className="flex items-center justify-center mt-4 space-x-4">
-            <Badge className="bg-gradient-to-r from-white/15 to-white/5 text-white border-white/40 px-6 py-3 text-sm font-semibold tracking-wide backdrop-blur-lg">
-              <Cpu className="w-4 h-4 mr-2" />
-              NEURAL NETWORK
-            </Badge>
-            <Badge className="bg-gradient-to-r from-black/80 to-black/60 text-white border-white/30 px-6 py-3 text-sm font-semibold tracking-wide backdrop-blur-lg">
-              <Zap className="w-4 h-4 mr-2" />
-              QUANTUM PROCESSING
-            </Badge>
-          </div>
+            <motion.p 
+              className="text-white text-2xl font-light tracking-[0.2em] font-sans relative"
+              animate={{
+                opacity: [0.8, 1, 0.8]
+              }}
+              transition={{ duration: 3, repeat: Infinity, ease: "easeInOut" }}
+            >
+              QUANTUM AI-POWERED FASHION INTELLIGENCE MATRIX
+            </motion.p>
+            <motion.div
+              className="h-[1px] bg-gradient-to-r from-transparent via-white/50 to-transparent mt-4 mx-auto w-3/4"
+              animate={{
+                scaleX: [0, 1, 0],
+                opacity: [0, 1, 0]
+              }}
+              transition={{ duration: 4, repeat: Infinity, ease: "easeInOut" }}
+            />
+          </motion.div>
+          
+          {/* Advanced Status Badges */}
+          <motion.div 
+            className="flex items-center justify-center space-x-6"
+            initial={{ opacity: 0, y: 20 }}
+            animate={{ opacity: 1, y: 0 }}
+            transition={{ delay: 1.5, duration: 1 }}
+          >
+            <motion.div
+              whileHover={{ scale: 1.05, y: -2 }}
+              className="relative group"
+            >
+              <Badge className="bg-gradient-to-r from-white/20 via-white/10 to-white/20 text-white border-white/50 px-8 py-4 text-lg font-bold tracking-wide backdrop-blur-xl shadow-2xl shadow-white/20">
+                <motion.div
+                  animate={{ rotate: 360 }}
+                  transition={{ duration: 3, repeat: Infinity, ease: "linear" }}
+                  className="mr-3"
+                >
+                  <Cpu className="w-6 h-6" />
+                </motion.div>
+                NEURAL MATRIX ACTIVE
+              </Badge>
+              <motion.div
+                className="absolute inset-0 bg-white/10 rounded-full blur-lg -z-10"
+                animate={{
+                  scale: [1, 1.2, 1],
+                  opacity: [0.3, 0.6, 0.3]
+                }}
+                transition={{ duration: 2, repeat: Infinity, ease: "easeInOut" }}
+              />
+            </motion.div>
+            
+            <motion.div
+              whileHover={{ scale: 1.05, y: -2 }}
+              className="relative group"
+            >
+              <Badge className="bg-gradient-to-r from-black/90 via-black/70 to-black/90 text-white border-white/40 px-8 py-4 text-lg font-bold tracking-wide backdrop-blur-xl shadow-2xl shadow-white/10">
+                <motion.div
+                  animate={{ 
+                    scale: [1, 1.2, 1],
+                    rotate: [0, 180, 360]
+                  }}
+                  transition={{ 
+                    scale: { duration: 1.5, repeat: Infinity, ease: "easeInOut" },
+                    rotate: { duration: 4, repeat: Infinity, ease: "linear" }
+                  }}
+                  className="mr-3"
+                >
+                  <Zap className="w-6 h-6" />
+                </motion.div>
+                QUANTUM PROCESSING
+              </Badge>
+              <motion.div
+                className="absolute inset-0 bg-white/10 rounded-full blur-lg -z-10"
+                animate={{
+                  scale: [1, 1.2, 1],
+                  opacity: [0.3, 0.6, 0.3]
+                }}
+                transition={{ duration: 2, repeat: Infinity, ease: "easeInOut", delay: 0.5 }}
+              />
+            </motion.div>
+            
+            <motion.div
+              whileHover={{ scale: 1.05, y: -2 }}
+              className="relative group"
+            >
+              <Badge className="bg-gradient-to-r from-white/15 via-white/25 to-white/15 text-black border-white/60 px-8 py-4 text-lg font-bold tracking-wide backdrop-blur-xl shadow-2xl shadow-white/30">
+                <motion.div
+                  animate={{ 
+                    y: [0, -4, 0],
+                    opacity: [0.8, 1, 0.8]
+                  }}
+                  transition={{ duration: 2, repeat: Infinity, ease: "easeInOut" }}
+                  className="mr-3"
+                >
+                  <Target className="w-6 h-6" />
+                </motion.div>
+                REAL-TIME SCANNING
+              </Badge>
+              <motion.div
+                className="absolute inset-0 bg-white/20 rounded-full blur-lg -z-10"
+                animate={{
+                  scale: [1, 1.2, 1],
+                  opacity: [0.4, 0.7, 0.4]
+                }}
+                transition={{ duration: 2, repeat: Infinity, ease: "easeInOut", delay: 1 }}
+              />
+            </motion.div>
+          </motion.div>
         </motion.div>
 
         {/* Elite Search Controls */}
@@ -219,62 +571,178 @@ export default function CelebrityOutfitScanner() {
           initial={{ opacity: 0, y: 20 }}
           animate={{ opacity: 1, y: 0 }}
           transition={{ delay: 0.8, duration: 0.8 }}
+          whileHover={{ scale: 1.01, y: -3 }}
         >
-          <Card className="mb-8 bg-gradient-to-r from-black/80 via-black/90 to-black/80 border-white/20 backdrop-blur-lg">
-            <CardHeader>
-              <CardTitle className="flex items-center gap-3 text-white font-mono tracking-wider">
+          <Card className="mb-8 bg-gradient-to-r from-black/90 via-black/95 to-black/90 border-white/30 backdrop-blur-xl shadow-2xl shadow-white/10 relative overflow-hidden">
+            {/* Advanced holographic scan line */}
+            <motion.div
+              className="absolute inset-0 bg-gradient-to-r from-transparent via-white/10 to-transparent w-4"
+              animate={{
+                x: [-50, 500],
+                opacity: [0, 1, 0]
+              }}
+              transition={{
+                duration: 3,
+                repeat: Infinity,
+                ease: "linear"
+              }}
+            />
+            
+            {/* Pulsing border effect */}
+            <motion.div
+              className="absolute inset-0 border-2 border-white/20 rounded-lg"
+              animate={{
+                borderColor: ['rgba(255,255,255,0.2)', 'rgba(255,255,255,0.5)', 'rgba(255,255,255,0.2)']
+              }}
+              transition={{
+                duration: 3,
+                repeat: Infinity,
+                ease: "easeInOut"
+              }}
+            />
+            
+            <CardHeader className="relative z-10">
+              <CardTitle className="flex items-center gap-4 text-white font-mono tracking-wider text-xl">
                 <motion.div
-                  animate={{ rotate: [0, 10, 0, -10, 0] }}
-                  transition={{ duration: 4, repeat: Infinity }}
+                  animate={{ 
+                    rotate: [0, 15, 0, -15, 0],
+                    scale: [1, 1.1, 1]
+                  }}
+                  transition={{ 
+                    rotate: { duration: 4, repeat: Infinity },
+                    scale: { duration: 2, repeat: Infinity, ease: "easeInOut" }
+                  }}
+                  className="relative"
                 >
-                  <Wand2 className="h-6 w-6 text-white" />
+                  <Wand2 className="h-8 w-8 text-white drop-shadow-lg shadow-white/50" />
+                  <motion.div
+                    className="absolute inset-0 bg-white/20 rounded-full blur-md"
+                    animate={{
+                      scale: [1, 1.5, 1],
+                      opacity: [0.5, 0.8, 0.5]
+                    }}
+                    transition={{ duration: 2, repeat: Infinity, ease: "easeInOut" }}
+                  />
                 </motion.div>
+                
                 QUANTUM SEARCH MATRIX
+                
                 <motion.div
-                  animate={{ opacity: [0.5, 1, 0.5] }}
-                  transition={{ duration: 1.5, repeat: Infinity }}
+                  animate={{ 
+                    opacity: [0.5, 1, 0.5],
+                    rotate: [0, 360]
+                  }}
+                  transition={{ 
+                    opacity: { duration: 1.5, repeat: Infinity },
+                    rotate: { duration: 8, repeat: Infinity, ease: "linear" }
+                  }}
+                  className="relative"
                 >
-                  <Stars className="h-5 w-5 text-white" />
+                  <Stars className="h-6 w-6 text-white drop-shadow-lg" />
+                  <motion.div
+                    className="absolute inset-0 bg-white/20 rounded-full blur-sm"
+                    animate={{
+                      scale: [1, 1.3, 1],
+                      opacity: [0.4, 0.7, 0.4]
+                    }}
+                    transition={{ duration: 1.5, repeat: Infinity, ease: "easeInOut" }}
+                  />
+                </motion.div>
+                
+                {/* Status indicator */}
+                <motion.div
+                  className="ml-auto flex items-center gap-2"
+                  animate={{
+                    opacity: [0.7, 1, 0.7]
+                  }}
+                  transition={{ duration: 2, repeat: Infinity, ease: "easeInOut" }}
+                >
+                  <motion.div
+                    className="w-2 h-2 bg-green-400 rounded-full"
+                    animate={{
+                      scale: [1, 1.5, 1],
+                      opacity: [0.8, 1, 0.8]
+                    }}
+                    transition={{ duration: 1, repeat: Infinity, ease: "easeInOut" }}
+                  />
+                  <span className="text-green-400 text-sm font-mono">ONLINE</span>
                 </motion.div>
               </CardTitle>
             </CardHeader>
-            <CardContent>
+            <CardContent className="relative z-10">
               <div className="grid grid-cols-1 md:grid-cols-4 gap-6">
-                <div className="relative">
+                <motion.div 
+                  className="relative group"
+                  whileHover={{ scale: 1.02 }}
+                  transition={{ duration: 0.2 }}
+                >
                   <motion.div
-                    className="absolute inset-0 bg-gradient-to-r from-white/10 to-white/5 rounded-lg blur-sm"
-                    animate={{ opacity: [0.3, 0.6, 0.3] }}
-                    transition={{ duration: 2, repeat: Infinity }}
+                    className="absolute inset-0 bg-gradient-to-r from-white/15 via-white/8 to-white/15 rounded-lg blur-sm"
+                    animate={{ 
+                      opacity: [0.4, 0.8, 0.4],
+                      scale: [1, 1.02, 1]
+                    }}
+                    transition={{ duration: 3, repeat: Infinity }}
+                  />
+                  <motion.div
+                    className="absolute inset-0 border border-white/40 rounded-lg"
+                    animate={{
+                      borderColor: ['rgba(255,255,255,0.4)', 'rgba(255,255,255,0.8)', 'rgba(255,255,255,0.4)']
+                    }}
+                    transition={{ duration: 3, repeat: Infinity }}
                   />
                   <Input
-                    placeholder="Neural search protocol..."
+                    placeholder="⚡ Neural Search Protocol..."
                     value={searchQuery}
                     onChange={(e) => setSearchQuery(e.target.value)}
-                    className="relative bg-black/60 border-white/30 text-white placeholder:text-white/60 focus:border-white focus:ring-white/30 font-mono"
+                    className="relative bg-black/80 border-white/50 text-white placeholder:text-white/70 focus:border-white focus:ring-white/50 font-mono text-lg py-6 shadow-2xl shadow-white/10"
                   />
-                </div>
-                
-                <div className="relative">
+                  {/* Input glow effect */}
                   <motion.div
-                    className="absolute inset-0 bg-gradient-to-r from-white/8 to-black/40 rounded-lg blur-sm"
-                    animate={{ opacity: [0.3, 0.6, 0.3] }}
-                    transition={{ duration: 2, repeat: Infinity, delay: 0.5 }}
+                    className="absolute -inset-2 bg-white/5 rounded-lg blur-md -z-10 group-hover:bg-white/10"
+                    transition={{ duration: 0.3 }}
+                  />
+                </motion.div>
+                
+                <motion.div 
+                  className="relative group"
+                  whileHover={{ scale: 1.02 }}
+                  transition={{ duration: 0.2 }}
+                >
+                  <motion.div
+                    className="absolute inset-0 bg-gradient-to-r from-white/12 via-black/30 to-white/12 rounded-lg blur-sm"
+                    animate={{ 
+                      opacity: [0.4, 0.8, 0.4],
+                      rotate: [0, 1, 0]
+                    }}
+                    transition={{ duration: 3.5, repeat: Infinity, delay: 0.5 }}
+                  />
+                  <motion.div
+                    className="absolute inset-0 border border-white/40 rounded-lg"
+                    animate={{
+                      borderColor: ['rgba(255,255,255,0.4)', 'rgba(255,255,255,0.7)', 'rgba(255,255,255,0.4)']
+                    }}
+                    transition={{ duration: 3.5, repeat: Infinity, delay: 0.5 }}
                   />
                   <Select value={selectedCelebrity} onValueChange={setSelectedCelebrity}>
-                    <SelectTrigger className="relative bg-black/60 border-white/30 text-white focus:border-white font-mono">
-                      <SelectValue placeholder="Target Celebrity" />
+                    <SelectTrigger className="relative bg-black/80 border-white/50 text-white focus:border-white font-mono text-lg py-6 shadow-2xl shadow-white/10">
+                      <SelectValue placeholder="🎭 Target Celebrity Matrix" />
                     </SelectTrigger>
-                    <SelectContent className="bg-black/95 border-white/20 backdrop-blur-lg">
-                      <SelectItem value="all" className="text-white focus:bg-white/10 font-mono">All Celebrities</SelectItem>
-                      <SelectItem value="rihanna" className="text-white focus:bg-white/10 font-mono">Rihanna</SelectItem>
-                      <SelectItem value="kimkardashian" className="text-white focus:bg-white/10 font-mono">Kim Kardashian</SelectItem>
-                      <SelectItem value="selenagomez" className="text-white focus:bg-white/10 font-mono">Selena Gomez</SelectItem>
-                      <SelectItem value="zendaya" className="text-white focus:bg-white/10 font-mono">Zendaya</SelectItem>
-                      <SelectItem value="beyonce" className="text-white focus:bg-white/10 font-mono">Beyoncé</SelectItem>
-                      <SelectItem value="cristiano" className="text-white focus:bg-white/10 font-mono">Cristiano Ronaldo</SelectItem>
+                    <SelectContent className="bg-black/98 border-white/30 backdrop-blur-xl shadow-2xl shadow-white/20">
+                      <SelectItem value="all" className="text-white focus:bg-white/15 font-mono text-lg py-3 hover:shadow-lg">🌟 All Celebrities</SelectItem>
+                      <SelectItem value="rihanna" className="text-white focus:bg-white/15 font-mono text-lg py-3 hover:shadow-lg">💎 Rihanna</SelectItem>
+                      <SelectItem value="kimkardashian" className="text-white focus:bg-white/15 font-mono text-lg py-3 hover:shadow-lg">👑 Kim Kardashian</SelectItem>
+                      <SelectItem value="selenagomez" className="text-white focus:bg-white/15 font-mono text-lg py-3 hover:shadow-lg">✨ Selena Gomez</SelectItem>
+                      <SelectItem value="zendaya" className="text-white focus:bg-white/15 font-mono text-lg py-3 hover:shadow-lg">🌙 Zendaya</SelectItem>
+                      <SelectItem value="beyonce" className="text-white focus:bg-white/15 font-mono text-lg py-3 hover:shadow-lg">👸 Beyoncé</SelectItem>
+                      <SelectItem value="cristiano" className="text-white focus:bg-white/15 font-mono text-lg py-3 hover:shadow-lg">⚽ Cristiano Ronaldo</SelectItem>
                     </SelectContent>
                   </Select>
-                </div>
+                  <motion.div
+                    className="absolute -inset-2 bg-white/5 rounded-lg blur-md -z-10 group-hover:bg-white/10"
+                    transition={{ duration: 0.3 }}
+                  />
+                </motion.div>
                 
                 <div className="relative">
                   <motion.div
