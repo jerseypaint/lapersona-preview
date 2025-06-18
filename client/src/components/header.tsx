@@ -51,6 +51,7 @@ export default function Header({ onSearch }: HeaderProps) {
       { name: "All Products", path: "/products" },
     ],
     "AI & Tech": [
+      { name: "Celebrity Scanner", path: "/celebrity-outfit-scanner" },
       { name: "AI Stylist", path: "/ai-stylist" },
       { name: "Affiliate Dashboard", path: "/affiliate-dashboard" },
       { name: "Virtual Try-On", path: "/virtual-tryon" },
