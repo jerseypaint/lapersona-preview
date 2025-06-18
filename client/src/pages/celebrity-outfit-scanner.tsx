@@ -744,45 +744,81 @@ export default function CelebrityOutfitScanner() {
                   />
                 </motion.div>
                 
-                <div className="relative">
+                <motion.div 
+                  className="relative group"
+                  whileHover={{ scale: 1.02 }}
+                  transition={{ duration: 0.2 }}
+                >
                   <motion.div
-                    className="absolute inset-0 bg-gradient-to-r from-black/40 to-white/8 rounded-lg blur-sm"
-                    animate={{ opacity: [0.3, 0.6, 0.3] }}
-                    transition={{ duration: 2, repeat: Infinity, delay: 1 }}
+                    className="absolute inset-0 bg-gradient-to-r from-black/50 via-white/10 to-black/50 rounded-lg blur-sm"
+                    animate={{ 
+                      opacity: [0.4, 0.8, 0.4],
+                      x: [0, 2, 0]
+                    }}
+                    transition={{ duration: 4, repeat: Infinity, delay: 1 }}
+                  />
+                  <motion.div
+                    className="absolute inset-0 border border-white/40 rounded-lg"
+                    animate={{
+                      borderColor: ['rgba(255,255,255,0.4)', 'rgba(255,255,255,0.6)', 'rgba(255,255,255,0.4)']
+                    }}
+                    transition={{ duration: 4, repeat: Infinity, delay: 1 }}
                   />
                   <Select value={selectedBrand} onValueChange={setSelectedBrand}>
-                    <SelectTrigger className="relative bg-black/60 border-white/30 text-white focus:border-white font-mono">
-                      <SelectValue placeholder="Designer Matrix" />
+                    <SelectTrigger className="relative bg-black/80 border-white/50 text-white focus:border-white font-mono text-lg py-6 shadow-2xl shadow-white/10">
+                      <SelectValue placeholder="💎 Designer Brand Matrix" />
                     </SelectTrigger>
-                    <SelectContent className="bg-black/95 border-white/20 backdrop-blur-lg">
-                      <SelectItem value="all" className="text-white focus:bg-white/10 font-mono">All Brands</SelectItem>
-                      <SelectItem value="hermes" className="text-white focus:bg-white/10 font-mono">Hermès</SelectItem>
-                      <SelectItem value="chanel" className="text-white focus:bg-white/10 font-mono">Chanel</SelectItem>
-                      <SelectItem value="gucci" className="text-white focus:bg-white/10 font-mono">Gucci</SelectItem>
-                      <SelectItem value="louis-vuitton" className="text-white focus:bg-white/10 font-mono">Louis Vuitton</SelectItem>
-                      <SelectItem value="bottega-veneta" className="text-white focus:bg-white/10 font-mono">Bottega Veneta</SelectItem>
+                    <SelectContent className="bg-black/98 border-white/30 backdrop-blur-xl shadow-2xl shadow-white/20">
+                      <SelectItem value="all" className="text-white focus:bg-white/15 font-mono text-lg py-3 hover:shadow-lg">🏆 All Luxury Brands</SelectItem>
+                      <SelectItem value="hermes" className="text-white focus:bg-white/15 font-mono text-lg py-3 hover:shadow-lg">🐎 Hermès</SelectItem>
+                      <SelectItem value="chanel" className="text-white focus:bg-white/15 font-mono text-lg py-3 hover:shadow-lg">💋 Chanel</SelectItem>
+                      <SelectItem value="gucci" className="text-white focus:bg-white/15 font-mono text-lg py-3 hover:shadow-lg">🐍 Gucci</SelectItem>
+                      <SelectItem value="louis-vuitton" className="text-white focus:bg-white/15 font-mono text-lg py-3 hover:shadow-lg">👜 Louis Vuitton</SelectItem>
+                      <SelectItem value="bottega-veneta" className="text-white focus:bg-white/15 font-mono text-lg py-3 hover:shadow-lg">🔗 Bottega Veneta</SelectItem>
                     </SelectContent>
                   </Select>
-                </div>
-                
-                <div className="relative">
                   <motion.div
-                    className="absolute inset-0 bg-gradient-to-r from-white/5 to-black/40 rounded-lg blur-sm"
-                    animate={{ opacity: [0.3, 0.6, 0.3] }}
-                    transition={{ duration: 2, repeat: Infinity, delay: 1.5 }}
+                    className="absolute -inset-2 bg-white/5 rounded-lg blur-md -z-10 group-hover:bg-white/10"
+                    transition={{ duration: 0.3 }}
+                  />
+                </motion.div>
+                
+                <motion.div 
+                  className="relative group"
+                  whileHover={{ scale: 1.02 }}
+                  transition={{ duration: 0.2 }}
+                >
+                  <motion.div
+                    className="absolute inset-0 bg-gradient-to-r from-white/8 via-black/40 to-white/8 rounded-lg blur-sm"
+                    animate={{ 
+                      opacity: [0.4, 0.8, 0.4],
+                      y: [0, 1, 0]
+                    }}
+                    transition={{ duration: 4.5, repeat: Infinity, delay: 1.5 }}
+                  />
+                  <motion.div
+                    className="absolute inset-0 border border-white/40 rounded-lg"
+                    animate={{
+                      borderColor: ['rgba(255,255,255,0.4)', 'rgba(255,255,255,0.5)', 'rgba(255,255,255,0.4)']
+                    }}
+                    transition={{ duration: 4.5, repeat: Infinity, delay: 1.5 }}
                   />
                   <Select value={selectedPlatform} onValueChange={setSelectedPlatform}>
-                    <SelectTrigger className="relative bg-black/60 border-white/30 text-white focus:border-white font-mono">
-                      <SelectValue placeholder="Social Network" />
+                    <SelectTrigger className="relative bg-black/80 border-white/50 text-white focus:border-white font-mono text-lg py-6 shadow-2xl shadow-white/10">
+                      <SelectValue placeholder="📱 Social Network Hub" />
                     </SelectTrigger>
-                    <SelectContent className="bg-black/95 border-white/20 backdrop-blur-lg">
-                      <SelectItem value="all" className="text-white focus:bg-white/10 font-mono">All Platforms</SelectItem>
-                      <SelectItem value="instagram" className="text-white focus:bg-white/10 font-mono">Instagram</SelectItem>
-                      <SelectItem value="tiktok" className="text-white focus:bg-white/10 font-mono">TikTok</SelectItem>
-                      <SelectItem value="twitter" className="text-white focus:bg-white/10 font-mono">Twitter</SelectItem>
+                    <SelectContent className="bg-black/98 border-white/30 backdrop-blur-xl shadow-2xl shadow-white/20">
+                      <SelectItem value="all" className="text-white focus:bg-white/15 font-mono text-lg py-3 hover:shadow-lg">🌐 All Platforms</SelectItem>
+                      <SelectItem value="instagram" className="text-white focus:bg-white/15 font-mono text-lg py-3 hover:shadow-lg">📸 Instagram</SelectItem>
+                      <SelectItem value="tiktok" className="text-white focus:bg-white/15 font-mono text-lg py-3 hover:shadow-lg">🎵 TikTok</SelectItem>
+                      <SelectItem value="twitter" className="text-white focus:bg-white/15 font-mono text-lg py-3 hover:shadow-lg">🐦 Twitter</SelectItem>
                     </SelectContent>
                   </Select>
-                </div>
+                  <motion.div
+                    className="absolute -inset-2 bg-white/5 rounded-lg blur-md -z-10 group-hover:bg-white/10"
+                    transition={{ duration: 0.3 }}
+                  />
+                </motion.div>
               </div>
             </CardContent>
           </Card>
