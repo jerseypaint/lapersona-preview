@@ -423,13 +423,13 @@ export default function CelebrityOutfitScanner() {
               {isLoading ? (
                 <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
                   {[...Array(6)].map((_, i) => (
-                    <Card key={i} className="bg-black border-white/30">
+                    <Card key={i} className="bg-white border-black/30">
                       <CardContent className="p-6">
-                        <div className="w-full h-64 bg-white rounded-lg mb-4" />
+                        <div className="w-full h-64 bg-black rounded-lg mb-4" />
                         <div className="space-y-2">
-                          <div className="h-4 bg-white/30 rounded" />
-                          <div className="h-4 bg-white/20 rounded w-3/4" />
-                          <div className="h-4 bg-white/20 rounded w-1/2" />
+                          <div className="h-4 bg-black/30 rounded" />
+                          <div className="h-4 bg-black/20 rounded w-3/4" />
+                          <div className="h-4 bg-black/20 rounded w-1/2" />
                         </div>
                       </CardContent>
                     </Card>
@@ -438,25 +438,25 @@ export default function CelebrityOutfitScanner() {
               ) : (
                 <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
                   {outfits?.map((outfit: IdentifiedOutfit, index: number) => (
-                    <Card key={index} className="bg-black border-white/30 hover:border-white transition-all duration-300 overflow-hidden group">
+                    <Card key={index} className="bg-white border-black/30 hover:border-black transition-all duration-300 overflow-hidden group">
                       <div className="relative">
-                        <div className="w-full h-64 bg-white flex items-center justify-center">
-                          <Camera className="w-16 h-16 text-black/30" />
+                        <div className="w-full h-64 bg-black flex items-center justify-center">
+                          <Camera className="w-16 h-16 text-white/50" />
                         </div>
                         
                         <div className="absolute top-4 right-4 space-y-2">
-                          <Badge className="bg-white text-black border-white">
+                          <Badge className="bg-black text-white border-black">
                             LIVE
                           </Badge>
                           {outfit.viralScore && outfit.viralScore > 80 && (
-                            <Badge className="bg-black text-white border-black">
+                            <Badge className="bg-white text-black border-white">
                               VIRAL
                             </Badge>
                           )}
                         </div>
                         
                         <div className="absolute bottom-4 left-4 right-4">
-                          <div className="flex items-center justify-between text-black/80 text-sm">
+                          <div className="flex items-center justify-between text-white/90 text-sm">
                             <span className="font-mono">{outfit.platform.toUpperCase()}</span>
                             <span className="font-mono">{new Date(outfit.timestamp).toLocaleDateString()}</span>
                           </div>
@@ -465,54 +465,54 @@ export default function CelebrityOutfitScanner() {
                       
                       <CardContent className="p-6 space-y-4">
                         <div className="flex items-center justify-between">
-                          <h3 className="text-xl font-bold text-white">{outfit.celebrityName}</h3>
-                          <Badge variant="outline" className="border-white text-white">
+                          <h3 className="text-xl font-bold text-black">{outfit.celebrityName}</h3>
+                          <Badge variant="outline" className="border-black text-black">
                             {outfit.items.length} ITEMS
                           </Badge>
                         </div>
                         
                         <div className="space-y-3">
                           <div className="flex items-center justify-between">
-                            <span className="text-white/70 font-mono text-sm">TOTAL VALUE</span>
-                            <span className="text-white font-mono text-lg">${outfit.totalValue.toLocaleString()}</span>
+                            <span className="text-black/70 font-mono text-sm">TOTAL VALUE</span>
+                            <span className="text-black font-mono text-lg">${outfit.totalValue.toLocaleString()}</span>
                           </div>
                           
                           <div className="flex items-center justify-between">
-                            <span className="text-white/70 font-mono text-sm">ENGAGEMENT</span>
-                            <span className="text-white font-mono">{(outfit.engagement.likes / 1000).toFixed(1)}K</span>
+                            <span className="text-black/70 font-mono text-sm">ENGAGEMENT</span>
+                            <span className="text-black font-mono">{(outfit.engagement.likes / 1000).toFixed(1)}K</span>
                           </div>
                           
                           {outfit.occasion && (
                             <div className="flex items-center justify-between">
-                              <span className="text-white/70 font-mono text-sm">OCCASION</span>
-                              <span className="text-white font-mono">{outfit.occasion.toUpperCase()}</span>
+                              <span className="text-black/70 font-mono text-sm">OCCASION</span>
+                              <span className="text-black font-mono">{outfit.occasion.toUpperCase()}</span>
                             </div>
                           )}
                         </div>
                         
-                        <Separator className="bg-white/30" />
+                        <Separator className="bg-black/30" />
                         
                         <div className="space-y-2">
-                          <h4 className="text-white font-mono text-sm">KEY ITEMS</h4>
+                          <h4 className="text-black font-mono text-sm">KEY ITEMS</h4>
                           {outfit.items.slice(0, 3).map((item, i) => (
-                            <div key={i} className="p-3 bg-white/10 rounded border border-white/20 space-y-2">
+                            <div key={i} className="p-3 bg-black/5 rounded border border-black/20 space-y-2">
                               <div className="flex items-center justify-between">
-                                <span className="text-white/90 text-sm font-medium">{item.brand} {item.type}</span>
-                                <Badge className="bg-white text-black text-xs">
+                                <span className="text-black/90 text-sm font-medium">{item.brand} {item.type}</span>
+                                <Badge className="bg-black text-white text-xs">
                                   {item.confidence}% MATCH
                                 </Badge>
                               </div>
                               
                               {item.price && (
                                 <div className="flex items-center justify-between">
-                                  <span className="text-white/70 text-xs">PRICE</span>
-                                  <span className="text-white font-mono text-sm">${item.price.toLocaleString()}</span>
+                                  <span className="text-black/70 text-xs">PRICE</span>
+                                  <span className="text-black font-mono text-sm">${item.price.toLocaleString()}</span>
                                 </div>
                               )}
                               
                               {item.purchaseLinks && item.purchaseLinks.length > 0 && (
                                 <div className="space-y-1">
-                                  <span className="text-white/70 text-xs">SHOP NOW</span>
+                                  <span className="text-black/70 text-xs">SHOP NOW</span>
                                   <div className="flex flex-wrap gap-1">
                                     {item.purchaseLinks.slice(0, 3).map((link, linkI) => (
                                       <a
@@ -520,11 +520,11 @@ export default function CelebrityOutfitScanner() {
                                         href={link.url}
                                         target="_blank"
                                         rel="noopener noreferrer"
-                                        className="inline-flex items-center gap-1 px-2 py-1 bg-white text-black text-xs rounded hover:bg-white/80 transition-colors"
+                                        className="inline-flex items-center gap-1 px-2 py-1 bg-black text-white text-xs rounded hover:bg-black/80 transition-colors"
                                       >
                                         <ShoppingBag className="w-3 h-3" />
                                         {link.retailer}
-                                        {link.price && <span className="text-black/70">• {link.price}</span>}
+                                        {link.price && <span className="text-white/70">• {link.price}</span>}
                                       </a>
                                     ))}
                                   </div>
@@ -536,18 +536,18 @@ export default function CelebrityOutfitScanner() {
                         
                         <div className="flex items-center justify-between pt-2">
                           <div className="flex items-center space-x-2">
-                            <Button size="sm" variant="ghost" className="text-white/60 hover:text-white">
+                            <Button size="sm" variant="ghost" className="text-black/60 hover:text-black">
                               <Heart className="w-4 h-4" />
                             </Button>
-                            <Button size="sm" variant="ghost" className="text-white/60 hover:text-white">
+                            <Button size="sm" variant="ghost" className="text-black/60 hover:text-black">
                               <MessageCircle className="w-4 h-4" />
                             </Button>
-                            <Button size="sm" variant="ghost" className="text-white/60 hover:text-white">
+                            <Button size="sm" variant="ghost" className="text-black/60 hover:text-black">
                               <Share className="w-4 h-4" />
                             </Button>
                           </div>
                           
-                          <Button size="sm" className="bg-white text-black border-white hover:bg-white/80">
+                          <Button size="sm" className="bg-black text-white border-black hover:bg-black/80">
                             <ShoppingBag className="w-4 h-4 mr-2" />
                             SHOP
                           </Button>
