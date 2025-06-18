@@ -6,8 +6,9 @@ import { Input } from '@/components/ui/input';
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from '@/components/ui/select';
 import { Tabs, TabsContent, TabsList, TabsTrigger } from '@/components/ui/tabs';
 import { Avatar, AvatarFallback, AvatarImage } from '@/components/ui/avatar';
-import { Heart, MessageCircle, Share, Search, ShoppingBag, Eye, TrendingUp } from 'lucide-react';
+import { Heart, MessageCircle, Share, Search, ShoppingBag, Eye, TrendingUp, Sparkles, Zap, Scan, Cpu, Stars, Wand2 } from 'lucide-react';
 import { useQuery } from '@tanstack/react-query';
+import { motion, AnimatePresence } from 'framer-motion';
 
 interface OutfitItem {
   type: string;
@@ -50,6 +51,15 @@ export default function CelebrityOutfitScanner() {
   const [selectedBrand, setSelectedBrand] = useState('');
   const [selectedPlatform, setSelectedPlatform] = useState('');
   const [hoveredItem, setHoveredItem] = useState<number | null>(null);
+  const [scanningEffect, setScanningEffect] = useState(false);
+
+  useEffect(() => {
+    const interval = setInterval(() => {
+      setScanningEffect(true);
+      setTimeout(() => setScanningEffect(false), 2000);
+    }, 8000);
+    return () => clearInterval(interval);
+  }, []);
 
   const { data: outfits, isLoading } = useQuery({
     queryKey: ['/api/celebrity-outfits/scan', searchQuery, selectedCelebrity, selectedBrand, selectedPlatform],
@@ -92,82 +102,197 @@ export default function CelebrityOutfitScanner() {
   };
 
   return (
-    <div className="min-h-screen bg-gradient-to-br from-purple-50 to-pink-50 dark:from-gray-900 dark:to-purple-900">
-      <div className="container mx-auto px-4 py-8">
-        {/* Header */}
-        <div className="text-center mb-8">
-          <h1 className="text-4xl font-bold bg-gradient-to-r from-purple-600 to-pink-600 bg-clip-text text-transparent mb-4">
-            Celebrity Outfit Scanner
-          </h1>
-          <p className="text-lg text-gray-600 dark:text-gray-300 max-w-2xl mx-auto">
-            Discover what celebrities, athletes, and influencers are wearing across social media platforms. 
-            Get direct purchase links and style inspiration from the world's most followed personalities.
-          </p>
+    <div className="min-h-screen bg-black relative overflow-hidden">
+      {/* Futuristic Background Effects */}
+      <div className="absolute inset-0 bg-gradient-to-br from-purple-900/20 via-blue-900/20 to-cyan-900/20"></div>
+      <div className="absolute inset-0">
+        <div className="absolute top-0 left-1/4 w-96 h-96 bg-purple-500/10 rounded-full blur-3xl animate-pulse"></div>
+        <div className="absolute bottom-0 right-1/4 w-96 h-96 bg-cyan-500/10 rounded-full blur-3xl animate-pulse delay-1000"></div>
+        <div className="absolute top-1/2 left-1/2 transform -translate-x-1/2 -translate-y-1/2 w-64 h-64 bg-pink-500/10 rounded-full blur-2xl animate-bounce"></div>
+      </div>
+      
+      {/* Scanning Grid Overlay */}
+      <motion.div 
+        className="absolute inset-0 opacity-10"
+        animate={scanningEffect ? { opacity: [0.1, 0.3, 0.1] } : {}}
+        transition={{ duration: 2 }}
+      >
+        <div className="grid grid-cols-20 grid-rows-20 h-full w-full">
+          {Array(400).fill(0).map((_, i) => (
+            <div key={i} className="border-cyan-400/20 border-[0.5px]"></div>
+          ))}
         </div>
+      </motion.div>
 
-        {/* Search and Filters */}
-        <Card className="mb-8">
-          <CardHeader>
-            <CardTitle className="flex items-center gap-2">
-              <Search className="h-5 w-5" />
-              Search Celebrity Outfits
-            </CardTitle>
-          </CardHeader>
-          <CardContent>
-            <div className="grid grid-cols-1 md:grid-cols-4 gap-4">
-              <Input
-                placeholder="Search by celebrity name..."
-                value={searchQuery}
-                onChange={(e) => setSearchQuery(e.target.value)}
-                className="col-span-1 md:col-span-1"
-              />
-              <Select value={selectedCelebrity} onValueChange={setSelectedCelebrity}>
-                <SelectTrigger>
-                  <SelectValue placeholder="Select Celebrity" />
-                </SelectTrigger>
-                <SelectContent>
-                  <SelectItem value="all">All Celebrities</SelectItem>
-                  <SelectItem value="rihanna">Rihanna</SelectItem>
-                  <SelectItem value="kimkardashian">Kim Kardashian</SelectItem>
-                  <SelectItem value="selenagomez">Selena Gomez</SelectItem>
-                  <SelectItem value="zendaya">Zendaya</SelectItem>
-                  <SelectItem value="beyonce">Beyoncé</SelectItem>
-                  <SelectItem value="cristiano">Cristiano Ronaldo</SelectItem>
-                </SelectContent>
-              </Select>
-              <Select value={selectedBrand} onValueChange={setSelectedBrand}>
-                <SelectTrigger>
-                  <SelectValue placeholder="Filter by Brand" />
-                </SelectTrigger>
-                <SelectContent>
-                  <SelectItem value="all">All Brands</SelectItem>
-                  <SelectItem value="hermes">Hermès</SelectItem>
-                  <SelectItem value="chanel">Chanel</SelectItem>
-                  <SelectItem value="gucci">Gucci</SelectItem>
-                  <SelectItem value="louis-vuitton">Louis Vuitton</SelectItem>
-                  <SelectItem value="bottega-veneta">Bottega Veneta</SelectItem>
-                </SelectContent>
-              </Select>
-              <Select value={selectedPlatform} onValueChange={setSelectedPlatform}>
-                <SelectTrigger>
-                  <SelectValue placeholder="Platform" />
-                </SelectTrigger>
-                <SelectContent>
-                  <SelectItem value="all">All Platforms</SelectItem>
-                  <SelectItem value="instagram">Instagram</SelectItem>
-                  <SelectItem value="tiktok">TikTok</SelectItem>
-                  <SelectItem value="twitter">Twitter</SelectItem>
-                </SelectContent>
-              </Select>
-            </div>
-          </CardContent>
-        </Card>
+      <div className="relative z-10 container mx-auto px-4 py-8">
+        {/* Futuristic Header */}
+        <motion.div 
+          className="text-center mb-12"
+          initial={{ opacity: 0, y: -50 }}
+          animate={{ opacity: 1, y: 0 }}
+          transition={{ duration: 1 }}
+        >
+          <div className="flex items-center justify-center mb-6">
+            <motion.div
+              animate={{ rotate: 360 }}
+              transition={{ duration: 3, repeat: Infinity, ease: "linear" }}
+              className="mr-4"
+            >
+              <Scan className="w-12 h-12 text-cyan-400" />
+            </motion.div>
+            <h1 className="text-6xl font-bold bg-gradient-to-r from-cyan-400 via-purple-400 to-pink-400 bg-clip-text text-transparent">
+              CELEBRITY SCANNER
+            </h1>
+            <motion.div
+              animate={{ scale: [1, 1.2, 1] }}
+              transition={{ duration: 2, repeat: Infinity }}
+              className="ml-4"
+            >
+              <Sparkles className="w-12 h-12 text-pink-400" />
+            </motion.div>
+          </div>
+          <motion.p 
+            className="text-cyan-300 text-xl font-light tracking-wide"
+            initial={{ opacity: 0 }}
+            animate={{ opacity: 1 }}
+            transition={{ delay: 0.5, duration: 1 }}
+          >
+            AI-POWERED REAL-TIME CELEBRITY FASHION INTELLIGENCE SYSTEM
+          </motion.p>
+          <div className="flex items-center justify-center mt-4 space-x-4">
+            <Badge className="bg-gradient-to-r from-cyan-500/20 to-purple-500/20 text-cyan-300 border-cyan-400/30 px-4 py-2">
+              <Cpu className="w-4 h-4 mr-2" />
+              NEURAL NETWORK
+            </Badge>
+            <Badge className="bg-gradient-to-r from-purple-500/20 to-pink-500/20 text-purple-300 border-purple-400/30 px-4 py-2">
+              <Zap className="w-4 h-4 mr-2" />
+              QUANTUM PROCESSING
+            </Badge>
+          </div>
+        </motion.div>
 
-        <Tabs defaultValue="outfits" className="space-y-6">
-          <TabsList className="grid w-full grid-cols-2">
-            <TabsTrigger value="outfits">Celebrity Outfits</TabsTrigger>
-            <TabsTrigger value="trending">Trending Items</TabsTrigger>
-          </TabsList>
+        {/* Futuristic Search Controls */}
+        <motion.div
+          initial={{ opacity: 0, y: 20 }}
+          animate={{ opacity: 1, y: 0 }}
+          transition={{ delay: 0.8, duration: 0.8 }}
+        >
+          <Card className="mb-8 bg-gradient-to-r from-gray-900/80 via-purple-900/50 to-gray-900/80 border-cyan-400/30 backdrop-blur-lg">
+            <CardHeader>
+              <CardTitle className="flex items-center gap-3 text-cyan-300">
+                <motion.div
+                  animate={{ rotate: [0, 10, 0, -10, 0] }}
+                  transition={{ duration: 4, repeat: Infinity }}
+                >
+                  <Wand2 className="h-6 w-6 text-purple-400" />
+                </motion.div>
+                QUANTUM SEARCH MATRIX
+                <motion.div
+                  animate={{ opacity: [0.5, 1, 0.5] }}
+                  transition={{ duration: 1.5, repeat: Infinity }}
+                >
+                  <Stars className="h-5 w-5 text-cyan-400" />
+                </motion.div>
+              </CardTitle>
+            </CardHeader>
+            <CardContent>
+              <div className="grid grid-cols-1 md:grid-cols-4 gap-6">
+                <div className="relative">
+                  <motion.div
+                    className="absolute inset-0 bg-gradient-to-r from-cyan-500/20 to-purple-500/20 rounded-lg blur-sm"
+                    animate={{ opacity: [0.3, 0.6, 0.3] }}
+                    transition={{ duration: 2, repeat: Infinity }}
+                  />
+                  <Input
+                    placeholder="Neural search protocol..."
+                    value={searchQuery}
+                    onChange={(e) => setSearchQuery(e.target.value)}
+                    className="relative bg-black/60 border-cyan-400/50 text-cyan-300 placeholder:text-cyan-400/60 focus:border-purple-400 focus:ring-purple-400/50"
+                  />
+                </div>
+                
+                <div className="relative">
+                  <motion.div
+                    className="absolute inset-0 bg-gradient-to-r from-purple-500/20 to-pink-500/20 rounded-lg blur-sm"
+                    animate={{ opacity: [0.3, 0.6, 0.3] }}
+                    transition={{ duration: 2, repeat: Infinity, delay: 0.5 }}
+                  />
+                  <Select value={selectedCelebrity} onValueChange={setSelectedCelebrity}>
+                    <SelectTrigger className="relative bg-black/60 border-purple-400/50 text-purple-300 focus:border-cyan-400">
+                      <SelectValue placeholder="Target Celebrity" />
+                    </SelectTrigger>
+                    <SelectContent className="bg-gray-900/95 border-purple-400/30 backdrop-blur-lg">
+                      <SelectItem value="all" className="text-cyan-300 focus:bg-purple-500/20">All Celebrities</SelectItem>
+                      <SelectItem value="rihanna" className="text-cyan-300 focus:bg-purple-500/20">Rihanna</SelectItem>
+                      <SelectItem value="kimkardashian" className="text-cyan-300 focus:bg-purple-500/20">Kim Kardashian</SelectItem>
+                      <SelectItem value="selenagomez" className="text-cyan-300 focus:bg-purple-500/20">Selena Gomez</SelectItem>
+                      <SelectItem value="zendaya" className="text-cyan-300 focus:bg-purple-500/20">Zendaya</SelectItem>
+                      <SelectItem value="beyonce" className="text-cyan-300 focus:bg-purple-500/20">Beyoncé</SelectItem>
+                      <SelectItem value="cristiano" className="text-cyan-300 focus:bg-purple-500/20">Cristiano Ronaldo</SelectItem>
+                    </SelectContent>
+                  </Select>
+                </div>
+                
+                <div className="relative">
+                  <motion.div
+                    className="absolute inset-0 bg-gradient-to-r from-pink-500/20 to-cyan-500/20 rounded-lg blur-sm"
+                    animate={{ opacity: [0.3, 0.6, 0.3] }}
+                    transition={{ duration: 2, repeat: Infinity, delay: 1 }}
+                  />
+                  <Select value={selectedBrand} onValueChange={setSelectedBrand}>
+                    <SelectTrigger className="relative bg-black/60 border-pink-400/50 text-pink-300 focus:border-cyan-400">
+                      <SelectValue placeholder="Designer Matrix" />
+                    </SelectTrigger>
+                    <SelectContent className="bg-gray-900/95 border-pink-400/30 backdrop-blur-lg">
+                      <SelectItem value="all" className="text-cyan-300 focus:bg-pink-500/20">All Brands</SelectItem>
+                      <SelectItem value="hermes" className="text-cyan-300 focus:bg-pink-500/20">Hermès</SelectItem>
+                      <SelectItem value="chanel" className="text-cyan-300 focus:bg-pink-500/20">Chanel</SelectItem>
+                      <SelectItem value="gucci" className="text-cyan-300 focus:bg-pink-500/20">Gucci</SelectItem>
+                      <SelectItem value="louis-vuitton" className="text-cyan-300 focus:bg-pink-500/20">Louis Vuitton</SelectItem>
+                      <SelectItem value="bottega-veneta" className="text-cyan-300 focus:bg-pink-500/20">Bottega Veneta</SelectItem>
+                    </SelectContent>
+                  </Select>
+                </div>
+                
+                <div className="relative">
+                  <motion.div
+                    className="absolute inset-0 bg-gradient-to-r from-cyan-500/20 to-purple-500/20 rounded-lg blur-sm"
+                    animate={{ opacity: [0.3, 0.6, 0.3] }}
+                    transition={{ duration: 2, repeat: Infinity, delay: 1.5 }}
+                  />
+                  <Select value={selectedPlatform} onValueChange={setSelectedPlatform}>
+                    <SelectTrigger className="relative bg-black/60 border-cyan-400/50 text-cyan-300 focus:border-purple-400">
+                      <SelectValue placeholder="Social Network" />
+                    </SelectTrigger>
+                    <SelectContent className="bg-gray-900/95 border-cyan-400/30 backdrop-blur-lg">
+                      <SelectItem value="all" className="text-cyan-300 focus:bg-cyan-500/20">All Platforms</SelectItem>
+                      <SelectItem value="instagram" className="text-cyan-300 focus:bg-cyan-500/20">Instagram</SelectItem>
+                      <SelectItem value="tiktok" className="text-cyan-300 focus:bg-cyan-500/20">TikTok</SelectItem>
+                      <SelectItem value="twitter" className="text-cyan-300 focus:bg-cyan-500/20">Twitter</SelectItem>
+                    </SelectContent>
+                  </Select>
+                </div>
+              </div>
+            </CardContent>
+          </Card>
+        </motion.div>
+
+        <motion.div
+          initial={{ opacity: 0, y: 30 }}
+          animate={{ opacity: 1, y: 0 }}
+          transition={{ delay: 1.2, duration: 0.8 }}
+        >
+          <Tabs defaultValue="outfits" className="space-y-6">
+            <TabsList className="grid w-full grid-cols-2 bg-gradient-to-r from-gray-900/90 via-purple-900/60 to-gray-900/90 border-purple-400/30 backdrop-blur-lg">
+              <TabsTrigger value="outfits" className="text-cyan-300 data-[state=active]:bg-gradient-to-r data-[state=active]:from-cyan-500/20 data-[state=active]:to-purple-500/20 data-[state=active]:text-cyan-100">
+                <Eye className="w-4 h-4 mr-2" />
+                NEURAL SCAN RESULTS
+              </TabsTrigger>
+              <TabsTrigger value="trending" className="text-purple-300 data-[state=active]:bg-gradient-to-r data-[state=active]:from-purple-500/20 data-[state=active]:to-pink-500/20 data-[state=active]:text-purple-100">
+                <TrendingUp className="w-4 h-4 mr-2" />
+                VIRAL MATRIX
+              </TabsTrigger>
+            </TabsList>
 
           <TabsContent value="outfits" className="space-y-6">
             {isLoading ? (
