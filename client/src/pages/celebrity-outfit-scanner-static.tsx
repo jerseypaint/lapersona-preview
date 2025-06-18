@@ -418,11 +418,11 @@ export default function CelebrityOutfitScanner() {
                                         href={link.url}
                                         target="_blank"
                                         rel="noopener noreferrer"
-                                        className="inline-flex items-center gap-1 px-3 py-1 bg-black text-white text-xs rounded-none hover:bg-gray-800 transition-colors font-medium tracking-wider uppercase"
+                                        className="inline-flex items-center gap-1 px-3 py-1 bg-white text-black text-xs rounded-none hover:bg-gray-100 transition-colors font-medium tracking-wider uppercase border border-gray-300"
                                       >
                                         <ShoppingBag className="w-3 h-3" />
                                         {link.retailer}
-                                        {link.price && <span className="text-white/70">• {link.price}</span>}
+                                        {link.price && <span className="text-black/70">• {link.price}</span>}
                                       </a>
                                     ))}
                                   </div>
