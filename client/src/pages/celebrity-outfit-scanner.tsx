@@ -350,17 +350,17 @@ export default function CelebrityOutfitScanner() {
                           <div className="flex items-center gap-3 mb-4">
                             <Avatar className="h-12 w-12 border-2 border-white/30">
                               <AvatarImage src={`https://picsum.photos/100/100?random=${outfit.celebrityId}`} />
-                              <AvatarFallback className="bg-gradient-to-br from-white/20 to-gray-400/30 text-white font-bold">
+                              <AvatarFallback className="bg-gradient-to-br from-white/20 to-black/60 text-white font-bold">
                                 {outfit.celebrityName.split(' ').map(n => n[0]).join('')}
                               </AvatarFallback>
                             </Avatar>
                             <div>
                               <h3 className="font-bold text-white font-sans tracking-wide">{outfit.celebrityName}</h3>
-                              <p className="text-sm text-gray-300 font-mono">{formatDate(outfit.timestamp)}</p>
+                              <p className="text-sm text-white/80 font-mono">{formatDate(outfit.timestamp)}</p>
                             </div>
                           </div>
                           
-                          <div className="flex items-center gap-4 mb-4 text-sm text-gray-300">
+                          <div className="flex items-center gap-4 mb-4 text-sm text-white">
                             <div className="flex items-center gap-1">
                               <Heart className="h-4 w-4" />
                               <span className="font-mono">{formatNumber(outfit.engagement.likes)}</span>
@@ -376,13 +376,13 @@ export default function CelebrityOutfitScanner() {
                           </div>
                           
                           <div className="space-y-3">
-                            <Button className="w-full bg-gradient-to-r from-white to-gray-300 hover:from-gray-200 hover:to-white text-black font-bold tracking-wide transition-all duration-300">
+                            <Button className="w-full bg-gradient-to-r from-white to-white hover:from-white/90 hover:to-white text-black font-bold tracking-wide transition-all duration-300">
                               <Eye className="h-4 w-4 mr-2" />
                               ANALYZE OUTFIT
                             </Button>
                             <div className="grid grid-cols-2 gap-2">
                               {outfit.items[0]?.purchaseLinks.slice(0, 2).map((link, linkIndex) => (
-                                <Button key={linkIndex} size="sm" variant="outline" className="bg-black/40 border-white/30 text-white hover:bg-white/10 font-mono text-xs tracking-wide">
+                                <Button key={linkIndex} size="sm" variant="outline" className="bg-black/60 border-white/30 text-white hover:bg-white/10 font-mono text-xs tracking-wide">
                                   <ShoppingBag className="h-3 w-3 mr-1" />
                                   {link.retailer}
                                 </Button>
