@@ -9,7 +9,7 @@ import { Avatar, AvatarFallback, AvatarImage } from '@/components/ui/avatar';
 import { Dialog, DialogContent, DialogHeader, DialogTitle, DialogTrigger } from '@/components/ui/dialog';
 import { Progress } from '@/components/ui/progress';
 import { Separator } from '@/components/ui/separator';
-import { Heart, MessageCircle, Share, Search, ShoppingBag, Eye, TrendingUp, Sparkles, Zap, Scan, Cpu, Stars, Wand2, Target, Clock, DollarSign, Tag, Users, Camera, MapPin, Calendar, Star, BarChart3, ArrowUpRight, ExternalLink, Info, Filter, Layers, Play, Pause, RotateCw, Download, Bookmark, Globe, Mic, Video, Image, Palette, Settings, RefreshCw, Binary, Radar, Fingerprint, Brain } from 'lucide-react';
+import { Heart, MessageCircle, Share, Search, ShoppingBag, Eye, TrendingUp, Sparkles, Zap, Scan, Cpu, Stars, Wand2, Target, Clock, DollarSign, Tag, Users, Camera, MapPin, Calendar, Star, BarChart3, ArrowUpRight, ExternalLink, Info, Filter, Layers, Play, Pause, RotateCw, Download, Bookmark, Globe, Mic, Video, Image, Palette, Settings, RefreshCw, Binary, Radar, Fingerprint, Brain, Maximize, Minimize, Volume2, VolumeX, Monitor, Smartphone, Tablet, Gamepad2, Shuffle, SkipBack, SkipForward, FastForward, Rewind, Repeat, Lock, Unlock, Shield, Activity, Zap as Lightning, Wifi, WifiOff, Bluetooth, Battery, Sun, Moon, CloudRain, Wind, Thermometer, Compass } from 'lucide-react';
 import { useQuery } from '@tanstack/react-query';
 import { motion, AnimatePresence } from 'framer-motion';
 
@@ -102,6 +102,13 @@ export default function CelebrityOutfitScanner() {
   const [sortBy, setSortBy] = useState('trending');
   const [isRecording, setIsRecording] = useState(false);
   const [voiceSearch, setVoiceSearch] = useState(false);
+  const [isFullscreen, setIsFullscreen] = useState(false);
+  const [soundEnabled, setSoundEnabled] = useState(true);
+  const [deviceMode, setDeviceMode] = useState('desktop');
+  const [predictiveMode, setPredictiveMode] = useState(false);
+  const [weatherContext, setWeatherContext] = useState('sunny');
+  const [timeOfDay, setTimeOfDay] = useState('day');
+  const [autoRefresh, setAutoRefresh] = useState(false);
 
   useEffect(() => {
     const interval = setInterval(() => {
@@ -655,6 +662,137 @@ export default function CelebrityOutfitScanner() {
               VOICE
             </motion.button>
           </motion.div>
+          
+          {/* Advanced System Controls */}
+          <motion.div
+            initial={{ opacity: 0, y: 20 }}
+            animate={{ opacity: 1, y: 0 }}
+            transition={{ delay: 2.5, duration: 1 }}
+            className="flex items-center justify-center space-x-3 mt-6"
+          >
+            <motion.button
+              onClick={() => setIsFullscreen(!isFullscreen)}
+              whileHover={{ scale: 1.1 }}
+              whileTap={{ scale: 0.9 }}
+              className={`p-3 rounded-full backdrop-blur-xl shadow-xl transition-all duration-300 ${
+                isFullscreen ? 'bg-cyan-500/20 text-cyan-400 border-cyan-400/50' : 'bg-black/60 text-white border-white/30'
+              } border`}
+            >
+              {isFullscreen ? <Minimize className="w-5 h-5" /> : <Maximize className="w-5 h-5" />}
+            </motion.button>
+            
+            <motion.button
+              onClick={() => setSoundEnabled(!soundEnabled)}
+              whileHover={{ scale: 1.1 }}
+              whileTap={{ scale: 0.9 }}
+              className={`p-3 rounded-full backdrop-blur-xl shadow-xl transition-all duration-300 ${
+                soundEnabled ? 'bg-orange-500/20 text-orange-400 border-orange-400/50' : 'bg-black/60 text-white border-white/30'
+              } border`}
+            >
+              {soundEnabled ? <Volume2 className="w-5 h-5" /> : <VolumeX className="w-5 h-5" />}
+            </motion.button>
+            
+            <Select value={deviceMode} onValueChange={setDeviceMode}>
+              <SelectTrigger className="w-40 bg-black/60 border-white/30 text-white">
+                <SelectValue />
+              </SelectTrigger>
+              <SelectContent className="bg-black/95 border-white/20">
+                <SelectItem value="desktop" className="text-white"><Monitor className="w-4 h-4 mr-2 inline" />Desktop</SelectItem>
+                <SelectItem value="mobile" className="text-white"><Smartphone className="w-4 h-4 mr-2 inline" />Mobile</SelectItem>
+                <SelectItem value="tablet" className="text-white"><Tablet className="w-4 h-4 mr-2 inline" />Tablet</SelectItem>
+              </SelectContent>
+            </Select>
+            
+            <motion.button
+              onClick={() => setPredictiveMode(!predictiveMode)}
+              whileHover={{ scale: 1.1 }}
+              whileTap={{ scale: 0.9 }}
+              className={`p-3 rounded-full backdrop-blur-xl shadow-xl transition-all duration-300 ${
+                predictiveMode ? 'bg-purple-500/20 text-purple-400 border-purple-400/50' : 'bg-black/60 text-white border-white/30'
+              } border`}
+            >
+              <motion.div
+                animate={predictiveMode ? { rotate: [0, 360] } : {}}
+                transition={{ duration: 2, repeat: predictiveMode ? Infinity : 0, ease: "linear" }}
+              >
+                <Activity className="w-5 h-5" />
+              </motion.div>
+            </motion.button>
+            
+            <motion.button
+              onClick={() => setAutoRefresh(!autoRefresh)}
+              whileHover={{ scale: 1.1 }}
+              whileTap={{ scale: 0.9 }}
+              className={`p-3 rounded-full backdrop-blur-xl shadow-xl transition-all duration-300 ${
+                autoRefresh ? 'bg-green-500/20 text-green-400 border-green-400/50' : 'bg-black/60 text-white border-white/30'
+              } border`}
+            >
+              <motion.div
+                animate={autoRefresh ? { rotate: [0, 360] } : {}}
+                transition={{ duration: 1.5, repeat: autoRefresh ? Infinity : 0, ease: "linear" }}
+              >
+                <Repeat className="w-5 h-5" />
+              </motion.div>
+            </motion.button>
+          </motion.div>
+          
+          {/* Environmental Context Panel */}
+          <motion.div
+            initial={{ opacity: 0, scale: 0.9 }}
+            animate={{ opacity: 1, scale: 1 }}
+            transition={{ delay: 3, duration: 1 }}
+            className="mt-8 p-6 bg-gradient-to-r from-black/80 via-black/90 to-black/80 rounded-xl border border-white/20 backdrop-blur-xl"
+          >
+            <h3 className="text-white font-mono text-lg mb-4 flex items-center gap-2">
+              <Compass className="w-5 h-5" />
+              ENVIRONMENTAL CONTEXT MATRIX
+            </h3>
+            <div className="grid grid-cols-2 md:grid-cols-4 gap-4">
+              <div className="space-y-2">
+                <label className="text-white/80 text-sm font-mono">WEATHER</label>
+                <Select value={weatherContext} onValueChange={setWeatherContext}>
+                  <SelectTrigger className="bg-black/60 border-white/30 text-white">
+                    <SelectValue />
+                  </SelectTrigger>
+                  <SelectContent className="bg-black/95 border-white/20">
+                    <SelectItem value="sunny" className="text-white"><Sun className="w-4 h-4 mr-2 inline" />Sunny</SelectItem>
+                    <SelectItem value="rainy" className="text-white"><CloudRain className="w-4 h-4 mr-2 inline" />Rainy</SelectItem>
+                    <SelectItem value="windy" className="text-white"><Wind className="w-4 h-4 mr-2 inline" />Windy</SelectItem>
+                    <SelectItem value="cold" className="text-white"><Thermometer className="w-4 h-4 mr-2 inline" />Cold</SelectItem>
+                  </SelectContent>
+                </Select>
+              </div>
+              
+              <div className="space-y-2">
+                <label className="text-white/80 text-sm font-mono">TIME</label>
+                <Select value={timeOfDay} onValueChange={setTimeOfDay}>
+                  <SelectTrigger className="bg-black/60 border-white/30 text-white">
+                    <SelectValue />
+                  </SelectTrigger>
+                  <SelectContent className="bg-black/95 border-white/20">
+                    <SelectItem value="day" className="text-white"><Sun className="w-4 h-4 mr-2 inline" />Daytime</SelectItem>
+                    <SelectItem value="night" className="text-white"><Moon className="w-4 h-4 mr-2 inline" />Nighttime</SelectItem>
+                  </SelectContent>
+                </Select>
+              </div>
+              
+              <div className="space-y-2">
+                <label className="text-white/80 text-sm font-mono">CONNECTION</label>
+                <div className="flex items-center gap-2 p-2 bg-black/60 rounded-lg border border-white/30">
+                  <Wifi className="w-4 h-4 text-green-400" />
+                  <span className="text-white text-sm font-mono">ONLINE</span>
+                </div>
+              </div>
+              
+              <div className="space-y-2">
+                <label className="text-white/80 text-sm font-mono">POWER</label>
+                <div className="flex items-center gap-2 p-2 bg-black/60 rounded-lg border border-white/30">
+                  <Battery className="w-4 h-4 text-green-400" />
+                  <span className="text-white text-sm font-mono">100%</span>
+                </div>
+              </div>
+            </div>
+          </motion.div>
         </motion.div>
 
         {/* Elite Search Controls */}
@@ -997,30 +1135,38 @@ export default function CelebrityOutfitScanner() {
           transition={{ delay: 1.2, duration: 0.8 }}
         >
           <Tabs defaultValue="outfits" className="space-y-6">
-            <TabsList className="grid w-full grid-cols-6 bg-gradient-to-r from-black/90 via-black/95 to-black/90 border-white/20 backdrop-blur-lg">
+            <TabsList className="grid w-full grid-cols-8 bg-gradient-to-r from-black/90 via-black/95 to-black/90 border-white/20 backdrop-blur-lg">
               <TabsTrigger value="outfits" className="text-white data-[state=active]:bg-gradient-to-r data-[state=active]:from-white/15 data-[state=active]:to-white/5 data-[state=active]:text-white font-mono tracking-wide">
-                <Eye className="w-4 h-4 mr-2" />
-                SCAN RESULTS
+                <Eye className="w-4 h-4 mr-1" />
+                SCAN
               </TabsTrigger>
               <TabsTrigger value="trending" className="text-white data-[state=active]:bg-gradient-to-r data-[state=active]:from-black/80 data-[state=active]:to-white/10 data-[state=active]:text-white font-mono tracking-wide">
-                <TrendingUp className="w-4 h-4 mr-2" />
-                VIRAL MATRIX
+                <TrendingUp className="w-4 h-4 mr-1" />
+                VIRAL
               </TabsTrigger>
               <TabsTrigger value="analytics" className="text-white data-[state=active]:bg-gradient-to-r data-[state=active]:from-white/15 data-[state=active]:to-white/5 data-[state=active]:text-white font-mono tracking-wide">
-                <BarChart3 className="w-4 h-4 mr-2" />
+                <BarChart3 className="w-4 h-4 mr-1" />
                 ANALYTICS
               </TabsTrigger>
               <TabsTrigger value="brands" className="text-white data-[state=active]:bg-gradient-to-r data-[state=active]:from-black/80 data-[state=active]:to-white/10 data-[state=active]:text-white font-mono tracking-wide">
-                <Tag className="w-4 h-4 mr-2" />
-                BRAND INTEL
+                <Tag className="w-4 h-4 mr-1" />
+                BRANDS
               </TabsTrigger>
               <TabsTrigger value="ai-builder" className="text-white data-[state=active]:bg-gradient-to-r data-[state=active]:from-purple/15 data-[state=active]:to-purple/5 data-[state=active]:text-white font-mono tracking-wide">
-                <Brain className="w-4 h-4 mr-2" />
-                AI BUILDER
+                <Brain className="w-4 h-4 mr-1" />
+                AI BUILD
               </TabsTrigger>
               <TabsTrigger value="live-feed" className="text-white data-[state=active]:bg-gradient-to-r data-[state=active]:from-green/15 data-[state=active]:to-green/5 data-[state=active]:text-white font-mono tracking-wide">
-                <Radar className="w-4 h-4 mr-2" />
-                LIVE FEED
+                <Radar className="w-4 h-4 mr-1" />
+                LIVE
+              </TabsTrigger>
+              <TabsTrigger value="ar-studio" className="text-white data-[state=active]:bg-gradient-to-r data-[state=active]:from-pink/15 data-[state=active]:to-pink/5 data-[state=active]:text-white font-mono tracking-wide">
+                <Gamepad2 className="w-4 h-4 mr-1" />
+                AR STUDIO
+              </TabsTrigger>
+              <TabsTrigger value="neural" className="text-white data-[state=active]:bg-gradient-to-r data-[state=active]:from-yellow/15 data-[state=active]:to-yellow/5 data-[state=active]:text-white font-mono tracking-wide">
+                <Lightning className="w-4 h-4 mr-1" />
+                NEURAL
               </TabsTrigger>
             </TabsList>
 
@@ -1934,6 +2080,406 @@ export default function CelebrityOutfitScanner() {
                           Analyze Image
                         </Button>
                       </div>
+                    </CardContent>
+                  </Card>
+                </div>
+              </motion.div>
+            </TabsContent>
+
+            <TabsContent value="ar-studio" className="space-y-6">
+              <motion.div
+                initial={{ opacity: 0, y: 20 }}
+                animate={{ opacity: 1, y: 0 }}
+                transition={{ duration: 0.8 }}
+                className="space-y-6"
+              >
+                {/* AR Try-On Studio */}
+                <Card className="bg-gradient-to-br from-pink-900/20 via-black/90 to-pink-900/20 border-pink-400/30 backdrop-blur-xl">
+                  <CardHeader>
+                    <CardTitle className="flex items-center gap-2 text-white font-mono tracking-wider">
+                      <motion.div
+                        animate={{ rotateY: [0, 180, 360] }}
+                        transition={{ duration: 4, repeat: Infinity, ease: "linear" }}
+                      >
+                        <Gamepad2 className="h-6 w-6 text-pink-400" />
+                      </motion.div>
+                      AUGMENTED REALITY STUDIO
+                      <Badge className="bg-pink-500/20 text-pink-400 border-pink-400/50 ml-auto">
+                        <div className="w-2 h-2 bg-pink-400 rounded-full mr-2 animate-pulse" />
+                        BETA
+                      </Badge>
+                    </CardTitle>
+                  </CardHeader>
+                  <CardContent className="space-y-6">
+                    <div className="grid grid-cols-1 lg:grid-cols-2 gap-6">
+                      <div className="space-y-4">
+                        <div className="text-center">
+                          <motion.div
+                            className="w-48 h-64 mx-auto bg-gradient-to-br from-pink-500/20 to-pink-700/20 rounded-lg border-2 border-pink-400/50 flex items-center justify-center mb-4 relative overflow-hidden"
+                            animate={{ 
+                              borderColor: ['rgba(244,114,182,0.5)', 'rgba(244,114,182,0.8)', 'rgba(244,114,182,0.5)']
+                            }}
+                            transition={{ duration: 2, repeat: Infinity }}
+                          >
+                            <Camera className="w-12 h-12 text-pink-400" />
+                            <motion.div
+                              className="absolute inset-0 bg-gradient-to-r from-transparent via-pink-400/20 to-transparent w-8"
+                              animate={{
+                                x: [-50, 250]
+                              }}
+                              transition={{
+                                duration: 2,
+                                repeat: Infinity,
+                                ease: "linear"
+                              }}
+                            />
+                          </motion.div>
+                          <p className="text-white/80 text-sm font-mono mb-4">AR Virtual Try-On Camera</p>
+                          
+                          <div className="grid grid-cols-2 gap-3">
+                            <Button className="bg-pink-600 hover:bg-pink-700 text-white">
+                              <Camera className="w-4 h-4 mr-2" />
+                              Start AR
+                            </Button>
+                            <Button variant="outline" className="border-pink-400/30 text-pink-400">
+                              <Video className="w-4 h-4 mr-2" />
+                              Record
+                            </Button>
+                          </div>
+                        </div>
+                        
+                        <div className="space-y-3">
+                          <h4 className="text-pink-400 font-mono">AR FEATURES</h4>
+                          {[
+                            { feature: "Real-time Face Tracking", status: "Active" },
+                            { feature: "3D Object Placement", status: "Ready" },
+                            { feature: "Lighting Simulation", status: "Calibrated" },
+                            { feature: "Motion Detection", status: "Online" }
+                          ].map((item, i) => (
+                            <div key={i} className="flex items-center justify-between p-3 bg-black/40 rounded-lg border border-pink-400/20">
+                              <span className="text-white text-sm">{item.feature}</span>
+                              <Badge className="bg-green-500/20 text-green-400 border-green-400/50 text-xs">
+                                {item.status}
+                              </Badge>
+                            </div>
+                          ))}
+                        </div>
+                      </div>
+                      
+                      <div className="space-y-4">
+                        <h4 className="text-pink-400 font-mono">OUTFIT SELECTION</h4>
+                        <div className="grid grid-cols-2 gap-3">
+                          {[
+                            { item: "Chanel Jacket", price: "$8,900", type: "jacket" },
+                            { item: "Hermès Scarf", price: "$650", type: "accessory" },
+                            { item: "Gucci Sunglasses", price: "$450", type: "eyewear" },
+                            { item: "LV Handbag", price: "$3,200", type: "bag" }
+                          ].map((outfit, i) => (
+                            <motion.div
+                              key={i}
+                              whileHover={{ scale: 1.05 }}
+                              whileTap={{ scale: 0.95 }}
+                              className="p-3 bg-black/40 rounded-lg border border-pink-400/20 cursor-pointer hover:border-pink-400/50 transition-all duration-300"
+                            >
+                              <div className="w-full h-20 bg-gradient-to-br from-pink-500/10 to-pink-700/10 rounded mb-2 flex items-center justify-center">
+                                <span className="text-2xl">
+                                  {outfit.type === 'jacket' ? '🧥' : 
+                                   outfit.type === 'accessory' ? '🧣' :
+                                   outfit.type === 'eyewear' ? '🕶️' : '👜'}
+                                </span>
+                              </div>
+                              <p className="text-white text-xs font-mono">{outfit.item}</p>
+                              <p className="text-pink-400 text-xs">{outfit.price}</p>
+                            </motion.div>
+                          ))}
+                        </div>
+                        
+                        <div className="space-y-3">
+                          <h4 className="text-pink-400 font-mono">AR CONTROLS</h4>
+                          <div className="grid grid-cols-3 gap-2">
+                            <Button size="sm" className="bg-pink-600/20 border-pink-400/30 text-pink-400">
+                              <RotateCw className="w-4 h-4" />
+                            </Button>
+                            <Button size="sm" className="bg-pink-600/20 border-pink-400/30 text-pink-400">
+                              <Maximize className="w-4 h-4" />
+                            </Button>
+                            <Button size="sm" className="bg-pink-600/20 border-pink-400/30 text-pink-400">
+                              <Shuffle className="w-4 h-4" />
+                            </Button>
+                          </div>
+                        </div>
+                      </div>
+                    </div>
+                  </CardContent>
+                </Card>
+
+                {/* AR Environment Controls */}
+                <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
+                  <Card className="bg-gradient-to-br from-purple-900/20 via-black/90 to-purple-900/20 border-purple-400/30 backdrop-blur-xl">
+                    <CardHeader>
+                      <CardTitle className="flex items-center gap-2 text-white font-mono tracking-wider">
+                        <Sun className="h-5 w-5 text-purple-400" />
+                        LIGHTING STUDIO
+                      </CardTitle>
+                    </CardHeader>
+                    <CardContent className="space-y-4">
+                      <div className="space-y-3">
+                        {[
+                          { light: "Studio Lighting", intensity: 85 },
+                          { light: "Natural Daylight", intensity: 72 },
+                          { light: "Evening Ambiance", intensity: 45 },
+                          { light: "Runway Spotlights", intensity: 95 }
+                        ].map((lighting, i) => (
+                          <div key={i} className="space-y-2">
+                            <div className="flex justify-between text-sm">
+                              <span className="text-white/80">{lighting.light}</span>
+                              <span className="text-purple-400 font-mono">{lighting.intensity}%</span>
+                            </div>
+                            <Progress value={lighting.intensity} className="h-2" />
+                          </div>
+                        ))}
+                      </div>
+                    </CardContent>
+                  </Card>
+
+                  <Card className="bg-gradient-to-br from-blue-900/20 via-black/90 to-blue-900/20 border-blue-400/30 backdrop-blur-xl">
+                    <CardHeader>
+                      <CardTitle className="flex items-center gap-2 text-white font-mono tracking-wider">
+                        <Monitor className="h-5 w-5 text-blue-400" />
+                        AR CALIBRATION
+                      </CardTitle>
+                    </CardHeader>
+                    <CardContent className="space-y-4">
+                      <div className="grid grid-cols-2 gap-4">
+                        <div className="space-y-2">
+                          <label className="text-white/80 text-sm font-mono">RESOLUTION</label>
+                          <Select>
+                            <SelectTrigger className="bg-black/60 border-blue-400/30 text-white">
+                              <SelectValue placeholder="4K Ultra" />
+                            </SelectTrigger>
+                            <SelectContent className="bg-black/95 border-blue-400/20">
+                              <SelectItem value="4k" className="text-white">4K Ultra HD</SelectItem>
+                              <SelectItem value="1080p" className="text-white">1080p Full HD</SelectItem>
+                              <SelectItem value="720p" className="text-white">720p HD</SelectItem>
+                            </SelectContent>
+                          </Select>
+                        </div>
+                        <div className="space-y-2">
+                          <label className="text-white/80 text-sm font-mono">FRAMERATE</label>
+                          <Select>
+                            <SelectTrigger className="bg-black/60 border-blue-400/30 text-white">
+                              <SelectValue placeholder="60 FPS" />
+                            </SelectTrigger>
+                            <SelectContent className="bg-black/95 border-blue-400/20">
+                              <SelectItem value="60fps" className="text-white">60 FPS</SelectItem>
+                              <SelectItem value="30fps" className="text-white">30 FPS</SelectItem>
+                              <SelectItem value="24fps" className="text-white">24 FPS</SelectItem>
+                            </SelectContent>
+                          </Select>
+                        </div>
+                      </div>
+                      
+                      <Button className="w-full bg-blue-600 hover:bg-blue-700">
+                        <Settings className="w-4 h-4 mr-2" />
+                        Calibrate Sensors
+                      </Button>
+                    </CardContent>
+                  </Card>
+                </div>
+              </motion.div>
+            </TabsContent>
+
+            <TabsContent value="neural" className="space-y-6">
+              <motion.div
+                initial={{ opacity: 0, y: 20 }}
+                animate={{ opacity: 1, y: 0 }}
+                transition={{ duration: 0.8 }}
+                className="space-y-6"
+              >
+                {/* Neural Network Visualization */}
+                <Card className="bg-gradient-to-br from-yellow-900/20 via-black/90 to-yellow-900/20 border-yellow-400/30 backdrop-blur-xl">
+                  <CardHeader>
+                    <CardTitle className="flex items-center gap-2 text-white font-mono tracking-wider">
+                      <motion.div
+                        animate={{ 
+                          scale: [1, 1.2, 1],
+                          rotate: [0, 180, 360]
+                        }}
+                        transition={{ 
+                          scale: { duration: 2, repeat: Infinity, ease: "easeInOut" },
+                          rotate: { duration: 8, repeat: Infinity, ease: "linear" }
+                        }}
+                      >
+                        <Lightning className="h-6 w-6 text-yellow-400" />
+                      </motion.div>
+                      NEURAL FASHION NETWORK
+                      <Badge className="bg-yellow-500/20 text-yellow-400 border-yellow-400/50 ml-auto">
+                        <div className="w-2 h-2 bg-yellow-400 rounded-full mr-2 animate-pulse" />
+                        ACTIVE
+                      </Badge>
+                    </CardTitle>
+                  </CardHeader>
+                  <CardContent className="space-y-6">
+                    <div className="grid grid-cols-1 lg:grid-cols-2 gap-6">
+                      <div className="space-y-4">
+                        <h4 className="text-yellow-400 font-mono">NETWORK LAYERS</h4>
+                        <div className="space-y-3">
+                          {[
+                            { layer: "Input Layer", nodes: 2048, activation: 100 },
+                            { layer: "Feature Extraction", nodes: 1024, activation: 87 },
+                            { layer: "Pattern Recognition", nodes: 512, activation: 93 },
+                            { layer: "Style Classification", nodes: 256, activation: 78 },
+                            { layer: "Trend Prediction", nodes: 128, activation: 82 },
+                            { layer: "Output Layer", nodes: 64, activation: 95 }
+                          ].map((layer, i) => (
+                            <motion.div
+                              key={i}
+                              initial={{ opacity: 0, x: -20 }}
+                              animate={{ opacity: 1, x: 0 }}
+                              transition={{ delay: i * 0.1 }}
+                              className="p-4 bg-black/40 rounded-lg border border-yellow-400/20"
+                            >
+                              <div className="flex items-center justify-between mb-2">
+                                <span className="text-white font-mono text-sm">{layer.layer}</span>
+                                <Badge className="bg-yellow-500/20 text-yellow-400 text-xs">
+                                  {layer.nodes} nodes
+                                </Badge>
+                              </div>
+                              <div className="flex items-center gap-2">
+                                <Progress value={layer.activation} className="flex-1 h-2" />
+                                <span className="text-yellow-400 font-mono text-xs">{layer.activation}%</span>
+                              </div>
+                            </motion.div>
+                          ))}
+                        </div>
+                      </div>
+                      
+                      <div className="space-y-4">
+                        <h4 className="text-yellow-400 font-mono">PROCESSING METRICS</h4>
+                        <div className="grid grid-cols-2 gap-4">
+                          {[
+                            { metric: "Processing Speed", value: "2.3ms", status: "optimal" },
+                            { metric: "Accuracy Rate", value: "97.8%", status: "excellent" },
+                            { metric: "Memory Usage", value: "1.2GB", status: "normal" },
+                            { metric: "GPU Utilization", value: "84%", status: "high" },
+                            { metric: "Network Latency", value: "12ms", status: "low" },
+                            { metric: "Confidence Score", value: "95.6%", status: "high" }
+                          ].map((metric, i) => (
+                            <div key={i} className="p-3 bg-black/40 rounded-lg border border-yellow-400/20">
+                              <p className="text-white/80 text-xs font-mono">{metric.metric}</p>
+                              <p className="text-yellow-400 font-mono text-lg">{metric.value}</p>
+                              <Badge className={`text-xs ${
+                                metric.status === 'excellent' ? 'bg-green-500/20 text-green-400' :
+                                metric.status === 'optimal' ? 'bg-blue-500/20 text-blue-400' :
+                                metric.status === 'high' ? 'bg-yellow-500/20 text-yellow-400' :
+                                'bg-white/20 text-white'
+                              }`}>
+                                {metric.status}
+                              </Badge>
+                            </div>
+                          ))}
+                        </div>
+                        
+                        <div className="space-y-3">
+                          <h4 className="text-yellow-400 font-mono">LEARNING PROGRESS</h4>
+                          <div className="space-y-2">
+                            <div className="flex justify-between text-sm">
+                              <span className="text-white/80">Training Epochs</span>
+                              <span className="text-yellow-400 font-mono">847/1000</span>
+                            </div>
+                            <Progress value={84.7} className="h-2" />
+                          </div>
+                          <div className="space-y-2">
+                            <div className="flex justify-between text-sm">
+                              <span className="text-white/80">Model Refinement</span>
+                              <span className="text-yellow-400 font-mono">92.3%</span>
+                            </div>
+                            <Progress value={92.3} className="h-2" />
+                          </div>
+                        </div>
+                      </div>
+                    </div>
+                    
+                    <div className="grid grid-cols-3 gap-4 mt-6">
+                      <Button className="bg-yellow-600 hover:bg-yellow-700">
+                        <Play className="w-4 h-4 mr-2" />
+                        Start Training
+                      </Button>
+                      <Button variant="outline" className="border-yellow-400/30 text-yellow-400">
+                        <Pause className="w-4 h-4 mr-2" />
+                        Pause Process
+                      </Button>
+                      <Button variant="outline" className="border-yellow-400/30 text-yellow-400">
+                        <Download className="w-4 h-4 mr-2" />
+                        Export Model
+                      </Button>
+                    </div>
+                  </CardContent>
+                </Card>
+
+                {/* Predictive Analytics Dashboard */}
+                <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
+                  <Card className="bg-gradient-to-br from-indigo-900/20 via-black/90 to-indigo-900/20 border-indigo-400/30 backdrop-blur-xl">
+                    <CardHeader>
+                      <CardTitle className="flex items-center gap-2 text-white font-mono tracking-wider">
+                        <BarChart3 className="h-5 w-5 text-indigo-400" />
+                        TREND PREDICTIONS
+                      </CardTitle>
+                    </CardHeader>
+                    <CardContent className="space-y-4">
+                      {[
+                        { trend: "Y2K Revival", probability: 89, timeline: "2-3 months" },
+                        { trend: "Sustainable Materials", probability: 94, timeline: "1-2 months" },
+                        { trend: "Neon Accessories", probability: 67, timeline: "4-6 months" },
+                        { trend: "Oversized Blazers", probability: 82, timeline: "1 month" }
+                      ].map((prediction, i) => (
+                        <div key={i} className="p-3 bg-black/40 rounded-lg border border-indigo-400/20">
+                          <div className="flex justify-between items-start mb-2">
+                            <span className="text-white text-sm">{prediction.trend}</span>
+                            <Badge className="bg-indigo-500/20 text-indigo-400 text-xs">
+                              {prediction.timeline}
+                            </Badge>
+                          </div>
+                          <div className="flex items-center gap-2">
+                            <Progress value={prediction.probability} className="flex-1 h-2" />
+                            <span className="text-indigo-400 font-mono text-xs">{prediction.probability}%</span>
+                          </div>
+                        </div>
+                      ))}
+                    </CardContent>
+                  </Card>
+
+                  <Card className="bg-gradient-to-br from-emerald-900/20 via-black/90 to-emerald-900/20 border-emerald-400/30 backdrop-blur-xl">
+                    <CardHeader>
+                      <CardTitle className="flex items-center gap-2 text-white font-mono tracking-wider">
+                        <Shield className="h-5 w-5 text-emerald-400" />
+                        MODEL SECURITY
+                      </CardTitle>
+                    </CardHeader>
+                    <CardContent className="space-y-4">
+                      <div className="space-y-3">
+                        {[
+                          { security: "Data Encryption", status: "AES-256", active: true },
+                          { security: "Access Control", status: "Multi-Factor", active: true },
+                          { security: "Model Integrity", status: "Verified", active: true },
+                          { security: "Privacy Shield", status: "GDPR Compliant", active: true }
+                        ].map((item, i) => (
+                          <div key={i} className="flex items-center justify-between p-3 bg-black/40 rounded-lg border border-emerald-400/20">
+                            <div className="flex items-center gap-2">
+                              <div className={`w-2 h-2 rounded-full ${item.active ? 'bg-emerald-400' : 'bg-red-400'} animate-pulse`} />
+                              <span className="text-white text-sm">{item.security}</span>
+                            </div>
+                            <Badge className="bg-emerald-500/20 text-emerald-400 text-xs">
+                              {item.status}
+                            </Badge>
+                          </div>
+                        ))}
+                      </div>
+                      
+                      <Button className="w-full bg-emerald-600 hover:bg-emerald-700">
+                        <Lock className="w-4 h-4 mr-2" />
+                        Security Audit
+                      </Button>
                     </CardContent>
                   </Card>
                 </div>
