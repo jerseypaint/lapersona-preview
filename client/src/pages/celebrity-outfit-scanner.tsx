@@ -696,6 +696,285 @@ export default function CelebrityOutfitScanner() {
                 </motion.div>
               )}
             </TabsContent>
+
+            <TabsContent value="analytics" className="space-y-6">
+              <motion.div
+                initial={{ opacity: 0, y: 20 }}
+                animate={{ opacity: 1, y: 0 }}
+                transition={{ duration: 0.8 }}
+                className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6"
+              >
+                {/* Celebrity Influence Rankings */}
+                <Card className="lg:col-span-2 bg-gradient-to-br from-black/80 via-black/90 to-black/80 border-white/20 backdrop-blur-lg">
+                  <CardHeader>
+                    <CardTitle className="flex items-center gap-2 text-white font-mono tracking-wider">
+                      <Users className="h-5 w-5" />
+                      CELEBRITY INFLUENCE MATRIX
+                    </CardTitle>
+                  </CardHeader>
+                  <CardContent>
+                    <div className="space-y-4">
+                      {[
+                        { name: 'Rihanna', influence: 98, posts: 247, avgValue: 12500, growth: '+23%' },
+                        { name: 'Kim Kardashian', influence: 95, posts: 189, avgValue: 8900, growth: '+18%' },
+                        { name: 'Zendaya', influence: 92, posts: 156, avgValue: 7200, growth: '+31%' },
+                        { name: 'Beyoncé', influence: 89, posts: 134, avgValue: 15600, growth: '+12%' },
+                        { name: 'Selena Gomez', influence: 87, posts: 298, avgValue: 4300, growth: '+25%' }
+                      ].map((celeb, index) => (
+                        <div key={index} className="p-4 bg-black/40 rounded-lg border border-white/10">
+                          <div className="flex items-center justify-between mb-3">
+                            <div className="flex items-center gap-3">
+                              <div className="text-white font-mono text-lg">#{index + 1}</div>
+                              <Avatar className="h-10 w-10 border-2 border-white/30">
+                                <AvatarImage src={`https://picsum.photos/100/100?random=${celeb.name}`} />
+                                <AvatarFallback className="bg-gradient-to-br from-white/20 to-black/60 text-white font-bold">
+                                  {celeb.name.split(' ').map(n => n[0]).join('')}
+                                </AvatarFallback>
+                              </Avatar>
+                              <div>
+                                <h4 className="text-white font-semibold">{celeb.name}</h4>
+                                <p className="text-white/60 text-sm">{celeb.posts} fashion posts tracked</p>
+                              </div>
+                            </div>
+                            <Badge className={`font-mono ${celeb.growth.startsWith('+') ? 'bg-green-500/20 text-green-400' : 'bg-red-500/20 text-red-400'}`}>
+                              {celeb.growth}
+                            </Badge>
+                          </div>
+                          <div className="grid grid-cols-2 gap-4 text-sm">
+                            <div>
+                              <p className="text-white/60">Influence Score</p>
+                              <div className="flex items-center gap-2">
+                                <Progress value={celeb.influence} className="flex-1 h-2" />
+                                <span className="text-white font-mono">{celeb.influence}%</span>
+                              </div>
+                            </div>
+                            <div>
+                              <p className="text-white/60">Avg Outfit Value</p>
+                              <p className="text-white font-mono">${celeb.avgValue.toLocaleString()}</p>
+                            </div>
+                          </div>
+                        </div>
+                      ))}
+                    </div>
+                  </CardContent>
+                </Card>
+
+                {/* Platform Performance */}
+                <Card className="bg-gradient-to-br from-black/80 via-black/90 to-black/80 border-white/20 backdrop-blur-lg">
+                  <CardHeader>
+                    <CardTitle className="flex items-center gap-2 text-white font-mono tracking-wider">
+                      <BarChart3 className="h-5 w-5" />
+                      PLATFORM ANALYTICS
+                    </CardTitle>
+                  </CardHeader>
+                  <CardContent className="space-y-4">
+                    {[
+                      { platform: 'Instagram', posts: 1247, engagement: 2.3, revenue: 89000 },
+                      { platform: 'TikTok', posts: 892, engagement: 4.7, revenue: 54000 },
+                      { platform: 'Twitter', posts: 543, engagement: 1.2, revenue: 23000 }
+                    ].map((platform, index) => (
+                      <div key={index} className="p-3 bg-black/40 rounded-lg border border-white/10">
+                        <div className="flex items-center justify-between mb-2">
+                          <h4 className="text-white font-semibold">{platform.platform}</h4>
+                          <Badge className="bg-white/10 text-white font-mono">
+                            {platform.posts} posts
+                          </Badge>
+                        </div>
+                        <div className="space-y-2 text-xs">
+                          <div className="flex justify-between">
+                            <span className="text-white/60">Engagement Rate</span>
+                            <span className="text-white font-mono">{platform.engagement}%</span>
+                          </div>
+                          <div className="flex justify-between">
+                            <span className="text-white/60">Revenue Impact</span>
+                            <span className="text-white font-mono">${platform.revenue.toLocaleString()}</span>
+                          </div>
+                        </div>
+                      </div>
+                    ))}
+                  </CardContent>
+                </Card>
+
+                {/* Seasonal Trends */}
+                <Card className="lg:col-span-3 bg-gradient-to-br from-black/80 via-black/90 to-black/80 border-white/20 backdrop-blur-lg">
+                  <CardHeader>
+                    <CardTitle className="flex items-center gap-2 text-white font-mono tracking-wider">
+                      <Clock className="h-5 w-5" />
+                      SEASONAL TREND ANALYSIS
+                    </CardTitle>
+                  </CardHeader>
+                  <CardContent>
+                    <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-4">
+                      {[
+                        { season: 'Spring 2024', trend: 'Pastel Minimalism', growth: '+45%', items: 189 },
+                        { season: 'Summer 2024', trend: 'Sustainable Luxury', growth: '+67%', items: 234 },
+                        { season: 'Fall 2024', trend: 'Tech-Wear Fusion', growth: '+23%', items: 156 },
+                        { season: 'Winter 2024', trend: 'Neo-Gothic Glam', growth: '+89%', items: 298 }
+                      ].map((trend, index) => (
+                        <div key={index} className="p-4 bg-black/40 rounded-lg border border-white/10">
+                          <h4 className="text-white font-semibold mb-2">{trend.season}</h4>
+                          <p className="text-white/80 text-sm mb-3">{trend.trend}</p>
+                          <div className="space-y-2 text-xs">
+                            <div className="flex justify-between">
+                              <span className="text-white/60">Growth</span>
+                              <Badge className="bg-green-500/20 text-green-400 font-mono">
+                                {trend.growth}
+                              </Badge>
+                            </div>
+                            <div className="flex justify-between">
+                              <span className="text-white/60">Items Tracked</span>
+                              <span className="text-white font-mono">{trend.items}</span>
+                            </div>
+                          </div>
+                        </div>
+                      ))}
+                    </div>
+                  </CardContent>
+                </Card>
+              </motion.div>
+            </TabsContent>
+
+            <TabsContent value="brands" className="space-y-6">
+              <motion.div
+                initial={{ opacity: 0, y: 20 }}
+                animate={{ opacity: 1, y: 0 }}
+                transition={{ duration: 0.8 }}
+                className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6"
+              >
+                {/* Top Performing Brands */}
+                <Card className="lg:col-span-2 bg-gradient-to-br from-black/80 via-black/90 to-black/80 border-white/20 backdrop-blur-lg">
+                  <CardHeader>
+                    <CardTitle className="flex items-center gap-2 text-white font-mono tracking-wider">
+                      <Tag className="h-5 w-5" />
+                      BRAND PERFORMANCE MATRIX
+                    </CardTitle>
+                  </CardHeader>
+                  <CardContent>
+                    <div className="space-y-4">
+                      {[
+                        { brand: 'Hermès', tier: 'Ultra-Luxury', frequency: 234, avgPrice: 8900, influence: 96, collaborations: 12 },
+                        { brand: 'Chanel', tier: 'Luxury', frequency: 189, avgPrice: 6200, influence: 94, collaborations: 18 },
+                        { brand: 'Gucci', tier: 'Luxury', frequency: 298, avgPrice: 3400, influence: 89, collaborations: 24 },
+                        { brand: 'Bottega Veneta', tier: 'Luxury', frequency: 156, avgPrice: 4500, influence: 87, collaborations: 8 },
+                        { brand: 'Louis Vuitton', tier: 'Luxury', frequency: 267, avgPrice: 5100, influence: 92, collaborations: 16 }
+                      ].map((brand, index) => (
+                        <div key={index} className="p-4 bg-black/40 rounded-lg border border-white/10">
+                          <div className="flex items-center justify-between mb-3">
+                            <div className="flex items-center gap-3">
+                              <div className="text-white font-mono text-lg">#{index + 1}</div>
+                              <div>
+                                <h4 className="text-white font-semibold">{brand.brand}</h4>
+                                <Badge variant="outline" className="border-white/30 text-white bg-black/40 text-xs">
+                                  {brand.tier}
+                                </Badge>
+                              </div>
+                            </div>
+                            <div className="text-right">
+                              <p className="text-white font-mono">{brand.frequency} appearances</p>
+                              <p className="text-white/60 text-sm">${brand.avgPrice.toLocaleString()} avg</p>
+                            </div>
+                          </div>
+                          <div className="grid grid-cols-2 gap-4 text-sm">
+                            <div>
+                              <p className="text-white/60">Celebrity Influence</p>
+                              <div className="flex items-center gap-2">
+                                <Progress value={brand.influence} className="flex-1 h-2" />
+                                <span className="text-white font-mono">{brand.influence}%</span>
+                              </div>
+                            </div>
+                            <div>
+                              <p className="text-white/60">Active Collaborations</p>
+                              <p className="text-white font-mono">{brand.collaborations} partnerships</p>
+                            </div>
+                          </div>
+                        </div>
+                      ))}
+                    </div>
+                  </CardContent>
+                </Card>
+
+                {/* Brand Categories */}
+                <Card className="bg-gradient-to-br from-black/80 via-black/90 to-black/80 border-white/20 backdrop-blur-lg">
+                  <CardHeader>
+                    <CardTitle className="flex items-center gap-2 text-white font-mono tracking-wider">
+                      <DollarSign className="h-5 w-5" />
+                      CATEGORY INSIGHTS
+                    </CardTitle>
+                  </CardHeader>
+                  <CardContent className="space-y-4">
+                    {[
+                      { category: 'Handbags', count: 456, revenue: 234000, growth: '+34%' },
+                      { category: 'Footwear', count: 298, revenue: 189000, growth: '+28%' },
+                      { category: 'Jewelry', count: 234, revenue: 345000, growth: '+67%' },
+                      { category: 'Outerwear', count: 189, revenue: 156000, growth: '+23%' },
+                      { category: 'Dresses', count: 345, revenue: 198000, growth: '+45%' }
+                    ].map((cat, index) => (
+                      <div key={index} className="p-3 bg-black/40 rounded-lg border border-white/10">
+                        <div className="flex items-center justify-between mb-2">
+                          <h4 className="text-white font-semibold">{cat.category}</h4>
+                          <Badge className={`font-mono ${cat.growth.startsWith('+') ? 'bg-green-500/20 text-green-400' : 'bg-red-500/20 text-red-400'}`}>
+                            {cat.growth}
+                          </Badge>
+                        </div>
+                        <div className="space-y-1 text-xs">
+                          <div className="flex justify-between">
+                            <span className="text-white/60">Items Tracked</span>
+                            <span className="text-white font-mono">{cat.count}</span>
+                          </div>
+                          <div className="flex justify-between">
+                            <span className="text-white/60">Revenue Impact</span>
+                            <span className="text-white font-mono">${cat.revenue.toLocaleString()}</span>
+                          </div>
+                        </div>
+                      </div>
+                    ))}
+                  </CardContent>
+                </Card>
+
+                {/* Price Range Analysis */}
+                <Card className="lg:col-span-3 bg-gradient-to-br from-black/80 via-black/90 to-black/80 border-white/20 backdrop-blur-lg">
+                  <CardHeader>
+                    <CardTitle className="flex items-center gap-2 text-white font-mono tracking-wider">
+                      <Target className="h-5 w-5" />
+                      PRICE RANGE DISTRIBUTION
+                    </CardTitle>
+                  </CardHeader>
+                  <CardContent>
+                    <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-4">
+                      {[
+                        { range: '$100 - $500', percentage: 23, items: 892, engagement: 2.3 },
+                        { range: '$500 - $2K', percentage: 34, items: 1247, engagement: 3.8 },
+                        { range: '$2K - $10K', percentage: 28, items: 734, engagement: 5.2 },
+                        { range: '$10K+', percentage: 15, items: 298, engagement: 8.7 }
+                      ].map((range, index) => (
+                        <div key={index} className="p-4 bg-black/40 rounded-lg border border-white/10">
+                          <h4 className="text-white font-semibold mb-2">{range.range}</h4>
+                          <div className="space-y-3">
+                            <div>
+                              <div className="flex justify-between mb-1">
+                                <span className="text-white/60 text-sm">Market Share</span>
+                                <span className="text-white font-mono text-sm">{range.percentage}%</span>
+                              </div>
+                              <Progress value={range.percentage} className="h-2" />
+                            </div>
+                            <div className="space-y-1 text-xs">
+                              <div className="flex justify-between">
+                                <span className="text-white/60">Items</span>
+                                <span className="text-white font-mono">{range.items}</span>
+                              </div>
+                              <div className="flex justify-between">
+                                <span className="text-white/60">Engagement</span>
+                                <span className="text-white font-mono">{range.engagement}%</span>
+                              </div>
+                            </div>
+                          </div>
+                        </div>
+                      ))}
+                    </div>
+                  </CardContent>
+                </Card>
+              </motion.div>
+            </TabsContent>
           </Tabs>
         </motion.div>
       </div>
