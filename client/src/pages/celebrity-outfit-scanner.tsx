@@ -102,16 +102,16 @@ export default function CelebrityOutfitScanner() {
   };
 
   return (
-    <div className="min-h-screen bg-black relative overflow-hidden">
-      {/* Futuristic Background Effects */}
-      <div className="absolute inset-0 bg-gradient-to-br from-purple-900/20 via-blue-900/20 to-cyan-900/20"></div>
+    <div className="min-h-screen bg-gradient-to-br from-black via-gray-900 to-black relative overflow-hidden">
+      {/* Premium Background Effects */}
+      <div className="absolute inset-0 bg-gradient-to-br from-white/5 via-gray-500/10 to-white/5"></div>
       <div className="absolute inset-0">
-        <div className="absolute top-0 left-1/4 w-96 h-96 bg-purple-500/10 rounded-full blur-3xl animate-pulse"></div>
-        <div className="absolute bottom-0 right-1/4 w-96 h-96 bg-cyan-500/10 rounded-full blur-3xl animate-pulse delay-1000"></div>
-        <div className="absolute top-1/2 left-1/2 transform -translate-x-1/2 -translate-y-1/2 w-64 h-64 bg-pink-500/10 rounded-full blur-2xl animate-bounce"></div>
+        <div className="absolute top-0 left-1/4 w-96 h-96 bg-white/5 rounded-full blur-3xl animate-pulse"></div>
+        <div className="absolute bottom-0 right-1/4 w-96 h-96 bg-gray-400/10 rounded-full blur-3xl animate-pulse delay-1000"></div>
+        <div className="absolute top-1/2 left-1/2 transform -translate-x-1/2 -translate-y-1/2 w-64 h-64 bg-white/5 rounded-full blur-2xl animate-bounce"></div>
       </div>
       
-      {/* Scanning Grid Overlay */}
+      {/* Elegant Grid Overlay */}
       <motion.div 
         className="absolute inset-0 opacity-10"
         animate={scanningEffect ? { opacity: [0.1, 0.3, 0.1] } : {}}
@@ -119,13 +119,13 @@ export default function CelebrityOutfitScanner() {
       >
         <div className="grid grid-cols-20 grid-rows-20 h-full w-full">
           {Array(400).fill(0).map((_, i) => (
-            <div key={i} className="border-cyan-400/20 border-[0.5px]"></div>
+            <div key={i} className="border-white/10 border-[0.5px]"></div>
           ))}
         </div>
       </motion.div>
 
       <div className="relative z-10 container mx-auto px-4 py-8">
-        {/* Futuristic Header */}
+        {/* Premium Header */}
         <motion.div 
           className="text-center mb-12"
           initial={{ opacity: 0, y: -50 }}
@@ -138,9 +138,9 @@ export default function CelebrityOutfitScanner() {
               transition={{ duration: 3, repeat: Infinity, ease: "linear" }}
               className="mr-4"
             >
-              <Scan className="w-12 h-12 text-cyan-400" />
+              <Scan className="w-12 h-12 text-white" />
             </motion.div>
-            <h1 className="text-6xl font-bold bg-gradient-to-r from-cyan-400 via-purple-400 to-pink-400 bg-clip-text text-transparent">
+            <h1 className="text-6xl font-bold bg-gradient-to-r from-white via-gray-300 to-white bg-clip-text text-transparent font-mono tracking-wider">
               CELEBRITY SCANNER
             </h1>
             <motion.div
@@ -148,50 +148,50 @@ export default function CelebrityOutfitScanner() {
               transition={{ duration: 2, repeat: Infinity }}
               className="ml-4"
             >
-              <Sparkles className="w-12 h-12 text-pink-400" />
+              <Sparkles className="w-12 h-12 text-gray-300" />
             </motion.div>
           </div>
           <motion.p 
-            className="text-cyan-300 text-xl font-light tracking-wide"
+            className="text-gray-300 text-xl font-light tracking-wide font-sans"
             initial={{ opacity: 0 }}
             animate={{ opacity: 1 }}
             transition={{ delay: 0.5, duration: 1 }}
           >
-            AI-POWERED REAL-TIME CELEBRITY FASHION INTELLIGENCE SYSTEM
+            ADVANCED AI-POWERED FASHION INTELLIGENCE SYSTEM
           </motion.p>
           <div className="flex items-center justify-center mt-4 space-x-4">
-            <Badge className="bg-gradient-to-r from-cyan-500/20 to-purple-500/20 text-cyan-300 border-cyan-400/30 px-4 py-2">
+            <Badge className="bg-gradient-to-r from-white/10 to-gray-300/20 text-white border-white/30 px-6 py-3 text-sm font-semibold tracking-wide backdrop-blur-lg">
               <Cpu className="w-4 h-4 mr-2" />
               NEURAL NETWORK
             </Badge>
-            <Badge className="bg-gradient-to-r from-purple-500/20 to-pink-500/20 text-purple-300 border-purple-400/30 px-4 py-2">
+            <Badge className="bg-gradient-to-r from-gray-600/20 to-white/10 text-gray-200 border-gray-400/30 px-6 py-3 text-sm font-semibold tracking-wide backdrop-blur-lg">
               <Zap className="w-4 h-4 mr-2" />
               QUANTUM PROCESSING
             </Badge>
           </div>
         </motion.div>
 
-        {/* Futuristic Search Controls */}
+        {/* Elite Search Controls */}
         <motion.div
           initial={{ opacity: 0, y: 20 }}
           animate={{ opacity: 1, y: 0 }}
           transition={{ delay: 0.8, duration: 0.8 }}
         >
-          <Card className="mb-8 bg-gradient-to-r from-gray-900/80 via-purple-900/50 to-gray-900/80 border-cyan-400/30 backdrop-blur-lg">
+          <Card className="mb-8 bg-gradient-to-r from-black/60 via-gray-900/80 to-black/60 border-white/20 backdrop-blur-lg">
             <CardHeader>
-              <CardTitle className="flex items-center gap-3 text-cyan-300">
+              <CardTitle className="flex items-center gap-3 text-white font-mono tracking-wider">
                 <motion.div
                   animate={{ rotate: [0, 10, 0, -10, 0] }}
                   transition={{ duration: 4, repeat: Infinity }}
                 >
-                  <Wand2 className="h-6 w-6 text-purple-400" />
+                  <Wand2 className="h-6 w-6 text-gray-300" />
                 </motion.div>
                 QUANTUM SEARCH MATRIX
                 <motion.div
                   animate={{ opacity: [0.5, 1, 0.5] }}
                   transition={{ duration: 1.5, repeat: Infinity }}
                 >
-                  <Stars className="h-5 w-5 text-cyan-400" />
+                  <Stars className="h-5 w-5 text-white" />
                 </motion.div>
               </CardTitle>
             </CardHeader>
@@ -199,7 +199,7 @@ export default function CelebrityOutfitScanner() {
               <div className="grid grid-cols-1 md:grid-cols-4 gap-6">
                 <div className="relative">
                   <motion.div
-                    className="absolute inset-0 bg-gradient-to-r from-cyan-500/20 to-purple-500/20 rounded-lg blur-sm"
+                    className="absolute inset-0 bg-gradient-to-r from-white/10 to-gray-400/20 rounded-lg blur-sm"
                     animate={{ opacity: [0.3, 0.6, 0.3] }}
                     transition={{ duration: 2, repeat: Infinity }}
                   />
@@ -207,68 +207,68 @@ export default function CelebrityOutfitScanner() {
                     placeholder="Neural search protocol..."
                     value={searchQuery}
                     onChange={(e) => setSearchQuery(e.target.value)}
-                    className="relative bg-black/60 border-cyan-400/50 text-cyan-300 placeholder:text-cyan-400/60 focus:border-purple-400 focus:ring-purple-400/50"
+                    className="relative bg-black/40 border-white/30 text-white placeholder:text-gray-400 focus:border-white focus:ring-white/30 font-mono"
                   />
                 </div>
                 
                 <div className="relative">
                   <motion.div
-                    className="absolute inset-0 bg-gradient-to-r from-purple-500/20 to-pink-500/20 rounded-lg blur-sm"
+                    className="absolute inset-0 bg-gradient-to-r from-gray-500/20 to-white/20 rounded-lg blur-sm"
                     animate={{ opacity: [0.3, 0.6, 0.3] }}
                     transition={{ duration: 2, repeat: Infinity, delay: 0.5 }}
                   />
                   <Select value={selectedCelebrity} onValueChange={setSelectedCelebrity}>
-                    <SelectTrigger className="relative bg-black/60 border-purple-400/50 text-purple-300 focus:border-cyan-400">
+                    <SelectTrigger className="relative bg-black/40 border-white/30 text-gray-200 focus:border-white font-mono">
                       <SelectValue placeholder="Target Celebrity" />
                     </SelectTrigger>
-                    <SelectContent className="bg-gray-900/95 border-purple-400/30 backdrop-blur-lg">
-                      <SelectItem value="all" className="text-cyan-300 focus:bg-purple-500/20">All Celebrities</SelectItem>
-                      <SelectItem value="rihanna" className="text-cyan-300 focus:bg-purple-500/20">Rihanna</SelectItem>
-                      <SelectItem value="kimkardashian" className="text-cyan-300 focus:bg-purple-500/20">Kim Kardashian</SelectItem>
-                      <SelectItem value="selenagomez" className="text-cyan-300 focus:bg-purple-500/20">Selena Gomez</SelectItem>
-                      <SelectItem value="zendaya" className="text-cyan-300 focus:bg-purple-500/20">Zendaya</SelectItem>
-                      <SelectItem value="beyonce" className="text-cyan-300 focus:bg-purple-500/20">Beyoncé</SelectItem>
-                      <SelectItem value="cristiano" className="text-cyan-300 focus:bg-purple-500/20">Cristiano Ronaldo</SelectItem>
+                    <SelectContent className="bg-black/95 border-white/20 backdrop-blur-lg">
+                      <SelectItem value="all" className="text-white focus:bg-white/10 font-mono">All Celebrities</SelectItem>
+                      <SelectItem value="rihanna" className="text-white focus:bg-white/10 font-mono">Rihanna</SelectItem>
+                      <SelectItem value="kimkardashian" className="text-white focus:bg-white/10 font-mono">Kim Kardashian</SelectItem>
+                      <SelectItem value="selenagomez" className="text-white focus:bg-white/10 font-mono">Selena Gomez</SelectItem>
+                      <SelectItem value="zendaya" className="text-white focus:bg-white/10 font-mono">Zendaya</SelectItem>
+                      <SelectItem value="beyonce" className="text-white focus:bg-white/10 font-mono">Beyoncé</SelectItem>
+                      <SelectItem value="cristiano" className="text-white focus:bg-white/10 font-mono">Cristiano Ronaldo</SelectItem>
                     </SelectContent>
                   </Select>
                 </div>
                 
                 <div className="relative">
                   <motion.div
-                    className="absolute inset-0 bg-gradient-to-r from-pink-500/20 to-cyan-500/20 rounded-lg blur-sm"
+                    className="absolute inset-0 bg-gradient-to-r from-white/20 to-gray-500/20 rounded-lg blur-sm"
                     animate={{ opacity: [0.3, 0.6, 0.3] }}
                     transition={{ duration: 2, repeat: Infinity, delay: 1 }}
                   />
                   <Select value={selectedBrand} onValueChange={setSelectedBrand}>
-                    <SelectTrigger className="relative bg-black/60 border-pink-400/50 text-pink-300 focus:border-cyan-400">
+                    <SelectTrigger className="relative bg-black/40 border-white/30 text-gray-200 focus:border-white font-mono">
                       <SelectValue placeholder="Designer Matrix" />
                     </SelectTrigger>
-                    <SelectContent className="bg-gray-900/95 border-pink-400/30 backdrop-blur-lg">
-                      <SelectItem value="all" className="text-cyan-300 focus:bg-pink-500/20">All Brands</SelectItem>
-                      <SelectItem value="hermes" className="text-cyan-300 focus:bg-pink-500/20">Hermès</SelectItem>
-                      <SelectItem value="chanel" className="text-cyan-300 focus:bg-pink-500/20">Chanel</SelectItem>
-                      <SelectItem value="gucci" className="text-cyan-300 focus:bg-pink-500/20">Gucci</SelectItem>
-                      <SelectItem value="louis-vuitton" className="text-cyan-300 focus:bg-pink-500/20">Louis Vuitton</SelectItem>
-                      <SelectItem value="bottega-veneta" className="text-cyan-300 focus:bg-pink-500/20">Bottega Veneta</SelectItem>
+                    <SelectContent className="bg-black/95 border-white/20 backdrop-blur-lg">
+                      <SelectItem value="all" className="text-white focus:bg-white/10 font-mono">All Brands</SelectItem>
+                      <SelectItem value="hermes" className="text-white focus:bg-white/10 font-mono">Hermès</SelectItem>
+                      <SelectItem value="chanel" className="text-white focus:bg-white/10 font-mono">Chanel</SelectItem>
+                      <SelectItem value="gucci" className="text-white focus:bg-white/10 font-mono">Gucci</SelectItem>
+                      <SelectItem value="louis-vuitton" className="text-white focus:bg-white/10 font-mono">Louis Vuitton</SelectItem>
+                      <SelectItem value="bottega-veneta" className="text-white focus:bg-white/10 font-mono">Bottega Veneta</SelectItem>
                     </SelectContent>
                   </Select>
                 </div>
                 
                 <div className="relative">
                   <motion.div
-                    className="absolute inset-0 bg-gradient-to-r from-cyan-500/20 to-purple-500/20 rounded-lg blur-sm"
+                    className="absolute inset-0 bg-gradient-to-r from-gray-400/20 to-white/20 rounded-lg blur-sm"
                     animate={{ opacity: [0.3, 0.6, 0.3] }}
                     transition={{ duration: 2, repeat: Infinity, delay: 1.5 }}
                   />
                   <Select value={selectedPlatform} onValueChange={setSelectedPlatform}>
-                    <SelectTrigger className="relative bg-black/60 border-cyan-400/50 text-cyan-300 focus:border-purple-400">
+                    <SelectTrigger className="relative bg-black/40 border-white/30 text-gray-200 focus:border-white font-mono">
                       <SelectValue placeholder="Social Network" />
                     </SelectTrigger>
-                    <SelectContent className="bg-gray-900/95 border-cyan-400/30 backdrop-blur-lg">
-                      <SelectItem value="all" className="text-cyan-300 focus:bg-cyan-500/20">All Platforms</SelectItem>
-                      <SelectItem value="instagram" className="text-cyan-300 focus:bg-cyan-500/20">Instagram</SelectItem>
-                      <SelectItem value="tiktok" className="text-cyan-300 focus:bg-cyan-500/20">TikTok</SelectItem>
-                      <SelectItem value="twitter" className="text-cyan-300 focus:bg-cyan-500/20">Twitter</SelectItem>
+                    <SelectContent className="bg-black/95 border-white/20 backdrop-blur-lg">
+                      <SelectItem value="all" className="text-white focus:bg-white/10 font-mono">All Platforms</SelectItem>
+                      <SelectItem value="instagram" className="text-white focus:bg-white/10 font-mono">Instagram</SelectItem>
+                      <SelectItem value="tiktok" className="text-white focus:bg-white/10 font-mono">TikTok</SelectItem>
+                      <SelectItem value="twitter" className="text-white focus:bg-white/10 font-mono">Twitter</SelectItem>
                     </SelectContent>
                   </Select>
                 </div>
@@ -283,181 +283,176 @@ export default function CelebrityOutfitScanner() {
           transition={{ delay: 1.2, duration: 0.8 }}
         >
           <Tabs defaultValue="outfits" className="space-y-6">
-            <TabsList className="grid w-full grid-cols-2 bg-gradient-to-r from-gray-900/90 via-purple-900/60 to-gray-900/90 border-purple-400/30 backdrop-blur-lg">
-              <TabsTrigger value="outfits" className="text-cyan-300 data-[state=active]:bg-gradient-to-r data-[state=active]:from-cyan-500/20 data-[state=active]:to-purple-500/20 data-[state=active]:text-cyan-100">
+            <TabsList className="grid w-full grid-cols-2 bg-gradient-to-r from-black/70 via-gray-900/80 to-black/70 border-white/20 backdrop-blur-lg">
+              <TabsTrigger value="outfits" className="text-gray-300 data-[state=active]:bg-gradient-to-r data-[state=active]:from-white/10 data-[state=active]:to-gray-300/20 data-[state=active]:text-white font-mono tracking-wide">
                 <Eye className="w-4 h-4 mr-2" />
                 NEURAL SCAN RESULTS
               </TabsTrigger>
-              <TabsTrigger value="trending" className="text-purple-300 data-[state=active]:bg-gradient-to-r data-[state=active]:from-purple-500/20 data-[state=active]:to-pink-500/20 data-[state=active]:text-purple-100">
+              <TabsTrigger value="trending" className="text-gray-300 data-[state=active]:bg-gradient-to-r data-[state=active]:from-gray-500/20 data-[state=active]:to-white/10 data-[state=active]:text-white font-mono tracking-wide">
                 <TrendingUp className="w-4 h-4 mr-2" />
                 VIRAL MATRIX
               </TabsTrigger>
             </TabsList>
 
-          <TabsContent value="outfits" className="space-y-6">
-            {isLoading ? (
-              <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
-                {[1, 2, 3, 4, 5, 6].map((i) => (
-                  <Card key={i} className="animate-pulse">
-                    <div className="h-64 bg-gray-200 dark:bg-gray-700 rounded-t-lg"></div>
-                    <CardContent className="p-4">
-                      <div className="h-4 bg-gray-200 dark:bg-gray-700 rounded mb-2"></div>
-                      <div className="h-3 bg-gray-200 dark:bg-gray-700 rounded"></div>
-                    </CardContent>
-                  </Card>
-                ))}
-              </div>
-            ) : (
-              <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
-                {outfits?.map((outfit: IdentifiedOutfit, index: number) => (
-                  <Card key={index} className="overflow-hidden hover:shadow-lg transition-shadow duration-200">
-                    <div className="relative group">
-                      <img
-                        src={outfit.imageUrl}
-                        alt={`${outfit.celebrityName} outfit`}
-                        className="w-full h-64 object-cover"
-                      />
-                      
-                      {/* Outfit item overlays */}
-                      {outfit.items.map((item, itemIndex) => (
-                        <div
-                          key={itemIndex}
-                          className={`absolute border-2 border-white bg-white/20 backdrop-blur-sm rounded-lg cursor-pointer transition-all duration-200 ${
-                            hoveredItem === itemIndex ? 'border-purple-500 bg-purple-500/30' : ''
-                          }`}
-                          style={item.coordinates ? {
-                            left: `${(item.coordinates.x / 400) * 100}%`,
-                            top: `${(item.coordinates.y / 600) * 100}%`,
-                            width: `${(item.coordinates.width / 400) * 100}%`,
-                            height: `${(item.coordinates.height / 600) * 100}%`,
-                          } : undefined}
-                          onMouseEnter={() => setHoveredItem(itemIndex)}
-                          onMouseLeave={() => setHoveredItem(null)}
-                        >
-                          <div className="absolute -top-8 left-0 bg-black text-white text-xs px-2 py-1 rounded opacity-0 group-hover:opacity-100 transition-opacity whitespace-nowrap">
-                            {item.brand} - {item.description}
-                          </div>
-                        </div>
-                      ))}
-                      
-                      <div className="absolute top-2 left-2">
-                        <Badge variant="secondary" className="bg-black/50 text-white">
-                          {outfit.platform}
-                        </Badge>
-                      </div>
-                      <div className="absolute top-2 right-2">
-                        <Badge variant="outline" className="bg-white/90 text-black">
-                          ${outfit.totalValue.toLocaleString()}
-                        </Badge>
-                      </div>
-                    </div>
-                    
-                    <CardContent className="p-4">
-                      <div className="flex items-center gap-3 mb-3">
-                        <Avatar className="h-8 w-8">
-                          <AvatarImage src={`https://ui-avatars.com/api/?name=${outfit.celebrityName}&background=random`} />
-                          <AvatarFallback>{outfit.celebrityName.charAt(0)}</AvatarFallback>
-                        </Avatar>
-                        <div>
-                          <h3 className="font-semibold text-sm">{outfit.celebrityName}</h3>
-                          <p className="text-xs text-gray-500">{formatDate(outfit.timestamp)}</p>
-                        </div>
-                      </div>
-                      
-                      <div className="flex items-center gap-4 text-sm text-gray-600 dark:text-gray-400 mb-3">
-                        <div className="flex items-center gap-1">
-                          <Heart className="h-4 w-4" />
-                          {formatNumber(outfit.engagement.likes)}
-                        </div>
-                        <div className="flex items-center gap-1">
-                          <MessageCircle className="h-4 w-4" />
-                          {formatNumber(outfit.engagement.comments)}
-                        </div>
-                        <div className="flex items-center gap-1">
-                          <Share className="h-4 w-4" />
-                          {formatNumber(outfit.engagement.shares)}
-                        </div>
-                      </div>
-
-                      <div className="space-y-2">
-                        {outfit.items.slice(0, 2).map((item, itemIndex) => (
-                          <div key={itemIndex} className="flex items-center justify-between text-sm">
-                            <div>
-                              <span className="font-medium">{item.brand}</span>
-                              <p className="text-gray-600 dark:text-gray-400 text-xs truncate">
-                                {item.description}
-                              </p>
-                            </div>
-                            <Badge variant="outline" className="text-xs">
-                              {Math.round(item.confidence * 100)}% match
+            <TabsContent value="outfits" className="space-y-6">
+              {isLoading ? (
+                <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+                  {[1, 2, 3, 4, 5, 6].map((i) => (
+                    <motion.div
+                      key={i}
+                      initial={{ opacity: 0, scale: 0.9 }}
+                      animate={{ opacity: 1, scale: 1 }}
+                      transition={{ delay: i * 0.1 }}
+                    >
+                      <Card className="bg-gradient-to-br from-black/40 to-gray-900/60 border-white/20 backdrop-blur-lg">
+                        <div className="h-64 bg-gradient-to-br from-white/10 to-gray-500/20 rounded-t-lg animate-pulse"></div>
+                        <CardContent className="p-6">
+                          <div className="h-4 bg-gradient-to-r from-white/20 to-gray-400/30 rounded mb-3 animate-pulse"></div>
+                          <div className="h-3 bg-gradient-to-r from-gray-400/20 to-white/20 rounded animate-pulse"></div>
+                        </CardContent>
+                      </Card>
+                    </motion.div>
+                  ))}
+                </div>
+              ) : (
+                <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+                  {outfits?.map((outfit: IdentifiedOutfit, index: number) => (
+                    <motion.div
+                      key={index}
+                      initial={{ opacity: 0, y: 20 }}
+                      animate={{ opacity: 1, y: 0 }}
+                      transition={{ delay: index * 0.1 }}
+                      onHoverStart={() => setHoveredItem(index)}
+                      onHoverEnd={() => setHoveredItem(null)}
+                      className="group"
+                    >
+                      <Card className="bg-gradient-to-br from-black/60 via-gray-900/70 to-black/60 border-white/20 backdrop-blur-lg hover:border-white/40 transition-all duration-300 overflow-hidden">
+                        <div className="relative overflow-hidden">
+                          <motion.img
+                            src={`https://picsum.photos/400/300?random=${index}`}
+                            alt={`${outfit.celebrityName} outfit`}
+                            className="w-full h-64 object-cover"
+                            whileHover={{ scale: 1.05 }}
+                            transition={{ duration: 0.3 }}
+                          />
+                          <div className="absolute inset-0 bg-gradient-to-t from-black/60 via-transparent to-transparent" />
+                          <div className="absolute top-4 left-4 flex gap-2">
+                            <Badge className="bg-gradient-to-r from-white/80 to-gray-200/80 text-black font-bold tracking-wide backdrop-blur-lg">
+                              {outfit.platform.toUpperCase()}
+                            </Badge>
+                            <Badge className="bg-gradient-to-r from-black/80 to-gray-800/80 text-white border-white/30 font-mono tracking-wide backdrop-blur-lg">
+                              ${outfit.totalValue.toLocaleString()}
                             </Badge>
                           </div>
-                        ))}
-                      </div>
-
-                      <div className="mt-4 space-y-2">
-                        <Button variant="outline" size="sm" className="w-full">
-                          <Eye className="h-4 w-4 mr-2" />
-                          View Full Outfit
-                        </Button>
-                        <div className="grid grid-cols-2 gap-2">
-                          {outfit.items[0]?.purchaseLinks.slice(0, 2).map((link, linkIndex) => (
-                            <Button key={linkIndex} size="sm" variant="secondary" className="text-xs">
-                              <ShoppingBag className="h-3 w-3 mr-1" />
-                              {link.retailer}
-                            </Button>
-                          ))}
                         </div>
+                        
+                        <CardContent className="p-6">
+                          <div className="flex items-center gap-3 mb-4">
+                            <Avatar className="h-12 w-12 border-2 border-white/30">
+                              <AvatarImage src={`https://picsum.photos/100/100?random=${outfit.celebrityId}`} />
+                              <AvatarFallback className="bg-gradient-to-br from-white/20 to-gray-400/30 text-white font-bold">
+                                {outfit.celebrityName.split(' ').map(n => n[0]).join('')}
+                              </AvatarFallback>
+                            </Avatar>
+                            <div>
+                              <h3 className="font-bold text-white font-sans tracking-wide">{outfit.celebrityName}</h3>
+                              <p className="text-sm text-gray-300 font-mono">{formatDate(outfit.timestamp)}</p>
+                            </div>
+                          </div>
+                          
+                          <div className="flex items-center gap-4 mb-4 text-sm text-gray-300">
+                            <div className="flex items-center gap-1">
+                              <Heart className="h-4 w-4" />
+                              <span className="font-mono">{formatNumber(outfit.engagement.likes)}</span>
+                            </div>
+                            <div className="flex items-center gap-1">
+                              <MessageCircle className="h-4 w-4" />
+                              <span className="font-mono">{formatNumber(outfit.engagement.comments)}</span>
+                            </div>
+                            <div className="flex items-center gap-1">
+                              <Share className="h-4 w-4" />
+                              <span className="font-mono">{formatNumber(outfit.engagement.shares)}</span>
+                            </div>
+                          </div>
+                          
+                          <div className="space-y-3">
+                            <Button className="w-full bg-gradient-to-r from-white to-gray-300 hover:from-gray-200 hover:to-white text-black font-bold tracking-wide transition-all duration-300">
+                              <Eye className="h-4 w-4 mr-2" />
+                              ANALYZE OUTFIT
+                            </Button>
+                            <div className="grid grid-cols-2 gap-2">
+                              {outfit.items[0]?.purchaseLinks.slice(0, 2).map((link, linkIndex) => (
+                                <Button key={linkIndex} size="sm" variant="outline" className="bg-black/40 border-white/30 text-white hover:bg-white/10 font-mono text-xs tracking-wide">
+                                  <ShoppingBag className="h-3 w-3 mr-1" />
+                                  {link.retailer}
+                                </Button>
+                              ))}
+                            </div>
+                          </div>
+                        </CardContent>
+                      </Card>
+                    </motion.div>
+                  ))}
+                </div>
+              )}
+            </TabsContent>
+
+            <TabsContent value="trending" className="space-y-6">
+              {trending && (
+                <motion.div
+                  initial={{ opacity: 0, y: 20 }}
+                  animate={{ opacity: 1, y: 0 }}
+                  transition={{ duration: 0.8 }}
+                  className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6"
+                >
+                  <Card className="md:col-span-2 lg:col-span-3 bg-gradient-to-br from-black/60 via-gray-900/70 to-black/60 border-white/20 backdrop-blur-lg">
+                    <CardHeader>
+                      <CardTitle className="flex items-center gap-2 text-white font-mono tracking-wider">
+                        <TrendingUp className="h-5 w-5" />
+                        VIRAL CELEBRITY ITEMS
+                      </CardTitle>
+                      <CardDescription className="text-gray-300 font-sans">
+                        Most popular items worn by celebrities with 100K+ followers
+                      </CardDescription>
+                    </CardHeader>
+                    <CardContent>
+                      <div className="space-y-4">
+                        {trending.trending?.slice(0, 10).map((item: any, index: number) => (
+                          <motion.div
+                            key={index}
+                            initial={{ opacity: 0, x: -20 }}
+                            animate={{ opacity: 1, x: 0 }}
+                            transition={{ delay: index * 0.1 }}
+                            className="flex items-center justify-between p-4 bg-gradient-to-r from-white/5 to-gray-400/10 rounded-lg border border-white/10 backdrop-blur-lg"
+                          >
+                            <div className="flex-1">
+                              <h4 className="font-semibold text-white font-sans">{item.item.brand}</h4>
+                              <p className="text-sm text-gray-300 font-mono">{item.item.description}</p>
+                              <div className="flex items-center gap-2 mt-2">
+                                <Badge variant="outline" className="bg-white/10 border-white/30 text-white font-mono text-xs">
+                                  {item.item.type}
+                                </Badge>
+                                <span className="text-xs text-gray-400 font-mono">
+                                  Worn by {item.wornBy.length} celebrities
+                                </span>
+                              </div>
+                            </div>
+                            <div className="text-right">
+                              <div className="text-lg font-bold text-white font-mono">#{index + 1}</div>
+                              <div className="text-sm text-gray-400 font-mono">
+                                {formatNumber(item.popularity)} engagement
+                              </div>
+                            </div>
+                          </motion.div>
+                        ))}
                       </div>
                     </CardContent>
                   </Card>
-                ))}
-              </div>
-            )}
-          </TabsContent>
-
-          <TabsContent value="trending" className="space-y-6">
-            {trending && (
-              <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
-                <Card className="md:col-span-2 lg:col-span-3">
-                  <CardHeader>
-                    <CardTitle className="flex items-center gap-2">
-                      <TrendingUp className="h-5 w-5" />
-                      Trending Celebrity Items
-                    </CardTitle>
-                    <CardDescription>
-                      Most popular items worn by celebrities with 100K+ followers
-                    </CardDescription>
-                  </CardHeader>
-                  <CardContent>
-                    <div className="space-y-4">
-                      {trending.trending?.slice(0, 10).map((item: any, index: number) => (
-                        <div key={index} className="flex items-center justify-between p-4 bg-gray-50 dark:bg-gray-800 rounded-lg">
-                          <div className="flex-1">
-                            <h4 className="font-semibold">{item.item.brand}</h4>
-                            <p className="text-sm text-gray-600 dark:text-gray-400">{item.item.description}</p>
-                            <div className="flex items-center gap-2 mt-2">
-                              <Badge variant="outline">{item.item.type}</Badge>
-                              <span className="text-xs text-gray-500">
-                                Worn by {item.wornBy.length} celebrities
-                              </span>
-                            </div>
-                          </div>
-                          <div className="text-right">
-                            <div className="text-lg font-semibold">#{index + 1}</div>
-                            <div className="text-sm text-gray-500">
-                              {formatNumber(item.popularity)} engagement
-                            </div>
-                          </div>
-                        </div>
-                      ))}
-                    </div>
-                  </CardContent>
-                </Card>
-              </div>
-            )}
-          </TabsContent>
-        </Tabs>
+                </motion.div>
+              )}
+            </TabsContent>
+          </Tabs>
+        </motion.div>
       </div>
     </div>
   );
