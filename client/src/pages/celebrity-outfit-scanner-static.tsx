@@ -292,21 +292,21 @@ export default function CelebrityOutfitScanner() {
         {/* Main Content Tabs */}
         <div className="max-w-7xl mx-auto px-6 py-12">
           <Tabs defaultValue="outfits" className="space-y-8">
-            <TabsList className="grid w-full grid-cols-4 bg-gray-100 border border-gray-200 rounded-none p-1">
-              <TabsTrigger value="outfits" className="text-gray-600 data-[state=active]:bg-black data-[state=active]:text-white font-medium tracking-wider uppercase rounded-none transition-all duration-300 py-4">
-                <Eye className="w-4 h-4 mr-3" />
+            <TabsList className="grid w-full grid-cols-4 bg-white border-2 border-gray-200 rounded-none p-0 h-16">
+              <TabsTrigger value="outfits" className="flex items-center justify-center gap-2 text-gray-600 data-[state=active]:bg-black data-[state=active]:text-white font-medium tracking-wider uppercase rounded-none transition-all duration-300 h-full">
+                <Eye className="w-4 h-4" />
                 Discover
               </TabsTrigger>
-              <TabsTrigger value="trending" className="text-gray-600 data-[state=active]:bg-black data-[state=active]:text-white font-medium tracking-wider uppercase rounded-none transition-all duration-300 py-4">
-                <TrendingUp className="w-4 h-4 mr-3" />
+              <TabsTrigger value="trending" className="flex items-center justify-center gap-2 text-gray-600 data-[state=active]:bg-black data-[state=active]:text-white font-medium tracking-wider uppercase rounded-none transition-all duration-300 h-full">
+                <TrendingUp className="w-4 h-4" />
                 Trending
               </TabsTrigger>
-              <TabsTrigger value="analytics" className="text-gray-600 data-[state=active]:bg-black data-[state=active]:text-white font-medium tracking-wider uppercase rounded-none transition-all duration-300 py-4">
-                <BarChart3 className="w-4 h-4 mr-3" />
+              <TabsTrigger value="analytics" className="flex items-center justify-center gap-2 text-gray-600 data-[state=active]:bg-black data-[state=active]:text-white font-medium tracking-wider uppercase rounded-none transition-all duration-300 h-full">
+                <BarChart3 className="w-4 h-4" />
                 Analytics
               </TabsTrigger>
-              <TabsTrigger value="brands" className="text-gray-600 data-[state=active]:bg-black data-[state=active]:text-white font-medium tracking-wider uppercase rounded-none transition-all duration-300 py-4">
-                <Tag className="w-4 h-4 mr-3" />
+              <TabsTrigger value="brands" className="flex items-center justify-center gap-2 text-gray-600 data-[state=active]:bg-black data-[state=active]:text-white font-medium tracking-wider uppercase rounded-none transition-all duration-300 h-full">
+                <Tag className="w-4 h-4" />
                 Brands
               </TabsTrigger>
             </TabsList>
@@ -460,6 +460,94 @@ export default function CelebrityOutfitScanner() {
                     <p className="text-gray-500 font-light">Try adjusting your search filters or check back later for new content.</p>
                   </div>
                 )}
+              </div>
+            </TabsContent>
+
+            <TabsContent value="trending" className="space-y-8">
+              <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
+                {(trendingData?.trending || []).slice(0, 8).map((item: any, index: number) => (
+                  <Card key={index} className="bg-white border border-gray-200 rounded-none shadow-sm overflow-hidden">
+                    <CardContent className="p-6 space-y-4">
+                      <div className="flex items-center justify-between">
+                        <Badge className="bg-red-100 text-red-800 text-xs font-medium px-2 py-1 rounded-none uppercase tracking-wider">
+                          Trending
+                        </Badge>
+                        <span className="text-sm font-medium text-gray-900">#{index + 1}</span>
+                      </div>
+                      
+                      <div className="space-y-2">
+                        <h4 className="font-medium text-black tracking-wide">{item.item?.brand} {item.item?.type}</h4>
+                        <p className="text-sm text-gray-600">Worn by {item.wornBy?.join(', ')}</p>
+                        <div className="flex items-center justify-between">
+                          <span className="text-xs text-gray-500 uppercase tracking-wider">Popularity</span>
+                          <span className="text-sm font-medium text-black">{item.popularity}%</span>
+                        </div>
+                      </div>
+                      
+                      <Button className="w-full bg-black text-white hover:bg-gray-800 rounded-none py-2 font-medium tracking-wider uppercase text-xs">
+                        View Details
+                      </Button>
+                    </CardContent>
+                  </Card>
+                ))}
+              </div>
+            </TabsContent>
+
+            <TabsContent value="analytics" className="space-y-8">
+              <div className="grid grid-cols-1 md:grid-cols-3 gap-8">
+                <Card className="bg-white border border-gray-200 rounded-none shadow-sm">
+                  <CardContent className="p-8 text-center">
+                    <div className="text-3xl font-light text-black mb-2">2.4M</div>
+                    <div className="text-sm text-gray-600 uppercase tracking-wider">Total Outfits Scanned</div>
+                  </CardContent>
+                </Card>
+                
+                <Card className="bg-white border border-gray-200 rounded-none shadow-sm">
+                  <CardContent className="p-8 text-center">
+                    <div className="text-3xl font-light text-black mb-2">847</div>
+                    <div className="text-sm text-gray-600 uppercase tracking-wider">Active Celebrities</div>
+                  </CardContent>
+                </Card>
+                
+                <Card className="bg-white border border-gray-200 rounded-none shadow-sm">
+                  <CardContent className="p-8 text-center">
+                    <div className="text-3xl font-light text-black mb-2">$2.8B</div>
+                    <div className="text-sm text-gray-600 uppercase tracking-wider">Total Outfit Value</div>
+                  </CardContent>
+                </Card>
+              </div>
+              
+              <Card className="bg-white border border-gray-200 rounded-none shadow-sm">
+                <CardContent className="p-8">
+                  <h3 className="text-xl font-medium text-black mb-6 uppercase tracking-wider">Top Brands This Month</h3>
+                  <div className="space-y-4">
+                    {['Hermès', 'Chanel', 'Bottega Veneta', 'Saint Laurent', 'Gucci'].map((brand, index) => (
+                      <div key={brand} className="flex items-center justify-between">
+                        <div className="flex items-center gap-4">
+                          <span className="text-sm font-medium text-gray-500">#{index + 1}</span>
+                          <span className="font-medium text-black">{brand}</span>
+                        </div>
+                        <div className="text-sm text-gray-600">{Math.floor(Math.random() * 200) + 50} mentions</div>
+                      </div>
+                    ))}
+                  </div>
+                </CardContent>
+              </Card>
+            </TabsContent>
+
+            <TabsContent value="brands" className="space-y-8">
+              <div className="grid grid-cols-2 md:grid-cols-4 lg:grid-cols-6 gap-6">
+                {['Hermès', 'Chanel', 'Bottega Veneta', 'Saint Laurent', 'Gucci', 'Prada', 'Balenciaga', 'Celine', 'Loewe', 'Jacquemus', 'Valentino', 'Tom Ford'].map((brand) => (
+                  <Card key={brand} className="bg-white border border-gray-200 rounded-none shadow-sm hover:shadow-md transition-shadow duration-300 cursor-pointer">
+                    <CardContent className="p-6 text-center">
+                      <div className="w-16 h-16 bg-gray-100 rounded-none mx-auto mb-4 flex items-center justify-center">
+                        <Tag className="w-8 h-8 text-gray-400" />
+                      </div>
+                      <h4 className="font-medium text-black text-sm tracking-wide">{brand}</h4>
+                      <p className="text-xs text-gray-500 mt-1">{Math.floor(Math.random() * 50) + 10} items</p>
+                    </CardContent>
+                  </Card>
+                ))}
               </div>
             </TabsContent>
           </Tabs>
