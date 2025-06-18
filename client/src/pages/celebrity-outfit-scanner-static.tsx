@@ -495,11 +495,41 @@ export default function CelebrityOutfitScanner() {
                         <div className="space-y-2">
                           <h4 className="text-white font-mono text-sm">KEY ITEMS</h4>
                           {outfit.items.slice(0, 3).map((item, i) => (
-                            <div key={i} className="flex items-center justify-between p-2 bg-white/5 rounded border border-white/10">
-                              <span className="text-white/90 text-sm">{item.brand} {item.type}</span>
-                              <Badge className="bg-white/10 text-white/80 text-xs">
-                                {item.confidence}% MATCH
-                              </Badge>
+                            <div key={i} className="p-3 bg-white/5 rounded border border-white/10 space-y-2">
+                              <div className="flex items-center justify-between">
+                                <span className="text-white/90 text-sm font-medium">{item.brand} {item.type}</span>
+                                <Badge className="bg-white/10 text-white/80 text-xs">
+                                  {item.confidence}% MATCH
+                                </Badge>
+                              </div>
+                              
+                              {item.price && (
+                                <div className="flex items-center justify-between">
+                                  <span className="text-white/70 text-xs">PRICE</span>
+                                  <span className="text-white font-mono text-sm">${item.price.toLocaleString()}</span>
+                                </div>
+                              )}
+                              
+                              {item.purchaseLinks && item.purchaseLinks.length > 0 && (
+                                <div className="space-y-1">
+                                  <span className="text-white/70 text-xs">SHOP NOW</span>
+                                  <div className="flex flex-wrap gap-1">
+                                    {item.purchaseLinks.slice(0, 3).map((link, linkI) => (
+                                      <a
+                                        key={linkI}
+                                        href={link.url}
+                                        target="_blank"
+                                        rel="noopener noreferrer"
+                                        className="inline-flex items-center gap-1 px-2 py-1 bg-white/10 text-white/90 text-xs rounded hover:bg-white/20 transition-colors"
+                                      >
+                                        <ShoppingBag className="w-3 h-3" />
+                                        {link.retailer}
+                                        {link.price && <span className="text-white/70">• {link.price}</span>}
+                                      </a>
+                                    ))}
+                                  </div>
+                                </div>
+                              )}
                             </div>
                           ))}
                         </div>

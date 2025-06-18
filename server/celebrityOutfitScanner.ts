@@ -216,7 +216,7 @@ export class CelebrityOutfitScanner {
         type: 'clothing',
         brand: await this.getBrandName(product.brandId),
         description: product.name,
-        confidence: 0.85 + Math.random() * 0.14,
+        confidence: Math.round((0.85 + Math.random() * 0.14) * 100),
         purchaseLinks: await this.generatePurchaseLinks(product),
         coordinates: { x: 120, y: 80, width: 160, height: 200 }
       });
@@ -229,7 +229,7 @@ export class CelebrityOutfitScanner {
         type: 'accessory',
         brand: await this.getBrandName(product.brandId),
         description: product.name,
-        confidence: 0.78 + Math.random() * 0.21,
+        confidence: Math.round((0.78 + Math.random() * 0.21) * 100),
         purchaseLinks: await this.generatePurchaseLinks(product),
         coordinates: { x: 200, y: 120, width: 80, height: 60 }
       });
@@ -242,7 +242,7 @@ export class CelebrityOutfitScanner {
         type: 'shoe',
         brand: await this.getBrandName(product.brandId),
         description: product.name,
-        confidence: 0.82 + Math.random() * 0.17,
+        confidence: Math.round((0.82 + Math.random() * 0.17) * 100),
         purchaseLinks: await this.generatePurchaseLinks(product),
         coordinates: { x: 140, y: 480, width: 120, height: 80 }
       });
@@ -262,17 +262,20 @@ export class CelebrityOutfitScanner {
 
   private async generatePurchaseLinks(product: any) {
     const retailers = [
-      { name: 'NET-A-PORTER', basePrice: 1.2 },
-      { name: 'Farfetch', basePrice: 1.1 },
-      { name: 'SSENSE', basePrice: 1.0 },
-      { name: 'Mytheresa', basePrice: 1.15 }
+      { name: 'NET-A-PORTER', basePrice: 1.2, url: 'https://www.net-a-porter.com' },
+      { name: 'Farfetch', basePrice: 1.1, url: 'https://www.farfetch.com' },
+      { name: 'SSENSE', basePrice: 1.0, url: 'https://www.ssense.com' },
+      { name: 'Mytheresa', basePrice: 1.15, url: 'https://www.mytheresa.com' },
+      { name: 'MATCHESFASHION', basePrice: 1.08, url: 'https://www.matchesfashion.com' }
     ];
 
     return retailers.map(retailer => ({
       retailer: retailer.name,
-      url: `https://${retailer.name.toLowerCase().replace('-', '')}.com/product/${product.slug}`,
-      price: `$${Math.floor(parseFloat(product.price || '100') * retailer.basePrice)}`,
-      availability: Math.random() > 0.3 ? 'In Stock' : 'Limited Stock'
+      url: `${retailer.url}/search?q=${encodeURIComponent(product.name || 'luxury fashion')}`,
+      price: `$${Math.round(parseFloat(product.price || '100') * retailer.basePrice).toLocaleString()}`,
+      availability: Math.random() > 0.3 ? 'In Stock' : 'Limited Stock',
+      discount: Math.round(Math.random() * 20),
+      shipping: Math.random() > 0.5 ? 'Free shipping' : 'Express available'
     }));
   }
 
