@@ -438,25 +438,25 @@ export default function CelebrityOutfitScanner() {
               ) : (
                 <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
                   {outfits?.map((outfit: IdentifiedOutfit, index: number) => (
-                    <Card key={index} className="bg-gradient-to-br from-black/80 via-black/90 to-black/80 border-white/20 backdrop-blur-xl hover:border-white/40 transition-all duration-300 overflow-hidden group">
+                    <Card key={index} className="bg-black border-white/30 hover:border-white transition-all duration-300 overflow-hidden group">
                       <div className="relative">
-                        <div className="w-full h-64 bg-gradient-to-br from-white/10 to-white/5 flex items-center justify-center">
-                          <Camera className="w-16 h-16 text-white/30" />
+                        <div className="w-full h-64 bg-white flex items-center justify-center">
+                          <Camera className="w-16 h-16 text-black/30" />
                         </div>
                         
                         <div className="absolute top-4 right-4 space-y-2">
-                          <Badge className="bg-green-500/20 text-green-400 border-green-400/50">
+                          <Badge className="bg-white text-black border-white">
                             LIVE
                           </Badge>
                           {outfit.viralScore && outfit.viralScore > 80 && (
-                            <Badge className="bg-red-500/20 text-red-400 border-red-400/50">
+                            <Badge className="bg-black text-white border-black">
                               VIRAL
                             </Badge>
                           )}
                         </div>
                         
                         <div className="absolute bottom-4 left-4 right-4">
-                          <div className="flex items-center justify-between text-white/80 text-sm">
+                          <div className="flex items-center justify-between text-black/80 text-sm">
                             <span className="font-mono">{outfit.platform.toUpperCase()}</span>
                             <span className="font-mono">{new Date(outfit.timestamp).toLocaleDateString()}</span>
                           </div>
@@ -466,7 +466,7 @@ export default function CelebrityOutfitScanner() {
                       <CardContent className="p-6 space-y-4">
                         <div className="flex items-center justify-between">
                           <h3 className="text-xl font-bold text-white">{outfit.celebrityName}</h3>
-                          <Badge variant="outline" className="border-white/30 text-white">
+                          <Badge variant="outline" className="border-white text-white">
                             {outfit.items.length} ITEMS
                           </Badge>
                         </div>
@@ -490,15 +490,15 @@ export default function CelebrityOutfitScanner() {
                           )}
                         </div>
                         
-                        <Separator className="bg-white/20" />
+                        <Separator className="bg-white/30" />
                         
                         <div className="space-y-2">
                           <h4 className="text-white font-mono text-sm">KEY ITEMS</h4>
                           {outfit.items.slice(0, 3).map((item, i) => (
-                            <div key={i} className="p-3 bg-white/5 rounded border border-white/10 space-y-2">
+                            <div key={i} className="p-3 bg-white/10 rounded border border-white/20 space-y-2">
                               <div className="flex items-center justify-between">
                                 <span className="text-white/90 text-sm font-medium">{item.brand} {item.type}</span>
-                                <Badge className="bg-white/10 text-white/80 text-xs">
+                                <Badge className="bg-white text-black text-xs">
                                   {item.confidence}% MATCH
                                 </Badge>
                               </div>
@@ -520,11 +520,11 @@ export default function CelebrityOutfitScanner() {
                                         href={link.url}
                                         target="_blank"
                                         rel="noopener noreferrer"
-                                        className="inline-flex items-center gap-1 px-2 py-1 bg-white/10 text-white/90 text-xs rounded hover:bg-white/20 transition-colors"
+                                        className="inline-flex items-center gap-1 px-2 py-1 bg-white text-black text-xs rounded hover:bg-white/80 transition-colors"
                                       >
                                         <ShoppingBag className="w-3 h-3" />
                                         {link.retailer}
-                                        {link.price && <span className="text-white/70">• {link.price}</span>}
+                                        {link.price && <span className="text-black/70">• {link.price}</span>}
                                       </a>
                                     ))}
                                   </div>
