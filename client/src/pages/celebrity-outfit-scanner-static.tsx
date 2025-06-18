@@ -97,13 +97,16 @@ export default function CelebrityOutfitScanner() {
 
   const { data: outfits, isLoading } = useQuery({
     queryKey: ['/api/celebrity-outfits/search'],
-    enabled: false
+    enabled: true
   });
 
   const { data: trendingData } = useQuery({
     queryKey: ['/api/celebrity-outfits/trending'],
-    enabled: false
+    enabled: true
   });
+
+  // Handle the API response data properly
+  const displayOutfits = Array.isArray(outfits) ? outfits : [];
 
   const handleSearch = () => {
     setIsScanning(true);
@@ -309,9 +312,9 @@ export default function CelebrityOutfitScanner() {
             </TabsList>
 
             <TabsContent value="outfits" className="space-y-8">
-              {isLoading ? (
-                <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
-                  {[...Array(6)].map((_, i) => (
+              <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+                {isLoading ? (
+                  [...Array(6)].map((_, i) => (
                     <Card key={i} className="bg-white border border-gray-200 rounded-none shadow-sm overflow-hidden">
                       <CardContent className="p-0">
                         <div className="w-full h-80 bg-gray-100 flex items-center justify-center">
@@ -324,15 +327,21 @@ export default function CelebrityOutfitScanner() {
                         </div>
                       </CardContent>
                     </Card>
-                  ))}
-                </div>
-              ) : (
-                <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
-                  {outfits?.map((outfit: IdentifiedOutfit, index: number) => (
+                  ))
+                ) : displayOutfits.length > 0 ? (
+                  displayOutfits.map((outfit: IdentifiedOutfit, index: number) => (
                     <Card key={index} className="bg-white border border-gray-200 rounded-none shadow-lg hover:shadow-xl transition-all duration-500 overflow-hidden group">
                       <div className="relative">
-                        <div className="w-full h-80 bg-gradient-to-br from-gray-100 to-gray-200 flex items-center justify-center">
-                          <Camera className="w-20 h-20 text-gray-400" />
+                        <div className="w-full h-80 bg-gradient-to-br from-gray-100 to-gray-200 flex items-center justify-center overflow-hidden">
+                          {outfit.imageUrl ? (
+                            <img 
+                              src={outfit.imageUrl} 
+                              alt={`${outfit.celebrityName} outfit`}
+                              className="w-full h-full object-cover"
+                            />
+                          ) : (
+                            <Camera className="w-20 h-20 text-gray-400" />
+                          )}
                         </div>
                         
                         <div className="absolute top-6 right-6 space-y-2">
@@ -443,9 +452,15 @@ export default function CelebrityOutfitScanner() {
                         </div>
                       </CardContent>
                     </Card>
-                  ))}
-                </div>
-              )}
+                  ))
+                ) : (
+                  <div className="col-span-full text-center py-20">
+                    <Camera className="w-20 h-20 text-gray-300 mx-auto mb-6" />
+                    <h3 className="text-2xl font-light text-gray-600 mb-4">No Celebrity Outfits Found</h3>
+                    <p className="text-gray-500 font-light">Try adjusting your search filters or check back later for new content.</p>
+                  </div>
+                )}
+              </div>
             </TabsContent>
           </Tabs>
         </div>
