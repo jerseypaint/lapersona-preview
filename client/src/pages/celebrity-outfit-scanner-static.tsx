@@ -449,37 +449,37 @@ export default function CelebrityOutfitScanner() {
                         </div>
                       </div>
                       
-                      <CardContent className="p-10 space-y-8">
+                      <CardContent className="p-10 space-y-8 bg-white">
                         <div className="flex items-start justify-between">
-                          <h3 className="text-2xl font-light text-white tracking-wider leading-tight">{outfit.celebrityName}</h3>
-                          <Badge variant="outline" className="border-gray-600 text-gray-400 rounded-none px-4 py-1 font-light tracking-wide">
+                          <h3 className="text-2xl font-light text-black tracking-wider leading-tight">{outfit.celebrityName}</h3>
+                          <Badge variant="outline" className="border-gray-400 text-gray-600 rounded-none px-4 py-1 font-light tracking-wide">
                             {outfit.items.length} items
                           </Badge>
                         </div>
                         
                         <div className="space-y-6">
-                          <div className="flex items-center justify-between border-b border-gray-800 pb-3">
-                            <span className="text-gray-400 font-light text-sm tracking-widest uppercase">Total Value</span>
-                            <span className="text-white font-light text-xl">${outfit.totalValue.toLocaleString()}</span>
+                          <div className="flex items-center justify-between border-b border-gray-300 pb-3">
+                            <span className="text-gray-600 font-light text-sm tracking-widest uppercase">Total Value</span>
+                            <span className="text-black font-light text-xl">${outfit.totalValue.toLocaleString()}</span>
                           </div>
                           
-                          <div className="flex items-center justify-between border-b border-gray-800 pb-3">
-                            <span className="text-gray-400 font-light text-sm tracking-widest uppercase">Engagement</span>
-                            <span className="text-white font-light">{(outfit.engagement.likes / 1000).toFixed(1)}K</span>
+                          <div className="flex items-center justify-between border-b border-gray-300 pb-3">
+                            <span className="text-gray-600 font-light text-sm tracking-widest uppercase">Engagement</span>
+                            <span className="text-black font-light">{(outfit.engagement.likes / 1000).toFixed(1)}K</span>
                           </div>
                           
                           {outfit.occasion && (
-                            <div className="flex items-center justify-between border-b border-gray-800 pb-3">
-                              <span className="text-gray-400 font-light text-sm tracking-widest uppercase">Occasion</span>
-                              <span className="text-white font-light capitalize">{outfit.occasion}</span>
+                            <div className="flex items-center justify-between border-b border-gray-300 pb-3">
+                              <span className="text-gray-600 font-light text-sm tracking-widest uppercase">Occasion</span>
+                              <span className="text-black font-light capitalize">{outfit.occasion}</span>
                             </div>
                           )}
                         </div>
                         
                         <div className="space-y-6">
-                          <h4 className="text-white font-medium text-sm tracking-widest uppercase border-b border-gray-800 pb-3">Featured Items</h4>
+                          <h4 className="text-black font-medium text-sm tracking-widest uppercase border-b border-gray-300 pb-3">Featured Items</h4>
                           {outfit.items.slice(0, 3).map((item, i) => (
-                            <div key={i} className="p-6 bg-white border border-gray-300 rounded-none space-y-4">
+                            <div key={i} className="p-6 bg-gray-100 border border-gray-300 rounded-none space-y-4">
                               <div className="flex items-center justify-between">
                                 <span className="text-black text-sm font-light tracking-wide">{item.brand} {item.type}</span>
                                 <Badge className="bg-black text-white text-xs rounded-none px-3 py-1 font-medium tracking-widest uppercase">
@@ -518,20 +518,20 @@ export default function CelebrityOutfitScanner() {
                           ))}
                         </div>
                         
-                        <div className="flex items-center justify-between pt-6 border-t border-gray-800">
+                        <div className="flex items-center justify-between pt-6 border-t border-gray-300">
                           <div className="flex items-center space-x-6">
-                            <Button size="sm" variant="ghost" className="text-gray-500 hover:text-white p-3">
+                            <Button size="sm" variant="ghost" className="text-gray-500 hover:text-black p-3">
                               <Heart className="w-5 h-5" />
                             </Button>
-                            <Button size="sm" variant="ghost" className="text-gray-500 hover:text-white p-3">
+                            <Button size="sm" variant="ghost" className="text-gray-500 hover:text-black p-3">
                               <MessageCircle className="w-5 h-5" />
                             </Button>
-                            <Button size="sm" variant="ghost" className="text-gray-500 hover:text-white p-3">
+                            <Button size="sm" variant="ghost" className="text-gray-500 hover:text-black p-3">
                               <Share className="w-5 h-5" />
                             </Button>
                           </div>
                           
-                          <Button className="bg-white text-black hover:bg-gray-200 rounded-none px-8 py-3 font-medium tracking-widest uppercase">
+                          <Button className="bg-black text-white hover:bg-gray-800 rounded-none px-8 py-3 font-medium tracking-widest uppercase">
                             <ShoppingBag className="w-4 h-4 mr-3" />
                             Shop
                           </Button>
