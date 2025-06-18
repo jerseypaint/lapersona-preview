@@ -125,83 +125,87 @@ export default function CelebrityOutfitScanner() {
   };
 
   return (
-    <div className="min-h-screen bg-gradient-to-br from-slate-50 via-white to-gray-50 text-black relative overflow-hidden">
+    <div className="min-h-screen bg-black text-white relative overflow-hidden">
       <div className="relative z-10 container mx-auto px-4 py-8">
-        {/* Elegant Fashion Header */}
-        <div className="text-center mb-20 relative">
-          <div className="mb-8">
-            <h1 className="text-6xl md:text-7xl font-thin mb-4 tracking-wide text-slate-900 leading-tight">
-              CELEBRITY
+        {/* Bold Fashion Header */}
+        <div className="text-center mb-24 relative">
+          <div className="absolute inset-0 bg-gradient-to-r from-transparent via-white/5 to-transparent blur-3xl"></div>
+          <div className="relative">
+            <h1 className="text-8xl md:text-9xl font-black mb-6 tracking-tighter bg-gradient-to-r from-white via-gray-200 to-white bg-clip-text text-transparent">
+              STYLE
             </h1>
-            <h2 className="text-4xl md:text-5xl font-light tracking-wider text-slate-700 italic">
-              Style Scanner
+            <h2 className="text-5xl md:text-6xl font-light tracking-widest text-gray-300 mb-8">
+              INTELLIGENCE
             </h2>
-          </div>
-
-          <div className="space-y-6 max-w-4xl mx-auto">
-            <div className="h-px bg-gradient-to-r from-transparent via-slate-300 to-transparent"></div>
-            <p className="text-lg text-slate-600 font-light tracking-wide leading-relaxed max-w-2xl mx-auto">
-              Discover the fashion secrets behind celebrity style with our advanced AI-powered platform
-            </p>
-            <div className="flex items-center justify-center space-x-8 text-sm text-slate-500 font-light">
-              <span>Real-time Analysis</span>
-              <span className="w-1 h-1 bg-slate-400 rounded-full"></span>
-              <span>Luxury Marketplace</span>
-              <span className="w-1 h-1 bg-slate-400 rounded-full"></span>
-              <span>Trend Forecasting</span>
+            
+            <div className="max-w-3xl mx-auto space-y-8">
+              <div className="w-24 h-[1px] bg-gradient-to-r from-transparent via-white to-transparent mx-auto"></div>
+              <p className="text-xl text-gray-400 font-light leading-relaxed">
+                Decode celebrity fashion with cutting-edge AI analysis
+              </p>
+              <div className="flex items-center justify-center space-x-12 text-sm text-gray-500 uppercase tracking-widest">
+                <span>Instant Recognition</span>
+                <span className="w-2 h-2 bg-white rounded-full opacity-50"></span>
+                <span>Global Marketplace</span>
+                <span className="w-2 h-2 bg-white rounded-full opacity-50"></span>
+                <span>Trend Prediction</span>
+              </div>
             </div>
-            <div className="h-px bg-gradient-to-r from-transparent via-slate-300 to-transparent"></div>
           </div>
         </div>
 
-        {/* Sophisticated Control Panel */}
-        <div className="flex items-center justify-center space-x-6 mb-16">
+        {/* Premium Control Panel */}
+        <div className="flex items-center justify-center space-x-8 mb-20">
           <button
             onClick={() => setIsRealTimeMode(!isRealTimeMode)}
-            className={`flex items-center gap-3 px-8 py-4 rounded-full font-light text-sm tracking-wide transition-all duration-500 border ${
-              isRealTimeMode 
-              ? 'bg-slate-900 text-white border-slate-900 shadow-lg' 
-              : 'bg-white text-slate-700 border-slate-200 hover:border-slate-300 shadow-sm'
+            className={`group relative px-10 py-4 bg-gradient-to-r from-gray-900 to-black border border-gray-700 rounded-none text-sm font-medium tracking-widest uppercase transition-all duration-700 hover:border-white overflow-hidden ${
+              isRealTimeMode ? 'text-black bg-white border-white' : 'text-white'
             }`}
           >
-            <Radar className="w-4 h-4" />
-            Live Mode
+            <div className="absolute inset-0 bg-white transform scale-x-0 group-hover:scale-x-100 transition-transform duration-500 origin-left"></div>
+            <div className="relative flex items-center gap-3 group-hover:text-black">
+              <Radar className="w-4 h-4" />
+              Live Mode
+            </div>
           </button>
           
           <button
             onClick={() => setAiAnalysisMode(!aiAnalysisMode)}
-            className={`flex items-center gap-3 px-8 py-4 rounded-full font-light text-sm tracking-wide transition-all duration-500 border ${
-              aiAnalysisMode 
-              ? 'bg-slate-900 text-white border-slate-900 shadow-lg' 
-              : 'bg-white text-slate-700 border-slate-200 hover:border-slate-300 shadow-sm'
+            className={`group relative px-10 py-4 bg-gradient-to-r from-gray-900 to-black border border-gray-700 rounded-none text-sm font-medium tracking-widest uppercase transition-all duration-700 hover:border-white overflow-hidden ${
+              aiAnalysisMode ? 'text-black bg-white border-white' : 'text-white'
             }`}
           >
-            <Brain className="w-4 h-4" />
-            AI Analysis
+            <div className="absolute inset-0 bg-white transform scale-x-0 group-hover:scale-x-100 transition-transform duration-500 origin-left"></div>
+            <div className="relative flex items-center gap-3 group-hover:text-black">
+              <Brain className="w-4 h-4" />
+              AI Analysis
+            </div>
           </button>
           
           <button
             onClick={() => setView3D(!view3D)}
-            className={`flex items-center gap-3 px-8 py-4 rounded-full font-light text-sm tracking-wide transition-all duration-500 border ${
-              view3D 
-              ? 'bg-slate-900 text-white border-slate-900 shadow-lg' 
-              : 'bg-white text-slate-700 border-slate-200 hover:border-slate-300 shadow-sm'
+            className={`group relative px-10 py-4 bg-gradient-to-r from-gray-900 to-black border border-gray-700 rounded-none text-sm font-medium tracking-widest uppercase transition-all duration-700 hover:border-white overflow-hidden ${
+              view3D ? 'text-black bg-white border-white' : 'text-white'
             }`}
           >
-            <Layers className="w-4 h-4" />
-            3D View
+            <div className="absolute inset-0 bg-white transform scale-x-0 group-hover:scale-x-100 transition-transform duration-500 origin-left"></div>
+            <div className="relative flex items-center gap-3 group-hover:text-black">
+              <Layers className="w-4 h-4" />
+              3D View
+            </div>
           </button>
           
           <button
             onClick={() => setVoiceSearch(!voiceSearch)}
-            className={`flex items-center gap-3 px-8 py-4 rounded-full font-light text-sm tracking-wide transition-all duration-500 border ${
-              voiceSearch 
-              ? 'bg-slate-900 text-white border-slate-900 shadow-lg' 
-              : 'bg-white text-slate-700 border-slate-200 hover:border-slate-300 shadow-sm'
+            className={`group relative px-10 py-4 bg-gradient-to-r from-gray-900 to-black border border-gray-700 rounded-none text-sm font-medium tracking-widest uppercase transition-all duration-700 hover:border-white overflow-hidden ${
+              voiceSearch ? 'text-black bg-white border-white' : 'text-white'
             }`}
           >
-            <Mic className="w-4 h-4" />
-            Voice Search
+            <div className="absolute inset-0 bg-white transform scale-x-0 group-hover:scale-x-100 transition-transform duration-500 origin-left"></div>
+            <div className="relative flex items-center gap-3 group-hover:text-black">
+              <Mic className="w-4 h-4" />
+              Voice Search
+            </div>
           </button>
         </div>
         
@@ -308,70 +312,70 @@ export default function CelebrityOutfitScanner() {
           </div>
         </div>
 
-        {/* Refined Search Interface */}
-        <div className="max-w-4xl mx-auto mb-16">
-          <div className="relative">
+        {/* Minimalist Search Interface */}
+        <div className="max-w-5xl mx-auto mb-20">
+          <div className="relative group">
             <Input
               value={searchQuery}
               onChange={(e) => setSearchQuery(e.target.value)}
-              placeholder="Search by celebrity, brand, or style..."
-              className="w-full px-8 py-6 text-lg bg-white border-2 border-slate-200 text-slate-800 placeholder-slate-400 rounded-2xl font-light tracking-wide focus:border-slate-400 transition-all duration-300 shadow-lg"
+              placeholder="Search celebrity, brand, or style..."
+              className="w-full px-12 py-8 text-xl bg-black border-2 border-gray-800 text-white placeholder-gray-500 rounded-none font-light tracking-wider focus:border-white transition-all duration-500 focus:outline-none"
             />
-            <div className="absolute right-6 top-1/2 transform -translate-y-1/2 flex items-center space-x-3">
-              <Search className="text-slate-400 w-5 h-5" />
+            <div className="absolute right-8 top-1/2 transform -translate-y-1/2 flex items-center space-x-6">
+              <Search className="text-gray-500 w-6 h-6 group-focus-within:text-white transition-colors duration-300" />
               <Button
                 onClick={handleSearch}
                 disabled={isScanning}
-                className="px-6 py-2 bg-slate-900 text-white font-light text-sm tracking-wide rounded-full hover:bg-slate-800 transition-all duration-300 shadow-md"
+                className="px-8 py-3 bg-white text-black font-medium text-sm tracking-widest uppercase hover:bg-gray-200 transition-all duration-300 rounded-none"
               >
-                {isScanning ? "Analyzing..." : "Discover"}
+                {isScanning ? "Scanning" : "Search"}
               </Button>
             </div>
           </div>
         </div>
 
-        {/* Elegant Filters */}
-        <div className="flex items-center justify-between mb-12 max-w-6xl mx-auto">
-          <div className="flex items-center space-x-8">
-            <div className="flex items-center gap-3">
-              <Filter className="w-4 h-4 text-slate-500" />
-              <span className="text-slate-700 font-light text-sm tracking-wide">Filter by Style</span>
+        {/* Minimal Filters */}
+        <div className="flex items-center justify-between mb-16 max-w-6xl mx-auto border-b border-gray-800 pb-8">
+          <div className="flex items-center space-x-12">
+            <div className="flex items-center gap-4">
+              <Filter className="w-5 h-5 text-gray-500" />
+              <span className="text-white font-medium text-sm tracking-widest uppercase">Style Filter</span>
             </div>
             
             <Select value={filterMode} onValueChange={setFilterMode}>
-              <SelectTrigger className="w-48 bg-white border border-slate-200 text-slate-800 rounded-lg font-light">
+              <SelectTrigger className="w-56 bg-black border border-gray-700 text-white rounded-none font-light hover:border-white transition-colors duration-300">
                 <SelectValue />
               </SelectTrigger>
-              <SelectContent className="bg-white border-slate-200 rounded-xl shadow-xl">
-                <SelectItem value="all" className="text-slate-800 font-light">All Styles</SelectItem>
-                <SelectItem value="luxury" className="text-slate-800 font-light">Luxury</SelectItem>
-                <SelectItem value="streetwear" className="text-slate-800 font-light">Streetwear</SelectItem>
-                <SelectItem value="formal" className="text-slate-800 font-light">Formal</SelectItem>
-                <SelectItem value="casual" className="text-slate-800 font-light">Casual</SelectItem>
-                <SelectItem value="vintage" className="text-slate-800 font-light">Vintage</SelectItem>
-                <SelectItem value="avant-garde" className="text-slate-800 font-light">Avant-garde</SelectItem>
-                <SelectItem value="minimalist" className="text-slate-800 font-light">Minimalist</SelectItem>
+              <SelectContent className="bg-black border-gray-700 rounded-none">
+                <SelectItem value="all" className="text-white font-light hover:bg-gray-800">All Styles</SelectItem>
+                <SelectItem value="luxury" className="text-white font-light hover:bg-gray-800">Luxury</SelectItem>
+                <SelectItem value="streetwear" className="text-white font-light hover:bg-gray-800">Streetwear</SelectItem>
+                <SelectItem value="formal" className="text-white font-light hover:bg-gray-800">Formal</SelectItem>
+                <SelectItem value="casual" className="text-white font-light hover:bg-gray-800">Casual</SelectItem>
+                <SelectItem value="vintage" className="text-white font-light hover:bg-gray-800">Vintage</SelectItem>
+                <SelectItem value="avant-garde" className="text-white font-light hover:bg-gray-800">Avant-garde</SelectItem>
+                <SelectItem value="minimalist" className="text-white font-light hover:bg-gray-800">Minimalist</SelectItem>
               </SelectContent>
             </Select>
           </div>
           
-          <div className="flex items-center space-x-8">
-            <div className="flex items-center gap-3">
-              <BarChart3 className="w-4 h-4 text-slate-500" />
-              <span className="text-slate-700 font-light text-sm tracking-wide">Sort by</span>
+          <div className="flex items-center space-x-12">
+            <div className="flex items-center gap-4">
+              <BarChart3 className="w-5 h-5 text-gray-500" />
+              <span className="text-white font-medium text-sm tracking-widest uppercase">Sort Order</span>
             </div>
             
             <Select value={sortBy} onValueChange={setSortBy}>
-              <SelectTrigger className="w-56 bg-white border border-slate-200 text-slate-800 rounded-lg font-light">
+              <SelectTrigger className="w-64 bg-black border border-gray-700 text-white rounded-none font-light hover:border-white transition-colors duration-300">
                 <SelectValue />
               </SelectTrigger>
-              <SelectContent className="bg-white border-slate-200 rounded-xl shadow-xl">
-                <SelectItem value="trending" className="text-slate-800 font-light">Trending Now</SelectItem>
-                <SelectItem value="recent" className="text-slate-800 font-light">Most Recent</SelectItem>
-                <SelectItem value="price-high" className="text-slate-800 font-light">Price: High to Low</SelectItem>
-                <SelectItem value="price-low" className="text-slate-800 font-light">Price: Low to High</SelectItem>
-                <SelectItem value="engagement" className="text-slate-800 font-light">Highest Engagement</SelectItem>
-                <SelectItem value="influence" className="text-slate-800 font-light">Trend Influence</SelectItem>
+              <SelectContent className="bg-black border-gray-700 rounded-none">
+                <SelectItem value="trending" className="text-white font-light hover:bg-gray-800">Trending Now</SelectItem>
+                <SelectItem value="recent" className="text-white font-light hover:bg-gray-800">Most Recent</SelectItem>
+                <SelectItem value="price-high" className="text-white font-light hover:bg-gray-800">Price: High to Low</SelectItem>
+                <SelectItem value="price-low" className="text-white font-light hover:bg-gray-800">Price: Low to High</SelectItem>
+                <SelectItem value="engagement" className="text-white font-light hover:bg-gray-800">Highest Engagement</SelectItem>
+                <SelectItem value="influence" className="text-white font-light hover:bg-gray-800">Trend Influence</SelectItem>
               </SelectContent>
             </Select>
           </div>
@@ -380,133 +384,131 @@ export default function CelebrityOutfitScanner() {
         {/* Main Content Tabs */}
         <div>
           <Tabs defaultValue="outfits" className="space-y-6">
-            <TabsList className="grid w-full grid-cols-4 bg-white border border-slate-200 rounded-2xl p-2 shadow-lg">
-              <TabsTrigger value="outfits" className="text-slate-600 data-[state=active]:bg-slate-900 data-[state=active]:text-white font-light tracking-wide rounded-xl transition-all duration-300">
-                <Eye className="w-4 h-4 mr-2" />
+            <TabsList className="grid w-full grid-cols-4 bg-black border-2 border-gray-800 rounded-none p-1">
+              <TabsTrigger value="outfits" className="text-gray-400 data-[state=active]:bg-white data-[state=active]:text-black font-medium tracking-widest uppercase rounded-none transition-all duration-500 py-4">
+                <Eye className="w-4 h-4 mr-3" />
                 Discover
               </TabsTrigger>
-              <TabsTrigger value="trending" className="text-slate-600 data-[state=active]:bg-slate-900 data-[state=active]:text-white font-light tracking-wide rounded-xl transition-all duration-300">
-                <TrendingUp className="w-4 h-4 mr-2" />
+              <TabsTrigger value="trending" className="text-gray-400 data-[state=active]:bg-white data-[state=active]:text-black font-medium tracking-widest uppercase rounded-none transition-all duration-500 py-4">
+                <TrendingUp className="w-4 h-4 mr-3" />
                 Trending
               </TabsTrigger>
-              <TabsTrigger value="analytics" className="text-slate-600 data-[state=active]:bg-slate-900 data-[state=active]:text-white font-light tracking-wide rounded-xl transition-all duration-300">
-                <BarChart3 className="w-4 h-4 mr-2" />
-                Insights
+              <TabsTrigger value="analytics" className="text-gray-400 data-[state=active]:bg-white data-[state=active]:text-black font-medium tracking-widest uppercase rounded-none transition-all duration-500 py-4">
+                <BarChart3 className="w-4 h-4 mr-3" />
+                Analytics
               </TabsTrigger>
-              <TabsTrigger value="brands" className="text-slate-600 data-[state=active]:bg-slate-900 data-[state=active]:text-white font-light tracking-wide rounded-xl transition-all duration-300">
-                <Tag className="w-4 h-4 mr-2" />
+              <TabsTrigger value="brands" className="text-gray-400 data-[state=active]:bg-white data-[state=active]:text-black font-medium tracking-widest uppercase rounded-none transition-all duration-500 py-4">
+                <Tag className="w-4 h-4 mr-3" />
                 Brands
               </TabsTrigger>
             </TabsList>
 
             <TabsContent value="outfits" className="space-y-6">
               {isLoading ? (
-                <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+                <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-10">
                   {[...Array(6)].map((_, i) => (
-                    <Card key={i} className="bg-white border border-slate-200 rounded-3xl shadow-lg hover:shadow-xl transition-all duration-500">
-                      <CardContent className="p-8">
-                        <div className="w-full h-72 bg-gradient-to-br from-slate-100 to-slate-200 rounded-2xl mb-6 flex items-center justify-center">
-                          <Camera className="w-12 h-12 text-slate-400" />
+                    <Card key={i} className="bg-gray-900 border border-gray-700 rounded-none shadow-2xl hover:shadow-white/10 transition-all duration-700 overflow-hidden">
+                      <CardContent className="p-0">
+                        <div className="w-full h-80 bg-gradient-to-br from-gray-800 to-gray-900 flex items-center justify-center border-b border-gray-700">
+                          <Camera className="w-16 h-16 text-gray-600" />
                         </div>
-                        <div className="space-y-4">
-                          <div className="h-4 bg-slate-200 rounded-full" />
-                          <div className="h-3 bg-slate-100 rounded-full w-3/4" />
-                          <div className="h-3 bg-slate-100 rounded-full w-1/2" />
+                        <div className="p-8 space-y-6">
+                          <div className="h-3 bg-gray-700 rounded-none" />
+                          <div className="h-2 bg-gray-800 rounded-none w-3/4" />
+                          <div className="h-2 bg-gray-800 rounded-none w-1/2" />
                         </div>
                       </CardContent>
                     </Card>
                   ))}
                 </div>
               ) : (
-                <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+                <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-10">
                   {outfits?.map((outfit: IdentifiedOutfit, index: number) => (
-                    <Card key={index} className="bg-white border border-slate-200 rounded-3xl shadow-lg hover:shadow-2xl transition-all duration-500 overflow-hidden group">
+                    <Card key={index} className="bg-gray-900 border border-gray-700 rounded-none shadow-2xl hover:shadow-white/10 transition-all duration-700 overflow-hidden group">
                       <div className="relative">
-                        <div className="w-full h-72 bg-gradient-to-br from-slate-800 to-slate-900 flex items-center justify-center">
-                          <Camera className="w-16 h-16 text-white/40" />
+                        <div className="w-full h-80 bg-gradient-to-br from-gray-800 to-black flex items-center justify-center">
+                          <Camera className="w-20 h-20 text-gray-600" />
                         </div>
                         
-                        <div className="absolute top-6 right-6 space-y-2">
-                          <Badge className="bg-slate-900 text-white border-none rounded-full px-3 py-1 text-xs font-light tracking-wide">
+                        <div className="absolute top-8 right-8 space-y-3">
+                          <Badge className="bg-white text-black border-none rounded-none px-4 py-2 text-xs font-medium tracking-widest uppercase">
                             Live
                           </Badge>
                           {outfit.viralScore && outfit.viralScore > 80 && (
-                            <Badge className="bg-red-500 text-white border-none rounded-full px-3 py-1 text-xs font-light tracking-wide">
+                            <Badge className="bg-red-600 text-white border-none rounded-none px-4 py-2 text-xs font-medium tracking-widest uppercase">
                               Viral
                             </Badge>
                           )}
                         </div>
                         
-                        <div className="absolute bottom-6 left-6 right-6">
-                          <div className="flex items-center justify-between text-white/90 text-sm">
-                            <span className="font-light tracking-wide">{outfit.platform}</span>
+                        <div className="absolute bottom-8 left-8 right-8">
+                          <div className="flex items-center justify-between text-white text-sm">
+                            <span className="font-light tracking-wider uppercase">{outfit.platform}</span>
                             <span className="font-light">{new Date(outfit.timestamp).toLocaleDateString()}</span>
                           </div>
                         </div>
                       </div>
                       
-                      <CardContent className="p-8 space-y-6">
-                        <div className="flex items-center justify-between">
-                          <h3 className="text-2xl font-light text-slate-900 tracking-wide">{outfit.celebrityName}</h3>
-                          <Badge variant="outline" className="border-slate-300 text-slate-600 rounded-full px-3 py-1 font-light">
-                            {outfit.items.length} pieces
+                      <CardContent className="p-10 space-y-8">
+                        <div className="flex items-start justify-between">
+                          <h3 className="text-2xl font-light text-white tracking-wider leading-tight">{outfit.celebrityName}</h3>
+                          <Badge variant="outline" className="border-gray-600 text-gray-400 rounded-none px-4 py-1 font-light tracking-wide">
+                            {outfit.items.length} items
                           </Badge>
                         </div>
                         
-                        <div className="space-y-4">
-                          <div className="flex items-center justify-between">
-                            <span className="text-slate-500 font-light text-sm tracking-wide">Total Value</span>
-                            <span className="text-slate-900 font-light text-xl">${outfit.totalValue.toLocaleString()}</span>
+                        <div className="space-y-6">
+                          <div className="flex items-center justify-between border-b border-gray-800 pb-3">
+                            <span className="text-gray-400 font-light text-sm tracking-widest uppercase">Total Value</span>
+                            <span className="text-white font-light text-xl">${outfit.totalValue.toLocaleString()}</span>
                           </div>
                           
-                          <div className="flex items-center justify-between">
-                            <span className="text-slate-500 font-light text-sm tracking-wide">Engagement</span>
-                            <span className="text-slate-900 font-light">{(outfit.engagement.likes / 1000).toFixed(1)}K likes</span>
+                          <div className="flex items-center justify-between border-b border-gray-800 pb-3">
+                            <span className="text-gray-400 font-light text-sm tracking-widest uppercase">Engagement</span>
+                            <span className="text-white font-light">{(outfit.engagement.likes / 1000).toFixed(1)}K</span>
                           </div>
                           
                           {outfit.occasion && (
-                            <div className="flex items-center justify-between">
-                              <span className="text-slate-500 font-light text-sm tracking-wide">Occasion</span>
-                              <span className="text-slate-900 font-light capitalize">{outfit.occasion}</span>
+                            <div className="flex items-center justify-between border-b border-gray-800 pb-3">
+                              <span className="text-gray-400 font-light text-sm tracking-widest uppercase">Occasion</span>
+                              <span className="text-white font-light capitalize">{outfit.occasion}</span>
                             </div>
                           )}
                         </div>
                         
-                        <div className="h-px bg-gradient-to-r from-transparent via-slate-200 to-transparent"></div>
-                        
-                        <div className="space-y-4">
-                          <h4 className="text-slate-900 font-light text-sm tracking-wide">Featured Items</h4>
+                        <div className="space-y-6">
+                          <h4 className="text-white font-medium text-sm tracking-widest uppercase border-b border-gray-800 pb-3">Featured Items</h4>
                           {outfit.items.slice(0, 3).map((item, i) => (
-                            <div key={i} className="p-4 bg-slate-50 rounded-2xl border border-slate-100 space-y-3">
+                            <div key={i} className="p-6 bg-black border border-gray-700 rounded-none space-y-4">
                               <div className="flex items-center justify-between">
-                                <span className="text-slate-800 text-sm font-light">{item.brand} {item.type}</span>
-                                <Badge className="bg-slate-900 text-white text-xs rounded-full px-2 py-1 font-light">
-                                  {item.confidence}% match
+                                <span className="text-white text-sm font-light tracking-wide">{item.brand} {item.type}</span>
+                                <Badge className="bg-white text-black text-xs rounded-none px-3 py-1 font-medium tracking-widest uppercase">
+                                  {item.confidence}%
                                 </Badge>
                               </div>
                               
                               {item.price && (
                                 <div className="flex items-center justify-between">
-                                  <span className="text-slate-500 text-xs font-light tracking-wide">Price</span>
-                                  <span className="text-slate-800 font-light text-sm">${item.price.toLocaleString()}</span>
+                                  <span className="text-gray-400 text-xs font-light tracking-widest uppercase">Price</span>
+                                  <span className="text-white font-light text-sm">${item.price.toLocaleString()}</span>
                                 </div>
                               )}
                               
                               {item.purchaseLinks && item.purchaseLinks.length > 0 && (
-                                <div className="space-y-2">
-                                  <span className="text-slate-500 text-xs font-light tracking-wide">Available at</span>
-                                  <div className="flex flex-wrap gap-2">
+                                <div className="space-y-3">
+                                  <span className="text-gray-400 text-xs font-light tracking-widest uppercase">Shop At</span>
+                                  <div className="flex flex-wrap gap-3">
                                     {item.purchaseLinks.slice(0, 3).map((link, linkI) => (
                                       <a
                                         key={linkI}
                                         href={link.url}
                                         target="_blank"
                                         rel="noopener noreferrer"
-                                        className="inline-flex items-center gap-1 px-3 py-1 bg-slate-900 text-white text-xs rounded-full hover:bg-slate-800 transition-colors font-light tracking-wide"
+                                        className="inline-flex items-center gap-2 px-4 py-2 bg-white text-black text-xs rounded-none hover:bg-gray-200 transition-colors font-medium tracking-widest uppercase"
                                       >
                                         <ShoppingBag className="w-3 h-3" />
                                         {link.retailer}
-                                        {link.price && <span className="text-white/70">• {link.price}</span>}
+                                        {link.price && <span className="text-black/70">• {link.price}</span>}
                                       </a>
                                     ))}
                                   </div>
@@ -516,22 +518,22 @@ export default function CelebrityOutfitScanner() {
                           ))}
                         </div>
                         
-                        <div className="flex items-center justify-between pt-4">
-                          <div className="flex items-center space-x-4">
-                            <Button size="sm" variant="ghost" className="text-slate-500 hover:text-slate-700 p-2">
+                        <div className="flex items-center justify-between pt-6 border-t border-gray-800">
+                          <div className="flex items-center space-x-6">
+                            <Button size="sm" variant="ghost" className="text-gray-500 hover:text-white p-3">
                               <Heart className="w-5 h-5" />
                             </Button>
-                            <Button size="sm" variant="ghost" className="text-slate-500 hover:text-slate-700 p-2">
+                            <Button size="sm" variant="ghost" className="text-gray-500 hover:text-white p-3">
                               <MessageCircle className="w-5 h-5" />
                             </Button>
-                            <Button size="sm" variant="ghost" className="text-slate-500 hover:text-slate-700 p-2">
+                            <Button size="sm" variant="ghost" className="text-gray-500 hover:text-white p-3">
                               <Share className="w-5 h-5" />
                             </Button>
                           </div>
                           
-                          <Button className="bg-slate-900 text-white hover:bg-slate-800 rounded-full px-6 py-2 font-light tracking-wide">
-                            <ShoppingBag className="w-4 h-4 mr-2" />
-                            Shop Look
+                          <Button className="bg-white text-black hover:bg-gray-200 rounded-none px-8 py-3 font-medium tracking-widest uppercase">
+                            <ShoppingBag className="w-4 h-4 mr-3" />
+                            Shop
                           </Button>
                         </div>
                       </CardContent>
