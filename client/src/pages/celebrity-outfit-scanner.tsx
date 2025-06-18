@@ -9,7 +9,7 @@ import { Avatar, AvatarFallback, AvatarImage } from '@/components/ui/avatar';
 import { Dialog, DialogContent, DialogHeader, DialogTitle, DialogTrigger } from '@/components/ui/dialog';
 import { Progress } from '@/components/ui/progress';
 import { Separator } from '@/components/ui/separator';
-import { Heart, MessageCircle, Share, Search, ShoppingBag, Eye, TrendingUp, Sparkles, Zap, Scan, Cpu, Stars, Wand2, Target, Clock, DollarSign, Tag, Users, Camera, MapPin, Calendar, Star, BarChart3, ArrowUpRight, ExternalLink, Info } from 'lucide-react';
+import { Heart, MessageCircle, Share, Search, ShoppingBag, Eye, TrendingUp, Sparkles, Zap, Scan, Cpu, Stars, Wand2, Target, Clock, DollarSign, Tag, Users, Camera, MapPin, Calendar, Star, BarChart3, ArrowUpRight, ExternalLink, Info, Filter, Layers, Play, Pause, RotateCw, Download, Bookmark, Globe, Mic, Video, Image, Palette, Settings, RefreshCw, Binary, Radar, Fingerprint, Brain } from 'lucide-react';
 import { useQuery } from '@tanstack/react-query';
 import { motion, AnimatePresence } from 'framer-motion';
 
@@ -95,6 +95,13 @@ export default function CelebrityOutfitScanner() {
   const [scanningEffect, setScanningEffect] = useState(false);
   const [selectedOutfit, setSelectedOutfit] = useState<IdentifiedOutfit | null>(null);
   const [activeTab, setActiveTab] = useState('outfits');
+  const [isRealTimeMode, setIsRealTimeMode] = useState(false);
+  const [aiAnalysisMode, setAiAnalysisMode] = useState(false);
+  const [view3D, setView3D] = useState(false);
+  const [filterMode, setFilterMode] = useState('all');
+  const [sortBy, setSortBy] = useState('trending');
+  const [isRecording, setIsRecording] = useState(false);
+  const [voiceSearch, setVoiceSearch] = useState(false);
 
   useEffect(() => {
     const interval = setInterval(() => {
@@ -564,6 +571,90 @@ export default function CelebrityOutfitScanner() {
               />
             </motion.div>
           </motion.div>
+          
+          {/* Advanced Control Panel */}
+          <motion.div
+            initial={{ opacity: 0, y: 20 }}
+            animate={{ opacity: 1, y: 0 }}
+            transition={{ delay: 2, duration: 1 }}
+            className="flex items-center justify-center space-x-4 mt-8"
+          >
+            <motion.button
+              onClick={() => setIsRealTimeMode(!isRealTimeMode)}
+              whileHover={{ scale: 1.05 }}
+              whileTap={{ scale: 0.95 }}
+              className={`flex items-center gap-2 px-6 py-3 rounded-lg font-mono text-sm backdrop-blur-xl shadow-xl transition-all duration-300 ${
+                isRealTimeMode 
+                ? 'bg-green-500/20 text-green-400 border-green-400/50' 
+                : 'bg-black/60 text-white border-white/30'
+              } border`}
+            >
+              <motion.div
+                animate={isRealTimeMode ? { rotate: 360 } : {}}
+                transition={{ duration: 2, repeat: isRealTimeMode ? Infinity : 0, ease: "linear" }}
+              >
+                <RefreshCw className="w-4 h-4" />
+              </motion.div>
+              LIVE MODE
+            </motion.button>
+            
+            <motion.button
+              onClick={() => setAiAnalysisMode(!aiAnalysisMode)}
+              whileHover={{ scale: 1.05 }}
+              whileTap={{ scale: 0.95 }}
+              className={`flex items-center gap-2 px-6 py-3 rounded-lg font-mono text-sm backdrop-blur-xl shadow-xl transition-all duration-300 ${
+                aiAnalysisMode 
+                ? 'bg-purple-500/20 text-purple-400 border-purple-400/50' 
+                : 'bg-black/60 text-white border-white/30'
+              } border`}
+            >
+              <motion.div
+                animate={aiAnalysisMode ? { scale: [1, 1.2, 1] } : {}}
+                transition={{ duration: 1.5, repeat: aiAnalysisMode ? Infinity : 0, ease: "easeInOut" }}
+              >
+                <Brain className="w-4 h-4" />
+              </motion.div>
+              AI ANALYSIS
+            </motion.button>
+            
+            <motion.button
+              onClick={() => setView3D(!view3D)}
+              whileHover={{ scale: 1.05 }}
+              whileTap={{ scale: 0.95 }}
+              className={`flex items-center gap-2 px-6 py-3 rounded-lg font-mono text-sm backdrop-blur-xl shadow-xl transition-all duration-300 ${
+                view3D 
+                ? 'bg-blue-500/20 text-blue-400 border-blue-400/50' 
+                : 'bg-black/60 text-white border-white/30'
+              } border`}
+            >
+              <motion.div
+                animate={view3D ? { rotateY: [0, 180, 360] } : {}}
+                transition={{ duration: 3, repeat: view3D ? Infinity : 0, ease: "linear" }}
+              >
+                <Layers className="w-4 h-4" />
+              </motion.div>
+              3D VIEW
+            </motion.button>
+            
+            <motion.button
+              onClick={() => setVoiceSearch(!voiceSearch)}
+              whileHover={{ scale: 1.05 }}
+              whileTap={{ scale: 0.95 }}
+              className={`flex items-center gap-2 px-6 py-3 rounded-lg font-mono text-sm backdrop-blur-xl shadow-xl transition-all duration-300 ${
+                voiceSearch 
+                ? 'bg-red-500/20 text-red-400 border-red-400/50' 
+                : 'bg-black/60 text-white border-white/30'
+              } border`}
+            >
+              <motion.div
+                animate={voiceSearch ? { scale: [1, 1.3, 1] } : {}}
+                transition={{ duration: 0.8, repeat: voiceSearch ? Infinity : 0, ease: "easeInOut" }}
+              >
+                <Mic className="w-4 h-4" />
+              </motion.div>
+              VOICE
+            </motion.button>
+          </motion.div>
         </motion.div>
 
         {/* Elite Search Controls */}
@@ -820,6 +911,82 @@ export default function CelebrityOutfitScanner() {
                   />
                 </motion.div>
               </div>
+              
+              {/* Advanced Filter & Sort Panel */}
+              <motion.div
+                initial={{ opacity: 0, height: 0 }}
+                animate={{ opacity: 1, height: 'auto' }}
+                transition={{ delay: 1, duration: 0.8 }}
+                className="mt-8 p-6 bg-gradient-to-r from-black/60 via-black/80 to-black/60 rounded-lg border border-white/20 backdrop-blur-lg"
+              >
+                <div className="flex items-center justify-between mb-6">
+                  <h3 className="text-white font-mono text-lg flex items-center gap-2">
+                    <Filter className="w-5 h-5" />
+                    ADVANCED FILTERS
+                  </h3>
+                  <div className="flex items-center gap-4">
+                    <Select value={sortBy} onValueChange={setSortBy}>
+                      <SelectTrigger className="bg-black/60 border-white/30 text-white font-mono w-48">
+                        <SelectValue placeholder="Sort By" />
+                      </SelectTrigger>
+                      <SelectContent className="bg-black/95 border-white/20 backdrop-blur-lg">
+                        <SelectItem value="trending" className="text-white focus:bg-white/10 font-mono">🔥 Trending</SelectItem>
+                        <SelectItem value="newest" className="text-white focus:bg-white/10 font-mono">⏰ Newest</SelectItem>
+                        <SelectItem value="expensive" className="text-white focus:bg-white/10 font-mono">💰 Most Expensive</SelectItem>
+                        <SelectItem value="viral" className="text-white focus:bg-white/10 font-mono">📈 Most Viral</SelectItem>
+                        <SelectItem value="influence" className="text-white focus:bg-white/10 font-mono">👑 High Influence</SelectItem>
+                      </SelectContent>
+                    </Select>
+                    
+                    <motion.button
+                      whileHover={{ scale: 1.05 }}
+                      whileTap={{ scale: 0.95 }}
+                      className="flex items-center gap-2 px-4 py-2 bg-white/10 text-white rounded-lg font-mono text-sm border border-white/30 hover:bg-white/20 transition-all duration-300"
+                    >
+                      <Download className="w-4 h-4" />
+                      EXPORT
+                    </motion.button>
+                  </div>
+                </div>
+                
+                <div className="grid grid-cols-2 md:grid-cols-4 lg:grid-cols-8 gap-4">
+                  {[
+                    { label: 'Luxury', icon: '💎', active: filterMode === 'luxury' },
+                    { label: 'Streetwear', icon: '🔥', active: filterMode === 'streetwear' },
+                    { label: 'Evening', icon: '🌙', active: filterMode === 'evening' },
+                    { label: 'Casual', icon: '👕', active: filterMode === 'casual' },
+                    { label: 'Red Carpet', icon: '🎭', active: filterMode === 'redcarpet' },
+                    { label: 'Sport', icon: '⚡', active: filterMode === 'sport' },
+                    { label: 'Vintage', icon: '🕰️', active: filterMode === 'vintage' },
+                    { label: 'Avant-garde', icon: '🎨', active: filterMode === 'avantgarde' }
+                  ].map((filter, index) => (
+                    <motion.button
+                      key={filter.label}
+                      onClick={() => setFilterMode(filter.active ? 'all' : filter.label.toLowerCase())}
+                      whileHover={{ scale: 1.05, y: -2 }}
+                      whileTap={{ scale: 0.95 }}
+                      className={`flex flex-col items-center gap-2 p-4 rounded-lg font-mono text-sm transition-all duration-300 ${
+                        filter.active
+                        ? 'bg-white/20 text-white border-white/50 shadow-lg shadow-white/20'
+                        : 'bg-black/40 text-white/70 border-white/20 hover:bg-white/10'
+                      } border backdrop-blur-lg`}
+                    >
+                      <span className="text-2xl">{filter.icon}</span>
+                      <span className="text-xs">{filter.label.toUpperCase()}</span>
+                      {filter.active && (
+                        <motion.div
+                          className="w-2 h-2 bg-green-400 rounded-full"
+                          animate={{
+                            scale: [1, 1.5, 1],
+                            opacity: [0.7, 1, 0.7]
+                          }}
+                          transition={{ duration: 1.5, repeat: Infinity, ease: "easeInOut" }}
+                        />
+                      )}
+                    </motion.button>
+                  ))}
+                </div>
+              </motion.div>
             </CardContent>
           </Card>
         </motion.div>
@@ -830,7 +997,7 @@ export default function CelebrityOutfitScanner() {
           transition={{ delay: 1.2, duration: 0.8 }}
         >
           <Tabs defaultValue="outfits" className="space-y-6">
-            <TabsList className="grid w-full grid-cols-4 bg-gradient-to-r from-black/90 via-black/95 to-black/90 border-white/20 backdrop-blur-lg">
+            <TabsList className="grid w-full grid-cols-6 bg-gradient-to-r from-black/90 via-black/95 to-black/90 border-white/20 backdrop-blur-lg">
               <TabsTrigger value="outfits" className="text-white data-[state=active]:bg-gradient-to-r data-[state=active]:from-white/15 data-[state=active]:to-white/5 data-[state=active]:text-white font-mono tracking-wide">
                 <Eye className="w-4 h-4 mr-2" />
                 SCAN RESULTS
@@ -846,6 +1013,14 @@ export default function CelebrityOutfitScanner() {
               <TabsTrigger value="brands" className="text-white data-[state=active]:bg-gradient-to-r data-[state=active]:from-black/80 data-[state=active]:to-white/10 data-[state=active]:text-white font-mono tracking-wide">
                 <Tag className="w-4 h-4 mr-2" />
                 BRAND INTEL
+              </TabsTrigger>
+              <TabsTrigger value="ai-builder" className="text-white data-[state=active]:bg-gradient-to-r data-[state=active]:from-purple/15 data-[state=active]:to-purple/5 data-[state=active]:text-white font-mono tracking-wide">
+                <Brain className="w-4 h-4 mr-2" />
+                AI BUILDER
+              </TabsTrigger>
+              <TabsTrigger value="live-feed" className="text-white data-[state=active]:bg-gradient-to-r data-[state=active]:from-green/15 data-[state=active]:to-green/5 data-[state=active]:text-white font-mono tracking-wide">
+                <Radar className="w-4 h-4 mr-2" />
+                LIVE FEED
               </TabsTrigger>
             </TabsList>
 
@@ -1477,6 +1652,291 @@ export default function CelebrityOutfitScanner() {
                     </div>
                   </CardContent>
                 </Card>
+              </motion.div>
+            </TabsContent>
+
+            <TabsContent value="ai-builder" className="space-y-6">
+              <motion.div
+                initial={{ opacity: 0, y: 20 }}
+                animate={{ opacity: 1, y: 0 }}
+                transition={{ duration: 0.8 }}
+                className="grid grid-cols-1 lg:grid-cols-2 gap-6"
+              >
+                {/* AI Outfit Builder */}
+                <Card className="bg-gradient-to-br from-purple-900/20 via-black/90 to-purple-900/20 border-purple-400/30 backdrop-blur-xl">
+                  <CardHeader>
+                    <CardTitle className="flex items-center gap-2 text-white font-mono tracking-wider">
+                      <motion.div
+                        animate={{ rotate: [0, 360] }}
+                        transition={{ duration: 4, repeat: Infinity, ease: "linear" }}
+                      >
+                        <Brain className="h-6 w-6 text-purple-400" />
+                      </motion.div>
+                      AI OUTFIT COMPOSER
+                    </CardTitle>
+                  </CardHeader>
+                  <CardContent className="space-y-6">
+                    <div className="grid grid-cols-2 gap-4">
+                      <div className="space-y-2">
+                        <label className="text-white/80 text-sm font-mono">OCCASION</label>
+                        <Select>
+                          <SelectTrigger className="bg-black/60 border-purple-400/30 text-white">
+                            <SelectValue placeholder="Select Event" />
+                          </SelectTrigger>
+                          <SelectContent className="bg-black/95 border-purple-400/20">
+                            <SelectItem value="gala" className="text-white">🎭 Gala Event</SelectItem>
+                            <SelectItem value="casual" className="text-white">👕 Casual Day</SelectItem>
+                            <SelectItem value="business" className="text-white">💼 Business</SelectItem>
+                            <SelectItem value="party" className="text-white">🎉 Party</SelectItem>
+                          </SelectContent>
+                        </Select>
+                      </div>
+                      <div className="space-y-2">
+                        <label className="text-white/80 text-sm font-mono">BUDGET</label>
+                        <Select>
+                          <SelectTrigger className="bg-black/60 border-purple-400/30 text-white">
+                            <SelectValue placeholder="Price Range" />
+                          </SelectTrigger>
+                          <SelectContent className="bg-black/95 border-purple-400/20">
+                            <SelectItem value="luxury" className="text-white">💎 Luxury ($10K+)</SelectItem>
+                            <SelectItem value="premium" className="text-white">👑 Premium ($2K-10K)</SelectItem>
+                            <SelectItem value="mid" className="text-white">🌟 Mid-Range ($500-2K)</SelectItem>
+                            <SelectItem value="accessible" className="text-white">✨ Accessible ($100-500)</SelectItem>
+                          </SelectContent>
+                        </Select>
+                      </div>
+                    </div>
+                    
+                    <motion.button
+                      whileHover={{ scale: 1.02 }}
+                      whileTap={{ scale: 0.98 }}
+                      className="w-full py-4 bg-gradient-to-r from-purple-600 to-purple-800 text-white font-mono rounded-lg shadow-xl hover:shadow-purple-500/25 transition-all duration-300"
+                    >
+                      <div className="flex items-center justify-center gap-2">
+                        <Sparkles className="w-5 h-5" />
+                        GENERATE AI OUTFIT
+                      </div>
+                    </motion.button>
+                    
+                    <div className="mt-6 p-4 bg-black/40 rounded-lg border border-purple-400/20">
+                      <h4 className="text-purple-400 font-mono mb-3">AI SUGGESTIONS</h4>
+                      <div className="space-y-3">
+                        {[
+                          { item: "Hermès Silk Blazer", confidence: 95, price: "$8,900" },
+                          { item: "Saint Laurent Leather Pants", confidence: 89, price: "$3,200" },
+                          { item: "Bottega Veneta Mini Bag", confidence: 92, price: "$2,400" }
+                        ].map((suggestion, i) => (
+                          <div key={i} className="flex items-center justify-between text-sm">
+                            <span className="text-white">{suggestion.item}</span>
+                            <div className="flex items-center gap-2">
+                              <span className="text-purple-400 font-mono">{suggestion.confidence}%</span>
+                              <span className="text-white/60">{suggestion.price}</span>
+                            </div>
+                          </div>
+                        ))}
+                      </div>
+                    </div>
+                  </CardContent>
+                </Card>
+
+                {/* Style DNA Analyzer */}
+                <Card className="bg-gradient-to-br from-blue-900/20 via-black/90 to-blue-900/20 border-blue-400/30 backdrop-blur-xl">
+                  <CardHeader>
+                    <CardTitle className="flex items-center gap-2 text-white font-mono tracking-wider">
+                      <motion.div
+                        animate={{ scale: [1, 1.2, 1] }}
+                        transition={{ duration: 2, repeat: Infinity, ease: "easeInOut" }}
+                      >
+                        <Fingerprint className="h-6 w-6 text-blue-400" />
+                      </motion.div>
+                      STYLE DNA SCANNER
+                    </CardTitle>
+                  </CardHeader>
+                  <CardContent className="space-y-6">
+                    <div className="text-center">
+                      <motion.div
+                        className="w-32 h-32 mx-auto bg-gradient-to-br from-blue-500/20 to-blue-700/20 rounded-full border-2 border-blue-400/50 flex items-center justify-center mb-4"
+                        animate={{ rotate: 360 }}
+                        transition={{ duration: 10, repeat: Infinity, ease: "linear" }}
+                      >
+                        <Camera className="w-8 h-8 text-blue-400" />
+                      </motion.div>
+                      <p className="text-white/80 text-sm font-mono">Upload photo for AI style analysis</p>
+                      <Button className="mt-4 bg-blue-600 hover:bg-blue-700 text-white">
+                        <Video className="w-4 h-4 mr-2" />
+                        SCAN STYLE
+                      </Button>
+                    </div>
+                    
+                    <div className="grid grid-cols-2 gap-4">
+                      {[
+                        { label: "Classic", score: 78 },
+                        { label: "Avant-garde", score: 45 },
+                        { label: "Minimalist", score: 89 },
+                        { label: "Bohemian", score: 23 }
+                      ].map((style, i) => (
+                        <div key={i} className="space-y-2">
+                          <div className="flex justify-between text-sm">
+                            <span className="text-white/80">{style.label}</span>
+                            <span className="text-blue-400 font-mono">{style.score}%</span>
+                          </div>
+                          <Progress value={style.score} className="h-2" />
+                        </div>
+                      ))}
+                    </div>
+                  </CardContent>
+                </Card>
+              </motion.div>
+            </TabsContent>
+
+            <TabsContent value="live-feed" className="space-y-6">
+              <motion.div
+                initial={{ opacity: 0, y: 20 }}
+                animate={{ opacity: 1, y: 0 }}
+                transition={{ duration: 0.8 }}
+                className="space-y-6"
+              >
+                {/* Real-time Celebrity Feed */}
+                <Card className="bg-gradient-to-br from-green-900/20 via-black/90 to-green-900/20 border-green-400/30 backdrop-blur-xl">
+                  <CardHeader>
+                    <CardTitle className="flex items-center gap-2 text-white font-mono tracking-wider">
+                      <motion.div
+                        animate={{ scale: [1, 1.3, 1] }}
+                        transition={{ duration: 1, repeat: Infinity, ease: "easeInOut" }}
+                      >
+                        <Radar className="h-6 w-6 text-green-400" />
+                      </motion.div>
+                      LIVE CELEBRITY FEED
+                      <Badge className="bg-green-500/20 text-green-400 border-green-400/50 ml-auto">
+                        <div className="w-2 h-2 bg-green-400 rounded-full mr-2 animate-pulse" />
+                        LIVE
+                      </Badge>
+                    </CardTitle>
+                  </CardHeader>
+                  <CardContent>
+                    <div className="space-y-4">
+                      {[
+                        { celebrity: "Zendaya", time: "2 min ago", action: "Posted new outfit", platform: "Instagram", engagement: "2.1M" },
+                        { celebrity: "Rihanna", time: "8 min ago", action: "Street style spotted", platform: "Paparazzi", engagement: "890K" },
+                        { celebrity: "Kim K", time: "15 min ago", action: "Red carpet appearance", platform: "Getty", engagement: "3.2M" },
+                        { celebrity: "Bella Hadid", time: "23 min ago", action: "Fashion week look", platform: "Vogue", engagement: "1.5M" }
+                      ].map((update, i) => (
+                        <motion.div
+                          key={i}
+                          initial={{ opacity: 0, x: -20 }}
+                          animate={{ opacity: 1, x: 0 }}
+                          transition={{ delay: i * 0.1 }}
+                          className="flex items-center justify-between p-4 bg-black/40 rounded-lg border border-green-400/20"
+                        >
+                          <div className="flex items-center gap-4">
+                            <Avatar className="h-12 w-12 border-2 border-green-400/30">
+                              <AvatarImage src={`https://picsum.photos/100/100?random=${i + 50}`} />
+                              <AvatarFallback className="bg-green-400/20 text-green-400">
+                                {update.celebrity.slice(0, 2)}
+                              </AvatarFallback>
+                            </Avatar>
+                            <div>
+                              <h4 className="text-white font-semibold">{update.celebrity}</h4>
+                              <p className="text-white/70 text-sm">{update.action}</p>
+                              <div className="flex items-center gap-2 mt-1">
+                                <Badge variant="outline" className="border-green-400/30 text-green-400 text-xs">
+                                  {update.platform}
+                                </Badge>
+                                <span className="text-white/50 text-xs">{update.time}</span>
+                              </div>
+                            </div>
+                          </div>
+                          <div className="text-right">
+                            <p className="text-green-400 font-mono">{update.engagement}</p>
+                            <p className="text-white/50 text-xs">interactions</p>
+                          </div>
+                        </motion.div>
+                      ))}
+                    </div>
+                    
+                    <div className="mt-6 flex items-center justify-between">
+                      <div className="flex items-center gap-2">
+                        <div className="w-3 h-3 bg-green-400 rounded-full animate-pulse" />
+                        <span className="text-green-400 font-mono text-sm">Live monitoring 47 celebrities</span>
+                      </div>
+                      <Button size="sm" className="bg-green-600 hover:bg-green-700">
+                        <Settings className="w-4 h-4 mr-2" />
+                        Configure Alerts
+                      </Button>
+                    </div>
+                  </CardContent>
+                </Card>
+
+                {/* Social Sharing & Export Tools */}
+                <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
+                  <Card className="bg-gradient-to-br from-orange-900/20 via-black/90 to-orange-900/20 border-orange-400/30 backdrop-blur-xl">
+                    <CardHeader>
+                      <CardTitle className="flex items-center gap-2 text-white font-mono tracking-wider">
+                        <Globe className="h-5 w-5 text-orange-400" />
+                        SOCIAL SHARING
+                      </CardTitle>
+                    </CardHeader>
+                    <CardContent className="space-y-4">
+                      <div className="grid grid-cols-2 gap-3">
+                        {[
+                          { platform: "Instagram", icon: "📸", color: "bg-pink-600" },
+                          { platform: "TikTok", icon: "🎵", color: "bg-black" },
+                          { platform: "Twitter", icon: "🐦", color: "bg-blue-600" },
+                          { platform: "Pinterest", icon: "📌", color: "bg-red-600" }
+                        ].map((social, i) => (
+                          <motion.button
+                            key={i}
+                            whileHover={{ scale: 1.05 }}
+                            whileTap={{ scale: 0.95 }}
+                            className={`flex items-center gap-2 p-3 ${social.color} text-white rounded-lg font-mono text-sm`}
+                          >
+                            <span>{social.icon}</span>
+                            {social.platform}
+                          </motion.button>
+                        ))}
+                      </div>
+                      <Separator className="bg-orange-400/20" />
+                      <div className="space-y-2">
+                        <Button className="w-full bg-orange-600 hover:bg-orange-700">
+                          <Bookmark className="w-4 h-4 mr-2" />
+                          Save to Wishlist
+                        </Button>
+                        <Button variant="outline" className="w-full border-orange-400/30 text-orange-400">
+                          <Download className="w-4 h-4 mr-2" />
+                          Export Report
+                        </Button>
+                      </div>
+                    </CardContent>
+                  </Card>
+
+                  <Card className="bg-gradient-to-br from-cyan-900/20 via-black/90 to-cyan-900/20 border-cyan-400/30 backdrop-blur-xl">
+                    <CardHeader>
+                      <CardTitle className="flex items-center gap-2 text-white font-mono tracking-wider">
+                        <Palette className="h-5 w-5 text-cyan-400" />
+                        COLOR PALETTE EXTRACT
+                      </CardTitle>
+                    </CardHeader>
+                    <CardContent className="space-y-4">
+                      <div className="grid grid-cols-5 gap-2">
+                        {['#1a1a1a', '#8B4513', '#DAA520', '#F5F5DC', '#FFFFFF'].map((color, i) => (
+                          <motion.div
+                            key={i}
+                            whileHover={{ scale: 1.1 }}
+                            className="h-12 rounded-lg cursor-pointer shadow-lg"
+                            style={{ backgroundColor: color }}
+                          />
+                        ))}
+                      </div>
+                      <div className="text-center">
+                        <p className="text-cyan-400 text-sm font-mono mb-2">Dominant Colors</p>
+                        <Button size="sm" className="bg-cyan-600 hover:bg-cyan-700">
+                          <Binary className="w-4 h-4 mr-2" />
+                          Analyze Image
+                        </Button>
+                      </div>
+                    </CardContent>
+                  </Card>
+                </div>
               </motion.div>
             </TabsContent>
           </Tabs>
