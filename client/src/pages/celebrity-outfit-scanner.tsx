@@ -102,12 +102,12 @@ export default function CelebrityOutfitScanner() {
   };
 
   return (
-    <div className="min-h-screen bg-gradient-to-br from-black via-gray-900 to-black relative overflow-hidden">
+    <div className="min-h-screen bg-black relative overflow-hidden">
       {/* Premium Background Effects */}
-      <div className="absolute inset-0 bg-gradient-to-br from-white/5 via-gray-500/10 to-white/5"></div>
+      <div className="absolute inset-0 bg-gradient-to-br from-white/3 via-black to-white/3"></div>
       <div className="absolute inset-0">
         <div className="absolute top-0 left-1/4 w-96 h-96 bg-white/5 rounded-full blur-3xl animate-pulse"></div>
-        <div className="absolute bottom-0 right-1/4 w-96 h-96 bg-gray-400/10 rounded-full blur-3xl animate-pulse delay-1000"></div>
+        <div className="absolute bottom-0 right-1/4 w-96 h-96 bg-white/8 rounded-full blur-3xl animate-pulse delay-1000"></div>
         <div className="absolute top-1/2 left-1/2 transform -translate-x-1/2 -translate-y-1/2 w-64 h-64 bg-white/5 rounded-full blur-2xl animate-bounce"></div>
       </div>
       
@@ -140,7 +140,7 @@ export default function CelebrityOutfitScanner() {
             >
               <Scan className="w-12 h-12 text-white" />
             </motion.div>
-            <h1 className="text-6xl font-bold bg-gradient-to-r from-white via-gray-300 to-white bg-clip-text text-transparent font-mono tracking-wider">
+            <h1 className="text-6xl font-bold bg-gradient-to-r from-white via-white to-white bg-clip-text text-transparent font-mono tracking-wider">
               CELEBRITY SCANNER
             </h1>
             <motion.div
@@ -148,11 +148,11 @@ export default function CelebrityOutfitScanner() {
               transition={{ duration: 2, repeat: Infinity }}
               className="ml-4"
             >
-              <Sparkles className="w-12 h-12 text-gray-300" />
+              <Sparkles className="w-12 h-12 text-white" />
             </motion.div>
           </div>
           <motion.p 
-            className="text-gray-300 text-xl font-light tracking-wide font-sans"
+            className="text-white text-xl font-light tracking-wide font-sans"
             initial={{ opacity: 0 }}
             animate={{ opacity: 1 }}
             transition={{ delay: 0.5, duration: 1 }}
@@ -160,11 +160,11 @@ export default function CelebrityOutfitScanner() {
             ADVANCED AI-POWERED FASHION INTELLIGENCE SYSTEM
           </motion.p>
           <div className="flex items-center justify-center mt-4 space-x-4">
-            <Badge className="bg-gradient-to-r from-white/10 to-gray-300/20 text-white border-white/30 px-6 py-3 text-sm font-semibold tracking-wide backdrop-blur-lg">
+            <Badge className="bg-gradient-to-r from-white/15 to-white/5 text-white border-white/40 px-6 py-3 text-sm font-semibold tracking-wide backdrop-blur-lg">
               <Cpu className="w-4 h-4 mr-2" />
               NEURAL NETWORK
             </Badge>
-            <Badge className="bg-gradient-to-r from-gray-600/20 to-white/10 text-gray-200 border-gray-400/30 px-6 py-3 text-sm font-semibold tracking-wide backdrop-blur-lg">
+            <Badge className="bg-gradient-to-r from-black/80 to-black/60 text-white border-white/30 px-6 py-3 text-sm font-semibold tracking-wide backdrop-blur-lg">
               <Zap className="w-4 h-4 mr-2" />
               QUANTUM PROCESSING
             </Badge>
@@ -177,14 +177,14 @@ export default function CelebrityOutfitScanner() {
           animate={{ opacity: 1, y: 0 }}
           transition={{ delay: 0.8, duration: 0.8 }}
         >
-          <Card className="mb-8 bg-gradient-to-r from-black/60 via-gray-900/80 to-black/60 border-white/20 backdrop-blur-lg">
+          <Card className="mb-8 bg-gradient-to-r from-black/80 via-black/90 to-black/80 border-white/20 backdrop-blur-lg">
             <CardHeader>
               <CardTitle className="flex items-center gap-3 text-white font-mono tracking-wider">
                 <motion.div
                   animate={{ rotate: [0, 10, 0, -10, 0] }}
                   transition={{ duration: 4, repeat: Infinity }}
                 >
-                  <Wand2 className="h-6 w-6 text-gray-300" />
+                  <Wand2 className="h-6 w-6 text-white" />
                 </motion.div>
                 QUANTUM SEARCH MATRIX
                 <motion.div
@@ -199,7 +199,7 @@ export default function CelebrityOutfitScanner() {
               <div className="grid grid-cols-1 md:grid-cols-4 gap-6">
                 <div className="relative">
                   <motion.div
-                    className="absolute inset-0 bg-gradient-to-r from-white/10 to-gray-400/20 rounded-lg blur-sm"
+                    className="absolute inset-0 bg-gradient-to-r from-white/10 to-white/5 rounded-lg blur-sm"
                     animate={{ opacity: [0.3, 0.6, 0.3] }}
                     transition={{ duration: 2, repeat: Infinity }}
                   />
@@ -207,18 +207,18 @@ export default function CelebrityOutfitScanner() {
                     placeholder="Neural search protocol..."
                     value={searchQuery}
                     onChange={(e) => setSearchQuery(e.target.value)}
-                    className="relative bg-black/40 border-white/30 text-white placeholder:text-gray-400 focus:border-white focus:ring-white/30 font-mono"
+                    className="relative bg-black/60 border-white/30 text-white placeholder:text-white/60 focus:border-white focus:ring-white/30 font-mono"
                   />
                 </div>
                 
                 <div className="relative">
                   <motion.div
-                    className="absolute inset-0 bg-gradient-to-r from-gray-500/20 to-white/20 rounded-lg blur-sm"
+                    className="absolute inset-0 bg-gradient-to-r from-white/8 to-black/40 rounded-lg blur-sm"
                     animate={{ opacity: [0.3, 0.6, 0.3] }}
                     transition={{ duration: 2, repeat: Infinity, delay: 0.5 }}
                   />
                   <Select value={selectedCelebrity} onValueChange={setSelectedCelebrity}>
-                    <SelectTrigger className="relative bg-black/40 border-white/30 text-gray-200 focus:border-white font-mono">
+                    <SelectTrigger className="relative bg-black/60 border-white/30 text-white focus:border-white font-mono">
                       <SelectValue placeholder="Target Celebrity" />
                     </SelectTrigger>
                     <SelectContent className="bg-black/95 border-white/20 backdrop-blur-lg">
@@ -235,12 +235,12 @@ export default function CelebrityOutfitScanner() {
                 
                 <div className="relative">
                   <motion.div
-                    className="absolute inset-0 bg-gradient-to-r from-white/20 to-gray-500/20 rounded-lg blur-sm"
+                    className="absolute inset-0 bg-gradient-to-r from-black/40 to-white/8 rounded-lg blur-sm"
                     animate={{ opacity: [0.3, 0.6, 0.3] }}
                     transition={{ duration: 2, repeat: Infinity, delay: 1 }}
                   />
                   <Select value={selectedBrand} onValueChange={setSelectedBrand}>
-                    <SelectTrigger className="relative bg-black/40 border-white/30 text-gray-200 focus:border-white font-mono">
+                    <SelectTrigger className="relative bg-black/60 border-white/30 text-white focus:border-white font-mono">
                       <SelectValue placeholder="Designer Matrix" />
                     </SelectTrigger>
                     <SelectContent className="bg-black/95 border-white/20 backdrop-blur-lg">
@@ -256,12 +256,12 @@ export default function CelebrityOutfitScanner() {
                 
                 <div className="relative">
                   <motion.div
-                    className="absolute inset-0 bg-gradient-to-r from-gray-400/20 to-white/20 rounded-lg blur-sm"
+                    className="absolute inset-0 bg-gradient-to-r from-white/5 to-black/40 rounded-lg blur-sm"
                     animate={{ opacity: [0.3, 0.6, 0.3] }}
                     transition={{ duration: 2, repeat: Infinity, delay: 1.5 }}
                   />
                   <Select value={selectedPlatform} onValueChange={setSelectedPlatform}>
-                    <SelectTrigger className="relative bg-black/40 border-white/30 text-gray-200 focus:border-white font-mono">
+                    <SelectTrigger className="relative bg-black/60 border-white/30 text-white focus:border-white font-mono">
                       <SelectValue placeholder="Social Network" />
                     </SelectTrigger>
                     <SelectContent className="bg-black/95 border-white/20 backdrop-blur-lg">
@@ -283,12 +283,12 @@ export default function CelebrityOutfitScanner() {
           transition={{ delay: 1.2, duration: 0.8 }}
         >
           <Tabs defaultValue="outfits" className="space-y-6">
-            <TabsList className="grid w-full grid-cols-2 bg-gradient-to-r from-black/70 via-gray-900/80 to-black/70 border-white/20 backdrop-blur-lg">
-              <TabsTrigger value="outfits" className="text-gray-300 data-[state=active]:bg-gradient-to-r data-[state=active]:from-white/10 data-[state=active]:to-gray-300/20 data-[state=active]:text-white font-mono tracking-wide">
+            <TabsList className="grid w-full grid-cols-2 bg-gradient-to-r from-black/90 via-black/95 to-black/90 border-white/20 backdrop-blur-lg">
+              <TabsTrigger value="outfits" className="text-white data-[state=active]:bg-gradient-to-r data-[state=active]:from-white/15 data-[state=active]:to-white/5 data-[state=active]:text-white font-mono tracking-wide">
                 <Eye className="w-4 h-4 mr-2" />
                 NEURAL SCAN RESULTS
               </TabsTrigger>
-              <TabsTrigger value="trending" className="text-gray-300 data-[state=active]:bg-gradient-to-r data-[state=active]:from-gray-500/20 data-[state=active]:to-white/10 data-[state=active]:text-white font-mono tracking-wide">
+              <TabsTrigger value="trending" className="text-white data-[state=active]:bg-gradient-to-r data-[state=active]:from-black/80 data-[state=active]:to-white/10 data-[state=active]:text-white font-mono tracking-wide">
                 <TrendingUp className="w-4 h-4 mr-2" />
                 VIRAL MATRIX
               </TabsTrigger>
@@ -304,11 +304,11 @@ export default function CelebrityOutfitScanner() {
                       animate={{ opacity: 1, scale: 1 }}
                       transition={{ delay: i * 0.1 }}
                     >
-                      <Card className="bg-gradient-to-br from-black/40 to-gray-900/60 border-white/20 backdrop-blur-lg">
-                        <div className="h-64 bg-gradient-to-br from-white/10 to-gray-500/20 rounded-t-lg animate-pulse"></div>
+                      <Card className="bg-gradient-to-br from-black/60 to-black/80 border-white/20 backdrop-blur-lg">
+                        <div className="h-64 bg-gradient-to-br from-white/10 to-black/40 rounded-t-lg animate-pulse"></div>
                         <CardContent className="p-6">
-                          <div className="h-4 bg-gradient-to-r from-white/20 to-gray-400/30 rounded mb-3 animate-pulse"></div>
-                          <div className="h-3 bg-gradient-to-r from-gray-400/20 to-white/20 rounded animate-pulse"></div>
+                          <div className="h-4 bg-gradient-to-r from-white/20 to-black/30 rounded mb-3 animate-pulse"></div>
+                          <div className="h-3 bg-gradient-to-r from-black/40 to-white/20 rounded animate-pulse"></div>
                         </CardContent>
                       </Card>
                     </motion.div>
@@ -326,7 +326,7 @@ export default function CelebrityOutfitScanner() {
                       onHoverEnd={() => setHoveredItem(null)}
                       className="group"
                     >
-                      <Card className="bg-gradient-to-br from-black/60 via-gray-900/70 to-black/60 border-white/20 backdrop-blur-lg hover:border-white/40 transition-all duration-300 overflow-hidden">
+                      <Card className="bg-gradient-to-br from-black/80 via-black/90 to-black/80 border-white/20 backdrop-blur-lg hover:border-white/40 transition-all duration-300 overflow-hidden">
                         <div className="relative overflow-hidden">
                           <motion.img
                             src={`https://picsum.photos/400/300?random=${index}`}
@@ -337,10 +337,10 @@ export default function CelebrityOutfitScanner() {
                           />
                           <div className="absolute inset-0 bg-gradient-to-t from-black/60 via-transparent to-transparent" />
                           <div className="absolute top-4 left-4 flex gap-2">
-                            <Badge className="bg-gradient-to-r from-white/80 to-gray-200/80 text-black font-bold tracking-wide backdrop-blur-lg">
+                            <Badge className="bg-gradient-to-r from-white/90 to-white/70 text-black font-bold tracking-wide backdrop-blur-lg">
                               {outfit.platform.toUpperCase()}
                             </Badge>
-                            <Badge className="bg-gradient-to-r from-black/80 to-gray-800/80 text-white border-white/30 font-mono tracking-wide backdrop-blur-lg">
+                            <Badge className="bg-gradient-to-r from-black/90 to-black/70 text-white border-white/30 font-mono tracking-wide backdrop-blur-lg">
                               ${outfit.totalValue.toLocaleString()}
                             </Badge>
                           </div>
