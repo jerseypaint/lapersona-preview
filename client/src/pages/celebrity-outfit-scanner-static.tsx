@@ -423,13 +423,13 @@ export default function CelebrityOutfitScanner() {
               {isLoading ? (
                 <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
                   {[...Array(6)].map((_, i) => (
-                    <Card key={i} className="bg-gradient-to-br from-black/80 via-black/90 to-black/80 border-white/20 backdrop-blur-xl">
+                    <Card key={i} className="bg-black border-white/30">
                       <CardContent className="p-6">
-                        <div className="w-full h-64 bg-white/10 rounded-lg mb-4" />
+                        <div className="w-full h-64 bg-white rounded-lg mb-4" />
                         <div className="space-y-2">
-                          <div className="h-4 bg-white/20 rounded" />
-                          <div className="h-4 bg-white/10 rounded w-3/4" />
-                          <div className="h-4 bg-white/10 rounded w-1/2" />
+                          <div className="h-4 bg-white/30 rounded" />
+                          <div className="h-4 bg-white/20 rounded w-3/4" />
+                          <div className="h-4 bg-white/20 rounded w-1/2" />
                         </div>
                       </CardContent>
                     </Card>
@@ -547,7 +547,7 @@ export default function CelebrityOutfitScanner() {
                             </Button>
                           </div>
                           
-                          <Button size="sm" className="bg-white/10 text-white border-white/20 hover:bg-white/20">
+                          <Button size="sm" className="bg-white text-black border-white hover:bg-white/80">
                             <ShoppingBag className="w-4 h-4 mr-2" />
                             SHOP
                           </Button>
