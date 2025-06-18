@@ -6,7 +6,10 @@ import { Input } from '@/components/ui/input';
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from '@/components/ui/select';
 import { Tabs, TabsContent, TabsList, TabsTrigger } from '@/components/ui/tabs';
 import { Avatar, AvatarFallback, AvatarImage } from '@/components/ui/avatar';
-import { Heart, MessageCircle, Share, Search, ShoppingBag, Eye, TrendingUp, Sparkles, Zap, Scan, Cpu, Stars, Wand2 } from 'lucide-react';
+import { Dialog, DialogContent, DialogHeader, DialogTitle, DialogTrigger } from '@/components/ui/dialog';
+import { Progress } from '@/components/ui/progress';
+import { Separator } from '@/components/ui/separator';
+import { Heart, MessageCircle, Share, Search, ShoppingBag, Eye, TrendingUp, Sparkles, Zap, Scan, Cpu, Stars, Wand2, Target, Clock, DollarSign, Tag, Users, Camera, MapPin, Calendar, Star, BarChart3, ArrowUpRight, ExternalLink, Info } from 'lucide-react';
 import { useQuery } from '@tanstack/react-query';
 import { motion, AnimatePresence } from 'framer-motion';
 
@@ -15,11 +18,22 @@ interface OutfitItem {
   brand: string;
   description: string;
   confidence: number;
+  price?: number;
+  category?: string;
+  color?: string;
+  material?: string;
+  season?: string;
+  rarity?: 'common' | 'rare' | 'exclusive' | 'limited';
+  brandTier?: 'luxury' | 'designer' | 'premium' | 'mainstream';
+  trendScore?: number;
+  similarityScore?: number;
   purchaseLinks: Array<{
     retailer: string;
     url: string;
     price: string;
     availability: string;
+    discount?: number;
+    shipping?: string;
   }>;
   coordinates?: {
     x: number;
@@ -27,6 +41,13 @@ interface OutfitItem {
     width: number;
     height: number;
   };
+  styleNotes?: string[];
+  alternatives?: Array<{
+    brand: string;
+    description: string;
+    price: number;
+    similarity: number;
+  }>;
 }
 
 interface IdentifiedOutfit {
@@ -42,7 +63,27 @@ interface IdentifiedOutfit {
     likes: number;
     comments: number;
     shares: number;
+    reach?: number;
+    impressions?: number;
+    saveRate?: number;
   };
+  location?: string;
+  event?: string;
+  occasion?: string;
+  weather?: string;
+  stylist?: string;
+  photographer?: string;
+  brandCollaborations?: string[];
+  trendInfluence?: number;
+  viralScore?: number;
+  fashionWeekTies?: string[];
+  seasonalRelevance?: number;
+  ageGroup?: string;
+  priceRange?: 'budget' | 'mid-range' | 'luxury' | 'ultra-luxury';
+  styleCategories?: string[];
+  colorPalette?: string[];
+  bodyType?: string;
+  personalStyle?: string;
 }
 
 export default function CelebrityOutfitScanner() {
@@ -52,6 +93,8 @@ export default function CelebrityOutfitScanner() {
   const [selectedPlatform, setSelectedPlatform] = useState('');
   const [hoveredItem, setHoveredItem] = useState<number | null>(null);
   const [scanningEffect, setScanningEffect] = useState(false);
+  const [selectedOutfit, setSelectedOutfit] = useState<IdentifiedOutfit | null>(null);
+  const [activeTab, setActiveTab] = useState('outfits');
 
   useEffect(() => {
     const interval = setInterval(() => {
@@ -283,14 +326,22 @@ export default function CelebrityOutfitScanner() {
           transition={{ delay: 1.2, duration: 0.8 }}
         >
           <Tabs defaultValue="outfits" className="space-y-6">
-            <TabsList className="grid w-full grid-cols-2 bg-gradient-to-r from-black/90 via-black/95 to-black/90 border-white/20 backdrop-blur-lg">
+            <TabsList className="grid w-full grid-cols-4 bg-gradient-to-r from-black/90 via-black/95 to-black/90 border-white/20 backdrop-blur-lg">
               <TabsTrigger value="outfits" className="text-white data-[state=active]:bg-gradient-to-r data-[state=active]:from-white/15 data-[state=active]:to-white/5 data-[state=active]:text-white font-mono tracking-wide">
                 <Eye className="w-4 h-4 mr-2" />
-                NEURAL SCAN RESULTS
+                SCAN RESULTS
               </TabsTrigger>
               <TabsTrigger value="trending" className="text-white data-[state=active]:bg-gradient-to-r data-[state=active]:from-black/80 data-[state=active]:to-white/10 data-[state=active]:text-white font-mono tracking-wide">
                 <TrendingUp className="w-4 h-4 mr-2" />
                 VIRAL MATRIX
+              </TabsTrigger>
+              <TabsTrigger value="analytics" className="text-white data-[state=active]:bg-gradient-to-r data-[state=active]:from-white/15 data-[state=active]:to-white/5 data-[state=active]:text-white font-mono tracking-wide">
+                <BarChart3 className="w-4 h-4 mr-2" />
+                ANALYTICS
+              </TabsTrigger>
+              <TabsTrigger value="brands" className="text-white data-[state=active]:bg-gradient-to-r data-[state=active]:from-black/80 data-[state=active]:to-white/10 data-[state=active]:text-white font-mono tracking-wide">
+                <Tag className="w-4 h-4 mr-2" />
+                BRAND INTEL
               </TabsTrigger>
             </TabsList>
 
@@ -376,10 +427,204 @@ export default function CelebrityOutfitScanner() {
                           </div>
                           
                           <div className="space-y-3">
-                            <Button className="w-full bg-gradient-to-r from-white to-white hover:from-white/90 hover:to-white text-black font-bold tracking-wide transition-all duration-300">
-                              <Eye className="h-4 w-4 mr-2" />
-                              ANALYZE OUTFIT
-                            </Button>
+                            <Dialog>
+                              <DialogTrigger asChild>
+                                <Button className="w-full bg-gradient-to-r from-white to-white hover:from-white/90 hover:to-white text-black font-bold tracking-wide transition-all duration-300">
+                                  <Eye className="h-4 w-4 mr-2" />
+                                  DETAILED ANALYSIS
+                                </Button>
+                              </DialogTrigger>
+                              <DialogContent className="max-w-6xl bg-gradient-to-br from-black/95 to-black/90 border-white/20 text-white">
+                                <DialogHeader>
+                                  <DialogTitle className="text-2xl font-bold text-white flex items-center gap-2">
+                                    <Sparkles className="h-6 w-6" />
+                                    {outfit.celebrityName} • Complete Style Analysis
+                                  </DialogTitle>
+                                </DialogHeader>
+                                
+                                <div className="grid grid-cols-1 lg:grid-cols-2 gap-6 mt-6">
+                                  {/* Main Image and Quick Stats */}
+                                  <div className="space-y-4">
+                                    <div className="relative">
+                                      <img
+                                        src={`https://picsum.photos/500/600?random=${index}`}
+                                        alt={`${outfit.celebrityName} outfit`}
+                                        className="w-full h-96 object-cover rounded-lg"
+                                      />
+                                      <div className="absolute top-4 right-4 space-y-2">
+                                        <Badge className="bg-gradient-to-r from-white/90 to-white/70 text-black font-bold">
+                                          {outfit.platform.toUpperCase()}
+                                        </Badge>
+                                        <Badge className="bg-gradient-to-r from-black/90 to-black/70 text-white border-white/30">
+                                          ${outfit.totalValue.toLocaleString()}
+                                        </Badge>
+                                      </div>
+                                    </div>
+                                    
+                                    {/* Engagement Metrics */}
+                                    <Card className="bg-black/60 border-white/20">
+                                      <CardHeader>
+                                        <CardTitle className="text-white flex items-center gap-2">
+                                          <BarChart3 className="h-5 w-5" />
+                                          Social Impact
+                                        </CardTitle>
+                                      </CardHeader>
+                                      <CardContent className="space-y-4">
+                                        <div className="grid grid-cols-3 gap-4 text-sm">
+                                          <div className="text-center">
+                                            <div className="flex items-center justify-center gap-1 text-white">
+                                              <Heart className="h-4 w-4" />
+                                              <span className="font-mono">{formatNumber(outfit.engagement.likes)}</span>
+                                            </div>
+                                            <p className="text-white/60">Likes</p>
+                                          </div>
+                                          <div className="text-center">
+                                            <div className="flex items-center justify-center gap-1 text-white">
+                                              <MessageCircle className="h-4 w-4" />
+                                              <span className="font-mono">{formatNumber(outfit.engagement.comments)}</span>
+                                            </div>
+                                            <p className="text-white/60">Comments</p>
+                                          </div>
+                                          <div className="text-center">
+                                            <div className="flex items-center justify-center gap-1 text-white">
+                                              <Share className="h-4 w-4" />
+                                              <span className="font-mono">{formatNumber(outfit.engagement.shares)}</span>
+                                            </div>
+                                            <p className="text-white/60">Shares</p>
+                                          </div>
+                                        </div>
+                                        
+                                        {/* Viral Score */}
+                                        <div className="space-y-2">
+                                          <div className="flex justify-between items-center">
+                                            <span className="text-white/80">Viral Score</span>
+                                            <span className="text-white font-mono">87%</span>
+                                          </div>
+                                          <Progress value={87} className="h-2" />
+                                        </div>
+                                        
+                                        {/* Trend Influence */}
+                                        <div className="space-y-2">
+                                          <div className="flex justify-between items-center">
+                                            <span className="text-white/80">Trend Influence</span>
+                                            <span className="text-white font-mono">94%</span>
+                                          </div>
+                                          <Progress value={94} className="h-2" />
+                                        </div>
+                                      </CardContent>
+                                    </Card>
+                                  </div>
+                                  
+                                  {/* Detailed Breakdown */}
+                                  <div className="space-y-4">
+                                    {/* Outfit Context */}
+                                    <Card className="bg-black/60 border-white/20">
+                                      <CardHeader>
+                                        <CardTitle className="text-white flex items-center gap-2">
+                                          <Info className="h-5 w-5" />
+                                          Context & Details
+                                        </CardTitle>
+                                      </CardHeader>
+                                      <CardContent className="space-y-3">
+                                        <div className="grid grid-cols-2 gap-4 text-sm">
+                                          <div>
+                                            <p className="text-white/60 flex items-center gap-1">
+                                              <Calendar className="h-3 w-3" />
+                                              Date
+                                            </p>
+                                            <p className="text-white font-mono">{formatDate(outfit.timestamp)}</p>
+                                          </div>
+                                          <div>
+                                            <p className="text-white/60 flex items-center gap-1">
+                                              <MapPin className="h-3 w-3" />
+                                              Location
+                                            </p>
+                                            <p className="text-white">Beverly Hills, CA</p>
+                                          </div>
+                                          <div>
+                                            <p className="text-white/60 flex items-center gap-1">
+                                              <Star className="h-3 w-3" />
+                                              Event
+                                            </p>
+                                            <p className="text-white">Red Carpet Premiere</p>
+                                          </div>
+                                          <div>
+                                            <p className="text-white/60 flex items-center gap-1">
+                                              <Camera className="h-3 w-3" />
+                                              Photographer
+                                            </p>
+                                            <p className="text-white">Mario Testino</p>
+                                          </div>
+                                        </div>
+                                        
+                                        <Separator className="bg-white/20" />
+                                        
+                                        <div>
+                                          <p className="text-white/60 mb-2">Style Categories</p>
+                                          <div className="flex flex-wrap gap-2">
+                                            {['Elegant', 'Minimalist', 'Luxury', 'Evening Wear'].map((style) => (
+                                              <Badge key={style} variant="outline" className="border-white/30 text-white bg-black/40">
+                                                {style}
+                                              </Badge>
+                                            ))}
+                                          </div>
+                                        </div>
+                                      </CardContent>
+                                    </Card>
+                                    
+                                    {/* Individual Items */}
+                                    <Card className="bg-black/60 border-white/20">
+                                      <CardHeader>
+                                        <CardTitle className="text-white flex items-center gap-2">
+                                          <Tag className="h-5 w-5" />
+                                          Item Breakdown ({outfit.items.length} pieces)
+                                        </CardTitle>
+                                      </CardHeader>
+                                      <CardContent className="space-y-4">
+                                        {outfit.items.map((item, itemIndex) => (
+                                          <div key={itemIndex} className="p-4 bg-black/40 rounded-lg border border-white/10">
+                                            <div className="flex justify-between items-start mb-3">
+                                              <div>
+                                                <h4 className="text-white font-semibold">{item.brand}</h4>
+                                                <p className="text-white/80 text-sm">{item.description}</p>
+                                              </div>
+                                              <div className="text-right">
+                                                <p className="text-white font-mono">${item.purchaseLinks[0]?.price || 'N/A'}</p>
+                                                <div className="flex items-center gap-1 mt-1">
+                                                  <div className="w-2 h-2 bg-green-400 rounded-full"></div>
+                                                  <span className="text-xs text-white/60">In Stock</span>
+                                                </div>
+                                              </div>
+                                            </div>
+                                            
+                                            <div className="grid grid-cols-2 gap-4 text-xs text-white/60 mb-3">
+                                              <div>
+                                                <span>Type: </span>
+                                                <span className="text-white">{item.type}</span>
+                                              </div>
+                                              <div>
+                                                <span>Confidence: </span>
+                                                <span className="text-white">{Math.round(item.confidence * 100)}%</span>
+                                              </div>
+                                            </div>
+                                            
+                                            <div className="flex gap-2">
+                                              {item.purchaseLinks.slice(0, 3).map((link, linkIndex) => (
+                                                <Button key={linkIndex} size="sm" variant="outline" className="bg-black/60 border-white/30 text-white hover:bg-white/10 font-mono text-xs">
+                                                  <ExternalLink className="h-3 w-3 mr-1" />
+                                                  {link.retailer}
+                                                </Button>
+                                              ))}
+                                            </div>
+                                          </div>
+                                        ))}
+                                      </CardContent>
+                                    </Card>
+                                  </div>
+                                </div>
+                              </DialogContent>
+                            </Dialog>
+                            
                             <div className="grid grid-cols-2 gap-2">
                               {outfit.items[0]?.purchaseLinks.slice(0, 2).map((link, linkIndex) => (
                                 <Button key={linkIndex} size="sm" variant="outline" className="bg-black/60 border-white/30 text-white hover:bg-white/10 font-mono text-xs tracking-wide">
