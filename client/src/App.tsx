@@ -34,7 +34,7 @@ import VisualSearch from "@/pages/visual-search";
 // import ThreeDFashionStudio from "@/pages/3d-fashion-studio";
 import VideoTest from "@/pages/video-test";
 import Categories from "@/pages/categories";
-import CelebrityOutfitScanner from "@/pages/celebrity-outfit-scanner";
+import CelebrityOutfitScanner from "@/pages/celebrity-outfit-scanner-static";
 
 function Router() {
   // Temporarily disable auth to fix infinite loop
