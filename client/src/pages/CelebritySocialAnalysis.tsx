@@ -185,7 +185,7 @@ export default function CelebritySocialAnalysis() {
       </div>
 
       {/* Analytics Dashboard */}
-      <div className="bg-gradient-to-r from-purple-500 to-pink-500 text-white py-6">
+      <div className="bg-black text-white py-6">
         <div className="max-w-7xl mx-auto px-6">
           <div className="grid grid-cols-6 gap-6">
             <div className="text-center">
