@@ -13,7 +13,9 @@ import {
   Heart, Share2, Eye, DollarSign, Calendar, MapPin, Users, 
   Star, TrendingUp, Award, Bookmark, Filter, Search,
   Upload, Image as ImageIcon, Video, Play, Pause,
-  MessageCircle, ThumbsUp, Target, Clock, CheckCircle, PlayCircle
+  MessageCircle, ThumbsUp, Target, Clock, CheckCircle, PlayCircle,
+  CreditCard, Bitcoin, TrendingDown, PieChart, Banknote, 
+  Lock, Shield, Wallet, ArrowUpRight, Building, Percent
 } from "lucide-react";
 
 interface Designer {
@@ -63,12 +65,24 @@ interface FundingCampaign {
   deadline: Date | string;
   backers: number;
   status: 'active' | 'funded' | 'expired';
+  campaignType: 'presale' | 'equity' | 'product-funding' | 'brand-expansion';
+  equityOffered?: number;
+  valuation?: number;
+  minimumInvestment: number;
+  paymentMethods: Array<'credit-card' | 'crypto' | 'bank-transfer'>;
+  cryptoWallets: Array<{
+    currency: string;
+    address: string;
+    network: string;
+  }>;
   rewards: Array<{
     amount: number;
     title: string;
     description: string;
     estimated_delivery: string;
     backers: number;
+    isEquity?: boolean;
+    equityPercentage?: number;
   }>;
   updates: Array<{
     id: string;
@@ -77,6 +91,15 @@ interface FundingCampaign {
     date: Date | string;
     images?: string[];
   }>;
+  financials?: {
+    revenue: number;
+    growth: number;
+    projections: Array<{
+      year: number;
+      revenue: number;
+      profit: number;
+    }>;
+  };
 }
 
 const CATEGORIES = [
@@ -101,6 +124,12 @@ export function DesignerShowcase() {
   const [searchQuery, setSearchQuery] = useState('');
   const [selectedTab, setSelectedTab] = useState('collections');
   const [showCreateDialog, setShowCreateDialog] = useState(false);
+  const [showInvestDialog, setShowInvestDialog] = useState(false);
+  const [selectedCampaign, setSelectedCampaign] = useState<FundingCampaign | null>(null);
+  const [investmentAmount, setInvestmentAmount] = useState('');
+  const [paymentMethod, setPaymentMethod] = useState<'credit-card' | 'crypto' | 'bank-transfer'>('credit-card');
+  const [selectedCrypto, setSelectedCrypto] = useState('');
+  const [showCreateCampaignDialog, setShowCreateCampaignDialog] = useState(false);
   const queryClient = useQueryClient();
 
   const { data: designers, isLoading: designersLoading } = useQuery({
@@ -146,6 +175,34 @@ export function DesignerShowcase() {
 
   const handleFund = (campaignId: string, amount: number, rewardId?: string) => {
     fundMutation.mutate({ campaignId, amount, rewardId });
+  };
+
+  const handleInvestment = (campaign: FundingCampaign) => {
+    setSelectedCampaign(campaign);
+    setShowInvestDialog(true);
+  };
+
+  const processInvestment = () => {
+    if (!selectedCampaign || !investmentAmount) return;
+    
+    const amount = parseFloat(investmentAmount);
+    if (amount < selectedCampaign.minimumInvestment) {
+      alert(`Minimum investment is $${selectedCampaign.minimumInvestment.toLocaleString()}`);
+      return;
+    }
+
+    // Process investment based on payment method
+    if (paymentMethod === 'crypto') {
+      // Handle crypto payment
+      console.log(`Processing crypto investment: ${amount} via ${selectedCrypto}`);
+    } else {
+      // Handle credit card or bank transfer
+      console.log(`Processing ${paymentMethod} investment: ${amount}`);
+    }
+
+    handleFund(selectedCampaign.id, amount);
+    setShowInvestDialog(false);
+    setInvestmentAmount('');
   };
 
   const formatCurrency = (amount: number, currency: string = 'USD') => {
@@ -765,11 +822,72 @@ export function DesignerShowcase() {
                       </div>
                     </div>
                     
+                    {/* Campaign Type & Investment Info */}
+                    <div className="mb-4 p-3 bg-gray-50 rounded-lg">
+                      <div className="flex items-center justify-between mb-2">
+                        <Badge variant="outline" className="capitalize">
+                          {campaign.campaignType || 'product-funding'}
+                        </Badge>
+                        {campaign.equityOffered && (
+                          <Badge className="bg-purple-100 text-purple-800">
+                            <Percent className="h-3 w-3 mr-1" />
+                            {campaign.equityOffered}% Equity
+                          </Badge>
+                        )}
+                      </div>
+                      
+                      {campaign.valuation && (
+                        <div className="text-sm text-gray-600 mb-2">
+                          <span className="font-medium">Valuation:</span> {formatCurrency(campaign.valuation)}
+                        </div>
+                      )}
+                      
+                      <div className="text-sm text-gray-600 mb-2">
+                        <span className="font-medium">Min. Investment:</span> {formatCurrency(campaign.minimumInvestment || 25)}
+                      </div>
+                      
+                      {/* Payment Methods */}
+                      <div className="flex items-center space-x-2 mb-2">
+                        <span className="text-xs text-gray-500">Accepts:</span>
+                        <CreditCard className="h-4 w-4 text-gray-600" title="Credit Card" />
+                        <Bitcoin className="h-4 w-4 text-orange-500" title="Cryptocurrency" />
+                        <Building className="h-4 w-4 text-blue-600" title="Bank Transfer" />
+                      </div>
+                      
+                      <div className="text-xs text-gray-500">
+                        <span className="font-medium">Crypto:</span> BTC, ETH, USDT, USDC
+                      </div>
+                    </div>
+
+                    {/* Financial Performance (for equity campaigns) */}
+                    {campaign.campaignType === 'equity' && (
+                      <div className="mb-4 p-3 bg-blue-50 rounded-lg">
+                        <h4 className="text-sm font-medium mb-2 flex items-center">
+                          <TrendingUp className="h-4 w-4 mr-1" />
+                          Financial Performance
+                        </h4>
+                        <div className="grid grid-cols-2 gap-4 text-xs">
+                          <div>
+                            <span className="text-gray-500">Annual Revenue:</span>
+                            <div className="font-medium">{formatCurrency(campaign.financials?.revenue || 150000)}</div>
+                          </div>
+                          <div>
+                            <span className="text-gray-500">Growth Rate:</span>
+                            <div className="font-medium text-green-600">+{campaign.financials?.growth || 85}%</div>
+                          </div>
+                        </div>
+                      </div>
+                    )}
+
                     {/* Action Buttons */}
                     <div className="flex space-x-3">
-                      <Button className="flex-1 bg-black text-white">
-                        <DollarSign className="h-4 w-4 mr-2" />
-                        Back This Project
+                      <Button 
+                        className="flex-1 bg-black text-white hover:bg-gray-800"
+                        onClick={() => handleInvestment(campaign)}
+                      >
+                        <Wallet className="h-4 w-4 mr-2" />
+                        {campaign.campaignType === 'equity' ? 'Invest Now' : 
+                         campaign.campaignType === 'presale' ? 'Pre-Order' : 'Back Project'}
                       </Button>
                       <Button variant="outline">
                         <MessageCircle className="h-4 w-4" />
