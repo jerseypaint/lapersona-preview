@@ -221,27 +221,26 @@ export default function Products() {
                           </div>
                         </div>
                         <div className="p-6">
-                          <div className="mb-3">
-                            <p className="text-sm text-gray-500 uppercase tracking-wide font-medium">
+                          <div className="mb-4">
+                            <p className="text-xs text-gray-500 uppercase tracking-widest font-semibold mb-1">
                               {product.brand?.name || 'Unknown Brand'}
                             </p>
-                            <h3 className="text-lg font-medium text-black mt-1 line-clamp-2">
+                            <h3 className="text-lg font-medium text-black leading-tight line-clamp-2">
                               {product.name}
                             </h3>
                           </div>
-                          <div className="flex items-center justify-between">
-                            <div className="text-xl font-semibold text-black">
+                          <div className="space-y-3">
+                            <div className="text-2xl font-bold text-black">
                               {product.minPrice === product.maxPrice ? 
-                                `$${product.minPrice}` : 
-                                `$${product.minPrice} - $${product.maxPrice}`
+                                `$${Number(product.minPrice).toLocaleString()}` : 
+                                `$${Number(product.minPrice).toLocaleString()} - $${Number(product.maxPrice).toLocaleString()}`
                               }
                             </div>
                             <Button 
-                              size="sm"
-                              className="bg-black text-white hover:bg-gray-800"
+                              className="w-full bg-black text-white hover:bg-gray-800 transition-colors duration-200 font-medium tracking-wide"
                               onClick={() => window.location.href = `/products/${product.id}`}
                             >
-                              View
+                              VIEW PRODUCT
                             </Button>
                           </div>
                         </div>
@@ -260,36 +259,39 @@ export default function Products() {
                         />
                       </div>
                       <div className="flex-1 p-6 flex flex-col justify-between">
-                        <div>
-                          <p className="text-sm text-gray-500 uppercase tracking-wide font-medium mb-2">
+                        <div className="mb-6">
+                          <p className="text-xs text-gray-500 uppercase tracking-widest font-semibold mb-2">
                             {product.brand?.name || 'Unknown Brand'}
                           </p>
-                          <h3 className="text-xl font-medium text-black mb-3">
+                          <h3 className="text-2xl font-medium text-black mb-3 leading-tight">
                             {product.name}
                           </h3>
-                          <p className="text-gray-600 mb-4">
+                          <p className="text-gray-600 text-lg">
                             {product.category?.name || 'Uncategorized'}
                           </p>
                         </div>
-                        <div className="flex items-center justify-between">
-                          <div className="text-2xl font-semibold text-black">
+                        <div className="space-y-4">
+                          <div className="text-3xl font-bold text-black">
                             {product.minPrice === product.maxPrice ? 
-                              `$${product.minPrice}` : 
-                              `$${product.minPrice} - $${product.maxPrice}`
+                              `$${Number(product.minPrice).toLocaleString()}` : 
+                              `$${Number(product.minPrice).toLocaleString()} - $${Number(product.maxPrice).toLocaleString()}`
                             }
                           </div>
                           <div className="flex space-x-3">
                             <Button
                               variant="outline"
+                              size="lg"
+                              className="border-gray-300 hover:border-gray-400"
                               onClick={() => console.log('Wishlist toggle:', product.id)}
                             >
-                              <Heart className="h-4 w-4" />
+                              <Heart className="h-5 w-5" />
                             </Button>
                             <Button 
-                              className="bg-black text-white hover:bg-gray-800"
+                              size="lg"
+                              className="flex-1 bg-black text-white hover:bg-gray-800 font-medium tracking-wide"
                               onClick={() => window.location.href = `/products/${product.id}`}
                             >
-                              View Product
+                              VIEW PRODUCT
                             </Button>
                           </div>
                         </div>
