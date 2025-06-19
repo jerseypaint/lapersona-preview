@@ -9,7 +9,8 @@ import {
   Search, Camera, Heart, MessageCircle, Share, ShoppingBag, Eye, TrendingUp, 
   BarChart3, Tag, Filter, Radar, Brain, Layers, Mic, Bookmark, Download, 
   Zap, Star, MapPin, Calendar, Users, DollarSign, Palette, Scissors,
-  ArrowRight, Play, Pause, Volume2, Bell, Settings
+  ArrowRight, Play, Pause, Volume2, Bell, Settings, Sparkles, Globe, 
+  Smartphone, Target, Clock, Shuffle, Copy, Lock, Crown, Gift
 } from "lucide-react";
 import { useQuery } from "@tanstack/react-query";
 
@@ -103,6 +104,12 @@ export default function CelebrityOutfitScanner() {
   const [priceRange, setPriceRange] = useState({ min: 0, max: 50000 });
   const [similarityMode, setSimilarityMode] = useState(false);
   const [virtualTryOn, setVirtualTryOn] = useState(false);
+  const [aiStylist, setAiStylist] = useState(false);
+  const [priceAlerts, setPriceAlerts] = useState(false);
+  const [socialMode, setSocialMode] = useState(false);
+  const [luxuryMode, setLuxuryMode] = useState(false);
+  const [outfitBuilder, setOutfitBuilder] = useState(false);
+  const [selectedOutfits, setSelectedOutfits] = useState<string[]>([]);
 
   const { data: outfits, isLoading } = useQuery({
     queryKey: ['/api/celebrity-outfits/search'],
@@ -205,7 +212,47 @@ export default function CelebrityOutfitScanner() {
                 </div>
               </div>
               
-              <div className="flex items-center space-x-3">
+              <div className="flex items-center space-x-2">
+                <button
+                  onClick={() => setAiStylist(!aiStylist)}
+                  className={`p-2 rounded-full transition-colors ${
+                    aiStylist ? 'bg-gradient-to-r from-pink-500 to-purple-600 text-white' : 'text-gray-500 hover:text-black'
+                  }`}
+                  title="AI Personal Stylist"
+                >
+                  <Sparkles className="w-5 h-5" />
+                </button>
+                
+                <button
+                  onClick={() => setPriceAlerts(!priceAlerts)}
+                  className={`p-2 rounded-full transition-colors ${
+                    priceAlerts ? 'bg-green-600 text-white' : 'text-gray-500 hover:text-black'
+                  }`}
+                  title="Price Drop Alerts"
+                >
+                  <Target className="w-5 h-5" />
+                </button>
+                
+                <button
+                  onClick={() => setLuxuryMode(!luxuryMode)}
+                  className={`p-2 rounded-full transition-colors ${
+                    luxuryMode ? 'bg-yellow-600 text-white' : 'text-gray-500 hover:text-black'
+                  }`}
+                  title="Luxury Mode"
+                >
+                  <Crown className="w-5 h-5" />
+                </button>
+                
+                <button
+                  onClick={() => setOutfitBuilder(!outfitBuilder)}
+                  className={`p-2 rounded-full transition-colors ${
+                    outfitBuilder ? 'bg-blue-600 text-white' : 'text-gray-500 hover:text-black'
+                  }`}
+                  title="Outfit Builder"
+                >
+                  <Shuffle className="w-5 h-5" />
+                </button>
+                
                 <button
                   onClick={() => setNotifications(!notifications)}
                   className={`p-2 rounded-full transition-colors ${
@@ -374,6 +421,56 @@ export default function CelebrityOutfitScanner() {
           </div>
         </div>
 
+        {/* Advanced Feature Panel */}
+        {aiStylist && (
+          <div className="bg-gradient-to-r from-pink-500 to-purple-600 text-white py-6">
+            <div className="max-w-7xl mx-auto px-6">
+              <div className="flex items-center justify-between">
+                <div className="flex items-center space-x-4">
+                  <Sparkles className="w-6 h-6" />
+                  <div>
+                    <h3 className="font-medium text-lg">AI Personal Stylist Active</h3>
+                    <p className="text-sm opacity-90">Creating personalized recommendations based on your preferences</p>
+                  </div>
+                </div>
+                <div className="flex items-center space-x-4">
+                  <Badge className="bg-white/20 text-white px-3 py-1 rounded-full">
+                    Style Match: 94%
+                  </Badge>
+                  <Button size="sm" className="bg-white text-purple-600 hover:bg-gray-100 rounded-full px-4">
+                    View Suggestions
+                  </Button>
+                </div>
+              </div>
+            </div>
+          </div>
+        )}
+
+        {/* Outfit Builder Panel */}
+        {outfitBuilder && (
+          <div className="bg-blue-600 text-white py-4">
+            <div className="max-w-7xl mx-auto px-6">
+              <div className="flex items-center justify-between">
+                <div className="flex items-center space-x-4">
+                  <Shuffle className="w-5 h-5" />
+                  <span className="font-medium">Outfit Builder Mode</span>
+                  <Badge className="bg-white/20 text-white px-2 py-1 rounded-full text-xs">
+                    {selectedOutfits.length} items selected
+                  </Badge>
+                </div>
+                <div className="flex items-center space-x-3">
+                  <Button size="sm" variant="outline" className="bg-transparent border-white text-white hover:bg-white hover:text-blue-600">
+                    Clear Selection
+                  </Button>
+                  <Button size="sm" className="bg-white text-blue-600 hover:bg-gray-100">
+                    Create Outfit
+                  </Button>
+                </div>
+              </div>
+            </div>
+          </div>
+        )}
+
         {/* Live Activity Feed */}
         {notifications && (
           <div className="bg-gradient-to-r from-black to-gray-900 text-white py-4">
@@ -396,6 +493,12 @@ export default function CelebrityOutfitScanner() {
                     <TrendingUp className="w-4 h-4" />
                     Balenciaga trending +23%
                   </span>
+                  {priceAlerts && (
+                    <span className="flex items-center gap-2 bg-green-600/20 px-3 py-1 rounded-full">
+                      <Target className="w-4 h-4" />
+                      3 price drops
+                    </span>
+                  )}
                 </div>
               </div>
             </div>
@@ -583,12 +686,48 @@ export default function CelebrityOutfitScanner() {
                           </div>
                           
                           <div className="flex items-center space-x-2">
+                            {outfitBuilder && (
+                              <Button 
+                                size="sm"
+                                className={`mr-2 px-3 py-1 text-xs rounded-none transition-colors ${
+                                  selectedOutfits.includes(`${outfit.celebrityName}-${index}`)
+                                    ? 'bg-blue-600 text-white'
+                                    : 'bg-gray-100 text-gray-600 hover:bg-gray-200'
+                                }`}
+                                onClick={() => {
+                                  const outfitKey = `${outfit.celebrityName}-${index}`;
+                                  setSelectedOutfits(prev => 
+                                    prev.includes(outfitKey)
+                                      ? prev.filter(id => id !== outfitKey)
+                                      : [...prev, outfitKey]
+                                  );
+                                }}
+                              >
+                                <Copy className="w-3 h-3 mr-1" />
+                                {selectedOutfits.includes(`${outfit.celebrityName}-${index}`) ? 'Added' : 'Add to Builder'}
+                              </Button>
+                            )}
+                            
+                            {luxuryMode && (
+                              <Button className="bg-gradient-to-r from-yellow-500 to-yellow-600 text-white hover:from-yellow-600 hover:to-yellow-700 rounded-none px-4 py-2 font-medium tracking-wider uppercase text-xs mr-2">
+                                <Crown className="w-4 h-4 mr-2" />
+                                VIP Access
+                              </Button>
+                            )}
+                            
+                            {priceAlerts && outfit.totalValue > 5000 && (
+                              <Button className="bg-green-600 text-white hover:bg-green-700 rounded-none px-4 py-2 font-medium tracking-wider uppercase text-xs mr-2">
+                                <Target className="w-4 h-4 mr-2" />
+                                Set Alert
+                              </Button>
+                            )}
+                            
                             <Button className="bg-white text-black border border-gray-300 hover:bg-gray-50 rounded-none px-4 py-2 font-medium tracking-wider uppercase text-xs">
                               <Star className="w-4 h-4 mr-2" />
                               Style Match
                             </Button>
                             
-                            <Button className="bg-black text-white hover:bg-gray-800 rounded-none px-6 py-2 font-medium tracking-wider uppercase">
+                            <Button className="bg-black text-white hover:bg-gray-800 rounded-none px-6 py-2 font-medium tracking-wider uppercase ml-2">
                               <ShoppingBag className="w-4 h-4 mr-2" />
                               Shop
                             </Button>
@@ -730,6 +869,88 @@ export default function CelebrityOutfitScanner() {
             </TabsContent>
           </Tabs>
         </div>
+
+        {/* Floating Social Widget */}
+        <div className="fixed bottom-6 right-6 z-50">
+          <div className="bg-white border border-gray-200 rounded-none shadow-xl p-4 space-y-3 w-64">
+            <div className="flex items-center justify-between">
+              <h4 className="font-medium text-black text-sm tracking-wider uppercase">Style Community</h4>
+              <button className="text-gray-500 hover:text-black">
+                <Globe className="w-4 h-4" />
+              </button>
+            </div>
+            
+            <div className="space-y-2">
+              <div className="flex items-center space-x-3 text-sm">
+                <div className="w-8 h-8 bg-gradient-to-r from-pink-400 to-purple-500 rounded-full flex items-center justify-center">
+                  <span className="text-white text-xs font-medium">SF</span>
+                </div>
+                <div className="flex-1">
+                  <p className="text-black font-medium">Sarah F. just liked this outfit</p>
+                  <p className="text-gray-500 text-xs">2 minutes ago</p>
+                </div>
+              </div>
+              
+              <div className="flex items-center space-x-3 text-sm">
+                <div className="w-8 h-8 bg-gradient-to-r from-blue-400 to-cyan-500 rounded-full flex items-center justify-center">
+                  <span className="text-white text-xs font-medium">MR</span>
+                </div>
+                <div className="flex-1">
+                  <p className="text-black font-medium">Maria R. saved 3 outfits</p>
+                  <p className="text-gray-500 text-xs">5 minutes ago</p>
+                </div>
+              </div>
+            </div>
+            
+            <div className="pt-3 border-t border-gray-200">
+              <div className="flex items-center justify-between text-xs text-gray-500">
+                <span>1,247 people online</span>
+                <div className="flex items-center space-x-1">
+                  <div className="w-2 h-2 bg-green-500 rounded-full"></div>
+                  <span>Live</span>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        {/* AI Styling Assistant Panel */}
+        {aiStylist && (
+          <div className="fixed bottom-6 left-6 z-50 max-w-sm">
+            <div className="bg-gradient-to-br from-purple-600 to-pink-600 text-white rounded-none shadow-2xl p-6">
+              <div className="flex items-center space-x-3 mb-4">
+                <div className="w-10 h-10 bg-white/20 rounded-full flex items-center justify-center">
+                  <Sparkles className="w-6 h-6" />
+                </div>
+                <div>
+                  <h3 className="font-medium">Style Assistant</h3>
+                  <p className="text-sm opacity-90">AI-powered recommendations</p>
+                </div>
+              </div>
+              
+              <div className="space-y-3">
+                <div className="bg-white/10 rounded-none p-3">
+                  <p className="text-sm font-medium mb-1">Perfect Match Found!</p>
+                  <p className="text-xs opacity-90">Based on your style preferences, you'd love Kim's latest Bottega Veneta look</p>
+                </div>
+                
+                <div className="bg-white/10 rounded-none p-3">
+                  <p className="text-sm font-medium mb-1">Trend Alert</p>
+                  <p className="text-xs opacity-90">Oversized blazers are trending 47% higher this week</p>
+                </div>
+              </div>
+              
+              <div className="flex items-center space-x-2 mt-4">
+                <Button size="sm" className="bg-white text-purple-600 hover:bg-gray-100 rounded-none flex-1">
+                  View All
+                </Button>
+                <Button size="sm" variant="outline" className="border-white text-white hover:bg-white hover:text-purple-600 rounded-none">
+                  <Gift className="w-4 h-4" />
+                </Button>
+              </div>
+            </div>
+          </div>
+        )}
       </div>
     </div>
   );
