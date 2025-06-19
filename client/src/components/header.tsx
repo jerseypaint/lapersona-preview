@@ -74,6 +74,8 @@ export default function Header({ onSearch }: HeaderProps) {
     ],
     "Social & Community": [
       { name: "Social Feed", path: "/social-feed" },
+      { name: "Chat Rooms", path: "/chat-rooms" },
+      { name: "Live Streams", path: "/live-streams" },
       { name: "Challenges", path: "/social-fashion-challenges" },
       { name: "Price Alerts", path: "/price-alerts" },
       { name: "Wishlist", path: "/wishlist" },
