@@ -228,37 +228,45 @@ export function LiveStream() {
                   }`}
                   onClick={() => handleStreamSelection(stream.id)}
                 >
-                  <div className="flex gap-3 p-2">
+                  <div className="flex items-start gap-3 p-3">
                     {/* Thumbnail */}
                     <div className="relative flex-shrink-0">
-                      <div className="w-24 h-16 bg-gray-200 rounded-md overflow-hidden">
+                      <div className="w-20 h-14 bg-gray-100 rounded-md overflow-hidden border border-gray-200">
                         <img
                           src={stream.thumbnailUrl}
                           alt={stream.title}
                           className="w-full h-full object-cover"
+                          onError={(e) => {
+                            const target = e.target as HTMLImageElement;
+                            target.style.display = 'none';
+                            target.parentElement!.style.background = 'linear-gradient(135deg, #f3f4f6 0%, #e5e7eb 100%)';
+                            target.parentElement!.innerHTML = '<div class="w-full h-full flex items-center justify-center"><div class="w-6 h-6 bg-gray-400 rounded"></div></div>';
+                          }}
                         />
                       </div>
                       {stream.isLive && (
-                        <div className="absolute -top-1 -left-1">
-                          <Badge className="bg-red-600 text-white text-xs px-1.5 py-0.5 rounded">
+                        <div className="absolute -top-1.5 -left-1.5">
+                          <Badge className="bg-red-600 text-white text-xs px-1.5 py-0.5 rounded shadow-sm">
                             <Radio className="h-2.5 w-2.5 mr-1" />
                             LIVE
                           </Badge>
                         </div>
                       )}
-                      <div className="absolute bottom-1 right-1 bg-black bg-opacity-75 text-white text-xs px-1.5 py-0.5 rounded">
+                      <div className="absolute bottom-0.5 right-0.5 bg-black bg-opacity-80 text-white text-xs px-1.5 py-0.5 rounded">
                         {formatDuration(stream.duration)}
                       </div>
                     </div>
                     
                     {/* Content */}
-                    <div className="flex-1 min-w-0 py-1">
-                      <h4 className="font-medium text-sm leading-tight mb-1.5 line-clamp-2 text-gray-900">
-                        {stream.title}
-                      </h4>
+                    <div className="flex-1 min-w-0 flex flex-col justify-start">
+                      <div className="mb-2">
+                        <h4 className="font-medium text-sm leading-tight line-clamp-2 text-gray-900 mb-1">
+                          {stream.title}
+                        </h4>
+                      </div>
                       
-                      <div className="flex items-center gap-1.5 mb-1.5">
-                        <Avatar className="w-4 h-4">
+                      <div className="flex items-center gap-1.5 mb-2">
+                        <Avatar className="w-4 h-4 flex-shrink-0">
                           <AvatarImage src={stream.streamer.avatar} />
                           <AvatarFallback className="text-xs bg-gray-300 text-gray-700">
                             {stream.streamer.username[0]}
