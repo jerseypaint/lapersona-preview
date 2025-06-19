@@ -2056,6 +2056,403 @@ export async function registerRoutes(app: Express): Promise<Server> {
     }
   });
 
+  // Designer Showcase APIs
+  app.get("/api/designers", async (req, res) => {
+    try {
+      const mockDesigners = [
+        {
+          id: "designer1",
+          name: "Maya Chen",
+          brand: "Ethereal Studio",
+          avatar: "/api/placeholder/64/64",
+          coverImage: "/api/placeholder/400/160",
+          bio: "Sustainable luxury fashion with Asian-inspired minimalism. Creating timeless pieces that honor tradition while embracing modern innovation.",
+          location: "New York, NY",
+          founded: "2021",
+          followers: 12500,
+          isVerified: true,
+          specialty: ["Sustainable Fashion", "Minimalism", "Luxury"],
+          socialMedia: {
+            instagram: "@etherealstudio",
+            website: "etherealstudio.com",
+            email: "hello@etherealstudio.com"
+          }
+        },
+        {
+          id: "designer2",
+          name: "Marcus Thompson",
+          brand: "Urban Roots",
+          avatar: "/api/placeholder/64/64",
+          coverImage: "/api/placeholder/400/160",
+          bio: "Street-inspired fashion meets high-end craftsmanship. Bringing urban culture to the runway with bold designs and premium materials.",
+          location: "Los Angeles, CA",
+          founded: "2020",
+          followers: 8900,
+          isVerified: false,
+          specialty: ["Streetwear", "Urban", "Contemporary"],
+          socialMedia: {
+            instagram: "@urbanrootsla",
+            website: "urbanroots.design"
+          }
+        },
+        {
+          id: "designer3",
+          name: "Isabella Rodriguez",
+          brand: "Maison Florette",
+          avatar: "/api/placeholder/64/64",
+          coverImage: "/api/placeholder/400/160",
+          bio: "Romantic couture with a modern twist. Each piece tells a story of femininity, elegance, and the beauty of handcrafted details.",
+          location: "Paris, France",
+          founded: "2019",
+          followers: 15300,
+          isVerified: true,
+          specialty: ["Haute Couture", "Romantic", "Handcrafted"],
+          socialMedia: {
+            instagram: "@maisonflorette",
+            website: "maisonflorette.fr",
+            email: "atelier@maisonflorette.fr"
+          }
+        },
+        {
+          id: "designer4",
+          name: "Alex Kim",
+          brand: "Neo Vintage",
+          avatar: "/api/placeholder/64/64",
+          coverImage: "/api/placeholder/400/160",
+          bio: "Reimagining vintage silhouettes with cutting-edge technology. Where nostalgic aesthetics meet contemporary functionality.",
+          location: "Seoul, South Korea",
+          founded: "2022",
+          followers: 6700,
+          isVerified: false,
+          specialty: ["Vintage Revival", "Tech Fashion", "Innovation"],
+          socialMedia: {
+            instagram: "@neovintageseoul",
+            website: "neovintage.kr"
+          }
+        },
+        {
+          id: "designer5",
+          name: "Sofia Andersson",
+          brand: "Nordic Minimal",
+          avatar: "/api/placeholder/64/64",
+          coverImage: "/api/placeholder/400/160",
+          bio: "Scandinavian design philosophy applied to fashion. Clean lines, functional beauty, and environmental consciousness.",
+          location: "Stockholm, Sweden",
+          founded: "2021",
+          followers: 11200,
+          isVerified: true,
+          specialty: ["Scandinavian Design", "Minimalism", "Eco-Friendly"],
+          socialMedia: {
+            instagram: "@nordicminimal",
+            website: "nordicminimal.se",
+            email: "hello@nordicminimal.se"
+          }
+        }
+      ];
+      
+      res.json(mockDesigners);
+    } catch (error) {
+      res.status(500).json({ message: "Failed to fetch designers" });
+    }
+  });
+
+  app.get("/api/collections", async (req, res) => {
+    try {
+      const { category, sort, search } = req.query;
+      
+      const mockCollections = [
+        {
+          id: "collection1",
+          designerId: "designer1",
+          title: "Ethereal Dawn SS24",
+          description: "A collection inspired by the first light of dawn, featuring flowing silhouettes and organic textures that celebrate the harmony between nature and human creativity.",
+          images: ["/api/placeholder/400/500", "/api/placeholder/400/500", "/api/placeholder/400/500"],
+          category: "ready-to-wear",
+          season: "Spring/Summer 2024",
+          priceRange: { min: 280, max: 1200 },
+          pieces: 24,
+          createdAt: new Date("2024-01-15"),
+          likes: 342,
+          views: 5600,
+          isLiked: false
+        },
+        {
+          id: "collection2",
+          designerId: "designer2",
+          title: "Street Symphony",
+          description: "Urban culture meets classical elegance in this bold collection that transforms street aesthetics into high-fashion statements.",
+          images: ["/api/placeholder/400/500", "/api/placeholder/400/500", "/api/placeholder/400/500"],
+          category: "ready-to-wear",
+          season: "Fall/Winter 2024",
+          priceRange: { min: 150, max: 800 },
+          pieces: 18,
+          createdAt: new Date("2024-02-01"),
+          likes: 567,
+          views: 8900,
+          isLiked: true
+        },
+        {
+          id: "collection3",
+          designerId: "designer3",
+          title: "Garden of Dreams",
+          description: "Couture pieces that capture the essence of a secret garden, with intricate embroidery and delicate details that tell stories of romance.",
+          images: ["/api/placeholder/400/500", "/api/placeholder/400/500", "/api/placeholder/400/500"],
+          category: "haute-couture",
+          season: "Spring/Summer 2024",
+          priceRange: { min: 2500, max: 8000 },
+          pieces: 12,
+          createdAt: new Date("2024-01-20"),
+          likes: 789,
+          views: 12300,
+          isLiked: false
+        },
+        {
+          id: "collection4",
+          designerId: "designer4",
+          title: "Retro Future",
+          description: "A fusion of 80s nostalgia and futuristic innovation, featuring smart fabrics and vintage-inspired cuts with modern functionality.",
+          images: ["/api/placeholder/400/500", "/api/placeholder/400/500", "/api/placeholder/400/500"],
+          category: "ready-to-wear",
+          season: "Fall/Winter 2024",
+          priceRange: { min: 200, max: 950 },
+          pieces: 20,
+          createdAt: new Date("2024-02-10"),
+          likes: 423,
+          views: 6700,
+          isLiked: false
+        },
+        {
+          id: "collection5",
+          designerId: "designer5",
+          title: "Arctic Minimalism",
+          description: "Clean, functional designs inspired by the stark beauty of the Arctic landscape. Each piece embodies Scandinavian values of simplicity and sustainability.",
+          images: ["/api/placeholder/400/500", "/api/placeholder/400/500", "/api/placeholder/400/500"],
+          category: "ready-to-wear",
+          season: "Fall/Winter 2024",
+          priceRange: { min: 180, max: 650 },
+          pieces: 16,
+          createdAt: new Date("2024-01-25"),
+          likes: 298,
+          views: 4500,
+          isLiked: true
+        },
+        {
+          id: "collection6",
+          designerId: "designer1",
+          title: "Zen Accessories",
+          description: "Mindfully crafted accessories that complement the modern wardrobe with purposeful design and sustainable materials.",
+          images: ["/api/placeholder/400/500", "/api/placeholder/400/500", "/api/placeholder/400/500"],
+          category: "accessories",
+          season: "Timeless",
+          priceRange: { min: 85, max: 350 },
+          pieces: 15,
+          createdAt: new Date("2024-02-05"),
+          likes: 156,
+          views: 2800,
+          isLiked: false
+        }
+      ];
+      
+      res.json(mockCollections);
+    } catch (error) {
+      res.status(500).json({ message: "Failed to fetch collections" });
+    }
+  });
+
+  app.get("/api/funding-campaigns", async (req, res) => {
+    try {
+      const mockCampaigns = [
+        {
+          id: "campaign1",
+          designerId: "designer1",
+          title: "Sustainable Production Facility",
+          description: "Help us build our own eco-friendly production facility to create beautiful fashion while minimizing environmental impact. This facility will feature solar power, water recycling systems, and zero-waste production methods.",
+          goalAmount: 75000,
+          currentAmount: 42300,
+          currency: "USD",
+          deadline: new Date("2024-12-31"),
+          backers: 234,
+          status: "active",
+          rewards: [
+            {
+              amount: 50,
+              title: "Supporter Package",
+              description: "Exclusive thank you card + behind-the-scenes updates",
+              estimated_delivery: "March 2024",
+              backers: 45
+            },
+            {
+              amount: 150,
+              title: "Early Bird Collection",
+              description: "First access to our upcoming collection + 20% discount",
+              estimated_delivery: "June 2024",
+              backers: 89
+            },
+            {
+              amount: 500,
+              title: "Designer Experience",
+              description: "Private studio tour + custom piece consultation",
+              estimated_delivery: "September 2024",
+              backers: 12
+            }
+          ],
+          updates: [
+            {
+              id: "update1",
+              title: "50% Funding Milestone Reached!",
+              content: "Thanks to your incredible support, we've reached 50% of our funding goal! Here's what we've accomplished so far and what's next...",
+              date: new Date("2024-06-10"),
+              images: ["/api/placeholder/600/400"]
+            },
+            {
+              id: "update2",
+              title: "Facility Design Finalized",
+              content: "We're excited to share the final designs for our sustainable production facility. Take a look at the innovative features we're implementing...",
+              date: new Date("2024-05-15"),
+              images: ["/api/placeholder/600/400", "/api/placeholder/600/400"]
+            }
+          ]
+        },
+        {
+          id: "campaign2",
+          designerId: "designer2",
+          title: "Urban Roots Fashion Week Debut",
+          description: "Support our debut at New York Fashion Week! Help us create an unforgettable runway show that showcases street culture's influence on high fashion.",
+          goalAmount: 25000,
+          currentAmount: 18750,
+          currency: "USD",
+          deadline: new Date("2024-08-15"),
+          backers: 156,
+          status: "active",
+          rewards: [
+            {
+              amount: 75,
+              title: "Show Supporter",
+              description: "Livestream access + exclusive merchandise",
+              estimated_delivery: "September 2024",
+              backers: 67
+            },
+            {
+              amount: 250,
+              title: "Front Row Experience",
+              description: "Fashion Week show tickets + meet & greet",
+              estimated_delivery: "September 2024",
+              backers: 23
+            },
+            {
+              amount: 1000,
+              title: "VIP Backstage Pass",
+              description: "Backstage access + signed collection piece",
+              estimated_delivery: "September 2024",
+              backers: 5
+            }
+          ],
+          updates: [
+            {
+              id: "update3",
+              title: "Venue Confirmed!",
+              content: "We're thrilled to announce that our Fashion Week show will take place at the iconic Lincoln Center. Here's what you can expect...",
+              date: new Date("2024-06-05")
+            }
+          ]
+        },
+        {
+          id: "campaign3",
+          designerId: "designer3",
+          title: "Artisan Training Program",
+          description: "Help us establish a training program for young artisans to learn traditional embroidery and couture techniques, preserving these crafts for future generations.",
+          goalAmount: 50000,
+          currentAmount: 50000,
+          currency: "USD",
+          deadline: new Date("2024-07-01"),
+          backers: 312,
+          status: "funded",
+          rewards: [
+            {
+              amount: 100,
+              title: "Craft Supporter",
+              description: "Handwritten thank you + progress updates",
+              estimated_delivery: "August 2024",
+              backers: 128
+            },
+            {
+              amount: 300,
+              title: "Artisan Collection",
+              description: "Limited edition piece made by program graduates",
+              estimated_delivery: "December 2024",
+              backers: 67
+            }
+          ],
+          updates: [
+            {
+              id: "update4",
+              title: "Goal Achieved - Program Launching!",
+              content: "Thanks to your amazing support, we've reached our funding goal! The artisan training program will officially launch next month...",
+              date: new Date("2024-06-01")
+            }
+          ]
+        }
+      ];
+      
+      res.json(mockCampaigns);
+    } catch (error) {
+      res.status(500).json({ message: "Failed to fetch funding campaigns" });
+    }
+  });
+
+  app.post("/api/collections/:collectionId/like", async (req, res) => {
+    try {
+      const { collectionId } = req.params;
+      
+      res.json({ success: true, liked: true, collectionId });
+    } catch (error) {
+      res.status(500).json({ message: "Failed to like collection" });
+    }
+  });
+
+  app.post("/api/funding-campaigns/:campaignId/fund", async (req, res) => {
+    try {
+      const { campaignId } = req.params;
+      const { amount, rewardId } = req.body;
+      
+      res.json({ 
+        success: true, 
+        campaignId, 
+        amount, 
+        rewardId, 
+        transactionId: `txn_${Date.now()}` 
+      });
+    } catch (error) {
+      res.status(500).json({ message: "Failed to process funding" });
+    }
+  });
+
+  app.post("/api/collections", async (req, res) => {
+    try {
+      const { title, description, category, season, images, priceRange } = req.body;
+      
+      const newCollection = {
+        id: `collection_${Date.now()}`,
+        designerId: "current_user",
+        title,
+        description,
+        images: images || ["/api/placeholder/400/500"],
+        category,
+        season,
+        priceRange,
+        pieces: 1,
+        createdAt: new Date(),
+        likes: 0,
+        views: 0,
+        isLiked: false
+      };
+      
+      res.json(newCollection);
+    } catch (error) {
+      res.status(500).json({ message: "Failed to create collection" });
+    }
+  });
+
   // Market Intelligence and Trend Analysis APIs
   app.get("/api/analytics/trends", isAuthenticated, async (req: any, res) => {
     try {

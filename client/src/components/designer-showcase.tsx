@@ -1,0 +1,579 @@
+import { useState, useEffect } from "react";
+import { useQuery, useMutation, useQueryClient } from "@tanstack/react-query";
+import { Button } from "@/components/ui/button";
+import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
+import { Input } from "@/components/ui/input";
+import { Textarea } from "@/components/ui/textarea";
+import { Badge } from "@/components/ui/badge";
+import { Avatar, AvatarFallback, AvatarImage } from "@/components/ui/avatar";
+import { Progress } from "@/components/ui/progress";
+import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
+import { Dialog, DialogContent, DialogHeader, DialogTitle, DialogTrigger } from "@/components/ui/dialog";
+import { 
+  Heart, Share2, Eye, DollarSign, Calendar, MapPin, Users, 
+  Star, TrendingUp, Award, Bookmark, Filter, Search,
+  Upload, Image as ImageIcon, Video, Play, Pause,
+  MessageCircle, ThumbsUp, Target, Clock, CheckCircle
+} from "lucide-react";
+
+interface Designer {
+  id: string;
+  name: string;
+  brand: string;
+  avatar: string;
+  coverImage: string;
+  bio: string;
+  location: string;
+  founded: string;
+  followers: number;
+  isVerified: boolean;
+  specialty: string[];
+  socialMedia: {
+    instagram?: string;
+    website?: string;
+    email?: string;
+  };
+}
+
+interface Collection {
+  id: string;
+  designerId: string;
+  title: string;
+  description: string;
+  images: string[];
+  video?: string;
+  category: 'ready-to-wear' | 'haute-couture' | 'accessories' | 'footwear' | 'jewelry';
+  season: string;
+  priceRange: { min: number; max: number };
+  pieces: number;
+  createdAt: Date;
+  likes: number;
+  views: number;
+  isLiked?: boolean;
+}
+
+interface FundingCampaign {
+  id: string;
+  designerId: string;
+  title: string;
+  description: string;
+  goalAmount: number;
+  currentAmount: number;
+  currency: string;
+  deadline: Date | string;
+  backers: number;
+  status: 'active' | 'funded' | 'expired';
+  rewards: Array<{
+    amount: number;
+    title: string;
+    description: string;
+    estimated_delivery: string;
+    backers: number;
+  }>;
+  updates: Array<{
+    id: string;
+    title: string;
+    content: string;
+    date: Date | string;
+    images?: string[];
+  }>;
+}
+
+const CATEGORIES = [
+  { id: 'all', name: 'All Categories', count: 234 },
+  { id: 'ready-to-wear', name: 'Ready-to-Wear', count: 89 },
+  { id: 'haute-couture', name: 'Haute Couture', count: 23 },
+  { id: 'accessories', name: 'Accessories', count: 67 },
+  { id: 'footwear', name: 'Footwear', count: 34 },
+  { id: 'jewelry', name: 'Jewelry', count: 21 }
+];
+
+const SORT_OPTIONS = [
+  { id: 'trending', name: 'Trending' },
+  { id: 'newest', name: 'Newest' },
+  { id: 'funding', name: 'Most Funded' },
+  { id: 'popular', name: 'Most Popular' }
+];
+
+export function DesignerShowcase() {
+  const [selectedCategory, setSelectedCategory] = useState('all');
+  const [sortBy, setSortBy] = useState('trending');
+  const [searchQuery, setSearchQuery] = useState('');
+  const [selectedTab, setSelectedTab] = useState('collections');
+  const [showCreateDialog, setShowCreateDialog] = useState(false);
+  const queryClient = useQueryClient();
+
+  const { data: designers, isLoading: designersLoading } = useQuery({
+    queryKey: ["/api/designers"],
+    select: (data) => data as Designer[]
+  });
+
+  const { data: collections, isLoading: collectionsLoading } = useQuery({
+    queryKey: ["/api/collections", selectedCategory, sortBy, searchQuery],
+    select: (data) => data as Collection[]
+  });
+
+  const { data: campaigns, isLoading: campaignsLoading } = useQuery({
+    queryKey: ["/api/funding-campaigns"],
+    select: (data) => data as FundingCampaign[]
+  });
+
+  const likeMutation = useMutation({
+    mutationFn: (collectionId: string) =>
+      fetch(`/api/collections/${collectionId}/like`, {
+        method: 'POST',
+      }).then(res => res.json()),
+    onSuccess: () => {
+      queryClient.invalidateQueries({ queryKey: ["/api/collections"] });
+    },
+  });
+
+  const fundMutation = useMutation({
+    mutationFn: ({ campaignId, amount, rewardId }: { campaignId: string; amount: number; rewardId?: string }) =>
+      fetch(`/api/funding-campaigns/${campaignId}/fund`, {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ amount, rewardId }),
+      }).then(res => res.json()),
+    onSuccess: () => {
+      queryClient.invalidateQueries({ queryKey: ["/api/funding-campaigns"] });
+    },
+  });
+
+  const handleLike = (collectionId: string) => {
+    likeMutation.mutate(collectionId);
+  };
+
+  const handleFund = (campaignId: string, amount: number, rewardId?: string) => {
+    fundMutation.mutate({ campaignId, amount, rewardId });
+  };
+
+  const formatCurrency = (amount: number, currency: string = 'USD') => {
+    return new Intl.NumberFormat('en-US', {
+      style: 'currency',
+      currency: currency,
+    }).format(amount);
+  };
+
+  const calculateDaysLeft = (deadline: Date | string) => {
+    const now = new Date();
+    const deadlineDate = typeof deadline === 'string' ? new Date(deadline) : deadline;
+    const timeLeft = deadlineDate.getTime() - now.getTime();
+    return Math.ceil(timeLeft / (1000 * 60 * 60 * 24));
+  };
+
+  const getFundingProgress = (current: number, goal: number) => {
+    return Math.min((current / goal) * 100, 100);
+  };
+
+  return (
+    <div className="max-w-7xl mx-auto p-6 space-y-6">
+      {/* Header */}
+      <div className="flex items-center justify-between">
+        <div>
+          <h1 className="text-3xl font-light tracking-wide">Designer Showcase</h1>
+          <p className="text-gray-600 mt-1">Discover emerging designers and support their creative journey</p>
+        </div>
+        <div className="flex items-center space-x-3">
+          <Button variant="outline">
+            <Filter className="h-4 w-4 mr-2" />
+            Filters
+          </Button>
+          <Dialog open={showCreateDialog} onOpenChange={setShowCreateDialog}>
+            <DialogTrigger asChild>
+              <Button className="bg-black text-white hover:bg-gray-800">
+                <Upload className="h-4 w-4 mr-2" />
+                Submit Collection
+              </Button>
+            </DialogTrigger>
+            <DialogContent className="max-w-2xl">
+              <DialogHeader>
+                <DialogTitle>Submit Your Collection</DialogTitle>
+              </DialogHeader>
+              <div className="space-y-4">
+                <div>
+                  <label className="text-sm font-medium">Collection Title</label>
+                  <Input placeholder="Enter collection name" />
+                </div>
+                <div>
+                  <label className="text-sm font-medium">Description</label>
+                  <Textarea placeholder="Describe your collection..." rows={3} />
+                </div>
+                <div className="grid grid-cols-2 gap-4">
+                  <div>
+                    <label className="text-sm font-medium">Category</label>
+                    <select className="w-full p-2 border rounded-md">
+                      <option>Ready-to-Wear</option>
+                      <option>Haute Couture</option>
+                      <option>Accessories</option>
+                      <option>Footwear</option>
+                      <option>Jewelry</option>
+                    </select>
+                  </div>
+                  <div>
+                    <label className="text-sm font-medium">Season</label>
+                    <Input placeholder="e.g. Spring/Summer 2024" />
+                  </div>
+                </div>
+                <div>
+                  <label className="text-sm font-medium">Upload Images</label>
+                  <div className="border-2 border-dashed border-gray-300 rounded-lg p-8 text-center">
+                    <ImageIcon className="h-12 w-12 mx-auto text-gray-400 mb-4" />
+                    <p className="text-gray-500">Drag and drop images or click to browse</p>
+                    <Button variant="outline" className="mt-2">
+                      Choose Files
+                    </Button>
+                  </div>
+                </div>
+                <div className="flex justify-end space-x-3">
+                  <Button variant="outline" onClick={() => setShowCreateDialog(false)}>
+                    Cancel
+                  </Button>
+                  <Button className="bg-black text-white">
+                    Submit Collection
+                  </Button>
+                </div>
+              </div>
+            </DialogContent>
+          </Dialog>
+        </div>
+      </div>
+
+      {/* Search and Filters */}
+      <div className="flex items-center justify-between space-x-4">
+        <div className="flex-1 max-w-md">
+          <div className="relative">
+            <Search className="absolute left-3 top-1/2 transform -translate-y-1/2 text-gray-400 h-4 w-4" />
+            <Input
+              placeholder="Search designers, collections..."
+              value={searchQuery}
+              onChange={(e) => setSearchQuery(e.target.value)}
+              className="pl-10"
+            />
+          </div>
+        </div>
+        <div className="flex items-center space-x-4">
+          <select
+            value={sortBy}
+            onChange={(e) => setSortBy(e.target.value)}
+            className="p-2 border rounded-md"
+          >
+            {SORT_OPTIONS.map(option => (
+              <option key={option.id} value={option.id}>{option.name}</option>
+            ))}
+          </select>
+        </div>
+      </div>
+
+      {/* Categories */}
+      <div className="flex items-center space-x-4 overflow-x-auto">
+        {CATEGORIES.map((category) => (
+          <Button
+            key={category.id}
+            variant={selectedCategory === category.id ? "default" : "outline"}
+            onClick={() => setSelectedCategory(category.id)}
+            className={`whitespace-nowrap ${
+              selectedCategory === category.id ? "bg-black text-white" : ""
+            }`}
+          >
+            {category.name}
+            <Badge variant="secondary" className="ml-2">
+              {category.count}
+            </Badge>
+          </Button>
+        ))}
+      </div>
+
+      {/* Main Content Tabs */}
+      <Tabs value={selectedTab} onValueChange={setSelectedTab}>
+        <TabsList className="grid w-full grid-cols-3">
+          <TabsTrigger value="collections">Collections</TabsTrigger>
+          <TabsTrigger value="designers">Designers</TabsTrigger>
+          <TabsTrigger value="funding">Funding Campaigns</TabsTrigger>
+        </TabsList>
+
+        {/* Collections Tab */}
+        <TabsContent value="collections" className="space-y-6">
+          {collectionsLoading ? (
+            <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+              {[...Array(6)].map((_, index) => (
+                <Card key={index} className="animate-pulse">
+                  <div className="h-64 bg-gray-200 rounded-t-lg"></div>
+                  <CardContent className="p-4">
+                    <div className="h-4 bg-gray-200 rounded mb-2"></div>
+                    <div className="h-3 bg-gray-200 rounded mb-4"></div>
+                    <div className="flex justify-between">
+                      <div className="h-3 bg-gray-200 rounded w-16"></div>
+                      <div className="h-3 bg-gray-200 rounded w-20"></div>
+                    </div>
+                  </CardContent>
+                </Card>
+              ))}
+            </div>
+          ) : (
+            <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+              {collections?.map((collection) => (
+                <Card key={collection.id} className="overflow-hidden hover:shadow-lg transition-shadow">
+                  <div className="relative">
+                    <img
+                      src={collection.images[0]}
+                      alt={collection.title}
+                      className="w-full h-64 object-cover"
+                    />
+                    <div className="absolute top-4 right-4 flex space-x-2">
+                      <Badge className="bg-black/80 text-white">
+                        {collection.category.replace('-', ' ')}
+                      </Badge>
+                    </div>
+                    <div className="absolute bottom-4 left-4 right-4">
+                      <div className="flex items-center space-x-2 text-white text-sm">
+                        <Eye className="h-4 w-4" />
+                        <span>{collection.views.toLocaleString()}</span>
+                        <Heart className="h-4 w-4 ml-2" />
+                        <span>{collection.likes.toLocaleString()}</span>
+                      </div>
+                    </div>
+                  </div>
+                  
+                  <CardContent className="p-4">
+                    <div className="flex items-center space-x-3 mb-3">
+                      <Avatar className="w-8 h-8">
+                        <AvatarImage src={`/api/placeholder/32/32`} />
+                        <AvatarFallback>D</AvatarFallback>
+                      </Avatar>
+                      <div>
+                        <p className="font-medium text-sm">Designer Name</p>
+                        <p className="text-xs text-gray-600">{collection.season}</p>
+                      </div>
+                    </div>
+                    
+                    <h3 className="font-semibold mb-2">{collection.title}</h3>
+                    <p className="text-gray-600 text-sm mb-3 line-clamp-2">{collection.description}</p>
+                    
+                    <div className="flex items-center justify-between">
+                      <div className="text-sm text-gray-600">
+                        {formatCurrency(collection.priceRange.min)} - {formatCurrency(collection.priceRange.max)}
+                      </div>
+                      <div className="flex items-center space-x-2">
+                        <Button
+                          variant="ghost"
+                          size="sm"
+                          onClick={() => handleLike(collection.id)}
+                          className={collection.isLiked ? "text-red-500" : ""}
+                        >
+                          <Heart className={`h-4 w-4 ${collection.isLiked ? 'fill-current' : ''}`} />
+                        </Button>
+                        <Button variant="ghost" size="sm">
+                          <Share2 className="h-4 w-4" />
+                        </Button>
+                        <Button variant="ghost" size="sm">
+                          <Bookmark className="h-4 w-4" />
+                        </Button>
+                      </div>
+                    </div>
+                  </CardContent>
+                </Card>
+              ))}
+            </div>
+          )}
+        </TabsContent>
+
+        {/* Designers Tab */}
+        <TabsContent value="designers" className="space-y-6">
+          {designersLoading ? (
+            <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+              {[...Array(6)].map((_, index) => (
+                <Card key={index} className="animate-pulse">
+                  <div className="h-32 bg-gray-200"></div>
+                  <CardContent className="p-4">
+                    <div className="flex items-center space-x-3 mb-3">
+                      <div className="w-12 h-12 bg-gray-200 rounded-full"></div>
+                      <div className="flex-1">
+                        <div className="h-4 bg-gray-200 rounded mb-1"></div>
+                        <div className="h-3 bg-gray-200 rounded"></div>
+                      </div>
+                    </div>
+                    <div className="h-3 bg-gray-200 rounded mb-2"></div>
+                    <div className="h-3 bg-gray-200 rounded"></div>
+                  </CardContent>
+                </Card>
+              ))}
+            </div>
+          ) : (
+            <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+              {designers?.map((designer) => (
+                <Card key={designer.id} className="overflow-hidden hover:shadow-lg transition-shadow">
+                  <div className="relative">
+                    <img
+                      src={designer.coverImage}
+                      alt={designer.brand}
+                      className="w-full h-32 object-cover"
+                    />
+                    {designer.isVerified && (
+                      <Badge className="absolute top-3 right-3 bg-blue-600 text-white">
+                        <CheckCircle className="h-3 w-3 mr-1" />
+                        Verified
+                      </Badge>
+                    )}
+                  </div>
+                  
+                  <CardContent className="p-4">
+                    <div className="flex items-center space-x-3 mb-3">
+                      <Avatar className="w-12 h-12">
+                        <AvatarImage src={designer.avatar} />
+                        <AvatarFallback>{designer.name[0]}</AvatarFallback>
+                      </Avatar>
+                      <div className="flex-1">
+                        <h3 className="font-semibold">{designer.name}</h3>
+                        <p className="text-sm text-gray-600">{designer.brand}</p>
+                      </div>
+                    </div>
+                    
+                    <p className="text-gray-600 text-sm mb-3 line-clamp-2">{designer.bio}</p>
+                    
+                    <div className="flex items-center justify-between text-xs text-gray-500 mb-3">
+                      <div className="flex items-center">
+                        <MapPin className="h-3 w-3 mr-1" />
+                        {designer.location}
+                      </div>
+                      <div className="flex items-center">
+                        <Calendar className="h-3 w-3 mr-1" />
+                        Est. {designer.founded}
+                      </div>
+                    </div>
+                    
+                    <div className="flex flex-wrap gap-1 mb-3">
+                      {designer.specialty.slice(0, 2).map((spec, index) => (
+                        <Badge key={index} variant="outline" className="text-xs">
+                          {spec}
+                        </Badge>
+                      ))}
+                      {designer.specialty.length > 2 && (
+                        <Badge variant="outline" className="text-xs">
+                          +{designer.specialty.length - 2}
+                        </Badge>
+                      )}
+                    </div>
+                    
+                    <div className="flex items-center justify-between">
+                      <div className="flex items-center text-sm text-gray-600">
+                        <Users className="h-4 w-4 mr-1" />
+                        {designer.followers.toLocaleString()} followers
+                      </div>
+                      <div className="flex space-x-2">
+                        <Button size="sm" variant="outline">
+                          <Heart className="h-3 w-3 mr-1" />
+                          Follow
+                        </Button>
+                        <Button size="sm" className="bg-black text-white">
+                          View
+                        </Button>
+                      </div>
+                    </div>
+                  </CardContent>
+                </Card>
+              ))}
+            </div>
+          )}
+        </TabsContent>
+
+        {/* Funding Campaigns Tab */}
+        <TabsContent value="funding" className="space-y-6">
+          {campaignsLoading ? (
+            <div className="grid grid-cols-1 lg:grid-cols-2 gap-6">
+              {[...Array(4)].map((_, index) => (
+                <Card key={index} className="animate-pulse">
+                  <CardContent className="p-6">
+                    <div className="h-6 bg-gray-200 rounded mb-4"></div>
+                    <div className="h-4 bg-gray-200 rounded mb-4"></div>
+                    <div className="h-3 bg-gray-200 rounded mb-4"></div>
+                    <div className="h-4 bg-gray-200 rounded"></div>
+                  </CardContent>
+                </Card>
+              ))}
+            </div>
+          ) : (
+            <div className="grid grid-cols-1 lg:grid-cols-2 gap-6">
+              {campaigns?.map((campaign) => (
+                <Card key={campaign.id} className="overflow-hidden hover:shadow-lg transition-shadow">
+                  <CardContent className="p-6">
+                    <div className="flex items-center justify-between mb-4">
+                      <div className="flex items-center space-x-3">
+                        <Avatar className="w-10 h-10">
+                          <AvatarImage src={`/api/placeholder/40/40`} />
+                          <AvatarFallback>D</AvatarFallback>
+                        </Avatar>
+                        <div>
+                          <h3 className="font-semibold">{campaign.title}</h3>
+                          <p className="text-sm text-gray-600">Designer Brand</p>
+                        </div>
+                      </div>
+                      <Badge 
+                        className={
+                          campaign.status === 'active' ? 'bg-green-100 text-green-800' :
+                          campaign.status === 'funded' ? 'bg-blue-100 text-blue-800' :
+                          'bg-gray-100 text-gray-800'
+                        }
+                      >
+                        {campaign.status}
+                      </Badge>
+                    </div>
+                    
+                    <p className="text-gray-600 text-sm mb-4 line-clamp-3">{campaign.description}</p>
+                    
+                    {/* Funding Progress */}
+                    <div className="mb-4">
+                      <div className="flex justify-between text-sm mb-2">
+                        <span className="font-medium">
+                          {formatCurrency(campaign.currentAmount, campaign.currency)} raised
+                        </span>
+                        <span className="text-gray-600">
+                          of {formatCurrency(campaign.goalAmount, campaign.currency)}
+                        </span>
+                      </div>
+                      <Progress value={getFundingProgress(campaign.currentAmount, campaign.goalAmount)} className="h-2" />
+                      <div className="flex justify-between text-xs text-gray-500 mt-2">
+                        <span>{Math.round(getFundingProgress(campaign.currentAmount, campaign.goalAmount))}% funded</span>
+                        <span>{calculateDaysLeft(campaign.deadline)} days left</span>
+                      </div>
+                    </div>
+                    
+                    {/* Stats */}
+                    <div className="grid grid-cols-3 gap-4 mb-4 text-center">
+                      <div>
+                        <div className="font-semibold text-lg">{campaign.backers}</div>
+                        <div className="text-xs text-gray-600">Backers</div>
+                      </div>
+                      <div>
+                        <div className="font-semibold text-lg">{campaign.rewards.length}</div>
+                        <div className="text-xs text-gray-600">Rewards</div>
+                      </div>
+                      <div>
+                        <div className="font-semibold text-lg">{campaign.updates.length}</div>
+                        <div className="text-xs text-gray-600">Updates</div>
+                      </div>
+                    </div>
+                    
+                    {/* Action Buttons */}
+                    <div className="flex space-x-3">
+                      <Button className="flex-1 bg-black text-white">
+                        <DollarSign className="h-4 w-4 mr-2" />
+                        Back This Project
+                      </Button>
+                      <Button variant="outline">
+                        <MessageCircle className="h-4 w-4" />
+                      </Button>
+                      <Button variant="outline">
+                        <Share2 className="h-4 w-4" />
+                      </Button>
+                    </div>
+                  </CardContent>
+                </Card>
+              ))}
+            </div>
+          )}
+        </TabsContent>
+      </Tabs>
+    </div>
+  );
+}
