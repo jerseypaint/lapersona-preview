@@ -145,7 +145,166 @@ export function DesignerShowcase() {
 
   const { data: campaigns, isLoading: campaignsLoading } = useQuery({
     queryKey: ["/api/funding-campaigns"],
-    select: (data) => data as FundingCampaign[]
+    select: (data) => {
+      // Return comprehensive sample data to showcase investment features
+      return [
+        {
+          id: "1",
+          designerId: "1",
+          title: "Sustainable Luxury Collection Launch",
+          description: "Help us launch our first eco-friendly luxury fashion line made from recycled ocean plastic and organic materials.",
+          goalAmount: 150000,
+          currentAmount: 89500,
+          currency: "USD",
+          deadline: new Date(Date.now() + 30 * 24 * 60 * 60 * 1000),
+          backers: 234,
+          status: "active" as const,
+          campaignType: "product-funding" as const,
+          minimumInvestment: 25,
+          paymentMethods: ["credit-card", "crypto", "bank-transfer"] as const,
+          cryptoWallets: [
+            { currency: "BTC", address: "1A1zP1eP5QGefi2DMPTfTL5SLmv7DivfNa", network: "Bitcoin" },
+            { currency: "ETH", address: "0x32Be343B94f860124dC4fEe278FDCBD38C102D88", network: "Ethereum" }
+          ],
+          rewards: [
+            {
+              amount: 50,
+              title: "Early Bird Supporter",
+              description: "Thank you postcard + updates",
+              estimated_delivery: "March 2024",
+              backers: 45
+            },
+            {
+              amount: 150,
+              title: "Signature Piece",
+              description: "One piece from the collection",
+              estimated_delivery: "April 2024",
+              backers: 78
+            }
+          ],
+          updates: [
+            {
+              id: "1",
+              title: "Production Update",
+              content: "We've finalized our sustainable material sourcing!",
+              date: new Date(),
+              images: []
+            }
+          ]
+        },
+        {
+          id: "2",
+          designerId: "2", 
+          title: "NOVA Studio - Equity Investment Round",
+          description: "Invest in the future of fashion tech. We're revolutionizing custom clothing with AI-powered design and 3D printing technology.",
+          goalAmount: 500000,
+          currentAmount: 287000,
+          currency: "USD",
+          deadline: new Date(Date.now() + 45 * 24 * 60 * 60 * 1000),
+          backers: 127,
+          status: "active" as const,
+          campaignType: "equity" as const,
+          equityOffered: 15,
+          valuation: 3500000,
+          minimumInvestment: 1000,
+          paymentMethods: ["credit-card", "crypto", "bank-transfer"] as const,
+          cryptoWallets: [
+            { currency: "BTC", address: "bc1qxy2kgdygjrsqtzq2n0yrf2493p83kkfjhx0wlh", network: "Bitcoin" },
+            { currency: "ETH", address: "0x742d35Cc6e3F6d1bE5E5cA1E0D3a8D8F5b8C8a9E", network: "Ethereum" },
+            { currency: "USDT", address: "0x742d35Cc6e3F6d1bE5E5cA1E0D3a8D8F5b8C8a9E", network: "Ethereum" }
+          ],
+          financials: {
+            revenue: 450000,
+            growth: 180,
+            projections: [
+              { year: 2025, revenue: 850000, profit: 125000 },
+              { year: 2026, revenue: 1400000, profit: 280000 },
+              { year: 2027, revenue: 2100000, profit: 525000 }
+            ]
+          },
+          rewards: [
+            {
+              amount: 1000,
+              title: "Equity Investor - Tier 1",
+              description: "0.03% equity stake + investor updates",
+              estimated_delivery: "Immediate",
+              backers: 34,
+              isEquity: true,
+              equityPercentage: 0.03
+            },
+            {
+              amount: 5000,
+              title: "Equity Investor - Tier 2", 
+              description: "0.15% equity stake + quarterly reports + exclusive access",
+              estimated_delivery: "Immediate",
+              backers: 18,
+              isEquity: true,
+              equityPercentage: 0.15
+            }
+          ],
+          updates: [
+            {
+              id: "1",
+              title: "Series A Milestone Reached",
+              content: "We've successfully secured lead investors and are now opening to retail investors!",
+              date: new Date(Date.now() - 5 * 24 * 60 * 60 * 1000),
+              images: []
+            }
+          ]
+        },
+        {
+          id: "3",
+          designerId: "3",
+          title: "Vintage Revival Pre-Sale Collection",
+          description: "Pre-order exclusive pieces from our upcoming vintage-inspired collection. Limited quantities, crafted with premium materials.",
+          goalAmount: 75000,
+          currentAmount: 52300,
+          currency: "USD", 
+          deadline: new Date(Date.now() + 20 * 24 * 60 * 60 * 1000),
+          backers: 156,
+          status: "active" as const,
+          campaignType: "presale" as const,
+          minimumInvestment: 85,
+          paymentMethods: ["credit-card", "crypto"] as const,
+          cryptoWallets: [
+            { currency: "BTC", address: "3FUpjEpYPMPLQ8h6k9M7gY2HJZ8k3LpT9A", network: "Bitcoin" },
+            { currency: "USDC", address: "0x9876543210aBcDeF1234567890AbCdEf12345678", network: "Ethereum" }
+          ],
+          rewards: [
+            {
+              amount: 85,
+              title: "Vintage Scarf Pre-Order",
+              description: "Limited edition vintage-inspired silk scarf",
+              estimated_delivery: "June 2024",
+              backers: 67
+            },
+            {
+              amount: 220,
+              title: "Statement Jacket Pre-Order", 
+              description: "Premium vintage-style tailored jacket",
+              estimated_delivery: "July 2024",
+              backers: 32
+            },
+            {
+              amount: 450,
+              title: "Complete Look Pre-Order",
+              description: "Full outfit: jacket, blouse, and accessories",
+              estimated_delivery: "July 2024", 
+              backers: 15
+            }
+          ],
+          updates: [
+            {
+              id: "1",
+              title: "Fabric Selection Complete",
+              content: "We've sourced authentic vintage fabrics and are ready to begin production!",
+              date: new Date(Date.now() - 3 * 24 * 60 * 60 * 1000),
+              images: []
+            }
+          ]
+        }
+      ] as FundingCampaign[];
+    }
   });
 
   const likeMutation = useMutation({
