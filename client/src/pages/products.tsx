@@ -121,44 +121,40 @@ export default function Products() {
       <Header onSearch={handleSearch} />
       
       {/* Hero Section */}
-      <div className="holographic-bg text-white py-20 relative overflow-hidden">
-        <div className="absolute inset-0 bg-gradient-to-br from-purple-900/20 via-transparent to-blue-900/30"></div>
-        <div className="absolute top-10 left-10 w-32 h-32 bg-gradient-to-br from-pink-500/20 to-purple-600/20 rounded-full liquid-morph"></div>
-        <div className="absolute bottom-10 right-10 w-24 h-24 bg-gradient-to-br from-blue-500/20 to-cyan-400/20 rounded-full liquid-morph"></div>
-        
-        <div className="max-w-7xl mx-auto px-6 text-center relative z-10">
-          <h1 className="text-6xl font-extralight mb-6 tracking-[0.3em] iridescent-text floating">
+      <div className="minimal-bg py-20 border-b border-black/10">
+        <div className="max-w-7xl mx-auto px-6 text-center">
+          <h1 className="text-6xl font-light mb-6 tracking-[0.15em] minimal-text">
             LUXURY FASHION
           </h1>
-          <p className="text-2xl text-white/80 font-light max-w-3xl mx-auto leading-relaxed">
+          <p className="text-xl text-gray-600 font-light max-w-2xl mx-auto leading-relaxed">
             Discover the world's most coveted designer pieces from premier fashion houses
           </p>
-          <div className="mt-8 w-32 h-px bg-gradient-to-r from-transparent via-white/60 to-transparent mx-auto"></div>
+          <div className="mt-8 w-24 h-px bg-black mx-auto"></div>
         </div>
       </div>
 
       <main className="max-w-7xl mx-auto px-6 py-8">
         {/* Filter Pills Row */}
-        <div className="flex items-center gap-4 mb-8 flex-wrap">
-          <Button className="filter-pill active premium-button rounded-full px-6 py-2 text-sm font-medium">
+        <div className="flex items-center gap-3 mb-8 flex-wrap">
+          <Button className="minimal-filter-pill active px-6 py-2 text-sm">
             Sale
           </Button>
-          <Button className="filter-pill rounded-full px-6 py-2 text-sm font-medium">
+          <Button className="minimal-filter-pill px-6 py-2 text-sm">
             Brands ▼
           </Button>
-          <Button className="filter-pill rounded-full px-6 py-2 text-sm font-medium glass-morphism">
+          <Button className="minimal-filter-pill px-6 py-2 text-sm">
             Category ●
           </Button>
-          <Button className="filter-pill rounded-full px-6 py-2 text-sm font-medium">
+          <Button className="minimal-filter-pill px-6 py-2 text-sm">
             Size ▼
           </Button>
-          <Button className="filter-pill rounded-full px-6 py-2 text-sm font-medium">
+          <Button className="minimal-filter-pill px-6 py-2 text-sm">
             Price ▼
           </Button>
-          <Button className="filter-pill rounded-full px-6 py-2 text-sm font-medium">
+          <Button className="minimal-filter-pill px-6 py-2 text-sm">
             Color ▼
           </Button>
-          <Button className="filter-pill rounded-full px-6 py-2 text-sm font-medium ml-4 glass-card">
+          <Button className="minimal-filter-pill px-6 py-2 text-sm ml-4">
             More Filters ≡
           </Button>
           <Button variant="link" className="text-gray-500 hover:text-black transition-colors ml-4 text-sm underline" onClick={handleClearFilters}>
@@ -188,87 +184,72 @@ export default function Products() {
 
         {/* Products Grid */}
         {!isLoading && (products as ProductWithDetails[]).length > 0 && (
-          <div className="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-8">
+          <div className="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-6">
             {(products as ProductWithDetails[]).map((product, index) => (
-              <div key={product.id} className="luxury-card group cursor-pointer floating" style={{ animationDelay: `${index * 0.1}s` }}>
+              <div key={product.id} className="minimal-card group cursor-pointer">
                 {/* Product Image */}
-                <div className="aspect-[3/4] relative bg-gradient-to-br from-gray-50 to-gray-100 mb-4 overflow-hidden rounded-t-lg">
+                <div className="aspect-[3/4] relative bg-gray-50 mb-4 overflow-hidden">
                   <img
                     src={product.images?.[0] || '/api/placeholder/400/600'}
                     alt={product.name}
-                    className="w-full h-full object-cover group-hover:scale-110 transition-all duration-700 ease-out"
+                    className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-300"
                     onError={(e) => {
                       e.currentTarget.src = '/api/placeholder/400/600';
                     }}
                   />
                   
-                  {/* Gradient Overlay */}
-                  <div className="absolute inset-0 bg-gradient-to-t from-black/20 via-transparent to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-500"></div>
-                  
                   {/* Heart Icon */}
-                  <div className="absolute top-4 right-4 opacity-0 group-hover:opacity-100 transition-all duration-300 transform translate-y-2 group-hover:translate-y-0">
+                  <div className="absolute top-3 right-3 opacity-0 group-hover:opacity-100 transition-opacity duration-200">
                     <Button
                       size="sm"
                       variant="ghost"
-                      className="w-10 h-10 rounded-full glass-morphism backdrop-blur-md hover:scale-110 transition-transform duration-200"
+                      className="w-8 h-8 bg-white/90 hover:bg-white minimal-card"
                       onClick={(e) => {
                         e.stopPropagation();
                         console.log('Wishlist toggle:', product.id);
                       }}
                     >
-                      <Heart className="h-4 w-4 text-white" />
+                      <Heart className="h-4 w-4 text-black" />
                     </Button>
                   </div>
                   
                   {/* Sale Badge */}
                   {Math.random() > 0.7 && (
-                    <div className="absolute top-4 left-4">
-                      <span className="bg-gradient-to-r from-red-500 to-pink-500 text-white text-xs px-3 py-1 rounded-full font-semibold tracking-wide shimmer">
+                    <div className="absolute top-3 left-3">
+                      <span className="bg-black text-white text-xs px-2 py-1 font-medium tracking-wide">
                         SALE
                       </span>
                     </div>
                   )}
-
-                  {/* Luxury Badge */}
-                  <div className="absolute bottom-4 left-4 opacity-0 group-hover:opacity-100 transition-all duration-500 transform translate-y-4 group-hover:translate-y-0">
-                    <span className="glass-card text-white text-xs px-3 py-1 rounded-full font-medium tracking-widest backdrop-blur-sm">
-                      LUXURY
-                    </span>
-                  </div>
                 </div>
 
                 {/* Product Info */}
-                <div className="p-6 space-y-3">
+                <div className="p-4 space-y-2">
+                  {/* Brand */}
+                  <div className="text-xs text-gray-500 uppercase tracking-[0.1em] font-medium">
+                    {product.brand?.name || 'Unknown Brand'}
+                  </div>
+
+                  {/* Product Name */}
+                  <div className="text-sm text-black font-medium line-clamp-2 leading-tight">
+                    {product.name}
+                  </div>
+
                   {/* Price */}
-                  <div className="flex items-center gap-3">
-                    <span className="text-2xl font-bold gradient-text-luxury">
+                  <div className="flex items-center gap-2 pt-1">
+                    <span className="text-lg font-semibold text-black">
                       ${Number(product.minPrice).toLocaleString()}
                     </span>
                     {Math.random() > 0.7 && (
-                      <span className="text-sm text-red-400 font-medium line-through opacity-70">
+                      <span className="text-sm text-gray-400 line-through">
                         ${(Number(product.minPrice) * 1.3).toFixed(0)}
                       </span>
                     )}
                   </div>
 
-                  {/* Brand */}
-                  <div className="text-xs text-gray-500 uppercase tracking-[0.2em] font-semibold">
-                    {product.brand?.name || 'Unknown Brand'}
-                  </div>
-
-                  {/* Product Name */}
-                  <div className="text-sm text-gray-800 line-clamp-2 leading-relaxed font-medium">
-                    {product.name}
-                  </div>
-
-                  {/* From Brand */}
-                  <div className="text-xs text-gray-400 font-light">
-                    From {product.brand?.name || 'Unknown Brand'}
-                  </div>
-
-                  {/* Premium Action Button */}
-                  <div className="pt-2 opacity-0 group-hover:opacity-100 transition-all duration-300 transform translate-y-2 group-hover:translate-y-0">
-                    <Button className="premium-button w-full rounded-lg text-sm tracking-wide">
+                  {/* Action Button */}
+                  <div className="pt-3 opacity-0 group-hover:opacity-100 transition-opacity duration-200">
+                    <Button className="minimal-button w-full text-xs tracking-[0.05em]">
                       VIEW PRODUCT
                     </Button>
                   </div>

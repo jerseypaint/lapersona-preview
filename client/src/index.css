@@ -45,64 +45,70 @@
   50% { border-radius: 30% 60% 70% 40% / 50% 60% 30% 60%; }
 }
 
-/* Modern Glass Effects */
-.glass-morphism {
-  background: rgba(255, 255, 255, 0.05);
-  backdrop-filter: blur(20px);
-  -webkit-backdrop-filter: blur(20px);
-  border: 1px solid rgba(255, 255, 255, 0.1);
+/* Minimal Clean Effects */
+.minimal-card {
+  background: #ffffff;
+  border: 1px solid rgba(0, 0, 0, 0.08);
   box-shadow: 
-    0 8px 32px rgba(0, 0, 0, 0.1),
-    inset 0 1px 0 rgba(255, 255, 255, 0.2);
-}
-
-.glass-card {
-  background: rgba(255, 255, 255, 0.08);
-  backdrop-filter: blur(25px);
-  -webkit-backdrop-filter: blur(25px);
-  border: 1px solid rgba(255, 255, 255, 0.15);
+    0 2px 8px rgba(0, 0, 0, 0.04),
+    0 1px 3px rgba(0, 0, 0, 0.02);
   transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
 }
 
-.glass-card:hover {
-  background: rgba(255, 255, 255, 0.12);
-  border-color: rgba(255, 255, 255, 0.25);
-  transform: translateY(-5px);
+.minimal-card:hover {
+  border-color: rgba(0, 0, 0, 0.12);
+  transform: translateY(-2px);
   box-shadow: 
-    0 20px 40px rgba(0, 0, 0, 0.15),
-    0 0 0 1px rgba(255, 255, 255, 0.1);
+    0 8px 24px rgba(0, 0, 0, 0.08),
+    0 4px 12px rgba(0, 0, 0, 0.04);
 }
 
-/* Holographic Backgrounds */
-.holographic-bg {
+.minimal-dark-card {
+  background: #000000;
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  box-shadow: 
+    0 2px 8px rgba(0, 0, 0, 0.2),
+    0 1px 3px rgba(0, 0, 0, 0.1);
+  transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+.minimal-dark-card:hover {
+  border-color: rgba(255, 255, 255, 0.12);
+  transform: translateY(-2px);
+  box-shadow: 
+    0 8px 24px rgba(0, 0, 0, 0.3),
+    0 4px 12px rgba(0, 0, 0, 0.2);
+}
+
+/* Minimal Black & White Backgrounds */
+.minimal-bg {
   background: linear-gradient(
-    45deg,
+    135deg,
+    #ffffff 0%,
+    #f8f9fa 50%,
+    #ffffff 100%
+  );
+}
+
+.minimal-dark-bg {
+  background: linear-gradient(
+    135deg,
     #000000 0%,
-    #1a1a2e 20%,
-    #16213e 40%,
-    #0f3460 60%,
-    #533483 80%,
-    #7209b7 100%
+    #1a1a1a 50%,
+    #000000 100%
   );
-  background-size: 400% 400%;
-  animation: holographicShift 8s ease-in-out infinite;
 }
 
-.iridescent-text {
-  background: linear-gradient(
-    45deg,
-    #ff006e,
-    #8338ec,
-    #3a86ff,
-    #06ffa5,
-    #ffbe0b,
-    #ff006e
-  );
-  background-size: 200% 200%;
-  background-clip: text;
-  -webkit-background-clip: text;
-  -webkit-text-fill-color: transparent;
-  animation: holographicShift 6s ease-in-out infinite;
+.minimal-text {
+  color: #000000;
+  font-weight: 500;
+  letter-spacing: 0.025em;
+}
+
+.minimal-text-light {
+  color: #ffffff;
+  font-weight: 500;
+  letter-spacing: 0.025em;
 }
 
 /* Luxury Product Card Effects */
@@ -145,44 +151,38 @@
     0 0 0 1px rgba(255, 255, 255, 0.8);
 }
 
-/* Premium Button Styles */
-.premium-button {
-  position: relative;
-  background: linear-gradient(135deg, #000000 0%, #1f1f1f 100%);
-  color: white;
-  border: none;
-  padding: 12px 32px;
-  font-weight: 600;
-  letter-spacing: 0.5px;
-  transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
-  overflow: hidden;
+/* Minimal Button Styles */
+.minimal-button {
+  background: #000000;
+  color: #ffffff;
+  border: 1px solid #000000;
+  padding: 12px 24px;
+  font-weight: 500;
+  letter-spacing: 0.025em;
+  transition: all 0.2s ease;
+  border-radius: 0;
 }
 
-.premium-button::before {
-  content: '';
-  position: absolute;
-  top: 0;
-  left: -100%;
-  width: 100%;
-  height: 100%;
-  background: linear-gradient(
-    90deg,
-    transparent,
-    rgba(255, 255, 255, 0.2),
-    transparent
-  );
-  transition: left 0.6s;
+.minimal-button:hover {
+  background: #ffffff;
+  color: #000000;
+  border-color: #000000;
 }
 
-.premium-button:hover::before {
-  left: 100%;
+.minimal-button-outline {
+  background: transparent;
+  color: #000000;
+  border: 1px solid #000000;
+  padding: 12px 24px;
+  font-weight: 500;
+  letter-spacing: 0.025em;
+  transition: all 0.2s ease;
+  border-radius: 0;
 }
 
-.premium-button:hover {
-  transform: translateY(-2px);
-  box-shadow: 
-    0 12px 24px rgba(0, 0, 0, 0.3),
-    0 0 0 1px rgba(255, 255, 255, 0.1);
+.minimal-button-outline:hover {
+  background: #000000;
+  color: #ffffff;
 }
 
 /* Floating Animation for Elements */
@@ -212,23 +212,25 @@
   animation: holographicShift 4s ease-in-out infinite;
 }
 
-/* Modern Filter Pills */
-.filter-pill {
-  background: rgba(255, 255, 255, 0.9);
-  backdrop-filter: blur(10px);
-  border: 1px solid rgba(0, 0, 0, 0.1);
-  transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+/* Minimal Filter Pills */
+.minimal-filter-pill {
+  background: #ffffff;
+  border: 1px solid rgba(0, 0, 0, 0.15);
+  color: #000000;
+  font-weight: 500;
+  letter-spacing: 0.025em;
+  transition: all 0.2s ease;
+  border-radius: 0;
 }
 
-.filter-pill:hover {
-  background: rgba(0, 0, 0, 0.05);
-  transform: translateY(-2px);
-  box-shadow: 0 8px 25px rgba(0, 0, 0, 0.15);
+.minimal-filter-pill:hover {
+  background: #f8f9fa;
+  border-color: rgba(0, 0, 0, 0.25);
 }
 
-.filter-pill.active {
-  background: linear-gradient(135deg, #000000, #1f1f1f);
-  color: white;
+.minimal-filter-pill.active {
+  background: #000000;
+  color: #ffffff;
   border-color: #000000;
 }
 

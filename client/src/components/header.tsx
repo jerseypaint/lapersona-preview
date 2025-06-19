@@ -84,36 +84,34 @@ export default function Header({ onSearch }: HeaderProps) {
   return (
     <>
       {/* Main Header */}
-      <header className="sticky top-0 z-50 glass-morphism border-b border-white/20 backdrop-blur-xl">
-        <div className="absolute inset-0 bg-gradient-to-r from-black/5 via-transparent to-black/5"></div>
-        <div className="container mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
+      <header className="sticky top-0 z-50 bg-white border-b border-black/10">
+        <div className="container mx-auto px-4 sm:px-6 lg:px-8">
           <div className="flex items-center justify-between h-20">
             {/* Logo */}
             <Link href="/" className="flex items-center group space-x-3">
-              <div className="w-12 h-12 bg-gradient-to-br from-purple-600 to-blue-600 rounded-xl flex items-center justify-center liquid-morph group-hover:scale-110 transition-transform duration-300">
+              <div className="w-12 h-12 bg-black flex items-center justify-center group-hover:bg-gray-800 transition-colors duration-200">
                 <span className="text-white font-bold text-xl">F</span>
               </div>
-              <h1 className="text-3xl font-extralight iridescent-text tracking-[0.2em] floating">
+              <h1 className="text-3xl font-light minimal-text tracking-[0.1em]">
                 FASHIONSENSE
               </h1>
-              <Badge className="glass-card text-white font-semibold text-xs px-3 py-1 rounded-full shimmer">
+              <Badge className="bg-black text-white font-medium text-xs px-3 py-1">
                 PREMIUM
               </Badge>
             </Link>
 
             {/* Search Bar - Desktop */}
-            <div className="hidden md:flex flex-1 max-w-2xl mx-8">
+            <div className="hidden md:flex flex-1 max-w-lg mx-8">
               <form onSubmit={handleSearch} className="w-full">
-                <div className="relative group">
-                  <Search className="absolute left-5 top-1/2 transform -translate-y-1/2 text-white/60 h-5 w-5 group-focus-within:text-white transition-colors duration-300" />
+                <div className="relative">
+                  <Search className="absolute left-4 top-1/2 transform -translate-y-1/2 text-gray-400 h-5 w-5" />
                   <Input
                     type="text"
                     placeholder="Search luxury products, designer brands..."
                     value={searchQuery}
                     onChange={(e) => setSearchQuery(e.target.value)}
-                    className="pl-14 pr-6 py-4 w-full glass-card border-white/20 rounded-2xl focus:ring-2 focus:ring-purple-400/50 focus:border-white/40 text-white placeholder-white/60 backdrop-blur-xl shadow-2xl hover:shadow-purple-500/20 transition-all duration-300"
+                    className="pl-12 pr-4 py-3 w-full border border-black/15 focus:border-black focus:ring-1 focus:ring-black transition-all duration-200"
                   />
-                  <div className="absolute inset-0 rounded-2xl bg-gradient-to-r from-purple-500/10 via-blue-500/10 to-cyan-500/10 opacity-0 group-focus-within:opacity-100 transition-opacity duration-300 pointer-events-none"></div>
                 </div>
               </form>
             </div>
