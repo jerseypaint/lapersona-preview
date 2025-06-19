@@ -52,7 +52,7 @@ export default function UltimateFashionPlatform() {
     globalCoverage: 847
   });
 
-  const { data: outfits = [], isLoading } = useQuery({
+  const { data: outfits = [], isLoading } = useQuery<CelebrityOutfit[]>({
     queryKey: ['/api/celebrity-outfits/search'],
     enabled: true
   });
@@ -201,7 +201,7 @@ export default function UltimateFashionPlatform() {
           </div>
         ) : (
           <div className="grid grid-cols-3 gap-8">
-            {outfits.map((outfit: CelebrityOutfit, index: number) => (
+            {(outfits as CelebrityOutfit[]).map((outfit: CelebrityOutfit, index: number) => (
               <Card key={index} className="group hover:shadow-2xl transition-all duration-300 border-0 bg-white">
                 <CardContent className="p-0">
                   <div className="relative overflow-hidden">
