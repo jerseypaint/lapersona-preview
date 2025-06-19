@@ -205,10 +205,14 @@ export default function Header({ onSearch }: HeaderProps) {
                 </DropdownMenuTrigger>
                 <DropdownMenuContent className="w-56 bg-white border border-black/10 shadow-lg">
                   {items.map((item) => (
-                    <DropdownMenuItem key={item.path} asChild className="hover:bg-gray-50 transition-colors duration-200">
-                      <Link href={item.path} className="w-full text-gray-700 hover:text-black font-medium">
+                    <DropdownMenuItem 
+                      key={item.path} 
+                      className="hover:bg-gray-50 transition-colors duration-200 cursor-pointer"
+                      onClick={() => window.location.href = item.path}
+                    >
+                      <span className="w-full text-gray-700 hover:text-black font-medium">
                         {item.name}
-                      </Link>
+                      </span>
                     </DropdownMenuItem>
                   ))}
                 </DropdownMenuContent>

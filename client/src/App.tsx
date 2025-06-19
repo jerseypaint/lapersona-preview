@@ -31,7 +31,7 @@ import AffiliateDashboard from "@/pages/affiliate-dashboard";
 import RevenueDashboard from "@/pages/RevenueDashboard";
 import VisualSearch from "@/pages/visual-search";
 // import SocialFashionChallenges from "@/pages/social-fashion-challenges";
-// import ThreeDFashionStudio from "@/pages/3d-fashion-studio";
+import ThreeDFashionStudio from "@/pages/3d-fashion-studio";
 import VideoTest from "@/pages/video-test";
 import Categories from "@/pages/categories";
 import CelebrityOutfitScanner from "@/pages/celebrity-outfit-scanner-static";
@@ -108,7 +108,7 @@ function Router() {
           <Route path="/user-profile" component={UserProfile} />
           <Route path="/ai-styling" component={AIStylingAssistant} />
           <Route path="/social-fashion-challenges" component={SocialFashionChallenges} />
-          {/* <Route path="/3d-fashion-studio" component={ThreeDFashionStudio} /> */}
+          <Route path="/3d-fashion-studio" component={ThreeDFashionStudio} />
           <Route path="/video-test" component={VideoTest} />
           <Route component={NotFound} />
           </Switch>

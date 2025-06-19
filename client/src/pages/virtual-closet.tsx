@@ -1,358 +1,381 @@
 import { useState } from "react";
-import { useQuery, useMutation } from "@tanstack/react-query";
-import { useAuth } from "@/hooks/useAuth";
-import { queryClient, apiRequest } from "@/lib/queryClient";
-import { Button } from "@/components/ui/button";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
+import { Button } from "@/components/ui/button";
 import { Badge } from "@/components/ui/badge";
-import { Input } from "@/components/ui/input";
-import { Label } from "@/components/ui/label";
-import { useToast } from "@/hooks/use-toast";
 import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
-import { Dialog, DialogContent, DialogHeader, DialogTitle, DialogTrigger } from "@/components/ui/dialog";
-import { Shirt, Camera, Sparkles, TrendingUp, Palette, Calendar } from "lucide-react";
-import Header from "@/components/header";
-import { isUnauthorizedError } from "@/lib/authUtils";
+import { Input } from "@/components/ui/input";
+import { 
+  Shirt, 
+  Plus, 
+  Search, 
+  Filter, 
+  Grid3X3, 
+  List, 
+  Heart, 
+  Share2, 
+  Calendar,
+  Camera,
+  Palette,
+  Tag
+} from "lucide-react";
 
 export default function VirtualCloset() {
-  const { user, isAuthenticated } = useAuth();
-  const { toast } = useToast();
+  const [viewMode, setViewMode] = useState("grid");
   const [selectedCategory, setSelectedCategory] = useState("all");
-  const [isAddingItem, setIsAddingItem] = useState(false);
 
-  const { data: closetItems, isLoading } = useQuery({
-    queryKey: ["/api/virtual-closet"],
-    enabled: isAuthenticated,
-  });
-
-  const { data: outfitSuggestions } = useQuery({
-    queryKey: ["/api/outfit-suggestions"],
-    enabled: isAuthenticated,
-  });
-
-  const addItemMutation = useMutation({
-    mutationFn: async (itemData: any) => {
-      await apiRequest("/api/virtual-closet", {
-        method: "POST",
-        body: JSON.stringify(itemData),
-        headers: { "Content-Type": "application/json" },
-      });
+  const closetItems = [
+    {
+      id: 1,
+      name: "Black Blazer",
+      category: "Jackets",
+      brand: "Zara",
+      color: "Black",
+      size: "M",
+      lastWorn: "2 days ago",
+      wearCount: 15,
+      image: "/api/placeholder/300/400",
+      tags: ["work", "formal", "versatile"]
     },
-    onSuccess: () => {
-      queryClient.invalidateQueries({ queryKey: ["/api/virtual-closet"] });
-      setIsAddingItem(false);
-      toast({
-        title: "Item added to closet",
-        description: "Your virtual closet has been updated.",
-      });
+    {
+      id: 2,
+      name: "White Button Shirt",
+      category: "Shirts",
+      brand: "Uniqlo",
+      color: "White",
+      size: "S",
+      lastWorn: "1 week ago",
+      wearCount: 22,
+      image: "/api/placeholder/300/400",
+      tags: ["basic", "work", "casual"]
     },
-    onError: (error) => {
-      if (isUnauthorizedError(error)) {
-        toast({
-          title: "Unauthorized",
-          description: "You are logged out. Logging in again...",
-          variant: "destructive",
-        });
-        setTimeout(() => window.location.href = "/api/login", 500);
-        return;
-      }
-      toast({
-        title: "Error",
-        description: "Failed to add item to closet.",
-        variant: "destructive",
-      });
+    {
+      id: 3,
+      name: "Blue Denim Jeans",
+      category: "Pants",
+      brand: "Levi's",
+      color: "Blue",
+      size: "M",
+      lastWorn: "Yesterday",
+      wearCount: 31,
+      image: "/api/placeholder/300/400",
+      tags: ["casual", "weekend", "comfort"]
     },
-  });
+    {
+      id: 4,
+      name: "Red Summer Dress",
+      category: "Dresses",
+      brand: "H&M",
+      color: "Red",
+      size: "S",
+      lastWorn: "3 weeks ago",
+      wearCount: 8,
+      image: "/api/placeholder/300/400",
+      tags: ["summer", "party", "bright"]
+    }
+  ];
 
-  if (isLoading) {
-    return (
-      <div className="min-h-screen bg-gradient-to-br from-gray-50 via-white to-gray-100">
-        <Header />
-        <div className="container mx-auto px-4 py-8 flex items-center justify-center">
-          <div className="animate-spin rounded-full h-8 w-8 border-b-2 border-gray-900"></div>
-        </div>
-      </div>
-    );
-  }
+  const categories = [
+    { id: "all", name: "All Items", count: closetItems.length },
+    { id: "jackets", name: "Jackets", count: 1 },
+    { id: "shirts", name: "Shirts", count: 1 },
+    { id: "pants", name: "Pants", count: 1 },
+    { id: "dresses", name: "Dresses", count: 1 }
+  ];
+
+  const outfitSuggestions = [
+    {
+      id: 1,
+      name: "Business Casual",
+      items: ["Black Blazer", "White Button Shirt", "Blue Denim Jeans"],
+      occasion: "Work Meeting",
+      weather: "Mild"
+    },
+    {
+      id: 2,
+      name: "Weekend Casual",
+      items: ["White Button Shirt", "Blue Denim Jeans"],
+      occasion: "Coffee Date",
+      weather: "Warm"
+    }
+  ];
 
   return (
-    <div className="min-h-screen bg-gradient-to-br from-gray-50 via-white to-gray-100">
-      <Header />
-      
-      <div className="container mx-auto px-4 py-8">
-        <div className="max-w-7xl mx-auto">
-          {/* Header */}
-          <div className="flex items-center justify-between mb-8">
-            <div>
-              <h1 className="text-3xl font-bold mb-2">Virtual Closet</h1>
-              <p className="text-gray-600">
-                Organize your wardrobe and get smart outfit suggestions
-              </p>
-            </div>
-            <div className="flex items-center space-x-4">
-              <Dialog open={isAddingItem} onOpenChange={setIsAddingItem}>
-                <DialogTrigger asChild>
-                  <Button className="bg-black text-white hover:bg-gray-800">
-                    <Camera className="h-4 w-4 mr-2" />
-                    Add Item
-                  </Button>
-                </DialogTrigger>
-                <DialogContent>
-                  <DialogHeader>
-                    <DialogTitle>Add Item to Closet</DialogTitle>
-                  </DialogHeader>
-                  <div className="space-y-4">
-                    <div>
-                      <Label>Item Name</Label>
-                      <Input placeholder="e.g., Black Leather Jacket" />
+    <div className="min-h-screen bg-gray-50 py-8">
+      <div className="container mx-auto px-4">
+        {/* Header */}
+        <div className="mb-8 text-center">
+          <h1 className="text-4xl font-bold text-gray-900 mb-4">Virtual Closet</h1>
+          <p className="text-lg text-gray-600 max-w-2xl mx-auto">
+            Organize your wardrobe digitally, track what you wear, and get smart outfit suggestions.
+          </p>
+        </div>
+
+        <div className="grid grid-cols-1 lg:grid-cols-4 gap-6">
+          {/* Sidebar */}
+          <div className="lg:col-span-1 space-y-6">
+            {/* Add Item */}
+            <Card>
+              <CardHeader>
+                <CardTitle className="flex items-center">
+                  <Plus className="h-5 w-5 mr-2" />
+                  Add Item
+                </CardTitle>
+              </CardHeader>
+              <CardContent className="space-y-3">
+                <Button className="w-full">
+                  <Camera className="h-4 w-4 mr-2" />
+                  Take Photo
+                </Button>
+                <Button variant="outline" className="w-full">
+                  <Plus className="h-4 w-4 mr-2" />
+                  Manual Entry
+                </Button>
+              </CardContent>
+            </Card>
+
+            {/* Categories */}
+            <Card>
+              <CardHeader>
+                <CardTitle>Categories</CardTitle>
+              </CardHeader>
+              <CardContent className="space-y-2">
+                {categories.map((category) => (
+                  <button
+                    key={category.id}
+                    className={`w-full text-left p-2 rounded-lg transition-colors ${
+                      selectedCategory === category.id
+                        ? 'bg-black text-white'
+                        : 'hover:bg-gray-100'
+                    }`}
+                    onClick={() => setSelectedCategory(category.id)}
+                  >
+                    <div className="flex justify-between items-center">
+                      <span className="text-sm font-medium">{category.name}</span>
+                      <Badge variant="outline" className="text-xs">
+                        {category.count}
+                      </Badge>
                     </div>
-                    <div>
-                      <Label>Category</Label>
-                      <Input placeholder="e.g., Outerwear" />
-                    </div>
-                    <div>
-                      <Label>Brand</Label>
-                      <Input placeholder="e.g., Gucci" />
-                    </div>
-                    <div>
-                      <Label>Colors</Label>
-                      <Input placeholder="e.g., Black, Silver" />
-                    </div>
-                    <Button 
-                      onClick={() => addItemMutation.mutate({})}
-                      disabled={addItemMutation.isPending}
-                      className="w-full"
-                    >
-                      Add to Closet
-                    </Button>
-                  </div>
-                </DialogContent>
-              </Dialog>
-            </div>
+                  </button>
+                ))}
+              </CardContent>
+            </Card>
+
+            {/* Quick Stats */}
+            <Card>
+              <CardHeader>
+                <CardTitle>Quick Stats</CardTitle>
+              </CardHeader>
+              <CardContent className="space-y-3">
+                <div className="text-center">
+                  <div className="text-2xl font-bold text-black">{closetItems.length}</div>
+                  <div className="text-sm text-gray-600">Total Items</div>
+                </div>
+                <div className="text-center">
+                  <div className="text-2xl font-bold text-green-600">76</div>
+                  <div className="text-sm text-gray-600">Total Wears</div>
+                </div>
+                <div className="text-center">
+                  <div className="text-2xl font-bold text-blue-600">$2,340</div>
+                  <div className="text-sm text-gray-600">Estimated Value</div>
+                </div>
+              </CardContent>
+            </Card>
           </div>
 
-          <Tabs defaultValue="closet" className="space-y-6">
-            <TabsList className="grid w-full grid-cols-4">
-              <TabsTrigger value="closet">My Closet</TabsTrigger>
-              <TabsTrigger value="outfits">Outfit Ideas</TabsTrigger>
-              <TabsTrigger value="analytics">Style Analytics</TabsTrigger>
-              <TabsTrigger value="calendar">Fashion Calendar</TabsTrigger>
-            </TabsList>
+          {/* Main Content */}
+          <div className="lg:col-span-3">
+            <Tabs defaultValue="items" className="w-full">
+              <TabsList className="grid w-full grid-cols-3">
+                <TabsTrigger value="items">My Items</TabsTrigger>
+                <TabsTrigger value="outfits">Outfit Ideas</TabsTrigger>
+                <TabsTrigger value="analytics">Analytics</TabsTrigger>
+              </TabsList>
 
-            <TabsContent value="closet" className="space-y-6">
-              {/* Closet Categories */}
-              <div className="flex space-x-4 overflow-x-auto pb-2">
-                {["all", "tops", "bottoms", "outerwear", "shoes", "accessories"].map((category) => (
-                  <Button
-                    key={category}
-                    variant={selectedCategory === category ? "default" : "outline"}
-                    onClick={() => setSelectedCategory(category)}
-                    className="capitalize whitespace-nowrap"
-                  >
-                    {category}
-                  </Button>
-                ))}
-              </div>
-
-              {/* Closet Grid */}
-              <div className="grid grid-cols-2 md:grid-cols-4 lg:grid-cols-6 gap-4">
-                {[...Array(12)].map((_, i) => (
-                  <Card key={i} className="group hover:shadow-lg transition-shadow cursor-pointer">
-                    <CardContent className="p-4">
-                      <div className="aspect-square bg-gray-100 rounded-lg mb-3 flex items-center justify-center">
-                        <Shirt className="h-8 w-8 text-gray-400" />
+              <TabsContent value="items" className="space-y-6">
+                {/* Search and Filter */}
+                <Card>
+                  <CardContent className="pt-6">
+                    <div className="flex flex-col md:flex-row gap-4">
+                      <div className="flex-1 relative">
+                        <Search className="absolute left-3 top-1/2 transform -translate-y-1/2 text-gray-400 h-4 w-4" />
+                        <Input placeholder="Search items..." className="pl-10" />
                       </div>
-                      <h3 className="font-medium text-sm mb-1">Sample Item {i + 1}</h3>
-                      <p className="text-xs text-gray-600">Brand • Category</p>
-                      <div className="flex items-center mt-2">
-                        <Badge variant="outline" className="text-xs">Worn 3x</Badge>
+                      <div className="flex gap-2">
+                        <Button variant="outline" size="sm">
+                          <Filter className="h-4 w-4 mr-2" />
+                          Filter
+                        </Button>
+                        <Button
+                          variant="outline"
+                          size="sm"
+                          onClick={() => setViewMode(viewMode === "grid" ? "list" : "grid")}
+                        >
+                          {viewMode === "grid" ? <List className="h-4 w-4" /> : <Grid3X3 className="h-4 w-4" />}
+                        </Button>
                       </div>
-                    </CardContent>
-                  </Card>
-                ))}
-              </div>
-            </TabsContent>
+                    </div>
+                  </CardContent>
+                </Card>
 
-            <TabsContent value="outfits" className="space-y-6">
-              <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-6">
-                {[...Array(6)].map((_, i) => (
-                  <Card key={i} className="group hover:shadow-lg transition-shadow">
-                    <CardHeader>
-                      <CardTitle className="flex items-center justify-between text-lg">
-                        <span>Outfit #{i + 1}</span>
-                        <Sparkles className="h-5 w-5 text-yellow-500" />
-                      </CardTitle>
-                    </CardHeader>
-                    <CardContent>
-                      <div className="grid grid-cols-3 gap-2 mb-4">
-                        {[...Array(3)].map((_, j) => (
-                          <div key={j} className="aspect-square bg-gray-100 rounded-lg flex items-center justify-center">
-                            <Shirt className="h-6 w-6 text-gray-400" />
+                {/* Items Grid */}
+                <div className={`grid gap-4 ${
+                  viewMode === "grid" 
+                    ? "grid-cols-1 md:grid-cols-2 lg:grid-cols-3" 
+                    : "grid-cols-1"
+                }`}>
+                  {closetItems.map((item) => (
+                    <Card key={item.id} className="overflow-hidden hover:shadow-lg transition-shadow">
+                      <div className="relative">
+                        <img
+                          src={item.image}
+                          alt={item.name}
+                          className={`w-full object-cover ${
+                            viewMode === "grid" ? "h-64" : "h-32"
+                          }`}
+                        />
+                        <div className="absolute top-2 right-2 flex space-x-1">
+                          <Button variant="secondary" size="sm" className="h-8 w-8 p-0">
+                            <Heart className="h-4 w-4" />
+                          </Button>
+                          <Button variant="secondary" size="sm" className="h-8 w-8 p-0">
+                            <Share2 className="h-4 w-4" />
+                          </Button>
+                        </div>
+                      </div>
+                      <CardContent className="p-4">
+                        <h3 className="font-semibold text-lg mb-2">{item.name}</h3>
+                        <div className="space-y-2 text-sm text-gray-600">
+                          <div className="flex justify-between">
+                            <span>Brand:</span>
+                            <span className="font-medium">{item.brand}</span>
                           </div>
-                        ))}
-                      </div>
-                      <div className="flex items-center justify-between">
-                        <Badge variant="outline">Smart Casual</Badge>
-                        <Button size="sm" variant="outline">Try On</Button>
-                      </div>
-                    </CardContent>
-                  </Card>
-                ))}
-              </div>
-            </TabsContent>
-
-            <TabsContent value="analytics" className="space-y-6">
-              <div className="grid md:grid-cols-2 lg:grid-cols-4 gap-6">
-                <Card>
-                  <CardHeader className="pb-3">
-                    <CardTitle className="text-sm font-medium flex items-center">
-                      <TrendingUp className="h-4 w-4 mr-2" />
-                      Most Worn
-                    </CardTitle>
-                  </CardHeader>
-                  <CardContent>
-                    <div className="text-2xl font-bold">Black Jeans</div>
-                    <p className="text-xs text-gray-600">Worn 12 times this month</p>
-                  </CardContent>
-                </Card>
-
-                <Card>
-                  <CardHeader className="pb-3">
-                    <CardTitle className="text-sm font-medium flex items-center">
-                      <Palette className="h-4 w-4 mr-2" />
-                      Favorite Colors
-                    </CardTitle>
-                  </CardHeader>
-                  <CardContent>
-                    <div className="flex space-x-2">
-                      <div className="w-6 h-6 bg-black rounded-full"></div>
-                      <div className="w-6 h-6 bg-gray-600 rounded-full"></div>
-                      <div className="w-6 h-6 bg-blue-600 rounded-full"></div>
-                    </div>
-                    <p className="text-xs text-gray-600 mt-2">Black, Gray, Navy</p>
-                  </CardContent>
-                </Card>
-
-                <Card>
-                  <CardHeader className="pb-3">
-                    <CardTitle className="text-sm font-medium">Closet Value</CardTitle>
-                  </CardHeader>
-                  <CardContent>
-                    <div className="text-2xl font-bold">$12,450</div>
-                    <p className="text-xs text-gray-600">Total estimated value</p>
-                  </CardContent>
-                </Card>
-
-                <Card>
-                  <CardHeader className="pb-3">
-                    <CardTitle className="text-sm font-medium">Sustainability</CardTitle>
-                  </CardHeader>
-                  <CardContent>
-                    <div className="text-2xl font-bold text-green-600">85%</div>
-                    <p className="text-xs text-gray-600">Items regularly worn</p>
-                  </CardContent>
-                </Card>
-              </div>
-
-              {/* Style DNA */}
-              <Card>
-                <CardHeader>
-                  <CardTitle>Your Style DNA</CardTitle>
-                </CardHeader>
-                <CardContent>
-                  <div className="grid grid-cols-2 md:grid-cols-4 gap-4">
-                    <div className="text-center">
-                      <div className="text-3xl font-bold text-blue-600">40%</div>
-                      <p className="text-sm text-gray-600">Minimalist</p>
-                    </div>
-                    <div className="text-center">
-                      <div className="text-3xl font-bold text-purple-600">30%</div>
-                      <p className="text-sm text-gray-600">Classic</p>
-                    </div>
-                    <div className="text-center">
-                      <div className="text-3xl font-bold text-pink-600">20%</div>
-                      <p className="text-sm text-gray-600">Trendy</p>
-                    </div>
-                    <div className="text-center">
-                      <div className="text-3xl font-bold text-orange-600">10%</div>
-                      <p className="text-sm text-gray-600">Avant-garde</p>
-                    </div>
-                  </div>
-                </CardContent>
-              </Card>
-            </TabsContent>
-
-            <TabsContent value="calendar" className="space-y-6">
-              <div className="grid lg:grid-cols-3 gap-6">
-                <div className="lg:col-span-2">
-                  <Card>
-                    <CardHeader>
-                      <CardTitle className="flex items-center">
-                        <Calendar className="h-5 w-5 mr-2" />
-                        Fashion Calendar
-                      </CardTitle>
-                    </CardHeader>
-                    <CardContent>
-                      <div className="space-y-4">
-                        {[
-                          { date: "Today", event: "Board Meeting", outfit: "Professional Chic" },
-                          { date: "Tomorrow", event: "Dinner Date", outfit: "Elegant Evening" },
-                          { date: "Friday", event: "Weekend Brunch", outfit: "Casual Luxe" },
-                          { date: "Saturday", event: "Gallery Opening", outfit: "Artistic Flair" },
-                        ].map((item, i) => (
-                          <div key={i} className="flex items-center justify-between p-3 border rounded-lg">
-                            <div>
-                              <p className="font-medium">{item.event}</p>
-                              <p className="text-sm text-gray-600">{item.date}</p>
-                            </div>
-                            <Badge variant="outline">{item.outfit}</Badge>
+                          <div className="flex justify-between">
+                            <span>Size:</span>
+                            <span className="font-medium">{item.size}</span>
                           </div>
-                        ))}
-                      </div>
-                    </CardContent>
-                  </Card>
+                          <div className="flex justify-between">
+                            <span>Last Worn:</span>
+                            <span className="font-medium">{item.lastWorn}</span>
+                          </div>
+                          <div className="flex justify-between">
+                            <span>Wear Count:</span>
+                            <span className="font-medium">{item.wearCount}</span>
+                          </div>
+                        </div>
+                        <div className="flex flex-wrap gap-1 mt-3">
+                          {item.tags.map((tag) => (
+                            <Badge key={tag} variant="outline" className="text-xs">
+                              {tag}
+                            </Badge>
+                          ))}
+                        </div>
+                      </CardContent>
+                    </Card>
+                  ))}
                 </div>
+              </TabsContent>
 
-                <div className="space-y-6">
+              <TabsContent value="outfits" className="space-y-6">
+                <Card>
+                  <CardHeader>
+                    <CardTitle>Suggested Outfits</CardTitle>
+                  </CardHeader>
+                  <CardContent>
+                    <div className="grid gap-4 md:grid-cols-2">
+                      {outfitSuggestions.map((outfit) => (
+                        <Card key={outfit.id} className="border-2 border-dashed border-gray-200 hover:border-gray-300">
+                          <CardContent className="p-6">
+                            <h3 className="font-semibold text-lg mb-3">{outfit.name}</h3>
+                            <div className="space-y-2 mb-4">
+                              <div className="flex items-center text-sm text-gray-600">
+                                <Calendar className="h-4 w-4 mr-2" />
+                                {outfit.occasion}
+                              </div>
+                              <div className="flex items-center text-sm text-gray-600">
+                                <Palette className="h-4 w-4 mr-2" />
+                                {outfit.weather} weather
+                              </div>
+                            </div>
+                            <div className="space-y-1 mb-4">
+                              {outfit.items.map((item, index) => (
+                                <div key={index} className="text-sm font-medium">
+                                  • {item}
+                                </div>
+                              ))}
+                            </div>
+                            <Button className="w-full" variant="outline">
+                              Create Outfit
+                            </Button>
+                          </CardContent>
+                        </Card>
+                      ))}
+                    </div>
+                  </CardContent>
+                </Card>
+              </TabsContent>
+
+              <TabsContent value="analytics" className="space-y-6">
+                <div className="grid gap-6 md:grid-cols-2">
                   <Card>
                     <CardHeader>
-                      <CardTitle className="text-lg">Weather-Based Suggestions</CardTitle>
+                      <CardTitle>Most Worn Items</CardTitle>
                     </CardHeader>
                     <CardContent>
                       <div className="space-y-3">
-                        <div className="text-center p-3 bg-blue-50 rounded-lg">
-                          <p className="font-medium">Tomorrow: 72°F</p>
-                          <p className="text-sm text-gray-600">Perfect for light layers</p>
-                        </div>
-                        <Button variant="outline" className="w-full">
-                          See Weather Outfits
-                        </Button>
+                        {closetItems
+                          .sort((a, b) => b.wearCount - a.wearCount)
+                          .slice(0, 3)
+                          .map((item) => (
+                            <div key={item.id} className="flex items-center justify-between">
+                              <div className="flex items-center space-x-3">
+                                <img
+                                  src={item.image}
+                                  alt={item.name}
+                                  className="w-10 h-10 rounded object-cover"
+                                />
+                                <div>
+                                  <div className="font-medium text-sm">{item.name}</div>
+                                  <div className="text-xs text-gray-600">{item.brand}</div>
+                                </div>
+                              </div>
+                              <Badge>{item.wearCount} wears</Badge>
+                            </div>
+                          ))}
                       </div>
                     </CardContent>
                   </Card>
 
                   <Card>
                     <CardHeader>
-                      <CardTitle className="text-lg">Trending Now</CardTitle>
+                      <CardTitle>Wardrobe Value</CardTitle>
                     </CardHeader>
                     <CardContent>
-                      <div className="space-y-2">
-                        <Badge variant="outline" className="w-full justify-center">
-                          Oversized Blazers
-                        </Badge>
-                        <Badge variant="outline" className="w-full justify-center">
-                          Statement Earrings
-                        </Badge>
-                        <Badge variant="outline" className="w-full justify-center">
-                          Midi Skirts
-                        </Badge>
+                      <div className="space-y-4">
+                        <div className="text-center">
+                          <div className="text-3xl font-bold text-black">$2,340</div>
+                          <div className="text-sm text-gray-600">Total Estimated Value</div>
+                        </div>
+                        <div className="space-y-2">
+                          <div className="flex justify-between text-sm">
+                            <span>Cost per wear (avg)</span>
+                            <span className="font-medium">$30.79</span>
+                          </div>
+                          <div className="flex justify-between text-sm">
+                            <span>Most valuable item</span>
+                            <span className="font-medium">Black Blazer</span>
+                          </div>
+                          <div className="flex justify-between text-sm">
+                            <span>Best value item</span>
+                            <span className="font-medium">Blue Denim Jeans</span>
+                          </div>
+                        </div>
                       </div>
                     </CardContent>
                   </Card>
                 </div>
-              </div>
-            </TabsContent>
-          </Tabs>
+              </TabsContent>
+            </Tabs>
+          </div>
         </div>
       </div>
     </div>
