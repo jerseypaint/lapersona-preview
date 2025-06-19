@@ -38,6 +38,7 @@ import CulturalTrends from "@/pages/cultural-trends";
 import FashionAILab from "@/pages/fashion-ai-lab";
 import MetaverseFashion from "@/pages/metaverse-fashion";
 import SocialImpactFashion from "@/pages/social-impact-fashion";
+import FashionAuthority from "@/pages/fashion-authority";
 import VideoTest from "@/pages/video-test";
 import Categories from "@/pages/categories";
 import CelebrityOutfitScanner from "@/pages/celebrity-outfit-scanner-static";
@@ -121,6 +122,7 @@ function Router() {
           <Route path="/fashion-ai-lab" component={FashionAILab} />
           <Route path="/metaverse-fashion" component={MetaverseFashion} />
           <Route path="/social-impact-fashion" component={SocialImpactFashion} />
+          <Route path="/fashion-authority" component={FashionAuthority} />
           <Route path="/video-test" component={VideoTest} />
           <Route component={NotFound} />
           </Switch>

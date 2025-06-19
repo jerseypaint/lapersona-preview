@@ -75,6 +75,7 @@ export default function Header({ onSearch }: HeaderProps) {
       { name: "AI Lab", path: "/fashion-ai-lab" },
       { name: "Metaverse", path: "/metaverse-fashion" },
       { name: "Social Impact", path: "/social-impact-fashion" },
+      { name: "Fashion Authority", path: "/fashion-authority" },
     ],
     "Social & Community": [
       { name: "Social Feed", path: "/social-feed" },
