@@ -94,6 +94,10 @@ function Router() {
           <Route path="/celebrity-outfit-scanner" component={CelebrityOutfitScanner} />
           <Route path="/ultimate-fashion" component={UltimateFashionPlatform} />
           <Route path="/celebrity-social-analysis" component={CelebritySocialAnalysis} />
+          <Route path="/wishlist-manager" component={WishlistManager} />
+          <Route path="/price-tracker" component={PriceTracker} />
+          <Route path="/user-profile" component={UserProfile} />
+          <Route path="/ai-styling" component={AIStylingAssistant} />
           {/* <Route path="/social-fashion-challenges" component={SocialFashionChallenges} /> */}
           {/* <Route path="/3d-fashion-studio" component={ThreeDFashionStudio} /> */}
           <Route path="/video-test" component={VideoTest} />
