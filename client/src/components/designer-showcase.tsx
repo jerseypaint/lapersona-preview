@@ -14,9 +14,10 @@ import {
   Star, TrendingUp, Award, Bookmark, Filter, Search,
   Upload, Image as ImageIcon, Video, Play, Pause,
   MessageCircle, ThumbsUp, Target, Clock, CheckCircle, PlayCircle,
-  CreditCard, Bitcoin, TrendingDown, PieChart, Banknote, 
+  CreditCard, TrendingDown, PieChart, Banknote, 
   Lock, Shield, Wallet, ArrowUpRight, Building, Percent
 } from "lucide-react";
+import { SiBitcoin } from "react-icons/si";
 
 interface Designer {
   id: string;
@@ -849,9 +850,9 @@ export function DesignerShowcase() {
                       {/* Payment Methods */}
                       <div className="flex items-center space-x-2 mb-2">
                         <span className="text-xs text-gray-500">Accepts:</span>
-                        <CreditCard className="h-4 w-4 text-gray-600" title="Credit Card" />
-                        <Bitcoin className="h-4 w-4 text-orange-500" title="Cryptocurrency" />
-                        <Building className="h-4 w-4 text-blue-600" title="Bank Transfer" />
+                        <CreditCard className="h-4 w-4 text-gray-600" />
+                        <SiBitcoin className="h-4 w-4 text-orange-500" />
+                        <Building className="h-4 w-4 text-blue-600" />
                       </div>
                       
                       <div className="text-xs text-gray-500">
@@ -903,6 +904,221 @@ export function DesignerShowcase() {
           )}
         </TabsContent>
       </Tabs>
+
+      {/* Investment Dialog */}
+      <Dialog open={showInvestDialog} onOpenChange={setShowInvestDialog}>
+        <DialogContent className="max-w-2xl">
+          <DialogHeader>
+            <DialogTitle className="flex items-center">
+              <Wallet className="h-5 w-5 mr-2" />
+              {selectedCampaign?.campaignType === 'equity' ? 'Invest in Brand' : 
+               selectedCampaign?.campaignType === 'presale' ? 'Pre-Order Products' : 'Fund Project'}
+            </DialogTitle>
+          </DialogHeader>
+          
+          {selectedCampaign && (
+            <div className="space-y-6">
+              {/* Campaign Overview */}
+              <div className="p-4 bg-gray-50 rounded-lg">
+                <h3 className="font-semibold mb-2">{selectedCampaign.title}</h3>
+                <div className="grid grid-cols-2 gap-4 text-sm">
+                  <div>
+                    <span className="text-gray-600">Campaign Type:</span>
+                    <div className="font-medium capitalize">{selectedCampaign.campaignType?.replace('-', ' ')}</div>
+                  </div>
+                  <div>
+                    <span className="text-gray-600">Min. Investment:</span>
+                    <div className="font-medium">{formatCurrency(selectedCampaign.minimumInvestment || 25)}</div>
+                  </div>
+                  {selectedCampaign.equityOffered && (
+                    <>
+                      <div>
+                        <span className="text-gray-600">Equity Offered:</span>
+                        <div className="font-medium">{selectedCampaign.equityOffered}%</div>
+                      </div>
+                      <div>
+                        <span className="text-gray-600">Valuation:</span>
+                        <div className="font-medium">{formatCurrency(selectedCampaign.valuation || 0)}</div>
+                      </div>
+                    </>
+                  )}
+                </div>
+              </div>
+
+              {/* Investment Amount */}
+              <div className="space-y-3">
+                <label className="text-sm font-medium">Investment Amount</label>
+                <Input
+                  type="number"
+                  placeholder={`Minimum ${formatCurrency(selectedCampaign.minimumInvestment || 25)}`}
+                  value={investmentAmount}
+                  onChange={(e) => setInvestmentAmount(e.target.value)}
+                  className="text-lg"
+                />
+                {selectedCampaign.campaignType === 'equity' && investmentAmount && (
+                  <div className="text-sm text-gray-600">
+                    This investment would give you approximately{' '}
+                    <span className="font-medium">
+                      {((parseFloat(investmentAmount) / (selectedCampaign.valuation || 1000000)) * 100).toFixed(4)}%
+                    </span>{' '}
+                    equity in the company
+                  </div>
+                )}
+              </div>
+
+              {/* Payment Method Selection */}
+              <div className="space-y-3">
+                <label className="text-sm font-medium">Payment Method</label>
+                <div className="grid grid-cols-3 gap-3">
+                  <Button
+                    variant={paymentMethod === 'credit-card' ? 'default' : 'outline'}
+                    onClick={() => setPaymentMethod('credit-card')}
+                    className="h-20 flex-col"
+                  >
+                    <CreditCard className="h-6 w-6 mb-2" />
+                    <span className="text-xs">Credit Card</span>
+                  </Button>
+                  <Button
+                    variant={paymentMethod === 'crypto' ? 'default' : 'outline'}
+                    onClick={() => setPaymentMethod('crypto')}
+                    className="h-20 flex-col"
+                  >
+                    <SiBitcoin className="h-6 w-6 mb-2" />
+                    <span className="text-xs">Cryptocurrency</span>
+                  </Button>
+                  <Button
+                    variant={paymentMethod === 'bank-transfer' ? 'default' : 'outline'}
+                    onClick={() => setPaymentMethod('bank-transfer')}
+                    className="h-20 flex-col"
+                  >
+                    <Building className="h-6 w-6 mb-2" />
+                    <span className="text-xs">Bank Transfer</span>
+                  </Button>
+                </div>
+              </div>
+
+              {/* Cryptocurrency Selection */}
+              {paymentMethod === 'crypto' && (
+                <div className="space-y-3">
+                  <label className="text-sm font-medium">Select Cryptocurrency</label>
+                  <div className="grid grid-cols-2 gap-3">
+                    {['Bitcoin (BTC)', 'Ethereum (ETH)', 'USDT', 'USDC'].map((crypto) => (
+                      <Button
+                        key={crypto}
+                        variant={selectedCrypto === crypto ? 'default' : 'outline'}
+                        onClick={() => setSelectedCrypto(crypto)}
+                        className="justify-start"
+                      >
+                        {crypto}
+                      </Button>
+                    ))}
+                  </div>
+                  
+                  {selectedCrypto && (
+                    <div className="p-3 bg-blue-50 rounded-lg">
+                      <div className="text-sm font-medium mb-2">Wallet Address</div>
+                      <div className="text-xs font-mono bg-white p-2 rounded border">
+                        {selectedCrypto.includes('BTC') ? '1A1zP1eP5QGefi2DMPTfTL5SLmv7DivfNa' :
+                         selectedCrypto.includes('ETH') ? '0x32Be343B94f860124dC4fEe278FDCBD38C102D88' :
+                         '0x32Be343B94f860124dC4fEe278FDCBD38C102D88'}
+                      </div>
+                      <div className="text-xs text-gray-600 mt-2">
+                        Send your {selectedCrypto} to this address and your investment will be processed
+                      </div>
+                    </div>
+                  )}
+                </div>
+              )}
+
+              {/* Credit Card Form */}
+              {paymentMethod === 'credit-card' && (
+                <div className="space-y-3">
+                  <div className="grid grid-cols-2 gap-3">
+                    <div>
+                      <label className="text-sm font-medium">Card Number</label>
+                      <Input placeholder="1234 5678 9012 3456" />
+                    </div>
+                    <div>
+                      <label className="text-sm font-medium">Expiry</label>
+                      <Input placeholder="MM/YY" />
+                    </div>
+                  </div>
+                  <div className="grid grid-cols-2 gap-3">
+                    <div>
+                      <label className="text-sm font-medium">CVV</label>
+                      <Input placeholder="123" />
+                    </div>
+                    <div>
+                      <label className="text-sm font-medium">ZIP Code</label>
+                      <Input placeholder="12345" />
+                    </div>
+                  </div>
+                </div>
+              )}
+
+              {/* Bank Transfer */}
+              {paymentMethod === 'bank-transfer' && (
+                <div className="p-4 bg-blue-50 rounded-lg">
+                  <div className="text-sm font-medium mb-2">Bank Transfer Details</div>
+                  <div className="space-y-2 text-xs">
+                    <div><span className="font-medium">Account Name:</span> FashionSense Investment Fund</div>
+                    <div><span className="font-medium">Account Number:</span> 1234567890</div>
+                    <div><span className="font-medium">Routing Number:</span> 021000021</div>
+                    <div><span className="font-medium">Reference:</span> {selectedCampaign.id}-{Date.now()}</div>
+                  </div>
+                </div>
+              )}
+
+              {/* Investment Summary */}
+              {investmentAmount && (
+                <div className="p-4 border rounded-lg bg-green-50">
+                  <div className="text-sm font-medium mb-2">Investment Summary</div>
+                  <div className="space-y-1 text-sm">
+                    <div className="flex justify-between">
+                      <span>Investment Amount:</span>
+                      <span className="font-medium">{formatCurrency(parseFloat(investmentAmount))}</span>
+                    </div>
+                    <div className="flex justify-between">
+                      <span>Processing Fee (2.5%):</span>
+                      <span>{formatCurrency(parseFloat(investmentAmount) * 0.025)}</span>
+                    </div>
+                    <div className="flex justify-between font-medium border-t pt-1">
+                      <span>Total:</span>
+                      <span>{formatCurrency(parseFloat(investmentAmount) * 1.025)}</span>
+                    </div>
+                  </div>
+                </div>
+              )}
+
+              {/* Action Buttons */}
+              <div className="flex space-x-3">
+                <Button 
+                  variant="outline" 
+                  onClick={() => setShowInvestDialog(false)}
+                  className="flex-1"
+                >
+                  Cancel
+                </Button>
+                <Button 
+                  onClick={processInvestment}
+                  disabled={!investmentAmount || parseFloat(investmentAmount) < (selectedCampaign.minimumInvestment || 25)}
+                  className="flex-1 bg-black text-white hover:bg-gray-800"
+                >
+                  <Shield className="h-4 w-4 mr-2" />
+                  {paymentMethod === 'crypto' ? 'Generate Payment' : 
+                   paymentMethod === 'bank-transfer' ? 'Confirm Transfer' : 'Process Payment'}
+                </Button>
+              </div>
+
+              {/* Security Notice */}
+              <div className="text-xs text-gray-500 text-center">
+                <Lock className="h-3 w-3 inline mr-1" />
+                Your investment is secured with bank-level encryption and regulatory compliance
+              </div>
+            </div>
+          )}
+        </DialogContent>
+      </Dialog>
     </div>
   );
 }
