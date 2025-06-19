@@ -38,7 +38,7 @@ import CulturalTrends from "@/pages/cultural-trends";
 import FashionAILab from "@/pages/fashion-ai-lab";
 import MetaverseFashion from "@/pages/metaverse-fashion";
 import SocialImpactFashion from "@/pages/social-impact-fashion";
-import FashionAuthority from "@/pages/fashion-authority";
+import FashionAuthority from "@/pages/fashion-authority-fixed";
 import VideoTest from "@/pages/video-test";
 import Categories from "@/pages/categories";
 import CelebrityOutfitScanner from "@/pages/celebrity-outfit-scanner-static";

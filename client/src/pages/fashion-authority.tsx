@@ -202,21 +202,22 @@ export default function FashionAuthority() {
 
         <div className="grid grid-cols-1 lg:grid-cols-4 gap-6">
           {/* Show Selector */}
-          <Card className="lg:col-span-1">
-            <CardHeader>
-              <CardTitle className="flex items-center justify-between">
-                <span>Fashion Shows</span>
-                <div className="flex space-x-1">
-                  <Button variant="ghost" size="sm">
-                    <Filter className="h-4 w-4" />
-                  </Button>
-                  <Button variant="ghost" size="sm">
-                    <Bell className="h-4 w-4" />
-                  </Button>
-                </div>
-              </CardTitle>
-            </CardHeader>
-            <CardContent className="space-y-4">
+          <div className="lg:col-span-1">
+            <Card>
+              <CardHeader>
+                <CardTitle className="flex items-center justify-between">
+                  <span>Fashion Shows</span>
+                  <div className="flex space-x-1">
+                    <Button variant="ghost" size="sm">
+                      <Filter className="h-4 w-4" />
+                    </Button>
+                    <Button variant="ghost" size="sm">
+                      <Bell className="h-4 w-4" />
+                    </Button>
+                  </div>
+                </CardTitle>
+              </CardHeader>
+              <CardContent className="space-y-4">
               {/* Location Filter */}
               <div>
                 <select 
@@ -283,8 +284,9 @@ export default function FashionAuthority() {
                   </div>
                 </div>
               ))}
-            </CardContent>
-          </Card>
+              </CardContent>
+            </Card>
+          </div>
 
           {/* Main Content */}
           <Card className="lg:col-span-2">
