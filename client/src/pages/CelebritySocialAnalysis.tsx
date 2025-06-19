@@ -285,24 +285,7 @@ export default function CelebritySocialAnalysis() {
                       </Badge>
                     </div>
                     
-                    {/* Item Detection Overlay */}
-                    {post.detectedItems.slice(0, 3).map((item, index) => (
-                      <div
-                        key={item.id}
-                        className="absolute border-2 border-yellow-400 bg-yellow-400/20 cursor-pointer hover:bg-yellow-400/40 transition-colors"
-                        style={{
-                          left: `${item.coordinates.x}px`,
-                          top: `${item.coordinates.y}px`,
-                          width: `${item.coordinates.width}px`,
-                          height: `${item.coordinates.height}px`
-                        }}
-                        title={`${item.brand} - ${item.productName} - £${item.price}`}
-                      >
-                        <div className="absolute -top-6 left-0 bg-yellow-400 text-black px-2 py-1 text-xs rounded">
-                          {index + 1}
-                        </div>
-                      </div>
-                    ))}
+
                   </div>
                   
                   <div className="p-4">
@@ -312,7 +295,7 @@ export default function CelebritySocialAnalysis() {
                         <p className="text-gray-500 text-sm">{new Date(post.timestamp).toLocaleDateString()}</p>
                       </div>
                       <div className="text-right">
-                        <div className="text-lg font-bold text-green-600">£{post.totalOutfitValue.toLocaleString()}</div>
+                        <div className="text-lg font-bold text-green-600">${post.totalOutfitValue.toLocaleString()}</div>
                         <div className="text-xs text-gray-500">{post.detectedItems.length} items</div>
                       </div>
                     </div>
@@ -351,7 +334,7 @@ export default function CelebritySocialAnalysis() {
                             <p className="text-xs text-gray-600">{item.productName}</p>
                           </div>
                           <div className="text-right">
-                            <p className="font-bold text-sm">£{item.price}</p>
+                            <p className="font-bold text-sm">${item.price}</p>
                             <Badge className="bg-blue-500 text-white px-1 py-0 text-xs">
                               {item.confidence}%
                             </Badge>
@@ -368,7 +351,7 @@ export default function CelebritySocialAnalysis() {
                       <div className="flex items-center justify-between">
                         <div>
                           <p className="text-green-700 font-medium text-sm">Creator Earnings</p>
-                          <p className="text-green-800 font-bold">£{post.creatorEarnings.toLocaleString()}</p>
+                          <p className="text-green-800 font-bold">${post.creatorEarnings.toLocaleString()}</p>
                         </div>
                         <Badge className="bg-green-500 text-white px-2 py-1 text-xs">
                           16% commission
@@ -438,8 +421,8 @@ export default function CelebritySocialAnalysis() {
                     <div className="space-y-2 text-sm">
                       <p><span className="font-medium">Platform:</span> {selectedPost.platform}</p>
                       <p><span className="font-medium">Posted:</span> {new Date(selectedPost.timestamp).toLocaleString()}</p>
-                      <p><span className="font-medium">Total Value:</span> £{selectedPost.totalOutfitValue.toLocaleString()}</p>
-                      <p><span className="font-medium">Creator Earnings:</span> £{selectedPost.creatorEarnings.toLocaleString()}</p>
+                      <p><span className="font-medium">Total Value:</span> ${selectedPost.totalOutfitValue.toLocaleString()}</p>
+                      <p><span className="font-medium">Creator Earnings:</span> ${selectedPost.creatorEarnings.toLocaleString()}</p>
                     </div>
                   </div>
                   
@@ -456,7 +439,7 @@ export default function CelebritySocialAnalysis() {
                           </div>
                           <p className="text-sm text-gray-600 mb-2">{item.productName}</p>
                           <div className="flex items-center justify-between">
-                            <span className="font-bold text-green-600">£{item.price}</span>
+                            <span className="font-bold text-green-600">${item.price}</span>
                             <Button size="sm" className="bg-purple-500 text-white hover:bg-purple-600">
                               <ShoppingBag className="w-3 h-3 mr-1" />
                               Shop Now
