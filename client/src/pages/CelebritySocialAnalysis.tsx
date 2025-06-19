@@ -131,7 +131,7 @@ export default function CelebritySocialAnalysis() {
                 {transformedPosts.length} Posts Analyzed
               </Badge>
               <Badge className="bg-blue-500 text-white px-4 py-2">
-                £{Math.floor(transformedPosts.reduce((sum, post) => sum + post.creatorEarnings, 0) / 1000)}K Earnings
+                ${Math.floor(transformedPosts.reduce((sum, post) => sum + post.creatorEarnings, 0) / 1000)}K Earnings
               </Badge>
               <Button className="bg-purple-500 text-white hover:bg-purple-600">
                 <Scan className="w-4 h-4 mr-2" />
@@ -197,11 +197,11 @@ export default function CelebritySocialAnalysis() {
               <div className="text-sm opacity-90">Items Detected</div>
             </div>
             <div className="text-center">
-              <div className="text-2xl font-bold">£{Math.floor(transformedPosts.reduce((sum, post) => sum + post.totalOutfitValue, 0) / 1000)}K</div>
+              <div className="text-2xl font-bold">${Math.floor(transformedPosts.reduce((sum, post) => sum + post.totalOutfitValue, 0) / 1000)}K</div>
               <div className="text-sm opacity-90">Total Value</div>
             </div>
             <div className="text-center">
-              <div className="text-2xl font-bold">£{Math.floor(transformedPosts.reduce((sum, post) => sum + post.creatorEarnings, 0) / 1000)}K</div>
+              <div className="text-2xl font-bold">${Math.floor(transformedPosts.reduce((sum, post) => sum + post.creatorEarnings, 0) / 1000)}K</div>
               <div className="text-sm opacity-90">Creator Earnings</div>
             </div>
             <div className="text-center">
