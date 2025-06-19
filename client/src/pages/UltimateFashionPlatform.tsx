@@ -45,12 +45,29 @@ export default function UltimateFashionPlatform() {
   const [activeMode, setActiveMode] = useState<string | null>(null);
   const [searchQuery, setSearchQuery] = useState("");
   const [isScanning, setIsScanning] = useState(false);
+  const [selectedCategory, setSelectedCategory] = useState("all");
+  const [priceRange, setPriceRange] = useState("all");
+  const [influencerMode, setInfluencerMode] = useState(true);
+  const [shoppableMode, setShoppableMode] = useState(true);
   const [globalStats, setGlobalStats] = useState({
     totalScanned: 2847392,
     revenueTracked: 847392847,
     accuracyRate: 99.97,
     globalCoverage: 847
   });
+
+  // ShopLTK-style categories
+  const categories = [
+    "All", "Fashion", "Beauty", "Home", "Travel", "Fitness", "Tech", "Kids"
+  ];
+
+  const priceRanges = [
+    { label: "All Prices", value: "all" },
+    { label: "Under $50", value: "0-50" },
+    { label: "$50-$100", value: "50-100" },
+    { label: "$100-$500", value: "100-500" },
+    { label: "$500+", value: "500+" }
+  ];
 
   const { data: outfits = [], isLoading } = useQuery<CelebrityOutfit[]>({
     queryKey: ['/api/celebrity-outfits/search'],
@@ -83,30 +100,89 @@ export default function UltimateFashionPlatform() {
 
   return (
     <div className="min-h-screen bg-white">
-      {/* Revolutionary Header */}
-      <div className="bg-gradient-to-r from-black via-gray-900 to-black text-white py-8">
+      {/* ShopLTK-style Header with Search */}
+      <div className="bg-white border-b border-gray-200 py-6">
         <div className="max-w-7xl mx-auto px-6">
-          <div className="flex items-center justify-between">
+          <div className="flex items-center justify-between mb-6">
             <div>
-              <h1 className="text-4xl font-bold tracking-tight mb-2">
-                FASHION<span className="text-transparent bg-clip-text bg-gradient-to-r from-cyan-400 to-purple-500">QUANTUM</span>
+              <h1 className="text-3xl font-bold text-black mb-2">
+                Shop<span className="text-pink-500">LTK</span> <span className="text-xs bg-red-500 text-white px-2 py-1 rounded-full">ULTRA</span>
               </h1>
-              <p className="text-xl opacity-90">The world's most advanced fashion intelligence platform</p>
+              <p className="text-gray-600">Shop your favorite influencer picks instantly</p>
             </div>
             
+            <div className="flex items-center space-x-4">
+              <Button 
+                className={`${influencerMode ? 'bg-pink-500 text-white' : 'bg-gray-100 text-gray-600'} hover:bg-pink-600 rounded-full px-6`}
+                onClick={() => setInfluencerMode(!influencerMode)}
+              >
+                <Users className="w-4 h-4 mr-2" />
+                Influencer Mode
+              </Button>
+              <Button 
+                className={`${shoppableMode ? 'bg-blue-500 text-white' : 'bg-gray-100 text-gray-600'} hover:bg-blue-600 rounded-full px-6`}
+                onClick={() => setShoppableMode(!shoppableMode)}
+              >
+                <ShoppingBag className="w-4 h-4 mr-2" />
+                Shoppable Posts
+              </Button>
+            </div>
+          </div>
+          
+          {/* Search Bar */}
+          <div className="relative max-w-2xl mx-auto">
+            <Search className="absolute left-4 top-1/2 transform -translate-y-1/2 text-gray-400 w-5 h-5" />
+            <input
+              type="text"
+              placeholder="Search products, influencers, or brands..."
+              className="w-full pl-12 pr-4 py-4 border border-gray-300 rounded-full text-lg focus:outline-none focus:ring-2 focus:ring-pink-500 focus:border-transparent"
+              value={searchQuery}
+              onChange={(e) => setSearchQuery(e.target.value)}
+            />
+            <Button className="absolute right-2 top-1/2 transform -translate-y-1/2 bg-pink-500 text-white hover:bg-pink-600 rounded-full px-6">
+              Search
+            </Button>
+          </div>
+        </div>
+      </div>
+
+      {/* ShopLTK-style Category Navigation */}
+      <div className="bg-gray-50 py-4">
+        <div className="max-w-7xl mx-auto px-6">
+          <div className="flex items-center justify-between">
             <div className="flex items-center space-x-6">
-              <div className="text-right">
-                <div className="text-2xl font-bold text-cyan-400">{globalStats.totalScanned.toLocaleString()}</div>
-                <div className="text-sm opacity-80">Items Scanned</div>
-              </div>
-              <div className="text-right">
-                <div className="text-2xl font-bold text-green-400">${(globalStats.revenueTracked / 1000000).toFixed(1)}M</div>
-                <div className="text-sm opacity-80">Revenue Tracked</div>
-              </div>
-              <div className="text-right">
-                <div className="text-2xl font-bold text-yellow-400">{globalStats.accuracyRate.toFixed(2)}%</div>
-                <div className="text-sm opacity-80">Accuracy</div>
-              </div>
+              {categories.map((category) => (
+                <button
+                  key={category}
+                  className={`px-4 py-2 rounded-full text-sm font-medium transition-colors ${
+                    selectedCategory === category.toLowerCase()
+                      ? 'bg-pink-500 text-white'
+                      : 'text-gray-600 hover:text-black hover:bg-white'
+                  }`}
+                  onClick={() => setSelectedCategory(category.toLowerCase())}
+                >
+                  {category}
+                </button>
+              ))}
+            </div>
+            
+            <div className="flex items-center space-x-4">
+              <select 
+                className="border border-gray-300 rounded-full px-4 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-pink-500"
+                value={priceRange}
+                onChange={(e) => setPriceRange(e.target.value)}
+              >
+                {priceRanges.map((range) => (
+                  <option key={range.value} value={range.value}>
+                    {range.label}
+                  </option>
+                ))}
+              </select>
+              
+              <Button className="bg-white text-gray-600 border border-gray-300 hover:bg-gray-50 rounded-full px-4 py-2">
+                <Filter className="w-4 h-4 mr-2" />
+                Filters
+              </Button>
             </div>
           </div>
         </div>
@@ -169,21 +245,36 @@ export default function UltimateFashionPlatform() {
         </div>
       )}
 
-      {/* Celebrity Outfits Grid */}
-      <div className="max-w-7xl mx-auto px-6 py-12">
-        <div className="flex items-center justify-between mb-8">
-          <h2 className="text-3xl font-bold text-black">Live Celebrity Intelligence</h2>
-          <div className="flex items-center space-x-4">
-            <Badge className="bg-red-500 text-white px-4 py-2 animate-pulse">
-              LIVE • {globalStats.globalCoverage} cities
+      {/* Influencer Feed Section */}
+      <div className="max-w-7xl mx-auto px-6 py-8">
+        <div className="flex items-center justify-between mb-6">
+          <div>
+            <h2 className="text-2xl font-bold text-black mb-2">Trending Now</h2>
+            <p className="text-gray-600">Shop the latest influencer picks</p>
+          </div>
+          <div className="flex items-center space-x-3">
+            <Badge className="bg-green-500 text-white px-3 py-1 rounded-full text-sm">
+              {globalStats.totalScanned.toLocaleString()} products
             </Badge>
-            <Button 
-              className="bg-black text-white hover:bg-gray-800"
-              onClick={() => setIsScanning(!isScanning)}
-            >
-              {isScanning ? <Pause className="w-4 h-4 mr-2" /> : <Play className="w-4 h-4 mr-2" />}
-              {isScanning ? 'Pause Scanning' : 'Start Scanning'}
+            <Badge className="bg-blue-500 text-white px-3 py-1 rounded-full text-sm">
+              847 influencers
+            </Badge>
+            <Button className="bg-pink-500 text-white hover:bg-pink-600 rounded-full px-4 py-2 text-sm">
+              <Zap className="w-4 h-4 mr-2" />
+              Get Alerts
             </Button>
+          </div>
+        </div>
+
+        {/* Trending Categories Bar */}
+        <div className="mb-6">
+          <div className="flex items-center space-x-4 overflow-x-auto pb-2">
+            <span className="text-sm font-medium text-gray-700 whitespace-nowrap">Trending:</span>
+            {['Summer Dresses', 'Designer Bags', 'Sneakers', 'Beauty', 'Home Decor', 'Travel Essentials'].map((trend) => (
+              <Badge key={trend} className="bg-pink-100 text-pink-700 px-3 py-1 rounded-full text-xs whitespace-nowrap cursor-pointer hover:bg-pink-200">
+                #{trend.replace(' ', '')}
+              </Badge>
+            ))}
           </div>
         </div>
 
@@ -200,66 +291,81 @@ export default function UltimateFashionPlatform() {
             ))}
           </div>
         ) : (
-          <div className="grid grid-cols-3 gap-8">
+          <div className="grid grid-cols-4 gap-6">
             {(outfits as CelebrityOutfit[]).map((outfit: CelebrityOutfit, index: number) => (
-              <Card key={index} className="group hover:shadow-2xl transition-all duration-300 border-0 bg-white">
+              <Card key={index} className="group hover:shadow-xl transition-all duration-300 border border-gray-200 bg-white rounded-lg overflow-hidden">
                 <CardContent className="p-0">
-                  <div className="relative overflow-hidden">
+                  <div className="relative">
                     <img 
-                      src={`https://picsum.photos/400/500?random=${index}`}
+                      src={`https://picsum.photos/300/400?random=${index}`}
                       alt={`${outfit.celebrityName} outfit`}
-                      className="w-full h-80 object-cover group-hover:scale-105 transition-transform duration-500"
+                      className="w-full h-64 object-cover"
                     />
                     
-                    {/* Overlay with Advanced Analytics */}
-                    <div className="absolute inset-0 bg-gradient-to-t from-black/80 via-transparent to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-300">
-                      <div className="absolute bottom-4 left-4 right-4">
-                        <div className="flex items-center justify-between mb-3">
-                          <Badge className="bg-white/20 text-white px-3 py-1">
-                            {activeMode ? getAdvancedScore(activeMode) : 'Standard Mode'}
-                          </Badge>
-                          <div className="flex items-center space-x-2">
-                            <Heart className="w-5 h-5 text-white opacity-80 hover:opacity-100 cursor-pointer" />
-                            <Share className="w-5 h-5 text-white opacity-80 hover:opacity-100 cursor-pointer" />
-                            <Bookmark className="w-5 h-5 text-white opacity-80 hover:opacity-100 cursor-pointer" />
-                          </div>
-                        </div>
-                      </div>
+                    {/* ShopLTK-style Overlay */}
+                    <div className="absolute top-3 left-3">
+                      {influencerMode && (
+                        <Badge className="bg-pink-500 text-white px-2 py-1 text-xs rounded-full">
+                          @{outfit.celebrityName.toLowerCase().replace(' ', '')}
+                        </Badge>
+                      )}
                     </div>
+                    
+                    <div className="absolute top-3 right-3">
+                      <button className="w-8 h-8 bg-white/90 rounded-full flex items-center justify-center hover:bg-white transition-colors">
+                        <Heart className="w-4 h-4 text-gray-600 hover:text-pink-500" />
+                      </button>
+                    </div>
+                    
+                    {shoppableMode && (
+                      <div className="absolute bottom-3 left-3 right-3">
+                        <Badge className="bg-black/80 text-white px-3 py-1 rounded-full text-xs w-full text-center">
+                          {outfit.items.length} shoppable items
+                        </Badge>
+                      </div>
+                    )}
                   </div>
                   
-                  <div className="p-6">
-                    <div className="flex items-center justify-between mb-3">
-                      <h3 className="font-bold text-lg text-black">{outfit.celebrityName}</h3>
-                      <Badge className="bg-gray-100 text-black px-3 py-1">
+                  <div className="p-4">
+                    <div className="flex items-center justify-between mb-2">
+                      <h3 className="font-semibold text-black text-sm">{outfit.celebrityName}</h3>
+                      <span className="text-xs text-gray-500">{outfit.platform}</span>
+                    </div>
+                    
+                    <p className="text-gray-600 text-xs mb-3 line-clamp-2">
+                      {outfit.items[0]?.description || "Designer outfit featuring luxury brands"}
+                    </p>
+                    
+                    <div className="flex items-center space-x-3 mb-3 text-xs text-gray-500">
+                      <span className="flex items-center gap-1">
+                        <Heart className="w-3 h-3" />
+                        {(outfit.engagement.likes / 1000).toFixed(1)}k
+                      </span>
+                      <span className="flex items-center gap-1">
+                        <MessageCircle className="w-3 h-3" />
+                        {outfit.engagement.comments}
+                      </span>
+                      <span className="flex items-center gap-1">
+                        <ShoppingBag className="w-3 h-3" />
                         ${outfit.totalValue.toLocaleString()}
-                      </Badge>
-                    </div>
-                    
-                    <div className="flex items-center space-x-4 mb-4 text-sm text-gray-600">
-                      <span className="flex items-center gap-1">
-                        <Heart className="w-4 h-4" />
-                        {outfit.engagement.likes.toLocaleString()}
-                      </span>
-                      <span className="flex items-center gap-1">
-                        <MessageCircle className="w-4 h-4" />
-                        {outfit.engagement.comments.toLocaleString()}
-                      </span>
-                      <span className="flex items-center gap-1">
-                        <Share className="w-4 h-4" />
-                        {outfit.engagement.shares.toLocaleString()}
                       </span>
                     </div>
                     
-                    <div className="flex items-center justify-between">
-                      <Button className="bg-white text-black border border-gray-300 hover:bg-gray-50 flex-1 mr-2">
-                        <Scan className="w-4 h-4 mr-2" />
-                        Analyze
+                    {/* ShopLTK-style Action Buttons */}
+                    <div className="space-y-2">
+                      <Button className="w-full bg-pink-500 text-white hover:bg-pink-600 rounded-full py-2 text-sm font-medium">
+                        Shop This Look
                       </Button>
-                      <Button className="bg-black text-white hover:bg-gray-800 flex-1">
-                        <ShoppingBag className="w-4 h-4 mr-2" />
-                        Shop Now
-                      </Button>
+                      <div className="flex items-center space-x-2">
+                        <Button className="flex-1 bg-gray-100 text-gray-700 hover:bg-gray-200 rounded-full py-1 text-xs">
+                          <Bookmark className="w-3 h-3 mr-1" />
+                          Save
+                        </Button>
+                        <Button className="flex-1 bg-gray-100 text-gray-700 hover:bg-gray-200 rounded-full py-1 text-xs">
+                          <Share className="w-3 h-3 mr-1" />
+                          Share
+                        </Button>
+                      </div>
                     </div>
                   </div>
                 </CardContent>
@@ -269,33 +375,116 @@ export default function UltimateFashionPlatform() {
         )}
       </div>
 
-      {/* Revolutionary Footer Stats */}
-      <div className="bg-gradient-to-r from-black to-gray-900 text-white py-8">
+      {/* ShopLTK-style Influencer Spotlight */}
+      <div className="bg-pink-50 py-12">
         <div className="max-w-7xl mx-auto px-6">
-          <div className="grid grid-cols-6 gap-8 text-center">
-            <div>
-              <div className="text-2xl font-bold text-cyan-400">{globalStats.totalScanned.toLocaleString()}</div>
-              <div className="text-sm opacity-80">Items Scanned</div>
+          <div className="text-center mb-8">
+            <h3 className="text-2xl font-bold text-black mb-2">Featured Influencers</h3>
+            <p className="text-gray-600">Shop looks from your favorite content creators</p>
+          </div>
+          
+          <div className="grid grid-cols-6 gap-6">
+            {['@kimkardashian', '@kyliejenner', '@emmastone', '@zendaya', '@arianagrande', '@selenagomez'].map((influencer, index) => (
+              <div key={influencer} className="text-center">
+                <div className="w-20 h-20 bg-gradient-to-br from-pink-400 to-purple-500 rounded-full mx-auto mb-3 flex items-center justify-center">
+                  <span className="text-white font-bold text-lg">{influencer.charAt(1).toUpperCase()}{influencer.charAt(2).toUpperCase()}</span>
+                </div>
+                <h4 className="font-semibold text-black text-sm">{influencer}</h4>
+                <p className="text-gray-500 text-xs">{Math.floor(Math.random() * 50 + 10)}M followers</p>
+                <Badge className="bg-pink-500 text-white px-2 py-1 text-xs rounded-full mt-2">
+                  {Math.floor(Math.random() * 50 + 10)} new items
+                </Badge>
+              </div>
+            ))}
+          </div>
+        </div>
+      </div>
+
+      {/* ShopLTK-style Quick Shop Section */}
+      <div className="bg-white py-12 border-t border-gray-200">
+        <div className="max-w-7xl mx-auto px-6">
+          <div className="flex items-center justify-between mb-8">
+            <h3 className="text-2xl font-bold text-black">Quick Shop</h3>
+            <div className="flex items-center space-x-4">
+              <Button className="bg-gray-100 text-gray-700 hover:bg-gray-200 rounded-full px-4 py-2 text-sm">
+                <Filter className="w-4 h-4 mr-2" />
+                All Categories
+              </Button>
+              <Button className="bg-gray-100 text-gray-700 hover:bg-gray-200 rounded-full px-4 py-2 text-sm">
+                <DollarSign className="w-4 h-4 mr-2" />
+                All Prices
+              </Button>
             </div>
+          </div>
+          
+          <div className="grid grid-cols-8 gap-4">
+            {['Fashion', 'Beauty', 'Home', 'Tech', 'Fitness', 'Travel', 'Kids', 'Gifts'].map((category) => (
+              <div key={category} className="bg-gray-50 rounded-lg p-6 text-center hover:bg-gray-100 cursor-pointer transition-colors">
+                <div className="w-12 h-12 bg-pink-100 rounded-full mx-auto mb-3 flex items-center justify-center">
+                  <Tag className="w-6 h-6 text-pink-500" />
+                </div>
+                <h4 className="font-semibold text-black text-sm">{category}</h4>
+                <p className="text-gray-500 text-xs mt-1">{Math.floor(Math.random() * 1000 + 100)}+ items</p>
+              </div>
+            ))}
+          </div>
+        </div>
+      </div>
+
+      {/* Footer with ShopLTK Features */}
+      <div className="bg-gray-900 text-white py-12">
+        <div className="max-w-7xl mx-auto px-6">
+          <div className="grid grid-cols-4 gap-8">
             <div>
-              <div className="text-2xl font-bold text-green-400">${(globalStats.revenueTracked / 1000000).toFixed(1)}M</div>
-              <div className="text-sm opacity-80">Revenue Tracked</div>
+              <h4 className="font-bold text-lg mb-4">Shop<span className="text-pink-500">LTK</span> Ultra</h4>
+              <p className="text-gray-400 text-sm mb-4">The world's most advanced influencer shopping platform</p>
+              <div className="flex items-center space-x-4">
+                <Badge className="bg-pink-500 text-white px-3 py-1 rounded-full text-xs">
+                  {globalStats.totalScanned.toLocaleString()} Products
+                </Badge>
+                <Badge className="bg-blue-500 text-white px-3 py-1 rounded-full text-xs">
+                  847 Influencers
+                </Badge>
+              </div>
             </div>
+            
             <div>
-              <div className="text-2xl font-bold text-yellow-400">{globalStats.accuracyRate.toFixed(2)}%</div>
-              <div className="text-sm opacity-80">Accuracy Rate</div>
+              <h5 className="font-semibold mb-4">Shop</h5>
+              <div className="space-y-2 text-sm text-gray-400">
+                <p className="hover:text-white cursor-pointer">Fashion</p>
+                <p className="hover:text-white cursor-pointer">Beauty</p>
+                <p className="hover:text-white cursor-pointer">Home</p>
+                <p className="hover:text-white cursor-pointer">Travel</p>
+              </div>
             </div>
+            
             <div>
-              <div className="text-2xl font-bold text-purple-400">{globalStats.globalCoverage}</div>
-              <div className="text-sm opacity-80">Cities Covered</div>
+              <h5 className="font-semibold mb-4">Influencers</h5>
+              <div className="space-y-2 text-sm text-gray-400">
+                <p className="hover:text-white cursor-pointer">Top Creators</p>
+                <p className="hover:text-white cursor-pointer">Rising Stars</p>
+                <p className="hover:text-white cursor-pointer">Brand Partners</p>
+                <p className="hover:text-white cursor-pointer">Join Program</p>
+              </div>
             </div>
+            
             <div>
-              <div className="text-2xl font-bold text-red-400">847B</div>
-              <div className="text-sm opacity-80">AI Parameters</div>
+              <h5 className="font-semibold mb-4">Technology</h5>
+              <div className="space-y-2 text-sm text-gray-400">
+                <p className="hover:text-white cursor-pointer">AI Shopping</p>
+                <p className="hover:text-white cursor-pointer">Price Tracking</p>
+                <p className="hover:text-white cursor-pointer">Style Matching</p>
+                <p className="hover:text-white cursor-pointer">API Access</p>
+              </div>
             </div>
-            <div>
-              <div className="text-2xl font-bold text-blue-400">24/7</div>
-              <div className="text-sm opacity-80">Global Monitoring</div>
+          </div>
+          
+          <div className="border-t border-gray-800 mt-8 pt-8 flex items-center justify-between">
+            <p className="text-gray-400 text-sm">© 2024 ShopLTK Ultra. All rights reserved.</p>
+            <div className="flex items-center space-x-6 text-sm text-gray-400">
+              <p className="hover:text-white cursor-pointer">Privacy</p>
+              <p className="hover:text-white cursor-pointer">Terms</p>
+              <p className="hover:text-white cursor-pointer">Support</p>
             </div>
           </div>
         </div>
