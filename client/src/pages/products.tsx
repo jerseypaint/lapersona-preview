@@ -6,7 +6,7 @@ import Footer from "@/components/footer";
 import SearchFiltersComponent from "@/components/search-filters";
 import { ProductWithDetails, SearchFilters } from "@/lib/types";
 import { Button } from "@/components/ui/button";
-import { Grid, List, Loader2, Sparkles, Zap } from "lucide-react";
+import { Grid, List, Loader2, Sparkles, Zap, Heart } from "lucide-react";
 import { GlassCard, HolographicCard } from "@/components/glass-card";
 import { FuturisticProductCard } from "@/components/futuristic-product-card";
 import { SEOHead } from "@/components/seo-head";
@@ -111,81 +111,31 @@ export default function Products() {
   }
 
   return (
-    <div className="min-h-screen bg-black relative overflow-hidden">
+    <div className="min-h-screen bg-white">
       <SEOHead 
         title="Luxury Fashion Products - Designer Brands & Collections | FashionSense"
         description="Discover thousands of luxury fashion products from top designer brands. Shop the latest collections from Gucci, Chanel, Louis Vuitton, and more premium fashion retailers."
         keywords="luxury fashion, designer products, fashion marketplace, premium brands, fashion search, designer shopping"
       />
-      
-      {/* Futuristic Background */}
-      <div className="absolute inset-0 bg-gradient-to-br from-purple-900/20 via-black to-blue-900/20" />
-      <div className="absolute inset-0 bg-[radial-gradient(ellipse_80%_80%_at_50%_-20%,rgba(120,119,198,0.3),rgba(255,255,255,0))]" />
-      
-      {/* Animated Grid Pattern */}
-      <motion.div 
-        className="absolute inset-0 opacity-10"
-        animate={{ 
-          backgroundPosition: ["0% 0%", "100% 100%"],
-        }}
-        transition={{ 
-          duration: 20, 
-          repeat: Infinity, 
-          repeatType: "reverse" 
-        }}
-        style={{
-          backgroundImage: `linear-gradient(rgba(255,255,255,0.1) 1px, transparent 1px), 
-                           linear-gradient(90deg, rgba(255,255,255,0.1) 1px, transparent 1px)`,
-          backgroundSize: "50px 50px"
-        }}
-      />
 
       <Header onSearch={handleSearch} />
       
-      <main className="relative z-10 container mx-auto px-4 sm:px-6 lg:px-8 py-8">
-        {/* Title Section */}
-        <motion.div 
-          className="text-center mb-12"
-          initial={{ opacity: 0, y: 20 }}
-          animate={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.6 }}
-        >
-          <motion.h1 
-            className="text-5xl md:text-7xl font-thin text-white mb-8 tracking-[0.2em]"
-            initial={{ opacity: 0, scale: 0.9 }}
-            animate={{ opacity: 1, scale: 1 }}
-            transition={{ duration: 0.8, delay: 0.2 }}
-          >
-            NEURAL DISCOVERY
-          </motion.h1>
-          <motion.h2 
-            className="text-2xl md:text-3xl font-extralight text-gray-300 mb-8 tracking-[0.3em]"
-            initial={{ opacity: 0 }}
-            animate={{ opacity: 1 }}
-            transition={{ duration: 0.8, delay: 0.4 }}
-          >
-            QUANTUM FASHION INTELLIGENCE
-          </motion.h2>
-          <div className="w-48 h-px bg-gradient-to-r from-transparent via-white to-transparent mx-auto mb-12"></div>
-          <motion.p 
-            className="text-xl text-gray-300 max-w-4xl mx-auto font-extralight leading-relaxed"
-            initial={{ opacity: 0 }}
-            animate={{ opacity: 1 }}
-            transition={{ duration: 0.8, delay: 0.6 }}
-          >
-            Experience luxury fashion discovery through impossible neural networks that transcend traditional boundaries of style and imagination
-          </motion.p>
-        </motion.div>
+      {/* Hero Section */}
+      <div className="bg-black text-white py-16">
+        <div className="max-w-7xl mx-auto px-6 text-center">
+          <h1 className="text-5xl font-light mb-4 tracking-wide">LUXURY FASHION</h1>
+          <p className="text-xl text-gray-300 font-light max-w-2xl mx-auto">
+            Discover the world's most coveted designer pieces from premier fashion houses
+          </p>
+        </div>
+      </div>
 
-        <div className="flex flex-col lg:flex-row gap-12">
-          {/* Neural Filters Sidebar */}
-          <aside className="lg:w-96 flex-shrink-0">
-            <div className="p-8 bg-black/60 backdrop-blur-2xl border border-white/20 hover:border-white/40 transition-all duration-500 rounded-xl">
-              <div className="mb-8">
-                <h3 className="text-2xl font-extralight text-white mb-4 tracking-wide">Neural Filters</h3>
-                <div className="w-16 h-px bg-gradient-to-r from-white via-white/60 to-transparent mb-6"></div>
-                <p className="text-gray-400 text-sm font-light">Quantum-powered search refinement</p>
-              </div>
+      <main className="max-w-7xl mx-auto px-6 py-12">
+        <div className="flex gap-8">
+          {/* Filters Sidebar */}
+          <aside className="w-80 flex-shrink-0">
+            <div className="bg-gray-50 p-8 rounded-lg sticky top-8">
+              <h3 className="text-xl font-medium text-black mb-6">Refine Search</h3>
               <SearchFiltersComponent
                 filters={filters}
                 onFiltersChange={handleFiltersChange}
@@ -196,119 +146,179 @@ export default function Products() {
 
           {/* Main Content */}
           <div className="flex-1">
-            {/* Neural Results Header */}
-            <div className="flex items-center justify-between mb-12">
+            {/* Results Header */}
+            <div className="flex items-center justify-between mb-8 pb-6 border-b border-gray-200">
               <div>
-                <h1 className="text-3xl font-extralight text-white tracking-wider mb-3">
-                  {filters.query ? `NEURAL SCAN: "${filters.query.toUpperCase()}"` : 'QUANTUM CATALOG'}
-                </h1>
+                <h2 className="text-2xl font-medium text-black mb-2">
+                  {filters.query ? `Results for "${filters.query}"` : 'All Products'}
+                </h2>
                 {!isLoading && (
-                  <p className="text-gray-400 text-lg font-light tracking-wide">
-                    {(products as ProductWithDetails[]).length} DIMENSIONAL ITEMS DETECTED
+                  <p className="text-gray-600">
+                    {(products as ProductWithDetails[]).length} products found
                   </p>
                 )}
               </div>
 
-              {/* Quantum View Controls */}
-              <div className="flex items-center space-x-4">
-                <div className="flex bg-black/40 backdrop-blur-xl border border-white/20 rounded-xl p-1">
+              <div className="flex items-center space-x-3">
+                <div className="flex bg-gray-100 rounded-lg p-1">
                   <Button
-                    variant={viewMode === 'grid' ? 'default' : 'outline'}
+                    variant={viewMode === 'grid' ? 'default' : 'ghost'}
                     size="sm"
                     onClick={() => setViewMode('grid')}
-                    className="bg-transparent border-none text-white hover:bg-white/10"
+                    className="bg-transparent border-none"
                   >
                     <Grid className="h-4 w-4" />
                   </Button>
                   <Button
-                    variant={viewMode === 'list' ? 'default' : 'outline'}
+                    variant={viewMode === 'list' ? 'default' : 'ghost'}
                     size="sm"
                     onClick={() => setViewMode('list')}
-                    className="bg-transparent border-none text-white hover:bg-white/10"
+                    className="bg-transparent border-none"
                   >
                     <List className="h-4 w-4" />
                   </Button>
                 </div>
-                <Button
-                  variant="outline"
-                  size="sm"
-                  className="bg-black/40 border-white/20 text-white hover:bg-white/10"
-                >
-                  <Sparkles className="h-4 w-4 mr-2" />
-                  Neural Mode
-                </Button>
               </div>
             </div>
 
-            {/* Quantum Loading State */}
+            {/* Loading State */}
             {isLoading && (
               <div className="flex flex-col items-center justify-center py-20">
-                <div className="relative">
-                  <div className="absolute inset-0 bg-gradient-to-r from-white/20 to-white/5 rounded-full animate-pulse"></div>
-                  <Loader2 className="h-12 w-12 animate-spin text-white relative z-10" />
-                </div>
-                <span className="mt-6 text-white font-light tracking-wider">SCANNING DIMENSIONAL CATALOG...</span>
-                <div className="flex space-x-1 mt-4">
-                  <div className="w-2 h-2 bg-white/60 rounded-full animate-pulse"></div>
-                  <div className="w-2 h-2 bg-white/40 rounded-full animate-pulse delay-100"></div>
-                  <div className="w-2 h-2 bg-white/20 rounded-full animate-pulse delay-200"></div>
-                </div>
+                <Loader2 className="h-8 w-8 animate-spin text-gray-400 mb-4" />
+                <span className="text-gray-600 font-medium">Loading products...</span>
               </div>
             )}
 
             {/* Products Grid */}
             {!isLoading && (products as ProductWithDetails[]).length > 0 && (
-              <motion.div 
-                className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-8"
-                initial={{ opacity: 0 }}
-                animate={{ opacity: 1 }}
-                transition={{ duration: 0.6, delay: 0.2 }}
-              >
+              <div className={`grid gap-8 ${
+                viewMode === 'grid' 
+                  ? 'grid-cols-1 md:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4' 
+                  : 'grid-cols-1'
+              }`}>
                 {(products as ProductWithDetails[]).map((product, index) => (
-                  <FuturisticProductCard
-                    key={product.id}
-                    product={product}
-                    index={index}
-                    onWishlistToggle={(productId) => {
-                      // Handle wishlist toggle
-                      console.log('Toggle wishlist for product:', productId);
-                    }}
-                    onQuickView={(product) => {
-                      // Handle quick view
-                      console.log('Quick view product:', product);
-                    }}
-                  />
+                  viewMode === 'grid' ? (
+                    <div key={product.id} className="group">
+                      <div className="bg-white border border-gray-200 rounded-lg overflow-hidden hover:shadow-lg transition-all duration-300">
+                        <div className="aspect-[3/4] relative bg-gray-100">
+                          <img
+                            src={product.images?.[0] || '/api/placeholder/400/600'}
+                            alt={product.name}
+                            className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500"
+                            onError={(e) => {
+                              e.currentTarget.src = '/api/placeholder/400/600';
+                            }}
+                          />
+                          <div className="absolute top-4 right-4 opacity-0 group-hover:opacity-100 transition-opacity">
+                            <Button
+                              size="sm"
+                              variant="outline"
+                              className="w-10 h-10 rounded-full bg-white/90 border-gray-200"
+                              onClick={() => console.log('Wishlist toggle:', product.id)}
+                            >
+                              <Heart className="h-4 w-4" />
+                            </Button>
+                          </div>
+                        </div>
+                        <div className="p-6">
+                          <div className="mb-3">
+                            <p className="text-sm text-gray-500 uppercase tracking-wide font-medium">
+                              {product.brand?.name || 'Unknown Brand'}
+                            </p>
+                            <h3 className="text-lg font-medium text-black mt-1 line-clamp-2">
+                              {product.name}
+                            </h3>
+                          </div>
+                          <div className="flex items-center justify-between">
+                            <div className="text-xl font-semibold text-black">
+                              {product.minPrice === product.maxPrice ? 
+                                `$${product.minPrice}` : 
+                                `$${product.minPrice} - $${product.maxPrice}`
+                              }
+                            </div>
+                            <Button 
+                              size="sm"
+                              className="bg-black text-white hover:bg-gray-800"
+                              onClick={() => window.location.href = `/products/${product.id}`}
+                            >
+                              View
+                            </Button>
+                          </div>
+                        </div>
+                      </div>
+                    </div>
+                  ) : (
+                    <div key={product.id} className="flex bg-white border border-gray-200 rounded-lg overflow-hidden hover:shadow-md transition-shadow">
+                      <div className="w-48 h-48 bg-gray-100 flex-shrink-0">
+                        <img
+                          src={product.images?.[0] || '/api/placeholder/400/600'}
+                          alt={product.name}
+                          className="w-full h-full object-cover"
+                          onError={(e) => {
+                            e.currentTarget.src = '/api/placeholder/400/600';
+                          }}
+                        />
+                      </div>
+                      <div className="flex-1 p-6 flex flex-col justify-between">
+                        <div>
+                          <p className="text-sm text-gray-500 uppercase tracking-wide font-medium mb-2">
+                            {product.brand?.name || 'Unknown Brand'}
+                          </p>
+                          <h3 className="text-xl font-medium text-black mb-3">
+                            {product.name}
+                          </h3>
+                          <p className="text-gray-600 mb-4">
+                            {product.category?.name || 'Uncategorized'}
+                          </p>
+                        </div>
+                        <div className="flex items-center justify-between">
+                          <div className="text-2xl font-semibold text-black">
+                            {product.minPrice === product.maxPrice ? 
+                              `$${product.minPrice}` : 
+                              `$${product.minPrice} - $${product.maxPrice}`
+                            }
+                          </div>
+                          <div className="flex space-x-3">
+                            <Button
+                              variant="outline"
+                              onClick={() => console.log('Wishlist toggle:', product.id)}
+                            >
+                              <Heart className="h-4 w-4" />
+                            </Button>
+                            <Button 
+                              className="bg-black text-white hover:bg-gray-800"
+                              onClick={() => window.location.href = `/products/${product.id}`}
+                            >
+                              View Product
+                            </Button>
+                          </div>
+                        </div>
+                      </div>
+                    </div>
+                  )
                 ))}
-              </motion.div>
+              </div>
             )}
 
-            {/* Neural Empty State */}
+            {/* Empty State */}
             {!isLoading && (products as ProductWithDetails[]).length === 0 && (
-              <motion.div 
-                className="text-center py-20"
-                initial={{ opacity: 0, y: 20 }}
-                animate={{ opacity: 1, y: 0 }}
-                transition={{ duration: 0.6 }}
-              >
-                <div className="mb-8">
-                  <div className="w-24 h-24 mx-auto mb-6 bg-gradient-to-br from-white/10 to-white/5 rounded-full flex items-center justify-center">
-                    <Zap className="h-12 w-12 text-white/60" />
-                  </div>
-                  <h3 className="text-2xl font-extralight text-white mb-4 tracking-wide">
-                    NO DIMENSIONAL MATCHES DETECTED
-                  </h3>
-                  <p className="text-gray-400 mb-8 font-light max-w-lg mx-auto">
-                    The quantum neural network found no fashion items matching your search parameters in this dimensional space
-                  </p>
-                  <Button 
-                    onClick={handleClearFilters} 
-                    className="bg-white/10 border border-white/20 text-white hover:bg-white/20 backdrop-blur-xl"
-                  >
-                    <Zap className="h-4 w-4 mr-2" />
-                    Reset Neural Filters
-                  </Button>
+              <div className="text-center py-20">
+                <div className="w-16 h-16 mx-auto mb-6 bg-gray-100 rounded-full flex items-center justify-center">
+                  <Sparkles className="h-8 w-8 text-gray-400" />
                 </div>
-              </motion.div>
+                <h3 className="text-xl font-medium text-black mb-4">
+                  No products found
+                </h3>
+                <p className="text-gray-600 mb-8 max-w-md mx-auto">
+                  We couldn't find any products matching your search criteria. Try adjusting your filters.
+                </p>
+                <Button 
+                  onClick={handleClearFilters} 
+                  className="bg-black text-white hover:bg-gray-800"
+                >
+                  Clear all filters
+                </Button>
+              </div>
             )}
           </div>
         </div>
