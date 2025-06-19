@@ -260,7 +260,7 @@ export default function SocialFeed() {
                   <Card>
                     <CardHeader>
                       <div className="flex items-center space-x-2">
-                        <Fire className="h-5 w-5 text-orange-500" />
+                        <Flame className="h-5 w-5 text-orange-500" />
                         <span className="font-semibold">Trending Creators</span>
                       </div>
                     </CardHeader>
