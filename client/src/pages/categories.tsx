@@ -12,7 +12,6 @@ export default function Categories() {
       />
       
       <div className="min-h-screen bg-white">
-        <Header />
         <ModernCategoryShowcase />
         <Footer />
       </div>

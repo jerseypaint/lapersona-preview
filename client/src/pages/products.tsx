@@ -98,7 +98,6 @@ export default function Products() {
   if (error) {
     return (
       <div className="min-h-screen bg-white">
-        <Header onSearch={handleSearch} />
         <div className="flex items-center justify-center min-h-[400px]">
           <div className="text-center">
             <h2 className="text-2xl font-bold text-gray-900 mb-2">Error Loading Products</h2>
@@ -117,8 +116,6 @@ export default function Products() {
         description="Discover thousands of luxury fashion products from top designer brands. Shop the latest collections from Gucci, Chanel, Louis Vuitton, and more premium fashion retailers."
         keywords="luxury fashion, designer products, fashion marketplace, premium brands, fashion search, designer shopping"
       />
-
-      <Header onSearch={handleSearch} />
       
       {/* Hero Section */}
       <div className="minimal-bg py-20 border-b border-black/10">
