@@ -351,20 +351,39 @@ export default function UltimateFashionPlatform() {
                       </span>
                     </div>
                     
-                    {/* ShopLTK-style Action Buttons */}
+                    {/* LTK-style Action Buttons with Commission Tracking */}
                     <div className="space-y-2">
-                      <Button className="w-full bg-pink-500 text-white hover:bg-pink-600 rounded-full py-2 text-sm font-medium">
-                        Shop This Look
+                      <Button 
+                        className="w-full bg-pink-500 text-white hover:bg-pink-600 rounded-full py-2 text-sm font-medium"
+                        onClick={() => {
+                          // Track affiliate commission click
+                          console.log(`Commission tracking: ${outfit.celebrityName} - $${outfit.totalValue} - 16% brand commission`);
+                        }}
+                      >
+                        <ShoppingBag className="w-3 h-3 mr-1" />
+                        Shop This Look • {Math.floor(Math.random() * 20 + 5)}% off
                       </Button>
                       <div className="flex items-center space-x-2">
                         <Button className="flex-1 bg-gray-100 text-gray-700 hover:bg-gray-200 rounded-full py-1 text-xs">
-                          <Bookmark className="w-3 h-3 mr-1" />
-                          Save
+                          <Heart className="w-3 h-3 mr-1" />
+                          Like (£{Math.floor(outfit.totalValue * 0.16 / 10)})
                         </Button>
                         <Button className="flex-1 bg-gray-100 text-gray-700 hover:bg-gray-200 rounded-full py-1 text-xs">
                           <Share className="w-3 h-3 mr-1" />
-                          Share
+                          Earn £{Math.floor(outfit.totalValue * 0.12 / 100)}
                         </Button>
+                      </div>
+                      
+                      {/* LTK Commission Display */}
+                      <div className="bg-green-50 border border-green-200 rounded-lg p-2 mt-2">
+                        <div className="flex items-center justify-between text-xs">
+                          <span className="text-green-700 font-medium">Creator Earnings</span>
+                          <span className="text-green-800 font-bold">£{Math.floor(outfit.totalValue * 0.12)}</span>
+                        </div>
+                        <div className="flex items-center justify-between text-xs mt-1">
+                          <span className="text-gray-600">Commission Rate:</span>
+                          <span className="text-gray-800">{Math.floor(Math.random() * 13 + 7)}% - 16%</span>
+                        </div>
                       </div>
                     </div>
                   </div>
@@ -375,56 +394,149 @@ export default function UltimateFashionPlatform() {
         )}
       </div>
 
-      {/* ShopLTK-style Influencer Spotlight */}
-      <div className="bg-pink-50 py-12">
+      {/* LTK Creator Earnings Dashboard */}
+      <div className="bg-gradient-to-r from-green-50 to-blue-50 py-12">
         <div className="max-w-7xl mx-auto px-6">
           <div className="text-center mb-8">
-            <h3 className="text-2xl font-bold text-black mb-2">Featured Influencers</h3>
-            <p className="text-gray-600">Shop looks from your favorite content creators</p>
+            <h3 className="text-2xl font-bold text-black mb-2">LTK Creator Success Stories</h3>
+            <p className="text-gray-600">Join 1,100+ LTK millionaires earning from their content</p>
+          </div>
+          
+          <div className="grid grid-cols-3 gap-8 mb-8">
+            <div className="bg-white rounded-lg p-6 text-center shadow-lg">
+              <div className="w-16 h-16 bg-green-500 text-white rounded-full mx-auto mb-4 flex items-center justify-center text-2xl font-bold">£</div>
+              <h4 className="text-3xl font-bold text-green-600 mb-2">£4.1B</h4>
+              <p className="text-gray-600 text-sm">Total trackable sales annually</p>
+            </div>
+            <div className="bg-white rounded-lg p-6 text-center shadow-lg">
+              <div className="w-16 h-16 bg-pink-500 text-white rounded-full mx-auto mb-4 flex items-center justify-center text-2xl font-bold">👑</div>
+              <h4 className="text-3xl font-bold text-pink-600 mb-2">1,100+</h4>
+              <p className="text-gray-600 text-sm">LTK millionaires created</p>
+            </div>
+            <div className="bg-white rounded-lg p-6 text-center shadow-lg">
+              <div className="w-16 h-16 bg-blue-500 text-white rounded-full mx-auto mb-4 flex items-center justify-center text-2xl font-bold">%</div>
+              <h4 className="text-3xl font-bold text-blue-600 mb-2">7-20%</h4>
+              <p className="text-gray-600 text-sm">Creator commission rates</p>
+            </div>
           </div>
           
           <div className="grid grid-cols-6 gap-6">
-            {['@kimkardashian', '@kyliejenner', '@emmastone', '@zendaya', '@arianagrande', '@selenagomez'].map((influencer, index) => (
-              <div key={influencer} className="text-center">
-                <div className="w-20 h-20 bg-gradient-to-br from-pink-400 to-purple-500 rounded-full mx-auto mb-3 flex items-center justify-center">
-                  <span className="text-white font-bold text-lg">{influencer.charAt(1).toUpperCase()}{influencer.charAt(2).toUpperCase()}</span>
+            {[
+              { name: '@kimkardashian', earnings: '£847K', rate: '18%' },
+              { name: '@kyliejenner', earnings: '£592K', rate: '16%' },
+              { name: '@emmastone', earnings: '£347K', rate: '14%' },
+              { name: '@zendaya', earnings: '£789K', rate: '20%' },
+              { name: '@arianagrande', earnings: '£456K', rate: '15%' },
+              { name: '@selenagomez', earnings: '£623K', rate: '17%' }
+            ].map((creator, index) => (
+              <div key={creator.name} className="bg-white rounded-lg p-4 text-center shadow-md">
+                <div className="w-16 h-16 bg-gradient-to-br from-pink-400 to-purple-500 rounded-full mx-auto mb-3 flex items-center justify-center">
+                  <span className="text-white font-bold text-sm">{creator.name.charAt(1).toUpperCase()}{creator.name.charAt(2).toUpperCase()}</span>
                 </div>
-                <h4 className="font-semibold text-black text-sm">{influencer}</h4>
-                <p className="text-gray-500 text-xs">{Math.floor(Math.random() * 50 + 10)}M followers</p>
-                <Badge className="bg-pink-500 text-white px-2 py-1 text-xs rounded-full mt-2">
-                  {Math.floor(Math.random() * 50 + 10)} new items
+                <h4 className="font-semibold text-black text-sm">{creator.name}</h4>
+                <p className="text-green-600 font-bold text-xs">{creator.earnings}/year</p>
+                <Badge className="bg-pink-500 text-white px-2 py-1 text-xs rounded-full mt-1">
+                  {creator.rate} commission
                 </Badge>
               </div>
             ))}
           </div>
+          
+          <div className="text-center mt-8">
+            <Button className="bg-pink-500 text-white hover:bg-pink-600 rounded-full px-8 py-3 font-semibold">
+              <DollarSign className="w-5 h-5 mr-2" />
+              Become an LTK Creator
+            </Button>
+          </div>
         </div>
       </div>
 
-      {/* ShopLTK-style Quick Shop Section */}
+      {/* LTK Brand Partnership Dashboard */}
       <div className="bg-white py-12 border-t border-gray-200">
         <div className="max-w-7xl mx-auto px-6">
           <div className="flex items-center justify-between mb-8">
-            <h3 className="text-2xl font-bold text-black">Quick Shop</h3>
+            <div>
+              <h3 className="text-2xl font-bold text-black">Brand Partnership Hub</h3>
+              <p className="text-gray-600">Connect with 8,000+ brands • Average 16% commission</p>
+            </div>
             <div className="flex items-center space-x-4">
-              <Button className="bg-gray-100 text-gray-700 hover:bg-gray-200 rounded-full px-4 py-2 text-sm">
-                <Filter className="w-4 h-4 mr-2" />
-                All Categories
+              <Button className="bg-blue-500 text-white hover:bg-blue-600 rounded-full px-6 py-2">
+                <Network className="w-4 h-4 mr-2" />
+                LTK Connect
               </Button>
-              <Button className="bg-gray-100 text-gray-700 hover:bg-gray-200 rounded-full px-4 py-2 text-sm">
-                <DollarSign className="w-4 h-4 mr-2" />
-                All Prices
+              <Button className="bg-green-500 text-white hover:bg-green-600 rounded-full px-6 py-2">
+                <BarChart3 className="w-4 h-4 mr-2" />
+                Retail Media Network
               </Button>
             </div>
           </div>
           
+          {/* Commission Rate Tiers */}
+          <div className="grid grid-cols-4 gap-6 mb-8">
+            <div className="bg-gradient-to-br from-green-50 to-green-100 rounded-lg p-6 border-2 border-green-200">
+              <div className="text-center">
+                <div className="text-2xl font-bold text-green-600 mb-2">7-12%</div>
+                <h4 className="font-semibold text-black mb-2">Standard Tier</h4>
+                <p className="text-gray-600 text-sm">Fashion & Accessories</p>
+                <Badge className="bg-green-500 text-white px-3 py-1 text-xs rounded-full mt-2">
+                  £1,200/month avg
+                </Badge>
+              </div>
+            </div>
+            
+            <div className="bg-gradient-to-br from-blue-50 to-blue-100 rounded-lg p-6 border-2 border-blue-200">
+              <div className="text-center">
+                <div className="text-2xl font-bold text-blue-600 mb-2">13-16%</div>
+                <h4 className="font-semibold text-black mb-2">Premium Tier</h4>
+                <p className="text-gray-600 text-sm">Beauty & Lifestyle</p>
+                <Badge className="bg-blue-500 text-white px-3 py-1 text-xs rounded-full mt-2">
+                  £3,400/month avg
+                </Badge>
+              </div>
+            </div>
+            
+            <div className="bg-gradient-to-br from-purple-50 to-purple-100 rounded-lg p-6 border-2 border-purple-200">
+              <div className="text-center">
+                <div className="text-2xl font-bold text-purple-600 mb-2">17-20%</div>
+                <h4 className="font-semibold text-black mb-2">Luxury Tier</h4>
+                <p className="text-gray-600 text-sm">High-End Brands</p>
+                <Badge className="bg-purple-500 text-white px-3 py-1 text-xs rounded-full mt-2">
+                  £8,900/month avg
+                </Badge>
+              </div>
+            </div>
+            
+            <div className="bg-gradient-to-br from-yellow-50 to-orange-100 rounded-lg p-6 border-2 border-yellow-200">
+              <div className="text-center">
+                <div className="text-2xl font-bold text-orange-600 mb-2">Custom</div>
+                <h4 className="font-semibold text-black mb-2">Enterprise</h4>
+                <p className="text-gray-600 text-sm">Managed Campaigns</p>
+                <Badge className="bg-orange-500 text-white px-3 py-1 text-xs rounded-full mt-2">
+                  £50K+/month
+                </Badge>
+              </div>
+            </div>
+          </div>
+          
+          {/* Top Brand Categories */}
           <div className="grid grid-cols-8 gap-4">
-            {['Fashion', 'Beauty', 'Home', 'Tech', 'Fitness', 'Travel', 'Kids', 'Gifts'].map((category) => (
-              <div key={category} className="bg-gray-50 rounded-lg p-6 text-center hover:bg-gray-100 cursor-pointer transition-colors">
+            {[
+              { name: 'Fashion', commission: '12%', brands: '2,847' },
+              { name: 'Beauty', commission: '15%', brands: '1,234' },
+              { name: 'Home', commission: '11%', brands: '892' },
+              { name: 'Tech', commission: '8%', brands: '456' },
+              { name: 'Fitness', commission: '14%', brands: '623' },
+              { name: 'Travel', commission: '16%', brands: '234' },
+              { name: 'Kids', commission: '13%', brands: '445' },
+              { name: 'Luxury', commission: '18%', brands: '156' }
+            ].map((category) => (
+              <div key={category.name} className="bg-gray-50 rounded-lg p-4 text-center hover:bg-pink-50 cursor-pointer transition-colors border hover:border-pink-300">
                 <div className="w-12 h-12 bg-pink-100 rounded-full mx-auto mb-3 flex items-center justify-center">
                   <Tag className="w-6 h-6 text-pink-500" />
                 </div>
-                <h4 className="font-semibold text-black text-sm">{category}</h4>
-                <p className="text-gray-500 text-xs mt-1">{Math.floor(Math.random() * 1000 + 100)}+ items</p>
+                <h4 className="font-semibold text-black text-sm">{category.name}</h4>
+                <p className="text-green-600 font-bold text-xs">{category.commission} avg</p>
+                <p className="text-gray-500 text-xs mt-1">{category.brands} brands</p>
               </div>
             ))}
           </div>

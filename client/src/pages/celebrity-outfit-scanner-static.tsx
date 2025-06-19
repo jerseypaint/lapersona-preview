@@ -221,11 +221,52 @@ export default function CelebrityOutfitScanner() {
               </div>
               
               <div className="flex items-center space-x-1">
-                {/* Revolutionary Tech Features */}
+                {/* LTK-Style Creator Tools */}
                 <button
                   onClick={() => setQuantumScanning(!quantumScanning)}
                   className={`p-2 rounded-full transition-all duration-300 ${
-                    quantumScanning ? 'bg-gradient-to-r from-cyan-500 to-blue-600 text-white shadow-lg shadow-cyan-500/25 animate-pulse' : 'text-gray-500 hover:text-black'
+                    quantumScanning ? 'bg-gradient-to-r from-green-500 to-emerald-600 text-white shadow-lg' : 'text-gray-500 hover:text-black'
+                  }`}
+                  title="Creator Commission Tracker"
+                >
+                  <DollarSign className="w-5 h-5" />
+                </button>
+                
+                <button
+                  onClick={() => setNeuralAnalysis(!neuralAnalysis)}
+                  className={`p-2 rounded-full transition-all duration-300 ${
+                    neuralAnalysis ? 'bg-gradient-to-r from-blue-500 to-cyan-600 text-white shadow-lg' : 'text-gray-500 hover:text-black'
+                  }`}
+                  title="Brand Partnership Portal"
+                >
+                  <Network className="w-5 h-5" />
+                </button>
+                
+                <button
+                  onClick={() => setRealTimeTracking(!realTimeTracking)}
+                  className={`p-2 rounded-full transition-all duration-300 ${
+                    realTimeTracking ? 'bg-gradient-to-r from-purple-500 to-pink-600 text-white shadow-lg' : 'text-gray-500 hover:text-black'
+                  }`}
+                  title="Shoppable Link Generator"
+                >
+                  <Globe className="w-5 h-5" />
+                </button>
+                
+                <button
+                  onClick={() => setFashionDNA(!fashionDNA)}
+                  className={`p-2 rounded-full transition-all duration-300 ${
+                    fashionDNA ? 'bg-gradient-to-r from-orange-500 to-red-600 text-white shadow-lg' : 'text-gray-500 hover:text-black'
+                  }`}
+                  title="Performance Analytics"
+                >
+                  <BarChart3 className="w-5 h-5" />
+                </button>
+                
+                {/* Revolutionary Tech Features */}
+                <button
+                  onClick={() => setDeepLearning(!deepLearning)}
+                  className={`p-2 rounded-full transition-all duration-300 ${
+                    deepLearning ? 'bg-gradient-to-r from-cyan-500 to-blue-600 text-white shadow-lg shadow-cyan-500/25 animate-pulse' : 'text-gray-500 hover:text-black'
                   }`}
                   title="Quantum Fashion Scanner - 99.97% accuracy"
                 >
@@ -233,53 +274,13 @@ export default function CelebrityOutfitScanner() {
                 </button>
                 
                 <button
-                  onClick={() => setNeuralAnalysis(!neuralAnalysis)}
+                  onClick={() => setMarketIntelligence(!marketIntelligence)}
                   className={`p-2 rounded-full transition-all duration-300 ${
-                    neuralAnalysis ? 'bg-gradient-to-r from-purple-600 to-indigo-700 text-white shadow-lg shadow-purple-500/25' : 'text-gray-500 hover:text-black'
+                    marketIntelligence ? 'bg-gradient-to-r from-purple-600 to-indigo-700 text-white shadow-lg shadow-purple-500/25' : 'text-gray-500 hover:text-black'
                   }`}
                   title="Neural Style Analysis - Deep learning AI"
                 >
                   <Brain className="w-5 h-5" />
-                </button>
-                
-                <button
-                  onClick={() => setRealTimeTracking(!realTimeTracking)}
-                  className={`p-2 rounded-full transition-all duration-300 ${
-                    realTimeTracking ? 'bg-gradient-to-r from-red-500 to-orange-600 text-white shadow-lg shadow-red-500/25' : 'text-gray-500 hover:text-black'
-                  }`}
-                  title="Real-time Global Fashion Tracking"
-                >
-                  <Radar className="w-5 h-5" />
-                </button>
-                
-                <button
-                  onClick={() => setFashionDNA(!fashionDNA)}
-                  className={`p-2 rounded-full transition-all duration-300 ${
-                    fashionDNA ? 'bg-gradient-to-r from-green-500 to-emerald-600 text-white shadow-lg shadow-green-500/25' : 'text-gray-500 hover:text-black'
-                  }`}
-                  title="Fashion DNA Profiling"
-                >
-                  <Dna className="w-5 h-5" />
-                </button>
-                
-                <button
-                  onClick={() => setDeepLearning(!deepLearning)}
-                  className={`p-2 rounded-full transition-all duration-300 ${
-                    deepLearning ? 'bg-gradient-to-r from-yellow-500 to-orange-500 text-white shadow-lg shadow-yellow-500/25' : 'text-gray-500 hover:text-black'
-                  }`}
-                  title="Deep Learning Trend Prediction"
-                >
-                  <Cpu className="w-5 h-5" />
-                </button>
-                
-                <button
-                  onClick={() => setMarketIntelligence(!marketIntelligence)}
-                  className={`p-2 rounded-full transition-all duration-300 ${
-                    marketIntelligence ? 'bg-gradient-to-r from-indigo-600 to-purple-700 text-white shadow-lg shadow-indigo-500/25' : 'text-gray-500 hover:text-black'
-                  }`}
-                  title="Market Intelligence Engine"
-                >
-                  <Database className="w-5 h-5" />
                 </button>
                 
                 {/* Advanced Features */}
@@ -685,6 +686,43 @@ export default function CelebrityOutfitScanner() {
           </div>
         )}
 
+        {/* LTK-Style Creator Revenue Dashboard */}
+        <div className="bg-gradient-to-r from-green-500 to-blue-600 text-white py-6">
+          <div className="max-w-7xl mx-auto px-6">
+            <div className="flex items-center justify-between">
+              <div className="flex items-center space-x-6">
+                <div className="text-center">
+                  <div className="text-2xl font-bold">£4.1B</div>
+                  <div className="text-sm opacity-90">Annual Sales</div>
+                </div>
+                <div className="text-center">
+                  <div className="text-2xl font-bold">1,100+</div>
+                  <div className="text-sm opacity-90">LTK Millionaires</div>
+                </div>
+                <div className="text-center">
+                  <div className="text-2xl font-bold">7-20%</div>
+                  <div className="text-sm opacity-90">Commission Rates</div>
+                </div>
+                <div className="text-center">
+                  <div className="text-2xl font-bold">8,000+</div>
+                  <div className="text-sm opacity-90">Brand Partners</div>
+                </div>
+              </div>
+              
+              <div className="flex items-center space-x-4">
+                <Button className="bg-white text-green-600 hover:bg-gray-100 px-6 py-2 rounded-none font-semibold">
+                  <DollarSign className="w-4 h-4 mr-2" />
+                  Become Creator
+                </Button>
+                <Button className="bg-white text-blue-600 hover:bg-gray-100 px-6 py-2 rounded-none font-semibold">
+                  <Network className="w-4 h-4 mr-2" />
+                  Brand Portal
+                </Button>
+              </div>
+            </div>
+          </div>
+        </div>
+
         {/* Live Activity Feed */}
         {notifications && (
           <div className="bg-gradient-to-r from-black to-gray-900 text-white py-4">
@@ -692,9 +730,21 @@ export default function CelebrityOutfitScanner() {
               <div className="flex items-center justify-between">
                 <div className="flex items-center space-x-4">
                   <div className="w-2 h-2 bg-red-500 rounded-full animate-pulse"></div>
-                  <span className="text-sm font-medium tracking-wider uppercase">Live Global Intelligence</span>
+                  <span className="text-sm font-medium tracking-wider uppercase">Live Creator Earnings</span>
                 </div>
                 <div className="flex items-center space-x-6 text-sm">
+                  <span className="flex items-center gap-2 bg-green-600/20 px-3 py-1 rounded-full">
+                    <DollarSign className="w-4 h-4" />
+                    £847K earned today
+                  </span>
+                  <span className="flex items-center gap-2 bg-blue-600/20 px-3 py-1 rounded-full">
+                    <Users className="w-4 h-4" />
+                    2,847 creators active
+                  </span>
+                  <span className="flex items-center gap-2 bg-purple-600/20 px-3 py-1 rounded-full">
+                    <ShoppingBag className="w-4 h-4" />
+                    14,392 sales tracked
+                  </span>
                   {quantumScanning && (
                     <span className="flex items-center gap-2 bg-cyan-600/20 px-3 py-1 rounded-full">
                       <Atom className="w-4 h-4" />
@@ -707,26 +757,6 @@ export default function CelebrityOutfitScanner() {
                       Neural: 847B params
                     </span>
                   )}
-                  {realTimeTracking && (
-                    <span className="flex items-center gap-2 bg-orange-600/20 px-3 py-1 rounded-full">
-                      <Radar className="w-4 h-4" />
-                      Global: 2.4M tracked
-                    </span>
-                  )}
-                  {fashionDNA && (
-                    <span className="flex items-center gap-2 bg-green-600/20 px-3 py-1 rounded-full">
-                      <Dna className="w-4 h-4" />
-                      DNA: 99.99% precision
-                    </span>
-                  )}
-                  <span className="flex items-center gap-2">
-                    <Users className="w-4 h-4" />
-                    847,392 active users
-                  </span>
-                  <span className="flex items-center gap-2">
-                    <TrendingUp className="w-4 h-4" />
-                    $2.4B revenue tracked
-                  </span>
                 </div>
               </div>
             </div>
@@ -1001,6 +1031,26 @@ export default function CelebrityOutfitScanner() {
                               <ShoppingBag className="w-4 h-4 mr-2" />
                               Shop
                             </Button>
+                            
+                            {/* LTK-style Commission Tracking */}
+                            <div className="mt-3 p-3 bg-green-50 border border-green-200 rounded-none">
+                              <div className="flex items-center justify-between text-sm">
+                                <div>
+                                  <span className="text-green-700 font-medium">Creator Earnings:</span>
+                                  <span className="text-green-800 font-bold ml-2">£{Math.floor(outfit.totalValue * 0.16)}</span>
+                                </div>
+                                <Badge className="bg-green-500 text-white px-2 py-1 text-xs">
+                                  {Math.floor(Math.random() * 13 + 7)}-16% commission
+                                </Badge>
+                              </div>
+                              <div className="flex items-center justify-between text-xs mt-2 text-gray-600">
+                                <span>Brand Partnership Active</span>
+                                <span className="flex items-center">
+                                  <DollarSign className="w-3 h-3 mr-1" />
+                                  £{Math.floor(outfit.totalValue * 0.05)} platform fee
+                                </span>
+                              </div>
+                            </div>
                           </div>
                         </div>
                       </CardContent>
@@ -1140,45 +1190,60 @@ export default function CelebrityOutfitScanner() {
           </Tabs>
         </div>
 
-        {/* Floating Social Widget */}
+        {/* LTK-Style Creator Earnings Widget */}
         <div className="fixed bottom-6 right-6 z-50">
-          <div className="bg-white border border-gray-200 rounded-none shadow-xl p-4 space-y-3 w-64">
+          <div className="bg-white border border-gray-200 rounded-none shadow-xl p-4 space-y-3 w-72">
             <div className="flex items-center justify-between">
-              <h4 className="font-medium text-black text-sm tracking-wider uppercase">Style Community</h4>
+              <h4 className="font-medium text-black text-sm tracking-wider uppercase">Creator Earnings Live</h4>
               <button className="text-gray-500 hover:text-black">
-                <Globe className="w-4 h-4" />
+                <DollarSign className="w-4 h-4" />
               </button>
             </div>
             
-            <div className="space-y-2">
+            <div className="space-y-3">
               <div className="flex items-center space-x-3 text-sm">
-                <div className="w-8 h-8 bg-gradient-to-r from-pink-400 to-purple-500 rounded-full flex items-center justify-center">
-                  <span className="text-white text-xs font-medium">SF</span>
+                <div className="w-8 h-8 bg-gradient-to-r from-green-400 to-emerald-500 rounded-full flex items-center justify-center">
+                  <span className="text-white text-xs font-medium">KK</span>
                 </div>
                 <div className="flex-1">
-                  <p className="text-black font-medium">Sarah F. just liked this outfit</p>
-                  <p className="text-gray-500 text-xs">2 minutes ago</p>
+                  <p className="text-black font-medium">@kimkardashian earned £2,847</p>
+                  <p className="text-gray-500 text-xs">3 minutes ago • 16% commission</p>
                 </div>
               </div>
               
               <div className="flex items-center space-x-3 text-sm">
                 <div className="w-8 h-8 bg-gradient-to-r from-blue-400 to-cyan-500 rounded-full flex items-center justify-center">
-                  <span className="text-white text-xs font-medium">MR</span>
+                  <span className="text-white text-xs font-medium">KJ</span>
                 </div>
                 <div className="flex-1">
-                  <p className="text-black font-medium">Maria R. saved 3 outfits</p>
-                  <p className="text-gray-500 text-xs">5 minutes ago</p>
+                  <p className="text-black font-medium">@kyliejenner earned £1,423</p>
+                  <p className="text-gray-500 text-xs">1 minute ago • 18% commission</p>
+                </div>
+              </div>
+              
+              <div className="flex items-center space-x-3 text-sm">
+                <div className="w-8 h-8 bg-gradient-to-r from-purple-400 to-pink-500 rounded-full flex items-center justify-center">
+                  <span className="text-white text-xs font-medium">AG</span>
+                </div>
+                <div className="flex-1">
+                  <p className="text-black font-medium">@arianagrande earned £892</p>
+                  <p className="text-gray-500 text-xs">5 minutes ago • 14% commission</p>
                 </div>
               </div>
             </div>
             
             <div className="pt-3 border-t border-gray-200">
               <div className="flex items-center justify-between text-xs text-gray-500">
-                <span>1,247 people online</span>
+                <span>£847K earned today</span>
                 <div className="flex items-center space-x-1">
-                  <div className="w-2 h-2 bg-green-500 rounded-full"></div>
-                  <span>Live</span>
+                  <div className="w-2 h-2 bg-green-500 rounded-full animate-pulse"></div>
+                  <span>Live Tracking</span>
                 </div>
+              </div>
+              <div className="mt-2">
+                <Button className="w-full bg-green-500 text-white hover:bg-green-600 py-1 text-xs rounded-none">
+                  Start Earning Today
+                </Button>
               </div>
             </div>
           </div>
