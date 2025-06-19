@@ -55,11 +55,18 @@ function Router() {
   }
 
   return (
-    <>
-      <Header />
-      <main>
-        <Switch>
-          {!isAuthenticated ? (
+    <div className="min-h-screen holographic-bg relative overflow-hidden">
+      {/* Dynamic Background Elements */}
+      <div className="absolute inset-0 bg-gradient-to-br from-purple-900/20 via-transparent to-blue-900/30"></div>
+      <div className="absolute top-20 left-20 w-64 h-64 bg-gradient-to-br from-pink-500/10 to-purple-600/10 rounded-full liquid-morph"></div>
+      <div className="absolute bottom-32 right-32 w-48 h-48 bg-gradient-to-br from-blue-500/10 to-cyan-400/10 rounded-full liquid-morph"></div>
+      <div className="absolute top-1/2 left-1/3 w-32 h-32 bg-gradient-to-br from-green-400/10 to-blue-500/10 rounded-full liquid-morph"></div>
+      
+      <div className="relative z-10">
+        <Header />
+        <main>
+          <Switch>
+            {!isAuthenticated ? (
             <Route path="/" component={CelebritySocialAnalysis} />
           ) : (
             <>
@@ -94,9 +101,10 @@ function Router() {
           {/* <Route path="/3d-fashion-studio" component={ThreeDFashionStudio} /> */}
           <Route path="/video-test" component={VideoTest} />
           <Route component={NotFound} />
-        </Switch>
-      </main>
-    </>
+          </Switch>
+        </main>
+      </div>
+    </div>
   );
 }
 
