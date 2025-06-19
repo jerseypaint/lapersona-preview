@@ -384,49 +384,104 @@ export function LiveStream() {
         </Card>
 
         {/* Live Chat */}
-        <Card className="lg:col-span-1 bg-white border border-black/10">
-          <CardHeader>
-            <CardTitle className="text-lg font-medium flex items-center">
-              <MessageCircle className="h-5 w-5 mr-2" />
-              Live Chat
+        <Card className="lg:col-span-1 bg-gradient-to-b from-white to-gray-50/50 border border-black/10 shadow-lg">
+          <CardHeader className="bg-gradient-to-r from-purple-50 to-blue-50 border-b border-black/5">
+            <CardTitle className="text-lg font-medium flex items-center justify-between">
+              <div className="flex items-center">
+                <div className="relative mr-3">
+                  <MessageCircle className="h-5 w-5 text-purple-600" />
+                  <div className="absolute -top-1 -right-1 w-2 h-2 bg-green-500 rounded-full animate-pulse"></div>
+                </div>
+                <span className="bg-gradient-to-r from-purple-600 to-blue-600 bg-clip-text text-transparent">
+                  Live Chat
+                </span>
+              </div>
+              <Badge className="bg-green-100 text-green-700 text-xs">
+                {streamChats?.length || 0} active
+              </Badge>
             </CardTitle>
           </CardHeader>
           
           <CardContent className="p-0">
             {/* Chat Messages */}
-            <ScrollArea className="h-80 p-4">
+            <ScrollArea className="h-80 p-3 bg-gradient-to-b from-white to-gray-50/30">
               {chatsLoading ? (
                 <div className="flex items-center justify-center h-full">
-                  <div className="text-center space-y-3">
-                    <div className="animate-spin rounded-full h-6 w-6 border-b-2 border-black mx-auto"></div>
-                    <p className="text-gray-600 text-sm">Loading chat...</p>
+                  <div className="text-center space-y-4">
+                    <div className="relative">
+                      <div className="animate-spin rounded-full h-8 w-8 border-3 border-purple-200 border-t-purple-600 mx-auto"></div>
+                      <div className="absolute inset-0 rounded-full border-2 border-purple-100 animate-ping"></div>
+                    </div>
+                    <p className="text-gray-600 text-sm font-medium">Connecting to live chat...</p>
                   </div>
                 </div>
               ) : (
-                <div className="space-y-3">
+                <div className="space-y-2">
                   {streamChats?.map((chat) => (
-                    <div key={chat.id} className={`${chat.isSuperchat ? 'bg-yellow-50 border border-yellow-200 p-2 rounded' : ''}`}>
-                      <div className="flex items-start space-x-2">
-                        <Avatar className="w-6 h-6">
-                          <AvatarImage src={chat.avatar} />
-                          <AvatarFallback>{chat.username[0]}</AvatarFallback>
-                        </Avatar>
+                    <div 
+                      key={chat.id} 
+                      className={`group transition-all duration-300 hover:scale-[1.02] ${
+                        chat.isSuperchat 
+                          ? 'bg-gradient-to-r from-yellow-50 via-orange-50 to-yellow-50 border border-yellow-300 p-3 rounded-lg shadow-md animate-pulse-slow' 
+                          : 'bg-white/70 hover:bg-white/90 border border-transparent hover:border-purple-100 p-2 rounded-lg hover:shadow-sm'
+                      }`}
+                    >
+                      <div className="flex items-start space-x-3">
+                        <div className="relative">
+                          <Avatar className="w-8 h-8 ring-2 ring-white shadow-sm">
+                            <AvatarImage src={chat.avatar} />
+                            <AvatarFallback className="bg-gradient-to-br from-purple-400 to-blue-500 text-white text-xs font-bold">
+                              {chat.username[0]}
+                            </AvatarFallback>
+                          </Avatar>
+                          {chat.isSuperchat && (
+                            <div className="absolute -top-1 -right-1 w-3 h-3 bg-yellow-500 rounded-full border-2 border-white animate-bounce">
+                              <div className="w-full h-full bg-yellow-400 rounded-full animate-ping"></div>
+                            </div>
+                          )}
+                        </div>
                         
                         <div className="flex-1 min-w-0">
-                          <div className="flex items-center space-x-1 mb-1">
-                            <span className="font-medium text-sm">{chat.username}</span>
+                          <div className="flex items-center space-x-2 mb-1 flex-wrap">
+                            <span className="font-semibold text-sm bg-gradient-to-r from-gray-700 to-gray-900 bg-clip-text text-transparent">
+                              {chat.username}
+                            </span>
+                            
                             {chat.badges.map((badge, index) => (
-                              <Badge key={index} variant="outline" className="text-xs px-1 py-0">
+                              <Badge 
+                                key={index} 
+                                variant="outline" 
+                                className="text-xs px-2 py-0.5 bg-gradient-to-r from-purple-100 to-blue-100 border-purple-200 text-purple-700 font-medium"
+                              >
                                 {badge}
                               </Badge>
                             ))}
+                            
                             {chat.isSuperchat && (
-                              <span className="text-xs text-yellow-600 font-medium">
-                                ${chat.amount}
-                              </span>
+                              <div className="flex items-center space-x-1">
+                                <div className="w-2 h-2 bg-yellow-500 rounded-full animate-pulse"></div>
+                                <span className="text-xs text-yellow-600 font-bold bg-yellow-100 px-2 py-1 rounded-full">
+                                  ${chat.amount}
+                                </span>
+                              </div>
                             )}
                           </div>
-                          <p className="text-sm break-words">{chat.message}</p>
+                          
+                          <p className="text-sm break-words leading-relaxed text-gray-700 group-hover:text-gray-900 transition-colors">
+                            {chat.message}
+                          </p>
+                          
+                          <div className="flex items-center justify-between mt-2 opacity-0 group-hover:opacity-100 transition-opacity">
+                            <span className="text-xs text-gray-400">just now</span>
+                            <div className="flex items-center space-x-1">
+                              <Button variant="ghost" size="sm" className="h-6 w-6 p-0 hover:bg-purple-100">
+                                <Heart className="h-3 w-3 text-gray-400 hover:text-red-500" />
+                              </Button>
+                              <Button variant="ghost" size="sm" className="h-6 w-6 p-0 hover:bg-purple-100">
+                                <ThumbsUp className="h-3 w-3 text-gray-400 hover:text-blue-500" />
+                              </Button>
+                            </div>
+                          </div>
                         </div>
                       </div>
                     </div>

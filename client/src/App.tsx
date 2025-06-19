@@ -45,6 +45,7 @@ import { WishlistManager } from "@/components/wishlist-manager";
 import { PriceTracker } from "@/components/price-tracker";
 import { UserProfile } from "@/components/user-profile";
 import { AIStylingAssistant } from "@/components/ai-styling-assistant";
+import SocialFashionChallenges from "@/pages/social-fashion-challenges";
 
 function Router() {
   // Temporarily disable auth to fix infinite loop
@@ -106,7 +107,7 @@ function Router() {
           <Route path="/price-tracker" component={PriceTracker} />
           <Route path="/user-profile" component={UserProfile} />
           <Route path="/ai-styling" component={AIStylingAssistant} />
-          {/* <Route path="/social-fashion-challenges" component={SocialFashionChallenges} /> */}
+          <Route path="/social-fashion-challenges" component={SocialFashionChallenges} />
           {/* <Route path="/3d-fashion-studio" component={ThreeDFashionStudio} /> */}
           <Route path="/video-test" component={VideoTest} />
           <Route component={NotFound} />
