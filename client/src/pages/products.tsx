@@ -130,200 +130,150 @@ export default function Products() {
         </div>
       </div>
 
-      <main className="max-w-7xl mx-auto px-6 py-12">
-        <div className="flex gap-8">
-          {/* Filters Sidebar */}
-          <aside className="w-80 flex-shrink-0">
-            <div className="bg-gray-50 p-8 rounded-lg sticky top-8">
-              <h3 className="text-xl font-medium text-black mb-6">Refine Search</h3>
-              <SearchFiltersComponent
-                filters={filters}
-                onFiltersChange={handleFiltersChange}
-                onClearFilters={handleClearFilters}
-              />
-            </div>
-          </aside>
-
-          {/* Main Content */}
-          <div className="flex-1">
-            {/* Results Header */}
-            <div className="flex items-center justify-between mb-8 pb-6 border-b border-gray-200">
-              <div>
-                <h2 className="text-2xl font-medium text-black mb-2">
-                  {filters.query ? `Results for "${filters.query}"` : 'All Products'}
-                </h2>
-                {!isLoading && (
-                  <p className="text-gray-600">
-                    {(products as ProductWithDetails[]).length} products found
-                  </p>
-                )}
-              </div>
-
-              <div className="flex items-center space-x-3">
-                <div className="flex bg-gray-100 rounded-lg p-1">
-                  <Button
-                    variant={viewMode === 'grid' ? 'default' : 'ghost'}
-                    size="sm"
-                    onClick={() => setViewMode('grid')}
-                    className="bg-transparent border-none"
-                  >
-                    <Grid className="h-4 w-4" />
-                  </Button>
-                  <Button
-                    variant={viewMode === 'list' ? 'default' : 'ghost'}
-                    size="sm"
-                    onClick={() => setViewMode('list')}
-                    className="bg-transparent border-none"
-                  >
-                    <List className="h-4 w-4" />
-                  </Button>
-                </div>
-              </div>
-            </div>
-
-            {/* Loading State */}
-            {isLoading && (
-              <div className="flex flex-col items-center justify-center py-20">
-                <Loader2 className="h-8 w-8 animate-spin text-gray-400 mb-4" />
-                <span className="text-gray-600 font-medium">Loading products...</span>
-              </div>
-            )}
-
-            {/* Products Grid */}
-            {!isLoading && (products as ProductWithDetails[]).length > 0 && (
-              <div className={`grid gap-8 ${
-                viewMode === 'grid' 
-                  ? 'grid-cols-1 md:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4' 
-                  : 'grid-cols-1'
-              }`}>
-                {(products as ProductWithDetails[]).map((product, index) => (
-                  viewMode === 'grid' ? (
-                    <div key={product.id} className="group">
-                      <div className="bg-white border border-gray-200 rounded-lg overflow-hidden hover:shadow-lg transition-all duration-300">
-                        <div className="aspect-[3/4] relative bg-gray-100">
-                          <img
-                            src={product.images?.[0] || '/api/placeholder/400/600'}
-                            alt={product.name}
-                            className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500"
-                            onError={(e) => {
-                              e.currentTarget.src = '/api/placeholder/400/600';
-                            }}
-                          />
-                          <div className="absolute top-4 right-4 opacity-0 group-hover:opacity-100 transition-opacity">
-                            <Button
-                              size="sm"
-                              variant="outline"
-                              className="w-10 h-10 rounded-full bg-white/90 border-gray-200"
-                              onClick={() => console.log('Wishlist toggle:', product.id)}
-                            >
-                              <Heart className="h-4 w-4" />
-                            </Button>
-                          </div>
-                        </div>
-                        <div className="p-6">
-                          <div className="mb-4">
-                            <p className="text-xs text-gray-500 uppercase tracking-widest font-semibold mb-1">
-                              {product.brand?.name || 'Unknown Brand'}
-                            </p>
-                            <h3 className="text-lg font-medium text-black leading-tight line-clamp-2">
-                              {product.name}
-                            </h3>
-                          </div>
-                          <div className="space-y-3">
-                            <div className="text-2xl font-bold text-black">
-                              {product.minPrice === product.maxPrice ? 
-                                `$${Number(product.minPrice).toLocaleString()}` : 
-                                `$${Number(product.minPrice).toLocaleString()} - $${Number(product.maxPrice).toLocaleString()}`
-                              }
-                            </div>
-                            <Button 
-                              className="w-full bg-black text-white hover:bg-gray-800 transition-colors duration-200 font-medium tracking-wide"
-                              onClick={() => window.location.href = `/products/${product.id}`}
-                            >
-                              VIEW PRODUCT
-                            </Button>
-                          </div>
-                        </div>
-                      </div>
-                    </div>
-                  ) : (
-                    <div key={product.id} className="flex bg-white border border-gray-200 rounded-lg overflow-hidden hover:shadow-md transition-shadow">
-                      <div className="w-48 h-48 bg-gray-100 flex-shrink-0">
-                        <img
-                          src={product.images?.[0] || '/api/placeholder/400/600'}
-                          alt={product.name}
-                          className="w-full h-full object-cover"
-                          onError={(e) => {
-                            e.currentTarget.src = '/api/placeholder/400/600';
-                          }}
-                        />
-                      </div>
-                      <div className="flex-1 p-6 flex flex-col justify-between">
-                        <div className="mb-6">
-                          <p className="text-xs text-gray-500 uppercase tracking-widest font-semibold mb-2">
-                            {product.brand?.name || 'Unknown Brand'}
-                          </p>
-                          <h3 className="text-2xl font-medium text-black mb-3 leading-tight">
-                            {product.name}
-                          </h3>
-                          <p className="text-gray-600 text-lg">
-                            {product.category?.name || 'Uncategorized'}
-                          </p>
-                        </div>
-                        <div className="space-y-4">
-                          <div className="text-3xl font-bold text-black">
-                            {product.minPrice === product.maxPrice ? 
-                              `$${Number(product.minPrice).toLocaleString()}` : 
-                              `$${Number(product.minPrice).toLocaleString()} - $${Number(product.maxPrice).toLocaleString()}`
-                            }
-                          </div>
-                          <div className="flex space-x-3">
-                            <Button
-                              variant="outline"
-                              size="lg"
-                              className="border-gray-300 hover:border-gray-400"
-                              onClick={() => console.log('Wishlist toggle:', product.id)}
-                            >
-                              <Heart className="h-5 w-5" />
-                            </Button>
-                            <Button 
-                              size="lg"
-                              className="flex-1 bg-black text-white hover:bg-gray-800 font-medium tracking-wide"
-                              onClick={() => window.location.href = `/products/${product.id}`}
-                            >
-                              VIEW PRODUCT
-                            </Button>
-                          </div>
-                        </div>
-                      </div>
-                    </div>
-                  )
-                ))}
-              </div>
-            )}
-
-            {/* Empty State */}
-            {!isLoading && (products as ProductWithDetails[]).length === 0 && (
-              <div className="text-center py-20">
-                <div className="w-16 h-16 mx-auto mb-6 bg-gray-100 rounded-full flex items-center justify-center">
-                  <Sparkles className="h-8 w-8 text-gray-400" />
-                </div>
-                <h3 className="text-xl font-medium text-black mb-4">
-                  No products found
-                </h3>
-                <p className="text-gray-600 mb-8 max-w-md mx-auto">
-                  We couldn't find any products matching your search criteria. Try adjusting your filters.
-                </p>
-                <Button 
-                  onClick={handleClearFilters} 
-                  className="bg-black text-white hover:bg-gray-800"
-                >
-                  Clear all filters
-                </Button>
-              </div>
-            )}
-          </div>
+      <main className="max-w-7xl mx-auto px-6 py-8">
+        {/* Filter Pills Row */}
+        <div className="flex items-center gap-3 mb-6">
+          <Button variant="outline" size="sm" className="rounded-full bg-black text-white border-black hover:bg-gray-800">
+            Sale
+          </Button>
+          <Button variant="outline" size="sm" className="rounded-full text-gray-700 border-gray-300 hover:bg-gray-50">
+            Brands ▼
+          </Button>
+          <Button variant="outline" size="sm" className="rounded-full bg-gray-100 text-gray-700 border-gray-300">
+            Category ●
+          </Button>
+          <Button variant="outline" size="sm" className="rounded-full text-gray-700 border-gray-300 hover:bg-gray-50">
+            Size ▼
+          </Button>
+          <Button variant="outline" size="sm" className="rounded-full text-gray-700 border-gray-300 hover:bg-gray-50">
+            Price ▼
+          </Button>
+          <Button variant="outline" size="sm" className="rounded-full text-gray-700 border-gray-300 hover:bg-gray-50">
+            Color ▼
+          </Button>
+          <Button variant="outline" size="sm" className="rounded-full text-gray-700 border-gray-300 hover:bg-gray-50 ml-4">
+            More Filters ≡
+          </Button>
+          <Button variant="link" size="sm" className="text-gray-500 underline ml-2" onClick={handleClearFilters}>
+            Clear all
+          </Button>
         </div>
+
+        {/* Sort and Results */}
+        <div className="flex items-center justify-between mb-8">
+          <div className="text-sm text-gray-600">
+            Sort by: <span className="font-medium">Recommended ▼</span>
+          </div>
+          {!isLoading && (
+            <div className="text-sm text-gray-600">
+              {(products as ProductWithDetails[]).length}+ results
+            </div>
+          )}
+        </div>
+
+        {/* Loading State */}
+        {isLoading && (
+          <div className="flex flex-col items-center justify-center py-20">
+            <Loader2 className="h-8 w-8 animate-spin text-gray-400 mb-4" />
+            <span className="text-gray-600 font-medium">Loading products...</span>
+          </div>
+        )}
+
+        {/* Products Grid */}
+        {!isLoading && (products as ProductWithDetails[]).length > 0 && (
+          <div className="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-6">
+            {(products as ProductWithDetails[]).map((product, index) => (
+              <div key={product.id} className="group cursor-pointer">
+                {/* Product Image */}
+                <div className="aspect-[3/4] relative bg-gray-100 mb-3 overflow-hidden">
+                  <img
+                    src={product.images?.[0] || '/api/placeholder/400/600'}
+                    alt={product.name}
+                    className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-300"
+                    onError={(e) => {
+                      e.currentTarget.src = '/api/placeholder/400/600';
+                    }}
+                  />
+                  
+                  {/* Heart Icon */}
+                  <div className="absolute top-3 right-3">
+                    <Button
+                      size="sm"
+                      variant="ghost"
+                      className="w-8 h-8 rounded-full bg-white/80 hover:bg-white p-0"
+                      onClick={(e) => {
+                        e.stopPropagation();
+                        console.log('Wishlist toggle:', product.id);
+                      }}
+                    >
+                      <Heart className="h-4 w-4 text-gray-600" />
+                    </Button>
+                  </div>
+                  
+                  {/* Sale Badge */}
+                  {Math.random() > 0.7 && (
+                    <div className="absolute top-3 left-3">
+                      <span className="bg-red-500 text-white text-xs px-2 py-1 rounded">
+                        SALE
+                      </span>
+                    </div>
+                  )}
+                </div>
+
+                {/* Product Info */}
+                <div className="space-y-1">
+                  {/* Price */}
+                  <div className="flex items-center gap-2">
+                    <span className="text-lg font-bold text-black">
+                      ${Number(product.minPrice).toLocaleString()}
+                    </span>
+                    {Math.random() > 0.7 && (
+                      <span className="text-sm text-red-500 font-medium line-through">
+                        ${(Number(product.minPrice) * 1.3).toFixed(0)}
+                      </span>
+                    )}
+                  </div>
+
+                  {/* Brand */}
+                  <div className="text-sm text-gray-600 font-medium">
+                    {product.brand?.name || 'Unknown Brand'}
+                  </div>
+
+                  {/* Product Name */}
+                  <div className="text-sm text-gray-800 line-clamp-2">
+                    {product.name}
+                  </div>
+
+                  {/* From Brand */}
+                  <div className="text-xs text-gray-500">
+                    From {product.brand?.name || 'Unknown Brand'}
+                  </div>
+                </div>
+              </div>
+            ))}
+          </div>
+        )}
+
+        {/* Empty State */}
+        {!isLoading && (products as ProductWithDetails[]).length === 0 && (
+          <div className="text-center py-20">
+            <div className="w-16 h-16 mx-auto mb-6 bg-gray-100 rounded-full flex items-center justify-center">
+              <Sparkles className="h-8 w-8 text-gray-400" />
+            </div>
+            <h3 className="text-xl font-medium text-black mb-4">
+              No products found
+            </h3>
+            <p className="text-gray-600 mb-8 max-w-md mx-auto">
+              We couldn't find any products matching your search criteria. Try adjusting your filters.
+            </p>
+            <Button 
+              onClick={handleClearFilters} 
+              className="bg-black text-white hover:bg-gray-800"
+            >
+              Clear all filters
+            </Button>
+          </div>
+        )}
       </main>
 
       <Footer />
