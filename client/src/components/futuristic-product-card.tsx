@@ -6,12 +6,12 @@ import { HolographicCard } from "./glass-card";
 interface Product {
   id: number;
   name: string;
-  brand: { name: string };
+  brand?: { name: string } | null;
   images: string[] | null;
   minPrice: string;
   maxPrice: string;
   isWishlisted?: boolean;
-  category: { name: string };
+  category?: { name: string } | null;
   colors?: string[] | null;
   materials?: string[] | null;
 }
@@ -93,7 +93,7 @@ export function FuturisticProductCard({
             </div>
 
             {/* Premium badge */}
-            {product.brand.name && (
+            {product.brand?.name && (
               <div className="absolute top-4 left-4 opacity-0 group-hover:opacity-100 transition-all duration-500 transform -translate-x-8 group-hover:translate-x-0">
                 <div className="bg-gradient-to-r from-white/20 to-white/10 backdrop-blur-xl text-white px-4 py-2 rounded-full text-xs font-light tracking-wide border border-white/20">
                   <Crown className="h-3 w-3 inline mr-2" />
@@ -121,10 +121,10 @@ export function FuturisticProductCard({
           {/* Brand and category */}
           <div className="flex items-center justify-between mb-3">
             <span className="text-gray-400 text-xs font-extralight tracking-[0.2em] uppercase">
-              {product.brand.name}
+              {product.brand?.name || 'Unknown Brand'}
             </span>
             <span className="text-gray-500 text-xs font-extralight">
-              {product.category.name}
+              {product.category?.name || 'Uncategorized'}
             </span>
           </div>
 
