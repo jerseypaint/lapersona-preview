@@ -213,63 +213,82 @@ export function LiveStream() {
       <div className="grid grid-cols-1 lg:grid-cols-4 gap-6">
         {/* Stream List */}
         <Card className="lg:col-span-1 bg-white border border-black/10">
-          <CardHeader>
+          <CardHeader className="pb-3">
             <CardTitle className="text-lg font-medium">Live Streams</CardTitle>
           </CardHeader>
-          <CardContent className="space-y-4">
-            {LIVE_STREAMS.map((stream) => (
-              <div
-                key={stream.id}
-                className={`cursor-pointer transition-all duration-200 ${
-                  selectedStream === stream.id ? 'ring-2 ring-black' : ''
-                }`}
-                onClick={() => handleStreamSelection(stream.id)}
-              >
-                {/* Thumbnail Image */}
-                <div className="relative mb-3">
-                  <img
-                    src={stream.thumbnailUrl}
-                    alt={stream.title}
-                    className="w-full h-32 object-cover rounded-lg"
-                  />
-                  {stream.isLive && (
-                    <Badge className="absolute top-2 left-2 bg-red-600 text-white">
-                      <Radio className="h-3 w-3 mr-1" />
-                      LIVE
-                    </Badge>
-                  )}
-                  <div className="absolute bottom-2 right-2 bg-black/80 text-white text-xs px-2 py-1 rounded">
-                    {formatDuration(stream.duration)}
-                  </div>
-                </div>
-                
-                {/* Stream Details */}
-                <div className="space-y-3">
-                  <h4 className="font-semibold text-sm line-clamp-2 leading-tight">{stream.title}</h4>
-                  
-                  <div className="flex items-center space-x-2">
-                    <Avatar className="w-6 h-6">
-                      <AvatarImage src={stream.streamer.avatar} />
-                      <AvatarFallback className="text-xs">{stream.streamer.username[0]}</AvatarFallback>
-                    </Avatar>
-                    <div className="flex items-center space-x-1 min-w-0 flex-1">
-                      <span className="text-xs text-gray-600 truncate">{stream.streamer.username}</span>
-                      {stream.streamer.isVerified && <Crown className="h-3 w-3 text-yellow-500" />}
+          <CardContent className="pt-0">
+            <div className="space-y-3">
+              {LIVE_STREAMS.map((stream) => (
+                <div
+                  key={stream.id}
+                  className={`group cursor-pointer transition-all duration-200 rounded-lg overflow-hidden ${
+                    selectedStream === stream.id 
+                      ? 'ring-2 ring-black bg-gray-50' 
+                      : 'hover:bg-gray-50'
+                  }`}
+                  onClick={() => handleStreamSelection(stream.id)}
+                >
+                  <div className="flex gap-3 p-2">
+                    {/* Thumbnail */}
+                    <div className="relative flex-shrink-0">
+                      <div className="w-24 h-16 bg-gray-200 rounded-md overflow-hidden">
+                        <img
+                          src={stream.thumbnailUrl}
+                          alt={stream.title}
+                          className="w-full h-full object-cover"
+                        />
+                      </div>
+                      {stream.isLive && (
+                        <div className="absolute -top-1 -left-1">
+                          <Badge className="bg-red-600 text-white text-xs px-1.5 py-0.5 rounded">
+                            <Radio className="h-2.5 w-2.5 mr-1" />
+                            LIVE
+                          </Badge>
+                        </div>
+                      )}
+                      <div className="absolute bottom-1 right-1 bg-black bg-opacity-75 text-white text-xs px-1.5 py-0.5 rounded">
+                        {formatDuration(stream.duration)}
+                      </div>
+                    </div>
+                    
+                    {/* Content */}
+                    <div className="flex-1 min-w-0 py-1">
+                      <h4 className="font-medium text-sm leading-tight mb-1.5 line-clamp-2 text-gray-900">
+                        {stream.title}
+                      </h4>
+                      
+                      <div className="flex items-center gap-1.5 mb-1.5">
+                        <Avatar className="w-4 h-4">
+                          <AvatarImage src={stream.streamer.avatar} />
+                          <AvatarFallback className="text-xs bg-gray-300 text-gray-700">
+                            {stream.streamer.username[0]}
+                          </AvatarFallback>
+                        </Avatar>
+                        <span className="text-xs text-gray-600 truncate">
+                          {stream.streamer.username}
+                        </span>
+                        {stream.streamer.isVerified && (
+                          <Crown className="h-3 w-3 text-yellow-500 flex-shrink-0" />
+                        )}
+                      </div>
+                      
+                      <div className="flex items-center justify-between text-xs">
+                        <div className="flex items-center gap-1 text-gray-500">
+                          <Eye className="h-3 w-3" />
+                          <span>{stream.viewerCount.toLocaleString()}</span>
+                        </div>
+                        <Badge 
+                          variant="outline" 
+                          className={`text-xs px-1.5 py-0.5 ${getCategoryColor(stream.category)}`}
+                        >
+                          {stream.category}
+                        </Badge>
+                      </div>
                     </div>
                   </div>
-                  
-                  <div className="flex items-center justify-between">
-                    <Badge variant="outline" className={`text-xs ${getCategoryColor(stream.category)}`}>
-                      {stream.category}
-                    </Badge>
-                    <div className="flex items-center space-x-1">
-                      <Eye className="h-3 w-3 text-gray-500" />
-                      <span className="text-xs text-gray-500">{stream.viewerCount.toLocaleString()}</span>
-                    </div>
-                  </div>
                 </div>
-              </div>
-            ))}
+              ))}
+            </div>
           </CardContent>
         </Card>
 
