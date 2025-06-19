@@ -178,37 +178,33 @@ export default function Header({ onSearch }: HeaderProps) {
         </div>
       </header>
 
-      {/* Feature Navigation Bar with Holographic Dropdowns */}
-      <div className="glass-card border-b border-white/10 backdrop-blur-xl">
-        <div className="absolute inset-0 bg-gradient-to-r from-purple-900/10 via-blue-900/5 to-cyan-900/10"></div>
-        <div className="container mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
-          <div className="flex items-center justify-center space-x-8 py-4">
-            <Link href="/" className="text-sm font-medium text-white/80 hover:text-white transition-all duration-300 hover:scale-110 tracking-wide">
+      {/* Feature Navigation Bar */}
+      <div className="bg-gray-50 border-b border-black/10">
+        <div className="container mx-auto px-4 sm:px-6 lg:px-8">
+          <div className="flex items-center justify-center space-x-8 py-3">
+            <Link href="/" className="text-sm font-medium text-gray-700 hover:text-black transition-colors duration-200 tracking-wide">
               HOME
             </Link>
             
             {Object.entries(navigationCategories).map(([category, items]) => (
               <DropdownMenu key={category}>
-                <DropdownMenuTrigger className="flex items-center space-x-2 text-sm font-medium text-white/80 hover:text-white focus:outline-none transition-all duration-300 hover:scale-105 tracking-wide group">
-                  <span className="iridescent-text">{category.toUpperCase()}</span>
-                  <ChevronDown className="h-3 w-3 group-hover:rotate-180 transition-transform duration-300" />
+                <DropdownMenuTrigger className="flex items-center space-x-1 text-sm font-medium text-gray-700 hover:text-black focus:outline-none transition-colors duration-200 tracking-wide">
+                  <span>{category.toUpperCase()}</span>
+                  <ChevronDown className="h-3 w-3" />
                 </DropdownMenuTrigger>
-                <DropdownMenuContent className="w-64 glass-morphism border-white/20 backdrop-blur-xl shadow-2xl">
-                  <div className="absolute inset-0 bg-gradient-to-br from-purple-900/20 via-blue-900/10 to-cyan-900/20 rounded-lg"></div>
-                  <div className="relative z-10">
-                    {items.map((item, index) => (
-                      <DropdownMenuItem key={item.path} asChild className="hover:bg-white/10 transition-all duration-300" style={{ animationDelay: `${index * 0.05}s` }}>
-                        <Link href={item.path} className="w-full text-white/80 hover:text-white font-medium tracking-wide floating">
-                          {item.name}
-                        </Link>
-                      </DropdownMenuItem>
-                    ))}
-                  </div>
+                <DropdownMenuContent className="w-56 bg-white border border-black/10 shadow-lg">
+                  {items.map((item) => (
+                    <DropdownMenuItem key={item.path} asChild className="hover:bg-gray-50 transition-colors duration-200">
+                      <Link href={item.path} className="w-full text-gray-700 hover:text-black font-medium">
+                        {item.name}
+                      </Link>
+                    </DropdownMenuItem>
+                  ))}
                 </DropdownMenuContent>
               </DropdownMenu>
             ))}
             
-            <Link href="/products" className="text-sm font-medium text-white/80 hover:text-white transition-all duration-300 hover:scale-110 tracking-wide">
+            <Link href="/products" className="text-sm font-medium text-gray-700 hover:text-black transition-colors duration-200 tracking-wide">
               BROWSE ALL
             </Link>
           </div>
