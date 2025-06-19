@@ -7,9 +7,39 @@ import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
 import { 
   Search, Camera, Heart, MessageCircle, Share, ShoppingBag, Eye, TrendingUp, 
   BarChart3, Tag, Filter, Users, DollarSign, Calendar, MapPin, Zap, Star,
-  Instagram, Twitter, Youtube, Clock, Globe, Bookmark, Download, ExternalLink,
+  Clock, Globe, Bookmark, Download, ExternalLink,
   Play, Volume2, Image, Video, Sparkles, Crown, Target, Network, Scan
 } from "lucide-react";
+import { 
+  SiInstagram, SiTiktok, SiX, SiYoutube, SiFacebook, 
+  SiSnapchat, SiPinterest, SiLinkedin 
+} from "react-icons/si";
+
+const getPlatformIcon = (platform: string, size = "w-4 h-4") => {
+  const commonClasses = `${size} inline-block`;
+  
+  switch (platform.toLowerCase()) {
+    case 'instagram':
+      return <SiInstagram className={`${commonClasses} text-pink-600`} />;
+    case 'tiktok':
+      return <SiTiktok className={`${commonClasses} text-black`} />;
+    case 'twitter':
+    case 'x':
+      return <SiX className={`${commonClasses} text-black`} />;
+    case 'youtube':
+      return <SiYoutube className={`${commonClasses} text-red-600`} />;
+    case 'facebook':
+      return <SiFacebook className={`${commonClasses} text-blue-600`} />;
+    case 'snapchat':
+      return <SiSnapchat className={`${commonClasses} text-yellow-400`} />;
+    case 'pinterest':
+      return <SiPinterest className={`${commonClasses} text-red-700`} />;
+    case 'linkedin':
+      return <SiLinkedin className={`${commonClasses} text-blue-700`} />;
+    default:
+      return <Globe className={`${commonClasses} text-gray-600`} />;
+  }
+};
 
 interface SocialPost {
   id: string;
@@ -96,10 +126,10 @@ export default function CelebritySocialAnalysis() {
   const celebrities = Array.from(new Set(transformedPosts.map(post => post.celebrityName)));
   const platforms = [
     { id: 'all', name: 'All Platforms', icon: Globe },
-    { id: 'instagram', name: 'Instagram', icon: Instagram },
-    { id: 'tiktok', name: 'TikTok', icon: Video },
-    { id: 'twitter', name: 'Twitter', icon: Twitter },
-    { id: 'youtube', name: 'YouTube', icon: Youtube }
+    { id: 'instagram', name: 'Instagram', icon: SiInstagram },
+    { id: 'tiktok', name: 'TikTok', icon: SiTiktok },
+    { id: 'twitter', name: 'Twitter', icon: SiX },
+    { id: 'youtube', name: 'YouTube', icon: SiYoutube }
   ];
 
   const filteredPosts = transformedPosts.filter(post => {
@@ -268,12 +298,8 @@ export default function CelebritySocialAnalysis() {
                     
                     {/* Platform Badge */}
                     <div className="absolute top-3 left-3">
-                      <Badge className={`px-2 py-1 text-xs ${
-                        post.platform === 'instagram' ? 'bg-pink-500' :
-                        post.platform === 'tiktok' ? 'bg-black' :
-                        post.platform === 'twitter' ? 'bg-blue-500' :
-                        'bg-red-500'
-                      } text-white`}>
+                      <Badge className="bg-white/90 backdrop-blur-sm text-black px-2 py-1 text-xs flex items-center gap-1">
+                        {getPlatformIcon(post.platform)}
                         {post.platform}
                       </Badge>
                     </div>
