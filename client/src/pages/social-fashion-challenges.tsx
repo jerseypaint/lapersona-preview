@@ -153,7 +153,7 @@ export default function SocialFashionChallenges() {
       <div className="container mx-auto px-4 sm:px-6 lg:px-8">
         {/* Header */}
         <div className="text-center mb-8">
-          <h1 className="text-4xl font-bold mb-4 bg-gradient-to-r from-purple-600 to-pink-600 bg-clip-text text-transparent">
+          <h1 className="text-4xl font-bold mb-4 text-black">
             Fashion Challenges
           </h1>
           <p className="text-xl text-gray-600 max-w-3xl mx-auto">
@@ -163,38 +163,38 @@ export default function SocialFashionChallenges() {
 
         {/* Quick Stats */}
         <div className="grid grid-cols-2 md:grid-cols-4 gap-4 mb-8">
-          <Card className="text-center bg-gradient-to-br from-purple-50 to-pink-50">
+          <Card className="text-center bg-white border-2 border-black shadow-[4px_4px_0px_0px_rgba(0,0,0,1)]">
             <CardContent className="p-4">
-              <Trophy className="h-8 w-8 mx-auto mb-2 text-purple-600" />
-              <div className="text-2xl font-bold text-purple-700">24</div>
+              <Trophy className="h-8 w-8 mx-auto mb-2 text-black" />
+              <div className="text-2xl font-bold text-black">24</div>
               <div className="text-sm text-gray-600">Active Challenges</div>
             </CardContent>
           </Card>
-          <Card className="text-center bg-gradient-to-br from-blue-50 to-cyan-50">
+          <Card className="text-center bg-white border-2 border-black shadow-[4px_4px_0px_0px_rgba(0,0,0,1)]">
             <CardContent className="p-4">
-              <Users className="h-8 w-8 mx-auto mb-2 text-blue-600" />
-              <div className="text-2xl font-bold text-blue-700">127K</div>
+              <Users className="h-8 w-8 mx-auto mb-2 text-black" />
+              <div className="text-2xl font-bold text-black">127K</div>
               <div className="text-sm text-gray-600">Participants</div>
             </CardContent>
           </Card>
-          <Card className="text-center bg-gradient-to-br from-green-50 to-emerald-50">
+          <Card className="text-center bg-white border-2 border-black shadow-[4px_4px_0px_0px_rgba(0,0,0,1)]">
             <CardContent className="p-4">
-              <Award className="h-8 w-8 mx-auto mb-2 text-green-600" />
-              <div className="text-2xl font-bold text-green-700">$85K</div>
+              <Award className="h-8 w-8 mx-auto mb-2 text-black" />
+              <div className="text-2xl font-bold text-black">$85K</div>
               <div className="text-sm text-gray-600">Total Prizes</div>
             </CardContent>
           </Card>
-          <Card className="text-center bg-gradient-to-br from-orange-50 to-red-50">
+          <Card className="text-center bg-white border-2 border-black shadow-[4px_4px_0px_0px_rgba(0,0,0,1)]">
             <CardContent className="p-4">
-              <Flame className="h-8 w-8 mx-auto mb-2 text-orange-600" />
-              <div className="text-2xl font-bold text-orange-700">892</div>
+              <Flame className="h-8 w-8 mx-auto mb-2 text-black" />
+              <div className="text-2xl font-bold text-black">892</div>
               <div className="text-sm text-gray-600">New Today</div>
             </CardContent>
           </Card>
         </div>
 
         {/* Search and Filters */}
-        <Card className="mb-8">
+        <Card className="mb-8 bg-white border-2 border-black shadow-[4px_4px_0px_0px_rgba(0,0,0,1)]">
           <CardContent className="p-6">
             <div className="flex flex-col md:flex-row gap-4">
               <div className="flex-1">
@@ -204,16 +204,16 @@ export default function SocialFashionChallenges() {
                     placeholder="Search challenges by name, category, or sponsor..."
                     value={searchQuery}
                     onChange={(e) => setSearchQuery(e.target.value)}
-                    className="pl-10"
+                    className="pl-10 border-2 border-black focus:border-black focus:ring-0"
                   />
                 </div>
               </div>
               <div className="flex gap-2">
-                <Button variant="outline" size="sm">
+                <Button variant="outline" size="sm" className="border-2 border-black hover:bg-black hover:text-white">
                   <Filter className="h-4 w-4 mr-2" />
                   Filter
                 </Button>
-                <Button variant="outline" size="sm">
+                <Button variant="outline" size="sm" className="border-2 border-black hover:bg-black hover:text-white">
                   Sort by Prize
                 </Button>
               </div>
@@ -231,20 +231,20 @@ export default function SocialFashionChallenges() {
 
           <TabsContent value="trending" className="space-y-6">
             {/* Featured Challenge */}
-            <Card className="overflow-hidden bg-gradient-to-r from-purple-600 to-pink-600 text-white">
+            <Card className="overflow-hidden bg-white border-2 border-black shadow-[8px_8px_0px_0px_rgba(0,0,0,1)]">
               <CardContent className="p-8">
                 <div className="grid md:grid-cols-2 gap-8 items-center">
                   <div>
                     <div className="flex items-center space-x-2 mb-4">
-                      <Badge className="bg-white/20 text-white">Featured</Badge>
-                      <Badge className="bg-yellow-500 text-black">$2,500 Prize</Badge>
+                      <Badge className="bg-black text-white border border-black">Featured</Badge>
+                      <Badge className="bg-white text-black border-2 border-black">$2,500 Prize</Badge>
                     </div>
-                    <h2 className="text-3xl font-bold mb-4">Sustainable Summer Vibes</h2>
-                    <p className="text-white/90 mb-6 text-lg">
+                    <h2 className="text-3xl font-bold mb-4 text-black">Sustainable Summer Vibes</h2>
+                    <p className="text-gray-700 mb-6 text-lg">
                       Create the perfect summer look using only sustainable fashion brands. 
                       Show the world that eco-friendly can be effortlessly chic.
                     </p>
-                    <div className="flex items-center space-x-6 mb-6">
+                    <div className="flex items-center space-x-6 mb-6 text-black">
                       <div className="flex items-center">
                         <Users className="h-5 w-5 mr-2" />
                         <span>1,247 participants</span>
@@ -254,7 +254,7 @@ export default function SocialFashionChallenges() {
                         <span>5 days left</span>
                       </div>
                     </div>
-                    <Button size="lg" className="bg-white text-purple-600 hover:bg-white/90">
+                    <Button size="lg" className="bg-black text-white hover:bg-gray-800 border-2 border-black">
                       <Upload className="h-5 w-5 mr-2" />
                       Join Challenge
                     </Button>
@@ -365,10 +365,10 @@ export default function SocialFashionChallenges() {
         </Tabs>
 
         {/* Top Submissions */}
-        <Card className="mt-8">
+        <Card className="mt-8 bg-white border-2 border-black shadow-[4px_4px_0px_0px_rgba(0,0,0,1)]">
           <CardHeader>
             <CardTitle className="flex items-center">
-              <TrendingUp className="h-6 w-6 mr-2 text-purple-600" />
+              <TrendingUp className="h-6 w-6 mr-2 text-black" />
               Trending Submissions
             </CardTitle>
           </CardHeader>
