@@ -34,6 +34,9 @@ import VisualSearch from "@/pages/visual-search";
 import ThreeDFashionStudio from "@/pages/3d-fashion-studio";
 import BlockchainAuth from "@/pages/blockchain-auth";
 import LiveFashionShows from "@/pages/live-fashion-shows";
+import CulturalTrends from "@/pages/cultural-trends";
+import FashionAILab from "@/pages/fashion-ai-lab";
+import MetaverseFashion from "@/pages/metaverse-fashion";
 import VideoTest from "@/pages/video-test";
 import Categories from "@/pages/categories";
 import CelebrityOutfitScanner from "@/pages/celebrity-outfit-scanner-static";
@@ -113,6 +116,9 @@ function Router() {
           <Route path="/3d-fashion-studio" component={ThreeDFashionStudio} />
           <Route path="/blockchain-auth" component={BlockchainAuth} />
           <Route path="/live-fashion-shows" component={LiveFashionShows} />
+          <Route path="/cultural-trends" component={CulturalTrends} />
+          <Route path="/fashion-ai-lab" component={FashionAILab} />
+          <Route path="/metaverse-fashion" component={MetaverseFashion} />
           <Route path="/video-test" component={VideoTest} />
           <Route component={NotFound} />
           </Switch>
