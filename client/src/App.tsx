@@ -32,6 +32,8 @@ import RevenueDashboard from "@/pages/RevenueDashboard";
 import VisualSearch from "@/pages/visual-search";
 // import SocialFashionChallenges from "@/pages/social-fashion-challenges";
 import ThreeDFashionStudio from "@/pages/3d-fashion-studio";
+import BlockchainAuth from "@/pages/blockchain-auth";
+import LiveFashionShows from "@/pages/live-fashion-shows";
 import VideoTest from "@/pages/video-test";
 import Categories from "@/pages/categories";
 import CelebrityOutfitScanner from "@/pages/celebrity-outfit-scanner-static";
@@ -109,6 +111,8 @@ function Router() {
           <Route path="/ai-styling" component={AIStylingAssistant} />
           <Route path="/social-fashion-challenges" component={SocialFashionChallenges} />
           <Route path="/3d-fashion-studio" component={ThreeDFashionStudio} />
+          <Route path="/blockchain-auth" component={BlockchainAuth} />
+          <Route path="/live-fashion-shows" component={LiveFashionShows} />
           <Route path="/video-test" component={VideoTest} />
           <Route component={NotFound} />
           </Switch>
