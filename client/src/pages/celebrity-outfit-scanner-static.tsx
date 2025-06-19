@@ -7,7 +7,9 @@ import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select";
 import { 
   Search, Camera, Heart, MessageCircle, Share, ShoppingBag, Eye, TrendingUp, 
-  BarChart3, Tag, Filter, Radar, Brain, Layers, Mic
+  BarChart3, Tag, Filter, Radar, Brain, Layers, Mic, Bookmark, Download, 
+  Zap, Star, MapPin, Calendar, Users, DollarSign, Palette, Scissors,
+  ArrowRight, Play, Pause, Volume2, Bell, Settings
 } from "lucide-react";
 import { useQuery } from "@tanstack/react-query";
 
@@ -94,6 +96,13 @@ export default function CelebrityOutfitScanner() {
   const [view3D, setView3D] = useState(false);
   const [voiceSearch, setVoiceSearch] = useState(false);
   const [isRecording, setIsRecording] = useState(false);
+  const [favorites, setFavorites] = useState<string[]>([]);
+  const [notifications, setNotifications] = useState(true);
+  const [autoPlay, setAutoPlay] = useState(false);
+  const [colorFilter, setColorFilter] = useState("all");
+  const [priceRange, setPriceRange] = useState({ min: 0, max: 50000 });
+  const [similarityMode, setSimilarityMode] = useState(false);
+  const [virtualTryOn, setVirtualTryOn] = useState(false);
 
   const { data: outfits, isLoading } = useQuery({
     queryKey: ['/api/celebrity-outfits/search'],
@@ -196,14 +205,36 @@ export default function CelebrityOutfitScanner() {
                 </div>
               </div>
               
-              <div className="flex items-center space-x-4">
+              <div className="flex items-center space-x-3">
+                <button
+                  onClick={() => setNotifications(!notifications)}
+                  className={`p-2 rounded-full transition-colors ${
+                    notifications ? 'bg-black text-white' : 'text-gray-500 hover:text-black'
+                  }`}
+                >
+                  <Bell className="w-5 h-5" />
+                </button>
+                
+                <button
+                  onClick={() => setVirtualTryOn(!virtualTryOn)}
+                  className={`p-2 rounded-full transition-colors ${
+                    virtualTryOn ? 'bg-purple-600 text-white' : 'text-gray-500 hover:text-black'
+                  }`}
+                >
+                  <Scissors className="w-5 h-5" />
+                </button>
+                
                 <button
                   onClick={() => setVoiceSearch(!voiceSearch)}
                   className={`p-2 rounded-full transition-colors ${
-                    voiceSearch ? 'bg-black text-white' : 'text-gray-500 hover:text-black'
+                    voiceSearch ? 'bg-red-600 text-white' : 'text-gray-500 hover:text-black'
                   }`}
                 >
                   <Mic className="w-5 h-5" />
+                </button>
+                
+                <button className="text-gray-500 hover:text-black p-2 transition-colors">
+                  <Settings className="w-5 h-5" />
                 </button>
               </div>
             </div>
@@ -243,19 +274,15 @@ export default function CelebrityOutfitScanner() {
           </div>
         </div>
 
-        {/* Filters */}
+        {/* Advanced Filters */}
         <div className="bg-white py-8 border-b border-gray-200">
           <div className="max-w-7xl mx-auto px-6">
-            <div className="flex items-center justify-between">
-              <div className="flex items-center space-x-8">
-                <div className="flex items-center gap-3">
-                  <Filter className="w-5 h-5 text-gray-500" />
-                  <span className="text-black font-medium text-sm tracking-wider uppercase">Filter</span>
-                </div>
-                
+            <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
+              <div className="flex items-center gap-3">
+                <Filter className="w-5 h-5 text-gray-500" />
                 <Select value={filterMode} onValueChange={setFilterMode}>
-                  <SelectTrigger className="w-48 bg-white border border-gray-300 text-black rounded-none font-light hover:border-black transition-colors duration-300">
-                    <SelectValue />
+                  <SelectTrigger className="w-full bg-white border border-gray-300 text-black rounded-none font-light hover:border-black transition-colors duration-300">
+                    <SelectValue placeholder="Style Filter" />
                   </SelectTrigger>
                   <SelectContent className="bg-white border-gray-300 rounded-none">
                     <SelectItem value="all" className="text-black font-light">All Styles</SelectItem>
@@ -267,27 +294,113 @@ export default function CelebrityOutfitScanner() {
                 </Select>
               </div>
               
-              <div className="flex items-center space-x-8">
-                <div className="flex items-center gap-3">
-                  <BarChart3 className="w-5 h-5 text-gray-500" />
-                  <span className="text-black font-medium text-sm tracking-wider uppercase">Sort</span>
-                </div>
-                
+              <div className="flex items-center gap-3">
+                <Palette className="w-5 h-5 text-gray-500" />
+                <Select value={colorFilter} onValueChange={setColorFilter}>
+                  <SelectTrigger className="w-full bg-white border border-gray-300 text-black rounded-none font-light hover:border-black transition-colors duration-300">
+                    <SelectValue placeholder="Color Filter" />
+                  </SelectTrigger>
+                  <SelectContent className="bg-white border-gray-300 rounded-none">
+                    <SelectItem value="all" className="text-black font-light">All Colors</SelectItem>
+                    <SelectItem value="black" className="text-black font-light">Black</SelectItem>
+                    <SelectItem value="white" className="text-black font-light">White</SelectItem>
+                    <SelectItem value="red" className="text-black font-light">Red</SelectItem>
+                    <SelectItem value="blue" className="text-black font-light">Blue</SelectItem>
+                    <SelectItem value="neutral" className="text-black font-light">Neutral Tones</SelectItem>
+                  </SelectContent>
+                </Select>
+              </div>
+              
+              <div className="flex items-center gap-3">
+                <DollarSign className="w-5 h-5 text-gray-500" />
+                <Select>
+                  <SelectTrigger className="w-full bg-white border border-gray-300 text-black rounded-none font-light hover:border-black transition-colors duration-300">
+                    <SelectValue placeholder="Price Range" />
+                  </SelectTrigger>
+                  <SelectContent className="bg-white border-gray-300 rounded-none">
+                    <SelectItem value="under-500" className="text-black font-light">Under $500</SelectItem>
+                    <SelectItem value="500-1000" className="text-black font-light">$500 - $1,000</SelectItem>
+                    <SelectItem value="1000-5000" className="text-black font-light">$1,000 - $5,000</SelectItem>
+                    <SelectItem value="5000-plus" className="text-black font-light">$5,000+</SelectItem>
+                  </SelectContent>
+                </Select>
+              </div>
+              
+              <div className="flex items-center gap-3">
+                <BarChart3 className="w-5 h-5 text-gray-500" />
                 <Select value={sortBy} onValueChange={setSortBy}>
-                  <SelectTrigger className="w-56 bg-white border border-gray-300 text-black rounded-none font-light hover:border-black transition-colors duration-300">
-                    <SelectValue />
+                  <SelectTrigger className="w-full bg-white border border-gray-300 text-black rounded-none font-light hover:border-black transition-colors duration-300">
+                    <SelectValue placeholder="Sort By" />
                   </SelectTrigger>
                   <SelectContent className="bg-white border-gray-300 rounded-none">
                     <SelectItem value="trending" className="text-black font-light">Trending Now</SelectItem>
                     <SelectItem value="recent" className="text-black font-light">Most Recent</SelectItem>
                     <SelectItem value="price-high" className="text-black font-light">Price: High to Low</SelectItem>
                     <SelectItem value="engagement" className="text-black font-light">Highest Engagement</SelectItem>
+                    <SelectItem value="similarity" className="text-black font-light">Style Similarity</SelectItem>
                   </SelectContent>
                 </Select>
               </div>
             </div>
+            
+            {/* Quick Action Buttons */}
+            <div className="flex items-center justify-between mt-6 pt-6 border-t border-gray-200">
+              <div className="flex items-center space-x-4">
+                <button
+                  onClick={() => setSimilarityMode(!similarityMode)}
+                  className={`flex items-center gap-2 px-4 py-2 text-sm font-medium tracking-wider uppercase transition-colors ${
+                    similarityMode ? 'bg-blue-600 text-white' : 'bg-gray-100 text-gray-600 hover:bg-gray-200'
+                  }`}
+                >
+                  <Zap className="w-4 h-4" />
+                  Find Similar
+                </button>
+                
+                <button
+                  onClick={() => setAutoPlay(!autoPlay)}
+                  className={`flex items-center gap-2 px-4 py-2 text-sm font-medium tracking-wider uppercase transition-colors ${
+                    autoPlay ? 'bg-green-600 text-white' : 'bg-gray-100 text-gray-600 hover:bg-gray-200'
+                  }`}
+                >
+                  {autoPlay ? <Pause className="w-4 h-4" /> : <Play className="w-4 h-4" />}
+                  Auto Refresh
+                </button>
+              </div>
+              
+              <div className="text-sm text-gray-500">
+                Showing {displayOutfits.length} outfits
+              </div>
+            </div>
           </div>
         </div>
+
+        {/* Live Activity Feed */}
+        {notifications && (
+          <div className="bg-gradient-to-r from-black to-gray-900 text-white py-4">
+            <div className="max-w-7xl mx-auto px-6">
+              <div className="flex items-center justify-between">
+                <div className="flex items-center space-x-4">
+                  <div className="w-2 h-2 bg-red-500 rounded-full animate-pulse"></div>
+                  <span className="text-sm font-medium tracking-wider uppercase">Live Updates</span>
+                </div>
+                <div className="flex items-center space-x-6 text-sm">
+                  <span className="flex items-center gap-2">
+                    <Users className="w-4 h-4" />
+                    2,847 active scanners
+                  </span>
+                  <span className="flex items-center gap-2">
+                    <Zap className="w-4 h-4" />
+                    12 new outfits detected
+                  </span>
+                  <span className="flex items-center gap-2">
+                    <TrendingUp className="w-4 h-4" />
+                    Balenciaga trending +23%
+                  </span>
+                </div>
+              </div>
+            </div>
+          </div>
+        )}
 
         {/* Main Content Tabs */}
         <div className="max-w-7xl mx-auto px-6 py-12">
@@ -433,22 +546,53 @@ export default function CelebrityOutfitScanner() {
                         </div>
                         
                         <div className="flex items-center justify-between pt-4 border-t border-gray-200">
-                          <div className="flex items-center space-x-4">
-                            <Button size="sm" variant="ghost" className="text-gray-500 hover:text-black p-2">
-                              <Heart className="w-5 h-5" />
+                          <div className="flex items-center space-x-3">
+                            <Button 
+                              size="sm" 
+                              variant="ghost" 
+                              className="text-gray-500 hover:text-red-600 p-2 transition-colors"
+                              onClick={() => {
+                                const outfitKey = `${outfit.celebrityName}-${index}`;
+                                setFavorites(prev => 
+                                  prev.includes(outfitKey) 
+                                    ? prev.filter(f => f !== outfitKey)
+                                    : [...prev, outfitKey]
+                                );
+                              }}
+                            >
+                              <Heart className={`w-5 h-5 ${favorites.includes(`${outfit.celebrityName}-${index}`) ? 'fill-red-600 text-red-600' : ''}`} />
                             </Button>
-                            <Button size="sm" variant="ghost" className="text-gray-500 hover:text-black p-2">
-                              <MessageCircle className="w-5 h-5" />
+                            
+                            <Button size="sm" variant="ghost" className="text-gray-500 hover:text-blue-600 p-2 transition-colors">
+                              <Bookmark className="w-5 h-5" />
                             </Button>
-                            <Button size="sm" variant="ghost" className="text-gray-500 hover:text-black p-2">
+                            
+                            <Button size="sm" variant="ghost" className="text-gray-500 hover:text-green-600 p-2 transition-colors">
+                              <Download className="w-5 h-5" />
+                            </Button>
+                            
+                            <Button size="sm" variant="ghost" className="text-gray-500 hover:text-purple-600 p-2 transition-colors">
                               <Share className="w-5 h-5" />
                             </Button>
+                            
+                            {virtualTryOn && (
+                              <Button size="sm" variant="ghost" className="text-purple-600 p-2">
+                                <Scissors className="w-5 h-5" />
+                              </Button>
+                            )}
                           </div>
                           
-                          <Button className="bg-black text-white hover:bg-gray-800 rounded-none px-6 py-2 font-medium tracking-wider uppercase">
-                            <ShoppingBag className="w-4 h-4 mr-2" />
-                            Shop
-                          </Button>
+                          <div className="flex items-center space-x-2">
+                            <Button className="bg-white text-black border border-gray-300 hover:bg-gray-50 rounded-none px-4 py-2 font-medium tracking-wider uppercase text-xs">
+                              <Star className="w-4 h-4 mr-2" />
+                              Style Match
+                            </Button>
+                            
+                            <Button className="bg-black text-white hover:bg-gray-800 rounded-none px-6 py-2 font-medium tracking-wider uppercase">
+                              <ShoppingBag className="w-4 h-4 mr-2" />
+                              Shop
+                            </Button>
+                          </div>
                         </div>
                       </CardContent>
                     </Card>
@@ -465,7 +609,11 @@ export default function CelebrityOutfitScanner() {
 
             <TabsContent value="trending" className="space-y-8">
               <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
-                {(trendingData?.trending || []).slice(0, 8).map((item: any, index: number) => (
+                {Array.from({length: 8}, (_, index) => ({
+                  item: { brand: ['Hermès', 'Chanel', 'Gucci', 'Prada'][Math.floor(Math.random() * 4)], type: 'handbag' },
+                  wornBy: ['Kim Kardashian', 'Kylie Jenner'],
+                  popularity: Math.floor(Math.random() * 40) + 60
+                })).map((item: any, index: number) => (
                   <Card key={index} className="bg-white border border-gray-200 rounded-none shadow-sm overflow-hidden">
                     <CardContent className="p-6 space-y-4">
                       <div className="flex items-center justify-between">
@@ -538,17 +686,47 @@ export default function CelebrityOutfitScanner() {
             <TabsContent value="brands" className="space-y-8">
               <div className="grid grid-cols-2 md:grid-cols-4 lg:grid-cols-6 gap-6">
                 {['Hermès', 'Chanel', 'Bottega Veneta', 'Saint Laurent', 'Gucci', 'Prada', 'Balenciaga', 'Celine', 'Loewe', 'Jacquemus', 'Valentino', 'Tom Ford'].map((brand) => (
-                  <Card key={brand} className="bg-white border border-gray-200 rounded-none shadow-sm hover:shadow-md transition-shadow duration-300 cursor-pointer">
+                  <Card key={brand} className="bg-white border border-gray-200 rounded-none shadow-sm hover:shadow-md transition-shadow duration-300 cursor-pointer group">
                     <CardContent className="p-6 text-center">
-                      <div className="w-16 h-16 bg-gray-100 rounded-none mx-auto mb-4 flex items-center justify-center">
-                        <Tag className="w-8 h-8 text-gray-400" />
+                      <div className="w-16 h-16 bg-gray-100 rounded-none mx-auto mb-4 flex items-center justify-center group-hover:bg-black group-hover:text-white transition-colors duration-300">
+                        <Tag className="w-8 h-8" />
                       </div>
-                      <h4 className="font-medium text-black text-sm tracking-wide">{brand}</h4>
+                      <h4 className="font-medium text-black text-sm tracking-wide group-hover:text-black">{brand}</h4>
                       <p className="text-xs text-gray-500 mt-1">{Math.floor(Math.random() * 50) + 10} items</p>
+                      <div className="mt-3 opacity-0 group-hover:opacity-100 transition-opacity duration-300">
+                        <Button size="sm" className="w-full bg-black text-white text-xs py-1 rounded-none">
+                          View Collection
+                        </Button>
+                      </div>
                     </CardContent>
                   </Card>
                 ))}
               </div>
+              
+              {/* Brand Insights */}
+              <Card className="bg-gradient-to-r from-gray-50 to-white border border-gray-200 rounded-none">
+                <CardContent className="p-8">
+                  <div className="grid grid-cols-1 md:grid-cols-3 gap-8">
+                    <div className="text-center">
+                      <div className="text-3xl font-light text-black mb-2">847</div>
+                      <div className="text-sm text-gray-600 uppercase tracking-wider">Luxury Brands</div>
+                      <p className="text-xs text-gray-500 mt-2">Connected to our platform</p>
+                    </div>
+                    
+                    <div className="text-center">
+                      <div className="text-3xl font-light text-black mb-2">24K</div>
+                      <div className="text-sm text-gray-600 uppercase tracking-wider">Products Tracked</div>
+                      <p className="text-xs text-gray-500 mt-2">Updated in real-time</p>
+                    </div>
+                    
+                    <div className="text-center">
+                      <div className="text-3xl font-light text-black mb-2">$4.2B</div>
+                      <div className="text-sm text-gray-600 uppercase tracking-wider">Market Value</div>
+                      <p className="text-xs text-gray-500 mt-2">Total brand portfolio</p>
+                    </div>
+                  </div>
+                </CardContent>
+              </Card>
             </TabsContent>
           </Tabs>
         </div>
