@@ -766,6 +766,66 @@ export default function UserGuide() {
                 </Card>
               </div>
             </TabsContent>
+
+            <TabsContent value="faq" className="space-y-6">
+              <Card>
+                <CardHeader>
+                  <CardTitle className="flex items-center space-x-2">
+                    <Info className="h-6 w-6" />
+                    <span>{guideData.faq.title}</span>
+                  </CardTitle>
+                </CardHeader>
+                <CardContent>
+                  <div className="space-y-6">
+                    {guideData.faq.sections.map((section, sectionIndex) => (
+                      <div key={sectionIndex}>
+                        <h3 className="text-xl font-semibold mb-4 text-purple-600">
+                          {section.category}
+                        </h3>
+                        <Accordion type="single" collapsible className="space-y-2">
+                          {section.questions.map((item, itemIndex) => (
+                            <AccordionItem key={itemIndex} value={`item-${sectionIndex}-${itemIndex}`} className="border rounded-lg px-4">
+                              <AccordionTrigger className="text-left hover:no-underline">
+                                <span className="font-medium">{item.question}</span>
+                              </AccordionTrigger>
+                              <AccordionContent className="text-gray-600 leading-relaxed">
+                                {item.answer}
+                              </AccordionContent>
+                            </AccordionItem>
+                          ))}
+                        </Accordion>
+                      </div>
+                    ))}
+                  </div>
+                </CardContent>
+              </Card>
+
+              {/* Contact Support */}
+              <Card>
+                <CardHeader>
+                  <CardTitle>Still Need Help?</CardTitle>
+                </CardHeader>
+                <CardContent>
+                  <div className="grid md:grid-cols-3 gap-4">
+                    <Button variant="outline" className="h-auto p-4 flex flex-col items-center space-y-2">
+                      <MessageCircle className="h-6 w-6" />
+                      <span className="font-semibold">Live Chat</span>
+                      <span className="text-xs text-center">24/7 support available</span>
+                    </Button>
+                    <Button variant="outline" className="h-auto p-4 flex flex-col items-center space-y-2">
+                      <Info className="h-6 w-6" />
+                      <span className="font-semibold">Help Center</span>
+                      <span className="text-xs text-center">Detailed tutorials</span>
+                    </Button>
+                    <Button variant="outline" className="h-auto p-4 flex flex-col items-center space-y-2">
+                      <Users className="h-6 w-6" />
+                      <span className="font-semibold">Community</span>
+                      <span className="text-xs text-center">Ask other users</span>
+                    </Button>
+                  </div>
+                </CardContent>
+              </Card>
+            </TabsContent>
           </Tabs>
 
           {/* Quick Start Actions */}
