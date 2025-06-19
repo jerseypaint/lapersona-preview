@@ -37,6 +37,10 @@ import Categories from "@/pages/categories";
 import CelebrityOutfitScanner from "@/pages/celebrity-outfit-scanner-static";
 import UltimateFashionPlatform from "@/pages/UltimateFashionPlatform";
 import CelebritySocialAnalysis from "@/pages/CelebritySocialAnalysis";
+import { WishlistManager } from "@/components/wishlist-manager";
+import { PriceTracker } from "@/components/price-tracker";
+import { UserProfile } from "@/components/user-profile";
+import { AIStylingAssistant } from "@/components/ai-styling-assistant";
 
 function Router() {
   // Temporarily disable auth to fix infinite loop
