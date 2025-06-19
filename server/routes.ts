@@ -2166,7 +2166,12 @@ export async function registerRoutes(app: Express): Promise<Server> {
           designerId: "designer1",
           title: "Ethereal Dawn SS24",
           description: "A collection inspired by the first light of dawn, featuring flowing silhouettes and organic textures that celebrate the harmony between nature and human creativity.",
-          images: ["/api/placeholder/400/500", "/api/placeholder/400/500", "/api/placeholder/400/500"],
+          images: [
+            "https://images.unsplash.com/photo-1515372039744-b8f02a3ae446?w=400&h=500&fit=crop",
+            "https://images.unsplash.com/photo-1509631179647-0177331693ae?w=400&h=500&fit=crop",
+            "https://images.unsplash.com/photo-1490481651871-ab68de25d43d?w=400&h=500&fit=crop"
+          ],
+          video: "https://commondatastorage.googleapis.com/gtv-videos-bucket/sample/BigBuckBunny.mp4",
           category: "ready-to-wear",
           season: "Spring/Summer 2024",
           priceRange: { min: 280, max: 1200 },
@@ -2181,7 +2186,12 @@ export async function registerRoutes(app: Express): Promise<Server> {
           designerId: "designer2",
           title: "Street Symphony",
           description: "Urban culture meets classical elegance in this bold collection that transforms street aesthetics into high-fashion statements.",
-          images: ["/api/placeholder/400/500", "/api/placeholder/400/500", "/api/placeholder/400/500"],
+          images: [
+            "https://images.unsplash.com/photo-1558769132-cb1aea458c5e?w=400&h=500&fit=crop",
+            "https://images.unsplash.com/photo-1441986300917-64674bd600d8?w=400&h=500&fit=crop",
+            "https://images.unsplash.com/photo-1445205170230-053b83016050?w=400&h=500&fit=crop"
+          ],
+          video: "https://commondatastorage.googleapis.com/gtv-videos-bucket/sample/ElephantsDream.mp4",
           category: "ready-to-wear",
           season: "Fall/Winter 2024",
           priceRange: { min: 150, max: 800 },
@@ -2196,7 +2206,11 @@ export async function registerRoutes(app: Express): Promise<Server> {
           designerId: "designer3",
           title: "Garden of Dreams",
           description: "Couture pieces that capture the essence of a secret garden, with intricate embroidery and delicate details that tell stories of romance.",
-          images: ["/api/placeholder/400/500", "/api/placeholder/400/500", "/api/placeholder/400/500"],
+          images: [
+            "https://images.unsplash.com/photo-1489987707025-afc232f7ea0f?w=400&h=500&fit=crop",
+            "https://images.unsplash.com/photo-1469334031218-e382a71b716b?w=400&h=500&fit=crop",
+            "https://images.unsplash.com/photo-1596783074918-c84cb06531ca?w=400&h=500&fit=crop"
+          ],
           category: "haute-couture",
           season: "Spring/Summer 2024",
           priceRange: { min: 2500, max: 8000 },
@@ -2211,7 +2225,12 @@ export async function registerRoutes(app: Express): Promise<Server> {
           designerId: "designer4",
           title: "Retro Future",
           description: "A fusion of 80s nostalgia and futuristic innovation, featuring smart fabrics and vintage-inspired cuts with modern functionality.",
-          images: ["/api/placeholder/400/500", "/api/placeholder/400/500", "/api/placeholder/400/500"],
+          images: [
+            "https://images.unsplash.com/photo-1564859228273-274232fdb516?w=400&h=500&fit=crop",
+            "https://images.unsplash.com/photo-1551698618-1dfe5d97d256?w=400&h=500&fit=crop",
+            "https://images.unsplash.com/photo-1483985988355-763728e1935b?w=400&h=500&fit=crop"
+          ],
+          video: "https://commondatastorage.googleapis.com/gtv-videos-bucket/sample/ForBiggerBlazes.mp4",
           category: "ready-to-wear",
           season: "Fall/Winter 2024",
           priceRange: { min: 200, max: 950 },
@@ -2226,7 +2245,11 @@ export async function registerRoutes(app: Express): Promise<Server> {
           designerId: "designer5",
           title: "Arctic Minimalism",
           description: "Clean, functional designs inspired by the stark beauty of the Arctic landscape. Each piece embodies Scandinavian values of simplicity and sustainability.",
-          images: ["/api/placeholder/400/500", "/api/placeholder/400/500", "/api/placeholder/400/500"],
+          images: [
+            "https://images.unsplash.com/photo-1490481651871-ab68de25d43d?w=400&h=500&fit=crop",
+            "https://images.unsplash.com/photo-1544957992-20348e6e3ee8?w=400&h=500&fit=crop",
+            "https://images.unsplash.com/photo-1434389677669-e08b4cac3105?w=400&h=500&fit=crop"
+          ],
           category: "ready-to-wear",
           season: "Fall/Winter 2024",
           priceRange: { min: 180, max: 650 },
@@ -2241,7 +2264,11 @@ export async function registerRoutes(app: Express): Promise<Server> {
           designerId: "designer1",
           title: "Zen Accessories",
           description: "Mindfully crafted accessories that complement the modern wardrobe with purposeful design and sustainable materials.",
-          images: ["/api/placeholder/400/500", "/api/placeholder/400/500", "/api/placeholder/400/500"],
+          images: [
+            "https://images.unsplash.com/photo-1553062407-98eeb64c6a62?w=400&h=500&fit=crop",
+            "https://images.unsplash.com/photo-1584464491033-06628f3a6b7b?w=400&h=500&fit=crop",
+            "https://images.unsplash.com/photo-1544966503-7cc5ac882d5e?w=400&h=500&fit=crop"
+          ],
           category: "accessories",
           season: "Timeless",
           priceRange: { min: 85, max: 350 },
@@ -2429,14 +2456,15 @@ export async function registerRoutes(app: Express): Promise<Server> {
 
   app.post("/api/collections", async (req, res) => {
     try {
-      const { title, description, category, season, images, priceRange } = req.body;
+      const { title, description, category, season, images, video, priceRange } = req.body;
       
       const newCollection = {
         id: `collection_${Date.now()}`,
         designerId: "current_user",
         title,
         description,
-        images: images || ["/api/placeholder/400/500"],
+        images: images || ["https://images.unsplash.com/photo-1515372039744-b8f02a3ae446?w=400&h=500&fit=crop"],
+        video: video || null,
         category,
         season,
         priceRange,
@@ -2450,6 +2478,56 @@ export async function registerRoutes(app: Express): Promise<Server> {
       res.json(newCollection);
     } catch (error) {
       res.status(500).json({ message: "Failed to create collection" });
+    }
+  });
+
+  app.post("/api/upload/video", async (req, res) => {
+    try {
+      // In a real implementation, this would handle file upload to cloud storage
+      const { filename, filesize, filetype } = req.body;
+      
+      // Simulate video processing and return URL
+      const videoUrl = `https://storage.example.com/videos/${filename}`;
+      
+      res.json({
+        success: true,
+        videoUrl,
+        metadata: {
+          filename,
+          filesize,
+          filetype,
+          duration: "00:02:30", // Example duration
+          resolution: "1920x1080",
+          uploadedAt: new Date()
+        }
+      });
+    } catch (error) {
+      res.status(500).json({ message: "Failed to upload video" });
+    }
+  });
+
+  app.post("/api/upload/images", async (req, res) => {
+    try {
+      const { files } = req.body;
+      
+      // Simulate image processing and return URLs
+      const imageUrls = files.map((file: any, index: number) => ({
+        url: `https://storage.example.com/images/${file.filename}`,
+        thumbnail: `https://storage.example.com/thumbnails/${file.filename}`,
+        metadata: {
+          filename: file.filename,
+          filesize: file.filesize,
+          dimensions: "400x500",
+          uploadedAt: new Date()
+        }
+      }));
+      
+      res.json({
+        success: true,
+        images: imageUrls
+      });
+    } catch (error) {
+      res.status(500).json({ message: "Failed to upload images" });
     }
   });
 

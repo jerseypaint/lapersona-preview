@@ -13,7 +13,7 @@ import {
   Heart, Share2, Eye, DollarSign, Calendar, MapPin, Users, 
   Star, TrendingUp, Award, Bookmark, Filter, Search,
   Upload, Image as ImageIcon, Video, Play, Pause,
-  MessageCircle, ThumbsUp, Target, Clock, CheckCircle
+  MessageCircle, ThumbsUp, Target, Clock, CheckCircle, PlayCircle
 } from "lucide-react";
 
 interface Designer {
@@ -215,14 +215,69 @@ export function DesignerShowcase() {
                     <Input placeholder="e.g. Spring/Summer 2024" />
                   </div>
                 </div>
-                <div>
-                  <label className="text-sm font-medium">Upload Images</label>
-                  <div className="border-2 border-dashed border-gray-300 rounded-lg p-8 text-center">
-                    <ImageIcon className="h-12 w-12 mx-auto text-gray-400 mb-4" />
-                    <p className="text-gray-500">Drag and drop images or click to browse</p>
-                    <Button variant="outline" className="mt-2">
-                      Choose Files
-                    </Button>
+                <div className="space-y-4">
+                  <div>
+                    <label className="text-sm font-medium">Upload Images</label>
+                    <div className="border-2 border-dashed border-gray-300 rounded-lg p-6 text-center">
+                      <ImageIcon className="h-10 w-10 mx-auto text-gray-400 mb-3" />
+                      <p className="text-gray-500 text-sm">Drag and drop images or click to browse</p>
+                      <p className="text-xs text-gray-400 mt-1">Supports JPG, PNG, WEBP (max 10MB each)</p>
+                      <input
+                        type="file"
+                        multiple
+                        accept="image/*"
+                        className="hidden"
+                        id="image-upload"
+                        onChange={(e) => {
+                          if (e.target.files) {
+                            // Handle image upload
+                            console.log('Images selected:', e.target.files);
+                          }
+                        }}
+                      />
+                      <Button 
+                        variant="outline" 
+                        className="mt-3" 
+                        size="sm"
+                        onClick={() => document.getElementById('image-upload')?.click()}
+                      >
+                        Choose Images
+                      </Button>
+                    </div>
+                  </div>
+                  
+                  <div>
+                    <label className="text-sm font-medium">Upload Videos</label>
+                    <div className="border-2 border-dashed border-blue-300 rounded-lg p-6 text-center bg-blue-50/50">
+                      <Video className="h-10 w-10 mx-auto text-blue-500 mb-3" />
+                      <p className="text-blue-700 text-sm font-medium">Showcase your collection with video</p>
+                      <p className="text-xs text-blue-600 mt-1">Supports MP4, MOV, AVI (max 100MB)</p>
+                      <input
+                        type="file"
+                        accept="video/*"
+                        className="hidden"
+                        id="video-upload"
+                        onChange={(e) => {
+                          if (e.target.files && e.target.files[0]) {
+                            // Handle video upload
+                            console.log('Video selected:', e.target.files[0]);
+                          }
+                        }}
+                      />
+                      <Button 
+                        variant="outline" 
+                        className="mt-3 border-blue-300 text-blue-700 hover:bg-blue-50" 
+                        size="sm"
+                        onClick={() => document.getElementById('video-upload')?.click()}
+                      >
+                        <Upload className="h-4 w-4 mr-2" />
+                        Choose Video
+                      </Button>
+                    </div>
+                  </div>
+                  
+                  <div className="text-xs text-gray-500 bg-gray-50 p-3 rounded-lg">
+                    <strong>Pro tip:</strong> Videos perform 5x better than images alone. Show your pieces in motion, styling tips, or behind-the-scenes content to engage more supporters.
                   </div>
                 </div>
                 <div className="flex justify-end space-x-3">
@@ -315,11 +370,29 @@ export function DesignerShowcase() {
               {collections?.map((collection) => (
                 <Card key={collection.id} className="overflow-hidden hover:shadow-lg transition-shadow">
                   <div className="relative">
-                    <img
-                      src={collection.images[0]}
-                      alt={collection.title}
-                      className="w-full h-64 object-cover"
-                    />
+                    {collection.video ? (
+                      <div className="relative">
+                        <video
+                          src={collection.video}
+                          poster={collection.images[0]}
+                          className="w-full h-64 object-cover"
+                          controls
+                          preload="metadata"
+                        />
+                        <div className="absolute top-4 left-4">
+                          <Badge className="bg-red-600 text-white flex items-center space-x-1">
+                            <PlayCircle className="h-3 w-3" />
+                            <span>Video</span>
+                          </Badge>
+                        </div>
+                      </div>
+                    ) : (
+                      <img
+                        src={collection.images[0]}
+                        alt={collection.title}
+                        className="w-full h-64 object-cover"
+                      />
+                    )}
                     <div className="absolute top-4 right-4 flex space-x-2">
                       <Badge className="bg-black/80 text-white">
                         {collection.category.replace('-', ' ')}
@@ -331,6 +404,12 @@ export function DesignerShowcase() {
                         <span>{collection.views.toLocaleString()}</span>
                         <Heart className="h-4 w-4 ml-2" />
                         <span>{collection.likes.toLocaleString()}</span>
+                        {collection.video && (
+                          <>
+                            <Video className="h-4 w-4 ml-2" />
+                            <span>HD</span>
+                          </>
+                        )}
                       </div>
                     </div>
                   </div>
