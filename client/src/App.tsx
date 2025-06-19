@@ -53,6 +53,14 @@ import { PriceTracker } from "@/components/price-tracker";
 import { UserProfile } from "@/components/user-profile";
 import { AIStylingAssistant } from "@/components/ai-styling-assistant";
 import SocialFashionChallenges from "@/pages/social-fashion-challenges";
+import GroupBuying from "@/pages/group-buying";
+import FashionInvestmentTracker from "@/pages/fashion-investment-tracker";
+import WeatherStyling from "@/pages/weather-styling";
+import BodyTypeAnalysis from "@/pages/body-type-analysis";
+import FashionMentorship from "@/pages/fashion-mentorship";
+import StreetStyleScanner from "@/pages/street-style-scanner";
+import FashionHistoryTimeline from "@/pages/fashion-history-timeline";
+import LiveStyleSessions from "@/pages/live-style-sessions";
 
 function Router() {
   // Temporarily disable auth to fix infinite loop
@@ -123,6 +131,14 @@ function Router() {
           <Route path="/metaverse-fashion" component={MetaverseFashion} />
           <Route path="/social-impact-fashion" component={SocialImpactFashion} />
           <Route path="/fashion-authority" component={FashionAuthority} />
+          <Route path="/group-buying" component={GroupBuying} />
+          <Route path="/fashion-investment-tracker" component={FashionInvestmentTracker} />
+          <Route path="/weather-styling" component={WeatherStyling} />
+          <Route path="/body-type-analysis" component={BodyTypeAnalysis} />
+          <Route path="/fashion-mentorship" component={FashionMentorship} />
+          <Route path="/street-style-scanner" component={StreetStyleScanner} />
+          <Route path="/fashion-history-timeline" component={FashionHistoryTimeline} />
+          <Route path="/live-style-sessions" component={LiveStyleSessions} />
           <Route path="/video-test" component={VideoTest} />
           <Route component={NotFound} />
           </Switch>

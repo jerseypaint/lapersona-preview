@@ -7,7 +7,6 @@ import {
   Cloud,
   CloudRain,
   Sun,
-  Snow,
   Wind,
   Thermometer,
   MapPin,
@@ -220,7 +219,7 @@ export default function WeatherStyling() {
       case 'rainy': return <CloudRain className="h-8 w-8 text-blue-500" />;
       case 'cloudy': return <Cloud className="h-8 w-8 text-gray-500" />;
       case 'partly cloudy': return <Cloud className="h-8 w-8 text-gray-400" />;
-      case 'snowy': return <Snow className="h-8 w-8 text-blue-200" />;
+      case 'snowy': return <Snowflake className="h-8 w-8 text-blue-200" />;
       default: return <Sun className="h-8 w-8 text-yellow-500" />;
     }
   };
