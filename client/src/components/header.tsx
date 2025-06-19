@@ -215,6 +215,10 @@ export default function Header({ onSearch }: HeaderProps) {
               </DropdownMenu>
             ))}
             
+            <Link href="/guide" className="text-sm font-medium text-purple-600 hover:text-purple-800 transition-colors duration-200 tracking-wide border border-purple-200 px-3 py-1 rounded-md hover:bg-purple-50">
+              PLATFORM GUIDE
+            </Link>
+            
             <Link href="/products" className="text-sm font-medium text-gray-700 hover:text-black transition-colors duration-200 tracking-wide">
               BROWSE ALL
             </Link>

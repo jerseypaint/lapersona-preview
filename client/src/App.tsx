@@ -40,6 +40,7 @@ import CelebritySocialAnalysis from "@/pages/CelebritySocialAnalysis";
 import ChatRooms from "@/pages/ChatRooms";
 import LiveStreams from "@/pages/LiveStreams";
 import DesignerShowcase from "@/pages/DesignerShowcase";
+import Guide from "@/pages/guide";
 import { WishlistManager } from "@/components/wishlist-manager";
 import { PriceTracker } from "@/components/price-tracker";
 import { UserProfile } from "@/components/user-profile";
@@ -100,6 +101,7 @@ function Router() {
           <Route path="/chat-rooms" component={ChatRooms} />
           <Route path="/live-streams" component={LiveStreams} />
           <Route path="/designer-showcase" component={DesignerShowcase} />
+          <Route path="/guide" component={Guide} />
           <Route path="/wishlist-manager" component={WishlistManager} />
           <Route path="/price-tracker" component={PriceTracker} />
           <Route path="/user-profile" component={UserProfile} />
