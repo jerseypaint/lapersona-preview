@@ -51,12 +51,12 @@ export default function Header({ onSearch }: HeaderProps) {
       { name: "All Products", path: "/products" },
     ],
     "AI & Tech": [
+      { name: "Social Analysis", path: "/celebrity-social-analysis" },
       { name: "Celebrity Scanner", path: "/celebrity-outfit-scanner" },
-      { name: "AI Stylist", path: "/ai-stylist" },
-      { name: "Affiliate Dashboard", path: "/affiliate-dashboard" },
+      { name: "Creator Hub", path: "/ultimate-fashion" },
       { name: "Virtual Try-On", path: "/virtual-tryon" },
       { name: "Visual Search", path: "/visual-search" },
-      { name: "Smart Scanner", path: "/smart-fabric-scanner" },
+      { name: "Revenue Dashboard", path: "/revenue-dashboard" },
     ],
     "Fashion Tools": [
       { name: "Virtual Closet", path: "/virtual-closet" },

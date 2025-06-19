@@ -36,6 +36,7 @@ import VideoTest from "@/pages/video-test";
 import Categories from "@/pages/categories";
 import CelebrityOutfitScanner from "@/pages/celebrity-outfit-scanner-static";
 import UltimateFashionPlatform from "@/pages/UltimateFashionPlatform";
+import CelebritySocialAnalysis from "@/pages/CelebritySocialAnalysis";
 
 function Router() {
   // Temporarily disable auth to fix infinite loop
@@ -59,7 +60,7 @@ function Router() {
       <main>
         <Switch>
           {!isAuthenticated ? (
-            <Route path="/" component={UltimateFashionPlatform} />
+            <Route path="/" component={CelebritySocialAnalysis} />
           ) : (
             <>
               <Route path="/" component={Home} />
@@ -88,6 +89,7 @@ function Router() {
           <Route path="/revenue-dashboard" component={RevenueDashboard} />
           <Route path="/celebrity-outfit-scanner" component={CelebrityOutfitScanner} />
           <Route path="/ultimate-fashion" component={UltimateFashionPlatform} />
+          <Route path="/celebrity-social-analysis" component={CelebritySocialAnalysis} />
           {/* <Route path="/social-fashion-challenges" component={SocialFashionChallenges} /> */}
           {/* <Route path="/3d-fashion-studio" component={ThreeDFashionStudio} /> */}
           <Route path="/video-test" component={VideoTest} />
