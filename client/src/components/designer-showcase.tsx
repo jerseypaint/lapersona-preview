@@ -341,8 +341,9 @@ export function DesignerShowcase() {
 
       {/* Main Content Tabs */}
       <Tabs value={selectedTab} onValueChange={setSelectedTab}>
-        <TabsList className="grid w-full grid-cols-3">
+        <TabsList className="grid w-full grid-cols-4">
           <TabsTrigger value="collections">Collections</TabsTrigger>
+          <TabsTrigger value="videos">Video Showcase</TabsTrigger>
           <TabsTrigger value="designers">Designers</TabsTrigger>
           <TabsTrigger value="funding">Funding Campaigns</TabsTrigger>
         </TabsList>
@@ -453,6 +454,137 @@ export function DesignerShowcase() {
                   </CardContent>
                 </Card>
               ))}
+            </div>
+          )}
+        </TabsContent>
+
+        {/* Video Showcase Tab */}
+        <TabsContent value="videos" className="space-y-6">
+          <div className="text-center mb-8">
+            <h2 className="text-2xl font-bold mb-2">Video Collection Showcase</h2>
+            <p className="text-gray-600">Discover collections brought to life through video. See fashion in motion, styling demonstrations, and behind-the-scenes content from emerging designers.</p>
+          </div>
+          
+          {collectionsLoading ? (
+            <div className="grid grid-cols-1 md:grid-cols-2 gap-8">
+              {[...Array(4)].map((_, index) => (
+                <Card key={index} className="animate-pulse">
+                  <div className="h-80 bg-gray-200 rounded-t-lg"></div>
+                  <CardContent className="p-6">
+                    <div className="h-4 bg-gray-200 rounded mb-2"></div>
+                    <div className="h-3 bg-gray-200 rounded mb-4"></div>
+                  </CardContent>
+                </Card>
+              ))}
+            </div>
+          ) : (
+            <div className="grid grid-cols-1 md:grid-cols-2 gap-8">
+              {collections?.filter(collection => collection.video).map((collection) => (
+                <Card key={collection.id} className="overflow-hidden hover:shadow-xl transition-all duration-300 border-2 border-transparent hover:border-blue-200">
+                  <div className="relative">
+                    <video
+                      src={collection.video}
+                      poster={collection.images[0]}
+                      className="w-full h-80 object-cover"
+                      controls
+                      preload="metadata"
+                    />
+                    <div className="absolute top-4 left-4 flex space-x-2">
+                      <Badge className="bg-red-600 text-white flex items-center space-x-1">
+                        <PlayCircle className="h-3 w-3" />
+                        <span>HD Video</span>
+                      </Badge>
+                      <Badge className="bg-black/80 text-white">
+                        {collection.category.replace('-', ' ')}
+                      </Badge>
+                    </div>
+                    <div className="absolute bottom-4 left-4 right-4">
+                      <div className="flex items-center justify-between text-white text-sm">
+                        <div className="flex items-center space-x-4">
+                          <div className="flex items-center space-x-1">
+                            <Eye className="h-4 w-4" />
+                            <span>{collection.views.toLocaleString()}</span>
+                          </div>
+                          <div className="flex items-center space-x-1">
+                            <Heart className="h-4 w-4" />
+                            <span>{collection.likes.toLocaleString()}</span>
+                          </div>
+                        </div>
+                        <Badge className="bg-green-600">
+                          {collection.pieces} pieces
+                        </Badge>
+                      </div>
+                    </div>
+                  </div>
+                  
+                  <CardContent className="p-6">
+                    <div className="flex items-center space-x-3 mb-4">
+                      <Avatar className="w-10 h-10">
+                        <AvatarImage src={`/api/placeholder/40/40`} />
+                        <AvatarFallback>D</AvatarFallback>
+                      </Avatar>
+                      <div>
+                        <p className="font-semibold">Designer Name</p>
+                        <p className="text-sm text-gray-600">{collection.season}</p>
+                      </div>
+                      <div className="ml-auto">
+                        <Badge variant="outline" className="text-blue-600 border-blue-200">
+                          Video Collection
+                        </Badge>
+                      </div>
+                    </div>
+                    
+                    <h3 className="text-xl font-bold mb-3">{collection.title}</h3>
+                    <p className="text-gray-600 mb-4 line-clamp-3">{collection.description}</p>
+                    
+                    <div className="flex items-center justify-between mb-4">
+                      <div className="text-lg font-semibold text-gray-900">
+                        {formatCurrency(collection.priceRange.min)} - {formatCurrency(collection.priceRange.max)}
+                      </div>
+                      <div className="text-sm text-gray-500">
+                        {new Date(collection.createdAt).toLocaleDateString()}
+                      </div>
+                    </div>
+                    
+                    <div className="flex items-center justify-between">
+                      <div className="flex items-center space-x-2">
+                        <Button
+                          variant="ghost"
+                          size="sm"
+                          onClick={() => handleLike(collection.id)}
+                          className={collection.isLiked ? "text-red-500" : ""}
+                        >
+                          <Heart className={`h-4 w-4 ${collection.isLiked ? 'fill-current' : ''}`} />
+                          <span className="ml-1">Like</span>
+                        </Button>
+                        <Button variant="ghost" size="sm">
+                          <Share2 className="h-4 w-4" />
+                          <span className="ml-1">Share</span>
+                        </Button>
+                        <Button variant="ghost" size="sm">
+                          <Bookmark className="h-4 w-4" />
+                          <span className="ml-1">Save</span>
+                        </Button>
+                      </div>
+                      <Button className="bg-black text-white hover:bg-gray-800">
+                        View Collection
+                      </Button>
+                    </div>
+                  </CardContent>
+                </Card>
+              ))}
+            </div>
+          )}
+          
+          {collections?.filter(collection => collection.video).length === 0 && !collectionsLoading && (
+            <div className="text-center py-16">
+              <Video className="h-16 w-16 mx-auto text-gray-400 mb-4" />
+              <h3 className="text-xl font-semibold mb-2">No Video Collections Yet</h3>
+              <p className="text-gray-600 mb-6">Be the first to showcase your collection with video content and engage more supporters.</p>
+              <Button onClick={() => setShowCreateDialog(true)} className="bg-black text-white">
+                <Upload className="h-4 w-4 mr-2" />
+                Upload Video Collection
+              </Button>
             </div>
           )}
         </TabsContent>
