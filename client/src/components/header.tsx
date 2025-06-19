@@ -62,7 +62,7 @@ export default function Header({ onSearch }: HeaderProps) {
       { name: "My Profile", path: "/user-profile" },
       { name: "Wishlist Manager", path: "/wishlist-manager" },
       { name: "Price Alerts", path: "/price-tracker" },
-      { name: "Style Preferences", path: "/user-profile" },
+      { name: "Style Preferences", path: "/user-profile/preferences" },
       { name: "Creator Hub", path: "/ultimate-fashion" },
       { name: "Revenue Dashboard", path: "/revenue-dashboard" },
     ],
