@@ -1839,6 +1839,223 @@ export async function registerRoutes(app: Express): Promise<Server> {
     }
   });
 
+  // Chat Room APIs
+  app.get("/api/chat-rooms/:roomId/messages", async (req, res) => {
+    try {
+      const { roomId } = req.params;
+      
+      const mockMessages = [
+        {
+          id: "msg1",
+          userId: "user1",
+          username: "StyleGuru",
+          avatar: "/api/placeholder/40/40",
+          message: "Just saw the new Balenciaga collection - thoughts?",
+          timestamp: new Date(Date.now() - 300000),
+          type: "text",
+          reactions: [{ emoji: "❤️", count: 3, users: ["user2", "user3", "user4"] }]
+        },
+        {
+          id: "msg2",
+          userId: "user2",
+          username: "FashionLover",
+          avatar: "/api/placeholder/40/40",
+          message: "Love the oversized silhouettes! Very 90s vibes",
+          timestamp: new Date(Date.now() - 240000),
+          type: "text"
+        },
+        {
+          id: "msg3",
+          userId: "user3",
+          username: "TrendSetter",
+          avatar: "/api/placeholder/40/40",
+          message: "Anyone know where to find similar pieces for less?",
+          timestamp: new Date(Date.now() - 180000),
+          type: "text",
+          reactions: [{ emoji: "🔥", count: 2, users: ["user1", "user5"] }]
+        },
+        {
+          id: "msg4",
+          userId: "user4",
+          username: "DesignerDream",
+          avatar: "/api/placeholder/40/40",
+          message: "Check out the celebrity social analysis page - lots of similar looks there!",
+          timestamp: new Date(Date.now() - 120000),
+          type: "text"
+        },
+        {
+          id: "msg5",
+          userId: "user5",
+          username: "StyleCoach",
+          avatar: "/api/placeholder/40/40",
+          message: "Welcome to the chat everyone! Feel free to share your style questions",
+          timestamp: new Date(Date.now() - 60000),
+          type: "system",
+          isPinned: true
+        }
+      ];
+      
+      res.json(mockMessages);
+    } catch (error) {
+      res.status(500).json({ message: "Failed to fetch chat messages" });
+    }
+  });
+
+  app.post("/api/chat-rooms/:roomId/messages", async (req, res) => {
+    try {
+      const { roomId } = req.params;
+      const { message, replyTo } = req.body;
+      
+      const newMessage = {
+        id: `msg_${Date.now()}`,
+        userId: "current_user",
+        username: "You",
+        avatar: "/api/placeholder/40/40",
+        message,
+        timestamp: new Date(),
+        type: "text",
+        replyTo
+      };
+      
+      res.json(newMessage);
+    } catch (error) {
+      res.status(500).json({ message: "Failed to send message" });
+    }
+  });
+
+  app.post("/api/chat-rooms/:roomId/messages/:messageId/react", async (req, res) => {
+    try {
+      const { messageId } = req.params;
+      const { emoji } = req.body;
+      
+      res.json({ success: true, messageId, emoji });
+    } catch (error) {
+      res.status(500).json({ message: "Failed to react to message" });
+    }
+  });
+
+  // Live Stream APIs
+  app.get("/api/live-streams/:streamId/chat", async (req, res) => {
+    try {
+      const { streamId } = req.params;
+      
+      const mockStreamChats = [
+        {
+          id: "chat1",
+          userId: "viewer1",
+          username: "FashionFan",
+          avatar: "/api/placeholder/40/40",
+          message: "Love this haul! Where did you get that jacket?",
+          timestamp: new Date(Date.now() - 30000),
+          badges: ["Subscriber"]
+        },
+        {
+          id: "chat2",
+          userId: "viewer2",
+          username: "StyleLover",
+          avatar: "/api/placeholder/40/40",
+          message: "Such great styling tips! 🔥",
+          timestamp: new Date(Date.now() - 25000),
+          badges: ["VIP"]
+        },
+        {
+          id: "chat3",
+          userId: "viewer3",
+          username: "TrendWatcher",
+          avatar: "/api/placeholder/40/40",
+          message: "Can you try the blue dress next?",
+          timestamp: new Date(Date.now() - 20000),
+          badges: ["Follower"]
+        },
+        {
+          id: "chat4",
+          userId: "viewer4",
+          username: "LuxuryLover",
+          avatar: "/api/placeholder/40/40",
+          message: "Amazing content as always! 💖",
+          timestamp: new Date(Date.now() - 15000),
+          isSuperchat: true,
+          amount: 5.00,
+          badges: ["Super Chat", "Top Fan"]
+        },
+        {
+          id: "chat5",
+          userId: "viewer5",
+          username: "NewFollower",
+          avatar: "/api/placeholder/40/40",
+          message: "First time watching - this is so helpful!",
+          timestamp: new Date(Date.now() - 10000),
+          badges: ["New"]
+        }
+      ];
+      
+      res.json(mockStreamChats);
+    } catch (error) {
+      res.status(500).json({ message: "Failed to fetch stream chat" });
+    }
+  });
+
+  app.post("/api/live-streams/:streamId/chat", async (req, res) => {
+    try {
+      const { streamId } = req.params;
+      const { message } = req.body;
+      
+      const newChatMessage = {
+        id: `chat_${Date.now()}`,
+        userId: "current_viewer",
+        username: "You",
+        avatar: "/api/placeholder/40/40",
+        message,
+        timestamp: new Date(),
+        badges: ["Viewer"]
+      };
+      
+      res.json(newChatMessage);
+    } catch (error) {
+      res.status(500).json({ message: "Failed to send chat message" });
+    }
+  });
+
+  app.get("/api/live-streams/:streamId", async (req, res) => {
+    try {
+      const { streamId } = req.params;
+      
+      const mockStreamData = {
+        id: streamId,
+        title: "Summer 2024 Fashion Haul & Try-On",
+        streamer: {
+          id: "streamer1",
+          username: "FashionMaven",
+          avatar: "/api/placeholder/40/40",
+          isVerified: true,
+          followerCount: 125000
+        },
+        category: "haul",
+        viewerCount: 2847,
+        startTime: new Date(Date.now() - 1800000),
+        duration: 1800,
+        thumbnailUrl: "/api/placeholder/320/180",
+        isLive: true,
+        tags: ["summer", "haul", "affordable"],
+        description: "Trying on my latest summer finds from various brands!"
+      };
+      
+      res.json(mockStreamData);
+    } catch (error) {
+      res.status(500).json({ message: "Failed to fetch stream details" });
+    }
+  });
+
+  app.post("/api/users/:userId/follow", async (req, res) => {
+    try {
+      const { userId } = req.params;
+      
+      res.json({ success: true, following: true, userId });
+    } catch (error) {
+      res.status(500).json({ message: "Failed to follow user" });
+    }
+  });
+
   // Market Intelligence and Trend Analysis APIs
   app.get("/api/analytics/trends", isAuthenticated, async (req: any, res) => {
     try {
