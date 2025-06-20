@@ -152,6 +152,9 @@ export function LiveStream() {
   // Donation and Gift states
   const [showGiftPanel, setShowGiftPanel] = useState(false);
   const [showDonationPanel, setShowDonationPanel] = useState(false);
+  
+  // Debug logging
+  console.log('Gift panel state:', showGiftPanel);
   const [donationAmount, setDonationAmount] = useState('');
   const [donationMessage, setDonationMessage] = useState('');
   const [selectedGift, setSelectedGift] = useState<Gift | null>(null);
@@ -486,7 +489,10 @@ export function LiveStream() {
                     variant="outline" 
                     size="sm"
                     className="bg-black text-white hover:bg-gray-800"
-                    onClick={() => setShowGiftPanel(true)}
+                    onClick={() => {
+                      console.log('Gift button clicked, opening panel');
+                      setShowGiftPanel(true);
+                    }}
                   >
                     <Gift className="h-4 w-4 mr-1" />
                     Gift
@@ -696,11 +702,11 @@ export function LiveStream() {
 
       {/* Gift Panel Dialog */}
       <Dialog open={showGiftPanel} onOpenChange={setShowGiftPanel}>
-        <DialogContent className="max-w-2xl">
+        <DialogContent className="max-w-2xl bg-white border border-black/20">
           <DialogHeader>
             <DialogTitle className="flex items-center gap-2">
               <Gift className="h-5 w-5" />
-              Send Gift to {currentStream?.streamer.username}
+              Send Gift to {currentStream?.streamer?.username || 'Streamer'}
             </DialogTitle>
           </DialogHeader>
           
@@ -714,26 +720,35 @@ export function LiveStream() {
             </div>
 
             {/* Gift Catalog */}
-            <div className="grid grid-cols-3 gap-4 max-h-80 overflow-y-auto">
-              {GIFT_CATALOG.map((gift) => (
-                <Button
-                  key={gift.id}
-                  variant={selectedGift?.id === gift.id ? "default" : "outline"}
-                  className={`h-20 flex flex-col items-center justify-center space-y-1 ${
-                    selectedGift?.id === gift.id ? 'bg-black text-white' : ''
-                  } ${
-                    gift.rarity === 'legendary' ? 'border-yellow-400' :
-                    gift.rarity === 'epic' ? 'border-purple-400' :
-                    gift.rarity === 'rare' ? 'border-blue-400' : 'border-gray-200'
-                  }`}
-                  onClick={() => setSelectedGift(gift)}
-                  disabled={gift.price * giftQuantity > userBalance}
-                >
-                  <span className="text-2xl">{gift.emoji}</span>
-                  <span className="text-xs font-medium">{gift.name}</span>
-                  <span className="text-xs">{gift.price} coins</span>
-                </Button>
-              ))}
+            <div>
+              <h3 className="font-medium mb-3">Virtual Gifts</h3>
+              <div className="grid grid-cols-3 gap-3 max-h-80 overflow-y-auto border border-gray-200 p-3 rounded-lg">
+                {GIFT_CATALOG.map((gift) => (
+                  <Button
+                    key={gift.id}
+                    variant={selectedGift?.id === gift.id ? "default" : "outline"}
+                    className={`h-24 flex flex-col items-center justify-center space-y-1 transition-all ${
+                      selectedGift?.id === gift.id ? 'bg-black text-white ring-2 ring-black' : 'hover:bg-gray-50'
+                    } ${
+                      gift.rarity === 'legendary' ? 'border-2 border-yellow-400 shadow-md' :
+                      gift.rarity === 'epic' ? 'border-2 border-purple-400' :
+                      gift.rarity === 'rare' ? 'border-2 border-blue-400' : 'border border-gray-200'
+                    }`}
+                    onClick={() => {
+                      console.log('Gift selected:', gift);
+                      setSelectedGift(gift);
+                    }}
+                    disabled={gift.price * giftQuantity > userBalance}
+                  >
+                    <span className="text-2xl mb-1">{gift.emoji}</span>
+                    <span className="text-xs font-medium text-center">{gift.name}</span>
+                    <span className="text-xs opacity-75">{gift.price} coins</span>
+                  </Button>
+                ))}
+              </div>
+              <p className="text-xs text-gray-500 mt-2">
+                {GIFT_CATALOG.length} gifts available • Click to select
+              </p>
             </div>
 
             {/* Gift Selection */}
