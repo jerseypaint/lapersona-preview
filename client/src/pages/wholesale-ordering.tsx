@@ -513,7 +513,7 @@ export default function WholesaleOrdering() {
                           </div>
                         </div>
                         <div className="text-right">
-                          <Badge className="bg-green-500 text-white font-bold text-lg px-4 py-2">
+                          <Badge className="bg-black text-white font-bold text-lg px-4 py-2">
                             {selectedAgreement.discountPercentage}% OFF
                           </Badge>
                           <p className="text-xs text-gray-600 mt-1">Base wholesale discount</p>
@@ -591,26 +591,26 @@ export default function WholesaleOrdering() {
                   </div>
                   {cart.length > 0 && (
                     <div className="grid grid-cols-1 md:grid-cols-3 gap-4 mt-4">
-                      <div className="bg-gradient-to-r from-blue-50 to-cyan-50 rounded-lg p-4 border border-blue-200">
+                      <div className="bg-gray-100 rounded-lg p-4 border border-gray-300">
                         <div className="flex items-center space-x-2">
-                          <Package className="h-5 w-5 text-blue-600" />
-                          <span className="font-medium text-blue-900">Total Items</span>
+                          <Package className="h-5 w-5 text-black" />
+                          <span className="font-medium text-black">Total Items</span>
                         </div>
-                        <p className="text-2xl font-bold text-blue-900 mt-1">{cartQuantity}</p>
+                        <p className="text-2xl font-bold text-black mt-1">{cartQuantity}</p>
                       </div>
-                      <div className="bg-gradient-to-r from-green-50 to-emerald-50 rounded-lg p-4 border border-green-200">
+                      <div className="bg-gray-100 rounded-lg p-4 border border-gray-300">
                         <div className="flex items-center space-x-2">
-                          <CreditCard className="h-5 w-5 text-green-600" />
-                          <span className="font-medium text-green-900">Subtotal</span>
+                          <CreditCard className="h-5 w-5 text-black" />
+                          <span className="font-medium text-black">Subtotal</span>
                         </div>
-                        <p className="text-2xl font-bold text-green-900 mt-1">${cartTotal.toFixed(2)}</p>
+                        <p className="text-2xl font-bold text-black mt-1">${cartTotal.toFixed(2)}</p>
                       </div>
-                      <div className="bg-gradient-to-r from-purple-50 to-violet-50 rounded-lg p-4 border border-purple-200">
+                      <div className="bg-gray-100 rounded-lg p-4 border border-gray-300">
                         <div className="flex items-center space-x-2">
-                          <TrendingUp className="h-5 w-5 text-purple-600" />
-                          <span className="font-medium text-purple-900">Potential Savings</span>
+                          <TrendingUp className="h-5 w-5 text-black" />
+                          <span className="font-medium text-black">Potential Savings</span>
                         </div>
-                        <p className="text-2xl font-bold text-purple-900 mt-1">Up to 45%</p>
+                        <p className="text-2xl font-bold text-black mt-1">Up to 45%</p>
                       </div>
                     </div>
                   )}
@@ -640,7 +640,7 @@ export default function WholesaleOrdering() {
                                   alt={item.productName}
                                   className="w-20 h-20 rounded-xl object-cover border-2 border-white shadow-md"
                                 />
-                                <Badge className="absolute -top-2 -right-2 bg-blue-500 text-white text-xs px-2 py-0.5">
+                                <Badge className="absolute -top-2 -right-2 bg-black text-white text-xs px-2 py-0.5">
                                   {item.tier}
                                 </Badge>
                               </div>
@@ -650,7 +650,7 @@ export default function WholesaleOrdering() {
                                 <div className="grid grid-cols-2 md:grid-cols-4 gap-3 text-sm">
                                   <div className="bg-gray-50 rounded-lg p-2">
                                     <span className="text-gray-600">Unit Price</span>
-                                    <p className="font-semibold text-green-600">${item.unitPrice}</p>
+                                    <p className="font-semibold text-black">${item.unitPrice}</p>
                                   </div>
                                   {item.size && (
                                     <div className="bg-gray-50 rounded-lg p-2">
@@ -664,9 +664,9 @@ export default function WholesaleOrdering() {
                                       <p className="font-semibold">{item.color}</p>
                                     </div>
                                   )}
-                                  <div className="bg-gradient-to-r from-blue-50 to-cyan-50 rounded-lg p-2 border border-blue-200">
-                                    <span className="text-blue-600">Line Total</span>
-                                    <p className="font-bold text-blue-900">${item.lineTotal}</p>
+                                  <div className="bg-gray-100 rounded-lg p-2 border border-gray-300">
+                                    <span className="text-black">Line Total</span>
+                                    <p className="font-bold text-black">${item.lineTotal}</p>
                                   </div>
                                 </div>
                               </div>
@@ -708,11 +708,11 @@ export default function WholesaleOrdering() {
                         </Card>
                       ))}
                       
-                      <Card className="bg-gradient-to-r from-slate-50 to-gray-50 border-2 border-gray-200">
+                      <Card className="bg-gray-100 border-2 border-gray-300">
                         <CardContent className="p-6">
                           <div className="flex items-center justify-between">
                             <div className="flex items-center space-x-4">
-                              <div className="p-3 bg-gradient-to-r from-green-500 to-emerald-500 rounded-lg">
+                              <div className="p-3 bg-black rounded-lg">
                                 <BarChart3 className="h-6 w-6 text-white" />
                               </div>
                               <div>
@@ -728,7 +728,7 @@ export default function WholesaleOrdering() {
                                 </div>
                                 <div>
                                   <p className="text-sm text-gray-600">Subtotal</p>
-                                  <p className="text-3xl font-bold text-green-600">${cartTotal.toFixed(2)}</p>
+                                  <p className="text-3xl font-bold text-black">${cartTotal.toFixed(2)}</p>
                                 </div>
                               </div>
                             </div>
