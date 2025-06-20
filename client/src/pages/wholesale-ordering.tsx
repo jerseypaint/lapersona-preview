@@ -374,12 +374,12 @@ export default function WholesaleOrdering() {
                                       src={agreement.brand.logo || "/api/placeholder/56/56"} 
                                       alt={agreement.brand.name}
                                     />
-                                    <AvatarFallback className="bg-gradient-to-br from-purple-500 to-blue-500 text-white font-bold">
+                                    <AvatarFallback className="bg-black text-white font-bold">
                                       {agreement.brand.name.charAt(0)}
                                     </AvatarFallback>
                                   </Avatar>
                                   {agreement.brand.isLuxury && (
-                                    <Crown className="absolute -top-1 -right-1 h-5 w-5 text-yellow-500" />
+                                    <Crown className="absolute -top-1 -right-1 h-5 w-5 text-black" />
                                   )}
                                 </div>
                                 <div>
@@ -399,7 +399,7 @@ export default function WholesaleOrdering() {
                                 </div>
                               </div>
                               {selectedAgreement?.id === agreement.id && (
-                                <CheckCircle className="h-6 w-6 text-green-500" />
+                                <CheckCircle className="h-6 w-6 text-black" />
                               )}
                             </div>
                             
@@ -409,14 +409,14 @@ export default function WholesaleOrdering() {
                               <div className="grid grid-cols-2 gap-3">
                                 <div className="bg-gray-50 rounded-lg p-3">
                                   <div className="flex items-center space-x-2 mb-1">
-                                    <Package className="h-4 w-4 text-blue-500" />
+                                    <Package className="h-4 w-4 text-black" />
                                     <span className="text-xs font-medium text-gray-600">Min Order</span>
                                   </div>
                                   <p className="font-bold text-gray-900">{agreement.minimumOrderQuantity} items</p>
                                 </div>
                                 <div className="bg-gray-50 rounded-lg p-3">
                                   <div className="flex items-center space-x-2 mb-1">
-                                    <CreditCard className="h-4 w-4 text-green-500" />
+                                    <CreditCard className="h-4 w-4 text-black" />
                                     <span className="text-xs font-medium text-gray-600">Min Value</span>
                                   </div>
                                   <p className="font-bold text-gray-900">${parseInt(agreement.minimumOrderValue).toLocaleString()}</p>
@@ -448,17 +448,17 @@ export default function WholesaleOrdering() {
                               {agreement.volumeDiscounts && agreement.volumeDiscounts.length > 0 && (
                                 <div className="mt-3 pt-3 border-t">
                                   <div className="flex items-center space-x-2 mb-2">
-                                    <Flame className="h-4 w-4 text-orange-500" />
+                                    <Flame className="h-4 w-4 text-black" />
                                     <span className="text-xs font-medium text-gray-600">Volume Bonuses</span>
                                   </div>
                                   <div className="flex flex-wrap gap-1">
                                     {agreement.volumeDiscounts.slice(0, 2).map((discount, index) => (
-                                      <Badge key={index} variant="secondary" className="text-xs bg-orange-100 text-orange-800">
+                                      <Badge key={index} variant="secondary" className="text-xs bg-gray-200 text-black">
                                         {discount.quantity}+: {discount.discount}%
                                       </Badge>
                                     ))}
                                     {agreement.volumeDiscounts.length > 2 && (
-                                      <Badge variant="secondary" className="text-xs">
+                                      <Badge variant="secondary" className="text-xs bg-gray-200 text-black">
                                         +{agreement.volumeDiscounts.length - 2} more
                                       </Badge>
                                     )}
@@ -480,30 +480,30 @@ export default function WholesaleOrdering() {
                   <CardHeader className="pb-6">
                     <div className="flex items-center justify-between">
                       <CardTitle className="flex items-center space-x-3 text-2xl">
-                        <div className="p-2 bg-gradient-to-r from-emerald-500 to-teal-500 rounded-lg">
+                        <div className="p-2 bg-black rounded-lg">
                           <Package className="h-6 w-6 text-white" />
                         </div>
-                        <span className="bg-gradient-to-r from-gray-900 to-gray-600 bg-clip-text text-transparent">
+                        <span className="text-black font-bold">
                           {selectedAgreement.brand.name} Collection
                         </span>
                       </CardTitle>
                       <div className="flex items-center space-x-3">
-                        <Badge className="bg-gradient-to-r from-purple-500 to-violet-500 text-white px-3 py-1">
+                        <Badge className="bg-black text-white px-3 py-1">
                           <Crown className="h-3 w-3 mr-1" />
                           Premium Wholesale
                         </Badge>
-                        <Badge variant="outline" className="px-3 py-1">
+                        <Badge variant="outline" className="px-3 py-1 border-black text-black">
                           <Target className="h-3 w-3 mr-1" />
                           {pricing?.length || 0} Products
                         </Badge>
                       </div>
                     </div>
-                    <div className="mt-4 p-4 bg-gradient-to-r from-blue-50 via-purple-50 to-pink-50 rounded-xl border border-purple-200">
+                    <div className="mt-4 p-4 bg-gray-100 rounded-xl border border-gray-300">
                       <div className="flex items-center justify-between">
                         <div className="flex items-center space-x-4">
                           <Avatar className="h-12 w-12 border-2 border-white shadow-lg">
                             <AvatarImage src={selectedAgreement.brand.logo || "/api/placeholder/48/48"} />
-                            <AvatarFallback className="bg-gradient-to-br from-purple-500 to-blue-500 text-white font-bold">
+                            <AvatarFallback className="bg-black text-white font-bold">
                               {selectedAgreement.brand.name.charAt(0)}
                             </AvatarFallback>
                           </Avatar>
