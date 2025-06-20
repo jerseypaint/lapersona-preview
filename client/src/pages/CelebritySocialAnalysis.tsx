@@ -259,13 +259,13 @@ export default function CelebritySocialAnalysis() {
           <div className="flex items-center space-x-3">
             <button
               onClick={() => setAnalysisMode("grid")}
-              className={`px-4 py-2 rounded-lg ${analysisMode === "grid" ? 'bg-purple-500 text-white' : 'bg-gray-100 text-gray-600'}`}
+              className={`px-4 py-2 rounded-lg ${analysisMode === "grid" ? 'bg-black text-white' : 'bg-gray-100 text-gray-600'}`}
             >
               Grid View
             </button>
             <button
               onClick={() => setAnalysisMode("detailed")}
-              className={`px-4 py-2 rounded-lg ${analysisMode === "detailed" ? 'bg-purple-500 text-white' : 'bg-gray-100 text-gray-600'}`}
+              className={`px-4 py-2 rounded-lg ${analysisMode === "detailed" ? 'bg-black text-white' : 'bg-gray-100 text-gray-600'}`}
             >
               Detailed View
             </button>
