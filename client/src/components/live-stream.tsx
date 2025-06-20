@@ -272,21 +272,92 @@ export function LiveStream() {
 
   return (
     <div className="max-w-7xl mx-auto p-6 space-y-6">
-      {/* Header */}
-      <div className="flex items-center justify-between">
-        <div>
-          <h1 className="text-3xl font-light tracking-wide">Fashion Live Streams</h1>
-          <p className="text-gray-600 mt-1">Watch fashion content creators live</p>
+      {/* Enhanced Header with Real-time Stats */}
+      <div className="relative overflow-hidden bg-gradient-to-r from-black via-gray-900 to-black rounded-2xl p-8 mb-8">
+        <div className="absolute inset-0 bg-black/20"></div>
+        <div className="relative z-10">
+          <div className="flex items-center justify-between">
+            <div>
+              <h1 className="text-4xl font-bold text-white mb-2">Fashion Live Studios</h1>
+              <p className="text-gray-300 text-lg">The world's most advanced fashion streaming platform</p>
+              <div className="flex items-center space-x-6 mt-4">
+                <div className="flex items-center space-x-2">
+                  <div className="w-3 h-3 bg-red-500 rounded-full animate-pulse"></div>
+                  <span className="text-red-400 font-semibold">{LIVE_STREAMS.filter(s => s.isLive).length} Live Now</span>
+                </div>
+                <div className="flex items-center space-x-2">
+                  <Eye className="h-4 w-4 text-blue-400" />
+                  <span className="text-blue-400 font-semibold">12.4K Total Viewers</span>
+                </div>
+                <div className="flex items-center space-x-2">
+                  <Users className="h-4 w-4 text-green-400" />
+                  <span className="text-green-400 font-semibold">2,847 Active Streamers</span>
+                </div>
+              </div>
+            </div>
+            <div className="flex items-center space-x-4">
+              <Button className="bg-gradient-to-r from-purple-600 to-blue-600 hover:from-purple-700 hover:to-blue-700 text-white shadow-lg transform hover:scale-105 transition-all duration-200">
+                <Video className="h-4 w-4 mr-2" />
+                Start Streaming
+              </Button>
+              <Button variant="outline" className="border-white/30 text-white hover:bg-white/10">
+                <Settings className="h-4 w-4 mr-2" />
+                Studio Settings
+              </Button>
+            </div>
+          </div>
         </div>
-        <div className="flex items-center space-x-3">
-          <Badge className="bg-red-100 text-red-800 border-red-200">
-            <Radio className="h-3 w-3 mr-1" />
-            {LIVE_STREAMS.filter(s => s.isLive).length} Live Now
-          </Badge>
-          <Button className="bg-black text-white hover:bg-gray-800">
-            <Video className="h-4 w-4 mr-2" />
-            Go Live
-          </Button>
+        
+        {/* Floating Elements */}
+        <div className="absolute top-4 right-20 w-12 h-12 bg-purple-500/20 rounded-full animate-bounce"></div>
+        <div className="absolute bottom-6 left-40 w-8 h-8 bg-blue-500/20 rounded-full animate-pulse"></div>
+        <div className="absolute top-1/2 right-10 w-6 h-6 bg-pink-500/20 rounded-full animate-ping"></div>
+      </div>
+
+      {/* Featured Streams Carousel */}
+      <div className="mb-8">
+        <div className="flex items-center justify-between mb-4">
+          <h2 className="text-2xl font-bold">Featured Live Streams</h2>
+          <div className="flex items-center space-x-2">
+            <Badge className="bg-yellow-100 text-yellow-800">Trending</Badge>
+            <Badge className="bg-purple-100 text-purple-800">Fashion Week</Badge>
+          </div>
+        </div>
+        
+        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 mb-8">
+          {LIVE_STREAMS.slice(0, 3).map((stream) => (
+            <Card key={stream.id} className="group cursor-pointer hover:shadow-2xl transition-all duration-300 transform hover:-translate-y-2 overflow-hidden">
+              <div className="relative">
+                <img 
+                  src={stream.thumbnailUrl} 
+                  alt={stream.title}
+                  className="w-full h-48 object-cover group-hover:scale-110 transition-transform duration-300"
+                />
+                <div className="absolute inset-0 bg-gradient-to-t from-black/60 to-transparent"></div>
+                <div className="absolute top-3 left-3 flex items-center space-x-2">
+                  <Badge className="bg-red-500 text-white animate-pulse">
+                    <Radio className="h-3 w-3 mr-1" />
+                    LIVE
+                  </Badge>
+                  <Badge className="bg-black/70 text-white">
+                    <Eye className="h-3 w-3 mr-1" />
+                    {stream.viewerCount.toLocaleString()}
+                  </Badge>
+                </div>
+                <div className="absolute bottom-3 left-3 right-3">
+                  <h3 className="text-white font-semibold mb-1">{stream.title}</h3>
+                  <div className="flex items-center space-x-2">
+                    <Avatar className="w-6 h-6 ring-2 ring-white">
+                      <AvatarImage src={stream.streamer.avatar} />
+                      <AvatarFallback>{stream.streamer.username[0]}</AvatarFallback>
+                    </Avatar>
+                    <span className="text-white/90 text-sm">{stream.streamer.username}</span>
+                    {stream.streamer.isVerified && <Star className="h-4 w-4 text-yellow-400 fill-current" />}
+                  </div>
+                </div>
+              </div>
+            </Card>
+          ))}
         </div>
       </div>
 
@@ -762,23 +833,188 @@ export function LiveStream() {
         </Card>
       </div>
 
-      {/* Stream Categories */}
-      <Card className="bg-white border border-black/10">
+      {/* Advanced Monetization Dashboard */}
+      <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6 mb-8">
+        <Card className="bg-gradient-to-br from-purple-600 to-blue-600 text-white shadow-xl">
+          <CardContent className="p-6">
+            <div className="flex items-center justify-between">
+              <div>
+                <p className="text-purple-100 text-sm font-medium uppercase tracking-wide">Total Revenue</p>
+                <p className="text-3xl font-bold">$24,567</p>
+                <p className="text-purple-200 text-sm">+15.3% this month</p>
+              </div>
+              <div className="bg-white/20 p-3 rounded-full">
+                <Crown className="h-8 w-8" />
+              </div>
+            </div>
+          </CardContent>
+        </Card>
+
+        <Card className="bg-gradient-to-br from-green-600 to-emerald-600 text-white shadow-xl">
+          <CardContent className="p-6">
+            <div className="flex items-center justify-between">
+              <div>
+                <p className="text-green-100 text-sm font-medium uppercase tracking-wide">Active Donations</p>
+                <p className="text-3xl font-bold">847</p>
+                <p className="text-green-200 text-sm">$12,340 today</p>
+              </div>
+              <div className="bg-white/20 p-3 rounded-full">
+                <Heart className="h-8 w-8" />
+              </div>
+            </div>
+          </CardContent>
+        </Card>
+
+        <Card className="bg-gradient-to-br from-pink-600 to-rose-600 text-white shadow-xl">
+          <CardContent className="p-6">
+            <div className="flex items-center justify-between">
+              <div>
+                <p className="text-pink-100 text-sm font-medium uppercase tracking-wide">Virtual Gifts</p>
+                <p className="text-3xl font-bold">2,143</p>
+                <p className="text-pink-200 text-sm">Worth $8,572</p>
+              </div>
+              <div className="bg-white/20 p-3 rounded-full">
+                <Gift className="h-8 w-8" />
+              </div>
+            </div>
+          </CardContent>
+        </Card>
+
+        <Card className="bg-gradient-to-br from-orange-600 to-red-600 text-white shadow-xl">
+          <CardContent className="p-6">
+            <div className="flex items-center justify-between">
+              <div>
+                <p className="text-orange-100 text-sm font-medium uppercase tracking-wide">Subscribers</p>
+                <p className="text-3xl font-bold">12.4K</p>
+                <p className="text-orange-200 text-sm">+234 today</p>
+              </div>
+              <div className="bg-white/20 p-3 rounded-full">
+                <Star className="h-8 w-8" />
+              </div>
+            </div>
+          </CardContent>
+        </Card>
+      </div>
+
+      {/* Real-time Analytics */}
+      <Card className="bg-white border border-black/10 shadow-xl mb-8">
         <CardHeader>
-          <CardTitle className="text-lg font-medium">Browse by Category</CardTitle>
+          <div className="flex items-center justify-between">
+            <CardTitle className="text-xl font-bold">Platform Analytics</CardTitle>
+            <div className="flex items-center space-x-2">
+              <Badge className="bg-green-100 text-green-800">Real-time</Badge>
+              <Button variant="ghost" size="sm">
+                <Settings className="h-4 w-4" />
+              </Button>
+            </div>
+          </div>
+        </CardHeader>
+        <CardContent>
+          <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
+            <div className="space-y-4">
+              <h3 className="font-semibold text-lg">Engagement Metrics</h3>
+              <div className="space-y-3">
+                <div className="flex items-center justify-between">
+                  <span className="text-sm text-gray-600">Chat Messages/Min</span>
+                  <span className="font-bold">247</span>
+                </div>
+                <div className="flex items-center justify-between">
+                  <span className="text-sm text-gray-600">Reactions/Min</span>
+                  <span className="font-bold">89</span>
+                </div>
+                <div className="flex items-center justify-between">
+                  <span className="text-sm text-gray-600">Avg. Watch Time</span>
+                  <span className="font-bold">12m 34s</span>
+                </div>
+                <div className="flex items-center justify-between">
+                  <span className="text-sm text-gray-600">Peak Viewers</span>
+                  <span className="font-bold">3,247</span>
+                </div>
+              </div>
+            </div>
+
+            <div className="space-y-4">
+              <h3 className="font-semibold text-lg">Revenue Breakdown</h3>
+              <div className="space-y-3">
+                <div className="flex items-center justify-between">
+                  <span className="text-sm text-gray-600">Donations (60%)</span>
+                  <span className="font-bold text-green-600">$14,740</span>
+                </div>
+                <div className="flex items-center justify-between">
+                  <span className="text-sm text-gray-600">Virtual Gifts (25%)</span>
+                  <span className="font-bold text-purple-600">$6,142</span>
+                </div>
+                <div className="flex items-center justify-between">
+                  <span className="text-sm text-gray-600">Subscriptions (15%)</span>
+                  <span className="font-bold text-blue-600">$3,685</span>
+                </div>
+              </div>
+            </div>
+
+            <div className="space-y-4">
+              <h3 className="font-semibold text-lg">Top Performers</h3>
+              <div className="space-y-3">
+                <div className="flex items-center space-x-3">
+                  <Avatar className="w-8 h-8">
+                    <AvatarImage src="/api/placeholder/40/40" />
+                    <AvatarFallback>FM</AvatarFallback>
+                  </Avatar>
+                  <div className="flex-1">
+                    <p className="text-sm font-medium">FashionMaven</p>
+                    <p className="text-xs text-gray-500">$2,847 revenue</p>
+                  </div>
+                  <Badge className="bg-yellow-100 text-yellow-800">1st</Badge>
+                </div>
+                <div className="flex items-center space-x-3">
+                  <Avatar className="w-8 h-8">
+                    <AvatarImage src="/api/placeholder/40/40" />
+                    <AvatarFallback>VV</AvatarFallback>
+                  </Avatar>
+                  <div className="flex-1">
+                    <p className="text-sm font-medium">VintageVibes</p>
+                    <p className="text-xs text-gray-500">$1,923 revenue</p>
+                  </div>
+                  <Badge className="bg-gray-100 text-gray-800">2nd</Badge>
+                </div>
+              </div>
+            </div>
+          </div>
+        </CardContent>
+      </Card>
+
+      {/* Enhanced Stream Categories */}
+      <Card className="bg-white border border-black/10 shadow-xl">
+        <CardHeader>
+          <div className="flex items-center justify-between">
+            <CardTitle className="text-xl font-bold">Discover Fashion Content</CardTitle>
+            <div className="flex items-center space-x-2">
+              <Badge className="bg-purple-100 text-purple-800">Trending</Badge>
+              <Badge className="bg-blue-100 text-blue-800">Live Now</Badge>
+            </div>
+          </div>
         </CardHeader>
         <CardContent>
           <div className="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-6 gap-4">
-            {['styling', 'haul', 'tutorial', 'review', 'event', 'q&a'].map((category) => (
+            {[
+              { name: 'styling', count: '124 live', color: 'from-purple-500 to-pink-500' },
+              { name: 'haul', count: '89 live', color: 'from-pink-500 to-rose-500' },
+              { name: 'tutorial', count: '67 live', color: 'from-blue-500 to-indigo-500' },
+              { name: 'review', count: '45 live', color: 'from-yellow-500 to-orange-500' },
+              { name: 'event', count: '23 live', color: 'from-red-500 to-pink-500' },
+              { name: 'q&a', count: '12 live', color: 'from-green-500 to-teal-500' }
+            ].map((category) => (
               <Button
-                key={category}
+                key={category.name}
                 variant="outline"
-                className="h-20 flex flex-col items-center justify-center space-y-2"
+                className="h-24 flex flex-col items-center justify-center space-y-2 hover:shadow-xl transition-all duration-300 transform hover:-translate-y-1 group"
               >
-                <div className={`p-2 rounded-lg ${getCategoryColor(category)}`}>
+                <div className={`p-3 rounded-xl bg-gradient-to-br ${category.color} text-white shadow-lg group-hover:scale-110 transition-transform`}>
                   <Video className="h-6 w-6" />
                 </div>
-                <span className="text-sm font-medium capitalize">{category}</span>
+                <div className="text-center">
+                  <span className="text-sm font-semibold capitalize">{category.name}</span>
+                  <p className="text-xs text-gray-500">{category.count}</p>
+                </div>
               </Button>
             ))}
           </div>
