@@ -34,7 +34,7 @@ class AffiliateTracker {
   }
 
   private generateSessionId(): string {
-    return `fs_${Date.now()}_${Math.random().toString(36).substr(2, 9)}`;
+    return `persona_${Date.now()}_${Math.random().toString(36).substr(2, 9)}`;
   }
 
   private generateFingerprint(): string {
@@ -43,7 +43,7 @@ class AffiliateTracker {
     if (ctx) {
       ctx.textBaseline = 'top';
       ctx.font = '14px Arial';
-      ctx.fillText('FashionSense fingerprint', 2, 2);
+      ctx.fillText('Persona fingerprint', 2, 2);
     }
     
     const fingerprint = [

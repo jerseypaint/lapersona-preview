@@ -194,7 +194,7 @@ export class MarketplaceIntegrationService {
         materials: ["Virgin Wool", "Viscose Lining"],
         sku: "ACN-BLAZ-OVER",
         price: "$890",
-        affiliateUrl: "https://ssense.com/acne-studios-oversized-blazer?aff=fashionsense",
+        affiliateUrl: "https://ssense.com/acne-studios-oversized-blazer?aff=persona",
         commissionRate: 7,
         retailerName: "SSENSE"
       },
@@ -213,7 +213,7 @@ export class MarketplaceIntegrationService {
         materials: ["Recycled Polyester", "Georgette"],
         sku: "GAN-FLOR-DRESS",
         price: "$395",
-        affiliateUrl: "https://ssense.com/ganni-floral-print-dress?aff=fashionsense",
+        affiliateUrl: "https://ssense.com/ganni-floral-print-dress?aff=persona",
         commissionRate: 7,
         retailerName: "SSENSE"
       },

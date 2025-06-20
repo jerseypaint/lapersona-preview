@@ -465,11 +465,11 @@ export default function UserGuide() {
               answer: "Click 'Sign Up' in the top right corner. You can sign up with email or use social login. For creators, complete profile verification to unlock all features."
             },
             {
-              question: "Is FashionSense free to use?",
+              question: "Is Persona free to use?",
               answer: "Browsing and basic features are free. Creators pay a small platform fee (5-15%) on successful campaigns. Premium features like AI styling require subscription."
             },
             {
-              question: "What makes FashionSense different from other fashion platforms?",
+              question: "What makes Persona different from other fashion platforms?",
               answer: "We combine AI-powered recommendations, creator crowdfunding, celebrity outfit analysis, video showcases, and social community features in one comprehensive platform."
             }
           ]
