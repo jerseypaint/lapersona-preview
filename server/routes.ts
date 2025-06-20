@@ -13,6 +13,7 @@ import { and, eq, gte } from "drizzle-orm";
 import { premiumAffiliateSystem } from "./premiumAffiliateSystem";
 import { revenueTracker } from "./revenueTracking";
 import { celebrityOutfitScanner } from "./celebrityOutfitScanner";
+import { getFromCache, setCache, clearCache } from "./cache";
 import fs from "fs";
 import path from "path";
 import { z } from "zod";
