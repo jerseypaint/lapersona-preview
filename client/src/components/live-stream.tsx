@@ -278,7 +278,7 @@ export function LiveStream() {
         <div className="relative z-10">
           <div className="flex items-center justify-between">
             <div>
-              <h1 className="text-4xl font-bold text-white mb-2">Fashion Live Studios</h1>
+              <h1 className="text-4xl font-bold text-white mb-2">Persona Live Studios</h1>
               <p className="text-gray-300 text-lg">The world's most advanced fashion streaming platform</p>
               <div className="flex items-center space-x-6 mt-4">
                 <div className="flex items-center space-x-2">
@@ -596,7 +596,7 @@ export function LiveStream() {
                   <MessageCircle className="h-4 w-4 text-white" />
                 </div>
                 <div>
-                  <span className="text-white text-base font-bold">Fashion Chat</span>
+                  <span className="text-white text-base font-bold">Persona Chat</span>
                 </div>
               </div>
               <div className="flex items-center space-x-1">
@@ -622,7 +622,7 @@ export function LiveStream() {
                     </div>
                     <div>
                       <p className="text-gray-800 text-sm font-bold">Connecting...</p>
-                      <p className="text-gray-600 text-xs">Loading fashion chat</p>
+                      <p className="text-gray-600 text-xs">Loading Persona chat</p>
                     </div>
                   </div>
                 </div>
