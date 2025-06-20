@@ -13,7 +13,7 @@ import { and, eq, gte } from "drizzle-orm";
 import { premiumAffiliateSystem } from "./premiumAffiliateSystem";
 import { revenueTracker } from "./revenueTracking";
 import { celebrityOutfitScanner } from "./celebrityOutfitScanner";
-import { getFromCache, setCache, clearCache } from "./cache";
+import { getFromCache, setCache, clearCache, getCachedWholesaleData, setCachedWholesaleData } from "./cache";
 import fs from "fs";
 import path from "path";
 import { z } from "zod";
@@ -3260,10 +3260,18 @@ export async function registerRoutes(app: Express): Promise<Server> {
   });
 
   const httpServer = createServer(app);
-  // Wholesale bulk purchasing endpoints
+  // Wholesale bulk purchasing endpoints with caching
   app.get("/api/wholesale/agreements", async (req, res) => {
     try {
       const { brandId } = req.query;
+      const cacheKey = `agreements-${brandId || 'all'}`;
+      
+      // Check cache first
+      const cached = getCachedWholesaleData(cacheKey);
+      if (cached) {
+        return res.json(cached);
+      }
+      
       const agreements = await db.select({
         id: wholesaleAgreements.id,
         agreementName: wholesaleAgreements.agreementName,
@@ -3288,6 +3296,8 @@ export async function registerRoutes(app: Express): Promise<Server> {
       .where(brandId ? eq(wholesaleAgreements.brandId, parseInt(brandId as string)) : undefined)
       .where(eq(wholesaleAgreements.status, "active"));
 
+      // Cache the results for 10 minutes
+      setCachedWholesaleData(cacheKey, agreements, 10 * 60 * 1000);
       res.json(agreements);
     } catch (error) {
       console.error("Error fetching wholesale agreements:", error);

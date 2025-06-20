@@ -23,6 +23,19 @@ export function setCache<T>(key: string, data: T, ttlMs: number = 5 * 60 * 1000)
   });
 }
 
+// Wholesale-specific cache functions for better performance
+export function getCachedWholesaleData<T>(key: string): T | null {
+  return getFromCache<T>(`wholesale:${key}`);
+}
+
+export function setCachedWholesaleData<T>(key: string, data: T, ttlMs: number = 10 * 60 * 1000): void {
+  setCache<T>(`wholesale:${key}`, data, ttlMs);
+}
+
+export function clearWholesaleCache(): void {
+  clearCache('wholesale:');
+}
+
 export function clearCache(pattern?: string): void {
   if (pattern) {
     const keys = Array.from(cache.keys());
