@@ -106,9 +106,6 @@ export default function Header({ onSearch }: HeaderProps) {
           <div className="flex items-center justify-between h-20">
             {/* Logo */}
             <Link href="/" className="flex items-center group space-x-3">
-              <div className="w-12 h-12 bg-black flex items-center justify-center group-hover:bg-gray-800 transition-colors duration-200">
-                <span className="text-white font-bold text-xl">P</span>
-              </div>
               <h1 className="text-3xl font-light minimal-text tracking-[0.1em]">
                 PERSONA
               </h1>
