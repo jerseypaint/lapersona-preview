@@ -89,7 +89,7 @@ interface IdentifiedOutfit {
   personalStyle?: string;
 }
 
-export default function CelebrityOutfitScanner() {
+export default function INeedIt() {
   const [searchQuery, setSearchQuery] = useState("");
   const [isScanning, setIsScanning] = useState(false);
   const [filterMode, setFilterMode] = useState("all");
@@ -153,11 +153,8 @@ export default function CelebrityOutfitScanner() {
         <div className="relative z-10 text-center">
           <div className="mb-12">
             <h1 className="text-7xl md:text-9xl font-black mb-4 tracking-tighter text-white">
-              STYLE
+              INEEDIT
             </h1>
-            <h2 className="text-4xl md:text-6xl font-thin tracking-[0.3em] text-gray-300">
-              SCANNER
-            </h2>
           </div>
           
           <div className="space-y-6">
@@ -188,7 +185,7 @@ export default function CelebrityOutfitScanner() {
           <div className="max-w-7xl mx-auto px-6">
             <div className="flex items-center justify-between h-16">
               <div className="flex items-center space-x-8">
-                <h3 className="text-xl font-black tracking-tighter">STYLE SCANNER</h3>
+                <h3 className="text-xl font-black tracking-tighter">INEEDIT</h3>
                 <div className="hidden md:flex items-center space-x-6">
                   <button
                     onClick={() => setIsRealTimeMode(!isRealTimeMode)}

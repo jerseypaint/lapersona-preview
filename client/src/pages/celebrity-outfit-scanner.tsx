@@ -86,7 +86,7 @@ interface IdentifiedOutfit {
   personalStyle?: string;
 }
 
-export default function CelebrityOutfitScanner() {
+export default function INeedIt() {
   const [searchQuery, setSearchQuery] = useState('');
   const [selectedCelebrity, setSelectedCelebrity] = useState('');
   const [selectedBrand, setSelectedBrand] = useState('');
@@ -427,7 +427,7 @@ export default function CelebrityOutfitScanner() {
                 }}
                 transition={{ duration: 3, repeat: Infinity, ease: "easeInOut" }}
               >
-                CELEBRITY SCANNER
+                INEEDIT
                 {/* Holographic overlay lines */}
                 <motion.div
                   className="absolute inset-0 bg-gradient-to-r from-transparent via-white/30 to-transparent h-[2px] top-1/2"
