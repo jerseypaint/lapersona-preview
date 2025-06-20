@@ -61,6 +61,7 @@ import FashionMentorship from "@/pages/fashion-mentorship";
 import StreetStyleScanner from "@/pages/street-style-scanner";
 import FashionHistoryTimeline from "@/pages/fashion-history-timeline";
 import LiveStyleSessions from "@/pages/live-style-sessions";
+import WholesaleOrdering from "@/pages/wholesale-ordering";
 
 function Router() {
   // Temporarily disable auth to fix infinite loop

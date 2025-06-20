@@ -3251,5 +3251,304 @@ export async function registerRoutes(app: Express): Promise<Server> {
   });
 
   const httpServer = createServer(app);
+  // Wholesale bulk purchasing endpoints
+  app.get("/api/wholesale/agreements", async (req, res) => {
+    try {
+      const { brandId } = req.query;
+      const agreements = await db.select({
+        id: wholesaleAgreements.id,
+        agreementName: wholesaleAgreements.agreementName,
+        brandId: wholesaleAgreements.brandId,
+        minimumOrderQuantity: wholesaleAgreements.minimumOrderQuantity,
+        minimumOrderValue: wholesaleAgreements.minimumOrderValue,
+        discountPercentage: wholesaleAgreements.discountPercentage,
+        volumeDiscounts: wholesaleAgreements.volumeDiscounts,
+        paymentTerms: wholesaleAgreements.paymentTerms,
+        shippingTerms: wholesaleAgreements.shippingTerms,
+        status: wholesaleAgreements.status,
+        brand: {
+          id: brands.id,
+          name: brands.name,
+          slug: brands.slug,
+          logo: brands.logo,
+          isLuxury: brands.isLuxury
+        }
+      })
+      .from(wholesaleAgreements)
+      .leftJoin(brands, eq(wholesaleAgreements.brandId, brands.id))
+      .where(brandId ? eq(wholesaleAgreements.brandId, parseInt(brandId as string)) : undefined)
+      .where(eq(wholesaleAgreements.status, "active"));
+
+      res.json(agreements);
+    } catch (error) {
+      console.error("Error fetching wholesale agreements:", error);
+      res.status(500).json({ error: "Failed to fetch wholesale agreements" });
+    }
+  });
+
+  app.get("/api/wholesale/pricing/:agreementId", async (req, res) => {
+    try {
+      const { agreementId } = req.params;
+      const { productIds } = req.query;
+      
+      let query = db.select({
+        id: wholesalePricing.id,
+        productId: wholesalePricing.productId,
+        tierName: wholesalePricing.tierName,
+        minimumQuantity: wholesalePricing.minimumQuantity,
+        maximumQuantity: wholesalePricing.maximumQuantity,
+        wholesalePrice: wholesalePricing.wholesalePrice,
+        retailPrice: wholesalePricing.retailPrice,
+        discountPercentage: wholesalePricing.discountPercentage,
+        product: {
+          id: products.id,
+          name: products.name,
+          slug: products.slug,
+          images: products.images,
+          colors: products.colors,
+          sizes: products.sizes
+        }
+      })
+      .from(wholesalePricing)
+      .leftJoin(products, eq(wholesalePricing.productId, products.id))
+      .where(eq(wholesalePricing.agreementId, parseInt(agreementId)))
+      .where(eq(wholesalePricing.isActive, true));
+
+      if (productIds) {
+        const ids = (productIds as string).split(',').map(id => parseInt(id));
+        query = query.where(inArray(wholesalePricing.productId, ids));
+      }
+
+      const pricing = await query;
+      res.json(pricing);
+    } catch (error) {
+      console.error("Error fetching wholesale pricing:", error);
+      res.status(500).json({ error: "Failed to fetch wholesale pricing" });
+    }
+  });
+
+  app.post("/api/wholesale/quote", async (req, res) => {
+    try {
+      const quoteRequest: WholesaleQuoteRequest = req.body;
+      const { brandId, items, shippingAddress } = quoteRequest;
+
+      // Get the active agreement for this brand
+      const [agreement] = await db.select()
+        .from(wholesaleAgreements)
+        .where(eq(wholesaleAgreements.brandId, brandId))
+        .where(eq(wholesaleAgreements.status, "active"))
+        .limit(1);
+
+      if (!agreement) {
+        return res.status(404).json({ error: "No active wholesale agreement found for this brand" });
+      }
+
+      // Get pricing for requested items
+      const productIds = items.map(item => item.productId);
+      const pricing = await db.select()
+        .from(wholesalePricing)
+        .leftJoin(products, eq(wholesalePricing.productId, products.id))
+        .where(eq(wholesalePricing.agreementId, agreement.id))
+        .where(inArray(wholesalePricing.productId, productIds))
+        .where(eq(wholesalePricing.isActive, true));
+
+      // Calculate quote
+      let subtotal = 0;
+      let totalQuantity = 0;
+      const quoteItems = [];
+
+      for (const item of items) {
+        const productPricing = pricing.find(p => p.wholesale_pricing.productId === item.productId);
+        if (!productPricing) continue;
+
+        // Find the best pricing tier for this quantity
+        const allTiers = pricing.filter(p => p.wholesale_pricing.productId === item.productId)
+          .sort((a, b) => a.wholesale_pricing.minimumQuantity - b.wholesale_pricing.minimumQuantity);
+        
+        let selectedTier = allTiers[0];
+        for (const tier of allTiers) {
+          if (item.quantity >= tier.wholesale_pricing.minimumQuantity) {
+            selectedTier = tier;
+          }
+        }
+
+        const lineTotal = parseFloat(selectedTier.wholesale_pricing.wholesalePrice) * item.quantity;
+        subtotal += lineTotal;
+        totalQuantity += item.quantity;
+
+        quoteItems.push({
+          productId: item.productId,
+          productName: selectedTier.products?.name,
+          quantity: item.quantity,
+          unitPrice: selectedTier.wholesale_pricing.wholesalePrice,
+          lineTotal: lineTotal.toFixed(2),
+          tier: selectedTier.wholesale_pricing.tierName,
+          size: item.size,
+          color: item.color
+        });
+      }
+
+      // Apply volume discounts
+      let discountAmount = 0;
+      const volumeDiscounts = agreement.volumeDiscounts as Array<{quantity: number, discount: number, description: string}> || [];
+      for (const discount of volumeDiscounts.sort((a, b) => b.quantity - a.quantity)) {
+        if (totalQuantity >= discount.quantity) {
+          discountAmount = subtotal * (discount.discount / 100);
+          break;
+        }
+      }
+
+      // Check minimum order requirements
+      const finalTotal = subtotal - discountAmount;
+      const meetsMinimumQuantity = totalQuantity >= agreement.minimumOrderQuantity;
+      const meetsMinimumValue = finalTotal >= parseFloat(agreement.minimumOrderValue);
+
+      const quote = {
+        agreementId: agreement.id,
+        brandId,
+        items: quoteItems,
+        subtotal: subtotal.toFixed(2),
+        discountAmount: discountAmount.toFixed(2),
+        total: finalTotal.toFixed(2),
+        totalQuantity,
+        shippingCost: "0.00", // Calculate shipping based on terms
+        meetsMinimumQuantity,
+        meetsMinimumValue,
+        minimumOrderQuantity: agreement.minimumOrderQuantity,
+        minimumOrderValue: agreement.minimumOrderValue,
+        paymentTerms: agreement.paymentTerms,
+        shippingTerms: agreement.shippingTerms,
+        validUntil: new Date(Date.now() + 7 * 24 * 60 * 60 * 1000).toISOString()
+      };
+
+      res.json(quote);
+    } catch (error) {
+      console.error("Error generating wholesale quote:", error);
+      res.status(500).json({ error: "Failed to generate wholesale quote" });
+    }
+  });
+
+  app.post("/api/wholesale/orders", async (req, res) => {
+    if (!req.isAuthenticated()) {
+      return res.status(401).json({ error: "Authentication required" });
+    }
+
+    try {
+      const orderData = req.body;
+      const orderNumber = `WO-${Date.now()}-${Math.random().toString(36).substr(2, 9).toUpperCase()}`;
+
+      // Create the wholesale order
+      const [order] = await db.insert(wholesaleOrders).values({
+        orderNumber,
+        buyerId: req.user.id,
+        agreementId: orderData.agreementId,
+        brandId: orderData.brandId,
+        totalQuantity: orderData.totalQuantity,
+        subtotal: orderData.subtotal,
+        discountAmount: orderData.discountAmount || "0",
+        totalAmount: orderData.totalAmount,
+        shippingAddress: orderData.shippingAddress,
+        billingAddress: orderData.billingAddress,
+        requestedDeliveryDate: orderData.requestedDeliveryDate ? new Date(orderData.requestedDeliveryDate) : null,
+        notes: orderData.notes
+      }).returning();
+
+      // Create order items
+      if (orderData.items && orderData.items.length > 0) {
+        const orderItems = orderData.items.map((item: any) => ({
+          orderId: order.id,
+          productId: item.productId,
+          quantity: item.quantity,
+          unitPrice: item.unitPrice,
+          lineTotal: item.lineTotal,
+          size: item.size,
+          color: item.color,
+          sku: item.sku
+        }));
+
+        await db.insert(wholesaleOrderItems).values(orderItems);
+      }
+
+      res.json({ success: true, orderNumber: order.orderNumber, orderId: order.id });
+    } catch (error) {
+      console.error("Error creating wholesale order:", error);
+      res.status(500).json({ error: "Failed to create wholesale order" });
+    }
+  });
+
+  app.get("/api/wholesale/orders", async (req, res) => {
+    if (!req.isAuthenticated()) {
+      return res.status(401).json({ error: "Authentication required" });
+    }
+
+    try {
+      const orders = await db.select({
+        id: wholesaleOrders.id,
+        orderNumber: wholesaleOrders.orderNumber,
+        status: wholesaleOrders.status,
+        totalAmount: wholesaleOrders.totalAmount,
+        totalQuantity: wholesaleOrders.totalQuantity,
+        paymentStatus: wholesaleOrders.paymentStatus,
+        createdAt: wholesaleOrders.createdAt,
+        brand: {
+          id: brands.id,
+          name: brands.name,
+          logo: brands.logo
+        }
+      })
+      .from(wholesaleOrders)
+      .leftJoin(brands, eq(wholesaleOrders.brandId, brands.id))
+      .where(eq(wholesaleOrders.buyerId, req.user.id))
+      .orderBy(desc(wholesaleOrders.createdAt));
+
+      res.json(orders);
+    } catch (error) {
+      console.error("Error fetching wholesale orders:", error);
+      res.status(500).json({ error: "Failed to fetch wholesale orders" });
+    }
+  });
+
+  app.get("/api/wholesale/orders/:orderId", async (req, res) => {
+    if (!req.isAuthenticated()) {
+      return res.status(401).json({ error: "Authentication required" });
+    }
+
+    try {
+      const { orderId } = req.params;
+
+      const [order] = await db.select()
+        .from(wholesaleOrders)
+        .leftJoin(wholesaleAgreements, eq(wholesaleOrders.agreementId, wholesaleAgreements.id))
+        .leftJoin(brands, eq(wholesaleOrders.brandId, brands.id))
+        .where(eq(wholesaleOrders.id, parseInt(orderId)))
+        .where(eq(wholesaleOrders.buyerId, req.user.id));
+
+      if (!order) {
+        return res.status(404).json({ error: "Order not found" });
+      }
+
+      // Get order items
+      const items = await db.select()
+        .from(wholesaleOrderItems)
+        .leftJoin(products, eq(wholesaleOrderItems.productId, products.id))
+        .where(eq(wholesaleOrderItems.orderId, parseInt(orderId)));
+
+      const orderWithDetails = {
+        ...order.wholesale_orders,
+        agreement: order.wholesale_agreements,
+        brand: order.brands,
+        items: items.map(item => ({
+          ...item.wholesale_order_items,
+          product: item.products
+        }))
+      };
+
+      res.json(orderWithDetails);
+    } catch (error) {
+      console.error("Error fetching wholesale order details:", error);
+      res.status(500).json({ error: "Failed to fetch wholesale order details" });
+    }
+  });
+
   return httpServer;
 }

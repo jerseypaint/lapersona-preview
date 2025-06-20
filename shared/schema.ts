@@ -422,3 +422,160 @@ export type AIRecommendationRequest = {
   budget?: { min: number; max: number };
   includeOutfits?: boolean;
 };
+
+// Wholesale bulk purchasing tables
+export const wholesaleAgreements = pgTable("wholesale_agreements", {
+  id: serial("id").primaryKey(),
+  brandId: integer("brand_id").notNull(),
+  retailerId: integer("retailer_id"),
+  agreementName: text("agreement_name").notNull(),
+  status: text("status").notNull().default("active"), // active, inactive, pending
+  minimumOrderQuantity: integer("minimum_order_quantity").notNull().default(10),
+  minimumOrderValue: decimal("minimum_order_value", { precision: 10, scale: 2 }).notNull(),
+  paymentTerms: text("payment_terms").notNull().default("net_30"), // net_30, net_60, prepaid, credit_card
+  shippingTerms: text("shipping_terms").notNull().default("fob"), // fob, delivered, pickup
+  discountPercentage: decimal("discount_percentage", { precision: 5, scale: 2 }).notNull().default("0"),
+  volumeDiscounts: json("volume_discounts").$type<Array<{
+    quantity: number;
+    discount: number;
+    description: string;
+  }>>().default([]),
+  allowedCategories: json("allowed_categories").$type<string[]>().default([]),
+  excludedProducts: json("excluded_products").$type<number[]>().default([]),
+  seasonalDiscounts: json("seasonal_discounts").$type<Array<{
+    season: string;
+    startDate: string;
+    endDate: string;
+    discount: number;
+  }>>().default([]),
+  contractStartDate: timestamp("contract_start_date").notNull(),
+  contractEndDate: timestamp("contract_end_date"),
+  createdAt: timestamp("created_at").defaultNow(),
+  updatedAt: timestamp("updated_at").defaultNow(),
+});
+
+export const wholesaleOrders = pgTable("wholesale_orders", {
+  id: serial("id").primaryKey(),
+  orderNumber: text("order_number").notNull().unique(),
+  buyerId: varchar("buyer_id").notNull(),
+  agreementId: integer("agreement_id").notNull(),
+  brandId: integer("brand_id").notNull(),
+  status: text("status").notNull().default("pending"), // pending, confirmed, processing, shipped, delivered, cancelled
+  totalQuantity: integer("total_quantity").notNull(),
+  subtotal: decimal("subtotal", { precision: 12, scale: 2 }).notNull(),
+  discountAmount: decimal("discount_amount", { precision: 12, scale: 2 }).default("0"),
+  shippingCost: decimal("shipping_cost", { precision: 12, scale: 2 }).default("0"),
+  taxAmount: decimal("tax_amount", { precision: 12, scale: 2 }).default("0"),
+  totalAmount: decimal("total_amount", { precision: 12, scale: 2 }).notNull(),
+  paymentStatus: text("payment_status").notNull().default("pending"), // pending, paid, partial, overdue
+  paymentMethod: text("payment_method"), // credit_card, bank_transfer, net_terms, crypto
+  shippingAddress: json("shipping_address").$type<{
+    company: string;
+    address1: string;
+    address2?: string;
+    city: string;
+    state: string;
+    zipCode: string;
+    country: string;
+    phone?: string;
+  }>().notNull(),
+  billingAddress: json("billing_address").$type<{
+    company: string;
+    address1: string;
+    address2?: string;
+    city: string;
+    state: string;
+    zipCode: string;
+    country: string;
+    phone?: string;
+  }>().notNull(),
+  requestedDeliveryDate: timestamp("requested_delivery_date"),
+  estimatedShipDate: timestamp("estimated_ship_date"),
+  actualShipDate: timestamp("actual_ship_date"),
+  trackingNumber: text("tracking_number"),
+  notes: text("notes"),
+  createdAt: timestamp("created_at").defaultNow(),
+  updatedAt: timestamp("updated_at").defaultNow(),
+});
+
+export const wholesaleOrderItems = pgTable("wholesale_order_items", {
+  id: serial("id").primaryKey(),
+  orderId: integer("order_id").notNull(),
+  productId: integer("product_id").notNull(),
+  quantity: integer("quantity").notNull(),
+  unitPrice: decimal("unit_price", { precision: 10, scale: 2 }).notNull(),
+  discountPercentage: decimal("discount_percentage", { precision: 5, scale: 2 }).default("0"),
+  lineTotal: decimal("line_total", { precision: 12, scale: 2 }).notNull(),
+  size: text("size"),
+  color: text("color"),
+  sku: text("sku"),
+  notes: text("notes"),
+});
+
+export const wholesalePricing = pgTable("wholesale_pricing", {
+  id: serial("id").primaryKey(),
+  productId: integer("product_id").notNull(),
+  agreementId: integer("agreement_id").notNull(),
+  tierName: text("tier_name").notNull(), // standard, silver, gold, platinum
+  minimumQuantity: integer("minimum_quantity").notNull(),
+  maximumQuantity: integer("maximum_quantity"),
+  wholesalePrice: decimal("wholesale_price", { precision: 10, scale: 2 }).notNull(),
+  retailPrice: decimal("retail_price", { precision: 10, scale: 2 }).notNull(),
+  discountPercentage: decimal("discount_percentage", { precision: 5, scale: 2 }).notNull(),
+  isActive: boolean("is_active").default(true),
+  effectiveDate: timestamp("effective_date").notNull(),
+  expirationDate: timestamp("expiration_date"),
+});
+
+// Insert schemas for wholesale tables
+export const insertWholesaleAgreementSchema = createInsertSchema(wholesaleAgreements).omit({ id: true, createdAt: true, updatedAt: true });
+export const insertWholesaleOrderSchema = createInsertSchema(wholesaleOrders).omit({ id: true, createdAt: true, updatedAt: true });
+export const insertWholesaleOrderItemSchema = createInsertSchema(wholesaleOrderItems).omit({ id: true });
+export const insertWholesalePricingSchema = createInsertSchema(wholesalePricing).omit({ id: true });
+
+// Types for wholesale tables
+export type WholesaleAgreement = typeof wholesaleAgreements.$inferSelect;
+export type InsertWholesaleAgreement = z.infer<typeof insertWholesaleAgreementSchema>;
+export type WholesaleOrder = typeof wholesaleOrders.$inferSelect;
+export type InsertWholesaleOrder = z.infer<typeof insertWholesaleOrderSchema>;
+export type WholesaleOrderItem = typeof wholesaleOrderItems.$inferSelect;
+export type InsertWholesaleOrderItem = z.infer<typeof insertWholesaleOrderItemSchema>;
+export type WholesalePricing = typeof wholesalePricing.$inferSelect;
+export type InsertWholesalePricing = z.infer<typeof insertWholesalePricingSchema>;
+
+// Enhanced types for wholesale API responses
+export type WholesaleAgreementWithDetails = WholesaleAgreement & {
+  brand: Brand;
+  retailer?: Retailer;
+  activePricingTiers: WholesalePricing[];
+  orderHistory: WholesaleOrder[];
+};
+
+export type WholesaleOrderWithDetails = WholesaleOrder & {
+  agreement: WholesaleAgreement;
+  brand: Brand;
+  items: (WholesaleOrderItem & { product: Product })[];
+  buyer: User;
+};
+
+export type WholesaleQuoteRequest = {
+  brandId: number;
+  items: Array<{
+    productId: number;
+    quantity: number;
+    size?: string;
+    color?: string;
+  }>;
+  requestedDeliveryDate?: string;
+  shippingAddress: {
+    company: string;
+    address1: string;
+    address2?: string;
+    city: string;
+    state: string;
+    zipCode: string;
+    country: string;
+    phone?: string;
+  };
+  notes?: string;
+};
