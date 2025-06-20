@@ -24,8 +24,16 @@ import {
   insertUserInteractionSchema,
   insertOutfitSuggestionSchema,
   SearchFilters,
-  AIRecommendationRequest
+  AIRecommendationRequest,
+  wholesaleAgreements,
+  wholesaleOrders,
+  wholesaleOrderItems,
+  wholesalePricing,
+  brands,
+  products,
+  WholesaleQuoteRequest
 } from "@shared/schema";
+import { eq, ilike, and, or, gte, lte, inArray, sql, desc, asc } from "drizzle-orm";
 
 export async function registerRoutes(app: Express): Promise<Server> {
   // Serve the crossing over video directly - BEFORE auth setup
