@@ -333,7 +333,8 @@ export function LiveStream() {
                   alt={stream.title}
                   className="w-full h-48 object-cover group-hover:scale-110 transition-transform duration-300"
                 />
-                <div className="absolute inset-0 bg-gradient-to-t from-black/60 to-transparent"></div>
+                <div className="absolute inset-0 bg-gradient-to-t from-black/80 via-black/20 to-transparent group-hover:from-black/90 transition-all duration-500"></div>
+                <div className="absolute inset-0 bg-gradient-to-r from-purple-500/20 to-blue-500/20 opacity-0 group-hover:opacity-100 transition-all duration-500"></div>
                 <div className="absolute top-3 left-3 flex items-center space-x-2">
                   <Badge className="bg-red-500 text-white animate-pulse">
                     <Radio className="h-3 w-3 mr-1" />
@@ -583,36 +584,60 @@ export function LiveStream() {
           </CardContent>
         </Card>
 
-        {/* Live Chat */}
-        <Card className="lg:col-span-1 bg-gradient-to-b from-white to-gray-50/50 border border-black/10 shadow-lg">
-          <CardHeader className="bg-gradient-to-r from-purple-50 to-blue-50 border-b border-black/5">
-            <CardTitle className="text-lg font-medium flex items-center justify-between">
-              <div className="flex items-center">
-                <div className="relative mr-3">
-                  <MessageCircle className="h-5 w-5 text-purple-600" />
-                  <div className="absolute -top-1 -right-1 w-2 h-2 bg-green-500 rounded-full animate-pulse"></div>
+        {/* Enhanced Live Chat */}
+        <Card className="lg:col-span-1 bg-gradient-to-b from-white via-gray-50/30 to-white border border-black/10 shadow-2xl overflow-hidden">
+          <CardHeader className="relative bg-gradient-to-r from-black via-gray-900 to-black text-white border-b border-white/10">
+            <div className="absolute inset-0 bg-gradient-to-r from-purple-600/20 via-blue-600/20 to-purple-600/20 animate-pulse"></div>
+            <CardTitle className="relative text-lg font-bold flex items-center justify-between">
+              <div className="flex items-center space-x-3">
+                <div className="relative">
+                  <div className="w-10 h-10 bg-gradient-to-br from-purple-500 to-blue-600 rounded-xl flex items-center justify-center shadow-lg">
+                    <MessageCircle className="h-5 w-5 text-white" />
+                  </div>
+                  <div className="absolute -top-1 -right-1 w-4 h-4 bg-green-500 rounded-full border-2 border-white animate-bounce">
+                    <div className="w-full h-full bg-green-400 rounded-full animate-ping"></div>
+                  </div>
                 </div>
-                <span className="bg-gradient-to-r from-purple-600 to-blue-600 bg-clip-text text-transparent">
-                  Live Chat
-                </span>
+                <div>
+                  <span className="text-white text-lg font-bold">Fashion Chat</span>
+                  <p className="text-gray-300 text-xs">Real-time conversation</p>
+                </div>
               </div>
-              <Badge className="bg-green-100 text-green-700 text-xs">
-                {streamChats?.length || 0} active
-              </Badge>
+              <div className="flex items-center space-x-2">
+                <Badge className="bg-green-500/20 text-green-300 border border-green-400/30 backdrop-blur-sm">
+                  <div className="w-2 h-2 bg-green-400 rounded-full animate-pulse mr-1"></div>
+                  {streamChats?.length || 0} chatting
+                </Badge>
+                <Button variant="ghost" size="sm" className="text-white hover:bg-white/10">
+                  <Settings className="h-4 w-4" />
+                </Button>
+              </div>
             </CardTitle>
           </CardHeader>
           
           <CardContent className="p-0">
-            {/* Chat Messages */}
-            <ScrollArea className="h-80 p-3 bg-gradient-to-b from-white to-gray-50/30">
+            {/* Enhanced Chat Messages */}
+            <ScrollArea className="h-80 p-4 bg-gradient-to-b from-gray-50/50 via-white to-gray-50/30 backdrop-blur-sm">
               {chatsLoading ? (
                 <div className="flex items-center justify-center h-full">
-                  <div className="text-center space-y-4">
+                  <div className="text-center space-y-6">
                     <div className="relative">
-                      <div className="animate-spin rounded-full h-8 w-8 border-3 border-purple-200 border-t-purple-600 mx-auto"></div>
-                      <div className="absolute inset-0 rounded-full border-2 border-purple-100 animate-ping"></div>
+                      <div className="w-16 h-16 mx-auto">
+                        <div className="absolute inset-0 rounded-full border-4 border-gray-200"></div>
+                        <div className="absolute inset-0 rounded-full border-4 border-purple-500 border-t-transparent animate-spin"></div>
+                        <div className="absolute inset-2 rounded-full border-2 border-blue-400 border-b-transparent animate-spin animation-direction-reverse"></div>
+                      </div>
+                      <div className="absolute inset-0 rounded-full bg-gradient-to-r from-purple-400/20 to-blue-400/20 animate-pulse"></div>
                     </div>
-                    <p className="text-gray-600 text-sm font-medium">Connecting to live chat...</p>
+                    <div className="space-y-2">
+                      <p className="text-gray-800 text-lg font-bold">Connecting to Fashion Chat</p>
+                      <p className="text-gray-600 text-sm">Joining thousands of fashion enthusiasts...</p>
+                      <div className="flex items-center justify-center space-x-1">
+                        <div className="w-2 h-2 bg-purple-500 rounded-full animate-bounce"></div>
+                        <div className="w-2 h-2 bg-blue-500 rounded-full animate-bounce delay-100"></div>
+                        <div className="w-2 h-2 bg-pink-500 rounded-full animate-bounce delay-200"></div>
+                      </div>
+                    </div>
                   </div>
                 </div>
               ) : (
@@ -754,78 +779,140 @@ export function LiveStream() {
               )}
             </ScrollArea>
 
-            {/* Chat Input */}
-            <div className="border-t border-black/10 p-4 bg-gradient-to-r from-gray-50 to-white">
-              <form onSubmit={handleSendChat} className="flex items-center space-x-3">
-                <div className="flex-1 relative">
-                  <Input
-                    value={chatMessage}
-                    onChange={(e) => setChatMessage(e.target.value)}
-                    placeholder="Join the conversation..."
-                    className="pr-12 border-2 border-gray-200 focus:border-black transition-all duration-300 rounded-xl shadow-sm"
-                  />
-                  <div className="absolute right-3 top-1/2 transform -translate-y-1/2 text-gray-400">
-                    <MessageCircle className="h-4 w-4" />
+            {/* Enhanced Chat Input */}
+            <div className="border-t border-gray-200/50 bg-gradient-to-r from-white via-gray-50/50 to-white backdrop-blur-sm">
+              {/* Quick Reactions Bar */}
+              <div className="px-4 py-2 border-b border-gray-100/50">
+                <div className="flex items-center justify-between">
+                  <div className="flex items-center space-x-2">
+                    <span className="text-xs font-semibold text-gray-600 uppercase tracking-wide">Quick React:</span>
+                    <div className="flex items-center space-x-1">
+                      {['❤️', '🔥', '😍', '👏', '💯', '✨'].map((emoji, index) => (
+                        <Button
+                          key={emoji}
+                          variant="ghost"
+                          size="sm"
+                          className="h-8 w-8 p-0 hover:bg-purple-100 hover:scale-110 transition-all duration-200 rounded-lg"
+                          onClick={() => setChatMessage(prev => prev + emoji)}
+                        >
+                          <span className="text-lg">{emoji}</span>
+                        </Button>
+                      ))}
+                    </div>
                   </div>
-                </div>
-                <Button 
-                  type="submit" 
-                  size="sm"
-                  disabled={!chatMessage.trim() || sendChatMutation.isPending}
-                  className="bg-black text-white hover:bg-gray-800 rounded-xl shadow-lg transform hover:scale-105 transition-all duration-200"
-                >
-                  <Send className="h-4 w-4" />
-                </Button>
-              </form>
-              
-              <div className="flex items-center justify-between mt-3">
-                <div className="flex items-center space-x-3">
-                  <Button 
-                    variant="ghost" 
-                    size="sm"
-                    className="hover:bg-blue-50 hover:text-blue-600 transition-all duration-200 rounded-lg"
-                  >
-                    <ThumbsUp className="h-4 w-4" />
-                  </Button>
-                  <Button 
-                    variant="ghost" 
-                    size="sm"
-                    className="hover:bg-red-50 hover:text-red-600 transition-all duration-200 rounded-lg"
-                    onClick={() => setShowDonationPanel(true)}
-                  >
-                    <Heart className="h-4 w-4" />
-                  </Button>
-                  <Button 
-                    variant="ghost" 
-                    size="sm"
-                    className="hover:bg-purple-50 hover:text-purple-600 transition-all duration-200 rounded-lg"
-                    onClick={() => setShowGiftPanel(true)}
-                  >
-                    <Gift className="h-4 w-4" />
-                  </Button>
-                </div>
-                
-                <div className="flex items-center space-x-2">
-                  <div className="flex items-center space-x-1 bg-red-100 px-3 py-1 rounded-full">
-                    <div className="w-2 h-2 bg-red-500 rounded-full animate-pulse"></div>
-                    <span className="text-xs font-medium text-red-700">LIVE</span>
+                  <div className="flex items-center space-x-2">
+                    <div className="flex items-center space-x-1 bg-gradient-to-r from-red-500 to-pink-500 text-white px-3 py-1 rounded-full shadow-lg">
+                      <div className="w-2 h-2 bg-white rounded-full animate-pulse"></div>
+                      <span className="text-xs font-bold">LIVE</span>
+                    </div>
+                    <div className="flex items-center space-x-1 bg-black/10 px-2 py-1 rounded-full">
+                      <Eye className="h-3 w-3 text-gray-600" />
+                      <span className="text-xs font-semibold text-gray-700">
+                        {currentStream?.viewerCount.toLocaleString()}
+                      </span>
+                    </div>
                   </div>
-                  <span className="text-xs text-gray-600 font-medium">
-                    <Eye className="h-3 w-3 inline mr-1" />
-                    {currentStream?.viewerCount.toLocaleString()}
-                  </span>
                 </div>
               </div>
-              
-              {/* Real-time Activity Feed */}
-              <div className="mt-3 p-2 bg-gradient-to-r from-purple-50 to-pink-50 rounded-lg border border-purple-100">
-                <div className="flex items-center justify-center space-x-2 text-xs text-purple-700">
-                  <div className="flex space-x-1">
-                    <div className="w-1 h-4 bg-purple-400 rounded animate-pulse"></div>
-                    <div className="w-1 h-4 bg-purple-400 rounded animate-pulse delay-75"></div>
-                    <div className="w-1 h-4 bg-purple-400 rounded animate-pulse delay-150"></div>
+
+              {/* Main Input Section */}
+              <div className="p-4">
+                <form onSubmit={handleSendChat} className="space-y-3">
+                  <div className="relative">
+                    <div className="absolute inset-0 bg-gradient-to-r from-purple-500/10 to-blue-500/10 rounded-2xl blur-sm"></div>
+                    <div className="relative flex items-center space-x-3 bg-white rounded-2xl border-2 border-gray-200 focus-within:border-black transition-all duration-300 shadow-lg hover:shadow-xl">
+                      <div className="flex-1 relative">
+                        <Input
+                          value={chatMessage}
+                          onChange={(e) => setChatMessage(e.target.value)}
+                          placeholder="Share your thoughts with the fashion community..."
+                          className="border-0 focus:ring-0 bg-transparent text-base py-4 px-6 placeholder:text-gray-500"
+                        />
+                        <div className="absolute right-4 top-1/2 transform -translate-y-1/2 text-gray-400">
+                          <MessageCircle className="h-5 w-5" />
+                        </div>
+                      </div>
+                    </div>
                   </div>
-                  <span className="font-medium">Live activity: gifts, donations & reactions</span>
+
+                  {/* Action Buttons */}
+                  <div className="flex items-center justify-between">
+                    <div className="flex items-center space-x-2">
+                      <Button 
+                        variant="ghost" 
+                        size="sm"
+                        className="bg-gradient-to-r from-blue-50 to-indigo-50 hover:from-blue-100 hover:to-indigo-100 text-blue-700 border border-blue-200 rounded-xl transition-all duration-200 transform hover:scale-105"
+                      >
+                        <ThumbsUp className="h-4 w-4 mr-1" />
+                        Like
+                      </Button>
+                      <Button 
+                        variant="ghost" 
+                        size="sm"
+                        className="bg-gradient-to-r from-red-50 to-pink-50 hover:from-red-100 hover:to-pink-100 text-red-700 border border-red-200 rounded-xl transition-all duration-200 transform hover:scale-105"
+                        onClick={() => setShowDonationPanel(true)}
+                      >
+                        <Heart className="h-4 w-4 mr-1" />
+                        Donate
+                      </Button>
+                      <Button 
+                        variant="ghost" 
+                        size="sm"
+                        className="bg-gradient-to-r from-purple-50 to-violet-50 hover:from-purple-100 hover:to-violet-100 text-purple-700 border border-purple-200 rounded-xl transition-all duration-200 transform hover:scale-105"
+                        onClick={() => setShowGiftPanel(true)}
+                      >
+                        <Gift className="h-4 w-4 mr-1" />
+                        Gift
+                      </Button>
+                    </div>
+                    
+                    <Button 
+                      type="submit" 
+                      disabled={!chatMessage.trim() || sendChatMutation.isPending}
+                      className="bg-gradient-to-r from-black to-gray-800 hover:from-gray-800 hover:to-black text-white rounded-xl shadow-lg transform hover:scale-105 transition-all duration-200 px-6"
+                    >
+                      {sendChatMutation.isPending ? (
+                        <div className="w-4 h-4 border-2 border-white border-t-transparent rounded-full animate-spin" />
+                      ) : (
+                        <Send className="h-4 w-4" />
+                      )}
+                    </Button>
+                  </div>
+                </form>
+              </div>
+              
+              {/* Enhanced Activity Feed */}
+              <div className="px-4 pb-4">
+                <div className="bg-gradient-to-r from-purple-600/10 via-blue-600/10 to-purple-600/10 rounded-2xl p-4 border border-purple-200/30 backdrop-blur-sm">
+                  <div className="flex items-center justify-between mb-2">
+                    <div className="flex items-center space-x-2">
+                      <div className="flex space-x-1">
+                        <div className="w-2 h-6 bg-gradient-to-t from-purple-400 to-purple-600 rounded-full animate-pulse"></div>
+                        <div className="w-2 h-6 bg-gradient-to-t from-blue-400 to-blue-600 rounded-full animate-pulse delay-75"></div>
+                        <div className="w-2 h-6 bg-gradient-to-t from-pink-400 to-pink-600 rounded-full animate-pulse delay-150"></div>
+                      </div>
+                      <span className="text-sm font-bold bg-gradient-to-r from-purple-600 to-blue-600 bg-clip-text text-transparent">
+                        Live Activity Feed
+                      </span>
+                    </div>
+                    <Badge className="bg-green-500/20 text-green-700 border border-green-400/30">
+                      Real-time
+                    </Badge>
+                  </div>
+                  <div className="grid grid-cols-3 gap-4 text-center">
+                    <div className="space-y-1">
+                      <div className="text-2xl font-bold text-purple-600">247</div>
+                      <div className="text-xs text-gray-600">Messages/min</div>
+                    </div>
+                    <div className="space-y-1">
+                      <div className="text-2xl font-bold text-red-600">89</div>
+                      <div className="text-xs text-gray-600">Reactions/min</div>
+                    </div>
+                    <div className="space-y-1">
+                      <div className="text-2xl font-bold text-blue-600">12</div>
+                      <div className="text-xs text-gray-600">Gifts sent</div>
+                    </div>
+                  </div>
                 </div>
               </div>
             </div>
@@ -833,18 +920,18 @@ export function LiveStream() {
         </Card>
       </div>
 
-      {/* Advanced Monetization Dashboard */}
+      {/* Public Platform Stats (Visible to All Users) */}
       <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6 mb-8">
-        <Card className="bg-gradient-to-br from-purple-600 to-blue-600 text-white shadow-xl">
+        <Card className="bg-gradient-to-br from-blue-600 to-indigo-600 text-white shadow-xl">
           <CardContent className="p-6">
             <div className="flex items-center justify-between">
               <div>
-                <p className="text-purple-100 text-sm font-medium uppercase tracking-wide">Total Revenue</p>
-                <p className="text-3xl font-bold">$24,567</p>
-                <p className="text-purple-200 text-sm">+15.3% this month</p>
+                <p className="text-blue-100 text-sm font-medium uppercase tracking-wide">Live Streams</p>
+                <p className="text-3xl font-bold">{LIVE_STREAMS.filter(s => s.isLive).length}</p>
+                <p className="text-blue-200 text-sm">Currently broadcasting</p>
               </div>
               <div className="bg-white/20 p-3 rounded-full">
-                <Crown className="h-8 w-8" />
+                <Video className="h-8 w-8" />
               </div>
             </div>
           </CardContent>
@@ -854,12 +941,12 @@ export function LiveStream() {
           <CardContent className="p-6">
             <div className="flex items-center justify-between">
               <div>
-                <p className="text-green-100 text-sm font-medium uppercase tracking-wide">Active Donations</p>
-                <p className="text-3xl font-bold">847</p>
-                <p className="text-green-200 text-sm">$12,340 today</p>
+                <p className="text-green-100 text-sm font-medium uppercase tracking-wide">Total Viewers</p>
+                <p className="text-3xl font-bold">12.4K</p>
+                <p className="text-green-200 text-sm">Watching now</p>
               </div>
               <div className="bg-white/20 p-3 rounded-full">
-                <Heart className="h-8 w-8" />
+                <Eye className="h-8 w-8" />
               </div>
             </div>
           </CardContent>
@@ -869,24 +956,24 @@ export function LiveStream() {
           <CardContent className="p-6">
             <div className="flex items-center justify-between">
               <div>
-                <p className="text-pink-100 text-sm font-medium uppercase tracking-wide">Virtual Gifts</p>
-                <p className="text-3xl font-bold">2,143</p>
-                <p className="text-pink-200 text-sm">Worth $8,572</p>
+                <p className="text-pink-100 text-sm font-medium uppercase tracking-wide">Active Streamers</p>
+                <p className="text-3xl font-bold">2,847</p>
+                <p className="text-pink-200 text-sm">Content creators</p>
               </div>
               <div className="bg-white/20 p-3 rounded-full">
-                <Gift className="h-8 w-8" />
+                <Users className="h-8 w-8" />
               </div>
             </div>
           </CardContent>
         </Card>
 
-        <Card className="bg-gradient-to-br from-orange-600 to-red-600 text-white shadow-xl">
+        <Card className="bg-gradient-to-br from-purple-600 to-violet-600 text-white shadow-xl">
           <CardContent className="p-6">
             <div className="flex items-center justify-between">
               <div>
-                <p className="text-orange-100 text-sm font-medium uppercase tracking-wide">Subscribers</p>
-                <p className="text-3xl font-bold">12.4K</p>
-                <p className="text-orange-200 text-sm">+234 today</p>
+                <p className="text-purple-100 text-sm font-medium uppercase tracking-wide">Fashion Categories</p>
+                <p className="text-3xl font-bold">6</p>
+                <p className="text-purple-200 text-sm">Content types</p>
               </div>
               <div className="bg-white/20 p-3 rounded-full">
                 <Star className="h-8 w-8" />
@@ -896,13 +983,13 @@ export function LiveStream() {
         </Card>
       </div>
 
-      {/* Real-time Analytics */}
+      {/* Public Analytics (Visible to All Users) */}
       <Card className="bg-white border border-black/10 shadow-xl mb-8">
         <CardHeader>
           <div className="flex items-center justify-between">
-            <CardTitle className="text-xl font-bold">Platform Analytics</CardTitle>
+            <CardTitle className="text-xl font-bold">Platform Activity</CardTitle>
             <div className="flex items-center space-x-2">
-              <Badge className="bg-green-100 text-green-800">Real-time</Badge>
+              <Badge className="bg-green-100 text-green-800">Live Updates</Badge>
               <Button variant="ghost" size="sm">
                 <Settings className="h-4 w-4" />
               </Button>
@@ -910,7 +997,7 @@ export function LiveStream() {
           </div>
         </CardHeader>
         <CardContent>
-          <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
+          <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
             <div className="space-y-4">
               <h3 className="font-semibold text-lg">Engagement Metrics</h3>
               <div className="space-y-3">
@@ -927,32 +1014,18 @@ export function LiveStream() {
                   <span className="font-bold">12m 34s</span>
                 </div>
                 <div className="flex items-center justify-between">
-                  <span className="text-sm text-gray-600">Peak Viewers</span>
+                  <span className="text-sm text-gray-600">Peak Viewers Today</span>
                   <span className="font-bold">3,247</span>
                 </div>
-              </div>
-            </div>
-
-            <div className="space-y-4">
-              <h3 className="font-semibold text-lg">Revenue Breakdown</h3>
-              <div className="space-y-3">
                 <div className="flex items-center justify-between">
-                  <span className="text-sm text-gray-600">Donations (60%)</span>
-                  <span className="font-bold text-green-600">$14,740</span>
-                </div>
-                <div className="flex items-center justify-between">
-                  <span className="text-sm text-gray-600">Virtual Gifts (25%)</span>
-                  <span className="font-bold text-purple-600">$6,142</span>
-                </div>
-                <div className="flex items-center justify-between">
-                  <span className="text-sm text-gray-600">Subscriptions (15%)</span>
-                  <span className="font-bold text-blue-600">$3,685</span>
+                  <span className="text-sm text-gray-600">Gift Interactions</span>
+                  <span className="font-bold">2,143</span>
                 </div>
               </div>
             </div>
 
             <div className="space-y-4">
-              <h3 className="font-semibold text-lg">Top Performers</h3>
+              <h3 className="font-semibold text-lg">Top Fashion Streamers</h3>
               <div className="space-y-3">
                 <div className="flex items-center space-x-3">
                   <Avatar className="w-8 h-8">
@@ -961,9 +1034,9 @@ export function LiveStream() {
                   </Avatar>
                   <div className="flex-1">
                     <p className="text-sm font-medium">FashionMaven</p>
-                    <p className="text-xs text-gray-500">$2,847 revenue</p>
+                    <p className="text-xs text-gray-500">2,847 viewers</p>
                   </div>
-                  <Badge className="bg-yellow-100 text-yellow-800">1st</Badge>
+                  <Badge className="bg-yellow-100 text-yellow-800">🏆 Top</Badge>
                 </div>
                 <div className="flex items-center space-x-3">
                   <Avatar className="w-8 h-8">
@@ -972,9 +1045,20 @@ export function LiveStream() {
                   </Avatar>
                   <div className="flex-1">
                     <p className="text-sm font-medium">VintageVibes</p>
-                    <p className="text-xs text-gray-500">$1,923 revenue</p>
+                    <p className="text-xs text-gray-500">1,523 viewers</p>
                   </div>
-                  <Badge className="bg-gray-100 text-gray-800">2nd</Badge>
+                  <Badge className="bg-silver-100 text-gray-800">🥈 Rising</Badge>
+                </div>
+                <div className="flex items-center space-x-3">
+                  <Avatar className="w-8 h-8">
+                    <AvatarImage src="/api/placeholder/40/40" />
+                    <AvatarFallback>LL</AvatarFallback>
+                  </Avatar>
+                  <div className="flex-1">
+                    <p className="text-sm font-medium">LuxuryLess</p>
+                    <p className="text-xs text-gray-500">892 viewers</p>
+                  </div>
+                  <Badge className="bg-bronze-100 text-orange-800">🥉 Trending</Badge>
                 </div>
               </div>
             </div>
