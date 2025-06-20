@@ -303,27 +303,29 @@ export default function UserGuide() {
           ]
         },
         {
-          title: "Social Community",
+          title: "Interactive Fashion Experiences",
           icon: <Users className="h-5 w-5" />,
           features: [
-            "Real-time chat rooms by fashion interests",
-            "Live streaming fashion shows",
-            "Social feed for style sharing",
-            "Fashion challenges and competitions",
-            "Celebrity outfit tracking",
-            "Trend analysis and insights"
+            "Live virtual styling sessions with professional stylists",
+            "Interactive fashion history timeline spanning decades",
+            "Virtual fashion museum with 3D immersive exhibitions",
+            "Designer spotlight stories with behind-the-scenes access",
+            "Real-time chat rooms organized by fashion interests",
+            "Social feed for style sharing and community engagement",
+            "Fashion challenges and competitions with rewards"
           ]
         },
         {
-          title: "Advanced Technology",
+          title: "Advanced Cultural & Technology Features",
           icon: <Zap className="h-5 w-5" />,
           features: [
-            "AI fashion recommendations",
-            "Blockchain authentication",
-            "Smart fabric scanning",
-            "Virtual try-on experiences",
-            "Celebrity style matching",
-            "Trend prediction algorithms"
+            "Weather-adaptive styling with real-time meteorological data",
+            "Celebrity outfit scanning and identification from social media",
+            "Comprehensive fashion history with cultural impact analysis",
+            "AI-powered trend forecasting and market predictions",
+            "Smart fabric and material identification technology",
+            "Virtual try-on experiences with AR integration",
+            "Blockchain authentication for luxury item verification"
           ]
         }
       ]
@@ -332,48 +334,66 @@ export default function UserGuide() {
       title: "Revenue Opportunities",
       forCreators: [
         {
-          title: "Campaign Funding",
-          description: "Raise money through crowdfunding campaigns",
-          potential: "Up to $50K per campaign",
+          title: "Equity Investment Rounds",
+          description: "Raise capital by offering equity stakes in your fashion brand",
+          potential: "$100K-$2M+ per round",
           icon: <DollarSign className="h-5 w-5" />
         },
         {
-          title: "Product Sales",
-          description: "Sell directly through the platform",
-          potential: "85% revenue share",
-          icon: <ShoppingBag className="h-5 w-5" />
+          title: "Presale Campaigns",
+          description: "Fund upcoming collections through pre-orders and early access",
+          potential: "$25K-$500K per collection",
+          icon: <Star className="h-5 w-5" />
         },
         {
-          title: "Content Creation",
-          description: "Earn from video views and engagement",
-          potential: "$0.50-$2.00 per 1K views",
+          title: "Product Funding",
+          description: "Launch new products with community backing and rewards",
+          potential: "$10K-$200K per product line",
+          icon: <Gift className="h-5 w-5" />
+        },
+        {
+          title: "Cryptocurrency Payments",
+          description: "Accept Bitcoin, Ethereum, USDT for global investment access",
+          potential: "0% additional fees",
+          icon: <TrendingUp className="h-5 w-5" />
+        },
+        {
+          title: "Content & Video Showcases",
+          description: "Monetize design process videos and behind-the-scenes content",
+          potential: "$1-$5 per 1K views",
           icon: <Video className="h-5 w-5" />
         },
         {
-          title: "Affiliate Commissions",
-          description: "Earn from promoting other designers",
-          potential: "5-15% commission",
+          title: "Affiliate Partnerships",
+          description: "Earn from promoting complementary designers and brands",
+          potential: "8-25% commission",
           icon: <Share2 className="h-5 w-5" />
         }
       ],
       forInfluencers: [
         {
-          title: "Sponsored Content",
-          description: "Partner with brands for sponsored posts",
-          potential: "$100-$10K per post",
+          title: "Investment Opportunities",
+          description: "Invest in promising fashion brands and earn equity returns",
+          potential: "10-300% ROI potential",
           icon: <Star className="h-5 w-5" />
         },
         {
-          title: "Affiliate Marketing",
-          description: "Earn commissions on product recommendations",
-          potential: "3-20% commission",
+          title: "Celebrity Style Monetization",
+          description: "Earn from identifying and promoting celebrity outfits",
+          potential: "5-25% commission",
           icon: <TrendingUp className="h-5 w-5" />
         },
         {
-          title: "Live Stream Revenue",
-          description: "Monetize live fashion shows and events",
-          potential: "$50-$500 per stream",
+          title: "Live Styling Sessions",
+          description: "Host professional styling sessions and earn from consultations",
+          potential: "$100-$1K per session",
           icon: <Play className="h-5 w-5" />
+        },
+        {
+          title: "Fashion Content Creation",
+          description: "Create educational content about fashion history and trends",
+          potential: "$200-$2K per piece",
+          icon: <Video className="h-5 w-5" />
         }
       ]
     },
