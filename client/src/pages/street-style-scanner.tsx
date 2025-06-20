@@ -20,7 +20,7 @@ import {
   Filter
 } from "lucide-react";
 
-export default function StreetStyleScanner() {
+export default function INeedIt() {
   const [uploadedImage, setUploadedImage] = useState(null);
   const [scanResults, setScanResults] = useState(null);
   const [isScanning, setIsScanning] = useState(false);
@@ -217,7 +217,7 @@ export default function StreetStyleScanner() {
       <div className="container mx-auto px-4">
         {/* Header */}
         <div className="mb-8 text-center">
-          <h1 className="text-4xl font-bold text-gray-900 mb-4">Street Style Scanner</h1>
+          <h1 className="text-4xl font-bold text-gray-900 mb-4">INeedIt</h1>
           <p className="text-lg text-gray-600 max-w-2xl mx-auto">
             Upload any fashion photo to instantly identify clothing items and find similar pieces you can buy. AI-powered fashion recognition at your fingertips.
           </p>
@@ -533,7 +533,7 @@ export default function StreetStyleScanner() {
             {/* Scanner Stats */}
             <Card>
               <CardHeader>
-                <CardTitle>Scanner Stats</CardTitle>
+                <CardTitle>INeedIt Stats</CardTitle>
               </CardHeader>
               <CardContent className="space-y-3">
                 <div className="flex justify-between">
