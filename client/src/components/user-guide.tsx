@@ -17,14 +17,18 @@ export default function UserGuide() {
   const guideData = {
     overview: {
       title: "Welcome to FashionSense",
-      description: "The ultimate AI-driven fashion marketplace connecting creators, designers, and fashion enthusiasts",
+      description: "The ultimate AI-driven fashion marketplace connecting creators, designers, and fashion enthusiasts with cutting-edge investment and social commerce features",
       keyFeatures: [
-        "Discover luxury fashion from top brands",
-        "Support emerging designers through crowdfunding",
-        "Share your style and connect with fashion community",
-        "Upload and showcase video content",
-        "Get AI-powered fashion recommendations",
-        "Join live fashion shows and social challenges"
+        "Discover luxury fashion from 50+ premium brands and marketplaces",
+        "Invest in emerging designers through equity, presale, and product funding",
+        "AI-powered celebrity outfit scanning and trend prediction",
+        "Live virtual styling sessions with professional stylists",
+        "Advanced fashion history timeline and cultural insights",
+        "Weather-adaptive styling recommendations with real-time data",
+        "Virtual fashion museum with immersive 3D experiences",
+        "Social commerce with video content and community features",
+        "Cryptocurrency and traditional payment options for investments",
+        "Professional designer spotlight stories and behind-the-scenes content"
       ]
     },
     creators: {
@@ -73,23 +77,33 @@ export default function UserGuide() {
           ]
         },
         {
-          title: "Launching Campaigns",
+          title: "Investment & Fundraising Campaigns",
           icon: <Target className="h-5 w-5" />,
           steps: [
             {
-              title: "Set Funding Goals",
-              description: "Define how much you need to scale your brand",
-              action: "Designer Showcase → Create Campaign → Set Goal"
+              title: "Choose Campaign Type",
+              description: "Select equity investment, presale, or product funding campaign",
+              action: "Designer Showcase → Funding → New Campaign → Select Type"
             },
             {
-              title: "Create Rewards Tiers",
-              description: "Offer exclusive items for different funding levels",
-              action: "Campaign → Rewards → Add Tier"
+              title: "Set Investment Details",
+              description: "Configure goal amount, equity percentage, and payment methods",
+              action: "Campaign → Details → Set Goal & Equity Terms"
             },
             {
-              title: "Launch Campaign",
-              description: "Go live and start receiving support from the community",
-              action: "Review and Launch Campaign"
+              title: "Add Crypto Wallets",
+              description: "Include Bitcoin, Ethereum, USDT wallet addresses for crypto payments",
+              action: "Campaign → Payment Methods → Add Cryptocurrency Wallets"
+            },
+            {
+              title: "Launch Investment Round",
+              description: "Go live and start collecting investments from backers",
+              action: "Campaign → Review → Launch Investment Round"
+            },
+            {
+              title: "Manage Investors",
+              description: "Share updates, financial reports, and engage with investors",
+              action: "Campaign → Updates → Post Financial Updates"
             }
           ]
         },
@@ -129,35 +143,76 @@ export default function UserGuide() {
               action: "Products → Filter by brand, category, price"
             },
             {
-              title: "Use AI Search",
-              description: "Upload photos to find similar items instantly",
+              title: "Use AI Visual Search",
+              description: "Upload photos to find similar items instantly with AI-powered recognition",
               action: "Visual Search → Upload Image → Get Results"
             },
             {
-              title: "Get Recommendations",
-              description: "Receive personalized suggestions based on your style",
-              action: "Home → AI Recommendations → View Suggestions"
+              title: "Celebrity Outfit Scanner",
+              description: "Scan celebrity social media posts to identify and shop their outfits",
+              action: "Celebrity Outfits → Upload Post Image → Get Outfit Breakdown"
+            },
+            {
+              title: "AI Trend Predictions",
+              description: "Discover upcoming fashion trends with AI-powered forecasting",
+              action: "Trend Prediction Engine → View Forecasts → Shop Trending Items"
+            },
+            {
+              title: "Weather-Adaptive Styling",
+              description: "Get outfit recommendations based on real-time weather data",
+              action: "Weather Styling → Enter Location → Get Styled for Weather"
             }
           ]
         },
         {
-          title: "Supporting Designers",
+          title: "Investment & Supporting Designers",
           icon: <Heart className="h-5 w-5" />,
           steps: [
             {
-              title: "Back Designer Campaigns",
-              description: "Support emerging designers by funding their projects",
-              action: "Designer Showcase → Choose Campaign → Fund"
+              title: "Invest in Equity Rounds",
+              description: "Become a stakeholder in promising fashion brands with equity investments",
+              action: "Designer Showcase → Funding → Equity Campaigns → Invest"
             },
             {
-              title: "Pre-order Items",
-              description: "Get exclusive access to limited edition pieces",
-              action: "Campaign → Select Reward Tier → Purchase"
+              title: "Pre-order Collections",
+              description: "Support upcoming collections through presale campaigns",
+              action: "Designer Showcase → Funding → Presale Campaigns → Pre-order"
             },
             {
-              title: "Share Campaigns",
-              description: "Help designers reach their goals by sharing",
-              action: "Campaign → Share → Social Media"
+              title: "Cryptocurrency Payments",
+              description: "Invest using Bitcoin, Ethereum, USDT, or traditional payment methods",
+              action: "Investment Dialog → Choose Payment Method → Crypto Wallet"
+            },
+            {
+              title: "Track Your Investments",
+              description: "Monitor your portfolio and receive investor updates",
+              action: "Profile → Investments → View Portfolio"
+            }
+          ]
+        },
+        {
+          title: "Interactive Fashion Experiences",
+          icon: <Play className="h-5 w-5" />,
+          steps: [
+            {
+              title: "Join Live Styling Sessions",
+              description: "Get personalized advice from professional stylists in real-time",
+              action: "Live Style Sessions → Browse Sessions → Join Live"
+            },
+            {
+              title: "Explore Fashion History",
+              description: "Discover fashion evolution through our interactive timeline",
+              action: "Fashion History Timeline → Select Era → Explore Trends"
+            },
+            {
+              title: "Visit Virtual Museum",
+              description: "Experience immersive 3D fashion exhibitions and collections",
+              action: "Virtual Fashion Museum → Enter Exhibition → 3D Experience"
+            },
+            {
+              title: "Watch Designer Stories",
+              description: "Get behind-the-scenes access to designer creative processes",
+              action: "Designer Spotlight Stories → Choose Designer → Watch Story"
             }
           ]
         },
@@ -209,27 +264,42 @@ export default function UserGuide() {
       title: "Platform Features",
       categories: [
         {
-          title: "Core Shopping",
+          title: "Core Shopping & Discovery",
           icon: <ShoppingBag className="h-5 w-5" />,
           features: [
-            "Browse thousands of luxury fashion items",
-            "AI-powered product recommendations",
-            "Visual search with image upload",
-            "Price tracking and alerts",
-            "Wishlist management",
-            "Secure Stripe payments"
+            "Browse thousands of luxury fashion items from 50+ premium brands",
+            "AI-powered product recommendations with advanced algorithms",
+            "Visual search with image upload and instant recognition",
+            "Celebrity outfit scanning from social media posts",
+            "Price tracking and alerts across multiple retailers",
+            "Wishlist management with social sharing",
+            "Secure payments with Stripe and cryptocurrency support"
           ]
         },
         {
-          title: "Designer Support",
+          title: "AI-Powered Fashion Intelligence",
+          icon: <Zap className="h-5 w-5" />,
+          features: [
+            "Trend prediction engine with market forecasting",
+            "Weather-adaptive styling with real-time data integration",
+            "Celebrity outfit identification and shopping links",
+            "Advanced style profiling and recommendation algorithms",
+            "Fashion history insights with cultural context",
+            "Personalized styling suggestions based on preferences"
+          ]
+        },
+        {
+          title: "Investment & Fundraising Ecosystem",
           icon: <Crown className="h-5 w-5" />,
           features: [
-            "Crowdfunding campaigns for emerging designers",
-            "Video showcase for design portfolios",
-            "Reward tiers for supporters",
-            "Progress tracking and updates",
-            "Community engagement tools",
-            "Revenue sharing system"
+            "Equity investment rounds with ownership stakes",
+            "Presale campaigns for upcoming collections",
+            "Product funding for new designer launches",
+            "Cryptocurrency payment integration (Bitcoin, Ethereum, USDT)",
+            "Financial projections and valuation tracking",
+            "Investor updates and portfolio management",
+            "Multi-tier reward systems for different investment levels",
+            "Real-time funding progress and campaign analytics"
           ]
         },
         {
