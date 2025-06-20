@@ -545,27 +545,55 @@ export function LiveStream() {
                   </div>
                 </div>
               ) : (
-                <div className="space-y-2">
+                <div className="space-y-3">
                   {streamChats?.map((chat) => (
                     <div 
                       key={chat.id} 
-                      className={`group transition-all duration-300 hover:scale-[1.02] ${
+                      className={`group transition-all duration-500 hover:scale-[1.02] transform ${
                         chat.isSuperchat 
-                          ? 'bg-gradient-to-r from-yellow-50 via-orange-50 to-yellow-50 border border-yellow-300 p-3 rounded-lg shadow-md animate-pulse-slow' 
-                          : 'bg-white/70 hover:bg-white/90 border border-transparent hover:border-purple-100 p-2 rounded-lg hover:shadow-sm'
+                          ? 'bg-gradient-to-r from-yellow-100 via-orange-100 to-yellow-100 border-2 border-yellow-400 p-4 rounded-xl shadow-xl animate-pulse' 
+                          : chat.isDonation
+                          ? 'bg-gradient-to-r from-red-100 via-pink-100 to-red-100 border-2 border-red-400 p-4 rounded-xl shadow-xl animate-bounce'
+                          : chat.isGift
+                          ? 'bg-gradient-to-r from-purple-100 via-indigo-100 to-purple-100 border-2 border-purple-400 p-4 rounded-xl shadow-xl animate-pulse'
+                          : 'bg-white/80 hover:bg-white/95 border border-transparent hover:border-gray-200 p-3 rounded-lg hover:shadow-md'
                       }`}
                     >
                       <div className="flex items-start space-x-3">
                         <div className="relative">
-                          <Avatar className="w-8 h-8 ring-2 ring-white shadow-sm">
+                          <Avatar className={`ring-2 shadow-lg transition-all duration-300 ${
+                            chat.isSuperchat ? 'w-12 h-12 ring-yellow-400' :
+                            chat.isDonation ? 'w-12 h-12 ring-red-400' :
+                            chat.isGift ? 'w-12 h-12 ring-purple-400' :
+                            'w-8 h-8 ring-white'
+                          }`}>
                             <AvatarImage src={chat.avatar} />
-                            <AvatarFallback className="bg-gradient-to-br from-purple-400 to-blue-500 text-white text-xs font-bold">
+                            <AvatarFallback className={`text-white text-sm font-bold ${
+                              chat.isSuperchat ? 'bg-gradient-to-br from-yellow-500 to-orange-600' :
+                              chat.isDonation ? 'bg-gradient-to-br from-red-500 to-pink-600' :
+                              chat.isGift ? 'bg-gradient-to-br from-purple-500 to-indigo-600' :
+                              'bg-gradient-to-br from-gray-400 to-gray-600'
+                            }`}>
                               {chat.username[0]}
                             </AvatarFallback>
                           </Avatar>
+                          
                           {chat.isSuperchat && (
-                            <div className="absolute -top-1 -right-1 w-3 h-3 bg-yellow-500 rounded-full border-2 border-white animate-bounce">
+                            <div className="absolute -top-2 -right-2 w-6 h-6 bg-yellow-500 rounded-full border-3 border-white animate-bounce shadow-lg">
                               <div className="w-full h-full bg-yellow-400 rounded-full animate-ping"></div>
+                              <span className="absolute inset-0 flex items-center justify-center text-white text-xs font-bold">$</span>
+                            </div>
+                          )}
+                          
+                          {chat.isDonation && (
+                            <div className="absolute -top-2 -right-2 w-6 h-6 bg-red-500 rounded-full border-3 border-white shadow-lg">
+                              <Heart className="w-3 h-3 text-white absolute inset-0 m-auto animate-pulse" />
+                            </div>
+                          )}
+                          
+                          {chat.isGift && (
+                            <div className="absolute -top-2 -right-2 w-6 h-6 bg-purple-500 rounded-full border-3 border-white shadow-lg animate-spin">
+                              <Gift className="w-3 h-3 text-white absolute inset-0 m-auto" />
                             </div>
                           )}
                         </div>
@@ -614,7 +642,25 @@ export function LiveStream() {
                             )}
                           </div>
                           
-                          <p className="text-sm break-words leading-relaxed text-gray-700 group-hover:text-gray-900 transition-colors">
+                          <p className={`text-sm break-words leading-relaxed transition-colors ${
+                            chat.isSuperchat ? 'text-yellow-800 font-medium text-base' :
+                            chat.isDonation ? 'text-red-800 font-medium text-base' :
+                            chat.isGift ? 'text-purple-800 font-medium text-base' :
+                            'text-gray-700 group-hover:text-gray-900'
+                          }`}>
+                            {chat.isGift && chat.giftType && (
+                              <span className="inline-block mr-2 text-2xl animate-bounce">
+                                {chat.giftType.includes('Rose') ? '🌹'.repeat(Math.min(3, parseInt(chat.giftType) || 1)) :
+                                 chat.giftType.includes('Heart') ? '❤️'.repeat(Math.min(3, parseInt(chat.giftType) || 1)) :
+                                 chat.giftType.includes('Star') ? '⭐'.repeat(Math.min(3, parseInt(chat.giftType) || 1)) :
+                                 chat.giftType.includes('Fire') ? '🔥'.repeat(Math.min(3, parseInt(chat.giftType) || 1)) :
+                                 chat.giftType.includes('Crown') ? '👑'.repeat(Math.min(3, parseInt(chat.giftType) || 1)) :
+                                 chat.giftType.includes('Diamond') ? '💎'.repeat(Math.min(3, parseInt(chat.giftType) || 1)) :
+                                 chat.giftType.includes('Rocket') ? '🚀'.repeat(Math.min(3, parseInt(chat.giftType) || 1)) :
+                                 chat.giftType.includes('Unicorn') ? '🦄'.repeat(Math.min(3, parseInt(chat.giftType) || 1)) :
+                                 chat.giftType.includes('Dragon') ? '🐉'.repeat(Math.min(3, parseInt(chat.giftType) || 1)) : '🎁'}
+                              </span>
+                            )}
                             {chat.message}
                           </p>
                           
@@ -638,39 +684,78 @@ export function LiveStream() {
             </ScrollArea>
 
             {/* Chat Input */}
-            <div className="border-t border-black/10 p-4">
-              <form onSubmit={handleSendChat} className="flex items-center space-x-2">
-                <Input
-                  value={chatMessage}
-                  onChange={(e) => setChatMessage(e.target.value)}
-                  placeholder="Say something..."
-                  className="flex-1"
-                />
+            <div className="border-t border-black/10 p-4 bg-gradient-to-r from-gray-50 to-white">
+              <form onSubmit={handleSendChat} className="flex items-center space-x-3">
+                <div className="flex-1 relative">
+                  <Input
+                    value={chatMessage}
+                    onChange={(e) => setChatMessage(e.target.value)}
+                    placeholder="Join the conversation..."
+                    className="pr-12 border-2 border-gray-200 focus:border-black transition-all duration-300 rounded-xl shadow-sm"
+                  />
+                  <div className="absolute right-3 top-1/2 transform -translate-y-1/2 text-gray-400">
+                    <MessageCircle className="h-4 w-4" />
+                  </div>
+                </div>
                 <Button 
                   type="submit" 
                   size="sm"
                   disabled={!chatMessage.trim() || sendChatMutation.isPending}
-                  className="bg-black text-white hover:bg-gray-800"
+                  className="bg-black text-white hover:bg-gray-800 rounded-xl shadow-lg transform hover:scale-105 transition-all duration-200"
                 >
                   <Send className="h-4 w-4" />
                 </Button>
               </form>
               
-              <div className="flex items-center justify-between mt-2">
-                <div className="flex items-center space-x-2">
-                  <Button variant="ghost" size="sm">
-                    <ThumbsUp className="h-3 w-3" />
+              <div className="flex items-center justify-between mt-3">
+                <div className="flex items-center space-x-3">
+                  <Button 
+                    variant="ghost" 
+                    size="sm"
+                    className="hover:bg-blue-50 hover:text-blue-600 transition-all duration-200 rounded-lg"
+                  >
+                    <ThumbsUp className="h-4 w-4" />
                   </Button>
-                  <Button variant="ghost" size="sm">
-                    <Heart className="h-3 w-3" />
+                  <Button 
+                    variant="ghost" 
+                    size="sm"
+                    className="hover:bg-red-50 hover:text-red-600 transition-all duration-200 rounded-lg"
+                    onClick={() => setShowDonationPanel(true)}
+                  >
+                    <Heart className="h-4 w-4" />
                   </Button>
-                  <Button variant="ghost" size="sm">
-                    <Gift className="h-3 w-3" />
+                  <Button 
+                    variant="ghost" 
+                    size="sm"
+                    className="hover:bg-purple-50 hover:text-purple-600 transition-all duration-200 rounded-lg"
+                    onClick={() => setShowGiftPanel(true)}
+                  >
+                    <Gift className="h-4 w-4" />
                   </Button>
                 </div>
-                <span className="text-xs text-gray-500">
-                  {currentStream?.viewerCount.toLocaleString()} watching
-                </span>
+                
+                <div className="flex items-center space-x-2">
+                  <div className="flex items-center space-x-1 bg-red-100 px-3 py-1 rounded-full">
+                    <div className="w-2 h-2 bg-red-500 rounded-full animate-pulse"></div>
+                    <span className="text-xs font-medium text-red-700">LIVE</span>
+                  </div>
+                  <span className="text-xs text-gray-600 font-medium">
+                    <Eye className="h-3 w-3 inline mr-1" />
+                    {currentStream?.viewerCount.toLocaleString()}
+                  </span>
+                </div>
+              </div>
+              
+              {/* Real-time Activity Feed */}
+              <div className="mt-3 p-2 bg-gradient-to-r from-purple-50 to-pink-50 rounded-lg border border-purple-100">
+                <div className="flex items-center justify-center space-x-2 text-xs text-purple-700">
+                  <div className="flex space-x-1">
+                    <div className="w-1 h-4 bg-purple-400 rounded animate-pulse"></div>
+                    <div className="w-1 h-4 bg-purple-400 rounded animate-pulse delay-75"></div>
+                    <div className="w-1 h-4 bg-purple-400 rounded animate-pulse delay-150"></div>
+                  </div>
+                  <span className="font-medium">Live activity: gifts, donations & reactions</span>
+                </div>
               </div>
             </div>
           </CardContent>
