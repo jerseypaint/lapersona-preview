@@ -267,18 +267,18 @@ export default function WholesaleOrdering() {
   const cartQuantity = cart.reduce((sum, item) => sum + item.quantity, 0);
 
   return (
-    <div className="min-h-screen bg-gradient-to-br from-slate-50 via-white to-blue-50">
+    <div className="min-h-screen bg-white">
       {/* Hero Section */}
-      <div className="relative overflow-hidden bg-gradient-to-r from-slate-900 via-purple-900 to-slate-900">
+      <div className="relative overflow-hidden bg-black">
         <div className="absolute inset-0 bg-black/20"></div>
         <div className="relative container mx-auto px-4 py-16">
           <div className="max-w-4xl mx-auto text-center text-white">
             <div className="flex items-center justify-center mb-6">
-              <Crown className="h-12 w-12 text-yellow-400 mr-4" />
-              <h1 className="text-5xl font-bold bg-gradient-to-r from-white to-blue-200 bg-clip-text text-transparent">
+              <Crown className="h-12 w-12 text-white mr-4" />
+              <h1 className="text-5xl font-bold text-white">
                 Luxury Wholesale Hub
               </h1>
-              <Crown className="h-12 w-12 text-yellow-400 ml-4" />
+              <Crown className="h-12 w-12 text-white ml-4" />
             </div>
             <p className="text-xl text-gray-200 mb-8 max-w-3xl mx-auto leading-relaxed">
               Access exclusive wholesale pricing from the world's most prestigious fashion brands. 
@@ -286,17 +286,17 @@ export default function WholesaleOrdering() {
             </p>
             <div className="grid grid-cols-1 md:grid-cols-3 gap-6 mt-10">
               <div className="bg-white/10 backdrop-blur-sm rounded-xl p-6 border border-white/20">
-                <Shield className="h-8 w-8 text-blue-400 mx-auto mb-3" />
+                <Shield className="h-8 w-8 text-white mx-auto mb-3" />
                 <h3 className="font-semibold mb-2">Verified Partners</h3>
                 <p className="text-sm text-gray-200">Direct relationships with 50+ luxury brands</p>
               </div>
               <div className="bg-white/10 backdrop-blur-sm rounded-xl p-6 border border-white/20">
-                <TrendingUp className="h-8 w-8 text-green-400 mx-auto mb-3" />
+                <TrendingUp className="h-8 w-8 text-white mx-auto mb-3" />
                 <h3 className="font-semibold mb-2">Volume Savings</h3>
                 <p className="text-sm text-gray-200">Up to 45% off retail pricing with bulk orders</p>
               </div>
               <div className="bg-white/10 backdrop-blur-sm rounded-xl p-6 border border-white/20">
-                <Zap className="h-8 w-8 text-yellow-400 mx-auto mb-3" />
+                <Zap className="h-8 w-8 text-white mx-auto mb-3" />
                 <h3 className="font-semibold mb-2">Fast Processing</h3>
                 <p className="text-sm text-gray-200">48-hour quote turnaround guaranteed</p>
               </div>
@@ -326,18 +326,18 @@ export default function WholesaleOrdering() {
             {/* Browse Wholesale Products */}
             <TabsContent value="browse" className="space-y-8">
               {/* Brand Selection */}
-              <Card className="border-0 shadow-lg bg-white/80 backdrop-blur-sm">
+              <Card className="border-2 border-black shadow-lg bg-white">
                 <CardHeader className="pb-6">
                   <div className="flex items-center justify-between">
                     <CardTitle className="flex items-center space-x-3 text-2xl">
-                      <div className="p-2 bg-gradient-to-r from-purple-500 to-blue-500 rounded-lg">
+                      <div className="p-2 bg-black rounded-lg">
                         <Building className="h-6 w-6 text-white" />
                       </div>
-                      <span className="bg-gradient-to-r from-gray-900 to-gray-600 bg-clip-text text-transparent">
+                      <span className="text-black font-bold">
                         Premium Brand Partners
                       </span>
                     </CardTitle>
-                    <Badge variant="outline" className="px-3 py-1">
+                    <Badge variant="outline" className="px-3 py-1 border-black text-black">
                       <Star className="h-3 w-3 mr-1" />
                       5 Active Agreements
                     </Badge>
@@ -360,8 +360,8 @@ export default function WholesaleOrdering() {
                           key={agreement.id} 
                           className={`group cursor-pointer transition-all duration-300 transform hover:scale-105 border-2 ${
                             selectedAgreement?.id === agreement.id 
-                              ? 'ring-4 ring-purple-200 bg-gradient-to-br from-purple-50 to-blue-50 border-purple-300 shadow-xl' 
-                              : 'hover:shadow-xl border-gray-200 bg-white hover:border-gray-300'
+                              ? 'ring-4 ring-black bg-gray-100 border-black shadow-xl' 
+                              : 'hover:shadow-xl border-gray-300 bg-white hover:border-black'
                           }`}
                           onClick={() => setSelectedAgreement(agreement)}
                         >
@@ -386,12 +386,12 @@ export default function WholesaleOrdering() {
                                   <h3 className="font-bold text-lg text-gray-900">{agreement.brand.name}</h3>
                                   <div className="flex items-center space-x-2 mt-1">
                                     {agreement.brand.isLuxury && (
-                                      <Badge className="bg-gradient-to-r from-yellow-400 to-yellow-600 text-white text-xs px-2 py-0.5">
+                                      <Badge className="bg-black text-white text-xs px-2 py-0.5">
                                         <Diamond className="h-3 w-3 mr-1" />
                                         Luxury
                                       </Badge>
                                     )}
-                                    <Badge variant="outline" className="text-xs">
+                                    <Badge variant="outline" className="text-xs border-black text-black">
                                       <Award className="h-3 w-3 mr-1" />
                                       Verified
                                     </Badge>
@@ -554,14 +554,14 @@ export default function WholesaleOrdering() {
 
             {/* Shopping Cart */}
             <TabsContent value="cart" className="space-y-8">
-              <Card className="border-0 shadow-lg bg-white/80 backdrop-blur-sm">
+              <Card className="border-2 border-black shadow-lg bg-white">
                 <CardHeader className="pb-6">
                   <div className="flex items-center justify-between">
                     <CardTitle className="flex items-center space-x-3 text-2xl">
-                      <div className="p-2 bg-gradient-to-r from-blue-500 to-cyan-500 rounded-lg">
+                      <div className="p-2 bg-black rounded-lg">
                         <ShoppingCart className="h-6 w-6 text-white" />
                       </div>
-                      <span className="bg-gradient-to-r from-gray-900 to-gray-600 bg-clip-text text-transparent">
+                      <span className="text-black font-bold">
                         Wholesale Cart
                       </span>
                     </CardTitle>
@@ -574,7 +574,7 @@ export default function WholesaleOrdering() {
                         <Button 
                           onClick={requestQuote} 
                           disabled={generateQuoteMutation.isPending}
-                          className="bg-gradient-to-r from-green-600 to-emerald-600 hover:from-green-700 hover:to-emerald-700 px-6 py-3 h-auto"
+                          className="bg-black hover:bg-gray-800 text-white px-6 py-3 h-auto"
                         >
                           <Calculator className="h-5 w-5 mr-2" />
                           {generateQuoteMutation.isPending ? (
@@ -815,10 +815,10 @@ function WholesaleProductCard({
         
         {/* Floating badges */}
         <div className="absolute top-3 left-3 flex flex-col space-y-2">
-          <Badge className="bg-gradient-to-r from-green-500 to-emerald-500 text-white font-bold px-3 py-1">
+          <Badge className="bg-black text-white font-bold px-3 py-1">
             {savings}% OFF
           </Badge>
-          <Badge className="bg-gradient-to-r from-blue-500 to-cyan-500 text-white px-2 py-1 text-xs">
+          <Badge className="bg-white text-black border border-black px-2 py-1 text-xs">
             {product.tierName.toUpperCase()}
           </Badge>
         </div>
