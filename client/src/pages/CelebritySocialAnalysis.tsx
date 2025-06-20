@@ -388,7 +388,7 @@ export default function CelebritySocialAnalysis() {
                     {/* Action Buttons */}
                     <div className="space-y-2">
                       <Button 
-                        className="w-full bg-purple-500 text-white hover:bg-purple-600"
+                        className="w-full bg-black text-white hover:bg-gray-800"
                         onClick={() => setSelectedPost(post)}
                       >
                         <Scan className="w-4 h-4 mr-2" />
@@ -466,7 +466,7 @@ export default function CelebritySocialAnalysis() {
                           <p className="text-sm text-gray-600 mb-2">{item.productName}</p>
                           <div className="flex items-center justify-between">
                             <span className="font-bold text-green-600">${item.price}</span>
-                            <Button size="sm" className="bg-purple-500 text-white hover:bg-purple-600">
+                            <Button size="sm" className="bg-black text-white hover:bg-gray-800">
                               <ShoppingBag className="w-3 h-3 mr-1" />
                               Shop Now
                             </Button>
