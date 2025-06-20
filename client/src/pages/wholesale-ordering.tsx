@@ -423,13 +423,13 @@ export default function WholesaleOrdering() {
                                 </div>
                               </div>
                               
-                              <div className="bg-gradient-to-r from-green-50 to-emerald-50 rounded-lg p-3 border border-green-200">
+                              <div className="bg-gray-100 rounded-lg p-3 border border-gray-300">
                                 <div className="flex items-center justify-between">
                                   <div className="flex items-center space-x-2">
-                                    <TrendingUp className="h-4 w-4 text-green-600" />
-                                    <span className="text-sm font-medium text-green-800">Base Discount</span>
+                                    <TrendingUp className="h-4 w-4 text-black" />
+                                    <span className="text-sm font-medium text-black">Base Discount</span>
                                   </div>
-                                  <Badge className="bg-green-500 text-white font-bold">
+                                  <Badge className="bg-black text-white font-bold">
                                     {agreement.discountPercentage}% OFF
                                   </Badge>
                                 </div>
@@ -855,22 +855,22 @@ function WholesaleProductCard({
           
           <div className="flex items-center justify-between mb-3">
             <div>
-              <span className="text-2xl font-bold text-green-600">${product.wholesalePrice}</span>
+              <span className="text-2xl font-bold text-black">${product.wholesalePrice}</span>
               <span className="text-sm text-gray-500 ml-2">per unit</span>
             </div>
             <div className="text-right">
               <p className="text-sm text-gray-600 line-through">${product.retailPrice}</p>
-              <p className="text-xs text-green-600 font-medium">Save ${(parseFloat(product.retailPrice) - parseFloat(product.wholesalePrice)).toFixed(2)}</p>
+              <p className="text-xs text-black font-medium">Save ${(parseFloat(product.retailPrice) - parseFloat(product.wholesalePrice)).toFixed(2)}</p>
             </div>
           </div>
           
-          <div className="bg-gradient-to-r from-blue-50 to-purple-50 rounded-lg p-3 border border-blue-200 mb-4">
+          <div className="bg-gray-100 rounded-lg p-3 border border-gray-300 mb-4">
             <div className="flex items-center justify-between text-sm">
               <div className="flex items-center space-x-2">
-                <Package className="h-4 w-4 text-blue-600" />
-                <span className="text-blue-800 font-medium">Minimum Order</span>
+                <Package className="h-4 w-4 text-black" />
+                <span className="text-black font-medium">Minimum Order</span>
               </div>
-              <Badge variant="outline" className="bg-white">
+              <Badge variant="outline" className="bg-white border-black text-black">
                 {product.minimumQuantity} units
               </Badge>
             </div>
@@ -956,7 +956,7 @@ function WholesaleProductCard({
 
         <Button 
           onClick={() => onAddToCart(product, quantity, selectedSize, selectedColor)}
-          className="w-full bg-gradient-to-r from-blue-600 to-purple-600 hover:from-blue-700 hover:to-purple-700 text-white font-semibold py-3 h-auto transition-all duration-300 transform hover:scale-105"
+          className="w-full bg-black hover:bg-gray-800 text-white font-semibold py-3 h-auto transition-all duration-300 transform hover:scale-105"
           size="lg"
         >
           <ShoppingCart className="h-5 w-5 mr-2" />
