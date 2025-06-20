@@ -5,39 +5,31 @@ import { Toaster } from "@/components/ui/toaster";
 import { TooltipProvider } from "@/components/ui/tooltip";
 import { useAuth } from "@/hooks/useAuth";
 import Header from "@/components/header";
-import Home from "@/pages/home";
-import Products from "@/pages/products";
-import ProductDetail from "@/pages/product-detail";
-import Landing from "@/pages/landing";
-import Profile from "@/pages/profile";
-import Wishlist from "@/pages/wishlist";
-import PriceAlerts from "@/pages/price-alerts";
-import NotFound from "@/pages/not-found";
-import VirtualCloset from "@/pages/virtual-closet";
-import VirtualTryOn from "@/pages/virtual-tryon";
-import SocialFeed from "@/pages/social-feed";
-// Temporarily disabled to fix import errors
-// import VisualSearch from "@/pages/visual-search";
-// import SmartFabricScanner from "@/pages/smart-fabric-scanner";
-// import BlockchainAuth from "@/pages/blockchain-auth";
-// import AIStylist from "@/pages/ai-stylist";
-// import VisualItemDiscovery from "@/pages/visual-item-discovery";
-// import AdvertisingDashboard from "@/pages/advertising-dashboard";
-// import SubscriptionCheckout from "@/pages/subscription-checkout";
-// import LiveFashionShows from "@/pages/live-fashion-shows";
-// import MarketIntelligence from "@/pages/market-intelligence";
-import RevenueOptimization from "@/pages/revenue-optimization";
-import AffiliateDashboard from "@/pages/affiliate-dashboard";
-import RevenueDashboard from "@/pages/RevenueDashboard";
-import VisualSearch from "@/pages/visual-search";
-// import SocialFashionChallenges from "@/pages/social-fashion-challenges";
-import ThreeDFashionStudio from "@/pages/3d-fashion-studio";
-import BlockchainAuth from "@/pages/blockchain-auth";
-import LiveFashionShows from "@/pages/live-fashion-shows";
-import CulturalTrends from "@/pages/cultural-trends";
-import FashionAILab from "@/pages/fashion-ai-lab";
-import MetaverseFashion from "@/pages/metaverse-fashion";
-import SocialImpactFashion from "@/pages/social-impact-fashion";
+import { lazy, Suspense } from "react";
+
+// Lazy load components for better performance
+const Home = lazy(() => import("@/pages/home"));
+const Products = lazy(() => import("@/pages/products"));
+const ProductDetail = lazy(() => import("@/pages/product-detail"));
+const Landing = lazy(() => import("@/pages/landing"));
+const Profile = lazy(() => import("@/pages/profile"));
+const Wishlist = lazy(() => import("@/pages/wishlist"));
+const PriceAlerts = lazy(() => import("@/pages/price-alerts"));
+const NotFound = lazy(() => import("@/pages/not-found"));
+const VirtualCloset = lazy(() => import("@/pages/virtual-closet"));
+const VirtualTryOn = lazy(() => import("@/pages/virtual-tryon"));
+const SocialFeed = lazy(() => import("@/pages/social-feed"));
+const RevenueOptimization = lazy(() => import("@/pages/revenue-optimization"));
+const AffiliateDashboard = lazy(() => import("@/pages/affiliate-dashboard"));
+const RevenueDashboard = lazy(() => import("@/pages/RevenueDashboard"));
+const VisualSearch = lazy(() => import("@/pages/visual-search"));
+const ThreeDFashionStudio = lazy(() => import("@/pages/3d-fashion-studio"));
+const BlockchainAuth = lazy(() => import("@/pages/blockchain-auth"));
+const LiveFashionShows = lazy(() => import("@/pages/live-fashion-shows"));
+const CulturalTrends = lazy(() => import("@/pages/cultural-trends"));
+const FashionAILab = lazy(() => import("@/pages/fashion-ai-lab"));
+const MetaverseFashion = lazy(() => import("@/pages/metaverse-fashion"));
+const SocialImpactFashion = lazy(() => import("@/pages/social-impact-fashion"));
 import FashionAuthority from "@/pages/fashion-authority-fixed";
 import VideoTest from "@/pages/video-test";
 import Categories from "@/pages/categories";
@@ -46,22 +38,30 @@ import UltimateFashionPlatform from "@/pages/UltimateFashionPlatform";
 import CelebritySocialAnalysis from "@/pages/CelebritySocialAnalysis";
 import ChatRooms from "@/pages/ChatRooms";
 import LiveStreams from "@/pages/LiveStreams";
-import DesignerShowcase from "@/pages/DesignerShowcase";
-import Guide from "@/pages/guide";
-import { WishlistManager } from "@/components/wishlist-manager";
-import { PriceTracker } from "@/components/price-tracker";
-import { UserProfile } from "@/components/user-profile";
-import { AIStylingAssistant } from "@/components/ai-styling-assistant";
-import SocialFashionChallenges from "@/pages/social-fashion-challenges";
-import GroupBuying from "@/pages/group-buying";
-import FashionInvestmentTracker from "@/pages/fashion-investment-tracker";
-import WeatherStyling from "@/pages/weather-styling";
-import BodyTypeAnalysis from "@/pages/body-type-analysis";
-import FashionMentorship from "@/pages/fashion-mentorship";
-import StreetStyleScanner from "@/pages/street-style-scanner";
-import FashionHistoryTimeline from "@/pages/fashion-history-timeline";
-import LiveStyleSessions from "@/pages/live-style-sessions";
-import WholesaleOrdering from "@/pages/wholesale-ordering";
+// Lazy load remaining components
+const DesignerShowcase = lazy(() => import("@/pages/DesignerShowcase"));
+const Guide = lazy(() => import("@/pages/guide"));
+const WishlistManager = lazy(() => import("@/components/wishlist-manager").then(m => ({ default: m.WishlistManager })));
+const PriceTracker = lazy(() => import("@/components/price-tracker").then(m => ({ default: m.PriceTracker })));
+const UserProfile = lazy(() => import("@/components/user-profile").then(m => ({ default: m.UserProfile })));
+const AIStylingAssistant = lazy(() => import("@/components/ai-styling-assistant").then(m => ({ default: m.AIStylingAssistant })));
+const SocialFashionChallenges = lazy(() => import("@/pages/social-fashion-challenges"));
+const GroupBuying = lazy(() => import("@/pages/group-buying"));
+const FashionInvestmentTracker = lazy(() => import("@/pages/fashion-investment-tracker"));
+const WeatherStyling = lazy(() => import("@/pages/weather-styling"));
+const BodyTypeAnalysis = lazy(() => import("@/pages/body-type-analysis"));
+const FashionMentorship = lazy(() => import("@/pages/fashion-mentorship"));
+const StreetStyleScanner = lazy(() => import("@/pages/street-style-scanner"));
+const FashionHistoryTimeline = lazy(() => import("@/pages/fashion-history-timeline"));
+const LiveStyleSessions = lazy(() => import("@/pages/live-style-sessions"));
+const WholesaleOrdering = lazy(() => import("@/pages/wholesale-ordering"));
+
+// Loading component for Suspense
+const LoadingSpinner = () => (
+  <div className="min-h-screen flex items-center justify-center">
+    <div className="animate-spin rounded-full h-8 w-8 border-b-2 border-black"></div>
+  </div>
+);
 
 function Router() {
   // Temporarily disable auth to fix infinite loop
@@ -83,6 +83,7 @@ function Router() {
     <div className="min-h-screen bg-white">
       <Header />
       <main>
+        <Suspense fallback={<LoadingSpinner />}>
           <Switch>
             {!isAuthenticated ? (
             <Route path="/" component={CelebritySocialAnalysis} />
@@ -141,9 +142,9 @@ function Router() {
           <Route path="/fashion-history-timeline" component={FashionHistoryTimeline} />
           <Route path="/live-style-sessions" component={LiveStyleSessions} />
           <Route path="/wholesale-ordering" component={WholesaleOrdering} />
-          <Route path="/video-test" component={VideoTest} />
           <Route component={NotFound} />
           </Switch>
+        </Suspense>
       </main>
     </div>
   );

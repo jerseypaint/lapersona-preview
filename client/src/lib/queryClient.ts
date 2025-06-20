@@ -47,14 +47,18 @@ export const queryClient = new QueryClient({
       queryFn: getQueryFn({ on401: "throw" }),
       refetchInterval: false,
       refetchOnWindowFocus: false,
-      staleTime: 5 * 60 * 1000, // 5 minutes cache
-      gcTime: 10 * 60 * 1000, // 10 minutes garbage collection
-      retry: 1,
-      retryDelay: 500,
+      staleTime: 15 * 60 * 1000, // 15 minutes cache for better performance
+      gcTime: 30 * 60 * 1000, // 30 minutes garbage collection
+      retry: 2,
+      retryDelay: 300,
+      // Performance optimizations
+      networkMode: 'online',
+      structuralSharing: true,
     },
     mutations: {
       retry: 1,
-      retryDelay: 300,
+      retryDelay: 200,
+      networkMode: 'online',
     },
   },
 });
