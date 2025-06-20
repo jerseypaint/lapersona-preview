@@ -329,9 +329,13 @@ export function LiveStream() {
             <Card key={stream.id} className="group cursor-pointer hover:shadow-2xl transition-all duration-300 transform hover:-translate-y-2 overflow-hidden">
               <div className="relative">
                 <img 
-                  src={stream.thumbnailUrl} 
+                  src={stream.thumbnailUrl || `https://picsum.photos/400/300?random=${stream.id}`} 
                   alt={stream.title}
                   className="w-full h-48 object-cover group-hover:scale-110 transition-transform duration-300"
+                  onError={(e) => {
+                    const target = e.target as HTMLImageElement;
+                    target.src = `https://picsum.photos/400/300?random=${Math.random()}`;
+                  }}
                 />
                 <div className="absolute inset-0 bg-gradient-to-t from-black/80 via-black/20 to-transparent group-hover:from-black/90 transition-all duration-500"></div>
                 <div className="absolute inset-0 bg-gradient-to-r from-purple-500/20 to-blue-500/20 opacity-0 group-hover:opacity-100 transition-all duration-500"></div>
@@ -385,14 +389,12 @@ export function LiveStream() {
                     <div className="relative flex-shrink-0">
                       <div className="w-20 h-14 bg-gray-100 rounded-md overflow-hidden border border-gray-200">
                         <img
-                          src={stream.thumbnailUrl}
+                          src={stream.thumbnailUrl || `https://picsum.photos/160/112?random=${stream.id}&grayscale`}
                           alt={stream.title}
                           className="w-full h-full object-cover"
                           onError={(e) => {
                             const target = e.target as HTMLImageElement;
-                            target.style.display = 'none';
-                            target.parentElement!.style.background = 'linear-gradient(135deg, #f3f4f6 0%, #e5e7eb 100%)';
-                            target.parentElement!.innerHTML = '<div class="w-full h-full flex items-center justify-center"><div class="w-6 h-6 bg-gray-400 rounded"></div></div>';
+                            target.src = `https://via.placeholder.com/160x112/f3f4f6/9ca3af?text=${encodeURIComponent(stream.title.slice(0, 10))}`;
                           }}
                         />
                       </div>
@@ -460,11 +462,11 @@ export function LiveStream() {
               <video
                 ref={videoRef}
                 className="w-full h-80 object-cover"
-                poster={currentStream?.thumbnailUrl}
+                poster={currentStream?.thumbnailUrl || 'https://images.unsplash.com/photo-1441986300917-64674bd600d8?w=800&h=600&fit=crop'}
                 controls
                 muted={isStreamMuted}
               >
-                <source src="/api/placeholder/video" type="video/mp4" />
+                <source src="https://commondatastorage.googleapis.com/gtv-videos-bucket/sample/BigBuckBunny.mp4" type="video/mp4" />
                 Your browser does not support video playback.
               </video>
               
@@ -1029,7 +1031,7 @@ export function LiveStream() {
               <div className="space-y-3">
                 <div className="flex items-center space-x-3">
                   <Avatar className="w-8 h-8">
-                    <AvatarImage src="/api/placeholder/40/40" />
+                    <AvatarImage src="https://images.unsplash.com/photo-1494790108755-2616b612b630?w=150&h=150&fit=crop&crop=face" />
                     <AvatarFallback>FM</AvatarFallback>
                   </Avatar>
                   <div className="flex-1">
@@ -1040,25 +1042,25 @@ export function LiveStream() {
                 </div>
                 <div className="flex items-center space-x-3">
                   <Avatar className="w-8 h-8">
-                    <AvatarImage src="/api/placeholder/40/40" />
+                    <AvatarImage src="https://images.unsplash.com/photo-1438761681033-6461ffad8d80?w=150&h=150&fit=crop&crop=face" />
                     <AvatarFallback>VV</AvatarFallback>
                   </Avatar>
                   <div className="flex-1">
                     <p className="text-sm font-medium">VintageVibes</p>
                     <p className="text-xs text-gray-500">1,523 viewers</p>
                   </div>
-                  <Badge className="bg-silver-100 text-gray-800">🥈 Rising</Badge>
+                  <Badge className="bg-gray-100 text-gray-800">🥈 Rising</Badge>
                 </div>
                 <div className="flex items-center space-x-3">
                   <Avatar className="w-8 h-8">
-                    <AvatarImage src="/api/placeholder/40/40" />
+                    <AvatarImage src="https://images.unsplash.com/photo-1544005313-94ddf0286df2?w=150&h=150&fit=crop&crop=face" />
                     <AvatarFallback>LL</AvatarFallback>
                   </Avatar>
                   <div className="flex-1">
                     <p className="text-sm font-medium">LuxuryLess</p>
                     <p className="text-xs text-gray-500">892 viewers</p>
                   </div>
-                  <Badge className="bg-bronze-100 text-orange-800">🥉 Trending</Badge>
+                  <Badge className="bg-orange-100 text-orange-800">🥉 Trending</Badge>
                 </div>
               </div>
             </div>
