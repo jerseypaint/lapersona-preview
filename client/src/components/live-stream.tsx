@@ -44,7 +44,42 @@ interface StreamChat {
   isSuperchat?: boolean;
   amount?: number;
   badges: string[];
+  isDonation?: boolean;
+  isGift?: boolean;
+  giftType?: string;
 }
+
+interface Gift {
+  id: string;
+  name: string;
+  emoji: string;
+  price: number;
+  rarity: 'common' | 'rare' | 'epic' | 'legendary';
+  animation?: string;
+}
+
+interface Donation {
+  id: string;
+  userId: string;
+  username: string;
+  amount: number;
+  message: string;
+  timestamp: Date;
+  isAnonymous: boolean;
+}
+
+// Gift catalog with different rarities and prices
+const GIFT_CATALOG: Gift[] = [
+  { id: 'heart', name: 'Heart', emoji: '❤️', price: 1, rarity: 'common' },
+  { id: 'rose', name: 'Rose', emoji: '🌹', price: 5, rarity: 'common' },
+  { id: 'star', name: 'Star', emoji: '⭐', price: 10, rarity: 'common' },
+  { id: 'fire', name: 'Fire', emoji: '🔥', price: 15, rarity: 'rare' },
+  { id: 'crown', name: 'Crown', emoji: '👑', price: 25, rarity: 'rare' },
+  { id: 'diamond', name: 'Diamond', emoji: '💎', price: 50, rarity: 'epic' },
+  { id: 'rocket', name: 'Rocket', emoji: '🚀', price: 100, rarity: 'epic' },
+  { id: 'unicorn', name: 'Unicorn', emoji: '🦄', price: 250, rarity: 'legendary' },
+  { id: 'dragon', name: 'Dragon', emoji: '🐉', price: 500, rarity: 'legendary' },
+];
 
 const LIVE_STREAMS: LiveStream[] = [
   {
@@ -113,6 +148,17 @@ export function LiveStream() {
   const [isStreamMuted, setIsStreamMuted] = useState(false);
   const [streamVolume, setStreamVolume] = useState(80);
   const [showStreamSettings, setShowStreamSettings] = useState(false);
+  
+  // Donation and Gift states
+  const [showGiftPanel, setShowGiftPanel] = useState(false);
+  const [showDonationPanel, setShowDonationPanel] = useState(false);
+  const [donationAmount, setDonationAmount] = useState('');
+  const [donationMessage, setDonationMessage] = useState('');
+  const [selectedGift, setSelectedGift] = useState<Gift | null>(null);
+  const [giftQuantity, setGiftQuantity] = useState(1);
+  const [isAnonymousDonation, setIsAnonymousDonation] = useState(false);
+  const [userBalance, setUserBalance] = useState(150); // User's virtual currency balance
+  
   const videoRef = useRef<HTMLVideoElement>(null);
   const queryClient = useQueryClient();
 
@@ -136,6 +182,37 @@ export function LiveStream() {
     onSuccess: () => {
       queryClient.invalidateQueries({ queryKey: [`/api/live-streams/${selectedStream}/chat`] });
       setChatMessage('');
+    },
+  });
+
+  const sendGiftMutation = useMutation({
+    mutationFn: (giftData: { giftId: string; quantity: number; streamerId: string }) =>
+      fetch(`/api/live-streams/${selectedStream}/gifts`, {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify(giftData),
+      }).then(res => res.json()),
+    onSuccess: () => {
+      queryClient.invalidateQueries({ queryKey: [`/api/live-streams/${selectedStream}/chat`] });
+      setShowGiftPanel(false);
+      setSelectedGift(null);
+      setGiftQuantity(1);
+    },
+  });
+
+  const sendDonationMutation = useMutation({
+    mutationFn: (donationData: { amount: number; message: string; isAnonymous: boolean; streamerId: string }) =>
+      fetch(`/api/live-streams/${selectedStream}/donations`, {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify(donationData),
+      }).then(res => res.json()),
+    onSuccess: () => {
+      queryClient.invalidateQueries({ queryKey: [`/api/live-streams/${selectedStream}/chat`] });
+      setShowDonationPanel(false);
+      setDonationAmount('');
+      setDonationMessage('');
+      setIsAnonymousDonation(false);
     },
   });
 
@@ -396,7 +473,21 @@ export function LiveStream() {
                     <Share2 className="h-4 w-4 mr-1" />
                     Share
                   </Button>
-                  <Button variant="outline" size="sm">
+                  <Button 
+                    variant="outline" 
+                    size="sm"
+                    className="bg-black text-white hover:bg-gray-800"
+                    onClick={() => setShowDonationPanel(true)}
+                  >
+                    <Heart className="h-4 w-4 mr-1" />
+                    Donate
+                  </Button>
+                  <Button 
+                    variant="outline" 
+                    size="sm"
+                    className="bg-black text-white hover:bg-gray-800"
+                    onClick={() => setShowGiftPanel(true)}
+                  >
                     <Gift className="h-4 w-4 mr-1" />
                     Gift
                   </Button>
@@ -497,6 +588,24 @@ export function LiveStream() {
                                 </span>
                               </div>
                             )}
+                            
+                            {chat.isDonation && (
+                              <div className="flex items-center space-x-1">
+                                <Heart className="w-3 h-3 text-red-500 animate-pulse" />
+                                <span className="text-xs text-red-600 font-bold bg-red-100 px-2 py-1 rounded-full">
+                                  Donated ${chat.amount}
+                                </span>
+                              </div>
+                            )}
+                            
+                            {chat.isGift && (
+                              <div className="flex items-center space-x-1">
+                                <Gift className="w-3 h-3 text-purple-500 animate-bounce" />
+                                <span className="text-xs text-purple-600 font-bold bg-purple-100 px-2 py-1 rounded-full">
+                                  {chat.giftType}
+                                </span>
+                              </div>
+                            )}
                           </div>
                           
                           <p className="text-sm break-words leading-relaxed text-gray-700 group-hover:text-gray-900 transition-colors">
@@ -584,6 +693,209 @@ export function LiveStream() {
           </div>
         </CardContent>
       </Card>
+
+      {/* Gift Panel Dialog */}
+      <Dialog open={showGiftPanel} onOpenChange={setShowGiftPanel}>
+        <DialogContent className="max-w-2xl">
+          <DialogHeader>
+            <DialogTitle className="flex items-center gap-2">
+              <Gift className="h-5 w-5" />
+              Send Gift to {currentStream?.streamer.username}
+            </DialogTitle>
+          </DialogHeader>
+          
+          <div className="space-y-4">
+            {/* User Balance */}
+            <div className="bg-gray-50 p-4 rounded-lg">
+              <div className="flex items-center justify-between">
+                <span className="font-medium">Your Balance</span>
+                <span className="text-lg font-bold">{userBalance} coins</span>
+              </div>
+            </div>
+
+            {/* Gift Catalog */}
+            <div className="grid grid-cols-3 gap-4 max-h-80 overflow-y-auto">
+              {GIFT_CATALOG.map((gift) => (
+                <Button
+                  key={gift.id}
+                  variant={selectedGift?.id === gift.id ? "default" : "outline"}
+                  className={`h-20 flex flex-col items-center justify-center space-y-1 ${
+                    selectedGift?.id === gift.id ? 'bg-black text-white' : ''
+                  } ${
+                    gift.rarity === 'legendary' ? 'border-yellow-400' :
+                    gift.rarity === 'epic' ? 'border-purple-400' :
+                    gift.rarity === 'rare' ? 'border-blue-400' : 'border-gray-200'
+                  }`}
+                  onClick={() => setSelectedGift(gift)}
+                  disabled={gift.price * giftQuantity > userBalance}
+                >
+                  <span className="text-2xl">{gift.emoji}</span>
+                  <span className="text-xs font-medium">{gift.name}</span>
+                  <span className="text-xs">{gift.price} coins</span>
+                </Button>
+              ))}
+            </div>
+
+            {/* Gift Selection */}
+            {selectedGift && (
+              <div className="bg-gray-50 p-4 rounded-lg space-y-3">
+                <div className="flex items-center justify-between">
+                  <div className="flex items-center gap-2">
+                    <span className="text-2xl">{selectedGift.emoji}</span>
+                    <div>
+                      <div className="font-medium">{selectedGift.name}</div>
+                      <div className="text-sm text-gray-600">{selectedGift.price} coins each</div>
+                    </div>
+                  </div>
+                  <Badge className={`${
+                    selectedGift.rarity === 'legendary' ? 'bg-yellow-500' :
+                    selectedGift.rarity === 'epic' ? 'bg-purple-500' :
+                    selectedGift.rarity === 'rare' ? 'bg-blue-500' : 'bg-gray-500'
+                  } text-white`}>
+                    {selectedGift.rarity}
+                  </Badge>
+                </div>
+                
+                <div className="flex items-center gap-2">
+                  <span className="text-sm">Quantity:</span>
+                  <Button 
+                    variant="outline" 
+                    size="sm"
+                    onClick={() => setGiftQuantity(Math.max(1, giftQuantity - 1))}
+                  >
+                    -
+                  </Button>
+                  <span className="w-8 text-center">{giftQuantity}</span>
+                  <Button 
+                    variant="outline" 
+                    size="sm"
+                    onClick={() => setGiftQuantity(giftQuantity + 1)}
+                    disabled={selectedGift.price * (giftQuantity + 1) > userBalance}
+                  >
+                    +
+                  </Button>
+                </div>
+                
+                <div className="flex items-center justify-between">
+                  <span className="font-medium">Total Cost:</span>
+                  <span className="text-lg font-bold">{selectedGift.price * giftQuantity} coins</span>
+                </div>
+
+                <Button 
+                  className="w-full bg-black text-white hover:bg-gray-800"
+                  onClick={() => currentStream && sendGiftMutation.mutate({
+                    giftId: selectedGift.id,
+                    quantity: giftQuantity,
+                    streamerId: currentStream.streamer.id
+                  })}
+                  disabled={selectedGift.price * giftQuantity > userBalance || sendGiftMutation.isPending}
+                >
+                  {sendGiftMutation.isPending ? 'Sending...' : `Send ${giftQuantity} ${selectedGift.name}${giftQuantity > 1 ? 's' : ''}`}
+                </Button>
+              </div>
+            )}
+          </div>
+        </DialogContent>
+      </Dialog>
+
+      {/* Donation Panel Dialog */}
+      <Dialog open={showDonationPanel} onOpenChange={setShowDonationPanel}>
+        <DialogContent className="max-w-md">
+          <DialogHeader>
+            <DialogTitle className="flex items-center gap-2">
+              <Heart className="h-5 w-5" />
+              Donate to {currentStream?.streamer.username}
+            </DialogTitle>
+          </DialogHeader>
+          
+          <div className="space-y-4">
+            {/* Quick Amount Buttons */}
+            <div className="grid grid-cols-4 gap-2">
+              {[5, 10, 25, 50].map((amount) => (
+                <Button
+                  key={amount}
+                  variant="outline"
+                  onClick={() => setDonationAmount(amount.toString())}
+                  className="h-12"
+                >
+                  ${amount}
+                </Button>
+              ))}
+            </div>
+
+            {/* Custom Amount */}
+            <div className="space-y-2">
+              <label className="text-sm font-medium">Custom Amount</label>
+              <Input
+                type="number"
+                placeholder="Enter amount"
+                value={donationAmount}
+                onChange={(e) => setDonationAmount(e.target.value)}
+                min="1"
+                max="1000"
+              />
+            </div>
+
+            {/* Donation Message */}
+            <div className="space-y-2">
+              <label className="text-sm font-medium">Message (optional)</label>
+              <textarea
+                className="w-full p-2 border border-gray-300 rounded-lg resize-none"
+                rows={3}
+                placeholder="Say something nice..."
+                value={donationMessage}
+                onChange={(e) => setDonationMessage(e.target.value)}
+                maxLength={200}
+              />
+            </div>
+
+            {/* Anonymous Option */}
+            <div className="flex items-center space-x-2">
+              <input
+                type="checkbox"
+                id="anonymous"
+                checked={isAnonymousDonation}
+                onChange={(e) => setIsAnonymousDonation(e.target.checked)}
+                className="rounded"
+              />
+              <label htmlFor="anonymous" className="text-sm">
+                Donate anonymously
+              </label>
+            </div>
+
+            {/* Donation Summary */}
+            {donationAmount && (
+              <div className="bg-gray-50 p-4 rounded-lg">
+                <div className="flex items-center justify-between mb-2">
+                  <span className="font-medium">Donation Amount:</span>
+                  <span className="text-lg font-bold">${donationAmount}</span>
+                </div>
+                <div className="flex items-center justify-between">
+                  <span className="text-sm text-gray-600">Platform Fee (5%):</span>
+                  <span className="text-sm">${(parseFloat(donationAmount) * 0.05).toFixed(2)}</span>
+                </div>
+                <div className="flex items-center justify-between">
+                  <span className="text-sm text-gray-600">Streamer Receives:</span>
+                  <span className="text-sm font-medium">${(parseFloat(donationAmount) * 0.95).toFixed(2)}</span>
+                </div>
+              </div>
+            )}
+
+            <Button 
+              className="w-full bg-black text-white hover:bg-gray-800"
+              onClick={() => currentStream && sendDonationMutation.mutate({
+                amount: parseFloat(donationAmount),
+                message: donationMessage,
+                isAnonymous: isAnonymousDonation,
+                streamerId: currentStream.streamer.id
+              })}
+              disabled={!donationAmount || parseFloat(donationAmount) < 1 || sendDonationMutation.isPending}
+            >
+              {sendDonationMutation.isPending ? 'Processing...' : `Donate $${donationAmount || '0'}`}
+            </Button>
+          </div>
+        </DialogContent>
+      </Dialog>
     </div>
   );
 }
