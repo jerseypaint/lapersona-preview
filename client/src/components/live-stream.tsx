@@ -300,7 +300,7 @@ export function LiveStream() {
                 <Video className="h-4 w-4 mr-2" />
                 Start Streaming
               </Button>
-              <Button variant="outline" className="border-white/30 text-white hover:bg-white/10">
+              <Button variant="outline" className="border-white text-white hover:bg-white hover:text-black bg-black/20 backdrop-blur-sm">
                 <Settings className="h-4 w-4 mr-2" />
                 Studio Settings
               </Button>
@@ -541,12 +541,13 @@ export function LiveStream() {
                   <Button
                     variant="outline"
                     size="sm"
+                    className="border-gray-300 text-gray-700 hover:bg-gray-100"
                     onClick={() => currentStream && followStreamerMutation.mutate(currentStream.streamer.id)}
                   >
                     <Heart className="h-4 w-4 mr-1" />
                     Follow
                   </Button>
-                  <Button variant="outline" size="sm">
+                  <Button variant="outline" size="sm" className="border-gray-300 text-gray-700 hover:bg-gray-100">
                     <Share2 className="h-4 w-4 mr-1" />
                     Share
                   </Button>
@@ -587,168 +588,134 @@ export function LiveStream() {
         </Card>
 
         {/* Enhanced Live Chat */}
-        <Card className="lg:col-span-1 bg-gradient-to-b from-white via-gray-50/30 to-white border border-black/10 shadow-2xl overflow-hidden">
-          <CardHeader className="relative bg-gradient-to-r from-black via-gray-900 to-black text-white border-b border-white/10">
-            <div className="absolute inset-0 bg-gradient-to-r from-purple-600/20 via-blue-600/20 to-purple-600/20 animate-pulse"></div>
-            <CardTitle className="relative text-lg font-bold flex items-center justify-between">
-              <div className="flex items-center space-x-3">
-                <div className="relative">
-                  <div className="w-10 h-10 bg-gradient-to-br from-purple-500 to-blue-600 rounded-xl flex items-center justify-center shadow-lg">
-                    <MessageCircle className="h-5 w-5 text-white" />
-                  </div>
-                  <div className="absolute -top-1 -right-1 w-4 h-4 bg-green-500 rounded-full border-2 border-white animate-bounce">
-                    <div className="w-full h-full bg-green-400 rounded-full animate-ping"></div>
-                  </div>
+        <Card className="lg:col-span-1 bg-white border border-black/10 shadow-xl overflow-hidden h-fit">
+          <CardHeader className="bg-black text-white border-b border-gray-200 py-3">
+            <CardTitle className="text-base font-bold flex items-center justify-between">
+              <div className="flex items-center space-x-2">
+                <div className="w-6 h-6 bg-purple-500 rounded-lg flex items-center justify-center">
+                  <MessageCircle className="h-4 w-4 text-white" />
                 </div>
                 <div>
-                  <span className="text-white text-lg font-bold">Fashion Chat</span>
-                  <p className="text-gray-300 text-xs">Real-time conversation</p>
+                  <span className="text-white text-base font-bold">Fashion Chat</span>
                 </div>
               </div>
-              <div className="flex items-center space-x-2">
-                <Badge className="bg-green-500/20 text-green-300 border border-green-400/30 backdrop-blur-sm">
-                  <div className="w-2 h-2 bg-green-400 rounded-full animate-pulse mr-1"></div>
-                  {streamChats?.length || 0} chatting
+              <div className="flex items-center space-x-1">
+                <Badge className="bg-green-500/20 text-green-300 border border-green-400/30 text-xs">
+                  <div className="w-1.5 h-1.5 bg-green-400 rounded-full animate-pulse mr-1"></div>
+                  {streamChats?.length || 0}
                 </Badge>
-                <Button variant="ghost" size="sm" className="text-white hover:bg-white/10">
-                  <Settings className="h-4 w-4" />
+                <Button variant="ghost" size="sm" className="text-white hover:bg-white/10 h-6 w-6 p-0">
+                  <Settings className="h-3 w-3" />
                 </Button>
               </div>
             </CardTitle>
           </CardHeader>
           
-          <CardContent className="p-0">
-            {/* Enhanced Chat Messages */}
-            <ScrollArea className="h-80 p-4 bg-gradient-to-b from-gray-50/50 via-white to-gray-50/30 backdrop-blur-sm">
+          <CardContent className="p-0 h-96 flex flex-col">
+            {/* Chat Messages */}
+            <ScrollArea className="flex-1 p-2">
               {chatsLoading ? (
                 <div className="flex items-center justify-center h-full">
-                  <div className="text-center space-y-6">
-                    <div className="relative">
-                      <div className="w-16 h-16 mx-auto">
-                        <div className="absolute inset-0 rounded-full border-4 border-gray-200"></div>
-                        <div className="absolute inset-0 rounded-full border-4 border-purple-500 border-t-transparent animate-spin"></div>
-                        <div className="absolute inset-2 rounded-full border-2 border-blue-400 border-b-transparent animate-spin animation-direction-reverse"></div>
-                      </div>
-                      <div className="absolute inset-0 rounded-full bg-gradient-to-r from-purple-400/20 to-blue-400/20 animate-pulse"></div>
+                  <div className="text-center space-y-3">
+                    <div className="w-8 h-8 mx-auto">
+                      <div className="w-full h-full border-2 border-purple-500 border-t-transparent rounded-full animate-spin"></div>
                     </div>
-                    <div className="space-y-2">
-                      <p className="text-gray-800 text-lg font-bold">Connecting to Fashion Chat</p>
-                      <p className="text-gray-600 text-sm">Joining thousands of fashion enthusiasts...</p>
-                      <div className="flex items-center justify-center space-x-1">
-                        <div className="w-2 h-2 bg-purple-500 rounded-full animate-bounce"></div>
-                        <div className="w-2 h-2 bg-blue-500 rounded-full animate-bounce delay-100"></div>
-                        <div className="w-2 h-2 bg-pink-500 rounded-full animate-bounce delay-200"></div>
-                      </div>
+                    <div>
+                      <p className="text-gray-800 text-sm font-bold">Connecting...</p>
+                      <p className="text-gray-600 text-xs">Loading fashion chat</p>
                     </div>
                   </div>
                 </div>
               ) : (
-                <div className="space-y-3">
+                <div className="space-y-2">
                   {streamChats?.map((chat) => (
                     <div 
                       key={chat.id} 
-                      className={`group transition-all duration-300 ${
+                      className={`group transition-all duration-200 ${
                         chat.isSuperchat 
-                          ? 'bg-gradient-to-r from-yellow-50 to-orange-50 border-l-4 border-yellow-400 p-2 rounded-r-lg shadow-md' 
+                          ? 'bg-yellow-50 border-l-2 border-yellow-400 p-1.5 rounded-r-md' 
                           : chat.isDonation
-                          ? 'bg-gradient-to-r from-red-50 to-pink-50 border-l-4 border-red-400 p-2 rounded-r-lg shadow-md'
+                          ? 'bg-red-50 border-l-2 border-red-400 p-1.5 rounded-r-md'
                           : chat.isGift
-                          ? 'bg-gradient-to-r from-purple-50 to-indigo-50 border-l-4 border-purple-400 p-2 rounded-r-lg shadow-md'
-                          : 'hover:bg-gray-50/80 p-2 rounded-lg'
+                          ? 'bg-purple-50 border-l-2 border-purple-400 p-1.5 rounded-r-md'
+                          : 'hover:bg-gray-50/50 p-1.5 rounded-md'
                       }`}
                     >
-                      <div className="flex items-start space-x-2">
+                      <div className="flex items-start space-x-1.5">
                         <div className="relative flex-shrink-0">
-                          <Avatar className={`transition-all duration-300 ${
-                            chat.isSuperchat || chat.isDonation || chat.isGift ? 'w-8 h-8' : 'w-7 h-7'
-                          }`}>
+                          <Avatar className="w-6 h-6">
                             <AvatarImage src={chat.avatar} />
                             <AvatarFallback className={`text-white text-xs font-bold ${
-                              chat.isSuperchat ? 'bg-gradient-to-br from-yellow-500 to-orange-600' :
-                              chat.isDonation ? 'bg-gradient-to-br from-red-500 to-pink-600' :
-                              chat.isGift ? 'bg-gradient-to-br from-purple-500 to-indigo-600' :
-                              'bg-gradient-to-br from-gray-400 to-gray-600'
+                              chat.isSuperchat ? 'bg-yellow-500' :
+                              chat.isDonation ? 'bg-red-500' :
+                              chat.isGift ? 'bg-purple-500' :
+                              'bg-gray-500'
                             }`}>
                               {chat.username[0]}
                             </AvatarFallback>
                           </Avatar>
                           
-                          {chat.isSuperchat && (
-                            <div className="absolute -top-1 -right-1 w-4 h-4 bg-yellow-500 rounded-full border-2 border-white">
-                              <span className="absolute inset-0 flex items-center justify-center text-white text-xs font-bold">💰</span>
-                            </div>
-                          )}
-                          
-                          {chat.isDonation && (
-                            <div className="absolute -top-1 -right-1 w-4 h-4 bg-red-500 rounded-full border-2 border-white">
-                              <span className="absolute inset-0 flex items-center justify-center text-white text-xs">👗</span>
-                            </div>
-                          )}
-                          
-                          {chat.isGift && (
-                            <div className="absolute -top-1 -right-1 w-4 h-4 bg-purple-500 rounded-full border-2 border-white">
-                              <span className="absolute inset-0 flex items-center justify-center text-white text-xs">💎</span>
+                          {(chat.isSuperchat || chat.isDonation || chat.isGift) && (
+                            <div className="absolute -top-0.5 -right-0.5 w-3 h-3 rounded-full border border-white text-xs flex items-center justify-center">
+                              {chat.isSuperchat && <span className="text-[8px]">💰</span>}
+                              {chat.isDonation && <span className="text-[8px]">👗</span>}
+                              {chat.isGift && <span className="text-[8px]">💎</span>}
                             </div>
                           )}
                         </div>
                         
-                        <div className="flex-1 min-w-0">
-                          <div className="flex items-center space-x-1 mb-1">
-                            <span className="font-semibold text-sm text-gray-900 truncate">
+                        <div className="flex-1 min-w-0 overflow-hidden">
+                          <div className="flex items-center space-x-1 mb-0.5 overflow-hidden">
+                            <span className="font-semibold text-xs text-gray-900 truncate max-w-16">
                               {chat.username}
                             </span>
                             
-                            {chat.badges.slice(0, 2).map((badge, index) => (
+                            {chat.badges.slice(0, 1).map((badge, index) => (
                               <Badge 
                                 key={index} 
                                 variant="outline" 
-                                className="text-xs px-1 py-0 h-4 bg-purple-100 border-purple-200 text-purple-700"
+                                className="text-[10px] px-1 py-0 h-3 bg-purple-100 border-purple-200 text-purple-700 flex-shrink-0"
                               >
-                                {badge}
+                                {badge.slice(0, 3)}
                               </Badge>
                             ))}
                             
                             {chat.isSuperchat && (
-                              <span className="text-xs text-yellow-600 font-bold bg-yellow-100 px-1.5 py-0.5 rounded">
+                              <span className="text-[10px] text-yellow-600 font-bold bg-yellow-100 px-1 py-0.5 rounded flex-shrink-0">
                                 ${chat.amount}
                               </span>
                             )}
                             
                             {chat.isDonation && (
-                              <span className="text-xs text-red-600 font-bold bg-red-100 px-1.5 py-0.5 rounded flex items-center">
-                                👗 ${chat.amount}
+                              <span className="text-[10px] text-red-600 font-bold bg-red-100 px-1 py-0.5 rounded flex-shrink-0">
+                                👗${chat.amount}
                               </span>
                             )}
                             
                             {chat.isGift && (
-                              <span className="text-xs text-purple-600 font-bold bg-purple-100 px-1.5 py-0.5 rounded">
-                                {chat.giftType}
+                              <span className="text-[10px] text-purple-600 font-bold bg-purple-100 px-1 py-0.5 rounded flex-shrink-0">
+                                {chat.giftType?.slice(0, 6)}
                               </span>
                             )}
                           </div>
                           
-                          <p className={`text-sm break-words leading-relaxed ${
+                          <p className={`text-xs break-words leading-relaxed ${
                             chat.isSuperchat ? 'text-yellow-800 font-medium' :
                             chat.isDonation ? 'text-red-800 font-medium' :
                             chat.isGift ? 'text-purple-800 font-medium' :
                             'text-gray-700'
                           }`}>
                             {chat.isGift && chat.giftType && (
-                              <span className="inline-block mr-1 text-lg">
+                              <span className="inline-block mr-1">
                                 {chat.giftType.includes('Rose') ? '🌹' :
                                  chat.giftType.includes('Heart') ? '💕' :
                                  chat.giftType.includes('Star') ? '⭐' :
                                  chat.giftType.includes('Fire') ? '🔥' :
                                  chat.giftType.includes('Crown') ? '👑' :
-                                 chat.giftType.includes('Diamond') ? '💎' :
-                                 chat.giftType.includes('Rocket') ? '🚀' :
-                                 chat.giftType.includes('Unicorn') ? '🦄' :
-                                 chat.giftType.includes('Dragon') ? '🐉' : '🎁'}
+                                 chat.giftType.includes('Diamond') ? '💎' : '🎁'}
                               </span>
                             )}
-                            {chat.isDonation && (
-                              <span className="inline-block mr-1 text-lg">👗</span>
-                            )}
+                            {chat.isDonation && <span className="inline-block mr-1">👗</span>}
                             {chat.message}
                           </p>
                         </div>
@@ -759,32 +726,32 @@ export function LiveStream() {
               )}
             </ScrollArea>
 
-            {/* Enhanced Chat Input */}
-            <div className="border-t border-gray-200/50 bg-gradient-to-r from-white via-gray-50/50 to-white backdrop-blur-sm">
-              {/* Compact Quick Reactions Bar */}
-              <div className="px-3 py-2 border-b border-gray-100/50 bg-gray-50/50">
+            {/* Chat Input Area */}
+            <div className="border-t border-gray-200 bg-white">
+              {/* Quick Reactions */}
+              <div className="px-2 py-1 border-b border-gray-100 bg-gray-50/50">
                 <div className="flex items-center justify-between">
-                  <div className="flex items-center space-x-1">
+                  <div className="flex items-center space-x-0.5">
                     {['👗', '💄', '👠', '👑', '💎', '🔥'].map((emoji, index) => (
                       <Button
                         key={emoji}
                         variant="ghost"
                         size="sm"
-                        className="h-6 w-6 p-0 hover:bg-purple-100 hover:scale-110 transition-all duration-200 rounded-md"
+                        className="h-5 w-5 p-0 hover:bg-purple-100 rounded-sm"
                         onClick={() => setChatMessage(prev => prev + emoji)}
                       >
-                        <span className="text-sm">{emoji}</span>
+                        <span className="text-xs">{emoji}</span>
                       </Button>
                     ))}
                   </div>
                   <div className="flex items-center space-x-1">
-                    <div className="flex items-center space-x-1 bg-red-500 text-white px-2 py-1 rounded-full">
-                      <div className="w-1.5 h-1.5 bg-white rounded-full animate-pulse"></div>
-                      <span className="text-xs font-bold">LIVE</span>
+                    <div className="flex items-center space-x-1 bg-red-500 text-white px-1.5 py-0.5 rounded-full">
+                      <div className="w-1 h-1 bg-white rounded-full animate-pulse"></div>
+                      <span className="text-[10px] font-bold">LIVE</span>
                     </div>
-                    <div className="flex items-center space-x-1 bg-black/10 px-2 py-1 rounded-full">
-                      <Eye className="h-3 w-3 text-gray-600" />
-                      <span className="text-xs font-semibold text-gray-700">
+                    <div className="flex items-center space-x-1 bg-black/10 px-1.5 py-0.5 rounded-full">
+                      <Eye className="h-2.5 w-2.5 text-gray-600" />
+                      <span className="text-[10px] font-semibold text-gray-700">
                         {currentStream?.viewerCount.toLocaleString()}
                       </span>
                     </div>
@@ -792,44 +759,44 @@ export function LiveStream() {
                 </div>
               </div>
 
-              {/* Compact Input Section */}
-              <div className="p-3">
-                <form onSubmit={handleSendChat} className="space-y-2">
-                  <div className="flex items-center space-x-2 bg-white rounded-xl border-2 border-gray-200 focus-within:border-black transition-all duration-300 shadow-sm">
+              {/* Input */}
+              <div className="p-2">
+                <form onSubmit={handleSendChat} className="space-y-1.5">
+                  <div className="flex items-center space-x-1 bg-white rounded-lg border border-gray-200 focus-within:border-black">
                     <Input
                       value={chatMessage}
                       onChange={(e) => setChatMessage(e.target.value)}
-                      placeholder="Type your message..."
-                      className="border-0 focus:ring-0 bg-transparent text-sm py-2 px-3 placeholder:text-gray-500 flex-1"
+                      placeholder="Type message..."
+                      className="border-0 focus:ring-0 bg-transparent text-xs py-1.5 px-2 placeholder:text-gray-500 flex-1"
                     />
                     <Button 
                       type="submit" 
                       disabled={!chatMessage.trim() || sendChatMutation.isPending}
                       size="sm"
-                      className="bg-black text-white hover:bg-gray-800 rounded-lg mr-2"
+                      className="bg-black text-white hover:bg-gray-800 rounded-md h-6 w-6 p-0 mr-1"
                     >
                       {sendChatMutation.isPending ? (
-                        <div className="w-3 h-3 border-2 border-white border-t-transparent rounded-full animate-spin" />
+                        <div className="w-2 h-2 border border-white border-t-transparent rounded-full animate-spin" />
                       ) : (
-                        <Send className="h-3 w-3" />
+                        <Send className="h-2.5 w-2.5" />
                       )}
                     </Button>
                   </div>
 
-                  {/* Compact Action Buttons */}
+                  {/* Action Buttons */}
                   <div className="flex items-center justify-center space-x-1">
                     <Button 
                       variant="ghost" 
                       size="sm"
-                      className="bg-blue-50 hover:bg-blue-100 text-blue-700 rounded-lg h-7 px-2 text-xs"
+                      className="bg-blue-50 hover:bg-blue-100 text-blue-700 rounded-md h-6 px-1.5 text-[10px]"
                     >
-                      <ThumbsUp className="h-3 w-3 mr-1" />
+                      <ThumbsUp className="h-2.5 w-2.5 mr-0.5" />
                       Like
                     </Button>
                     <Button 
                       variant="ghost" 
                       size="sm"
-                      className="bg-red-50 hover:bg-red-100 text-red-700 rounded-lg h-7 px-2 text-xs"
+                      className="bg-red-50 hover:bg-red-100 text-red-700 rounded-md h-6 px-1.5 text-[10px]"
                       onClick={() => setShowDonationPanel(true)}
                     >
                       👗 Donate
@@ -837,7 +804,7 @@ export function LiveStream() {
                     <Button 
                       variant="ghost" 
                       size="sm"
-                      className="bg-purple-50 hover:bg-purple-100 text-purple-700 rounded-lg h-7 px-2 text-xs"
+                      className="bg-purple-50 hover:bg-purple-100 text-purple-700 rounded-md h-6 px-1.5 text-[10px]"
                       onClick={() => setShowGiftPanel(true)}
                     >
                       💎 Gift
@@ -846,32 +813,32 @@ export function LiveStream() {
                 </form>
               </div>
               
-              {/* Compact Activity Feed */}
-              <div className="px-3 pb-3">
-                <div className="bg-gradient-to-r from-purple-50 to-blue-50 rounded-lg p-2 border border-purple-200/50">
+              {/* Activity Stats */}
+              <div className="px-2 pb-2">
+                <div className="bg-purple-50 rounded-md p-1.5 border border-purple-200/50">
                   <div className="flex items-center justify-between mb-1">
                     <div className="flex items-center space-x-1">
                       <div className="flex space-x-0.5">
-                        <div className="w-1 h-3 bg-purple-500 rounded animate-pulse"></div>
-                        <div className="w-1 h-3 bg-blue-500 rounded animate-pulse delay-75"></div>
-                        <div className="w-1 h-3 bg-pink-500 rounded animate-pulse delay-150"></div>
+                        <div className="w-0.5 h-2 bg-purple-500 rounded animate-pulse"></div>
+                        <div className="w-0.5 h-2 bg-blue-500 rounded animate-pulse delay-75"></div>
+                        <div className="w-0.5 h-2 bg-pink-500 rounded animate-pulse delay-150"></div>
                       </div>
-                      <span className="text-xs font-semibold text-purple-700">Live Activity</span>
+                      <span className="text-[10px] font-semibold text-purple-700">Activity</span>
                     </div>
-                    <Badge className="bg-green-500/20 text-green-700 text-xs h-4">Live</Badge>
+                    <Badge className="bg-green-500/20 text-green-700 text-[9px] h-3 px-1">Live</Badge>
                   </div>
-                  <div className="grid grid-cols-3 gap-2 text-center">
+                  <div className="grid grid-cols-3 gap-1 text-center">
                     <div>
-                      <div className="text-sm font-bold text-purple-600">247</div>
-                      <div className="text-xs text-gray-600">Chats</div>
+                      <div className="text-xs font-bold text-purple-600">247</div>
+                      <div className="text-[9px] text-gray-600">Chats</div>
                     </div>
                     <div>
-                      <div className="text-sm font-bold text-red-600">89</div>
-                      <div className="text-xs text-gray-600">Reacts</div>
+                      <div className="text-xs font-bold text-red-600">89</div>
+                      <div className="text-[9px] text-gray-600">Reacts</div>
                     </div>
                     <div>
-                      <div className="text-sm font-bold text-blue-600">12</div>
-                      <div className="text-xs text-gray-600">Gifts</div>
+                      <div className="text-xs font-bold text-blue-600">12</div>
+                      <div className="text-[9px] text-gray-600">Gifts</div>
                     </div>
                   </div>
                 </div>
