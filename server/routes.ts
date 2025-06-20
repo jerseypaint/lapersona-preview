@@ -3569,5 +3569,188 @@ export async function registerRoutes(app: Express): Promise<Server> {
     }
   });
 
+  // Live Stream Donations and Gifts Endpoints
+  app.post("/api/live-streams/:streamId/donations", async (req, res) => {
+    try {
+      const { streamId } = req.params;
+      const { amount, message, isAnonymous, streamerId } = req.body;
+
+      // Simulate donation processing
+      const donation = {
+        id: `donation_${Date.now()}`,
+        streamId,
+        streamerId,
+        amount,
+        message,
+        isAnonymous,
+        timestamp: new Date().toISOString(),
+        processingFee: amount * 0.05,
+        streamerReceives: amount * 0.95
+      };
+
+      // Add donation to chat feed as special message
+      const donationChatMessage = {
+        id: `chat_donation_${Date.now()}`,
+        userId: isAnonymous ? 'anonymous' : 'donor_user_123',
+        username: isAnonymous ? 'Anonymous' : 'SupportiveFan',
+        avatar: '/api/placeholder/40/40',
+        message: message || `Donated $${amount}! Keep up the great work!`,
+        timestamp: new Date(),
+        isDonation: true,
+        amount: amount,
+        badges: ['Supporter']
+      };
+
+      res.json({ 
+        success: true, 
+        donation,
+        chatMessage: donationChatMessage
+      });
+    } catch (error) {
+      console.error("Error processing donation:", error);
+      res.status(500).json({ error: "Failed to process donation" });
+    }
+  });
+
+  app.post("/api/live-streams/:streamId/gifts", async (req, res) => {
+    try {
+      const { streamId } = req.params;
+      const { giftId, quantity, streamerId } = req.body;
+
+      // Gift catalog reference
+      const giftCatalog = {
+        'heart': { name: 'Heart', emoji: '❤️', price: 1, rarity: 'common' },
+        'rose': { name: 'Rose', emoji: '🌹', price: 5, rarity: 'common' },
+        'star': { name: 'Star', emoji: '⭐', price: 10, rarity: 'common' },
+        'fire': { name: 'Fire', emoji: '🔥', price: 15, rarity: 'rare' },
+        'crown': { name: 'Crown', emoji: '👑', price: 25, rarity: 'rare' },
+        'diamond': { name: 'Diamond', emoji: '💎', price: 50, rarity: 'epic' },
+        'rocket': { name: 'Rocket', emoji: '🚀', price: 100, rarity: 'epic' },
+        'unicorn': { name: 'Unicorn', emoji: '🦄', price: 250, rarity: 'legendary' },
+        'dragon': { name: 'Dragon', emoji: '🐉', price: 500, rarity: 'legendary' },
+      };
+
+      const gift = giftCatalog[giftId];
+      if (!gift) {
+        return res.status(400).json({ error: "Invalid gift ID" });
+      }
+
+      const totalCost = gift.price * quantity;
+      
+      // Simulate gift sending
+      const giftTransaction = {
+        id: `gift_${Date.now()}`,
+        streamId,
+        streamerId,
+        giftId,
+        gift,
+        quantity,
+        totalCost,
+        timestamp: new Date().toISOString()
+      };
+
+      // Add gift to chat feed as special message
+      const giftChatMessage = {
+        id: `chat_gift_${Date.now()}`,
+        userId: 'gift_sender_456',
+        username: 'GenerousViewer',
+        avatar: '/api/placeholder/40/40',
+        message: `Sent ${quantity} ${gift.name}${quantity > 1 ? 's' : ''} ${gift.emoji.repeat(quantity)}`,
+        timestamp: new Date(),
+        isGift: true,
+        giftType: `${quantity}x ${gift.name}`,
+        badges: ['Gift Giver', gift.rarity]
+      };
+
+      res.json({ 
+        success: true, 
+        giftTransaction,
+        chatMessage: giftChatMessage
+      });
+    } catch (error) {
+      console.error("Error sending gift:", error);
+      res.status(500).json({ error: "Failed to send gift" });
+    }
+  });
+
+  // Enhanced chat endpoint with donations and gifts
+  app.get("/api/live-streams/:streamId/chat", async (req, res) => {
+    try {
+      const { streamId } = req.params;
+      
+      // Simulate enhanced chat with donations and gifts
+      const enhancedChats = [
+        {
+          id: "chat1",
+          userId: "viewer1",
+          username: "FashionLover",
+          avatar: "/api/placeholder/40/40",
+          message: "Love this haul! Those summer pieces are amazing 🔥",
+          timestamp: new Date(Date.now() - 120000),
+          badges: ["Regular"],
+          isSuperchat: false,
+          isDonation: false,
+          isGift: false
+        },
+        {
+          id: "chat_donation_1",
+          userId: "supporter1",
+          username: "StyleSupporter",
+          avatar: "/api/placeholder/40/40", 
+          message: "Keep creating amazing content! You inspire me daily ✨",
+          timestamp: new Date(Date.now() - 90000),
+          badges: ["Supporter", "VIP"],
+          isDonation: true,
+          amount: 25,
+          isSuperchat: false,
+          isGift: false
+        },
+        {
+          id: "chat_gift_1",
+          userId: "gift_giver1",
+          username: "GiftMaster",
+          avatar: "/api/placeholder/40/40",
+          message: "Sent 3 Roses 🌹🌹🌹 Great styling tips!",
+          timestamp: new Date(Date.now() - 60000),
+          badges: ["Gift Giver", "rare"],
+          isGift: true,
+          giftType: "3x Rose",
+          isDonation: false,
+          isSuperchat: false
+        },
+        {
+          id: "chat2",
+          userId: "viewer2", 
+          username: "TrendWatcher",
+          avatar: "/api/placeholder/40/40",
+          message: "Where did you get that jacket? Need the link!",
+          timestamp: new Date(Date.now() - 30000),
+          badges: ["Follower"],
+          isSuperchat: false,
+          isDonation: false,
+          isGift: false
+        },
+        {
+          id: "chat_superchat_1",
+          userId: "premium_user",
+          username: "PremiumFashionista",
+          avatar: "/api/placeholder/40/40",
+          message: "This is the best fashion content on the platform! Thank you for the amazing tips!",
+          timestamp: new Date(),
+          badges: ["Premium", "Top Supporter"],
+          isSuperchat: true,
+          amount: 50,
+          isDonation: false,
+          isGift: false
+        }
+      ];
+
+      res.json(enhancedChats);
+    } catch (error) {
+      console.error("Error fetching enhanced chat:", error);
+      res.status(500).json({ error: "Failed to fetch chat" });
+    }
+  });
+
   return httpServer;
 }
