@@ -140,6 +140,7 @@ function Router() {
           <Route path="/street-style-scanner" component={StreetStyleScanner} />
           <Route path="/fashion-history-timeline" component={FashionHistoryTimeline} />
           <Route path="/live-style-sessions" component={LiveStyleSessions} />
+          <Route path="/wholesale-ordering" component={WholesaleOrdering} />
           <Route path="/video-test" component={VideoTest} />
           <Route component={NotFound} />
           </Switch>

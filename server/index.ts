@@ -3,6 +3,7 @@ import { registerRoutes } from "./routes";
 import { setupVite, serveStatic, log } from "./vite";
 import { seedFashionData } from "./seedFashionData";
 import { seedAffiliateData } from "./seedAffiliateData";
+import { seedWholesaleData } from "./seedWholesaleData";
 import { ProductApiService } from "./productApiIntegrations";
 import { productAggregator } from "./productAggregationService";
 import { marketplaceService } from "./marketplaceIntegrations";
@@ -71,6 +72,14 @@ app.use((req, res, next) => {
     log("Affiliate tracking data seeded successfully");
   } catch (error) {
     log("Affiliate data seeding failed:", error);
+  }
+
+  // Seed wholesale bulk purchasing data
+  try {
+    await seedWholesaleData();
+    log("Wholesale bulk purchasing data seeded successfully");
+  } catch (error) {
+    log("Wholesale data seeding failed:", error);
   }
 
   // Expand product catalog with luxury and designer products
