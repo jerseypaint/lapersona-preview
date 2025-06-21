@@ -239,9 +239,80 @@ export default function Header({ onSearch }: HeaderProps) {
               PLATFORM GUIDE
             </Link>
             
-            <Link href="/products" className="text-sm font-medium text-gray-700 hover:text-black transition-colors duration-200 tracking-wide">
-              BROWSE ALL
-            </Link>
+            <DropdownMenu>
+              <DropdownMenuTrigger className="flex items-center space-x-1 text-sm font-medium text-gray-700 hover:text-black focus:outline-none transition-colors duration-200 tracking-wide">
+                <span>FASHION EDUCATION</span>
+                <ChevronDown className="h-3 w-3" />
+              </DropdownMenuTrigger>
+              <DropdownMenuContent className="w-64 bg-white border border-black/10 shadow-lg">
+                <DropdownMenuItem 
+                  className="hover:bg-gray-50 transition-colors duration-200 cursor-pointer"
+                  onClick={() => window.location.href = '/fashion-education'}
+                >
+                  <span className="w-full text-gray-700 hover:text-black font-medium">
+                    Education Hub
+                  </span>
+                </DropdownMenuItem>
+                <DropdownMenuSeparator />
+                <DropdownMenuItem 
+                  className="hover:bg-gray-50 transition-colors duration-200 cursor-pointer"
+                  onClick={() => window.location.href = '/fashion-education?category=brand-creation'}
+                >
+                  <span className="w-full text-gray-700 hover:text-black font-medium">
+                    Brand Creation Masterclass
+                  </span>
+                </DropdownMenuItem>
+                <DropdownMenuItem 
+                  className="hover:bg-gray-50 transition-colors duration-200 cursor-pointer"
+                  onClick={() => window.location.href = '/fashion-education?category=design-fundamentals'}
+                >
+                  <span className="w-full text-gray-700 hover:text-black font-medium">
+                    Design & Sketching
+                  </span>
+                </DropdownMenuItem>
+                <DropdownMenuItem 
+                  className="hover:bg-gray-50 transition-colors duration-200 cursor-pointer"
+                  onClick={() => window.location.href = '/fashion-education?category=monetization'}
+                >
+                  <span className="w-full text-gray-700 hover:text-black font-medium">
+                    Brand Monetization
+                  </span>
+                </DropdownMenuItem>
+                <DropdownMenuItem 
+                  className="hover:bg-gray-50 transition-colors duration-200 cursor-pointer"
+                  onClick={() => window.location.href = '/fashion-education?category=modeling'}
+                >
+                  <span className="w-full text-gray-700 hover:text-black font-medium">
+                    Modeling Career
+                  </span>
+                </DropdownMenuItem>
+                <DropdownMenuItem 
+                  className="hover:bg-gray-50 transition-colors duration-200 cursor-pointer"
+                  onClick={() => window.location.href = '/fashion-education?category=marketing'}
+                >
+                  <span className="w-full text-gray-700 hover:text-black font-medium">
+                    Marketing & Hype Creation
+                  </span>
+                </DropdownMenuItem>
+                <DropdownMenuItem 
+                  className="hover:bg-gray-50 transition-colors duration-200 cursor-pointer"
+                  onClick={() => window.location.href = '/fashion-education?category=technical-skills'}
+                >
+                  <span className="w-full text-gray-700 hover:text-black font-medium">
+                    Cutting, Sewing & Production
+                  </span>
+                </DropdownMenuItem>
+                <DropdownMenuSeparator />
+                <DropdownMenuItem 
+                  className="hover:bg-gray-50 transition-colors duration-200 cursor-pointer"
+                  onClick={() => window.location.href = '/fashion-education?tab=games'}
+                >
+                  <span className="w-full text-gray-700 hover:text-black font-medium">
+                    Educational Games
+                  </span>
+                </DropdownMenuItem>
+              </DropdownMenuContent>
+            </DropdownMenu>
           </div>
         </div>
       </div>
