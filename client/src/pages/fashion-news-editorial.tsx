@@ -349,7 +349,7 @@ export default function FashionNewsEditorial() {
                   <div className="flex items-center justify-between text-xs text-gray-500">
                     <span className="text-creator-caption">Published {article.publishedAt}</span>
                     <div className="flex items-center gap-2">
-                      <div className="w-2 h-2 bg-green-500 rounded-full animate-pulse"></div>
+                      <div className="w-2 h-2 bg-white rounded-full animate-pulse"></div>
                       <span className="text-creator-caption">Live metrics</span>
                     </div>
                   </div>
