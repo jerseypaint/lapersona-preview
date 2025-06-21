@@ -12,6 +12,7 @@ import { userInteractions } from "@shared/schema";
 import { and, eq, gte } from "drizzle-orm";
 import { premiumAffiliateSystem } from "./premiumAffiliateSystem";
 import { revenueTracker } from "./revenueTracking";
+import { trendPredictionService } from "./trendPredictionService";
 import { celebrityOutfitScanner } from "./celebrityOutfitScanner";
 import { getFromCache, setCache, clearCache, getCachedWholesaleData, setCachedWholesaleData } from "./cache";
 import fs from "fs";

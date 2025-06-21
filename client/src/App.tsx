@@ -48,6 +48,7 @@ const AIStylingAssistant = lazy(() => import("@/components/ai-styling-assistant"
 const SocialFashionChallenges = lazy(() => import("@/pages/social-fashion-challenges"));
 const GroupBuying = lazy(() => import("@/pages/group-buying"));
 const FashionInvestmentTracker = lazy(() => import("@/pages/fashion-investment-tracker"));
+const FashionCrystalBall = lazy(() => import("@/pages/fashion-crystal-ball"));
 const WeatherStyling = lazy(() => import("@/pages/weather-styling"));
 const BodyTypeAnalysis = lazy(() => import("@/pages/body-type-analysis"));
 const FashionMentorship = lazy(() => import("@/pages/fashion-mentorship"));
@@ -142,6 +143,7 @@ function Router() {
           <Route path="/fashion-history-timeline" component={FashionHistoryTimeline} />
           <Route path="/live-style-sessions" component={LiveStyleSessions} />
           <Route path="/wholesale-ordering" component={WholesaleOrdering} />
+          <Route path="/fashion-crystal-ball" component={FashionCrystalBall} />
           <Route component={NotFound} />
           </Switch>
         </Suspense>
