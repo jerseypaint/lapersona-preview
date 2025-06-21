@@ -38,6 +38,22 @@ import {
   CheckCircle
 } from 'lucide-react';
 
+interface AdvertisingRevenue {
+  adImpressions: number;
+  adClicks: number;
+  adRevenue: number;
+  creatorShare: number;
+  ctr: number;
+  rpm: number;
+}
+
+interface CreatorFundEarnings {
+  fundType: 'platform_fund' | 'brand_fund' | 'viral_bonus' | 'quality_fund';
+  amount: number;
+  criteria: string;
+  eligibilityScore: number;
+}
+
 interface CreatorPost {
   id: number;
   creatorId: string;
@@ -48,6 +64,7 @@ interface CreatorPost {
     caption: string;
     hashtags: string[];
     products: number;
+    duration?: number;
   };
   performance: {
     views: number;
@@ -59,18 +76,22 @@ interface CreatorPost {
     engagementRate: number;
     viewsPerHour: number;
     viralityScore: number;
+    watchTime: number;
+    retention: number;
   };
   earnings: {
     viewsPayment: number;
     engagementPayment: number;
     viralBonus: number;
     qualityBonus: number;
+    advertisingRevenue: AdvertisingRevenue;
+    creatorFundEarnings: CreatorFundEarnings[];
     totalEarned: number;
     projectedEarnings: number;
   };
   paymentMetrics: {
-    cpm: number; // Cost per mille (thousand views)
-    cpe: number; // Cost per engagement
+    cpm: number;
+    cpe: number;
     hourlyRate: number;
     peakPerformancePeriod: string;
   };
@@ -260,7 +281,8 @@ export default function CreatorRewardsPlatform() {
         type: 'reel',
         caption: 'Get ready with me using this amazing skincare routine! ✨ #GRWM #SkincareRoutine #GlowUp',
         hashtags: ['#GRWM', '#SkincareRoutine', '#GlowUp', '#BeautyTips'],
-        products: 5
+        products: 5,
+        duration: 90
       },
       performance: {
         views: 1247856,
@@ -271,20 +293,44 @@ export default function CreatorRewardsPlatform() {
         purchases: 234,
         engagementRate: 8.2,
         viewsPerHour: 52327,
-        viralityScore: 9.3
+        viralityScore: 9.3,
+        watchTime: 78,
+        retention: 85.4
       },
       earnings: {
         viewsPayment: 7487,
         engagementPayment: 3247,
         viralBonus: 1500,
         qualityBonus: 850,
-        totalEarned: 13084,
-        projectedEarnings: 15250
+        advertisingRevenue: {
+          adImpressions: 1247856,
+          adClicks: 18718,
+          adRevenue: 2496,
+          creatorShare: 1747,
+          ctr: 1.5,
+          rpm: 2.0
+        },
+        creatorFundEarnings: [
+          {
+            fundType: 'platform_fund',
+            amount: 2500,
+            criteria: 'Viral Content Reward (>1M views)',
+            eligibilityScore: 9.3
+          },
+          {
+            fundType: 'quality_fund',
+            amount: 850,
+            criteria: 'High Retention Rate (>80%)',
+            eligibilityScore: 8.5
+          }
+        ],
+        totalEarned: 17134,
+        projectedEarnings: 19850
       },
       paymentMetrics: {
         cpm: 6.0,
         cpe: 0.45,
-        hourlyRate: 547,
+        hourlyRate: 714,
         peakPerformancePeriod: '14:00-18:00'
       },
       timestamp: '2024-01-20T14:30:00Z',
@@ -293,7 +339,7 @@ export default function CreatorRewardsPlatform() {
         isLive: true,
         lastUpdate: '2024-01-20T16:45:00Z',
         nextPayout: '2024-01-20T20:00:00Z',
-        realTimeEarnings: 13084
+        realTimeEarnings: 17134
       }
     },
     {
@@ -302,10 +348,11 @@ export default function CreatorRewardsPlatform() {
       creatorName: 'Alex Fashion Forward',
       creatorTier: 'micro',
       content: {
-        type: 'post',
+        type: 'video',
         caption: 'Styling this vintage jacket 3 different ways! Which look is your fav? 💫',
         hashtags: ['#StyleChallenge', '#VintageFashion', '#OOTD'],
-        products: 3
+        products: 3,
+        duration: 180
       },
       performance: {
         views: 156789,
@@ -316,20 +363,44 @@ export default function CreatorRewardsPlatform() {
         purchases: 67,
         engagementRate: 9.6,
         viewsPerHour: 6533,
-        viralityScore: 7.8
+        viralityScore: 7.8,
+        watchTime: 145,
+        retention: 80.6
       },
       earnings: {
         viewsPayment: 627,
         engagementPayment: 586,
         viralBonus: 100,
         qualityBonus: 75,
-        totalEarned: 1388,
-        projectedEarnings: 1650
+        advertisingRevenue: {
+          adImpressions: 156789,
+          adClicks: 1881,
+          adRevenue: 314,
+          creatorShare: 220,
+          ctr: 1.2,
+          rpm: 2.0
+        },
+        creatorFundEarnings: [
+          {
+            fundType: 'platform_fund',
+            amount: 400,
+            criteria: 'Quality Content Bonus (>100K views)',
+            eligibilityScore: 7.8
+          },
+          {
+            fundType: 'brand_fund',
+            amount: 250,
+            criteria: 'Fashion Brand Partnership Pool',
+            eligibilityScore: 8.2
+          }
+        ],
+        totalEarned: 2258,
+        projectedEarnings: 2650
       },
       paymentMetrics: {
         cpm: 4.0,
         cpe: 0.27,
-        hourlyRate: 87,
+        hourlyRate: 94,
         peakPerformancePeriod: '10:00-14:00'
       },
       timestamp: '2024-01-20T10:15:00Z',
@@ -338,7 +409,7 @@ export default function CreatorRewardsPlatform() {
         isLive: true,
         lastUpdate: '2024-01-20T16:30:00Z',
         nextPayout: '2024-01-20T18:00:00Z',
-        realTimeEarnings: 1388
+        realTimeEarnings: 2258
       }
     }
   ];
@@ -520,15 +591,17 @@ export default function CreatorRewardsPlatform() {
     );
   };
 
-  const LiveEarningsTracker = () => {
-    const [currentEarnings, setCurrentEarnings] = useState(14472);
+  const AdvertisingRevenueTracker = () => {
+    const [adRevenue, setAdRevenue] = useState(4967);
+    const [creatorFunds, setCreatorFunds] = useState(8750);
     const [isTracking, setIsTracking] = useState(true);
 
     useEffect(() => {
       if (isTracking) {
         const interval = setInterval(() => {
-          setCurrentEarnings(prev => prev + Math.random() * 15);
-        }, 2000);
+          setAdRevenue(prev => prev + Math.random() * 8);
+          setCreatorFunds(prev => prev + Math.random() * 12);
+        }, 3000);
         return () => clearInterval(interval);
       }
     }, [isTracking]);
@@ -537,7 +610,7 @@ export default function CreatorRewardsPlatform() {
       <Card className="border border-gray-200 dark:border-gray-800">
         <CardHeader>
           <div className="flex items-center justify-between">
-            <CardTitle className="text-black dark:text-white">Live Earnings Tracker</CardTitle>
+            <CardTitle className="text-black dark:text-white">Ad Revenue & Creator Funds</CardTitle>
             <div className="flex items-center gap-2">
               <div className="w-2 h-2 bg-green-500 rounded-full animate-pulse"></div>
               <span className="text-xs text-green-500">LIVE</span>
@@ -545,35 +618,75 @@ export default function CreatorRewardsPlatform() {
           </div>
         </CardHeader>
         <CardContent className="space-y-4">
-          <div className="text-center">
-            <p className="text-4xl font-bold text-green-600 dark:text-green-400">
-              ${currentEarnings.toFixed(2)}
-            </p>
-            <p className="text-sm text-gray-600 dark:text-gray-400">Real-time earnings today</p>
+          <div className="grid grid-cols-2 gap-4">
+            <div className="text-center">
+              <p className="text-2xl font-bold text-blue-600 dark:text-blue-400">
+                ${adRevenue.toFixed(2)}
+              </p>
+              <p className="text-sm text-gray-600 dark:text-gray-400">Ad Revenue Share</p>
+              <p className="text-xs text-blue-500">65% creator share</p>
+            </div>
+            <div className="text-center">
+              <p className="text-2xl font-bold text-purple-600 dark:text-purple-400">
+                ${creatorFunds.toFixed(2)}
+              </p>
+              <p className="text-sm text-gray-600 dark:text-gray-400">Creator Fund Pools</p>
+              <p className="text-xs text-purple-500">4 active funds</p>
+            </div>
           </div>
           
-          <div className="grid grid-cols-2 gap-4 text-sm">
-            <div className="bg-blue-50 dark:bg-blue-900/20 p-3 rounded-lg">
-              <p className="text-blue-600 dark:text-blue-400 font-medium">Views Payment</p>
-              <p className="text-lg font-bold text-black dark:text-white">$8,234</p>
-              <p className="text-xs text-gray-600 dark:text-gray-400">+$12.50/min</p>
+          <div className="space-y-3 text-sm">
+            <div className="bg-green-50 dark:bg-green-900/20 p-3 rounded-lg">
+              <div className="flex justify-between items-center">
+                <span className="text-green-600 dark:text-green-400 font-medium">Platform Fund</span>
+                <span className="font-bold text-black dark:text-white">$3,250</span>
+              </div>
+              <p className="text-xs text-gray-600 dark:text-gray-400 mt-1">
+                Viral content rewards (&gt;1M views)
+              </p>
             </div>
-            <div className="bg-purple-50 dark:bg-purple-900/20 p-3 rounded-lg">
-              <p className="text-purple-600 dark:text-purple-400 font-medium">Engagement</p>
-              <p className="text-lg font-bold text-black dark:text-white">$4,833</p>
-              <p className="text-xs text-gray-600 dark:text-gray-400">+$8.25/min</p>
+            
+            <div className="bg-blue-50 dark:bg-blue-900/20 p-3 rounded-lg">
+              <div className="flex justify-between items-center">
+                <span className="text-blue-600 dark:text-blue-400 font-medium">Quality Fund</span>
+                <span className="font-bold text-black dark:text-white">$2,150</span>
+              </div>
+              <p className="text-xs text-gray-600 dark:text-gray-400 mt-1">
+                High retention rate bonuses (>80%)
+              </p>
+            </div>
+
+            <div className="bg-yellow-50 dark:bg-yellow-900/20 p-3 rounded-lg">
+              <div className="flex justify-between items-center">
+                <span className="text-yellow-600 dark:text-yellow-400 font-medium">Brand Fund</span>
+                <span className="font-bold text-black dark:text-white">$1,950</span>
+              </div>
+              <p className="text-xs text-gray-600 dark:text-gray-400 mt-1">
+                Fashion brand partnership pool
+              </p>
+            </div>
+
+            <div className="bg-red-50 dark:bg-red-900/20 p-3 rounded-lg">
+              <div className="flex justify-between items-center">
+                <span className="text-red-600 dark:text-red-400 font-medium">Viral Bonus</span>
+                <span className="font-bold text-black dark:text-white">$1,400</span>
+              </div>
+              <p className="text-xs text-gray-600 dark:text-gray-400 mt-1">
+                Trending content multipliers
+              </p>
             </div>
           </div>
 
-          <div className="space-y-2">
+          <div className="bg-gray-50 dark:bg-gray-900/50 p-3 rounded-lg">
             <div className="flex justify-between items-center">
-              <span className="text-sm text-gray-600 dark:text-gray-400">Viral Bonus Pool</span>
-              <span className="text-sm font-medium text-yellow-600 dark:text-yellow-400">$1,405</span>
+              <span className="text-sm font-medium text-black dark:text-white">Total Available:</span>
+              <span className="text-lg font-bold text-green-600 dark:text-green-400">
+                ${(adRevenue + creatorFunds).toFixed(2)}
+              </span>
             </div>
-            <div className="w-full bg-gray-200 dark:bg-gray-700 rounded-full h-2">
-              <div className="bg-yellow-500 h-2 rounded-full w-3/4 animate-pulse"></div>
-            </div>
-            <p className="text-xs text-gray-600 dark:text-gray-400">Trending threshold: 75% reached</p>
+            <p className="text-xs text-gray-600 dark:text-gray-400 mt-1">
+              Updated every 24 hours • Next distribution in 18h 42m
+            </p>
           </div>
         </CardContent>
       </Card>
@@ -587,13 +700,13 @@ export default function CreatorRewardsPlatform() {
           <CardContent className="p-4">
             <div className="flex items-center justify-between">
               <div>
-                <p className="text-sm text-gray-600 dark:text-gray-400">Today's Earnings</p>
-                <p className="text-2xl font-bold text-black dark:text-white">$14,472</p>
-                <p className="text-xs text-green-500">+347% vs yesterday</p>
+                <p className="text-sm text-gray-600 dark:text-gray-400">Ad Revenue Share</p>
+                <p className="text-2xl font-bold text-black dark:text-white">$4,967</p>
+                <p className="text-xs text-blue-500">65% creator cut</p>
               </div>
               <div className="relative">
-                <Wallet className="h-8 w-8 text-green-500" />
-                <div className="absolute -top-1 -right-1 w-3 h-3 bg-green-500 rounded-full animate-pulse"></div>
+                <DollarSign className="h-8 w-8 text-blue-500" />
+                <div className="absolute -top-1 -right-1 w-3 h-3 bg-blue-500 rounded-full animate-pulse"></div>
               </div>
             </div>
           </CardContent>
@@ -603,11 +716,11 @@ export default function CreatorRewardsPlatform() {
           <CardContent className="p-4">
             <div className="flex items-center justify-between">
               <div>
-                <p className="text-sm text-gray-600 dark:text-gray-400">Live Performance</p>
-                <p className="text-2xl font-bold text-black dark:text-white">52K/hr</p>
-                <p className="text-xs text-blue-500">Views per hour</p>
+                <p className="text-sm text-gray-600 dark:text-gray-400">Creator Fund Pools</p>
+                <p className="text-2xl font-bold text-black dark:text-white">$8,750</p>
+                <p className="text-xs text-purple-500">4 active funds</p>
               </div>
-              <Eye className="h-8 w-8 text-blue-500" />
+              <Coins className="h-8 w-8 text-purple-500" />
             </div>
           </CardContent>
         </Card>
@@ -616,11 +729,11 @@ export default function CreatorRewardsPlatform() {
           <CardContent className="p-4">
             <div className="flex items-center justify-between">
               <div>
-                <p className="text-sm text-gray-600 dark:text-gray-400">Engagement Rate</p>
-                <p className="text-2xl font-bold text-black dark:text-white">8.7%</p>
-                <p className="text-xs text-purple-500">Above average</p>
+                <p className="text-sm text-gray-600 dark:text-gray-400">Performance Bonus</p>
+                <p className="text-2xl font-bold text-black dark:text-white">$3,350</p>
+                <p className="text-xs text-yellow-500">Quality + viral</p>
               </div>
-              <Heart className="h-8 w-8 text-purple-500" />
+              <Trophy className="h-8 w-8 text-yellow-500" />
             </div>
           </CardContent>
         </Card>
@@ -629,11 +742,11 @@ export default function CreatorRewardsPlatform() {
           <CardContent className="p-4">
             <div className="flex items-center justify-between">
               <div>
-                <p className="text-sm text-gray-600 dark:text-gray-400">Next Payout</p>
-                <p className="text-2xl font-bold text-black dark:text-white">3h 42m</p>
-                <p className="text-xs text-orange-500">$14,472 pending</p>
+                <p className="text-sm text-gray-600 dark:text-gray-400">Total Earnings</p>
+                <p className="text-2xl font-bold text-black dark:text-white">$19,392</p>
+                <p className="text-xs text-green-500">Daily total</p>
               </div>
-              <Clock className="h-8 w-8 text-orange-500" />
+              <Wallet className="h-8 w-8 text-green-500" />
             </div>
           </CardContent>
         </Card>
@@ -669,7 +782,7 @@ export default function CreatorRewardsPlatform() {
                     </div>
                   </div>
                   
-                  <div className="grid grid-cols-4 gap-3 text-sm">
+                  <div className="grid grid-cols-4 gap-3 text-sm mb-3">
                     <div className="text-center">
                       <p className="text-gray-600 dark:text-gray-400">Views</p>
                       <p className="font-medium text-black dark:text-white">{(post.performance.views / 1000).toFixed(0)}K</p>
@@ -679,13 +792,44 @@ export default function CreatorRewardsPlatform() {
                       <p className="font-medium text-black dark:text-white">{post.performance.engagementRate}%</p>
                     </div>
                     <div className="text-center">
-                      <p className="text-gray-600 dark:text-gray-400">CPM</p>
-                      <p className="font-medium text-black dark:text-white">${post.paymentMetrics.cpm}</p>
+                      <p className="text-gray-600 dark:text-gray-400">Ad RPM</p>
+                      <p className="font-medium text-black dark:text-white">${post.earnings.advertisingRevenue.rpm}</p>
                     </div>
                     <div className="text-center">
-                      <p className="text-gray-600 dark:text-gray-400">Viral Score</p>
-                      <p className="font-medium text-black dark:text-white">{post.performance.viralityScore}/10</p>
+                      <p className="text-gray-600 dark:text-gray-400">Retention</p>
+                      <p className="font-medium text-black dark:text-white">{post.performance.retention}%</p>
                     </div>
+                  </div>
+
+                  <div className="space-y-2">
+                    <div className="bg-blue-50 dark:bg-blue-900/20 p-2 rounded-lg">
+                      <div className="flex justify-between items-center">
+                        <span className="text-xs text-blue-600 dark:text-blue-400">Ad Revenue Share:</span>
+                        <span className="text-xs font-medium text-black dark:text-white">
+                          ${post.earnings.advertisingRevenue.creatorShare}
+                        </span>
+                      </div>
+                      <p className="text-xs text-gray-600 dark:text-gray-400">
+                        {post.earnings.advertisingRevenue.adImpressions.toLocaleString()} impressions • 
+                        {post.earnings.advertisingRevenue.ctr}% CTR
+                      </p>
+                    </div>
+
+                    {post.earnings.creatorFundEarnings.map((fund, index) => (
+                      <div key={index} className="bg-purple-50 dark:bg-purple-900/20 p-2 rounded-lg">
+                        <div className="flex justify-between items-center">
+                          <span className="text-xs text-purple-600 dark:text-purple-400">
+                            {fund.fundType.replace('_', ' ').toUpperCase()}:
+                          </span>
+                          <span className="text-xs font-medium text-black dark:text-white">
+                            ${fund.amount}
+                          </span>
+                        </div>
+                        <p className="text-xs text-gray-600 dark:text-gray-400">
+                          {fund.criteria} • Score: {fund.eligibilityScore}/10
+                        </p>
+                      </div>
+                    ))}
                   </div>
 
                   {post.liveTracking.isLive && (
@@ -694,7 +838,7 @@ export default function CreatorRewardsPlatform() {
                         <div className="flex items-center gap-2">
                           <div className="w-2 h-2 bg-green-500 rounded-full animate-pulse"></div>
                           <span className="text-xs text-green-600 dark:text-green-400">
-                            Earning ${post.paymentMetrics.hourlyRate}/hour
+                            Live earnings: ${post.paymentMetrics.hourlyRate}/hour
                           </span>
                         </div>
                         <span className="text-xs text-gray-600 dark:text-gray-400">
@@ -709,7 +853,7 @@ export default function CreatorRewardsPlatform() {
           </CardContent>
         </Card>
 
-        <LiveEarningsTracker />
+        <AdvertisingRevenueTracker />
       </div>
     </div>
   );
