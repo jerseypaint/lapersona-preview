@@ -208,12 +208,164 @@ export default function FashionEducation() {
     }
   ];
 
+  const monetizationModules = [
+    {
+      id: 1,
+      title: 'Revenue Streams Analysis',
+      description: 'Identify and develop multiple income sources for your brand',
+      type: 'interactive',
+      duration: '50 min',
+      completed: false,
+      locked: false,
+      icon: DollarSign,
+      games: ['Revenue Calculator', 'Pricing Strategy Game', 'Profit Margin Optimizer']
+    },
+    {
+      id: 2,
+      title: 'E-commerce Mastery',
+      description: 'Build and optimize online sales channels',
+      type: 'workshop',
+      duration: '75 min',
+      completed: false,
+      locked: false,
+      icon: Globe,
+      games: ['Store Builder Simulator', 'Conversion Rate Game', 'SEO Fashion Challenge']
+    },
+    {
+      id: 3,
+      title: 'Wholesale & B2B Sales',
+      description: 'Master wholesale pricing and retailer relationships',
+      type: 'course',
+      duration: '65 min',
+      completed: false,
+      locked: false,
+      icon: Briefcase,
+      games: ['Wholesale Negotiation Sim', 'Volume Pricing Quiz', 'Retailer Matching Game']
+    }
+  ];
+
+  const modelingModules = [
+    {
+      id: 1,
+      title: 'Portfolio Development',
+      description: 'Create a professional modeling portfolio and comp cards',
+      type: 'interactive',
+      duration: '60 min',
+      completed: false,
+      locked: false,
+      icon: Camera,
+      games: ['Photo Selection Tool', 'Comp Card Designer', 'Portfolio Analyzer']
+    },
+    {
+      id: 2,
+      title: 'Runway & Posing Techniques',
+      description: 'Master runway walking and professional posing',
+      type: 'video',
+      duration: '45 min',
+      completed: false,
+      locked: false,
+      icon: Play,
+      games: ['Pose Practice Game', 'Runway Rhythm Challenge', 'Expression Trainer']
+    },
+    {
+      id: 3,
+      title: 'Agency & Casting Process',
+      description: 'Navigate model agencies and casting calls successfully',
+      type: 'course',
+      duration: '55 min',
+      completed: false,
+      locked: false,
+      icon: Users,
+      games: ['Agency Finder Tool', 'Casting Call Simulator', 'Contract Analyzer']
+    }
+  ];
+
+  const marketingModules = [
+    {
+      id: 1,
+      title: 'Social Media Strategy',
+      description: 'Build viral fashion content and grow your following',
+      type: 'workshop',
+      duration: '70 min',
+      completed: false,
+      locked: false,
+      icon: Megaphone,
+      games: ['Content Calendar Builder', 'Hashtag Strategy Game', 'Viral Content Creator']
+    },
+    {
+      id: 2,
+      title: 'Influencer Partnerships',
+      description: 'Collaborate with influencers and create hype campaigns',
+      type: 'interactive',
+      duration: '55 min',
+      completed: false,
+      locked: false,
+      icon: Users,
+      games: ['Influencer Matcher', 'Campaign ROI Calculator', 'Collaboration Simulator']
+    },
+    {
+      id: 3,
+      title: 'PR & Media Relations',
+      description: 'Get press coverage and manage brand reputation',
+      type: 'course',
+      duration: '65 min',
+      completed: false,
+      locked: false,
+      icon: Sparkles,
+      games: ['Press Kit Builder', 'Media Pitch Game', 'Crisis Management Sim']
+    }
+  ];
+
+  const technicalSkillsModules = [
+    {
+      id: 1,
+      title: 'Pattern Making Fundamentals',
+      description: 'Create and modify patterns for various garment types',
+      type: 'interactive',
+      duration: '90 min',
+      completed: false,
+      locked: false,
+      icon: Ruler,
+      games: ['Pattern Drafting Tool', 'Size Grading Game', 'Fit Adjustment Simulator']
+    },
+    {
+      id: 2,
+      title: 'Cutting & Construction',
+      description: 'Master fabric cutting and garment assembly techniques',
+      type: 'video',
+      duration: '85 min',
+      completed: false,
+      locked: false,
+      icon: Scissors,
+      games: ['Virtual Cutting Board', 'Seam Selection Quiz', 'Construction Sequence Game']
+    },
+    {
+      id: 3,
+      title: 'Fashion CAD Software',
+      description: 'Use professional design software for technical drawings',
+      type: 'interactive',
+      duration: '80 min',
+      completed: false,
+      locked: false,
+      icon: PenTool,
+      games: ['CAD Drawing Challenge', 'Tech Pack Creator', '3D Visualization Tool']
+    }
+  ];
+
   const getCurrentModules = () => {
     switch (selectedCategory) {
       case 'brand-creation':
         return brandCreationModules;
       case 'design-fundamentals':
         return designFundamentalsModules;
+      case 'monetization':
+        return monetizationModules;
+      case 'modeling':
+        return modelingModules;
+      case 'marketing':
+        return marketingModules;
+      case 'technical-skills':
+        return technicalSkillsModules;
       default:
         return brandCreationModules.slice(0, 3);
     }
