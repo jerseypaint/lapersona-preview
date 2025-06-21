@@ -462,13 +462,13 @@ export default function CreatorUpload() {
       <div className="sticky top-0 z-50 bg-black/80 backdrop-blur-xl border-b border-gray-800">
         <div className="flex items-center justify-between p-4">
           <div className="flex items-center gap-4">
-            <h1 className="text-xl font-bold">Creator Studio</h1>
+            <h1 className="text-creator-title">Creator Studio</h1>
             <Badge className="bg-green-500 text-black">LIVE</Badge>
           </div>
           <div className="flex items-center gap-3">
             <div className="text-right">
-              <p className="text-xs text-gray-400">Today's Earnings</p>
-              <p className="text-lg font-bold text-green-400">${liveEarnings.toFixed(2)}</p>
+              <p className="text-creator-caption text-gray-400">Today's Earnings</p>
+              <p className="text-earnings text-lg text-green-400">${liveEarnings.toFixed(2)}</p>
             </div>
             <Button
               size="sm"
@@ -504,7 +504,7 @@ export default function CreatorUpload() {
                 onClick={() => setActiveView(view)}
               >
                 <Icon className={`h-5 w-5 ${color}`} />
-                <span className="ml-3 hidden lg:block">{label}</span>
+                <span className="ml-3 hidden lg:block text-creator-body">{label}</span>
               </Button>
             ))}
           </div>
@@ -553,8 +553,8 @@ export default function CreatorUpload() {
                     <div className="flex items-center gap-2">
                       <div className="w-8 h-8 bg-gradient-to-r from-purple-500 to-pink-500 rounded-full"></div>
                       <div>
-                        <p className="font-medium text-sm">{post.creator}</p>
-                        <p className="text-xs text-gray-400">{post.time} ago</p>
+                        <p className="text-creator-body font-medium">{post.creator}</p>
+                        <p className="text-creator-caption text-gray-400">{post.time} ago</p>
                       </div>
                     </div>
                     <Button variant="ghost" size="sm">
@@ -583,13 +583,13 @@ export default function CreatorUpload() {
                       <div className="bg-black/60 backdrop-blur-sm rounded-full px-2 py-1">
                         <div className="flex items-center gap-1">
                           <Eye className="h-3 w-3" />
-                          <span className="text-xs font-medium">{post.views}</span>
+                          <span className="text-metrics text-xs">{post.views}</span>
                         </div>
                       </div>
                       <div className="bg-green-500/80 backdrop-blur-sm rounded-full px-2 py-1">
                         <div className="flex items-center gap-1">
                           <DollarSign className="h-3 w-3" />
-                          <span className="text-xs font-bold text-black">{post.earnings}</span>
+                          <span className="text-earnings text-xs text-black">{post.earnings}</span>
                         </div>
                       </div>
                     </div>
