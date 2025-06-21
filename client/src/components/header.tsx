@@ -96,6 +96,14 @@ export default function Header({ onSearch }: HeaderProps) {
       { name: "Market Intelligence", path: "/market-intelligence" },
       { name: "Ad Dashboard", path: "/advertising-dashboard" },
       { name: "Revenue Optimization", path: "/revenue-optimization" },
+    ],
+    "Editorial & Media": [
+      { name: "Fashion Editorial Hub", path: "/fashion-news-editorial" },
+      { name: "News Dashboard", path: "/fashion-news-editorial?tab=dashboard" },
+      { name: "Article Analytics", path: "/fashion-news-editorial?tab=analytics" },
+      { name: "Writer Studio", path: "/fashion-news-editorial?tab=writer" },
+      { name: "Beauty Reviews", path: "/fashion-news-editorial?category=beauty" },
+      { name: "Runway Coverage", path: "/fashion-news-editorial?category=runway" },
     ]
   };
 

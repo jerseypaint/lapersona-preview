@@ -60,6 +60,7 @@ const BrandCreatorMarketplace = lazy(() => import("@/pages/brand-creator-marketp
 const StoryCommerce = lazy(() => import("@/pages/story-commerce"));
 const CreatorRewardsPlatform = lazy(() => import("@/pages/creator-rewards-platform"));
 const CreatorUpload = lazy(() => import("@/pages/creator-upload"));
+const FashionNewsEditorial = lazy(() => import("@/pages/fashion-news-editorial"));
 
 // Loading component for Suspense
 const LoadingSpinner = () => (
@@ -152,6 +153,7 @@ function Router() {
           <Route path="/story-commerce" component={StoryCommerce} />
           <Route path="/creator-rewards-platform" component={CreatorRewardsPlatform} />
           <Route path="/creator-upload" component={CreatorUpload} />
+          <Route path="/fashion-news-editorial" component={FashionNewsEditorial} />
           <Route component={NotFound} />
           </Switch>
         </Suspense>
