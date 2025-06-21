@@ -203,7 +203,7 @@ export default function FashionEducation() {
       duration: '40 min',
       completed: false,
       locked: false,
-      icon: Package,
+      icon: Shirt,
       games: ['Fabric Detective', 'Texture Matching', 'Care Label Quiz']
     }
   ];
