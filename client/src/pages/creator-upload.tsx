@@ -574,39 +574,136 @@ export default function CreatorUpload() {
     </div>
   );
 
-  return (
-    <div className="min-h-screen bg-white dark:bg-black p-6">
-      <div className="max-w-7xl mx-auto">
-        <div className="mb-8">
-          <h1 className="text-4xl font-bold text-black dark:text-white mb-2">Creator Studio</h1>
-          <p className="text-gray-600 dark:text-gray-400">Upload content and start earning immediately with our advanced monetization system</p>
+  // Content Editor View - Similar to TikTok/Instagram editing but enhanced
+  const ContentEditorView = () => (
+    <div className="fixed inset-0 bg-black z-50">
+      <div className="flex h-full">
+        {/* Main Edit Area */}
+        <div className="flex-1 flex items-center justify-center">
+          <div className="w-80 h-[600px] bg-gray-900 rounded-lg overflow-hidden relative">
+            <div className="w-full h-full bg-gradient-to-br from-purple-900 via-pink-900 to-blue-900 flex items-center justify-center">
+              <div className="text-center text-white">
+                <Video className="h-16 w-16 mx-auto mb-4" />
+                <p className="text-lg">Your Content</p>
+                <p className="text-sm text-white/60">Ready for editing</p>
+              </div>
+            </div>
+            
+            {/* Live Earnings Preview */}
+            <div className="absolute top-4 right-4 bg-green-500 rounded-full px-3 py-1">
+              <div className="flex items-center gap-1">
+                <DollarSign className="h-3 w-3 text-black" />
+                <span className="text-xs font-bold text-black">${metrics.estimatedEarnings.toFixed(0)}</span>
+              </div>
+            </div>
+          </div>
         </div>
 
-        <Tabs value={selectedTab} onValueChange={setSelectedTab} className="w-full">
-          <TabsList className="grid w-full grid-cols-2 bg-gray-100 dark:bg-gray-800">
-            <TabsTrigger 
-              value="upload" 
-              className="text-black dark:text-white data-[state=active]:bg-black data-[state=active]:text-white dark:data-[state=active]:bg-white dark:data-[state=active]:text-black"
+        {/* Right Panel - Edit Tools */}
+        <div className="w-80 bg-gray-900 p-4 space-y-4 overflow-y-auto">
+          <div className="flex items-center justify-between">
+            <Button 
+              variant="ghost" 
+              size="sm" 
+              onClick={() => setActiveView('feed')}
+              className="text-white"
             >
-              Upload Content
-            </TabsTrigger>
-            <TabsTrigger 
-              value="earnings" 
-              className="text-black dark:text-white data-[state=active]:bg-black data-[state=active]:text-white dark:data-[state=active]:bg-white dark:data-[state=active]:text-black"
+              <ChevronLeft className="h-4 w-4 mr-1" />
+              Back
+            </Button>
+            <Button 
+              size="sm" 
+              className="bg-white text-black"
+              onClick={handlePublish}
             >
-              Live Earnings
-            </TabsTrigger>
-          </TabsList>
+              Publish
+            </Button>
+          </div>
 
-          <TabsContent value="upload" className="mt-6">
-            <ContentUploadForm />
-          </TabsContent>
+          {/* Caption */}
+          <div>
+            <Label className="text-white text-sm">Caption</Label>
+            <Textarea
+              value={caption}
+              onChange={(e) => setCaption(e.target.value)}
+              placeholder="Write something amazing..."
+              className="mt-2 bg-black border-gray-700 text-white"
+              rows={3}
+            />
+          </div>
 
-          <TabsContent value="earnings" className="mt-6">
-            <LiveEarningsTracker />
-          </TabsContent>
-        </Tabs>
+          {/* Hashtags */}
+          <div>
+            <Label className="text-white text-sm">Hashtags</Label>
+            <Input
+              value={hashtags}
+              onChange={(e) => setHashtags(e.target.value)}
+              placeholder="#fashion #style #ootd"
+              className="mt-2 bg-black border-gray-700 text-white"
+            />
+          </div>
+
+          {/* Content Category */}
+          <div>
+            <Label className="text-white text-sm">Category</Label>
+            <Select value={contentCategory} onValueChange={setContentCategory}>
+              <SelectTrigger className="mt-2 bg-black border-gray-700 text-white">
+                <SelectValue />
+              </SelectTrigger>
+              <SelectContent className="bg-black border-gray-700">
+                <SelectItem value="fashion">Fashion & Style</SelectItem>
+                <SelectItem value="beauty">Beauty & Makeup</SelectItem>
+                <SelectItem value="luxury">Luxury Fashion</SelectItem>
+                <SelectItem value="streetwear">Streetwear</SelectItem>
+              </SelectContent>
+            </Select>
+          </div>
+
+          {/* Earnings Breakdown */}
+          <div className="bg-black rounded-lg p-4">
+            <h3 className="text-white font-bold mb-3">Earnings Prediction</h3>
+            <div className="space-y-2 text-sm">
+              <div className="flex justify-between">
+                <span className="text-gray-400">Views Payment:</span>
+                <span className="text-green-400">${metrics.adRevenue.toFixed(2)}</span>
+              </div>
+              <div className="flex justify-between">
+                <span className="text-gray-400">Creator Fund:</span>
+                <span className="text-purple-400">${metrics.creatorFundBonus.toFixed(2)}</span>
+              </div>
+              <div className="flex justify-between">
+                <span className="text-gray-400">Engagement:</span>
+                <span className="text-yellow-400">${metrics.engagementBonus.toFixed(2)}</span>
+              </div>
+              <hr className="border-gray-700" />
+              <div className="flex justify-between font-bold">
+                <span className="text-white">Total:</span>
+                <span className="text-green-400">${metrics.estimatedEarnings.toFixed(2)}</span>
+              </div>
+            </div>
+          </div>
+
+          {/* Monetization Toggle */}
+          <div className="bg-blue-900/30 rounded-lg p-4">
+            <div className="flex items-center justify-between mb-2">
+              <Label className="text-blue-400">Enable Monetization</Label>
+              <Switch checked={enableMonetization} onCheckedChange={setEnableMonetization} />
+            </div>
+            <p className="text-xs text-gray-400">Earn from ads, creator funds, and performance bonuses</p>
+          </div>
+        </div>
       </div>
     </div>
   );
+
+  // Main render logic based on activeView
+  if (activeView === 'camera') {
+    return <CameraView />;
+  }
+
+  if (showEditor || activeView === 'editor') {
+    return <ContentEditorView />;
+  }
+
+  return <SocialFeedView />;
 }
