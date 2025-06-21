@@ -1,4 +1,4 @@
-import { useState, useRef } from 'react';
+import { useState, useRef, useEffect } from 'react';
 import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
 import { Button } from '@/components/ui/button';
 import { Badge } from '@/components/ui/badge';
@@ -26,7 +26,45 @@ import {
   Coins,
   Star,
   Flame,
-  Play
+  Play,
+  Plus,
+  Send,
+  Sparkles,
+  Wand2,
+  Layers,
+  Filter,
+  Mic,
+  Music,
+  Palette,
+  Hash,
+  AtSign,
+  MapPin,
+  Users,
+  Globe,
+  Lock,
+  Lightning,
+  Rocket,
+  Crown,
+  Diamond,
+  Infinity,
+  ArrowRight,
+  Circle,
+  Square,
+  Triangle,
+  X,
+  ChevronLeft,
+  ChevronRight,
+  MoreHorizontal,
+  Share,
+  Download,
+  Copy,
+  Bookmark,
+  MessageCircle,
+  UserPlus,
+  Settings,
+  Maximize2,
+  Minimize2,
+  RefreshCw
 } from 'lucide-react';
 
 interface ContentMetrics {
@@ -38,23 +76,44 @@ interface ContentMetrics {
 }
 
 export default function CreatorUpload() {
-  const [selectedTab, setSelectedTab] = useState('upload');
+  const [activeView, setActiveView] = useState('feed');
   const [contentType, setContentType] = useState('reel');
   const [uploadedFile, setUploadedFile] = useState<File | null>(null);
+  const [isRecording, setIsRecording] = useState(false);
+  const [recordingDuration, setRecordingDuration] = useState(0);
   const [caption, setCaption] = useState('');
   const [hashtags, setHashtags] = useState('');
-  const [productTags, setProductTags] = useState<string[]>([]);
+  const [selectedFilters, setSelectedFilters] = useState<string[]>([]);
+  const [selectedMusic, setSelectedMusic] = useState('');
   const [enableMonetization, setEnableMonetization] = useState(true);
   const [contentCategory, setContentCategory] = useState('fashion');
-  const [targetAudience, setTargetAudience] = useState('general');
-  const [scheduledPost, setScheduledPost] = useState(false);
+  const [showEarningsPreview, setShowEarningsPreview] = useState(false);
+  const [liveEarnings, setLiveEarnings] = useState(247.82);
+  const [showEditor, setShowEditor] = useState(false);
   const fileInputRef = useRef<HTMLInputElement>(null);
   const { toast } = useToast();
+
+  useEffect(() => {
+    let interval: NodeJS.Timeout;
+    if (isRecording) {
+      interval = setInterval(() => {
+        setRecordingDuration(prev => prev + 1);
+      }, 1000);
+    }
+    return () => clearInterval(interval);
+  }, [isRecording]);
+
+  useEffect(() => {
+    const interval = setInterval(() => {
+      setLiveEarnings(prev => prev + Math.random() * 2.5);
+    }, 3000);
+    return () => clearInterval(interval);
+  }, []);
 
   const calculateEarnings = (): ContentMetrics => {
     const baseViews = contentType === 'reel' ? 150000 : contentType === 'video' ? 250000 : 80000;
     const hashtagMultiplier = hashtags.split('#').length > 5 ? 1.3 : 1.0;
-    const productMultiplier = productTags.length > 0 ? 1.5 : 1.0;
+    const productMultiplier = hashtags.includes('#product') ? 1.5 : 1.0;
     const categoryMultiplier = contentCategory === 'fashion' ? 1.8 : contentCategory === 'beauty' ? 1.6 : 1.2;
     
     const estimatedViews = Math.round(baseViews * hashtagMultiplier * productMultiplier * categoryMultiplier);
@@ -82,328 +141,436 @@ export default function CreatorUpload() {
     }
   };
 
+  const startRecording = () => {
+    setIsRecording(true);
+    setRecordingDuration(0);
+    toast({
+      title: "Recording Started",
+      description: "Creating your fashion content...",
+    });
+  };
+
+  const stopRecording = () => {
+    setIsRecording(false);
+    setUploadedFile(new File([], `recorded_${Date.now()}.mp4`));
+    toast({
+      title: "Recording Complete",
+      description: "Your content is ready for editing",
+    });
+  };
+
   const handlePublish = () => {
     if (!uploadedFile) {
       toast({
-        title: "Upload Required",
-        description: "Please upload your content first",
+        title: "Content Required",
+        description: "Record or upload content first",
         variant: "destructive",
       });
       return;
     }
 
     const metrics = calculateEarnings();
+    setActiveView('published');
     toast({
-      title: "Content Published!",
-      description: `Your content is live and earning money. Estimated: $${metrics.estimatedEarnings.toFixed(2)}`,
+      title: "Live & Earning!",
+      description: `${metrics.estimatedViews.toLocaleString()} views • $${metrics.estimatedEarnings.toFixed(2)} earned`,
     });
+  };
+
+  const formatTime = (seconds: number) => {
+    const mins = Math.floor(seconds / 60);
+    const secs = seconds % 60;
+    return `${mins}:${secs.toString().padStart(2, '0')}`;
   };
 
   const metrics = calculateEarnings();
 
-  const ContentUploadForm = () => (
-    <div className="space-y-6">
-      <Card className="border border-gray-200 dark:border-gray-800">
-        <CardHeader>
-          <CardTitle className="text-black dark:text-white">Upload Your Content</CardTitle>
-          <p className="text-gray-600 dark:text-gray-400">Start earning immediately with our monetization system</p>
-        </CardHeader>
-        <CardContent className="space-y-6">
-          <div>
-            <Label className="text-black dark:text-white mb-3 block">Content Type</Label>
-            <div className="grid grid-cols-3 gap-3">
+  // Revolutionary Camera Interface - Similar to TikTok/Instagram but Better
+  const CameraView = () => (
+    <div className="fixed inset-0 bg-black z-50 flex flex-col">
+      {/* Header Controls */}
+      <div className="absolute top-0 left-0 right-0 z-10 p-4 bg-gradient-to-b from-black/50 to-transparent">
+        <div className="flex items-center justify-between">
+          <Button 
+            variant="ghost" 
+            size="sm" 
+            onClick={() => setActiveView('feed')}
+            className="text-white hover:bg-white/20"
+          >
+            <X className="h-5 w-5" />
+          </Button>
+          <div className="flex items-center gap-2">
+            <Button variant="ghost" size="sm" className="text-white hover:bg-white/20">
+              <Music className="h-5 w-5" />
+            </Button>
+            <Button variant="ghost" size="sm" className="text-white hover:bg-white/20">
+              <Settings className="h-5 w-5" />
+            </Button>
+          </div>
+        </div>
+      </div>
+
+      {/* Main Camera Area */}
+      <div className="flex-1 relative bg-gray-900 flex items-center justify-center">
+        {uploadedFile ? (
+          <div className="w-full h-full bg-black flex items-center justify-center">
+            <div className="text-white text-center">
+              <Video className="h-16 w-16 mx-auto mb-4 text-white/60" />
+              <p className="text-lg font-medium">{uploadedFile.name}</p>
+              <p className="text-sm text-white/60">Ready for editing</p>
+            </div>
+          </div>
+        ) : (
+          <div className="w-full h-full bg-gradient-to-br from-purple-900 via-black to-pink-900 flex items-center justify-center">
+            <div className="text-white text-center">
+              <Camera className="h-20 w-20 mx-auto mb-6 text-white/80" />
+              <p className="text-xl font-medium mb-2">Create Amazing Content</p>
+              <p className="text-white/60">Tap record or upload to start earning</p>
+            </div>
+          </div>
+        )}
+
+        {/* Recording Timer */}
+        {isRecording && (
+          <div className="absolute top-20 left-1/2 transform -translate-x-1/2 z-20">
+            <div className="bg-red-500 px-4 py-2 rounded-full flex items-center gap-2">
+              <div className="w-3 h-3 bg-white rounded-full animate-pulse"></div>
+              <span className="text-white font-medium">{formatTime(recordingDuration)}</span>
+            </div>
+          </div>
+        )}
+
+        {/* Live Earnings Overlay */}
+        {showEarningsPreview && (
+          <div className="absolute top-32 right-4 bg-black/80 backdrop-blur-sm rounded-xl p-3 text-white">
+            <div className="flex items-center gap-2 mb-2">
+              <div className="w-2 h-2 bg-green-500 rounded-full animate-pulse"></div>
+              <span className="text-xs">LIVE EARNINGS</span>
+            </div>
+            <div className="text-lg font-bold text-green-400">
+              ${liveEarnings.toFixed(2)}
+            </div>
+            <div className="text-xs text-white/60">Per minute</div>
+          </div>
+        )}
+      </div>
+
+      {/* Right Side Tools (TikTok Style) */}
+      <div className="absolute right-4 top-1/2 transform -translate-y-1/2 flex flex-col gap-4">
+        {[
+          { icon: Sparkles, label: 'Effects', active: false },
+          { icon: Filter, label: 'Filters', active: selectedFilters.length > 0 },
+          { icon: Music, label: 'Sounds', active: selectedMusic !== '' },
+          { icon: Wand2, label: 'Beauty', active: false },
+          { icon: Layers, label: 'AR', active: false },
+          { icon: Lightning, label: 'AI', active: true }
+        ].map(({ icon: Icon, label, active }) => (
+          <Button
+            key={label}
+            variant="ghost"
+            size="sm"
+            className={`w-12 h-12 rounded-full backdrop-blur-sm ${
+              active ? 'bg-white text-black' : 'bg-white/20 text-white hover:bg-white/30'
+            }`}
+            onClick={() => {
+              if (label === 'AI') setShowEarningsPreview(!showEarningsPreview);
+            }}
+          >
+            <Icon className="h-5 w-5" />
+          </Button>
+        ))}
+      </div>
+
+      {/* Bottom Controls */}
+      <div className="absolute bottom-0 left-0 right-0 p-6 bg-gradient-to-t from-black/80 to-transparent">
+        <div className="flex items-center justify-center gap-8">
+          {/* Upload Gallery */}
+          <Button
+            variant="ghost"
+            size="lg"
+            className="w-12 h-12 rounded-full bg-white/20 backdrop-blur-sm text-white hover:bg-white/30"
+            onClick={() => fileInputRef.current?.click()}
+          >
+            <ImageIcon className="h-6 w-6" />
+          </Button>
+
+          {/* Record Button */}
+          <div className="relative">
+            <Button
+              size="lg"
+              className={`w-20 h-20 rounded-full transition-all duration-300 ${
+                isRecording 
+                  ? 'bg-red-500 hover:bg-red-600 animate-pulse' 
+                  : 'bg-white hover:bg-gray-200'
+              }`}
+              onClick={isRecording ? stopRecording : startRecording}
+            >
+              {isRecording ? (
+                <Square className="h-8 w-8 text-white fill-current" />
+              ) : (
+                <Circle className="h-12 w-12 text-black border-4 border-black rounded-full" />
+              )}
+            </Button>
+            {/* Outer Ring Animation */}
+            {isRecording && (
+              <div className="absolute inset-0 w-20 h-20 border-4 border-red-500 rounded-full animate-ping"></div>
+            )}
+          </div>
+
+          {/* Flip Camera */}
+          <Button
+            variant="ghost"
+            size="lg"
+            className="w-12 h-12 rounded-full bg-white/20 backdrop-blur-sm text-white hover:bg-white/30"
+          >
+            <RefreshCw className="h-6 w-6" />
+          </Button>
+        </div>
+
+        {/* Content Type Selector */}
+        <div className="flex items-center justify-center mt-4 gap-2">
+          {['Photo', 'Reel', 'Video', 'Live'].map((type) => (
+            <Button
+              key={type}
+              variant="ghost"
+              size="sm"
+              className={`text-white px-3 py-1 rounded-full text-sm ${
+                contentType === type.toLowerCase() 
+                  ? 'bg-white text-black' 
+                  : 'hover:bg-white/20'
+              }`}
+              onClick={() => setContentType(type.toLowerCase())}
+            >
+              {type}
+            </Button>
+          ))}
+        </div>
+      </div>
+
+      {/* Hidden File Input */}
+      <input
+        ref={fileInputRef}
+        type="file"
+        accept="image/*,video/*"
+        onChange={handleFileUpload}
+        className="hidden"
+      />
+    </div>
+  );
+
+  // Revolutionary Social Feed Interface - Better than Instagram/TikTok
+  const SocialFeedView = () => (
+    <div className="min-h-screen bg-black text-white">
+      {/* Top Navigation Bar */}
+      <div className="sticky top-0 z-50 bg-black/80 backdrop-blur-xl border-b border-gray-800">
+        <div className="flex items-center justify-between p-4">
+          <div className="flex items-center gap-4">
+            <h1 className="text-xl font-bold">Creator Studio</h1>
+            <Badge className="bg-green-500 text-black">LIVE</Badge>
+          </div>
+          <div className="flex items-center gap-3">
+            <div className="text-right">
+              <p className="text-xs text-gray-400">Today's Earnings</p>
+              <p className="text-lg font-bold text-green-400">${liveEarnings.toFixed(2)}</p>
+            </div>
+            <Button
+              size="sm"
+              className="bg-white text-black hover:bg-gray-200 font-medium"
+              onClick={() => setActiveView('camera')}
+            >
+              <Plus className="h-4 w-4 mr-1" />
+              Create
+            </Button>
+          </div>
+        </div>
+      </div>
+
+      {/* Main Content Area */}
+      <div className="flex h-screen">
+        {/* Left Sidebar - Navigation */}
+        <div className="w-16 lg:w-64 bg-black border-r border-gray-800 p-4">
+          <div className="space-y-2">
+            {[
+              { icon: Camera, label: 'Create', view: 'camera', color: 'text-white' },
+              { icon: TrendingUp, label: 'Trending', view: 'trending', color: 'text-red-500' },
+              { icon: DollarSign, label: 'Earnings', view: 'earnings', color: 'text-green-500' },
+              { icon: Users, label: 'Community', view: 'community', color: 'text-blue-500' },
+              { icon: Crown, label: 'Premium', view: 'premium', color: 'text-yellow-500' }
+            ].map(({ icon: Icon, label, view, color }) => (
+              <Button
+                key={view}
+                variant="ghost"
+                size="sm"
+                className={`w-full justify-start text-left hover:bg-gray-800 ${
+                  activeView === view ? 'bg-gray-800 text-white' : 'text-gray-400'
+                }`}
+                onClick={() => setActiveView(view)}
+              >
+                <Icon className={`h-5 w-5 ${color}`} />
+                <span className="ml-3 hidden lg:block">{label}</span>
+              </Button>
+            ))}
+          </div>
+        </div>
+
+        {/* Center - Main Feed */}
+        <div className="flex-1 overflow-y-auto">
+          <div className="max-w-md mx-auto">
+            {/* Story-like Cards */}
+            <div className="space-y-1">
               {[
-                { type: 'reel', icon: Play, label: 'Reel/TikTok', description: 'Vertical short video' },
-                { type: 'video', icon: Video, label: 'Long Video', description: 'Horizontal video' },
-                { type: 'image', icon: ImageIcon, label: 'Photo Post', description: 'Single or carousel' }
-              ].map(({ type, icon: Icon, label, description }) => (
-                <Card 
-                  key={type}
-                  className={`cursor-pointer transition-all ${
-                    contentType === type ? 'border-black dark:border-white bg-gray-50 dark:bg-gray-900' : 'border-gray-200 dark:border-gray-800'
-                  }`}
-                  onClick={() => setContentType(type)}
-                >
-                  <CardContent className="p-4 text-center">
-                    <Icon className="h-8 w-8 mx-auto mb-2 text-black dark:text-white" />
-                    <p className="font-medium text-black dark:text-white text-sm">{label}</p>
-                    <p className="text-xs text-gray-600 dark:text-gray-400">{description}</p>
-                  </CardContent>
-                </Card>
+                {
+                  id: 1,
+                  creator: '@fashionista_maya',
+                  content: 'Summer vibes outfit check! Which style wins?',
+                  views: '2.3M',
+                  earnings: '$847.32',
+                  time: '2h',
+                  isVideo: true,
+                  thumbnail: '/api/placeholder/300/500'
+                },
+                {
+                  id: 2,
+                  creator: '@stylemaster_alex',
+                  content: 'Thrifted this vintage jacket for $15! Styling it 3 ways',
+                  views: '1.8M',
+                  earnings: '$623.45',
+                  time: '4h',
+                  isVideo: true,
+                  thumbnail: '/api/placeholder/300/500'
+                },
+                {
+                  id: 3,
+                  creator: '@luxe_life_sara',
+                  content: 'Designer haul from Paris Fashion Week behind the scenes',
+                  views: '4.1M',
+                  earnings: '$1,247.89',
+                  time: '6h',
+                  isVideo: false,
+                  thumbnail: '/api/placeholder/300/300'
+                }
+              ].map((post) => (
+                <div key={post.id} className="bg-gray-900 rounded-lg overflow-hidden">
+                  {/* Post Header */}
+                  <div className="p-3 flex items-center justify-between">
+                    <div className="flex items-center gap-2">
+                      <div className="w-8 h-8 bg-gradient-to-r from-purple-500 to-pink-500 rounded-full"></div>
+                      <div>
+                        <p className="font-medium text-sm">{post.creator}</p>
+                        <p className="text-xs text-gray-400">{post.time} ago</p>
+                      </div>
+                    </div>
+                    <Button variant="ghost" size="sm">
+                      <MoreHorizontal className="h-4 w-4" />
+                    </Button>
+                  </div>
+
+                  {/* Post Content */}
+                  <div className="relative">
+                    <div className="aspect-[9/16] bg-gradient-to-br from-purple-900 via-pink-900 to-blue-900 flex items-center justify-center">
+                      {post.isVideo ? (
+                        <div className="text-center">
+                          <Play className="h-16 w-16 mb-4 text-white/80" />
+                          <p className="text-white/60">Tap to play</p>
+                        </div>
+                      ) : (
+                        <div className="text-center">
+                          <ImageIcon className="h-16 w-16 mb-4 text-white/80" />
+                          <p className="text-white/60">Fashion post</p>
+                        </div>
+                      )}
+                    </div>
+                    
+                    {/* Overlay Stats */}
+                    <div className="absolute top-3 right-3 space-y-2">
+                      <div className="bg-black/60 backdrop-blur-sm rounded-full px-2 py-1">
+                        <div className="flex items-center gap-1">
+                          <Eye className="h-3 w-3" />
+                          <span className="text-xs font-medium">{post.views}</span>
+                        </div>
+                      </div>
+                      <div className="bg-green-500/80 backdrop-blur-sm rounded-full px-2 py-1">
+                        <div className="flex items-center gap-1">
+                          <DollarSign className="h-3 w-3" />
+                          <span className="text-xs font-bold text-black">{post.earnings}</span>
+                        </div>
+                      </div>
+                    </div>
+                  </div>
+
+                  {/* Post Actions */}
+                  <div className="p-3">
+                    <div className="flex items-center justify-between mb-2">
+                      <div className="flex items-center gap-4">
+                        <Button variant="ghost" size="sm" className="p-0">
+                          <Heart className="h-5 w-5 text-red-500 fill-current" />
+                        </Button>
+                        <Button variant="ghost" size="sm" className="p-0">
+                          <MessageCircle className="h-5 w-5" />
+                        </Button>
+                        <Button variant="ghost" size="sm" className="p-0">
+                          <Share className="h-5 w-5" />
+                        </Button>
+                      </div>
+                      <Button variant="ghost" size="sm" className="p-0">
+                        <Bookmark className="h-5 w-5" />
+                      </Button>
+                    </div>
+                    <p className="text-sm">{post.content}</p>
+                  </div>
+                </div>
+              ))}
+            </div>
+          </div>
+        </div>
+
+        {/* Right Sidebar - Live Stats */}
+        <div className="w-80 bg-gray-900 border-l border-gray-800 p-4 space-y-4">
+          <div className="bg-black rounded-lg p-4">
+            <h3 className="font-bold mb-3 flex items-center gap-2">
+              <Lightning className="h-5 w-5 text-yellow-500" />
+              Live Performance
+            </h3>
+            <div className="space-y-3 text-sm">
+              <div className="flex justify-between">
+                <span className="text-gray-400">Current RPM:</span>
+                <span className="text-green-400 font-bold">$6.25</span>
+              </div>
+              <div className="flex justify-between">
+                <span className="text-gray-400">Views/Hour:</span>
+                <span className="text-blue-400 font-bold">47.3K</span>
+              </div>
+              <div className="flex justify-between">
+                <span className="text-gray-400">Engagement:</span>
+                <span className="text-purple-400 font-bold">8.7%</span>
+              </div>
+            </div>
+          </div>
+
+          <div className="bg-black rounded-lg p-4">
+            <h3 className="font-bold mb-3 flex items-center gap-2">
+              <Flame className="h-5 w-5 text-red-500" />
+              Trending Now
+            </h3>
+            <div className="space-y-2">
+              {['#FashionWeek', '#OOTD', '#StyleChallenge', '#VintageFind'].map((tag) => (
+                <div key={tag} className="flex items-center justify-between text-sm">
+                  <span className="text-blue-400">{tag}</span>
+                  <span className="text-gray-400">2.3M posts</span>
+                </div>
               ))}
             </div>
           </div>
 
-          <div 
-            className="border-2 border-dashed border-gray-300 dark:border-gray-600 rounded-lg p-8 text-center cursor-pointer hover:border-black dark:hover:border-white transition-colors"
-            onClick={() => fileInputRef.current?.click()}
-          >
-            <Upload className="h-12 w-12 mx-auto mb-4 text-gray-400" />
-            {uploadedFile ? (
-              <div>
-                <p className="text-black dark:text-white font-medium">{uploadedFile.name}</p>
-                <p className="text-sm text-gray-600 dark:text-gray-400">Click to change file</p>
-              </div>
-            ) : (
-              <div>
-                <p className="text-black dark:text-white font-medium mb-2">Upload your {contentType}</p>
-                <p className="text-sm text-gray-600 dark:text-gray-400">
-                  Drag and drop or click to select • Max 500MB
-                </p>
-              </div>
-            )}
-            <input
-              ref={fileInputRef}
-              type="file"
-              accept={contentType === 'image' ? 'image/*' : 'video/*'}
-              onChange={handleFileUpload}
-              className="hidden"
-            />
+          <div className="bg-gradient-to-r from-green-900 to-emerald-900 rounded-lg p-4">
+            <h3 className="font-bold mb-2">Creator Fund Eligible</h3>
+            <p className="text-sm text-green-200 mb-3">Your next post could earn up to $2,500</p>
+            <Button size="sm" className="w-full bg-green-500 text-black hover:bg-green-400">
+              Apply Now
+            </Button>
           </div>
-
-          <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
-            <div>
-              <Label className="text-black dark:text-white">Content Category</Label>
-              <Select value={contentCategory} onValueChange={setContentCategory}>
-                <SelectTrigger className="mt-2 border-gray-300 dark:border-gray-600 bg-white dark:bg-black text-black dark:text-white">
-                  <SelectValue />
-                </SelectTrigger>
-                <SelectContent className="bg-white dark:bg-black border border-gray-200 dark:border-gray-800">
-                  <SelectItem value="fashion">Fashion & Style</SelectItem>
-                  <SelectItem value="beauty">Beauty & Makeup</SelectItem>
-                  <SelectItem value="luxury">Luxury Fashion</SelectItem>
-                  <SelectItem value="streetwear">Streetwear</SelectItem>
-                  <SelectItem value="vintage">Vintage Fashion</SelectItem>
-                  <SelectItem value="lifestyle">Lifestyle</SelectItem>
-                </SelectContent>
-              </Select>
-            </div>
-            <div>
-              <Label className="text-black dark:text-white">Target Audience</Label>
-              <Select value={targetAudience} onValueChange={setTargetAudience}>
-                <SelectTrigger className="mt-2 border-gray-300 dark:border-gray-600 bg-white dark:bg-black text-black dark:text-white">
-                  <SelectValue />
-                </SelectTrigger>
-                <SelectContent className="bg-white dark:bg-black border border-gray-200 dark:border-gray-800">
-                  <SelectItem value="general">General Audience</SelectItem>
-                  <SelectItem value="teens">Teens (13-19)</SelectItem>
-                  <SelectItem value="young-adults">Young Adults (20-29)</SelectItem>
-                  <SelectItem value="adults">Adults (30-45)</SelectItem>
-                  <SelectItem value="luxury">Luxury Shoppers</SelectItem>
-                </SelectContent>
-              </Select>
-            </div>
-          </div>
-
-          <div>
-            <Label className="text-black dark:text-white">Caption</Label>
-            <Textarea
-              value={caption}
-              onChange={(e) => setCaption(e.target.value)}
-              placeholder="Write your caption here... Be engaging and authentic!"
-              className="mt-2 border-gray-300 dark:border-gray-600 bg-white dark:bg-black text-black dark:text-white"
-              rows={4}
-            />
-          </div>
-
-          <div>
-            <Label className="text-black dark:text-white">Hashtags</Label>
-            <Input
-              value={hashtags}
-              onChange={(e) => setHashtags(e.target.value)}
-              placeholder="#fashion #style #ootd #beauty #trending"
-              className="mt-2 border-gray-300 dark:border-gray-600 bg-white dark:bg-black text-black dark:text-white"
-            />
-            <p className="text-xs text-gray-600 dark:text-gray-400 mt-1">
-              Use trending hashtags to increase visibility and earnings
-            </p>
-          </div>
-
-          <div className="bg-blue-50 dark:bg-blue-900/20 p-4 rounded-lg">
-            <div className="flex items-center justify-between mb-3">
-              <Label className="text-blue-600 dark:text-blue-400 font-medium">Enable Monetization</Label>
-              <Switch
-                checked={enableMonetization}
-                onCheckedChange={setEnableMonetization}
-              />
-            </div>
-            {enableMonetization && (
-              <div className="space-y-2 text-sm">
-                <div className="flex items-center gap-2">
-                  <CheckCircle className="h-4 w-4 text-green-500" />
-                  <span className="text-gray-700 dark:text-gray-300">Ad revenue sharing enabled (65% creator cut)</span>
-                </div>
-                <div className="flex items-center gap-2">
-                  <CheckCircle className="h-4 w-4 text-green-500" />
-                  <span className="text-gray-700 dark:text-gray-300">Creator fund eligibility enabled</span>
-                </div>
-                <div className="flex items-center gap-2">
-                  <CheckCircle className="h-4 w-4 text-green-500" />
-                  <span className="text-gray-700 dark:text-gray-300">Performance bonuses activated</span>
-                </div>
-              </div>
-            )}
-          </div>
-        </CardContent>
-      </Card>
-
-      <Card className="border border-gray-200 dark:border-gray-800">
-        <CardHeader>
-          <CardTitle className="text-black dark:text-white">Earnings Prediction</CardTitle>
-        </CardHeader>
-        <CardContent>
-          <div className="grid grid-cols-2 md:grid-cols-4 gap-4 mb-4">
-            <div className="text-center p-3 bg-blue-50 dark:bg-blue-900/20 rounded-lg">
-              <Eye className="h-6 w-6 mx-auto mb-2 text-blue-600 dark:text-blue-400" />
-              <p className="text-sm text-gray-600 dark:text-gray-400">Est. Views</p>
-              <p className="font-bold text-black dark:text-white">{metrics.estimatedViews.toLocaleString()}</p>
-            </div>
-            <div className="text-center p-3 bg-green-50 dark:bg-green-900/20 rounded-lg">
-              <DollarSign className="h-6 w-6 mx-auto mb-2 text-green-600 dark:text-green-400" />
-              <p className="text-sm text-gray-600 dark:text-gray-400">Ad Revenue</p>
-              <p className="font-bold text-black dark:text-white">${metrics.adRevenue.toFixed(2)}</p>
-            </div>
-            <div className="text-center p-3 bg-purple-50 dark:bg-purple-900/20 rounded-lg">
-              <Coins className="h-6 w-6 mx-auto mb-2 text-purple-600 dark:text-purple-400" />
-              <p className="text-sm text-gray-600 dark:text-gray-400">Fund Bonus</p>
-              <p className="font-bold text-black dark:text-white">${metrics.creatorFundBonus.toFixed(2)}</p>
-            </div>
-            <div className="text-center p-3 bg-yellow-50 dark:bg-yellow-900/20 rounded-lg">
-              <Heart className="h-6 w-6 mx-auto mb-2 text-yellow-600 dark:text-yellow-400" />
-              <p className="text-sm text-gray-600 dark:text-gray-400">Engagement</p>
-              <p className="font-bold text-black dark:text-white">${metrics.engagementBonus.toFixed(2)}</p>
-            </div>
-          </div>
-          <div className="bg-green-50 dark:bg-green-900/20 p-4 rounded-lg text-center">
-            <p className="text-green-600 dark:text-green-400 font-medium">Total Estimated Earnings</p>
-            <p className="text-3xl font-bold text-green-600 dark:text-green-400">
-              ${metrics.estimatedEarnings.toFixed(2)}
-            </p>
-            <p className="text-sm text-gray-600 dark:text-gray-400 mt-1">
-              Based on category, hashtags, and engagement patterns
-            </p>
-          </div>
-        </CardContent>
-      </Card>
-
-      <div className="flex gap-4">
-        <Button 
-          onClick={handlePublish}
-          className="flex-1 bg-black text-white dark:bg-white dark:text-black hover:bg-gray-800 dark:hover:bg-gray-200"
-          disabled={!uploadedFile}
-        >
-          <Play className="h-4 w-4 mr-2" />
-          Publish & Start Earning
-        </Button>
-        <Button 
-          variant="outline" 
-          className="border-gray-300 dark:border-gray-600 text-black dark:text-white"
-          onClick={() => setScheduledPost(!scheduledPost)}
-        >
-          <Clock className="h-4 w-4 mr-2" />
-          Schedule
-        </Button>
+        </div>
       </div>
-    </div>
-  );
-
-  const LiveEarningsTracker = () => (
-    <div className="space-y-6">
-      <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
-        <Card className="border border-gray-200 dark:border-gray-800">
-          <CardContent className="p-4">
-            <div className="flex items-center justify-between">
-              <div>
-                <p className="text-sm text-gray-600 dark:text-gray-400">Today's Earnings</p>
-                <p className="text-2xl font-bold text-black dark:text-white">$847.32</p>
-                <p className="text-xs text-green-500">+234% vs yesterday</p>
-              </div>
-              <DollarSign className="h-8 w-8 text-green-500" />
-            </div>
-          </CardContent>
-        </Card>
-        
-        <Card className="border border-gray-200 dark:border-gray-800">
-          <CardContent className="p-4">
-            <div className="flex items-center justify-between">
-              <div>
-                <p className="text-sm text-gray-600 dark:text-gray-400">Active Posts</p>
-                <p className="text-2xl font-bold text-black dark:text-white">23</p>
-                <p className="text-xs text-blue-500">8 trending now</p>
-              </div>
-              <TrendingUp className="h-8 w-8 text-blue-500" />
-            </div>
-          </CardContent>
-        </Card>
-        
-        <Card className="border border-gray-200 dark:border-gray-800">
-          <CardContent className="p-4">
-            <div className="flex items-center justify-between">
-              <div>
-                <p className="text-sm text-gray-600 dark:text-gray-400">Next Payout</p>
-                <p className="text-2xl font-bold text-black dark:text-white">2h 15m</p>
-                <p className="text-xs text-orange-500">$847.32 pending</p>
-              </div>
-              <Clock className="h-8 w-8 text-orange-500" />
-            </div>
-          </CardContent>
-        </Card>
-      </div>
-
-      <Card className="border border-gray-200 dark:border-gray-800">
-        <CardHeader>
-          <CardTitle className="text-black dark:text-white">Your Recent Posts</CardTitle>
-        </CardHeader>
-        <CardContent>
-          <div className="space-y-4">
-            {[
-              {
-                type: 'reel',
-                title: 'Summer Fashion Haul 2024',
-                timeAgo: '2 hours ago',
-                views: 127453,
-                earnings: 287.65,
-                status: 'trending'
-              },
-              {
-                type: 'video',
-                title: 'Get Ready With Me - Date Night',
-                timeAgo: '6 hours ago',
-                views: 89234,
-                earnings: 198.47,
-                status: 'earning'
-              },
-              {
-                type: 'image',
-                title: 'OOTD: Vintage Meets Modern',
-                timeAgo: '1 day ago',
-                views: 45678,
-                earnings: 127.89,
-                status: 'completed'
-              }
-            ].map((post, index) => (
-              <div key={index} className="flex items-center justify-between p-3 bg-gray-50 dark:bg-gray-900 rounded-lg">
-                <div className="flex items-center gap-3">
-                  <div className="p-2 bg-white dark:bg-black rounded-lg">
-                    {post.type === 'reel' ? <Play size={16} /> : post.type === 'video' ? <Video size={16} /> : <ImageIcon size={16} />}
-                  </div>
-                  <div>
-                    <p className="font-medium text-black dark:text-white">{post.title}</p>
-                    <p className="text-sm text-gray-600 dark:text-gray-400">{post.timeAgo} • {post.views.toLocaleString()} views</p>
-                  </div>
-                </div>
-                <div className="text-right">
-                  <p className="font-bold text-green-500">${post.earnings}</p>
-                  <Badge variant={post.status === 'trending' ? 'default' : 'secondary'} className="text-xs">
-                    {post.status === 'trending' && <Flame className="h-3 w-3 mr-1" />}
-                    {post.status.toUpperCase()}
-                  </Badge>
-                </div>
-              </div>
-            ))}
-          </div>
-        </CardContent>
-      </Card>
     </div>
   );
 
