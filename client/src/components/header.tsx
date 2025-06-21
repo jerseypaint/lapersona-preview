@@ -88,6 +88,7 @@ export default function Header({ onSearch }: HeaderProps) {
       { name: "Wishlist", path: "/wishlist" },
     ],
     "Business Tools": [
+      { name: "Creator Exchange", path: "/brand-creator-marketplace" },
       { name: "Wholesale Ordering", path: "/wholesale-ordering" },
       { name: "Market Intelligence", path: "/market-intelligence" },
       { name: "Ad Dashboard", path: "/advertising-dashboard" },
