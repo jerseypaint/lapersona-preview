@@ -62,12 +62,12 @@ export default function FashionNewsEditorial() {
   }, []);
 
   const categories = [
-    { id: 'trending', name: 'Trending Now', icon: TrendingUp, color: 'from-red-500 to-orange-500' },
-    { id: 'runway', name: 'Runway Reports', icon: Crown, color: 'from-purple-500 to-pink-500' },
-    { id: 'beauty', name: 'Beauty Insider', icon: Sparkles, color: 'from-pink-500 to-rose-500' },
-    { id: 'street', name: 'Street Style', icon: Camera, color: 'from-blue-500 to-cyan-500' },
-    { id: 'business', name: 'Fashion Business', icon: Users, color: 'from-green-500 to-emerald-500' },
-    { id: 'sustainability', name: 'Sustainable Fashion', icon: Globe, color: 'from-teal-500 to-green-500' }
+    { id: 'trending', name: 'Trending Now', icon: TrendingUp, color: 'from-white to-gray-200' },
+    { id: 'runway', name: 'Runway Reports', icon: Crown, color: 'from-gray-200 to-white' },
+    { id: 'beauty', name: 'Beauty Insider', icon: Sparkles, color: 'from-white to-gray-100' },
+    { id: 'street', name: 'Street Style', icon: Camera, color: 'from-gray-100 to-white' },
+    { id: 'business', name: 'Fashion Business', icon: Users, color: 'from-white to-gray-200' },
+    { id: 'sustainability', name: 'Sustainable Fashion', icon: Globe, color: 'from-gray-200 to-gray-100' }
   ];
 
   const articles = [
@@ -137,7 +137,7 @@ export default function FashionNewsEditorial() {
                 <Archive className="h-4 w-4 mr-2" />
                 Save Draft
               </Button>
-              <Button className="bg-gradient-to-r from-green-500 to-emerald-500 hover:from-green-600 hover:to-emerald-600 text-white">
+              <Button className="bg-white text-black hover:bg-gray-200">
                 <Send className="h-4 w-4 mr-2" />
                 Publish
               </Button>
@@ -174,18 +174,18 @@ export default function FashionNewsEditorial() {
           
           <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
             {[
-              { title: 'Total Readers', value: '847.2K', change: '+23.4%', icon: Users, color: 'from-blue-500 to-cyan-500' },
-              { title: 'Engagement Rate', value: '12.8%', change: '+5.2%', icon: TrendingUp, color: 'from-green-500 to-emerald-500' },
-              { title: 'Revenue Generated', value: '$34.7K', change: '+18.9%', icon: Crown, color: 'from-yellow-500 to-orange-500' },
-              { title: 'Articles Published', value: '156', change: '+12.3%', icon: FileText, color: 'from-purple-500 to-pink-500' }
+              { title: 'Total Readers', value: '847.2K', change: '+23.4%', icon: Users, color: 'from-white to-gray-200' },
+              { title: 'Engagement Rate', value: '12.8%', change: '+5.2%', icon: TrendingUp, color: 'from-gray-200 to-white' },
+              { title: 'Revenue Generated', value: '$34.7K', change: '+18.9%', icon: Crown, color: 'from-white to-gray-100' },
+              { title: 'Articles Published', value: '156', change: '+12.3%', icon: FileText, color: 'from-gray-100 to-white' }
             ].map((metric, index) => (
               <Card key={index} className="bg-gradient-to-br from-gray-900 to-black border-gray-800">
                 <CardContent className="p-6">
                   <div className="flex items-center justify-between mb-4">
                     <div className={`w-12 h-12 rounded-full bg-gradient-to-r ${metric.color} flex items-center justify-center`}>
-                      <metric.icon className="h-6 w-6 text-white" />
+                      <metric.icon className="h-6 w-6 text-black" />
                     </div>
-                    <Badge className="bg-green-500/20 text-green-400">{metric.change}</Badge>
+                    <Badge className="bg-white/20 text-white">{metric.change}</Badge>
                   </div>
                   <h3 className="text-creator-body text-gray-400 mb-1">{metric.title}</h3>
                   <p className="text-creator-title text-2xl text-white font-bold">{metric.value}</p>
@@ -237,12 +237,12 @@ export default function FashionNewsEditorial() {
           </Button>
         </div>
 
-        <Card className="bg-gradient-to-br from-red-900/20 to-orange-900/20 border-red-500/30">
+        <Card className="bg-gradient-to-br from-gray-900 to-black border-gray-700">
           <CardHeader>
             <div className="flex items-center gap-2">
-              <Flame className="h-5 w-5 text-red-500" />
+              <Flame className="h-5 w-5 text-white" />
               <CardTitle className="text-creator-subtitle text-white">Trending Now</CardTitle>
-              <Badge className="bg-red-500 text-white">LIVE</Badge>
+              <Badge className="bg-white text-black">LIVE</Badge>
             </div>
           </CardHeader>
           <CardContent>
@@ -266,7 +266,7 @@ export default function FashionNewsEditorial() {
         <div className="grid grid-cols-1 lg:grid-cols-2 gap-6">
           {articles.map((article) => (
             <Card key={article.id} className="bg-gradient-to-br from-gray-900 to-black border-gray-800 overflow-hidden hover:border-gray-600 transition-all duration-300 group">
-              <div className="relative h-48 bg-gradient-to-br from-purple-900 via-pink-900 to-blue-900 overflow-hidden">
+              <div className="relative h-48 bg-gradient-to-br from-gray-900 via-black to-gray-800 overflow-hidden">
                 <div className="absolute inset-0 bg-black/40"></div>
                 <div className="absolute inset-0 flex items-center justify-center">
                   <ImageIcon className="h-16 w-16 text-white/60" />
@@ -274,13 +274,13 @@ export default function FashionNewsEditorial() {
                 
                 <div className="absolute top-4 left-4 flex gap-2">
                   {article.trending && (
-                    <Badge className="bg-red-500 text-white text-xs">
+                    <Badge className="bg-white text-black text-xs">
                       <Flame className="h-3 w-3 mr-1" />
                       TRENDING
                     </Badge>
                   )}
                   {article.premium && (
-                    <Badge className="bg-yellow-500 text-black text-xs">
+                    <Badge className="bg-gray-300 text-black text-xs">
                       <Crown className="h-3 w-3 mr-1" />
                       PREMIUM
                     </Badge>
@@ -303,8 +303,8 @@ export default function FashionNewsEditorial() {
                 </div>
 
                 <div className="flex items-center gap-3 mb-4">
-                  <div className="w-10 h-10 bg-gradient-to-br from-purple-500 to-pink-500 rounded-full flex items-center justify-center">
-                    <span className="text-white text-sm font-bold">{article.author[0]}</span>
+                  <div className="w-10 h-10 bg-white rounded-full flex items-center justify-center">
+                    <span className="text-black text-sm font-bold">{article.author[0]}</span>
                   </div>
                   <div>
                     <p className="text-creator-body text-white font-medium">{article.author}</p>
@@ -327,11 +327,11 @@ export default function FashionNewsEditorial() {
                       <span className="text-creator-mono">{article.views}</span>
                     </div>
                     <div className="flex items-center gap-1">
-                      <Heart className="h-4 w-4 text-red-500" />
+                      <Heart className="h-4 w-4 text-white" />
                       <span className="text-creator-mono">{article.likes}</span>
                     </div>
                     <div className="flex items-center gap-1">
-                      <MessageCircle className="h-4 w-4 text-blue-400" />
+                      <MessageCircle className="h-4 w-4 text-white" />
                       <span className="text-creator-mono">{article.comments}</span>
                     </div>
                   </div>
@@ -368,10 +368,10 @@ export default function FashionNewsEditorial() {
         <div className="max-w-7xl mx-auto px-6 py-4">
           <div className="flex items-center justify-between">
             <div className="flex items-center gap-6">
-              <h1 className="text-creator-display text-2xl bg-gradient-to-r from-white via-gray-200 to-white bg-clip-text text-transparent">
+              <h1 className="text-creator-display text-2xl text-white">
                 Fashion Editorial Hub
               </h1>
-              <Badge className="bg-gradient-to-r from-purple-500 to-pink-500 text-white">
+              <Badge className="bg-white text-black">
                 Premium Platform
               </Badge>
             </div>
@@ -402,25 +402,25 @@ export default function FashionNewsEditorial() {
 
               <div className="hidden lg:flex items-center gap-6 text-sm">
                 <div className="flex items-center gap-2">
-                  <div className="w-2 h-2 bg-green-500 rounded-full animate-pulse"></div>
-                  <span className="text-creator-mono text-green-400">{liveMetrics.readers.toLocaleString()}</span>
+                  <div className="w-2 h-2 bg-white rounded-full animate-pulse"></div>
+                  <span className="text-creator-mono text-white">{liveMetrics.readers.toLocaleString()}</span>
                   <span className="text-creator-caption text-gray-400">readers</span>
                 </div>
                 <div className="flex items-center gap-2">
-                  <TrendingUp className="h-4 w-4 text-blue-400" />
-                  <span className="text-creator-mono text-blue-400">{liveMetrics.engagement.toFixed(1)}%</span>
+                  <TrendingUp className="h-4 w-4 text-white" />
+                  <span className="text-creator-mono text-white">{liveMetrics.engagement.toFixed(1)}%</span>
                   <span className="text-creator-caption text-gray-400">engagement</span>
                 </div>
                 <div className="flex items-center gap-2">
-                  <Crown className="h-4 w-4 text-yellow-400" />
-                  <span className="text-earnings text-yellow-400">${liveMetrics.revenue.toFixed(0)}</span>
+                  <Crown className="h-4 w-4 text-white" />
+                  <span className="text-earnings text-white">${liveMetrics.revenue.toFixed(0)}</span>
                   <span className="text-creator-caption text-gray-400">revenue</span>
                 </div>
               </div>
 
               <Button 
                 onClick={() => setIsWriting(!isWriting)}
-                className="bg-gradient-to-r from-purple-500 to-pink-500 hover:from-purple-600 hover:to-pink-600 text-white"
+                className="bg-white text-black hover:bg-gray-200"
               >
                 <PenTool className="h-4 w-4 mr-2" />
                 <span className="text-creator-body">Write Article</span>
@@ -462,15 +462,15 @@ export default function FashionNewsEditorial() {
                   <CardTitle className="text-creator-subtitle text-white">Editor Tools</CardTitle>
                 </CardHeader>
                 <CardContent className="space-y-3">
-                  <Button className="w-full bg-gradient-to-r from-blue-500 to-cyan-500 hover:from-blue-600 hover:to-cyan-600 text-white">
+                  <Button className="w-full bg-white text-black hover:bg-gray-200">
                     <Zap className="h-4 w-4 mr-2" />
                     <span className="text-creator-body">AI Writing Assistant</span>
                   </Button>
-                  <Button className="w-full bg-gradient-to-r from-green-500 to-emerald-500 hover:from-green-600 hover:to-emerald-600 text-white">
+                  <Button className="w-full bg-gray-800 text-white hover:bg-gray-700 border border-gray-600">
                     <Camera className="h-4 w-4 mr-2" />
                     <span className="text-creator-body">Photo Editor</span>
                   </Button>
-                  <Button className="w-full bg-gradient-to-r from-purple-500 to-pink-500 hover:from-purple-600 hover:to-pink-600 text-white">
+                  <Button className="w-full bg-white text-black hover:bg-gray-200">
                     <BarChart3 className="h-4 w-4 mr-2" />
                     <span className="text-creator-body">Analytics Studio</span>
                   </Button>
