@@ -35,19 +35,19 @@ export default function PlatformEntry() {
       <div className="relative z-10 min-h-screen flex flex-col items-center justify-center text-center px-6">
         {/* PERSONA Title */}
         <div className="mb-16">
-          <h1 className="text-8xl md:text-9xl lg:text-[12rem] font-black text-white tracking-[0.3em] relative" style={{ fontFamily: 'Orbitron, monospace' }}>
-            <span className="bg-gradient-to-r from-white via-gray-300 to-white bg-clip-text text-transparent drop-shadow-2xl">
+          <h1 className="text-8xl md:text-9xl lg:text-[12rem] font-black text-white tracking-[0.25em] relative transform" style={{ fontFamily: 'Bebas Neue, Arial Black, sans-serif' }}>
+            <span className="bg-gradient-to-b from-white via-gray-100 to-gray-300 bg-clip-text text-transparent drop-shadow-2xl">
               PERSONA
             </span>
-            <div className="absolute inset-0 text-white opacity-15 blur-sm">
+            <div className="absolute inset-0 text-white opacity-20 blur-sm scale-105">
               PERSONA
             </div>
-            <div className="absolute inset-0 text-white opacity-10 blur-md scale-105">
+            <div className="absolute inset-0 text-black opacity-30 blur-lg scale-110 translate-x-2 translate-y-2">
               PERSONA
             </div>
           </h1>
           <div className="w-full h-1 bg-gradient-to-r from-transparent via-white to-transparent mt-4"></div>
-          <p className="text-white text-xl md:text-2xl lg:text-3xl font-light tracking-[0.4em] mt-6 uppercase opacity-90" style={{ fontFamily: 'Space Grotesk, sans-serif' }}>
+          <p className="text-white text-xl md:text-2xl lg:text-3xl font-light tracking-[0.5em] mt-6 uppercase opacity-90" style={{ fontFamily: 'Oswald, sans-serif' }}>
             Fashion Authority Platform
           </p>
         </div>
@@ -57,7 +57,7 @@ export default function PlatformEntry() {
           onClick={handleEnter}
           disabled={isEntering}
           className="group relative px-16 py-6 text-2xl font-bold bg-transparent border-4 border-white text-white hover:bg-white hover:text-black transition-all duration-500 uppercase tracking-widest"
-          style={{ fontFamily: 'Orbitron, monospace' }}
+          style={{ fontFamily: 'Oswald, sans-serif' }}
         >
           <span className={`transition-opacity duration-300 ${isEntering ? 'opacity-0' : 'opacity-100'}`}>
             {isEntering ? 'ENTERING...' : 'ENTER'}
