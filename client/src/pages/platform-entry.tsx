@@ -47,9 +47,6 @@ export default function PlatformEntry() {
             </div>
           </h1>
           <div className="w-full h-1 bg-gradient-to-r from-transparent via-white to-transparent mt-4"></div>
-          <p className="text-white text-xl md:text-2xl lg:text-3xl font-light tracking-[0.5em] mt-6 uppercase opacity-90" style={{ fontFamily: 'Oswald, sans-serif' }}>
-            Fashion Authority Platform
-          </p>
         </div>
 
         {/* Enter Button */}
@@ -71,7 +68,7 @@ export default function PlatformEntry() {
 
         {/* Subtitle */}
         <p className="text-white/80 text-sm md:text-base font-light tracking-wide mt-8 max-w-2xl">
-          The Ultimate Fashion Marketplace • Creator Monetization • Celebrity Analysis • Editorial Authority
+          The Ultimate Fashion Marketplace • Creator Monetization • Celebrity Analysis
         </p>
       </div>
 
