@@ -1,4 +1,5 @@
 import { useState, useEffect } from 'react';
+import { useLocation } from 'wouter';
 import { Button } from "@/components/ui/button";
 import { Badge } from "@/components/ui/badge";
 import { Input } from "@/components/ui/input";
@@ -37,7 +38,14 @@ import {
 } from "lucide-react";
 
 export default function FashionNewsEditorial() {
-  const [selectedCategory, setSelectedCategory] = useState('trending');
+  const [location] = useLocation();
+  
+  // Parse URL parameters
+  const urlParams = new URLSearchParams(location.split('?')[1] || '');
+  const initialTab = urlParams.get('tab') || 'feed';
+  const initialCategory = urlParams.get('category') || 'trending';
+  
+  const [selectedCategory, setSelectedCategory] = useState(initialCategory);
   const [isWriting, setIsWriting] = useState(false);
   const [liveMetrics, setLiveMetrics] = useState({
     readers: 47239,
@@ -47,7 +55,7 @@ export default function FashionNewsEditorial() {
   });
   const [wordCount, setWordCount] = useState(0);
   const [readingTime, setReadingTime] = useState(0);
-  const [activeTab, setActiveTab] = useState('feed');
+  const [activeTab, setActiveTab] = useState(initialTab);
 
   useEffect(() => {
     const interval = setInterval(() => {
@@ -168,10 +176,12 @@ export default function FashionNewsEditorial() {
       );
     }
 
-    if (activeTab === 'analytics') {
+    if (activeTab === 'analytics' || activeTab === 'dashboard') {
       return (
         <div className="space-y-6">
-          <h2 className="text-creator-title text-2xl text-black">Analytics Dashboard</h2>
+          <h2 className="text-creator-title text-2xl text-black">
+            {activeTab === 'dashboard' ? 'Editorial Dashboard' : 'Analytics Dashboard'}
+          </h2>
           
           <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
             {[
@@ -222,12 +232,67 @@ export default function FashionNewsEditorial() {
       );
     }
 
+    if (activeTab === 'writer') {
+      return (
+        <div className="space-y-6">
+          <h2 className="text-creator-title text-2xl text-black">Writer Studio</h2>
+          
+          <div className="grid grid-cols-1 lg:grid-cols-2 gap-6">
+            <Card className="border-black">
+              <CardHeader>
+                <CardTitle className="text-black">Writing Tools</CardTitle>
+              </CardHeader>
+              <CardContent className="space-y-4">
+                <Button className="w-full bg-black text-white hover:bg-gray-800">
+                  <PenTool className="h-4 w-4 mr-2" />
+                  Article Generator
+                </Button>
+                <Button className="w-full bg-black text-white hover:bg-gray-800">
+                  <Zap className="h-4 w-4 mr-2" />
+                  AI Style Assistant
+                </Button>
+                <Button className="w-full bg-black text-white hover:bg-gray-800">
+                  <Camera className="h-4 w-4 mr-2" />
+                  Photo Library
+                </Button>
+                <Button className="w-full bg-black text-white hover:bg-gray-800">
+                  <BarChart3 className="h-4 w-4 mr-2" />
+                  SEO Optimizer
+                </Button>
+              </CardContent>
+            </Card>
+
+            <Card className="border-black">
+              <CardHeader>
+                <CardTitle className="text-black">Recent Drafts</CardTitle>
+              </CardHeader>
+              <CardContent>
+                <div className="space-y-3">
+                  {['Milan Fashion Week 2024 Recap', 'Sustainable Luxury Trends', 'Digital Fashion Revolution'].map((title, index) => (
+                    <div key={index} className="p-3 border border-gray-300 rounded-lg hover:border-black transition-colors">
+                      <div className="font-semibold text-black">{title}</div>
+                      <div className="text-sm text-gray-600">Last edited 2 hours ago</div>
+                    </div>
+                  ))}
+                </div>
+              </CardContent>
+            </Card>
+          </div>
+        </div>
+      );
+    }
+
+    // Filter articles based on selected category
+    const filteredArticles = selectedCategory === 'trending' 
+      ? articles 
+      : articles.filter(article => article.category === selectedCategory);
+
     return (
       <div className="space-y-6">
         <div className="flex flex-col sm:flex-row gap-4 items-start sm:items-center justify-between">
           <div className="flex flex-col sm:flex-row gap-3 w-full sm:w-auto">
             <Input
-              placeholder="Search articles, authors, or topics..."
+              placeholder={`Search ${selectedCategory} content...`}
               className="w-full sm:w-80 border-black text-black placeholder-gray-500"
             />
             <Button variant="outline" className="border-black text-black hover:bg-gray-100 flex-shrink-0">
@@ -237,34 +302,49 @@ export default function FashionNewsEditorial() {
           </div>
         </div>
 
-        <Card className="border-black">
-          <CardHeader className="bg-white border-b border-black">
-            <div className="flex items-center gap-2">
-              <Flame className="h-5 w-5 text-black" />
-              <CardTitle className="text-creator-subtitle text-black">Trending Now</CardTitle>
-              <Badge className="bg-black text-white">LIVE</Badge>
-            </div>
-          </CardHeader>
-          <CardContent className="bg-white">
-            <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4">
-              {articles.filter(article => article.trending).map((article) => (
-                <div key={article.id} className="bg-white text-black rounded-lg p-4 border border-black hover:border-gray-500 transition-colors">
-                  <h4 className="text-creator-body text-black font-semibold mb-2 line-clamp-2">{article.title}</h4>
-                  <div className="flex items-center gap-2 text-sm text-gray-600">
-                    <Eye className="h-3 w-3 text-black" />
-                    <span className="text-creator-mono text-black">{article.views}</span>
-                    <span>•</span>
-                    <Clock className="h-3 w-3 text-black" />
-                    <span className="text-creator-mono text-black">{article.readTime}</span>
+        {selectedCategory === 'trending' && (
+          <Card className="border-black">
+            <CardHeader className="bg-white border-b border-black">
+              <div className="flex items-center gap-2">
+                <Flame className="h-5 w-5 text-black" />
+                <CardTitle className="text-creator-subtitle text-black">Trending Now</CardTitle>
+                <Badge className="bg-black text-white">LIVE</Badge>
+              </div>
+            </CardHeader>
+            <CardContent className="bg-white">
+              <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4">
+                {articles.filter(article => article.trending).map((article) => (
+                  <div key={article.id} className="bg-white text-black rounded-lg p-4 border border-black hover:border-gray-500 transition-colors">
+                    <h4 className="text-creator-body text-black font-semibold mb-2 line-clamp-2">{article.title}</h4>
+                    <div className="flex items-center gap-2 text-sm text-gray-600">
+                      <Eye className="h-3 w-3 text-black" />
+                      <span className="text-creator-mono text-black">{article.views}</span>
+                      <span>•</span>
+                      <Clock className="h-3 w-3 text-black" />
+                      <span className="text-creator-mono text-black">{article.readTime}</span>
+                    </div>
                   </div>
-                </div>
-              ))}
-            </div>
-          </CardContent>
-        </Card>
+                ))}
+              </div>
+            </CardContent>
+          </Card>
+        )}
+
+        <div className="mb-4">
+          <h2 className="text-2xl font-bold text-black capitalize">
+            {selectedCategory === 'runway' ? 'Runway Coverage' : 
+             selectedCategory === 'beauty' ? 'Beauty Reviews' : 
+             selectedCategory}
+          </h2>
+          <p className="text-gray-600">
+            {selectedCategory === 'runway' ? 'Latest runway shows and fashion week coverage' :
+             selectedCategory === 'beauty' ? 'In-depth beauty product reviews and tutorials' :
+             `Latest ${selectedCategory} articles and insights`}
+          </p>
+        </div>
 
         <div className="grid grid-cols-1 gap-4">
-          {articles.map((article) => (
+          {filteredArticles.map((article) => (
             <Card key={article.id} className="border-black hover:shadow-lg transition-shadow">
               <CardContent className="p-6">
                 <div className="flex items-start gap-4">
@@ -388,7 +468,9 @@ export default function FashionNewsEditorial() {
                 <CardContent className="space-y-1">
                   {[
                     { id: 'feed', label: 'Article Feed', icon: FileText },
-                    { id: 'analytics', label: 'Analytics', icon: BarChart3 },
+                    { id: 'dashboard', label: 'News Dashboard', icon: BarChart3 },
+                    { id: 'analytics', label: 'Article Analytics', icon: TrendingUp },
+                    { id: 'writer', label: 'Writer Studio', icon: PenTool },
                     { id: 'drafts', label: 'Drafts', icon: Edit3 },
                     { id: 'archive', label: 'Archive', icon: Archive }
                   ].map((tab) => (
@@ -425,7 +507,10 @@ export default function FashionNewsEditorial() {
                           ? 'bg-black text-white' 
                           : 'text-black hover:bg-gray-100'
                       }`}
-                      onClick={() => setSelectedCategory(category.id)}
+                      onClick={() => {
+                        setSelectedCategory(category.id);
+                        setActiveTab('feed'); // Reset to feed when changing category
+                      }}
                     >
                       <category.icon className="h-4 w-4 mr-2" />
                       {category.label}
