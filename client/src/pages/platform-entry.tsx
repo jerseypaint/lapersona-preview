@@ -35,7 +35,7 @@ export default function PlatformEntry() {
       <div className="relative z-10 min-h-screen flex flex-col items-center justify-center text-center px-6">
         {/* PERSONA Title */}
         <div className="mb-16">
-          <h1 className="text-6xl md:text-7xl lg:text-8xl font-black text-white tracking-[0.25em] relative transform" style={{ fontFamily: 'Bebas Neue, Arial Black, sans-serif' }}>
+          <h1 className="text-7xl md:text-8xl lg:text-9xl font-black text-white tracking-[0.25em] relative transform" style={{ fontFamily: 'Bebas Neue, Arial Black, sans-serif' }}>
             <span className="bg-gradient-to-b from-white via-gray-100 to-gray-300 bg-clip-text text-transparent drop-shadow-2xl">
               PERSONA
             </span>
