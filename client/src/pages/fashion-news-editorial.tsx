@@ -238,24 +238,24 @@ export default function FashionNewsEditorial() {
         </div>
 
         <Card className="bg-black border-white/20">
-          <CardHeader className="bg-white text-black">
+          <CardHeader className="bg-black border-b border-white/20">
             <div className="flex items-center gap-2">
-              <Flame className="h-5 w-5 text-black" />
-              <CardTitle className="text-creator-subtitle text-black">Trending Now</CardTitle>
-              <Badge className="bg-black text-white">LIVE</Badge>
+              <Flame className="h-5 w-5 text-white" />
+              <CardTitle className="text-creator-subtitle text-white">Trending Now</CardTitle>
+              <Badge className="bg-white text-black">LIVE</Badge>
             </div>
           </CardHeader>
           <CardContent className="bg-black">
             <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4">
               {articles.filter(article => article.trending).map((article) => (
-                <div key={article.id} className="bg-white text-black rounded-lg p-4 border border-gray-300 hover:border-gray-500 transition-colors">
-                  <h4 className="text-creator-body text-black font-semibold mb-2 line-clamp-2">{article.title}</h4>
-                  <div className="flex items-center gap-2 text-sm text-gray-600">
-                    <Eye className="h-3 w-3" />
-                    <span className="text-creator-mono">{article.views}</span>
+                <div key={article.id} className="bg-black text-white rounded-lg p-4 border border-white/30 hover:border-white/50 transition-colors">
+                  <h4 className="text-creator-body text-white font-semibold mb-2 line-clamp-2">{article.title}</h4>
+                  <div className="flex items-center gap-2 text-sm text-gray-300">
+                    <Eye className="h-3 w-3 text-white" />
+                    <span className="text-creator-mono text-white">{article.views}</span>
                     <span>•</span>
-                    <Clock className="h-3 w-3" />
-                    <span className="text-creator-mono">{article.readTime}</span>
+                    <Clock className="h-3 w-3 text-white" />
+                    <span className="text-creator-mono text-white">{article.readTime}</span>
                   </div>
                 </div>
               ))}
