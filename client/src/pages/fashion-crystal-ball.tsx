@@ -5,7 +5,7 @@ import { Badge } from "@/components/ui/badge";
 import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
 import { Progress } from "@/components/ui/progress";
 import { 
-  Crystal, TrendingUp, Zap, Calendar, Users, DollarSign, 
+  Zap, TrendingUp, Calendar, Users, DollarSign, 
   Star, Clock, Target, Brain, Sparkles, Crown, Gift,
   Eye, Heart, ShoppingBag, Bell, Share2, Lock, Unlock,
   ChevronRight, ArrowUpRight, Timer, Flame, Diamond
@@ -39,12 +39,12 @@ export default function FashionCrystalBall() {
   const [selectedTrend, setSelectedTrend] = useState<TrendPrediction | null>(null);
   const [presaleSlots, setPresaleSlots] = useState<{ [key: string]: number }>({});
   const [activeTab, setActiveTab] = useState('predictions');
-  const [crystalAnimation, setCrystalAnimation] = useState(false);
+  const [starAnimation, setStarAnimation] = useState(false);
 
   useEffect(() => {
     const interval = setInterval(() => {
-      setCrystalAnimation(true);
-      setTimeout(() => setCrystalAnimation(false), 2000);
+      setStarAnimation(true);
+      setTimeout(() => setStarAnimation(false), 2000);
     }, 8000);
     return () => clearInterval(interval);
   }, []);
@@ -176,17 +176,17 @@ export default function FashionCrystalBall() {
       <div className="relative bg-black text-white py-24 overflow-hidden">
         <div className="absolute inset-0 bg-gradient-to-br from-purple-900/20 via-blue-900/20 to-black"></div>
         
-        {/* Animated Crystal */}
+        {/* Animated Star */}
         <motion.div 
           className="absolute top-1/2 left-1/2 transform -translate-x-1/2 -translate-y-1/2"
-          animate={crystalAnimation ? {
+          animate={starAnimation ? {
             scale: [1, 1.2, 1],
             rotate: [0, 360],
             opacity: [0.3, 0.8, 0.3]
           } : {}}
           transition={{ duration: 2, ease: "easeInOut" }}
         >
-          <Crystal className="w-32 h-32 text-purple-400 opacity-20" />
+          <Star className="w-32 h-32 text-purple-400 opacity-20" />
         </motion.div>
 
         <div className="relative z-10 container mx-auto px-4 text-center">
@@ -232,7 +232,7 @@ export default function FashionCrystalBall() {
           <TabsContent value="predictions" className="space-y-6">
             {predictionsLoading ? (
               <div className="text-center py-12">
-                <Crystal className="w-16 h-16 mx-auto text-purple-500 mb-4 animate-spin" />
+                <Star className="w-16 h-16 mx-auto text-purple-500 mb-4 animate-spin" />
                 <p className="text-gray-600">Loading trend predictions...</p>
               </div>
             ) : (
@@ -328,7 +328,7 @@ export default function FashionCrystalBall() {
           <TabsContent value="presales" className="space-y-6">
             {presalesLoading ? (
               <div className="text-center py-12">
-                <Crystal className="w-16 h-16 mx-auto text-purple-500 mb-4 animate-spin" />
+                <Star className="w-16 h-16 mx-auto text-purple-500 mb-4 animate-spin" />
                 <p className="text-gray-600">Loading presale opportunities...</p>
               </div>
             ) : presaleOpportunities.length > 0 ? (
@@ -387,7 +387,7 @@ export default function FashionCrystalBall() {
               </div>
             ) : (
               <div className="text-center py-12">
-                <Crystal className="w-16 h-16 mx-auto text-purple-500 mb-4" />
+                <Star className="w-16 h-16 mx-auto text-purple-500 mb-4" />
                 <h3 className="text-2xl font-bold mb-2">Presale Innovation Hub</h3>
                 <p className="text-gray-600 max-w-2xl mx-auto">
                   Revolutionary presale features including AI-powered demand prediction, 
@@ -399,14 +399,87 @@ export default function FashionCrystalBall() {
           </TabsContent>
 
           <TabsContent value="analytics" className="space-y-6">
-            <div className="text-center py-12">
-              <TrendingUp className="w-16 h-16 mx-auto text-blue-500 mb-4" />
-              <h3 className="text-2xl font-bold mb-2">Advanced Trend Analytics</h3>
-              <p className="text-gray-600 max-w-2xl mx-auto">
-                Deep dive into fashion trend patterns, seasonal predictions, and 
-                cultural influence mapping powered by our proprietary AI algorithms.
-              </p>
-            </div>
+            {analyticsLoading ? (
+              <div className="text-center py-12">
+                <TrendingUp className="w-16 h-16 mx-auto text-blue-500 mb-4 animate-spin" />
+                <p className="text-gray-600">Loading trend analytics...</p>
+              </div>
+            ) : trendAnalytics ? (
+              <div className="space-y-6">
+                <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
+                  <Card className="text-center">
+                    <CardContent className="p-6">
+                      <div className="text-3xl font-bold text-purple-600">{trendAnalytics.totalPredictions}</div>
+                      <div className="text-gray-600">Total Predictions</div>
+                    </CardContent>
+                  </Card>
+                  <Card className="text-center">
+                    <CardContent className="p-6">
+                      <div className="text-3xl font-bold text-green-600">{trendAnalytics.accuracyRate}%</div>
+                      <div className="text-gray-600">Accuracy Rate</div>
+                    </CardContent>
+                  </Card>
+                  <Card className="text-center">
+                    <CardContent className="p-6">
+                      <div className="text-3xl font-bold text-blue-600">${(trendAnalytics.totalRevenue / 1000000).toFixed(1)}M</div>
+                      <div className="text-gray-600">Total Revenue</div>
+                    </CardContent>
+                  </Card>
+                  <Card className="text-center">
+                    <CardContent className="p-6">
+                      <div className="text-3xl font-bold text-yellow-600">{trendAnalytics.averageROI}%</div>
+                      <div className="text-gray-600">Average ROI</div>
+                    </CardContent>
+                  </Card>
+                </div>
+
+                <div className="grid grid-cols-1 lg:grid-cols-2 gap-6">
+                  <Card>
+                    <CardHeader>
+                      <CardTitle>Top Categories</CardTitle>
+                    </CardHeader>
+                    <CardContent>
+                      <div className="space-y-3">
+                        {trendAnalytics.topCategories?.map((category: any, index: number) => (
+                          <div key={index} className="flex justify-between items-center">
+                            <span className="font-medium">{category.name}</span>
+                            <Badge className="bg-green-100 text-green-800">+{category.growth}%</Badge>
+                          </div>
+                        ))}
+                      </div>
+                    </CardContent>
+                  </Card>
+
+                  <Card>
+                    <CardHeader>
+                      <CardTitle>Top Influencers</CardTitle>
+                    </CardHeader>
+                    <CardContent>
+                      <div className="space-y-3">
+                        {trendAnalytics.influencerImpact?.topInfluencers?.map((influencer: any, index: number) => (
+                          <div key={index} className="flex justify-between items-center">
+                            <span className="font-medium">{influencer.name}</span>
+                            <div className="text-right">
+                              <div className="text-sm font-bold">{influencer.avgImpact}% impact</div>
+                              <div className="text-xs text-gray-500">{influencer.trendsMoved} trends</div>
+                            </div>
+                          </div>
+                        ))}
+                      </div>
+                    </CardContent>
+                  </Card>
+                </div>
+              </div>
+            ) : (
+              <div className="text-center py-12">
+                <TrendingUp className="w-16 h-16 mx-auto text-blue-500 mb-4" />
+                <h3 className="text-2xl font-bold mb-2">Advanced Trend Analytics</h3>
+                <p className="text-gray-600 max-w-2xl mx-auto">
+                  Deep dive into fashion trend patterns, seasonal predictions, and 
+                  cultural influence mapping powered by our proprietary AI algorithms.
+                </p>
+              </div>
+            )}
           </TabsContent>
 
           <TabsContent value="vault" className="space-y-6">
