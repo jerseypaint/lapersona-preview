@@ -60,7 +60,7 @@ const BrandCreatorMarketplace = lazy(() => import("@/pages/brand-creator-marketp
 const StoryCommerce = lazy(() => import("@/pages/story-commerce"));
 const CreatorRewardsPlatform = lazy(() => import("@/pages/creator-rewards-platform"));
 const CreatorUpload = lazy(() => import("@/pages/creator-upload"));
-const FashionNewsEditorial = lazy(() => import("@/pages/fashion-news-editorial"));
+const FashionNewsEditorial = lazy(() => import("@/pages/fashion-news-editorial-white"));
 
 // Loading component for Suspense
 const LoadingSpinner = () => (
