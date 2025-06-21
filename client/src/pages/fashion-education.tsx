@@ -36,7 +36,13 @@ import {
 } from "lucide-react";
 
 export default function FashionEducation() {
-  const [selectedCategory, setSelectedCategory] = useState('brand-creation');
+  // Parse URL parameters to set initial category
+  const urlParams = new URLSearchParams(window.location.search);
+  const initialCategory = urlParams.get('category') || 'brand-creation';
+  const initialTab = urlParams.get('tab') || 'courses';
+  
+  const [selectedCategory, setSelectedCategory] = useState(initialCategory);
+  const [activeTab, setActiveTab] = useState(initialTab);
   const [userProgress, setUserProgress] = useState({
     'brand-creation': 85,
     'design-fundamentals': 60,
@@ -435,7 +441,10 @@ export default function FashionEducation() {
                           ? 'bg-black text-white' 
                           : 'text-black hover:bg-gray-100'
                       }`}
-                      onClick={() => setSelectedCategory(category.id)}
+                      onClick={() => {
+                        setSelectedCategory(category.id);
+                        setActiveTab('courses');
+                      }}
                     >
                       <div className="flex items-start gap-3 w-full">
                         <category.icon className="h-5 w-5 flex-shrink-0 mt-0.5" />
@@ -475,103 +484,208 @@ export default function FashionEducation() {
           </div>
 
           <div className="lg:col-span-3">
-            <div className="mb-6">
-              <div className="flex items-center justify-between mb-4">
-                <div>
-                  <h2 className="text-2xl font-bold text-black">
-                    {educationCategories.find(cat => cat.id === selectedCategory)?.title}
-                  </h2>
-                  <p className="text-gray-600">
-                    {educationCategories.find(cat => cat.id === selectedCategory)?.description}
-                  </p>
-                </div>
-                <div className="text-right">
-                  <div className="text-2xl font-bold text-black">
-                    {userProgress[selectedCategory as keyof typeof userProgress]}%
-                  </div>
-                  <div className="text-sm text-gray-600">Complete</div>
-                </div>
-              </div>
-              <Progress 
-                value={userProgress[selectedCategory as keyof typeof userProgress]} 
-                className="w-full h-2"
-              />
-            </div>
-
-            <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
-              {getCurrentModules().map((module) => {
-                const TypeIcon = getTypeIcon(module.type);
-                return (
-                  <Card key={module.id} className={`border-black hover:shadow-lg transition-shadow ${module.locked ? 'opacity-50' : ''}`}>
-                    <CardHeader className="pb-3">
-                      <div className="flex items-start justify-between">
-                        <div className="flex items-center gap-3">
-                          <div className={`w-10 h-10 rounded-full flex items-center justify-center ${
-                            module.completed ? 'bg-black text-white' : 'bg-gray-200 text-gray-600'
-                          }`}>
-                            {module.completed ? <CheckCircle className="h-5 w-5" /> : <module.icon className="h-5 w-5" />}
+            {activeTab === 'games' ? (
+              <div className="space-y-6">
+                <h2 className="text-2xl font-bold text-black">Educational Games</h2>
+                <p className="text-gray-600">Master fashion skills through interactive gaming experiences</p>
+                
+                <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+                  {[
+                    {
+                      title: 'Brand Builder Tycoon',
+                      description: 'Build a fashion empire from startup to global brand',
+                      category: 'Brand Creation',
+                      players: '4.2K',
+                      rating: 4.9,
+                      difficulty: 'Intermediate',
+                      icon: Crown
+                    },
+                    {
+                      title: 'Fashion Designer Studio',
+                      description: 'Create collections and compete in fashion shows',
+                      category: 'Design',
+                      players: '3.8K',
+                      rating: 4.8,
+                      difficulty: 'Beginner',
+                      icon: Palette
+                    },
+                    {
+                      title: 'Runway Model Challenge',
+                      description: 'Master poses, walks, and photoshoots',
+                      category: 'Modeling',
+                      players: '2.9K',
+                      rating: 4.7,
+                      difficulty: 'Beginner',
+                      icon: Camera
+                    },
+                    {
+                      title: 'Fashion Marketing Mastermind',
+                      description: 'Launch viral campaigns and build brand awareness',
+                      category: 'Marketing',
+                      players: '3.5K',
+                      rating: 4.8,
+                      difficulty: 'Advanced',
+                      icon: Megaphone
+                    },
+                    {
+                      title: 'Pattern Maker Pro',
+                      description: 'Master pattern drafting and technical skills',
+                      category: 'Technical',
+                      players: '1.8K',
+                      rating: 4.6,
+                      difficulty: 'Advanced',
+                      icon: Ruler
+                    },
+                    {
+                      title: 'Revenue Optimizer',
+                      description: 'Maximize profits through pricing strategies',
+                      category: 'Monetization',
+                      players: '2.3K',
+                      rating: 4.7,
+                      difficulty: 'Intermediate',
+                      icon: DollarSign
+                    }
+                  ].map((game, index) => (
+                    <Card key={index} className="border-black hover:shadow-lg transition-shadow">
+                      <CardContent className="p-6">
+                        <div className="flex items-center gap-3 mb-4">
+                          <div className="w-12 h-12 bg-black rounded-full flex items-center justify-center">
+                            <game.icon className="h-6 w-6 text-white" />
                           </div>
                           <div>
-                            <h3 className="font-semibold text-black">{module.title}</h3>
-                            <div className="flex items-center gap-2 text-xs text-gray-600">
-                              <TypeIcon className="h-3 w-3" />
-                              <span className="capitalize">{module.type}</span>
-                              <span>•</span>
-                              <Clock className="h-3 w-3" />
-                              <span>{module.duration}</span>
-                            </div>
+                            <h3 className="font-bold text-black">{game.title}</h3>
+                            <Badge variant="outline" className="border-black text-black text-xs">
+                              {game.category}
+                            </Badge>
                           </div>
                         </div>
-                        {module.locked && <Lock className="h-4 w-4 text-gray-400" />}
-                      </div>
-                    </CardHeader>
-                    <CardContent>
-                      <p className="text-gray-700 text-sm mb-4">{module.description}</p>
-                      
-                      <div className="space-y-2 mb-4">
-                        <div className="text-xs font-semibold text-black">Interactive Games:</div>
-                        <div className="flex flex-wrap gap-1">
-                          {module.games.map((game, index) => (
-                            <Badge key={index} variant="outline" className="border-black text-black text-xs">
-                              <Gamepad2 className="h-3 w-3 mr-1" />
-                              {game}
-                            </Badge>
-                          ))}
+                        
+                        <p className="text-gray-700 text-sm mb-4">{game.description}</p>
+                        
+                        <div className="flex items-center justify-between text-xs text-gray-600 mb-4">
+                          <div className="flex items-center gap-1">
+                            <Users className="h-3 w-3" />
+                            <span>{game.players} players</span>
+                          </div>
+                          <div className="flex items-center gap-1">
+                            <Star className="h-3 w-3" />
+                            <span>{game.rating}</span>
+                          </div>
+                          <Badge variant="outline" className="border-black text-black text-xs">
+                            {game.difficulty}
+                          </Badge>
                         </div>
-                      </div>
+                        
+                        <Button className="w-full bg-black text-white hover:bg-gray-800">
+                          <Play className="h-4 w-4 mr-2" />
+                          Play Now
+                        </Button>
+                      </CardContent>
+                    </Card>
+                  ))}
+                </div>
+              </div>
+            ) : (
+              <div className="mb-6">
+                <div className="flex items-center justify-between mb-4">
+                  <div>
+                    <h2 className="text-2xl font-bold text-black">
+                      {educationCategories.find(cat => cat.id === selectedCategory)?.title}
+                    </h2>
+                    <p className="text-gray-600">
+                      {educationCategories.find(cat => cat.id === selectedCategory)?.description}
+                    </p>
+                  </div>
+                  <div className="text-right">
+                    <div className="text-2xl font-bold text-black">
+                      {userProgress[selectedCategory as keyof typeof userProgress]}%
+                    </div>
+                    <div className="text-sm text-gray-600">Complete</div>
+                  </div>
+                </div>
+                <Progress 
+                  value={userProgress[selectedCategory as keyof typeof userProgress]} 
+                  className="w-full h-2"
+                />
+              </div>
+            )}
 
-                      <Button 
-                        className={`w-full ${
-                          module.locked 
-                            ? 'bg-gray-300 text-gray-500 cursor-not-allowed' 
-                            : module.completed 
-                              ? 'bg-gray-800 text-white hover:bg-gray-700' 
-                              : 'bg-black text-white hover:bg-gray-800'
-                        }`}
-                        disabled={module.locked}
-                      >
-                        {module.locked ? (
-                          <>
-                            <Lock className="h-4 w-4 mr-2" />
-                            Locked
-                          </>
-                        ) : module.completed ? (
-                          <>
-                            <CheckCircle className="h-4 w-4 mr-2" />
-                            Review
-                          </>
-                        ) : (
-                          <>
-                            <Play className="h-4 w-4 mr-2" />
-                            Start Learning
-                          </>
-                        )}
-                      </Button>
-                    </CardContent>
-                  </Card>
-                );
-              })}
-            </div>
+            {activeTab !== 'games' && (
+              <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
+                {getCurrentModules().map((module) => {
+                  const TypeIcon = getTypeIcon(module.type);
+                  return (
+                    <Card key={module.id} className={`border-black hover:shadow-lg transition-shadow ${module.locked ? 'opacity-50' : ''}`}>
+                      <CardHeader className="pb-3">
+                        <div className="flex items-start justify-between">
+                          <div className="flex items-center gap-3">
+                            <div className={`w-10 h-10 rounded-full flex items-center justify-center ${
+                              module.completed ? 'bg-black text-white' : 'bg-gray-200 text-gray-600'
+                            }`}>
+                              {module.completed ? <CheckCircle className="h-5 w-5" /> : <module.icon className="h-5 w-5" />}
+                            </div>
+                            <div>
+                              <h3 className="font-semibold text-black">{module.title}</h3>
+                              <div className="flex items-center gap-2 text-xs text-gray-600">
+                                <TypeIcon className="h-3 w-3" />
+                                <span className="capitalize">{module.type}</span>
+                                <span>•</span>
+                                <Clock className="h-3 w-3" />
+                                <span>{module.duration}</span>
+                              </div>
+                            </div>
+                          </div>
+                          {module.locked && <Lock className="h-4 w-4 text-gray-400" />}
+                        </div>
+                      </CardHeader>
+                      <CardContent>
+                        <p className="text-gray-700 text-sm mb-4">{module.description}</p>
+                        
+                        <div className="space-y-2 mb-4">
+                          <div className="text-xs font-semibold text-black">Interactive Games:</div>
+                          <div className="flex flex-wrap gap-1">
+                            {module.games.map((game, index) => (
+                              <Badge key={index} variant="outline" className="border-black text-black text-xs">
+                                <Gamepad2 className="h-3 w-3 mr-1" />
+                                {game}
+                              </Badge>
+                            ))}
+                          </div>
+                        </div>
+
+                        <Button 
+                          className={`w-full ${
+                            module.locked 
+                              ? 'bg-gray-300 text-gray-500 cursor-not-allowed' 
+                              : module.completed 
+                                ? 'bg-gray-800 text-white hover:bg-gray-700' 
+                                : 'bg-black text-white hover:bg-gray-800'
+                          }`}
+                          disabled={module.locked}
+                        >
+                          {module.locked ? (
+                            <>
+                              <Lock className="h-4 w-4 mr-2" />
+                              Locked
+                            </>
+                          ) : module.completed ? (
+                            <>
+                              <CheckCircle className="h-4 w-4 mr-2" />
+                              Review
+                            </>
+                          ) : (
+                            <>
+                              <Play className="h-4 w-4 mr-2" />
+                              Start Learning
+                            </>
+                          )}
+                        </Button>
+                      </CardContent>
+                    </Card>
+                  );
+                })}
+              </div>
+            )}
 
             <Card className="border-black mt-6">
               <CardHeader>

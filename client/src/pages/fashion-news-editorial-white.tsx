@@ -41,7 +41,7 @@ export default function FashionNewsEditorial() {
   const [location] = useLocation();
   
   // Parse URL parameters
-  const urlParams = new URLSearchParams(location.split('?')[1] || '');
+  const urlParams = new URLSearchParams(window.location.search);
   const initialTab = urlParams.get('tab') || 'feed';
   const initialCategory = urlParams.get('category') || 'trending';
   
@@ -129,6 +129,16 @@ export default function FashionNewsEditorial() {
       tags: ['Sustainability', 'Circular Economy', 'Environment', 'Innovation']
     }
   ];
+
+  // Update state when URL parameters change
+  useEffect(() => {
+    const urlParams = new URLSearchParams(window.location.search);
+    const newTab = urlParams.get('tab') || 'feed';
+    const newCategory = urlParams.get('category') || 'trending';
+    
+    setActiveTab(newTab);
+    setSelectedCategory(newCategory);
+  }, [location]);
 
   const renderMainContent = () => {
     if (isWriting) {
