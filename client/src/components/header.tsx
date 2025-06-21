@@ -118,7 +118,7 @@ export default function Header({ onSearch }: HeaderProps) {
         <div className="container mx-auto px-4 sm:px-6 lg:px-8">
           <div className="flex items-center justify-between h-20">
             {/* Logo */}
-            <Link href="/" className="flex items-center group space-x-3">
+            <Link href="/entry" className="flex items-center group space-x-3">
               <h1 className="text-3xl font-light minimal-text tracking-[0.1em]">
                 PERSONA
               </h1>
