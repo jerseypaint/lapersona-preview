@@ -224,13 +224,13 @@ export default function FashionNewsEditorial() {
 
     return (
       <div className="space-y-6">
-        <div className="flex items-center justify-between">
-          <div className="flex items-center gap-4">
+        <div className="flex flex-col sm:flex-row gap-4 items-start sm:items-center justify-between">
+          <div className="flex flex-col sm:flex-row gap-3 w-full sm:w-auto">
             <Input
               placeholder="Search articles, authors, or topics..."
-              className="w-96 border-black text-black placeholder-gray-500"
+              className="w-full sm:w-80 border-black text-black placeholder-gray-500"
             />
-            <Button variant="outline" className="border-black text-black hover:bg-gray-100">
+            <Button variant="outline" className="border-black text-black hover:bg-gray-100 flex-shrink-0">
               <Filter className="h-4 w-4 mr-2" />
               Filters
             </Button>
@@ -263,71 +263,71 @@ export default function FashionNewsEditorial() {
           </CardContent>
         </Card>
 
-        <div className="grid grid-cols-1 lg:grid-cols-2 xl:grid-cols-3 gap-6">
+        <div className="grid grid-cols-1 gap-4">
           {articles.map((article) => (
             <Card key={article.id} className="border-black hover:shadow-lg transition-shadow">
-              <CardHeader>
-                <div className="flex items-start gap-3">
-                  <div className="w-10 h-10 bg-black rounded-full flex items-center justify-center">
+              <CardContent className="p-6">
+                <div className="flex items-start gap-4">
+                  <div className="w-12 h-12 bg-black rounded-full flex items-center justify-center flex-shrink-0">
                     <span className="text-white text-sm font-semibold">
                       {article.author.split(' ').map(n => n[0]).join('')}
                     </span>
                   </div>
-                  <div className="flex-1">
-                    <div className="flex items-center gap-2 mb-1">
-                      <span className="text-creator-body text-black font-semibold">{article.author}</span>
-                      {article.premium && <Crown className="h-4 w-4 text-black" />}
+                  
+                  <div className="flex-1 min-w-0">
+                    <div className="flex items-start justify-between mb-2">
+                      <div>
+                        <div className="flex items-center gap-2 mb-1">
+                          <span className="text-creator-body text-black font-semibold">{article.author}</span>
+                          {article.premium && <Crown className="h-4 w-4 text-black" />}
+                        </div>
+                        <p className="text-creator-caption text-gray-600">{article.authorTitle}</p>
+                      </div>
+                      <div className="flex items-center gap-2 flex-shrink-0">
+                        <Button size="sm" variant="outline" className="border-black text-black hover:bg-gray-100">
+                          <Bookmark className="h-3 w-3" />
+                        </Button>
+                        <Button size="sm" variant="outline" className="border-black text-black hover:bg-gray-100">
+                          <Share className="h-3 w-3" />
+                        </Button>
+                      </div>
                     </div>
-                    <p className="text-creator-caption text-gray-600">{article.authorTitle}</p>
-                  </div>
-                </div>
-              </CardHeader>
-              
-              <CardContent>
-                <div className="mb-4">
-                  <h3 className="text-creator-subtitle text-black font-bold mb-2 line-clamp-2">{article.title}</h3>
-                  <p className="text-creator-body text-gray-700 line-clamp-3">{article.excerpt}</p>
-                </div>
 
-                <div className="flex flex-wrap gap-1 mb-4">
-                  {article.tags.slice(0, 3).map((tag) => (
-                    <Badge key={tag} variant="outline" className="border-black text-black text-xs">
-                      {tag}
-                    </Badge>
-                  ))}
-                </div>
+                    <h3 className="text-lg font-bold text-black mb-2 line-clamp-2">{article.title}</h3>
+                    <p className="text-creator-body text-gray-700 mb-3 line-clamp-2">{article.excerpt}</p>
 
-                <div className="flex items-center justify-between mb-4">
-                  <div className="flex items-center gap-4 text-sm text-gray-600">
-                    <div className="flex items-center gap-1">
-                      <Eye className="h-4 w-4" />
-                      <span className="text-creator-mono">{article.views}</span>
+                    <div className="flex flex-wrap gap-2 mb-3">
+                      {article.tags.slice(0, 4).map((tag) => (
+                        <Badge key={tag} variant="outline" className="border-black text-black text-xs">
+                          {tag}
+                        </Badge>
+                      ))}
                     </div>
-                    <div className="flex items-center gap-1">
-                      <Heart className="h-4 w-4" />
-                      <span className="text-creator-mono">{article.likes}</span>
-                    </div>
-                    <div className="flex items-center gap-1">
-                      <MessageCircle className="h-4 w-4" />
-                      <span className="text-creator-mono">{article.comments}</span>
-                    </div>
-                  </div>
-                  <div className="flex items-center gap-2">
-                    <Button size="sm" variant="outline" className="border-black text-black hover:bg-gray-100">
-                      <Bookmark className="h-3 w-3" />
-                    </Button>
-                    <Button size="sm" variant="outline" className="border-black text-black hover:bg-gray-100">
-                      <Share className="h-3 w-3" />
-                    </Button>
-                  </div>
-                </div>
 
-                <div className="pt-4 border-t border-gray-300">
-                  <div className="flex items-center justify-between text-xs text-gray-500">
-                    <span className="text-creator-caption">Published {article.publishedAt}</span>
-                    <div className="flex items-center gap-2">
-                      <div className="w-2 h-2 bg-black rounded-full animate-pulse"></div>
-                      <span className="text-creator-caption">Live metrics</span>
+                    <div className="flex items-center justify-between">
+                      <div className="flex items-center gap-4 text-sm text-gray-600">
+                        <div className="flex items-center gap-1">
+                          <Eye className="h-4 w-4" />
+                          <span className="text-creator-mono">{article.views}</span>
+                        </div>
+                        <div className="flex items-center gap-1">
+                          <Heart className="h-4 w-4" />
+                          <span className="text-creator-mono">{article.likes}</span>
+                        </div>
+                        <div className="flex items-center gap-1">
+                          <MessageCircle className="h-4 w-4" />
+                          <span className="text-creator-mono">{article.comments}</span>
+                        </div>
+                        <div className="flex items-center gap-1">
+                          <Clock className="h-4 w-4" />
+                          <span className="text-creator-mono">{article.readTime}</span>
+                        </div>
+                      </div>
+                      
+                      <div className="flex items-center gap-2 text-xs text-gray-500">
+                        <div className="w-2 h-2 bg-black rounded-full animate-pulse"></div>
+                        <span className="text-creator-caption">Published {article.publishedAt}</span>
+                      </div>
                     </div>
                   </div>
                 </div>
@@ -353,8 +353,8 @@ export default function FashionNewsEditorial() {
             </div>
           </div>
 
-          <div className="flex items-center justify-between">
-            <div className="flex items-center gap-6">
+          <div className="flex flex-col lg:flex-row lg:items-center justify-between gap-4">
+            <div className="flex flex-wrap items-center gap-4 lg:gap-6">
               <div className="flex items-center gap-2 text-sm">
                 <div className="w-2 h-2 bg-black rounded-full animate-pulse"></div>
                 <span className="text-creator-mono text-black">{liveMetrics.readers.toLocaleString()} active readers</span>
@@ -370,7 +370,7 @@ export default function FashionNewsEditorial() {
             </div>
             <Button 
               onClick={() => setIsWriting(!isWriting)}
-              className="bg-black text-white hover:bg-gray-800"
+              className="bg-black text-white hover:bg-gray-800 flex-shrink-0"
             >
               <Plus className="h-4 w-4 mr-2" />
               {isWriting ? 'Cancel' : 'New Article'}
@@ -378,14 +378,14 @@ export default function FashionNewsEditorial() {
           </div>
         </div>
 
-        <div className="grid grid-cols-12 gap-6">
-          <div className="col-span-12 lg:col-span-3">
-            <div className="space-y-6">
+        <div className="grid grid-cols-1 lg:grid-cols-4 gap-6">
+          <div className="lg:col-span-1">
+            <div className="space-y-4">
               <Card className="border-black">
-                <CardHeader>
-                  <CardTitle className="text-creator-subtitle text-black">Navigation</CardTitle>
+                <CardHeader className="pb-3">
+                  <CardTitle className="text-base text-black">Navigation</CardTitle>
                 </CardHeader>
-                <CardContent className="space-y-2">
+                <CardContent className="space-y-1">
                   {[
                     { id: 'feed', label: 'Article Feed', icon: FileText },
                     { id: 'analytics', label: 'Analytics', icon: BarChart3 },
@@ -395,7 +395,8 @@ export default function FashionNewsEditorial() {
                     <Button
                       key={tab.id}
                       variant={activeTab === tab.id ? "default" : "ghost"}
-                      className={`w-full justify-start ${
+                      size="sm"
+                      className={`w-full justify-start text-sm ${
                         activeTab === tab.id 
                           ? 'bg-black text-white' 
                           : 'text-black hover:bg-gray-100'
@@ -403,22 +404,23 @@ export default function FashionNewsEditorial() {
                       onClick={() => setActiveTab(tab.id)}
                     >
                       <tab.icon className="h-4 w-4 mr-2" />
-                      <span className="text-creator-body">{tab.label}</span>
+                      {tab.label}
                     </Button>
                   ))}
                 </CardContent>
               </Card>
 
               <Card className="border-black">
-                <CardHeader>
-                  <CardTitle className="text-creator-subtitle text-black">Categories</CardTitle>
+                <CardHeader className="pb-3">
+                  <CardTitle className="text-base text-black">Categories</CardTitle>
                 </CardHeader>
-                <CardContent className="space-y-2">
+                <CardContent className="space-y-1">
                   {categories.map((category) => (
                     <Button
                       key={category.id}
                       variant={selectedCategory === category.id ? "default" : "ghost"}
-                      className={`w-full justify-start ${
+                      size="sm"
+                      className={`w-full justify-start text-sm ${
                         selectedCategory === category.id 
                           ? 'bg-black text-white' 
                           : 'text-black hover:bg-gray-100'
@@ -426,35 +428,35 @@ export default function FashionNewsEditorial() {
                       onClick={() => setSelectedCategory(category.id)}
                     >
                       <category.icon className="h-4 w-4 mr-2" />
-                      <span className="text-creator-body">{category.label}</span>
+                      {category.label}
                     </Button>
                   ))}
                 </CardContent>
               </Card>
 
               <Card className="border-black">
-                <CardHeader>
-                  <CardTitle className="text-creator-subtitle text-black">Editor Tools</CardTitle>
+                <CardHeader className="pb-3">
+                  <CardTitle className="text-base text-black">Editor Tools</CardTitle>
                 </CardHeader>
-                <CardContent className="space-y-3">
-                  <Button className="w-full bg-black text-white hover:bg-gray-800">
+                <CardContent className="space-y-2">
+                  <Button size="sm" className="w-full bg-black text-white hover:bg-gray-800 text-sm">
                     <Zap className="h-4 w-4 mr-2" />
-                    <span className="text-creator-body">AI Writing Assistant</span>
+                    AI Writing Assistant
                   </Button>
-                  <Button className="w-full border border-black text-black hover:bg-gray-100">
+                  <Button size="sm" variant="outline" className="w-full border-black text-black hover:bg-gray-100 text-sm">
                     <Camera className="h-4 w-4 mr-2" />
-                    <span className="text-creator-body">Photo Editor</span>
+                    Photo Editor
                   </Button>
-                  <Button className="w-full bg-black text-white hover:bg-gray-800">
+                  <Button size="sm" className="w-full bg-black text-white hover:bg-gray-800 text-sm">
                     <BarChart3 className="h-4 w-4 mr-2" />
-                    <span className="text-creator-body">Analytics Studio</span>
+                    Analytics Studio
                   </Button>
                 </CardContent>
               </Card>
             </div>
           </div>
 
-          <div className="col-span-12 lg:col-span-9">
+          <div className="lg:col-span-3">
             {renderMainContent()}
           </div>
         </div>
