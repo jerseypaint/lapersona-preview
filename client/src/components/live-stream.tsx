@@ -463,7 +463,6 @@ export function LiveStream() {
                 ref={videoRef}
                 className="w-full h-80 object-cover"
                 poster={currentStream?.thumbnailUrl || 'https://images.unsplash.com/photo-1441986300917-64674bd600d8?w=800&h=600&fit=crop'}
-                controls
                 muted={isStreamMuted}
               >
                 <source src="https://commondatastorage.googleapis.com/gtv-videos-bucket/sample/BigBuckBunny.mp4" type="video/mp4" />
