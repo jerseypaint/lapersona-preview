@@ -652,7 +652,7 @@ export default function CreatorRewardsPlatform() {
                 <span className="font-bold text-black dark:text-white">$2,150</span>
               </div>
               <p className="text-xs text-gray-600 dark:text-gray-400 mt-1">
-                High retention rate bonuses (>80%)
+                High retention rate bonuses (&gt;80%)
               </p>
             </div>
 
@@ -877,38 +877,38 @@ export default function CreatorRewardsPlatform() {
                 <p className="font-medium text-black dark:text-white mb-2">Base Rates</p>
                 <div className="space-y-1 text-sm">
                   <div className="flex justify-between">
-                    <span className="text-gray-600 dark:text-gray-400">Post:</span>
-                    <span className="text-black dark:text-white">${tier.baseRate.post}</span>
+                    <span className="text-gray-600 dark:text-gray-400">Per 1K Views:</span>
+                    <span className="text-black dark:text-white">${tier.viewsPayment.perThousandViews}</span>
                   </div>
                   <div className="flex justify-between">
-                    <span className="text-gray-600 dark:text-gray-400">Story:</span>
-                    <span className="text-black dark:text-white">${tier.baseRate.story}</span>
+                    <span className="text-gray-600 dark:text-gray-400">Viral Multiplier:</span>
+                    <span className="text-black dark:text-white">{tier.viewsPayment.viralMultiplier}x</span>
                   </div>
                   <div className="flex justify-between">
-                    <span className="text-gray-600 dark:text-gray-400">Reel:</span>
-                    <span className="text-black dark:text-white">${tier.baseRate.reel}</span>
+                    <span className="text-gray-600 dark:text-gray-400">Per Like:</span>
+                    <span className="text-black dark:text-white">${tier.engagementPayment.perLike}</span>
                   </div>
                   <div className="flex justify-between">
-                    <span className="text-gray-600 dark:text-gray-400">Video:</span>
-                    <span className="text-black dark:text-white">${tier.baseRate.video}</span>
+                    <span className="text-gray-600 dark:text-gray-400">Per Comment:</span>
+                    <span className="text-black dark:text-white">${tier.engagementPayment.perComment}</span>
                   </div>
                 </div>
               </div>
 
               <div>
-                <p className="font-medium text-black dark:text-white mb-2">Bonus Multipliers</p>
+                <p className="font-medium text-black dark:text-white mb-2">Performance Bonuses</p>
                 <div className="space-y-1 text-sm">
                   <div className="flex justify-between">
-                    <span className="text-gray-600 dark:text-gray-400">Engagement:</span>
-                    <span className="text-green-500">{tier.bonusMultipliers.engagement}x</span>
+                    <span className="text-gray-600 dark:text-gray-400">Trending:</span>
+                    <span className="text-green-500">${tier.performanceBonuses.trendingBonus}</span>
                   </div>
                   <div className="flex justify-between">
-                    <span className="text-gray-600 dark:text-gray-400">Conversion:</span>
-                    <span className="text-green-500">{tier.bonusMultipliers.conversion}x</span>
+                    <span className="text-gray-600 dark:text-gray-400">Quality Score:</span>
+                    <span className="text-green-500">{tier.performanceBonuses.qualityScore}x</span>
                   </div>
                   <div className="flex justify-between">
-                    <span className="text-gray-600 dark:text-gray-400">Quality:</span>
-                    <span className="text-green-500">{tier.bonusMultipliers.quality}x</span>
+                    <span className="text-gray-600 dark:text-gray-400">Consistency:</span>
+                    <span className="text-green-500">${tier.performanceBonuses.consistencyBonus}</span>
                   </div>
                 </div>
               </div>
@@ -1017,9 +1017,15 @@ export default function CreatorRewardsPlatform() {
         </div>
 
         <Tabs value={activeTab} onValueChange={setActiveTab} className="space-y-6">
-          <TabsList className="grid w-full grid-cols-4 bg-gray-100 dark:bg-gray-900">
+          <TabsList className="grid w-full grid-cols-5 bg-gray-100 dark:bg-gray-900">
             <TabsTrigger value="dashboard" className="text-black dark:text-white data-[state=active]:bg-black data-[state=active]:text-white dark:data-[state=active]:bg-white dark:data-[state=active]:text-black">
-              Creator Dashboard
+              Dashboard
+            </TabsTrigger>
+            <TabsTrigger value="calculator" className="text-black dark:text-white data-[state=active]:bg-black data-[state=active]:text-white dark:data-[state=active]:bg-white dark:data-[state=active]:text-black">
+              Calculator
+            </TabsTrigger>
+            <TabsTrigger value="funds" className="text-black dark:text-white data-[state=active]:bg-black data-[state=active]:text-white dark:data-[state=active]:bg-white dark:data-[state=active]:text-black">
+              Creator Funds
             </TabsTrigger>
             <TabsTrigger value="tiers" className="text-black dark:text-white data-[state=active]:bg-black data-[state=active]:text-white dark:data-[state=active]:bg-white dark:data-[state=active]:text-black">
               Payment Tiers
@@ -1027,13 +1033,159 @@ export default function CreatorRewardsPlatform() {
             <TabsTrigger value="revenue" className="text-black dark:text-white data-[state=active]:bg-black data-[state=active]:text-white dark:data-[state=active]:bg-white dark:data-[state=active]:text-black">
               Revenue Streams
             </TabsTrigger>
-            <TabsTrigger value="apply" className="text-black dark:text-white data-[state=active]:bg-black data-[state=active]:text-white dark:data-[state=active]:bg-white dark:data-[state=active]:text-black">
-              Apply Now
-            </TabsTrigger>
           </TabsList>
 
           <TabsContent value="dashboard">
             <CreatorDashboard />
+          </TabsContent>
+
+          <TabsContent value="calculator">
+            <CreatorPaymentCalculator />
+          </TabsContent>
+
+          <TabsContent value="funds">
+            <div className="space-y-6">
+              <div className="grid grid-cols-1 lg:grid-cols-4 gap-4">
+                {[
+                  {
+                    name: 'Platform Creator Fund',
+                    description: 'TikTok Creator Fund equivalent - viral content rewards',
+                    totalPool: 250000,
+                    activeCreators: 847,
+                    criteria: 'Viral content (>1M views)',
+                    payout: '$2.50 per 1K views'
+                  },
+                  {
+                    name: 'Quality Content Fund',
+                    description: 'Instagram Reels Play Bonus - high retention rewards',
+                    totalPool: 180000,
+                    activeCreators: 523,
+                    criteria: 'High retention (>80%)',
+                    payout: '$1.50-$5.00 per 1K views'
+                  },
+                  {
+                    name: 'Brand Partnership Fund',
+                    description: 'Brand-sponsored creator rewards for fashion content',
+                    totalPool: 320000,
+                    activeCreators: 342,
+                    criteria: 'Fashion/beauty content',
+                    payout: '$3.00-$8.00 per 1K views'
+                  },
+                  {
+                    name: 'Viral Spotlight Fund',
+                    description: 'Snapchat Spotlight style rewards for trending content',
+                    totalPool: 150000,
+                    activeCreators: 128,
+                    criteria: 'Trending fashion content',
+                    payout: 'Up to $25,000 for viral hits'
+                  }
+                ].map((fund, index) => (
+                  <Card key={index} className="border border-gray-200 dark:border-gray-800">
+                    <CardContent className="p-4">
+                      <div className="text-center">
+                        <h3 className="font-bold text-black dark:text-white text-sm mb-2">{fund.name}</h3>
+                        <p className="text-2xl font-bold text-green-600 dark:text-green-400">
+                          ${fund.totalPool.toLocaleString()}
+                        </p>
+                        <p className="text-xs text-gray-600 dark:text-gray-400">Total Pool</p>
+                        <p className="text-sm font-medium text-black dark:text-white mt-2">
+                          {fund.activeCreators} Active Creators
+                        </p>
+                        <p className="text-xs text-gray-600 dark:text-gray-400 mt-2">
+                          {fund.criteria}
+                        </p>
+                        <p className="text-xs font-medium text-blue-600 dark:text-blue-400 mt-1">
+                          {fund.payout}
+                        </p>
+                      </div>
+                    </CardContent>
+                  </Card>
+                ))}
+              </div>
+
+              <Card className="border border-gray-200 dark:border-gray-800">
+                <CardHeader>
+                  <CardTitle className="text-black dark:text-white">Creator Fund Application</CardTitle>
+                  <p className="text-gray-600 dark:text-gray-400">Apply to multiple creator funds simultaneously</p>
+                </CardHeader>
+                <CardContent className="space-y-6">
+                  <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
+                    <div>
+                      <Label className="text-black dark:text-white">Creator Handle</Label>
+                      <Input
+                        placeholder="@fashioninfluencer"
+                        className="mt-2 border-gray-300 dark:border-gray-600 bg-white dark:bg-black text-black dark:text-white"
+                      />
+                    </div>
+                    <div>
+                      <Label className="text-black dark:text-white">Average Monthly Views</Label>
+                      <Input
+                        type="number"
+                        placeholder="2500000"
+                        className="mt-2 border-gray-300 dark:border-gray-600 bg-white dark:bg-black text-black dark:text-white"
+                      />
+                    </div>
+                  </div>
+
+                  <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
+                    <div>
+                      <Label className="text-black dark:text-white">Content Category</Label>
+                      <Select>
+                        <SelectTrigger className="mt-2 border-gray-300 dark:border-gray-600 bg-white dark:bg-black text-black dark:text-white">
+                          <SelectValue placeholder="Select category" />
+                        </SelectTrigger>
+                        <SelectContent className="bg-white dark:bg-black border border-gray-200 dark:border-gray-800">
+                          <SelectItem value="fashion">Fashion & Style</SelectItem>
+                          <SelectItem value="beauty">Beauty & Makeup</SelectItem>
+                          <SelectItem value="lifestyle">Lifestyle</SelectItem>
+                          <SelectItem value="luxury">Luxury Fashion</SelectItem>
+                        </SelectContent>
+                      </Select>
+                    </div>
+                    <div>
+                      <Label className="text-black dark:text-white">Engagement Rate</Label>
+                      <Input
+                        type="number"
+                        placeholder="8.5"
+                        className="mt-2 border-gray-300 dark:border-gray-600 bg-white dark:bg-black text-black dark:text-white"
+                      />
+                    </div>
+                  </div>
+
+                  <div className="bg-green-50 dark:bg-green-900/20 p-4 rounded-lg">
+                    <h4 className="font-medium text-green-600 dark:text-green-400 mb-3">Potential Monthly Earnings</h4>
+                    <div className="grid grid-cols-2 gap-4 text-sm">
+                      <div>
+                        <span className="text-gray-600 dark:text-gray-400">Platform Fund:</span>
+                        <span className="font-bold text-black dark:text-white ml-2">$6,250</span>
+                      </div>
+                      <div>
+                        <span className="text-gray-600 dark:text-gray-400">Quality Fund:</span>
+                        <span className="font-bold text-black dark:text-white ml-2">$12,500</span>
+                      </div>
+                      <div>
+                        <span className="text-gray-600 dark:text-gray-400">Brand Fund:</span>
+                        <span className="font-bold text-black dark:text-white ml-2">$20,000</span>
+                      </div>
+                      <div>
+                        <span className="text-gray-600 dark:text-gray-400">Spotlight Fund:</span>
+                        <span className="font-bold text-black dark:text-white ml-2">$25,000</span>
+                      </div>
+                    </div>
+                    <div className="mt-3 pt-3 border-t border-green-200 dark:border-green-800">
+                      <div className="flex justify-between">
+                        <span className="font-medium text-green-600 dark:text-green-400">Total Potential:</span>
+                        <span className="text-xl font-bold text-green-600 dark:text-green-400">$63,750/month</span>
+                      </div>
+                    </div>
+                  </div>
+
+                  <Button className="w-full bg-black text-white dark:bg-white dark:text-black hover:bg-gray-800 dark:hover:bg-gray-200">
+                    Apply to All Eligible Funds
+                  </Button>
+                </CardContent>
+              </Card>
+            </div>
           </TabsContent>
 
           <TabsContent value="tiers">
