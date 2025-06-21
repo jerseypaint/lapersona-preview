@@ -7,7 +7,6 @@ import { Textarea } from '@/components/ui/textarea';
 import { Switch } from '@/components/ui/switch';
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from '@/components/ui/select';
 import { Label } from '@/components/ui/label';
-import { Tabs, TabsContent, TabsList, TabsTrigger } from '@/components/ui/tabs';
 import { useToast } from '@/hooks/use-toast';
 import { 
   Upload, 
@@ -19,7 +18,6 @@ import {
   Heart,
   TrendingUp,
   Target,
-  Zap,
   Gift,
   CheckCircle,
   Clock,
@@ -42,7 +40,7 @@ import {
   Users,
   Globe,
   Lock,
-  Lightning,
+  Zap,
   Rocket,
   Crown,
   Diamond,
@@ -118,9 +116,9 @@ export default function CreatorUpload() {
     
     const estimatedViews = Math.round(baseViews * hashtagMultiplier * productMultiplier * categoryMultiplier);
     const adRevenue = (estimatedViews / 1000) * 3.2 * 0.65; // $3.20 RPM, 65% creator share
-    const creatorFundBonus = estimatedViews > 100000 ? (estimatedViews / 1000) * 2.5 : 0;
-    const engagementBonus = estimatedViews * 0.08 * 0.35; // 8% engagement rate, $0.35 per engagement
-    
+    const creatorFundBonus = Math.min(estimatedViews * 0.008, 2500); // Max $2,500 per post
+    const engagementBonus = (estimatedViews * 0.087) * 0.05; // 8.7% engagement rate
+
     return {
       estimatedViews,
       estimatedEarnings: adRevenue + creatorFundBonus + engagementBonus,
@@ -134,9 +132,10 @@ export default function CreatorUpload() {
     const file = event.target.files?.[0];
     if (file) {
       setUploadedFile(file);
+      setShowEditor(true);
       toast({
-        title: "File Uploaded",
-        description: `${file.name} uploaded successfully`,
+        title: "Content Uploaded",
+        description: `${file.name} ready for editing`,
       });
     }
   };
@@ -263,7 +262,7 @@ export default function CreatorUpload() {
           { icon: Music, label: 'Sounds', active: selectedMusic !== '' },
           { icon: Wand2, label: 'Beauty', active: false },
           { icon: Layers, label: 'AR', active: false },
-          { icon: Lightning, label: 'AI', active: true }
+          { icon: Zap, label: 'AI', active: true }
         ].map(({ icon: Icon, label, active }) => (
           <Button
             key={label}
@@ -528,7 +527,7 @@ export default function CreatorUpload() {
         <div className="w-80 bg-gray-900 border-l border-gray-800 p-4 space-y-4">
           <div className="bg-black rounded-lg p-4">
             <h3 className="font-bold mb-3 flex items-center gap-2">
-              <Lightning className="h-5 w-5 text-yellow-500" />
+              <Zap className="h-5 w-5 text-yellow-500" />
               Live Performance
             </h3>
             <div className="space-y-3 text-sm">
