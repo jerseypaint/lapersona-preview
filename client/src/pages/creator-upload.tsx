@@ -88,6 +88,20 @@ export default function CreatorUpload() {
   const [showEarningsPreview, setShowEarningsPreview] = useState(false);
   const [liveEarnings, setLiveEarnings] = useState(247.82);
   const [showEditor, setShowEditor] = useState(false);
+  const [showAnalytics, setShowAnalytics] = useState(false);
+  const [collaborationMode, setCollaborationMode] = useState(false);
+  const [aiAssistant, setAiAssistant] = useState(true);
+  const [autoHashtags, setAutoHashtags] = useState([]);
+  const [trendingMusic, setTrendingMusic] = useState([]);
+  const [liveViewers, setLiveViewers] = useState(127);
+  const [brandDeals, setBrandDeals] = useState([]);
+  const [scheduledPosts, setScheduledPosts] = useState([]);
+  const [contentLibrary, setContentLibrary] = useState([]);
+  const [performanceGoals, setPerformanceGoals] = useState({
+    views: 100000,
+    earnings: 500,
+    engagement: 5.0
+  });
   const fileInputRef = useRef<HTMLInputElement>(null);
   const { toast } = useToast();
 
@@ -104,8 +118,45 @@ export default function CreatorUpload() {
   useEffect(() => {
     const interval = setInterval(() => {
       setLiveEarnings(prev => prev + Math.random() * 2.5);
+      setLiveViewers(prev => prev + Math.floor(Math.random() * 10) - 5);
     }, 3000);
     return () => clearInterval(interval);
+  }, []);
+
+  useEffect(() => {
+    // Simulate AI-generated hashtags based on content
+    if (caption.length > 0) {
+      const generatedTags = [
+        '#AI_Generated_Fashion', '#TrendingNow', '#StyleInfluencer', 
+        '#FashionForward', '#OOTD', '#CreatorStudio'
+      ];
+      setAutoHashtags(generatedTags);
+    }
+  }, [caption]);
+
+  useEffect(() => {
+    // Load trending music suggestions
+    setTrendingMusic([
+      { id: 1, name: 'Viral Fashion Beat 2024', artist: 'TrendSound', duration: '0:30' },
+      { id: 2, name: 'Luxury Vibes', artist: 'StyleBeats', duration: '0:45' },
+      { id: 3, name: 'Runway Energy', artist: 'FashionMusic', duration: '0:60' }
+    ]);
+
+    // Load brand collaboration opportunities
+    setBrandDeals([
+      { 
+        brand: 'Gucci', 
+        offer: '$15,000', 
+        requirements: '2M+ followers, luxury fashion content',
+        deadline: '7 days'
+      },
+      { 
+        brand: 'Nike', 
+        offer: '$8,500', 
+        requirements: 'Streetwear focus, 1M+ views',
+        deadline: '3 days'
+      }
+    ]);
   }, []);
 
   const calculateEarnings = (): ContentMetrics => {
@@ -239,45 +290,92 @@ export default function CreatorUpload() {
           </div>
         )}
 
-        {/* Live Earnings Overlay */}
+        {/* Advanced Live Stats Overlay */}
         {showEarningsPreview && (
-          <div className="absolute top-32 right-4 bg-black/80 backdrop-blur-sm rounded-xl p-3 text-white">
-            <div className="flex items-center gap-2 mb-2">
-              <div className="w-2 h-2 bg-green-500 rounded-full animate-pulse"></div>
-              <span className="text-xs">LIVE EARNINGS</span>
+          <div className="absolute top-32 right-4 space-y-2">
+            {/* Live Earnings */}
+            <div className="bg-black/80 backdrop-blur-sm rounded-xl p-3 text-white">
+              <div className="flex items-center gap-2 mb-2">
+                <div className="w-2 h-2 bg-green-500 rounded-full animate-pulse"></div>
+                <span className="text-xs">LIVE EARNINGS</span>
+              </div>
+              <div className="text-lg font-bold text-green-400">
+                ${liveEarnings.toFixed(2)}
+              </div>
+              <div className="text-xs text-white/60">Per minute</div>
             </div>
-            <div className="text-lg font-bold text-green-400">
-              ${liveEarnings.toFixed(2)}
+
+            {/* Live Viewers */}
+            <div className="bg-purple-500/80 backdrop-blur-sm rounded-xl p-3 text-white">
+              <div className="flex items-center gap-2 mb-1">
+                <Eye className="h-3 w-3" />
+                <span className="text-xs">LIVE VIEWERS</span>
+              </div>
+              <div className="text-lg font-bold">{liveViewers.toLocaleString()}</div>
             </div>
-            <div className="text-xs text-white/60">Per minute</div>
+
+            {/* AI Assistant */}
+            <div className="bg-blue-500/80 backdrop-blur-sm rounded-xl p-3 text-white">
+              <div className="flex items-center gap-2 mb-1">
+                <Zap className="h-3 w-3" />
+                <span className="text-xs">AI COACH</span>
+              </div>
+              <div className="text-xs">Optimize angle for +25% views</div>
+            </div>
           </div>
         )}
       </div>
 
-      {/* Right Side Tools (TikTok Style) */}
-      <div className="absolute right-4 top-1/2 transform -translate-y-1/2 flex flex-col gap-4">
+      {/* Enhanced Right Side Tools */}
+      <div className="absolute right-4 top-1/2 transform -translate-y-1/2 flex flex-col gap-3">
         {[
-          { icon: Sparkles, label: 'Effects', active: false },
-          { icon: Filter, label: 'Filters', active: selectedFilters.length > 0 },
-          { icon: Music, label: 'Sounds', active: selectedMusic !== '' },
-          { icon: Wand2, label: 'Beauty', active: false },
-          { icon: Layers, label: 'AR', active: false },
-          { icon: Zap, label: 'AI', active: true }
-        ].map(({ icon: Icon, label, active }) => (
-          <Button
-            key={label}
-            variant="ghost"
-            size="sm"
-            className={`w-12 h-12 rounded-full backdrop-blur-sm ${
-              active ? 'bg-white text-black' : 'bg-white/20 text-white hover:bg-white/30'
-            }`}
-            onClick={() => {
-              if (label === 'AI') setShowEarningsPreview(!showEarningsPreview);
-            }}
-          >
-            <Icon className="h-5 w-5" />
-          </Button>
+          { icon: Sparkles, label: 'Effects', active: false, badge: '12' },
+          { icon: Filter, label: 'Filters', active: selectedFilters.length > 0, badge: 'NEW' },
+          { icon: Music, label: 'Sounds', active: selectedMusic !== '', badge: '∞' },
+          { icon: Wand2, label: 'Beauty', active: false, badge: 'AI' },
+          { icon: Layers, label: 'AR Try-On', active: false, badge: '3D' },
+          { icon: Zap, label: 'AI Coach', active: true, badge: 'LIVE' },
+          { icon: Crown, label: 'Brand Deal', active: brandDeals.length > 0, badge: '$15K' },
+          { icon: Users, label: 'Collab', active: collaborationMode, badge: '2' }
+        ].map(({ icon: Icon, label, active, badge }) => (
+          <div key={label} className="relative">
+            <Button
+              variant="ghost"
+              size="sm"
+              className={`w-12 h-12 rounded-full backdrop-blur-sm transition-all ${
+                active ? 'bg-white text-black shadow-lg' : 'bg-white/20 text-white hover:bg-white/30'
+              }`}
+              onClick={() => {
+                if (label === 'AI Coach') setShowEarningsPreview(!showEarningsPreview);
+                if (label === 'Collab') setCollaborationMode(!collaborationMode);
+              }}
+            >
+              <Icon className="h-5 w-5" />
+            </Button>
+            {badge && (
+              <div className="absolute -top-1 -right-1 bg-red-500 text-white text-xs px-1 rounded-full min-w-[16px] h-4 flex items-center justify-center">
+                {badge}
+              </div>
+            )}
+          </div>
         ))}
+
+        {/* Quick Action Buttons */}
+        <div className="mt-4 space-y-2">
+          <Button
+            size="sm"
+            className="w-12 h-8 bg-gradient-to-r from-purple-500 to-pink-500 text-white rounded-full"
+            onClick={() => setShowAnalytics(!showAnalytics)}
+          >
+            📊
+          </Button>
+          <Button
+            size="sm"
+            className="w-12 h-8 bg-gradient-to-r from-green-500 to-emerald-500 text-white rounded-full"
+          >
+            🎯
+          </Button>
+        </div>
       </div>
 
       {/* Bottom Controls */}
@@ -523,49 +621,172 @@ export default function CreatorUpload() {
           </div>
         </div>
 
-        {/* Right Sidebar - Live Stats */}
-        <div className="w-80 bg-gray-900 border-l border-gray-800 p-4 space-y-4">
+        {/* Enhanced Right Sidebar - Advanced Analytics */}
+        <div className="w-80 bg-gray-900 border-l border-gray-800 p-4 space-y-4 overflow-y-auto">
+          {/* Real-Time Performance Dashboard */}
           <div className="bg-black rounded-lg p-4">
             <h3 className="font-bold mb-3 flex items-center gap-2">
               <Zap className="h-5 w-5 text-yellow-500" />
               Live Performance
+              <Badge className="bg-green-500 text-black text-xs">REAL-TIME</Badge>
             </h3>
-            <div className="space-y-3 text-sm">
-              <div className="flex justify-between">
-                <span className="text-gray-400">Current RPM:</span>
-                <span className="text-green-400 font-bold">$6.25</span>
+            <div className="grid grid-cols-2 gap-3 text-sm">
+              <div className="bg-gray-800 rounded p-3">
+                <div className="text-gray-400 text-xs">RPM</div>
+                <div className="text-green-400 font-bold text-lg">$6.25</div>
+                <div className="text-green-400 text-xs">↑ 12%</div>
               </div>
-              <div className="flex justify-between">
-                <span className="text-gray-400">Views/Hour:</span>
-                <span className="text-blue-400 font-bold">47.3K</span>
+              <div className="bg-gray-800 rounded p-3">
+                <div className="text-gray-400 text-xs">Views/Hr</div>
+                <div className="text-blue-400 font-bold text-lg">47.3K</div>
+                <div className="text-blue-400 text-xs">↑ 8%</div>
               </div>
-              <div className="flex justify-between">
-                <span className="text-gray-400">Engagement:</span>
-                <span className="text-purple-400 font-bold">8.7%</span>
+              <div className="bg-gray-800 rounded p-3">
+                <div className="text-gray-400 text-xs">Engagement</div>
+                <div className="text-purple-400 font-bold text-lg">8.7%</div>
+                <div className="text-purple-400 text-xs">↑ 5%</div>
+              </div>
+              <div className="bg-gray-800 rounded p-3">
+                <div className="text-gray-400 text-xs">Revenue</div>
+                <div className="text-yellow-400 font-bold text-lg">${liveEarnings.toFixed(0)}</div>
+                <div className="text-yellow-400 text-xs">↑ 23%</div>
               </div>
             </div>
           </div>
 
-          <div className="bg-black rounded-lg p-4">
+          {/* AI Content Optimizer */}
+          <div className="bg-gradient-to-r from-purple-900 to-blue-900 rounded-lg p-4">
             <h3 className="font-bold mb-3 flex items-center gap-2">
-              <Flame className="h-5 w-5 text-red-500" />
-              Trending Now
+              <Zap className="h-5 w-5" />
+              AI Content Optimizer
             </h3>
-            <div className="space-y-2">
-              {['#FashionWeek', '#OOTD', '#StyleChallenge', '#VintageFind'].map((tag) => (
-                <div key={tag} className="flex items-center justify-between text-sm">
-                  <span className="text-blue-400">{tag}</span>
-                  <span className="text-gray-400">2.3M posts</span>
+            <div className="space-y-2 text-sm">
+              <div className="bg-black/30 rounded p-2">
+                <div className="flex items-center gap-2 mb-1">
+                  <div className="w-2 h-2 bg-green-500 rounded-full"></div>
+                  <span className="text-green-400 font-medium">Trending Topic Detected</span>
+                </div>
+                <p className="text-xs text-gray-300">"Sustainable Fashion" could boost views by 34%</p>
+              </div>
+              <div className="bg-black/30 rounded p-2">
+                <div className="flex items-center gap-2 mb-1">
+                  <div className="w-2 h-2 bg-blue-500 rounded-full"></div>
+                  <span className="text-blue-400 font-medium">Optimal Posting Time</span>
+                </div>
+                <p className="text-xs text-gray-300">Post in 2h 15m for maximum reach</p>
+              </div>
+              <div className="bg-black/30 rounded p-2">
+                <div className="flex items-center gap-2 mb-1">
+                  <div className="w-2 h-2 bg-yellow-500 rounded-full"></div>
+                  <span className="text-yellow-400 font-medium">Hashtag Recommendation</span>
+                </div>
+                <p className="text-xs text-gray-300">Add #SustainableStyle for +890K reach</p>
+              </div>
+            </div>
+          </div>
+
+          {/* Brand Collaboration Opportunities */}
+          <div className="bg-gradient-to-r from-yellow-900 to-orange-900 rounded-lg p-4">
+            <h3 className="font-bold mb-3 flex items-center gap-2">
+              <Crown className="h-5 w-5 text-yellow-400" />
+              Brand Deals Available
+            </h3>
+            <div className="space-y-3">
+              {brandDeals.map((deal, index) => (
+                <div key={index} className="bg-black/30 rounded p-3">
+                  <div className="flex items-center justify-between mb-2">
+                    <span className="font-bold text-lg">{deal.brand}</span>
+                    <span className="text-green-400 font-bold">{deal.offer}</span>
+                  </div>
+                  <p className="text-xs text-gray-300 mb-2">{deal.requirements}</p>
+                  <div className="flex items-center justify-between">
+                    <span className="text-xs text-red-400">⏰ {deal.deadline}</span>
+                    <Button size="sm" className="bg-yellow-500 text-black hover:bg-yellow-400 text-xs">
+                      Apply
+                    </Button>
+                  </div>
                 </div>
               ))}
             </div>
           </div>
 
+          {/* Advanced Trending Analytics */}
+          <div className="bg-black rounded-lg p-4">
+            <h3 className="font-bold mb-3 flex items-center gap-2">
+              <Flame className="h-5 w-5 text-red-500" />
+              Trending Intelligence
+            </h3>
+            <div className="space-y-3">
+              {[
+                { tag: '#SustainableFashion', posts: '5.2M', growth: '+1,847%', color: 'text-green-400' },
+                { tag: '#VintageChic', posts: '3.8M', growth: '+892%', color: 'text-blue-400' },
+                { tag: '#StreetStyle', posts: '2.1M', growth: '+456%', color: 'text-purple-400' },
+                { tag: '#LuxuryLife', posts: '4.9M', growth: '+234%', color: 'text-yellow-400' }
+              ].map((trend, index) => (
+                <div key={index} className="flex items-center justify-between text-sm bg-gray-800 rounded p-2">
+                  <div>
+                    <span className="text-blue-400 font-medium">{trend.tag}</span>
+                    <div className="text-xs text-gray-400">{trend.posts} posts</div>
+                  </div>
+                  <div className="text-right">
+                    <div className={`text-xs font-bold ${trend.color}`}>{trend.growth}</div>
+                    <div className="text-xs text-gray-400">24h</div>
+                  </div>
+                </div>
+              ))}
+            </div>
+          </div>
+
+          {/* Performance Goals Tracker */}
+          <div className="bg-gradient-to-r from-indigo-900 to-purple-900 rounded-lg p-4">
+            <h3 className="font-bold mb-3 flex items-center gap-2">
+              <Target className="h-5 w-5 text-indigo-400" />
+              Monthly Goals
+            </h3>
+            <div className="space-y-3">
+              <div>
+                <div className="flex justify-between text-sm mb-1">
+                  <span>Views Target</span>
+                  <span className="text-blue-400">67.2K / 100K</span>
+                </div>
+                <div className="w-full bg-gray-700 rounded-full h-2">
+                  <div className="bg-blue-400 h-2 rounded-full" style={{width: '67.2%'}}></div>
+                </div>
+              </div>
+              <div>
+                <div className="flex justify-between text-sm mb-1">
+                  <span>Earnings Target</span>
+                  <span className="text-green-400">$347 / $500</span>
+                </div>
+                <div className="w-full bg-gray-700 rounded-full h-2">
+                  <div className="bg-green-400 h-2 rounded-full" style={{width: '69.4%'}}></div>
+                </div>
+              </div>
+              <div>
+                <div className="flex justify-between text-sm mb-1">
+                  <span>Engagement Rate</span>
+                  <span className="text-purple-400">4.2% / 5.0%</span>
+                </div>
+                <div className="w-full bg-gray-700 rounded-full h-2">
+                  <div className="bg-purple-400 h-2 rounded-full" style={{width: '84%'}}></div>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          {/* Creator Fund Status */}
           <div className="bg-gradient-to-r from-green-900 to-emerald-900 rounded-lg p-4">
-            <h3 className="font-bold mb-2">Creator Fund Eligible</h3>
-            <p className="text-sm text-green-200 mb-3">Your next post could earn up to $2,500</p>
-            <Button size="sm" className="w-full bg-green-500 text-black hover:bg-green-400">
-              Apply Now
+            <h3 className="font-bold mb-2 flex items-center gap-2">
+              <Gift className="h-5 w-5 text-green-400" />
+              Creator Fund Elite
+            </h3>
+            <div className="bg-black/30 rounded p-3 mb-3">
+              <div className="text-2xl font-bold text-green-400 mb-1">$12,847</div>
+              <div className="text-sm text-green-200">Monthly earnings</div>
+              <div className="text-xs text-gray-400">Top 5% of creators</div>
+            </div>
+            <Button size="sm" className="w-full bg-green-500 text-black hover:bg-green-400 font-bold">
+              Claim $2,500 Bonus
             </Button>
           </div>
         </div>
@@ -573,122 +794,296 @@ export default function CreatorUpload() {
     </div>
   );
 
-  // Content Editor View - Similar to TikTok/Instagram editing but enhanced
+  // Advanced Content Editor - Professional Grade Editing Suite
   const ContentEditorView = () => (
     <div className="fixed inset-0 bg-black z-50">
       <div className="flex h-full">
-        {/* Main Edit Area */}
-        <div className="flex-1 flex items-center justify-center">
-          <div className="w-80 h-[600px] bg-gray-900 rounded-lg overflow-hidden relative">
-            <div className="w-full h-full bg-gradient-to-br from-purple-900 via-pink-900 to-blue-900 flex items-center justify-center">
-              <div className="text-center text-white">
-                <Video className="h-16 w-16 mx-auto mb-4" />
-                <p className="text-lg">Your Content</p>
-                <p className="text-sm text-white/60">Ready for editing</p>
+        {/* Main Edit Area with Timeline */}
+        <div className="flex-1 flex flex-col">
+          {/* Editor Header */}
+          <div className="flex items-center justify-between p-4 border-b border-gray-800">
+            <div className="flex items-center gap-4">
+              <Button 
+                variant="ghost" 
+                size="sm" 
+                onClick={() => setActiveView('feed')}
+                className="text-white"
+              >
+                <ChevronLeft className="h-4 w-4 mr-1" />
+                Back
+              </Button>
+              <Badge className="bg-red-500 text-white">EDITING</Badge>
+              <span className="text-white text-sm">fashion_reel_2024.mp4</span>
+            </div>
+            <div className="flex items-center gap-2">
+              <Button variant="ghost" size="sm" className="text-white">
+                <Download className="h-4 w-4 mr-1" />
+                Export
+              </Button>
+              <Button 
+                size="sm" 
+                className="bg-gradient-to-r from-purple-500 to-pink-500 text-white"
+                onClick={handlePublish}
+              >
+                <Send className="h-4 w-4 mr-1" />
+                Publish & Earn
+              </Button>
+            </div>
+          </div>
+
+          {/* Main Preview Area */}
+          <div className="flex-1 flex items-center justify-center bg-gray-900 relative">
+            <div className="w-80 h-[600px] bg-black rounded-lg overflow-hidden relative shadow-2xl">
+              <div className="w-full h-full bg-gradient-to-br from-purple-900 via-pink-900 to-blue-900 flex items-center justify-center">
+                <div className="text-center text-white">
+                  <Video className="h-20 w-20 mx-auto mb-4" />
+                  <p className="text-xl font-bold">Premium Content</p>
+                  <p className="text-sm text-white/60">4K • 60fps • HDR</p>
+                </div>
+              </div>
+              
+              {/* Live Earnings Preview */}
+              <div className="absolute top-4 right-4 bg-green-500 rounded-full px-3 py-1 animate-pulse">
+                <div className="flex items-center gap-1">
+                  <DollarSign className="h-3 w-3 text-black" />
+                  <span className="text-xs font-bold text-black">${metrics.estimatedEarnings.toFixed(0)}</span>
+                </div>
+              </div>
+
+              {/* Content Overlay UI */}
+              <div className="absolute bottom-4 left-4 right-4">
+                <div className="bg-black/70 backdrop-blur-sm rounded-lg p-3">
+                  <div className="flex items-center gap-2 mb-2">
+                    <div className="w-6 h-6 bg-gradient-to-r from-purple-500 to-pink-500 rounded-full"></div>
+                    <span className="text-white text-sm font-medium">@your_username</span>
+                  </div>
+                  <p className="text-white text-xs">{caption || "Your amazing caption here..."}</p>
+                  <div className="flex flex-wrap gap-1 mt-2">
+                    {autoHashtags.slice(0, 3).map((tag, i) => (
+                      <span key={i} className="text-blue-400 text-xs">{tag}</span>
+                    ))}
+                  </div>
+                </div>
               </div>
             </div>
-            
-            {/* Live Earnings Preview */}
-            <div className="absolute top-4 right-4 bg-green-500 rounded-full px-3 py-1">
-              <div className="flex items-center gap-1">
-                <DollarSign className="h-3 w-3 text-black" />
-                <span className="text-xs font-bold text-black">${metrics.estimatedEarnings.toFixed(0)}</span>
+
+            {/* Advanced Editing Tools Overlay */}
+            <div className="absolute left-4 top-1/2 transform -translate-y-1/2 space-y-3">
+              {[
+                { icon: Sparkles, label: 'AI Enhance', color: 'from-purple-500 to-blue-500' },
+                { icon: Filter, label: 'Pro Filters', color: 'from-blue-500 to-cyan-500' },
+                { icon: Music, label: 'Audio Mix', color: 'from-green-500 to-emerald-500' },
+                { icon: Wand2, label: 'Beauty AI', color: 'from-pink-500 to-rose-500' },
+                { icon: Layers, label: '3D Effects', color: 'from-orange-500 to-red-500' }
+              ].map(({ icon: Icon, label, color }) => (
+                <Button
+                  key={label}
+                  variant="ghost"
+                  size="sm"
+                  className={`w-12 h-12 rounded-full bg-gradient-to-r ${color} text-white shadow-lg hover:scale-110 transition-transform`}
+                >
+                  <Icon className="h-5 w-5" />
+                </Button>
+              ))}
+            </div>
+          </div>
+
+          {/* Timeline Editor */}
+          <div className="h-32 bg-gray-800 border-t border-gray-700 p-4">
+            <div className="flex items-center justify-between mb-2">
+              <span className="text-white text-sm font-medium">Timeline</span>
+              <div className="flex items-center gap-2">
+                <Button size="sm" variant="ghost" className="text-white">
+                  <Play className="h-4 w-4" />
+                </Button>
+                <span className="text-white text-xs">00:15 / 00:30</span>
+              </div>
+            </div>
+            <div className="h-16 bg-gray-900 rounded-lg relative overflow-hidden">
+              <div className="absolute inset-0 bg-gradient-to-r from-purple-600 via-pink-600 to-blue-600 opacity-50"></div>
+              <div className="absolute left-1/2 top-0 bottom-0 w-0.5 bg-white"></div>
+              <div className="flex items-center h-full px-2 text-white text-xs space-x-4">
+                <span>Intro</span>
+                <span>Main</span>
+                <span>Outro</span>
               </div>
             </div>
           </div>
         </div>
 
-        {/* Right Panel - Edit Tools */}
-        <div className="w-80 bg-gray-900 p-4 space-y-4 overflow-y-auto">
-          <div className="flex items-center justify-between">
-            <Button 
-              variant="ghost" 
-              size="sm" 
-              onClick={() => setActiveView('feed')}
-              className="text-white"
-            >
-              <ChevronLeft className="h-4 w-4 mr-1" />
-              Back
-            </Button>
-            <Button 
-              size="sm" 
-              className="bg-white text-black"
-              onClick={handlePublish}
-            >
-              Publish
-            </Button>
+        {/* Enhanced Right Panel - Professional Tools */}
+        <div className="w-96 bg-gray-900 border-l border-gray-800 p-4 space-y-4 overflow-y-auto">
+          {/* AI Content Assistant */}
+          <div className="bg-gradient-to-r from-purple-900 to-indigo-900 rounded-lg p-4">
+            <h3 className="text-white font-bold mb-3 flex items-center gap-2">
+              <Zap className="h-5 w-5 text-yellow-400" />
+              AI Content Assistant
+            </h3>
+            <div className="space-y-3">
+              <div className="bg-black/30 rounded p-3">
+                <div className="text-green-400 text-sm font-medium mb-1">✨ Smart Suggestion</div>
+                <p className="text-xs text-gray-300">Add trending music "Viral Fashion Beat" for +45% engagement</p>
+                <Button size="sm" className="mt-2 bg-green-500 text-black text-xs">Apply</Button>
+              </div>
+              <div className="bg-black/30 rounded p-3">
+                <div className="text-blue-400 text-sm font-medium mb-1">🎯 Optimization</div>
+                <p className="text-xs text-gray-300">Crop to 9:16 ratio recommended for mobile views</p>
+                <Button size="sm" className="mt-2 bg-blue-500 text-white text-xs">Auto-Crop</Button>
+              </div>
+            </div>
           </div>
 
-          {/* Caption */}
-          <div>
-            <Label className="text-white text-sm">Caption</Label>
+          {/* Caption & Hashtags with AI */}
+          <div className="bg-black rounded-lg p-4">
+            <div className="flex items-center justify-between mb-3">
+              <Label className="text-white text-sm">Caption</Label>
+              <Button size="sm" variant="ghost" className="text-purple-400 text-xs">
+                <Sparkles className="h-3 w-3 mr-1" />
+                AI Generate
+              </Button>
+            </div>
             <Textarea
               value={caption}
               onChange={(e) => setCaption(e.target.value)}
-              placeholder="Write something amazing..."
-              className="mt-2 bg-black border-gray-700 text-white"
-              rows={3}
+              placeholder="Write something amazing that will go viral..."
+              className="bg-gray-800 border-gray-600 text-white"
+              rows={4}
             />
+            <div className="mt-2 text-xs text-gray-400">
+              {caption.length}/2200 characters • Viral potential: 
+              <span className="text-green-400 font-bold ml-1">High</span>
+            </div>
           </div>
 
-          {/* Hashtags */}
-          <div>
-            <Label className="text-white text-sm">Hashtags</Label>
+          <div className="bg-black rounded-lg p-4">
+            <div className="flex items-center justify-between mb-3">
+              <Label className="text-white text-sm">Hashtags</Label>
+              <Badge className="bg-purple-500 text-white text-xs">AI-Optimized</Badge>
+            </div>
             <Input
               value={hashtags}
               onChange={(e) => setHashtags(e.target.value)}
               placeholder="#fashion #style #ootd"
-              className="mt-2 bg-black border-gray-700 text-white"
+              className="bg-gray-800 border-gray-600 text-white"
             />
+            {autoHashtags.length > 0 && (
+              <div className="mt-2">
+                <div className="text-xs text-gray-400 mb-1">AI Suggestions:</div>
+                <div className="flex flex-wrap gap-1">
+                  {autoHashtags.map((tag, i) => (
+                    <Button
+                      key={i}
+                      size="sm"
+                      variant="ghost"
+                      className="text-xs text-blue-400 hover:bg-blue-900/30 p-1 h-auto"
+                      onClick={() => setHashtags(prev => prev + ' ' + tag)}
+                    >
+                      {tag}
+                    </Button>
+                  ))}
+                </div>
+              </div>
+            )}
           </div>
 
-          {/* Content Category */}
-          <div>
-            <Label className="text-white text-sm">Category</Label>
-            <Select value={contentCategory} onValueChange={setContentCategory}>
-              <SelectTrigger className="mt-2 bg-black border-gray-700 text-white">
-                <SelectValue />
-              </SelectTrigger>
-              <SelectContent className="bg-black border-gray-700">
-                <SelectItem value="fashion">Fashion & Style</SelectItem>
-                <SelectItem value="beauty">Beauty & Makeup</SelectItem>
-                <SelectItem value="luxury">Luxury Fashion</SelectItem>
-                <SelectItem value="streetwear">Streetwear</SelectItem>
-              </SelectContent>
-            </Select>
-          </div>
+          {/* Advanced Monetization Settings */}
+          <div className="bg-gradient-to-r from-green-900 to-emerald-900 rounded-lg p-4">
+            <h3 className="text-white font-bold mb-3 flex items-center gap-2">
+              <DollarSign className="h-5 w-5 text-green-400" />
+              Revenue Optimization
+            </h3>
+            
+            <div className="space-y-3">
+              <div className="flex items-center justify-between">
+                <Label className="text-green-200 text-sm">Premium Monetization</Label>
+                <Switch checked={enableMonetization} onCheckedChange={setEnableMonetization} />
+              </div>
+              
+              <div className="grid grid-cols-2 gap-2 text-sm">
+                <div className="bg-black/30 rounded p-2">
+                  <div className="text-green-400 font-bold">${metrics.adRevenue.toFixed(2)}</div>
+                  <div className="text-xs text-gray-300">Ad Revenue</div>
+                </div>
+                <div className="bg-black/30 rounded p-2">
+                  <div className="text-purple-400 font-bold">${metrics.creatorFundBonus.toFixed(2)}</div>
+                  <div className="text-xs text-gray-300">Creator Fund</div>
+                </div>
+                <div className="bg-black/30 rounded p-2">
+                  <div className="text-yellow-400 font-bold">${metrics.engagementBonus.toFixed(2)}</div>
+                  <div className="text-xs text-gray-300">Engagement</div>
+                </div>
+                <div className="bg-black/30 rounded p-2">
+                  <div className="text-blue-400 font-bold">$47.50</div>
+                  <div className="text-xs text-gray-300">Brand Bonus</div>
+                </div>
+              </div>
 
-          {/* Earnings Breakdown */}
-          <div className="bg-black rounded-lg p-4">
-            <h3 className="text-white font-bold mb-3">Earnings Prediction</h3>
-            <div className="space-y-2 text-sm">
-              <div className="flex justify-between">
-                <span className="text-gray-400">Views Payment:</span>
-                <span className="text-green-400">${metrics.adRevenue.toFixed(2)}</span>
-              </div>
-              <div className="flex justify-between">
-                <span className="text-gray-400">Creator Fund:</span>
-                <span className="text-purple-400">${metrics.creatorFundBonus.toFixed(2)}</span>
-              </div>
-              <div className="flex justify-between">
-                <span className="text-gray-400">Engagement:</span>
-                <span className="text-yellow-400">${metrics.engagementBonus.toFixed(2)}</span>
-              </div>
-              <hr className="border-gray-700" />
-              <div className="flex justify-between font-bold">
-                <span className="text-white">Total:</span>
-                <span className="text-green-400">${metrics.estimatedEarnings.toFixed(2)}</span>
+              <div className="bg-black/30 rounded p-3">
+                <div className="text-center">
+                  <div className="text-2xl font-bold text-green-400">
+                    ${(metrics.estimatedEarnings + 47.50).toFixed(2)}
+                  </div>
+                  <div className="text-xs text-gray-300">Total Estimated Earnings</div>
+                  <div className="text-xs text-green-400 mt-1">+23% vs last post</div>
+                </div>
               </div>
             </div>
           </div>
 
-          {/* Monetization Toggle */}
-          <div className="bg-blue-900/30 rounded-lg p-4">
-            <div className="flex items-center justify-between mb-2">
-              <Label className="text-blue-400">Enable Monetization</Label>
-              <Switch checked={enableMonetization} onCheckedChange={setEnableMonetization} />
+          {/* Collaboration Tools */}
+          <div className="bg-gradient-to-r from-blue-900 to-cyan-900 rounded-lg p-4">
+            <h3 className="text-white font-bold mb-3 flex items-center gap-2">
+              <Users className="h-5 w-5 text-blue-400" />
+              Collaboration
+            </h3>
+            <div className="space-y-2">
+              <Button 
+                size="sm" 
+                className="w-full bg-blue-500 text-white justify-start"
+                onClick={() => setCollaborationMode(!collaborationMode)}
+              >
+                <UserPlus className="h-4 w-4 mr-2" />
+                Invite Collaborators
+              </Button>
+              <Button size="sm" variant="ghost" className="w-full text-blue-400 justify-start">
+                <Share className="h-4 w-4 mr-2" />
+                Share for Review
+              </Button>
+              <div className="text-xs text-gray-400 mt-2">
+                2 collaborators online • Last edit 5 min ago
+              </div>
             </div>
-            <p className="text-xs text-gray-400">Earn from ads, creator funds, and performance bonuses</p>
+          </div>
+
+          {/* Publishing Schedule */}
+          <div className="bg-gray-800 rounded-lg p-4">
+            <h3 className="text-white font-bold mb-3 flex items-center gap-2">
+              <Clock className="h-5 w-5 text-orange-400" />
+              Smart Scheduling
+            </h3>
+            <div className="space-y-2">
+              <Button size="sm" className="w-full bg-orange-500 text-white">
+                Schedule for Peak Time
+              </Button>
+              <div className="text-xs text-gray-400">
+                Optimal time: Today 7:30 PM EST
+                <br />
+                Expected reach: +34% higher
+              </div>
+            </div>
+          </div>
+
+          {/* Content Library */}
+          <div className="bg-gray-800 rounded-lg p-4">
+            <h3 className="text-white font-bold mb-3 flex items-center gap-2">
+              <Bookmark className="h-5 w-5 text-purple-400" />
+              Content Library
+            </h3>
+            <div className="grid grid-cols-3 gap-2">
+              {[1,2,3,4,5,6].map(i => (
+                <div key={i} className="aspect-square bg-gradient-to-br from-purple-600 to-pink-600 rounded"></div>
+              ))}
+            </div>
           </div>
         </div>
       </div>
