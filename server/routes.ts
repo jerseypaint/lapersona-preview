@@ -1140,6 +1140,53 @@ export async function registerRoutes(app: Express): Promise<Server> {
     }
   });
 
+  // Fashion Crystal Ball API endpoints
+  app.get("/api/trend-predictions", async (req, res) => {
+    try {
+      const predictions = await trendPredictionService.generateTrendPredictions();
+      res.json(predictions);
+    } catch (error: any) {
+      res.status(500).json({ error: error.message });
+    }
+  });
+
+  app.get("/api/presale-opportunities", async (req, res) => {
+    try {
+      const opportunities = await trendPredictionService.getPresaleOpportunities();
+      res.json(opportunities);
+    } catch (error: any) {
+      res.status(500).json({ error: error.message });
+    }
+  });
+
+  app.get("/api/trend-analytics", async (req, res) => {
+    try {
+      const analytics = await trendPredictionService.getTrendAnalytics();
+      res.json(analytics);
+    } catch (error: any) {
+      res.status(500).json({ error: error.message });
+    }
+  });
+
+  app.post("/api/reserve-presale-slot", async (req, res) => {
+    try {
+      const { trendId, userId } = req.body;
+      const reservation = await trendPredictionService.reservePresaleSlot(trendId, userId);
+      res.json(reservation);
+    } catch (error: any) {
+      res.status(500).json({ error: error.message });
+    }
+  });
+
+  app.get("/api/prediction-accuracy", async (req, res) => {
+    try {
+      const accuracy = await trendPredictionService.getPredictionAccuracy();
+      res.json(accuracy);
+    } catch (error: any) {
+      res.status(500).json({ error: error.message });
+    }
+  });
+
   app.post("/api/marketplace/expand-catalog", async (req, res) => {
     try {
       console.log("Starting marketplace catalog expansion...");

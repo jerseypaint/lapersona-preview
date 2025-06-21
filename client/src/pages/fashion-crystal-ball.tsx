@@ -11,6 +11,7 @@ import {
   ChevronRight, ArrowUpRight, Timer, Flame, Diamond
 } from "lucide-react";
 import { motion } from "framer-motion";
+import { useQuery } from "@tanstack/react-query";
 
 interface TrendPrediction {
   id: string;
@@ -48,7 +49,32 @@ export default function FashionCrystalBall() {
     return () => clearInterval(interval);
   }, []);
 
-  const trendPredictions: TrendPrediction[] = [
+  // Fetch trend predictions from API
+  const { data: trendPredictions = [], isLoading: predictionsLoading } = useQuery({
+    queryKey: ['/api/trend-predictions'],
+    queryFn: async () => {
+      const response = await fetch('/api/trend-predictions');
+      return response.json();
+    }
+  });
+
+  const { data: presaleOpportunities = [], isLoading: presalesLoading } = useQuery({
+    queryKey: ['/api/presale-opportunities'],
+    queryFn: async () => {
+      const response = await fetch('/api/presale-opportunities');
+      return response.json();
+    }
+  });
+
+  const { data: trendAnalytics, isLoading: analyticsLoading } = useQuery({
+    queryKey: ['/api/trend-analytics'],
+    queryFn: async () => {
+      const response = await fetch('/api/trend-analytics');
+      return response.json();
+    }
+  });
+
+  const staticTrendPredictions: TrendPrediction[] = [
     {
       id: 'neo-baroque-2024',
       name: 'Neo-Baroque Maximalism',
@@ -204,8 +230,14 @@ export default function FashionCrystalBall() {
           </TabsList>
 
           <TabsContent value="predictions" className="space-y-6">
-            <div className="grid grid-cols-1 lg:grid-cols-2 xl:grid-cols-3 gap-6">
-              {trendPredictions.map((trend) => (
+            {predictionsLoading ? (
+              <div className="text-center py-12">
+                <Crystal className="w-16 h-16 mx-auto text-purple-500 mb-4 animate-spin" />
+                <p className="text-gray-600">Loading trend predictions...</p>
+              </div>
+            ) : (
+              <div className="grid grid-cols-1 lg:grid-cols-2 xl:grid-cols-3 gap-6">
+                {(trendPredictions.length > 0 ? trendPredictions : staticTrendPredictions).map((trend) => (
                 <motion.div
                   key={trend.id}
                   initial={{ opacity: 0, y: 20 }}
@@ -288,20 +320,82 @@ export default function FashionCrystalBall() {
                     </CardContent>
                   </Card>
                 </motion.div>
-              ))}
-            </div>
+                ))}
+              </div>
+            )}
           </TabsContent>
 
           <TabsContent value="presales" className="space-y-6">
-            <div className="text-center py-12">
-              <Crystal className="w-16 h-16 mx-auto text-purple-500 mb-4" />
-              <h3 className="text-2xl font-bold mb-2">Presale Innovation Hub</h3>
-              <p className="text-gray-600 max-w-2xl mx-auto">
-                Revolutionary presale features including AI-powered demand prediction, 
-                celebrity trend influence tracking, and exclusive brand partnerships for 
-                pre-release access to future fashion trends.
-              </p>
-            </div>
+            {presalesLoading ? (
+              <div className="text-center py-12">
+                <Crystal className="w-16 h-16 mx-auto text-purple-500 mb-4 animate-spin" />
+                <p className="text-gray-600">Loading presale opportunities...</p>
+              </div>
+            ) : presaleOpportunities.length > 0 ? (
+              <div className="grid grid-cols-1 lg:grid-cols-2 gap-6">
+                {presaleOpportunities.map((opportunity: any) => (
+                  <Card key={opportunity.id} className="border-black/10 hover:border-black/30 transition-all duration-300">
+                    <CardHeader>
+                      <div className="flex items-start justify-between">
+                        <div>
+                          <CardTitle className="text-xl">{opportunity.itemName}</CardTitle>
+                          <p className="text-gray-600">{opportunity.brandName}</p>
+                        </div>
+                        <Badge className="bg-green-500 text-white">
+                          {Math.round(((opportunity.retailPrice - opportunity.presalePrice) / opportunity.retailPrice) * 100)}% OFF
+                        </Badge>
+                      </div>
+                    </CardHeader>
+                    <CardContent className="space-y-4">
+                      <div className="grid grid-cols-2 gap-4 text-sm">
+                        <div>
+                          <div className="text-gray-500 mb-1">Presale Price</div>
+                          <div className="text-2xl font-bold text-green-600">${opportunity.presalePrice}</div>
+                        </div>
+                        <div>
+                          <div className="text-gray-500 mb-1">Retail Price</div>
+                          <div className="text-lg font-medium line-through text-gray-400">${opportunity.retailPrice}</div>
+                        </div>
+                      </div>
+                      
+                      <div className="space-y-2">
+                        <div className="flex items-center justify-between text-sm">
+                          <span className="text-gray-500">Available Slots</span>
+                          <span className="font-medium">{opportunity.availableSlots - opportunity.reservedSlots} / {opportunity.availableSlots}</span>
+                        </div>
+                        <Progress value={(opportunity.reservedSlots / opportunity.availableSlots) * 100} className="h-2" />
+                      </div>
+
+                      <div className="text-sm text-gray-600">
+                        <div className="flex items-center space-x-2 mb-2">
+                          <Calendar className="w-4 h-4" />
+                          <span>Launch: {new Date(opportunity.launchDate).toLocaleDateString()}</span>
+                        </div>
+                        <div className="flex items-center space-x-2">
+                          <Users className="w-4 h-4" />
+                          <span>Backed by: {opportunity.influencerBacking.join(", ")}</span>
+                        </div>
+                      </div>
+
+                      <Button className="w-full bg-black text-white hover:bg-gray-800">
+                        <Lock className="w-4 h-4 mr-2" />
+                        Reserve Presale Slot
+                      </Button>
+                    </CardContent>
+                  </Card>
+                ))}
+              </div>
+            ) : (
+              <div className="text-center py-12">
+                <Crystal className="w-16 h-16 mx-auto text-purple-500 mb-4" />
+                <h3 className="text-2xl font-bold mb-2">Presale Innovation Hub</h3>
+                <p className="text-gray-600 max-w-2xl mx-auto">
+                  Revolutionary presale features including AI-powered demand prediction, 
+                  celebrity trend influence tracking, and exclusive brand partnerships for 
+                  pre-release access to future fashion trends.
+                </p>
+              </div>
+            )}
           </TabsContent>
 
           <TabsContent value="analytics" className="space-y-6">
