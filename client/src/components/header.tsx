@@ -67,6 +67,7 @@ export default function Header({ onSearch }: HeaderProps) {
       { name: "Style Preferences", path: "/user-profile/preferences" },
       { name: "Creator Hub", path: "/ultimate-fashion" },
       { name: "Revenue Dashboard", path: "/revenue-dashboard" },
+      { name: "Platform Guide", path: "/guide" },
     ],
     "Fashion Tools": [
       { name: "Virtual Closet", path: "/virtual-closet" },
@@ -239,9 +240,7 @@ export default function Header({ onSearch }: HeaderProps) {
               </DropdownMenu>
             ))}
             
-            <Link href="/guide" className="text-sm font-medium text-purple-600 hover:text-purple-800 transition-colors duration-200 tracking-wide border border-purple-200 px-3 py-1 rounded-md hover:bg-purple-50">
-              PLATFORM GUIDE
-            </Link>
+
             
             <DropdownMenu>
               <DropdownMenuTrigger className="flex items-center space-x-1 text-sm font-medium text-gray-700 hover:text-black focus:outline-none transition-colors duration-200 tracking-wide">
