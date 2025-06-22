@@ -752,108 +752,123 @@ export default function CreatorRewardsPlatform() {
         </Card>
       </div>
 
-      <div className="grid grid-cols-1 lg:grid-cols-2 gap-6">
-        <Card className="border border-gray-200 dark:border-gray-800">
-          <CardHeader>
-            <CardTitle className="text-black dark:text-white">Active Posts Performance</CardTitle>
-          </CardHeader>
-          <CardContent>
-            <div className="space-y-4">
-              {creatorPosts.map((post) => (
-                <div key={post.id} className="p-4 bg-gray-50 dark:bg-gray-900 rounded-lg">
-                  <div className="flex items-center justify-between mb-3">
-                    <div className="flex items-center gap-3">
-                      <div className="flex items-center gap-1">
-                        {post.content.type === 'reel' ? <Video size={16} /> : <Camera size={16} />}
-                        <span className="font-medium text-black dark:text-white">{post.content.type.toUpperCase()}</span>
-                      </div>
-                      <Badge 
-                        variant={post.status === 'trending' ? 'default' : 'secondary'} 
-                        className={`text-xs ${post.status === 'trending' ? 'bg-red-500 text-white animate-pulse' : ''}`}
-                      >
-                        {post.status === 'trending' ? '🔥 TRENDING' : post.status.toUpperCase()}
-                      </Badge>
-                    </div>
-                    <div className="text-right">
-                      <p className="font-bold text-green-500">${post.earnings.totalEarned.toLocaleString()}</p>
-                      <p className="text-xs text-gray-600 dark:text-gray-400">
-                        ${post.paymentMetrics.hourlyRate}/hr
-                      </p>
-                    </div>
-                  </div>
+      {/* Creator Posts - YouTube Style Horizontal Grid */}
+      <Card className="border border-gray-200 dark:border-gray-800">
+        <CardHeader>
+          <CardTitle className="text-black dark:text-white">Active Posts Performance</CardTitle>
+        </CardHeader>
+        <CardContent>
+          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-4">
+            {creatorPosts.map((post) => (
+              <div key={post.id} className="bg-gray-50 dark:bg-gray-900 rounded-lg overflow-hidden hover:shadow-lg transition-shadow">
+                {/* Video Thumbnail */}
+                <div className="relative aspect-video bg-gradient-to-br from-purple-400 to-pink-600 flex items-center justify-center">
+                  {post.content.type === 'reel' ? (
+                    <Video size={32} className="text-white" />
+                  ) : (
+                    <Camera size={32} className="text-white" />
+                  )}
                   
-                  <div className="grid grid-cols-4 gap-3 text-sm mb-3">
-                    <div className="text-center">
-                      <p className="text-gray-600 dark:text-gray-400">Views</p>
-                      <p className="font-medium text-black dark:text-white">{(post.performance.views / 1000).toFixed(0)}K</p>
+                  {/* Duration Badge */}
+                  {post.content.duration && (
+                    <div className="absolute bottom-2 right-2 bg-black/80 text-white text-xs px-2 py-1 rounded">
+                      {Math.floor(post.content.duration / 60)}:{(post.content.duration % 60).toString().padStart(2, '0')}
                     </div>
-                    <div className="text-center">
-                      <p className="text-gray-600 dark:text-gray-400">Engagement</p>
-                      <p className="font-medium text-black dark:text-white">{post.performance.engagementRate}%</p>
-                    </div>
-                    <div className="text-center">
-                      <p className="text-gray-600 dark:text-gray-400">Ad RPM</p>
-                      <p className="font-medium text-black dark:text-white">${post.earnings.advertisingRevenue.rpm}</p>
-                    </div>
-                    <div className="text-center">
-                      <p className="text-gray-600 dark:text-gray-400">Retention</p>
-                      <p className="font-medium text-black dark:text-white">{post.performance.retention}%</p>
-                    </div>
+                  )}
+                  
+                  {/* Status Badge */}
+                  <div className="absolute top-2 left-2">
+                    <Badge 
+                      variant={post.status === 'trending' ? 'default' : 'secondary'} 
+                      className={`text-xs ${post.status === 'trending' ? 'bg-red-500 text-white animate-pulse' : ''}`}
+                    >
+                      {post.status === 'trending' ? '🔥 TRENDING' : post.status.toUpperCase()}
+                    </Badge>
+                  </div>
+                </div>
+
+                {/* Post Info */}
+                <div className="p-3">
+                  <div className="mb-2">
+                    <h4 className="font-medium text-black dark:text-white text-sm line-clamp-2 mb-1">
+                      {post.content.caption}
+                    </h4>
+                    <p className="text-xs text-gray-600 dark:text-gray-400">{post.creatorName}</p>
                   </div>
 
-                  <div className="space-y-2">
-                    <div className="bg-blue-50 dark:bg-blue-900/20 p-2 rounded-lg">
-                      <div className="flex justify-between items-center">
-                        <span className="text-xs text-blue-600 dark:text-blue-400">Ad Revenue Share:</span>
-                        <span className="text-xs font-medium text-black dark:text-white">
-                          ${post.earnings.advertisingRevenue.creatorShare}
-                        </span>
-                      </div>
-                      <p className="text-xs text-gray-600 dark:text-gray-400">
-                        {post.earnings.advertisingRevenue.adImpressions.toLocaleString()} impressions • 
-                        {post.earnings.advertisingRevenue.ctr}% CTR
-                      </p>
-                    </div>
+                  <div className="flex items-center justify-between mb-2 text-xs text-gray-600 dark:text-gray-400">
+                    <span>{(post.performance.views / 1000).toFixed(0)}K views</span>
+                    <span>{post.performance.engagementRate}% engagement</span>
+                  </div>
 
-                    {post.earnings.creatorFundEarnings.map((fund, index) => (
-                      <div key={index} className="bg-purple-50 dark:bg-purple-900/20 p-2 rounded-lg">
-                        <div className="flex justify-between items-center">
-                          <span className="text-xs text-purple-600 dark:text-purple-400">
-                            {fund.fundType.replace('_', ' ').toUpperCase()}:
-                          </span>
-                          <span className="text-xs font-medium text-black dark:text-white">
-                            ${fund.amount}
-                          </span>
-                        </div>
-                        <p className="text-xs text-gray-600 dark:text-gray-400">
-                          {fund.criteria} • Score: {fund.eligibilityScore}/10
-                        </p>
-                      </div>
-                    ))}
+                  {/* Earnings */}
+                  <div className="bg-green-50 dark:bg-green-900/20 p-2 rounded-lg">
+                    <div className="flex justify-between items-center">
+                      <span className="text-xs text-green-600 dark:text-green-400">Total Earned:</span>
+                      <span className="text-sm font-bold text-green-600 dark:text-green-400">
+                        ${post.earnings.totalEarned.toLocaleString()}
+                      </span>
+                    </div>
+                    <div className="text-xs text-gray-600 dark:text-gray-400 mt-1">
+                      ${post.paymentMetrics.hourlyRate}/hr • {post.performance.retention}% retention
+                    </div>
                   </div>
 
                   {post.liveTracking.isLive && (
-                    <div className="mt-3 p-2 bg-green-50 dark:bg-green-900/20 rounded-lg">
-                      <div className="flex items-center justify-between">
-                        <div className="flex items-center gap-2">
-                          <div className="w-2 h-2 bg-green-500 rounded-full animate-pulse"></div>
-                          <span className="text-xs text-green-600 dark:text-green-400">
-                            Live earnings: ${post.paymentMetrics.hourlyRate}/hour
-                          </span>
-                        </div>
-                        <span className="text-xs text-gray-600 dark:text-gray-400">
-                          Next payout: {new Date(post.liveTracking.nextPayout).toLocaleTimeString()}
-                        </span>
-                      </div>
+                    <div className="mt-2 flex items-center gap-1">
+                      <div className="w-2 h-2 bg-red-500 rounded-full animate-pulse"></div>
+                      <span className="text-xs text-red-500">LIVE EARNING</span>
                     </div>
                   )}
                 </div>
+              </div>
               ))}
             </div>
           </CardContent>
         </Card>
 
+      <div className="grid grid-cols-1 lg:grid-cols-2 gap-6">
         <AdvertisingRevenueTracker />
+        
+        <Card className="border border-gray-200 dark:border-gray-800">
+          <CardHeader>
+            <CardTitle className="text-black dark:text-white">Creator Analytics</CardTitle>
+          </CardHeader>
+          <CardContent>
+            <div className="space-y-4">
+              <div className="grid grid-cols-2 gap-4 text-center">
+                <div className="p-3 bg-blue-50 dark:bg-blue-900/20 rounded-lg">
+                  <p className="text-lg font-bold text-blue-600 dark:text-blue-400">156.2K</p>
+                  <p className="text-xs text-gray-600 dark:text-gray-400">Total Views Today</p>
+                </div>
+                <div className="p-3 bg-green-50 dark:bg-green-900/20 rounded-lg">
+                  <p className="text-lg font-bold text-green-600 dark:text-green-400">$1,847</p>
+                  <p className="text-xs text-gray-600 dark:text-gray-400">Total Earnings Today</p>
+                </div>
+              </div>
+              
+              <div className="space-y-2">
+                <div className="flex justify-between items-center">
+                  <span className="text-sm text-black dark:text-white">Engagement Rate</span>
+                  <span className="text-sm font-medium text-black dark:text-white">8.4%</span>
+                </div>
+                <div className="w-full bg-gray-200 dark:bg-gray-700 rounded-full h-2">
+                  <div className="bg-purple-500 h-2 rounded-full" style={{ width: '84%' }}></div>
+                </div>
+              </div>
+              
+              <div className="space-y-2">
+                <div className="flex justify-between items-center">
+                  <span className="text-sm text-black dark:text-white">Watch Time</span>
+                  <span className="text-sm font-medium text-black dark:text-white">76%</span>
+                </div>
+                <div className="w-full bg-gray-200 dark:bg-gray-700 rounded-full h-2">
+                  <div className="bg-yellow-500 h-2 rounded-full" style={{ width: '76%' }}></div>
+                </div>
+              </div>
+            </div>
+          </CardContent>
+        </Card>
       </div>
     </div>
   );
