@@ -119,13 +119,9 @@ export default function Header({ onSearch }: HeaderProps) {
           <div className="flex items-center justify-between h-20">
             {/* Logo */}
             <Link href="/entry" className="flex items-center group space-x-3">
-              <div className="relative flex items-center">
-                <div className="w-2 h-2 bg-black mr-3"></div>
-                <h1 className="text-2xl font-light text-black tracking-[0.2em]" style={{ fontFamily: 'Avenir, "Century Gothic", sans-serif' }}>
-                  PERSONA
-                </h1>
-                <div className="w-2 h-2 bg-black ml-3"></div>
-              </div>
+              <h1 className="text-2xl font-medium text-black tracking-wide">
+                PERSONA
+              </h1>
               <Badge className="bg-black text-white font-medium text-xs px-3 py-1">
                 PREMIUM
               </Badge>
