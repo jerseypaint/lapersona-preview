@@ -13,6 +13,25 @@ import {
   SearchFilters, AIRecommendationRequest
 } from "@shared/schema";
 import { db } from "./db";
+
+// Database operation wrapper with retry logic
+async function withRetry<T>(operation: () => Promise<T>, maxRetries = 3): Promise<T> {
+  for (let attempt = 1; attempt <= maxRetries; attempt++) {
+    try {
+      return await operation();
+    } catch (error: any) {
+      if (attempt === maxRetries) throw error;
+      
+      if (error.message && error.message.includes('terminating connection')) {
+        console.warn(`Database operation failed (attempt ${attempt}/${maxRetries}), retrying...`);
+        await new Promise(resolve => setTimeout(resolve, 1000 * attempt));
+        continue;
+      }
+      throw error;
+    }
+  }
+  throw new Error('Max retries exceeded');
+}
 import { eq, and, desc, asc, sql, inArray, gt, lt, like, or } from "drizzle-orm";
 import { 
   brands, retailers, categories, products, productRetailers, 

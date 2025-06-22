@@ -30,15 +30,26 @@ export function getSession() {
     createTableIfMissing: false,
     ttl: sessionTtl,
     tableName: "sessions",
+    pruneSessionInterval: 24 * 60 * 60, // Prune expired sessions every 24 hours
+    errorLog: (error: any) => {
+      console.warn('Session store warning:', error.message);
+    },
   });
+
+  // Handle session store errors gracefully
+  sessionStore.on('error', (error: any) => {
+    console.error('Session store error:', error.message);
+  });
+
   return session({
     secret: process.env.SESSION_SECRET!,
     store: sessionStore,
     resave: false,
     saveUninitialized: false,
+    rolling: true, // Reset expiry on activity
     cookie: {
       httpOnly: true,
-      secure: true,
+      secure: process.env.NODE_ENV === 'production',
       maxAge: sessionTtl,
     },
   });
