@@ -120,7 +120,7 @@ export default function Header({ onSearch }: HeaderProps) {
             {/* Logo */}
             <Link href="/entry" className="flex items-center group space-x-3">
               <div className="relative">
-                <h1 className="text-3xl font-black text-black" style={{ fontFamily: 'Bebas Neue, Arial Black, sans-serif' }}>
+                <h1 className="text-3xl font-black text-black tracking-[0.25em]" style={{ fontFamily: 'Bebas Neue, Arial Black, sans-serif' }}>
                   PERSONA
                 </h1>
               </div>
