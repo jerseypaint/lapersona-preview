@@ -743,7 +743,13 @@ export default function CreatorUpload() {
                 {activeTab === 'live' && 'Live Streams'}
                 {activeTab === 'analytics' && 'Performance Analytics'}
               </h2>
-              <p className="text-gray-400">Get inspired by what's working across all platforms</p>
+              <p className="text-gray-400">
+                {activeTab === 'feed' && 'Get inspired by what\'s working across all platforms'}
+                {activeTab === 'shorts' && 'Discover the hottest short-form videos'}
+                {activeTab === 'stories' && 'Trending stories and highlights'}
+                {activeTab === 'live' && 'Live broadcasts happening now'}
+                {activeTab === 'analytics' && 'Your performance insights and metrics'}
+              </p>
             </div>
             <div className="flex items-center gap-2">
               <Button variant="outline" size="sm" className="border-gray-600 text-gray-300">
@@ -756,12 +762,141 @@ export default function CreatorUpload() {
             </div>
           </div>
 
-          {/* Masonry-style Grid */}
-          <div className="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-4 xl:grid-cols-5 gap-4">
-            {contentFeed.map((content) => (
-              <ContentCard key={content.id} content={content} />
-            ))}
-          </div>
+          {/* Tab-specific Content */}
+          {activeTab === 'feed' && (
+            <div className="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-4 xl:grid-cols-5 gap-4">
+              {contentFeed.map((content) => (
+                <ContentCard key={content.id} content={content} />
+              ))}
+            </div>
+          )}
+
+          {activeTab === 'shorts' && (
+            <div className="grid grid-cols-2 md:grid-cols-4 lg:grid-cols-6 xl:grid-cols-8 gap-3">
+              {contentFeed.filter(content => content.type === 'reel' || content.aspectRatio === 'vertical').map((content) => (
+                <ContentCard key={content.id} content={content} />
+              ))}
+            </div>
+          )}
+
+          {activeTab === 'stories' && (
+            <div className="grid grid-cols-3 md:grid-cols-6 lg:grid-cols-8 xl:grid-cols-10 gap-3">
+              {contentFeed.filter(content => content.type === 'story').map((content) => (
+                <ContentCard key={content.id} content={content} />
+              ))}
+            </div>
+          )}
+
+          {activeTab === 'live' && (
+            <div className="space-y-6">
+              <div className="bg-gradient-to-r from-red-600 to-pink-600 rounded-xl p-6 text-center">
+                <div className="flex items-center justify-center gap-2 mb-4">
+                  <div className="w-3 h-3 bg-white rounded-full animate-pulse"></div>
+                  <span className="text-white font-bold">YOU'RE LIVE</span>
+                </div>
+                <h3 className="text-white text-xl font-bold mb-2">Fashion Week Behind the Scenes</h3>
+                <div className="flex items-center justify-center gap-4 text-white">
+                  <span>👥 {liveViewers} viewers</span>
+                  <span>❤️ 245 likes</span>
+                  <span>💬 12 comments</span>
+                </div>
+                <Button 
+                  onClick={isLive ? endLive : goLive}
+                  className="mt-4 bg-white text-red-600 hover:bg-gray-100"
+                >
+                  {isLive ? 'End Stream' : 'Go Live'}
+                </Button>
+              </div>
+              <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4">
+                {contentFeed.filter(content => content.type === 'video').slice(0, 6).map((content) => (
+                  <ContentCard key={content.id} content={content} />
+                ))}
+              </div>
+            </div>
+          )}
+
+          {activeTab === 'analytics' && (
+            <div className="space-y-6">
+              <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-4">
+                <Card className="bg-gradient-to-r from-blue-600 to-purple-600 border-none">
+                  <CardContent className="p-6 text-center">
+                    <Eye className="h-8 w-8 text-white mx-auto mb-2" />
+                    <div className="text-2xl font-bold text-white">2.4M</div>
+                    <div className="text-blue-100">Total Views</div>
+                    <div className="text-green-300 text-sm mt-1">+12% this week</div>
+                  </CardContent>
+                </Card>
+                <Card className="bg-gradient-to-r from-pink-600 to-red-600 border-none">
+                  <CardContent className="p-6 text-center">
+                    <Heart className="h-8 w-8 text-white mx-auto mb-2" />
+                    <div className="text-2xl font-bold text-white">186K</div>
+                    <div className="text-pink-100">Total Likes</div>
+                    <div className="text-green-300 text-sm mt-1">+8% this week</div>
+                  </CardContent>
+                </Card>
+                <Card className="bg-gradient-to-r from-green-600 to-emerald-600 border-none">
+                  <CardContent className="p-6 text-center">
+                    <Users className="h-8 w-8 text-white mx-auto mb-2" />
+                    <div className="text-2xl font-bold text-white">45.2K</div>
+                    <div className="text-green-100">Followers</div>
+                    <div className="text-green-300 text-sm mt-1">+15% this week</div>
+                  </CardContent>
+                </Card>
+                <Card className="bg-gradient-to-r from-yellow-600 to-orange-600 border-none">
+                  <CardContent className="p-6 text-center">
+                    <DollarSign className="h-8 w-8 text-white mx-auto mb-2" />
+                    <div className="text-2xl font-bold text-white">$3,247</div>
+                    <div className="text-yellow-100">Earnings</div>
+                    <div className="text-green-300 text-sm mt-1">+22% this week</div>
+                  </CardContent>
+                </Card>
+              </div>
+              
+              <div className="grid grid-cols-1 lg:grid-cols-2 gap-6">
+                <Card className="bg-gray-900 border-gray-800">
+                  <CardContent className="p-6">
+                    <h3 className="text-white font-semibold mb-4">Performance by Platform</h3>
+                    <div className="space-y-3">
+                      {[
+                        { platform: 'Instagram', views: '1.2M', color: 'bg-pink-500' },
+                        { platform: 'TikTok', views: '856K', color: 'bg-purple-500' },
+                        { platform: 'YouTube', views: '487K', color: 'bg-red-500' },
+                        { platform: 'Snapchat', views: '234K', color: 'bg-yellow-500' }
+                      ].map(({ platform, views, color }) => (
+                        <div key={platform} className="flex items-center justify-between">
+                          <div className="flex items-center gap-3">
+                            <div className={`w-3 h-3 rounded-full ${color}`}></div>
+                            <span className="text-white">{platform}</span>
+                          </div>
+                          <span className="text-gray-400">{views}</span>
+                        </div>
+                      ))}
+                    </div>
+                  </CardContent>
+                </Card>
+                
+                <Card className="bg-gray-900 border-gray-800">
+                  <CardContent className="p-6">
+                    <h3 className="text-white font-semibold mb-4">Top Performing Content</h3>
+                    <div className="space-y-3">
+                      {contentFeed.slice(0, 4).map((content) => (
+                        <div key={content.id} className="flex items-center gap-3">
+                          <div 
+                            className="w-12 h-12 rounded-lg bg-cover bg-center"
+                            style={{ backgroundImage: `url(${content.thumbnail})` }}
+                          ></div>
+                          <div className="flex-1">
+                            <div className="text-white text-sm font-medium truncate">{content.title}</div>
+                            <div className="text-gray-400 text-xs">{content.views} views</div>
+                          </div>
+                        </div>
+                      ))}
+                    </div>
+                  </CardContent>
+                </Card>
+              </div>
+            </div>
+          )}
         </div>
 
         {/* Creator Tools Section */}
