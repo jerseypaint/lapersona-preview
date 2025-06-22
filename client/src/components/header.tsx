@@ -118,35 +118,17 @@ export default function Header({ onSearch }: HeaderProps) {
         <div className="container mx-auto px-4 sm:px-6 lg:px-8">
           <div className="flex items-center justify-between h-20">
             {/* Logo */}
-            <Link href="/entry" className="flex items-center group space-x-4">
-              <div className="relative group-hover:scale-105 transition-transform duration-300">
-                {/* Main Logo */}
-                <div className="relative">
-                  <h1 className="text-3xl font-black tracking-[0.25em] text-black transform -skew-x-12" style={{ fontFamily: 'Impact, "Arial Black", sans-serif' }}>
-                    PERSONA
-                  </h1>
-                  {/* Accent overlay */}
-                  <div className="absolute inset-0 text-3xl font-black tracking-[0.25em] text-white opacity-20 transform -skew-x-12 translate-x-1" style={{ fontFamily: 'Impact, "Arial Black", sans-serif' }}>
-                    PERSONA
-                  </div>
-                </div>
-                
-                {/* Geometric accent elements */}
-                <div className="absolute -top-2 -left-2 w-2 h-2 bg-black transform rotate-45"></div>
-                <div className="absolute -bottom-2 -right-2 w-2 h-2 bg-black transform rotate-45"></div>
-                
-                {/* Dynamic underline */}
-                <div className="absolute -bottom-1 left-0 w-0 h-0.5 bg-black group-hover:w-full transition-all duration-500"></div>
+            <Link href="/entry" className="flex items-center group space-x-3">
+              <div className="relative">
+                <h1 className="text-3xl font-thin tracking-[0.4em] text-black" style={{ fontFamily: 'Monaco, "Lucida Console", monospace' }}>
+                  P·E·R·S·O·N·A
+                </h1>
+                <div className="absolute -bottom-2 left-0 right-0 h-[1px] bg-black"></div>
+                <div className="absolute -bottom-3 left-1/2 transform -translate-x-1/2 w-2 h-2 bg-black rounded-full"></div>
               </div>
-              
-              <div className="flex flex-col items-start">
-                <Badge className="bg-black text-white font-bold text-xs px-2 py-1 shadow-lg transform rotate-3">
-                  PREMIUM
-                </Badge>
-                <div className="text-[8px] text-gray-500 mt-1 font-mono tracking-wider">
-                  EST. 2024
-                </div>
-              </div>
+              <Badge className="bg-black text-white font-medium text-xs px-3 py-1">
+                PREMIUM
+              </Badge>
             </Link>
 
             {/* Search Bar - Desktop */}
