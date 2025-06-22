@@ -122,7 +122,7 @@ export default function Header({ onSearch }: HeaderProps) {
               <div className="relative">
                 <h1 className="text-4xl font-black text-white tracking-[0.3em]" style={{ 
                   fontFamily: '"Bebas Neue", "Impact", "Arial Black", sans-serif',
-                  textShadow: '2px 2px 4px rgba(0, 0, 0, 0.8)'
+                  textShadow: '3px 3px 8px rgba(0, 0, 0, 1), 1px 1px 4px rgba(0, 0, 0, 0.9), 0px 0px 6px rgba(0, 0, 0, 0.7)'
                 }}>
                   PERSONA
                 </h1>
