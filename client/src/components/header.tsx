@@ -120,11 +120,10 @@ export default function Header({ onSearch }: HeaderProps) {
             {/* Logo */}
             <Link href="/entry" className="flex items-center group space-x-3">
               <div className="relative">
-                <h1 className="text-3xl font-thin tracking-[0.4em] text-black" style={{ fontFamily: 'Monaco, "Lucida Console", monospace' }}>
-                  P·E·R·S·O·N·A
+                <h1 className="text-4xl font-bold text-black" style={{ fontFamily: 'Futura, "Trebuchet MS", Arial, sans-serif' }}>
+                  PERSONA
                 </h1>
-                <div className="absolute -bottom-2 left-0 right-0 h-[1px] bg-black"></div>
-                <div className="absolute -bottom-3 left-1/2 transform -translate-x-1/2 w-2 h-2 bg-black rounded-full"></div>
+                <div className="absolute top-0 right-0 w-3 h-3 bg-black"></div>
               </div>
               <Badge className="bg-black text-white font-medium text-xs px-3 py-1">
                 PREMIUM
