@@ -626,17 +626,22 @@ export default function CreatorUpload() {
         </div>
 
         {/* Center - Main Feed */}
-        <div className="flex-1 overflow-y-auto">
-          <div className="max-w-md mx-auto">
-            {/* Story-like Cards */}
-            <div className="space-y-1">
+        <div className="flex-1 overflow-y-auto bg-white dark:bg-black">
+          <div className="max-w-7xl mx-auto p-6">
+            <div className="mb-6">
+              <h2 className="text-2xl font-bold text-black dark:text-white mb-2">Creator Studio</h2>
+              <p className="text-gray-600 dark:text-gray-400">Your recent posts and performance</p>
+            </div>
+            
+            {/* YouTube-style Horizontal Grid */}
+            <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4 xl:grid-cols-5 gap-4">
               {[
                 {
                   id: 1,
                   creator: '@fashionista_maya',
                   verified: true,
                   followers: '2.8M',
-                  content: 'Summer vibes outfit check! Which style wins? 🔥✨',
+                  content: 'Summer vibes outfit check! Which style wins?',
                   views: '2.3M',
                   likes: '847K',
                   comments: '12.3K',
@@ -654,7 +659,7 @@ export default function CreatorUpload() {
                   creator: '@stylemaster_alex',
                   verified: true,
                   followers: '1.4M',
-                  content: 'Thrifted this vintage jacket for $15! Styling it 3 ways 💰',
+                  content: 'Thrifted this vintage jacket for $15! Styling it 3 ways',
                   views: '1.8M',
                   likes: '623K',
                   comments: '8.9K',
@@ -684,118 +689,164 @@ export default function CreatorUpload() {
                   trending: true,
                   tags: ['#PFW', '#Designer', '#Luxury'],
                   thumbnail: '/api/placeholder/300/300'
+                },
+                {
+                  id: 4,
+                  creator: '@streetstyle_kim',
+                  verified: true,
+                  followers: '3.1M',
+                  content: 'NYC street style inspiration for fall season',
+                  views: '2.8M',
+                  likes: '765K',
+                  comments: '15.2K',
+                  shares: '52.8K',
+                  earnings: '$925.67',
+                  growthRate: '+312%',
+                  time: '8h',
+                  isVideo: true,
+                  trending: false,
+                  tags: ['#StreetStyle', '#NYC', '#FallFashion'],
+                  thumbnail: '/api/placeholder/300/500'
+                },
+                {
+                  id: 5,
+                  creator: '@minimalist_jane',
+                  verified: false,
+                  followers: '890K',
+                  content: 'Capsule wardrobe essentials under $100',
+                  views: '1.2M',
+                  likes: '423K',
+                  comments: '6.7K',
+                  shares: '28.1K',
+                  earnings: '$456.23',
+                  growthRate: '+156%',
+                  time: '12h',
+                  isVideo: true,
+                  trending: true,
+                  tags: ['#Minimalist', '#Budget', '#Capsule'],
+                  thumbnail: '/api/placeholder/300/500'
+                },
+                {
+                  id: 6,
+                  creator: '@vintage_hunter',
+                  verified: true,
+                  followers: '1.6M',
+                  content: 'Found this 90s Versace piece at a flea market',
+                  views: '3.5M',
+                  likes: '1.1M',
+                  comments: '18.9K',
+                  shares: '67.4K',
+                  earnings: '$1,123.45',
+                  growthRate: '+389%',
+                  time: '1d',
+                  isVideo: false,
+                  trending: true,
+                  tags: ['#Vintage', '#Versace', '#FleaMarket'],
+                  thumbnail: '/api/placeholder/300/300'
                 }
               ].map((post) => (
-                <div key={post.id} className="relative bg-gradient-to-br from-gray-900 via-black to-gray-800 rounded-2xl overflow-hidden border border-gray-700/30 hover:border-white/20 transition-all duration-500 group">
-                  {/* Trending Badge */}
-                  {post.trending && (
-                    <div className="absolute top-3 left-3 z-20 bg-gradient-to-r from-red-500 to-orange-500 text-white px-2 py-1 rounded-full text-xs font-bold flex items-center gap-1">
-                      <Flame className="h-3 w-3" />
-                      TRENDING
+                <div key={post.id} className="group cursor-pointer">
+                  {/* YouTube-style Video Thumbnail */}
+                  <div className="relative bg-gradient-to-br from-gray-900 to-gray-700 rounded-lg overflow-hidden aspect-video mb-3">
+                    <img 
+                      src={`https://picsum.photos/320/180?random=${post.id}`}
+                      alt={`${post.creator} post`}
+                      className="w-full h-full object-cover"
+                    />
+                    
+                    {/* Duration Badge */}
+                    <div className="absolute bottom-2 right-2 bg-black/80 text-white px-2 py-1 rounded text-xs font-medium">
+                      {post.isVideo ? `${Math.floor(Math.random() * 5 + 2)}:${Math.floor(Math.random() * 60).toString().padStart(2, '0')}` : 'POST'}
                     </div>
-                  )}
-
-                  {/* Post Header */}
-                  <div className="relative p-4 bg-gradient-to-r from-black/50 to-transparent backdrop-blur-sm">
-                    <div className="flex items-center justify-between">
-                      <div className="flex items-center gap-3">
-                        <div className="relative">
-                          <div className="w-10 h-10 bg-gradient-to-br from-purple-500 via-pink-500 to-blue-500 rounded-full p-0.5">
-                            <div className="w-full h-full bg-black rounded-full flex items-center justify-center">
-                              <span className="text-white text-sm font-bold">{post.creator[1].toUpperCase()}</span>
-                            </div>
-                          </div>
-                          {post.verified && (
-                            <div className="absolute -bottom-1 -right-1 bg-blue-500 rounded-full p-0.5">
-                              <CheckCircle className="h-3 w-3 text-white" />
-                            </div>
-                          )}
-                        </div>
-                        <div>
-                          <div className="flex items-center gap-2">
-                            <p className="text-creator-body font-bold text-white">{post.creator}</p>
-                            <span className="text-creator-caption text-gray-400">•</span>
-                            <span className="text-creator-caption text-blue-400">{post.followers}</span>
-                          </div>
-                          <div className="flex items-center gap-2">
-                            <p className="text-creator-caption text-gray-400">{post.time} ago</p>
-                            <div className="bg-green-500/20 text-green-400 px-2 py-0.5 rounded-full text-xs font-mono">
-                              {post.growthRate}
-                            </div>
-                          </div>
-                        </div>
+                    
+                    {/* Status Badge */}
+                    <div className="absolute top-2 left-2">
+                      {post.trending ? (
+                        <Badge className="bg-orange-500 text-white px-2 py-1 text-xs rounded">
+                          TRENDING
+                        </Badge>
+                      ) : Math.random() > 0.6 ? (
+                        <Badge className="bg-red-500 text-white px-2 py-1 text-xs rounded flex items-center gap-1">
+                          <div className="w-2 h-2 bg-white rounded-full animate-pulse"></div>
+                          LIVE
+                        </Badge>
+                      ) : null}
+                    </div>
+                    
+                    {/* Earnings Indicator */}
+                    <div className="absolute top-2 right-2">
+                      <Badge className="bg-green-500 text-white px-2 py-1 text-xs rounded font-bold">
+                        {post.earnings}
+                      </Badge>
+                    </div>
+                    
+                    {/* Live Earning Pulse */}
+                    <div className="absolute bottom-2 left-2">
+                      <div className="flex items-center gap-1 bg-green-500/80 backdrop-blur-sm rounded-full px-2 py-1">
+                        <div className="w-2 h-2 bg-green-300 rounded-full animate-ping"></div>
+                        <span className="text-xs text-white font-medium">+${Math.floor(Math.random() * 50)}</span>
                       </div>
-                      <Button variant="ghost" size="sm" className="text-white hover:bg-white/10">
-                        <MoreHorizontal className="h-4 w-4" />
-                      </Button>
                     </div>
                   </div>
-
-                  {/* Enhanced Content Area */}
-                  <div className="relative group">
-                    <div className="aspect-[9/16] bg-gradient-to-br from-purple-900 via-pink-900 to-blue-900 relative overflow-hidden">
-                      {/* Background Pattern */}
-                      <div className="absolute inset-0 opacity-20">
-                        <div className="absolute inset-0 bg-[radial-gradient(circle_at_20%_50%,rgba(120,119,198,0.3),transparent)] animate-pulse"></div>
-                        <div className="absolute inset-0 bg-[radial-gradient(circle_at_80%_20%,rgba(255,119,198,0.3),transparent)] animate-pulse delay-1000"></div>
-                      </div>
-
-                      {/* Content Display */}
-                      <div className="relative z-10 flex items-center justify-center h-full">
-                        {post.isVideo ? (
-                          <div className="text-center group-hover:scale-110 transition-transform duration-500">
-                            <div className="relative">
-                              <Play className="h-20 w-20 mb-4 text-white/90 drop-shadow-lg" />
-                              <div className="absolute inset-0 bg-gradient-to-r from-purple-500 to-pink-500 rounded-full blur-xl opacity-30 animate-pulse"></div>
-                            </div>
-                            <p className="text-creator-body text-white/80 font-medium">Tap to watch</p>
-                          </div>
-                        ) : (
-                          <div className="text-center group-hover:scale-110 transition-transform duration-500">
-                            <div className="relative">
-                              <ImageIcon className="h-20 w-20 mb-4 text-white/90 drop-shadow-lg" />
-                              <div className="absolute inset-0 bg-gradient-to-r from-blue-500 to-cyan-500 rounded-full blur-xl opacity-30 animate-pulse"></div>
-                            </div>
-                            <p className="text-creator-body text-white/80 font-medium">Fashion showcase</p>
-                          </div>
-                        )}
-                      </div>
-
-                      {/* Advanced Stats Overlay */}
-                      <div className="absolute top-4 right-4 space-y-2">
-                        <div className="bg-black/70 backdrop-blur-md rounded-xl px-3 py-2 border border-white/10">
-                          <div className="flex items-center gap-2 mb-1">
-                            <Eye className="h-3 w-3 text-blue-400" />
-                            <span className="text-metrics text-xs text-white">{post.views}</span>
-                          </div>
-                          <div className="text-xs text-gray-400">views</div>
+                  
+                  {/* Video Info */}
+                  <div className="flex gap-3">
+                    {/* Creator Avatar */}
+                    <div className="w-9 h-9 bg-gradient-to-br from-pink-400 to-purple-500 rounded-full flex items-center justify-center flex-shrink-0">
+                      <span className="text-white font-bold text-sm">
+                        {post.creator.charAt(1).toUpperCase()}
+                      </span>
+                      {post.verified && (
+                        <div className="absolute -bottom-0.5 -right-0.5 bg-blue-500 rounded-full p-0.5">
+                          <CheckCircle className="h-2 w-2 text-white" />
                         </div>
-                        <div className="bg-gradient-to-r from-green-500/20 to-emerald-500/20 backdrop-blur-md rounded-xl px-3 py-2 border border-green-500/30">
-                          <div className="flex items-center gap-2 mb-1">
-                            <DollarSign className="h-3 w-3 text-green-400" />
-                            <span className="text-earnings text-xs text-green-400">{post.earnings}</span>
-                          </div>
-                          <div className="text-xs text-green-300/70">earned</div>
+                      )}
+                    </div>
+                    
+                    {/* Content Info */}
+                    <div className="flex-1 min-w-0">
+                      <h3 className="text-sm font-medium text-black dark:text-white line-clamp-2 mb-1">
+                        {post.content}
+                      </h3>
+                      
+                      <div className="text-xs text-gray-600 dark:text-gray-400 space-y-1">
+                        <p>{post.creator}</p>
+                        <div className="flex items-center gap-2">
+                          <span>{post.views} views</span>
+                          <span>•</span>
+                          <span>{post.time} ago</span>
                         </div>
-                      </div>
-
-                      {/* Live Engagement Indicators */}
-                      <div className="absolute bottom-4 left-4">
-                        <div className="flex space-x-2">
-                          <div className="bg-red-500/80 backdrop-blur-sm rounded-full px-2 py-1 flex items-center gap-1">
-                            <div className="w-2 h-2 bg-white rounded-full animate-pulse"></div>
-                            <span className="text-xs text-white font-medium">LIVE</span>
+                        
+                        {/* Earnings and Performance Display */}
+                        <div className="flex items-center gap-3 mt-2">
+                          <div className="flex items-center gap-1">
+                            <DollarSign className="w-3 h-3 text-green-500" />
+                            <span className="text-green-600 font-medium">{post.earnings}</span>
                           </div>
-                          <div className="bg-purple-500/80 backdrop-blur-sm rounded-full px-2 py-1">
-                            <span className="text-xs text-white font-medium">+{Math.floor(Math.random() * 50)} watching</span>
+                          <div className="flex items-center gap-1">
+                            <Eye className="w-3 h-3 text-blue-500" />
+                            <span className="text-blue-600">{post.views}</span>
                           </div>
+                          <div className="flex items-center gap-1">
+                            <Heart className="w-3 h-3 text-red-500" />
+                            <span className="text-red-600">{post.likes}</span>
+                          </div>
+                        </div>
+                        
+                        {/* Growth Rate */}
+                        <div className="flex items-center gap-1 mt-1">
+                          <TrendingUp className="w-3 h-3 text-green-500" />
+                          <span className="text-green-600 font-bold text-xs">{post.growthRate}</span>
+                          <span className="text-gray-500 text-xs">growth</span>
                         </div>
                       </div>
                     </div>
                   </div>
-
-                  {/* Enhanced Actions Bar */}
-                  <div className="p-4 bg-gradient-to-t from-black/50 to-transparent">
+                </div>
+              ))}
+            </div>
+          </div>
+        </div>
                     <div className="flex items-center justify-between mb-3">
                       <div className="flex items-center gap-6">
                         <div className="flex items-center gap-1">

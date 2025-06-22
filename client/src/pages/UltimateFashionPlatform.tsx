@@ -291,104 +291,86 @@ export default function UltimateFashionPlatform() {
             ))}
           </div>
         ) : (
-          <div className="grid grid-cols-4 gap-6">
+          <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4 xl:grid-cols-5 gap-4">
             {(outfits as CelebrityOutfit[]).map((outfit: CelebrityOutfit, index: number) => (
-              <Card key={index} className="group hover:shadow-xl transition-all duration-300 border border-gray-200 bg-white rounded-lg overflow-hidden">
-                <CardContent className="p-0">
-                  <div className="relative">
-                    <img 
-                      src={`https://picsum.photos/300/400?random=${index}`}
-                      alt={`${outfit.celebrityName} outfit`}
-                      className="w-full h-64 object-cover"
-                    />
-                    
-                    {/* ShopLTK-style Overlay */}
-                    <div className="absolute top-3 left-3">
-                      {influencerMode && (
-                        <Badge className="bg-pink-500 text-white px-2 py-1 text-xs rounded-full">
-                          @{outfit.celebrityName.toLowerCase().replace(' ', '')}
-                        </Badge>
-                      )}
-                    </div>
-                    
-                    <div className="absolute top-3 right-3">
-                      <button className="w-8 h-8 bg-white/90 rounded-full flex items-center justify-center hover:bg-white transition-colors">
-                        <Heart className="w-4 h-4 text-gray-600 hover:text-pink-500" />
-                      </button>
-                    </div>
-                    
-                    {shoppableMode && (
-                      <div className="absolute bottom-3 left-3 right-3">
-                        <Badge className="bg-black/80 text-white px-3 py-1 rounded-full text-xs w-full text-center">
-                          {outfit.items.length} shoppable items
-                        </Badge>
-                      </div>
-                    )}
+              <div key={index} className="group cursor-pointer">
+                {/* YouTube-style Video Thumbnail */}
+                <div className="relative bg-gradient-to-br from-gray-900 to-gray-700 rounded-lg overflow-hidden aspect-video mb-3">
+                  <img 
+                    src={`https://picsum.photos/320/180?random=${index}`}
+                    alt={`${outfit.celebrityName} post`}
+                    className="w-full h-full object-cover"
+                  />
+                  
+                  {/* Duration Badge */}
+                  <div className="absolute bottom-2 right-2 bg-black/80 text-white px-2 py-1 rounded text-xs font-medium">
+                    {Math.floor(Math.random() * 5 + 2)}:{Math.floor(Math.random() * 60).toString().padStart(2, '0')}
                   </div>
                   
-                  <div className="p-4">
-                    <div className="flex items-center justify-between mb-2">
-                      <h3 className="font-semibold text-black text-sm">{outfit.celebrityName}</h3>
-                      <span className="text-xs text-gray-500">{outfit.platform}</span>
-                    </div>
+                  {/* Status Badge */}
+                  <div className="absolute top-2 left-2">
+                    {Math.random() > 0.7 ? (
+                      <Badge className="bg-red-500 text-white px-2 py-1 text-xs rounded flex items-center gap-1">
+                        <div className="w-2 h-2 bg-white rounded-full animate-pulse"></div>
+                        LIVE
+                      </Badge>
+                    ) : Math.random() > 0.5 ? (
+                      <Badge className="bg-orange-500 text-white px-2 py-1 text-xs rounded">
+                        TRENDING
+                      </Badge>
+                    ) : null}
+                  </div>
+                  
+                  {/* Earnings Indicator */}
+                  <div className="absolute top-2 right-2">
+                    <Badge className="bg-green-500 text-white px-2 py-1 text-xs rounded font-bold">
+                      £{Math.floor(outfit.totalValue * 0.12)}
+                    </Badge>
+                  </div>
+                </div>
+                
+                {/* Video Info */}
+                <div className="flex gap-3">
+                  {/* Creator Avatar */}
+                  <div className="w-9 h-9 bg-gradient-to-br from-pink-400 to-purple-500 rounded-full flex items-center justify-center flex-shrink-0">
+                    <span className="text-white font-bold text-sm">
+                      {outfit.celebrityName.charAt(0).toUpperCase()}
+                    </span>
+                  </div>
+                  
+                  {/* Content Info */}
+                  <div className="flex-1 min-w-0">
+                    <h3 className="text-sm font-medium text-black dark:text-white line-clamp-2 mb-1">
+                      {outfit.items[0]?.description || `${outfit.celebrityName}'s Fashion Post`}
+                    </h3>
                     
-                    <p className="text-gray-600 text-xs mb-3 line-clamp-2">
-                      {outfit.items[0]?.description || "Designer outfit featuring luxury brands"}
-                    </p>
-                    
-                    <div className="flex items-center space-x-3 mb-3 text-xs text-gray-500">
-                      <span className="flex items-center gap-1">
-                        <Heart className="w-3 h-3" />
-                        {(outfit.engagement.likes / 1000).toFixed(1)}k
-                      </span>
-                      <span className="flex items-center gap-1">
-                        <MessageCircle className="w-3 h-3" />
-                        {outfit.engagement.comments}
-                      </span>
-                      <span className="flex items-center gap-1">
-                        <ShoppingBag className="w-3 h-3" />
-                        ${outfit.totalValue.toLocaleString()}
-                      </span>
-                    </div>
-                    
-                    {/* LTK-style Action Buttons with Commission Tracking */}
-                    <div className="space-y-2">
-                      <Button 
-                        className="w-full bg-pink-500 text-white hover:bg-pink-600 rounded-full py-2 text-sm font-medium"
-                        onClick={() => {
-                          // Track affiliate commission click
-                          console.log(`Commission tracking: ${outfit.celebrityName} - $${outfit.totalValue} - 16% brand commission`);
-                        }}
-                      >
-                        <ShoppingBag className="w-3 h-3 mr-1" />
-                        Shop This Look • {Math.floor(Math.random() * 20 + 5)}% off
-                      </Button>
-                      <div className="flex items-center space-x-2">
-                        <Button className="flex-1 bg-gray-100 text-gray-700 hover:bg-gray-200 rounded-full py-1 text-xs">
-                          <Heart className="w-3 h-3 mr-1" />
-                          Like (£{Math.floor(outfit.totalValue * 0.16 / 10)})
-                        </Button>
-                        <Button className="flex-1 bg-gray-100 text-gray-700 hover:bg-gray-200 rounded-full py-1 text-xs">
-                          <Share className="w-3 h-3 mr-1" />
-                          Earn £{Math.floor(outfit.totalValue * 0.12 / 100)}
-                        </Button>
+                    <div className="text-xs text-gray-600 dark:text-gray-400 space-y-1">
+                      <p>@{outfit.celebrityName.toLowerCase().replace(' ', '')}</p>
+                      <div className="flex items-center gap-2">
+                        <span>{(outfit.engagement.likes / 1000).toFixed(1)}K views</span>
+                        <span>•</span>
+                        <span>{Math.floor(Math.random() * 24 + 1)} hours ago</span>
                       </div>
                       
-                      {/* LTK Commission Display */}
-                      <div className="bg-green-50 border border-green-200 rounded-lg p-2 mt-2">
-                        <div className="flex items-center justify-between text-xs">
-                          <span className="text-green-700 font-medium">Creator Earnings</span>
-                          <span className="text-green-800 font-bold">£{Math.floor(outfit.totalValue * 0.12)}</span>
+                      {/* Earnings Display */}
+                      <div className="flex items-center gap-3 mt-2">
+                        <div className="flex items-center gap-1">
+                          <DollarSign className="w-3 h-3 text-green-500" />
+                          <span className="text-green-600 font-medium">£{Math.floor(outfit.totalValue * 0.12)}</span>
                         </div>
-                        <div className="flex items-center justify-between text-xs mt-1">
-                          <span className="text-gray-600">Commission Rate:</span>
-                          <span className="text-gray-800">{Math.floor(Math.random() * 13 + 7)}% - 16%</span>
+                        <div className="flex items-center gap-1">
+                          <Eye className="w-3 h-3 text-blue-500" />
+                          <span className="text-blue-600">{(outfit.engagement.likes / 1000).toFixed(1)}K</span>
+                        </div>
+                        <div className="flex items-center gap-1">
+                          <Heart className="w-3 h-3 text-red-500" />
+                          <span className="text-red-600">{Math.floor(outfit.engagement.likes / 100)}</span>
                         </div>
                       </div>
                     </div>
                   </div>
-                </CardContent>
-              </Card>
+                </div>
+              </div>
             ))}
           </div>
         )}
