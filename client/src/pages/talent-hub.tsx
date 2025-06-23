@@ -13,7 +13,8 @@ import {
   TrendingUp, Award, Filter, Search, Users, Star, Plus, Settings,
   Grid, List, Calendar, MapPin, Clock, ExternalLink, ChevronRight,
   Sparkles, Gift, ArrowRight, Building, Scissors, Shirt, PaintBucket,
-  Mic, Radio, Coffee, Flame, DollarSign, ShoppingBag, Monitor, Wifi
+  Mic, Radio, Coffee, Flame, DollarSign, ShoppingBag, Monitor, Wifi,
+  CreditCard, Repeat, Tag, Package, Timer, CheckCircle, AlertCircle
 } from 'lucide-react';
 
 interface TalentProfile {
@@ -58,14 +59,36 @@ interface TalentPost {
   };
 }
 
+interface TalentService {
+  id: string;
+  creatorId: string;
+  creator: TalentProfile;
+  title: string;
+  description: string;
+  category: string;
+  type: 'sell' | 'barter';
+  price?: number;
+  barterFor?: string[];
+  deliveryTime: string;
+  images: string[];
+  tags: string[];
+  rating: number;
+  reviews: number;
+  completed: number;
+  featured: boolean;
+}
+
 export default function TalentHub() {
   const [activeTab, setActiveTab] = useState('explore');
   const [selectedCategory, setSelectedCategory] = useState('all');
   const [showCreateModal, setShowCreateModal] = useState(false);
   const [showLiveModal, setShowLiveModal] = useState(false);
   const [showMentorshipModal, setShowMentorshipModal] = useState(false);
+  const [showMarketplaceModal, setShowMarketplaceModal] = useState(false);
+  const [showServiceModal, setShowServiceModal] = useState(false);
   const [viewMode, setViewMode] = useState('grid');
   const [searchTerm, setSearchTerm] = useState('');
+  const [marketplaceView, setMarketplaceView] = useState('all');
   const [isLive, setIsLive] = useState(false);
   const [liveViewers, setLiveViewers] = useState(0);
   const { toast } = useToast();
@@ -222,6 +245,77 @@ export default function TalentHub() {
       shares: 278,
       views: 9876,
       timeAgo: '3 days ago',
+      featured: false
+    }
+  ];
+
+  const talentServices: TalentService[] = [
+    {
+      id: '1',
+      creatorId: 'maya_designs',
+      creator: talentPosts[0].author,
+      title: 'Custom Sustainable Fashion Design',
+      description: 'I will create a unique, eco-friendly garment design using sustainable materials and zero-waste techniques.',
+      category: 'design',
+      type: 'sell',
+      price: 450,
+      deliveryTime: '7 days',
+      images: ['https://images.unsplash.com/photo-1578662996442-48f60103fc96?w=400&h=300&fit=crop'],
+      tags: ['Custom Design', 'Sustainable', 'Eco-friendly'],
+      rating: 4.9,
+      reviews: 47,
+      completed: 156,
+      featured: true
+    },
+    {
+      id: '2',
+      creatorId: 'alex_styling',
+      creator: talentPosts[1].author,
+      title: 'Editorial Photoshoot Styling',
+      description: 'Professional styling services for fashion editorials, lookbooks, and brand campaigns.',
+      category: 'styling',
+      type: 'sell',
+      price: 800,
+      deliveryTime: '3 days',
+      images: ['https://images.unsplash.com/photo-1562157873-818bc0726f68?w=400&h=300&fit=crop'],
+      tags: ['Editorial', 'Professional', 'Brand Campaign'],
+      rating: 4.8,
+      reviews: 89,
+      completed: 234,
+      featured: true
+    },
+    {
+      id: '3',
+      creatorId: 'sarah_tech',
+      creator: talentPosts[2].author,
+      title: 'Smart Fabric Development',
+      description: 'Will trade smart fabric prototyping services for 3D modeling and pattern making expertise.',
+      category: 'tech',
+      type: 'barter',
+      barterFor: ['3D Modeling', 'Pattern Making', 'Fashion Illustration'],
+      deliveryTime: '14 days',
+      images: ['https://images.unsplash.com/photo-1566479179817-02e019cd5b8e?w=400&h=300&fit=crop'],
+      tags: ['Fashion Tech', 'Smart Fabrics', 'Innovation'],
+      rating: 4.7,
+      reviews: 23,
+      completed: 45,
+      featured: false
+    },
+    {
+      id: '4',
+      creatorId: 'carlos_street',
+      creator: talentPosts[3].author,
+      title: 'Street Style Photography Session',
+      description: 'Authentic street style photography for personal portfolios or brand content creation.',
+      category: 'photography',
+      type: 'sell',
+      price: 350,
+      deliveryTime: '2 days',
+      images: ['https://images.unsplash.com/photo-1529139574466-a303027c1d8b?w=400&h=300&fit=crop'],
+      tags: ['Street Style', 'Portfolio', 'Brand Content'],
+      rating: 4.9,
+      reviews: 156,
+      completed: 445,
       featured: false
     }
   ];
@@ -505,6 +599,7 @@ export default function TalentHub() {
             {[
               { tab: 'explore', label: 'Explore', icon: Globe },
               { tab: 'trending', label: 'Trending', icon: TrendingUp },
+              { tab: 'marketplace', label: 'Marketplace', icon: ShoppingBag },
               { tab: 'collaborations', label: 'Collaborations', icon: Users },
               { tab: 'featured', label: 'Featured', icon: Crown }
             ].map(({ tab, label, icon: Icon }) => (
@@ -665,16 +760,162 @@ export default function TalentHub() {
           })}
         </div>
 
-        {/* Talent Grid */}
-        <div className={`grid gap-6 ${
-          viewMode === 'grid' 
-            ? 'grid-cols-1 md:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4' 
-            : 'grid-cols-1'
-        }`}>
-          {talentPosts.map((post) => (
-            <TalentCard key={post.id} post={post} />
-          ))}
-        </div>
+        {/* Content based on active tab */}
+        {activeTab === 'marketplace' ? (
+          <div>
+            {/* Marketplace Sub-navigation */}
+            <div className="flex items-center gap-4 mb-6">
+              {[
+                { view: 'all', label: 'All Services', icon: ShoppingBag },
+                { view: 'sell', label: 'For Sale', icon: CreditCard },
+                { view: 'barter', label: 'Barter Exchange', icon: Repeat }
+              ].map(({ view, label, icon: Icon }) => (
+                <Button
+                  key={view}
+                  variant={marketplaceView === view ? 'default' : 'outline'}
+                  size="sm"
+                  onClick={() => setMarketplaceView(view)}
+                  className={marketplaceView === view ? 'bg-black text-white' : ''}
+                >
+                  <Icon className="h-4 w-4 mr-2" />
+                  {label}
+                </Button>
+              ))}
+              <Button 
+                onClick={() => setShowServiceModal(true)}
+                className="ml-auto bg-green-600 hover:bg-green-700"
+              >
+                <Plus className="h-4 w-4 mr-2" />
+                List Service
+              </Button>
+            </div>
+
+            {/* Services Grid */}
+            <div className="grid gap-6 grid-cols-1 md:grid-cols-2 lg:grid-cols-3">
+              {talentServices
+                .filter(service => marketplaceView === 'all' || service.type === marketplaceView)
+                .map((service) => (
+                <Card key={service.id} className="group hover:shadow-xl transition-all duration-300 cursor-pointer">
+                  <div className="relative">
+                    <img 
+                      src={service.images[0]} 
+                      alt={service.title}
+                      className="w-full h-48 object-cover rounded-t-lg"
+                    />
+                    <div className="absolute top-3 left-3">
+                      <Badge className={`${
+                        service.type === 'sell' ? 'bg-green-600' : 'bg-blue-600'
+                      } text-white`}>
+                        {service.type === 'sell' ? 'For Sale' : 'Barter'}
+                      </Badge>
+                    </div>
+                    {service.featured && (
+                      <div className="absolute top-3 right-3">
+                        <Badge className="bg-yellow-500 text-black">
+                          <Crown className="h-3 w-3 mr-1" />
+                          Featured
+                        </Badge>
+                      </div>
+                    )}
+                  </div>
+
+                  <CardContent className="p-4">
+                    <div className="flex items-center gap-3 mb-3">
+                      <img 
+                        src={service.creator.avatar} 
+                        alt={service.creator.name}
+                        className="w-8 h-8 rounded-full"
+                      />
+                      <div>
+                        <h4 className="font-medium text-sm">{service.creator.name}</h4>
+                        <div className="flex items-center gap-1">
+                          <div className="flex text-yellow-400 text-xs">
+                            {'★'.repeat(Math.floor(service.rating))}
+                          </div>
+                          <span className="text-xs text-gray-500">({service.reviews})</span>
+                        </div>
+                      </div>
+                    </div>
+
+                    <h3 className="font-semibold text-gray-900 dark:text-white mb-2 line-clamp-2">
+                      {service.title}
+                    </h3>
+
+                    <p className="text-sm text-gray-600 dark:text-gray-400 mb-3 line-clamp-2">
+                      {service.description}
+                    </p>
+
+                    <div className="flex flex-wrap gap-1 mb-3">
+                      {service.tags.slice(0, 2).map((tag) => (
+                        <Badge key={tag} variant="outline" className="text-xs">
+                          {tag}
+                        </Badge>
+                      ))}
+                    </div>
+
+                    {service.type === 'sell' ? (
+                      <div className="flex items-center justify-between">
+                        <div>
+                          <span className="text-lg font-bold text-green-600">${service.price}</span>
+                          <div className="flex items-center gap-1 text-xs text-gray-500">
+                            <Timer className="h-3 w-3" />
+                            {service.deliveryTime}
+                          </div>
+                        </div>
+                        <Button size="sm" className="bg-green-600 hover:bg-green-700">
+                          Order Now
+                        </Button>
+                      </div>
+                    ) : (
+                      <div>
+                        <div className="mb-2">
+                          <span className="text-sm font-medium text-gray-700 dark:text-gray-300">
+                            Looking for:
+                          </span>
+                          <div className="flex flex-wrap gap-1 mt-1">
+                            {service.barterFor?.slice(0, 2).map((item) => (
+                              <Badge key={item} className="bg-blue-100 text-blue-800 text-xs">
+                                {item}
+                              </Badge>
+                            ))}
+                          </div>
+                        </div>
+                        <Button size="sm" className="w-full bg-blue-600 hover:bg-blue-700">
+                          <Repeat className="h-3 w-3 mr-1" />
+                          Propose Trade
+                        </Button>
+                      </div>
+                    )}
+
+                    <div className="flex items-center gap-4 text-xs text-gray-500 mt-3 pt-3 border-t">
+                      <span className="flex items-center gap-1">
+                        <CheckCircle className="h-3 w-3" />
+                        {service.completed} completed
+                      </span>
+                      <span className="flex items-center gap-1">
+                        <Star className="h-3 w-3" />
+                        {service.rating}
+                      </span>
+                    </div>
+                  </CardContent>
+                </Card>
+              ))}
+            </div>
+          </div>
+        ) : (
+          <div>
+            {/* Talent Grid */}
+            <div className={`grid gap-6 ${
+              viewMode === 'grid' 
+                ? 'grid-cols-1 md:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4' 
+                : 'grid-cols-1'
+            }`}>
+              {talentPosts.map((post) => (
+                <TalentCard key={post.id} post={post} />
+              ))}
+            </div>
+          </div>
+        )}
 
         {/* Featured Collaborations */}
         <div className="bg-gradient-to-r from-indigo-50 to-purple-50 dark:from-indigo-900/20 dark:to-purple-900/20 rounded-xl p-6 mb-8">
@@ -856,6 +1097,128 @@ export default function TalentHub() {
                   </Button>
                 </div>
               ))}
+            </div>
+          </div>
+        </div>
+      )}
+
+      {/* Service Listing Modal */}
+      {showServiceModal && (
+        <div className="fixed inset-0 bg-black/80 backdrop-blur-sm z-50 flex items-center justify-center p-4">
+          <div className="bg-white dark:bg-gray-900 rounded-2xl p-6 max-w-2xl w-full max-h-[90vh] overflow-y-auto">
+            <div className="flex justify-between items-center mb-6">
+              <h2 className="text-2xl font-bold text-gray-900 dark:text-white">
+                List Your Service
+              </h2>
+              <Button variant="ghost" size="sm" onClick={() => setShowServiceModal(false)}>
+                <X className="h-5 w-5" />
+              </Button>
+            </div>
+
+            <div className="space-y-6">
+              <div>
+                <Label className="text-gray-900 dark:text-white mb-3 block">Service Type</Label>
+                <div className="grid grid-cols-2 gap-3">
+                  <Button variant="outline" className="flex flex-col items-center p-4 h-auto">
+                    <CreditCard className="h-6 w-6 mb-2" />
+                    <span className="font-medium">Sell Service</span>
+                    <span className="text-xs text-gray-500">Set a fixed price</span>
+                  </Button>
+                  <Button variant="outline" className="flex flex-col items-center p-4 h-auto">
+                    <Repeat className="h-6 w-6 mb-2" />
+                    <span className="font-medium">Barter Exchange</span>
+                    <span className="text-xs text-gray-500">Trade for other services</span>
+                  </Button>
+                </div>
+              </div>
+
+              <div>
+                <Label htmlFor="service-title">Service Title</Label>
+                <Input
+                  id="service-title"
+                  placeholder="e.g., Custom Fashion Design Consultation"
+                  className="mt-1"
+                />
+              </div>
+
+              <div>
+                <Label htmlFor="service-description">Description</Label>
+                <Textarea
+                  id="service-description"
+                  placeholder="Describe your service, what's included, your experience..."
+                  className="mt-1"
+                  rows={4}
+                />
+              </div>
+
+              <div className="grid grid-cols-2 gap-4">
+                <div>
+                  <Label htmlFor="category">Category</Label>
+                  <Select>
+                    <SelectTrigger className="mt-1">
+                      <SelectValue placeholder="Select category" />
+                    </SelectTrigger>
+                    <SelectContent>
+                      <SelectItem value="design">Fashion Design</SelectItem>
+                      <SelectItem value="styling">Styling</SelectItem>
+                      <SelectItem value="photography">Photography</SelectItem>
+                      <SelectItem value="illustration">Illustration</SelectItem>
+                      <SelectItem value="tech">Fashion Tech</SelectItem>
+                      <SelectItem value="consulting">Consulting</SelectItem>
+                    </SelectContent>
+                  </Select>
+                </div>
+                <div>
+                  <Label htmlFor="delivery-time">Delivery Time</Label>
+                  <Select>
+                    <SelectTrigger className="mt-1">
+                      <SelectValue placeholder="Select timeline" />
+                    </SelectTrigger>
+                    <SelectContent>
+                      <SelectItem value="1-day">1 Day</SelectItem>
+                      <SelectItem value="3-days">3 Days</SelectItem>
+                      <SelectItem value="1-week">1 Week</SelectItem>
+                      <SelectItem value="2-weeks">2 Weeks</SelectItem>
+                      <SelectItem value="1-month">1 Month</SelectItem>
+                    </SelectContent>
+                  </Select>
+                </div>
+              </div>
+
+              <div>
+                <Label htmlFor="pricing">Pricing & Exchange</Label>
+                <div className="mt-2 space-y-3">
+                  <Input placeholder="Price (e.g., $250)" />
+                  <Input placeholder="Or list what you'd like to trade for (e.g., Photography, 3D Modeling)" />
+                </div>
+              </div>
+
+              <div className="border-2 border-dashed border-gray-300 rounded-lg p-6 text-center">
+                <Package className="h-8 w-8 text-gray-400 mx-auto mb-2" />
+                <h4 className="font-medium text-gray-900 dark:text-white mb-1">
+                  Upload Portfolio Examples
+                </h4>
+                <p className="text-sm text-gray-600 dark:text-gray-400 mb-3">
+                  Show examples of your work to attract clients
+                </p>
+                <Button variant="outline">
+                  Choose Files
+                </Button>
+              </div>
+
+              <div className="flex gap-3">
+                <Button
+                  onClick={() => setShowServiceModal(false)}
+                  variant="outline"
+                  className="flex-1"
+                >
+                  Save as Draft
+                </Button>
+                <Button className="flex-1 bg-green-600 hover:bg-green-700">
+                  <Tag className="h-4 w-4 mr-2" />
+                  List Service
+                </Button>
+              </div>
             </div>
           </div>
         </div>
