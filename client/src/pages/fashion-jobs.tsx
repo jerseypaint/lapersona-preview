@@ -612,7 +612,7 @@ export default function FashionJobs() {
       </div>
 
       {/* Stats Bar */}
-      <div className="bg-purple-600 text-white">
+      <div className="bg-black text-white">
         <div className="container mx-auto px-4 py-4">
           <div className="flex items-center justify-between">
             <div className="flex items-center gap-8">
