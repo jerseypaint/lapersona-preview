@@ -322,7 +322,7 @@ export default function FashionJobs() {
             </div>
             <Button 
               onClick={() => handleApply(job)}
-              className="bg-purple-600 hover:bg-purple-700"
+              className="bg-black hover:bg-gray-800"
             >
               Apply Now
             </Button>
