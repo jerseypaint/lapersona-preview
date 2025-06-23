@@ -12,7 +12,8 @@ import {
   Camera, Video, Upload, Palette, Wand2, Zap, Crown, Target, Globe,
   TrendingUp, Award, Filter, Search, Users, Star, Plus, Settings,
   Grid, List, Calendar, MapPin, Clock, ExternalLink, ChevronRight,
-  Sparkles, Gift, ArrowRight, Building, Scissors, Shirt, PaintBucket
+  Sparkles, Gift, ArrowRight, Building, Scissors, Shirt, PaintBucket,
+  Mic, Radio, Coffee, Flame, DollarSign, ShoppingBag, Monitor, Wifi
 } from 'lucide-react';
 
 interface TalentProfile {
@@ -61,8 +62,12 @@ export default function TalentHub() {
   const [activeTab, setActiveTab] = useState('explore');
   const [selectedCategory, setSelectedCategory] = useState('all');
   const [showCreateModal, setShowCreateModal] = useState(false);
+  const [showLiveModal, setShowLiveModal] = useState(false);
+  const [showMentorshipModal, setShowMentorshipModal] = useState(false);
   const [viewMode, setViewMode] = useState('grid');
   const [searchTerm, setSearchTerm] = useState('');
+  const [isLive, setIsLive] = useState(false);
+  const [liveViewers, setLiveViewers] = useState(0);
   const { toast } = useToast();
 
   const talentPosts: TalentPost[] = [
@@ -570,10 +575,31 @@ export default function TalentHub() {
         </div>
       </div>
 
+      {/* Live Events Banner */}
+      <div className="bg-gradient-to-r from-red-600 to-pink-600 text-white">
+        <div className="container mx-auto px-4 py-3">
+          <div className="flex items-center justify-between">
+            <div className="flex items-center gap-3">
+              <div className="flex items-center gap-2">
+                <div className="w-3 h-3 bg-white rounded-full animate-pulse"></div>
+                <span className="font-semibold">LIVE NOW</span>
+              </div>
+              <span>Fashion Week Paris Behind the Scenes with Maya Rodriguez</span>
+            </div>
+            <div className="flex items-center gap-3">
+              <span className="text-sm">2.3k watching</span>
+              <Button size="sm" className="bg-white text-red-600 hover:bg-gray-100">
+                Join Live
+              </Button>
+            </div>
+          </div>
+        </div>
+      </div>
+
       {/* Stats Bar */}
       <div className="bg-gradient-to-r from-purple-600 to-blue-600 text-white">
         <div className="container mx-auto px-4 py-4">
-          <div className="grid grid-cols-2 md:grid-cols-4 gap-6">
+          <div className="grid grid-cols-2 md:grid-cols-6 gap-4">
             <div className="text-center">
               <div className="text-2xl font-bold">12.4k</div>
               <div className="text-sm opacity-90">Active Creatives</div>
@@ -590,12 +616,62 @@ export default function TalentHub() {
               <div className="text-2xl font-bold">156</div>
               <div className="text-sm opacity-90">Countries</div>
             </div>
+            <div className="text-center">
+              <div className="text-2xl font-bold">$2.4M</div>
+              <div className="text-sm opacity-90">Earned Together</div>
+            </div>
+            <div className="text-center">
+              <div className="text-2xl font-bold">24</div>
+              <div className="text-sm opacity-90">Live Streams</div>
+            </div>
           </div>
         </div>
       </div>
 
       {/* Main Content */}
       <div className="container mx-auto px-4 py-8">
+        {/* Quick Actions */}
+        <div className="grid grid-cols-2 md:grid-cols-4 gap-4 mb-8">
+          <Button 
+            onClick={() => setShowLiveModal(true)}
+            className="h-20 bg-gradient-to-r from-red-500 to-pink-500 hover:from-red-600 hover:to-pink-600 flex flex-col items-center justify-center"
+          >
+            <Radio className="h-6 w-6 mb-2" />
+            <span>Go Live</span>
+          </Button>
+          <Button 
+            onClick={() => setShowMentorshipModal(true)}
+            className="h-20 bg-gradient-to-r from-blue-500 to-purple-500 hover:from-blue-600 hover:to-purple-600 flex flex-col items-center justify-center"
+          >
+            <Coffee className="h-6 w-6 mb-2" />
+            <span>Find Mentor</span>
+          </Button>
+          <Button 
+            className="h-20 bg-gradient-to-r from-green-500 to-emerald-500 hover:from-green-600 hover:to-emerald-600 flex flex-col items-center justify-center"
+          >
+            <DollarSign className="h-6 w-6 mb-2" />
+            <span>Sell Designs</span>
+          </Button>
+          <Button 
+            className="h-20 bg-gradient-to-r from-orange-500 to-yellow-500 hover:from-orange-600 hover:to-yellow-600 flex flex-col items-center justify-center"
+          >
+            <Flame className="h-6 w-6 mb-2" />
+            <span>Join Challenge</span>
+          </Button>
+        </div>
+
+        {/* Trending Hashtags */}
+        <div className="mb-8">
+          <h3 className="text-lg font-semibold mb-4">Trending Now</h3>
+          <div className="flex flex-wrap gap-2">
+            {['#SustainableFashion', '#StreetStyle', '#FashionTech', '#Upcycling', '#HandMade', '#FashionWeek', '#VintageStyle', '#EthicalFashion'].map((tag) => (
+              <Badge key={tag} className="bg-gray-100 text-gray-800 hover:bg-gray-200 cursor-pointer px-3 py-1">
+                {tag} <span className="ml-2 text-xs">+{Math.floor(Math.random() * 500) + 100}</span>
+              </Badge>
+            ))}
+          </div>
+        </div>
+
         {/* Category Pills */}
         <div className="flex flex-wrap gap-2 mb-8">
           {categories.map((category) => {
@@ -630,6 +706,43 @@ export default function TalentHub() {
           ))}
         </div>
 
+        {/* Featured Collaborations */}
+        <div className="bg-gradient-to-r from-indigo-50 to-purple-50 dark:from-indigo-900/20 dark:to-purple-900/20 rounded-xl p-6 mb-8">
+          <h3 className="text-lg font-semibold mb-4 flex items-center gap-2">
+            <Users className="h-5 w-5" />
+            Active Collaborations
+          </h3>
+          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4">
+            <div className="bg-white dark:bg-gray-800 rounded-lg p-4 border">
+              <h4 className="font-medium mb-2">Sustainable Fashion Collective</h4>
+              <p className="text-sm text-gray-600 dark:text-gray-400 mb-3">Looking for 3 more designers for eco-friendly collection</p>
+              <div className="flex items-center justify-between">
+                <div className="flex -space-x-2">
+                  <img className="w-6 h-6 rounded-full border-2 border-white" src="https://images.unsplash.com/photo-1494790108755-2616b612b47c?w=50&h=50&fit=crop&crop=face" alt="" />
+                  <img className="w-6 h-6 rounded-full border-2 border-white" src="https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?w=50&h=50&fit=crop&crop=face" alt="" />
+                </div>
+                <Button size="sm" className="bg-green-600 hover:bg-green-700">Join</Button>
+              </div>
+            </div>
+            <div className="bg-white dark:bg-gray-800 rounded-lg p-4 border">
+              <h4 className="font-medium mb-2">Fashion Week Documentation</h4>
+              <p className="text-sm text-gray-600 dark:text-gray-400 mb-3">Photographer + videographer needed for Paris Fashion Week</p>
+              <div className="flex items-center justify-between">
+                <Badge className="bg-blue-100 text-blue-800">$2,500</Badge>
+                <Button size="sm" className="bg-blue-600 hover:bg-blue-700">Apply</Button>
+              </div>
+            </div>
+            <div className="bg-white dark:bg-gray-800 rounded-lg p-4 border">
+              <h4 className="font-medium mb-2">Tech Fashion Startup</h4>
+              <p className="text-sm text-gray-600 dark:text-gray-400 mb-3">Seeking fashion designers for smart clothing line</p>
+              <div className="flex items-center justify-between">
+                <Badge className="bg-purple-100 text-purple-800">Equity</Badge>
+                <Button size="sm" className="bg-purple-600 hover:bg-purple-700">Learn More</Button>
+              </div>
+            </div>
+          </div>
+        </div>
+
         {/* Load More */}
         <div className="text-center mt-12">
           <Button variant="outline" className="px-8">
@@ -637,7 +750,146 @@ export default function TalentHub() {
             <ArrowRight className="h-4 w-4 ml-2" />
           </Button>
         </div>
+
+        {/* Virtual Events Section */}
+        <div className="mt-16 bg-black text-white rounded-xl p-8">
+          <h3 className="text-2xl font-bold mb-6 text-center">Upcoming Virtual Events</h3>
+          <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
+            <div className="bg-white/10 rounded-lg p-6">
+              <div className="flex items-center gap-3 mb-4">
+                <Monitor className="h-6 w-6" />
+                <div>
+                  <h4 className="font-semibold">Fashion Design Masterclass</h4>
+                  <p className="text-sm opacity-80">with Stella McCartney</p>
+                </div>
+              </div>
+              <p className="text-sm mb-4">Learn sustainable design principles and pattern making techniques</p>
+              <div className="flex items-center justify-between">
+                <span className="text-sm">Tomorrow, 3:00 PM EST</span>
+                <Button size="sm" className="bg-white text-black hover:bg-gray-100">
+                  Register
+                </Button>
+              </div>
+            </div>
+            <div className="bg-white/10 rounded-lg p-6">
+              <div className="flex items-center gap-3 mb-4">
+                <Wifi className="h-6 w-6" />
+                <div>
+                  <h4 className="font-semibold">Portfolio Review Session</h4>
+                  <p className="text-sm opacity-80">Live feedback from industry experts</p>
+                </div>
+              </div>
+              <p className="text-sm mb-4">Get professional feedback on your fashion portfolio</p>
+              <div className="flex items-center justify-between">
+                <span className="text-sm">Friday, 7:00 PM EST</span>
+                <Button size="sm" className="bg-white text-black hover:bg-gray-100">
+                  Join Queue
+                </Button>
+              </div>
+            </div>
+          </div>
+        </div>
       </div>
+
+      {/* Live Stream Modal */}
+      {showLiveModal && (
+        <div className="fixed inset-0 bg-black/80 backdrop-blur-sm z-50 flex items-center justify-center p-4">
+          <div className="bg-white dark:bg-gray-900 rounded-2xl p-6 max-w-lg w-full">
+            <div className="flex justify-between items-center mb-6">
+              <h2 className="text-2xl font-bold text-gray-900 dark:text-white">Go Live</h2>
+              <Button variant="ghost" size="sm" onClick={() => setShowLiveModal(false)}>
+                <X className="h-5 w-5" />
+              </Button>
+            </div>
+            <div className="space-y-4">
+              <div>
+                <Label>Stream Title</Label>
+                <Input placeholder="What are you working on today?" className="mt-1" />
+              </div>
+              <div>
+                <Label>Category</Label>
+                <Select>
+                  <SelectTrigger className="mt-1">
+                    <SelectValue placeholder="Select category" />
+                  </SelectTrigger>
+                  <SelectContent>
+                    <SelectItem value="design">Design Process</SelectItem>
+                    <SelectItem value="tutorial">Tutorial</SelectItem>
+                    <SelectItem value="review">Portfolio Review</SelectItem>
+                    <SelectItem value="q&a">Q&A Session</SelectItem>
+                  </SelectContent>
+                </Select>
+              </div>
+              <div className="flex gap-3">
+                <Button onClick={() => setShowLiveModal(false)} variant="outline" className="flex-1">
+                  Cancel
+                </Button>
+                <Button className="flex-1 bg-red-600 hover:bg-red-700">
+                  <Radio className="h-4 w-4 mr-2" />
+                  Start Live Stream
+                </Button>
+              </div>
+            </div>
+          </div>
+        </div>
+      )}
+
+      {/* Mentorship Modal */}
+      {showMentorshipModal && (
+        <div className="fixed inset-0 bg-black/80 backdrop-blur-sm z-50 flex items-center justify-center p-4">
+          <div className="bg-white dark:bg-gray-900 rounded-2xl p-6 max-w-2xl w-full max-h-[90vh] overflow-y-auto">
+            <div className="flex justify-between items-center mb-6">
+              <h2 className="text-2xl font-bold text-gray-900 dark:text-white">Find a Mentor</h2>
+              <Button variant="ghost" size="sm" onClick={() => setShowMentorshipModal(false)}>
+                <X className="h-5 w-5" />
+              </Button>
+            </div>
+            <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
+              {[
+                {
+                  name: 'Sarah Chen',
+                  specialty: 'Sustainable Fashion Designer',
+                  experience: '15 years at Patagonia',
+                  avatar: 'https://images.unsplash.com/photo-1494790108755-2616b612b47c?w=150&h=150&fit=crop&crop=face',
+                  rating: 4.9,
+                  price: '$150/hour'
+                },
+                {
+                  name: 'Marcus Rodriguez',
+                  specialty: 'Fashion Tech Entrepreneur',
+                  experience: 'Founded 3 fashion startups',
+                  avatar: 'https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?w=150&h=150&fit=crop&crop=face',
+                  rating: 4.8,
+                  price: '$200/hour'
+                }
+              ].map((mentor) => (
+                <div key={mentor.name} className="border rounded-lg p-4">
+                  <div className="flex items-center gap-3 mb-3">
+                    <img src={mentor.avatar} alt={mentor.name} className="w-12 h-12 rounded-full" />
+                    <div>
+                      <h4 className="font-semibold">{mentor.name}</h4>
+                      <p className="text-sm text-gray-600">{mentor.specialty}</p>
+                    </div>
+                  </div>
+                  <p className="text-sm text-gray-600 mb-3">{mentor.experience}</p>
+                  <div className="flex items-center justify-between">
+                    <div className="flex items-center gap-2">
+                      <div className="flex text-yellow-400">
+                        {'★'.repeat(Math.floor(mentor.rating))}
+                      </div>
+                      <span className="text-sm">{mentor.rating}</span>
+                    </div>
+                    <span className="font-semibold">{mentor.price}</span>
+                  </div>
+                  <Button className="w-full mt-3 bg-blue-600 hover:bg-blue-700">
+                    Book Session
+                  </Button>
+                </div>
+              ))}
+            </div>
+          </div>
+        </div>
+      )}
 
       {/* Create Post Modal */}
       {showCreateModal && <CreatePostModal />}
