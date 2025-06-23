@@ -12,7 +12,7 @@ import {
   Camera, Video, Upload, Palette, Wand2, Zap, Crown, Target, Globe,
   TrendingUp, Award, MessageCircle, Share, Bookmark, Filter, Search,
   Building, Calendar, ChevronRight, ExternalLink, Instagram, Linkedin,
-  Twitter, Youtube, Eye, ThumbsUp, Sparkles, Gift, ArrowRight, Plus
+  Twitter, Youtube, Eye, ThumbsUp, Sparkles, Gift, ArrowRight, Plus, Bell
 } from 'lucide-react';
 
 interface FashionJob {
@@ -67,9 +67,9 @@ export default function FashionJobs() {
       type: 'full-time',
       salary: '£65,000 - £85,000',
       postedTime: '2 hours ago',
-      description: 'Lead the design team in creating sustainable luxury fashion pieces for our upcoming collections.',
-      requirements: ['5+ years fashion design experience', 'Sustainable fashion knowledge', 'Adobe Creative Suite'],
-      benefits: ['Health insurance', 'Creative freedom', 'Sustainability bonus'],
+      description: 'Lead the design team in creating sustainable luxury fashion pieces for our upcoming collections. Work with eco-friendly materials and innovative techniques to shape the future of conscious fashion.',
+      requirements: ['5+ years fashion design experience', 'Sustainable fashion knowledge', 'Adobe Creative Suite', 'Pattern making expertise', 'Team leadership skills'],
+      benefits: ['Health insurance', 'Creative freedom', 'Sustainability bonus', '4-day work week', 'Fashion week attendance', 'Design patent ownership'],
       category: 'design',
       level: 'senior',
       remote: false,
@@ -79,7 +79,7 @@ export default function FashionJobs() {
       applicationMethod: 'portfolio',
       views: 1247,
       applicants: 23,
-      tags: ['Sustainable', 'Luxury', 'Women\'s wear']
+      tags: ['Sustainable', 'Luxury', 'Women\'s wear', 'Eco-friendly', 'Innovation']
     },
     {
       id: '2',
@@ -168,6 +168,72 @@ export default function FashionJobs() {
       views: 1089,
       applicants: 234,
       tags: ['E-commerce', 'Editorial', 'Remote']
+    },
+    {
+      id: '6',
+      title: 'Fashion Tech Innovation Lead',
+      company: 'Nike Innovation Lab',
+      location: 'Portland, OR',
+      type: 'full-time',
+      salary: '$120,000 - $160,000',
+      postedTime: '4 hours ago',
+      description: 'Pioneer the future of wearable technology and smart fabrics. Lead cross-functional teams in developing next-generation athletic wear with integrated sensors and adaptive materials.',
+      requirements: ['Materials science background', 'IoT development experience', 'Fashion industry knowledge', 'Project management', 'Innovation mindset'],
+      benefits: ['Stock options', 'Innovation budget', 'Patent bonuses', 'Global travel', 'Tech conferences', 'Gym membership'],
+      category: 'technology',
+      level: 'senior',
+      remote: false,
+      urgent: true,
+      verified: true,
+      logo: 'https://images.unsplash.com/photo-1542291026-7eec264c27ff?w=100&h=100&fit=crop&crop=center',
+      applicationMethod: 'live-demo',
+      views: 892,
+      applicants: 12,
+      tags: ['Innovation', 'Wearable Tech', 'Materials', 'Future Fashion']
+    },
+    {
+      id: '7',
+      title: 'Sustainable Fashion Consultant',
+      company: 'Patagonia',
+      location: 'San Francisco, CA',
+      type: 'contract',
+      salary: '$85 - $120/hour',
+      postedTime: '1 day ago',
+      description: 'Guide fashion brands in their transition to sustainable practices. Assess supply chains, recommend eco-friendly materials, and develop circular fashion strategies.',
+      requirements: ['Sustainability certification', 'Supply chain knowledge', 'Environmental impact assessment', 'Consulting experience', 'Brand strategy'],
+      benefits: ['Remote flexibility', 'Impact measurement tools', 'Sustainability conferences', 'Brand partnerships', 'Knowledge sharing platform'],
+      category: 'consulting',
+      level: 'senior',
+      remote: true,
+      urgent: false,
+      verified: true,
+      logo: 'https://images.unsplash.com/photo-1441974231531-c6227db76b6e?w=100&h=100&fit=crop&crop=center',
+      applicationMethod: 'challenge',
+      views: 567,
+      applicants: 34,
+      tags: ['Sustainability', 'Circular Fashion', 'Consulting', 'Impact']
+    },
+    {
+      id: '8',
+      title: 'Fashion AI Data Scientist',
+      company: 'Stitch Fix',
+      location: 'Remote',
+      type: 'full-time',
+      salary: '$140,000 - $180,000',
+      postedTime: '6 hours ago',
+      description: 'Develop machine learning models to predict fashion trends, optimize styling recommendations, and enhance personalization algorithms for millions of customers.',
+      requirements: ['PhD in Data Science/ML', 'Fashion industry experience', 'Python/R expertise', 'Deep learning frameworks', 'A/B testing'],
+      benefits: ['Equity package', 'Learning stipend', 'Conference speaking', 'Research publications', 'Flexible hours', 'Home office setup'],
+      category: 'data-science',
+      level: 'senior',
+      remote: true,
+      urgent: true,
+      verified: true,
+      logo: 'https://images.unsplash.com/photo-1551288049-bebda4e38f71?w=100&h=100&fit=crop&crop=center',
+      applicationMethod: 'challenge',
+      views: 1456,
+      applicants: 67,
+      tags: ['Machine Learning', 'Fashion AI', 'Personalization', 'Data Science']
     }
   ];
 
@@ -284,6 +350,9 @@ export default function FashionJobs() {
               <DollarSign className="h-4 w-4" />
               {job.salary}
             </span>
+            {job.remote && (
+              <Badge className="bg-green-100 text-green-800 text-xs">Remote OK</Badge>
+            )}
           </div>
 
           <p className="text-gray-700 dark:text-gray-300 text-sm line-clamp-2">
@@ -291,11 +360,23 @@ export default function FashionJobs() {
           </p>
 
           <div className="flex flex-wrap gap-2">
-            {job.tags.slice(0, 3).map((tag) => (
-              <Badge key={tag} variant="outline" className="text-xs">
-                {tag}
+            {job.tags.slice(0, 4).map((tag) => (
+              <Badge key={tag} variant="outline" className="text-xs hover:bg-gray-100 cursor-pointer">
+                #{tag}
               </Badge>
             ))}
+          </div>
+
+          {/* Key Requirements Preview */}
+          <div className="flex items-center gap-2 text-xs text-gray-500">
+            <Star className="h-3 w-3" />
+            <span>Key: {job.requirements.slice(0, 2).join(', ')}</span>
+          </div>
+
+          {/* Benefits Preview */}
+          <div className="flex items-center gap-2 text-xs text-blue-600">
+            <Gift className="h-3 w-3" />
+            <span>{job.benefits[0]} + {job.benefits.length - 1} more benefits</span>
           </div>
         </div>
 
@@ -611,27 +692,64 @@ export default function FashionJobs() {
         </div>
       </div>
 
-      {/* Stats Bar */}
-      <div className="bg-black text-white">
+      {/* Enhanced Stats Bar */}
+      <div className="bg-black text-white relative overflow-hidden">
+        <div className="absolute inset-0 bg-gradient-to-r from-black via-gray-900 to-black opacity-50"></div>
+        <div className="container mx-auto px-4 py-6 relative">
+          <div className="grid grid-cols-2 md:grid-cols-4 lg:grid-cols-6 gap-6">
+            <div className="text-center">
+              <div className="text-3xl font-bold bg-gradient-to-r from-white to-gray-300 bg-clip-text text-transparent">1,247</div>
+              <div className="text-sm opacity-90">Active Jobs</div>
+              <div className="text-xs text-green-400 mt-1">↗ +12% this week</div>
+            </div>
+            <div className="text-center">
+              <div className="text-3xl font-bold bg-gradient-to-r from-white to-gray-300 bg-clip-text text-transparent">89</div>
+              <div className="text-sm opacity-90">New This Week</div>
+              <div className="text-xs text-blue-400 mt-1">🔥 Trending</div>
+            </div>
+            <div className="text-center">
+              <div className="text-3xl font-bold bg-gradient-to-r from-white to-gray-300 bg-clip-text text-transparent">23k</div>
+              <div className="text-sm opacity-90">Professionals</div>
+              <div className="text-xs text-purple-400 mt-1">💼 Active</div>
+            </div>
+            <div className="text-center">
+              <div className="text-3xl font-bold bg-gradient-to-r from-white to-gray-300 bg-clip-text text-transparent">2.3</div>
+              <div className="text-sm opacity-90">Avg Response</div>
+              <div className="text-xs text-yellow-400 mt-1">⚡ Days</div>
+            </div>
+            <div className="text-center">
+              <div className="text-3xl font-bold bg-gradient-to-r from-white to-gray-300 bg-clip-text text-transparent">87%</div>
+              <div className="text-sm opacity-90">Success Rate</div>
+              <div className="text-xs text-green-400 mt-1">✨ High</div>
+            </div>
+            <div className="text-center">
+              <div className="text-3xl font-bold bg-gradient-to-r from-white to-gray-300 bg-clip-text text-transparent">$95k</div>
+              <div className="text-sm opacity-90">Avg Salary</div>
+              <div className="text-xs text-blue-400 mt-1">💰 Fashion</div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      {/* Quick Actions Bar */}
+      <div className="bg-gradient-to-r from-gray-50 to-white dark:from-gray-800 dark:to-gray-900 border-b">
         <div className="container mx-auto px-4 py-4">
           <div className="flex items-center justify-between">
-            <div className="flex items-center gap-8">
-              <div className="text-center">
-                <div className="text-2xl font-bold">1,247</div>
-                <div className="text-sm opacity-90">Active Jobs</div>
-              </div>
-              <div className="text-center">
-                <div className="text-2xl font-bold">89</div>
-                <div className="text-sm opacity-90">New This Week</div>
-              </div>
-              <div className="text-center">
-                <div className="text-2xl font-bold">23k</div>
-                <div className="text-sm opacity-90">Fashion Professionals</div>
-              </div>
+            <div className="flex items-center gap-4">
+              <Badge className="bg-red-100 text-red-800">🔥 Hot Jobs</Badge>
+              <Badge className="bg-green-100 text-green-800">💰 High Salary</Badge>
+              <Badge className="bg-blue-100 text-blue-800">🚀 Startups</Badge>
+              <Badge className="bg-purple-100 text-purple-800">🌍 Remote</Badge>
             </div>
-            <div className="text-right">
-              <div className="text-sm opacity-90">Avg. Response Time</div>
-              <div className="text-xl font-bold">2.3 days</div>
+            <div className="flex items-center gap-2">
+              <Button variant="outline" size="sm" className="text-xs">
+                <Bell className="h-3 w-3 mr-1" />
+                Job Alerts
+              </Button>
+              <Button variant="outline" size="sm" className="text-xs">
+                <Bookmark className="h-3 w-3 mr-1" />
+                Saved Jobs
+              </Button>
             </div>
           </div>
         </div>
@@ -640,16 +758,21 @@ export default function FashionJobs() {
       {/* Main Content */}
       <div className="container mx-auto px-4 py-8">
         <div className="flex items-center justify-between mb-6">
-          <h2 className="text-xl font-semibold text-gray-900 dark:text-white">
-            {filteredJobs.length} jobs found
-          </h2>
+          <div>
+            <h2 className="text-xl font-semibold text-gray-900 dark:text-white">
+              {filteredJobs.length} jobs found
+            </h2>
+            <p className="text-sm text-gray-600 dark:text-gray-400 mt-1">
+              Updated 5 minutes ago • Showing jobs matching your profile
+            </p>
+          </div>
           <div className="flex items-center gap-2">
             <Button variant="outline" size="sm">
               <Filter className="h-4 w-4 mr-2" />
               More Filters
             </Button>
             <Select defaultValue="recent">
-              <SelectTrigger className="w-32">
+              <SelectTrigger className="w-36">
                 <SelectValue />
               </SelectTrigger>
               <SelectContent>
@@ -657,6 +780,7 @@ export default function FashionJobs() {
                 <SelectItem value="salary">Highest Salary</SelectItem>
                 <SelectItem value="views">Most Viewed</SelectItem>
                 <SelectItem value="applicants">Least Competitive</SelectItem>
+                <SelectItem value="match">Best Match</SelectItem>
               </SelectContent>
             </Select>
           </div>
@@ -669,12 +793,120 @@ export default function FashionJobs() {
           ))}
         </div>
 
-        {/* Load More */}
-        <div className="text-center mt-12">
-          <Button variant="outline" className="px-8">
-            Load More Jobs
-            <ArrowRight className="h-4 w-4 ml-2" />
-          </Button>
+        {/* Enhanced Footer Section */}
+        <div className="mt-16 space-y-8">
+          {/* Load More */}
+          <div className="text-center">
+            <Button variant="outline" className="px-8 py-3 text-lg">
+              Load More Jobs
+              <ArrowRight className="h-4 w-4 ml-2" />
+            </Button>
+            <p className="text-sm text-gray-500 mt-2">Showing 8 of 1,247 jobs</p>
+          </div>
+
+          {/* Trending Categories */}
+          <div className="bg-gradient-to-r from-gray-900 to-black rounded-xl p-6 text-white">
+            <h3 className="text-lg font-semibold mb-4 flex items-center gap-2">
+              <TrendingUp className="h-5 w-5" />
+              Trending in Fashion Tech
+            </h3>
+            <div className="grid grid-cols-2 md:grid-cols-4 gap-4">
+              <div className="text-center">
+                <div className="bg-white/10 rounded-lg p-4 mb-2">
+                  <Sparkles className="h-6 w-6 mx-auto mb-2" />
+                  <div className="text-sm font-medium">AI Styling</div>
+                </div>
+                <Badge className="bg-yellow-500/20 text-yellow-300">+150% growth</Badge>
+              </div>
+              <div className="text-center">
+                <div className="bg-white/10 rounded-lg p-4 mb-2">
+                  <Globe className="h-6 w-6 mx-auto mb-2" />
+                  <div className="text-sm font-medium">Metaverse</div>
+                </div>
+                <Badge className="bg-purple-500/20 text-purple-300">Hot trend</Badge>
+              </div>
+              <div className="text-center">
+                <div className="bg-white/10 rounded-lg p-4 mb-2">
+                  <Heart className="h-6 w-6 mx-auto mb-2" />
+                  <div className="text-sm font-medium">Sustainability</div>
+                </div>
+                <Badge className="bg-green-500/20 text-green-300">Growing fast</Badge>
+              </div>
+              <div className="text-center">
+                <div className="bg-white/10 rounded-lg p-4 mb-2">
+                  <Camera className="h-6 w-6 mx-auto mb-2" />
+                  <div className="text-sm font-medium">Content</div>
+                </div>
+                <Badge className="bg-blue-500/20 text-blue-300">Always hiring</Badge>
+              </div>
+            </div>
+          </div>
+
+          {/* Job Recommendations */}
+          <div className="bg-gradient-to-r from-blue-50 to-purple-50 dark:from-blue-900/20 dark:to-purple-900/20 rounded-xl p-6">
+            <h3 className="text-lg font-semibold text-gray-900 dark:text-white mb-4 flex items-center gap-2">
+              <Target className="h-5 w-5" />
+              Recommended for You
+            </h3>
+            <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
+              <div className="bg-white dark:bg-gray-800 rounded-lg p-4 border hover:shadow-lg transition-shadow cursor-pointer">
+                <h4 className="font-medium text-gray-900 dark:text-white">Fashion Tech Roles</h4>
+                <p className="text-sm text-gray-600 dark:text-gray-400 mt-1">Based on your AI interests</p>
+                <Badge className="mt-2 bg-blue-100 text-blue-800">23 jobs</Badge>
+                <div className="mt-2 text-xs text-blue-600">97% match score</div>
+              </div>
+              <div className="bg-white dark:bg-gray-800 rounded-lg p-4 border hover:shadow-lg transition-shadow cursor-pointer">
+                <h4 className="font-medium text-gray-900 dark:text-white">Sustainable Fashion</h4>
+                <p className="text-sm text-gray-600 dark:text-gray-400 mt-1">Growing field with impact</p>
+                <Badge className="mt-2 bg-green-100 text-green-800">16 jobs</Badge>
+                <div className="mt-2 text-xs text-green-600">89% match score</div>
+              </div>
+              <div className="bg-white dark:bg-gray-800 rounded-lg p-4 border hover:shadow-lg transition-shadow cursor-pointer">
+                <h4 className="font-medium text-gray-900 dark:text-white">Remote Opportunities</h4>
+                <p className="text-sm text-gray-600 dark:text-gray-400 mt-1">Work from anywhere</p>
+                <Badge className="mt-2 bg-purple-100 text-purple-800">45 jobs</Badge>
+                <div className="mt-2 text-xs text-purple-600">92% match score</div>
+              </div>
+            </div>
+          </div>
+
+          {/* Career Resources */}
+          <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
+            <Card className="border-l-4 border-l-blue-500">
+              <CardContent className="p-6">
+                <h3 className="text-lg font-semibold text-gray-900 dark:text-white mb-2">
+                  📚 Career Resources
+                </h3>
+                <ul className="space-y-2 text-sm text-gray-600 dark:text-gray-400">
+                  <li>• Fashion Industry Salary Guide 2024</li>
+                  <li>• Portfolio Building Masterclass</li>
+                  <li>• Interview Tips for Creatives</li>
+                  <li>• Networking in Fashion Tech</li>
+                </ul>
+                <Button variant="outline" size="sm" className="mt-4">
+                  Explore Resources
+                </Button>
+              </CardContent>
+            </Card>
+            
+            <Card className="border-l-4 border-l-green-500">
+              <CardContent className="p-6">
+                <h3 className="text-lg font-semibold text-gray-900 dark:text-white mb-2">
+                  🎯 Job Match Score
+                </h3>
+                <p className="text-sm text-gray-600 dark:text-gray-400 mb-4">
+                  Complete your profile to see how well you match with jobs
+                </p>
+                <div className="flex items-center gap-2 text-sm">
+                  <div className="bg-green-100 text-green-800 px-2 py-1 rounded">85% Complete</div>
+                  <span className="text-gray-500">Profile strength</span>
+                </div>
+                <Button variant="outline" size="sm" className="mt-4">
+                  Complete Profile
+                </Button>
+              </CardContent>
+            </Card>
+          </div>
         </div>
       </div>
 
