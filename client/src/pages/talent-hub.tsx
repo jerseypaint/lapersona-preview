@@ -630,36 +630,6 @@ export default function TalentHub() {
 
       {/* Main Content */}
       <div className="container mx-auto px-4 py-8">
-        {/* Quick Actions */}
-        <div className="grid grid-cols-2 md:grid-cols-4 gap-4 mb-8">
-          <Button 
-            onClick={() => setShowLiveModal(true)}
-            className="h-20 bg-gradient-to-r from-red-500 to-pink-500 hover:from-red-600 hover:to-pink-600 flex flex-col items-center justify-center"
-          >
-            <Radio className="h-6 w-6 mb-2" />
-            <span>Go Live</span>
-          </Button>
-          <Button 
-            onClick={() => setShowMentorshipModal(true)}
-            className="h-20 bg-gradient-to-r from-blue-500 to-purple-500 hover:from-blue-600 hover:to-purple-600 flex flex-col items-center justify-center"
-          >
-            <Coffee className="h-6 w-6 mb-2" />
-            <span>Find Mentor</span>
-          </Button>
-          <Button 
-            className="h-20 bg-gradient-to-r from-green-500 to-emerald-500 hover:from-green-600 hover:to-emerald-600 flex flex-col items-center justify-center"
-          >
-            <DollarSign className="h-6 w-6 mb-2" />
-            <span>Sell Designs</span>
-          </Button>
-          <Button 
-            className="h-20 bg-gradient-to-r from-orange-500 to-yellow-500 hover:from-orange-600 hover:to-yellow-600 flex flex-col items-center justify-center"
-          >
-            <Flame className="h-6 w-6 mb-2" />
-            <span>Join Challenge</span>
-          </Button>
-        </div>
-
         {/* Trending Hashtags */}
         <div className="mb-8">
           <h3 className="text-lg font-semibold mb-4">Trending Now</h3>
