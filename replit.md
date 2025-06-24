@@ -1,0 +1,116 @@
+# FashionSense - Advanced Luxury Fashion Marketplace
+
+## Overview
+
+FashionSense is a sophisticated full-stack fashion marketplace application that combines AI-powered product discovery, affiliate monetization, and luxury brand integration. The platform serves as a comprehensive fashion ecosystem featuring celebrity outfit scanning, trend prediction, social commerce, and wholesale purchasing capabilities.
+
+## System Architecture
+
+### Frontend Architecture
+- **Framework**: React 18 with TypeScript, using Vite for build tooling
+- **Routing**: Wouter for client-side routing
+- **State Management**: TanStack Query for server state management
+- **UI Components**: Shadcn/UI with Radix UI primitives
+- **Styling**: Tailwind CSS with custom design system
+- **Animations**: Framer Motion for advanced animations
+
+### Backend Architecture
+- **Runtime**: Node.js with Express.js server
+- **Language**: TypeScript with ES modules
+- **Database**: PostgreSQL with Drizzle ORM
+- **Database Connection**: Neon serverless PostgreSQL
+- **Session Management**: express-session with PostgreSQL store
+- **Authentication**: OpenID Connect with Replit Auth
+
+## Key Components
+
+### Database Schema
+- **Core Entities**: brands, products, categories, retailers, users
+- **Commerce**: productRetailers, priceHistoryLog, wishlist, priceAlerts
+- **Social**: userInteractions, outfitSuggestions, sessions
+- **Revenue**: affiliatePrograms, affiliateTransactions, revenueAnalytics
+- **Wholesale**: wholesaleAgreements, wholesaleOrders, wholesalePricing
+
+### Revenue Generation Systems
+1. **Affiliate Marketing**: Commission-based revenue from partner retailers
+2. **Premium Features**: AI-powered styling and trend prediction services
+3. **Wholesale Platform**: Bulk purchasing agreements with brands
+4. **Celebrity Outfit Analysis**: Real-time outfit identification and shopping links
+5. **Advertising Dashboard**: Brand partnerships and sponsored content
+
+### AI-Powered Features
+- **Celebrity Outfit Scanner**: Visual AI to identify clothing items from social media
+- **Trend Prediction Service**: Market analysis and fashion forecasting
+- **Revenue Optimization**: Dynamic pricing and commission optimization
+- **Product Aggregation**: Multi-source product data collection
+- **Visual Search**: Image-based product discovery
+
+## Data Flow
+
+### Product Discovery Flow
+1. User searches or browses products
+2. Cache system checks for recent data
+3. Database queries with Drizzle ORM filtering
+4. Results enriched with affiliate links and pricing data
+5. Real-time revenue tracking for clicks and conversions
+
+### Affiliate Revenue Flow
+1. User clicks product link to retailer
+2. Affiliate transaction recorded with commission tracking
+3. Revenue analytics updated in real-time
+4. Performance metrics calculated for optimization
+
+### Celebrity Outfit Analysis Flow
+1. Social media content ingested via APIs
+2. AI vision models identify clothing items
+3. Product matching against database inventory
+4. Purchase links generated with affiliate tracking
+5. Results cached for performance
+
+## External Dependencies
+
+### Core Infrastructure
+- **Database**: Neon PostgreSQL (serverless)
+- **Authentication**: Replit OpenID Connect
+- **File Storage**: Local filesystem with plans for cloud storage
+- **CDN**: Static asset serving via Express
+
+### AI and Data Services
+- **Anthropic AI**: Claude API for natural language processing
+- **Product APIs**: Integration framework for retailer data feeds
+- **Image Processing**: Built-in computer vision capabilities
+- **Caching**: In-memory caching with TTL management
+
+### Payment and Commerce
+- **Stripe**: Payment processing infrastructure
+- **Affiliate Networks**: Integration with major fashion retailers
+- **Wholesale Partners**: Direct brand relationships
+
+## Deployment Strategy
+
+### Development Environment
+- **Platform**: Replit with automatic deployment
+- **Database**: PostgreSQL 16 module
+- **Hot Reload**: Vite HMR for frontend, tsx for backend
+- **Port Configuration**: Frontend on 5000, auto-scaling enabled
+
+### Production Deployment
+- **Build Process**: Vite build for frontend, esbuild for backend
+- **Deployment Target**: Autoscale deployment on Replit
+- **Database Migration**: Drizzle-kit for schema management
+- **Environment Variables**: DATABASE_URL, SESSION_SECRET, API keys
+
+### Performance Optimization
+- **Caching Strategy**: Multi-layer caching with TTL
+- **Database Pooling**: Connection pooling with health checks
+- **Code Splitting**: Lazy-loaded React components
+- **Static Assets**: Optimized serving with proper headers
+
+## User Preferences
+
+Preferred communication style: Simple, everyday language.
+
+## Changelog
+
+Changelog:
+- June 24, 2025. Initial setup
