@@ -426,18 +426,18 @@ export default function CelebrityAuctions() {
           </div>
 
           {/* Live Auction Banner */}
-          <div className="bg-red-600/20 border border-red-500 rounded-xl p-4 mb-6">
+          <div className="bg-white/20 border border-white rounded-xl p-4 mb-6">
             <div className="flex items-center justify-between">
               <div className="flex items-center gap-3">
                 <div className="flex items-center gap-2">
-                  <div className="w-3 h-3 bg-red-500 rounded-full animate-pulse"></div>
-                  <span className="font-bold text-red-400">LIVE AUCTION</span>
+                  <div className="w-3 h-3 bg-white rounded-full animate-pulse"></div>
+                  <span className="font-bold text-white">LIVE AUCTION</span>
                 </div>
                 <span>Zendaya's Met Gala Collection - Ending Soon!</span>
               </div>
               <div className="flex items-center gap-4">
                 <span className="text-sm">Current: $127,500</span>
-                <Button size="sm" className="bg-red-600 hover:bg-red-700">
+                <Button size="sm" className="bg-white text-black hover:bg-gray-100">
                   Join Live
                 </Button>
               </div>
