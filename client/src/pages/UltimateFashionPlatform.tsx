@@ -324,7 +324,7 @@ export default function UltimateFashionPlatform() {
                   {/* Earnings Indicator */}
                   <div className="absolute top-2 right-2">
                     <Badge className="bg-green-500 text-white px-2 py-1 text-xs rounded font-bold">
-                      £{Math.floor(outfit.totalValue * 0.12)}
+                      ${Math.floor(outfit.totalValue * 0.12)}
                     </Badge>
                   </div>
                 </div>
@@ -356,7 +356,7 @@ export default function UltimateFashionPlatform() {
                       <div className="flex items-center gap-3 mt-2">
                         <div className="flex items-center gap-1">
                           <DollarSign className="w-3 h-3 text-green-500" />
-                          <span className="text-green-600 font-medium">£{Math.floor(outfit.totalValue * 0.12)}</span>
+                          <span className="text-green-600 font-medium">${Math.floor(outfit.totalValue * 0.12)}</span>
                         </div>
                         <div className="flex items-center gap-1">
                           <Eye className="w-3 h-3 text-blue-500" />
@@ -386,8 +386,8 @@ export default function UltimateFashionPlatform() {
           
           <div className="grid grid-cols-3 gap-8 mb-8">
             <div className="bg-white rounded-lg p-6 text-center shadow-lg">
-              <div className="w-16 h-16 bg-green-500 text-white rounded-full mx-auto mb-4 flex items-center justify-center text-2xl font-bold">£</div>
-              <h4 className="text-3xl font-bold text-green-600 mb-2">£4.1B</h4>
+              <div className="w-16 h-16 bg-green-500 text-white rounded-full mx-auto mb-4 flex items-center justify-center text-2xl font-bold">$</div>
+              <h4 className="text-3xl font-bold text-green-600 mb-2">$4.1B</h4>
               <p className="text-gray-600 text-sm">Total trackable sales annually</p>
             </div>
             <div className="bg-white rounded-lg p-6 text-center shadow-lg">
@@ -404,12 +404,12 @@ export default function UltimateFashionPlatform() {
           
           <div className="grid grid-cols-6 gap-6">
             {[
-              { name: '@kimkardashian', earnings: '£847K', rate: '18%' },
-              { name: '@kyliejenner', earnings: '£592K', rate: '16%' },
-              { name: '@emmastone', earnings: '£347K', rate: '14%' },
-              { name: '@zendaya', earnings: '£789K', rate: '20%' },
-              { name: '@arianagrande', earnings: '£456K', rate: '15%' },
-              { name: '@selenagomez', earnings: '£623K', rate: '17%' }
+              { name: '@kimkardashian', earnings: '$847K', rate: '18%' },
+              { name: '@kyliejenner', earnings: '$592K', rate: '16%' },
+              { name: '@emmastone', earnings: '$347K', rate: '14%' },
+              { name: '@zendaya', earnings: '$789K', rate: '20%' },
+              { name: '@arianagrande', earnings: '$456K', rate: '15%' },
+              { name: '@selenagomez', earnings: '$623K', rate: '17%' }
             ].map((creator, index) => (
               <div key={creator.name} className="bg-white rounded-lg p-4 text-center shadow-md">
                 <div className="w-16 h-16 bg-gradient-to-br from-pink-400 to-purple-500 rounded-full mx-auto mb-3 flex items-center justify-center">
@@ -461,7 +461,7 @@ export default function UltimateFashionPlatform() {
                 <h4 className="font-semibold text-black mb-2">Standard Tier</h4>
                 <p className="text-gray-600 text-sm">Fashion & Accessories</p>
                 <Badge className="bg-green-500 text-white px-3 py-1 text-xs rounded-full mt-2">
-                  £1,200/month avg
+                  $1,200/month avg
                 </Badge>
               </div>
             </div>
@@ -472,7 +472,7 @@ export default function UltimateFashionPlatform() {
                 <h4 className="font-semibold text-black mb-2">Premium Tier</h4>
                 <p className="text-gray-600 text-sm">Beauty & Lifestyle</p>
                 <Badge className="bg-blue-500 text-white px-3 py-1 text-xs rounded-full mt-2">
-                  £3,400/month avg
+                  $3,400/month avg
                 </Badge>
               </div>
             </div>
@@ -483,7 +483,7 @@ export default function UltimateFashionPlatform() {
                 <h4 className="font-semibold text-black mb-2">Luxury Tier</h4>
                 <p className="text-gray-600 text-sm">High-End Brands</p>
                 <Badge className="bg-purple-500 text-white px-3 py-1 text-xs rounded-full mt-2">
-                  £8,900/month avg
+                  $8,900/month avg
                 </Badge>
               </div>
             </div>
@@ -494,7 +494,7 @@ export default function UltimateFashionPlatform() {
                 <h4 className="font-semibold text-black mb-2">Enterprise</h4>
                 <p className="text-gray-600 text-sm">Managed Campaigns</p>
                 <Badge className="bg-orange-500 text-white px-3 py-1 text-xs rounded-full mt-2">
-                  £50K+/month
+                  $50K+/month
                 </Badge>
               </div>
             </div>
