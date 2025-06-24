@@ -108,8 +108,8 @@ export default function CelebrityAuctions() {
       brand: 'Versace',
       condition: 'excellent',
       images: [
-        'https://via.placeholder.com/400x600/8B5CF6/FFFFFF?text=Versace+Gown',
-        'https://via.placeholder.com/400x600/A855F7/FFFFFF?text=Met+Gala+2024'
+        'https://images.unsplash.com/photo-1566479179817-c5b2d01ba59e?w=400&h=600&fit=crop',
+        'https://images.unsplash.com/photo-1515372039744-b8f02a3ae446?w=400&h=600&fit=crop'
       ],
       video: 'met_gala_behind_scenes.mp4',
       story: 'This dress holds such special memories from one of fashion\'s biggest nights. The theme was perfect for this Versace masterpiece.',
@@ -137,8 +137,8 @@ export default function CelebrityAuctions() {
       brand: 'Fenty x Puma',
       condition: 'new',
       images: [
-        'https://via.placeholder.com/400x400/EC4899/FFFFFF?text=Fenty+Prototype',
-        'https://via.placeholder.com/400x400/F97316/FFFFFF?text=Puma+Collab'
+        'https://images.unsplash.com/photo-1549298916-b41d501d3772?w=400&h=400&fit=crop',
+        'https://images.unsplash.com/photo-1460353581641-37baddab0fa2?w=400&h=400&fit=crop'
       ],
       story: 'These represent countless hours of design iterations. Each prototype tells the story of creative evolution.',
       occasion: 'Design Process',
@@ -162,8 +162,8 @@ export default function CelebrityAuctions() {
       brand: 'Chrome Hearts',
       condition: 'good',
       images: [
-        'https://via.placeholder.com/400x600/1F2937/FFFFFF?text=Chrome+Hearts',
-        'https://via.placeholder.com/400x600/374151/FFFFFF?text=Leather+Jacket'
+        'https://images.unsplash.com/photo-1521223890158-f9f7c3d5d504?w=400&h=600&fit=crop',
+        'https://images.unsplash.com/photo-1551028719-00167b16eac5?w=400&h=600&fit=crop'
       ],
       story: 'This jacket has been with me through so many iconic moments. It\'s literally part of my signature style.',
       occasion: 'Multiple Fashion Weeks',
