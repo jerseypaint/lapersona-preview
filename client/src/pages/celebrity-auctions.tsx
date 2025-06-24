@@ -231,7 +231,7 @@ export default function CelebrityAuctions() {
       
       <div className="relative">
         <div className="aspect-[4/5] overflow-hidden">
-          <div className="w-full h-full bg-gradient-to-br from-purple-500 to-pink-500 flex items-center justify-center">
+          <div className="w-full h-full bg-gradient-to-br from-gray-900 to-gray-700 flex items-center justify-center">
             <div className="text-white text-center p-4">
               <h3 className="font-bold text-lg">{item.brand}</h3>
               <p className="text-sm opacity-90">{item.category}</p>
