@@ -234,7 +234,7 @@ export default function CelebrityAuctions() {
           <img 
             src={item.images[0]} 
             alt={item.title}
-            className="w-full h-full object-cover group-hover:scale-110 transition-transform duration-700"
+            className="w-full h-full object-cover"
           />
           
           {/* Status Badges */}
