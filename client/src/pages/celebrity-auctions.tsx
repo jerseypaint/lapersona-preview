@@ -108,8 +108,8 @@ export default function CelebrityAuctions() {
       brand: 'Versace',
       condition: 'excellent',
       images: [
-        'https://images.unsplash.com/photo-1566479179817-02e019cd5b8e?w=400&h=600&fit=crop',
-        'https://images.unsplash.com/photo-1595777457583-95e059d581b8?w=400&h=600&fit=crop'
+        'https://via.placeholder.com/400x600/8B5CF6/FFFFFF?text=Versace+Gown',
+        'https://via.placeholder.com/400x600/A855F7/FFFFFF?text=Met+Gala+2024'
       ],
       video: 'met_gala_behind_scenes.mp4',
       story: 'This dress holds such special memories from one of fashion\'s biggest nights. The theme was perfect for this Versace masterpiece.',
@@ -137,8 +137,8 @@ export default function CelebrityAuctions() {
       brand: 'Fenty x Puma',
       condition: 'new',
       images: [
-        'https://images.unsplash.com/photo-1542291026-7eec264c27ff?w=400&h=400&fit=crop',
-        'https://images.unsplash.com/photo-1571019613454-1cb2f99b2d8b?w=400&h=400&fit=crop'
+        'https://via.placeholder.com/400x400/EC4899/FFFFFF?text=Fenty+Prototype',
+        'https://via.placeholder.com/400x400/F97316/FFFFFF?text=Puma+Collab'
       ],
       story: 'These represent countless hours of design iterations. Each prototype tells the story of creative evolution.',
       occasion: 'Design Process',
@@ -162,8 +162,8 @@ export default function CelebrityAuctions() {
       brand: 'Chrome Hearts',
       condition: 'good',
       images: [
-        'https://images.unsplash.com/photo-1551698618-1dfe5d97d256?w=400&h=600&fit=crop',
-        'https://images.unsplash.com/photo-1594633312681-425c7b97ccd1?w=400&h=600&fit=crop'
+        'https://via.placeholder.com/400x600/1F2937/FFFFFF?text=Chrome+Hearts',
+        'https://via.placeholder.com/400x600/374151/FFFFFF?text=Leather+Jacket'
       ],
       story: 'This jacket has been with me through so many iconic moments. It\'s literally part of my signature style.',
       occasion: 'Multiple Fashion Weeks',
@@ -409,7 +409,7 @@ export default function CelebrityAuctions() {
   );
 
   return (
-    <div className="min-h-screen bg-gray-50 dark:bg-gray-900">
+    <div className="min-h-screen bg-black">
       {/* Header */}
       <div className="bg-gradient-to-r from-purple-900 via-black to-purple-900 text-white">
         <div className="container mx-auto px-4 py-8">
