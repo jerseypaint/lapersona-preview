@@ -231,11 +231,12 @@ export default function CelebrityAuctions() {
       
       <div className="relative">
         <div className="aspect-[4/5] overflow-hidden">
-          <img 
-            src={item.images[0]} 
-            alt={item.title}
-            className="w-full h-full object-cover"
-          />
+          <div className="w-full h-full bg-gradient-to-br from-purple-500 to-pink-500 flex items-center justify-center">
+            <div className="text-white text-center p-4">
+              <h3 className="font-bold text-lg">{item.brand}</h3>
+              <p className="text-sm opacity-90">{item.category}</p>
+            </div>
+          </div>
           
           {/* Status Badges */}
           <div className="absolute top-3 left-3 space-y-2">
@@ -262,11 +263,11 @@ export default function CelebrityAuctions() {
           {/* Celebrity Badge */}
           <div className="absolute top-3 right-3">
             <div className="bg-black/80 backdrop-blur-sm rounded-full p-2 flex items-center gap-2">
-              <img 
-                src={item.celebrity.avatar} 
-                alt={item.celebrity.name}
-                className="w-6 h-6 rounded-full"
-              />
+              <div className="w-6 h-6 rounded-full bg-blue-500 flex items-center justify-center">
+                <span className="text-white text-xs font-bold">
+                  {item.celebrity.name.charAt(0)}
+                </span>
+              </div>
               {item.celebrity.verified && (
                 <CheckCircle className="h-4 w-4 text-blue-500 fill-current" />
               )}
@@ -297,11 +298,11 @@ export default function CelebrityAuctions() {
 
       <CardContent className="p-6">
         <div className="flex items-center gap-3 mb-4">
-          <img 
-            src={item.celebrity.avatar} 
-            alt={item.celebrity.name}
-            className="w-10 h-10 rounded-full"
-          />
+          <div className="w-10 h-10 rounded-full bg-blue-500 flex items-center justify-center">
+            <span className="text-white font-bold">
+              {item.celebrity.name.charAt(0)}
+            </span>
+          </div>
           <div className="flex-1">
             <div className="flex items-center gap-2">
               <h4 className="font-semibold text-gray-900 dark:text-white">
