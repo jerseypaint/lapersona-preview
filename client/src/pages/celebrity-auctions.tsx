@@ -27,6 +27,19 @@ interface Celebrity {
   tier: 'A-list' | 'rising' | 'icon';
 }
 
+interface Bid {
+  id: string;
+  bidder: {
+    username: string;
+    avatar?: string;
+    verified: boolean;
+    reputation: number;
+  };
+  amount: number;
+  timestamp: Date;
+  autobid?: boolean;
+}
+
 interface AuctionItem {
   id: string;
   celebrity: Celebrity;
@@ -52,6 +65,7 @@ interface AuctionItem {
   exclusive: boolean;
   liveAuction: boolean;
   estimatedValue: number;
+  bidHistory: Bid[];
 }
 
 export default function CelebrityAuctions() {
@@ -63,6 +77,7 @@ export default function CelebrityAuctions() {
   const [searchTerm, setSearchTerm] = useState('');
   const [isLive, setIsLive] = useState(false);
   const [timeLeft, setTimeLeft] = useState<{[key: string]: string}>({});
+  const [showBidHistory, setShowBidHistory] = useState<{[key: string]: boolean}>({});
   const { toast } = useToast();
 
   const celebrities: Celebrity[] = [
@@ -126,7 +141,40 @@ export default function CelebrityAuctions() {
       featured: true,
       exclusive: true,
       liveAuction: true,
-      estimatedValue: 180000
+      estimatedValue: 180000,
+      bidHistory: [
+        {
+          id: 'b1',
+          bidder: { username: 'fashion_collector', verified: true, reputation: 98 },
+          amount: 127500,
+          timestamp: new Date(Date.now() - 5 * 60 * 1000)
+        },
+        {
+          id: 'b2',
+          bidder: { username: 'style_maven', verified: false, reputation: 87 },
+          amount: 125000,
+          timestamp: new Date(Date.now() - 15 * 60 * 1000)
+        },
+        {
+          id: 'b3',
+          bidder: { username: 'luxury_hunter', verified: true, reputation: 95 },
+          amount: 120000,
+          timestamp: new Date(Date.now() - 45 * 60 * 1000),
+          autobid: true
+        },
+        {
+          id: 'b4',
+          bidder: { username: 'met_gala_fan', verified: false, reputation: 76 },
+          amount: 115000,
+          timestamp: new Date(Date.now() - 2 * 60 * 60 * 1000)
+        },
+        {
+          id: 'b5',
+          bidder: { username: 'zendaya_stan', verified: true, reputation: 82 },
+          amount: 110000,
+          timestamp: new Date(Date.now() - 4 * 60 * 60 * 1000)
+        }
+      ]
     },
     {
       id: '2',
@@ -151,7 +199,27 @@ export default function CelebrityAuctions() {
       featured: true,
       exclusive: false,
       liveAuction: false,
-      estimatedValue: 25000
+      estimatedValue: 25000,
+      bidHistory: [
+        {
+          id: 'b6',
+          bidder: { username: 'sneaker_head', verified: true, reputation: 91 },
+          amount: 18750,
+          timestamp: new Date(Date.now() - 30 * 60 * 1000)
+        },
+        {
+          id: 'b7',
+          bidder: { username: 'puma_lover', verified: false, reputation: 84 },
+          amount: 17500,
+          timestamp: new Date(Date.now() - 2 * 60 * 60 * 1000)
+        },
+        {
+          id: 'b8',
+          bidder: { username: 'riri_fan', verified: true, reputation: 89 },
+          amount: 15000,
+          timestamp: new Date(Date.now() - 6 * 60 * 60 * 1000)
+        }
+      ]
     },
     {
       id: '3',
@@ -176,7 +244,28 @@ export default function CelebrityAuctions() {
       featured: false,
       exclusive: true,
       liveAuction: false,
-      estimatedValue: 15000
+      estimatedValue: 15000,
+      bidHistory: [
+        {
+          id: 'b9',
+          bidder: { username: 'chrome_collector', verified: true, reputation: 92 },
+          amount: 12400,
+          timestamp: new Date(Date.now() - 1 * 60 * 60 * 1000)
+        },
+        {
+          id: 'b10',
+          bidder: { username: 'bella_stan', verified: false, reputation: 78 },
+          amount: 11000,
+          timestamp: new Date(Date.now() - 3 * 60 * 60 * 1000)
+        },
+        {
+          id: 'b11',
+          bidder: { username: 'leather_lover', verified: true, reputation: 85 },
+          amount: 9500,
+          timestamp: new Date(Date.now() - 8 * 60 * 60 * 1000),
+          autobid: true
+        }
+      ]
     }
   ];
 
@@ -209,6 +298,27 @@ export default function CelebrityAuctions() {
     setSelectedItem(item);
     setBidAmount((item.currentBid + 250).toString());
     setShowBidModal(true);
+  };
+
+  const toggleBidHistory = (itemId: string) => {
+    setShowBidHistory(prev => ({
+      ...prev,
+      [itemId]: !prev[itemId]
+    }));
+  };
+
+  const formatTimeAgo = (date: Date) => {
+    const now = new Date();
+    const diffInMinutes = Math.floor((now.getTime() - date.getTime()) / (1000 * 60));
+    
+    if (diffInMinutes < 1) return 'Just now';
+    if (diffInMinutes < 60) return `${diffInMinutes}m ago`;
+    
+    const diffInHours = Math.floor(diffInMinutes / 60);
+    if (diffInHours < 24) return `${diffInHours}h ago`;
+    
+    const diffInDays = Math.floor(diffInHours / 24);
+    return `${diffInDays}d ago`;
   };
 
   const submitBid = () => {
@@ -386,7 +496,7 @@ export default function CelebrityAuctions() {
             </span>
           </div>
 
-          <div className="flex gap-2">
+          <div className="flex gap-2 mb-4">
             <Button 
               onClick={() => handleBid(item)}
               className="flex-1 bg-gradient-to-r from-green-600 to-emerald-600 hover:from-green-700 hover:to-emerald-700"
@@ -404,6 +514,59 @@ export default function CelebrityAuctions() {
               </Button>
             )}
           </div>
+
+          {/* Bid History Toggle */}
+          <Button
+            variant="ghost"
+            onClick={() => toggleBidHistory(item.id)}
+            className="w-full text-sm text-gray-600 hover:text-gray-900"
+          >
+            <Users className="h-4 w-4 mr-2" />
+            {showBidHistory[item.id] ? 'Hide' : 'Show'} Bid History ({item.bidHistory.length} bids)
+            <ChevronRight className={`h-4 w-4 ml-2 transition-transform ${showBidHistory[item.id] ? 'rotate-90' : ''}`} />
+          </Button>
+
+          {/* Bid History */}
+          {showBidHistory[item.id] && (
+            <div className="mt-4 space-y-3 bg-gray-50 dark:bg-gray-800 rounded-lg p-4 max-h-64 overflow-y-auto">
+              <h4 className="font-semibold text-sm text-gray-900 dark:text-white mb-3">Recent Bids</h4>
+              {item.bidHistory.map((bid, index) => (
+                <div key={bid.id} className="flex items-center justify-between py-2 border-b border-gray-200 dark:border-gray-700 last:border-0">
+                  <div className="flex items-center gap-3">
+                    <div className="w-8 h-8 rounded-full bg-blue-500 flex items-center justify-center">
+                      <span className="text-white text-xs font-bold">
+                        {bid.bidder.username.charAt(0).toUpperCase()}
+                      </span>
+                    </div>
+                    <div>
+                      <div className="flex items-center gap-2">
+                        <span className="font-medium text-sm text-gray-900 dark:text-white">
+                          {bid.bidder.username}
+                        </span>
+                        {bid.bidder.verified && (
+                          <CheckCircle className="h-3 w-3 text-blue-500 fill-current" />
+                        )}
+                        {bid.autobid && (
+                          <Badge className="bg-purple-100 text-purple-800 text-xs">Auto</Badge>
+                        )}
+                        {index === 0 && (
+                          <Badge className="bg-green-100 text-green-800 text-xs">Winning</Badge>
+                        )}
+                      </div>
+                      <div className="text-xs text-gray-500">
+                        Rep: {bid.bidder.reputation}% • {formatTimeAgo(bid.timestamp)}
+                      </div>
+                    </div>
+                  </div>
+                  <div className="text-right">
+                    <div className="font-bold text-green-600">
+                      ${bid.amount.toLocaleString()}
+                    </div>
+                  </div>
+                </div>
+              ))}
+            </div>
+          )}
         </div>
       </CardContent>
     </Card>
