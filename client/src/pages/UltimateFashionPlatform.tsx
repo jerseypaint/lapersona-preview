@@ -188,62 +188,7 @@ export default function UltimateFashionPlatform() {
         </div>
       </div>
 
-      {/* Revolutionary Control Center */}
-      <div className="bg-gradient-to-r from-gray-50 to-gray-100 py-8">
-        <div className="max-w-7xl mx-auto px-6">
-          <div className="grid grid-cols-4 gap-4">
-            {modes.map((mode) => (
-              <Card 
-                key={mode.id}
-                className={`cursor-pointer transition-all duration-300 hover:scale-105 ${
-                  activeMode === mode.id 
-                    ? `bg-gradient-to-br ${mode.color} text-white shadow-2xl` 
-                    : 'bg-white hover:shadow-lg'
-                }`}
-                onClick={() => setActiveMode(activeMode === mode.id ? null : mode.id)}
-              >
-                <CardContent className="p-6 text-center">
-                  <mode.icon className={`w-8 h-8 mx-auto mb-3 ${activeMode === mode.id ? 'text-white' : 'text-gray-600'}`} />
-                  <h3 className={`font-semibold mb-1 ${activeMode === mode.id ? 'text-white' : 'text-black'}`}>
-                    {mode.name}
-                  </h3>
-                  <p className={`text-sm ${activeMode === mode.id ? 'text-white/80' : 'text-gray-500'}`}>
-                    {mode.desc}
-                  </p>
-                </CardContent>
-              </Card>
-            ))}
-          </div>
-        </div>
-      </div>
 
-      {/* Active Mode Display */}
-      {activeMode && (
-        <div className={`bg-gradient-to-r ${modes.find(m => m.id === activeMode)?.color} text-white py-12`}>
-          <div className="max-w-7xl mx-auto px-6">
-            <div className="text-center">
-              <div className="w-24 h-24 bg-white/20 rounded-full flex items-center justify-center mx-auto mb-6 animate-pulse">
-                {createElement(modes.find(m => m.id === activeMode)?.icon || Atom, { className: "w-12 h-12" })}
-              </div>
-              <h2 className="text-4xl font-bold mb-4">
-                {modes.find(m => m.id === activeMode)?.name} ACTIVE
-              </h2>
-              <p className="text-xl opacity-90 mb-8">
-                {getActiveModeDescription(activeMode)}
-              </p>
-              
-              <div className="grid grid-cols-4 gap-8 max-w-4xl mx-auto">
-                {getActiveModeStats(activeMode).map((stat, index) => (
-                  <div key={index} className="text-center">
-                    <div className="text-3xl font-bold mb-2">{stat.value}</div>
-                    <div className="text-sm opacity-80">{stat.label}</div>
-                  </div>
-                ))}
-              </div>
-            </div>
-          </div>
-        </div>
-      )}
 
       {/* Influencer Feed Section */}
       <div className="max-w-7xl mx-auto px-6 py-8">
