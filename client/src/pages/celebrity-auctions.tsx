@@ -409,7 +409,7 @@ export default function CelebrityAuctions() {
   );
 
   return (
-    <div className="min-h-screen bg-black">
+    <div className="min-h-screen bg-gray-50 dark:bg-gray-900">
       {/* Header */}
       <div className="bg-gradient-to-r from-purple-900 via-black to-purple-900 text-white">
         <div className="container mx-auto px-4 py-8">
