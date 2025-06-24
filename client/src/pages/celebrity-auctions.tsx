@@ -528,7 +528,39 @@ export default function CelebrityAuctions() {
       <div className="container mx-auto px-4 py-8">
         {/* Auction Grid */}
         <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
-          {auctionItems.map((item) => (
+          {auctionItems
+            .filter((item) => {
+              // Filter by active tab
+              switch (activeTab) {
+                case 'live':
+                  return item.liveAuction;
+                case 'featured':
+                  return item.featured;
+                case 'ending':
+                  const timeUntilEnd = item.endTime.getTime() - Date.now();
+                  return timeUntilEnd < 24 * 60 * 60 * 1000; // Less than 24 hours
+                case 'charity':
+                  return !!item.charity;
+                case 'all':
+                default:
+                  return true;
+              }
+            })
+            .filter((item) => {
+              // Filter by category
+              if (selectedCategory === 'all') return true;
+              return item.category === selectedCategory;
+            })
+            .filter((item) => {
+              // Filter by search term
+              if (!searchTerm) return true;
+              return (
+                item.title.toLowerCase().includes(searchTerm.toLowerCase()) ||
+                item.brand.toLowerCase().includes(searchTerm.toLowerCase()) ||
+                item.celebrity.name.toLowerCase().includes(searchTerm.toLowerCase())
+              );
+            })
+            .map((item) => (
             <AuctionCard key={item.id} item={item} />
           ))}
         </div>
