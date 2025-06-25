@@ -437,32 +437,7 @@ export default function FashionMoodboard() {
 
   return (
     <div className="min-h-screen bg-white dark:bg-black relative">
-      {/* Custom animations */}
-      <style>{`
-        @keyframes fadeInUp {
-          from {
-            opacity: 0;
-            transform: translateY(30px);
-          }
-          to {
-            opacity: 1;
-            transform: translateY(0);
-          }
-        }
-        @keyframes shimmer {
-          0% {
-            background-position: -200px 0;
-          }
-          100% {
-            background-position: calc(200px + 100%) 0;
-          }
-        }
-        .animate-shimmer {
-          background: linear-gradient(90deg, transparent, rgba(0,0,0,0.04), transparent);
-          background-size: 200px 100%;
-          animation: shimmer 2s infinite;
-        }
-      `}</style>
+
       
       {/* Subtle grid pattern overlay */}
       <div className="absolute inset-0 opacity-[0.02] dark:opacity-[0.05]" style={{
