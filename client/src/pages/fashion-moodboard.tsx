@@ -542,11 +542,17 @@ export default function FashionMoodboard() {
             <div className="border-b border-gray-100 dark:border-gray-900 pb-8 mb-12">
               <div className="flex items-center justify-between mb-6">
                 <div className="flex items-center gap-12">
-                  <Select value={selectedCategory} onValueChange={setSelectedCategory}>
-                    <SelectTrigger className="w-52 bg-transparent border-0 border-b border-gray-200 dark:border-gray-800 rounded-none focus:border-black dark:focus:border-white font-light">
+                  <Select value={selectedCategory} onValueChange={(value) => {
+                    setSelectedCategory(value);
+                    toast({
+                      title: "Category Filter Applied",
+                      description: `Showing ${value === 'all' ? 'all categories' : value.replace('-', ' ')} pins`,
+                    });
+                  }}>
+                    <SelectTrigger className="w-52 bg-transparent border-0 border-b border-gray-200 dark:border-gray-800 rounded-none focus:border-black dark:focus:border-white font-light hover:border-gray-400 dark:hover:border-gray-600 transition-colors">
                       <SelectValue placeholder="All Categories" />
                     </SelectTrigger>
-                    <SelectContent className="bg-white dark:bg-black border border-gray-100 dark:border-gray-900 shadow-xl">
+                    <SelectContent className="bg-white dark:bg-black border border-gray-100 dark:border-gray-900 shadow-xl z-50">
                       <SelectItem value="all">All Categories</SelectItem>
                       <SelectItem value="outfit">Outfit Ideas</SelectItem>
                       <SelectItem value="color-palette">Color Palettes</SelectItem>
@@ -557,11 +563,17 @@ export default function FashionMoodboard() {
                     </SelectContent>
                   </Select>
 
-                  <Select value={selectedMood} onValueChange={setSelectedMood}>
-                    <SelectTrigger className="w-40 bg-transparent border-0 border-b border-gray-200 dark:border-gray-800 rounded-none focus:border-black dark:focus:border-white font-light">
+                  <Select value={selectedMood} onValueChange={(value) => {
+                    setSelectedMood(value);
+                    toast({
+                      title: "Mood Filter Applied",
+                      description: `Showing ${value === 'all' ? 'all moods' : value} mood pins`,
+                    });
+                  }}>
+                    <SelectTrigger className="w-40 bg-transparent border-0 border-b border-gray-200 dark:border-gray-800 rounded-none focus:border-black dark:focus:border-white font-light hover:border-gray-400 dark:hover:border-gray-600 transition-colors">
                       <SelectValue placeholder="All Moods" />
                     </SelectTrigger>
-                    <SelectContent className="bg-white dark:bg-black border border-gray-100 dark:border-gray-900 shadow-xl">
+                    <SelectContent className="bg-white dark:bg-black border border-gray-100 dark:border-gray-900 shadow-xl z-50">
                       <SelectItem value="all">All Moods</SelectItem>
                       <SelectItem value="serene">Serene</SelectItem>
                       <SelectItem value="energetic">Energetic</SelectItem>
@@ -573,11 +585,17 @@ export default function FashionMoodboard() {
                     </SelectContent>
                   </Select>
 
-                  <Select value={selectedSeason} onValueChange={setSelectedSeason}>
-                    <SelectTrigger className="w-40 bg-transparent border-0 border-b border-gray-200 dark:border-gray-800 rounded-none focus:border-black dark:focus:border-white font-light">
+                  <Select value={selectedSeason} onValueChange={(value) => {
+                    setSelectedSeason(value);
+                    toast({
+                      title: "Season Filter Applied",
+                      description: `Showing ${value === 'all' ? 'all seasons' : value} season pins`,
+                    });
+                  }}>
+                    <SelectTrigger className="w-40 bg-transparent border-0 border-b border-gray-200 dark:border-gray-800 rounded-none focus:border-black dark:focus:border-white font-light hover:border-gray-400 dark:hover:border-gray-600 transition-colors">
                       <SelectValue placeholder="All Seasons" />
                     </SelectTrigger>
-                    <SelectContent className="bg-white dark:bg-black border border-gray-100 dark:border-gray-900 shadow-xl">
+                    <SelectContent className="bg-white dark:bg-black border border-gray-100 dark:border-gray-900 shadow-xl z-50">
                       <SelectItem value="all">All Seasons</SelectItem>
                       <SelectItem value="spring">Spring</SelectItem>
                       <SelectItem value="summer">Summer</SelectItem>
@@ -588,11 +606,17 @@ export default function FashionMoodboard() {
                 </div>
 
                 <div className="flex items-center gap-8">
-                  <Select value={sortBy} onValueChange={setSortBy}>
-                    <SelectTrigger className="w-40 bg-transparent border-0 border-b border-gray-200 dark:border-gray-800 rounded-none focus:border-black dark:focus:border-white font-light">
+                  <Select value={sortBy} onValueChange={(value) => {
+                    setSortBy(value);
+                    toast({
+                      title: "Sort Applied",
+                      description: `Pins sorted by ${value}`,
+                    });
+                  }}>
+                    <SelectTrigger className="w-40 bg-transparent border-0 border-b border-gray-200 dark:border-gray-800 rounded-none focus:border-black dark:focus:border-white font-light hover:border-gray-400 dark:hover:border-gray-600 transition-colors">
                       <SelectValue placeholder="Sort by" />
                     </SelectTrigger>
-                    <SelectContent className="bg-white dark:bg-black border border-gray-100 dark:border-gray-900 shadow-xl">
+                    <SelectContent className="bg-white dark:bg-black border border-gray-100 dark:border-gray-900 shadow-xl z-50">
                       <SelectItem value="trending">Trending</SelectItem>
                       <SelectItem value="newest">Newest</SelectItem>
                       <SelectItem value="popular">Most Popular</SelectItem>
