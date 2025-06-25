@@ -752,11 +752,11 @@ export default function CreatorUpload() {
               </p>
             </div>
             <div className="flex items-center gap-2">
-              <Button variant="outline" size="sm" className="border-gray-600 text-gray-300">
+              <Button variant="outline" size="sm" className="border-gray-600 text-white hover:bg-gray-700">
                 <Filter className="h-4 w-4 mr-2" />
                 Filter
               </Button>
-              <Button variant="outline" size="sm" className="border-gray-600 text-gray-300">
+              <Button variant="outline" size="sm" className="border-gray-600 text-white hover:bg-gray-700">
                 <ArrowRight className="h-4 w-4" />
               </Button>
             </div>
