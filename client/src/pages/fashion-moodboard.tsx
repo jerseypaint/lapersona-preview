@@ -65,6 +65,10 @@ export default function FashionMoodboard() {
   const [viewMode, setViewMode] = useState<'masonry' | 'grid' | 'magazine'>('masonry');
   const [showCreateModal, setShowCreateModal] = useState(false);
   const [selectedPin, setSelectedPin] = useState<MoodboardPin | null>(null);
+  const [showFilters, setShowFilters] = useState(false);
+  const [selectedMood, setSelectedMood] = useState('all');
+  const [selectedSeason, setSelectedSeason] = useState('all');
+  const [sortBy, setSortBy] = useState('trending');
 
   // Mock data for pins
   const moodboardPins: MoodboardPin[] = [
@@ -240,7 +244,20 @@ export default function FashionMoodboard() {
     const matchesCategory = selectedCategory === 'all' || pin.category === selectedCategory;
     const matchesSearch = pin.title.toLowerCase().includes(searchQuery.toLowerCase()) ||
                          pin.tags.some(tag => tag.toLowerCase().includes(searchQuery.toLowerCase()));
-    return matchesCategory && matchesSearch;
+    const matchesMood = selectedMood === 'all' || pin.mood === selectedMood;
+    const matchesSeason = selectedSeason === 'all' || pin.season === selectedSeason;
+    return matchesCategory && matchesSearch && matchesMood && matchesSeason;
+  }).sort((a, b) => {
+    switch (sortBy) {
+      case 'trending':
+        return b.likes - a.likes;
+      case 'newest':
+        return b.timestamp.getTime() - a.timestamp.getTime();
+      case 'popular':
+        return (b.likes + b.repins) - (a.likes + a.repins);
+      default:
+        return 0;
+    }
   });
 
   const handleCreatePin = () => {
@@ -264,106 +281,154 @@ export default function FashionMoodboard() {
                             'aspect-square';
 
     return (
-      <div className="group relative">
-        {/* Main card container with minimal border */}
-        <div className="relative bg-white dark:bg-black border border-gray-100 dark:border-gray-800 hover:border-gray-200 dark:hover:border-gray-700 transition-all duration-500 overflow-hidden">
+      <div className="group relative cursor-pointer">
+        {/* Enhanced card container */}
+        <div className="relative bg-white dark:bg-black border border-gray-50 dark:border-gray-900 hover:border-gray-100 dark:hover:border-gray-800 transition-all duration-700 overflow-hidden hover:shadow-2xl hover:shadow-black/5 dark:hover:shadow-white/5">
           
-          {/* Image container */}
+          {/* Image container with enhanced interactions */}
           <div className="relative overflow-hidden">
             <img
               src={pin.imageUrl}
               alt={pin.title}
-              className={`w-full object-cover ${aspectRatioClass} transition-all duration-700 group-hover:brightness-95`}
+              className={`w-full object-cover ${aspectRatioClass} transition-all duration-1000 group-hover:scale-[1.02]`}
             />
             
-            {/* Subtle overlay with centered action */}
-            <div className="absolute inset-0 bg-black/0 group-hover:bg-black/10 transition-all duration-300" />
+            {/* Enhanced overlay */}
+            <div className="absolute inset-0 bg-gradient-to-t from-black/20 via-transparent to-transparent opacity-0 group-hover:opacity-100 transition-all duration-500" />
             
-            {/* Minimalist action button - appears on hover */}
-            <div className="absolute top-4 right-4 opacity-0 group-hover:opacity-100 transition-all duration-300">
+            {/* Top action bar */}
+            <div className="absolute top-3 left-3 right-3 flex justify-between items-center opacity-0 group-hover:opacity-100 transition-all duration-300 delay-100">
+              <div className="flex gap-2">
+                {pin.isPremium && (
+                  <div className="bg-black/80 backdrop-blur-sm text-white text-xs font-medium px-2 py-1">
+                    PREMIUM
+                  </div>
+                )}
+                {pin.isVideo && (
+                  <div className="bg-red-500/90 backdrop-blur-sm text-white text-xs font-medium px-2 py-1">
+                    VIDEO
+                  </div>
+                )}
+              </div>
+              
               <button 
-                className="w-10 h-10 bg-white/95 hover:bg-white text-black rounded-full flex items-center justify-center shadow-lg hover:scale-105 transition-all duration-200"
+                className="w-9 h-9 bg-white/95 hover:bg-white text-black rounded-full flex items-center justify-center shadow-lg hover:scale-110 transition-all duration-200"
                 onClick={() => handleLikePin(pin.id)}
               >
                 <Heart className="h-4 w-4" />
               </button>
             </div>
 
-            {/* Clean premium indicator */}
-            {pin.isPremium && (
-              <div className="absolute top-4 left-4">
-                <div className="bg-black text-white text-xs font-medium px-2 py-1 rounded-sm">
-                  PREMIUM
+            {/* Enhanced color palette */}
+            {pin.colors.length > 0 && (
+              <div className="absolute bottom-3 left-3 opacity-0 group-hover:opacity-100 transition-all duration-300 delay-200">
+                <div className="bg-white/90 backdrop-blur-sm rounded-full p-2 shadow-lg">
+                  <div className="flex gap-1">
+                    {pin.colors.slice(0, 4).map((color, index) => (
+                      <div
+                        key={index}
+                        className="w-3 h-3 rounded-full border border-white/60"
+                        style={{ backgroundColor: color }}
+                        title={color}
+                      />
+                    ))}
+                    {pin.colors.length > 4 && (
+                      <div className="w-3 h-3 rounded-full bg-gray-300 border border-white/60 flex items-center justify-center">
+                        <span className="text-[8px] text-gray-600 font-bold">+{pin.colors.length - 4}</span>
+                      </div>
+                    )}
+                  </div>
                 </div>
               </div>
             )}
 
-            {/* Floating color palette - bottom left */}
-            {pin.colors.length > 0 && (
-              <div className="absolute bottom-4 left-4 opacity-0 group-hover:opacity-100 transition-opacity duration-300">
-                <div className="flex gap-1">
-                  {pin.colors.slice(0, 3).map((color, index) => (
-                    <div
-                      key={index}
-                      className="w-4 h-4 rounded-full border border-white/60 shadow-sm"
-                      style={{ backgroundColor: color }}
-                    />
-                  ))}
-                </div>
+            {/* Quick actions overlay */}
+            <div className="absolute bottom-3 right-3 opacity-0 group-hover:opacity-100 transition-all duration-300 delay-200">
+              <div className="flex gap-2">
+                <button className="w-8 h-8 bg-white/95 text-black rounded-full flex items-center justify-center shadow-lg hover:scale-110 transition-all duration-200">
+                  <BookmarkPlus className="h-3 w-3" />
+                </button>
+                <button className="w-8 h-8 bg-white/95 text-black rounded-full flex items-center justify-center shadow-lg hover:scale-110 transition-all duration-200">
+                  <Share2 className="h-3 w-3" />
+                </button>
               </div>
-            )}
+            </div>
           </div>
 
-          {/* Content section - clean and minimal */}
-          <div className="p-4 space-y-3">
-            {/* Title - clean typography */}
-            <h3 className="font-medium text-base leading-tight text-gray-900 dark:text-white line-clamp-2 tracking-tight">
-              {pin.title}
-            </h3>
-
-            {/* Creator info - minimal */}
-            <div className="flex items-center gap-2">
-              <img
-                src={pin.creator.avatar}
-                alt={pin.creator.name}
-                className="w-6 h-6 rounded-full"
-              />
-              <span className="text-sm text-gray-600 dark:text-gray-400 font-light">
-                {pin.creator.name}
-              </span>
-              {pin.creator.verified && (
-                <div className="w-3 h-3 bg-blue-500 rounded-full flex items-center justify-center">
-                  <div className="w-1.5 h-1.5 bg-white rounded-full" />
-                </div>
-              )}
-            </div>
-
-            {/* Clean engagement stats */}
-            <div className="flex items-center justify-between pt-2 border-t border-gray-100 dark:border-gray-800">
-              <div className="flex items-center gap-4">
-                <span className="text-xs text-gray-500 dark:text-gray-400 font-light">
-                  {pin.likes > 999 ? `${(pin.likes / 1000).toFixed(1)}k` : pin.likes} likes
+          {/* Enhanced content section */}
+          <div className="p-5 space-y-4">
+            {/* Enhanced title with mood indicator */}
+            <div className="space-y-2">
+              <h3 className="font-medium text-base leading-tight text-gray-900 dark:text-white line-clamp-2 tracking-tight hover:text-gray-700 dark:hover:text-gray-300 transition-colors">
+                {pin.title}
+              </h3>
+              <div className="flex items-center gap-2">
+                <span className="text-xs text-gray-500 dark:text-gray-400 font-light uppercase tracking-wide">
+                  {pin.mood}
                 </span>
-                <span className="text-xs text-gray-500 dark:text-gray-400 font-light">
-                  {pin.comments} comments
+                <span className="w-1 h-1 bg-gray-300 dark:bg-gray-600 rounded-full"></span>
+                <span className="text-xs text-gray-500 dark:text-gray-400 font-light uppercase tracking-wide">
+                  {pin.season}
                 </span>
               </div>
+            </div>
+
+            {/* Enhanced creator info */}
+            <div className="flex items-center justify-between">
+              <div className="flex items-center gap-3">
+                <div className="relative">
+                  <img
+                    src={pin.creator.avatar}
+                    alt={pin.creator.name}
+                    className="w-7 h-7 rounded-full ring-1 ring-gray-100 dark:ring-gray-800"
+                  />
+                  {pin.creator.verified && (
+                    <div className="absolute -bottom-0.5 -right-0.5 w-3 h-3 bg-blue-500 rounded-full flex items-center justify-center ring-2 ring-white dark:ring-black">
+                      <div className="w-1.5 h-1.5 bg-white rounded-full" />
+                    </div>
+                  )}
+                </div>
+                <div>
+                  <span className="text-sm text-gray-700 dark:text-gray-300 font-medium">
+                    {pin.creator.name}
+                  </span>
+                  <div className="text-xs text-gray-500 dark:text-gray-400">
+                    {pin.category}
+                  </div>
+                </div>
+              </div>
+              
               <button className="text-gray-400 hover:text-gray-600 dark:hover:text-gray-300 transition-colors">
-                <BookmarkPlus className="h-4 w-4" />
+                <MoreHorizontal className="h-4 w-4" />
               </button>
             </div>
-          </div>
-        </div>
 
-        {/* Hover overlay with additional actions */}
-        <div className="absolute inset-0 opacity-0 group-hover:opacity-100 transition-opacity duration-300 pointer-events-none">
-          <div className="absolute bottom-4 right-4 flex gap-2 pointer-events-auto">
-            <button className="w-8 h-8 bg-white text-black rounded-full flex items-center justify-center shadow-lg hover:scale-105 transition-all duration-200">
-              <Share2 className="h-3 w-3" />
-            </button>
-            <button className="w-8 h-8 bg-white text-black rounded-full flex items-center justify-center shadow-lg hover:scale-105 transition-all duration-200">
-              <MoreHorizontal className="h-3 w-3" />
-            </button>
+            {/* Enhanced engagement stats */}
+            <div className="flex items-center justify-between pt-3 border-t border-gray-50 dark:border-gray-900">
+              <div className="flex items-center gap-6">
+                <div className="flex items-center gap-1">
+                  <Heart className="h-3 w-3 text-gray-400" />
+                  <span className="text-xs text-gray-600 dark:text-gray-400 font-medium">
+                    {pin.likes > 999 ? `${(pin.likes / 1000).toFixed(1)}k` : pin.likes}
+                  </span>
+                </div>
+                <div className="flex items-center gap-1">
+                  <MessageCircle className="h-3 w-3 text-gray-400" />
+                  <span className="text-xs text-gray-600 dark:text-gray-400 font-medium">
+                    {pin.comments}
+                  </span>
+                </div>
+                <div className="flex items-center gap-1">
+                  <Shuffle className="h-3 w-3 text-gray-400" />
+                  <span className="text-xs text-gray-600 dark:text-gray-400 font-medium">
+                    {pin.repins > 999 ? `${(pin.repins / 1000).toFixed(1)}k` : pin.repins}
+                  </span>
+                </div>
+              </div>
+              <span className="text-xs text-gray-400 font-light">
+                {pin.timestamp.toLocaleDateString()}
+              </span>
+            </div>
           </div>
         </div>
       </div>
@@ -372,6 +437,33 @@ export default function FashionMoodboard() {
 
   return (
     <div className="min-h-screen bg-white dark:bg-black relative">
+      {/* Custom animations */}
+      <style>{`
+        @keyframes fadeInUp {
+          from {
+            opacity: 0;
+            transform: translateY(30px);
+          }
+          to {
+            opacity: 1;
+            transform: translateY(0);
+          }
+        }
+        @keyframes shimmer {
+          0% {
+            background-position: -200px 0;
+          }
+          100% {
+            background-position: calc(200px + 100%) 0;
+          }
+        }
+        .animate-shimmer {
+          background: linear-gradient(90deg, transparent, rgba(0,0,0,0.04), transparent);
+          background-size: 200px 100%;
+          animation: shimmer 2s infinite;
+        }
+      `}</style>
+      
       {/* Subtle grid pattern overlay */}
       <div className="absolute inset-0 opacity-[0.02] dark:opacity-[0.05]" style={{
         backgroundImage: `radial-gradient(circle at 1px 1px, rgba(0,0,0,0.3) 1px, transparent 0)`,
@@ -466,15 +558,15 @@ export default function FashionMoodboard() {
         </div>
       </div>
 
-      <div className="max-w-7xl mx-auto px-6 py-8">
+      <div className="max-w-8xl mx-auto px-8 py-12">
         {activeView === 'feed' && (
           <div className="space-y-6">
-            {/* Minimal Filter Bar */}
+            {/* Enhanced Filter Bar */}
             <div className="border-b border-gray-100 dark:border-gray-900 pb-8 mb-12">
-              <div className="flex items-center justify-between">
-                <div className="flex items-center gap-8">
+              <div className="flex items-center justify-between mb-6">
+                <div className="flex items-center gap-12">
                   <Select value={selectedCategory} onValueChange={setSelectedCategory}>
-                    <SelectTrigger className="w-48 bg-transparent border-0 border-b border-gray-200 dark:border-gray-800 rounded-none focus:border-black dark:focus:border-white font-light">
+                    <SelectTrigger className="w-52 bg-transparent border-0 border-b border-gray-200 dark:border-gray-800 rounded-none focus:border-black dark:focus:border-white font-light">
                       <SelectValue placeholder="All Categories" />
                     </SelectTrigger>
                     <SelectContent className="bg-white dark:bg-black border border-gray-100 dark:border-gray-900 shadow-xl">
@@ -488,44 +580,132 @@ export default function FashionMoodboard() {
                     </SelectContent>
                   </Select>
 
-                  <div className="flex items-center gap-6">
-                    <button className="text-sm font-light tracking-wide text-gray-600 dark:text-gray-400 hover:text-black dark:hover:text-white transition-colors uppercase">
-                      Color Theory
-                    </button>
-                    <button className="text-sm font-light tracking-wide text-gray-600 dark:text-gray-400 hover:text-black dark:hover:text-white transition-colors uppercase">
-                      Seasonal
-                    </button>
-                    <button className="text-sm font-light tracking-wide text-gray-600 dark:text-gray-400 hover:text-black dark:hover:text-white transition-colors uppercase">
-                      Trending
-                    </button>
-                    <button className="text-sm font-light tracking-wide text-gray-600 dark:text-gray-400 hover:text-black dark:hover:text-white transition-colors uppercase">
-                      Premium
-                    </button>
-                  </div>
+                  <Select value={selectedMood} onValueChange={setSelectedMood}>
+                    <SelectTrigger className="w-40 bg-transparent border-0 border-b border-gray-200 dark:border-gray-800 rounded-none focus:border-black dark:focus:border-white font-light">
+                      <SelectValue placeholder="All Moods" />
+                    </SelectTrigger>
+                    <SelectContent className="bg-white dark:bg-black border border-gray-100 dark:border-gray-900 shadow-xl">
+                      <SelectItem value="all">All Moods</SelectItem>
+                      <SelectItem value="serene">Serene</SelectItem>
+                      <SelectItem value="energetic">Energetic</SelectItem>
+                      <SelectItem value="romantic">Romantic</SelectItem>
+                      <SelectItem value="bold">Bold</SelectItem>
+                      <SelectItem value="nostalgic">Nostalgic</SelectItem>
+                      <SelectItem value="sophisticated">Sophisticated</SelectItem>
+                      <SelectItem value="dreamy">Dreamy</SelectItem>
+                    </SelectContent>
+                  </Select>
+
+                  <Select value={selectedSeason} onValueChange={setSelectedSeason}>
+                    <SelectTrigger className="w-40 bg-transparent border-0 border-b border-gray-200 dark:border-gray-800 rounded-none focus:border-black dark:focus:border-white font-light">
+                      <SelectValue placeholder="All Seasons" />
+                    </SelectTrigger>
+                    <SelectContent className="bg-white dark:bg-black border border-gray-100 dark:border-gray-900 shadow-xl">
+                      <SelectItem value="all">All Seasons</SelectItem>
+                      <SelectItem value="spring">Spring</SelectItem>
+                      <SelectItem value="summer">Summer</SelectItem>
+                      <SelectItem value="autumn">Autumn</SelectItem>
+                      <SelectItem value="winter">Winter</SelectItem>
+                    </SelectContent>
+                  </Select>
                 </div>
 
-                <div className="flex items-center gap-4">
+                <div className="flex items-center gap-8">
+                  <Select value={sortBy} onValueChange={setSortBy}>
+                    <SelectTrigger className="w-40 bg-transparent border-0 border-b border-gray-200 dark:border-gray-800 rounded-none focus:border-black dark:focus:border-white font-light">
+                      <SelectValue placeholder="Sort by" />
+                    </SelectTrigger>
+                    <SelectContent className="bg-white dark:bg-black border border-gray-100 dark:border-gray-900 shadow-xl">
+                      <SelectItem value="trending">Trending</SelectItem>
+                      <SelectItem value="newest">Newest</SelectItem>
+                      <SelectItem value="popular">Most Popular</SelectItem>
+                    </SelectContent>
+                  </Select>
+                  
                   <span className="text-sm font-light text-gray-500 dark:text-gray-400">
-                    {filteredPins.length} pins
+                    {filteredPins.length} pins found
                   </span>
-                  <button className="text-sm font-light tracking-wide text-gray-600 dark:text-gray-400 hover:text-black dark:hover:text-white transition-colors uppercase">
-                    Filters
-                  </button>
                 </div>
+              </div>
+
+              {/* Quick filter tags */}
+              <div className="flex items-center gap-6">
+                <button 
+                  className={`text-sm font-light tracking-wide transition-colors uppercase ${
+                    selectedCategory === 'color-palette' 
+                      ? 'text-black dark:text-white border-b border-black dark:border-white' 
+                      : 'text-gray-600 dark:text-gray-400 hover:text-black dark:hover:text-white'
+                  }`}
+                  onClick={() => setSelectedCategory(selectedCategory === 'color-palette' ? 'all' : 'color-palette')}
+                >
+                  Color Theory
+                </button>
+                <button 
+                  className={`text-sm font-light tracking-wide transition-colors uppercase ${
+                    selectedMood === 'serene' 
+                      ? 'text-black dark:text-white border-b border-black dark:border-white' 
+                      : 'text-gray-600 dark:text-gray-400 hover:text-black dark:hover:text-white'
+                  }`}
+                  onClick={() => setSelectedMood(selectedMood === 'serene' ? 'all' : 'serene')}
+                >
+                  Minimal
+                </button>
+                <button 
+                  className={`text-sm font-light tracking-wide transition-colors uppercase ${
+                    selectedSeason === 'autumn' 
+                      ? 'text-black dark:text-white border-b border-black dark:border-white' 
+                      : 'text-gray-600 dark:text-gray-400 hover:text-black dark:hover:text-white'
+                  }`}
+                  onClick={() => setSelectedSeason(selectedSeason === 'autumn' ? 'all' : 'autumn')}
+                >
+                  Autumn
+                </button>
+                <button 
+                  className={`text-sm font-light tracking-wide transition-colors uppercase ${
+                    sortBy === 'trending' 
+                      ? 'text-black dark:text-white border-b border-black dark:border-white' 
+                      : 'text-gray-600 dark:text-gray-400 hover:text-black dark:hover:text-white'
+                  }`}
+                  onClick={() => setSortBy('trending')}
+                >
+                  Trending
+                </button>
+                <button className="text-sm font-light tracking-wide text-gray-600 dark:text-gray-400 hover:text-black dark:hover:text-white transition-colors uppercase">
+                  Premium Only
+                </button>
               </div>
             </div>
 
-            {/* Pins Grid - Fashion Magazine Style */}
-            <div className={`
-              ${viewMode === 'masonry' ? 'columns-2 md:columns-3 lg:columns-4 xl:columns-6 gap-6' : ''}
-              ${viewMode === 'grid' ? 'grid grid-cols-2 md:grid-cols-3 lg:grid-cols-4 xl:grid-cols-6 gap-6' : ''}
-              ${viewMode === 'magazine' ? 'grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8' : ''}
-            `}>
-              {filteredPins.map((pin) => (
-                <div key={pin.id} className={viewMode === 'masonry' ? 'mb-6 break-inside-avoid' : ''}>
+            {/* Enhanced Pins Grid */}
+            <div className={`relative ${
+              viewMode === 'masonry' ? 'columns-2 md:columns-3 lg:columns-4 xl:columns-6 gap-8' : ''
+            } ${
+              viewMode === 'grid' ? 'grid grid-cols-2 md:grid-cols-3 lg:grid-cols-4 xl:grid-cols-6 gap-8' : ''
+            } ${
+              viewMode === 'magazine' ? 'grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-12' : ''
+            }`}>
+              {filteredPins.map((pin, index) => (
+                <div 
+                  key={pin.id} 
+                  className={`${viewMode === 'masonry' ? 'mb-8 break-inside-avoid' : ''} transform transition-all duration-500 hover:scale-[1.02]`}
+                  style={{
+                    animationDelay: `${index * 50}ms`,
+                    animation: 'fadeInUp 0.6s ease-out forwards'
+                  }}
+                >
                   <PinCard pin={pin} />
                 </div>
               ))}
+            </div>
+
+            {/* Load More Section */}
+            <div className="mt-16 text-center">
+              <button className="bg-black dark:bg-white text-white dark:text-black px-8 py-3 text-sm font-light tracking-wider uppercase hover:bg-gray-900 dark:hover:bg-gray-100 transition-all duration-300 hover:scale-105">
+                Load More Inspiration
+              </button>
+              <p className="mt-4 text-xs text-gray-500 dark:text-gray-400 font-light tracking-wide uppercase">
+                Scroll for endless inspiration
+              </p>
             </div>
           </div>
         )}
@@ -638,38 +818,100 @@ export default function FashionMoodboard() {
         )}
 
         {activeView === 'trending' && (
-          <div className="space-y-8">
-            <div className="text-center">
-              <h2 className="text-2xl font-bold mb-2">What's Trending</h2>
-              <p className="text-gray-600 dark:text-gray-400">Discover the latest fashion inspiration taking the world by storm</p>
+          <div className="space-y-16">
+            {/* Hero trending section */}
+            <div className="text-center space-y-6">
+              <div className="space-y-3">
+                <h2 className="text-4xl font-light tracking-wide text-black dark:text-white">
+                  TRENDING NOW
+                </h2>
+                <p className="text-gray-500 dark:text-gray-400 font-light max-w-2xl mx-auto">
+                  Discover the latest fashion movements and aesthetic directions shaping the industry
+                </p>
+              </div>
+              
+              {/* Live trend indicator */}
+              <div className="flex items-center justify-center gap-2">
+                <div className="w-2 h-2 bg-red-500 rounded-full animate-pulse"></div>
+                <span className="text-xs font-light tracking-wider uppercase text-gray-500 dark:text-gray-400">
+                  Live Updates
+                </span>
+              </div>
             </div>
 
-            {/* Trending categories */}
-            <div className="grid grid-cols-2 md:grid-cols-4 gap-4">
+            {/* Enhanced trending categories */}
+            <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-8">
               {[
-                { name: 'Minimalist Core', posts: '12.4K', growth: '+45%', color: 'bg-gray-500' },
-                { name: 'Sunset Palettes', posts: '8.7K', growth: '+67%', color: 'bg-orange-500' },
-                { name: 'Y2K Revival', posts: '15.2K', growth: '+34%', color: 'bg-purple-500' },
-                { name: 'Cottagecore', posts: '6.9K', growth: '+28%', color: 'bg-green-500' }
-              ].map((trend) => (
-                <Card key={trend.name} className="text-center p-6 hover:shadow-lg transition-shadow cursor-pointer">
-                  <div className={`w-12 h-12 ${trend.color} rounded-full mx-auto mb-3 flex items-center justify-center`}>
-                    <TrendingUp className="h-6 w-6 text-white" />
+                { name: 'Minimalist Core', posts: '12.4K', growth: '+45%', description: 'Clean lines and essential pieces' },
+                { name: 'Sunset Palettes', posts: '8.7K', growth: '+67%', description: 'Warm tones and golden hour vibes' },
+                { name: 'Y2K Revival', posts: '15.2K', growth: '+34%', description: 'Futuristic nostalgia returns' },
+                { name: 'Cottagecore', posts: '6.9K', growth: '+28%', description: 'Romantic rural aesthetics' }
+              ].map((trend, index) => (
+                <div 
+                  key={trend.name} 
+                  className="group cursor-pointer border border-gray-100 dark:border-gray-900 hover:border-gray-200 dark:hover:border-gray-800 transition-all duration-500 hover:shadow-xl p-8"
+                  style={{
+                    animationDelay: `${index * 100}ms`,
+                    animation: 'fadeInUp 0.8s ease-out forwards'
+                  }}
+                >
+                  <div className="space-y-4">
+                    <div className="flex items-center justify-between">
+                      <div className="w-8 h-8 bg-black dark:bg-white rounded-full flex items-center justify-center group-hover:scale-110 transition-transform duration-300">
+                        <TrendingUp className="h-4 w-4 text-white dark:text-black" />
+                      </div>
+                      <span className="text-xs font-light tracking-wider uppercase text-green-600 dark:text-green-400">
+                        {trend.growth}
+                      </span>
+                    </div>
+                    
+                    <div className="space-y-2">
+                      <h3 className="font-medium text-lg tracking-tight text-black dark:text-white group-hover:text-gray-700 dark:group-hover:text-gray-300 transition-colors">
+                        {trend.name}
+                      </h3>
+                      <p className="text-sm font-light text-gray-500 dark:text-gray-400 leading-relaxed">
+                        {trend.description}
+                      </p>
+                    </div>
+                    
+                    <div className="flex items-center justify-between pt-3 border-t border-gray-100 dark:border-gray-900">
+                      <span className="text-xs font-light text-gray-600 dark:text-gray-400">
+                        {trend.posts} pins
+                      </span>
+                      <button className="text-xs font-light tracking-wider uppercase text-black dark:text-white hover:text-gray-600 dark:hover:text-gray-400 transition-colors">
+                        Explore
+                      </button>
+                    </div>
                   </div>
-                  <h3 className="font-semibold mb-1">{trend.name}</h3>
-                  <div className="text-sm text-gray-600 dark:text-gray-400">{trend.posts} pins</div>
-                  <div className="text-green-500 text-sm font-medium">{trend.growth}</div>
-                </Card>
-              ))}
-            </div>
-
-            {/* Trending pins */}
-            <div className="columns-2 md:columns-3 lg:columns-4 xl:columns-5 gap-4">
-              {filteredPins.slice(0, 10).map((pin) => (
-                <div key={pin.id} className="mb-4 break-inside-avoid">
-                  <PinCard pin={pin} />
                 </div>
               ))}
+            </div>
+
+            {/* Featured trending content */}
+            <div className="space-y-8">
+              <div className="flex items-center justify-between">
+                <h3 className="text-xl font-light tracking-wide text-black dark:text-white">
+                  MOST INFLUENTIAL PINS
+                </h3>
+                <button className="text-sm font-light tracking-wider uppercase text-gray-600 dark:text-gray-400 hover:text-black dark:hover:text-white transition-colors">
+                  View All
+                </button>
+              </div>
+              
+              <div className="columns-2 md:columns-3 lg:columns-4 xl:columns-6 gap-8">
+                {filteredPins.slice(0, 12).map((pin, index) => (
+                  <div 
+                    key={pin.id} 
+                    className="mb-8 break-inside-avoid"
+                    style={{
+                      animationDelay: `${index * 100}ms`,
+                      animation: 'fadeInUp 0.6s ease-out forwards'
+                    }}
+                  >
+                    <PinCard pin={pin} />
+                  </div>
+                ))}
+              </div>
             </div>
           </div>
         )}
