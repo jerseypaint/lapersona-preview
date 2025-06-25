@@ -542,86 +542,94 @@ export default function FashionMoodboard() {
             <div className="border-b border-gray-100 dark:border-gray-900 pb-8 mb-12">
               <div className="flex items-center justify-between mb-6">
                 <div className="flex items-center gap-12">
-                  <Select value={selectedCategory} onValueChange={(value) => {
-                    setSelectedCategory(value);
-                    toast({
-                      title: "Category Filter Applied",
-                      description: `Showing ${value === 'all' ? 'all categories' : value.replace('-', ' ')} pins`,
-                    });
-                  }}>
-                    <SelectTrigger className="w-52 bg-transparent border-0 border-b border-gray-200 dark:border-gray-800 rounded-none focus:border-black dark:focus:border-white font-light hover:border-gray-400 dark:hover:border-gray-600 transition-colors">
-                      <SelectValue placeholder="All Categories" />
-                    </SelectTrigger>
-                    <SelectContent className="bg-white dark:bg-black border border-gray-100 dark:border-gray-900 shadow-xl z-50">
-                      <SelectItem value="all">All Categories</SelectItem>
-                      <SelectItem value="outfit">Outfit Ideas</SelectItem>
-                      <SelectItem value="color-palette">Color Palettes</SelectItem>
-                      <SelectItem value="texture">Textures</SelectItem>
-                      <SelectItem value="inspiration">Inspiration</SelectItem>
-                      <SelectItem value="trend">Trends</SelectItem>
-                      <SelectItem value="styling">Styling Tips</SelectItem>
-                    </SelectContent>
-                  </Select>
+                  <div className="relative">
+                    <select
+                      value={selectedCategory}
+                      onChange={(e) => {
+                        setSelectedCategory(e.target.value);
+                        toast({
+                          title: "Category Filter Applied",
+                          description: `Showing ${e.target.value === 'all' ? 'all categories' : e.target.value.replace('-', ' ')} pins`,
+                        });
+                      }}
+                      className="w-52 bg-transparent border-0 border-b border-gray-200 dark:border-gray-800 rounded-none focus:border-black dark:focus:border-white font-light hover:border-gray-400 dark:hover:border-gray-600 transition-colors appearance-none cursor-pointer text-gray-900 dark:text-white"
+                    >
+                      <option value="all">All Categories</option>
+                      <option value="outfit">Outfit Ideas</option>
+                      <option value="color-palette">Color Palettes</option>
+                      <option value="texture">Textures</option>
+                      <option value="inspiration">Inspiration</option>
+                      <option value="trend">Trends</option>
+                      <option value="styling">Styling Tips</option>
+                    </select>
+                    <ChevronDown className="absolute right-2 top-1/2 transform -translate-y-1/2 h-4 w-4 text-gray-400 pointer-events-none" />
+                  </div>
 
-                  <Select value={selectedMood} onValueChange={(value) => {
-                    setSelectedMood(value);
-                    toast({
-                      title: "Mood Filter Applied",
-                      description: `Showing ${value === 'all' ? 'all moods' : value} mood pins`,
-                    });
-                  }}>
-                    <SelectTrigger className="w-40 bg-transparent border-0 border-b border-gray-200 dark:border-gray-800 rounded-none focus:border-black dark:focus:border-white font-light hover:border-gray-400 dark:hover:border-gray-600 transition-colors">
-                      <SelectValue placeholder="All Moods" />
-                    </SelectTrigger>
-                    <SelectContent className="bg-white dark:bg-black border border-gray-100 dark:border-gray-900 shadow-xl z-50">
-                      <SelectItem value="all">All Moods</SelectItem>
-                      <SelectItem value="serene">Serene</SelectItem>
-                      <SelectItem value="energetic">Energetic</SelectItem>
-                      <SelectItem value="romantic">Romantic</SelectItem>
-                      <SelectItem value="bold">Bold</SelectItem>
-                      <SelectItem value="nostalgic">Nostalgic</SelectItem>
-                      <SelectItem value="sophisticated">Sophisticated</SelectItem>
-                      <SelectItem value="dreamy">Dreamy</SelectItem>
-                    </SelectContent>
-                  </Select>
+                  <div className="relative">
+                    <select
+                      value={selectedMood}
+                      onChange={(e) => {
+                        setSelectedMood(e.target.value);
+                        toast({
+                          title: "Mood Filter Applied",
+                          description: `Showing ${e.target.value === 'all' ? 'all moods' : e.target.value} mood pins`,
+                        });
+                      }}
+                      className="w-40 bg-transparent border-0 border-b border-gray-200 dark:border-gray-800 rounded-none focus:border-black dark:focus:border-white font-light hover:border-gray-400 dark:hover:border-gray-600 transition-colors appearance-none cursor-pointer text-gray-900 dark:text-white"
+                    >
+                      <option value="all">All Moods</option>
+                      <option value="serene">Serene</option>
+                      <option value="energetic">Energetic</option>
+                      <option value="romantic">Romantic</option>
+                      <option value="bold">Bold</option>
+                      <option value="nostalgic">Nostalgic</option>
+                      <option value="sophisticated">Sophisticated</option>
+                      <option value="dreamy">Dreamy</option>
+                    </select>
+                    <ChevronDown className="absolute right-2 top-1/2 transform -translate-y-1/2 h-4 w-4 text-gray-400 pointer-events-none" />
+                  </div>
 
-                  <Select value={selectedSeason} onValueChange={(value) => {
-                    setSelectedSeason(value);
-                    toast({
-                      title: "Season Filter Applied",
-                      description: `Showing ${value === 'all' ? 'all seasons' : value} season pins`,
-                    });
-                  }}>
-                    <SelectTrigger className="w-40 bg-transparent border-0 border-b border-gray-200 dark:border-gray-800 rounded-none focus:border-black dark:focus:border-white font-light hover:border-gray-400 dark:hover:border-gray-600 transition-colors">
-                      <SelectValue placeholder="All Seasons" />
-                    </SelectTrigger>
-                    <SelectContent className="bg-white dark:bg-black border border-gray-100 dark:border-gray-900 shadow-xl z-50">
-                      <SelectItem value="all">All Seasons</SelectItem>
-                      <SelectItem value="spring">Spring</SelectItem>
-                      <SelectItem value="summer">Summer</SelectItem>
-                      <SelectItem value="autumn">Autumn</SelectItem>
-                      <SelectItem value="winter">Winter</SelectItem>
-                    </SelectContent>
-                  </Select>
+                  <div className="relative">
+                    <select
+                      value={selectedSeason}
+                      onChange={(e) => {
+                        setSelectedSeason(e.target.value);
+                        toast({
+                          title: "Season Filter Applied",
+                          description: `Showing ${e.target.value === 'all' ? 'all seasons' : e.target.value} season pins`,
+                        });
+                      }}
+                      className="w-40 bg-transparent border-0 border-b border-gray-200 dark:border-gray-800 rounded-none focus:border-black dark:focus:border-white font-light hover:border-gray-400 dark:hover:border-gray-600 transition-colors appearance-none cursor-pointer text-gray-900 dark:text-white"
+                    >
+                      <option value="all">All Seasons</option>
+                      <option value="spring">Spring</option>
+                      <option value="summer">Summer</option>
+                      <option value="autumn">Autumn</option>
+                      <option value="winter">Winter</option>
+                    </select>
+                    <ChevronDown className="absolute right-2 top-1/2 transform -translate-y-1/2 h-4 w-4 text-gray-400 pointer-events-none" />
+                  </div>
                 </div>
 
                 <div className="flex items-center gap-8">
-                  <Select value={sortBy} onValueChange={(value) => {
-                    setSortBy(value);
-                    toast({
-                      title: "Sort Applied",
-                      description: `Pins sorted by ${value}`,
-                    });
-                  }}>
-                    <SelectTrigger className="w-40 bg-transparent border-0 border-b border-gray-200 dark:border-gray-800 rounded-none focus:border-black dark:focus:border-white font-light hover:border-gray-400 dark:hover:border-gray-600 transition-colors">
-                      <SelectValue placeholder="Sort by" />
-                    </SelectTrigger>
-                    <SelectContent className="bg-white dark:bg-black border border-gray-100 dark:border-gray-900 shadow-xl z-50">
-                      <SelectItem value="trending">Trending</SelectItem>
-                      <SelectItem value="newest">Newest</SelectItem>
-                      <SelectItem value="popular">Most Popular</SelectItem>
-                    </SelectContent>
-                  </Select>
+                  <div className="relative">
+                    <select
+                      value={sortBy}
+                      onChange={(e) => {
+                        setSortBy(e.target.value);
+                        toast({
+                          title: "Sort Applied",
+                          description: `Pins sorted by ${e.target.value}`,
+                        });
+                      }}
+                      className="w-40 bg-transparent border-0 border-b border-gray-200 dark:border-gray-800 rounded-none focus:border-black dark:focus:border-white font-light hover:border-gray-400 dark:hover:border-gray-600 transition-colors appearance-none cursor-pointer text-gray-900 dark:text-white"
+                    >
+                      <option value="trending">Trending</option>
+                      <option value="newest">Newest</option>
+                      <option value="popular">Most Popular</option>
+                    </select>
+                    <ChevronDown className="absolute right-2 top-1/2 transform -translate-y-1/2 h-4 w-4 text-gray-400 pointer-events-none" />
+                  </div>
                   
                   <span className="text-sm font-light text-gray-500 dark:text-gray-400">
                     {filteredPins.length} pins found

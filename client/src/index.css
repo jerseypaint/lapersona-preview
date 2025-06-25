@@ -74,6 +74,18 @@
   animation: shimmer 2s infinite;
 }
 
+/* Custom select styling for fashion moodboard */
+select option {
+  background-color: white;
+  color: black;
+  padding: 8px 12px;
+}
+
+[data-theme="dark"] select option {
+  background-color: black;
+  color: white;
+}
+
 /* Live Chat Animations */
 @keyframes giftFloat {
   0% { transform: translateY(0px) scale(1); opacity: 1; }
