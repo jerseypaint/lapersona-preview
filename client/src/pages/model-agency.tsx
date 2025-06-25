@@ -6,7 +6,7 @@ import { Tabs, TabsContent, TabsList, TabsTrigger } from '@/components/ui/tabs';
 import { Input } from '@/components/ui/input';
 import { Label } from '@/components/ui/label';
 import { Textarea } from '@/components/ui/textarea';
-import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from '@/components/ui/select';
+
 import { Dialog, DialogContent, DialogHeader, DialogTitle, DialogTrigger } from '@/components/ui/dialog';
 import { Separator } from '@/components/ui/separator';
 import { Avatar, AvatarFallback, AvatarImage } from '@/components/ui/avatar';
@@ -282,53 +282,50 @@ export default function ModelAgency() {
                   </div>
                   <div>
                     <Label htmlFor="specialty">Specialty</Label>
-                    <Select value={selectedSpecialty} onValueChange={setSelectedSpecialty}>
-                      <SelectTrigger>
-                        <SelectValue />
-                      </SelectTrigger>
-                      <SelectContent>
-                        <SelectItem value="all">All Specialties</SelectItem>
-                        <SelectItem value="fashion">High Fashion</SelectItem>
-                        <SelectItem value="commercial">Commercial</SelectItem>
-                        <SelectItem value="editorial">Editorial</SelectItem>
-                        <SelectItem value="beauty">Beauty</SelectItem>
-                        <SelectItem value="fitness">Fitness</SelectItem>
-                        <SelectItem value="runway">Runway</SelectItem>
-                        <SelectItem value="swimwear">Swimwear</SelectItem>
-                      </SelectContent>
-                    </Select>
+                    <select
+                      value={selectedSpecialty}
+                      onChange={(e) => setSelectedSpecialty(e.target.value)}
+                      className="w-full px-3 py-2 border border-gray-200 dark:border-gray-700 rounded-lg bg-white dark:bg-gray-800 text-gray-900 dark:text-white focus:border-black dark:focus:border-white outline-none transition-colors"
+                    >
+                      <option value="all">All Specialties</option>
+                      <option value="fashion">High Fashion</option>
+                      <option value="commercial">Commercial</option>
+                      <option value="editorial">Editorial</option>
+                      <option value="beauty">Beauty</option>
+                      <option value="fitness">Fitness</option>
+                      <option value="runway">Runway</option>
+                      <option value="swimwear">Swimwear</option>
+                    </select>
                   </div>
                   <div>
                     <Label htmlFor="location">Location</Label>
-                    <Select value={selectedLocation} onValueChange={setSelectedLocation}>
-                      <SelectTrigger>
-                        <SelectValue />
-                      </SelectTrigger>
-                      <SelectContent>
-                        <SelectItem value="all">All Locations</SelectItem>
-                        <SelectItem value="new york">New York</SelectItem>
-                        <SelectItem value="los angeles">Los Angeles</SelectItem>
-                        <SelectItem value="miami">Miami</SelectItem>
-                        <SelectItem value="chicago">Chicago</SelectItem>
-                        <SelectItem value="paris">Paris</SelectItem>
-                        <SelectItem value="london">London</SelectItem>
-                      </SelectContent>
-                    </Select>
+                    <select
+                      value={selectedLocation}
+                      onChange={(e) => setSelectedLocation(e.target.value)}
+                      className="w-full px-3 py-2 border border-gray-200 dark:border-gray-700 rounded-lg bg-white dark:bg-gray-800 text-gray-900 dark:text-white focus:border-black dark:focus:border-white outline-none transition-colors"
+                    >
+                      <option value="all">All Locations</option>
+                      <option value="new york">New York</option>
+                      <option value="los angeles">Los Angeles</option>
+                      <option value="miami">Miami</option>
+                      <option value="chicago">Chicago</option>
+                      <option value="paris">Paris</option>
+                      <option value="london">London</option>
+                    </select>
                   </div>
                   <div>
                     <Label htmlFor="sort">Sort By</Label>
-                    <Select value={sortBy} onValueChange={setSortBy}>
-                      <SelectTrigger>
-                        <SelectValue />
-                      </SelectTrigger>
-                      <SelectContent>
-                        <SelectItem value="featured">Featured First</SelectItem>
-                        <SelectItem value="rating">Highest Rated</SelectItem>
-                        <SelectItem value="experience">Most Experienced</SelectItem>
-                        <SelectItem value="rate_low">Rate: Low to High</SelectItem>
-                        <SelectItem value="rate_high">Rate: High to Low</SelectItem>
-                      </SelectContent>
-                    </Select>
+                    <select
+                      value={sortBy}
+                      onChange={(e) => setSortBy(e.target.value)}
+                      className="w-full px-3 py-2 border border-gray-200 dark:border-gray-700 rounded-lg bg-white dark:bg-gray-800 text-gray-900 dark:text-white focus:border-black dark:focus:border-white outline-none transition-colors"
+                    >
+                      <option value="featured">Featured First</option>
+                      <option value="rating">Highest Rated</option>
+                      <option value="experience">Most Experienced</option>
+                      <option value="rate_low">Rate: Low to High</option>
+                      <option value="rate_high">Rate: High to Low</option>
+                    </select>
                   </div>
                 </div>
               </CardContent>
@@ -785,35 +782,27 @@ export default function ModelAgency() {
               </div>
               <div>
                 <Label htmlFor="duration">Duration</Label>
-                <Select>
-                  <SelectTrigger>
-                    <SelectValue placeholder="Select duration" />
-                  </SelectTrigger>
-                  <SelectContent>
-                    <SelectItem value="half-day">Half Day (4 hours)</SelectItem>
-                    <SelectItem value="full-day">Full Day (8 hours)</SelectItem>
-                    <SelectItem value="multi-day">Multi-Day</SelectItem>
-                    <SelectItem value="ongoing">Ongoing Campaign</SelectItem>
-                  </SelectContent>
-                </Select>
+                <select className="w-full px-3 py-2 border border-gray-200 dark:border-gray-700 rounded-lg bg-white dark:bg-gray-800 text-gray-900 dark:text-white focus:border-black dark:focus:border-white outline-none transition-colors">
+                  <option value="">Select duration</option>
+                  <option value="half-day">Half Day (4 hours)</option>
+                  <option value="full-day">Full Day (8 hours)</option>
+                  <option value="multi-day">Multi-Day</option>
+                  <option value="ongoing">Ongoing Campaign</option>
+                </select>
               </div>
             </div>
 
             <div className="grid grid-cols-2 gap-4">
               <div>
                 <Label htmlFor="budget">Budget Range</Label>
-                <Select>
-                  <SelectTrigger>
-                    <SelectValue placeholder="Select budget" />
-                  </SelectTrigger>
-                  <SelectContent>
-                    <SelectItem value="1k-5k">$1,000 - $5,000</SelectItem>
-                    <SelectItem value="5k-10k">$5,000 - $10,000</SelectItem>
-                    <SelectItem value="10k-25k">$10,000 - $25,000</SelectItem>
-                    <SelectItem value="25k-50k">$25,000 - $50,000</SelectItem>
-                    <SelectItem value="50k+">$50,000+</SelectItem>
-                  </SelectContent>
-                </Select>
+                <select className="w-full px-3 py-2 border border-gray-200 dark:border-gray-700 rounded-lg bg-white dark:bg-gray-800 text-gray-900 dark:text-white focus:border-black dark:focus:border-white outline-none transition-colors">
+                  <option value="">Select budget</option>
+                  <option value="1k-5k">$1,000 - $5,000</option>
+                  <option value="5k-10k">$5,000 - $10,000</option>
+                  <option value="10k-25k">$10,000 - $25,000</option>
+                  <option value="25k-50k">$25,000 - $50,000</option>
+                  <option value="50k+">$50,000+</option>
+                </select>
               </div>
               <div>
                 <Label htmlFor="shoot-date">Preferred Shoot Date</Label>

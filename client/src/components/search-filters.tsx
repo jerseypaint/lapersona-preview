@@ -3,7 +3,7 @@ import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
 import { Checkbox } from "@/components/ui/checkbox";
-import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select";
+
 import { Slider } from "@/components/ui/slider";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { Badge } from "@/components/ui/badge";
@@ -139,21 +139,17 @@ export default function SearchFiltersComponent({
             <CardTitle className="text-lg">Sort By</CardTitle>
           </CardHeader>
           <CardContent>
-            <Select
+            <select
               value={filters.sortBy || "relevance"}
-              onValueChange={(value) => handleFilterChange('sortBy', value)}
+              onChange={(e) => handleFilterChange('sortBy', e.target.value)}
+              className="w-full px-3 py-2 border border-gray-200 dark:border-gray-700 rounded-lg bg-white dark:bg-gray-800 text-gray-900 dark:text-white focus:border-black dark:focus:border-white outline-none transition-colors"
             >
-              <SelectTrigger>
-                <SelectValue />
-              </SelectTrigger>
-              <SelectContent>
-                <SelectItem value="relevance">Relevance</SelectItem>
-                <SelectItem value="price_asc">Price: Low to High</SelectItem>
-                <SelectItem value="price_desc">Price: High to Low</SelectItem>
-                <SelectItem value="newest">Newest First</SelectItem>
-                <SelectItem value="rating">Highest Rated</SelectItem>
-              </SelectContent>
-            </Select>
+              <option value="relevance">Relevance</option>
+              <option value="price_asc">Price: Low to High</option>
+              <option value="price_desc">Price: High to Low</option>
+              <option value="newest">Newest First</option>
+              <option value="rating">Highest Rated</option>
+            </select>
           </CardContent>
         </Card>
 
@@ -163,20 +159,16 @@ export default function SearchFiltersComponent({
             <CardTitle className="text-lg">Gender</CardTitle>
           </CardHeader>
           <CardContent>
-            <Select
+            <select
               value={filters.gender || "all"}
-              onValueChange={(value) => handleFilterChange('gender', value === "all" ? undefined : value)}
+              onChange={(e) => handleFilterChange('gender', e.target.value === "all" ? undefined : e.target.value)}
+              className="w-full px-3 py-2 border border-gray-200 dark:border-gray-700 rounded-lg bg-white dark:bg-gray-800 text-gray-900 dark:text-white focus:border-black dark:focus:border-white outline-none transition-colors"
             >
-              <SelectTrigger>
-                <SelectValue placeholder="All Genders" />
-              </SelectTrigger>
-              <SelectContent>
-                <SelectItem value="all">All Genders</SelectItem>
-                <SelectItem value="Women">Women</SelectItem>
-                <SelectItem value="Men">Men</SelectItem>
-                <SelectItem value="Unisex">Unisex</SelectItem>
-              </SelectContent>
-            </Select>
+              <option value="all">All Genders</option>
+              <option value="Women">Women</option>
+              <option value="Men">Men</option>
+              <option value="Unisex">Unisex</option>
+            </select>
           </CardContent>
         </Card>
 
