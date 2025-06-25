@@ -698,7 +698,7 @@ export default function CreatorUpload() {
               
               <Button
                 variant="outline"
-                className="border-gray-600 text-gray-300 hover:bg-gray-800"
+                className="bg-gray-800 border-gray-600 text-gray-200 hover:bg-gray-700"
               >
                 <Settings className="h-4 w-4" />
               </Button>
