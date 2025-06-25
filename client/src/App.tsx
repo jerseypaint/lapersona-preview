@@ -67,6 +67,7 @@ const FashionJobs = lazy(() => import("@/pages/fashion-jobs"));
 const TalentHub = lazy(() => import("@/pages/talent-hub"));
 const CelebrityAuctions = lazy(() => import("@/pages/celebrity-auctions"));
 const UserPreferences = lazy(() => import("@/pages/user-preferences"));
+const ModelAgency = lazy(() => import("@/pages/model-agency"));
 
 // Loading component for Suspense
 const LoadingSpinner = () => (
@@ -166,6 +167,7 @@ function Router() {
           <Route path="/talent-hub" component={TalentHub} />
           <Route path="/celebrity-auctions" component={CelebrityAuctions} />
           <Route path="/user-profile/preferences" component={UserPreferences} />
+          <Route path="/model-agency" component={ModelAgency} />
           <Route component={NotFound} />
           </Switch>
         </Suspense>
