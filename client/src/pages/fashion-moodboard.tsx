@@ -69,6 +69,7 @@ export default function FashionMoodboard() {
   const [selectedMood, setSelectedMood] = useState('all');
   const [selectedSeason, setSelectedSeason] = useState('all');
   const [sortBy, setSortBy] = useState('trending');
+  const [showPremiumOnly, setShowPremiumOnly] = useState(false);
 
   // Mock data for pins
   const moodboardPins: MoodboardPin[] = [
@@ -246,7 +247,8 @@ export default function FashionMoodboard() {
                          pin.tags.some(tag => tag.toLowerCase().includes(searchQuery.toLowerCase()));
     const matchesMood = selectedMood === 'all' || pin.mood === selectedMood;
     const matchesSeason = selectedSeason === 'all' || pin.season === selectedSeason;
-    return matchesCategory && matchesSearch && matchesMood && matchesSeason;
+    const matchesPremium = !showPremiumOnly || pin.isPremium;
+    return matchesCategory && matchesSearch && matchesMood && matchesSeason && matchesPremium;
   }).sort((a, b) => {
     switch (sortBy) {
       case 'trending':
@@ -606,46 +608,83 @@ export default function FashionMoodboard() {
               {/* Quick filter tags */}
               <div className="flex items-center gap-6">
                 <button 
-                  className={`text-sm font-light tracking-wide transition-colors uppercase ${
+                  className={`text-sm font-light tracking-wide transition-all duration-300 uppercase pb-1 ${
                     selectedCategory === 'color-palette' 
-                      ? 'text-black dark:text-white border-b border-black dark:border-white' 
-                      : 'text-gray-600 dark:text-gray-400 hover:text-black dark:hover:text-white'
+                      ? 'text-black dark:text-white border-b-2 border-black dark:border-white' 
+                      : 'text-gray-600 dark:text-gray-400 hover:text-black dark:hover:text-white border-b-2 border-transparent hover:border-gray-300'
                   }`}
-                  onClick={() => setSelectedCategory(selectedCategory === 'color-palette' ? 'all' : 'color-palette')}
+                  onClick={() => {
+                    setSelectedCategory(selectedCategory === 'color-palette' ? 'all' : 'color-palette');
+                    toast({
+                      title: selectedCategory === 'color-palette' ? "Filter Cleared" : "Color Theory Filter Applied",
+                      description: selectedCategory === 'color-palette' ? "Showing all categories" : "Showing color palette pins only",
+                    });
+                  }}
                 >
                   Color Theory
                 </button>
                 <button 
-                  className={`text-sm font-light tracking-wide transition-colors uppercase ${
+                  className={`text-sm font-light tracking-wide transition-all duration-300 uppercase pb-1 ${
                     selectedMood === 'serene' 
-                      ? 'text-black dark:text-white border-b border-black dark:border-white' 
-                      : 'text-gray-600 dark:text-gray-400 hover:text-black dark:hover:text-white'
+                      ? 'text-black dark:text-white border-b-2 border-black dark:border-white' 
+                      : 'text-gray-600 dark:text-gray-400 hover:text-black dark:hover:text-white border-b-2 border-transparent hover:border-gray-300'
                   }`}
-                  onClick={() => setSelectedMood(selectedMood === 'serene' ? 'all' : 'serene')}
+                  onClick={() => {
+                    setSelectedMood(selectedMood === 'serene' ? 'all' : 'serene');
+                    toast({
+                      title: selectedMood === 'serene' ? "Filter Cleared" : "Minimal Filter Applied",
+                      description: selectedMood === 'serene' ? "Showing all moods" : "Showing serene/minimal mood pins",
+                    });
+                  }}
                 >
                   Minimal
                 </button>
                 <button 
-                  className={`text-sm font-light tracking-wide transition-colors uppercase ${
+                  className={`text-sm font-light tracking-wide transition-all duration-300 uppercase pb-1 ${
                     selectedSeason === 'autumn' 
-                      ? 'text-black dark:text-white border-b border-black dark:border-white' 
-                      : 'text-gray-600 dark:text-gray-400 hover:text-black dark:hover:text-white'
+                      ? 'text-black dark:text-white border-b-2 border-black dark:border-white' 
+                      : 'text-gray-600 dark:text-gray-400 hover:text-black dark:hover:text-white border-b-2 border-transparent hover:border-gray-300'
                   }`}
-                  onClick={() => setSelectedSeason(selectedSeason === 'autumn' ? 'all' : 'autumn')}
+                  onClick={() => {
+                    setSelectedSeason(selectedSeason === 'autumn' ? 'all' : 'autumn');
+                    toast({
+                      title: selectedSeason === 'autumn' ? "Filter Cleared" : "Autumn Filter Applied",
+                      description: selectedSeason === 'autumn' ? "Showing all seasons" : "Showing autumn season pins",
+                    });
+                  }}
                 >
                   Autumn
                 </button>
                 <button 
-                  className={`text-sm font-light tracking-wide transition-colors uppercase ${
+                  className={`text-sm font-light tracking-wide transition-all duration-300 uppercase pb-1 ${
                     sortBy === 'trending' 
-                      ? 'text-black dark:text-white border-b border-black dark:border-white' 
-                      : 'text-gray-600 dark:text-gray-400 hover:text-black dark:hover:text-white'
+                      ? 'text-black dark:text-white border-b-2 border-black dark:border-white' 
+                      : 'text-gray-600 dark:text-gray-400 hover:text-black dark:hover:text-white border-b-2 border-transparent hover:border-gray-300'
                   }`}
-                  onClick={() => setSortBy('trending')}
+                  onClick={() => {
+                    setSortBy('trending');
+                    toast({
+                      title: "Trending Sort Applied",
+                      description: "Showing most trending pins first",
+                    });
+                  }}
                 >
                   Trending
                 </button>
-                <button className="text-sm font-light tracking-wide text-gray-600 dark:text-gray-400 hover:text-black dark:hover:text-white transition-colors uppercase">
+                <button 
+                  className={`text-sm font-light tracking-wide transition-all duration-300 uppercase pb-1 ${
+                    showPremiumOnly 
+                      ? 'text-black dark:text-white border-b-2 border-black dark:border-white' 
+                      : 'text-gray-600 dark:text-gray-400 hover:text-black dark:hover:text-white border-b-2 border-transparent hover:border-gray-300'
+                  }`}
+                  onClick={() => {
+                    setShowPremiumOnly(!showPremiumOnly);
+                    toast({
+                      title: showPremiumOnly ? "Premium Filter Removed" : "Premium Filter Applied",
+                      description: showPremiumOnly ? "Showing all pins" : "Showing premium pins only",
+                    });
+                  }}
+                >
                   Premium Only
                 </button>
               </div>
