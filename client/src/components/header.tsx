@@ -89,6 +89,7 @@ export default function Header({ onSearch }: HeaderProps) {
       { name: "Fashion Podcasts", path: "/fashion-podcasts" },
       { name: "Live Panels", path: "/live-panels" },
       { name: "Watch Parties", path: "/watch-parties" },
+      { name: "Fashion Confessions", path: "/fashion-confessions" },
       { name: "Chat Rooms", path: "/chat-rooms" },
       { name: "Live Streams", path: "/live-streams" },
       { name: "Designer Showcase", path: "/designer-showcase" },

@@ -73,6 +73,7 @@ const FashionVideos = lazy(() => import("@/pages/fashion-videos"));
 const FashionPodcasts = lazy(() => import("@/pages/fashion-podcasts"));
 const LivePanels = lazy(() => import("@/pages/live-panels"));
 const WatchParties = lazy(() => import("@/pages/watch-parties"));
+const FashionConfessions = lazy(() => import("@/pages/fashion-confessions"));
 
 // Loading component for Suspense
 const LoadingSpinner = () => (
@@ -178,6 +179,7 @@ function Router() {
           <Route path="/fashion-podcasts" component={FashionPodcasts} />
           <Route path="/live-panels" component={LivePanels} />
           <Route path="/watch-parties" component={WatchParties} />
+          <Route path="/fashion-confessions" component={FashionConfessions} />
           <Route component={NotFound} />
           </Switch>
         </Suspense>
