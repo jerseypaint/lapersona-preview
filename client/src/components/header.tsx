@@ -1,6 +1,6 @@
 import { useState } from "react";
 import { Link, useLocation } from "wouter";
-import { Search, Heart, Bell, ShoppingBag, User, Menu, ChevronDown } from "lucide-react";
+import { Search, Heart, Bell, ShoppingBag, User, Menu, ChevronDown, Crown, LogOut } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Badge } from "@/components/ui/badge";
@@ -188,14 +188,39 @@ export default function Header({ onSearch }: HeaderProps) {
                     </Badge>
                   </Button>
 
-                  <Button variant="ghost" size="sm" className="flex items-center space-x-2" asChild>
-                    <Link href="/profile">
-                      <User className="h-5 w-5" />
-                      <span className="hidden lg:inline text-sm">
-                        Account
-                      </span>
-                    </Link>
-                  </Button>
+                  <DropdownMenu>
+                    <DropdownMenuTrigger asChild>
+                      <Button variant="ghost" size="sm" className="flex items-center space-x-2">
+                        <User className="h-5 w-5" />
+                        <span className="hidden lg:inline text-sm">
+                          Account
+                        </span>
+                        <ChevronDown className="h-4 w-4 hidden lg:inline" />
+                      </Button>
+                    </DropdownMenuTrigger>
+                    <DropdownMenuContent align="end" className="w-56">
+                      <DropdownMenuItem asChild>
+                        <Link href="/profile" className="flex items-center w-full cursor-pointer">
+                          <User className="mr-2 h-4 w-4" />
+                          <span>Profile Settings</span>
+                        </Link>
+                      </DropdownMenuItem>
+                      <DropdownMenuItem asChild>
+                        <Link href="/membership" className="flex items-center w-full cursor-pointer">
+                          <Crown className="mr-2 h-4 w-4 text-yellow-600" />
+                          <span>Exclusive Membership</span>
+                        </Link>
+                      </DropdownMenuItem>
+                      <DropdownMenuSeparator />
+                      <DropdownMenuItem 
+                        className="cursor-pointer text-red-600 focus:text-red-600"
+                        onClick={() => window.location.href = '/api/logout'}
+                      >
+                        <LogOut className="mr-2 h-4 w-4" />
+                        <span>Sign Out</span>
+                      </DropdownMenuItem>
+                    </DropdownMenuContent>
+                  </DropdownMenu>
                 </>
               ) : (
                 <div className="flex items-center space-x-2">
