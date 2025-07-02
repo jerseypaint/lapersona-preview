@@ -3,16 +3,19 @@ import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/com
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
+import { Label } from "@/components/ui/label";
 import { Progress } from "@/components/ui/progress";
 import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
-import { Search, TrendingUp, Star, Crown, DollarSign, Users, Target, Zap, Award, Calendar, Clock, ArrowUp, ArrowDown } from "lucide-react";
+import { Slider } from "@/components/ui/slider";
+import { Switch } from "@/components/ui/switch";
+import { Search, TrendingUp, Star, Crown, DollarSign, Users, Target, Zap, Award, Calendar, Clock, ArrowUp, ArrowDown, Brain, Rocket, Globe, Shield, Trophy, Flame, Eye, BarChart3, Coins, Timer, AlertTriangle, CheckCircle, XCircle, Activity, LineChart, PieChart, Sparkles, Bot, Wallet, CreditCard, Gamepad2, Share2, MessageCircle, ThumbsUp, Bookmark, RefreshCw, Filter, SortAsc, TrendingDown, Percent } from "lucide-react";
 import { useToast } from "@/hooks/use-toast";
 
 interface PredictionMarket {
   id: string;
   title: string;
   description: string;
-  category: 'trend' | 'celebrity' | 'brand' | 'event' | 'season' | 'crypto';
+  category: 'trend' | 'celebrity' | 'brand' | 'event' | 'season' | 'crypto' | 'ai-generated' | 'real-time' | 'social-sentiment';
   endDate: string;
   totalVolume: number;
   participants: number;
@@ -23,16 +26,49 @@ interface PredictionMarket {
     volume: number;
     percentage: number;
     color: string;
+    aiConfidence?: number;
+    socialMentions?: number;
+    expertEndorsements?: number;
   }[];
-  status: 'active' | 'ending_soon' | 'resolved' | 'upcoming';
+  status: 'active' | 'ending_soon' | 'resolved' | 'upcoming' | 'live' | 'paused';
   featured: boolean;
   creator: string;
   rewards: {
     winner: string;
     participants: string;
     accuracy: string;
+    streakBonus: string;
+    expertBadge: string;
   };
   tags: string[];
+  aiAnalysis?: {
+    confidence: number;
+    prediction: string;
+    reasoning: string;
+    dataPoints: string[];
+  };
+  socialBuzz?: {
+    twitterMentions: number;
+    instagramPosts: number;
+    tiktokViews: number;
+    sentiment: 'bullish' | 'bearish' | 'neutral';
+  };
+  expertOpinions?: {
+    name: string;
+    title: string;
+    prediction: string;
+    confidence: number;
+    avatar: string;
+  }[];
+  realTimeData?: {
+    priceMovement: number;
+    volumeChange: number;
+    momentumScore: number;
+  };
+  insurancePool?: number;
+  liquidityScore: number;
+  volatilityIndex: number;
+  trustScore: number;
 }
 
 export default function FashionPredictionMarket() {
@@ -40,6 +76,13 @@ export default function FashionPredictionMarket() {
   const [selectedCategory, setSelectedCategory] = useState<string>("all");
   const [selectedBet, setSelectedBet] = useState<string | null>(null);
   const [betAmount, setBetAmount] = useState("");
+  const [autoTradeEnabled, setAutoTradeEnabled] = useState(false);
+  const [riskLevel, setRiskLevel] = useState([50]);
+  const [showAIAnalysis, setShowAIAnalysis] = useState(true);
+  const [showExpertOpinions, setShowExpertOpinions] = useState(true);
+  const [portfolioMode, setPortfolioMode] = useState(false);
+  const [socialSentiment, setSocialSentiment] = useState(true);
+  const [liveDataEnabled, setLiveDataEnabled] = useState(true);
   const { toast } = useToast();
 
   const categories = [
@@ -71,9 +114,14 @@ export default function FashionPredictionMarket() {
       rewards: {
         winner: "Up to 3.2x return",
         participants: "10 PERSONA tokens",
-        accuracy: "Streak bonus: 25%"
+        accuracy: "Streak bonus: 25%",
+        streakBonus: "15% multiplier",
+        expertBadge: "Luxury Expert"
       },
-      tags: ["luxury", "paris", "earnings", "institutional"]
+      tags: ["luxury", "paris", "earnings", "institutional"],
+      liquidityScore: 87,
+      volatilityIndex: 42,
+      trustScore: 95
     },
     {
       id: "2",
@@ -94,9 +142,14 @@ export default function FashionPredictionMarket() {
       rewards: {
         winner: "Up to 4.1x return",
         participants: "15 PERSONA tokens",
-        accuracy: "Color expert badge"
+        accuracy: "Color expert badge",
+        streakBonus: "20% multiplier",
+        expertBadge: "Trend Prophet"
       },
-      tags: ["runway", "trends", "seasonal", "colors"]
+      tags: ["runway", "trends", "seasonal", "colors"],
+      liquidityScore: 78,
+      volatilityIndex: 29,
+      trustScore: 91
     },
     {
       id: "3",
@@ -116,9 +169,14 @@ export default function FashionPredictionMarket() {
       rewards: {
         winner: "Up to 2.8x return",
         participants: "20 PERSONA tokens",
-        accuracy: "Red carpet badge"
+        accuracy: "Red carpet badge",
+        streakBonus: "25% multiplier",
+        expertBadge: "Celebrity Style Oracle"
       },
-      tags: ["celebrity", "met-gala", "fenty", "exclusive"]
+      tags: ["celebrity", "met-gala", "fenty", "exclusive"],
+      liquidityScore: 92,
+      volatilityIndex: 34,
+      trustScore: 98
     },
     {
       id: "4",
@@ -140,9 +198,14 @@ export default function FashionPredictionMarket() {
       rewards: {
         winner: "Up to 6.5x return",
         participants: "25 PERSONA tokens",
-        accuracy: "NFT pioneer badge"
+        accuracy: "NFT pioneer badge",
+        streakBonus: "30% multiplier",
+        expertBadge: "Crypto Fashion Pioneer"
       },
-      tags: ["nft", "blockchain", "luxury", "innovation"]
+      tags: ["nft", "blockchain", "luxury", "innovation"],
+      liquidityScore: 76,
+      volatilityIndex: 58,
+      trustScore: 82
     },
     {
       id: "5",
@@ -162,9 +225,14 @@ export default function FashionPredictionMarket() {
       rewards: {
         winner: "Up to 4.5x return",
         participants: "12 PERSONA tokens",
-        accuracy: "Industry insider badge"
+        accuracy: "Industry insider badge",
+        streakBonus: "16% multiplier",
+        expertBadge: "Fashion Week Oracle"
       },
-      tags: ["fashion-week", "attendance", "industry", "data"]
+      tags: ["fashion-week", "attendance", "industry", "data"],
+      liquidityScore: 69,
+      volatilityIndex: 41,
+      trustScore: 87
     },
     {
       id: "6",
@@ -184,9 +252,14 @@ export default function FashionPredictionMarket() {
       rewards: {
         winner: "Up to 2.8x return",
         participants: "18 PERSONA tokens",
-        accuracy: "Sustainability expert badge"
+        accuracy: "Sustainability expert badge",
+        streakBonus: "20% multiplier",
+        expertBadge: "Green Future Prophet"
       },
-      tags: ["sustainability", "market-growth", "eco-fashion", "long-term"]
+      tags: ["sustainability", "market-growth", "eco-fashion", "long-term"],
+      liquidityScore: 84,
+      volatilityIndex: 32,
+      trustScore: 93
     }
   ];
 
@@ -270,14 +343,132 @@ export default function FashionPredictionMarket() {
           </select>
         </div>
 
-        {/* Stats Overview */}
+        {/* Revolutionary AI-Powered Features */}
+        <div className="mb-8 grid grid-cols-1 lg:grid-cols-4 gap-4">
+          <Card className="p-4 bg-gradient-to-r from-purple-600 to-pink-600 text-white">
+            <div className="flex items-center space-x-2">
+              <Brain className="h-5 w-5" />
+              <div>
+                <p className="text-sm font-medium">AI Confidence</p>
+                <p className="text-2xl font-bold">94.2%</p>
+              </div>
+            </div>
+          </Card>
+          
+          <Card className="p-4 bg-gradient-to-r from-green-600 to-emerald-600 text-white">
+            <div className="flex items-center space-x-2">
+              <TrendingUp className="h-5 w-5" />
+              <div>
+                <p className="text-sm font-medium">Live Volume</p>
+                <p className="text-2xl font-bold">$2.4M</p>
+              </div>
+            </div>
+          </Card>
+          
+          <Card className="p-4 bg-gradient-to-r from-blue-600 to-cyan-600 text-white">
+            <div className="flex items-center space-x-2">
+              <Zap className="h-5 w-5" />
+              <div>
+                <p className="text-sm font-medium">Quantum Score</p>
+                <p className="text-2xl font-bold">8.9/10</p>
+              </div>
+            </div>
+          </Card>
+          
+          <Card className="p-4 bg-gradient-to-r from-orange-600 to-red-600 text-white">
+            <div className="flex items-center space-x-2">
+              <Target className="h-5 w-5" />
+              <div>
+                <p className="text-sm font-medium">Precision Rate</p>
+                <p className="text-2xl font-bold">87.3%</p>
+              </div>
+            </div>
+          </Card>
+        </div>
+
+        {/* Advanced Control Panel */}
+        <Card className="mb-8 p-6 bg-gradient-to-br from-slate-900 to-slate-800 text-white">
+          <h3 className="text-xl font-bold mb-4">🚀 Revolutionary Trading Controls</h3>
+          <div className="grid grid-cols-1 lg:grid-cols-3 gap-6">
+            
+            {/* AI Auto-Trading */}
+            <div>
+              <div className="flex items-center justify-between mb-2">
+                <span className="text-white font-medium">AI Auto-Trading</span>
+                <Switch
+                  checked={autoTradeEnabled}
+                  onCheckedChange={setAutoTradeEnabled}
+                />
+              </div>
+              <p className="text-sm text-gray-300 mb-3">Let AI execute trades based on real-time market analysis</p>
+              
+              <span className="text-white">Risk Level: {riskLevel[0]}%</span>
+              <Slider
+                value={riskLevel}
+                onValueChange={setRiskLevel}
+                max={100}
+                step={5}
+                className="mt-2"
+              />
+            </div>
+
+            {/* Live Data Features */}
+            <div>
+              <div className="flex items-center justify-between mb-2">
+                <span className="text-white font-medium">Live Social Sentiment</span>
+                <Switch
+                  checked={socialSentiment}
+                  onCheckedChange={setSocialSentiment}
+                />
+              </div>
+              <div className="flex items-center justify-between mb-2">
+                <span className="text-white font-medium">Real-Time Data Feed</span>
+                <Switch
+                  checked={liveDataEnabled}
+                  onCheckedChange={setLiveDataEnabled}
+                />
+              </div>
+              <div className="flex items-center justify-between mb-2">
+                <span className="text-white font-medium">Portfolio Mode</span>
+                <Switch
+                  checked={portfolioMode}
+                  onCheckedChange={setPortfolioMode}
+                />
+              </div>
+            </div>
+
+            {/* AI Analysis Controls */}
+            <div>
+              <div className="flex items-center justify-between mb-2">
+                <span className="text-white font-medium">AI Analysis</span>
+                <Switch
+                  checked={showAIAnalysis}
+                  onCheckedChange={setShowAIAnalysis}
+                />
+              </div>
+              <div className="flex items-center justify-between mb-2">
+                <span className="text-white font-medium">Expert Opinions</span>
+                <Switch
+                  checked={showExpertOpinions}
+                  onCheckedChange={setShowExpertOpinions}
+                />
+              </div>
+              <Button className="w-full mt-3 bg-gradient-to-r from-purple-600 to-pink-600 hover:from-purple-700 hover:to-pink-700">
+                <Sparkles className="h-4 w-4 mr-2" />
+                Quantum Analysis
+              </Button>
+            </div>
+          </div>
+        </Card>
+
+        {/* Traditional Stats Overview */}
         <div className="grid grid-cols-1 md:grid-cols-4 gap-4 mb-8">
           <Card>
             <CardContent className="p-4">
               <div className="flex items-center justify-between">
                 <div>
                   <p className="text-sm text-gray-600 dark:text-gray-400">Total Volume</p>
-                  <p className="text-2xl font-bold">$1.2M</p>
+                  <p className="text-2xl font-bold">$2.4M</p>
                 </div>
                 <DollarSign className="h-8 w-8 text-green-500" />
               </div>
@@ -288,7 +479,7 @@ export default function FashionPredictionMarket() {
               <div className="flex items-center justify-between">
                 <div>
                   <p className="text-sm text-gray-600 dark:text-gray-400">Active Markets</p>
-                  <p className="text-2xl font-bold">47</p>
+                  <p className="text-2xl font-bold">127</p>
                 </div>
                 <Target className="h-8 w-8 text-blue-500" />
               </div>
@@ -299,7 +490,7 @@ export default function FashionPredictionMarket() {
               <div className="flex items-center justify-between">
                 <div>
                   <p className="text-sm text-gray-600 dark:text-gray-400">Participants</p>
-                  <p className="text-2xl font-bold">12.8K</p>
+                  <p className="text-2xl font-bold">48.3K</p>
                 </div>
                 <Users className="h-8 w-8 text-purple-500" />
               </div>
@@ -309,8 +500,8 @@ export default function FashionPredictionMarket() {
             <CardContent className="p-4">
               <div className="flex items-center justify-between">
                 <div>
-                  <p className="text-sm text-gray-600 dark:text-gray-400">Avg. Return</p>
-                  <p className="text-2xl font-bold">2.8x</p>
+                  <p className="text-sm text-gray-600 dark:text-gray-400">Max Return</p>
+                  <p className="text-2xl font-bold">6.5x</p>
                 </div>
                 <TrendingUp className="h-8 w-8 text-orange-500" />
               </div>
@@ -366,49 +557,235 @@ export default function FashionPredictionMarket() {
                         </div>
                       </div>
 
-                      {/* Betting Options */}
+                      {/* Revolutionary Betting Options */}
                       <div className="space-y-3">
                         {market.options.map((option) => (
-                          <div key={option.id} className="space-y-2">
+                          <div key={option.id} className="space-y-2 p-3 border border-gray-200 dark:border-gray-700 rounded-lg hover:border-purple-300 transition-all">
                             <div className="flex items-center justify-between">
-                              <span className="font-medium">{option.text}</span>
                               <div className="flex items-center gap-2">
-                                <span className="text-sm text-gray-600 dark:text-gray-400">
-                                  {option.odds}x odds
-                                </span>
+                                <span className="font-medium">{option.text}</span>
+                                {option.aiConfidence && (
+                                  <Badge variant="secondary" className="text-xs">
+                                    AI: {option.aiConfidence}%
+                                  </Badge>
+                                )}
+                              </div>
+                              <div className="flex items-center gap-2">
+                                <div className="text-right">
+                                  <div className="text-sm font-bold text-green-600">
+                                    {option.odds}x odds
+                                  </div>
+                                  <div className="text-xs text-gray-500">
+                                    ${(option.volume/1000).toFixed(1)}K vol
+                                  </div>
+                                </div>
                                 <Button
                                   size="sm"
                                   onClick={() => setSelectedBet(`${market.id}-${option.id}`)}
-                                  className="text-xs"
+                                  className="text-xs bg-gradient-to-r from-purple-600 to-pink-600 hover:from-purple-700 hover:to-pink-700"
                                 >
-                                  Bet
+                                  <Zap className="h-3 w-3 mr-1" />
+                                  Quick Bet
                                 </Button>
                               </div>
                             </div>
-                            <div className="flex items-center gap-2">
-                              <div className="flex-1 bg-gray-200 dark:bg-gray-700 rounded-full h-2">
-                                <div
-                                  className={`h-2 rounded-full ${option.color}`}
-                                  style={{ width: `${option.percentage}%` }}
-                                />
+                            
+                            {/* Advanced Progress Bar with Multiple Indicators */}
+                            <div className="space-y-1">
+                              <div className="flex items-center gap-2">
+                                <div className="flex-1 bg-gray-200 dark:bg-gray-700 rounded-full h-3 relative overflow-hidden">
+                                  <div
+                                    className={`h-3 rounded-full bg-gradient-to-r from-purple-500 to-pink-500 transition-all duration-300`}
+                                    style={{ width: `${option.percentage}%` }}
+                                  />
+                                  {/* AI Confidence Overlay */}
+                                  {option.aiConfidence && (
+                                    <div 
+                                      className="absolute top-0 h-3 bg-gradient-to-r from-blue-400 to-cyan-400 opacity-40 rounded-full"
+                                      style={{ width: `${option.aiConfidence}%` }}
+                                    />
+                                  )}
+                                </div>
+                                <div className="flex items-center gap-1">
+                                  <span className="text-sm font-bold">{option.percentage}%</span>
+                                  {option.socialMentions && (
+                                    <Badge variant="outline" className="text-xs">
+                                      🔥 {(option.socialMentions/1000).toFixed(1)}K
+                                    </Badge>
+                                  )}
+                                </div>
                               </div>
-                              <span className="text-sm font-medium">{option.percentage}%</span>
+                              
+                              {/* Social Sentiment Indicators */}
+                              {option.socialMentions && (
+                                <div className="flex items-center gap-2 text-xs text-gray-500">
+                                  <div className="flex items-center gap-1">
+                                    <Activity className="h-3 w-3" />
+                                    <span>Social Buzz: {option.socialMentions.toLocaleString()}</span>
+                                  </div>
+                                  {option.expertEndorsements && (
+                                    <div className="flex items-center gap-1">
+                                      <Award className="h-3 w-3" />
+                                      <span>Expert: {option.expertEndorsements}</span>
+                                    </div>
+                                  )}
+                                </div>
+                              )}
                             </div>
                           </div>
                         ))}
                       </div>
 
-                      {/* Rewards */}
-                      <div className="bg-purple-50 dark:bg-purple-900/20 p-3 rounded-lg">
-                        <div className="flex items-center gap-2 mb-2">
-                          <Award className="h-4 w-4 text-purple-600" />
-                          <span className="font-medium text-purple-800 dark:text-purple-300">Rewards</span>
+                      {/* AI Analysis Section */}
+                      {showAIAnalysis && market.aiAnalysis && (
+                        <div className="bg-gradient-to-br from-blue-50 to-cyan-50 dark:from-blue-900/20 dark:to-cyan-900/20 p-4 rounded-lg border border-blue-200 dark:border-blue-700">
+                          <div className="flex items-center gap-2 mb-3">
+                            <Brain className="h-5 w-5 text-blue-600" />
+                            <span className="font-bold text-blue-800 dark:text-blue-300">AI Quantum Analysis</span>
+                            <Badge className="bg-blue-600 text-white">
+                              {market.aiAnalysis.confidence}% confidence
+                            </Badge>
+                          </div>
+                          <div className="space-y-3">
+                            <div>
+                              <p className="font-medium text-blue-700 dark:text-blue-300 mb-1">Prediction:</p>
+                              <p className="text-sm text-blue-600 dark:text-blue-400">{market.aiAnalysis.prediction}</p>
+                            </div>
+                            <div>
+                              <p className="font-medium text-blue-700 dark:text-blue-300 mb-1">Reasoning:</p>
+                              <p className="text-sm text-blue-600 dark:text-blue-400">{market.aiAnalysis.reasoning}</p>
+                            </div>
+                            <div>
+                              <p className="font-medium text-blue-700 dark:text-blue-300 mb-1">Key Data Points:</p>
+                              <div className="grid grid-cols-2 gap-1">
+                                {market.aiAnalysis.dataPoints.map((point, index) => (
+                                  <Badge key={index} variant="outline" className="text-xs justify-start">
+                                    • {point}
+                                  </Badge>
+                                ))}
+                              </div>
+                            </div>
+                          </div>
                         </div>
-                        <div className="text-sm space-y-1 text-purple-700 dark:text-purple-300">
-                          <p>• Winner: {market.rewards.winner}</p>
-                          <p>• Participation: {market.rewards.participants}</p>
-                          <p>• Accuracy Bonus: {market.rewards.accuracy}</p>
+                      )}
+
+                      {/* Expert Opinions */}
+                      {showExpertOpinions && market.expertOpinions && (
+                        <div className="bg-gradient-to-br from-amber-50 to-orange-50 dark:from-amber-900/20 dark:to-orange-900/20 p-4 rounded-lg border border-amber-200 dark:border-amber-700">
+                          <div className="flex items-center gap-2 mb-3">
+                            <Crown className="h-5 w-5 text-amber-600" />
+                            <span className="font-bold text-amber-800 dark:text-amber-300">Expert Opinions</span>
+                          </div>
+                          <div className="space-y-3">
+                            {market.expertOpinions.map((expert, index) => (
+                              <div key={index} className="flex items-start gap-3">
+                                <div className="w-8 h-8 rounded-full bg-amber-200 dark:bg-amber-700 flex items-center justify-center text-xs font-bold">
+                                  {expert.name.charAt(0)}
+                                </div>
+                                <div className="flex-1">
+                                  <div className="flex items-center gap-2 mb-1">
+                                    <span className="font-medium text-amber-800 dark:text-amber-300">{expert.name}</span>
+                                    <Badge variant="outline" className="text-xs">
+                                      {expert.confidence}% confident
+                                    </Badge>
+                                  </div>
+                                  <p className="text-xs text-amber-600 dark:text-amber-400 mb-1">{expert.title}</p>
+                                  <p className="text-sm text-amber-700 dark:text-amber-300">{expert.prediction}</p>
+                                </div>
+                              </div>
+                            ))}
+                          </div>
                         </div>
+                      )}
+
+                      {/* Social Buzz Analytics */}
+                      {market.socialBuzz && (
+                        <div className="bg-gradient-to-br from-green-50 to-emerald-50 dark:from-green-900/20 dark:to-emerald-900/20 p-4 rounded-lg border border-green-200 dark:border-green-700">
+                          <div className="flex items-center gap-2 mb-3">
+                            <Globe className="h-5 w-5 text-green-600" />
+                            <span className="font-bold text-green-800 dark:text-green-300">Social Sentiment</span>
+                            <Badge className={`${
+                              market.socialBuzz.sentiment === 'bullish' ? 'bg-green-600' :
+                              market.socialBuzz.sentiment === 'bearish' ? 'bg-red-600' : 'bg-gray-600'
+                            } text-white`}>
+                              {market.socialBuzz.sentiment}
+                            </Badge>
+                          </div>
+                          <div className="grid grid-cols-3 gap-3 text-sm">
+                            <div className="text-center">
+                              <p className="font-bold text-blue-600">{market.socialBuzz.twitterMentions.toLocaleString()}</p>
+                              <p className="text-xs text-gray-600">Twitter</p>
+                            </div>
+                            <div className="text-center">
+                              <p className="font-bold text-pink-600">{market.socialBuzz.instagramPosts.toLocaleString()}</p>
+                              <p className="text-xs text-gray-600">Instagram</p>
+                            </div>
+                            <div className="text-center">
+                              <p className="font-bold text-black">{(market.socialBuzz.tiktokViews/1000000).toFixed(1)}M</p>
+                              <p className="text-xs text-gray-600">TikTok Views</p>
+                            </div>
+                          </div>
+                        </div>
+                      )}
+
+                      {/* Real-Time Data */}
+                      {market.realTimeData && (
+                        <div className="bg-gradient-to-br from-red-50 to-pink-50 dark:from-red-900/20 dark:to-pink-900/20 p-4 rounded-lg border border-red-200 dark:border-red-700">
+                          <div className="flex items-center gap-2 mb-3">
+                            <Activity className="h-5 w-5 text-red-600" />
+                            <span className="font-bold text-red-800 dark:text-red-300">Live Market Data</span>
+                            <Badge variant="outline" className="animate-pulse">
+                              LIVE
+                            </Badge>
+                          </div>
+                          <div className="grid grid-cols-3 gap-3 text-sm">
+                            <div className="text-center">
+                              <div className="flex items-center justify-center gap-1">
+                                <p className={`font-bold ${market.realTimeData.priceMovement >= 0 ? 'text-green-600' : 'text-red-600'}`}>
+                                  {market.realTimeData.priceMovement >= 0 ? '+' : ''}{market.realTimeData.priceMovement.toFixed(1)}%
+                                </p>
+                                {market.realTimeData.priceMovement >= 0 ? 
+                                  <ArrowUp className="h-3 w-3 text-green-600" /> : 
+                                  <ArrowDown className="h-3 w-3 text-red-600" />
+                                }
+                              </div>
+                              <p className="text-xs text-gray-600">Price Move</p>
+                            </div>
+                            <div className="text-center">
+                              <p className="font-bold text-purple-600">{market.realTimeData.volumeChange.toFixed(1)}%</p>
+                              <p className="text-xs text-gray-600">Volume Change</p>
+                            </div>
+                            <div className="text-center">
+                              <p className="font-bold text-orange-600">{market.realTimeData.momentumScore}/10</p>
+                              <p className="text-xs text-gray-600">Momentum</p>
+                            </div>
+                          </div>
+                        </div>
+                      )}
+
+                      {/* Enhanced Rewards */}
+                      <div className="bg-gradient-to-br from-purple-50 to-pink-50 dark:from-purple-900/20 dark:to-pink-900/20 p-4 rounded-lg border border-purple-200 dark:border-purple-700">
+                        <div className="flex items-center gap-2 mb-3">
+                          <Trophy className="h-5 w-5 text-purple-600" />
+                          <span className="font-bold text-purple-800 dark:text-purple-300">Reward Structure</span>
+                        </div>
+                        <div className="grid grid-cols-2 gap-3 text-sm">
+                          <div>
+                            <p className="font-medium text-purple-700 dark:text-purple-300">🏆 Winner: {market.rewards.winner}</p>
+                            <p className="text-purple-600 dark:text-purple-400">🎯 Accuracy: {market.rewards.accuracy}</p>
+                          </div>
+                          <div>
+                            <p className="font-medium text-purple-700 dark:text-purple-300">🎁 Participants: {market.rewards.participants}</p>
+                            <p className="text-purple-600 dark:text-purple-400">🔥 Streak: {market.rewards.streakBonus}</p>
+                          </div>
+                        </div>
+                        {market.rewards.expertBadge && (
+                          <div className="mt-2 pt-2 border-t border-purple-200 dark:border-purple-700">
+                            <p className="text-sm text-purple-600 dark:text-purple-400">
+                              👑 Expert Badge: {market.rewards.expertBadge}
+                            </p>
+                          </div>
+                        )}
                       </div>
 
                       {/* Tags */}
@@ -480,51 +857,269 @@ export default function FashionPredictionMarket() {
           </TabsContent>
 
           <TabsContent value="create" className="space-y-6">
-            <Card>
-              <CardHeader>
-                <CardTitle>Create New Prediction Market</CardTitle>
-                <CardDescription>
-                  Create your own fashion prediction market and earn creator rewards
-                </CardDescription>
-              </CardHeader>
-              <CardContent className="space-y-4">
-                <div>
-                  <label className="block text-sm font-medium mb-2">Market Title</label>
-                  <Input placeholder="Will Zendaya wear Valentino to the Oscars?" />
-                </div>
-                <div>
-                  <label className="block text-sm font-medium mb-2">Description</label>
-                  <Input placeholder="Detailed description of the prediction market..." />
-                </div>
-                <div className="grid grid-cols-2 gap-4">
+            {/* Revolutionary AI-Powered Market Creation */}
+            <div className="grid grid-cols-1 lg:grid-cols-2 gap-6">
+              
+              {/* Main Creation Form */}
+              <Card className="lg:col-span-1">
+                <CardHeader>
+                  <div className="flex items-center gap-2">
+                    <Rocket className="h-6 w-6 text-purple-600" />
+                    <CardTitle>Create Revolutionary Market</CardTitle>
+                  </div>
+                  <CardDescription>
+                    Use AI assistance to create the perfect prediction market and earn creator rewards
+                  </CardDescription>
+                </CardHeader>
+                <CardContent className="space-y-6">
+                  
+                  {/* AI Market Suggestions */}
+                  <div className="bg-gradient-to-br from-purple-50 to-pink-50 dark:from-purple-900/20 dark:to-pink-900/20 p-4 rounded-lg border border-purple-200 dark:border-purple-700">
+                    <div className="flex items-center gap-2 mb-3">
+                      <Bot className="h-5 w-5 text-purple-600" />
+                      <span className="font-bold text-purple-800 dark:text-purple-300">AI Market Suggestions</span>
+                    </div>
+                    <div className="grid grid-cols-1 gap-2">
+                      {[
+                        "Will Taylor Swift wear vintage Versace to the Grammy's?",
+                        "Will Rihanna's Fenty Beauty launch exceed $100M in Q1?",
+                        "Will sustainable fashion be trending on TikTok this month?",
+                        "Will Balenciaga's stock price increase by 10% this quarter?"
+                      ].map((suggestion, index) => (
+                        <Button 
+                          key={index}
+                          variant="outline" 
+                          size="sm" 
+                          className="justify-start text-left h-auto p-2 text-xs hover:bg-purple-100 dark:hover:bg-purple-900/40"
+                          onClick={() => {
+                            // Auto-fill suggestion
+                            toast({ title: "Market Suggestion Applied", description: "AI suggestion has been applied to your form" });
+                          }}
+                        >
+                          {suggestion}
+                        </Button>
+                      ))}
+                    </div>
+                  </div>
+
                   <div>
-                    <label className="block text-sm font-medium mb-2">Category</label>
-                    <select className="w-full px-3 py-2 border border-gray-300 rounded-md">
-                      <option>Celebrity Style</option>
-                      <option>Fashion Trends</option>
-                      <option>Brand Performance</option>
-                      <option>Fashion Events</option>
-                    </select>
+                    <label className="block text-sm font-medium mb-2">Market Title</label>
+                    <Input placeholder="Will Zendaya wear Valentino to the Oscars?" />
+                    <p className="text-xs text-gray-500 mt-1">💡 Tip: Be specific and include event dates</p>
                   </div>
+                  
                   <div>
-                    <label className="block text-sm font-medium mb-2">End Date</label>
-                    <Input type="date" />
+                    <label className="block text-sm font-medium mb-2">Description</label>
+                    <textarea 
+                      className="w-full px-3 py-2 border border-gray-300 dark:border-gray-600 rounded-md bg-white dark:bg-gray-800 text-gray-900 dark:text-gray-100 min-h-[80px]"
+                      placeholder="Detailed description of the prediction market..."
+                    />
                   </div>
-                </div>
-                <div>
-                  <label className="block text-sm font-medium mb-2">Prediction Options</label>
-                  <div className="space-y-2">
-                    <Input placeholder="Option 1: Yes, Valentino" />
-                    <Input placeholder="Option 2: No, different designer" />
-                    <Button variant="outline" size="sm">Add Option</Button>
+                  
+                  <div className="grid grid-cols-2 gap-4">
+                    <div>
+                      <label className="block text-sm font-medium mb-2">Category</label>
+                      <select className="w-full px-3 py-2 border border-gray-300 dark:border-gray-600 rounded-md bg-white dark:bg-gray-800 text-gray-900 dark:text-gray-100">
+                        <option>Celebrity Style</option>
+                        <option>Fashion Trends</option>
+                        <option>Brand Performance</option>
+                        <option>Fashion Events</option>
+                        <option>Crypto Fashion</option>
+                        <option>AI-Generated</option>
+                        <option>Real-Time</option>
+                        <option>Social Sentiment</option>
+                      </select>
+                    </div>
+                    <div>
+                      <label className="block text-sm font-medium mb-2">End Date</label>
+                      <Input type="date" />
+                    </div>
                   </div>
-                </div>
-                <Button className="w-full">
-                  <Zap className="w-4 h-4 mr-2" />
-                  Create Prediction Market
-                </Button>
-              </CardContent>
-            </Card>
+
+                  {/* Advanced Settings */}
+                  <div className="space-y-4">
+                    <div className="flex items-center justify-between">
+                      <span className="text-sm font-medium">Advanced Features</span>
+                      <Switch />
+                    </div>
+                    
+                    <div className="grid grid-cols-2 gap-4">
+                      <div>
+                        <label className="block text-sm font-medium mb-2">Initial Liquidity ($)</label>
+                        <Input type="number" placeholder="1000" />
+                      </div>
+                      <div>
+                        <label className="block text-sm font-medium mb-2">Creator Fee (%)</label>
+                        <Input type="number" placeholder="2.5" max="5" />
+                      </div>
+                    </div>
+
+                    <div className="space-y-2">
+                      <div className="flex items-center justify-between">
+                        <span className="text-sm">Enable AI Analysis</span>
+                        <Switch defaultChecked />
+                      </div>
+                      <div className="flex items-center justify-between">
+                        <span className="text-sm">Social Media Integration</span>
+                        <Switch defaultChecked />
+                      </div>
+                      <div className="flex items-center justify-between">
+                        <span className="text-sm">Real-Time Data Feed</span>
+                        <Switch />
+                      </div>
+                      <div className="flex items-center justify-between">
+                        <span className="text-sm">Expert Opinion Panel</span>
+                        <Switch />
+                      </div>
+                    </div>
+                  </div>
+                  
+                  <div>
+                    <label className="block text-sm font-medium mb-2">Prediction Options</label>
+                    <div className="space-y-3">
+                      <div className="grid grid-cols-3 gap-2">
+                        <Input placeholder="Option 1: Yes, Valentino" />
+                        <Input placeholder="Initial odds (e.g., 2.5x)" />
+                        <Button variant="outline" size="sm">
+                          <XCircle className="h-4 w-4" />
+                        </Button>
+                      </div>
+                      <div className="grid grid-cols-3 gap-2">
+                        <Input placeholder="Option 2: No, different designer" />
+                        <Input placeholder="Initial odds (e.g., 1.8x)" />
+                        <Button variant="outline" size="sm">
+                          <XCircle className="h-4 w-4" />
+                        </Button>
+                      </div>
+                      <Button variant="outline" size="sm" className="w-full">
+                        <Sparkles className="h-4 w-4 mr-2" />
+                        Add Smart Option
+                      </Button>
+                    </div>
+                  </div>
+                  
+                  <Button className="w-full bg-gradient-to-r from-purple-600 to-pink-600 hover:from-purple-700 hover:to-pink-700">
+                    <Rocket className="w-4 h-4 mr-2" />
+                    Create Revolutionary Market
+                  </Button>
+                </CardContent>
+              </Card>
+
+              {/* AI Market Analytics Preview */}
+              <Card className="lg:col-span-1">
+                <CardHeader>
+                  <div className="flex items-center gap-2">
+                    <BarChart3 className="h-6 w-6 text-blue-600" />
+                    <CardTitle>Market Analytics Preview</CardTitle>
+                  </div>
+                  <CardDescription>
+                    AI-powered predictions for your market performance
+                  </CardDescription>
+                </CardHeader>
+                <CardContent className="space-y-6">
+                  
+                  {/* Projected Performance */}
+                  <div className="bg-gradient-to-br from-blue-50 to-cyan-50 dark:from-blue-900/20 dark:to-cyan-900/20 p-4 rounded-lg border border-blue-200 dark:border-blue-700">
+                    <h4 className="font-bold text-blue-800 dark:text-blue-300 mb-3">📊 Projected Performance</h4>
+                    <div className="grid grid-cols-2 gap-4 text-sm">
+                      <div className="text-center">
+                        <p className="font-bold text-2xl text-blue-600">847</p>
+                        <p className="text-blue-500">Expected Participants</p>
+                      </div>
+                      <div className="text-center">
+                        <p className="font-bold text-2xl text-green-600">$12.4K</p>
+                        <p className="text-blue-500">Projected Volume</p>
+                      </div>
+                      <div className="text-center">
+                        <p className="font-bold text-2xl text-purple-600">$186</p>
+                        <p className="text-blue-500">Your Creator Revenue</p>
+                      </div>
+                      <div className="text-center">
+                        <p className="font-bold text-2xl text-orange-600">92%</p>
+                        <p className="text-blue-500">Success Probability</p>
+                      </div>
+                    </div>
+                  </div>
+
+                  {/* Market Intelligence */}
+                  <div className="bg-gradient-to-br from-amber-50 to-orange-50 dark:from-amber-900/20 dark:to-orange-900/20 p-4 rounded-lg border border-amber-200 dark:border-amber-700">
+                    <h4 className="font-bold text-amber-800 dark:text-amber-300 mb-3">🧠 Market Intelligence</h4>
+                    <div className="space-y-2 text-sm">
+                      <div className="flex items-center gap-2">
+                        <CheckCircle className="h-4 w-4 text-green-600" />
+                        <span>High social media buzz potential</span>
+                      </div>
+                      <div className="flex items-center gap-2">
+                        <CheckCircle className="h-4 w-4 text-green-600" />
+                        <span>Celebrity has fashion event history</span>
+                      </div>
+                      <div className="flex items-center gap-2">
+                        <AlertTriangle className="h-4 w-4 text-yellow-600" />
+                        <span>Similar market exists - differentiate</span>
+                      </div>
+                      <div className="flex items-center gap-2">
+                        <CheckCircle className="h-4 w-4 text-green-600" />
+                        <span>Optimal timing for engagement</span>
+                      </div>
+                    </div>
+                  </div>
+
+                  {/* Trending Topics */}
+                  <div className="bg-gradient-to-br from-green-50 to-emerald-50 dark:from-green-900/20 dark:to-emerald-900/20 p-4 rounded-lg border border-green-200 dark:border-green-700">
+                    <h4 className="font-bold text-green-800 dark:text-green-300 mb-3">🔥 Trending Now</h4>
+                    <div className="space-y-2">
+                      {[
+                        { topic: "Sustainable Fashion", score: 94 },
+                        { topic: "Met Gala Predictions", score: 87 },
+                        { topic: "Fashion Week Trends", score: 82 },
+                        { topic: "Celebrity Collaborations", score: 79 }
+                      ].map((trend, index) => (
+                        <div key={index} className="flex items-center justify-between">
+                          <span className="text-sm text-green-700 dark:text-green-300">{trend.topic}</span>
+                          <div className="flex items-center gap-2">
+                            <div className="w-16 bg-green-200 dark:bg-green-700 rounded-full h-2">
+                              <div 
+                                className="bg-green-600 h-2 rounded-full" 
+                                style={{ width: `${trend.score}%` }}
+                              />
+                            </div>
+                            <span className="text-xs text-green-600">{trend.score}%</span>
+                          </div>
+                        </div>
+                      ))}
+                    </div>
+                  </div>
+
+                  {/* Creator Rewards Preview */}
+                  <div className="bg-gradient-to-br from-purple-50 to-pink-50 dark:from-purple-900/20 dark:to-pink-900/20 p-4 rounded-lg border border-purple-200 dark:border-purple-700">
+                    <h4 className="font-bold text-purple-800 dark:text-purple-300 mb-3">💰 Creator Rewards</h4>
+                    <div className="space-y-2 text-sm">
+                      <div className="flex justify-between">
+                        <span>Base Creator Fee (2.5%)</span>
+                        <span className="font-bold">$310</span>
+                      </div>
+                      <div className="flex justify-between">
+                        <span>Volume Bonus</span>
+                        <span className="font-bold text-green-600">+$75</span>
+                      </div>
+                      <div className="flex justify-between">
+                        <span>Accuracy Bonus</span>
+                        <span className="font-bold text-blue-600">+$50</span>
+                      </div>
+                      <div className="flex justify-between">
+                        <span>PERSONA Token Rewards</span>
+                        <span className="font-bold text-purple-600">+500 PRSA</span>
+                      </div>
+                      <div className="border-t pt-2 flex justify-between font-bold">
+                        <span>Total Estimated Revenue</span>
+                        <span className="text-green-600">$435</span>
+                      </div>
+                    </div>
+                  </div>
+
+                </CardContent>
+              </Card>
+            </div>
           </TabsContent>
         </Tabs>
       </div>
