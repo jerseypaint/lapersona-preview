@@ -189,7 +189,7 @@ export default function ProductGifting() {
     <div className="min-h-screen bg-gray-50 dark:bg-gray-900">
       <div className="container mx-auto px-4 py-8">
         {/* Header */}
-        <div className="bg-gradient-to-r from-pink-500 to-purple-600 rounded-xl p-8 mb-8 text-white">
+        <div className="bg-black rounded-xl p-8 mb-8 text-white">
           <div className="flex items-center gap-3 mb-4">
             <Gift className="h-10 w-10" />
             <h1 className="text-4xl font-bold">Product Gifting Marketplace</h1>
@@ -323,7 +323,7 @@ export default function ProductGifting() {
                   <CardHeader>
                     <div className="flex items-start justify-between">
                       <div className="flex items-center gap-3">
-                        <div className="w-12 h-12 rounded-full bg-gradient-to-r from-pink-500 to-purple-600 flex items-center justify-center text-white font-bold text-lg">
+                        <div className="w-12 h-12 rounded-full bg-black flex items-center justify-center text-white font-bold text-lg">
                           {campaign.brandLogo}
                         </div>
                         <div>
@@ -396,7 +396,7 @@ export default function ProductGifting() {
                       <Button 
                         size="sm" 
                         onClick={() => handleApply(campaign)}
-                        className="bg-gradient-to-r from-pink-500 to-purple-600 hover:from-pink-600 hover:to-purple-700"
+                        className="bg-black hover:bg-gray-800 text-white"
                       >
                         Apply
                       </Button>
@@ -459,7 +459,7 @@ export default function ProductGifting() {
                     <div key={application.id} className="p-4 border rounded-lg space-y-3">
                       <div className="flex items-center justify-between">
                         <div className="flex items-center gap-3">
-                          <div className="w-10 h-10 rounded-full bg-gradient-to-r from-pink-500 to-purple-600 flex items-center justify-center text-white font-bold text-sm">
+                          <div className="w-10 h-10 rounded-full bg-black flex items-center justify-center text-white font-bold text-sm">
                             {campaign.brandLogo}
                           </div>
                           <div>
