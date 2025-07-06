@@ -252,18 +252,18 @@ export default function FashionCreatorMarketplace() {
   return (
     <div className="min-h-screen bg-gray-50 dark:bg-gray-900">
       {/* Header */}
-      <div className="bg-gradient-to-r from-purple-600 to-pink-600 text-white p-8">
+      <div className="bg-black text-white p-8">
         <div className="max-w-7xl mx-auto">
           <div className="flex items-center justify-between mb-6">
             <div>
               <h1 className="text-4xl font-bold mb-2">Fashion Creator Marketplace</h1>
-              <p className="text-xl text-purple-100">
+              <p className="text-xl text-gray-300">
                 Connect with luxury brands, earn premium rates, and grow your fashion influence
               </p>
             </div>
             <div className="text-right">
               <div className="text-3xl font-bold">$2.5M+</div>
-              <div className="text-purple-100">Paid to Creators</div>
+              <div className="text-gray-300">Paid to Creators</div>
             </div>
           </div>
           
@@ -273,7 +273,7 @@ export default function FashionCreatorMarketplace() {
               <CardContent className="p-4">
                 <div className="flex items-center justify-between">
                   <div>
-                    <p className="text-purple-100 text-sm">Active Campaigns</p>
+                    <p className="text-gray-300 text-sm">Active Campaigns</p>
                     <p className="text-2xl font-bold text-white">847</p>
                   </div>
                   <Briefcase className="h-8 w-8 text-white/80" />
@@ -285,7 +285,7 @@ export default function FashionCreatorMarketplace() {
               <CardContent className="p-4">
                 <div className="flex items-center justify-between">
                   <div>
-                    <p className="text-purple-100 text-sm">Verified Brands</p>
+                    <p className="text-gray-300 text-sm">Verified Brands</p>
                     <p className="text-2xl font-bold text-white">350+</p>
                   </div>
                   <Verified className="h-8 w-8 text-white/80" />
@@ -297,7 +297,7 @@ export default function FashionCreatorMarketplace() {
               <CardContent className="p-4">
                 <div className="flex items-center justify-between">
                   <div>
-                    <p className="text-purple-100 text-sm">Avg Commission</p>
+                    <p className="text-gray-300 text-sm">Avg Commission</p>
                     <p className="text-2xl font-bold text-white">22%</p>
                   </div>
                   <Percent className="h-8 w-8 text-white/80" />
@@ -309,7 +309,7 @@ export default function FashionCreatorMarketplace() {
               <CardContent className="p-4">
                 <div className="flex items-center justify-between">
                   <div>
-                    <p className="text-purple-100 text-sm">Success Rate</p>
+                    <p className="text-gray-300 text-sm">Success Rate</p>
                     <p className="text-2xl font-bold text-white">94%</p>
                   </div>
                   <Trophy className="h-8 w-8 text-white/80" />
