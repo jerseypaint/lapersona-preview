@@ -422,7 +422,7 @@ export default function FashionCreatorMarketplace() {
                     <CardHeader>
                       <div className="flex items-start justify-between">
                         <div className="flex items-center gap-3">
-                          <div className="w-12 h-12 rounded-full bg-gradient-to-r from-purple-600 to-pink-600 flex items-center justify-center text-white font-bold">
+                          <div className="w-12 h-12 rounded-full bg-black flex items-center justify-center text-white font-bold">
                             {campaign.brandLogo}
                           </div>
                           <div>
@@ -503,7 +503,7 @@ export default function FashionCreatorMarketplace() {
                         <Button 
                           size="sm" 
                           onClick={() => handleApplyCampaign(campaign)}
-                          className="bg-gradient-to-r from-purple-600 to-pink-600 hover:from-purple-700 hover:to-pink-700"
+                          className="bg-black hover:bg-gray-800 text-white"
                         >
                           Apply Now
                         </Button>
