@@ -77,6 +77,7 @@ const WatchParties = lazy(() => import("@/pages/watch-parties"));
 const FashionConfessions = lazy(() => import("@/pages/fashion-confessions"));
 const FashionPredictionMarket = lazy(() => import("@/pages/fashion-prediction-market"));
 const FashionCreatorMarketplace = lazy(() => import("@/pages/fashion-creator-marketplace"));
+const ProductGifting = lazy(() => import("@/pages/product-gifting"));
 
 // Loading component for Suspense
 const LoadingSpinner = () => (
@@ -185,6 +186,7 @@ function Router() {
           <Route path="/fashion-confessions" component={FashionConfessions} />
           <Route path="/fashion-prediction-market" component={FashionPredictionMarket} />
           <Route path="/fashion-creator-marketplace" component={FashionCreatorMarketplace} />
+          <Route path="/product-gifting" component={ProductGifting} />
           <Route path="/membership" component={Membership} />
           <Route component={NotFound} />
           </Switch>

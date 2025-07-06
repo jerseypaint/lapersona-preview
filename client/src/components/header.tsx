@@ -102,6 +102,7 @@ export default function Header({ onSearch }: HeaderProps) {
     "Business Tools": [
       { name: "Creator Studio", path: "/creator-upload" },
       { name: "Fashion Creator Marketplace", path: "/fashion-creator-marketplace" },
+      { name: "Product Gifting", path: "/product-gifting" },
       { name: "Fashion Jobs", path: "/fashion-jobs" },
       { name: "Model Agency", path: "/model-agency" },
       { name: "Creator Exchange", path: "/brand-creator-marketplace" },
