@@ -3800,5 +3800,186 @@ export async function registerRoutes(app: Express): Promise<Server> {
     }
   });
 
+  // Creative Director Portfolio API Routes
+  app.get("/api/creative-director/profile/:userId", async (req, res) => {
+    try {
+      const { userId } = req.params;
+      
+      // Mock creative director profile
+      const profile = {
+        id: 1,
+        userId: parseInt(userId),
+        name: "Isabella Martinez",
+        title: "Senior Creative Director",
+        bio: "Award-winning creative director with 15+ years of experience leading campaigns for luxury fashion houses. Specialized in brand transformation and digital innovation.",
+        avatar: "https://images.unsplash.com/photo-1573496359142-b8d87734a5a2?w=400&h=400&fit=crop",
+        portfolio: "https://portfolio.example.com",
+        linkedin: "https://linkedin.com/in/example",
+        instagram: "@creativedirector",
+        experience: [
+          {
+            role: "Creative Director",
+            company: "Balenciaga",
+            period: "2020-Present"
+          },
+          {
+            role: "Senior Art Director", 
+            company: "Louis Vuitton",
+            period: "2016-2020"
+          }
+        ],
+        skills: ["Brand Strategy", "Campaign Direction", "Digital Innovation", "Team Leadership"],
+        awards: ["Cannes Lions Gold", "CFDA Fashion Award", "D&AD Pencil"],
+        verified: true,
+        createdAt: new Date("2023-01-15"),
+        updatedAt: new Date()
+      };
+      
+      res.json(profile);
+    } catch (error) {
+      console.error("Error fetching creative director profile:", error);
+      res.status(500).json({ error: "Failed to fetch profile" });
+    }
+  });
+
+  app.get("/api/creative-director/submissions", async (req, res) => {
+    try {
+      const { status, brandId, userId } = req.query;
+      
+      // Mock submissions data
+      const submissions = [
+        {
+          id: 1,
+          userId: 1,
+          title: "Reinventing Heritage: A Modern Take on Classic Luxury",
+          description: "A bold campaign concept that bridges timeless elegance with contemporary digital culture, targeting Gen Z luxury consumers.",
+          campaignType: "Brand Transformation",
+          videoUrl: "https://vimeo.com/example1",
+          images: [
+            "https://images.unsplash.com/photo-1558769132-cb1aea458c5e?w=800&h=600&fit=crop",
+            "https://images.unsplash.com/photo-1515372039744-b8f02a3ae446?w=800&h=600&fit=crop"
+          ],
+          budget: "$500,000 - $1M",
+          timeline: "6 months",
+          targetBrands: ["Balenciaga", "Off-White", "Bottega Veneta"],
+          status: "pending",
+          views: 342,
+          likes: 45,
+          createdAt: new Date(Date.now() - 7 * 24 * 60 * 60 * 1000)
+        },
+        {
+          id: 2,
+          userId: 1,
+          title: "Sustainable Luxury: The Future of Fashion",
+          description: "An innovative campaign focusing on eco-consciousness without compromising luxury appeal.",
+          campaignType: "Sustainability Campaign",
+          videoUrl: "https://vimeo.com/example2",
+          images: [
+            "https://images.unsplash.com/photo-1490481651871-ab68de25d43d?w=800&h=600&fit=crop"
+          ],
+          budget: "$250,000 - $500,000",
+          timeline: "4 months",
+          targetBrands: ["Stella McCartney", "Reformation"],
+          status: "reviewed",
+          views: 567,
+          likes: 89,
+          createdAt: new Date(Date.now() - 14 * 24 * 60 * 60 * 1000)
+        }
+      ];
+      
+      res.json(submissions);
+    } catch (error) {
+      console.error("Error fetching submissions:", error);
+      res.status(500).json({ error: "Failed to fetch submissions" });
+    }
+  });
+
+  app.post("/api/creative-director/submissions", async (req, res) => {
+    try {
+      const submission = req.body;
+      
+      const newSubmission = {
+        id: Date.now(),
+        ...submission,
+        status: "pending",
+        views: 0,
+        likes: 0,
+        createdAt: new Date()
+      };
+      
+      res.json(newSubmission);
+    } catch (error) {
+      console.error("Error creating submission:", error);
+      res.status(500).json({ error: "Failed to create submission" });
+    }
+  });
+
+  app.put("/api/creative-director/submissions/:id", async (req, res) => {
+    try {
+      const { id } = req.params;
+      const updates = req.body;
+      
+      const updatedSubmission = {
+        id: parseInt(id),
+        ...updates,
+        updatedAt: new Date()
+      };
+      
+      res.json(updatedSubmission);
+    } catch (error) {
+      console.error("Error updating submission:", error);
+      res.status(500).json({ error: "Failed to update submission" });
+    }
+  });
+
+  app.post("/api/creative-director/submissions/:id/review", async (req, res) => {
+    try {
+      const { id } = req.params;
+      const { brandId, feedback, rating, interested } = req.body;
+      
+      const review = {
+        id: Date.now(),
+        submissionId: parseInt(id),
+        brandId,
+        feedback,
+        rating,
+        interested,
+        reviewedBy: "Brand Representative",
+        createdAt: new Date()
+      };
+      
+      res.json(review);
+    } catch (error) {
+      console.error("Error creating review:", error);
+      res.status(500).json({ error: "Failed to create review" });
+    }
+  });
+
+  app.get("/api/creative-director/submissions/:id/reviews", async (req, res) => {
+    try {
+      const { id } = req.params;
+      
+      // Mock reviews data
+      const reviews = [
+        {
+          id: 1,
+          submissionId: parseInt(id),
+          brandId: 1,
+          brandName: "Balenciaga",
+          feedback: "Impressive creative vision that aligns with our brand evolution strategy. Would love to discuss further.",
+          rating: 5,
+          interested: true,
+          reviewedBy: "Creative Team Lead",
+          createdAt: new Date(Date.now() - 2 * 24 * 60 * 60 * 1000)
+        }
+      ];
+      
+      res.json(reviews);
+    } catch (error) {
+      console.error("Error fetching reviews:", error);
+      res.status(500).json({ error: "Failed to fetch reviews" });
+    }
+  });
+
   return httpServer;
 }

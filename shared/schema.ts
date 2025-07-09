@@ -579,3 +579,60 @@ export type WholesaleQuoteRequest = {
   };
   notes?: string;
 };
+
+// Creative Director Portfolio schemas
+export const creativeDirectorProfiles = pgTable("creative_director_profiles", {
+  id: serial("id").primaryKey(),
+  userId: varchar("user_id", { length: 255 }).references(() => users.id).unique().notNull(),
+  name: text("name").notNull(),
+  portfolio_url: text("portfolio_url"),
+  bio: text("bio"),
+  specialties: text("specialties").array(),
+  years_experience: integer("years_experience"),
+  location: text("location"),
+  verified: boolean("verified").default(false),
+  createdAt: timestamp("created_at").defaultNow(),
+  updatedAt: timestamp("updated_at").defaultNow(),
+});
+
+export const creativeSubmissions = pgTable("creative_submissions", {
+  id: serial("id").primaryKey(),
+  directorId: integer("director_id").references(() => creativeDirectorProfiles.id).notNull(),
+  title: text("title").notNull(),
+  type: text("type").notNull(), // 'video', 'design', 'campaign'
+  description: text("description").notNull(),
+  video_url: text("video_url"),
+  design_urls: text("design_urls").array(),
+  target_brands: text("target_brands").array(),
+  campaign_budget: text("campaign_budget"),
+  duration: text("duration"),
+  status: text("status").default("pending"), // pending, reviewed, shortlisted, hired
+  views: integer("views").default(0),
+  likes: integer("likes").default(0),
+  brandInterest: text("brand_interest").array(), // brands that showed interest
+  createdAt: timestamp("created_at").defaultNow(),
+});
+
+export const brandReviews = pgTable("brand_reviews", {
+  id: serial("id").primaryKey(),
+  submissionId: integer("submission_id").references(() => creativeSubmissions.id).notNull(),
+  brandId: integer("brand_id").references(() => brands.id).notNull(),
+  reviewerName: text("reviewer_name"),
+  rating: integer("rating"),
+  feedback: text("feedback"),
+  interested: boolean("interested").default(false),
+  createdAt: timestamp("created_at").defaultNow(),
+});
+
+// Insert schemas for creative director tables
+export const insertCreativeDirectorProfileSchema = createInsertSchema(creativeDirectorProfiles).omit({ id: true, createdAt: true, updatedAt: true });
+export const insertCreativeSubmissionSchema = createInsertSchema(creativeSubmissions).omit({ id: true, createdAt: true });
+export const insertBrandReviewSchema = createInsertSchema(brandReviews).omit({ id: true, createdAt: true });
+
+// Types for creative director tables
+export type CreativeDirectorProfile = typeof creativeDirectorProfiles.$inferSelect;
+export type InsertCreativeDirectorProfile = z.infer<typeof insertCreativeDirectorProfileSchema>;
+export type CreativeSubmission = typeof creativeSubmissions.$inferSelect;
+export type InsertCreativeSubmission = z.infer<typeof insertCreativeSubmissionSchema>;
+export type BrandReview = typeof brandReviews.$inferSelect;
+export type InsertBrandReview = z.infer<typeof insertBrandReviewSchema>;

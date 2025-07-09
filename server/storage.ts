@@ -99,6 +99,17 @@ export interface IStorage {
   // Price Tracking
   updateProductPrices(): Promise<void>;
   getPriceHistory(productRetailerId: number): Promise<Array<{ price: string; date: string }>>;
+
+  // Creative Director Portfolio
+  getCreativeDirectorProfile(userId: number): Promise<any | undefined>;
+  createCreativeDirectorProfile(profile: any): Promise<any>;
+  updateCreativeDirectorProfile(id: number, profile: any): Promise<any | undefined>;
+  getCreativeSubmissions(filters?: any): Promise<any[]>;
+  getCreativeSubmission(id: number): Promise<any | undefined>;
+  createCreativeSubmission(submission: any): Promise<any>;
+  updateCreativeSubmission(id: number, updates: any): Promise<any | undefined>;
+  createBrandReview(review: any): Promise<any>;
+  getSubmissionReviews(submissionId: number): Promise<any[]>;
 }
 
 export class DatabaseStorage implements IStorage {
