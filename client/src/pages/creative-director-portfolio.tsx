@@ -144,7 +144,7 @@ export default function CreativeDirectorPortfolio() {
               <Plus className="h-4 w-4 mr-2" />
               Submit Work
             </Button>
-            <Button variant="outline" className="border-white text-white hover:bg-white hover:text-black">
+            <Button variant="outline" className="border-black text-black hover:bg-black hover:text-white">
               <Award className="h-4 w-4 mr-2" />
               Get Verified
             </Button>
