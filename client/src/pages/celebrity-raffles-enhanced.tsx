@@ -317,7 +317,7 @@ export default function CelebrityRafflesEnhanced() {
   };
 
   return (
-    <div className="min-h-screen bg-black">
+    <div className="min-h-screen bg-white">
       {/* Enhanced Hero Section */}
       <div className="relative bg-gradient-to-br from-black via-purple-900 to-black text-white py-24 overflow-hidden">
         {/* Animated Background Elements */}
@@ -623,7 +623,7 @@ export default function CelebrityRafflesEnhanced() {
             {/* Results Header */}
             <div className="flex items-center justify-between mb-6">
               <div className="flex items-center gap-4">
-                <h2 className="text-2xl font-bold text-white">
+                <h2 className="text-2xl font-bold text-black">
                   {getFilteredRaffles(activeRaffles).length} Active Raffles
                 </h2>
                 <Badge className="bg-green-100 text-green-700">
@@ -798,7 +798,7 @@ export default function CelebrityRafflesEnhanced() {
             {getFilteredRaffles(activeRaffles).length === 0 && (
               <div className="text-center py-12">
                 <Search className="h-12 w-12 mx-auto text-gray-400 mb-4" />
-                <h3 className="text-xl font-semibold mb-2 text-white">No raffles found</h3>
+                <h3 className="text-xl font-semibold mb-2 text-black">No raffles found</h3>
                 <p className="text-gray-500 mb-4">Try adjusting your search or filters</p>
                 <Button onClick={() => {
                   setSearchQuery("");
@@ -816,7 +816,7 @@ export default function CelebrityRafflesEnhanced() {
           <TabsContent value="upcoming">
             <div className="text-center py-12">
               <Timer className="h-12 w-12 mx-auto text-gray-400 mb-4" />
-              <h3 className="text-xl font-semibold mb-2 text-white">Upcoming Raffles</h3>
+              <h3 className="text-xl font-semibold mb-2 text-black">Upcoming Raffles</h3>
               <p className="text-gray-500 mb-4">Get ready for these exclusive drops</p>
               <div className="grid grid-cols-1 md:grid-cols-3 gap-4 max-w-3xl mx-auto">
                 <Card className="p-4 hover:shadow-lg transition-shadow">
