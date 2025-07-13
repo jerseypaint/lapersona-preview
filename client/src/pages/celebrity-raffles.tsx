@@ -305,7 +305,7 @@ export default function CelebrityRaffles() {
       {/* Main Content */}
       <div className="container mx-auto px-4 py-8">
         {/* My Tickets Banner */}
-        <Card className="mb-8 bg-gradient-to-r from-purple-600 to-pink-600 text-white">
+        <Card className="mb-8 bg-black text-white">
           <CardContent className="p-6">
             <div className="flex items-center justify-between">
               <div className="flex items-center gap-4">
@@ -315,7 +315,7 @@ export default function CelebrityRaffles() {
                   <p className="text-3xl font-bold">{myTickets.toLocaleString()}</p>
                 </div>
               </div>
-              <Button variant="secondary" className="bg-white text-purple-600 hover:bg-gray-100">
+              <Button variant="secondary" className="bg-white text-black hover:bg-gray-100">
                 <Zap className="h-4 w-4 mr-2" />
                 Get More Entries
               </Button>
