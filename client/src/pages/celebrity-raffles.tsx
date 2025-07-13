@@ -293,7 +293,7 @@ export default function CelebrityRaffles() {
             <Button 
               onClick={() => setShowHowItWorks(true)}
               variant="outline" 
-              className="border-white text-white hover:bg-white hover:text-black"
+              className="border-black text-black hover:bg-black hover:text-white"
             >
               <Eye className="h-4 w-4 mr-2" />
               How It Works
