@@ -112,6 +112,20 @@ Preferred communication style: Simple, everyday language.
 
 ## Recent Changes
 
+✓ January 13, 2025 - Implemented Celebrity Fashion Raffles:
+  - Built transparent celebrity/influencer fashion item raffle system under Social & Community
+  - Features blockchain-verified random winner selection with complete transparency
+  - Multiple entry methods: follow social media, share content, comment, make purchases, premium membership perks
+  - Real-time entry tracking with progress bars and chance calculations
+  - Live-streamed drawings with celebrity presence for authenticity
+  - Comprehensive verification system with transaction hashes and blockchain records
+  - Past winner history with verification proofs and draw recordings
+  - Entry management system tracking user participation across all active raffles
+  - Integrated "How It Works" guide explaining transparency measures
+  - Features celebrities like Bella Hadid, A$AP Rocky, and Zendaya with authentic fashion items
+  - Values ranging from $12,000 to $45,000 with multiple winner support
+  - Zero commission model - 100% proceeds to celebrity or charity
+
 ✓ January 4, 2025 - Implemented Product Gifting Marketplace:
   - Built comprehensive product gifting platform where brands can gift products to influencers
   - Features sophisticated application system based on follower count and engagement metrics
