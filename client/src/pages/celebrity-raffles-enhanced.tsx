@@ -317,7 +317,7 @@ export default function CelebrityRafflesEnhanced() {
   };
 
   return (
-    <div className="min-h-screen bg-gray-50 dark:bg-gray-900">
+    <div className="min-h-screen bg-black">
       {/* Enhanced Hero Section */}
       <div className="relative bg-gradient-to-br from-black via-purple-900 to-black text-white py-24 overflow-hidden">
         {/* Animated Background Elements */}
@@ -784,7 +784,7 @@ export default function CelebrityRafflesEnhanced() {
                     )}
 
                     <Button 
-                      className="w-full bg-gradient-to-r from-purple-600 to-pink-600 hover:from-purple-700 hover:to-pink-700 text-white border-0 shadow-lg"
+                      className="w-full bg-black hover:bg-gray-800 text-white border-0 shadow-lg"
                       onClick={() => handleEnterRaffle(raffle)}
                     >
                       <Zap className="h-4 w-4 mr-2" />
@@ -944,7 +944,7 @@ export default function CelebrityRafflesEnhanced() {
                         <Button 
                           size="sm"
                           onClick={() => completeEntry(`Follow on ${method.platform}`, method.points)}
-                          className="bg-gradient-to-r from-purple-600 to-pink-600"
+                          className="bg-black hover:bg-gray-800 text-white"
                         >
                           Complete
                         </Button>
