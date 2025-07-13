@@ -317,9 +317,9 @@ export default function CelebrityRafflesEnhanced() {
   };
 
   return (
-    <div className="min-h-screen bg-black">
+    <div className="min-h-screen bg-white">
       {/* Enhanced Hero Section */}
-      <div className="relative bg-gradient-to-br from-black via-purple-900 to-black text-white py-24 overflow-hidden">
+      <div className="relative bg-black text-white py-24 overflow-hidden">
         {/* Animated Background Elements */}
         <div className="absolute inset-0">
           <div className="absolute top-20 left-10 w-32 h-32 bg-black/20 rounded-full animate-pulse"></div>
@@ -330,13 +330,13 @@ export default function CelebrityRafflesEnhanced() {
         <div className="container mx-auto px-4 text-center relative z-10">
           <div className="flex items-center justify-center gap-3 mb-6">
             <Crown className="h-12 w-12 text-yellow-500 animate-pulse" />
-            <h1 className="text-6xl font-bold bg-gradient-to-r from-white via-purple-200 to-pink-200 bg-clip-text text-transparent">
+            <h1 className="text-6xl font-bold text-white">
               Celebrity Fashion Raffles
             </h1>
             <Sparkles className="h-12 w-12 text-pink-500 animate-bounce" />
           </div>
           
-          <p className="text-2xl text-gray-200 mb-8 max-w-4xl mx-auto">
+          <p className="text-2xl text-gray-300 mb-8 max-w-4xl mx-auto">
             Win authentic fashion pieces from your favorite celebrities through our transparent, 
             blockchain-verified raffle system. Every draw is live-streamed for complete fairness.
           </p>
@@ -344,17 +344,17 @@ export default function CelebrityRafflesEnhanced() {
           <div className="flex items-center justify-center gap-6 mb-8 flex-wrap">
             <div className="flex items-center gap-2">
               <div className="w-3 h-3 bg-green-500 rounded-full animate-pulse"></div>
-              <span className="text-sm font-medium">LIVE DRAWS</span>
+              <span className="text-sm font-medium text-white">LIVE DRAWS</span>
             </div>
             <Badge className="bg-gradient-to-r from-purple-600 to-pink-600 text-white border-0 px-4 py-2">
               <Shield className="h-4 w-4 mr-2" />
               100% Verified Authentic
             </Badge>
-            <div className="flex items-center gap-2">
+            <div className="flex items-center gap-2 text-white">
               <Users className="h-4 w-4" />
               <span className="text-sm">{liveViewerCount.toLocaleString()} watching live</span>
             </div>
-            <div className="flex items-center gap-2">
+            <div className="flex items-center gap-2 text-white">
               <Activity className="h-4 w-4" />
               <span className="text-sm">Real-time updates</span>
             </div>
@@ -482,7 +482,7 @@ export default function CelebrityRafflesEnhanced() {
               <Camera className="h-5 w-5 mr-2" />
               Watch Live Draw
             </Button>
-            <div className="flex items-center gap-4 text-sm text-gray-300">
+            <div className="flex items-center gap-4 text-sm text-gray-200">
               <div className="flex items-center gap-1">
                 <Zap className="h-4 w-4 text-yellow-500" />
                 <span>Next draw in 2h 45m</span>
