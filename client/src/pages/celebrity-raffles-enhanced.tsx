@@ -498,47 +498,47 @@ export default function CelebrityRafflesEnhanced() {
         {/* Enhanced Stats Cards */}
         <div className="container mx-auto px-4 relative z-10 mt-12">
           <div className="grid grid-cols-1 md:grid-cols-4 gap-4">
-            <Card className="bg-white border-gray-200 hover:shadow-lg transition-shadow">
+            <Card className="bg-black/70 border-gray-700 hover:shadow-lg transition-shadow backdrop-blur-sm">
               <CardContent className="p-6 text-center">
                 <Trophy className="h-8 w-8 mx-auto mb-2 text-yellow-500" />
-                <div className="text-3xl font-bold text-black">$2.8M</div>
-                <p className="text-sm text-gray-600">Total Value Raffled</p>
+                <div className="text-3xl font-bold text-white">$2.8M</div>
+                <p className="text-sm text-gray-300">Total Value Raffled</p>
                 <div className="flex items-center justify-center gap-1 mt-2">
                   <ArrowUp className="h-3 w-3 text-green-500" />
-                  <span className="text-xs text-green-600">+12% this week</span>
+                  <span className="text-xs text-green-400">+12% this week</span>
                 </div>
               </CardContent>
             </Card>
-            <Card className="bg-white border-gray-200 hover:shadow-lg transition-shadow">
+            <Card className="bg-black/70 border-gray-700 hover:shadow-lg transition-shadow backdrop-blur-sm">
               <CardContent className="p-6 text-center">
                 <Users className="h-8 w-8 mx-auto mb-2 text-blue-500" />
-                <div className="text-3xl font-bold text-black">487K</div>
-                <p className="text-sm text-gray-600">Happy Winners</p>
+                <div className="text-3xl font-bold text-white">487K</div>
+                <p className="text-sm text-gray-300">Happy Winners</p>
                 <div className="flex items-center justify-center gap-1 mt-2">
                   <ArrowUp className="h-3 w-3 text-green-500" />
-                  <span className="text-xs text-green-600">+2.3K today</span>
+                  <span className="text-xs text-green-400">+2.3K today</span>
                 </div>
               </CardContent>
             </Card>
-            <Card className="bg-white border-gray-200 hover:shadow-lg transition-shadow">
+            <Card className="bg-black/70 border-gray-700 hover:shadow-lg transition-shadow backdrop-blur-sm">
               <CardContent className="p-6 text-center">
                 <Star className="h-8 w-8 mx-auto mb-2 text-purple-500" />
-                <div className="text-3xl font-bold text-black">234</div>
-                <p className="text-sm text-gray-600">Celebrity Partners</p>
+                <div className="text-3xl font-bold text-white">234</div>
+                <p className="text-sm text-gray-300">Celebrity Partners</p>
                 <div className="flex items-center justify-center gap-1 mt-2">
                   <ArrowUp className="h-3 w-3 text-green-500" />
-                  <span className="text-xs text-green-600">+5 this month</span>
+                  <span className="text-xs text-green-400">+5 this month</span>
                 </div>
               </CardContent>
             </Card>
-            <Card className="bg-white border-gray-200 hover:shadow-lg transition-shadow">
+            <Card className="bg-black/70 border-gray-700 hover:shadow-lg transition-shadow backdrop-blur-sm">
               <CardContent className="p-6 text-center">
                 <Shield className="h-8 w-8 mx-auto mb-2 text-green-500" />
-                <div className="text-3xl font-bold text-black">100%</div>
-                <p className="text-sm text-gray-600">Verified Authentic</p>
+                <div className="text-3xl font-bold text-white">100%</div>
+                <p className="text-sm text-gray-300">Verified Authentic</p>
                 <div className="flex items-center justify-center gap-1 mt-2">
                   <CheckCircle className="h-3 w-3 text-green-500" />
-                  <span className="text-xs text-green-600">100% success rate</span>
+                  <span className="text-xs text-green-400">100% success rate</span>
                 </div>
               </CardContent>
             </Card>
