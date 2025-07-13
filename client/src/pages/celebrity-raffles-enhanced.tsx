@@ -581,7 +581,7 @@ export default function CelebrityRafflesEnhanced() {
         {/* Enhanced Tabs */}
         <Tabs value={selectedTab} onValueChange={setSelectedTab} className="mb-8">
           <div className="flex items-center justify-between mb-6">
-            <TabsList className="bg-white shadow-sm">
+            <TabsList className="bg-white shadow-sm border border-gray-200">
               <TabsTrigger value="active" className="flex items-center gap-2">
                 <Flame className="h-4 w-4" />
                 Active Raffles
@@ -632,7 +632,7 @@ export default function CelebrityRafflesEnhanced() {
                 </Badge>
               </div>
               
-              <div className="flex items-center gap-4 text-sm text-gray-500">
+              <div className="flex items-center gap-4 text-sm text-gray-300">
                 <div className="flex items-center gap-1">
                   <DollarSign className="h-4 w-4" />
                   Total Value: ${getFilteredRaffles(activeRaffles).reduce((sum, r) => sum + parseInt(r.retailValue.replace(/[$,]/g, "")), 0).toLocaleString()}
@@ -646,7 +646,7 @@ export default function CelebrityRafflesEnhanced() {
 
             <div className={`grid gap-6 ${viewMode === "grid" ? "grid-cols-1 md:grid-cols-2 lg:grid-cols-3" : "grid-cols-1"}`}>
               {getFilteredRaffles(activeRaffles).map((raffle) => (
-                <Card key={raffle.id} className="hover:shadow-xl transition-all duration-300 relative group overflow-hidden border-0 shadow-md">
+                <Card key={raffle.id} className="bg-white hover:shadow-xl transition-all duration-300 relative group overflow-hidden border border-gray-200 shadow-md">
                   {/* Enhanced Visual Indicators */}
                   {raffle.totalEntries > 500000 && (
                     <div className="absolute top-3 left-3 z-10">
@@ -819,26 +819,26 @@ export default function CelebrityRafflesEnhanced() {
               <h3 className="text-xl font-semibold mb-2 text-white">Upcoming Raffles</h3>
               <p className="text-gray-500 mb-4">Get ready for these exclusive drops</p>
               <div className="grid grid-cols-1 md:grid-cols-3 gap-4 max-w-3xl mx-auto">
-                <Card className="p-4 hover:shadow-lg transition-shadow">
+                <Card className="bg-white p-4 hover:shadow-lg transition-shadow border border-gray-200">
                   <div className="text-3xl mb-2">👗</div>
-                  <p className="font-medium">Taylor Swift</p>
-                  <p className="text-sm text-gray-500">Eras Tour Outfits</p>
+                  <p className="font-medium text-black">Taylor Swift</p>
+                  <p className="text-sm text-gray-600">Eras Tour Outfits</p>
                   <Badge className="text-xs bg-purple-100 text-purple-700 mt-2">
                     Starts in 3 days
                   </Badge>
                 </Card>
-                <Card className="p-4 hover:shadow-lg transition-shadow">
+                <Card className="bg-white p-4 hover:shadow-lg transition-shadow border border-gray-200">
                   <div className="text-3xl mb-2">👟</div>
-                  <p className="font-medium">Travis Scott</p>
-                  <p className="text-sm text-gray-500">Cactus Jack Collection</p>
+                  <p className="font-medium text-black">Travis Scott</p>
+                  <p className="text-sm text-gray-600">Cactus Jack Collection</p>
                   <Badge className="text-xs bg-blue-100 text-blue-700 mt-2">
                     Starts in 5 days
                   </Badge>
                 </Card>
-                <Card className="p-4 hover:shadow-lg transition-shadow">
+                <Card className="bg-white p-4 hover:shadow-lg transition-shadow border border-gray-200">
                   <div className="text-3xl mb-2">👜</div>
-                  <p className="font-medium">Kylie Jenner</p>
-                  <p className="text-sm text-gray-500">Birkin Bag Collection</p>
+                  <p className="font-medium text-black">Kylie Jenner</p>
+                  <p className="text-sm text-gray-600">Birkin Bag Collection</p>
                   <Badge className="text-xs bg-green-100 text-green-700 mt-2">
                     Starts in 1 week
                   </Badge>
@@ -850,29 +850,29 @@ export default function CelebrityRafflesEnhanced() {
           <TabsContent value="ended">
             <div className="text-center py-12">
               <Trophy className="h-12 w-12 mx-auto text-yellow-500 mb-4" />
-              <h3 className="text-xl font-semibold mb-2">Past Winners</h3>
-              <p className="text-gray-500 mb-4">Celebrating our community of winners</p>
+              <h3 className="text-xl font-semibold mb-2 text-white">Past Winners</h3>
+              <p className="text-gray-300 mb-4">Celebrating our community of winners</p>
             </div>
           </TabsContent>
 
           <TabsContent value="my-entries">
-            <Card>
+            <Card className="bg-white border border-gray-200">
               <CardHeader>
-                <CardTitle className="flex items-center gap-2">
+                <CardTitle className="flex items-center gap-2 text-black">
                   <Heart className="h-5 w-5 text-red-500" />
                   Your Active Entries
                 </CardTitle>
-                <CardDescription>Track all your raffle participations and win probabilities</CardDescription>
+                <CardDescription className="text-gray-600">Track all your raffle participations and win probabilities</CardDescription>
               </CardHeader>
               <CardContent>
                 <div className="space-y-4">
                   {activeRaffles.filter(r => r.userEntries).map((raffle) => (
-                    <div key={raffle.id} className="flex items-center justify-between p-4 border rounded-lg hover:bg-gray-50 transition-colors">
+                    <div key={raffle.id} className="flex items-center justify-between p-4 border border-gray-200 rounded-lg hover:bg-gray-50 transition-colors bg-white">
                       <div className="flex items-center gap-4">
                         <div className="text-3xl">{raffle.itemImages[0]}</div>
                         <div>
-                          <h4 className="font-medium">{raffle.itemName}</h4>
-                          <p className="text-sm text-gray-500">by {raffle.celebrityName}</p>
+                          <h4 className="font-medium text-black">{raffle.itemName}</h4>
+                          <p className="text-sm text-gray-600">by {raffle.celebrityName}</p>
                           <div className="flex items-center gap-2 mt-1">
                             <Badge className="text-xs bg-green-100 text-green-700">
                               <Clock className="h-3 w-3 mr-1" />
@@ -883,7 +883,7 @@ export default function CelebrityRafflesEnhanced() {
                       </div>
                       <div className="text-right">
                         <p className="font-bold text-lg text-purple-600">{raffle.userEntries} entries</p>
-                        <p className="text-sm text-gray-500">
+                        <p className="text-sm text-gray-600">
                           {((raffle.userEntries! / raffle.totalEntries) * 100).toFixed(3)}% chance
                         </p>
                         <div className="flex items-center gap-1 mt-1">
