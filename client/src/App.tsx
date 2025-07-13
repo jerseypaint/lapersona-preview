@@ -192,6 +192,7 @@ function Router() {
           <Route path="/product-gifting" component={ProductGifting} />
           <Route path="/creative-director-portfolio" component={CreativeDirectorPortfolio} />
           <Route path="/celebrity-raffles" component={CelebrityRafflesEnhanced} />
+          <Route path="/celebrity-raffles-enhanced" component={CelebrityRafflesEnhanced} />
           <Route path="/membership" component={Membership} />
           <Route component={NotFound} />
           </Switch>
