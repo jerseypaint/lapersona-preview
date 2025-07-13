@@ -259,32 +259,32 @@ export default function CelebrityRaffles() {
 
           {/* Quick Stats */}
           <div className="grid grid-cols-1 md:grid-cols-4 gap-4 mt-12">
-            <Card className="bg-white/10 backdrop-blur border-white/20">
+            <Card className="bg-white border-gray-200">
               <CardContent className="p-6 text-center">
                 <Trophy className="h-8 w-8 mx-auto mb-2 text-yellow-500" />
-                <div className="text-3xl font-bold">$2.8M</div>
-                <p className="text-sm text-gray-300">Total Value Raffled</p>
+                <div className="text-3xl font-bold text-black">$2.8M</div>
+                <p className="text-sm text-gray-600">Total Value Raffled</p>
               </CardContent>
             </Card>
-            <Card className="bg-white/10 backdrop-blur border-white/20">
+            <Card className="bg-white border-gray-200">
               <CardContent className="p-6 text-center">
                 <Users className="h-8 w-8 mx-auto mb-2 text-blue-500" />
-                <div className="text-3xl font-bold">487K</div>
-                <p className="text-sm text-gray-300">Happy Winners</p>
+                <div className="text-3xl font-bold text-black">487K</div>
+                <p className="text-sm text-gray-600">Happy Winners</p>
               </CardContent>
             </Card>
-            <Card className="bg-white/10 backdrop-blur border-white/20">
+            <Card className="bg-white border-gray-200">
               <CardContent className="p-6 text-center">
                 <Star className="h-8 w-8 mx-auto mb-2 text-purple-500" />
-                <div className="text-3xl font-bold">234</div>
-                <p className="text-sm text-gray-300">Celebrity Partners</p>
+                <div className="text-3xl font-bold text-black">234</div>
+                <p className="text-sm text-gray-600">Celebrity Partners</p>
               </CardContent>
             </Card>
-            <Card className="bg-white/10 backdrop-blur border-white/20">
+            <Card className="bg-white border-gray-200">
               <CardContent className="p-6 text-center">
                 <Shield className="h-8 w-8 mx-auto mb-2 text-green-500" />
-                <div className="text-3xl font-bold">100%</div>
-                <p className="text-sm text-gray-300">Verified Authentic</p>
+                <div className="text-3xl font-bold text-black">100%</div>
+                <p className="text-sm text-gray-600">Verified Authentic</p>
               </CardContent>
             </Card>
           </div>
