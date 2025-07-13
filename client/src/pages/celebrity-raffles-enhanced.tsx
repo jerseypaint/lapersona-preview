@@ -39,7 +39,7 @@ import {
   Bell,
   Bookmark,
   Flame,
-  Lightning,
+
   Target,
   Calendar,
   MapPin,
@@ -484,7 +484,7 @@ export default function CelebrityRafflesEnhanced() {
             </Button>
             <div className="flex items-center gap-4 text-sm text-gray-300">
               <div className="flex items-center gap-1">
-                <Lightning className="h-4 w-4 text-yellow-500" />
+                <Zap className="h-4 w-4 text-yellow-500" />
                 <span>Next draw in 2h 45m</span>
               </div>
               <div className="flex items-center gap-1">
@@ -627,7 +627,7 @@ export default function CelebrityRafflesEnhanced() {
                   {getFilteredRaffles(activeRaffles).length} Active Raffles
                 </h2>
                 <Badge className="bg-green-100 text-green-700">
-                  <Lightning className="h-3 w-3 mr-1" />
+                  <Zap className="h-3 w-3 mr-1" />
                   Live
                 </Badge>
               </div>
@@ -787,7 +787,7 @@ export default function CelebrityRafflesEnhanced() {
                       className="w-full bg-gradient-to-r from-purple-600 to-pink-600 hover:from-purple-700 hover:to-pink-700 text-white border-0 shadow-lg"
                       onClick={() => handleEnterRaffle(raffle)}
                     >
-                      <Lightning className="h-4 w-4 mr-2" />
+                      <Zap className="h-4 w-4 mr-2" />
                       Enter Raffle
                     </Button>
                   </CardContent>
@@ -908,7 +908,7 @@ export default function CelebrityRafflesEnhanced() {
           <DialogContent className="max-w-2xl max-h-[90vh] overflow-y-auto">
             <DialogHeader>
               <DialogTitle className="flex items-center gap-2">
-                <Lightning className="h-5 w-5 text-yellow-500" />
+                <Zap className="h-5 w-5 text-yellow-500" />
                 Enter Raffle: {selectedRaffle.itemName}
               </DialogTitle>
               <DialogDescription>
