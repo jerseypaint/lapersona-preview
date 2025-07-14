@@ -134,7 +134,7 @@ export default function CelebrityRafflesEnhanced() {
       isVerified: true,
       itemName: "Custom Versace Gown from Met Gala 2024",
       itemDescription: "The actual gown worn to Met Gala 2024, with handwritten note",
-      itemImages: ["👗"],
+      itemImages: ["https://images.unsplash.com/photo-1566479179817-c75d2e8b8b7c?w=500&h=600&fit=crop&crop=center"],
       retailValue: "$45,000",
       totalEntries: 234891,
       maxEntries: 1000000,
@@ -167,7 +167,7 @@ export default function CelebrityRafflesEnhanced() {
       isVerified: true,
       itemName: "Custom AWGE x Needles Track Suit",
       itemDescription: "One-of-a-kind collaboration piece from personal collection",
-      itemImages: ["🧥"],
+      itemImages: ["https://images.unsplash.com/photo-1593030103066-0093718efeb9?w=500&h=600&fit=crop&crop=center"],
       retailValue: "$12,000",
       totalEntries: 756782,
       maxEntries: 500000,
@@ -200,7 +200,7 @@ export default function CelebrityRafflesEnhanced() {
       isVerified: true,
       itemName: "Euphoria Set Wardrobe Collection",
       itemDescription: "5 iconic outfits from Euphoria Season 2, with certificate of authenticity",
-      itemImages: ["✨", "👚", "👖"],
+      itemImages: ["https://images.unsplash.com/photo-1539109136881-3be0616acf4b?w=500&h=600&fit=crop&crop=center"],
       retailValue: "$25,000",
       totalEntries: 1234567,
       maxEntries: 2000000,
@@ -708,8 +708,12 @@ export default function CelebrityRafflesEnhanced() {
 
                   <CardContent className="pt-0">
                     <div className="mb-4">
-                      <div className="flex justify-center text-6xl mb-4 bg-gradient-to-br from-purple-50 to-pink-50 rounded-lg py-4">
-                        {raffle.itemImages[0]}
+                      <div className="flex justify-center mb-4 bg-gradient-to-br from-purple-50 to-pink-50 rounded-lg p-4">
+                        <img 
+                          src={raffle.itemImages[0]} 
+                          alt={raffle.itemName}
+                          className="w-full h-48 object-cover rounded-lg shadow-md"
+                        />
                       </div>
                       <h4 className="font-bold text-lg mb-2">{raffle.itemName}</h4>
                       <p className="text-sm text-gray-600 mb-4 line-clamp-2">{raffle.itemDescription}</p>
@@ -869,7 +873,13 @@ export default function CelebrityRafflesEnhanced() {
                   {activeRaffles.filter(r => r.userEntries).map((raffle) => (
                     <div key={raffle.id} className="flex items-center justify-between p-4 border border-gray-200 rounded-lg hover:bg-gray-50 transition-colors bg-white">
                       <div className="flex items-center gap-4">
-                        <div className="text-3xl">{raffle.itemImages[0]}</div>
+                        <div className="w-16 h-16 rounded-lg overflow-hidden">
+                          <img 
+                            src={raffle.itemImages[0]} 
+                            alt={raffle.itemName}
+                            className="w-full h-full object-cover"
+                          />
+                        </div>
                         <div>
                           <h4 className="font-medium text-black">{raffle.itemName}</h4>
                           <p className="text-sm text-gray-600">by {raffle.celebrityName}</p>
