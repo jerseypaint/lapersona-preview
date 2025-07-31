@@ -834,14 +834,14 @@ export default function CreatorUpload() {
                 <div className="grid grid-cols-1 lg:grid-cols-12 gap-4">
                   {/* Main Upload Area - Spans 8 columns */}
                   <div className="lg:col-span-8">
-                    <Card className="bg-gradient-to-br from-purple-900/20 to-pink-900/20 border-purple-500/30 h-full">
+                    <Card className="bg-white border-gray-200 h-full">
                       <CardContent className="p-8">
                         <div className="text-center mb-6">
-                          <h2 className="text-3xl font-bold text-white mb-2">Fashion Content Studio</h2>
-                          <p className="text-purple-300">Seamlessly upload and enhance your fashion content with AI</p>
+                          <h2 className="text-3xl font-bold text-black mb-2">Fashion Content Studio</h2>
+                          <p className="text-gray-600">Seamlessly upload and enhance your fashion content with AI</p>
                         </div>
 
-                        <div className="border-2 border-dashed border-purple-400/50 rounded-xl p-12 text-center hover:border-purple-400 transition-all duration-300 bg-black/30">
+                        <div className="border-2 border-dashed border-gray-300 rounded-xl p-12 text-center hover:border-purple-400 transition-all duration-300 bg-gray-50">
                           <input
                             ref={fileInputRef}
                             type="file"
@@ -850,9 +850,9 @@ export default function CreatorUpload() {
                             className="hidden"
                           />
                           <div className="mb-6">
-                            <Upload className="h-20 w-20 text-purple-400 mx-auto mb-4" />
-                            <h3 className="text-2xl font-bold text-white mb-3">Upload Fashion Content</h3>
-                            <p className="text-purple-200 text-lg mb-6">
+                            <Upload className="h-20 w-20 text-purple-500 mx-auto mb-4" />
+                            <h3 className="text-2xl font-bold text-black mb-3">Upload Fashion Content</h3>
+                            <p className="text-gray-600 text-lg mb-6">
                               Drop your fashion photos, videos, or content here
                             </p>
                           </div>
@@ -867,15 +867,15 @@ export default function CreatorUpload() {
                             </Button>
                             
                             <div className="grid grid-cols-3 gap-3 mt-6">
-                              <Button variant="outline" className="border-purple-400/50 text-purple-300 hover:bg-purple-900/30">
+                              <Button variant="outline" className="border-purple-400 text-purple-600 hover:bg-purple-50">
                                 <Video className="h-4 w-4 mr-2" />
                                 Video
                               </Button>
-                              <Button variant="outline" className="border-pink-400/50 text-pink-300 hover:bg-pink-900/30">
+                              <Button variant="outline" className="border-pink-400 text-pink-600 hover:bg-pink-50">
                                 <ImageIcon className="h-4 w-4 mr-2" />
                                 Photos
                               </Button>
-                              <Button variant="outline" className="border-cyan-400/50 text-cyan-300 hover:bg-cyan-900/30">
+                              <Button variant="outline" className="border-cyan-400 text-cyan-600 hover:bg-cyan-50">
                                 <Sparkles className="h-4 w-4 mr-2" />
                                 AI Create
                               </Button>
