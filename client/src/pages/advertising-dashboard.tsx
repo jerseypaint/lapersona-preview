@@ -335,7 +335,7 @@ export default function AdvertisingDashboard() {
                 </CardContent>
               </Card>
 
-              <Card className="bg-gradient-to-br from-green-900/30 to-emerald-900/30 border-green-500/30">
+              <Card className="bg-black border-white/10">
                 <CardHeader>
                   <CardTitle className="text-white">Revenue Analytics</CardTitle>
                 </CardHeader>
