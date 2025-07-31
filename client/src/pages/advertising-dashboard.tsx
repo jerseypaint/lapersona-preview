@@ -155,7 +155,7 @@ export default function AdvertisingDashboard() {
                 </CardContent>
               </Card>
 
-              <Card className="bg-gradient-to-br from-purple-500 to-pink-500 p-0.5">
+              <Card className="bg-gradient-to-br from-purple-500 to-white p-0.5">
                 <div className="bg-black rounded-lg">
                   <div className="p-6">
                     <h3 className="text-xl font-semibold text-white mb-4">Revenue Performance</h3>
