@@ -143,7 +143,7 @@ export default function UltimateFashionPlatform() {
         </div>
       </div>
 
-      {/* Stylepicks Category Navigation */}
+      {/* Category Navigation */}
       <div className="bg-gray-50 py-4">
         <div className="max-w-7xl mx-auto px-6">
           <div className="flex items-center justify-between">
@@ -318,12 +318,12 @@ export default function UltimateFashionPlatform() {
         )}
       </div>
 
-      {/* Stylepicks Creator Earnings Dashboard */}
+      {/* Creator Earnings Dashboard */}
       <div className="bg-gradient-to-r from-green-50 to-blue-50 py-12">
         <div className="max-w-7xl mx-auto px-6">
           <div className="text-center mb-8">
-            <h3 className="text-2xl font-bold text-black mb-2">Stylepicks Creator Success Stories</h3>
-            <p className="text-gray-600">Join 1,100+ Stylepicks millionaires earning from their content</p>
+            <h3 className="text-2xl font-bold text-black mb-2">Creator Success Stories</h3>
+            <p className="text-gray-600">Join 1,100+ millionaires earning from their content</p>
           </div>
           
           <div className="grid grid-cols-3 gap-8 mb-8">
@@ -335,7 +335,7 @@ export default function UltimateFashionPlatform() {
             <div className="bg-white rounded-lg p-6 text-center shadow-lg">
               <div className="w-16 h-16 bg-pink-500 text-white rounded-full mx-auto mb-4 flex items-center justify-center text-2xl font-bold">👑</div>
               <h4 className="text-3xl font-bold text-pink-600 mb-2">1,100+</h4>
-              <p className="text-gray-600 text-sm">Stylepicks millionaires created</p>
+              <p className="text-gray-600 text-sm">Millionaires created</p>
             </div>
             <div className="bg-white rounded-lg p-6 text-center shadow-lg">
               <div className="w-16 h-16 bg-blue-500 text-white rounded-full mx-auto mb-4 flex items-center justify-center text-2xl font-bold">%</div>
@@ -369,13 +369,13 @@ export default function UltimateFashionPlatform() {
           <div className="text-center mt-8">
             <Button className="bg-black text-white hover:bg-gray-800 rounded-full px-8 py-3 font-semibold">
               <DollarSign className="w-5 h-5 mr-2" />
-              Become a Stylepicks Creator
+              Become a Creator
             </Button>
           </div>
         </div>
       </div>
 
-      {/* Stylepicks Brand Partnership Dashboard */}
+      {/* Brand Partnership Dashboard */}
       <div className="bg-white py-12 border-t border-gray-200">
         <div className="max-w-7xl mx-auto px-6">
           <div className="flex items-center justify-between mb-8">
@@ -386,7 +386,7 @@ export default function UltimateFashionPlatform() {
             <div className="flex items-center space-x-4">
               <Button className="bg-blue-500 text-white hover:bg-blue-600 rounded-full px-6 py-2">
                 <Network className="w-4 h-4 mr-2" />
-                Stylepicks Connect
+                Connect
               </Button>
               <Button className="bg-green-500 text-white hover:bg-green-600 rounded-full px-6 py-2">
                 <BarChart3 className="w-4 h-4 mr-2" />
@@ -467,12 +467,12 @@ export default function UltimateFashionPlatform() {
         </div>
       </div>
 
-      {/* Footer with Stylepicks Features */}
+      {/* Footer with Features */}
       <div className="bg-gray-900 text-white py-12">
         <div className="max-w-7xl mx-auto px-6">
           <div className="grid grid-cols-4 gap-8">
             <div>
-              <h4 className="font-bold text-lg mb-4">Style<span className="text-pink-500">picks</span> Ultra</h4>
+              <h4 className="font-bold text-lg mb-4">Ultra</h4>
               <p className="text-gray-400 text-sm mb-4">The world's most advanced influencer shopping platform</p>
               <div className="flex items-center space-x-4">
                 <Badge className="bg-black text-white px-3 py-1 rounded-full text-xs">
@@ -516,7 +516,7 @@ export default function UltimateFashionPlatform() {
           </div>
           
           <div className="border-t border-gray-800 mt-8 pt-8 flex items-center justify-between">
-            <p className="text-gray-400 text-sm">© 2024 Stylepicks Ultra. All rights reserved.</p>
+            <p className="text-gray-400 text-sm">© 2024 Ultra. All rights reserved.</p>
             <div className="flex items-center space-x-6 text-sm text-gray-400">
               <p className="hover:text-white cursor-pointer">Privacy</p>
               <p className="hover:text-white cursor-pointer">Terms</p>
