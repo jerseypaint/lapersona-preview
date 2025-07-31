@@ -595,7 +595,7 @@ export default function FashionPredictionMarket() {
                               <div className="flex items-center gap-2">
                                 <div className="flex-1 bg-gray-200 dark:bg-gray-700 rounded-full h-3 relative overflow-hidden">
                                   <div
-                                    className={`h-3 rounded-full bg-gradient-to-r from-purple-500 to-pink-500 transition-all duration-300`}
+                                    className={`h-3 rounded-full bg-gradient-to-r from-white to-black transition-all duration-300`}
                                     style={{ width: `${option.percentage}%` }}
                                   />
                                   {/* AI Confidence Overlay */}
