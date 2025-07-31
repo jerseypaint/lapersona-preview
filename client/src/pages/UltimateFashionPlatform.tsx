@@ -274,7 +274,7 @@ export default function UltimateFashionPlatform() {
                 {/* Video Info */}
                 <div className="flex gap-3">
                   {/* Creator Avatar */}
-                  <div className="w-9 h-9 bg-gradient-to-br from-pink-400 to-purple-500 rounded-full flex items-center justify-center flex-shrink-0">
+                  <div className="w-9 h-9 bg-black rounded-full flex items-center justify-center flex-shrink-0">
                     <span className="text-white font-bold text-sm">
                       {outfit.celebrityName.charAt(0).toUpperCase()}
                     </span>
@@ -354,7 +354,7 @@ export default function UltimateFashionPlatform() {
               { name: '@selenagomez', earnings: '$623K', rate: '17%' }
             ].map((creator, index) => (
               <div key={creator.name} className="bg-white rounded-lg p-4 text-center shadow-md">
-                <div className="w-16 h-16 bg-gradient-to-br from-pink-400 to-purple-500 rounded-full mx-auto mb-3 flex items-center justify-center">
+                <div className="w-16 h-16 bg-black rounded-full mx-auto mb-3 flex items-center justify-center">
                   <span className="text-white font-bold text-sm">{creator.name.charAt(1).toUpperCase()}{creator.name.charAt(2).toUpperCase()}</span>
                 </div>
                 <h4 className="font-semibold text-black text-sm">{creator.name}</h4>
