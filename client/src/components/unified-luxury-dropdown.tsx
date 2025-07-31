@@ -446,10 +446,11 @@ export function UnifiedLuxuryDropdown() {
   return (
     <DropdownMenu>
       <DropdownMenuTrigger asChild>
-        <Button variant="ghost" className="h-9 px-3 text-sm font-medium flex items-center gap-2">
-          <Crown className="h-4 w-4 text-yellow-600" />
-          Luxury Collections
-          <ChevronDown className="h-3 w-3" />
+        <Button variant="ghost" className="h-auto px-0 text-sm font-medium text-gray-700 hover:text-black focus:outline-none transition-colors duration-200 tracking-wide">
+          <span className="flex items-center space-x-1">
+            <span>LUXURY COLLECTIONS</span>
+            <ChevronDown className="h-3 w-3" />
+          </span>
         </Button>
       </DropdownMenuTrigger>
       
