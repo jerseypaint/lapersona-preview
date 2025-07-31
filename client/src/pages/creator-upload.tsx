@@ -1222,15 +1222,15 @@ export default function CreatorUpload() {
                 </CardContent>
               </Card>
 
-              <Card className="bg-gradient-to-br from-green-900/30 to-emerald-900/30 border-green-500/30">
-                <CardContent className="p-6 text-center">
+              <Card className="bg-gradient-to-br from-green-500 to-emerald-500 p-0.5">
+                <div className="bg-black rounded-lg p-6 text-center">
                   <DollarSign className="h-12 w-12 text-green-400 mx-auto mb-4" />
                   <h3 className="text-2xl font-bold text-white mb-2">$11,647</h3>
                   <p className="text-green-400 mb-4">Total Monthly Revenue</p>
                   <Button className="w-full bg-white text-black hover:bg-gray-200">
                     View Detailed Report
                   </Button>
-                </CardContent>
+                </div>
               </Card>
             </div>
           </div>
