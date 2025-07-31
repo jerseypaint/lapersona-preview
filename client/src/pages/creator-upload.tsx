@@ -945,8 +945,8 @@ export default function CreatorUpload() {
                     </Card>
 
                     {/* Quick Actions */}
-                    <Card className="bg-gradient-to-br from-orange-900/30 to-yellow-900/30 border-orange-500/30">
-                      <CardContent className="p-6">
+                    <Card className="bg-gradient-to-br from-orange-500 to-yellow-500 p-0.5">
+                      <div className="bg-black rounded-lg p-6">
                         <h3 className="text-white font-bold mb-4 flex items-center gap-2">
                           <Lightning className="h-4 w-4 text-orange-400" />
                           Quick Actions
@@ -969,7 +969,7 @@ export default function CreatorUpload() {
                             Premium
                           </Button>
                         </div>
-                      </CardContent>
+                      </div>
                     </Card>
                   </div>
                 </div>
