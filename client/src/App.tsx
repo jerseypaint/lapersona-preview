@@ -83,6 +83,7 @@ const CelebrityRaffles = lazy(() => import("@/pages/celebrity-raffles"));
 const CelebrityRafflesEnhanced = lazy(() => import("@/pages/celebrity-raffles-enhanced"));
 const LuxuryCollections = lazy(() => import("@/pages/luxury-collections"));
 const MarketIntelligence = lazy(() => import("@/pages/market-intelligence"));
+const AdvertisingDashboard = lazy(() => import("@/pages/advertising-dashboard"));
 
 // Loading component for Suspense
 const LoadingSpinner = () => (
@@ -135,7 +136,7 @@ function Router() {
           {/* <Route path="/blockchain-auth" component={BlockchainAuth} /> */}
           {/* <Route path="/ai-stylist" component={AIStylist} /> */}
           {/* <Route path="/visual-item-discovery" component={VisualItemDiscovery} /> */}
-          {/* <Route path="/advertising-dashboard" component={AdvertisingDashboard} /> */}
+          <Route path="/advertising-dashboard" component={AdvertisingDashboard} />
           {/* <Route path="/subscription-checkout" component={SubscriptionCheckout} /> */}
           {/* <Route path="/live-fashion-shows" component={LiveFashionShows} /> */}
           <Route path="/market-intelligence" component={MarketIntelligence} />
