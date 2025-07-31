@@ -384,11 +384,11 @@ export default function UltimateFashionPlatform() {
               <p className="text-gray-600">Connect with 8,000+ brands • Average 16% commission</p>
             </div>
             <div className="flex items-center space-x-4">
-              <Button className="bg-blue-500 text-white hover:bg-blue-600 rounded-full px-6 py-2">
+              <Button className="bg-black text-white hover:bg-gray-800 rounded-full px-6 py-2">
                 <Network className="w-4 h-4 mr-2" />
                 Connect
               </Button>
-              <Button className="bg-green-500 text-white hover:bg-green-600 rounded-full px-6 py-2">
+              <Button className="bg-black text-white hover:bg-gray-800 rounded-full px-6 py-2">
                 <BarChart3 className="w-4 h-4 mr-2" />
                 Retail Media Network
               </Button>
