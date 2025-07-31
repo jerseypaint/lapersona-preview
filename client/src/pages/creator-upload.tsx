@@ -726,15 +726,27 @@ export default function CreatorUpload() {
 
   return (
     <div className="min-h-screen bg-black text-white">
-      {/* Ultra Header */}
-      <div className="border-b border-gray-800 bg-black/95 backdrop-blur-sm sticky top-0 z-40">
+      {/* Ultra Header with Profile Integration */}
+      <div className="border-b border-white/10 bg-black/95 backdrop-blur-sm sticky top-0 z-40">
         <div className="container mx-auto px-4 py-4">
           <div className="flex items-center justify-between">
             <div className="flex items-center gap-6">
-              <h1 className="text-3xl font-bold bg-gradient-to-r from-purple-400 via-pink-400 to-cyan-400 bg-clip-text text-transparent">
-                Ultra Creator Studio
-              </h1>
-              <div className="flex items-center gap-3">
+              {/* Profile Integration */}
+              <div className="flex items-center gap-4">
+                <div className="w-12 h-12 rounded-full bg-gradient-to-r from-purple-500 to-pink-500 p-0.5">
+                  <div className="w-full h-full rounded-full bg-black flex items-center justify-center">
+                    <span className="text-white font-bold text-lg">U</span>
+                  </div>
+                </div>
+                <div>
+                  <h1 className="text-2xl font-bold bg-gradient-to-r from-white via-purple-300 to-pink-300 bg-clip-text text-transparent">
+                    Ultra Creator Studio
+                  </h1>
+                  <p className="text-purple-300 text-sm">@fashioncreator • 45.2K followers</p>
+                </div>
+              </div>
+              
+              <div className="flex items-center gap-2">
                 {[
                   { tab: 'studio', icon: Video, label: 'Studio' },
                   { tab: 'analytics', icon: BarChart3, label: 'Analytics' },
@@ -747,10 +759,10 @@ export default function CreatorUpload() {
                     variant={activeTab === tab ? 'default' : 'ghost'}
                     size="sm"
                     onClick={() => setActiveTab(tab)}
-                    className={`${
+                    className={`transition-all duration-200 ${
                       activeTab === tab 
-                        ? 'bg-black text-white' 
-                        : 'text-gray-300 hover:bg-gray-800'
+                        ? 'bg-white text-black shadow-lg' 
+                        : 'text-white hover:bg-white/10 hover:text-purple-300'
                     }`}
                   >
                     <Icon className="h-4 w-4 mr-2" />
@@ -763,7 +775,7 @@ export default function CreatorUpload() {
             <div className="flex items-center gap-3">
               <Button
                 onClick={() => setShowCreateModal(true)}
-                className="bg-black text-white hover:bg-gray-800"
+                className="bg-gradient-to-r from-purple-600 to-pink-600 text-white hover:from-purple-700 hover:to-pink-700 shadow-lg"
               >
                 <Plus className="h-4 w-4 mr-2" />
                 Create Fashion Content
@@ -771,7 +783,7 @@ export default function CreatorUpload() {
               
               <Button
                 variant="outline"
-                className="bg-gray-800 border-gray-600 text-gray-200 hover:bg-gray-700"
+                className="border-white/20 text-white hover:bg-white/10"
               >
                 <Settings className="h-4 w-4" />
               </Button>
@@ -795,89 +807,167 @@ export default function CreatorUpload() {
               </TabsList>
 
               <TabsContent value="upload" className="space-y-6">
-                {/* Quick Stats Dashboard */}
-                <div className="grid grid-cols-2 md:grid-cols-4 lg:grid-cols-6 gap-4">
+                {/* Collage-Style Stats Dashboard */}
+                <div className="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-6 gap-3">
                   {[
-                    { icon: Eye, label: 'Views', value: '2.4M', change: '+12%', color: 'blue' },
-                    { icon: Heart, label: 'Likes', value: '186K', change: '+8%', color: 'pink' },
-                    { icon: Users, label: 'Followers', value: '45.2K', change: '+15%', color: 'green' },
-                    { icon: DollarSign, label: 'Revenue', value: '$8,247', change: '+34%', color: 'yellow' },
-                    { icon: TrendingUp, label: 'Engagement', value: '12.7%', change: '+5%', color: 'purple' },
-                    { icon: Crown, label: 'Creator Rank', value: '#47', change: '+23', color: 'orange' }
-                  ].map(({ icon: Icon, label, value, change, color }) => (
-                    <Card key={label} className="bg-gray-900 border-gray-800">
-                      <CardContent className="p-4">
+                    { icon: Eye, label: 'Views', value: '2.4M', change: '+12%', gradient: 'from-blue-500 to-cyan-500' },
+                    { icon: Heart, label: 'Likes', value: '186K', change: '+8%', gradient: 'from-pink-500 to-rose-500' },
+                    { icon: Users, label: 'Followers', value: '45.2K', change: '+15%', gradient: 'from-green-500 to-emerald-500' },
+                    { icon: DollarSign, label: 'Revenue', value: '$8,247', change: '+34%', gradient: 'from-yellow-500 to-orange-500' },
+                    { icon: TrendingUp, label: 'Engagement', value: '12.7%', change: '+5%', gradient: 'from-purple-500 to-violet-500' },
+                    { icon: Crown, label: 'Creator Rank', value: '#47', change: '+23', gradient: 'from-orange-500 to-red-500' }
+                  ].map(({ icon: Icon, label, value, change, gradient }) => (
+                    <Card key={label} className={`bg-gradient-to-br ${gradient} p-0.5 transform hover:scale-105 transition-all duration-200`}>
+                      <div className="bg-black rounded-lg p-4 h-full">
                         <div className="flex items-center justify-between mb-2">
-                          <Icon className="h-5 w-5 text-gray-400" />
-                          <span className="text-green-400 text-xs font-medium">{change}</span>
+                          <Icon className="h-5 w-5 text-white" />
+                          <span className="text-green-400 text-xs font-bold">{change}</span>
                         </div>
                         <div className="text-xl font-bold text-white">{value}</div>
-                        <div className="text-xs text-gray-400">{label}</div>
-                      </CardContent>
+                        <div className="text-xs text-gray-300 font-medium">{label}</div>
+                      </div>
                     </Card>
                   ))}
                 </div>
 
-                {/* Upload Interface */}
-                <div className="grid grid-cols-1 lg:grid-cols-3 gap-6">
-                  <Card className="lg:col-span-2 bg-gray-900 border-gray-800">
-                    <CardHeader>
-                      <CardTitle className="text-white">Create Fashion Content</CardTitle>
-                      <CardDescription>Upload and create stunning fashion content with AI assistance</CardDescription>
-                    </CardHeader>
-                    <CardContent>
-                      <div className="border-2 border-dashed border-gray-600 rounded-lg p-12 text-center hover:border-purple-400 transition-colors">
-                        <input
-                          ref={fileInputRef}
-                          type="file"
-                          accept="video/*,image/*"
-                          onChange={handleFileUpload}
-                          className="hidden"
-                        />
-                        <Upload className="h-16 w-16 text-gray-400 mx-auto mb-4" />
-                        <h3 className="text-lg font-semibold text-white mb-2">Upload Fashion Content</h3>
-                        <p className="text-gray-400 mb-4">
-                          Drag and drop or click to upload videos, images, or fashion content
-                        </p>
-                        <Button 
-                          onClick={() => fileInputRef.current?.click()}
-                          className="bg-black text-white hover:bg-gray-800"
-                        >
-                          <Upload className="h-4 w-4 mr-2" />
-                          Choose Files
-                        </Button>
-                      </div>
-                    </CardContent>
-                  </Card>
+                {/* Collage-Style Upload Interface */}
+                <div className="grid grid-cols-1 lg:grid-cols-12 gap-4">
+                  {/* Main Upload Area - Spans 8 columns */}
+                  <div className="lg:col-span-8">
+                    <Card className="bg-gradient-to-br from-purple-900/20 to-pink-900/20 border-purple-500/30 h-full">
+                      <CardContent className="p-8">
+                        <div className="text-center mb-6">
+                          <h2 className="text-3xl font-bold text-white mb-2">Fashion Content Studio</h2>
+                          <p className="text-purple-300">Seamlessly upload and enhance your fashion content with AI</p>
+                        </div>
 
-                  <div className="space-y-4">
-                    <Card className="bg-gradient-to-br from-purple-900/30 to-pink-900/30 border-purple-500/30">
-                      <CardContent className="p-6 text-center">
-                        <Rocket className="h-8 w-8 text-purple-400 mx-auto mb-3" />
-                        <h3 className="text-lg font-semibold text-white mb-2">AI-Powered Creation</h3>
-                        <p className="text-gray-300 text-sm mb-4">Let AI analyze your fashion content and suggest optimizations</p>
-                        <Button className="w-full bg-black text-white hover:bg-gray-800">
-                          Enable AI Features
-                        </Button>
+                        <div className="border-2 border-dashed border-purple-400/50 rounded-xl p-12 text-center hover:border-purple-400 transition-all duration-300 bg-black/30">
+                          <input
+                            ref={fileInputRef}
+                            type="file"
+                            accept="video/*,image/*"
+                            onChange={handleFileUpload}
+                            className="hidden"
+                          />
+                          <div className="mb-6">
+                            <Upload className="h-20 w-20 text-purple-400 mx-auto mb-4" />
+                            <h3 className="text-2xl font-bold text-white mb-3">Upload Fashion Content</h3>
+                            <p className="text-purple-200 text-lg mb-6">
+                              Drop your fashion photos, videos, or content here
+                            </p>
+                          </div>
+                          
+                          <div className="space-y-4">
+                            <Button 
+                              onClick={() => fileInputRef.current?.click()}
+                              className="bg-gradient-to-r from-purple-600 to-pink-600 text-white hover:from-purple-700 hover:to-pink-700 px-8 py-3 text-lg"
+                            >
+                              <Upload className="h-5 w-5 mr-3" />
+                              Choose Fashion Files
+                            </Button>
+                            
+                            <div className="grid grid-cols-3 gap-3 mt-6">
+                              <Button variant="outline" className="border-purple-400/50 text-purple-300 hover:bg-purple-900/30">
+                                <Video className="h-4 w-4 mr-2" />
+                                Video
+                              </Button>
+                              <Button variant="outline" className="border-pink-400/50 text-pink-300 hover:bg-pink-900/30">
+                                <ImageIcon className="h-4 w-4 mr-2" />
+                                Photos
+                              </Button>
+                              <Button variant="outline" className="border-cyan-400/50 text-cyan-300 hover:bg-cyan-900/30">
+                                <Sparkles className="h-4 w-4 mr-2" />
+                                AI Create
+                              </Button>
+                            </div>
+                          </div>
+                        </div>
+                      </CardContent>
+                    </Card>
+                  </div>
+
+                  {/* Side Panel - Spans 4 columns */}
+                  <div className="lg:col-span-4 space-y-4">
+                    {/* AI Features Card */}
+                    <Card className="bg-gradient-to-br from-cyan-900/30 to-blue-900/30 border-cyan-500/30">
+                      <CardContent className="p-6">
+                        <div className="flex items-center gap-3 mb-4">
+                          <div className="p-2 bg-cyan-500/20 rounded-lg">
+                            <Brain className="h-6 w-6 text-cyan-400" />
+                          </div>
+                          <div>
+                            <h3 className="text-lg font-bold text-white">AI Fashion Analysis</h3>
+                            <p className="text-cyan-300 text-sm">Instant fashion insights</p>
+                          </div>
+                        </div>
+                        <div className="space-y-3">
+                          <div className="flex justify-between items-center">
+                            <span className="text-white text-sm">Fashion Score</span>
+                            <span className="text-cyan-400 font-bold">94/100</span>
+                          </div>
+                          <div className="flex justify-between items-center">
+                            <span className="text-white text-sm">Trend Rating</span>
+                            <span className="text-pink-400 font-bold">89/100</span>
+                          </div>
+                          <div className="flex justify-between items-center">
+                            <span className="text-white text-sm">Monetization</span>
+                            <span className="text-green-400 font-bold">ULTRA</span>
+                          </div>
+                        </div>
                       </CardContent>
                     </Card>
 
-                    <Card className="bg-gray-900 border-gray-800">
+                    {/* Recent Fashion Content */}
+                    <Card className="bg-gradient-to-br from-gray-900/90 to-gray-800/90 border-white/10">
                       <CardContent className="p-6">
-                        <h3 className="text-white font-semibold mb-4">Recent Uploads</h3>
+                        <h3 className="text-white font-bold mb-4 flex items-center gap-2">
+                          <Clock className="h-4 w-4 text-purple-400" />
+                          Recent Fashion Content
+                        </h3>
                         <div className="space-y-3">
                           {contentFeed.slice(0, 3).map((content) => (
-                            <div key={content.id} className="flex items-center gap-3">
+                            <div key={content.id} className="flex items-center gap-3 p-2 rounded-lg hover:bg-white/5 transition-colors">
                               <div 
-                                className="w-12 h-12 rounded-lg bg-cover bg-center"
+                                className="w-12 h-12 rounded-lg bg-cover bg-center border border-white/20"
                                 style={{ backgroundImage: `url(${content.thumbnail})` }}
                               ></div>
                               <div className="flex-1">
                                 <div className="text-white text-sm font-medium truncate">{content.title}</div>
-                                <div className="text-gray-400 text-xs">{content.views} views • {content.timeAgo}</div>
+                                <div className="text-purple-300 text-xs">{content.views} views • {content.timeAgo}</div>
                               </div>
+                              <Badge className="bg-purple-600/20 text-purple-300 border-purple-500/30">
+                                {content.fashionScore}
+                              </Badge>
                             </div>
                           ))}
+                        </div>
+                      </CardContent>
+                    </Card>
+
+                    {/* Quick Actions */}
+                    <Card className="bg-gradient-to-br from-orange-900/30 to-yellow-900/30 border-orange-500/30">
+                      <CardContent className="p-6">
+                        <h3 className="text-white font-bold mb-4 flex items-center gap-2">
+                          <Lightning className="h-4 w-4 text-orange-400" />
+                          Quick Actions
+                        </h3>
+                        <div className="grid grid-cols-2 gap-2">
+                          <Button size="sm" className="bg-black/50 text-white border border-white/20 hover:bg-white/10">
+                            <Camera className="h-4 w-4 mr-2" />
+                            Live
+                          </Button>
+                          <Button size="sm" className="bg-black/50 text-white border border-white/20 hover:bg-white/10">
+                            <Mic className="h-4 w-4 mr-2" />
+                            Record
+                          </Button>
+                          <Button size="sm" className="bg-black/50 text-white border border-white/20 hover:bg-white/10">
+                            <Sparkles className="h-4 w-4 mr-2" />
+                            AI Edit
+                          </Button>
+                          <Button size="sm" className="bg-black/50 text-white border border-white/20 hover:bg-white/10">
+                            <Crown className="h-4 w-4 mr-2" />
+                            Premium
+                          </Button>
                         </div>
                       </CardContent>
                     </Card>
@@ -886,17 +976,43 @@ export default function CreatorUpload() {
               </TabsContent>
 
               <TabsContent value="trending" className="space-y-6">
-                <div className="flex items-center justify-between">
-                  <h2 className="text-2xl font-bold text-white">Trending Fashion Content</h2>
+                <div className="flex items-center justify-between mb-6">
+                  <div>
+                    <h2 className="text-3xl font-bold bg-gradient-to-r from-white via-pink-300 to-purple-300 bg-clip-text text-transparent">
+                      Trending Fashion Content
+                    </h2>
+                    <p className="text-purple-300 mt-2">Discover what's hot in fashion right now</p>
+                  </div>
                   <div className="flex items-center gap-2">
-                    <Button variant="outline" size="sm" className="bg-gray-800 border-gray-600 text-gray-200">
+                    <Button variant="outline" size="sm" className="border-white/20 text-white hover:bg-white/10">
                       <Filter className="h-4 w-4 mr-2" />
                       Filter
                     </Button>
+                    <Button variant="outline" size="sm" className="border-white/20 text-white hover:bg-white/10">
+                      <TrendingUp className="h-4 w-4 mr-2" />
+                      Trends
+                    </Button>
                   </div>
                 </div>
+
+                {/* Trending Categories Banner */}
+                <div className="grid grid-cols-2 md:grid-cols-4 gap-4 mb-8">
+                  {[
+                    { name: 'Y2K Revival', trend: '+340%', color: 'from-pink-500 to-purple-500' },
+                    { name: 'Sustainable Fashion', trend: '+245%', color: 'from-green-500 to-emerald-500' },
+                    { name: 'Luxury Streetwear', trend: '+189%', color: 'from-yellow-500 to-orange-500' },
+                    { name: 'Minimalist Chic', trend: '+156%', color: 'from-blue-500 to-cyan-500' }
+                  ].map((category) => (
+                    <Card key={category.name} className={`bg-gradient-to-r ${category.color} p-0.5`}>
+                      <div className="bg-black rounded-lg p-4 text-center">
+                        <h3 className="text-white font-bold text-sm">{category.name}</h3>
+                        <p className="text-green-400 text-xs font-bold mt-1">{category.trend}</p>
+                      </div>
+                    </Card>
+                  ))}
+                </div>
                 
-                <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-6">
+                <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-4">
                   {contentFeed.map((content) => (
                     <ContentCard key={content.id} content={content} />
                   ))}
@@ -904,54 +1020,123 @@ export default function CreatorUpload() {
               </TabsContent>
 
               <TabsContent value="templates" className="space-y-6">
-                <h2 className="text-2xl font-bold text-white">Fashion Content Templates</h2>
-                <p className="text-gray-400">Pre-designed templates optimized for fashion content</p>
-                
-                <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+                <div className="text-center mb-8">
+                  <h2 className="text-3xl font-bold bg-gradient-to-r from-white via-cyan-300 to-blue-300 bg-clip-text text-transparent mb-2">
+                    Fashion Content Templates
+                  </h2>
+                  <p className="text-cyan-300">Pre-designed templates optimized for viral fashion content</p>
+                </div>
+
+                {/* Template Categories */}
+                <div className="flex flex-wrap justify-center gap-3 mb-8">
                   {[
-                    { name: 'Luxury Lookbook', type: 'Video Template', preview: 'https://images.unsplash.com/photo-1558769132-cb1aea458c5e?w=400&h=300&fit=crop' },
-                    { name: 'Street Style Story', type: 'Story Template', preview: 'https://images.unsplash.com/photo-1515886657613-9f3515b0c78f?w=400&h=300&fit=crop' },
-                    { name: 'Designer Spotlight', type: 'Post Template', preview: 'https://images.unsplash.com/photo-1441986300917-64674bd600d8?w=400&h=300&fit=crop' },
-                    { name: 'Fashion Haul Layout', type: 'Reel Template', preview: 'https://images.unsplash.com/photo-1560472354-b33ff0c44a43?w=400&h=300&fit=crop' },
-                    { name: 'Runway Recap', type: 'Video Template', preview: 'https://images.unsplash.com/photo-1490481651871-ab68de25d43d?w=400&h=300&fit=crop' },
-                    { name: 'OOTD Grid', type: 'Post Template', preview: 'https://images.unsplash.com/photo-1483985988355-763728e1935b?w=400&h=300&fit=crop' }
+                    { name: 'Luxury', count: '12', color: 'from-yellow-500 to-orange-500' },
+                    { name: 'Street Style', count: '18', color: 'from-blue-500 to-purple-500' },
+                    { name: 'Sustainable', count: '8', color: 'from-green-500 to-emerald-500' },
+                    { name: 'Runway', count: '15', color: 'from-pink-500 to-rose-500' },
+                    { name: 'OOTD', count: '25', color: 'from-purple-500 to-violet-500' }
+                  ].map((category) => (
+                    <Badge key={category.name} className={`bg-gradient-to-r ${category.color} text-white px-4 py-2 text-sm font-bold`}>
+                      {category.name} ({category.count})
+                    </Badge>
+                  ))}
+                </div>
+                
+                <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-4">
+                  {[
+                    { name: 'Luxury Lookbook', type: 'Video Template', preview: 'https://images.unsplash.com/photo-1558769132-cb1aea458c5e?w=400&h=300&fit=crop', gradient: 'from-yellow-500 to-orange-500', uses: '2.4K' },
+                    { name: 'Street Style Story', type: 'Story Template', preview: 'https://images.unsplash.com/photo-1515886657613-9f3515b0c78f?w=400&h=300&fit=crop', gradient: 'from-blue-500 to-purple-500', uses: '1.8K' },
+                    { name: 'Designer Spotlight', type: 'Post Template', preview: 'https://images.unsplash.com/photo-1441986300917-64674bd600d8?w=400&h=300&fit=crop', gradient: 'from-pink-500 to-rose-500', uses: '3.1K' },
+                    { name: 'Fashion Haul Layout', type: 'Reel Template', preview: 'https://images.unsplash.com/photo-1560472354-b33ff0c44a43?w=400&h=300&fit=crop', gradient: 'from-green-500 to-emerald-500', uses: '1.2K' },
+                    { name: 'Runway Recap', type: 'Video Template', preview: 'https://images.unsplash.com/photo-1490481651871-ab68de25d43d?w=400&h=300&fit=crop', gradient: 'from-purple-500 to-violet-500', uses: '890' },
+                    { name: 'OOTD Grid', type: 'Post Template', preview: 'https://images.unsplash.com/photo-1483985988355-763728e1935b?w=400&h=300&fit=crop', gradient: 'from-cyan-500 to-blue-500', uses: '4.2K' },
+                    { name: 'Sustainable Fashion', type: 'Story Template', preview: 'https://images.unsplash.com/photo-1469334031218-e382a71b716b?w=400&h=300&fit=crop', gradient: 'from-emerald-500 to-green-500', uses: '657' },
+                    { name: 'Fashion Week Live', type: 'Live Template', preview: 'https://images.unsplash.com/photo-1509631179647-0177331693ae?w=400&h=300&fit=crop', gradient: 'from-red-500 to-pink-500', uses: '1.5K' }
                   ].map((template, index) => (
-                    <Card key={index} className="bg-gray-900 border-gray-800 group cursor-pointer hover:border-purple-500 transition-colors">
-                      <div 
-                        className="aspect-video bg-cover bg-center rounded-t-lg"
-                        style={{ backgroundImage: `url(${template.preview})` }}
-                      >
-                        <div className="w-full h-full bg-black/50 flex items-center justify-center opacity-0 group-hover:opacity-100 transition-opacity rounded-t-lg">
-                          <Button className="bg-white text-black hover:bg-gray-200">
-                            <Play className="h-4 w-4 mr-2" />
-                            Use Template
-                          </Button>
+                    <Card key={index} className={`bg-gradient-to-br ${template.gradient} p-0.5 group cursor-pointer hover:scale-105 transition-all duration-200`}>
+                      <div className="bg-black rounded-lg overflow-hidden h-full">
+                        <div 
+                          className="aspect-video bg-cover bg-center"
+                          style={{ backgroundImage: `url(${template.preview})` }}
+                        >
+                          <div className="w-full h-full bg-black/60 flex items-center justify-center opacity-0 group-hover:opacity-100 transition-opacity">
+                            <Button className="bg-white text-black hover:bg-gray-200">
+                              <Play className="h-4 w-4 mr-2" />
+                              Use Template
+                            </Button>
+                          </div>
+                        </div>
+                        <div className="p-4">
+                          <h3 className="text-white font-bold text-sm mb-1">{template.name}</h3>
+                          <div className="flex items-center justify-between">
+                            <p className="text-gray-300 text-xs">{template.type}</p>
+                            <Badge className="bg-white/10 text-white text-xs">
+                              {template.uses} uses
+                            </Badge>
+                          </div>
                         </div>
                       </div>
-                      <CardContent className="p-4">
-                        <h3 className="text-white font-semibold">{template.name}</h3>
-                        <p className="text-gray-400 text-sm">{template.type}</p>
-                      </CardContent>
                     </Card>
                   ))}
                 </div>
               </TabsContent>
 
               <TabsContent value="tools" className="space-y-6">
-                <h2 className="text-2xl font-bold text-white">AI Fashion Tools</h2>
-                <p className="text-gray-400">Advanced AI-powered tools for fashion content creation</p>
+                <div className="text-center mb-8">
+                  <h2 className="text-3xl font-bold bg-gradient-to-r from-white via-purple-300 to-pink-300 bg-clip-text text-transparent mb-2">
+                    AI Fashion Tools
+                  </h2>
+                  <p className="text-purple-300">Advanced AI-powered tools for fashion content creation</p>
+                </div>
+
+                {/* Tool Categories */}
+                <div className="flex flex-wrap justify-center gap-3 mb-8">
+                  {[
+                    { name: 'AI Analysis', count: '6', color: 'from-cyan-500 to-blue-500' },
+                    { name: 'Content Creation', count: '8', color: 'from-purple-500 to-pink-500' },
+                    { name: 'Trend Prediction', count: '4', color: 'from-green-500 to-emerald-500' },
+                    { name: 'Monetization', count: '5', color: 'from-yellow-500 to-orange-500' }
+                  ].map((category) => (
+                    <Badge key={category.name} className={`bg-gradient-to-r ${category.color} text-white px-4 py-2 text-sm font-bold`}>
+                      {category.name} ({category.count})
+                    </Badge>
+                  ))}
+                </div>
                 
-                <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
-                  {creatorTools.map(({ id, name, icon: Icon, description }) => (
-                    <Card key={id} className="bg-gray-900 border-gray-800 hover:border-purple-500 transition-colors cursor-pointer">
-                      <CardContent className="p-6 text-center">
-                        <Icon className="h-12 w-12 text-purple-400 mx-auto mb-4" />
-                        <h3 className="text-lg font-semibold text-white mb-2">{name}</h3>
-                        <p className="text-gray-400 text-sm mb-4">{description}</p>
-                        <Button className="w-full bg-black text-white hover:bg-gray-800">
+                <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-4">
+                  {[
+                    { id: 'ai-stylist', name: 'AI Fashion Stylist', icon: Bot, description: 'Get AI-powered styling suggestions', gradient: 'from-purple-500 to-pink-500', status: 'Pro' },
+                    { id: 'trend-analyzer', name: 'Trend Analyzer', icon: TrendingUp, description: 'Analyze fashion trends in real-time', gradient: 'from-green-500 to-emerald-500', status: 'Hot' },
+                    { id: 'color-palette', name: 'Color Palette Generator', icon: Palette, description: 'Generate perfect color combinations', gradient: 'from-blue-500 to-cyan-500', status: 'New' },
+                    { id: 'outfit-matcher', name: 'Outfit Matcher', icon: Shuffle, description: 'Match outfits automatically', gradient: 'from-orange-500 to-yellow-500', status: 'AI' },
+                    { id: 'brand-finder', name: 'Brand Identifier', icon: Search, description: 'Identify brands in images', gradient: 'from-pink-500 to-rose-500', status: 'Pro' },
+                    { id: 'price-tracker', name: 'Price Tracker', icon: DollarSign, description: 'Track fashion item prices', gradient: 'from-emerald-500 to-green-500', status: 'Live' },
+                    { id: 'fashion-editor', name: 'Fashion Photo Editor', icon: Edit3, description: 'AI-powered fashion photo editing', gradient: 'from-violet-500 to-purple-500', status: 'Beta' },
+                    { id: 'style-generator', name: 'Style Generator', icon: Magic, description: 'Generate new fashion styles with AI', gradient: 'from-red-500 to-pink-500', status: 'Ultra' }
+                  ].map(({ id, name, icon: Icon, description, gradient, status }) => (
+                    <Card key={id} className={`bg-gradient-to-br ${gradient} p-0.5 hover:scale-105 transition-all duration-200 cursor-pointer group`}>
+                      <div className="bg-black rounded-lg p-6 h-full flex flex-col">
+                        <div className="flex items-center justify-between mb-4">
+                          <Icon className="h-8 w-8 text-white" />
+                          <Badge className={`${
+                            status === 'Pro' ? 'bg-yellow-600' :
+                            status === 'Hot' ? 'bg-red-600' :
+                            status === 'New' ? 'bg-green-600' :
+                            status === 'AI' ? 'bg-cyan-600' :
+                            status === 'Live' ? 'bg-purple-600' :
+                            status === 'Beta' ? 'bg-orange-600' :
+                            status === 'Ultra' ? 'bg-gradient-to-r from-purple-600 to-pink-600' :
+                            'bg-gray-600'
+                          } text-white text-xs`}>
+                            {status}
+                          </Badge>
+                        </div>
+                        <h3 className="text-lg font-bold text-white mb-2">{name}</h3>
+                        <p className="text-gray-300 text-sm mb-4 flex-1">{description}</p>
+                        <Button className="w-full bg-white text-black hover:bg-gray-200 group-hover:bg-gradient-to-r group-hover:from-white group-hover:to-gray-100 transition-all">
                           Launch Tool
                         </Button>
-                      </CardContent>
+                      </div>
                     </Card>
                   ))}
                 </div>
