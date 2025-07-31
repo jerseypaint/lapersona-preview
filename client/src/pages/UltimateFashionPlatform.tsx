@@ -198,7 +198,7 @@ export default function UltimateFashionPlatform() {
             <Badge className="bg-black text-white px-3 py-1 rounded-full text-sm">
               {globalStats.totalScanned.toLocaleString()} products
             </Badge>
-            <Badge className="bg-blue-500 text-white px-3 py-1 rounded-full text-sm">
+            <Badge className="bg-black text-white px-3 py-1 rounded-full text-sm">
               847 influencers
             </Badge>
             <Button className="bg-black text-white hover:bg-gray-800 rounded-full px-4 py-2 text-sm">
