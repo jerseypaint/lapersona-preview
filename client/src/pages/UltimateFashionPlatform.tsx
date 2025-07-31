@@ -195,7 +195,7 @@ export default function UltimateFashionPlatform() {
             <p className="text-gray-600">Shop the latest influencer picks</p>
           </div>
           <div className="flex items-center space-x-3">
-            <Badge className="bg-green-500 text-white px-3 py-1 rounded-full text-sm">
+            <Badge className="bg-black text-white px-3 py-1 rounded-full text-sm">
               {globalStats.totalScanned.toLocaleString()} products
             </Badge>
             <Badge className="bg-blue-500 text-white px-3 py-1 rounded-full text-sm">
