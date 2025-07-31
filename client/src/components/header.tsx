@@ -4,6 +4,7 @@ import { Search, Heart, Bell, ShoppingBag, User, Menu, ChevronDown, Crown, LogOu
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Badge } from "@/components/ui/badge";
+import { UnifiedLuxuryDropdown } from "@/components/unified-luxury-dropdown";
 import {
   DropdownMenu,
   DropdownMenuContent,
@@ -35,21 +36,6 @@ export default function Header({ onSearch }: HeaderProps) {
   };
 
   const navigationCategories = {
-    "Luxury Categories": [
-      { name: "Handbags", path: "/products?categorySlug=luxury-handbags" },
-      { name: "Shoes", path: "/products?categorySlug=designer-shoes" },
-      { name: "Clothing", path: "/products?categorySlug=luxury-clothing" },
-      { name: "Jewelry", path: "/products?categorySlug=fine-jewelry" },
-      { name: "Sunglasses", path: "/products?categorySlug=designer-sunglasses" },
-      { name: "Watches", path: "/products?categorySlug=luxury-watches" },
-    ],
-    "Designer Collections": [
-      { name: "Women's", path: "/products?categorySlug=womens-luxury" },
-      { name: "Men's", path: "/products?categorySlug=mens-luxury" },
-      { name: "Accessories", path: "/products?categorySlug=luxury-accessories" },
-      { name: "Beauty", path: "/products?categorySlug=beauty-cosmetics" },
-      { name: "All Products", path: "/products" },
-    ],
     "AI & Tech": [
       { name: "AI Styling Assistant", path: "/ai-styling" },
       { name: "Fashion Crystal Ball", path: "/fashion-crystal-ball" },
@@ -258,6 +244,9 @@ export default function Header({ onSearch }: HeaderProps) {
             <Link href="/" className="text-sm font-medium text-gray-700 hover:text-black transition-colors duration-200 tracking-wide">
               HOME
             </Link>
+            
+            {/* Unified Luxury Collections & Designer Categories Dropdown */}
+            <UnifiedLuxuryDropdown />
             
             {Object.entries(navigationCategories).map(([category, items]) => (
               <DropdownMenu key={category}>
