@@ -10,7 +10,8 @@ import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
 import { 
   Send, Users, MessageCircle, Hash, Crown, Heart, 
   Settings, Mic, MicOff, Video, VideoOff, Phone,
-  MoreVertical, Pin, Reply, Smile, Image, Gift, X
+  MoreVertical, Pin, Reply, Smile, Image, Gift, X,
+  Search, Star, TrendingUp, Zap, Calendar, MapPin
 } from "lucide-react";
 
 interface ChatMessage {
@@ -101,6 +102,19 @@ const CHAT_ROOMS: ChatRoom[] = [
       { id: '9', username: 'SellerPro', status: 'online', role: 'member' },
       { id: '10', username: 'BargainHunter', status: 'online', role: 'member' },
     ]
+  },
+  {
+    id: 'events',
+    name: 'Fashion Events',
+    description: 'NYC fashion events and meetups',
+    memberCount: 756,
+    isPrivate: false,
+    category: 'events',
+    moderators: ['mod7'],
+    onlineMembers: [
+      { id: '11', username: 'EventHost', status: 'online', role: 'moderator' },
+      { id: '12', username: 'PartyGoer', status: 'online', role: 'member' },
+    ]
   }
 ];
 
@@ -110,6 +124,7 @@ export function ChatRoom() {
   const [replyTo, setReplyTo] = useState<string | null>(null);
   const [isVoiceConnected, setIsVoiceConnected] = useState(false);
   const [isVideoConnected, setIsVideoConnected] = useState(false);
+  const [searchQuery, setSearchQuery] = useState('');
   const messagesEndRef = useRef<HTMLDivElement>(null);
   const queryClient = useQueryClient();
 
@@ -172,14 +187,15 @@ export function ChatRoom() {
   };
 
   const currentRoom = CHAT_ROOMS.find(room => room.id === selectedRoom);
+
   const getCategoryColor = (category: string) => {
     switch (category) {
-      case 'general': return 'bg-blue-100 text-blue-800';
-      case 'styling': return 'bg-purple-100 text-purple-800';
-      case 'brands': return 'bg-yellow-100 text-yellow-800';
-      case 'marketplace': return 'bg-green-100 text-green-800';
-      case 'events': return 'bg-red-100 text-red-800';
-      default: return 'bg-gray-100 text-gray-800';
+      case 'general': return 'bg-blue-500/20 text-blue-300 border-blue-500/30';
+      case 'styling': return 'bg-purple-500/20 text-purple-300 border-purple-500/30';
+      case 'brands': return 'bg-yellow-500/20 text-yellow-300 border-yellow-500/30';
+      case 'marketplace': return 'bg-green-500/20 text-green-300 border-green-500/30';
+      case 'events': return 'bg-red-500/20 text-red-300 border-red-500/30';
+      default: return 'bg-gray-500/20 text-gray-300 border-gray-500/30';
     }
   };
 
@@ -192,259 +208,320 @@ export function ChatRoom() {
     }
   };
 
+  const filteredRooms = CHAT_ROOMS.filter(room => 
+    room.name.toLowerCase().includes(searchQuery.toLowerCase()) ||
+    room.description.toLowerCase().includes(searchQuery.toLowerCase())
+  );
+
   return (
-    <div className="max-w-7xl mx-auto p-6 space-y-6">
-      {/* Header */}
-      <div className="flex items-center justify-between">
+    <div className="w-full h-screen flex flex-col bg-black text-white">
+      {/* Enhanced Header */}
+      <div className="flex items-center justify-between p-8 border-b border-white/10 bg-gradient-to-r from-gray-900/50 to-black">
         <div>
-          <h1 className="text-3xl font-light tracking-wide">Fashion Community Chat</h1>
-          <p className="text-gray-600 mt-1">Connect with fashion enthusiasts worldwide</p>
+          <h1 className="text-5xl font-light tracking-wide text-white mb-2">Ultra Fashion Community</h1>
+          <p className="text-gray-400 text-xl">Connect with fashion enthusiasts worldwide</p>
+          <div className="flex items-center space-x-6 mt-3">
+            <div className="flex items-center space-x-2">
+              <div className="w-3 h-3 bg-green-500 rounded-full animate-pulse"></div>
+              <span className="text-gray-300">2,847 members online</span>
+            </div>
+            <div className="flex items-center space-x-2">
+              <TrendingUp className="h-4 w-4 text-green-400" />
+              <span className="text-gray-300">+124 today</span>
+            </div>
+          </div>
         </div>
-        <div className="flex items-center space-x-3">
+        <div className="flex items-center space-x-4">
           <Button
             variant={isVoiceConnected ? "default" : "outline"}
-            size="sm"
+            size="lg"
             onClick={() => setIsVoiceConnected(!isVoiceConnected)}
-            className={isVoiceConnected ? "bg-green-600 text-white" : ""}
+            className={isVoiceConnected ? "bg-green-600 text-white hover:bg-green-700" : "border-white/20 text-white hover:bg-white/10"}
           >
-            {isVoiceConnected ? <Mic className="h-4 w-4" /> : <MicOff className="h-4 w-4" />}
+            {isVoiceConnected ? <Mic className="h-5 w-5 mr-2" /> : <MicOff className="h-5 w-5 mr-2" />}
+            Voice Chat
           </Button>
           <Button
             variant={isVideoConnected ? "default" : "outline"}
-            size="sm"
+            size="lg"
             onClick={() => setIsVideoConnected(!isVideoConnected)}
-            className={isVideoConnected ? "bg-green-600 text-white" : ""}
+            className={isVideoConnected ? "bg-green-600 text-white hover:bg-green-700" : "border-white/20 text-white hover:bg-white/10"}
           >
-            {isVideoConnected ? <Video className="h-4 w-4" /> : <VideoOff className="h-4 w-4" />}
+            {isVideoConnected ? <Video className="h-5 w-5 mr-2" /> : <VideoOff className="h-5 w-5 mr-2" />}
+            Video Call
+          </Button>
+          <Button
+            variant="outline"
+            size="lg"
+            className="border-white/20 text-white hover:bg-white/10"
+          >
+            <Phone className="h-5 w-5 mr-2" />
+            Direct Call
           </Button>
         </div>
       </div>
 
-      <div className="grid grid-cols-1 lg:grid-cols-4 gap-6">
-        {/* Room List */}
-        <Card className="lg:col-span-1 bg-white border border-black/10">
-          <CardHeader>
-            <CardTitle className="text-lg font-medium flex items-center">
-              <Hash className="h-5 w-5 mr-2" />
-              Chat Rooms
-            </CardTitle>
-          </CardHeader>
-          <CardContent className="space-y-3">
-            {CHAT_ROOMS.map((room) => (
-              <div
-                key={room.id}
-                className={`p-3 rounded-lg cursor-pointer transition-colors ${
-                  selectedRoom === room.id 
-                    ? 'bg-black text-white' 
-                    : 'bg-gray-50 hover:bg-gray-100'
-                }`}
-                onClick={() => setSelectedRoom(room.id)}
-              >
-                <div className="flex items-center justify-between mb-1">
-                  <h4 className="font-medium text-sm">{room.name}</h4>
-                  <Badge variant="outline" className={getCategoryColor(room.category)}>
-                    {room.category}
-                  </Badge>
-                </div>
-                <p className={`text-xs ${selectedRoom === room.id ? 'text-gray-300' : 'text-gray-600'}`}>
-                  {room.description}
-                </p>
-                <div className="flex items-center justify-between mt-2">
-                  <span className={`text-xs ${selectedRoom === room.id ? 'text-gray-300' : 'text-gray-500'}`}>
-                    {room.memberCount.toLocaleString()} members
-                  </span>
-                  <div className="flex items-center space-x-1">
-                    <div className="w-2 h-2 bg-green-500 rounded-full"></div>
-                    <span className={`text-xs ${selectedRoom === room.id ? 'text-gray-300' : 'text-gray-500'}`}>
-                      {room.onlineMembers.length} online
+      <div className="flex flex-1 overflow-hidden">
+        {/* Enhanced Room List */}
+        <div className="w-96 bg-gray-900/50 border-r border-white/10 flex flex-col">
+          <div className="p-6 border-b border-white/10">
+            <h2 className="text-2xl font-medium flex items-center text-white mb-4">
+              <Hash className="h-7 w-7 mr-3" />
+              Fashion Rooms
+            </h2>
+            <div className="relative mb-4">
+              <Search className="absolute left-3 top-1/2 transform -translate-y-1/2 h-4 w-4 text-gray-400" />
+              <Input
+                value={searchQuery}
+                onChange={(e) => setSearchQuery(e.target.value)}
+                placeholder="Search rooms..."
+                className="pl-10 bg-gray-800/50 border-white/10 text-white placeholder:text-gray-400"
+              />
+            </div>
+            <p className="text-gray-400">Join conversations about style, trends, and fashion</p>
+          </div>
+          
+          <ScrollArea className="flex-1 p-4">
+            <div className="space-y-4">
+              {filteredRooms.map((room) => (
+                <div
+                  key={room.id}
+                  className={`p-5 rounded-xl cursor-pointer transition-all duration-300 transform hover:scale-105 ${
+                    selectedRoom === room.id 
+                      ? 'bg-white text-black shadow-2xl' 
+                      : 'bg-gray-800/50 hover:bg-gray-700/50 text-white border border-white/10'
+                  }`}
+                  onClick={() => setSelectedRoom(room.id)}
+                >
+                  <div className="flex items-center justify-between mb-3">
+                    <h4 className="font-semibold text-lg">{room.name}</h4>
+                    <Badge 
+                      variant="outline" 
+                      className={selectedRoom === room.id ? "border-black text-black" : getCategoryColor(room.category)}
+                    >
+                      {room.category}
+                    </Badge>
+                  </div>
+                  <p className={`text-sm mb-4 ${selectedRoom === room.id ? 'text-gray-700' : 'text-gray-400'}`}>
+                    {room.description}
+                  </p>
+                  <div className="flex items-center justify-between">
+                    <span className={`text-sm font-medium ${selectedRoom === room.id ? 'text-gray-700' : 'text-gray-300'}`}>
+                      {room.memberCount.toLocaleString()} members
                     </span>
+                    <div className="flex items-center space-x-2">
+                      <div className="w-3 h-3 bg-green-500 rounded-full animate-pulse"></div>
+                      <span className={`text-sm font-medium ${selectedRoom === room.id ? 'text-gray-700' : 'text-gray-300'}`}>
+                        {room.onlineMembers.length} online
+                      </span>
+                    </div>
                   </div>
                 </div>
-              </div>
-            ))}
-          </CardContent>
-        </Card>
+              ))}
+            </div>
+          </ScrollArea>
+        </div>
 
-        {/* Main Chat Area */}
-        <Card className="lg:col-span-2 bg-white border border-black/10">
-          <CardHeader className="border-b border-black/10">
+        {/* Enhanced Main Chat Area */}
+        <div className="flex-1 bg-gray-900/30 flex flex-col">
+          <div className="p-6 border-b border-white/10 bg-gradient-to-r from-black to-gray-900/50">
             <div className="flex items-center justify-between">
               <div>
-                <CardTitle className="text-lg font-medium flex items-center">
-                  <Hash className="h-5 w-5 mr-2" />
+                <h3 className="text-2xl font-medium flex items-center text-white">
+                  <Hash className="h-6 w-6 mr-3" />
                   {currentRoom?.name}
-                </CardTitle>
-                <p className="text-sm text-gray-600">{currentRoom?.description}</p>
+                  {currentRoom?.isPrivate && <Crown className="h-5 w-5 ml-2 text-yellow-500" />}
+                </h3>
+                <p className="text-gray-400 text-lg mt-1">{currentRoom?.description}</p>
+                <div className="flex items-center space-x-4 mt-2">
+                  <Badge variant="outline" className="border-white/20 text-white">
+                    <Users className="h-4 w-4 mr-2" />
+                    {currentRoom?.memberCount.toLocaleString()} members
+                  </Badge>
+                  <Badge variant="outline" className="border-white/20 text-white">
+                    <MessageCircle className="h-4 w-4 mr-2" />
+                    {messages?.length || 0} messages
+                  </Badge>
+                </div>
               </div>
-              <div className="flex items-center space-x-2">
-                <Badge variant="outline">
-                  <Users className="h-3 w-3 mr-1" />
-                  {currentRoom?.memberCount.toLocaleString()}
-                </Badge>
-                <Button variant="outline" size="sm">
-                  <Settings className="h-4 w-4" />
+              <div className="flex items-center space-x-3">
+                <Button variant="outline" size="lg" className="border-white/20 text-white hover:bg-white/10">
+                  <Star className="h-5 w-5 mr-2" />
+                  Favorite
+                </Button>
+                <Button variant="outline" size="lg" className="border-white/20 text-white hover:bg-white/10">
+                  <Settings className="h-5 w-5" />
                 </Button>
               </div>
             </div>
-          </CardHeader>
+          </div>
 
-          <CardContent className="p-0">
-            {/* Messages Area */}
-            <ScrollArea className="h-96 p-4">
-              {isLoading ? (
-                <div className="flex items-center justify-center h-full">
-                  <div className="text-center space-y-3">
-                    <div className="animate-spin rounded-full h-8 w-8 border-b-2 border-black mx-auto"></div>
-                    <p className="text-gray-600">Loading messages...</p>
+          {/* Enhanced Messages Area */}
+          <div className="flex-1 flex">
+            <div className="flex-1 flex flex-col">
+              <ScrollArea className="flex-1 p-6">
+                {isLoading ? (
+                  <div className="flex items-center justify-center h-full">
+                    <div className="text-center space-y-4">
+                      <div className="animate-spin rounded-full h-12 w-12 border-b-2 border-white mx-auto"></div>
+                      <p className="text-gray-400 text-lg">Loading messages...</p>
+                    </div>
                   </div>
-                </div>
-              ) : (
-                <div className="space-y-4">
-                  {messages?.map((msg) => (
-                    <div key={msg.id} className="group relative">
-                      {msg.replyTo && (
-                        <div className="ml-12 mb-1 text-xs text-gray-500 border-l-2 border-gray-300 pl-2">
-                          Replying to message
-                        </div>
-                      )}
-                      
-                      <div className="flex items-start space-x-3">
-                        <Avatar className="w-8 h-8">
-                          <AvatarImage src={msg.avatar} />
-                          <AvatarFallback>{msg.username[0]}</AvatarFallback>
-                        </Avatar>
+                ) : (
+                  <div className="space-y-6">
+                    {messages?.map((msg) => (
+                      <div key={msg.id} className="group relative">
+                        {msg.replyTo && (
+                          <div className="ml-16 mb-2 text-sm text-gray-500 border-l-2 border-purple-500/50 pl-4">
+                            <Reply className="h-3 w-3 inline mr-1" />
+                            Replying to message
+                          </div>
+                        )}
                         
-                        <div className="flex-1 min-w-0">
-                          <div className="flex items-center space-x-2 mb-1">
-                            <span className="font-medium text-sm">{msg.username}</span>
-                            <span className="text-xs text-gray-500">
-                              {new Date(msg.timestamp).toLocaleTimeString()}
-                            </span>
-                            {msg.isPinned && <Pin className="h-3 w-3 text-yellow-500" />}
+                        <div className="flex items-start space-x-4">
+                          <Avatar className="w-12 h-12 border-2 border-white/10">
+                            <AvatarImage src={msg.avatar} />
+                            <AvatarFallback className="bg-gradient-to-br from-purple-500 to-pink-500 text-white">
+                              {msg.username[0]}
+                            </AvatarFallback>
+                          </Avatar>
+                          
+                          <div className="flex-1 min-w-0">
+                            <div className="flex items-center space-x-3 mb-2">
+                              <span className="font-semibold text-white text-lg">{msg.username}</span>
+                              <span className="text-sm text-gray-400">
+                                {new Date(msg.timestamp).toLocaleTimeString()}
+                              </span>
+                              {msg.isPinned && <Pin className="h-4 w-4 text-yellow-500" />}
+                            </div>
+                            
+                            <p className="text-gray-300 text-base leading-relaxed break-words mb-3">{msg.message}</p>
+                            
+                            {msg.reactions && msg.reactions.length > 0 && (
+                              <div className="flex items-center space-x-2 mb-2">
+                                {msg.reactions.map((reaction, index) => (
+                                  <Button
+                                    key={index}
+                                    variant="outline"
+                                    size="sm"
+                                    className="h-8 text-sm px-3 border-white/20 text-white hover:bg-white/10"
+                                    onClick={() => handleReaction(msg.id, reaction.emoji)}
+                                  >
+                                    {reaction.emoji} {reaction.count}
+                                  </Button>
+                                ))}
+                              </div>
+                            )}
                           </div>
                           
-                          <p className="text-sm text-gray-800 break-words">{msg.message}</p>
-                          
-                          {msg.reactions && msg.reactions.length > 0 && (
-                            <div className="flex items-center space-x-1 mt-2">
-                              {msg.reactions.map((reaction, index) => (
-                                <Button
-                                  key={index}
-                                  variant="outline"
-                                  size="sm"
-                                  className="h-6 text-xs px-2"
-                                  onClick={() => handleReaction(msg.id, reaction.emoji)}
-                                >
-                                  {reaction.emoji} {reaction.count}
-                                </Button>
-                              ))}
+                          <div className="opacity-0 group-hover:opacity-100 transition-opacity">
+                            <div className="flex items-center space-x-1">
+                              <Button
+                                variant="ghost"
+                                size="sm"
+                                className="text-white hover:bg-white/10"
+                                onClick={() => handleReaction(msg.id, '❤️')}
+                              >
+                                <Heart className="h-4 w-4" />
+                              </Button>
+                              <Button
+                                variant="ghost"
+                                size="sm"
+                                className="text-white hover:bg-white/10"
+                                onClick={() => setReplyTo(msg.id)}
+                              >
+                                <Reply className="h-4 w-4" />
+                              </Button>
+                              <Button variant="ghost" size="sm" className="text-white hover:bg-white/10">
+                                <MoreVertical className="h-4 w-4" />
+                              </Button>
                             </div>
-                          )}
-                        </div>
-                        
-                        <div className="opacity-0 group-hover:opacity-100 transition-opacity">
-                          <div className="flex items-center space-x-1">
-                            <Button
-                              variant="ghost"
-                              size="sm"
-                              onClick={() => handleReaction(msg.id, '❤️')}
-                            >
-                              <Heart className="h-3 w-3" />
-                            </Button>
-                            <Button
-                              variant="ghost"
-                              size="sm"
-                              onClick={() => setReplyTo(msg.id)}
-                            >
-                              <Reply className="h-3 w-3" />
-                            </Button>
-                            <Button variant="ghost" size="sm">
-                              <MoreVertical className="h-3 w-3" />
-                            </Button>
                           </div>
                         </div>
                       </div>
+                    ))}
+                    <div ref={messagesEndRef} />
+                  </div>
+                )}
+              </ScrollArea>
+
+              {/* Enhanced Message Input */}
+              <div className="border-t border-white/10 p-6 bg-gradient-to-r from-black to-gray-900/50">
+                {replyTo && (
+                  <div className="mb-4 p-3 bg-gray-800/50 rounded-lg text-sm flex items-center justify-between">
+                    <span className="text-gray-300">Replying to message</span>
+                    <Button variant="ghost" size="sm" onClick={() => setReplyTo(null)} className="text-white">
+                      <X className="h-4 w-4" />
+                    </Button>
+                  </div>
+                )}
+                
+                <form onSubmit={handleSendMessage} className="flex items-center space-x-4">
+                  <Button type="button" variant="ghost" size="lg" className="text-white hover:bg-white/10">
+                    <Image className="h-5 w-5" />
+                  </Button>
+                  <Button type="button" variant="ghost" size="lg" className="text-white hover:bg-white/10">
+                    <Smile className="h-5 w-5" />
+                  </Button>
+                  <Button type="button" variant="ghost" size="lg" className="text-white hover:bg-white/10">
+                    <Gift className="h-5 w-5" />
+                  </Button>
+                  <Input
+                    value={message}
+                    onChange={(e) => setMessage(e.target.value)}
+                    placeholder={`Message #${currentRoom?.name.toLowerCase()}`}
+                    className="flex-1 h-12 text-lg bg-gray-800/50 border-white/10 text-white placeholder:text-gray-400"
+                  />
+                  <Button 
+                    type="submit" 
+                    disabled={!message.trim() || sendMessageMutation.isPending}
+                    size="lg"
+                    className="bg-white text-black hover:bg-gray-200 px-8"
+                  >
+                    <Send className="h-5 w-5 mr-2" />
+                    Send
+                  </Button>
+                </form>
+              </div>
+            </div>
+
+            {/* Enhanced Online Members Panel */}
+            <div className="w-80 bg-gray-900/50 border-l border-white/10 flex flex-col">
+              <div className="p-6 border-b border-white/10">
+                <h3 className="text-xl font-medium text-white mb-2">Online Members</h3>
+                <p className="text-gray-400">
+                  {currentRoom?.onlineMembers.length} of {currentRoom?.memberCount.toLocaleString()} members
+                </p>
+              </div>
+              
+              <ScrollArea className="flex-1 p-4">
+                <div className="space-y-3">
+                  {currentRoom?.onlineMembers.map((member) => (
+                    <div key={member.id} className="flex items-center space-x-3 p-3 rounded-lg hover:bg-gray-800/50 transition-colors">
+                      <div className="relative">
+                        <Avatar className="w-10 h-10">
+                          <AvatarImage src={member.avatar} />
+                          <AvatarFallback className="bg-gradient-to-br from-blue-500 to-purple-500 text-white">
+                            {member.username[0]}
+                          </AvatarFallback>
+                        </Avatar>
+                        <div className={`absolute -bottom-1 -right-1 w-4 h-4 ${getStatusColor(member.status)} rounded-full border-2 border-black`}></div>
+                      </div>
+                      <div className="flex-1 min-w-0">
+                        <div className="flex items-center space-x-2">
+                          <span className="text-white font-medium truncate">{member.username}</span>
+                          {member.role === 'moderator' && <Crown className="h-4 w-4 text-yellow-500" />}
+                          {member.role === 'admin' && <Zap className="h-4 w-4 text-purple-500" />}
+                        </div>
+                        <span className="text-sm text-gray-400 capitalize">{member.status}</span>
+                      </div>
                     </div>
                   ))}
-                  <div ref={messagesEndRef} />
                 </div>
-              )}
-            </ScrollArea>
-
-            {/* Message Input */}
-            <div className="border-t border-black/10 p-4">
-              {replyTo && (
-                <div className="mb-2 p-2 bg-gray-50 rounded text-sm flex items-center justify-between">
-                  <span>Replying to message</span>
-                  <Button variant="ghost" size="sm" onClick={() => setReplyTo(null)}>
-                    <X className="h-3 w-3" />
-                  </Button>
-                </div>
-              )}
-              
-              <form onSubmit={handleSendMessage} className="flex items-center space-x-2">
-                <Button type="button" variant="ghost" size="sm">
-                  <Image className="h-4 w-4" />
-                </Button>
-                <Button type="button" variant="ghost" size="sm">
-                  <Smile className="h-4 w-4" />
-                </Button>
-                <Button type="button" variant="ghost" size="sm">
-                  <Gift className="h-4 w-4" />
-                </Button>
-                <Input
-                  value={message}
-                  onChange={(e) => setMessage(e.target.value)}
-                  placeholder={`Message #${currentRoom?.name.toLowerCase()}`}
-                  className="flex-1"
-                />
-                <Button 
-                  type="submit" 
-                  disabled={!message.trim() || sendMessageMutation.isPending}
-                  className="bg-black text-white hover:bg-gray-800"
-                >
-                  <Send className="h-4 w-4" />
-                </Button>
-              </form>
+              </ScrollArea>
             </div>
-          </CardContent>
-        </Card>
-
-        {/* Online Members */}
-        <Card className="lg:col-span-1 bg-white border border-black/10">
-          <CardHeader>
-            <CardTitle className="text-lg font-medium flex items-center">
-              <Users className="h-5 w-5 mr-2" />
-              Online ({currentRoom?.onlineMembers.length})
-            </CardTitle>
-          </CardHeader>
-          <CardContent className="space-y-3">
-            {currentRoom?.onlineMembers.map((member) => (
-              <div key={member.id} className="flex items-center space-x-3">
-                <div className="relative">
-                  <Avatar className="w-8 h-8">
-                    <AvatarImage src={member.avatar} />
-                    <AvatarFallback>{member.username[0]}</AvatarFallback>
-                  </Avatar>
-                  <div className={`absolute -bottom-1 -right-1 w-3 h-3 rounded-full border-2 border-white ${getStatusColor(member.status)}`}></div>
-                </div>
-                
-                <div className="flex-1 min-w-0">
-                  <div className="flex items-center space-x-2">
-                    <span className="font-medium text-sm truncate">{member.username}</span>
-                    {member.role === 'moderator' && <Crown className="h-3 w-3 text-yellow-500" />}
-                    {member.role === 'admin' && <Crown className="h-3 w-3 text-purple-500" />}
-                  </div>
-                  <span className="text-xs text-gray-500 capitalize">{member.status}</span>
-                </div>
-                
-                <Button variant="ghost" size="sm">
-                  <MoreVertical className="h-3 w-3" />
-                </Button>
-              </div>
-            ))}
-          </CardContent>
-        </Card>
+          </div>
+        </div>
       </div>
     </div>
   );
