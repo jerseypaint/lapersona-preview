@@ -407,16 +407,16 @@ export default function CreatorUpload() {
 
   const CreateModal = () => (
     <div className="fixed inset-0 bg-black/95 backdrop-blur-sm z-50 flex items-center justify-center p-4">
-      <div className="bg-gray-900 rounded-2xl p-6 max-w-6xl w-full max-h-[95vh] overflow-y-auto">
+      <div className="bg-black border border-white/10 rounded-2xl p-6 max-w-6xl w-full max-h-[95vh] overflow-y-auto">
         <div className="flex justify-between items-center mb-6">
-          <h2 className="text-3xl font-bold bg-gradient-to-r from-purple-400 to-pink-400 bg-clip-text text-transparent">
+          <h2 className="text-3xl font-bold bg-gradient-to-r from-white via-purple-300 to-pink-300 bg-clip-text text-transparent">
             Fashion Content Studio
           </h2>
           <Button
             variant="ghost"
             size="sm"
             onClick={() => setShowCreateModal(false)}
-            className="text-white hover:bg-gray-800"
+            className="text-white hover:bg-white/10"
           >
             <X className="h-5 w-5" />
           </Button>
@@ -428,7 +428,7 @@ export default function CreatorUpload() {
             
             {/* Upload Progress */}
             {processingStage !== 'idle' && processingStage !== 'complete' && (
-              <Card className="bg-gray-800 border-gray-700">
+              <Card className="bg-black border-white/10">
                 <CardContent className="p-6">
                   <div className="flex items-center gap-3 mb-4">
                     <Loader className="h-5 w-5 text-purple-400 animate-spin" />
@@ -439,7 +439,7 @@ export default function CreatorUpload() {
                     </span>
                   </div>
                   <Progress value={uploadProgress} className="mb-2" />
-                  <p className="text-sm text-gray-400">{Math.round(uploadProgress)}% complete</p>
+                  <p className="text-sm text-gray-300">{Math.round(uploadProgress)}% complete</p>
                 </CardContent>
               </Card>
             )}
@@ -1149,10 +1149,10 @@ export default function CreatorUpload() {
           <div className="space-y-6">
             <div className="flex items-center justify-between">
               <div>
-                <h2 className="text-2xl font-bold text-white">AI Fashion Insights</h2>
-                <p className="text-gray-400">Personalized insights powered by fashion AI</p>
+                <h2 className="text-3xl font-bold bg-gradient-to-r from-white via-cyan-300 to-blue-300 bg-clip-text text-transparent">AI Fashion Insights</h2>
+                <p className="text-cyan-300">Personalized insights powered by fashion AI</p>
               </div>
-              <Button className="bg-black text-white hover:bg-gray-800">
+              <Button className="bg-gradient-to-r from-cyan-600 to-blue-600 text-white hover:from-cyan-700 hover:to-blue-700">
                 <Brain className="h-4 w-4 mr-2" />
                 Generate New Insights
               </Button>
@@ -1168,21 +1168,21 @@ export default function CreatorUpload() {
 
         {activeTab === 'analytics' && (
           <div className="space-y-6">
-            <h2 className="text-2xl font-bold text-white">Fashion Analytics Dashboard</h2>
-            <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
+            <h2 className="text-3xl font-bold bg-gradient-to-r from-white via-purple-300 to-pink-300 bg-clip-text text-transparent">Fashion Analytics Dashboard</h2>
+            <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-4">
               {[
-                { icon: Eye, label: 'Total Reach', value: '5.2M', change: '+24%' },
-                { icon: Heart, label: 'Engagement Rate', value: '12.4%', change: '+8%' },
-                { icon: DollarSign, label: 'Revenue', value: '$12,847', change: '+45%' },
-                { icon: Crown, label: 'Fashion Score', value: '94/100', change: '+12' }
-              ].map(({ icon: Icon, label, value, change }) => (
-                <Card key={label} className="bg-gray-900 border-gray-800">
-                  <CardContent className="p-6 text-center">
-                    <Icon className="h-8 w-8 text-purple-400 mx-auto mb-3" />
+                { icon: Eye, label: 'Total Reach', value: '5.2M', change: '+24%', gradient: 'from-blue-500 to-cyan-500' },
+                { icon: Heart, label: 'Engagement Rate', value: '12.4%', change: '+8%', gradient: 'from-pink-500 to-rose-500' },
+                { icon: DollarSign, label: 'Revenue', value: '$12,847', change: '+45%', gradient: 'from-green-500 to-emerald-500' },
+                { icon: Crown, label: 'Fashion Score', value: '94/100', change: '+12', gradient: 'from-purple-500 to-violet-500' }
+              ].map(({ icon: Icon, label, value, change, gradient }) => (
+                <Card key={label} className={`bg-gradient-to-br ${gradient} p-0.5 transform hover:scale-105 transition-all duration-200`}>
+                  <div className="bg-black rounded-lg p-6 h-full text-center">
+                    <Icon className="h-8 w-8 text-white mx-auto mb-3" />
                     <div className="text-2xl font-bold text-white">{value}</div>
-                    <div className="text-gray-400 mb-1">{label}</div>
-                    <div className="text-green-400 text-sm">{change}</div>
-                  </CardContent>
+                    <div className="text-gray-300 mb-1">{label}</div>
+                    <div className="text-green-400 text-sm font-bold">{change}</div>
+                  </div>
                 </Card>
               ))}
             </div>
@@ -1191,26 +1191,31 @@ export default function CreatorUpload() {
 
         {activeTab === 'monetization' && (
           <div className="space-y-6">
-            <h2 className="text-2xl font-bold text-white">Revenue & Monetization</h2>
+            <h2 className="text-3xl font-bold bg-gradient-to-r from-white via-green-300 to-emerald-300 bg-clip-text text-transparent">Revenue & Monetization</h2>
             <div className="grid grid-cols-1 lg:grid-cols-2 gap-6">
-              <Card className="bg-gray-900 border-gray-800">
+              <Card className="bg-gradient-to-br from-gray-900/90 to-gray-800/90 border-white/10">
                 <CardHeader>
                   <CardTitle className="text-white">Revenue Streams</CardTitle>
                 </CardHeader>
                 <CardContent>
                   <div className="space-y-4">
                     {[
-                      { name: 'Brand Partnerships', amount: '$5,240', percentage: 45 },
-                      { name: 'Affiliate Sales', amount: '$3,120', percentage: 27 },
-                      { name: 'Content Sales', amount: '$2,890', percentage: 25 },
-                      { name: 'Sponsored Posts', amount: '$397', percentage: 3 }
+                      { name: 'Brand Partnerships', amount: '$5,240', percentage: 45, color: 'bg-purple-500' },
+                      { name: 'Affiliate Sales', amount: '$3,120', percentage: 27, color: 'bg-blue-500' },
+                      { name: 'Content Sales', amount: '$2,890', percentage: 25, color: 'bg-pink-500' },
+                      { name: 'Sponsored Posts', amount: '$397', percentage: 3, color: 'bg-cyan-500' }
                     ].map((stream) => (
                       <div key={stream.name} className="space-y-2">
                         <div className="flex justify-between text-sm">
-                          <span className="text-gray-300">{stream.name}</span>
-                          <span className="text-white font-medium">{stream.amount}</span>
+                          <span className="text-white font-medium">{stream.name}</span>
+                          <span className="text-green-400 font-bold">{stream.amount}</span>
                         </div>
-                        <Progress value={stream.percentage} className="h-2" />
+                        <div className="w-full bg-gray-700 rounded-full h-2">
+                          <div 
+                            className={`${stream.color} h-2 rounded-full transition-all duration-300`}
+                            style={{ width: `${stream.percentage}%` }}
+                          ></div>
+                        </div>
                       </div>
                     ))}
                   </div>
@@ -1222,7 +1227,7 @@ export default function CreatorUpload() {
                   <DollarSign className="h-12 w-12 text-green-400 mx-auto mb-4" />
                   <h3 className="text-2xl font-bold text-white mb-2">$11,647</h3>
                   <p className="text-green-400 mb-4">Total Monthly Revenue</p>
-                  <Button className="w-full bg-black text-white hover:bg-gray-800">
+                  <Button className="w-full bg-white text-black hover:bg-gray-200">
                     View Detailed Report
                   </Button>
                 </CardContent>
@@ -1233,27 +1238,27 @@ export default function CreatorUpload() {
 
         {activeTab === 'collaboration' && (
           <div className="space-y-6">
-            <h2 className="text-2xl font-bold text-white">Fashion Collaborations</h2>
+            <h2 className="text-3xl font-bold bg-gradient-to-r from-white via-orange-300 to-yellow-300 bg-clip-text text-transparent">Fashion Collaborations</h2>
             <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
               {[
-                { brand: 'Luxury Fashion House', type: 'Campaign', status: 'Active', value: '$15K' },
-                { brand: 'Sustainable Brand', type: 'Partnership', status: 'Pending', value: '$8K' },
-                { brand: 'Street Wear Label', type: 'Content', status: 'Completed', value: '$5K' }
+                { brand: 'Luxury Fashion House', type: 'Campaign', status: 'Active', value: '$15K', gradient: 'from-green-500 to-emerald-500' },
+                { brand: 'Sustainable Brand', type: 'Partnership', status: 'Pending', value: '$8K', gradient: 'from-yellow-500 to-orange-500' },
+                { brand: 'Street Wear Label', type: 'Content', status: 'Completed', value: '$5K', gradient: 'from-purple-500 to-pink-500' }
               ].map((collab, index) => (
-                <Card key={index} className="bg-gray-900 border-gray-800">
-                  <CardContent className="p-6">
+                <Card key={index} className={`bg-gradient-to-br ${collab.gradient} p-0.5 hover:scale-105 transition-all duration-200`}>
+                  <div className="bg-black rounded-lg p-6 h-full">
                     <div className="flex items-center justify-between mb-4">
-                      <h3 className="text-white font-semibold">{collab.brand}</h3>
+                      <h3 className="text-white font-bold">{collab.brand}</h3>
                       <Badge className={`${
                         collab.status === 'Active' ? 'bg-green-600' :
-                        collab.status === 'Pending' ? 'bg-yellow-600' : 'bg-gray-600'
-                      } text-white`}>
+                        collab.status === 'Pending' ? 'bg-yellow-600' : 'bg-purple-600'
+                      } text-white font-bold`}>
                         {collab.status}
                       </Badge>
                     </div>
-                    <p className="text-gray-400 text-sm mb-2">{collab.type}</p>
+                    <p className="text-gray-300 text-sm mb-2 font-medium">{collab.type}</p>
                     <p className="text-2xl font-bold text-white">{collab.value}</p>
-                  </CardContent>
+                  </div>
                 </Card>
               ))}
             </div>
