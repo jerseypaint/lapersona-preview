@@ -374,7 +374,7 @@ export default function CreatorUpload() {
   );
 
   const AIInsightCard = ({ insight }: { insight: AIInsight }) => (
-    <Card className="bg-gradient-to-br from-purple-500 to-pink-500 p-0.5">
+    <Card className="bg-white p-0.5">
       <div className="bg-black rounded-lg p-4">
         <div className="flex items-start justify-between mb-3">
           <div className="flex items-center gap-2">
