@@ -117,7 +117,7 @@ export default function UltimateFashionPlatform() {
                 Influencer Mode
               </Button>
               <Button 
-                className={`${shoppableMode ? 'bg-blue-500 text-white' : 'bg-gray-100 text-gray-600'} hover:bg-blue-600 rounded-full px-6`}
+                className={`${shoppableMode ? 'bg-black text-white' : 'bg-gray-100 text-gray-600'} hover:bg-gray-800 rounded-full px-6`}
                 onClick={() => setShoppableMode(!shoppableMode)}
               >
                 <ShoppingBag className="w-4 h-4 mr-2" />
