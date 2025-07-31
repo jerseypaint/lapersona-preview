@@ -110,7 +110,7 @@ export default function UltimateFashionPlatform() {
             
             <div className="flex items-center space-x-4">
               <Button 
-                className={`${influencerMode ? 'bg-pink-500 text-white' : 'bg-gray-100 text-gray-600'} hover:bg-pink-600 rounded-full px-6`}
+                className={`${influencerMode ? 'bg-black text-white' : 'bg-gray-100 text-gray-600'} hover:bg-gray-800 rounded-full px-6`}
                 onClick={() => setInfluencerMode(!influencerMode)}
               >
                 <Users className="w-4 h-4 mr-2" />
