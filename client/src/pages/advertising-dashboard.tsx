@@ -93,7 +93,7 @@ export default function AdvertisingDashboard() {
               </p>
             </div>
             <div className="flex items-center gap-3">
-              <Button className="bg-gradient-to-r from-purple-600 to-pink-600 text-white hover:from-purple-700 hover:to-pink-700">
+              <Button className="bg-black text-white hover:bg-gray-800">
                 <PlusCircle className="h-4 w-4 mr-2" />
                 Create Campaign
               </Button>
