@@ -155,12 +155,11 @@ export default function AdvertisingDashboard() {
                 </CardContent>
               </Card>
 
-              <Card className="bg-gradient-to-br from-purple-900/30 to-pink-900/30 border-purple-500/30">
-                <CardHeader>
-                  <CardTitle className="text-white">Revenue Performance</CardTitle>
-                </CardHeader>
-                <CardContent>
-                  <div className="space-y-4">
+              <Card className="bg-gradient-to-br from-purple-500 to-pink-500 p-0.5">
+                <div className="bg-black rounded-lg">
+                  <div className="p-6">
+                    <h3 className="text-xl font-semibold text-white mb-4">Revenue Performance</h3>
+                    <div className="space-y-4">
                     <div className="text-center">
                       <div className="text-3xl font-bold text-white mb-2">$1.2M</div>
                       <p className="text-gray-300">Total Revenue This Month</p>
@@ -175,8 +174,9 @@ export default function AdvertisingDashboard() {
                         <p className="text-gray-400 text-sm">Sponsored Content</p>
                       </div>
                     </div>
+                    </div>
                   </div>
-                </CardContent>
+                </div>
               </Card>
             </div>
 
