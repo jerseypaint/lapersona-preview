@@ -889,8 +889,8 @@ export default function CreatorUpload() {
                   {/* Side Panel - Spans 4 columns */}
                   <div className="lg:col-span-4 space-y-4">
                     {/* AI Features Card */}
-                    <Card className="bg-gradient-to-br from-cyan-900/30 to-blue-900/30 border-cyan-500/30">
-                      <CardContent className="p-6">
+                    <Card className="bg-gradient-to-br from-cyan-500 to-blue-500 p-0.5">
+                      <div className="bg-black rounded-lg p-6">
                         <div className="flex items-center gap-3 mb-4">
                           <div className="p-2 bg-cyan-500/20 rounded-lg">
                             <Brain className="h-6 w-6 text-cyan-400" />
@@ -914,7 +914,7 @@ export default function CreatorUpload() {
                             <span className="text-green-400 font-bold">ULTRA</span>
                           </div>
                         </div>
-                      </CardContent>
+                      </div>
                     </Card>
 
                     {/* Recent Fashion Content */}
