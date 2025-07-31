@@ -213,7 +213,7 @@ export default function UltimateFashionPlatform() {
           <div className="flex items-center space-x-4 overflow-x-auto pb-2">
             <span className="text-sm font-medium text-gray-700 whitespace-nowrap">Trending:</span>
             {['Summer Dresses', 'Designer Bags', 'Sneakers', 'Beauty', 'Home Decor', 'Travel Essentials'].map((trend) => (
-              <Badge key={trend} className="bg-pink-100 text-pink-700 px-3 py-1 rounded-full text-xs whitespace-nowrap cursor-pointer hover:bg-pink-200">
+              <Badge key={trend} className="bg-gray-100 text-gray-700 px-3 py-1 rounded-full text-xs whitespace-nowrap cursor-pointer hover:bg-gray-200">
                 #{trend.replace(' ', '')}
               </Badge>
             ))}
@@ -359,7 +359,7 @@ export default function UltimateFashionPlatform() {
                 </div>
                 <h4 className="font-semibold text-black text-sm">{creator.name}</h4>
                 <p className="text-green-600 font-bold text-xs">{creator.earnings}/year</p>
-                <Badge className="bg-pink-500 text-white px-2 py-1 text-xs rounded-full mt-1">
+                <Badge className="bg-black text-white px-2 py-1 text-xs rounded-full mt-1">
                   {creator.rate} commission
                 </Badge>
               </div>
@@ -367,7 +367,7 @@ export default function UltimateFashionPlatform() {
           </div>
           
           <div className="text-center mt-8">
-            <Button className="bg-pink-500 text-white hover:bg-pink-600 rounded-full px-8 py-3 font-semibold">
+            <Button className="bg-black text-white hover:bg-gray-800 rounded-full px-8 py-3 font-semibold">
               <DollarSign className="w-5 h-5 mr-2" />
               Become a Stylepicks Creator
             </Button>
@@ -454,9 +454,9 @@ export default function UltimateFashionPlatform() {
               { name: 'Kids', commission: '13%', brands: '445' },
               { name: 'Luxury', commission: '18%', brands: '156' }
             ].map((category) => (
-              <div key={category.name} className="bg-gray-50 rounded-lg p-4 text-center hover:bg-pink-50 cursor-pointer transition-colors border hover:border-pink-300">
-                <div className="w-12 h-12 bg-pink-100 rounded-full mx-auto mb-3 flex items-center justify-center">
-                  <Tag className="w-6 h-6 text-pink-500" />
+              <div key={category.name} className="bg-gray-50 rounded-lg p-4 text-center hover:bg-gray-100 cursor-pointer transition-colors border hover:border-gray-300">
+                <div className="w-12 h-12 bg-gray-200 rounded-full mx-auto mb-3 flex items-center justify-center">
+                  <Tag className="w-6 h-6 text-gray-600" />
                 </div>
                 <h4 className="font-semibold text-black text-sm">{category.name}</h4>
                 <p className="text-green-600 font-bold text-xs">{category.commission} avg</p>
@@ -475,10 +475,10 @@ export default function UltimateFashionPlatform() {
               <h4 className="font-bold text-lg mb-4">Style<span className="text-pink-500">picks</span> Ultra</h4>
               <p className="text-gray-400 text-sm mb-4">The world's most advanced influencer shopping platform</p>
               <div className="flex items-center space-x-4">
-                <Badge className="bg-pink-500 text-white px-3 py-1 rounded-full text-xs">
+                <Badge className="bg-black text-white px-3 py-1 rounded-full text-xs">
                   {globalStats.totalScanned.toLocaleString()} Products
                 </Badge>
-                <Badge className="bg-blue-500 text-white px-3 py-1 rounded-full text-xs">
+                <Badge className="bg-black text-white px-3 py-1 rounded-full text-xs">
                   847 Influencers
                 </Badge>
               </div>
