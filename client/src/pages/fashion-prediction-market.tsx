@@ -582,7 +582,7 @@ export default function FashionPredictionMarket() {
                                 <Button
                                   size="sm"
                                   onClick={() => setSelectedBet(`${market.id}-${option.id}`)}
-                                  className="text-xs bg-gradient-to-r from-purple-600 to-pink-600 hover:from-purple-700 hover:to-pink-700"
+                                  className="text-xs bg-black text-white hover:bg-gray-800"
                                 >
                                   <Zap className="h-3 w-3 mr-1" />
                                   Quick Bet
