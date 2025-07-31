@@ -153,7 +153,7 @@ export default function UltimateFashionPlatform() {
                   key={category}
                   className={`px-4 py-2 rounded-full text-sm font-medium transition-colors ${
                     selectedCategory === category.toLowerCase()
-                      ? 'bg-pink-500 text-white'
+                      ? 'bg-black text-white'
                       : 'text-gray-600 hover:text-black hover:bg-white'
                   }`}
                   onClick={() => setSelectedCategory(category.toLowerCase())}
