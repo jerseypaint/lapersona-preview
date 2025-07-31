@@ -98,7 +98,7 @@ export default function AdvertisingDashboard() {
                 Create Campaign
               </Button>
               <Button variant="outline" className="border-white/20 text-white hover:bg-white/10">
-                <Settings className="h-4 w-4 text-white" />
+                <Settings className="h-4 w-4 text-black" />
               </Button>
             </div>
           </div>
