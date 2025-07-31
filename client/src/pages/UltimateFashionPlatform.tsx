@@ -201,7 +201,7 @@ export default function UltimateFashionPlatform() {
             <Badge className="bg-blue-500 text-white px-3 py-1 rounded-full text-sm">
               847 influencers
             </Badge>
-            <Button className="bg-pink-500 text-white hover:bg-pink-600 rounded-full px-4 py-2 text-sm">
+            <Button className="bg-black text-white hover:bg-gray-800 rounded-full px-4 py-2 text-sm">
               <Zap className="w-4 h-4 mr-2" />
               Get Alerts
             </Button>
