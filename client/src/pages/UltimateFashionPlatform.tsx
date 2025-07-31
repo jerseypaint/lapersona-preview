@@ -136,7 +136,7 @@ export default function UltimateFashionPlatform() {
               value={searchQuery}
               onChange={(e) => setSearchQuery(e.target.value)}
             />
-            <Button className="absolute right-2 top-1/2 transform -translate-y-1/2 bg-pink-500 text-white hover:bg-pink-600 rounded-full px-6">
+            <Button className="absolute right-2 top-1/2 transform -translate-y-1/2 bg-black text-white hover:bg-gray-800 rounded-full px-6">
               Search
             </Button>
           </div>
