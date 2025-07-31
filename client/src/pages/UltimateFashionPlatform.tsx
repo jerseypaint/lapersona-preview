@@ -105,9 +105,6 @@ export default function UltimateFashionPlatform() {
         <div className="max-w-7xl mx-auto px-6">
           <div className="flex items-center justify-between mb-6">
             <div>
-              <h1 className="text-3xl font-bold text-black mb-2">
-                Style<span className="text-pink-500">picks</span> <span className="text-xs bg-red-500 text-white px-2 py-1 rounded-full">ULTRA</span>
-              </h1>
               <p className="text-gray-600">Shop your favorite influencer picks instantly</p>
             </div>
             
