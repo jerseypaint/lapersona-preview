@@ -381,7 +381,7 @@ export function ChatRoom() {
                         <div className="flex items-start space-x-4">
                           <Avatar className="w-12 h-12 border-2 border-white/10">
                             <AvatarImage src={msg.avatar} />
-                            <AvatarFallback className="bg-gradient-to-br from-purple-500 to-pink-500 text-white">
+                            <AvatarFallback className="bg-black text-white border border-white/20">
                               {msg.username[0]}
                             </AvatarFallback>
                           </Avatar>
@@ -501,7 +501,7 @@ export function ChatRoom() {
                       <div className="relative">
                         <Avatar className="w-10 h-10">
                           <AvatarImage src={member.avatar} />
-                          <AvatarFallback className="bg-gradient-to-br from-blue-500 to-purple-500 text-white">
+                          <AvatarFallback className="bg-black text-white border border-white/20">
                             {member.username[0]}
                           </AvatarFallback>
                         </Avatar>
