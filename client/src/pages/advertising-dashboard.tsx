@@ -170,7 +170,7 @@ export default function AdvertisingDashboard() {
                         <p className="text-gray-400 text-sm">Brand Partnerships</p>
                       </div>
                       <div className="text-center">
-                        <div className="text-xl font-bold text-pink-400">$750K</div>
+                        <div className="text-xl font-bold text-white">$750K</div>
                         <p className="text-gray-400 text-sm">Sponsored Content</p>
                       </div>
                     </div>
