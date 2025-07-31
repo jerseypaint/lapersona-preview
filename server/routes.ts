@@ -15,6 +15,7 @@ import { revenueTracker } from "./revenueTracking";
 import { trendPredictionService } from "./trendPredictionService";
 import { celebrityOutfitScanner } from "./celebrityOutfitScanner";
 import { getFromCache, setCache, clearCache, getCachedWholesaleData, setCachedWholesaleData } from "./cache";
+import { registerLuxuryRoutes } from "./routes/luxuryRoutes";
 import fs from "fs";
 import path from "path";
 import { z } from "zod";
@@ -3306,6 +3307,9 @@ export async function registerRoutes(app: Express): Promise<Server> {
       res.status(500).json({ error: "Failed to get celebrity profile" });
     }
   });
+
+  // Register luxury management routes
+  registerLuxuryRoutes(app);
 
   const httpServer = createServer(app);
   // Wholesale bulk purchasing endpoints with caching
