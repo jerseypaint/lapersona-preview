@@ -288,7 +288,7 @@ export function ChatRoom() {
                   key={room.id}
                   className={`p-5 rounded-xl cursor-pointer transition-all duration-300 transform hover:scale-105 ${
                     selectedRoom === room.id 
-                      ? 'bg-white text-black shadow-2xl' 
+                      ? 'bg-black border-2 border-white text-white shadow-2xl' 
                       : 'bg-gray-800/50 hover:bg-gray-700/50 text-white border border-white/10'
                   }`}
                   onClick={() => setSelectedRoom(room.id)}
@@ -297,21 +297,21 @@ export function ChatRoom() {
                     <h4 className="font-semibold text-lg">{room.name}</h4>
                     <Badge 
                       variant="outline" 
-                      className={selectedRoom === room.id ? "border-black text-black" : getCategoryColor(room.category)}
+                      className={selectedRoom === room.id ? "border-white text-white" : getCategoryColor(room.category)}
                     >
                       {room.category}
                     </Badge>
                   </div>
-                  <p className={`text-sm mb-4 ${selectedRoom === room.id ? 'text-gray-700' : 'text-gray-400'}`}>
+                  <p className={`text-sm mb-4 ${selectedRoom === room.id ? 'text-gray-300' : 'text-gray-400'}`}>
                     {room.description}
                   </p>
                   <div className="flex items-center justify-between">
-                    <span className={`text-sm font-medium ${selectedRoom === room.id ? 'text-gray-700' : 'text-gray-300'}`}>
+                    <span className={`text-sm font-medium ${selectedRoom === room.id ? 'text-gray-200' : 'text-gray-300'}`}>
                       {room.memberCount.toLocaleString()} members
                     </span>
                     <div className="flex items-center space-x-2">
                       <div className="w-3 h-3 bg-green-500 rounded-full animate-pulse"></div>
-                      <span className={`text-sm font-medium ${selectedRoom === room.id ? 'text-gray-700' : 'text-gray-300'}`}>
+                      <span className={`text-sm font-medium ${selectedRoom === room.id ? 'text-gray-200' : 'text-gray-300'}`}>
                         {room.onlineMembers.length} online
                       </span>
                     </div>
