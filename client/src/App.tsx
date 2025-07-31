@@ -143,6 +143,7 @@ function Router() {
           <Route path="/revenue-dashboard" component={RevenueDashboard} />
           <Route path="/celebrity-outfit-scanner" component={CelebrityOutfitScanner} />
           <Route path="/ultimate-fashion" component={UltimateFashionPlatform} />
+          <Route path="/ultimate-fashion-platform" component={UltimateFashionPlatform} />
           <Route path="/celebrity-social-analysis" component={CelebritySocialAnalysis} />
           <Route path="/chat-rooms" component={ChatRooms} />
           <Route path="/live-streams" component={LiveStreams} />
