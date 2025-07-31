@@ -22,11 +22,11 @@ import {
   Shuffle, Repeat, SkipForward, SkipBack, PauseCircle, PlayCircle, Loader,
   Rocket, Gem, Shield, Trophy, LineChart, PieChart, Activity, Map, Link,
   ChevronRight, ChevronDown, Search, SlidersHorizontal, Grid, List, Maximize,
-  Edit3, Magic, Zap as Lightning, Fingerprint, QrCode, NfcIcon, Bluetooth,
+  Edit3, Wand2 as Magic, Zap as Lightning, Fingerprint, QrCode, NfcIcon, Bluetooth,
   FileVideo, FileImage, FileAudio, Code, Type, AlignLeft, AlignCenter, AlignRight,
   Bold, Italic, Underline, StrikethroughIcon, HighlighterIcon, PaintBucket,
   MousePointer, Move, RotateCcw, FlipHorizontal, FlipVertical, Crop as CropIcon,
-  Contrast, Brightness, Gamma, Saturation, Hue, Vibrance, Exposure
+  Contrast
 } from 'lucide-react';
 
 interface ContentItem {
@@ -800,10 +800,10 @@ export default function CreatorUpload() {
             {/* Studio Sub-tabs */}
             <Tabs defaultValue="upload" className="space-y-6">
               <TabsList className="grid w-full grid-cols-4 bg-gray-900">
-                <TabsTrigger value="upload" className="data-[state=active]:bg-black">Upload</TabsTrigger>
-                <TabsTrigger value="trending" className="data-[state=active]:bg-black">Trending</TabsTrigger>
-                <TabsTrigger value="templates" className="data-[state=active]:bg-black">Templates</TabsTrigger>
-                <TabsTrigger value="tools" className="data-[state=active]:bg-black">AI Tools</TabsTrigger>
+                <TabsTrigger value="upload" className="data-[state=active]:bg-black text-white data-[state=active]:text-white">Upload</TabsTrigger>
+                <TabsTrigger value="trending" className="data-[state=active]:bg-black text-white data-[state=active]:text-white">Trending</TabsTrigger>
+                <TabsTrigger value="templates" className="data-[state=active]:bg-black text-white data-[state=active]:text-white">Templates</TabsTrigger>
+                <TabsTrigger value="tools" className="data-[state=active]:bg-black text-white data-[state=active]:text-white">AI Tools</TabsTrigger>
               </TabsList>
 
               <TabsContent value="upload" className="space-y-6">
