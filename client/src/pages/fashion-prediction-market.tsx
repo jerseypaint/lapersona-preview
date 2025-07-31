@@ -455,7 +455,7 @@ export default function FashionPredictionMarket() {
               </div>
               <Button className="w-full mt-3 bg-gradient-to-r from-purple-600 to-pink-600 hover:from-purple-700 hover:to-pink-700">
                 <Sparkles className="h-4 w-4 mr-2" />
-                Quantum Analysis
+                Analysis
               </Button>
             </div>
           </div>
