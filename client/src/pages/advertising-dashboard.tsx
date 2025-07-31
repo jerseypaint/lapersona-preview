@@ -108,10 +108,10 @@ export default function AdvertisingDashboard() {
       <div className="container mx-auto px-4 py-6">
         <Tabs defaultValue="overview" className="space-y-6">
           <TabsList className="grid w-full grid-cols-4 bg-gray-900">
-            <TabsTrigger value="overview" className="data-[state=active]:bg-black text-white">Overview</TabsTrigger>
-            <TabsTrigger value="campaigns" className="data-[state=active]:bg-black text-white">Campaigns</TabsTrigger>
-            <TabsTrigger value="partners" className="data-[state=active]:bg-black text-white">Brand Partners</TabsTrigger>
-            <TabsTrigger value="analytics" className="data-[state=active]:bg-black text-white">Analytics</TabsTrigger>
+            <TabsTrigger value="overview" className="data-[state=active]:bg-black data-[state=active]:text-white text-gray-400">Overview</TabsTrigger>
+            <TabsTrigger value="campaigns" className="data-[state=active]:bg-black data-[state=active]:text-white text-gray-400">Campaigns</TabsTrigger>
+            <TabsTrigger value="partners" className="data-[state=active]:bg-black data-[state=active]:text-white text-gray-400">Brand Partners</TabsTrigger>
+            <TabsTrigger value="analytics" className="data-[state=active]:bg-black data-[state=active]:text-white text-gray-400">Analytics</TabsTrigger>
           </TabsList>
 
           <TabsContent value="overview" className="space-y-6">
