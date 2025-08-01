@@ -233,27 +233,27 @@ export function ChatRoom() {
         </div>
         <div className="flex items-center space-x-4">
           <Button
-            variant={isVoiceConnected ? "default" : "outline"}
+            variant="ghost"
             size="lg"
             onClick={() => setIsVoiceConnected(!isVoiceConnected)}
-            className={isVoiceConnected ? "bg-green-600 text-white hover:bg-green-700" : "border-white/20 text-white hover:bg-gray-800 hover:text-white"}
+            className={isVoiceConnected ? "bg-green-600 text-white hover:bg-green-700 border border-green-600" : "border border-white/20 text-white hover:bg-gray-800 hover:text-white"}
           >
             {isVoiceConnected ? <Mic className="h-5 w-5 mr-2" /> : <MicOff className="h-5 w-5 mr-2" />}
             Voice Chat
           </Button>
           <Button
-            variant={isVideoConnected ? "default" : "outline"}
+            variant="ghost"
             size="lg"
             onClick={() => setIsVideoConnected(!isVideoConnected)}
-            className={isVideoConnected ? "bg-green-600 text-white hover:bg-green-700" : "border-white/20 text-white hover:bg-gray-800 hover:text-white"}
+            className={isVideoConnected ? "bg-green-600 text-white hover:bg-green-700 border border-green-600" : "border border-white/20 text-white hover:bg-gray-800 hover:text-white"}
           >
             {isVideoConnected ? <Video className="h-5 w-5 mr-2" /> : <VideoOff className="h-5 w-5 mr-2" />}
             Video Call
           </Button>
           <Button
-            variant="outline"
+            variant="ghost"
             size="lg"
-            className="border-white/20 text-white hover:bg-gray-800 hover:text-white"
+            className="border border-white/20 text-white hover:bg-gray-800 hover:text-white"
           >
             <Phone className="h-5 w-5 mr-2" />
             Direct Call
