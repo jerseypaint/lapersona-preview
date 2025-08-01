@@ -236,7 +236,7 @@ export function ChatRoom() {
             variant={isVoiceConnected ? "default" : "outline"}
             size="lg"
             onClick={() => setIsVoiceConnected(!isVoiceConnected)}
-            className={isVoiceConnected ? "bg-green-600 text-white hover:bg-green-700" : "border-white/20 text-white hover:bg-white/10"}
+            className={isVoiceConnected ? "bg-green-600 text-white hover:bg-green-700" : "border-white/20 text-white hover:bg-gray-800 hover:text-white"}
           >
             {isVoiceConnected ? <Mic className="h-5 w-5 mr-2" /> : <MicOff className="h-5 w-5 mr-2" />}
             Voice Chat
@@ -245,7 +245,7 @@ export function ChatRoom() {
             variant={isVideoConnected ? "default" : "outline"}
             size="lg"
             onClick={() => setIsVideoConnected(!isVideoConnected)}
-            className={isVideoConnected ? "bg-green-600 text-white hover:bg-green-700" : "border-white/20 text-white hover:bg-white/10"}
+            className={isVideoConnected ? "bg-green-600 text-white hover:bg-green-700" : "border-white/20 text-white hover:bg-gray-800 hover:text-white"}
           >
             {isVideoConnected ? <Video className="h-5 w-5 mr-2" /> : <VideoOff className="h-5 w-5 mr-2" />}
             Video Call
@@ -253,7 +253,7 @@ export function ChatRoom() {
           <Button
             variant="outline"
             size="lg"
-            className="border-white/20 text-white hover:bg-white/10"
+            className="border-white/20 text-white hover:bg-gray-800 hover:text-white"
           >
             <Phone className="h-5 w-5 mr-2" />
             Direct Call
@@ -345,11 +345,11 @@ export function ChatRoom() {
                 </div>
               </div>
               <div className="flex items-center space-x-3">
-                <Button variant="outline" size="lg" className="border-white/20 text-white hover:bg-white/10">
+                <Button variant="outline" size="lg" className="border-white/20 text-white hover:bg-gray-800 hover:text-white">
                   <Star className="h-5 w-5 mr-2" />
                   Favorite
                 </Button>
-                <Button variant="outline" size="lg" className="border-white/20 text-white hover:bg-white/10">
+                <Button variant="outline" size="lg" className="border-white/20 text-white hover:bg-gray-800 hover:text-white">
                   <Settings className="h-5 w-5" />
                 </Button>
               </div>
@@ -404,7 +404,7 @@ export function ChatRoom() {
                                     key={index}
                                     variant="outline"
                                     size="sm"
-                                    className="h-8 text-sm px-3 border-white/20 text-white hover:bg-white/10"
+                                    className="h-8 text-sm px-3 border-white/20 text-white hover:bg-gray-800 hover:text-white"
                                     onClick={() => handleReaction(msg.id, reaction.emoji)}
                                   >
                                     {reaction.emoji} {reaction.count}
@@ -419,7 +419,7 @@ export function ChatRoom() {
                               <Button
                                 variant="ghost"
                                 size="sm"
-                                className="text-white hover:bg-white/10"
+                                className="text-white hover:bg-gray-800 hover:text-white"
                                 onClick={() => handleReaction(msg.id, '❤️')}
                               >
                                 <Heart className="h-4 w-4" />
@@ -427,12 +427,12 @@ export function ChatRoom() {
                               <Button
                                 variant="ghost"
                                 size="sm"
-                                className="text-white hover:bg-white/10"
+                                className="text-white hover:bg-gray-800 hover:text-white"
                                 onClick={() => setReplyTo(msg.id)}
                               >
                                 <Reply className="h-4 w-4" />
                               </Button>
-                              <Button variant="ghost" size="sm" className="text-white hover:bg-white/10">
+                              <Button variant="ghost" size="sm" className="text-white hover:bg-gray-800 hover:text-white">
                                 <MoreVertical className="h-4 w-4" />
                               </Button>
                             </div>
@@ -457,13 +457,13 @@ export function ChatRoom() {
                 )}
                 
                 <form onSubmit={handleSendMessage} className="flex items-center space-x-4">
-                  <Button type="button" variant="ghost" size="lg" className="text-white hover:bg-white/10">
+                  <Button type="button" variant="ghost" size="lg" className="text-white hover:bg-gray-800 hover:text-white">
                     <Image className="h-5 w-5" />
                   </Button>
-                  <Button type="button" variant="ghost" size="lg" className="text-white hover:bg-white/10">
+                  <Button type="button" variant="ghost" size="lg" className="text-white hover:bg-gray-800 hover:text-white">
                     <Smile className="h-5 w-5" />
                   </Button>
-                  <Button type="button" variant="ghost" size="lg" className="text-white hover:bg-white/10">
+                  <Button type="button" variant="ghost" size="lg" className="text-white hover:bg-gray-800 hover:text-white">
                     <Gift className="h-5 w-5" />
                   </Button>
                   <Input
