@@ -345,11 +345,11 @@ export function ChatRoom() {
                 </div>
               </div>
               <div className="flex items-center space-x-3">
-                <Button variant="outline" size="lg" className="border-white/20 text-white hover:bg-gray-800 hover:text-white">
+                <Button variant="ghost" size="lg" className="border border-white/20 text-white hover:bg-gray-800 hover:text-white">
                   <Star className="h-5 w-5 mr-2" />
                   Favorite
                 </Button>
-                <Button variant="outline" size="lg" className="border-white/20 text-white hover:bg-gray-800 hover:text-white">
+                <Button variant="ghost" size="lg" className="border border-white/20 text-white hover:bg-gray-800 hover:text-white">
                   <Settings className="h-5 w-5" />
                 </Button>
               </div>
@@ -402,9 +402,9 @@ export function ChatRoom() {
                                 {msg.reactions.map((reaction, index) => (
                                   <Button
                                     key={index}
-                                    variant="outline"
+                                    variant="ghost"
                                     size="sm"
-                                    className="h-8 text-sm px-3 border-white/20 text-white hover:bg-gray-800 hover:text-white"
+                                    className="h-8 text-sm px-3 border border-white/20 text-white hover:bg-gray-800 hover:text-white"
                                     onClick={() => handleReaction(msg.id, reaction.emoji)}
                                   >
                                     {reaction.emoji} {reaction.count}
