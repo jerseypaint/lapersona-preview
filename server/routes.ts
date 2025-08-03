@@ -3320,7 +3320,7 @@ export async function registerRoutes(app: Express): Promise<Server> {
         return res.json(cached);
       }
       
-      let query = db.select({
+      const baseQuery = db.select({
         id: wholesaleAgreements.id,
         agreementName: wholesaleAgreements.agreementName,
         brandId: wholesaleAgreements.brandId,
@@ -3342,11 +3342,12 @@ export async function registerRoutes(app: Express): Promise<Server> {
       .from(wholesaleAgreements)
       .leftJoin(brands, eq(wholesaleAgreements.brandId, brands.id));
       
+      const conditions = [eq(wholesaleAgreements.status, "active")];
       if (brandId) {
-        query = query.where(eq(wholesaleAgreements.brandId, parseInt(brandId as string)));
+        conditions.push(eq(wholesaleAgreements.brandId, parseInt(brandId as string)));
       }
       
-      const agreements = await query.where(eq(wholesaleAgreements.status, "active"));
+      const agreements = await baseQuery.where(and(...conditions));
 
       // Cache the results for 10 minutes
       setCachedWholesaleData(cacheKey, agreements, 10 * 60 * 1000);
