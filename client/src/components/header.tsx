@@ -48,6 +48,7 @@ export default function Header({ onSearch }: HeaderProps) {
     ],
     "Personal": [
       { name: "My Profile", path: "/user-profile" },
+      { name: "Creator Profiles", path: "/creator-directory" },
       { name: "PERSONA Membership", path: "/membership" },
       { name: "Wishlist Manager", path: "/wishlist-manager" },
       { name: "Price Alerts", path: "/price-tracker" },
