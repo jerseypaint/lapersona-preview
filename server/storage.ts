@@ -10,7 +10,21 @@ import {
   UserInteraction, InsertUserInteraction,
   OutfitSuggestion, InsertOutfitSuggestion, OutfitWithProducts,
   UserPurchaseHistory, UserProfile,
-  SearchFilters, AIRecommendationRequest
+  SearchFilters, AIRecommendationRequest,
+  // Creator imports
+  CreatorProfile, InsertCreatorProfile,
+  CreatorPost, InsertCreatorPost,
+  CreatorFollower, InsertCreatorFollower,
+  CreatorToken, InsertCreatorToken,
+  TokenTransaction, InsertTokenTransaction,
+  CreatorReward, InsertCreatorReward,
+  CreatorShop, InsertCreatorShop,
+  CreatorProduct, InsertCreatorProduct,
+  CreatorFundraiser, InsertCreatorFundraiser,
+  CreatorChatRoom, InsertCreatorChatRoom,
+  CreatorChallenge, InsertCreatorChallenge,
+  PostInteraction, InsertPostInteraction,
+  CharityDonation, InsertCharityDonation
 } from "@shared/schema";
 import { db } from "./db";
 
@@ -36,7 +50,12 @@ import { eq, and, desc, asc, sql, inArray, gt, lt, like, or } from "drizzle-orm"
 import { 
   brands, retailers, categories, products, productRetailers, 
   users, wishlist, priceAlerts, userInteractions, outfitSuggestions,
-  userPurchaseHistory, priceHistoryLog, aiRecommendations
+  userPurchaseHistory, priceHistoryLog, aiRecommendations,
+  // Creator tables
+  creatorProfiles, creatorPosts, creatorFollowers, creatorTokens,
+  tokenTransactions, creatorRewards, creatorShops, creatorProducts,
+  creatorFundraisers, creatorChatRooms, creatorChallenges,
+  postInteractions, charityDonations
 } from "@shared/schema";
 
 export interface IStorage {
@@ -110,6 +129,68 @@ export interface IStorage {
   updateCreativeSubmission(id: number, updates: any): Promise<any | undefined>;
   createBrandReview(review: any): Promise<any>;
   getSubmissionReviews(submissionId: number): Promise<any[]>;
+
+  // Creator Profile Methods
+  getCreatorProfile(userId: string): Promise<CreatorProfile | undefined>;
+  getCreatorProfileByUsername(username: string): Promise<CreatorProfile | undefined>;
+  createCreatorProfile(profile: InsertCreatorProfile): Promise<CreatorProfile>;
+  updateCreatorProfile(id: string, updates: Partial<InsertCreatorProfile>): Promise<CreatorProfile | undefined>;
+  
+  // Creator Posts
+  getCreatorPosts(creatorId: string, limit?: number, offset?: number): Promise<CreatorPost[]>;
+  getCreatorPost(postId: string): Promise<CreatorPost | undefined>;
+  createCreatorPost(post: InsertCreatorPost): Promise<CreatorPost>;
+  updateCreatorPost(postId: string, updates: Partial<InsertCreatorPost>): Promise<CreatorPost | undefined>;
+  deleteCreatorPost(postId: string): Promise<boolean>;
+  
+  // Creator Followers
+  getCreatorFollowers(creatorId: string): Promise<CreatorFollower[]>;
+  followCreator(follower: InsertCreatorFollower): Promise<CreatorFollower>;
+  unfollowCreator(creatorId: string, followerId: string): Promise<boolean>;
+  isFollowing(creatorId: string, followerId: string): Promise<boolean>;
+  
+  // Creator Tokens
+  getCreatorToken(creatorId: string): Promise<CreatorToken | undefined>;
+  createCreatorToken(token: InsertCreatorToken): Promise<CreatorToken>;
+  updateCreatorToken(tokenId: string, updates: Partial<InsertCreatorToken>): Promise<CreatorToken | undefined>;
+  
+  // Token Transactions
+  getTokenTransactions(tokenId: string, limit?: number): Promise<TokenTransaction[]>;
+  createTokenTransaction(transaction: InsertTokenTransaction): Promise<TokenTransaction>;
+  
+  // Creator Rewards
+  getCreatorRewards(creatorId: string): Promise<CreatorReward[]>;
+  createCreatorReward(reward: InsertCreatorReward): Promise<CreatorReward>;
+  updateCreatorReward(rewardId: string, updates: Partial<InsertCreatorReward>): Promise<CreatorReward | undefined>;
+  
+  // Creator Shop
+  getCreatorShop(creatorId: string): Promise<CreatorShop | undefined>;
+  createCreatorShop(shop: InsertCreatorShop): Promise<CreatorShop>;
+  getCreatorProducts(shopId: string): Promise<CreatorProduct[]>;
+  createCreatorProduct(product: InsertCreatorProduct): Promise<CreatorProduct>;
+  updateCreatorProduct(productId: string, updates: Partial<InsertCreatorProduct>): Promise<CreatorProduct | undefined>;
+  
+  // Creator Fundraisers
+  getCreatorFundraisers(creatorId: string): Promise<CreatorFundraiser[]>;
+  createCreatorFundraiser(fundraiser: InsertCreatorFundraiser): Promise<CreatorFundraiser>;
+  updateCreatorFundraiser(fundraiserId: string, updates: Partial<InsertCreatorFundraiser>): Promise<CreatorFundraiser | undefined>;
+  
+  // Creator Chat Rooms
+  getCreatorChatRooms(creatorId: string): Promise<CreatorChatRoom[]>;
+  createCreatorChatRoom(chatRoom: InsertCreatorChatRoom): Promise<CreatorChatRoom>;
+  
+  // Creator Challenges
+  getCreatorChallenges(creatorId: string): Promise<CreatorChallenge[]>;
+  createCreatorChallenge(challenge: InsertCreatorChallenge): Promise<CreatorChallenge>;
+  updateCreatorChallenge(challengeId: string, updates: Partial<InsertCreatorChallenge>): Promise<CreatorChallenge | undefined>;
+  
+  // Post Interactions
+  createPostInteraction(interaction: InsertPostInteraction): Promise<PostInteraction>;
+  getPostInteractions(postId: string, type?: string): Promise<PostInteraction[]>;
+  
+  // Charity Donations
+  createCharityDonation(donation: InsertCharityDonation): Promise<CharityDonation>;
+  getCharityDonations(creatorId: string): Promise<CharityDonation[]>;
 }
 
 export class DatabaseStorage implements IStorage {

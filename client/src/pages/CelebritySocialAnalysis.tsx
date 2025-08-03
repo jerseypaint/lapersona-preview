@@ -481,6 +481,72 @@ export default function CelebritySocialAnalysis() {
           </div>
         </div>
       )}
+
+      {/* Featured Creators Section */}
+      <div className="mt-12 mb-8">
+        <div className="flex items-center justify-between mb-6">
+          <h2 className="text-2xl font-bold text-black">Featured Fashion Creators</h2>
+          <Button className="bg-purple-600 text-white hover:bg-purple-700">
+            <Users className="w-4 h-4 mr-2" />
+            Explore All Creators
+          </Button>
+        </div>
+        
+        <div className="grid grid-cols-1 md:grid-cols-3 lg:grid-cols-4 gap-4">
+          {[
+            { username: "bella_style", name: "Bella Hadid", followers: "58.2M", category: "Luxury Fashion", verified: true },
+            { username: "kendallj", name: "Kendall Jenner", followers: "294M", category: "Model & Style", verified: true },
+            { username: "zendaya", name: "Zendaya", followers: "184M", category: "Fashion Icon", verified: true },
+            { username: "gigihadid", name: "Gigi Hadid", followers: "78.5M", category: "Supermodel", verified: true },
+            { username: "haileybieber", name: "Hailey Bieber", followers: "52.1M", category: "Beauty & Fashion", verified: true },
+            { username: "kimkardashian", name: "Kim Kardashian", followers: "364M", category: "Business & Fashion", verified: true },
+            { username: "arianagrande", name: "Ariana Grande", followers: "380M", category: "Music & Style", verified: true },
+            { username: "selenagomez", name: "Selena Gomez", followers: "429M", category: "Entertainment", verified: true }
+          ].map((creator) => (
+            <a
+              key={creator.username}
+              href={`/creator/${creator.username}`}
+              className="block hover:transform hover:scale-105 transition-transform"
+            >
+              <Card className="bg-gradient-to-br from-purple-50 to-pink-50 border-purple-200 hover:border-purple-400 transition-colors">
+                <CardContent className="p-4">
+                  <div className="flex items-center space-x-3 mb-3">
+                    <div className="w-12 h-12 rounded-full bg-gradient-to-br from-purple-400 to-pink-400 flex items-center justify-center text-white font-bold">
+                      {creator.name.charAt(0)}
+                    </div>
+                    <div>
+                      <div className="flex items-center gap-1">
+                        <h3 className="font-semibold text-sm">{creator.name}</h3>
+                        {creator.verified && (
+                          <Badge className="bg-blue-500 text-white px-1 py-0 text-xs">
+                            ✓
+                          </Badge>
+                        )}
+                      </div>
+                      <p className="text-xs text-gray-600">@{creator.username}</p>
+                    </div>
+                  </div>
+                  <div className="flex items-center justify-between">
+                    <div>
+                      <p className="text-sm font-medium">{creator.followers}</p>
+                      <p className="text-xs text-gray-500">Followers</p>
+                    </div>
+                    <Badge className="bg-purple-100 text-purple-700 text-xs">
+                      {creator.category}
+                    </Badge>
+                  </div>
+                  <Button 
+                    className="w-full mt-3 bg-purple-600 text-white hover:bg-purple-700 text-xs py-1"
+                    size="sm"
+                  >
+                    View Profile
+                  </Button>
+                </CardContent>
+              </Card>
+            </a>
+          ))}
+        </div>
+      </div>
     </div>
   );
 }

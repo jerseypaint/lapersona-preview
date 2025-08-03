@@ -1,4 +1,5 @@
-import { pgTable, text, serial, integer, boolean, decimal, timestamp, json, varchar, index, real } from "drizzle-orm/pg-core";
+import { pgTable, text, serial, integer, boolean, decimal, timestamp, json, varchar, index, real, jsonb } from "drizzle-orm/pg-core";
+import { sql } from "drizzle-orm";
 import { createInsertSchema } from "drizzle-zod";
 import { z } from "zod";
 
@@ -636,3 +637,241 @@ export type CreativeSubmission = typeof creativeSubmissions.$inferSelect;
 export type InsertCreativeSubmission = z.infer<typeof insertCreativeSubmissionSchema>;
 export type BrandReview = typeof brandReviews.$inferSelect;
 export type InsertBrandReview = z.infer<typeof insertBrandReviewSchema>;
+
+// Creator Profile and Content Tables
+export const creatorProfiles = pgTable('creator_profiles', {
+  id: text('id').primaryKey().default(sql`gen_random_uuid()`),
+  userId: text('user_id').references(() => users.id).notNull(),
+  username: varchar('username', { length: 50 }).unique().notNull(),
+  displayName: varchar('display_name', { length: 100 }).notNull(),
+  bio: text('bio'),
+  profileImageUrl: text('profile_image_url'),
+  coverImageUrl: text('cover_image_url'),
+  isVerified: boolean('is_verified').default(false),
+  followersCount: integer('followers_count').default(0),
+  followingCount: integer('following_count').default(0),
+  postsCount: integer('posts_count').default(0),
+  tokenAddress: text('token_address'),
+  tokenSymbol: varchar('token_symbol', { length: 10 }),
+  tokenName: varchar('token_name', { length: 100 }),
+  walletAddress: text('wallet_address'),
+  totalEarnings: real('total_earnings').default(0),
+  charityWalletAddress: text('charity_wallet_address'),
+  charityName: varchar('charity_name', { length: 200 }),
+  charityPercentage: integer('charity_percentage').default(0),
+  createdAt: timestamp('created_at').defaultNow(),
+  updatedAt: timestamp('updated_at').defaultNow()
+});
+
+export const creatorPosts = pgTable('creator_posts', {
+  id: text('id').primaryKey().default(sql`gen_random_uuid()`),
+  creatorId: text('creator_id').references(() => creatorProfiles.id).notNull(),
+  type: varchar('type', { length: 20 }).notNull(), // 'image', 'video', 'reel', 'story'
+  title: varchar('title', { length: 200 }),
+  description: text('description'),
+  mediaUrls: text('media_urls').array(),
+  thumbnailUrl: text('thumbnail_url'),
+  likesCount: integer('likes_count').default(0),
+  commentsCount: integer('comments_count').default(0),
+  sharesCount: integer('shares_count').default(0),
+  viewsCount: integer('views_count').default(0),
+  isMonetized: boolean('is_monetized').default(false),
+  price: real('price'),
+  nftTokenId: text('nft_token_id'),
+  nftContractAddress: text('nft_contract_address'),
+  shoppableProducts: jsonb('shoppable_products'), // Array of product IDs and positions
+  challengeId: text('challenge_id'),
+  createdAt: timestamp('created_at').defaultNow(),
+  updatedAt: timestamp('updated_at').defaultNow()
+});
+
+export const creatorFollowers = pgTable('creator_followers', {
+  id: text('id').primaryKey().default(sql`gen_random_uuid()`),
+  creatorId: text('creator_id').references(() => creatorProfiles.id).notNull(),
+  followerId: text('follower_id').references(() => users.id).notNull(),
+  isTokenHolder: boolean('is_token_holder').default(false),
+  tokenBalance: real('token_balance').default(0),
+  tier: varchar('tier', { length: 20 }), // 'bronze', 'silver', 'gold', 'platinum'
+  followedAt: timestamp('followed_at').defaultNow()
+});
+
+export const creatorTokens = pgTable('creator_tokens', {
+  id: text('id').primaryKey().default(sql`gen_random_uuid()`),
+  creatorId: text('creator_id').references(() => creatorProfiles.id).notNull(),
+  tokenAddress: text('token_address').notNull().unique(),
+  tokenSymbol: varchar('token_symbol', { length: 10 }).notNull(),
+  tokenName: varchar('token_name', { length: 100 }).notNull(),
+  totalSupply: real('total_supply').notNull(),
+  currentPrice: real('current_price').notNull(),
+  marketCap: real('market_cap').notNull(),
+  holdersCount: integer('holders_count').default(0),
+  transactionsCount: integer('transactions_count').default(0),
+  createdAt: timestamp('created_at').defaultNow()
+});
+
+export const tokenTransactions = pgTable('token_transactions', {
+  id: text('id').primaryKey().default(sql`gen_random_uuid()`),
+  tokenId: text('token_id').references(() => creatorTokens.id).notNull(),
+  fromUserId: text('from_user_id').references(() => users.id),
+  toUserId: text('to_user_id').references(() => users.id),
+  type: varchar('type', { length: 20 }).notNull(), // 'buy', 'sell', 'gift', 'reward'
+  amount: real('amount').notNull(),
+  price: real('price').notNull(),
+  totalValue: real('total_value').notNull(),
+  transactionHash: text('transaction_hash'),
+  createdAt: timestamp('created_at').defaultNow()
+});
+
+export const creatorRewards = pgTable('creator_rewards', {
+  id: text('id').primaryKey().default(sql`gen_random_uuid()`),
+  creatorId: text('creator_id').references(() => creatorProfiles.id).notNull(),
+  title: varchar('title', { length: 200 }).notNull(),
+  description: text('description'),
+  type: varchar('type', { length: 50 }).notNull(), // 'discount', 'exclusive_content', 'merchandise', 'experience'
+  requiredTokenAmount: real('required_token_amount').notNull(),
+  discountPercentage: integer('discount_percentage'),
+  expiresAt: timestamp('expires_at'),
+  maxRedemptions: integer('max_redemptions'),
+  currentRedemptions: integer('current_redemptions').default(0),
+  isActive: boolean('is_active').default(true),
+  createdAt: timestamp('created_at').defaultNow()
+});
+
+export const creatorShops = pgTable('creator_shops', {
+  id: text('id').primaryKey().default(sql`gen_random_uuid()`),
+  creatorId: text('creator_id').references(() => creatorProfiles.id).notNull(),
+  shopName: varchar('shop_name', { length: 100 }).notNull(),
+  description: text('description'),
+  isActive: boolean('is_active').default(true),
+  totalSales: integer('total_sales').default(0),
+  totalRevenue: real('total_revenue').default(0),
+  createdAt: timestamp('created_at').defaultNow()
+});
+
+export const creatorProducts = pgTable('creator_products', {
+  id: text('id').primaryKey().default(sql`gen_random_uuid()`),
+  shopId: text('shop_id').references(() => creatorShops.id).notNull(),
+  creatorId: text('creator_id').references(() => creatorProfiles.id).notNull(),
+  name: varchar('name', { length: 200 }).notNull(),
+  description: text('description'),
+  category: varchar('category', { length: 50 }).notNull(),
+  price: real('price').notNull(),
+  tokenPrice: real('token_price'), // Price in creator tokens
+  images: text('images').array(),
+  sizes: text('sizes').array(),
+  colors: text('colors').array(),
+  stock: integer('stock').default(0),
+  soldCount: integer('sold_count').default(0),
+  isNft: boolean('is_nft').default(false),
+  nftTokenId: text('nft_token_id'),
+  createdAt: timestamp('created_at').defaultNow()
+});
+
+export const creatorFundraisers = pgTable('creator_fundraisers', {
+  id: text('id').primaryKey().default(sql`gen_random_uuid()`),
+  creatorId: text('creator_id').references(() => creatorProfiles.id).notNull(),
+  title: varchar('title', { length: 200 }).notNull(),
+  description: text('description'),
+  category: varchar('category', { length: 50 }).notNull(), // 'startup', 'product', 'charity', 'creative'
+  goalAmount: real('goal_amount').notNull(),
+  currentAmount: real('current_amount').default(0),
+  backerCount: integer('backer_count').default(0),
+  endDate: timestamp('end_date').notNull(),
+  rewardTiers: jsonb('reward_tiers'), // Array of rewards for different contribution levels
+  isActive: boolean('is_active').default(true),
+  createdAt: timestamp('created_at').defaultNow()
+});
+
+export const creatorChatRooms = pgTable('creator_chat_rooms', {
+  id: text('id').primaryKey().default(sql`gen_random_uuid()`),
+  creatorId: text('creator_id').references(() => creatorProfiles.id).notNull(),
+  name: varchar('name', { length: 100 }).notNull(),
+  description: text('description'),
+  isTokenGated: boolean('is_token_gated').default(false),
+  requiredTokenAmount: real('required_token_amount'),
+  memberCount: integer('member_count').default(0),
+  isActive: boolean('is_active').default(true),
+  createdAt: timestamp('created_at').defaultNow()
+});
+
+export const creatorChallenges = pgTable('creator_challenges', {
+  id: text('id').primaryKey().default(sql`gen_random_uuid()`),
+  creatorId: text('creator_id').references(() => creatorProfiles.id).notNull(),
+  title: varchar('title', { length: 200 }).notNull(),
+  description: text('description'),
+  hashtag: varchar('hashtag', { length: 50 }).notNull(),
+  rules: text('rules'),
+  prizes: jsonb('prizes'), // Array of prizes and rewards
+  startDate: timestamp('start_date').notNull(),
+  endDate: timestamp('end_date').notNull(),
+  participantCount: integer('participant_count').default(0),
+  viewsCount: integer('views_count').default(0),
+  isSponsored: boolean('is_sponsored').default(false),
+  sponsorBrandId: text('sponsor_brand_id').references(() => brands.id),
+  createdAt: timestamp('created_at').defaultNow()
+});
+
+export const postInteractions = pgTable('post_interactions', {
+  id: text('id').primaryKey().default(sql`gen_random_uuid()`),
+  postId: text('post_id').references(() => creatorPosts.id).notNull(),
+  userId: text('user_id').references(() => users.id).notNull(),
+  type: varchar('type', { length: 20 }).notNull(), // 'like', 'comment', 'share', 'save'
+  comment: text('comment'),
+  createdAt: timestamp('created_at').defaultNow()
+});
+
+export const charityDonations = pgTable('charity_donations', {
+  id: text('id').primaryKey().default(sql`gen_random_uuid()`),
+  creatorId: text('creator_id').references(() => creatorProfiles.id).notNull(),
+  donorId: text('donor_id').references(() => users.id).notNull(),
+  charityName: varchar('charity_name', { length: 200 }).notNull(),
+  amount: real('amount').notNull(),
+  tokenAmount: real('token_amount'),
+  transactionHash: text('transaction_hash'),
+  message: text('message'),
+  isAnonymous: boolean('is_anonymous').default(false),
+  createdAt: timestamp('created_at').defaultNow()
+});
+
+// Insert schemas for creator tables
+export const insertCreatorProfileSchema = createInsertSchema(creatorProfiles).omit({ id: true, createdAt: true, updatedAt: true });
+export const insertCreatorPostSchema = createInsertSchema(creatorPosts).omit({ id: true, createdAt: true, updatedAt: true });
+export const insertCreatorFollowerSchema = createInsertSchema(creatorFollowers).omit({ id: true, followedAt: true });
+export const insertCreatorTokenSchema = createInsertSchema(creatorTokens).omit({ id: true, createdAt: true });
+export const insertTokenTransactionSchema = createInsertSchema(tokenTransactions).omit({ id: true, createdAt: true });
+export const insertCreatorRewardSchema = createInsertSchema(creatorRewards).omit({ id: true, createdAt: true });
+export const insertCreatorShopSchema = createInsertSchema(creatorShops).omit({ id: true, createdAt: true });
+export const insertCreatorProductSchema = createInsertSchema(creatorProducts).omit({ id: true, createdAt: true });
+export const insertCreatorFundraiserSchema = createInsertSchema(creatorFundraisers).omit({ id: true, createdAt: true });
+export const insertCreatorChatRoomSchema = createInsertSchema(creatorChatRooms).omit({ id: true, createdAt: true });
+export const insertCreatorChallengeSchema = createInsertSchema(creatorChallenges).omit({ id: true, createdAt: true });
+export const insertPostInteractionSchema = createInsertSchema(postInteractions).omit({ id: true, createdAt: true });
+export const insertCharityDonationSchema = createInsertSchema(charityDonations).omit({ id: true, createdAt: true });
+
+// Types for creator tables
+export type CreatorProfile = typeof creatorProfiles.$inferSelect;
+export type InsertCreatorProfile = z.infer<typeof insertCreatorProfileSchema>;
+export type CreatorPost = typeof creatorPosts.$inferSelect;
+export type InsertCreatorPost = z.infer<typeof insertCreatorPostSchema>;
+export type CreatorFollower = typeof creatorFollowers.$inferSelect;
+export type InsertCreatorFollower = z.infer<typeof insertCreatorFollowerSchema>;
+export type CreatorToken = typeof creatorTokens.$inferSelect;
+export type InsertCreatorToken = z.infer<typeof insertCreatorTokenSchema>;
+export type TokenTransaction = typeof tokenTransactions.$inferSelect;
+export type InsertTokenTransaction = z.infer<typeof insertTokenTransactionSchema>;
+export type CreatorReward = typeof creatorRewards.$inferSelect;
+export type InsertCreatorReward = z.infer<typeof insertCreatorRewardSchema>;
+export type CreatorShop = typeof creatorShops.$inferSelect;
+export type InsertCreatorShop = z.infer<typeof insertCreatorShopSchema>;
+export type CreatorProduct = typeof creatorProducts.$inferSelect;
+export type InsertCreatorProduct = z.infer<typeof insertCreatorProductSchema>;
+export type CreatorFundraiser = typeof creatorFundraisers.$inferSelect;
+export type InsertCreatorFundraiser = z.infer<typeof insertCreatorFundraiserSchema>;
+export type CreatorChatRoom = typeof creatorChatRooms.$inferSelect;
+export type InsertCreatorChatRoom = z.infer<typeof insertCreatorChatRoomSchema>;
+export type CreatorChallenge = typeof creatorChallenges.$inferSelect;
+export type InsertCreatorChallenge = z.infer<typeof insertCreatorChallengeSchema>;
+export type PostInteraction = typeof postInteractions.$inferSelect;
+export type InsertPostInteraction = z.infer<typeof insertPostInteractionSchema>;
+export type CharityDonation = typeof charityDonations.$inferSelect;
+export type InsertCharityDonation = z.infer<typeof insertCharityDonationSchema>;

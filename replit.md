@@ -47,6 +47,7 @@ Core entities include brands, products, categories, retailers, and users. Commer
 - **Social & Community**: Fashion videos, podcasts, live panels, and watch parties.
 - **Fashion Moodboard**: Interactive platform for discovering and creating fashion pins.
 - **Model Agency Marketplace**: Search, filter, and book models with professional portfolios.
+- **Creator Profile System**: State-of-the-art creator profiles with Instagram/TikTok/YouTube-like functionality including social media posts, monetization through custom tokens and wallets, NFT creation, fundraising capabilities, charity donations, integrated shopping, chat rooms, and challenge launching.
 
 ## External Dependencies
 

@@ -42,7 +42,6 @@ import {
   Bell,
   Bookmark,
   Flame,
-  Lightning,
   Target,
   Calendar,
   MapPin,
@@ -518,18 +517,17 @@ export default function CelebrityRaffles() {
               Watch Live Draw
             </Button>
             <Badge className="bg-green-600 text-white px-4 py-2 text-sm">
-                <Shield className="h-4 w-4 mr-2" />
-                Blockchain Verified
-              </Badge>
-              <Badge className="bg-blue-600 text-white px-4 py-2 text-sm">
-                <Eye className="h-4 w-4 mr-2" />
-                100% Transparent
-              </Badge>
-              <Badge className="bg-purple-600 text-white px-4 py-2 text-sm">
-                <Verified className="h-4 w-4 mr-2" />
-                Celebrity Authenticated
-              </Badge>
-            </div>
+              <Shield className="h-4 w-4 mr-2" />
+              Blockchain Verified
+            </Badge>
+            <Badge className="bg-blue-600 text-white px-4 py-2 text-sm">
+              <Eye className="h-4 w-4 mr-2" />
+              100% Transparent
+            </Badge>
+            <Badge className="bg-purple-600 text-white px-4 py-2 text-sm">
+              <Verified className="h-4 w-4 mr-2" />
+              Celebrity Authenticated
+            </Badge>
           </div>
 
           {/* Quick Stats */}
