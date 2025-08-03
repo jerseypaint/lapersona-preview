@@ -75,6 +75,7 @@ const FashionPodcasts = lazy(() => import("@/pages/fashion-podcasts"));
 const LivePanels = lazy(() => import("@/pages/live-panels"));
 const CreatorProfile = lazy(() => import("@/pages/creator-profile"));
 const CreatorDirectory = lazy(() => import("@/pages/creator-directory"));
+const MyCreatorProfile = lazy(() => import("@/pages/my-creator-profile"));
 const WatchParties = lazy(() => import("@/pages/watch-parties"));
 const FashionConfessions = lazy(() => import("@/pages/fashion-confessions"));
 const FashionPredictionMarket = lazy(() => import("@/pages/fashion-prediction-market"));
@@ -201,6 +202,7 @@ function Router() {
           <Route path="/celebrity-raffles-enhanced" component={CelebrityRafflesEnhanced} />
           <Route path="/luxury-collections" component={LuxuryCollections} />
           <Route path="/membership" component={Membership} />
+          <Route path="/my-creator-profile" component={MyCreatorProfile} />
           <Route path="/creator-directory" component={CreatorDirectory} />
           <Route path="/creator/:username" component={CreatorProfile} />
           <Route component={NotFound} />
