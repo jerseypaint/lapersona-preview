@@ -96,11 +96,11 @@ export default function MyCreatorProfile() {
   ];
 
   return (
-    <div className="min-h-screen bg-black text-white">
+    <div className="min-h-screen bg-white text-black">
       {/* Cover Image */}
-      <div className="relative h-80 bg-gradient-to-br from-purple-600 via-pink-500 to-orange-400">
+      <div className="relative h-80 bg-gradient-to-br from-gray-800 via-gray-700 to-black">
         <div className="absolute bottom-4 right-4">
-          <Button className="bg-white/20 backdrop-blur hover:bg-white/30">
+          <Button className="bg-white/90 text-black hover:bg-white">
             <Camera className="h-4 w-4 mr-2" />
             Change Cover
           </Button>
@@ -109,14 +109,14 @@ export default function MyCreatorProfile() {
 
       {/* Profile Header */}
       <div className="container mx-auto px-4 -mt-20 relative z-10">
-        <div className="bg-gray-900 rounded-xl p-6 shadow-2xl">
+        <div className="bg-white rounded-xl p-6 shadow-2xl border border-gray-200">
           <div className="flex flex-col md:flex-row items-start gap-6">
             <div className="relative">
-              <Avatar className="h-32 w-32 border-4 border-purple-500">
+              <Avatar className="h-32 w-32 border-4 border-black">
                 <AvatarImage src={profile.profileImage} />
-                <AvatarFallback>YP</AvatarFallback>
+                <AvatarFallback className="bg-black text-white">YP</AvatarFallback>
               </Avatar>
-              <Button size="icon" className="absolute bottom-0 right-0 h-8 w-8 rounded-full bg-purple-600">
+              <Button size="icon" className="absolute bottom-0 right-0 h-8 w-8 rounded-full bg-black text-white hover:bg-gray-800">
                 <Camera className="h-4 w-4" />
               </Button>
             </div>
@@ -124,34 +124,34 @@ export default function MyCreatorProfile() {
             <div className="flex-1">
               <div className="flex items-center gap-3 mb-2">
                 <h1 className="text-3xl font-bold">{profile.displayName}</h1>
-                <Verified className="h-6 w-6 text-blue-500 fill-current" />
-                <Badge className="bg-purple-600">{profile.tokenSymbol} Creator</Badge>
+                <Verified className="h-6 w-6 text-black fill-current" />
+                <Badge className="bg-black text-white">{profile.tokenSymbol} Creator</Badge>
               </div>
-              <p className="text-gray-400 mb-4">{profile.username}</p>
+              <p className="text-gray-600 mb-4">{profile.username}</p>
               <p className="text-lg mb-4">{profile.bio}</p>
               
               <div className="flex flex-wrap gap-4 text-sm">
                 <div>
                   <span className="font-bold">{profile.followerCount.toLocaleString()}</span>
-                  <span className="text-gray-400 ml-1">Followers</span>
+                  <span className="text-gray-600 ml-1">Followers</span>
                 </div>
                 <div>
                   <span className="font-bold">{profile.followingCount.toLocaleString()}</span>
-                  <span className="text-gray-400 ml-1">Following</span>
+                  <span className="text-gray-600 ml-1">Following</span>
                 </div>
                 <div>
                   <span className="font-bold">{profile.postCount}</span>
-                  <span className="text-gray-400 ml-1">Posts</span>
+                  <span className="text-gray-600 ml-1">Posts</span>
                 </div>
               </div>
             </div>
 
             <div className="flex gap-2">
-              <Button className="bg-purple-600 hover:bg-purple-700">
+              <Button className="bg-black hover:bg-gray-800 text-white">
                 <Edit className="h-4 w-4 mr-2" />
                 Edit Profile
               </Button>
-              <Button variant="outline" className="border-purple-600 text-purple-400">
+              <Button variant="outline" className="border-black text-black hover:bg-gray-100">
                 <Settings className="h-4 w-4 mr-2" />
                 Settings
               </Button>
@@ -160,36 +160,36 @@ export default function MyCreatorProfile() {
 
           {/* Creator Token & Wallet Info */}
           <div className="grid grid-cols-1 md:grid-cols-3 gap-4 mt-6">
-            <Card className="bg-black border-gray-800">
+            <Card className="bg-white border-2 border-black">
               <CardContent className="p-4">
                 <div className="flex items-center justify-between mb-2">
-                  <span className="text-gray-400">Creator Token</span>
-                  <Coins className="h-5 w-5 text-purple-400" />
+                  <span className="text-gray-600">Creator Token</span>
+                  <Coins className="h-5 w-5 text-black" />
                 </div>
-                <p className="text-2xl font-bold text-purple-400">{profile.tokenSymbol}</p>
-                <p className="text-sm text-gray-500">Market Cap: {profile.marketCap}</p>
+                <p className="text-2xl font-bold text-black">{profile.tokenSymbol}</p>
+                <p className="text-sm text-gray-600">Market Cap: {profile.marketCap}</p>
               </CardContent>
             </Card>
 
-            <Card className="bg-black border-gray-800">
+            <Card className="bg-white border-2 border-black">
               <CardContent className="p-4">
                 <div className="flex items-center justify-between mb-2">
-                  <span className="text-gray-400">Wallet Balance</span>
-                  <Wallet className="h-5 w-5 text-green-400" />
+                  <span className="text-gray-600">Wallet Balance</span>
+                  <Wallet className="h-5 w-5 text-black" />
                 </div>
-                <p className="text-2xl font-bold text-green-400">{profile.balance}</p>
-                <p className="text-sm text-gray-500">{profile.holders} holders</p>
+                <p className="text-2xl font-bold text-black">{profile.balance}</p>
+                <p className="text-sm text-gray-600">{profile.holders} holders</p>
               </CardContent>
             </Card>
 
-            <Card className="bg-black border-gray-800">
+            <Card className="bg-white border-2 border-black">
               <CardContent className="p-4">
                 <div className="flex items-center justify-between mb-2">
-                  <span className="text-gray-400">Total Earnings</span>
-                  <DollarSign className="h-5 w-5 text-blue-400" />
+                  <span className="text-gray-600">Total Earnings</span>
+                  <DollarSign className="h-5 w-5 text-black" />
                 </div>
-                <p className="text-2xl font-bold text-blue-400">$48,234</p>
-                <p className="text-sm text-gray-500">+12.5% this month</p>
+                <p className="text-2xl font-bold text-black">$48,234</p>
+                <p className="text-sm text-gray-600">+12.5% this month</p>
               </CardContent>
             </Card>
           </div>
@@ -197,45 +197,45 @@ export default function MyCreatorProfile() {
 
         {/* Main Content Tabs */}
         <Tabs value={selectedTab} onValueChange={setSelectedTab} className="mt-8">
-          <TabsList className="bg-gray-900 border-gray-800 w-full justify-start overflow-x-auto">
-            <TabsTrigger value="posts">Posts</TabsTrigger>
-            <TabsTrigger value="shop">Shop</TabsTrigger>
-            <TabsTrigger value="nfts">NFTs</TabsTrigger>
-            <TabsTrigger value="tokens">Tokens</TabsTrigger>
-            <TabsTrigger value="fundraisers">Fundraisers</TabsTrigger>
-            <TabsTrigger value="challenges">Challenges</TabsTrigger>
-            <TabsTrigger value="chat">Chat Rooms</TabsTrigger>
-            <TabsTrigger value="rewards">Rewards</TabsTrigger>
-            <TabsTrigger value="charity">Charity</TabsTrigger>
+          <TabsList className="bg-gray-100 border-2 border-black w-full justify-start overflow-x-auto">
+            <TabsTrigger value="posts" className="data-[state=active]:bg-black data-[state=active]:text-white">Posts</TabsTrigger>
+            <TabsTrigger value="shop" className="data-[state=active]:bg-black data-[state=active]:text-white">Shop</TabsTrigger>
+            <TabsTrigger value="nfts" className="data-[state=active]:bg-black data-[state=active]:text-white">NFTs</TabsTrigger>
+            <TabsTrigger value="tokens" className="data-[state=active]:bg-black data-[state=active]:text-white">Tokens</TabsTrigger>
+            <TabsTrigger value="fundraisers" className="data-[state=active]:bg-black data-[state=active]:text-white">Fundraisers</TabsTrigger>
+            <TabsTrigger value="challenges" className="data-[state=active]:bg-black data-[state=active]:text-white">Challenges</TabsTrigger>
+            <TabsTrigger value="chat" className="data-[state=active]:bg-black data-[state=active]:text-white">Chat Rooms</TabsTrigger>
+            <TabsTrigger value="rewards" className="data-[state=active]:bg-black data-[state=active]:text-white">Rewards</TabsTrigger>
+            <TabsTrigger value="charity" className="data-[state=active]:bg-black data-[state=active]:text-white">Charity</TabsTrigger>
           </TabsList>
 
           {/* Posts Tab */}
           <TabsContent value="posts" className="mt-6">
             <div className="flex justify-between items-center mb-6">
               <h2 className="text-2xl font-bold">Your Posts</h2>
-              <Button onClick={() => { setCreateType("post"); setShowCreateDialog(true); }} className="bg-purple-600 hover:bg-purple-700">
+              <Button onClick={() => { setCreateType("post"); setShowCreateDialog(true); }} className="bg-black hover:bg-gray-800 text-white">
                 <Plus className="h-4 w-4 mr-2" />
                 Create Post
               </Button>
             </div>
             <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
               {posts.map((post) => (
-                <Card key={post.id} className="bg-gray-900 border-gray-800">
+                <Card key={post.id} className="bg-white border-2 border-black">
                   <CardContent className="p-0">
                     <img src={post.media[0]} alt="Post" className="w-full h-64 object-cover rounded-t-lg" />
                     <div className="p-4">
                       <p className="mb-3">{post.content}</p>
-                      <div className="flex items-center justify-between text-gray-400">
+                      <div className="flex items-center justify-between text-gray-600">
                         <div className="flex gap-4">
-                          <span className="flex items-center gap-1">
+                          <span className="flex items-center gap-1 hover:text-black cursor-pointer">
                             <Heart className="h-4 w-4" />
                             {post.likes.toLocaleString()}
                           </span>
-                          <span className="flex items-center gap-1">
+                          <span className="flex items-center gap-1 hover:text-black cursor-pointer">
                             <MessageCircle className="h-4 w-4" />
                             {post.comments}
                           </span>
-                          <span className="flex items-center gap-1">
+                          <span className="flex items-center gap-1 hover:text-black cursor-pointer">
                             <Share2 className="h-4 w-4" />
                             {post.shares}
                           </span>
@@ -253,22 +253,22 @@ export default function MyCreatorProfile() {
           <TabsContent value="shop" className="mt-6">
             <div className="flex justify-between items-center mb-6">
               <h2 className="text-2xl font-bold">Your Shop</h2>
-              <Button onClick={() => { setCreateType("product"); setShowCreateDialog(true); }} className="bg-purple-600 hover:bg-purple-700">
+              <Button onClick={() => { setCreateType("product"); setShowCreateDialog(true); }} className="bg-black hover:bg-gray-800 text-white">
                 <Plus className="h-4 w-4 mr-2" />
                 Add Product
               </Button>
             </div>
             <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
               {products.map((product) => (
-                <Card key={product.id} className="bg-gray-900 border-gray-800 hover:border-purple-600 transition-colors">
+                <Card key={product.id} className="bg-white border-2 border-black hover:border-gray-600 transition-colors">
                   <CardContent className="p-4">
                     <img src={product.image} alt={product.name} className="w-full h-48 object-cover rounded-lg mb-4" />
                     <h3 className="font-semibold mb-2">{product.name}</h3>
                     <div className="flex justify-between items-center">
-                      <span className="text-2xl font-bold text-purple-400">{product.price}</span>
-                      <span className="text-sm text-gray-400">{product.sales} sold</span>
+                      <span className="text-2xl font-bold text-black">{product.price}</span>
+                      <span className="text-sm text-gray-600">{product.sales} sold</span>
                     </div>
-                    <Button className="w-full mt-4 bg-purple-600 hover:bg-purple-700">
+                    <Button className="w-full mt-4 bg-black hover:bg-gray-800 text-white">
                       Edit Product
                     </Button>
                   </CardContent>
@@ -281,14 +281,14 @@ export default function MyCreatorProfile() {
           <TabsContent value="nfts" className="mt-6">
             <div className="flex justify-between items-center mb-6">
               <h2 className="text-2xl font-bold">Your NFT Collection</h2>
-              <Button onClick={() => { setCreateType("nft"); setShowCreateDialog(true); }} className="bg-purple-600 hover:bg-purple-700">
+              <Button onClick={() => { setCreateType("nft"); setShowCreateDialog(true); }} className="bg-black hover:bg-gray-800 text-white">
                 <Plus className="h-4 w-4 mr-2" />
                 Create NFT
               </Button>
             </div>
             <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
               {nfts.map((nft) => (
-                <Card key={nft.id} className="bg-gray-900 border-gray-800 overflow-hidden">
+                <Card key={nft.id} className="bg-white border-2 border-black overflow-hidden">
                   <div className="relative">
                     <img src={nft.image} alt={nft.name} className="w-full h-64 object-cover" />
                     <Badge className={`absolute top-4 right-4 ${
@@ -301,8 +301,8 @@ export default function MyCreatorProfile() {
                   <CardContent className="p-4">
                     <h3 className="font-semibold text-lg mb-2">{nft.name}</h3>
                     <div className="flex justify-between items-center">
-                      <span className="text-2xl font-bold text-purple-400">{nft.price}</span>
-                      <Button size="sm" className="bg-purple-600 hover:bg-purple-700">
+                      <span className="text-2xl font-bold text-black">{nft.price}</span>
+                      <Button size="sm" className="bg-black hover:bg-gray-800 text-white">
                         View Details
                       </Button>
                     </div>
@@ -315,36 +315,36 @@ export default function MyCreatorProfile() {
           {/* Tokens Tab */}
           <TabsContent value="tokens" className="mt-6">
             <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
-              <Card className="bg-gray-900 border-gray-800">
+              <Card className="bg-white border-2 border-black">
                 <CardHeader>
                   <CardTitle className="flex items-center gap-2">
-                    <Coins className="h-5 w-5 text-purple-400" />
+                    <Coins className="h-5 w-5 text-black" />
                     Your Creator Token
                   </CardTitle>
                 </CardHeader>
                 <CardContent>
                   <div className="space-y-4">
                     <div className="flex justify-between items-center">
-                      <span className="text-gray-400">Token Symbol</span>
+                      <span className="text-gray-600">Token Symbol</span>
                       <span className="font-bold text-xl">{profile.tokenSymbol}</span>
                     </div>
                     <div className="flex justify-between items-center">
-                      <span className="text-gray-400">Current Price</span>
-                      <span className="font-bold text-green-400">$0.42</span>
+                      <span className="text-gray-600">Current Price</span>
+                      <span className="font-bold text-green-600">$0.42</span>
                     </div>
                     <div className="flex justify-between items-center">
-                      <span className="text-gray-400">Market Cap</span>
+                      <span className="text-gray-600">Market Cap</span>
                       <span className="font-bold">{profile.marketCap}</span>
                     </div>
                     <div className="flex justify-between items-center">
-                      <span className="text-gray-400">Total Holders</span>
+                      <span className="text-gray-600">Total Holders</span>
                       <span className="font-bold">{profile.holders.toLocaleString()}</span>
                     </div>
                     <div className="flex justify-between items-center">
-                      <span className="text-gray-400">24h Volume</span>
+                      <span className="text-gray-600">24h Volume</span>
                       <span className="font-bold">$124,345</span>
                     </div>
-                    <Button className="w-full bg-purple-600 hover:bg-purple-700">
+                    <Button className="w-full bg-black hover:bg-gray-800 text-white">
                       <TrendingUp className="h-4 w-4 mr-2" />
                       View Analytics
                     </Button>
@@ -352,25 +352,25 @@ export default function MyCreatorProfile() {
                 </CardContent>
               </Card>
 
-              <Card className="bg-gray-900 border-gray-800">
+              <Card className="bg-white border-2 border-black">
                 <CardHeader>
                   <CardTitle className="flex items-center gap-2">
-                    <Gift className="h-5 w-5 text-blue-400" />
+                    <Gift className="h-5 w-5 text-black" />
                     Token Rewards Program
                   </CardTitle>
                 </CardHeader>
                 <CardContent>
                   <div className="space-y-4">
-                    <div className="p-4 bg-black rounded-lg">
+                    <div className="p-4 bg-gray-100 rounded-lg border-2 border-black">
                       <h4 className="font-semibold mb-2">Holder Benefits</h4>
-                      <ul className="space-y-2 text-sm text-gray-400">
+                      <ul className="space-y-2 text-sm text-gray-700">
                         <li>• Exclusive content access</li>
                         <li>• Early product drops</li>
                         <li>• VIP chat room access</li>
                         <li>• Voting rights on decisions</li>
                       </ul>
                     </div>
-                    <Button className="w-full bg-blue-600 hover:bg-blue-700">
+                    <Button className="w-full bg-black hover:bg-gray-800 text-white">
                       <Settings className="h-4 w-4 mr-2" />
                       Manage Rewards
                     </Button>
@@ -384,32 +384,32 @@ export default function MyCreatorProfile() {
           <TabsContent value="fundraisers" className="mt-6">
             <div className="flex justify-between items-center mb-6">
               <h2 className="text-2xl font-bold">Your Fundraisers</h2>
-              <Button onClick={() => { setCreateType("fundraiser"); setShowCreateDialog(true); }} className="bg-purple-600 hover:bg-purple-700">
+              <Button onClick={() => { setCreateType("fundraiser"); setShowCreateDialog(true); }} className="bg-black hover:bg-gray-800 text-white">
                 <Plus className="h-4 w-4 mr-2" />
                 Start Fundraiser
               </Button>
             </div>
             <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
               {fundraisers.map((fundraiser) => (
-                <Card key={fundraiser.id} className="bg-gray-900 border-gray-800">
+                <Card key={fundraiser.id} className="bg-white border-2 border-black">
                   <CardContent className="p-6">
                     <h3 className="text-xl font-semibold mb-4">{fundraiser.title}</h3>
                     <div className="space-y-3">
                       <div className="flex justify-between text-sm">
-                        <span className="text-gray-400">Raised</span>
-                        <span className="font-bold text-green-400">{fundraiser.raised}</span>
+                        <span className="text-gray-600">Raised</span>
+                        <span className="font-bold text-green-600">{fundraiser.raised}</span>
                       </div>
                       <Progress value={fundraiser.progress} className="h-2" />
                       <div className="flex justify-between text-sm">
-                        <span className="text-gray-400">Goal: {fundraiser.goal}</span>
-                        <span className="text-gray-400">{fundraiser.backers} backers</span>
+                        <span className="text-gray-600">Goal: {fundraiser.goal}</span>
+                        <span className="text-gray-600">{fundraiser.backers} backers</span>
                       </div>
                     </div>
                     <div className="flex gap-2 mt-4">
-                      <Button className="flex-1 bg-purple-600 hover:bg-purple-700">
+                      <Button className="flex-1 bg-black hover:bg-gray-800 text-white">
                         View Details
                       </Button>
-                      <Button variant="outline" className="flex-1 border-purple-600 text-purple-400">
+                      <Button variant="outline" className="flex-1 border-black text-black hover:bg-gray-100">
                         Share
                       </Button>
                     </div>
@@ -423,33 +423,33 @@ export default function MyCreatorProfile() {
           <TabsContent value="challenges" className="mt-6">
             <div className="flex justify-between items-center mb-6">
               <h2 className="text-2xl font-bold">Your Challenges</h2>
-              <Button onClick={() => { setCreateType("challenge"); setShowCreateDialog(true); }} className="bg-purple-600 hover:bg-purple-700">
+              <Button onClick={() => { setCreateType("challenge"); setShowCreateDialog(true); }} className="bg-black hover:bg-gray-800 text-white">
                 <Plus className="h-4 w-4 mr-2" />
                 Launch Challenge
               </Button>
             </div>
             <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
               {challenges.map((challenge) => (
-                <Card key={challenge.id} className="bg-gray-900 border-gray-800">
+                <Card key={challenge.id} className="bg-white border-2 border-black">
                   <CardContent className="p-6">
                     <div className="flex items-start justify-between mb-4">
                       <div>
                         <h3 className="text-xl font-semibold">{challenge.title}</h3>
-                        <p className="text-gray-400 mt-1">Prize Pool: {challenge.prize}</p>
+                        <p className="text-gray-600 mt-1">Prize Pool: {challenge.prize}</p>
                       </div>
                       <Trophy className="h-8 w-8 text-yellow-500" />
                     </div>
                     <div className="space-y-3">
                       <div className="flex items-center gap-2">
-                        <Users className="h-4 w-4 text-gray-400" />
+                        <Users className="h-4 w-4 text-gray-600" />
                         <span className="text-sm">{challenge.participants.toLocaleString()} participants</span>
                       </div>
                       <div className="flex items-center gap-2">
-                        <Calendar className="h-4 w-4 text-gray-400" />
+                        <Calendar className="h-4 w-4 text-gray-600" />
                         <span className="text-sm">Ends in {challenge.deadline}</span>
                       </div>
                     </div>
-                    <Button className="w-full mt-4 bg-purple-600 hover:bg-purple-700">
+                    <Button className="w-full mt-4 bg-black hover:bg-gray-800 text-white">
                       View Submissions
                     </Button>
                   </CardContent>
@@ -462,20 +462,20 @@ export default function MyCreatorProfile() {
           <TabsContent value="chat" className="mt-6">
             <div className="flex justify-between items-center mb-6">
               <h2 className="text-2xl font-bold">Your Chat Rooms</h2>
-              <Button onClick={() => { setCreateType("chatroom"); setShowCreateDialog(true); }} className="bg-purple-600 hover:bg-purple-700">
+              <Button onClick={() => { setCreateType("chatroom"); setShowCreateDialog(true); }} className="bg-black hover:bg-gray-800 text-white">
                 <Plus className="h-4 w-4 mr-2" />
                 Create Room
               </Button>
             </div>
             <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
-              <Card className="bg-gray-900 border-gray-800">
+              <Card className="bg-white border-2 border-black">
                 <CardContent className="p-6">
                   <div className="flex items-center justify-between mb-4">
                     <h3 className="font-semibold">VIP Lounge</h3>
                     <Badge className="bg-yellow-600">Premium</Badge>
                   </div>
-                  <p className="text-gray-400 text-sm mb-4">Exclusive chat for token holders</p>
-                  <div className="flex items-center justify-between text-sm text-gray-400 mb-4">
+                  <p className="text-gray-600 text-sm mb-4">Exclusive chat for token holders</p>
+                  <div className="flex items-center justify-between text-sm text-gray-600 mb-4">
                     <span className="flex items-center gap-1">
                       <Users className="h-4 w-4" />
                       234 members
@@ -485,20 +485,20 @@ export default function MyCreatorProfile() {
                       89 online
                     </span>
                   </div>
-                  <Button className="w-full bg-purple-600 hover:bg-purple-700">
+                  <Button className="w-full bg-black hover:bg-gray-800 text-white">
                     Enter Room
                   </Button>
                 </CardContent>
               </Card>
 
-              <Card className="bg-gray-900 border-gray-800">
+              <Card className="bg-white border-2 border-black">
                 <CardContent className="p-6">
                   <div className="flex items-center justify-between mb-4">
                     <h3 className="font-semibold">Fashion Talk</h3>
                     <Badge className="bg-blue-600">Public</Badge>
                   </div>
-                  <p className="text-gray-400 text-sm mb-4">Open discussion about fashion trends</p>
-                  <div className="flex items-center justify-between text-sm text-gray-400 mb-4">
+                  <p className="text-gray-600 text-sm mb-4">Open discussion about fashion trends</p>
+                  <div className="flex items-center justify-between text-sm text-gray-600 mb-4">
                     <span className="flex items-center gap-1">
                       <Users className="h-4 w-4" />
                       1.2k members
@@ -508,20 +508,20 @@ export default function MyCreatorProfile() {
                       342 online
                     </span>
                   </div>
-                  <Button className="w-full bg-purple-600 hover:bg-purple-700">
+                  <Button className="w-full bg-black hover:bg-gray-800 text-white">
                     Enter Room
                   </Button>
                 </CardContent>
               </Card>
 
-              <Card className="bg-gray-900 border-gray-800">
+              <Card className="bg-white border-2 border-black">
                 <CardContent className="p-6">
                   <div className="flex items-center justify-between mb-4">
                     <h3 className="font-semibold">Style Q&A</h3>
                     <Badge className="bg-green-600">Live</Badge>
                   </div>
-                  <p className="text-gray-400 text-sm mb-4">Weekly live styling sessions</p>
-                  <div className="flex items-center justify-between text-sm text-gray-400 mb-4">
+                  <p className="text-gray-600 text-sm mb-4">Weekly live styling sessions</p>
+                  <div className="flex items-center justify-between text-sm text-gray-600 mb-4">
                     <span className="flex items-center gap-1">
                       <Users className="h-4 w-4" />
                       567 members
@@ -542,26 +542,26 @@ export default function MyCreatorProfile() {
           {/* Rewards Tab */}
           <TabsContent value="rewards" className="mt-6">
             <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
-              <Card className="bg-gray-900 border-gray-800">
+              <Card className="bg-white border-2 border-black">
                 <CardContent className="p-6">
                   <div className="flex items-center justify-between mb-4">
-                    <Gift className="h-8 w-8 text-purple-400" />
+                    <Gift className="h-8 w-8 text-black" />
                     <Badge>Active</Badge>
                   </div>
                   <h3 className="font-semibold text-lg mb-2">Follower Milestone Rewards</h3>
-                  <p className="text-gray-400 text-sm mb-4">Unlock exclusive content at follower milestones</p>
+                  <p className="text-gray-600 text-sm mb-4">Unlock exclusive content at follower milestones</p>
                   <div className="space-y-2 text-sm">
                     <div className="flex items-center justify-between">
                       <span>10K followers</span>
-                      <span className="text-green-400">✓ Unlocked</span>
+                      <span className="text-green-600">✓ Unlocked</span>
                     </div>
                     <div className="flex items-center justify-between">
                       <span>50K followers</span>
-                      <span className="text-green-400">✓ Unlocked</span>
+                      <span className="text-green-600">✓ Unlocked</span>
                     </div>
                     <div className="flex items-center justify-between">
                       <span>100K followers</span>
-                      <span className="text-green-400">✓ Unlocked</span>
+                      <span className="text-green-600">✓ Unlocked</span>
                     </div>
                     <div className="flex items-center justify-between">
                       <span>250K followers</span>
@@ -571,57 +571,57 @@ export default function MyCreatorProfile() {
                 </CardContent>
               </Card>
 
-              <Card className="bg-gray-900 border-gray-800">
+              <Card className="bg-white border-2 border-black">
                 <CardContent className="p-6">
                   <div className="flex items-center justify-between mb-4">
-                    <Coins className="h-8 w-8 text-yellow-400" />
+                    <Coins className="h-8 w-8 text-black" />
                     <Badge>Active</Badge>
                   </div>
                   <h3 className="font-semibold text-lg mb-2">Token Holder Benefits</h3>
-                  <p className="text-gray-400 text-sm mb-4">Special perks for STYLE token holders</p>
+                  <p className="text-gray-600 text-sm mb-4">Special perks for STYLE token holders</p>
                   <div className="space-y-2 text-sm">
                     <div className="flex items-center gap-2">
-                      <Star className="h-4 w-4 text-yellow-400" />
+                      <Star className="h-4 w-4 text-yellow-600" />
                       <span>Early access to drops</span>
                     </div>
                     <div className="flex items-center gap-2">
-                      <Shield className="h-4 w-4 text-blue-400" />
+                      <Shield className="h-4 w-4 text-blue-600" />
                       <span>VIP chat access</span>
                     </div>
                     <div className="flex items-center gap-2">
-                      <Zap className="h-4 w-4 text-purple-400" />
+                      <Zap className="h-4 w-4 text-purple-600" />
                       <span>Exclusive NFT airdrops</span>
                     </div>
                     <div className="flex items-center gap-2">
-                      <Crown className="h-4 w-4 text-orange-400" />
+                      <Crown className="h-4 w-4 text-orange-600" />
                       <span>Governance voting rights</span>
                     </div>
                   </div>
                 </CardContent>
               </Card>
 
-              <Card className="bg-gray-900 border-gray-800">
+              <Card className="bg-white border-2 border-black">
                 <CardContent className="p-6">
                   <div className="flex items-center justify-between mb-4">
-                    <Trophy className="h-8 w-8 text-orange-400" />
+                    <Trophy className="h-8 w-8 text-black" />
                     <Badge>Active</Badge>
                   </div>
                   <h3 className="font-semibold text-lg mb-2">Challenge Winners</h3>
-                  <p className="text-gray-400 text-sm mb-4">Rewards for challenge participants</p>
+                  <p className="text-gray-600 text-sm mb-4">Rewards for challenge participants</p>
                   <div className="space-y-3">
-                    <div className="p-3 bg-black rounded-lg">
+                    <div className="p-3 bg-gray-100 rounded-lg">
                       <div className="flex justify-between items-center">
                         <span className="text-sm">Style Challenge #23</span>
-                        <span className="text-green-400 font-bold">$500</span>
+                        <span className="text-green-600 font-bold">$500</span>
                       </div>
-                      <p className="text-xs text-gray-500 mt-1">1st Place Winner</p>
+                      <p className="text-xs text-gray-600 mt-1">1st Place Winner</p>
                     </div>
-                    <div className="p-3 bg-black rounded-lg">
+                    <div className="p-3 bg-gray-100 rounded-lg">
                       <div className="flex justify-between items-center">
                         <span className="text-sm">Eco Fashion Week</span>
-                        <span className="text-blue-400 font-bold">$250</span>
+                        <span className="text-blue-600 font-bold">$250</span>
                       </div>
-                      <p className="text-xs text-gray-500 mt-1">2nd Place Winner</p>
+                      <p className="text-xs text-gray-600 mt-1">2nd Place Winner</p>
                     </div>
                   </div>
                 </CardContent>
@@ -633,30 +633,30 @@ export default function MyCreatorProfile() {
           <TabsContent value="charity" className="mt-6">
             <div className="flex justify-between items-center mb-6">
               <h2 className="text-2xl font-bold">Charity Initiatives</h2>
-              <Button onClick={() => { setCreateType("charity"); setShowCreateDialog(true); }} className="bg-purple-600 hover:bg-purple-700">
+              <Button onClick={() => { setCreateType("charity"); setShowCreateDialog(true); }} className="bg-black hover:bg-gray-800 text-white">
                 <Plus className="h-4 w-4 mr-2" />
                 Start Campaign
               </Button>
             </div>
             <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
-              <Card className="bg-gray-900 border-gray-800">
+              <Card className="bg-white border-2 border-black">
                 <CardContent className="p-6">
                   <div className="flex items-center gap-3 mb-4">
-                    <Heart className="h-8 w-8 text-red-400" />
+                    <Heart className="h-8 w-8 text-red-600" />
                     <div>
                       <h3 className="font-semibold text-lg">Fashion for Good</h3>
-                      <p className="text-sm text-gray-400">Supporting sustainable fashion education</p>
+                      <p className="text-sm text-gray-600">Supporting sustainable fashion education</p>
                     </div>
                   </div>
                   <div className="space-y-3">
                     <div className="flex justify-between">
-                      <span className="text-gray-400">Total Raised</span>
-                      <span className="font-bold text-green-400">$15,234</span>
+                      <span className="text-gray-600">Total Raised</span>
+                      <span className="font-bold text-green-600">$15,234</span>
                     </div>
                     <Progress value={76} className="h-3" />
                     <div className="flex justify-between text-sm">
-                      <span className="text-gray-400">Goal: $20,000</span>
-                      <span className="text-gray-400">234 donors</span>
+                      <span className="text-gray-600">Goal: $20,000</span>
+                      <span className="text-gray-600">234 donors</span>
                     </div>
                   </div>
                   <Button className="w-full mt-4 bg-red-600 hover:bg-red-700">
@@ -666,24 +666,24 @@ export default function MyCreatorProfile() {
                 </CardContent>
               </Card>
 
-              <Card className="bg-gray-900 border-gray-800">
+              <Card className="bg-white border-2 border-black">
                 <CardContent className="p-6">
                   <div className="flex items-center gap-3 mb-4">
-                    <Globe className="h-8 w-8 text-blue-400" />
+                    <Globe className="h-8 w-8 text-blue-600" />
                     <div>
                       <h3 className="font-semibold text-lg">Clean Ocean Initiative</h3>
-                      <p className="text-sm text-gray-400">Removing plastic from fashion supply chain</p>
+                      <p className="text-sm text-gray-600">Removing plastic from fashion supply chain</p>
                     </div>
                   </div>
                   <div className="space-y-3">
                     <div className="flex justify-between">
-                      <span className="text-gray-400">Total Raised</span>
-                      <span className="font-bold text-green-400">$8,456</span>
+                      <span className="text-gray-600">Total Raised</span>
+                      <span className="font-bold text-green-600">$8,456</span>
                     </div>
                     <Progress value={42} className="h-3" />
                     <div className="flex justify-between text-sm">
-                      <span className="text-gray-400">Goal: $20,000</span>
-                      <span className="text-gray-400">156 donors</span>
+                      <span className="text-gray-600">Goal: $20,000</span>
+                      <span className="text-gray-600">156 donors</span>
                     </div>
                   </div>
                   <Button className="w-full mt-4 bg-blue-600 hover:bg-blue-700">
@@ -699,7 +699,7 @@ export default function MyCreatorProfile() {
 
       {/* Create Dialog */}
       <Dialog open={showCreateDialog} onOpenChange={setShowCreateDialog}>
-        <DialogContent className="bg-gray-900 text-white border-gray-800 max-w-2xl">
+        <DialogContent className="bg-white text-black border-2 border-black max-w-2xl">
           <DialogHeader>
             <DialogTitle className="text-2xl">
               {createType === "post" && "Create New Post"}
@@ -735,7 +735,7 @@ export default function MyCreatorProfile() {
                   <Label>Content</Label>
                   <Textarea
                     placeholder="Share your thoughts..."
-                    className="bg-black border-gray-700 text-white mt-2"
+                    className="bg-white border-2 border-black text-black mt-2"
                     rows={4}
                   />
                 </div>
@@ -746,15 +746,15 @@ export default function MyCreatorProfile() {
               <>
                 <div>
                   <Label>Product Name</Label>
-                  <Input className="bg-black border-gray-700 text-white mt-2" placeholder="Enter product name" />
+                  <Input className="bg-white border-2 border-black text-black mt-2" placeholder="Enter product name" />
                 </div>
                 <div>
                   <Label>Price</Label>
-                  <Input className="bg-black border-gray-700 text-white mt-2" placeholder="$0.00" />
+                  <Input className="bg-white border-2 border-black text-black mt-2" placeholder="$0.00" />
                 </div>
                 <div>
                   <Label>Description</Label>
-                  <Textarea className="bg-black border-gray-700 text-white mt-2" placeholder="Describe your product..." rows={3} />
+                  <Textarea className="bg-white border-2 border-black text-black mt-2" placeholder="Describe your product..." rows={3} />
                 </div>
               </>
             )}
@@ -763,11 +763,11 @@ export default function MyCreatorProfile() {
               <>
                 <div>
                   <Label>NFT Name</Label>
-                  <Input className="bg-black border-gray-700 text-white mt-2" placeholder="Enter NFT name" />
+                  <Input className="bg-white border-2 border-black text-black mt-2" placeholder="Enter NFT name" />
                 </div>
                 <div>
                   <Label>Price (ETH)</Label>
-                  <Input className="bg-black border-gray-700 text-white mt-2" placeholder="0.00 ETH" />
+                  <Input className="bg-white border-2 border-black text-black mt-2" placeholder="0.00 ETH" />
                 </div>
                 <div>
                   <Label>Rarity</Label>
@@ -782,10 +782,10 @@ export default function MyCreatorProfile() {
             )}
 
             <div className="flex justify-end gap-2 mt-6">
-              <Button variant="outline" onClick={() => setShowCreateDialog(false)} className="border-gray-700">
+              <Button variant="outline" onClick={() => setShowCreateDialog(false)} className="border-2 border-black">
                 Cancel
               </Button>
-              <Button className="bg-purple-600 hover:bg-purple-700">
+              <Button className="bg-black hover:bg-gray-800 text-white">
                 Create
               </Button>
             </div>
