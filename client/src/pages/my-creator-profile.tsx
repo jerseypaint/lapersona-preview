@@ -17,7 +17,8 @@ import {
   Target, ChevronRight, Plus, Edit, Camera, Video, Image,
   Gift, Sparkles, TrendingUp, Star, Eye, Lock, Globe,
   DollarSign, Zap, Crown, Shield, Rocket, Trophy, Send,
-  Coffee, Shirt, Watch, Headphones, Palette, Package
+  Coffee, Shirt, Watch, Headphones, Palette, Package,
+  Check, Circle, HandHeart, BarChart
 } from "lucide-react";
 import { motion } from "framer-motion";
 
@@ -98,9 +99,11 @@ export default function MyCreatorProfile() {
   return (
     <div className="min-h-screen bg-white text-black">
       {/* Cover Image */}
-      <div className="relative h-80 bg-gradient-to-br from-gray-800 via-gray-700 to-black">
-        <div className="absolute bottom-4 right-4">
-          <Button className="bg-white/90 text-black hover:bg-white">
+      <div className="relative h-96 bg-gradient-to-br from-black via-gray-900 to-black overflow-hidden">
+        <div className="absolute inset-0 bg-[url('data:image/svg+xml,%3Csvg width="60" height="60" viewBox="0 0 60 60" xmlns="http://www.w3.org/2000/svg"%3E%3Cg fill="none" fill-rule="evenodd"%3E%3Cg fill="%23ffffff" fill-opacity="0.03"%3E%3Cpath d="M36 34v-4h-2v4h-4v2h4v4h2v-4h4v-2h-4zm0-30V0h-2v4h-4v2h4v4h2V6h4V4h-4zM6 34v-4H4v4H0v2h4v4h2v-4h4v-2H6zM6 4V0H4v4H0v2h4v4h2V6h4V4H6z"/%3E%3C/g%3E%3C/g%3E%3C/svg%3E')] opacity-30" />
+        <div className="absolute inset-0 bg-gradient-to-t from-black/60 via-transparent to-transparent" />
+        <div className="absolute bottom-6 right-6">
+          <Button className="bg-white/10 backdrop-blur-md text-white border border-white/20 hover:bg-white/20 transition-all">
             <Camera className="h-4 w-4 mr-2" />
             Change Cover
           </Button>
@@ -108,88 +111,127 @@ export default function MyCreatorProfile() {
       </div>
 
       {/* Profile Header */}
-      <div className="container mx-auto px-4 -mt-20 relative z-10">
-        <div className="bg-white rounded-xl p-6 shadow-2xl border border-gray-200">
-          <div className="flex flex-col md:flex-row items-start gap-6">
-            <div className="relative">
-              <Avatar className="h-32 w-32 border-4 border-black">
+      <div className="container max-w-7xl mx-auto px-6 -mt-24 relative z-10">
+        <div className="bg-white rounded-2xl p-8 shadow-[0_20px_50px_rgba(0,0,0,0.08)] border border-gray-100">
+          <div className="flex flex-col md:flex-row items-start gap-8">
+            <div className="relative group">
+              <div className="absolute -inset-1 bg-gradient-to-r from-gray-200 to-gray-300 rounded-full blur opacity-25 group-hover:opacity-40 transition-opacity" />
+              <Avatar className="relative h-40 w-40 border-4 border-white shadow-xl">
                 <AvatarImage src={profile.profileImage} />
-                <AvatarFallback className="bg-black text-white">YP</AvatarFallback>
+                <AvatarFallback className="bg-black text-white text-2xl font-medium">YP</AvatarFallback>
               </Avatar>
-              <Button size="icon" className="absolute bottom-0 right-0 h-8 w-8 rounded-full bg-black text-white hover:bg-gray-800">
-                <Camera className="h-4 w-4" />
+              <Button size="icon" className="absolute bottom-2 right-2 h-10 w-10 rounded-full bg-black text-white hover:bg-gray-800 shadow-lg transition-all hover:scale-105">
+                <Camera className="h-5 w-5" />
               </Button>
+              <div className="absolute -bottom-1 -right-1 bg-green-500 h-6 w-6 rounded-full border-4 border-white animate-pulse" />
             </div>
 
-            <div className="flex-1">
+            <div className="flex-1 space-y-4">
               <div className="flex items-center gap-3 mb-2">
-                <h1 className="text-3xl font-bold">{profile.displayName}</h1>
-                <Verified className="h-6 w-6 text-black fill-current" />
-                <Badge className="bg-black text-white">{profile.tokenSymbol} Creator</Badge>
+                <h1 className="text-4xl font-bold tracking-tight">{profile.displayName}</h1>
+                <Verified className="h-7 w-7 text-black fill-current" />
+                <Badge className="bg-black text-white px-3 py-1 text-xs font-medium tracking-wide">{profile.tokenSymbol} Creator</Badge>
               </div>
-              <p className="text-gray-600 mb-4">{profile.username}</p>
-              <p className="text-lg mb-4">{profile.bio}</p>
+              <p className="text-gray-500 mb-2 font-medium">{profile.username}</p>
+              <p className="text-lg text-gray-700 leading-relaxed mb-4 max-w-3xl">{profile.bio}</p>
               
-              <div className="flex flex-wrap gap-4 text-sm">
-                <div>
-                  <span className="font-bold">{profile.followerCount.toLocaleString()}</span>
-                  <span className="text-gray-600 ml-1">Followers</span>
+              <div className="flex flex-wrap gap-6">
+                <div className="text-center">
+                  <span className="block text-3xl font-bold">{profile.followerCount.toLocaleString()}</span>
+                  <span className="text-sm text-gray-500 uppercase tracking-wider">Followers</span>
                 </div>
-                <div>
-                  <span className="font-bold">{profile.followingCount.toLocaleString()}</span>
-                  <span className="text-gray-600 ml-1">Following</span>
+                <div className="text-center">
+                  <span className="block text-3xl font-bold">{profile.followingCount.toLocaleString()}</span>
+                  <span className="text-sm text-gray-500 uppercase tracking-wider">Following</span>
                 </div>
-                <div>
-                  <span className="font-bold">{profile.postCount}</span>
-                  <span className="text-gray-600 ml-1">Posts</span>
+                <div className="text-center">
+                  <span className="block text-3xl font-bold">{profile.postCount}</span>
+                  <span className="text-sm text-gray-500 uppercase tracking-wider">Posts</span>
                 </div>
               </div>
             </div>
 
-            <div className="flex gap-2">
-              <Button className="bg-black hover:bg-gray-800 text-white">
+            <div className="flex gap-3">
+              <Button className="bg-black hover:bg-gray-800 text-white px-6 py-2.5 rounded-lg font-medium shadow-md hover:shadow-lg transition-all">
                 <Edit className="h-4 w-4 mr-2" />
                 Edit Profile
               </Button>
-              <Button variant="outline" className="border-black text-black hover:bg-gray-100">
+              <Button variant="outline" className="border-2 border-black text-black hover:bg-gray-50 px-6 py-2.5 rounded-lg font-medium transition-all">
                 <Settings className="h-4 w-4 mr-2" />
                 Settings
+              </Button>
+              <Button variant="outline" className="border-2 border-black text-black hover:bg-gray-50 px-6 py-2.5 rounded-lg font-medium transition-all">
+                <Share2 className="h-4 w-4 mr-2" />
+                Share
               </Button>
             </div>
           </div>
 
           {/* Creator Token & Wallet Info */}
-          <div className="grid grid-cols-1 md:grid-cols-3 gap-4 mt-6">
-            <Card className="bg-white border-2 border-black">
-              <CardContent className="p-4">
-                <div className="flex items-center justify-between mb-2">
-                  <span className="text-gray-600">Creator Token</span>
-                  <Coins className="h-5 w-5 text-black" />
+          <div className="grid grid-cols-1 md:grid-cols-4 gap-4 mt-8">
+            <Card className="bg-white border border-gray-200 hover:border-black transition-all hover:shadow-lg group">
+              <CardContent className="p-6">
+                <div className="flex items-center justify-between mb-3">
+                  <span className="text-sm font-medium text-gray-500 uppercase tracking-wider">Creator Token</span>
+                  <div className="p-2 bg-gray-50 rounded-lg group-hover:bg-black group-hover:text-white transition-all">
+                    <Coins className="h-5 w-5" />
+                  </div>
                 </div>
-                <p className="text-2xl font-bold text-black">{profile.tokenSymbol}</p>
+                <p className="text-3xl font-bold text-black mb-1">{profile.tokenSymbol}</p>
                 <p className="text-sm text-gray-600">Market Cap: {profile.marketCap}</p>
+                <div className="mt-3 flex items-center gap-2">
+                  <TrendingUp className="h-4 w-4 text-green-500" />
+                  <span className="text-xs text-green-600 font-medium">+24.5% (24h)</span>
+                </div>
               </CardContent>
             </Card>
 
-            <Card className="bg-white border-2 border-black">
-              <CardContent className="p-4">
-                <div className="flex items-center justify-between mb-2">
-                  <span className="text-gray-600">Wallet Balance</span>
-                  <Wallet className="h-5 w-5 text-black" />
+            <Card className="bg-white border border-gray-200 hover:border-black transition-all hover:shadow-lg group">
+              <CardContent className="p-6">
+                <div className="flex items-center justify-between mb-3">
+                  <span className="text-sm font-medium text-gray-500 uppercase tracking-wider">Wallet Balance</span>
+                  <div className="p-2 bg-gray-50 rounded-lg group-hover:bg-black group-hover:text-white transition-all">
+                    <Wallet className="h-5 w-5" />
+                  </div>
                 </div>
-                <p className="text-2xl font-bold text-black">{profile.balance}</p>
+                <p className="text-3xl font-bold text-black mb-1">{profile.balance}</p>
                 <p className="text-sm text-gray-600">{profile.holders} holders</p>
+                <Progress value={75} className="mt-3 h-1.5 bg-gray-100" />
               </CardContent>
             </Card>
 
-            <Card className="bg-white border-2 border-black">
-              <CardContent className="p-4">
-                <div className="flex items-center justify-between mb-2">
-                  <span className="text-gray-600">Total Earnings</span>
-                  <DollarSign className="h-5 w-5 text-black" />
+            <Card className="bg-white border border-gray-200 hover:border-black transition-all hover:shadow-lg group">
+              <CardContent className="p-6">
+                <div className="flex items-center justify-between mb-3">
+                  <span className="text-sm font-medium text-gray-500 uppercase tracking-wider">Total Earnings</span>
+                  <div className="p-2 bg-gray-50 rounded-lg group-hover:bg-black group-hover:text-white transition-all">
+                    <DollarSign className="h-5 w-5" />
+                  </div>
                 </div>
-                <p className="text-2xl font-bold text-black">$48,234</p>
+                <p className="text-3xl font-bold text-black mb-1">$48,234</p>
                 <p className="text-sm text-gray-600">+12.5% this month</p>
+                <div className="mt-3 flex items-center gap-2">
+                  <Sparkles className="h-4 w-4 text-yellow-500" />
+                  <span className="text-xs text-gray-600 font-medium">Top 5% earner</span>
+                </div>
+              </CardContent>
+            </Card>
+
+            <Card className="bg-white border border-gray-200 hover:border-black transition-all hover:shadow-lg group">
+              <CardContent className="p-6">
+                <div className="flex items-center justify-between mb-3">
+                  <span className="text-sm font-medium text-gray-500 uppercase tracking-wider">Engagement Rate</span>
+                  <div className="p-2 bg-gray-50 rounded-lg group-hover:bg-black group-hover:text-white transition-all">
+                    <Heart className="h-5 w-5" />
+                  </div>
+                </div>
+                <p className="text-3xl font-bold text-black mb-1">8.7%</p>
+                <p className="text-sm text-gray-600">Above average</p>
+                <div className="mt-3 flex items-center gap-1">
+                  {[1,2,3,4,5].map((i) => (
+                    <div key={i} className={`h-1.5 w-6 rounded ${i <= 4 ? 'bg-black' : 'bg-gray-200'}`} />
+                  ))}
+                </div>
               </CardContent>
             </Card>
           </div>
@@ -197,154 +239,237 @@ export default function MyCreatorProfile() {
 
         {/* Main Content Tabs */}
         <Tabs value={selectedTab} onValueChange={setSelectedTab} className="mt-8">
-          <TabsList className="bg-gray-100 border-2 border-black w-full justify-start overflow-x-auto">
-            <TabsTrigger value="posts" className="data-[state=active]:bg-black data-[state=active]:text-white">Posts</TabsTrigger>
-            <TabsTrigger value="shop" className="data-[state=active]:bg-black data-[state=active]:text-white">Shop</TabsTrigger>
-            <TabsTrigger value="nfts" className="data-[state=active]:bg-black data-[state=active]:text-white">NFTs</TabsTrigger>
-            <TabsTrigger value="tokens" className="data-[state=active]:bg-black data-[state=active]:text-white">Tokens</TabsTrigger>
-            <TabsTrigger value="fundraisers" className="data-[state=active]:bg-black data-[state=active]:text-white">Fundraisers</TabsTrigger>
-            <TabsTrigger value="challenges" className="data-[state=active]:bg-black data-[state=active]:text-white">Challenges</TabsTrigger>
-            <TabsTrigger value="chat" className="data-[state=active]:bg-black data-[state=active]:text-white">Chat Rooms</TabsTrigger>
-            <TabsTrigger value="rewards" className="data-[state=active]:bg-black data-[state=active]:text-white">Rewards</TabsTrigger>
-            <TabsTrigger value="charity" className="data-[state=active]:bg-black data-[state=active]:text-white">Charity</TabsTrigger>
+          <TabsList className="bg-white border border-gray-200 shadow-sm rounded-lg p-1 w-full justify-start overflow-x-auto">
+            <TabsTrigger value="posts" className="data-[state=active]:bg-black data-[state=active]:text-white data-[state=active]:shadow-md px-4 py-2.5 rounded-md font-medium transition-all">
+              <Image className="h-4 w-4 mr-2" />
+              Posts
+            </TabsTrigger>
+            <TabsTrigger value="shop" className="data-[state=active]:bg-black data-[state=active]:text-white data-[state=active]:shadow-md px-4 py-2.5 rounded-md font-medium transition-all">
+              <ShoppingBag className="h-4 w-4 mr-2" />
+              Shop
+            </TabsTrigger>
+            <TabsTrigger value="nfts" className="data-[state=active]:bg-black data-[state=active]:text-white data-[state=active]:shadow-md px-4 py-2.5 rounded-md font-medium transition-all">
+              <Package className="h-4 w-4 mr-2" />
+              NFTs
+            </TabsTrigger>
+            <TabsTrigger value="tokens" className="data-[state=active]:bg-black data-[state=active]:text-white data-[state=active]:shadow-md px-4 py-2.5 rounded-md font-medium transition-all">
+              <Coins className="h-4 w-4 mr-2" />
+              Tokens
+            </TabsTrigger>
+            <TabsTrigger value="fundraisers" className="data-[state=active]:bg-black data-[state=active]:text-white data-[state=active]:shadow-md px-4 py-2.5 rounded-md font-medium transition-all">
+              <Target className="h-4 w-4 mr-2" />
+              Fundraisers
+            </TabsTrigger>
+            <TabsTrigger value="challenges" className="data-[state=active]:bg-black data-[state=active]:text-white data-[state=active]:shadow-md px-4 py-2.5 rounded-md font-medium transition-all">
+              <Trophy className="h-4 w-4 mr-2" />
+              Challenges
+            </TabsTrigger>
+            <TabsTrigger value="chat" className="data-[state=active]:bg-black data-[state=active]:text-white data-[state=active]:shadow-md px-4 py-2.5 rounded-md font-medium transition-all">
+              <MessageCircle className="h-4 w-4 mr-2" />
+              Chat Rooms
+            </TabsTrigger>
+            <TabsTrigger value="rewards" className="data-[state=active]:bg-black data-[state=active]:text-white data-[state=active]:shadow-md px-4 py-2.5 rounded-md font-medium transition-all">
+              <Gift className="h-4 w-4 mr-2" />
+              Rewards
+            </TabsTrigger>
+            <TabsTrigger value="charity" className="data-[state=active]:bg-black data-[state=active]:text-white data-[state=active]:shadow-md px-4 py-2.5 rounded-md font-medium transition-all">
+              <Heart className="h-4 w-4 mr-2" />
+              Charity
+            </TabsTrigger>
           </TabsList>
 
           {/* Posts Tab */}
           <TabsContent value="posts" className="mt-6">
-            <div className="flex justify-between items-center mb-6">
-              <h2 className="text-2xl font-bold">Your Posts</h2>
-              <Button onClick={() => { setCreateType("post"); setShowCreateDialog(true); }} className="bg-black hover:bg-gray-800 text-white">
+            <div className="flex justify-between items-center mb-8">
+              <div>
+                <h2 className="text-3xl font-bold mb-2">Your Posts</h2>
+                <p className="text-gray-600">Share your fashion journey with your audience</p>
+              </div>
+              <Button onClick={() => { setCreateType("post"); setShowCreateDialog(true); }} className="bg-black hover:bg-gray-800 text-white px-6 py-2.5 rounded-lg font-medium shadow-md hover:shadow-lg transition-all">
                 <Plus className="h-4 w-4 mr-2" />
                 Create Post
               </Button>
             </div>
             <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
               {posts.map((post) => (
-                <Card key={post.id} className="bg-white border-2 border-black">
-                  <CardContent className="p-0">
-                    <img src={post.media[0]} alt="Post" className="w-full h-64 object-cover rounded-t-lg" />
-                    <div className="p-4">
-                      <p className="mb-3">{post.content}</p>
-                      <div className="flex items-center justify-between text-gray-600">
-                        <div className="flex gap-4">
-                          <span className="flex items-center gap-1 hover:text-black cursor-pointer">
-                            <Heart className="h-4 w-4" />
-                            {post.likes.toLocaleString()}
-                          </span>
-                          <span className="flex items-center gap-1 hover:text-black cursor-pointer">
-                            <MessageCircle className="h-4 w-4" />
-                            {post.comments}
-                          </span>
-                          <span className="flex items-center gap-1 hover:text-black cursor-pointer">
-                            <Share2 className="h-4 w-4" />
-                            {post.shares}
-                          </span>
-                        </div>
-                        <span className="text-sm">{post.timestamp}</span>
+                <motion.div key={post.id} initial={{ opacity: 0, y: 20 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.3 }}>
+                  <Card className="bg-white border border-gray-200 hover:border-black transition-all hover:shadow-xl group overflow-hidden">
+                    <div className="relative">
+                      <img src={post.media[0]} alt="Post" className="w-full h-64 object-cover group-hover:scale-105 transition-transform duration-300" />
+                      <div className="absolute top-3 right-3 flex gap-2">
+                        <Button size="icon" className="h-8 w-8 bg-white/90 backdrop-blur-sm text-black hover:bg-white rounded-full shadow-md">
+                          <Edit className="h-4 w-4" />
+                        </Button>
                       </div>
                     </div>
-                  </CardContent>
-                </Card>
+                    <CardContent className="p-5">
+                      <p className="text-gray-800 mb-4 line-clamp-2">{post.content}</p>
+                      <div className="flex items-center justify-between">
+                        <div className="flex gap-4">
+                          <button className="flex items-center gap-1.5 text-gray-500 hover:text-black transition-colors group">
+                            <Heart className="h-5 w-5 group-hover:fill-current" />
+                            <span className="font-medium">{post.likes.toLocaleString()}</span>
+                          </button>
+                          <button className="flex items-center gap-1.5 text-gray-500 hover:text-black transition-colors">
+                            <MessageCircle className="h-5 w-5" />
+                            <span className="font-medium">{post.comments}</span>
+                          </button>
+                          <button className="flex items-center gap-1.5 text-gray-500 hover:text-black transition-colors">
+                            <Share2 className="h-5 w-5" />
+                            <span className="font-medium">{post.shares}</span>
+                          </button>
+                        </div>
+                        <span className="text-sm text-gray-500">{post.timestamp}</span>
+                      </div>
+                    </CardContent>
+                  </Card>
+                </motion.div>
               ))}
             </div>
           </TabsContent>
 
           {/* Shop Tab */}
           <TabsContent value="shop" className="mt-6">
-            <div className="flex justify-between items-center mb-6">
-              <h2 className="text-2xl font-bold">Your Shop</h2>
-              <Button onClick={() => { setCreateType("product"); setShowCreateDialog(true); }} className="bg-black hover:bg-gray-800 text-white">
+            <div className="flex justify-between items-center mb-8">
+              <div>
+                <h2 className="text-3xl font-bold mb-2">Your Shop</h2>
+                <p className="text-gray-600">Showcase and sell your exclusive fashion items</p>
+              </div>
+              <Button onClick={() => { setCreateType("product"); setShowCreateDialog(true); }} className="bg-black hover:bg-gray-800 text-white px-6 py-2.5 rounded-lg font-medium shadow-md hover:shadow-lg transition-all">
                 <Plus className="h-4 w-4 mr-2" />
                 Add Product
               </Button>
             </div>
             <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
               {products.map((product) => (
-                <Card key={product.id} className="bg-white border-2 border-black hover:border-gray-600 transition-colors">
-                  <CardContent className="p-4">
-                    <img src={product.image} alt={product.name} className="w-full h-48 object-cover rounded-lg mb-4" />
-                    <h3 className="font-semibold mb-2">{product.name}</h3>
-                    <div className="flex justify-between items-center">
-                      <span className="text-2xl font-bold text-black">{product.price}</span>
-                      <span className="text-sm text-gray-600">{product.sales} sold</span>
+                <motion.div key={product.id} initial={{ opacity: 0, y: 20 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.3 }}>
+                  <Card className="bg-white border border-gray-200 hover:border-black transition-all hover:shadow-xl group overflow-hidden">
+                    <div className="relative">
+                      <img src={product.image} alt={product.name} className="w-full h-56 object-cover group-hover:scale-105 transition-transform duration-300" />
+                      <Badge className="absolute top-3 left-3 bg-black text-white">Best Seller</Badge>
+                      <Button size="icon" className="absolute top-3 right-3 h-8 w-8 bg-white/90 backdrop-blur-sm text-black hover:bg-white rounded-full shadow-md opacity-0 group-hover:opacity-100 transition-opacity">
+                        <Edit className="h-4 w-4" />
+                      </Button>
                     </div>
-                    <Button className="w-full mt-4 bg-black hover:bg-gray-800 text-white">
-                      Edit Product
-                    </Button>
-                  </CardContent>
-                </Card>
+                    <CardContent className="p-5">
+                      <h3 className="font-semibold text-lg mb-2">{product.name}</h3>
+                      <div className="flex justify-between items-center mb-3">
+                        <span className="text-2xl font-bold text-black">{product.price}</span>
+                        <div className="flex items-center gap-1 text-gray-600">
+                          <ShoppingBag className="h-4 w-4" />
+                          <span className="text-sm font-medium">{product.sales} sold</span>
+                        </div>
+                      </div>
+                      <div className="flex gap-2">
+                        <Button className="flex-1 bg-black hover:bg-gray-800 text-white font-medium">
+                          View Details
+                        </Button>
+                        <Button variant="outline" size="icon" className="border-black text-black hover:bg-gray-50">
+                          <Heart className="h-4 w-4" />
+                        </Button>
+                      </div>
+                    </CardContent>
+                  </Card>
+                </motion.div>
               ))}
             </div>
           </TabsContent>
 
           {/* NFTs Tab */}
           <TabsContent value="nfts" className="mt-6">
-            <div className="flex justify-between items-center mb-6">
-              <h2 className="text-2xl font-bold">Your NFT Collection</h2>
-              <Button onClick={() => { setCreateType("nft"); setShowCreateDialog(true); }} className="bg-black hover:bg-gray-800 text-white">
+            <div className="flex justify-between items-center mb-8">
+              <div>
+                <h2 className="text-3xl font-bold mb-2">Your NFT Collection</h2>
+                <p className="text-gray-600">Digital fashion collectibles and exclusive assets</p>
+              </div>
+              <Button onClick={() => { setCreateType("nft"); setShowCreateDialog(true); }} className="bg-black hover:bg-gray-800 text-white px-6 py-2.5 rounded-lg font-medium shadow-md hover:shadow-lg transition-all">
                 <Plus className="h-4 w-4 mr-2" />
                 Create NFT
               </Button>
             </div>
             <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
               {nfts.map((nft) => (
-                <Card key={nft.id} className="bg-white border-2 border-black overflow-hidden">
-                  <div className="relative">
-                    <img src={nft.image} alt={nft.name} className="w-full h-64 object-cover" />
-                    <Badge className={`absolute top-4 right-4 ${
-                      nft.rarity === "Legendary" ? "bg-yellow-600" :
-                      nft.rarity === "Epic" ? "bg-purple-600" : "bg-blue-600"
-                    }`}>
+                <motion.div key={nft.id} initial={{ opacity: 0, y: 20 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.3 }}>
+                  <Card className="bg-white border border-gray-200 hover:border-black transition-all hover:shadow-xl group overflow-hidden">
+                    <div className="relative">
+                      <img src={nft.image} alt={nft.name} className="w-full h-80 object-cover group-hover:scale-105 transition-transform duration-300" />
+                      <div className="absolute inset-0 bg-gradient-to-t from-black/60 via-transparent to-transparent opacity-0 group-hover:opacity-100 transition-opacity" />
+                      <Badge className={`absolute top-4 right-4 ${
+                        nft.rarity === "Legendary" ? "bg-yellow-500 text-black" :
+                        nft.rarity === "Epic" ? "bg-purple-600 text-white" : "bg-blue-600 text-white"
+                      } font-medium px-3 py-1`}>
                       {nft.rarity}
                     </Badge>
-                  </div>
-                  <CardContent className="p-4">
-                    <h3 className="font-semibold text-lg mb-2">{nft.name}</h3>
-                    <div className="flex justify-between items-center">
-                      <span className="text-2xl font-bold text-black">{nft.price}</span>
-                      <Button size="sm" className="bg-black hover:bg-gray-800 text-white">
-                        View Details
-                      </Button>
                     </div>
-                  </CardContent>
-                </Card>
+                    <CardContent className="p-6">
+                      <h3 className="font-bold text-xl mb-3">{nft.name}</h3>
+                      <div className="flex justify-between items-center mb-4">
+                        <div>
+                          <p className="text-sm text-gray-500 mb-1">Current Price</p>
+                          <span className="text-2xl font-bold text-black">{nft.price}</span>
+                        </div>
+                        <div className="text-right">
+                          <p className="text-sm text-gray-500 mb-1">Floor Price</p>
+                          <span className="text-lg font-semibold">1.8 ETH</span>
+                        </div>
+                      </div>
+                      <div className="flex gap-2">
+                        <Button className="flex-1 bg-black hover:bg-gray-800 text-white font-medium">
+                          View Details
+                        </Button>
+                        <Button variant="outline" size="icon" className="border-black text-black hover:bg-gray-50">
+                          <Share2 className="h-4 w-4" />
+                        </Button>
+                      </div>
+                    </CardContent>
+                  </Card>
+                </motion.div>
               ))}
             </div>
           </TabsContent>
 
           {/* Tokens Tab */}
           <TabsContent value="tokens" className="mt-6">
+            <div className="mb-8">
+              <h2 className="text-3xl font-bold mb-2">Token Management</h2>
+              <p className="text-gray-600">Manage your creator tokens and view analytics</p>
+            </div>
             <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
-              <Card className="bg-white border-2 border-black">
-                <CardHeader>
-                  <CardTitle className="flex items-center gap-2">
-                    <Coins className="h-5 w-5 text-black" />
+              <Card className="bg-white border border-gray-200 hover:border-black transition-all hover:shadow-lg">
+                <CardHeader className="pb-4">
+                  <CardTitle className="flex items-center gap-3 text-xl">
+                    <div className="p-2 bg-black text-white rounded-lg">
+                      <Coins className="h-5 w-5" />
+                    </div>
                     Your Creator Token
                   </CardTitle>
                 </CardHeader>
                 <CardContent>
-                  <div className="space-y-4">
-                    <div className="flex justify-between items-center">
-                      <span className="text-gray-600">Token Symbol</span>
+                  <div className="space-y-5">
+                    <div className="flex justify-between items-center p-3 bg-gray-50 rounded-lg">
+                      <span className="text-sm font-medium text-gray-600">Token Symbol</span>
                       <span className="font-bold text-xl">{profile.tokenSymbol}</span>
                     </div>
-                    <div className="flex justify-between items-center">
-                      <span className="text-gray-600">Current Price</span>
-                      <span className="font-bold text-green-600">$0.42</span>
+                    <div className="flex justify-between items-center p-3 bg-gray-50 rounded-lg">
+                      <span className="text-sm font-medium text-gray-600">Current Price</span>
+                      <div className="flex items-center gap-2">
+                        <span className="font-bold text-xl">$0.42</span>
+                        <Badge className="bg-green-100 text-green-700">+12.5%</Badge>
+                      </div>
                     </div>
-                    <div className="flex justify-between items-center">
-                      <span className="text-gray-600">Market Cap</span>
-                      <span className="font-bold">{profile.marketCap}</span>
+                    <div className="flex justify-between items-center p-3 bg-gray-50 rounded-lg">
+                      <span className="text-sm font-medium text-gray-600">Market Cap</span>
+                      <span className="font-bold text-xl">{profile.marketCap}</span>
                     </div>
-                    <div className="flex justify-between items-center">
-                      <span className="text-gray-600">Total Holders</span>
-                      <span className="font-bold">{profile.holders.toLocaleString()}</span>
+                    <div className="flex justify-between items-center p-3 bg-gray-50 rounded-lg">
+                      <span className="text-sm font-medium text-gray-600">Total Holders</span>
+                      <span className="font-bold text-xl">{profile.holders.toLocaleString()}</span>
                     </div>
-                    <div className="flex justify-between items-center">
-                      <span className="text-gray-600">24h Volume</span>
-                      <span className="font-bold">$124,345</span>
+                    <div className="flex justify-between items-center p-3 bg-gray-50 rounded-lg">
+                      <span className="text-sm font-medium text-gray-600">24h Volume</span>
+                      <span className="font-bold text-xl">$124,345</span>
                     </div>
-                    <Button className="w-full bg-black hover:bg-gray-800 text-white">
+                    <Button className="w-full bg-black hover:bg-gray-800 text-white font-medium py-3 rounded-lg shadow-md hover:shadow-lg transition-all">
                       <TrendingUp className="h-4 w-4 mr-2" />
                       View Analytics
                     </Button>
@@ -352,25 +477,42 @@ export default function MyCreatorProfile() {
                 </CardContent>
               </Card>
 
-              <Card className="bg-white border-2 border-black">
-                <CardHeader>
-                  <CardTitle className="flex items-center gap-2">
-                    <Gift className="h-5 w-5 text-black" />
+              <Card className="bg-white border border-gray-200 hover:border-black transition-all hover:shadow-lg">
+                <CardHeader className="pb-4">
+                  <CardTitle className="flex items-center gap-3 text-xl">
+                    <div className="p-2 bg-black text-white rounded-lg">
+                      <Gift className="h-5 w-5" />
+                    </div>
                     Token Rewards Program
                   </CardTitle>
                 </CardHeader>
                 <CardContent>
-                  <div className="space-y-4">
-                    <div className="p-4 bg-gray-100 rounded-lg border-2 border-black">
-                      <h4 className="font-semibold mb-2">Holder Benefits</h4>
-                      <ul className="space-y-2 text-sm text-gray-700">
-                        <li>• Exclusive content access</li>
-                        <li>• Early product drops</li>
-                        <li>• VIP chat room access</li>
-                        <li>• Voting rights on decisions</li>
+                  <div className="space-y-5">
+                    <div className="p-5 bg-gradient-to-br from-gray-50 to-gray-100 rounded-lg">
+                      <h4 className="font-semibold text-lg mb-3 flex items-center gap-2">
+                        <Crown className="h-5 w-5 text-yellow-600" />
+                        Holder Benefits
+                      </h4>
+                      <ul className="space-y-3">
+                        <li className="flex items-start gap-2">
+                          <Shield className="h-4 w-4 text-black mt-0.5" />
+                          <span className="text-gray-700">Exclusive content access</span>
+                        </li>
+                        <li className="flex items-start gap-2">
+                          <Zap className="h-4 w-4 text-black mt-0.5" />
+                          <span className="text-gray-700">Early product drops</span>
+                        </li>
+                        <li className="flex items-start gap-2">
+                          <MessageCircle className="h-4 w-4 text-black mt-0.5" />
+                          <span className="text-gray-700">VIP chat room access</span>
+                        </li>
+                        <li className="flex items-start gap-2">
+                          <Users className="h-4 w-4 text-black mt-0.5" />
+                          <span className="text-gray-700">Voting rights on decisions</span>
+                        </li>
                       </ul>
                     </div>
-                    <Button className="w-full bg-black hover:bg-gray-800 text-white">
+                    <Button className="w-full bg-black hover:bg-gray-800 text-white font-medium py-3 rounded-lg shadow-md hover:shadow-lg transition-all">
                       <Settings className="h-4 w-4 mr-2" />
                       Manage Rewards
                     </Button>
@@ -382,316 +524,451 @@ export default function MyCreatorProfile() {
 
           {/* Fundraisers Tab */}
           <TabsContent value="fundraisers" className="mt-6">
-            <div className="flex justify-between items-center mb-6">
-              <h2 className="text-2xl font-bold">Your Fundraisers</h2>
-              <Button onClick={() => { setCreateType("fundraiser"); setShowCreateDialog(true); }} className="bg-black hover:bg-gray-800 text-white">
+            <div className="flex justify-between items-center mb-8">
+              <div>
+                <h2 className="text-3xl font-bold mb-2">Your Fundraisers</h2>
+                <p className="text-gray-600">Support meaningful causes and community projects</p>
+              </div>
+              <Button onClick={() => { setCreateType("fundraiser"); setShowCreateDialog(true); }} className="bg-black hover:bg-gray-800 text-white px-6 py-2.5 rounded-lg font-medium shadow-md hover:shadow-lg transition-all">
                 <Plus className="h-4 w-4 mr-2" />
                 Start Fundraiser
               </Button>
             </div>
             <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
               {fundraisers.map((fundraiser) => (
-                <Card key={fundraiser.id} className="bg-white border-2 border-black">
-                  <CardContent className="p-6">
-                    <h3 className="text-xl font-semibold mb-4">{fundraiser.title}</h3>
-                    <div className="space-y-3">
-                      <div className="flex justify-between text-sm">
-                        <span className="text-gray-600">Raised</span>
-                        <span className="font-bold text-green-600">{fundraiser.raised}</span>
+                <motion.div key={fundraiser.id} initial={{ opacity: 0, y: 20 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.3 }}>
+                  <Card className="bg-white border border-gray-200 hover:border-black transition-all hover:shadow-xl group">
+                    <CardContent className="p-7">
+                      <div className="flex items-start justify-between mb-4">
+                        <h3 className="text-xl font-bold flex-1">{fundraiser.title}</h3>
+                        <Badge className="bg-green-100 text-green-700 ml-2">Active</Badge>
                       </div>
-                      <Progress value={fundraiser.progress} className="h-2" />
-                      <div className="flex justify-between text-sm">
-                        <span className="text-gray-600">Goal: {fundraiser.goal}</span>
-                        <span className="text-gray-600">{fundraiser.backers} backers</span>
+                      <div className="space-y-4">
+                        <div>
+                          <div className="flex justify-between text-sm mb-2">
+                            <span className="text-gray-600 font-medium">Raised</span>
+                            <span className="font-bold text-lg text-black">{fundraiser.raised}</span>
+                          </div>
+                          <Progress value={fundraiser.progress} className="h-3 bg-gray-100" />
+                          <div className="flex justify-between text-sm mt-2">
+                            <span className="text-gray-500">Goal: {fundraiser.goal}</span>
+                            <span className="text-gray-500">{fundraiser.progress}% complete</span>
+                          </div>
+                        </div>
+                        <div className="flex items-center justify-between pt-2 border-t border-gray-100">
+                          <div className="flex items-center gap-2">
+                            <Users className="h-4 w-4 text-gray-500" />
+                            <span className="text-sm font-medium">{fundraiser.backers} backers</span>
+                          </div>
+                          <div className="flex items-center gap-2">
+                            <Calendar className="h-4 w-4 text-gray-500" />
+                            <span className="text-sm text-gray-600">7 days left</span>
+                          </div>
+                        </div>
                       </div>
-                    </div>
-                    <div className="flex gap-2 mt-4">
-                      <Button className="flex-1 bg-black hover:bg-gray-800 text-white">
-                        View Details
-                      </Button>
-                      <Button variant="outline" className="flex-1 border-black text-black hover:bg-gray-100">
-                        Share
-                      </Button>
-                    </div>
-                  </CardContent>
-                </Card>
+                      <div className="flex gap-2 mt-5">
+                        <Button className="flex-1 bg-black hover:bg-gray-800 text-white font-medium">
+                          View Details
+                        </Button>
+                        <Button variant="outline" className="flex-1 border-black text-black hover:bg-gray-50">
+                          <Share2 className="h-4 w-4 mr-2" />
+                          Share
+                        </Button>
+                      </div>
+                    </CardContent>
+                  </Card>
+                </motion.div>
               ))}
             </div>
           </TabsContent>
 
           {/* Challenges Tab */}
           <TabsContent value="challenges" className="mt-6">
-            <div className="flex justify-between items-center mb-6">
-              <h2 className="text-2xl font-bold">Your Challenges</h2>
-              <Button onClick={() => { setCreateType("challenge"); setShowCreateDialog(true); }} className="bg-black hover:bg-gray-800 text-white">
+            <div className="flex justify-between items-center mb-8">
+              <div>
+                <h2 className="text-3xl font-bold mb-2">Your Challenges</h2>
+                <p className="text-gray-600">Engage your community with exciting competitions</p>
+              </div>
+              <Button onClick={() => { setCreateType("challenge"); setShowCreateDialog(true); }} className="bg-black hover:bg-gray-800 text-white px-6 py-2.5 rounded-lg font-medium shadow-md hover:shadow-lg transition-all">
                 <Plus className="h-4 w-4 mr-2" />
                 Launch Challenge
               </Button>
             </div>
             <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
               {challenges.map((challenge) => (
-                <Card key={challenge.id} className="bg-white border-2 border-black">
-                  <CardContent className="p-6">
-                    <div className="flex items-start justify-between mb-4">
-                      <div>
-                        <h3 className="text-xl font-semibold">{challenge.title}</h3>
-                        <p className="text-gray-600 mt-1">Prize Pool: {challenge.prize}</p>
+                <motion.div key={challenge.id} initial={{ opacity: 0, y: 20 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.3 }}>
+                  <Card className="bg-white border border-gray-200 hover:border-black transition-all hover:shadow-xl group">
+                    <CardContent className="p-7">
+                      <div className="flex items-start justify-between mb-5">
+                        <div className="flex-1">
+                          <h3 className="text-xl font-bold mb-2">{challenge.title}</h3>
+                          <div className="flex items-center gap-2">
+                            <Trophy className="h-5 w-5 text-yellow-500" />
+                            <p className="text-gray-700 font-medium">Prize Pool: {challenge.prize}</p>
+                          </div>
+                        </div>
+                        <div className="p-3 bg-gradient-to-br from-yellow-100 to-yellow-200 rounded-lg">
+                          <Trophy className="h-8 w-8 text-yellow-600" />
+                        </div>
                       </div>
-                      <Trophy className="h-8 w-8 text-yellow-500" />
-                    </div>
-                    <div className="space-y-3">
-                      <div className="flex items-center gap-2">
-                        <Users className="h-4 w-4 text-gray-600" />
-                        <span className="text-sm">{challenge.participants.toLocaleString()} participants</span>
+                      <div className="space-y-4">
+                        <div className="p-4 bg-gray-50 rounded-lg space-y-3">
+                          <div className="flex items-center justify-between">
+                            <div className="flex items-center gap-2">
+                              <Users className="h-4 w-4 text-gray-600" />
+                              <span className="text-sm font-medium">Participants</span>
+                            </div>
+                            <span className="font-bold text-lg">{challenge.participants.toLocaleString()}</span>
+                          </div>
+                          <div className="flex items-center justify-between">
+                            <div className="flex items-center gap-2">
+                              <Calendar className="h-4 w-4 text-gray-600" />
+                              <span className="text-sm font-medium">Time Left</span>
+                            </div>
+                            <Badge className="bg-red-100 text-red-700">{challenge.deadline}</Badge>
+                          </div>
+                        </div>
+                        <Button className="w-full bg-black hover:bg-gray-800 text-white font-medium py-3 rounded-lg shadow-md hover:shadow-lg transition-all">
+                          View Submissions
+                        </Button>
                       </div>
-                      <div className="flex items-center gap-2">
-                        <Calendar className="h-4 w-4 text-gray-600" />
-                        <span className="text-sm">Ends in {challenge.deadline}</span>
-                      </div>
-                    </div>
-                    <Button className="w-full mt-4 bg-black hover:bg-gray-800 text-white">
-                      View Submissions
-                    </Button>
-                  </CardContent>
-                </Card>
+                    </CardContent>
+                  </Card>
+                </motion.div>
               ))}
             </div>
           </TabsContent>
 
           {/* Chat Rooms Tab */}
           <TabsContent value="chat" className="mt-6">
-            <div className="flex justify-between items-center mb-6">
-              <h2 className="text-2xl font-bold">Your Chat Rooms</h2>
-              <Button onClick={() => { setCreateType("chatroom"); setShowCreateDialog(true); }} className="bg-black hover:bg-gray-800 text-white">
+            <div className="flex justify-between items-center mb-8">
+              <div>
+                <h2 className="text-3xl font-bold mb-2">Your Chat Rooms</h2>
+                <p className="text-gray-600">Connect with your community in real-time conversations</p>
+              </div>
+              <Button onClick={() => { setCreateType("chatroom"); setShowCreateDialog(true); }} className="bg-black hover:bg-gray-800 text-white px-6 py-2.5 rounded-lg font-medium shadow-md hover:shadow-lg transition-all">
                 <Plus className="h-4 w-4 mr-2" />
                 Create Room
               </Button>
             </div>
             <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
-              <Card className="bg-white border-2 border-black">
-                <CardContent className="p-6">
-                  <div className="flex items-center justify-between mb-4">
-                    <h3 className="font-semibold">VIP Lounge</h3>
-                    <Badge className="bg-yellow-600">Premium</Badge>
-                  </div>
-                  <p className="text-gray-600 text-sm mb-4">Exclusive chat for token holders</p>
-                  <div className="flex items-center justify-between text-sm text-gray-600 mb-4">
-                    <span className="flex items-center gap-1">
-                      <Users className="h-4 w-4" />
-                      234 members
-                    </span>
-                    <span className="flex items-center gap-1">
-                      <MessageCircle className="h-4 w-4" />
-                      89 online
-                    </span>
-                  </div>
-                  <Button className="w-full bg-black hover:bg-gray-800 text-white">
-                    Enter Room
-                  </Button>
-                </CardContent>
-              </Card>
+              <motion.div initial={{ opacity: 0, y: 20 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.3 }}>
+                <Card className="bg-white border border-gray-200 hover:border-black transition-all hover:shadow-xl group">
+                  <CardContent className="p-6">
+                    <div className="flex items-center justify-between mb-4">
+                      <h3 className="font-bold text-lg">VIP Lounge</h3>
+                      <Badge className="bg-gradient-to-r from-yellow-400 to-yellow-600 text-white px-3">Premium</Badge>
+                    </div>
+                    <p className="text-gray-600 mb-5">Exclusive chat for token holders</p>
+                    <div className="space-y-3 mb-5">
+                      <div className="flex items-center justify-between p-3 bg-gray-50 rounded-lg">
+                        <span className="flex items-center gap-2 text-sm">
+                          <Users className="h-4 w-4 text-gray-600" />
+                          <span className="font-medium">Members</span>
+                        </span>
+                        <span className="font-bold">234</span>
+                      </div>
+                      <div className="flex items-center justify-between p-3 bg-gray-50 rounded-lg">
+                        <span className="flex items-center gap-2 text-sm">
+                          <MessageCircle className="h-4 w-4 text-green-600" />
+                          <span className="font-medium">Online Now</span>
+                        </span>
+                        <span className="font-bold text-green-600">89</span>
+                      </div>
+                    </div>
+                    <Button className="w-full bg-black hover:bg-gray-800 text-white font-medium py-2.5 rounded-lg">
+                      Enter Room
+                    </Button>
+                  </CardContent>
+                </Card>
+              </motion.div>
 
-              <Card className="bg-white border-2 border-black">
-                <CardContent className="p-6">
-                  <div className="flex items-center justify-between mb-4">
-                    <h3 className="font-semibold">Fashion Talk</h3>
-                    <Badge className="bg-blue-600">Public</Badge>
-                  </div>
-                  <p className="text-gray-600 text-sm mb-4">Open discussion about fashion trends</p>
-                  <div className="flex items-center justify-between text-sm text-gray-600 mb-4">
-                    <span className="flex items-center gap-1">
-                      <Users className="h-4 w-4" />
-                      1.2k members
-                    </span>
-                    <span className="flex items-center gap-1">
-                      <MessageCircle className="h-4 w-4" />
-                      342 online
-                    </span>
-                  </div>
-                  <Button className="w-full bg-black hover:bg-gray-800 text-white">
-                    Enter Room
-                  </Button>
-                </CardContent>
-              </Card>
+              <motion.div initial={{ opacity: 0, y: 20 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.3, delay: 0.1 }}>
+                <Card className="bg-white border border-gray-200 hover:border-black transition-all hover:shadow-xl group">
+                  <CardContent className="p-6">
+                    <div className="flex items-center justify-between mb-4">
+                      <h3 className="font-bold text-lg">Fashion Talk</h3>
+                      <Badge className="bg-gradient-to-r from-blue-500 to-blue-700 text-white px-3">Public</Badge>
+                    </div>
+                    <p className="text-gray-600 mb-5">Open discussion about fashion trends</p>
+                    <div className="space-y-3 mb-5">
+                      <div className="flex items-center justify-between p-3 bg-gray-50 rounded-lg">
+                        <span className="flex items-center gap-2 text-sm">
+                          <Users className="h-4 w-4 text-gray-600" />
+                          <span className="font-medium">Members</span>
+                        </span>
+                        <span className="font-bold">1.2k</span>
+                      </div>
+                      <div className="flex items-center justify-between p-3 bg-gray-50 rounded-lg">
+                        <span className="flex items-center gap-2 text-sm">
+                          <MessageCircle className="h-4 w-4 text-green-600" />
+                          <span className="font-medium">Online Now</span>
+                        </span>
+                        <span className="font-bold text-green-600">342</span>
+                      </div>
+                    </div>
+                    <Button className="w-full bg-black hover:bg-gray-800 text-white font-medium py-2.5 rounded-lg">
+                      Enter Room
+                    </Button>
+                  </CardContent>
+                </Card>
+              </motion.div>
 
-              <Card className="bg-white border-2 border-black">
-                <CardContent className="p-6">
-                  <div className="flex items-center justify-between mb-4">
-                    <h3 className="font-semibold">Style Q&A</h3>
-                    <Badge className="bg-green-600">Live</Badge>
-                  </div>
-                  <p className="text-gray-600 text-sm mb-4">Weekly live styling sessions</p>
-                  <div className="flex items-center justify-between text-sm text-gray-600 mb-4">
-                    <span className="flex items-center gap-1">
-                      <Users className="h-4 w-4" />
-                      567 members
-                    </span>
-                    <span className="flex items-center gap-1">
-                      <MessageCircle className="h-4 w-4" />
-                      Live now!
-                    </span>
-                  </div>
-                  <Button className="w-full bg-green-600 hover:bg-green-700">
-                    Join Live
-                  </Button>
-                </CardContent>
-              </Card>
+              <motion.div initial={{ opacity: 0, y: 20 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.3, delay: 0.2 }}>
+                <Card className="bg-white border border-gray-200 hover:border-black transition-all hover:shadow-xl group">
+                  <CardContent className="p-6">
+                    <div className="flex items-center justify-between mb-4">
+                      <h3 className="font-bold text-lg">Style Q&A</h3>
+                      <Badge className="bg-gradient-to-r from-green-500 to-green-700 text-white px-3 animate-pulse">Live</Badge>
+                    </div>
+                    <p className="text-gray-600 mb-5">Weekly live styling sessions</p>
+                    <div className="space-y-3 mb-5">
+                      <div className="flex items-center justify-between p-3 bg-gray-50 rounded-lg">
+                        <span className="flex items-center gap-2 text-sm">
+                          <Users className="h-4 w-4 text-gray-600" />
+                          <span className="font-medium">Members</span>
+                        </span>
+                        <span className="font-bold">567</span>
+                      </div>
+                      <div className="flex items-center justify-between p-3 bg-gray-50 rounded-lg">
+                        <span className="flex items-center gap-2 text-sm">
+                          <Circle className="h-3 w-3 text-red-600 animate-pulse" />
+                          <span className="font-medium text-red-600">Live Now!</span>
+                        </span>
+                        <span className="font-bold text-red-600">Recording</span>
+                      </div>
+                    </div>
+                    <Button className="w-full bg-gradient-to-r from-green-600 to-green-700 hover:from-green-700 hover:to-green-800 text-white font-medium py-2.5 rounded-lg">
+                      Join Live
+                    </Button>
+                  </CardContent>
+                </Card>
+              </motion.div>
             </div>
           </TabsContent>
 
           {/* Rewards Tab */}
           <TabsContent value="rewards" className="mt-6">
+            <div className="mb-8">
+              <h2 className="text-3xl font-bold mb-2">Reward Programs</h2>
+              <p className="text-gray-600">Manage loyalty rewards and milestone achievements</p>
+            </div>
             <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
-              <Card className="bg-white border-2 border-black">
-                <CardContent className="p-6">
-                  <div className="flex items-center justify-between mb-4">
-                    <Gift className="h-8 w-8 text-black" />
-                    <Badge>Active</Badge>
-                  </div>
-                  <h3 className="font-semibold text-lg mb-2">Follower Milestone Rewards</h3>
-                  <p className="text-gray-600 text-sm mb-4">Unlock exclusive content at follower milestones</p>
-                  <div className="space-y-2 text-sm">
-                    <div className="flex items-center justify-between">
-                      <span>10K followers</span>
-                      <span className="text-green-600">✓ Unlocked</span>
-                    </div>
-                    <div className="flex items-center justify-between">
-                      <span>50K followers</span>
-                      <span className="text-green-600">✓ Unlocked</span>
-                    </div>
-                    <div className="flex items-center justify-between">
-                      <span>100K followers</span>
-                      <span className="text-green-600">✓ Unlocked</span>
-                    </div>
-                    <div className="flex items-center justify-between">
-                      <span>250K followers</span>
-                      <Progress value={50} className="w-20 h-2" />
-                    </div>
-                  </div>
-                </CardContent>
-              </Card>
-
-              <Card className="bg-white border-2 border-black">
-                <CardContent className="p-6">
-                  <div className="flex items-center justify-between mb-4">
-                    <Coins className="h-8 w-8 text-black" />
-                    <Badge>Active</Badge>
-                  </div>
-                  <h3 className="font-semibold text-lg mb-2">Token Holder Benefits</h3>
-                  <p className="text-gray-600 text-sm mb-4">Special perks for STYLE token holders</p>
-                  <div className="space-y-2 text-sm">
-                    <div className="flex items-center gap-2">
-                      <Star className="h-4 w-4 text-yellow-600" />
-                      <span>Early access to drops</span>
-                    </div>
-                    <div className="flex items-center gap-2">
-                      <Shield className="h-4 w-4 text-blue-600" />
-                      <span>VIP chat access</span>
-                    </div>
-                    <div className="flex items-center gap-2">
-                      <Zap className="h-4 w-4 text-purple-600" />
-                      <span>Exclusive NFT airdrops</span>
-                    </div>
-                    <div className="flex items-center gap-2">
-                      <Crown className="h-4 w-4 text-orange-600" />
-                      <span>Governance voting rights</span>
-                    </div>
-                  </div>
-                </CardContent>
-              </Card>
-
-              <Card className="bg-white border-2 border-black">
-                <CardContent className="p-6">
-                  <div className="flex items-center justify-between mb-4">
-                    <Trophy className="h-8 w-8 text-black" />
-                    <Badge>Active</Badge>
-                  </div>
-                  <h3 className="font-semibold text-lg mb-2">Challenge Winners</h3>
-                  <p className="text-gray-600 text-sm mb-4">Rewards for challenge participants</p>
-                  <div className="space-y-3">
-                    <div className="p-3 bg-gray-100 rounded-lg">
-                      <div className="flex justify-between items-center">
-                        <span className="text-sm">Style Challenge #23</span>
-                        <span className="text-green-600 font-bold">$500</span>
+              <motion.div initial={{ opacity: 0, y: 20 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.3 }}>
+                <Card className="bg-white border border-gray-200 hover:border-black transition-all hover:shadow-xl group">
+                  <CardContent className="p-7">
+                    <div className="flex items-center justify-between mb-5">
+                      <div className="p-3 bg-gradient-to-br from-gray-100 to-gray-200 rounded-lg">
+                        <Gift className="h-7 w-7 text-black" />
                       </div>
-                      <p className="text-xs text-gray-600 mt-1">1st Place Winner</p>
+                      <Badge className="bg-green-100 text-green-700">Active</Badge>
                     </div>
-                    <div className="p-3 bg-gray-100 rounded-lg">
-                      <div className="flex justify-between items-center">
-                        <span className="text-sm">Eco Fashion Week</span>
-                        <span className="text-blue-600 font-bold">$250</span>
+                    <h3 className="font-bold text-lg mb-3">Follower Milestones</h3>
+                    <p className="text-gray-600 mb-5">Unlock exclusive content at follower milestones</p>
+                    <div className="space-y-3">
+                      <div className="flex items-center justify-between p-3 bg-gray-50 rounded-lg">
+                        <span className="font-medium">10K followers</span>
+                        <span className="text-green-600 font-bold flex items-center gap-1">
+                          <Check className="h-4 w-4" />
+                          Unlocked
+                        </span>
                       </div>
-                      <p className="text-xs text-gray-600 mt-1">2nd Place Winner</p>
+                      <div className="flex items-center justify-between p-3 bg-gray-50 rounded-lg">
+                        <span className="font-medium">50K followers</span>
+                        <span className="text-green-600 font-bold flex items-center gap-1">
+                          <Check className="h-4 w-4" />
+                          Unlocked
+                        </span>
+                      </div>
+                      <div className="flex items-center justify-between p-3 bg-gray-50 rounded-lg">
+                        <span className="font-medium">100K followers</span>
+                        <span className="text-green-600 font-bold flex items-center gap-1">
+                          <Check className="h-4 w-4" />
+                          Unlocked
+                        </span>
+                      </div>
+                      <div className="flex items-center justify-between p-3 bg-gray-50 rounded-lg">
+                        <span className="font-medium">250K followers</span>
+                        <div className="flex items-center gap-2">
+                          <Progress value={50} className="w-20 h-2" />
+                          <span className="text-gray-500 text-sm">50%</span>
+                        </div>
+                      </div>
                     </div>
-                  </div>
-                </CardContent>
-              </Card>
+                  </CardContent>
+                </Card>
+              </motion.div>
+
+              <motion.div initial={{ opacity: 0, y: 20 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.3, delay: 0.1 }}>
+                <Card className="bg-white border border-gray-200 hover:border-black transition-all hover:shadow-xl group">
+                  <CardContent className="p-7">
+                    <div className="flex items-center justify-between mb-5">
+                      <div className="p-3 bg-gradient-to-br from-gray-100 to-gray-200 rounded-lg">
+                        <Coins className="h-7 w-7 text-black" />
+                      </div>
+                      <Badge className="bg-blue-100 text-blue-700">Active</Badge>
+                    </div>
+                    <h3 className="font-bold text-lg mb-3">Token Holder Benefits</h3>
+                    <p className="text-gray-600 mb-5">Special perks for STYLE token holders</p>
+                    <div className="space-y-4">
+                      <div className="flex items-center gap-3 p-3 bg-gray-50 rounded-lg hover:bg-gray-100 transition-colors">
+                        <Star className="h-5 w-5 text-yellow-600" />
+                        <span className="font-medium">Early access to drops</span>
+                      </div>
+                      <div className="flex items-center gap-3 p-3 bg-gray-50 rounded-lg hover:bg-gray-100 transition-colors">
+                        <Shield className="h-5 w-5 text-blue-600" />
+                        <span className="font-medium">VIP chat access</span>
+                      </div>
+                      <div className="flex items-center gap-3 p-3 bg-gray-50 rounded-lg hover:bg-gray-100 transition-colors">
+                        <Zap className="h-5 w-5 text-purple-600" />
+                        <span className="font-medium">Exclusive NFT airdrops</span>
+                      </div>
+                      <div className="flex items-center gap-3 p-3 bg-gray-50 rounded-lg hover:bg-gray-100 transition-colors">
+                        <Crown className="h-5 w-5 text-orange-600" />
+                        <span className="font-medium">Governance voting rights</span>
+                      </div>
+                    </div>
+                  </CardContent>
+                </Card>
+              </motion.div>
+
+              <motion.div initial={{ opacity: 0, y: 20 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.3, delay: 0.2 }}>
+                <Card className="bg-white border border-gray-200 hover:border-black transition-all hover:shadow-xl group">
+                  <CardContent className="p-7">
+                    <div className="flex items-center justify-between mb-5">
+                      <div className="p-3 bg-gradient-to-br from-yellow-100 to-yellow-200 rounded-lg">
+                        <Trophy className="h-7 w-7 text-yellow-700" />
+                      </div>
+                      <Badge className="bg-purple-100 text-purple-700">Active</Badge>
+                    </div>
+                    <h3 className="font-bold text-lg mb-3">Challenge Winners</h3>
+                    <p className="text-gray-600 mb-5">Rewards for challenge participants</p>
+                    <div className="space-y-4">
+                      <div className="p-4 bg-gradient-to-r from-green-50 to-green-100 rounded-lg border border-green-200">
+                        <div className="flex justify-between items-center mb-2">
+                          <span className="font-medium">Style Challenge #23</span>
+                          <span className="text-green-700 font-bold text-lg">$500</span>
+                        </div>
+                        <div className="flex items-center gap-2">
+                          <Trophy className="h-4 w-4 text-yellow-600" />
+                          <p className="text-sm text-gray-700">1st Place Winner</p>
+                        </div>
+                      </div>
+                      <div className="p-4 bg-gradient-to-r from-blue-50 to-blue-100 rounded-lg border border-blue-200">
+                        <div className="flex justify-between items-center mb-2">
+                          <span className="font-medium">Eco Fashion Week</span>
+                          <span className="text-blue-700 font-bold text-lg">$250</span>
+                        </div>
+                        <div className="flex items-center gap-2">
+                          <Award className="h-4 w-4 text-blue-600" />
+                          <p className="text-sm text-gray-700">2nd Place Winner</p>
+                        </div>
+                      </div>
+                    </div>
+                  </CardContent>
+                </Card>
+              </motion.div>
             </div>
           </TabsContent>
 
           {/* Charity Tab */}
           <TabsContent value="charity" className="mt-6">
-            <div className="flex justify-between items-center mb-6">
-              <h2 className="text-2xl font-bold">Charity Initiatives</h2>
-              <Button onClick={() => { setCreateType("charity"); setShowCreateDialog(true); }} className="bg-black hover:bg-gray-800 text-white">
+            <div className="flex flex-col sm:flex-row justify-between items-start sm:items-center mb-8 gap-4">
+              <div>
+                <h2 className="text-3xl font-bold mb-2">Charity Initiatives</h2>
+                <p className="text-gray-600">Supporting causes through fashion and community</p>
+              </div>
+              <Button onClick={() => { setCreateType("charity"); setShowCreateDialog(true); }} className="bg-black hover:bg-gray-800 text-white font-medium py-2.5 px-5 rounded-lg">
                 <Plus className="h-4 w-4 mr-2" />
                 Start Campaign
               </Button>
             </div>
             <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
-              <Card className="bg-white border-2 border-black">
-                <CardContent className="p-6">
-                  <div className="flex items-center gap-3 mb-4">
-                    <Heart className="h-8 w-8 text-red-600" />
-                    <div>
-                      <h3 className="font-semibold text-lg">Fashion for Good</h3>
-                      <p className="text-sm text-gray-600">Supporting sustainable fashion education</p>
+              <motion.div initial={{ opacity: 0, y: 20 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.3 }}>
+                <Card className="bg-white border border-gray-200 hover:border-black transition-all hover:shadow-xl group">
+                  <CardContent className="p-7">
+                    <div className="flex items-center gap-4 mb-6">
+                      <div className="p-4 bg-gradient-to-br from-red-100 to-red-200 rounded-full">
+                        <Heart className="h-8 w-8 text-red-600" />
+                      </div>
+                      <div>
+                        <h3 className="font-bold text-xl">Fashion for Good</h3>
+                        <p className="text-gray-600">Supporting sustainable fashion education</p>
+                      </div>
                     </div>
-                  </div>
-                  <div className="space-y-3">
-                    <div className="flex justify-between">
-                      <span className="text-gray-600">Total Raised</span>
-                      <span className="font-bold text-green-600">$15,234</span>
+                    <div className="space-y-4">
+                      <div className="flex justify-between items-center p-4 bg-gray-50 rounded-lg">
+                        <span className="text-gray-700 font-medium">Total Raised</span>
+                        <span className="font-bold text-2xl text-green-600">$15,234</span>
+                      </div>
+                      <div className="space-y-2">
+                        <div className="flex justify-between text-sm">
+                          <span className="text-gray-600">Progress</span>
+                          <span className="font-bold">76%</span>
+                        </div>
+                        <Progress value={76} className="h-3 bg-gray-200" />
+                      </div>
+                      <div className="grid grid-cols-2 gap-4">
+                        <div className="text-center p-3 bg-gray-50 rounded-lg">
+                          <p className="text-2xl font-bold">$20K</p>
+                          <p className="text-sm text-gray-600">Goal</p>
+                        </div>
+                        <div className="text-center p-3 bg-gray-50 rounded-lg">
+                          <p className="text-2xl font-bold">234</p>
+                          <p className="text-sm text-gray-600">Donors</p>
+                        </div>
+                      </div>
                     </div>
-                    <Progress value={76} className="h-3" />
-                    <div className="flex justify-between text-sm">
-                      <span className="text-gray-600">Goal: $20,000</span>
-                      <span className="text-gray-600">234 donors</span>
-                    </div>
-                  </div>
-                  <Button className="w-full mt-4 bg-red-600 hover:bg-red-700">
-                    <Heart className="h-4 w-4 mr-2" />
-                    Donate Now
-                  </Button>
-                </CardContent>
-              </Card>
+                    <Button className="w-full mt-6 bg-gradient-to-r from-red-600 to-red-700 hover:from-red-700 hover:to-red-800 text-white font-medium py-3 rounded-lg">
+                      <HandHeart className="h-5 w-5 mr-2" />
+                      Donate Now
+                    </Button>
+                  </CardContent>
+                </Card>
+              </motion.div>
 
-              <Card className="bg-white border-2 border-black">
-                <CardContent className="p-6">
-                  <div className="flex items-center gap-3 mb-4">
-                    <Globe className="h-8 w-8 text-blue-600" />
-                    <div>
-                      <h3 className="font-semibold text-lg">Clean Ocean Initiative</h3>
-                      <p className="text-sm text-gray-600">Removing plastic from fashion supply chain</p>
+              <motion.div initial={{ opacity: 0, y: 20 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.3, delay: 0.1 }}>
+                <Card className="bg-white border border-gray-200 hover:border-black transition-all hover:shadow-xl group">
+                  <CardContent className="p-7">
+                    <div className="flex items-center gap-4 mb-6">
+                      <div className="p-4 bg-gradient-to-br from-blue-100 to-blue-200 rounded-full">
+                        <Globe className="h-8 w-8 text-blue-600" />
+                      </div>
+                      <div>
+                        <h3 className="font-bold text-xl">Clean Ocean Initiative</h3>
+                        <p className="text-gray-600">Removing plastic from fashion supply chain</p>
+                      </div>
                     </div>
-                  </div>
-                  <div className="space-y-3">
-                    <div className="flex justify-between">
-                      <span className="text-gray-600">Total Raised</span>
-                      <span className="font-bold text-green-600">$8,456</span>
+                    <div className="space-y-4">
+                      <div className="flex justify-between items-center p-4 bg-gray-50 rounded-lg">
+                        <span className="text-gray-700 font-medium">Total Raised</span>
+                        <span className="font-bold text-2xl text-green-600">$8,456</span>
+                      </div>
+                      <div className="space-y-2">
+                        <div className="flex justify-between text-sm">
+                          <span className="text-gray-600">Progress</span>
+                          <span className="font-bold">42%</span>
+                        </div>
+                        <Progress value={42} className="h-3 bg-gray-200" />
+                      </div>
+                      <div className="grid grid-cols-2 gap-4">
+                        <div className="text-center p-3 bg-gray-50 rounded-lg">
+                          <p className="text-2xl font-bold">$20K</p>
+                          <p className="text-sm text-gray-600">Goal</p>
+                        </div>
+                        <div className="text-center p-3 bg-gray-50 rounded-lg">
+                          <p className="text-2xl font-bold">156</p>
+                          <p className="text-sm text-gray-600">Donors</p>
+                        </div>
+                      </div>
                     </div>
-                    <Progress value={42} className="h-3" />
-                    <div className="flex justify-between text-sm">
-                      <span className="text-gray-600">Goal: $20,000</span>
-                      <span className="text-gray-600">156 donors</span>
-                    </div>
-                  </div>
-                  <Button className="w-full mt-4 bg-blue-600 hover:bg-blue-700">
-                    <Heart className="h-4 w-4 mr-2" />
-                    Donate Now
-                  </Button>
-                </CardContent>
-              </Card>
+                    <Button className="w-full mt-6 bg-gradient-to-r from-blue-600 to-blue-700 hover:from-blue-700 hover:to-blue-800 text-white font-medium py-3 rounded-lg">
+                      <HandHeart className="h-5 w-5 mr-2" />
+                      Donate Now
+                    </Button>
+                  </CardContent>
+                </Card>
+              </motion.div>
             </div>
           </TabsContent>
         </Tabs>
