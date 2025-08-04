@@ -99,6 +99,12 @@ export default function ThreeDFashionStudio() {
   const [showManufacturingDetails, setShowManufacturingDetails] = useState(false);
   const [showCostAnalysisDetails, setShowCostAnalysisDetails] = useState(false);
   const [showLaunchStoreDetails, setShowLaunchStoreDetails] = useState(false);
+  const [showColorLabDetails, setShowColorLabDetails] = useState(false);
+  const [showFabricPhysicsDetails, setShowFabricPhysicsDetails] = useState(false);
+  const [showSizeGradingDetails, setShowSizeGradingDetails] = useState(false);
+  const [showPatternMakerDetails, setShowPatternMakerDetails] = useState(false);
+  const [showQASuiteDetails, setShowQASuiteDetails] = useState(false);
+  const [showSustainabilityDetails, setShowSustainabilityDetails] = useState(false);
 
   // Enhanced button handlers
   const handleRender = (quality: string) => {
@@ -2291,19 +2297,21 @@ export default function ThreeDFashionStudio() {
               <p className="text-sm text-gray-600 mt-2">Advanced tools for professional fashion design and production</p>
             </CardHeader>
             <CardContent>
-              <div className="grid grid-cols-2 md:grid-cols-4 lg:grid-cols-6 gap-4">
-                <div 
-                  className="h-20 flex flex-col items-center justify-center border border-gray-300 rounded-lg hover:border-black hover:bg-gray-50 cursor-pointer transition-colors"
-                  onMouseDown={() => toast({
-                    title: "LAPERSONA Advanced Color Laboratory",
-                    description: "Launching professional color matching system with Pantone integration, seasonal palette analysis, trend-based color recommendations, and accessibility compliance checking. Features include: real-time color extraction from images, advanced color harmony generator, seasonal trend forecasting, brand color palette development, color accessibility validator, fabric dye matching, and comprehensive color theory learning modules with interactive tutorials."
-                  })}
-                  role="button"
-                  tabIndex={0}
-                >
-                  <Palette className="h-6 w-6 mb-1" />
-                  <span className="text-xs font-medium">Color Lab</span>
-                </div>
+              <div className="space-y-4">
+                <div className="grid grid-cols-2 md:grid-cols-4 lg:grid-cols-6 gap-4">
+                  <div 
+                    className="h-20 flex flex-col items-center justify-center border-2 border-gray-300 rounded-lg hover:border-black hover:bg-gray-50 cursor-pointer transition-colors"
+                    onClick={(e) => {
+                      console.log("Color Lab button clicked!");
+                      e.preventDefault();
+                      setShowColorLabDetails(!showColorLabDetails);
+                    }}
+                    role="button"
+                    tabIndex={0}
+                  >
+                    <Palette className="h-6 w-6 mb-1" />
+                    <span className="text-xs font-medium">Color Lab</span>
+                  </div>
                 <div 
                   className="h-20 flex flex-col items-center justify-center border border-gray-300 rounded-lg hover:border-black hover:bg-gray-50 cursor-pointer transition-colors"
                   onMouseDown={(e) => {
