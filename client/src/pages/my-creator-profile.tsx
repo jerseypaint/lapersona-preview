@@ -1450,7 +1450,7 @@ export default function MyCreatorProfile() {
                     <CardContent>
                       <div className="space-y-4">
                         <div className="grid grid-cols-2 gap-3">
-                          <Button className="bg-purple-500 hover:bg-purple-600 text-white p-4 h-auto flex flex-col">
+                          <Button className="bg-black hover:bg-gray-800 text-white p-4 h-auto flex flex-col">
                             <span className="font-bold text-lg">YES</span>
                             <span className="text-sm opacity-90">$0.45</span>
                             <span className="text-xs opacity-75">45% chance</span>
