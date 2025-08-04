@@ -504,18 +504,7 @@ export default function LiveFashionShows() {
                   </div>
                 )}
                 
-                {/* Virtual Front Row Button */}
-                <div className="absolute top-4 left-1/2 transform -translate-x-1/2">
-                  <Button 
-                    variant="ghost" 
-                    size="sm" 
-                    className="bg-black/80 text-white hover:bg-black backdrop-blur-sm"
-                    onClick={() => setShowVirtualFrontRow(!showVirtualFrontRow)}
-                  >
-                    <Eye className="h-4 w-4 mr-2" />
-                    Virtual Front Row {showVirtualFrontRow && "✓"}
-                  </Button>
-                </div>
+
 
                 {/* Enhanced Viewer Stats */}
                 <div className="absolute top-4 right-4 flex items-center space-x-3">
