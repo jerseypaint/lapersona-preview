@@ -678,30 +678,76 @@ export default function ThreeDFashionStudio() {
                 <div className="space-y-3">
                   <div 
                     className="w-full bg-black text-white hover:bg-gray-800 px-4 py-3 rounded-md text-sm font-medium cursor-pointer flex items-center justify-center"
-                    onClick={() => toast({
-                      title: "LAPERSONA AI Fashion Generator",
-                      description: "Activating advanced AI design system with trend analysis, color harmony prediction, silhouette optimization, and market viability assessment. Generating 12 unique design variations with detailed technical specifications and manufacturing considerations."
-                    })}
+                    onMouseDown={(e) => {
+                      console.log("Generate Designs button clicked!");
+                      e.preventDefault();
+                      toast({
+                        title: "LAPERSONA AI Fashion Generator",
+                        description: "Activating advanced AI design system with comprehensive trend analysis, color harmony prediction, silhouette optimization, and market viability assessment. Generating 12 unique design variations with detailed technical specifications, manufacturing considerations, size grading, fabric recommendations, and cost analysis. Design options include: seasonal collections, capsule wardrobes, sustainable fashion lines, luxury accessories, streetwear concepts, formal wear, activewear, and custom couture pieces with complete style guides and production blueprints."
+                      });
+                    }}
+                    role="button"
+                    tabIndex={0}
+                    onKeyDown={(e) => {
+                      if (e.key === 'Enter' || e.key === ' ') {
+                        e.preventDefault();
+                        console.log("Generate Designs keyboard activated!");
+                        toast({
+                          title: "LAPERSONA AI Fashion Generator",
+                          description: "Activating advanced AI design system with comprehensive trend analysis, color harmony prediction, silhouette optimization, and market viability assessment. Generating 12 unique design variations with detailed technical specifications, manufacturing considerations, size grading, fabric recommendations, and cost analysis. Design options include: seasonal collections, capsule wardrobes, sustainable fashion lines, luxury accessories, streetwear concepts, formal wear, activewear, and custom couture pieces with complete style guides and production blueprints."
+                        });
+                      }
+                    }}
                   >
                     <Sparkles className="h-4 w-4 mr-2" />
                     Generate Designs
                   </div>
                   <div 
                     className="w-full px-4 py-3 border border-gray-300 rounded-md text-sm font-medium text-gray-700 bg-white hover:bg-gray-50 cursor-pointer flex items-center justify-center"
-                    onClick={() => toast({
-                      title: "LAPERSONA Style DNA Analysis",
-                      description: "Analyzing current design patterns, identifying style signatures, trend alignment, and providing personalized recommendations for design enhancement with market positioning insights."
-                    })}
+                    onMouseDown={(e) => {
+                      console.log("Style Analysis button clicked!");
+                      e.preventDefault();
+                      toast({
+                        title: "LAPERSONA Style DNA Analysis",
+                        description: "Analyzing current design patterns, identifying style signatures, trend alignment, and providing personalized recommendations for design enhancement with market positioning insights. Comprehensive analysis includes: design aesthetic mapping, brand identity assessment, target demographic alignment, competitive positioning analysis, style evolution tracking, and detailed recommendations for design direction with consumer behavior insights and market opportunity identification."
+                      });
+                    }}
+                    role="button"
+                    tabIndex={0}
+                    onKeyDown={(e) => {
+                      if (e.key === 'Enter' || e.key === ' ') {
+                        e.preventDefault();
+                        toast({
+                          title: "LAPERSONA Style DNA Analysis",
+                          description: "Analyzing current design patterns, identifying style signatures, trend alignment, and providing personalized recommendations for design enhancement with market positioning insights. Comprehensive analysis includes: design aesthetic mapping, brand identity assessment, target demographic alignment, competitive positioning analysis, style evolution tracking, and detailed recommendations for design direction with consumer behavior insights and market opportunity identification."
+                        });
+                      }
+                    }}
                   >
                     <Scan className="h-4 w-4 mr-2" />
                     Style Analysis
                   </div>
                   <div 
                     className="w-full px-4 py-3 border border-gray-300 rounded-md text-sm font-medium text-gray-700 bg-white hover:bg-gray-50 cursor-pointer flex items-center justify-center"
-                    onClick={() => toast({
-                      title: "LAPERSONA Trend Prediction Engine",
-                      description: "Processing global fashion data, runway analysis, celebrity influence, and consumer behavior patterns to predict emerging trends and optimize your designs for future market success."
-                    })}
+                    onMouseDown={(e) => {
+                      console.log("Trend Forecast button clicked!");
+                      e.preventDefault();
+                      toast({
+                        title: "LAPERSONA Trend Prediction Engine",
+                        description: "Processing global fashion data, runway analysis, celebrity influence, and consumer behavior patterns to predict emerging trends and optimize your designs for future market success. Advanced forecasting includes: seasonal trend mapping, color palette predictions, silhouette evolution analysis, fabric innovation tracking, cultural influence assessment, social media trend monitoring, and comprehensive market timing recommendations with detailed implementation strategies for maximum commercial impact."
+                      });
+                    }}
+                    role="button"
+                    tabIndex={0}
+                    onKeyDown={(e) => {
+                      if (e.key === 'Enter' || e.key === ' ') {
+                        e.preventDefault();
+                        toast({
+                          title: "LAPERSONA Trend Prediction Engine",
+                          description: "Processing global fashion data, runway analysis, celebrity influence, and consumer behavior patterns to predict emerging trends and optimize your designs for future market success. Advanced forecasting includes: seasonal trend mapping, color palette predictions, silhouette evolution analysis, fabric innovation tracking, cultural influence assessment, social media trend monitoring, and comprehensive market timing recommendations with detailed implementation strategies for maximum commercial impact."
+                        });
+                      }
+                    }}
                   >
                     <TrendingUp className="h-4 w-4 mr-2" />
                     Trend Forecast
