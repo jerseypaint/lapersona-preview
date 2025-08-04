@@ -2,11 +2,10 @@ import { useState } from "react";
 import { useQuery, useMutation } from "@tanstack/react-query";
 import { Button } from "@/components/ui/button";
 import { Badge } from "@/components/ui/badge";
-import { Input } from "@/components/ui/input";
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select";
-import { Dialog, DialogContent, DialogHeader, DialogTitle } from "@/components/ui/dialog";
+import { Dialog, DialogContent } from "@/components/ui/dialog";
 import { 
-  Heart, Search, ChevronDown, X, ExternalLink, ShoppingBag, Package, RefreshCw
+  Heart, ExternalLink, ShoppingBag, X
 } from "lucide-react";
 import { apiRequest, queryClient } from "@/lib/queryClient";
 import { useToast } from "@/hooks/use-toast";
@@ -50,8 +49,10 @@ interface Product {
 
 export default function Shop() {
   const [selectedCategory, setSelectedCategory] = useState<string>("all");
-  const [selectedBrands, setSelectedBrands] = useState<string[]>([]);
-  const [priceRange, setPriceRange] = useState([0, 5000]);
+  const [selectedBrand, setSelectedBrand] = useState<string>("");
+  const [selectedSize, setSelectedSize] = useState<string>("");
+  const [selectedColor, setSelectedColor] = useState<string>("");
+  const [priceRange, setPriceRange] = useState<string>("");
   const [sortBy, setSortBy] = useState("recommended");
   const [wishlistItems, setWishlistItems] = useState<Set<string>>(new Set());
   const [selectedProduct, setSelectedProduct] = useState<Product | null>(null);
@@ -62,25 +63,26 @@ export default function Shop() {
   const { data: products = [], isLoading } = useQuery<Product[]>({
     queryKey: ['/api/shop/products', { 
       category: selectedCategory, 
-      brandNames: selectedBrands, 
-      minPrice: priceRange[0], 
-      maxPrice: priceRange[1], 
+      brand: selectedBrand,
+      size: selectedSize,
+      color: selectedColor,
+      priceRange,
       sortBy 
     }],
     queryFn: async () => {
-      const params = new URLSearchParams({
-        minPrice: priceRange[0].toString(),
-        maxPrice: priceRange[1].toString(),
-        sortBy
-      });
+      const params = new URLSearchParams({ sortBy });
       
       if (selectedCategory !== "all") {
         params.append('categoryNames', selectedCategory);
       }
-      
-      selectedBrands.forEach(brand => {
-        params.append('brandNames', brand);
-      });
+      if (selectedBrand) {
+        params.append('brandNames', selectedBrand);
+      }
+      if (priceRange) {
+        const [min, max] = priceRange.split('-').map(v => v.replace('+', ''));
+        params.append('minPrice', min);
+        if (max) params.append('maxPrice', max);
+      }
       
       const response = await fetch(`/api/shop/products?${params}`);
       if (!response.ok) throw new Error('Failed to fetch products');
@@ -110,169 +112,169 @@ export default function Shop() {
     }
   });
 
-  const categories = [
-    { id: "all", name: "All", count: 500 },
-    { id: "sale", name: "Sale", count: 145 },
-    { id: "new", name: "New In", count: 89 },
-    { id: "clothing", name: "Clothing", count: 234 },
-    { id: "bags", name: "Bags", count: 98 },
-    { id: "shoes", name: "Shoes", count: 156 },
-    { id: "accessories", name: "Accessories", count: 87 }
-  ];
+  const clearFilters = () => {
+    setSelectedCategory("all");
+    setSelectedBrand("");
+    setSelectedSize("");
+    setSelectedColor("");
+    setPriceRange("");
+  };
 
-  const brands = ["Gucci", "Balenciaga", "Saint Laurent", "Bottega Veneta", "Prada", "Versace", "Givenchy"];
+  const hasActiveFilters = selectedCategory !== "all" || selectedBrand || selectedSize || selectedColor || priceRange;
 
   return (
     <div className="min-h-screen bg-white">
       {/* Header */}
       <div className="border-b">
-        <div className="container mx-auto px-4 py-8">
-          <h1 className="text-3xl font-light mb-6">Designer Clothing for Women</h1>
+        <div className="container mx-auto px-4 py-6">
+          <h1 className="text-2xl font-normal mb-6">Designer Clothing for Women</h1>
           
-          {/* Category Navigation */}
-          <div className="flex items-center gap-8 mb-6">
-            {categories.map(category => (
-              <button
-                key={category.id}
-                onClick={() => setSelectedCategory(category.id)}
-                className={cn(
-                  "text-sm font-medium transition-colors relative pb-2",
-                  selectedCategory === category.id
-                    ? "text-black border-b-2 border-black"
-                    : "text-gray-600 hover:text-black"
-                )}
-              >
-                {category.name}
-                {category.count > 0 && (
-                  <span className="ml-1 text-xs text-gray-500">({category.count})</span>
-                )}
-              </button>
-            ))}
-          </div>
-
           {/* Filters Row */}
-          <div className="flex items-center justify-between">
-            <div className="flex items-center gap-4">
-              {/* Brand Filter */}
-              <Select 
-                value={selectedBrands[0] || ""} 
-                onValueChange={(value) => {
-                  if (value) setSelectedBrands([value]);
-                  else setSelectedBrands([]);
-                }}
+          <div className="flex items-center justify-between mb-4">
+            <div className="flex items-center gap-3 flex-wrap">
+              {/* Sale Filter */}
+              <Button
+                variant="outline"
+                size="sm"
+                className={cn(
+                  "h-8 px-3 text-sm font-normal",
+                  selectedCategory === "sale" && "bg-black text-white hover:bg-gray-800"
+                )}
+                onClick={() => setSelectedCategory(selectedCategory === "sale" ? "all" : "sale")}
               >
-                <SelectTrigger className="w-[140px] border-gray-300">
+                Sale
+              </Button>
+
+              {/* Brands Dropdown */}
+              <Select value={selectedBrand} onValueChange={setSelectedBrand}>
+                <SelectTrigger className="h-8 w-[100px] text-sm font-normal">
                   <SelectValue placeholder="Brands" />
                 </SelectTrigger>
                 <SelectContent>
                   <SelectItem value="">All Brands</SelectItem>
-                  {brands.map(brand => (
-                    <SelectItem key={brand} value={brand}>
-                      {brand}
-                    </SelectItem>
-                  ))}
+                  <SelectItem value="gucci">Gucci</SelectItem>
+                  <SelectItem value="balenciaga">Balenciaga</SelectItem>
+                  <SelectItem value="saint-laurent">Saint Laurent</SelectItem>
+                  <SelectItem value="bottega-veneta">Bottega Veneta</SelectItem>
+                  <SelectItem value="prada">Prada</SelectItem>
+                  <SelectItem value="celine">Celine</SelectItem>
+                  <SelectItem value="loewe">Loewe</SelectItem>
                 </SelectContent>
               </Select>
 
-              {/* Size Filter */}
-              <Select>
-                <SelectTrigger className="w-[100px] border-gray-300">
+              {/* Category Dropdown */}
+              <Select 
+                value={selectedCategory === "all" || selectedCategory === "sale" ? "" : selectedCategory} 
+                onValueChange={(v) => setSelectedCategory(v || "all")}
+              >
+                <SelectTrigger className="h-8 w-[100px] text-sm font-normal">
+                  <SelectValue placeholder="Category" />
+                </SelectTrigger>
+                <SelectContent>
+                  <SelectItem value="">All Categories</SelectItem>
+                  <SelectItem value="clothing">Clothing</SelectItem>
+                  <SelectItem value="bags">Bags</SelectItem>
+                  <SelectItem value="shoes">Shoes</SelectItem>
+                  <SelectItem value="accessories">Accessories</SelectItem>
+                  <SelectItem value="jewelry">Jewelry</SelectItem>
+                </SelectContent>
+              </Select>
+
+              {/* Size Dropdown */}
+              <Select value={selectedSize} onValueChange={setSelectedSize}>
+                <SelectTrigger className="h-8 w-[80px] text-sm font-normal">
                   <SelectValue placeholder="Size" />
                 </SelectTrigger>
                 <SelectContent>
-                  {["XS", "S", "M", "L", "XL", "XXL"].map(size => (
-                    <SelectItem key={size} value={size}>
-                      {size}
-                    </SelectItem>
-                  ))}
+                  <SelectItem value="">All Sizes</SelectItem>
+                  <SelectItem value="xs">XS</SelectItem>
+                  <SelectItem value="s">S</SelectItem>
+                  <SelectItem value="m">M</SelectItem>
+                  <SelectItem value="l">L</SelectItem>
+                  <SelectItem value="xl">XL</SelectItem>
                 </SelectContent>
               </Select>
 
-              {/* Price Filter */}
-              <Select
-                onValueChange={(value) => {
-                  switch(value) {
-                    case "0-250":
-                      setPriceRange([0, 250]);
-                      break;
-                    case "250-500":
-                      setPriceRange([250, 500]);
-                      break;
-                    case "500-1000":
-                      setPriceRange([500, 1000]);
-                      break;
-                    case "1000+":
-                      setPriceRange([1000, 5000]);
-                      break;
-                    default:
-                      setPriceRange([0, 5000]);
-                  }
-                }}
-              >
-                <SelectTrigger className="w-[120px] border-gray-300">
+              {/* Price Dropdown */}
+              <Select value={priceRange} onValueChange={setPriceRange}>
+                <SelectTrigger className="h-8 w-[90px] text-sm font-normal">
                   <SelectValue placeholder="Price" />
                 </SelectTrigger>
                 <SelectContent>
+                  <SelectItem value="">All Prices</SelectItem>
                   <SelectItem value="0-250">Under $250</SelectItem>
-                  <SelectItem value="250-500">$250 - $500</SelectItem>
-                  <SelectItem value="500-1000">$500 - $1000</SelectItem>
+                  <SelectItem value="250-500">$250-$500</SelectItem>
+                  <SelectItem value="500-1000">$500-$1000</SelectItem>
                   <SelectItem value="1000+">Over $1000</SelectItem>
                 </SelectContent>
               </Select>
 
-              {/* Color Filter */}
-              <Select>
-                <SelectTrigger className="w-[100px] border-gray-300">
+              {/* Color Dropdown */}
+              <Select value={selectedColor} onValueChange={setSelectedColor}>
+                <SelectTrigger className="h-8 w-[80px] text-sm font-normal">
                   <SelectValue placeholder="Color" />
                 </SelectTrigger>
                 <SelectContent>
-                  {["Black", "White", "Red", "Blue", "Green", "Pink"].map(color => (
-                    <SelectItem key={color} value={color.toLowerCase()}>
-                      {color}
-                    </SelectItem>
-                  ))}
+                  <SelectItem value="">All Colors</SelectItem>
+                  <SelectItem value="black">Black</SelectItem>
+                  <SelectItem value="white">White</SelectItem>
+                  <SelectItem value="red">Red</SelectItem>
+                  <SelectItem value="blue">Blue</SelectItem>
+                  <SelectItem value="green">Green</SelectItem>
+                  <SelectItem value="pink">Pink</SelectItem>
                 </SelectContent>
               </Select>
 
-              <Button 
-                variant="outline" 
-                size="sm"
-                onClick={() => {
-                  setSelectedCategory("all");
-                  setSelectedBrands([]);
-                  setPriceRange([0, 5000]);
-                }}
-              >
-                Clear all
-              </Button>
+              {/* Clear All */}
+              {hasActiveFilters && (
+                <Button
+                  variant="link"
+                  size="sm"
+                  className="h-8 px-2 text-sm font-normal underline"
+                  onClick={clearFilters}
+                >
+                  Clear all
+                </Button>
+              )}
             </div>
 
-            {/* Sort and Results Count */}
-            <div className="flex items-center gap-4">
-              <span className="text-sm text-gray-600">
-                We've found <strong>{products.length}+</strong> products
-                {selectedBrands.length > 0 && ` from ${selectedBrands.length} of our partner stores`}
-              </span>
-              
-              <Select value={sortBy} onValueChange={setSortBy}>
-                <SelectTrigger className="w-[160px] border-gray-300">
-                  <SelectValue />
-                </SelectTrigger>
-                <SelectContent>
-                  <SelectItem value="recommended">Recommended</SelectItem>
-                  <SelectItem value="newest">Newest</SelectItem>
-                  <SelectItem value="price-low">Price: Low to High</SelectItem>
-                  <SelectItem value="price-high">Price: High to Low</SelectItem>
-                  <SelectItem value="discount">Biggest Discount</SelectItem>
-                </SelectContent>
-              </Select>
-            </div>
+            {/* Sort Dropdown */}
+            <Select value={sortBy} onValueChange={setSortBy}>
+              <SelectTrigger className="h-8 w-[140px] text-sm font-normal">
+                <SelectValue />
+              </SelectTrigger>
+              <SelectContent>
+                <SelectItem value="recommended">More Filters</SelectItem>
+                <SelectItem value="newest">Newest</SelectItem>
+                <SelectItem value="price-low">Price: Low to High</SelectItem>
+                <SelectItem value="price-high">Price: High to Low</SelectItem>
+                <SelectItem value="discount">Biggest Discount</SelectItem>
+              </SelectContent>
+            </Select>
+          </div>
+
+          {/* Results Info */}
+          <div className="flex items-center justify-between">
+            <p className="text-sm text-gray-600">
+              Sort by: <span className="font-medium">Recommended</span>
+            </p>
+            <p className="text-sm text-gray-600">
+              We've found <span className="font-semibold">500+</span> products<br />
+              from <span className="font-semibold">345</span> of our partner stores
+            </p>
+          </div>
+
+          {/* 500+ Results Badge */}
+          <div className="mt-4">
+            <Badge variant="outline" className="text-xs font-normal px-2 py-1">
+              500+ Results
+            </Badge>
           </div>
         </div>
       </div>
 
       {/* Products Grid */}
-      <div className="container mx-auto px-4 py-8">
+      <div className="container mx-auto px-4 py-6">
         {isLoading ? (
           <div className="flex items-center justify-center min-h-[400px]">
             <div className="text-center">
@@ -281,7 +283,7 @@ export default function Shop() {
             </div>
           </div>
         ) : (
-          <div className="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-6">
+          <div className="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-x-4 gap-y-8">
             {products.map(product => {
               const lowestRetailer = product.retailers.find(r => r.price === product.lowestPrice);
               const hasDiscount = product.priceDropPercentage && product.priceDropPercentage > 0;
@@ -296,68 +298,57 @@ export default function Shop() {
                     setShowProductModal(true);
                   }}
                 >
-                  <div className="relative overflow-hidden bg-gray-50 rounded-sm mb-3">
+                  {/* Product Image */}
+                  <div className="relative mb-3">
                     {/* Wishlist Button */}
                     <button
                       onClick={(e) => {
                         e.stopPropagation();
                         addToWishlist.mutate(product.id);
                       }}
-                      className="absolute top-3 right-3 z-10 bg-white rounded-full p-2 shadow-sm opacity-0 group-hover:opacity-100 transition-opacity"
+                      className="absolute top-2 right-2 z-10 opacity-0 group-hover:opacity-100 transition-opacity"
                     >
                       <Heart 
                         className={cn(
-                          "w-4 h-4",
-                          isWishlisted ? "fill-red-500 text-red-500" : "text-gray-600"
+                          "w-5 h-5",
+                          isWishlisted ? "fill-black text-black" : "text-gray-600"
                         )} 
                       />
                     </button>
 
-                    {/* Product Image */}
                     <img 
                       src={product.images[0] || `https://via.placeholder.com/400x600/f8f8f8/333?text=${encodeURIComponent(product.name)}`} 
                       alt={product.name}
-                      className="w-full aspect-[3/4] object-cover group-hover:scale-105 transition-transform duration-300"
+                      className="w-full aspect-[3/4] object-cover"
                     />
-
-                    {/* Sale Badge */}
-                    {hasDiscount && (
-                      <div className="absolute top-3 left-3">
-                        <Badge className="bg-red-500 text-white border-0">
-                          SALE
-                        </Badge>
-                      </div>
-                    )}
                   </div>
 
                   {/* Product Info */}
                   <div className="space-y-1">
-                    {/* Brand */}
-                    <p className="text-sm font-medium text-gray-900">{product.brand}</p>
-                    
-                    {/* Product Name */}
-                    <p className="text-sm text-gray-700 line-clamp-2">{product.name}</p>
-                    
                     {/* Price */}
-                    <div className="flex items-center gap-2 mt-2">
+                    <div className="flex items-baseline gap-2">
+                      <span className="text-base font-medium">${product.lowestPrice}</span>
                       {hasDiscount && product.retailers[0]?.originalPrice && (
-                        <span className="text-sm text-gray-500 line-through">
-                          ${product.retailers[0].originalPrice}
-                        </span>
-                      )}
-                      <span className="text-sm font-semibold text-gray-900">
-                        ${product.lowestPrice}
-                      </span>
-                      {hasDiscount && (
-                        <span className="text-xs text-red-500 font-medium">
-                          ({product.priceDropPercentage}% OFF)
-                        </span>
+                        <>
+                          <span className="text-sm text-gray-500 line-through">
+                            ${product.retailers[0].originalPrice}
+                          </span>
+                          <span className="text-xs text-red-600">
+                            {product.priceDropPercentage}% OFF
+                          </span>
+                        </>
                       )}
                     </div>
                     
+                    {/* Brand */}
+                    <p className="text-sm font-medium">{product.brand}</p>
+                    
+                    {/* Product Name */}
+                    <p className="text-sm text-gray-600 line-clamp-2">{product.name}</p>
+                    
                     {/* Retailer Info */}
                     {lowestRetailer && (
-                      <p className="text-xs text-gray-500">
+                      <p className="text-xs text-gray-500 mt-1">
                         From {lowestRetailer.name}
                       </p>
                     )}
@@ -365,15 +356,6 @@ export default function Shop() {
                 </div>
               );
             })}
-          </div>
-        )}
-
-        {/* Load More */}
-        {products.length > 0 && (
-          <div className="flex justify-center mt-12">
-            <Button variant="outline" size="lg" className="min-w-[200px]">
-              Load More Products
-            </Button>
           </div>
         )}
       </div>
@@ -385,17 +367,17 @@ export default function Shop() {
             <div className="grid md:grid-cols-2 gap-8">
               {/* Product Images */}
               <div className="space-y-4">
-                <div className="bg-gray-50 rounded-lg overflow-hidden">
+                <div className="overflow-hidden">
                   <img 
-                    src={selectedProduct.images[0]} 
+                    src={selectedProduct.images[0] || `https://via.placeholder.com/600x800/f8f8f8/333?text=${encodeURIComponent(selectedProduct.name)}`} 
                     alt={selectedProduct.name}
-                    className="w-full aspect-[3/4] object-cover"
+                    className="w-full"
                   />
                 </div>
                 {selectedProduct.images.length > 1 && (
                   <div className="grid grid-cols-4 gap-2">
                     {selectedProduct.images.slice(1, 5).map((image, idx) => (
-                      <div key={idx} className="bg-gray-50 rounded overflow-hidden">
+                      <div key={idx} className="overflow-hidden">
                         <img 
                           src={image} 
                           alt={`${selectedProduct.name} ${idx + 2}`}
@@ -410,30 +392,30 @@ export default function Shop() {
               {/* Product Info */}
               <div className="space-y-6">
                 <div>
-                  <h2 className="text-3xl font-light mb-2">{selectedProduct.brand}</h2>
-                  <p className="text-xl text-gray-700">{selectedProduct.name}</p>
+                  <h2 className="text-2xl font-medium mb-2">{selectedProduct.brand}</h2>
+                  <p className="text-lg text-gray-700">{selectedProduct.name}</p>
                   {selectedProduct.priceDropPercentage && (
-                    <Badge className="mt-2 bg-red-500 text-white">
+                    <Badge className="mt-2 bg-red-600 text-white">
                       {selectedProduct.priceDropPercentage}% OFF
                     </Badge>
                   )}
                 </div>
 
                 <div className="border-t pt-6">
-                  <h3 className="text-lg font-medium mb-4">Available at {selectedProduct.retailers.length} stores</h3>
+                  <h3 className="text-base font-medium mb-4">Compare prices from {selectedProduct.retailers.length} stores</h3>
                   <div className="space-y-3">
                     {selectedProduct.retailers.sort((a, b) => a.price - b.price).map(retailer => (
                       <div key={retailer.id} className="border rounded-lg p-4">
                         <div className="flex items-center justify-between">
                           <div>
                             <p className="font-medium">{retailer.name}</p>
-                            <div className="flex items-center gap-4 mt-1">
+                            <div className="flex items-center gap-3 mt-1">
+                              <span className="text-lg font-semibold">${retailer.price}</span>
                               {retailer.originalPrice && retailer.originalPrice > retailer.price && (
                                 <span className="text-sm text-gray-500 line-through">
                                   ${retailer.originalPrice}
                                 </span>
                               )}
-                              <span className="text-lg font-semibold">${retailer.price}</span>
                               <Badge variant="secondary" className="text-xs">
                                 {retailer.availability.replace('-', ' ')}
                               </Badge>
@@ -441,6 +423,7 @@ export default function Shop() {
                             <p className="text-xs text-gray-500 mt-1">{retailer.shippingInfo}</p>
                           </div>
                           <Button 
+                            size="sm"
                             className="bg-black text-white hover:bg-gray-800"
                             onClick={(e) => {
                               e.stopPropagation();
@@ -457,8 +440,8 @@ export default function Shop() {
                 </div>
 
                 <div className="border-t pt-6">
-                  <h3 className="text-lg font-medium mb-2">Description</h3>
-                  <p className="text-gray-700">{selectedProduct.description}</p>
+                  <h3 className="text-base font-medium mb-2">Description</h3>
+                  <p className="text-sm text-gray-700">{selectedProduct.description}</p>
                 </div>
 
                 <div className="flex gap-3">
@@ -467,11 +450,10 @@ export default function Shop() {
                     className="flex-1"
                     onClick={() => {
                       addToWishlist.mutate(selectedProduct.id);
-                      setShowProductModal(false);
                     }}
                   >
                     <Heart className="w-4 h-4 mr-2" />
-                    Add to Wishlist
+                    Save to Wishlist
                   </Button>
                   <Button 
                     className="flex-1 bg-black text-white hover:bg-gray-800"
@@ -483,7 +465,7 @@ export default function Shop() {
                     }}
                   >
                     <ShoppingBag className="w-4 h-4 mr-2" />
-                    Shop Best Price
+                    Shop at Best Price
                   </Button>
                 </div>
               </div>
