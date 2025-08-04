@@ -5326,7 +5326,7 @@ export default function MyCreatorProfile() {
 
       {/* Join Challenge Dialog */}
       <Dialog open={showJoinChallenge} onOpenChange={setShowJoinChallenge}>
-        <DialogContent className="bg-white border-2 border-black max-w-2xl">
+        <DialogContent className="bg-white border-2 border-black max-w-2xl max-h-[90vh] overflow-y-auto">
           <DialogHeader>
             <DialogTitle className="text-2xl font-bold flex items-center gap-3">
               <div className="p-2 bg-black rounded-lg">
