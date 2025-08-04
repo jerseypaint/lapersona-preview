@@ -2339,11 +2339,12 @@ export default function ThreeDFashionStudio() {
                     <span className="text-xs font-medium">Size Grading</span>
                   </div>
                   <div 
-                    className="h-20 flex flex-col items-center justify-center border border-gray-300 rounded-lg hover:border-black hover:bg-gray-50 cursor-pointer transition-colors"
-                    onMouseDown={() => toast({
-                      title: "LAPERSONA Pattern Generation",
-                      description: "AI-powered pattern creation with seam optimization, fabric waste minimization, and automated technical drawings."
-                    })}
+                    className="h-20 flex flex-col items-center justify-center border-2 border-gray-300 rounded-lg hover:border-black hover:bg-gray-50 cursor-pointer transition-colors"
+                    onClick={(e) => {
+                      console.log("Pattern Maker button clicked!");
+                      e.preventDefault();
+                      setShowPatternMakerDetails(!showPatternMakerDetails);
+                    }}
                     role="button"
                     tabIndex={0}
                   >
@@ -2781,6 +2782,147 @@ export default function ThreeDFashionStudio() {
                       </Button>
                       <Button variant="outline" className="flex-1 border-amber-400 text-amber-600 hover:bg-amber-50 text-xs py-1.5 px-2">
                         Save Rules
+                      </Button>
+                    </div>
+                  </div>
+                )}
+
+                {/* Pattern Maker Details Panel */}
+                {showPatternMakerDetails && (
+                  <div className="mt-4 p-6 border-4 border-rose-400 rounded-lg bg-rose-50 shadow-2xl">
+                    <div className="flex justify-between items-center mb-4">
+                      <h3 className="text-xl font-bold text-black">✂️ LAPERSONA Pattern Generation Studio</h3>
+                      <button 
+                        onClick={() => setShowPatternMakerDetails(false)}
+                        className="p-2 hover:bg-rose-100 rounded-full border border-rose-400"
+                      >
+                        <X className="h-5 w-5" />
+                      </button>
+                    </div>
+                    <p className="text-sm text-gray-700 mb-6">
+                      AI-powered pattern creation with seam optimization, fabric waste minimization, automated technical drawings, and professional-grade pattern development for fashion production.
+                    </p>
+                    
+                    <div className="grid md:grid-cols-2 gap-6">
+                      {/* Pattern Creation Tools */}
+                      <div className="space-y-4">
+                        <h4 className="font-semibold text-black mb-3">Pattern Creation Tools</h4>
+                        <div className="space-y-3">
+                          <div className="p-3 border border-rose-300 rounded-lg bg-white">
+                            <label className="block text-sm font-medium mb-1">Pattern Type</label>
+                            <select className="w-full p-2 border border-gray-200 rounded text-sm">
+                              <option>Basic Block Pattern</option>
+                              <option>Fitted Bodice</option>
+                              <option>A-Line Skirt</option>
+                              <option>Straight Leg Trouser</option>
+                              <option>Set-in Sleeve</option>
+                              <option>Custom Design</option>
+                            </select>
+                          </div>
+                          <div className="p-3 border border-rose-300 rounded-lg bg-white">
+                            <label className="block text-sm font-medium mb-1">Seam Allowance</label>
+                            <select className="w-full p-2 border border-gray-200 rounded text-sm">
+                              <option>Standard (5/8")</option>
+                              <option>Narrow (3/8")</option>
+                              <option>Wide (1")</option>
+                              <option>French Seam (1/4")</option>
+                              <option>Overlock (1/2")</option>
+                              <option>Custom Allowance</option>
+                            </select>
+                          </div>
+                          <div className="p-3 border border-rose-300 rounded-lg bg-white">
+                            <label className="block text-sm font-medium mb-1">Grain Line Direction</label>
+                            <select className="w-full p-2 border border-gray-200 rounded text-sm">
+                              <option>Straight Grain</option>
+                              <option>Cross Grain</option>
+                              <option>Bias Cut</option>
+                              <option>True Bias</option>
+                              <option>Off-Grain</option>
+                              <option>Mixed Grains</option>
+                            </select>
+                          </div>
+                        </div>
+                      </div>
+                      
+                      {/* Technical Specifications */}
+                      <div className="space-y-4">
+                        <h4 className="font-semibold text-black mb-3">Technical Specifications</h4>
+                        <div className="space-y-3">
+                          <div className="p-3 border border-rose-300 rounded-lg bg-white">
+                            <label className="block text-sm font-medium mb-1">Pattern Notation</label>
+                            <select className="w-full p-2 border border-gray-200 rounded text-sm">
+                              <option>Professional Symbols</option>
+                              <option>International Standards</option>
+                              <option>Simplified Notation</option>
+                              <option>Custom Brand Style</option>
+                              <option>Multi-Language</option>
+                            </select>
+                          </div>
+                          <div className="p-3 border border-rose-300 rounded-lg bg-white">
+                            <label className="block text-sm font-medium mb-1">Fabric Layout</label>
+                            <select className="w-full p-2 border border-gray-200 rounded text-sm">
+                              <option>Optimal Yield</option>
+                              <option>Minimal Waste</option>
+                              <option>Standard Layout</option>
+                              <option>Nap Consideration</option>
+                              <option>Pattern Matching</option>
+                              <option>Zero Waste Design</option>
+                            </select>
+                          </div>
+                          <div className="p-3 border border-rose-300 rounded-lg bg-white">
+                            <label className="block text-sm font-medium mb-1">Construction Method</label>
+                            <select className="w-full p-2 border border-gray-200 rounded text-sm">
+                              <option>Traditional Sewing</option>
+                              <option>Industrial Production</option>
+                              <option>Couture Techniques</option>
+                              <option>Quick Construction</option>
+                              <option>Sustainable Methods</option>
+                            </select>
+                          </div>
+                        </div>
+                      </div>
+                    </div>
+                    
+                    <div className="mt-6 grid md:grid-cols-3 gap-4">
+                      <div className="p-3 border border-rose-300 rounded-lg bg-white">
+                        <label className="block text-sm font-medium mb-1">Fabric Efficiency</label>
+                        <input type="range" className="w-full" min="70" max="98" defaultValue="89" />
+                        <div className="text-xs text-gray-600 mt-1">89% Fabric Utilization</div>
+                      </div>
+                      <div className="p-3 border border-rose-300 rounded-lg bg-white">
+                        <label className="block text-sm font-medium mb-1">Pattern Complexity</label>
+                        <input type="range" className="w-full" min="1" max="10" defaultValue="6" />
+                        <div className="text-xs text-gray-600 mt-1">Level 6 (Intermediate)</div>
+                      </div>
+                      <div className="p-3 border border-rose-300 rounded-lg bg-white">
+                        <label className="block text-sm font-medium mb-1">Production Time</label>
+                        <input type="range" className="w-full" min="30" max="480" defaultValue="120" />
+                        <div className="text-xs text-gray-600 mt-1">2 hours estimated</div>
+                      </div>
+                    </div>
+                    
+                    <div className="mt-6 p-4 bg-white rounded-lg border border-rose-300">
+                      <h5 className="font-semibold mb-2">Pattern Generation Results:</h5>
+                      <div className="grid grid-cols-2 md:grid-cols-4 gap-4 text-sm text-gray-600">
+                        <div><strong>Pattern Pieces:</strong> 12 pieces</div>
+                        <div><strong>Fabric Yield:</strong> 89%</div>
+                        <div><strong>Waste Reduction:</strong> 15%</div>
+                        <div><strong>Accuracy Score:</strong> 97%</div>
+                      </div>
+                      <div className="mt-3 p-2 bg-rose-100 rounded text-xs text-gray-600">
+                        <strong>AI Optimization:</strong> Pattern layout optimized for minimal waste. Suggested fabric width: 60" for best yield. Consider rotating sleeve piece 15° for additional 3% fabric savings.
+                      </div>
+                    </div>
+                    
+                    <div className="mt-6 flex flex-col sm:flex-row gap-1">
+                      <Button className="flex-1 bg-rose-600 text-white hover:bg-rose-700 text-xs py-1.5 px-2">
+                        Generate Pattern
+                      </Button>
+                      <Button variant="outline" className="flex-1 border-rose-400 text-rose-600 hover:bg-rose-50 text-xs py-1.5 px-2">
+                        Export PDF
+                      </Button>
+                      <Button variant="outline" className="flex-1 border-rose-400 text-rose-600 hover:bg-rose-50 text-xs py-1.5 px-2">
+                        Save Project
                       </Button>
                     </div>
                   </div>
