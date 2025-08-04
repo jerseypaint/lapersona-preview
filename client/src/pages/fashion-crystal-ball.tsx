@@ -223,7 +223,7 @@ export default function FashionCrystalBall() {
       <div className="container mx-auto px-4 py-12">
         <Tabs value={activeTab} onValueChange={setActiveTab} className="w-full">
           <TabsList className="grid w-full grid-cols-4 mb-8">
-            <TabsTrigger value="predictions">Crystal Predictions</TabsTrigger>
+            <TabsTrigger value="predictions">Predictions</TabsTrigger>
             <TabsTrigger value="presales">Active Presales</TabsTrigger>
             <TabsTrigger value="analytics">Trend Analytics</TabsTrigger>
             <TabsTrigger value="vault">Prediction Vault</TabsTrigger>
