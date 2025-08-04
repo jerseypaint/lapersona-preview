@@ -37,7 +37,7 @@ export default function CreativeDirectorPortfolio() {
   const [uploadType, setUploadType] = useState<'video' | 'design' | 'campaign'>('video');
   const [isUploading, setIsUploading] = useState(false);
 
-  // Mock data for creative submissions
+  // Mock data for creative submissions with enhanced details
   const submissions = [
     {
       id: 1,
@@ -46,8 +46,14 @@ export default function CreativeDirectorPortfolio() {
       director: "Sofia Martinez",
       directorImage: "SM",
       verified: true,
-      description: "A cinematic exploration of modern luxury through movement and light. This campaign concept redefines elegance for the digital age.",
-      videoThumbnail: "🎬",
+      description: "A cinematic exploration of modern luxury through movement and light. This campaign concept redefines elegance for the digital age, featuring ethereal models in architectural settings with dramatic lighting and fluid movements.",
+      storyboard: "Available",
+      equipment: "RED Helium 8K, Phantom TMX Cameras",
+      location: "Milan, Paris Studios",
+      crew: 24,
+      talent: "Elite International Models",
+      concept: "Architectural Minimalism meets High Fashion",
+      deliverables: ["30s TV Commercial", "60s Online Feature", "Photography Series", "BTS Content"],
       views: 12500,
       likes: 890,
       targetBrands: ["Chanel", "Dior", "YSL"],
@@ -55,7 +61,9 @@ export default function CreativeDirectorPortfolio() {
       duration: "3:24",
       status: "reviewed",
       brandInterest: ["Chanel", "Hermès"],
-      createdAt: "2 days ago"
+      createdAt: "2 days ago",
+      awards: ["Cannes Lions Bronze", "Fashion Film Festival Best Cinematography"],
+      previousClients: ["Cartier", "Valentino", "Saint Laurent"]
     },
     {
       id: 2,
@@ -64,15 +72,24 @@ export default function CreativeDirectorPortfolio() {
       director: "Marcus Chen",
       directorImage: "MC",
       verified: true,
-      description: "Streetwear meets haute couture in this revolutionary design collection. Featuring sustainable materials and cutting-edge silhouettes.",
-      designPreviews: ["👔", "👗", "👘", "🧥"],
+      description: "Streetwear meets haute couture in this revolutionary design collection. Featuring sustainable materials and cutting-edge silhouettes that bridge urban culture with luxury fashion aesthetics.",
+      designCount: 27,
+      materials: ["Recycled Cashmere", "Organic Hemp", "Upcycled Leather", "Bio-based Polyester"],
+      techniques: ["3D Knitting", "Laser Cutting", "Digital Printing", "Hand Embroidery"],
+      colorPalette: ["Obsidian Black", "Pearl White", "Sage Green", "Rust Orange"],
+      sizeRange: "XS - 3XL",
+      season: "FW 2024/25",
+      manufacturingPartners: ["Loro Piana Mills", "Eco-Age Textiles"],
+      sustainability: "100% Traceable Supply Chain",
       views: 8300,
       likes: 650,
       targetBrands: ["Balenciaga", "Off-White", "Vetements"],
       budget: "$30K - $50K",
       status: "shortlisted",
       brandInterest: ["Balenciaga"],
-      createdAt: "5 days ago"
+      createdAt: "5 days ago",
+      awards: ["CFDA Sustainable Design Award"],
+      previousCollaborations: ["Nike x Comme des Garçons", "Uniqlo U"]
     },
     {
       id: 3,
@@ -81,16 +98,24 @@ export default function CreativeDirectorPortfolio() {
       director: "Aria Thompson",
       directorImage: "AT",
       verified: false,
-      description: "Immersive AR fashion show concept combining physical runway with digital elements. Perfect for brands embracing the metaverse.",
-      videoThumbnail: "🎭",
+      description: "Immersive AR fashion show concept combining physical runway with digital elements. Perfect for brands embracing the metaverse and next-generation fashion experiences.",
+      technology: ["Unity 3D", "ARKit", "Spark AR", "WebXR"],
+      venue: "Hybrid Physical/Digital Space",
+      capacity: "500 Physical + 50K Virtual Attendees",
+      duration: "45 minutes live show",
+      interactivity: ["Virtual Try-On", "360° Runway Views", "Social Sharing", "NFT Collectibles"],
+      platforms: ["Instagram", "TikTok", "Snapchat", "Custom App"],
+      production: "6-week development cycle",
+      testing: "Multi-device compatibility",
       views: 15700,
       likes: 1240,
       targetBrands: ["Gucci", "Burberry", "Prada"],
       budget: "$100K - $250K",
-      duration: "Concept",
       status: "pending",
       brandInterest: [],
-      createdAt: "1 week ago"
+      createdAt: "1 week ago",
+      techPartners: ["Apple", "Meta", "Unity Technologies"],
+      prototypes: "Available for demonstration"
     },
     {
       id: 4,
@@ -99,8 +124,15 @@ export default function CreativeDirectorPortfolio() {
       director: "Nina Volkov",
       directorImage: "NV",
       verified: true,
-      description: "Clean lines and timeless beauty. A campaign that speaks to the essence of luxury through simplicity and refinement.",
-      videoThumbnail: "🎥",
+      description: "Clean lines and timeless beauty. A campaign that speaks to the essence of luxury through simplicity and refinement, capturing the soul of understated sophistication.",
+      visualStyle: "Scandinavian Minimalism",
+      lighting: "Natural soft lighting with architectural shadows",
+      casting: "Diverse ages 25-65, authentic beauty",
+      locations: ["Copenhagen Studios", "Icelandic Landscapes", "Japanese Gardens"],
+      postProduction: "Color grading by renowned colorist Jakob Ihre",
+      musicComposer: "Original score by Ólafur Arnalds",
+      editingStyle: "Slow cinema with deliberate pacing",
+      format: "4K ProRes RAW",
       views: 9800,
       likes: 720,
       targetBrands: ["Celine", "The Row", "Bottega Veneta"],
@@ -108,7 +140,34 @@ export default function CreativeDirectorPortfolio() {
       duration: "2:45",
       status: "hired",
       brandInterest: ["Celine", "The Row", "Jil Sander"],
-      createdAt: "2 weeks ago"
+      createdAt: "2 weeks ago",
+      awards: ["Venice Biennale Selection", "D&AD Pencil"],
+      brandSuccessStories: ["COS Campaign +45% Brand Awareness", "Arket +30% Sales Lift"]
+    },
+    {
+      id: 5,
+      title: "Heritage Reimagined: Digital Archives",
+      type: "campaign",
+      director: "Isabella Rodriguez",
+      directorImage: "IR",
+      verified: true,
+      description: "Interactive digital experience preserving and reimagining fashion heritage through cutting-edge storytelling technology. Brings historical couture into contemporary consciousness.",
+      archivalSources: ["Costume Institute", "V&A Museum", "Private Collections"],
+      digitalTechnologies: ["3D Scanning", "Motion Capture", "AI Restoration", "Volumetric Video"],
+      historicalPeriods: ["1920s Art Deco", "1950s New Look", "1960s Space Age", "1980s Power Dressing"],
+      interactiveElements: ["Timeline Navigation", "Detail Zoom", "Cultural Context", "Modern Interpretations"],
+      educationalContent: "Masterclasses with fashion historians",
+      accessibility: "Multiple language support, VR/AR compatibility",
+      views: 22100,
+      likes: 1450,
+      targetBrands: ["Hermès", "Chanel", "Dior"],
+      budget: "$150K - $300K",
+      duration: "Ongoing platform",
+      status: "shortlisted",
+      brandInterest: ["Hermès", "Chanel"],
+      createdAt: "3 weeks ago",
+      museums: "Partnerships with 12 international institutions",
+      grants: ["UNESCO Cultural Heritage Grant", "EU Digital Innovation Fund"]
     }
   ];
 
@@ -125,16 +184,16 @@ export default function CreativeDirectorPortfolio() {
   };
 
   return (
-    <div className="min-h-screen bg-gray-50 dark:bg-gray-900">
+    <div className="min-h-screen bg-white">
       <div className="container mx-auto px-4 py-8">
         {/* Header */}
         <div className="bg-black rounded-xl p-8 mb-8 text-white">
           <div className="flex items-center gap-3 mb-4">
             <Film className="h-10 w-10" />
-            <h1 className="text-4xl font-bold">Creative Director Portfolio</h1>
+            <h1 className="text-4xl font-bold">LAPERSONA Creative Director Portfolio</h1>
           </div>
           <p className="text-lg text-gray-300 mb-6">
-            Showcase your campaigns and designs to luxury fashion brands
+            Connect visionary creative directors with luxury fashion brands. Showcase your campaigns, designs, and innovative concepts to the world's most prestigious fashion houses.
           </p>
           <div className="flex gap-4">
             <Button 
@@ -268,8 +327,11 @@ export default function CreativeDirectorPortfolio() {
                 <Card key={submission.id} className="hover:shadow-xl transition-all duration-300 overflow-hidden">
                   <div className="relative">
                     {submission.type === 'video' && (
-                      <div className="h-48 bg-gradient-to-br from-purple-100 to-pink-100 dark:from-purple-900 dark:to-pink-900 flex items-center justify-center relative">
-                        <div className="text-6xl">{submission.videoThumbnail}</div>
+                      <div className="h-48 bg-gradient-to-br from-gray-100 to-gray-200 dark:from-gray-800 dark:to-gray-900 flex items-center justify-center relative border-b">
+                        <div className="flex flex-col items-center justify-center text-gray-600 dark:text-gray-400">
+                          <Film className="h-16 w-16 mb-2" />
+                          <p className="text-sm font-medium">Fashion Campaign Video</p>
+                        </div>
                         <div className="absolute bottom-2 right-2 bg-black/80 text-white px-2 py-1 rounded text-xs">
                           {submission.duration}
                         </div>
@@ -279,34 +341,36 @@ export default function CreativeDirectorPortfolio() {
                       </div>
                     )}
                     {submission.type === 'design' && (
-                      <div className="h-48 bg-gradient-to-br from-blue-100 to-green-100 dark:from-blue-900 dark:to-green-900 flex items-center justify-center gap-4">
-                        {submission.designPreviews?.map((preview, idx) => (
-                          <div key={idx} className="text-4xl">{preview}</div>
-                        ))}
+                      <div className="h-48 bg-gradient-to-br from-gray-100 to-gray-200 dark:from-gray-800 dark:to-gray-900 flex items-center justify-center border-b">
+                        <div className="flex flex-col items-center justify-center text-gray-600 dark:text-gray-400">
+                          <Palette className="h-16 w-16 mb-2" />
+                          <p className="text-sm font-medium">Design Collection</p>
+                          <p className="text-xs text-gray-500">{submission.designCount || 'Multiple'} pieces</p>
+                        </div>
                       </div>
                     )}
                     {submission.type === 'campaign' && (
-                      <div className="h-48 bg-gradient-to-br from-orange-100 to-red-100 dark:from-orange-900 dark:to-red-900 flex items-center justify-center">
-                        <div className="text-6xl">{submission.videoThumbnail}</div>
+                      <div className="h-48 bg-gradient-to-br from-gray-100 to-gray-200 dark:from-gray-800 dark:to-gray-900 flex items-center justify-center border-b">
+                        <div className="flex flex-col items-center justify-center text-gray-600 dark:text-gray-400">
+                          <Camera className="h-16 w-16 mb-2" />
+                          <p className="text-sm font-medium">Creative Campaign</p>
+                          <p className="text-xs text-gray-500">Interactive Experience</p>
+                        </div>
                       </div>
                     )}
                     <Badge 
-                      className={`absolute top-2 left-2 ${
-                        submission.type === 'video' ? 'bg-purple-600' : 
-                        submission.type === 'design' ? 'bg-blue-600' : 
-                        'bg-orange-600'
-                      }`}
+                      className="absolute top-2 left-2 bg-black text-white"
                     >
-                      {submission.type}
+                      {submission.type.toUpperCase()}
                     </Badge>
                     {submission.status === 'shortlisted' && (
-                      <Badge className="absolute top-2 right-2 bg-green-600">
+                      <Badge className="absolute top-2 right-2 bg-black text-white border border-white">
                         <Star className="h-3 w-3 mr-1" />
                         Shortlisted
                       </Badge>
                     )}
                     {submission.status === 'hired' && (
-                      <Badge className="absolute top-2 right-2 bg-gold-600">
+                      <Badge className="absolute top-2 right-2 bg-white text-black border border-black">
                         <CheckCircle className="h-3 w-3 mr-1" />
                         Hired
                       </Badge>
@@ -336,6 +400,80 @@ export default function CreativeDirectorPortfolio() {
                       {submission.description}
                     </p>
 
+                    {/* Enhanced Technical Details */}
+                    {submission.type === 'video' && (
+                      <div className="space-y-3 mb-4">
+                        <div className="grid grid-cols-2 gap-2 text-xs">
+                          <div className="flex items-center gap-1 text-gray-600">
+                            <Camera className="h-3 w-3" />
+                            <span>{submission.equipment}</span>
+                          </div>
+                          <div className="flex items-center gap-1 text-gray-600">
+                            <MapPin className="h-3 w-3" />
+                            <span>{submission.location}</span>
+                          </div>
+                        </div>
+                        {submission.awards && (
+                          <div className="flex flex-wrap gap-1">
+                            {submission.awards.map((award, idx) => (
+                              <Badge key={idx} className="text-xs bg-black text-white">
+                                <Award className="h-3 w-3 mr-1" />
+                                {award}
+                              </Badge>
+                            ))}
+                          </div>
+                        )}
+                      </div>
+                    )}
+
+                    {submission.type === 'design' && (
+                      <div className="space-y-3 mb-4">
+                        <div className="text-xs space-y-1">
+                          <p className="text-gray-600">
+                            <span className="font-medium">Materials:</span> {submission.materials?.slice(0, 2).join(', ')}
+                            {submission.materials?.length > 2 && ` +${submission.materials.length - 2} more`}
+                          </p>
+                          <p className="text-gray-600">
+                            <span className="font-medium">Season:</span> {submission.season}
+                          </p>
+                        </div>
+                        {submission.awards && (
+                          <div className="flex flex-wrap gap-1">
+                            {submission.awards.map((award, idx) => (
+                              <Badge key={idx} className="text-xs bg-black text-white">
+                                <Award className="h-3 w-3 mr-1" />
+                                {award}
+                              </Badge>
+                            ))}
+                          </div>
+                        )}
+                      </div>
+                    )}
+
+                    {submission.type === 'campaign' && (
+                      <div className="space-y-3 mb-4">
+                        <div className="text-xs space-y-1">
+                          <p className="text-gray-600">
+                            <span className="font-medium">Technology:</span> {submission.technology?.slice(0, 2).join(', ')}
+                            {submission.technology?.length > 2 && ` +${submission.technology.length - 2} more`}
+                          </p>
+                          <p className="text-gray-600">
+                            <span className="font-medium">Capacity:</span> {submission.capacity}
+                          </p>
+                        </div>
+                        {submission.techPartners && (
+                          <div className="flex flex-wrap gap-1">
+                            {submission.techPartners.slice(0, 2).map((partner, idx) => (
+                              <Badge key={idx} className="text-xs bg-white text-black border border-black">
+                                <LinkIcon className="h-3 w-3 mr-1" />
+                                {partner}
+                              </Badge>
+                            ))}
+                          </div>
+                        )}
+                      </div>
+                    )}
+
                     <div className="flex flex-wrap gap-2 mb-4">
                       {submission.targetBrands.map((brand) => (
                         <Badge key={brand} variant="outline" className="text-xs">
@@ -363,13 +501,13 @@ export default function CreativeDirectorPortfolio() {
                     </div>
 
                     {submission.brandInterest.length > 0 && (
-                      <div className="p-3 bg-green-50 dark:bg-green-900/20 rounded-lg">
-                        <p className="text-xs font-medium text-green-700 dark:text-green-300 mb-1">
+                      <div className="p-3 bg-black rounded-lg">
+                        <p className="text-xs font-medium text-white mb-1">
                           Brand Interest:
                         </p>
                         <div className="flex flex-wrap gap-1">
                           {submission.brandInterest.map((brand) => (
-                            <Badge key={brand} className="text-xs bg-green-100 text-green-700">
+                            <Badge key={brand} className="text-xs bg-white text-black">
                               {brand}
                             </Badge>
                           ))}
@@ -632,43 +770,43 @@ export default function CreativeDirectorPortfolio() {
 
                   <div>
                     <h3 className="font-semibold text-lg mb-4">Submission Guidelines</h3>
-                    <Card className="bg-purple-50 dark:bg-purple-900/20 border-purple-200 dark:border-purple-800">
+                    <Card className="bg-black border-black">
                       <CardContent className="p-4 space-y-3">
                         <div className="flex items-start gap-3">
-                          <Film className="h-5 w-5 text-purple-600 mt-0.5" />
+                          <Film className="h-5 w-5 text-white mt-0.5" />
                           <div>
-                            <p className="font-medium text-purple-900 dark:text-purple-100">Video Quality</p>
-                            <p className="text-sm text-purple-700 dark:text-purple-300">
+                            <p className="font-medium text-white">Video Quality</p>
+                            <p className="text-sm text-gray-300">
                               Minimum 1080p resolution, professional color grading
                             </p>
                           </div>
                         </div>
 
                         <div className="flex items-start gap-3">
-                          <Palette className="h-5 w-5 text-purple-600 mt-0.5" />
+                          <Palette className="h-5 w-5 text-white mt-0.5" />
                           <div>
-                            <p className="font-medium text-purple-900 dark:text-purple-100">Design Standards</p>
-                            <p className="text-sm text-purple-700 dark:text-purple-300">
+                            <p className="font-medium text-white">Design Standards</p>
+                            <p className="text-sm text-gray-300">
                               High-resolution images, complete collections preferred
                             </p>
                           </div>
                         </div>
 
                         <div className="flex items-start gap-3">
-                          <Target className="h-5 w-5 text-purple-600 mt-0.5" />
+                          <Target className="h-5 w-5 text-white mt-0.5" />
                           <div>
-                            <p className="font-medium text-purple-900 dark:text-purple-100">Brand Alignment</p>
-                            <p className="text-sm text-purple-700 dark:text-purple-300">
+                            <p className="font-medium text-white">Brand Alignment</p>
+                            <p className="text-sm text-gray-300">
                               Ensure your style matches target brand aesthetics
                             </p>
                           </div>
                         </div>
 
                         <div className="flex items-start gap-3">
-                          <DollarSign className="h-5 w-5 text-purple-600 mt-0.5" />
+                          <DollarSign className="h-5 w-5 text-white mt-0.5" />
                           <div>
-                            <p className="font-medium text-purple-900 dark:text-purple-100">Budget Clarity</p>
-                            <p className="text-sm text-purple-700 dark:text-purple-300">
+                            <p className="font-medium text-white">Budget Clarity</p>
+                            <p className="text-sm text-gray-300">
                               Provide realistic budget ranges for execution
                             </p>
                           </div>
@@ -676,7 +814,7 @@ export default function CreativeDirectorPortfolio() {
                       </CardContent>
                     </Card>
 
-                    <div className="mt-6 p-4 bg-gray-100 dark:bg-gray-800 rounded-lg">
+                    <div className="mt-6 p-4 bg-white border border-black rounded-lg">
                       <h4 className="font-medium mb-2">Pro Tips:</h4>
                       <ul className="space-y-1 text-sm text-gray-600 dark:text-gray-400">
                         <li>• Showcase your unique creative perspective</li>
