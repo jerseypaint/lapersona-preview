@@ -121,6 +121,20 @@ select option {
   50% { opacity: 0.7; transform: scale(1.1); }
 }
 
+/* Luxury Marketplace Animations */
+@keyframes spin-slow {
+  from {
+    transform: rotate(0deg);
+  }
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+.animate-spin-slow {
+  animation: spin-slow 20s linear infinite;
+}
+
 /* Minimal Clean Effects */
 .minimal-card {
   background: #ffffff;
