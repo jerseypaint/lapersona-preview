@@ -1263,11 +1263,11 @@ export default function MyCreatorProfile() {
             <TabsContent value="predictions">
               <div className="space-y-6">
                 {/* Header Section */}
-                <div className="bg-gradient-to-r from-purple-500 to-pink-500 p-6 rounded-xl text-white">
+                <div className="bg-black p-6 rounded-xl text-white">
                   <div className="flex items-center justify-between">
                     <div>
                       <h2 className="text-2xl font-bold mb-2">Fashion Prediction Markets</h2>
-                      <p className="text-purple-100">Create markets, predict trends, and let your community bet on fashion outcomes</p>
+                      <p className="text-gray-300">Create markets, predict trends, and let your community bet on fashion outcomes</p>
                     </div>
                     <Button 
                       onClick={() => setShowCreateMarket(true)}
@@ -1282,15 +1282,15 @@ export default function MyCreatorProfile() {
                   <div className="grid grid-cols-3 gap-4 mt-6">
                     <div className="bg-white/10 backdrop-blur-sm rounded-lg p-4">
                       <p className="text-lg font-bold">24</p>
-                      <p className="text-sm text-purple-100">Active Markets</p>
+                      <p className="text-sm text-gray-300">Active Markets</p>
                     </div>
                     <div className="bg-white/10 backdrop-blur-sm rounded-lg p-4">
                       <p className="text-lg font-bold">$12,450</p>
-                      <p className="text-sm text-purple-100">Total Volume</p>
+                      <p className="text-sm text-gray-300">Total Volume</p>
                     </div>
                     <div className="bg-white/10 backdrop-blur-sm rounded-lg p-4">
                       <p className="text-lg font-bold">1,284</p>
-                      <p className="text-sm text-purple-100">Participants</p>
+                      <p className="text-sm text-gray-300">Participants</p>
                     </div>
                   </div>
                 </div>
