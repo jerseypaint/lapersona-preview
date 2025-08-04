@@ -5,6 +5,7 @@ FashionSense is a sophisticated full-stack fashion marketplace application that 
 
 ## User Preferences
 Preferred communication style: Simple, everyday language.
+Development mode: Auto-login enabled for faster development (bypasses authentication in non-production environments).
 
 ## System Architecture
 

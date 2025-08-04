@@ -150,8 +150,35 @@ export async function registerRoutes(app: Express): Promise<Server> {
   await setupAuth(app);
 
   // Auth routes
-  app.get('/api/auth/user', isAuthenticated, async (req: any, res) => {
+  app.get('/api/auth/user', async (req: any, res) => {
     try {
+      // Auto-login for development
+      if (process.env.NODE_ENV !== 'production' && (!req.user || !req.isAuthenticated())) {
+        // Create or get a default dev user
+        const devUserId = 'dev-user-123';
+        let devUser = await storage.getUser(devUserId);
+        
+        if (!devUser) {
+          // Create a new dev user
+          devUser = await storage.upsertUser({
+            id: devUserId,
+            email: 'dev@fashionsense.com',
+            firstName: 'Emma',
+            lastName: 'Thompson',
+            profileImageUrl: 'https://api.dicebear.com/7.x/avataaars/svg?seed=Emma',
+            createdAt: new Date(),
+            updatedAt: new Date()
+          });
+        }
+        
+        return res.json(devUser);
+      }
+      
+      // Normal authentication flow for production
+      if (!req.isAuthenticated()) {
+        return res.status(401).json({ message: "Unauthorized" });
+      }
+      
       const userId = req.user.claims.sub;
       const user = await storage.getUser(userId);
       res.json(user);
