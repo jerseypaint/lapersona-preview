@@ -41,6 +41,178 @@ export default function MyCreatorProfile() {
     bio: "Fashion creator, style innovator, and trendsetter. 🌟 Building the future of fashion on Ultra."
   });
 
+  // Mock data for shop items
+  const shopItems = [
+    {
+      id: 1,
+      name: "Vintage Denim Jacket",
+      category: "Outerwear",
+      price: 89,
+      originalPrice: 120,
+      image: "https://images.unsplash.com/photo-1551698618-1dfe5d97d256?w=400",
+      rating: 4.8,
+      onSale: true
+    },
+    {
+      id: 2,
+      name: "Silk Scarf Collection",
+      category: "Accessories",
+      price: 45,
+      image: "https://images.unsplash.com/photo-1584464491033-06628f3a6b7b?w=400",
+      rating: 4.9,
+      onSale: false
+    },
+    {
+      id: 3,
+      name: "Designer Handbag",
+      category: "Bags",
+      price: 320,
+      image: "https://images.unsplash.com/photo-1553062407-98eeb64c6a62?w=400",
+      rating: 4.7,
+      onSale: false
+    },
+    {
+      id: 4,
+      name: "Sustainable Sneakers",
+      category: "Footwear",
+      price: 155,
+      originalPrice: 200,
+      image: "https://images.unsplash.com/photo-1549298916-b41d501d3772?w=400",
+      rating: 4.6,
+      onSale: true
+    }
+  ];
+
+  // Mock data for NFTs
+  const nfts = [
+    {
+      id: 1,
+      name: "Fashion Forward #001",
+      price: "2.5",
+      image: "https://images.unsplash.com/photo-1618005182384-a83a8bd57fbe?w=400",
+      rarity: "Ultra Rare",
+      edition: 1
+    },
+    {
+      id: 2,
+      name: "Runway Dreams #005",
+      price: "1.8",
+      image: "https://images.unsplash.com/photo-1441986300917-64674bd600d8?w=400",
+      rarity: "Rare",
+      edition: 5
+    },
+    {
+      id: 3,
+      name: "Style Icon #012",
+      price: "3.2",
+      image: "https://images.unsplash.com/photo-1469334031218-e382a71b716b?w=400",
+      rarity: "Legendary",
+      edition: 12
+    }
+  ];
+
+  // Mock data for fundraisers
+  const fundraisers = [
+    {
+      id: 1,
+      title: "Sustainable Fashion Initiative",
+      description: "Supporting eco-friendly fashion brands and sustainable manufacturing processes.",
+      goal: 50000,
+      raised: 32500,
+      percentage: 65,
+      backers: 234,
+      daysLeft: 12
+    },
+    {
+      id: 2,
+      title: "Fashion Education Fund",
+      description: "Providing scholarships for aspiring fashion designers from underrepresented communities.",
+      goal: 25000,
+      raised: 18750,
+      percentage: 75,
+      backers: 156,
+      daysLeft: 8
+    }
+  ];
+
+  // Mock data for challenges
+  const challenges = [
+    {
+      id: 1,
+      title: "30-Day Style Challenge",
+      description: "Create a unique outfit every day for 30 days using sustainable fashion choices.",
+      reward: "500 EMMA",
+      participants: 1247,
+      timeLeft: "5 days"
+    },
+    {
+      id: 2,
+      title: "Vintage Remix Contest",
+      description: "Transform vintage pieces into modern looks and share your creativity.",
+      reward: "300 EMMA",
+      participants: 892,
+      timeLeft: "12 days"
+    },
+    {
+      id: 3,
+      title: "Designer Collaboration",
+      description: "Partner with emerging designers to create exclusive fashion content.",
+      reward: "1000 EMMA",
+      participants: 456,
+      timeLeft: "18 days"
+    }
+  ];
+
+  // Mock data for chat rooms
+  const chatRooms = [
+    {
+      id: 1,
+      name: "Fashion Talk",
+      members: 234,
+      lastActive: "2 min ago"
+    },
+    {
+      id: 2,
+      name: "Styling Tips",
+      members: 189,
+      lastActive: "5 min ago"
+    },
+    {
+      id: 3,
+      name: "Sustainable Fashion",
+      members: 156,
+      lastActive: "8 min ago"
+    },
+    {
+      id: 4,
+      name: "Designer Spotlight",
+      members: 98,
+      lastActive: "15 min ago"
+    }
+  ];
+
+  // Mock data for charity initiatives
+  const charityInitiatives = [
+    {
+      id: 1,
+      title: "Clean Water Fashion",
+      description: "Providing clean water access through fashion industry partnerships and sustainable practices.",
+      category: "Water Access",
+      raised: 45000,
+      peopleHelped: 2340,
+      impactPercentage: 78
+    },
+    {
+      id: 2,
+      title: "Education Through Style",
+      description: "Supporting educational programs in developing communities through fashion workshops.",
+      category: "Education",
+      raised: 28500,
+      peopleHelped: 1560,
+      impactPercentage: 65
+    }
+  ];
+
   // Button click handlers
   const handleChangeCover = () => {
     const input = document.createElement('input');
@@ -215,21 +387,7 @@ export default function MyCreatorProfile() {
     { id: 4, name: "Exclusive NFT", price: "0.5 ETH", image: "/api/placeholder/200/200", sales: 45 }
   ];
 
-  const nfts = [
-    { id: 1, name: "Genesis Collection #001", price: "2.5 ETH", image: "/api/placeholder/300/300", rarity: "Legendary" },
-    { id: 2, name: "Fashion Week Pass", price: "1.0 ETH", image: "/api/placeholder/300/300", rarity: "Epic" },
-    { id: 3, name: "VIP Access Token", price: "0.8 ETH", image: "/api/placeholder/300/300", rarity: "Rare" }
-  ];
 
-  const fundraisers = [
-    { id: 1, title: "Sustainable Fashion Fund", goal: "$50,000", raised: "$32,450", progress: 65, backers: 234 },
-    { id: 2, title: "Fashion Tech Innovation", goal: "$100,000", raised: "$78,900", progress: 79, backers: 456 }
-  ];
-
-  const challenges = [
-    { id: 1, title: "Style Challenge #WeekendVibes", participants: 3421, prize: "$1,000", deadline: "3 days" },
-    { id: 2, title: "Eco Fashion Contest", participants: 1892, prize: "$2,500", deadline: "1 week" }
-  ];
 
   return (
     <div className="min-h-screen bg-white text-black">
@@ -430,7 +588,7 @@ export default function MyCreatorProfile() {
                         </div>
                       </div>
                       <div className="p-4">
-                        <p className="text-sm text-gray-800 mb-3 line-clamp-2">{post.caption}</p>
+                        <p className="text-sm text-gray-800 mb-3 line-clamp-2">{post.content}</p>
                         <div className="flex items-center justify-between text-sm text-gray-600">
                           <div className="flex items-center gap-4">
                             <div className="flex items-center gap-1">
@@ -446,7 +604,7 @@ export default function MyCreatorProfile() {
                               <span>{post.shares}</span>
                             </div>
                           </div>
-                          <span className="text-xs">{post.date}</span>
+                          <span className="text-xs">{post.timestamp}</span>
                         </div>
                       </div>
                     </CardContent>
@@ -1071,7 +1229,7 @@ export default function MyCreatorProfile() {
                   <Edit className="h-4 w-4 mr-2" />
                   Edit Profile
                 </Button>
-                <Button onClick={handleButtonClick} variant="outline" className="w-full justify-start border-black">
+                <Button onClick={() => handleButtonClick("Settings")} variant="outline" className="w-full justify-start border-black">
                   <Settings className="h-4 w-4 mr-2" />
                   Settings
                 </Button>
