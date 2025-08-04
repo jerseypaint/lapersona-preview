@@ -51,6 +51,8 @@ export default function MyCreatorProfile() {
   const [showJoinChallenge, setShowJoinChallenge] = useState(false);
   const [selectedChallenge, setSelectedChallenge] = useState(null);
   const [showCreateRoom, setShowCreateRoom] = useState(false);
+  const [showSupportProject, setShowSupportProject] = useState(false);
+  const [selectedFundraiser, setSelectedFundraiser] = useState(null);
   const [profileData, setProfileData] = useState({
     displayName: "Your Creator Profile",
     username: "@yourhandle",
@@ -935,7 +937,14 @@ export default function MyCreatorProfile() {
                           <span>{fundraiser.backers} backers</span>
                           <span>{fundraiser.daysLeft} days left</span>
                         </div>
-                        <Button className="w-full bg-green-600 hover:bg-green-700 text-white" size="sm">
+                        <Button 
+                          onClick={() => {
+                            setSelectedFundraiser(fundraiser);
+                            setShowSupportProject(true);
+                          }}
+                          className="w-full bg-black hover:bg-gray-800 text-white" 
+                          size="sm"
+                        >
                           Support Project
                         </Button>
                       </div>
@@ -5965,6 +5974,412 @@ export default function MyCreatorProfile() {
               </CardContent>
             </Card>
           </div>
+        </DialogContent>
+      </Dialog>
+
+      {/* Support Project Dialog */}
+      <Dialog open={showSupportProject} onOpenChange={setShowSupportProject}>
+        <DialogContent className="bg-white border-2 border-black max-w-3xl max-h-[90vh] overflow-y-auto">
+          <DialogHeader>
+            <DialogTitle className="text-2xl font-bold flex items-center gap-3">
+              <div className="p-2 bg-black rounded-lg">
+                <Heart className="h-6 w-6 text-white" />
+              </div>
+              Support This Project
+            </DialogTitle>
+          </DialogHeader>
+
+          {selectedFundraiser && (
+            <div className="space-y-6 mt-6">
+              {/* Project Overview */}
+              <div className="bg-gradient-to-r from-green-50 to-blue-50 p-6 rounded-xl border border-green-200">
+                <div className="flex items-start gap-4">
+                  <div className="p-3 bg-green-500 rounded-lg">
+                    <Target className="h-6 w-6 text-white" />
+                  </div>
+                  <div className="flex-1">
+                    <h3 className="text-xl font-bold mb-2">{selectedFundraiser.title}</h3>
+                    <p className="text-gray-700 mb-4">{selectedFundraiser.description}</p>
+                    <div className="grid grid-cols-3 gap-4">
+                      <div className="text-center">
+                        <p className="text-2xl font-bold text-green-600">{selectedFundraiser.raised}</p>
+                        <p className="text-sm text-gray-600">Raised</p>
+                      </div>
+                      <div className="text-center">
+                        <p className="text-2xl font-bold text-blue-600">{selectedFundraiser.goal}</p>
+                        <p className="text-sm text-gray-600">Goal</p>
+                      </div>
+                      <div className="text-center">
+                        <p className="text-2xl font-bold text-orange-600">{selectedFundraiser.daysLeft}</p>
+                        <p className="text-sm text-gray-600">Days Left</p>
+                      </div>
+                    </div>
+                    <div className="w-full bg-gray-200 rounded-full h-3 mt-4">
+                      <div className="bg-green-500 h-3 rounded-full" style={{width: selectedFundraiser.progress}}></div>
+                    </div>
+                  </div>
+                </div>
+              </div>
+
+              {/* Support Amount Selection */}
+              <Card className="border-2 border-black">
+                <CardHeader>
+                  <CardTitle className="flex items-center gap-2">
+                    <DollarSign className="h-5 w-5" />
+                    Choose Your Support Level
+                  </CardTitle>
+                </CardHeader>
+                <CardContent className="space-y-4">
+                  <div className="grid grid-cols-2 md:grid-cols-4 gap-4">
+                    <div className="border-2 border-green-500 bg-green-50 p-4 rounded-lg cursor-pointer hover:bg-green-100 transition-colors">
+                      <div className="text-center">
+                        <p className="text-2xl font-bold text-green-600">$10</p>
+                        <p className="text-sm text-green-700">Supporter</p>
+                        <Badge className="mt-2 bg-green-500 text-white">Popular</Badge>
+                      </div>
+                    </div>
+
+                    <div className="border-2 border-gray-300 hover:border-blue-500 bg-gray-50 hover:bg-blue-50 p-4 rounded-lg cursor-pointer transition-colors">
+                      <div className="text-center">
+                        <p className="text-2xl font-bold text-blue-600">$25</p>
+                        <p className="text-sm text-gray-700">Contributor</p>
+                      </div>
+                    </div>
+
+                    <div className="border-2 border-gray-300 hover:border-purple-500 bg-gray-50 hover:bg-purple-50 p-4 rounded-lg cursor-pointer transition-colors">
+                      <div className="text-center">
+                        <p className="text-2xl font-bold text-purple-600">$50</p>
+                        <p className="text-sm text-gray-700">Advocate</p>
+                      </div>
+                    </div>
+
+                    <div className="border-2 border-gray-300 hover:border-yellow-500 bg-gray-50 hover:bg-yellow-50 p-4 rounded-lg cursor-pointer transition-colors">
+                      <div className="text-center">
+                        <p className="text-2xl font-bold text-yellow-600">$100</p>
+                        <p className="text-sm text-gray-700">Champion</p>
+                      </div>
+                    </div>
+                  </div>
+
+                  <div className="space-y-4">
+                    <div>
+                      <Label className="text-base font-medium">Custom Amount</Label>
+                      <div className="flex gap-2 mt-1">
+                        <div className="relative flex-1">
+                          <DollarSign className="absolute left-3 top-1/2 transform -translate-y-1/2 h-4 w-4 text-gray-500" />
+                          <Input 
+                            placeholder="Enter amount..." 
+                            className="border-2 border-black pl-10"
+                          />
+                        </div>
+                        <Button className="bg-black hover:bg-gray-800 text-white">
+                          Set Amount
+                        </Button>
+                      </div>
+                    </div>
+
+                    <div>
+                      <Label className="text-base font-medium">Support Message (Optional)</Label>
+                      <Textarea 
+                        placeholder="Leave an encouraging message for Emma..." 
+                        className="border-2 border-black mt-1"
+                        rows={3}
+                      />
+                    </div>
+                  </div>
+                </CardContent>
+              </Card>
+
+              {/* Reward Tiers */}
+              <Card className="border-2 border-black">
+                <CardHeader>
+                  <CardTitle className="flex items-center gap-2">
+                    <Gift className="h-5 w-5" />
+                    Supporter Rewards
+                  </CardTitle>
+                </CardHeader>
+                <CardContent className="space-y-4">
+                  <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
+                    <div className="border border-green-300 bg-green-50 p-4 rounded-lg">
+                      <div className="flex items-center gap-3 mb-3">
+                        <Badge className="bg-green-500 text-white">$10+</Badge>
+                        <h4 className="font-semibold text-green-900">Early Supporter</h4>
+                      </div>
+                      <ul className="space-y-2 text-sm text-green-800">
+                        <li className="flex items-center gap-2">
+                          <Check className="h-4 w-4 text-green-600" />
+                          Supporter badge on profile
+                        </li>
+                        <li className="flex items-center gap-2">
+                          <Check className="h-4 w-4 text-green-600" />
+                          Exclusive project updates
+                        </li>
+                        <li className="flex items-center gap-2">
+                          <Check className="h-4 w-4 text-green-600" />
+                          Thank you message
+                        </li>
+                      </ul>
+                    </div>
+
+                    <div className="border border-blue-300 bg-blue-50 p-4 rounded-lg">
+                      <div className="flex items-center gap-3 mb-3">
+                        <Badge className="bg-blue-500 text-white">$25+</Badge>
+                        <h4 className="font-semibold text-blue-900">Fashion Friend</h4>
+                      </div>
+                      <ul className="space-y-2 text-sm text-blue-800">
+                        <li className="flex items-center gap-2">
+                          <Check className="h-4 w-4 text-blue-600" />
+                          All previous rewards
+                        </li>
+                        <li className="flex items-center gap-2">
+                          <Check className="h-4 w-4 text-blue-600" />
+                          Behind-the-scenes content
+                        </li>
+                        <li className="flex items-center gap-2">
+                          <Check className="h-4 w-4 text-blue-600" />
+                          Early access to releases
+                        </li>
+                      </ul>
+                    </div>
+
+                    <div className="border border-purple-300 bg-purple-50 p-4 rounded-lg">
+                      <div className="flex items-center gap-3 mb-3">
+                        <Badge className="bg-purple-500 text-white">$50+</Badge>
+                        <h4 className="font-semibold text-purple-900">Style Advocate</h4>
+                      </div>
+                      <ul className="space-y-2 text-sm text-purple-800">
+                        <li className="flex items-center gap-2">
+                          <Check className="h-4 w-4 text-purple-600" />
+                          All previous rewards
+                        </li>
+                        <li className="flex items-center gap-2">
+                          <Check className="h-4 w-4 text-purple-600" />
+                          Monthly video call access
+                        </li>
+                        <li className="flex items-center gap-2">
+                          <Check className="h-4 w-4 text-purple-600" />
+                          Personalized style tips
+                        </li>
+                      </ul>
+                    </div>
+
+                    <div className="border border-yellow-300 bg-yellow-50 p-4 rounded-lg">
+                      <div className="flex items-center gap-3 mb-3">
+                        <Badge className="bg-yellow-500 text-white">$100+</Badge>
+                        <h4 className="font-semibold text-yellow-900">Fashion Champion</h4>
+                      </div>
+                      <ul className="space-y-2 text-sm text-yellow-800">
+                        <li className="flex items-center gap-2">
+                          <Check className="h-4 w-4 text-yellow-600" />
+                          All previous rewards
+                        </li>
+                        <li className="flex items-center gap-2">
+                          <Check className="h-4 w-4 text-yellow-600" />
+                          Exclusive merchandise
+                        </li>
+                        <li className="flex items-center gap-2">
+                          <Check className="h-4 w-4 text-yellow-600" />
+                          1-on-1 styling session
+                        </li>
+                      </ul>
+                    </div>
+                  </div>
+                </CardContent>
+              </Card>
+
+              {/* Payment Options */}
+              <Card className="border-2 border-black">
+                <CardHeader>
+                  <CardTitle className="flex items-center gap-2">
+                    <CreditCard className="h-5 w-5" />
+                    Payment Method
+                  </CardTitle>
+                </CardHeader>
+                <CardContent className="space-y-4">
+                  <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
+                    <div className="border-2 border-blue-500 bg-blue-50 p-4 rounded-lg cursor-pointer hover:bg-blue-100 transition-colors">
+                      <div className="flex items-center gap-3">
+                        <CreditCard className="h-6 w-6 text-blue-600" />
+                        <div>
+                          <p className="font-medium text-blue-900">Credit Card</p>
+                          <p className="text-sm text-blue-700">Visa, MasterCard, Amex</p>
+                        </div>
+                      </div>
+                    </div>
+
+                    <div className="border border-gray-300 hover:border-green-500 bg-gray-50 hover:bg-green-50 p-4 rounded-lg cursor-pointer transition-colors">
+                      <div className="flex items-center gap-3">
+                        <Smartphone className="h-6 w-6 text-green-600" />
+                        <div>
+                          <p className="font-medium">Digital Wallet</p>
+                          <p className="text-sm text-gray-600">Apple Pay, Google Pay</p>
+                        </div>
+                      </div>
+                    </div>
+
+                    <div className="border border-gray-300 hover:border-purple-500 bg-gray-50 hover:bg-purple-50 p-4 rounded-lg cursor-pointer transition-colors">
+                      <div className="flex items-center gap-3">
+                        <Coins className="h-6 w-6 text-purple-600" />
+                        <div>
+                          <p className="font-medium">Creator Tokens</p>
+                          <p className="text-sm text-gray-600">Use your earned tokens</p>
+                        </div>
+                      </div>
+                    </div>
+                  </div>
+
+                  <div className="bg-blue-50 p-4 rounded-lg border border-blue-200">
+                    <div className="flex items-start gap-3">
+                      <Shield className="h-5 w-5 text-blue-600 mt-0.5" />
+                      <div>
+                        <h4 className="font-medium text-blue-900 mb-2">Secure Payment</h4>
+                        <p className="text-sm text-blue-700">
+                          Your payment is protected by bank-level encryption. We never store your payment information, 
+                          and you can cancel recurring support anytime from your account settings.
+                        </p>
+                      </div>
+                    </div>
+                  </div>
+                </CardContent>
+              </Card>
+
+              {/* Support Options */}
+              <Card className="border-2 border-black">
+                <CardHeader>
+                  <CardTitle className="flex items-center gap-2">
+                    <Calendar className="h-5 w-5" />
+                    Support Type
+                  </CardTitle>
+                </CardHeader>
+                <CardContent className="space-y-4">
+                  <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
+                    <div className="border-2 border-green-500 bg-green-50 p-4 rounded-lg cursor-pointer hover:bg-green-100 transition-colors">
+                      <div className="flex items-start gap-3">
+                        <input type="radio" name="supportType" className="w-4 h-4 mt-1" defaultChecked />
+                        <div>
+                          <h4 className="font-medium text-green-900 mb-2">One-time Support</h4>
+                          <p className="text-sm text-green-700">Make a single contribution to this project</p>
+                          <Badge className="mt-2 bg-green-500 text-white">Most Popular</Badge>
+                        </div>
+                      </div>
+                    </div>
+
+                    <div className="border border-gray-300 hover:border-purple-500 bg-gray-50 hover:bg-purple-50 p-4 rounded-lg cursor-pointer transition-colors">
+                      <div className="flex items-start gap-3">
+                        <input type="radio" name="supportType" className="w-4 h-4 mt-1" />
+                        <div>
+                          <h4 className="font-medium mb-2">Monthly Supporter</h4>
+                          <p className="text-sm text-gray-600">Ongoing support for Emma's future projects</p>
+                          <Badge className="mt-2 bg-purple-500 text-white">VIP Benefits</Badge>
+                        </div>
+                      </div>
+                    </div>
+                  </div>
+
+                  <div className="space-y-3">
+                    <div className="flex items-center justify-between p-3 bg-yellow-50 rounded-lg border border-yellow-200">
+                      <div className="flex items-center gap-3">
+                        <input type="checkbox" className="w-4 h-4" />
+                        <div>
+                          <p className="font-medium text-yellow-900">Share my support publicly</p>
+                          <p className="text-sm text-yellow-700">Show my name in the supporter list</p>
+                        </div>
+                      </div>
+                    </div>
+
+                    <div className="flex items-center justify-between p-3 bg-blue-50 rounded-lg border border-blue-200">
+                      <div className="flex items-center gap-3">
+                        <input type="checkbox" className="w-4 h-4" defaultChecked />
+                        <div>
+                          <p className="font-medium text-blue-900">Receive project updates</p>
+                          <p className="text-sm text-blue-700">Get notified about project milestones</p>
+                        </div>
+                      </div>
+                    </div>
+                  </div>
+                </CardContent>
+              </Card>
+
+              {/* Recent Supporters */}
+              <Card className="border-2 border-black">
+                <CardHeader>
+                  <CardTitle className="flex items-center gap-2">
+                    <Users className="h-5 w-5" />
+                    Recent Supporters
+                  </CardTitle>
+                </CardHeader>
+                <CardContent>
+                  <div className="space-y-3">
+                    <div className="flex items-center gap-3 p-3 bg-green-50 rounded-lg">
+                      <div className="w-10 h-10 bg-green-500 rounded-full flex items-center justify-center text-white font-bold">
+                        S
+                      </div>
+                      <div className="flex-1">
+                        <p className="font-medium">@sarah_styles</p>
+                        <p className="text-sm text-gray-600">"Love supporting creative projects! 💚"</p>
+                      </div>
+                      <div className="text-right">
+                        <Badge className="bg-green-100 text-green-800">$25</Badge>
+                        <p className="text-xs text-gray-500 mt-1">2 min ago</p>
+                      </div>
+                    </div>
+
+                    <div className="flex items-center gap-3 p-3 bg-blue-50 rounded-lg">
+                      <div className="w-10 h-10 bg-blue-500 rounded-full flex items-center justify-center text-white font-bold">
+                        M
+                      </div>
+                      <div className="flex-1">
+                        <p className="font-medium">@maya_fashion</p>
+                        <p className="text-sm text-gray-600">"Excited to see this come to life!"</p>
+                      </div>
+                      <div className="text-right">
+                        <Badge className="bg-blue-100 text-blue-800">$50</Badge>
+                        <p className="text-xs text-gray-500 mt-1">15 min ago</p>
+                      </div>
+                    </div>
+
+                    <div className="flex items-center gap-3 p-3 bg-purple-50 rounded-lg">
+                      <div className="w-10 h-10 bg-purple-500 rounded-full flex items-center justify-center text-white font-bold">
+                        A
+                      </div>
+                      <div className="flex-1">
+                        <p className="font-medium">@alex_trendy</p>
+                        <p className="text-sm text-gray-600">"Amazing vision, happy to contribute!"</p>
+                      </div>
+                      <div className="text-right">
+                        <Badge className="bg-purple-100 text-purple-800">$100</Badge>
+                        <p className="text-xs text-gray-500 mt-1">1 hour ago</p>
+                      </div>
+                    </div>
+                  </div>
+                </CardContent>
+              </Card>
+
+              {/* Action Buttons */}
+              <div className="flex gap-3 pt-4">
+                <Button 
+                  className="flex-1 bg-black hover:bg-gray-800 text-white"
+                  onClick={() => {
+                    toast({
+                      title: "Thank You for Your Support!",
+                      description: `Your contribution to "${selectedFundraiser.title}" means the world to Emma.`,
+                    });
+                    setShowSupportProject(false);
+                  }}
+                >
+                  <Heart className="h-4 w-4 mr-2" />
+                  Complete Support
+                </Button>
+                <Button 
+                  variant="outline" 
+                  className="border-2 border-black"
+                  onClick={() => setShowSupportProject(false)}
+                >
+                  Cancel
+                </Button>
+              </div>
+            </div>
+          )}
         </DialogContent>
       </Dialog>
     </div>
