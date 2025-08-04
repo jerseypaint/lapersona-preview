@@ -1403,7 +1403,7 @@ export default function MyCreatorProfile() {
                     <CardContent>
                       <div className="space-y-3">
                         <div className="grid grid-cols-1 gap-2">
-                          <Button className="bg-gradient-to-r from-pink-400 to-pink-500 text-white p-3 justify-between">
+                          <Button className="bg-black hover:bg-gray-800 text-white p-3 justify-between">
                             <span>Crochet Everything</span>
                             <span className="text-xs bg-white/20 px-2 py-1 rounded">42%</span>
                           </Button>
