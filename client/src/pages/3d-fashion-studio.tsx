@@ -1461,9 +1461,9 @@ export default function ThreeDFashionStudio() {
                         </div>
                       </div>
                       
-                      <div className="mt-6 p-4 bg-white rounded-lg border border-purple-300">
-                        <h5 className="font-semibold mb-2">Estimated Render Time & Resources:</h5>
-                        <div className="grid grid-cols-2 md:grid-cols-4 gap-4 text-sm text-gray-600">
+                      <div className="mt-6 p-3 bg-white rounded-lg border border-purple-300">
+                        <h5 className="font-semibold mb-2 text-sm">Estimated Render Time & Resources:</h5>
+                        <div className="grid grid-cols-2 gap-3 text-xs text-gray-600">
                           <div><strong>Time:</strong> ~12-18 minutes</div>
                           <div><strong>GPU Memory:</strong> 16GB required</div>
                           <div><strong>File Size:</strong> ~250MB</div>
