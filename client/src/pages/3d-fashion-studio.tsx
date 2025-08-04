@@ -107,6 +107,7 @@ export default function ThreeDFashionStudio() {
   const [showSustainabilityDetails, setShowSustainabilityDetails] = useState(false);
   const [showCollaborationDetails, setShowCollaborationDetails] = useState(false);
   const [showViewportControlsDetails, setShowViewportControlsDetails] = useState(false);
+  const [showCameraRenderDetails, setShowCameraRenderDetails] = useState(false);
 
   // Enhanced button handlers
   const handleRender = (quality: string) => {
@@ -655,8 +656,9 @@ export default function ThreeDFashionStudio() {
                   <div 
                     className="px-2 py-1 border border-white/20 rounded text-xs cursor-pointer hover:bg-white/10"
                     onClick={(e) => {
+                      console.log("Camera render button clicked!");
                       e.stopPropagation();
-                      handleRender(renderQuality);
+                      setShowCameraRenderDetails(!showCameraRenderDetails);
                     }}
                   >
                     <Camera className="h-4 w-4" />
@@ -3519,6 +3521,164 @@ export default function ThreeDFashionStudio() {
                       </Button>
                       <Button variant="outline" className="flex-1 border-indigo-400 text-indigo-600 hover:bg-indigo-50 text-xs py-1.5 px-2">
                         Save Preset
+                      </Button>
+                    </div>
+                  </div>
+                )}
+
+                {/* Camera Render Details Panel */}
+                {showCameraRenderDetails && (
+                  <div className="mt-4 p-6 border-4 border-purple-400 rounded-lg bg-purple-50 shadow-2xl">
+                    <div className="flex justify-between items-center mb-4">
+                      <h3 className="text-xl font-bold text-black">📸 LAPERSONA Professional Camera System</h3>
+                      <button 
+                        onClick={() => setShowCameraRenderDetails(false)}
+                        className="p-2 hover:bg-purple-100 rounded-full border border-purple-400"
+                      >
+                        <X className="h-5 w-5" />
+                      </button>
+                    </div>
+                    <p className="text-sm text-gray-700 mb-6">
+                      Advanced camera rendering system with photorealistic lighting, HDR environments, depth of field controls, and professional fashion photography presets for studio-quality results.
+                    </p>
+                    
+                    <div className="grid md:grid-cols-2 gap-6">
+                      {/* Camera Settings */}
+                      <div className="space-y-4">
+                        <h4 className="font-semibold text-black mb-3">Camera & Lens Configuration</h4>
+                        <div className="space-y-3">
+                          <div className="p-3 border border-purple-300 rounded-lg bg-white">
+                            <label className="block text-sm font-medium mb-1">Camera Type</label>
+                            <select className="w-full p-2 border border-gray-200 rounded text-sm">
+                              <option>Professional DSLR</option>
+                              <option>Medium Format</option>
+                              <option>Mirrorless Camera</option>
+                              <option>Fashion Photography Rig</option>
+                              <option>Studio Camera</option>
+                              <option>360° Panoramic</option>
+                            </select>
+                          </div>
+                          <div className="p-3 border border-purple-300 rounded-lg bg-white">
+                            <label className="block text-sm font-medium mb-1">Lens Selection</label>
+                            <select className="w-full p-2 border border-gray-200 rounded text-sm">
+                              <option>85mm Portrait Lens</option>
+                              <option>50mm Standard Lens</option>
+                              <option>24-70mm Versatile Zoom</option>
+                              <option>135mm Telephoto</option>
+                              <option>35mm Wide Angle</option>
+                              <option>Macro Lens (Detail Shots)</option>
+                            </select>
+                          </div>
+                          <div className="p-3 border border-purple-300 rounded-lg bg-white">
+                            <label className="block text-sm font-medium mb-1">Focus Mode</label>
+                            <select className="w-full p-2 border border-gray-200 rounded text-sm">
+                              <option>Single Point AF</option>
+                              <option>Continuous AF</option>
+                              <option>Manual Focus</option>
+                              <option>Eye Detection AF</option>
+                              <option>Fabric Texture Focus</option>
+                              <option>Zone Focus</option>
+                            </select>
+                          </div>
+                        </div>
+                      </div>
+                      
+                      {/* Render Quality */}
+                      <div className="space-y-4">
+                        <h4 className="font-semibold text-black mb-3">Render Quality & Output</h4>
+                        <div className="space-y-3">
+                          <div className="p-3 border border-purple-300 rounded-lg bg-white">
+                            <label className="block text-sm font-medium mb-1">Resolution</label>
+                            <select className="w-full p-2 border border-gray-200 rounded text-sm">
+                              <option>8K Ultra HD (7680×4320)</option>
+                              <option>4K Cinema (4096×2160)</option>
+                              <option>4K UHD (3840×2160)</option>
+                              <option>2K Full HD (1920×1080)</option>
+                              <option>Instagram Square (1080×1080)</option>
+                              <option>Custom Resolution</option>
+                            </select>
+                          </div>
+                          <div className="p-3 border border-purple-300 rounded-lg bg-white">
+                            <label className="block text-sm font-medium mb-1">Render Engine</label>
+                            <select className="w-full p-2 border border-gray-200 rounded text-sm">
+                              <option>Cycles PathTracing</option>
+                              <option>Octane Render</option>
+                              <option>V-Ray Fashion Mode</option>
+                              <option>Arnold Renderer</option>
+                              <option>Redshift GPU</option>
+                              <option>Real-time Ray Tracing</option>
+                            </select>
+                          </div>
+                          <div className="p-3 border border-purple-300 rounded-lg bg-white">
+                            <label className="block text-sm font-medium mb-1">Sample Quality</label>
+                            <select className="w-full p-2 border border-gray-200 rounded text-sm">
+                              <option>Ultra Quality (512 samples)</option>
+                              <option>High Quality (256 samples)</option>
+                              <option>Medium Quality (128 samples)</option>
+                              <option>Fast Preview (64 samples)</option>
+                              <option>Real-time (32 samples)</option>
+                              <option>Custom Sample Count</option>
+                            </select>
+                          </div>
+                        </div>
+                      </div>
+                    </div>
+                    
+                    <div className="mt-6 grid md:grid-cols-3 gap-4">
+                      <div className="p-3 border border-purple-300 rounded-lg bg-white">
+                        <label className="block text-sm font-medium mb-1">Aperture (f-stop)</label>
+                        <input type="range" className="w-full" min="1.4" max="16" step="0.1" defaultValue="2.8" />
+                        <div className="text-xs text-gray-600 mt-1">f/2.8 Portrait</div>
+                      </div>
+                      <div className="p-3 border border-purple-300 rounded-lg bg-white">
+                        <label className="block text-sm font-medium mb-1">Shutter Speed</label>
+                        <input type="range" className="w-full" min="1" max="1000" defaultValue="125" />
+                        <div className="text-xs text-gray-600 mt-1">1/125s Sharp</div>
+                      </div>
+                      <div className="p-3 border border-purple-300 rounded-lg bg-white">
+                        <label className="block text-sm font-medium mb-1">ISO Sensitivity</label>
+                        <input type="range" className="w-full" min="100" max="6400" step="100" defaultValue="400" />
+                        <div className="text-xs text-gray-600 mt-1">ISO 400</div>
+                      </div>
+                    </div>
+                    
+                    <div className="mt-6 p-4 bg-white rounded-lg border border-purple-300">
+                      <h5 className="font-semibold mb-2">Photography Presets:</h5>
+                      <div className="grid grid-cols-2 md:grid-cols-4 gap-2 text-sm">
+                        <button className="p-2 border border-purple-200 rounded hover:bg-purple-50 text-left">
+                          <div className="font-medium">Fashion Portrait</div>
+                          <div className="text-xs text-gray-600">f/2.8, 1/125s, ISO 400</div>
+                        </button>
+                        <button className="p-2 border border-purple-200 rounded hover:bg-purple-50 text-left">
+                          <div className="font-medium">Product Detail</div>
+                          <div className="text-xs text-gray-600">f/8, 1/60s, ISO 200</div>
+                        </button>
+                        <button className="p-2 border border-purple-200 rounded hover:bg-purple-50 text-left">
+                          <div className="font-medium">Studio Lighting</div>
+                          <div className="text-xs text-gray-600">f/5.6, 1/100s, ISO 100</div>
+                        </button>
+                        <button className="p-2 border border-purple-200 rounded hover:bg-purple-50 text-left">
+                          <div className="font-medium">Runway Show</div>
+                          <div className="text-xs text-gray-600">f/4, 1/250s, ISO 800</div>
+                        </button>
+                      </div>
+                      <div className="mt-3 p-2 bg-purple-100 rounded text-xs text-gray-600">
+                        <strong>Render Status:</strong> Professional camera system ready. HDR lighting configured with fashion-optimized settings. Depth of field calculations active. Ready for high-resolution fashion photography render.
+                      </div>
+                    </div>
+                    
+                    <div className="mt-6 flex flex-col sm:flex-row gap-1">
+                      <Button 
+                        className="flex-1 bg-purple-600 text-white hover:bg-purple-700 text-xs py-1.5 px-2"
+                        onClick={() => handleRender('ultra')}
+                      >
+                        Start Ultra Render
+                      </Button>
+                      <Button variant="outline" className="flex-1 border-purple-400 text-purple-600 hover:bg-purple-50 text-xs py-1.5 px-2">
+                        Preview Settings
+                      </Button>
+                      <Button variant="outline" className="flex-1 border-purple-400 text-purple-600 hover:bg-purple-50 text-xs py-1.5 px-2">
+                        Save Camera Preset
                       </Button>
                     </div>
                   </div>
