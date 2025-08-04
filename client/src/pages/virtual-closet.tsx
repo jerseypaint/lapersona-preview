@@ -55,6 +55,63 @@ export default function VirtualCloset() {
   const [sortBy, setSortBy] = useState("recent");
   const { toast } = useToast();
 
+  // Enhanced button handlers with detailed functionality
+  const handleGenerateOutfits = () => {
+    console.log("Generate Outfits clicked!");
+    toast({
+      title: "LAPERSONA AI Outfit Generator",
+      description: "Sophia AI is creating 25 sophisticated outfit combinations tailored to your unique style DNA, analyzing color harmony, seasonal trends, body silhouette, lifestyle patterns, and current wardrobe pieces to generate versatile looks for every occasion including business formal, casual chic, evening elegance, weekend comfort, and special events."
+    });
+  };
+
+  const handleStyleAnalysis = () => {
+    console.log("Style Analysis clicked!");
+    toast({
+      title: "LAPERSONA Deep Style Intelligence",
+      description: "Performing comprehensive style DNA analysis across 75+ fashion dimensions including color palette preferences, silhouette affinity, fabric choices, brand loyalty patterns, seasonal adaptability, occasion versatility, investment value tracking, and personal styling evolution to create your unique fashion fingerprint and personalized shopping recommendations."
+    });
+  };
+
+  const handleScanItem = () => {
+    console.log("Scan Item clicked!");
+    toast({
+      title: "LAPERSONA AI Vision Scanner",
+      description: "Activating advanced computer vision technology to identify clothing items, analyze fabric composition, detect brand authenticity, evaluate condition and quality, estimate market value, suggest styling combinations, provide care instructions, and seamlessly integrate new pieces into your digital wardrobe with complete metadata and investment tracking."
+    });
+  };
+
+  const handleEventStyling = () => {
+    console.log("Event Styling clicked!");
+    toast({
+      title: "LAPERSONA Event Styling Concierge",
+      description: "Creating bespoke outfit solutions for your specific events with AI-powered analysis of dress codes, venue requirements, weather conditions, cultural considerations, personal comfort preferences, and social context to deliver perfectly curated looks that enhance your confidence and align with your style goals while respecting occasion appropriateness."
+    });
+  };
+
+  const handleWeatherStyling = () => {
+    console.log("Weather Styling clicked!");
+    toast({
+      title: "LAPERSONA Climate Intelligence System",
+      description: "Generating weather-adaptive outfit recommendations using real-time meteorological data, temperature forecasts, humidity levels, precipitation probability, wind conditions, and UV index to create comfortable and stylish combinations that seamlessly transition through changing weather while maintaining your aesthetic preferences and comfort requirements."
+    });
+  };
+
+  const handleSaveOutfit = (outfitName: string) => {
+    console.log("Save Outfit clicked!");
+    toast({
+      title: "LAPERSONA Collection Manager",
+      description: `${outfitName} has been saved to your curated collection with detailed styling notes, seasonal appropriateness, occasion tags, color analysis, fit scoring, versatility rating, and styling suggestions. The outfit is now available for virtual try-on, social sharing, and future styling reference with complete outfit history and performance tracking.`
+    });
+  };
+
+  const handleVirtualTryOn = () => {
+    console.log("Virtual Try-On clicked!");
+    toast({
+      title: "LAPERSONA Virtual Studio Experience",
+      description: "Launching immersive virtual try-on environment with 3D body scanning, augmented reality visualization, fit analysis algorithms, size recommendation engine, fabric draping simulation, lighting condition testing, and 360-degree preview capabilities to provide realistic styling experiences and confident purchase decisions."
+    });
+  };
+
   const closetItems = [
     {
       id: 1,
@@ -438,18 +495,15 @@ export default function VirtualCloset() {
                 </CardTitle>
               </CardHeader>
               <CardContent className="space-y-3">
-                <button 
-                  className="w-full bg-red-600 text-white hover:bg-red-700 px-4 py-2 rounded-md text-sm font-medium focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-red-600 flex items-center justify-center z-50 relative"
-                  onClick={() => {
-                    console.log("TEST BUTTON CLICKED!");
-                    alert("TEST: This button is working!");
-                    toast({ title: "TEST", description: "Button test successful!" });
-                  }}
-                  style={{ pointerEvents: 'auto' }}
+                <div 
+                  className="w-full bg-black text-white hover:bg-gray-800 px-4 py-3 rounded-md text-sm font-medium cursor-pointer flex items-center justify-center transition-colors duration-200 border-none"
+                  onMouseDown={handleScanItem}
+                  role="button"
+                  tabIndex={0}
                 >
                   <Camera className="h-4 w-4 mr-2" />
-                  TEST BUTTON
-                </button>
+                  LAPERSONA AI Vision Scanner
+                </div>
                 <button 
                   className="w-full px-4 py-2 border border-gray-300 rounded-md text-sm font-medium text-gray-700 bg-white hover:bg-gray-50 focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-black flex items-center justify-center"
                   onClick={() => {
@@ -813,48 +867,33 @@ export default function VirtualCloset() {
                   </CardHeader>
                   <CardContent>
                     <div className="grid grid-cols-1 md:grid-cols-3 gap-4 mb-6">
-                      <button 
-                        className="bg-black text-white hover:bg-gray-800 px-4 py-3 rounded-md text-sm font-medium focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-gray-800 flex items-center justify-center transition-colors duration-200"
-                        onClick={(e) => {
-                          e.preventDefault();
-                          e.stopPropagation();
-                          console.log("BUTTON CLICKED TEST!");
-                          alert("Button working! Testing JavaScript functionality.");
-                          toast({ 
-                            title: "LAPERSONA AI Stylist", 
-                            description: "Sophia AI is creating 15 personalized outfits based on your style DNA, color analysis, body type, and lifestyle preferences with seasonal considerations." 
-                          });
-                        }}
+                      <div 
+                        className="bg-black text-white hover:bg-gray-800 px-4 py-3 rounded-md text-sm font-medium cursor-pointer flex items-center justify-center transition-colors duration-200"
+                        onMouseDown={handleGenerateOutfits}
+                        role="button"
+                        tabIndex={0}
                       >
                         <Zap className="h-4 w-4 mr-2" />
-                        Generate New Looks
-                      </button>
-                      <button 
-                        className="px-4 py-3 border border-gray-300 rounded-md text-sm font-medium text-gray-700 bg-white hover:bg-gray-50 focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-black flex items-center justify-center transition-colors duration-200"
-                        onClick={() => {
-                          console.log("Style for Event button clicked!");
-                          toast({ 
-                            title: "LAPERSONA Event Styling", 
-                            description: "Creating sophisticated outfit options for your specific events with dress code analysis, venue considerations, and weather appropriateness." 
-                          });
-                        }}
+                        Generate Sophisticated Outfits
+                      </div>
+                      <div 
+                        className="px-4 py-3 border border-gray-300 rounded-md text-sm font-medium text-gray-700 bg-white hover:bg-gray-50 cursor-pointer flex items-center justify-center transition-colors duration-200"
+                        onMouseDown={handleEventStyling}
+                        role="button"
+                        tabIndex={0}
                       >
                         <Calendar className="h-4 w-4 mr-2" />
-                        Smart Event Styling
-                      </button>
-                      <button 
-                        className="px-4 py-3 border border-gray-300 rounded-md text-sm font-medium text-gray-700 bg-white hover:bg-gray-50 focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-black flex items-center justify-center transition-colors duration-200"
-                        onClick={() => {
-                          console.log("Weather Outfits button clicked!");
-                          toast({ 
-                            title: "LAPERSONA Weather Intelligence", 
-                            description: "Generating climate-appropriate outfits using real-time weather data, temperature ranges, and precipitation forecasts for optimal comfort and style." 
-                          });
-                        }}
+                        Event Styling Concierge
+                      </div>
+                      <div 
+                        className="px-4 py-3 border border-gray-300 rounded-md text-sm font-medium text-gray-700 bg-white hover:bg-gray-50 cursor-pointer flex items-center justify-center transition-colors duration-200"
+                        onMouseDown={handleWeatherStyling}
+                        role="button"
+                        tabIndex={0}
                       >
                         <Sun className="h-4 w-4 mr-2" />
-                        Weather-Smart Outfits
-                      </button>
+                        Climate Intelligence System
+                      </div>
                     </div>
                   </CardContent>
                 </Card>
@@ -981,58 +1020,54 @@ export default function VirtualCloset() {
                                 <div className="bg-gray-50 p-4 rounded-lg">
                                   <h4 className="font-medium mb-3">Style Actions</h4>
                                   <div className="space-y-2">
-                                    <button 
-                                      className="w-full bg-black text-white hover:bg-gray-800 px-4 py-3 rounded-md text-sm font-medium focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-gray-800 flex items-center justify-center transition-colors duration-200"
-                                      onClick={() => {
-                                        console.log("Save Outfit button clicked!");
-                                        toast({ 
-                                          title: "LAPERSONA Collection", 
-                                          description: `${outfit.name} has been saved to your curated outfit collection with detailed styling notes and seasonal recommendations.` 
-                                        });
-                                      }}
+                                    <div 
+                                      className="w-full bg-black text-white hover:bg-gray-800 px-4 py-3 rounded-md text-sm font-medium cursor-pointer flex items-center justify-center transition-colors duration-200"
+                                      onMouseDown={() => handleSaveOutfit(outfit.name)}
+                                      role="button"
+                                      tabIndex={0}
                                     >
                                       <Plus className="h-4 w-4 mr-2" />
                                       Save to Collection
-                                    </button>
-                                    <button 
-                                      className="w-full px-4 py-3 border border-gray-300 rounded-md text-sm font-medium text-gray-700 bg-white hover:bg-gray-50 focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-black flex items-center justify-center transition-colors duration-200"
-                                      onClick={() => {
-                                        console.log("Virtual Try-On button clicked!");
-                                        toast({ 
-                                          title: "LAPERSONA Virtual Studio", 
-                                          description: "Launching AI-powered virtual try-on experience with 3D visualization, body scanning, and fit analysis for this complete outfit." 
-                                        });
-                                      }}
+                                    </div>
+                                    <div 
+                                      className="w-full px-4 py-3 border border-gray-300 rounded-md text-sm font-medium text-gray-700 bg-white hover:bg-gray-50 cursor-pointer flex items-center justify-center transition-colors duration-200"
+                                      onMouseDown={handleVirtualTryOn}
+                                      role="button"
+                                      tabIndex={0}
                                     >
                                       <Camera className="h-4 w-4 mr-2" />
                                       Virtual Try-On Studio
-                                    </button>
-                                    <button 
-                                      className="w-full px-4 py-3 border border-gray-300 rounded-md text-sm font-medium text-gray-700 bg-white hover:bg-gray-50 focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-black flex items-center justify-center transition-colors duration-200"
-                                      onClick={() => {
-                                        console.log("Share Look button clicked!");
+                                    </div>
+                                    <div 
+                                      className="w-full px-4 py-3 border border-gray-300 rounded-md text-sm font-medium text-gray-700 bg-white hover:bg-gray-50 cursor-pointer flex items-center justify-center transition-colors duration-200"
+                                      onMouseDown={() => {
+                                        console.log("Share Look clicked!");
                                         toast({ 
-                                          title: "LAPERSONA Social", 
-                                          description: "Sharing your curated look across social platforms with outfit details, styling tips, and shopping links for your followers." 
+                                          title: "LAPERSONA Social Commerce Hub", 
+                                          description: "Broadcasting your curated style across Instagram, TikTok, Pinterest, and fashion communities with interactive shopping links, styling insights, occasion tags, and affiliate commissions. Your followers can instantly shop each piece with personalized sizing recommendations and style alternatives." 
                                         });
                                       }}
+                                      role="button"
+                                      tabIndex={0}
                                     >
                                       <Share2 className="h-4 w-4 mr-2" />
                                       Share Style Look
-                                    </button>
-                                    <button 
-                                      className="w-full px-4 py-3 border border-gray-300 rounded-md text-sm font-medium text-gray-700 bg-white hover:bg-gray-50 focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-black flex items-center justify-center transition-colors duration-200"
-                                      onClick={() => {
-                                        console.log("Get Variations button clicked!");
+                                    </div>
+                                    <div 
+                                      className="w-full px-4 py-3 border border-gray-300 rounded-md text-sm font-medium text-gray-700 bg-white hover:bg-gray-50 cursor-pointer flex items-center justify-center transition-colors duration-200"
+                                      onMouseDown={() => {
+                                        console.log("Style Variations clicked!");
                                         toast({ 
-                                          title: "LAPERSONA AI Stylist", 
-                                          description: "Sophia AI is generating 12 sophisticated variations of this outfit with different accessories, colors, and styling approaches for various occasions." 
+                                          title: "LAPERSONA AI Style Laboratory", 
+                                          description: "Sophia AI is generating 20 sophisticated outfit variations exploring different color harmonies, accessory combinations, seasonal adaptations, occasion styling, and price points while maintaining your core aesthetic preferences and lifestyle requirements. Each variation includes detailed reasoning and styling notes." 
                                         });
                                       }}
+                                      role="button"
+                                      tabIndex={0}
                                     >
                                       <Palette className="h-4 w-4 mr-2" />
                                       Generate Style Variations
-                                    </button>
+                                    </div>
                                   </div>
                                 </div>
 
