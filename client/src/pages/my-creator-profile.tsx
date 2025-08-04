@@ -24,7 +24,8 @@ import {
   FileText, Hash, AtSign, AlertCircle, ArrowUpRight,
   Lightbulb, TrendingDown, Bookmark, Download, RefreshCw,
   ChevronLeft, Play, Filter, Archive, Medal, Upload, Leaf,
-  VideoOff, MicOff, CreditCard, Receipt, Share, Smartphone
+  VideoOff, MicOff, CreditCard, Receipt, Share, Smartphone,
+  Layers, MapPin, X, Save
 } from "lucide-react";
 import { motion } from "framer-motion";
 
