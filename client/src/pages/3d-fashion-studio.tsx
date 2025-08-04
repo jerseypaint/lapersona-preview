@@ -106,6 +106,7 @@ export default function ThreeDFashionStudio() {
   const [showQASuiteDetails, setShowQASuiteDetails] = useState(false);
   const [showSustainabilityDetails, setShowSustainabilityDetails] = useState(false);
   const [showCollaborationDetails, setShowCollaborationDetails] = useState(false);
+  const [showViewportControlsDetails, setShowViewportControlsDetails] = useState(false);
 
   // Enhanced button handlers
   const handleRender = (quality: string) => {
@@ -634,22 +635,38 @@ export default function ThreeDFashionStudio() {
                   <Rotate3D className="h-5 w-5 mr-2" />
                   LAPERSONA 3D Viewport Pro
                 </CardTitle>
-                <div className="flex items-center space-x-2">
+                <div 
+                  className="flex items-center space-x-2 cursor-pointer hover:bg-white/5 rounded-lg p-1 transition-colors"
+                  onClick={(e) => {
+                    console.log("Viewport controls clicked!");
+                    e.preventDefault();
+                    setShowViewportControlsDetails(!showViewportControlsDetails);
+                  }}
+                >
                   <div 
                     className="px-2 py-1 border border-white/20 rounded text-xs cursor-pointer hover:bg-white/10"
-                    onClick={() => setIsAnimating(!isAnimating)}
+                    onClick={(e) => {
+                      e.stopPropagation();
+                      setIsAnimating(!isAnimating);
+                    }}
                   >
                     {isAnimating ? <Pause className="h-4 w-4" /> : <Play className="h-4 w-4" />}
                   </div>
                   <div 
                     className="px-2 py-1 border border-white/20 rounded text-xs cursor-pointer hover:bg-white/10"
-                    onClick={() => handleRender(renderQuality)}
+                    onClick={(e) => {
+                      e.stopPropagation();
+                      handleRender(renderQuality);
+                    }}
                   >
                     <Camera className="h-4 w-4" />
                   </div>
                   <div 
                     className="px-2 py-1 border border-white/20 rounded text-xs cursor-pointer hover:bg-white/10"
-                    onClick={handleVirtualTryOn}
+                    onClick={(e) => {
+                      e.stopPropagation();
+                      handleVirtualTryOn();
+                    }}
                   >
                     <Target className="h-4 w-4" />
                   </div>
@@ -3359,6 +3376,149 @@ export default function ThreeDFashionStudio() {
                       </Button>
                       <Button variant="outline" className="flex-1 border-blue-400 text-blue-600 hover:bg-blue-50 text-xs py-1.5 px-2">
                         Save Settings
+                      </Button>
+                    </div>
+                  </div>
+                )}
+
+                {/* Viewport Controls Details Panel */}
+                {showViewportControlsDetails && (
+                  <div className="mt-4 p-6 border-4 border-indigo-400 rounded-lg bg-indigo-50 shadow-2xl">
+                    <div className="flex justify-between items-center mb-4">
+                      <h3 className="text-xl font-bold text-black">🔧 LAPERSONA Advanced Viewport Controls</h3>
+                      <button 
+                        onClick={() => setShowViewportControlsDetails(false)}
+                        className="p-2 hover:bg-indigo-100 rounded-full border border-indigo-400"
+                      >
+                        <X className="h-5 w-5" />
+                      </button>
+                    </div>
+                    <p className="text-sm text-gray-700 mb-6">
+                      Professional 3D viewport controls with advanced rendering pipelines, real-time animation systems, HDR lighting environments, and photorealistic material preview capabilities.
+                    </p>
+                    
+                    <div className="grid md:grid-cols-2 gap-6">
+                      {/* Animation Controls */}
+                      <div className="space-y-4">
+                        <h4 className="font-semibold text-black mb-3">Animation & Motion Systems</h4>
+                        <div className="space-y-3">
+                          <div className="p-3 border border-indigo-300 rounded-lg bg-white">
+                            <label className="block text-sm font-medium mb-1">Animation Type</label>
+                            <select className="w-full p-2 border border-gray-200 rounded text-sm">
+                              <option>Turntable Rotation</option>
+                              <option>Fabric Movement</option>
+                              <option>Wind Simulation</option>
+                              <option>Walk Cycle</option>
+                              <option>Pose Animation</option>
+                              <option>Custom Keyframes</option>
+                            </select>
+                          </div>
+                          <div className="p-3 border border-indigo-300 rounded-lg bg-white">
+                            <label className="block text-sm font-medium mb-1">Playback Speed</label>
+                            <select className="w-full p-2 border border-gray-200 rounded text-sm">
+                              <option>0.25x Slow Motion</option>
+                              <option>0.5x Half Speed</option>
+                              <option>1.0x Normal Speed</option>
+                              <option>1.5x Faster</option>
+                              <option>2.0x Double Speed</option>
+                              <option>Custom Speed</option>
+                            </select>
+                          </div>
+                          <div className="p-3 border border-indigo-300 rounded-lg bg-white">
+                            <label className="block text-sm font-medium mb-1">Motion Blur</label>
+                            <select className="w-full p-2 border border-gray-200 rounded text-sm">
+                              <option>No Motion Blur</option>
+                              <option>Subtle Blur (Low)</option>
+                              <option>Realistic Blur (Medium)</option>
+                              <option>Cinematic Blur (High)</option>
+                              <option>Extreme Blur (Ultra)</option>
+                              <option>Custom Blur Settings</option>
+                            </select>
+                          </div>
+                        </div>
+                      </div>
+                      
+                      {/* Rendering Pipeline */}
+                      <div className="space-y-4">
+                        <h4 className="font-semibold text-black mb-3">Rendering Pipeline</h4>
+                        <div className="space-y-3">
+                          <div className="p-3 border border-indigo-300 rounded-lg bg-white">
+                            <label className="block text-sm font-medium mb-1">Render Engine</label>
+                            <select className="w-full p-2 border border-gray-200 rounded text-sm">
+                              <option>PathTracer Ultra</option>
+                              <option>Real-time Ray Tracing</option>
+                              <option>Hybrid Rendering</option>
+                              <option>Deferred Shading</option>
+                              <option>Forward+ Rendering</option>
+                              <option>Clustered Deferred</option>
+                            </select>
+                          </div>
+                          <div className="p-3 border border-indigo-300 rounded-lg bg-white">
+                            <label className="block text-sm font-medium mb-1">Post Processing</label>
+                            <select className="w-full p-2 border border-gray-200 rounded text-sm">
+                              <option>Fashion Studio Profile</option>
+                              <option>Cinematic Look</option>
+                              <option>Clean Minimal</option>
+                              <option>High Contrast</option>
+                              <option>Soft Beauty</option>
+                              <option>Custom LUT</option>
+                            </select>
+                          </div>
+                          <div className="p-3 border border-indigo-300 rounded-lg bg-white">
+                            <label className="block text-sm font-medium mb-1">Anti-Aliasing</label>
+                            <select className="w-full p-2 border border-gray-200 rounded text-sm">
+                              <option>TAA (Temporal)</option>
+                              <option>MSAA 4x</option>
+                              <option>MSAA 8x</option>
+                              <option>FXAA Fast</option>
+                              <option>SMAA Ultra</option>
+                              <option>DLSS Quality</option>
+                            </select>
+                          </div>
+                        </div>
+                      </div>
+                    </div>
+                    
+                    <div className="mt-6 grid md:grid-cols-3 gap-4">
+                      <div className="p-3 border border-indigo-300 rounded-lg bg-white">
+                        <label className="block text-sm font-medium mb-1">Frame Rate</label>
+                        <input type="range" className="w-full" min="24" max="120" defaultValue="60" />
+                        <div className="text-xs text-gray-600 mt-1">60 FPS Smooth</div>
+                      </div>
+                      <div className="p-3 border border-indigo-300 rounded-lg bg-white">
+                        <label className="block text-sm font-medium mb-1">Sample Count</label>
+                        <input type="range" className="w-full" min="1" max="256" defaultValue="64" />
+                        <div className="text-xs text-gray-600 mt-1">64 Samples</div>
+                      </div>
+                      <div className="p-3 border border-indigo-300 rounded-lg bg-white">
+                        <label className="block text-sm font-medium mb-1">Viewport Quality</label>
+                        <input type="range" className="w-full" min="25" max="100" defaultValue="90" />
+                        <div className="text-xs text-gray-600 mt-1">90% Ultra Quality</div>
+                      </div>
+                    </div>
+                    
+                    <div className="mt-6 p-4 bg-white rounded-lg border border-indigo-300">
+                      <h5 className="font-semibold mb-2">Viewport Performance Metrics:</h5>
+                      <div className="grid grid-cols-2 md:grid-cols-4 gap-4 text-sm text-gray-600">
+                        <div><strong>Render Time:</strong> 16.7ms</div>
+                        <div><strong>GPU Usage:</strong> 85%</div>
+                        <div><strong>Memory:</strong> 2.1GB</div>
+                        <div><strong>Triangles:</strong> 2.4M</div>
+                      </div>
+                      <div className="mt-3 p-2 bg-indigo-100 rounded text-xs text-gray-600">
+                        <strong>Performance Status:</strong> Optimal performance with high-quality rendering. Ray tracing active with 64 samples per pixel. DLSS Quality mode enabled for 4K output. All viewport controls responding in real-time.
+                      </div>
+                    </div>
+                    
+                    <div className="mt-6 flex flex-col sm:flex-row gap-1">
+                      <Button className="flex-1 bg-indigo-600 text-white hover:bg-indigo-700 text-xs py-1.5 px-2">
+                        Optimize Settings
+                      </Button>
+                      <Button variant="outline" className="flex-1 border-indigo-400 text-indigo-600 hover:bg-indigo-50 text-xs py-1.5 px-2">
+                        Reset Defaults
+                      </Button>
+                      <Button variant="outline" className="flex-1 border-indigo-400 text-indigo-600 hover:bg-indigo-50 text-xs py-1.5 px-2">
+                        Save Preset
                       </Button>
                     </div>
                   </div>
