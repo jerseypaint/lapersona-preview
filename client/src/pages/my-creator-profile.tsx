@@ -648,7 +648,8 @@ export default function MyCreatorProfile() {
           </Tabs>
         </div>
 
-        {/* Analytics Overview Section */}
+        {/* Analytics Overview Section - Only visible to profile owner */}
+        {isAuthenticated && user && (
         <div className="grid grid-cols-1 lg:grid-cols-3 gap-6 mt-6">
           {/* Performance Metrics */}
           <Card className="bg-white border-2 border-black hover:shadow-xl lg:col-span-2">
@@ -909,6 +910,7 @@ export default function MyCreatorProfile() {
             </CardContent>
           </Card>
         </div>
+        )}
 
         {/* Main Content Tabs */}
         <div className="mt-6">
