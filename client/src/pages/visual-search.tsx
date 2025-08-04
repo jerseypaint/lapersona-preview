@@ -190,8 +190,6 @@ export default function VisualSearch() {
         description="Advanced AI-powered visual search technology for luxury fashion. Upload any image to discover similar products with unmatched precision and speed."
         keywords="AI visual search, fashion discovery, image recognition, luxury shopping, style matching, LAPERSONA"
       />
-      
-      <Header />
 
       <div className="container mx-auto px-4 py-8">
         <div className="max-w-7xl mx-auto">
