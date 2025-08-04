@@ -79,6 +79,8 @@ export default function CulturalTrends() {
   const [showChallengeModal, setShowChallengeModal] = useState(false);
   const [selectedChallenge, setSelectedChallenge] = useState<any>(null);
   const [joinedChallenges, setJoinedChallenges] = useState<string[]>([]);
+  const [showLeaderboardModal, setShowLeaderboardModal] = useState(false);
+  const [selectedLeaderboardCategory, setSelectedLeaderboardCategory] = useState("overall");
 
   // Simulate real-time data updates
   useEffect(() => {
@@ -449,6 +451,39 @@ export default function CulturalTrends() {
       const newCount = numericParticipants + 1;
       selectedChallenge.participants = `${newCount}K`;
     }
+  };
+
+  const handleShowLeaderboard = () => {
+    setShowLeaderboardModal(true);
+  };
+
+  const leaderboardData = {
+    overall: [
+      { rank: 1, username: "@fashionista_ny", avatar: "🔥", points: 127500, challenges: 24, winRate: "92%", totalLikes: "2.1M", badge: "Fashion Legend", tier: "Diamond" },
+      { rank: 2, username: "@streetstyle_maven", avatar: "✨", points: 98200, challenges: 19, winRate: "89%", totalLikes: "1.6M", badge: "Style Innovator", tier: "Platinum" },
+      { rank: 3, username: "@creative_closet", avatar: "🎨", points: 89300, challenges: 22, winRate: "85%", totalLikes: "1.4M", badge: "Creative Genius", tier: "Platinum" },
+      { rank: 4, username: "@vintage_vibes", avatar: "🌟", points: 76800, challenges: 17, winRate: "88%", totalLikes: "1.2M", badge: "Vintage Expert", tier: "Gold" },
+      { rank: 5, username: "@luxury_lifestyle", avatar: "💎", points: 65400, challenges: 15, winRate: "90%", totalLikes: "980K", badge: "Luxury Curator", tier: "Gold" },
+      { rank: 6, username: "@sustainable_style", avatar: "🌱", points: 58900, challenges: 20, winRate: "83%", totalLikes: "850K", badge: "Eco Warrior", tier: "Silver" },
+      { rank: 7, username: "@minimalist_chic", avatar: "🤍", points: 52100, challenges: 14, winRate: "86%", totalLikes: "720K", badge: "Minimalist Master", tier: "Silver" },
+      { rank: 8, username: "@streetwear_king", avatar: "👑", points: 47600, challenges: 18, winRate: "81%", totalLikes: "650K", badge: "Street Legend", tier: "Silver" },
+      { rank: 9, username: "@boho_goddess", avatar: "🌸", points: 41200, challenges: 16, winRate: "79%", totalLikes: "580K", badge: "Boho Expert", tier: "Bronze" },
+      { rank: 10, username: "@fashion_forward", avatar: "🚀", points: 38700, challenges: 13, winRate: "84%", totalLikes: "520K", badge: "Trendsetter", tier: "Bronze" }
+    ],
+    weekly: [
+      { rank: 1, username: "@trending_now", avatar: "⚡", points: 15600, challenges: 3, winRate: "100%", totalLikes: "156K", badge: "Weekly Winner", streak: "7 days" },
+      { rank: 2, username: "@viral_venus", avatar: "🌟", points: 12400, challenges: 2, winRate: "100%", totalLikes: "124K", badge: "Viral Star", streak: "5 days" },
+      { rank: 3, username: "@fresh_fits", avatar: "🔥", points: 9800, challenges: 4, winRate: "75%", totalLikes: "98K", badge: "Rising Star", streak: "3 days" },
+      { rank: 4, username: "@style_sensation", avatar: "💫", points: 8200, challenges: 2, winRate: "100%", totalLikes: "82K", badge: "Style Star", streak: "4 days" },
+      { rank: 5, username: "@fashion_fever", avatar: "🎯", points: 7100, challenges: 3, winRate: "67%", totalLikes: "71K", badge: "Hot Streak", streak: "2 days" }
+    ],
+    challenges: [
+      { rank: 1, challengeName: "90s Revival Challenge", winner: "@retro_queen", participants: "24.3K", totalLikes: "1.8M", duration: "7 days", prize: "$2,500" },
+      { rank: 2, challengeName: "Sustainable Summer", winner: "@eco_fashionista", participants: "18.7K", totalLikes: "1.4M", duration: "10 days", prize: "$2,000" },
+      { rank: 3, challengeName: "Minimalist Monday", winner: "@simple_style", participants: "16.2K", totalLikes: "1.1M", duration: "5 days", prize: "$1,500" },
+      { rank: 4, challengeName: "Street Style Showdown", winner: "@urban_legend", participants: "21.5K", totalLikes: "1.6M", duration: "7 days", prize: "$2,200" },
+      { rank: 5, challengeName: "Luxury Lookbook", winner: "@high_fashion", participants: "12.8K", totalLikes: "950K", duration: "14 days", prize: "$3,000" }
+    ]
   };
 
   const challengeDetails = {
@@ -1151,7 +1186,7 @@ export default function CulturalTrends() {
                 </Badge>
               </div>
               <div className="flex items-center gap-3">
-                <Button variant="outline" size="sm">
+                <Button variant="outline" size="sm" onClick={handleShowLeaderboard}>
                   <Trophy className="h-4 w-4 mr-2" />
                   Leaderboard
                 </Button>
@@ -3005,6 +3040,371 @@ export default function CulturalTrends() {
                         Full Dashboard
                       </Button>
                     </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        )}
+
+        {/* Leaderboard Modal */}
+        {showLeaderboardModal && (
+          <div className="fixed inset-0 bg-black bg-opacity-50 flex items-center justify-center z-50 p-4">
+            <div className="bg-white rounded-xl max-w-6xl w-full max-h-[95vh] overflow-y-auto">
+              <div className="p-6">
+                {/* Modal Header */}
+                <div className="flex items-start justify-between mb-6">
+                  <div>
+                    <h2 className="text-3xl font-bold mb-2">Challenge Leaderboards</h2>
+                    <p className="text-gray-600">
+                      Track top performers, rising stars, and trending challenges across the fashion community
+                    </p>
+                  </div>
+                  <Button 
+                    variant="outline" 
+                    size="sm"
+                    onClick={() => setShowLeaderboardModal(false)}
+                  >
+                    ✕
+                  </Button>
+                </div>
+
+                {/* Category Tabs */}
+                <div className="flex gap-2 mb-6 border-b">
+                  <Button 
+                    variant={selectedLeaderboardCategory === "overall" ? "default" : "ghost"}
+                    className={`pb-3 ${selectedLeaderboardCategory === "overall" ? 'border-b-2 border-black' : ''}`}
+                    onClick={() => setSelectedLeaderboardCategory("overall")}
+                  >
+                    <Trophy className="h-4 w-4 mr-2" />
+                    Overall Rankings
+                  </Button>
+                  <Button 
+                    variant={selectedLeaderboardCategory === "weekly" ? "default" : "ghost"}
+                    className={`pb-3 ${selectedLeaderboardCategory === "weekly" ? 'border-b-2 border-black' : ''}`}
+                    onClick={() => setSelectedLeaderboardCategory("weekly")}
+                  >
+                    <Zap className="h-4 w-4 mr-2" />
+                    Weekly Leaderboard
+                  </Button>
+                  <Button 
+                    variant={selectedLeaderboardCategory === "challenges" ? "default" : "ghost"}
+                    className={`pb-3 ${selectedLeaderboardCategory === "challenges" ? 'border-b-2 border-black' : ''}`}
+                    onClick={() => setSelectedLeaderboardCategory("challenges")}
+                  >
+                    <Star className="h-4 w-4 mr-2" />
+                    Top Challenges
+                  </Button>
+                </div>
+
+                {/* Overall Rankings */}
+                {selectedLeaderboardCategory === "overall" && (
+                  <div className="space-y-4">
+                    <div className="flex items-center justify-between mb-6">
+                      <h3 className="text-xl font-bold">Top Fashion Creators - All Time</h3>
+                      <div className="flex items-center gap-3">
+                        <Badge className="bg-purple-100 text-purple-700">Total Prize Pool: $50,000+</Badge>
+                        <Badge className="bg-blue-100 text-blue-700">Live Updates</Badge>
+                      </div>
+                    </div>
+
+                    {/* Top 3 Podium */}
+                    <div className="grid grid-cols-3 gap-4 mb-8">
+                      {leaderboardData.overall.slice(0, 3).map((creator, index) => (
+                        <Card key={creator.rank} className={`relative overflow-hidden ${
+                          index === 0 ? 'ring-4 ring-yellow-400 bg-gradient-to-r from-yellow-50 to-orange-50' :
+                          index === 1 ? 'ring-4 ring-gray-400 bg-gradient-to-r from-gray-50 to-slate-50' :
+                          'ring-4 ring-amber-600 bg-gradient-to-r from-amber-50 to-yellow-50'
+                        }`}>
+                          <CardContent className="p-6 text-center">
+                            <div className={`text-6xl mb-2 ${
+                              index === 0 ? '👑' : index === 1 ? '🥈' : '🥉'
+                            }`}>
+                              {index === 0 ? '👑' : index === 1 ? '🥈' : '🥉'}
+                            </div>
+                            <div className="text-2xl mb-2">{creator.avatar}</div>
+                            <h3 className="font-bold text-lg mb-1">{creator.username}</h3>
+                            <Badge className={`mb-3 ${
+                              creator.tier === 'Diamond' ? 'bg-purple-100 text-purple-700' :
+                              creator.tier === 'Platinum' ? 'bg-gray-100 text-gray-700' :
+                              'bg-yellow-100 text-yellow-700'
+                            }`}>
+                              {creator.tier} Tier
+                            </Badge>
+                            <div className="space-y-2 text-sm">
+                              <div className="flex justify-between">
+                                <span>Points:</span>
+                                <span className="font-bold">{creator.points.toLocaleString()}</span>
+                              </div>
+                              <div className="flex justify-between">
+                                <span>Win Rate:</span>
+                                <span className="font-bold text-green-600">{creator.winRate}</span>
+                              </div>
+                              <div className="flex justify-between">
+                                <span>Total Likes:</span>
+                                <span className="font-bold">{creator.totalLikes}</span>
+                              </div>
+                            </div>
+                            <Badge variant="outline" className="mt-3 text-xs">
+                              {creator.badge}
+                            </Badge>
+                          </CardContent>
+                        </Card>
+                      ))}
+                    </div>
+
+                    {/* Full Rankings Table */}
+                    <Card>
+                      <CardHeader>
+                        <CardTitle>Complete Rankings</CardTitle>
+                      </CardHeader>
+                      <CardContent>
+                        <div className="space-y-3">
+                          {leaderboardData.overall.map((creator) => (
+                            <div key={creator.rank} className={`flex items-center justify-between p-4 rounded-lg ${
+                              creator.rank <= 3 ? 'bg-gradient-to-r from-yellow-50 to-orange-50' : 'bg-gray-50'
+                            }`}>
+                              <div className="flex items-center gap-4">
+                                <div className={`w-8 h-8 rounded-full flex items-center justify-center font-bold text-white ${
+                                  creator.rank === 1 ? 'bg-yellow-500' :
+                                  creator.rank === 2 ? 'bg-gray-400' :
+                                  creator.rank === 3 ? 'bg-amber-600' :
+                                  'bg-gray-300 text-gray-700'
+                                }`}>
+                                  {creator.rank}
+                                </div>
+                                <div className="text-2xl">{creator.avatar}</div>
+                                <div>
+                                  <div className="font-bold">{creator.username}</div>
+                                  <div className="text-sm text-gray-600">{creator.badge}</div>
+                                </div>
+                              </div>
+                              <div className="flex items-center gap-8 text-sm">
+                                <div className="text-center">
+                                  <div className="font-bold text-lg">{creator.points.toLocaleString()}</div>
+                                  <div className="text-gray-600">Points</div>
+                                </div>
+                                <div className="text-center">
+                                  <div className="font-bold">{creator.challenges}</div>
+                                  <div className="text-gray-600">Challenges</div>
+                                </div>
+                                <div className="text-center">
+                                  <div className="font-bold text-green-600">{creator.winRate}</div>
+                                  <div className="text-gray-600">Win Rate</div>
+                                </div>
+                                <div className="text-center">
+                                  <div className="font-bold">{creator.totalLikes}</div>
+                                  <div className="text-gray-600">Total Likes</div>
+                                </div>
+                                <Badge className={`${
+                                  creator.tier === 'Diamond' ? 'bg-purple-100 text-purple-700' :
+                                  creator.tier === 'Platinum' ? 'bg-gray-100 text-gray-700' :
+                                  creator.tier === 'Gold' ? 'bg-yellow-100 text-yellow-700' :
+                                  creator.tier === 'Silver' ? 'bg-gray-100 text-gray-600' :
+                                  'bg-amber-100 text-amber-700'
+                                }`}>
+                                  {creator.tier}
+                                </Badge>
+                              </div>
+                            </div>
+                          ))}
+                        </div>
+                      </CardContent>
+                    </Card>
+                  </div>
+                )}
+
+                {/* Weekly Leaderboard */}
+                {selectedLeaderboardCategory === "weekly" && (
+                  <div className="space-y-6">
+                    <div className="flex items-center justify-between mb-6">
+                      <h3 className="text-xl font-bold">This Week's Rising Stars</h3>
+                      <div className="flex items-center gap-3">
+                        <Badge className="bg-green-100 text-green-700">Week of Aug 4-10</Badge>
+                        <Badge className="bg-red-100 text-red-700 animate-pulse">Live</Badge>
+                      </div>
+                    </div>
+
+                    <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
+                      {leaderboardData.weekly.map((creator) => (
+                        <Card key={creator.rank} className="overflow-hidden hover:shadow-lg transition-shadow">
+                          <CardContent className="p-6">
+                            <div className="flex items-center justify-between mb-4">
+                              <div className="flex items-center gap-3">
+                                <div className={`w-8 h-8 rounded-full flex items-center justify-center font-bold text-white ${
+                                  creator.rank === 1 ? 'bg-yellow-500' :
+                                  creator.rank === 2 ? 'bg-gray-400' :
+                                  creator.rank === 3 ? 'bg-amber-600' :
+                                  'bg-gray-300 text-gray-700'
+                                }`}>
+                                  {creator.rank}
+                                </div>
+                                <div className="text-2xl">{creator.avatar}</div>
+                                <div>
+                                  <div className="font-bold">{creator.username}</div>
+                                  <div className="text-sm text-gray-600">{creator.badge}</div>
+                                </div>
+                              </div>
+                              <Badge className="bg-blue-100 text-blue-700">
+                                {creator.streak} streak
+                              </Badge>
+                            </div>
+                            
+                            <div className="grid grid-cols-2 gap-4 text-sm">
+                              <div className="text-center bg-purple-50 rounded-lg p-3">
+                                <div className="font-bold text-lg text-purple-600">{creator.points.toLocaleString()}</div>
+                                <div className="text-gray-600">Weekly Points</div>
+                              </div>
+                              <div className="text-center bg-green-50 rounded-lg p-3">
+                                <div className="font-bold text-lg text-green-600">{creator.winRate}</div>
+                                <div className="text-gray-600">Win Rate</div>
+                              </div>
+                              <div className="text-center bg-blue-50 rounded-lg p-3">
+                                <div className="font-bold text-blue-600">{creator.challenges}</div>
+                                <div className="text-gray-600">Challenges</div>
+                              </div>
+                              <div className="text-center bg-orange-50 rounded-lg p-3">
+                                <div className="font-bold text-orange-600">{creator.totalLikes}</div>
+                                <div className="text-gray-600">Likes</div>
+                              </div>
+                            </div>
+                          </CardContent>
+                        </Card>
+                      ))}
+                    </div>
+
+                    <Card className="bg-gradient-to-r from-purple-50 to-blue-50">
+                      <CardContent className="p-6">
+                        <h4 className="font-bold mb-4">Weekly Challenge Rewards</h4>
+                        <div className="grid grid-cols-2 md:grid-cols-4 gap-4 text-center">
+                          <div className="bg-white rounded-lg p-4">
+                            <div className="text-2xl mb-2">🏆</div>
+                            <div className="font-bold">1st Place</div>
+                            <div className="text-sm text-gray-600">$500 + Featured</div>
+                          </div>
+                          <div className="bg-white rounded-lg p-4">
+                            <div className="text-2xl mb-2">🥈</div>
+                            <div className="font-bold">2nd Place</div>
+                            <div className="text-sm text-gray-600">$300 + Badge</div>
+                          </div>
+                          <div className="bg-white rounded-lg p-4">
+                            <div className="text-2xl mb-2">🥉</div>
+                            <div className="font-bold">3rd Place</div>
+                            <div className="text-sm text-gray-600">$200 + Recognition</div>
+                          </div>
+                          <div className="bg-white rounded-lg p-4">
+                            <div className="text-2xl mb-2">🎁</div>
+                            <div className="font-bold">Top 10</div>
+                            <div className="text-sm text-gray-600">Special Perks</div>
+                          </div>
+                        </div>
+                      </CardContent>
+                    </Card>
+                  </div>
+                )}
+
+                {/* Top Challenges */}
+                {selectedLeaderboardCategory === "challenges" && (
+                  <div className="space-y-6">
+                    <div className="flex items-center justify-between mb-6">
+                      <h3 className="text-xl font-bold">Most Popular Challenges</h3>
+                      <div className="flex items-center gap-3">
+                        <Badge className="bg-orange-100 text-orange-700">All Time Winners</Badge>
+                      </div>
+                    </div>
+
+                    <div className="space-y-4">
+                      {leaderboardData.challenges.map((challenge) => (
+                        <Card key={challenge.rank} className="overflow-hidden hover:shadow-lg transition-shadow">
+                          <CardContent className="p-6">
+                            <div className="flex items-center justify-between mb-4">
+                              <div className="flex items-center gap-4">
+                                <div className={`w-10 h-10 rounded-full flex items-center justify-center font-bold text-white ${
+                                  challenge.rank === 1 ? 'bg-yellow-500' :
+                                  challenge.rank === 2 ? 'bg-gray-400' :
+                                  challenge.rank === 3 ? 'bg-amber-600' :
+                                  'bg-gray-300 text-gray-700'
+                                }`}>
+                                  {challenge.rank}
+                                </div>
+                                <div>
+                                  <h4 className="font-bold text-lg">{challenge.challengeName}</h4>
+                                  <div className="text-sm text-gray-600">Winner: {challenge.winner}</div>
+                                </div>
+                              </div>
+                              <Badge className="bg-green-100 text-green-700">
+                                {challenge.prize} Prize
+                              </Badge>
+                            </div>
+                            
+                            <div className="grid grid-cols-2 md:grid-cols-4 gap-4 text-sm">
+                              <div className="text-center bg-blue-50 rounded-lg p-3">
+                                <div className="font-bold text-blue-600">{challenge.participants}</div>
+                                <div className="text-gray-600">Participants</div>
+                              </div>
+                              <div className="text-center bg-red-50 rounded-lg p-3">
+                                <div className="font-bold text-red-600">{challenge.totalLikes}</div>
+                                <div className="text-gray-600">Total Likes</div>
+                              </div>
+                              <div className="text-center bg-purple-50 rounded-lg p-3">
+                                <div className="font-bold text-purple-600">{challenge.duration}</div>
+                                <div className="text-gray-600">Duration</div>
+                              </div>
+                              <div className="text-center bg-green-50 rounded-lg p-3">
+                                <div className="font-bold text-green-600">{challenge.prize}</div>
+                                <div className="text-gray-600">Prize Pool</div>
+                              </div>
+                            </div>
+                          </CardContent>
+                        </Card>
+                      ))}
+                    </div>
+
+                    <Card className="bg-gradient-to-r from-green-50 to-emerald-50">
+                      <CardContent className="p-6">
+                        <h4 className="font-bold mb-4">Challenge Success Metrics</h4>
+                        <div className="grid grid-cols-2 md:grid-cols-4 gap-6 text-center">
+                          <div>
+                            <div className="text-3xl font-bold text-green-600 mb-1">850K+</div>
+                            <div className="text-sm text-gray-600">Total Participants</div>
+                          </div>
+                          <div>
+                            <div className="text-3xl font-bold text-blue-600 mb-1">42M+</div>
+                            <div className="text-sm text-gray-600">Total Engagement</div>
+                          </div>
+                          <div>
+                            <div className="text-3xl font-bold text-purple-600 mb-1">$25K+</div>
+                            <div className="text-sm text-gray-600">Prizes Awarded</div>
+                          </div>
+                          <div>
+                            <div className="text-3xl font-bold text-orange-600 mb-1">94%</div>
+                            <div className="text-sm text-gray-600">Satisfaction Rate</div>
+                          </div>
+                        </div>
+                      </CardContent>
+                    </Card>
+                  </div>
+                )}
+
+                {/* Quick Actions */}
+                <div className="mt-8 pt-6 border-t">
+                  <div className="flex flex-wrap gap-3">
+                    <Button variant="outline">
+                      <Users className="h-4 w-4 mr-2" />
+                      Follow Top Creators
+                    </Button>
+                    <Button variant="outline">
+                      <Bell className="h-4 w-4 mr-2" />
+                      Get Leaderboard Updates
+                    </Button>
+                    <Button variant="outline">
+                      <Share2 className="h-4 w-4 mr-2" />
+                      Share Leaderboard
+                    </Button>
+                    <Button className="bg-black text-white">
+                      <Zap className="h-4 w-4 mr-2" />
+                      Join Next Challenge
+                    </Button>
                   </div>
                 </div>
               </div>
