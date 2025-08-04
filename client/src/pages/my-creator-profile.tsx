@@ -38,6 +38,7 @@ export default function MyCreatorProfile() {
   const [showCreateMarket, setShowCreateMarket] = useState(false);
   const [showCreatePoll, setShowCreatePoll] = useState(false);
   const [showCreateQA, setShowCreateQA] = useState(false);
+  const [showMessages, setShowMessages] = useState(false);
   const [profileData, setProfileData] = useState({
     displayName: "Your Creator Profile",
     username: "@yourhandle",
@@ -1792,7 +1793,7 @@ export default function MyCreatorProfile() {
                     <span className="font-bold text-purple-600">3</span>
                   </div>
                 </div>
-                <Button variant="outline" className="w-full border-black" onClick={() => handleButtonClick("View Messages")}>
+                <Button variant="outline" className="w-full border-black" onClick={() => setShowMessages(true)}>
                   <Bell className="h-4 w-4 mr-2" />
                   Respond to Fans
                 </Button>
@@ -2418,6 +2419,204 @@ export default function MyCreatorProfile() {
                 Start Q&A Session
               </Button>
             </div>
+          </div>
+        </DialogContent>
+      </Dialog>
+
+      {/* Fan Messages Dialog */}
+      <Dialog open={showMessages} onOpenChange={setShowMessages}>
+        <DialogContent className="bg-white text-black border-2 border-black max-w-4xl max-h-[80vh] overflow-hidden">
+          <DialogHeader>
+            <DialogTitle className="text-2xl flex items-center">
+              <Bell className="h-6 w-6 mr-2 text-orange-600" />
+              Fan Messages & Engagement
+            </DialogTitle>
+          </DialogHeader>
+          <div className="mt-4 flex h-[60vh]">
+            {/* Message Categories Sidebar */}
+            <div className="w-1/3 border-r-2 border-black pr-4">
+              <div className="space-y-2">
+                <Button variant="outline" className="w-full justify-start border-2 border-orange-500 text-orange-600">
+                  <MessageCircle className="h-4 w-4 mr-2" />
+                  Direct Messages (3)
+                </Button>
+                <Button variant="outline" className="w-full justify-start border-black">
+                  <MessageSquare className="h-4 w-4 mr-2" />
+                  Comment Replies (8)
+                </Button>
+                <Button variant="outline" className="w-full justify-start border-black">
+                  <Heart className="h-4 w-4 mr-2" />
+                  Fan Mail (12)
+                </Button>
+                <Button variant="outline" className="w-full justify-start border-black">
+                  <Gift className="h-4 w-4 mr-2" />
+                  Brand Collab Requests (5)
+                </Button>
+                <Button variant="outline" className="w-full justify-start border-black">
+                  <Star className="h-4 w-4 mr-2" />
+                  Premium Member Messages (2)
+                </Button>
+              </div>
+
+              {/* Quick Actions */}
+              <div className="mt-6 space-y-2">
+                <h4 className="font-medium text-sm">Quick Actions</h4>
+                <Button size="sm" variant="outline" className="w-full border-black">
+                  <Settings className="h-3 w-3 mr-2" />
+                  Message Settings
+                </Button>
+                <Button size="sm" variant="outline" className="w-full border-black">
+                  <Filter className="h-3 w-3 mr-2" />
+                  Filter Messages
+                </Button>
+                <Button size="sm" variant="outline" className="w-full border-black">
+                  <Archive className="h-3 w-3 mr-2" />
+                  Archive All Read
+                </Button>
+              </div>
+            </div>
+
+            {/* Message List */}
+            <div className="flex-1 pl-4">
+              <div className="space-y-3 h-full overflow-y-auto">
+                {/* Priority DM */}
+                <div className="p-4 bg-orange-50 rounded-lg border-2 border-orange-200 hover:bg-orange-100 cursor-pointer">
+                  <div className="flex items-start justify-between">
+                    <div className="flex items-center space-x-3">
+                      <div className="w-10 h-10 bg-gradient-to-br from-pink-400 to-purple-400 rounded-full flex items-center justify-center text-white font-bold">
+                        S
+                      </div>
+                      <div>
+                        <p className="font-medium">@sophiastylist</p>
+                        <p className="text-sm text-gray-600">VIP Member • 2 minutes ago</p>
+                      </div>
+                    </div>
+                    <Badge className="bg-orange-100 text-orange-800">Priority</Badge>
+                  </div>
+                  <p className="mt-2 text-sm text-gray-700">Hi Emma! Love your latest vintage Hermès post. Could you share where you got that amazing scarf? Also wondering about styling tips for...</p>
+                  <div className="flex items-center justify-between mt-3">
+                    <div className="flex space-x-2">
+                      <Button size="sm" className="bg-orange-500 hover:bg-orange-600 text-white">Reply</Button>
+                      <Button size="sm" variant="outline" className="border-black">Mark Read</Button>
+                    </div>
+                    <span className="text-xs text-gray-500">Token Tip: 50 FST</span>
+                  </div>
+                </div>
+
+                {/* Regular DM */}
+                <div className="p-4 bg-gray-50 rounded-lg border border-gray-200 hover:bg-gray-100 cursor-pointer">
+                  <div className="flex items-start justify-between">
+                    <div className="flex items-center space-x-3">
+                      <div className="w-10 h-10 bg-gradient-to-br from-blue-400 to-green-400 rounded-full flex items-center justify-center text-white font-bold">
+                        M
+                      </div>
+                      <div>
+                        <p className="font-medium">@miafashion</p>
+                        <p className="text-sm text-gray-600">Premium Member • 1 hour ago</p>
+                      </div>
+                    </div>
+                    <div className="w-2 h-2 bg-blue-500 rounded-full"></div>
+                  </div>
+                  <p className="mt-2 text-sm text-gray-700">Your color coordination guide really helped me! Quick question about mixing metallics - is it okay to wear gold and silver together?</p>
+                  <div className="flex items-center justify-between mt-3">
+                    <div className="flex space-x-2">
+                      <Button size="sm" variant="outline" className="border-black">Reply</Button>
+                      <Button size="sm" variant="outline" className="border-black">Quick Response</Button>
+                    </div>
+                  </div>
+                </div>
+
+                {/* Fan Mail */}
+                <div className="p-4 bg-pink-50 rounded-lg border border-pink-200 hover:bg-pink-100 cursor-pointer">
+                  <div className="flex items-start justify-between">
+                    <div className="flex items-center space-x-3">
+                      <div className="w-10 h-10 bg-gradient-to-br from-purple-400 to-pink-400 rounded-full flex items-center justify-center text-white font-bold">
+                        A
+                      </div>
+                      <div>
+                        <p className="font-medium">@alexfashionfan</p>
+                        <p className="text-sm text-gray-600">Follower • 3 hours ago</p>
+                      </div>
+                    </div>
+                    <Heart className="h-4 w-4 text-pink-500" />
+                  </div>
+                  <p className="mt-2 text-sm text-gray-700">Emma, you've inspired me to start my own sustainable fashion journey! Thank you for being such an authentic voice in the industry. Your content...</p>
+                  <div className="flex items-center justify-between mt-3">
+                    <div className="flex space-x-2">
+                      <Button size="sm" variant="outline" className="border-black">❤️ Heart</Button>
+                      <Button size="sm" variant="outline" className="border-black">Reply</Button>
+                    </div>
+                    <span className="text-xs text-gray-500">Fan Mail</span>
+                  </div>
+                </div>
+
+                {/* Brand Collaboration */}
+                <div className="p-4 bg-green-50 rounded-lg border border-green-200 hover:bg-green-100 cursor-pointer">
+                  <div className="flex items-start justify-between">
+                    <div className="flex items-center space-x-3">
+                      <div className="w-10 h-10 bg-gradient-to-br from-green-400 to-blue-400 rounded-full flex items-center justify-center text-white font-bold">
+                        B
+                      </div>
+                      <div>
+                        <p className="font-medium">@brandpartner_official</p>
+                        <p className="text-sm text-gray-600">Brand Account • 5 hours ago</p>
+                      </div>
+                    </div>
+                    <Badge className="bg-green-100 text-green-800">Business</Badge>
+                  </div>
+                  <p className="mt-2 text-sm text-gray-700">Hi Emma! We love your aesthetic and would like to discuss a potential collaboration for our new sustainable fashion line. We think your audience...</p>
+                  <div className="flex items-center justify-between mt-3">
+                    <div className="flex space-x-2">
+                      <Button size="sm" className="bg-green-500 hover:bg-green-600 text-white">Review Proposal</Button>
+                      <Button size="sm" variant="outline" className="border-black">Archive</Button>
+                    </div>
+                    <span className="text-xs text-gray-500">Collab Request</span>
+                  </div>
+                </div>
+
+                {/* Comment Reply */}
+                <div className="p-4 bg-blue-50 rounded-lg border border-blue-200 hover:bg-blue-100 cursor-pointer">
+                  <div className="flex items-start justify-between">
+                    <div className="flex items-center space-x-3">
+                      <div className="w-10 h-10 bg-gradient-to-br from-indigo-400 to-purple-400 rounded-full flex items-center justify-center text-white font-bold">
+                        J
+                      </div>
+                      <div>
+                        <p className="font-medium">@jessicastyle</p>
+                        <p className="text-sm text-gray-600">Commented on your post • 6 hours ago</p>
+                      </div>
+                    </div>
+                  </div>
+                  <p className="mt-2 text-sm text-gray-700 italic">Commented: "Where did you get this bag? It's absolutely gorgeous! Please share the deets 😍"</p>
+                  <div className="flex items-center justify-between mt-3">
+                    <div className="flex space-x-2">
+                      <Button size="sm" variant="outline" className="border-black">Reply to Comment</Button>
+                      <Button size="sm" variant="outline" className="border-black">View Post</Button>
+                    </div>
+                    <span className="text-xs text-gray-500">Comment Reply</span>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div className="flex justify-end gap-2 mt-4 pt-4 border-t-2 border-black">
+            <Button variant="outline" onClick={() => setShowMessages(false)} className="border-2 border-black">
+              Close
+            </Button>
+            <Button 
+              onClick={() => {
+                toast({
+                  title: "Messages Updated! 📬",
+                  description: "All responses have been sent and messages organized.",
+                });
+                setShowMessages(false);
+              }}
+              className="bg-gradient-to-r from-orange-500 to-red-500 hover:from-orange-600 hover:to-red-600 text-white"
+            >
+              <Bell className="h-4 w-4 mr-2" />
+              Mark All as Handled
+            </Button>
           </div>
         </DialogContent>
       </Dialog>
