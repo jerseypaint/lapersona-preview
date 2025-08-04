@@ -37,6 +37,7 @@ export default function MyCreatorProfile() {
   const [showSettings, setShowSettings] = useState(false);
   const [showCreateMarket, setShowCreateMarket] = useState(false);
   const [showCreatePoll, setShowCreatePoll] = useState(false);
+  const [showCreateQA, setShowCreateQA] = useState(false);
   const [profileData, setProfileData] = useState({
     displayName: "Your Creator Profile",
     username: "@yourhandle",
@@ -1699,7 +1700,7 @@ export default function MyCreatorProfile() {
                   <BarChart3 className="h-4 w-4 mr-2" />
                   Create Poll
                 </Button>
-                <Button onClick={() => handleButtonClick("Q&A Session")} variant="outline" className="w-full justify-start border-black">
+                <Button onClick={() => setShowCreateQA(true)} variant="outline" className="w-full justify-start border-black">
                   <MessageSquare className="h-4 w-4 mr-2" />
                   Host Q&A
                 </Button>
@@ -2273,6 +2274,148 @@ export default function MyCreatorProfile() {
               >
                 <BarChart3 className="h-4 w-4 mr-2" />
                 Create Poll
+              </Button>
+            </div>
+          </div>
+        </DialogContent>
+      </Dialog>
+
+      {/* Create Q&A Session Dialog */}
+      <Dialog open={showCreateQA} onOpenChange={setShowCreateQA}>
+        <DialogContent className="bg-white text-black border-2 border-black max-w-2xl">
+          <DialogHeader>
+            <DialogTitle className="text-2xl flex items-center">
+              <MessageSquare className="h-6 w-6 mr-2 text-green-600" />
+              Host Q&A Session
+            </DialogTitle>
+          </DialogHeader>
+          <div className="mt-6 space-y-6">
+            <div>
+              <Label className="text-base font-medium">Session Title</Label>
+              <Input 
+                className="bg-white border-2 border-black text-black mt-2" 
+                placeholder="e.g., Fashion Week Predictions & Style Tips" 
+              />
+              <p className="text-xs text-gray-500 mt-1">Create an engaging title for your Q&A session</p>
+            </div>
+            
+            <div>
+              <Label className="text-base font-medium">Session Description</Label>
+              <Textarea
+                placeholder="Describe what topics you'll cover and what your audience can expect..."
+                className="bg-white border-2 border-black text-black mt-2"
+                rows={3}
+              />
+            </div>
+
+            <div>
+              <Label className="text-base font-medium">Session Type</Label>
+              <div className="grid grid-cols-2 gap-3 mt-2">
+                <Button variant="outline" className="border-2 border-green-500 text-green-600 h-auto p-4 flex flex-col items-start">
+                  <span className="font-bold">Live Q&A</span>
+                  <span className="text-xs text-gray-600 mt-1">Real-time questions and answers</span>
+                </Button>
+                <Button variant="outline" className="border-2 border-black h-auto p-4 flex flex-col items-start">
+                  <span className="font-bold">Scheduled AMA</span>
+                  <span className="text-xs text-gray-600 mt-1">Ask Me Anything at set time</span>
+                </Button>
+              </div>
+            </div>
+
+            <div>
+              <Label className="text-base font-medium">Topics & Categories</Label>
+              <div className="grid grid-cols-3 gap-2 mt-2">
+                <Button variant="outline" size="sm" className="border-black">Fashion Advice</Button>
+                <Button variant="outline" size="sm" className="border-black">Career Tips</Button>
+                <Button variant="outline" size="sm" className="border-black">Styling Help</Button>
+                <Button variant="outline" size="sm" className="border-black">Brand Reviews</Button>
+                <Button variant="outline" size="sm" className="border-black">Trend Analysis</Button>
+                <Button variant="outline" size="sm" className="border-black">Behind Scenes</Button>
+                <Button variant="outline" size="sm" className="border-black">Personal Style</Button>
+                <Button variant="outline" size="sm" className="border-black">Industry Insights</Button>
+                <Button variant="outline" size="sm" className="border-black">General Chat</Button>
+              </div>
+            </div>
+
+            <div className="grid grid-cols-2 gap-4">
+              <div>
+                <Label className="text-base font-medium">Session Duration</Label>
+                <select className="w-full mt-2 p-2 border-2 border-black rounded-md bg-white">
+                  <option>30 minutes</option>
+                  <option>45 minutes</option>
+                  <option>1 hour</option>
+                  <option>1.5 hours</option>
+                  <option>2 hours</option>
+                </select>
+              </div>
+              <div>
+                <Label className="text-base font-medium">Access Level</Label>
+                <select className="w-full mt-2 p-2 border-2 border-black rounded-md bg-white">
+                  <option>All Followers</option>
+                  <option>Premium Members</option>
+                  <option>Token Holders</option>
+                  <option>VIP Tier Only</option>
+                </select>
+              </div>
+            </div>
+
+            <div>
+              <Label className="text-base font-medium">Moderation Settings</Label>
+              <div className="space-y-3 mt-2">
+                <div className="flex items-center justify-between p-3 bg-gray-50 rounded-lg border border-gray-200">
+                  <div>
+                    <p className="text-sm font-medium">Pre-screen Questions</p>
+                    <p className="text-xs text-gray-600">Review questions before they appear live</p>
+                  </div>
+                  <input type="checkbox" defaultChecked className="rounded border-black" />
+                </div>
+                <div className="flex items-center justify-between p-3 bg-gray-50 rounded-lg border border-gray-200">
+                  <div>
+                    <p className="text-sm font-medium">Allow Anonymous Questions</p>
+                    <p className="text-xs text-gray-600">Let followers ask without showing usernames</p>
+                  </div>
+                  <input type="checkbox" className="rounded border-black" />
+                </div>
+                <div className="flex items-center justify-between p-3 bg-gray-50 rounded-lg border border-gray-200">
+                  <div>
+                    <p className="text-sm font-medium">Enable Voting on Questions</p>
+                    <p className="text-xs text-gray-600">Let audience upvote questions they want answered</p>
+                  </div>
+                  <input type="checkbox" defaultChecked className="rounded border-black" />
+                </div>
+              </div>
+            </div>
+
+            <div className="bg-gradient-to-r from-green-50 to-emerald-50 p-4 rounded-lg border-2 border-green-200">
+              <h4 className="font-medium text-green-800 mb-2">Q&A Benefits</h4>
+              <div className="grid grid-cols-2 gap-4 text-sm">
+                <div>
+                  <p className="text-green-700">• Direct fan interaction</p>
+                  <p className="text-green-700">• Build community trust</p>
+                </div>
+                <div>
+                  <p className="text-green-700">• Share expertise & insights</p>
+                  <p className="text-green-700">• Increase engagement rates</p>
+                </div>
+              </div>
+            </div>
+
+            <div className="flex justify-end gap-2 mt-6">
+              <Button variant="outline" onClick={() => setShowCreateQA(false)} className="border-2 border-black">
+                Cancel
+              </Button>
+              <Button 
+                onClick={() => {
+                  toast({
+                    title: "Q&A Session Scheduled! 💬",
+                    description: "Your live Q&A session is ready to go. Your community will be notified.",
+                  });
+                  setShowCreateQA(false);
+                }}
+                className="bg-gradient-to-r from-green-500 to-emerald-500 hover:from-green-600 hover:to-emerald-600 text-white"
+              >
+                <MessageSquare className="h-4 w-4 mr-2" />
+                Start Q&A Session
               </Button>
             </div>
           </div>
