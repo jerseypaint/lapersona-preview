@@ -5051,7 +5051,11 @@ export default function MyCreatorProfile() {
                         <p className="text-sm font-medium">Vintage Denim Jacket</p>
                         <p className="text-xs text-gray-600">$89.00 • Available in shop</p>
                       </div>
-                      <Button size="sm" variant="ghost">
+                      <Button 
+                        size="sm" 
+                        variant="ghost"
+                        onClick={() => toast({ title: "Product Removed", description: "Product tag has been removed from the post" })}
+                      >
                         <X className="h-4 w-4" />
                       </Button>
                     </div>
