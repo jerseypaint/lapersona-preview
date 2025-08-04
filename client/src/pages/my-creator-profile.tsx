@@ -4925,19 +4925,35 @@ export default function MyCreatorProfile() {
             <div>
               <Label className="text-base font-medium mb-3 block">Post Type</Label>
               <div className="grid grid-cols-2 md:grid-cols-4 gap-3">
-                <Button variant="outline" className="border-2 border-black h-auto p-4 flex flex-col items-center space-y-2">
+                <Button 
+                  variant="outline" 
+                  className="border-2 border-black h-auto p-4 flex flex-col items-center space-y-2"
+                  onClick={() => toast({ title: "Photo Selected", description: "Photo post type selected" })}
+                >
                   <Image className="h-6 w-6" />
                   <span className="text-sm font-medium">Photo</span>
                 </Button>
-                <Button variant="outline" className="border-2 border-black h-auto p-4 flex flex-col items-center space-y-2">
+                <Button 
+                  variant="outline" 
+                  className="border-2 border-black h-auto p-4 flex flex-col items-center space-y-2"
+                  onClick={() => toast({ title: "Video Selected", description: "Video post type selected" })}
+                >
                   <Video className="h-6 w-6" />
                   <span className="text-sm font-medium">Video</span>
                 </Button>
-                <Button variant="outline" className="border-2 border-black h-auto p-4 flex flex-col items-center space-y-2">
+                <Button 
+                  variant="outline" 
+                  className="border-2 border-black h-auto p-4 flex flex-col items-center space-y-2"
+                  onClick={() => toast({ title: "Text Selected", description: "Text post type selected" })}
+                >
                   <FileText className="h-6 w-6" />
                   <span className="text-sm font-medium">Text</span>
                 </Button>
-                <Button variant="outline" className="border-2 border-black h-auto p-4 flex flex-col items-center space-y-2">
+                <Button 
+                  variant="outline" 
+                  className="border-2 border-black h-auto p-4 flex flex-col items-center space-y-2"
+                  onClick={() => toast({ title: "Carousel Selected", description: "Carousel post type selected" })}
+                >
                   <Layers className="h-6 w-6" />
                   <span className="text-sm font-medium">Carousel</span>
                 </Button>
@@ -4948,7 +4964,10 @@ export default function MyCreatorProfile() {
             <div className="grid grid-cols-1 lg:grid-cols-2 gap-6">
               <div>
                 <Label className="text-base font-medium">Media Content</Label>
-                <div className="mt-3 border-2 border-dashed border-black rounded-lg p-8 text-center">
+                <div 
+                  className="mt-3 border-2 border-dashed border-black rounded-lg p-8 text-center cursor-pointer hover:bg-gray-50 transition-colors"
+                  onClick={() => toast({ title: "File Upload", description: "File upload functionality would open here" })}
+                >
                   <div className="flex flex-col items-center space-y-3">
                     <div className="p-3 bg-gray-100 rounded-full">
                       <Upload className="h-8 w-8 text-gray-600" />
@@ -4990,15 +5009,30 @@ export default function MyCreatorProfile() {
                   />
                   <div className="flex justify-between items-center mt-2">
                     <div className="flex gap-2 text-xs">
-                      <Button variant="ghost" size="sm" className="h-6 px-2">
+                      <Button 
+                        variant="ghost" 
+                        size="sm" 
+                        className="h-6 px-2"
+                        onClick={() => toast({ title: "Hashtags", description: "Hashtag suggestions would appear here" })}
+                      >
                         <Hash className="h-3 w-3 mr-1" />
                         Add hashtags
                       </Button>
-                      <Button variant="ghost" size="sm" className="h-6 px-2">
+                      <Button 
+                        variant="ghost" 
+                        size="sm" 
+                        className="h-6 px-2"
+                        onClick={() => toast({ title: "Mention", description: "User mention functionality would open here" })}
+                      >
                         <AtSign className="h-3 w-3 mr-1" />
                         Mention
                       </Button>
-                      <Button variant="ghost" size="sm" className="h-6 px-2">
+                      <Button 
+                        variant="ghost" 
+                        size="sm" 
+                        className="h-6 px-2"
+                        onClick={() => toast({ title: "Location", description: "Location picker would open here" })}
+                      >
                         <MapPin className="h-3 w-3 mr-1" />
                         Location
                       </Button>
@@ -5021,7 +5055,12 @@ export default function MyCreatorProfile() {
                         <X className="h-4 w-4" />
                       </Button>
                     </div>
-                    <Button variant="outline" className="w-full border-2 border-black" size="sm">
+                    <Button 
+                      variant="outline" 
+                      className="w-full border-2 border-black" 
+                      size="sm"
+                      onClick={() => toast({ title: "Add Product", description: "Product selection dialog would open here" })}
+                    >
                       <Plus className="h-4 w-4 mr-2" />
                       Add Product
                     </Button>
@@ -5161,11 +5200,19 @@ export default function MyCreatorProfile() {
             {/* Action Buttons */}
             <div className="flex justify-between items-center pt-4 border-t-2 border-black">
               <div className="flex gap-2">
-                <Button variant="outline" className="border-2 border-black">
+                <Button 
+                  variant="outline" 
+                  className="border-2 border-black"
+                  onClick={() => toast({ title: "Draft Saved", description: "Your post has been saved as a draft" })}
+                >
                   <Save className="h-4 w-4 mr-2" />
                   Save Draft
                 </Button>
-                <Button variant="outline" className="border-2 border-black">
+                <Button 
+                  variant="outline" 
+                  className="border-2 border-black"
+                  onClick={() => toast({ title: "Preview Mode", description: "Post preview would open in a new window" })}
+                >
                   <Eye className="h-4 w-4 mr-2" />
                   Preview
                 </Button>
