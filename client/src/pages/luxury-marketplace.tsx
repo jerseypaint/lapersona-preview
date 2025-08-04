@@ -12,7 +12,8 @@ import {
   Heart, Search, ShoppingBag, ExternalLink, TrendingUp, Star, Globe, 
   Bell, Package, RefreshCw, Filter, Grid3X3, List, ChevronRight,
   Clock, Shield, Zap, Eye, Tag, Percent, ArrowUpRight, Activity,
-  Sparkles, Diamond, Crown, Gem
+  Sparkles, Diamond, Crown, Gem, Camera, Palette, Wand2, Users,
+  PlayCircle, Bookmark, Share2, Shuffle, FlaskConical, Lightbulb
 } from "lucide-react";
 import { apiRequest, queryClient } from "@/lib/queryClient";
 import { useToast } from "@/hooks/use-toast";
@@ -325,11 +326,45 @@ export default function LuxuryMarketplace() {
         )}
       </AnimatePresence>
 
-      {/* Stats Bar */}
+      {/* Fashion Intelligence Bar */}
       <motion.div 
         initial={{ y: -20, opacity: 0 }}
         animate={{ y: 0, opacity: 1 }}
         transition={{ delay: 0.8, duration: 0.6 }}
+        className="bg-gradient-to-r from-black to-gray-800 text-white py-3"
+      >
+        <div className="container mx-auto px-4">
+          <div className="flex items-center justify-between text-sm">
+            <div className="flex items-center gap-8">
+              <div className="flex items-center gap-2">
+                <Wand2 className="w-4 h-4" />
+                <span className="font-light">AI Style Advisor Active</span>
+              </div>
+              <div className="flex items-center gap-2">
+                <TrendingUp className="w-4 h-4" />
+                <span className="font-light">Live Trend Analysis</span>
+              </div>
+              <div className="flex items-center gap-2">
+                <Camera className="w-4 h-4" />
+                <span className="font-light">Visual Search Ready</span>
+              </div>
+            </div>
+            <div className="flex items-center gap-6 text-xs text-white/70">
+              <span>MILAN FW LIVE</span>
+              <span>•</span>
+              <span>1.2M PRODUCTS ANALYZED</span>
+              <span>•</span>
+              <span>REAL-TIME PRICING</span>
+            </div>
+          </div>
+        </div>
+      </motion.div>
+
+      {/* Stats Bar */}
+      <motion.div 
+        initial={{ y: -20, opacity: 0 }}
+        animate={{ y: 0, opacity: 1 }}
+        transition={{ delay: 0.9, duration: 0.6 }}
         className="bg-white border-b border-black/5"
       >
         <div className="container mx-auto px-4 py-12">
@@ -524,12 +559,111 @@ export default function LuxuryMarketplace() {
               </div>
             </motion.div>
 
+            {/* Style Intelligence Panel */}
+            <motion.div 
+              initial={{ opacity: 0, y: 20 }}
+              animate={{ opacity: 1, y: 0 }}
+              transition={{ delay: 2, duration: 0.6 }}
+              className="mb-16 bg-gradient-to-br from-gray-50 to-white border border-gray-100 p-8"
+            >
+              <div className="flex items-center justify-between mb-8">
+                <div>
+                  <h3 className="text-xl font-extralight text-black mb-2 tracking-wide">STYLE INTELLIGENCE</h3>
+                  <p className="text-sm text-black/60">AI-powered fashion discovery tailored to your taste</p>
+                </div>
+                <div className="flex items-center gap-3">
+                  <button className="px-4 py-2 border border-black/20 hover:border-black hover:bg-black hover:text-white transition-all text-sm flex items-center gap-2">
+                    <Camera className="w-4 h-4" />
+                    Visual Search
+                  </button>
+                  <button className="px-4 py-2 border border-black/20 hover:border-black hover:bg-black hover:text-white transition-all text-sm flex items-center gap-2">
+                    <Shuffle className="w-4 h-4" />
+                    Style Quiz
+                  </button>
+                </div>
+              </div>
+
+              <div className="grid grid-cols-1 md:grid-cols-4 gap-6">
+                {/* Trending Now */}
+                <motion.div 
+                  initial={{ opacity: 0, scale: 0.95 }}
+                  animate={{ opacity: 1, scale: 1 }}
+                  transition={{ delay: 2.2, duration: 0.4 }}
+                  className="bg-white p-6 border border-black/5 hover:border-black/10 transition-colors cursor-pointer group"
+                >
+                  <div className="flex items-center gap-3 mb-4">
+                    <div className="w-8 h-8 bg-gradient-to-br from-pink-100 to-purple-100 rounded-full flex items-center justify-center">
+                      <TrendingUp className="w-4 h-4 text-purple-600" />
+                    </div>
+                    <span className="text-sm font-medium text-black">Trending Now</span>
+                  </div>
+                  <p className="text-xs text-black/60 mb-3">Chunky knits are dominating this season</p>
+                  <div className="text-xs text-black/40">+127% searches</div>
+                </motion.div>
+
+                {/* Color Forecast */}
+                <motion.div 
+                  initial={{ opacity: 0, scale: 0.95 }}
+                  animate={{ opacity: 1, scale: 1 }}
+                  transition={{ delay: 2.3, duration: 0.4 }}
+                  className="bg-white p-6 border border-black/5 hover:border-black/10 transition-colors cursor-pointer group"
+                >
+                  <div className="flex items-center gap-3 mb-4">
+                    <div className="w-8 h-8 bg-gradient-to-br from-orange-100 to-red-100 rounded-full flex items-center justify-center">
+                      <Palette className="w-4 h-4 text-orange-600" />
+                    </div>
+                    <span className="text-sm font-medium text-black">Color Forecast</span>
+                  </div>
+                  <div className="flex gap-2 mb-3">
+                    <div className="w-4 h-4 rounded-full bg-orange-400"></div>
+                    <div className="w-4 h-4 rounded-full bg-emerald-500"></div>
+                    <div className="w-4 h-4 rounded-full bg-blue-600"></div>
+                  </div>
+                  <div className="text-xs text-black/40">Spring 2025 Palette</div>
+                </motion.div>
+
+                {/* Runway Alerts */}
+                <motion.div 
+                  initial={{ opacity: 0, scale: 0.95 }}
+                  animate={{ opacity: 1, scale: 1 }}
+                  transition={{ delay: 2.4, duration: 0.4 }}
+                  className="bg-white p-6 border border-black/5 hover:border-black/10 transition-colors cursor-pointer group"
+                >
+                  <div className="flex items-center gap-3 mb-4">
+                    <div className="w-8 h-8 bg-gradient-to-br from-blue-100 to-indigo-100 rounded-full flex items-center justify-center">
+                      <PlayCircle className="w-4 h-4 text-blue-600" />
+                    </div>
+                    <span className="text-sm font-medium text-black">Runway Live</span>
+                  </div>
+                  <p className="text-xs text-black/60 mb-3">Paris Fashion Week highlights</p>
+                  <div className="text-xs text-black/40">3 shows today</div>
+                </motion.div>
+
+                {/* Style DNA */}
+                <motion.div 
+                  initial={{ opacity: 0, scale: 0.95 }}
+                  animate={{ opacity: 1, scale: 1 }}
+                  transition={{ delay: 2.5, duration: 0.4 }}
+                  className="bg-white p-6 border border-black/5 hover:border-black/10 transition-colors cursor-pointer group"
+                >
+                  <div className="flex items-center gap-3 mb-4">
+                    <div className="w-8 h-8 bg-gradient-to-br from-green-100 to-teal-100 rounded-full flex items-center justify-center">
+                      <FlaskConical className="w-4 h-4 text-green-600" />
+                    </div>
+                    <span className="text-sm font-medium text-black">Style DNA</span>
+                  </div>
+                  <p className="text-xs text-black/60 mb-3">Your personalized style profile</p>
+                  <div className="text-xs text-black/40">92% accuracy</div>
+                </motion.div>
+              </div>
+            </motion.div>
+
             {/* Performance Stats */}
             <motion.div 
               initial={{ opacity: 0 }}
               animate={{ opacity: 1 }}
-              transition={{ delay: 2, duration: 0.6 }}
-              className="mb-12 grid grid-cols-3 gap-8 text-center"
+              transition={{ delay: 2.6, duration: 0.6 }}
+              className="mb-12 grid grid-cols-4 gap-8 text-center"
             >
               <div className="space-y-2">
                 <p className="text-sm text-black/40 uppercase tracking-widest">Average Savings</p>
@@ -542,6 +676,86 @@ export default function LuxuryMarketplace() {
               <div className="space-y-2">
                 <p className="text-sm text-black/40 uppercase tracking-widest">Global Shipping</p>
                 <p className="text-2xl font-light text-black">190+ Countries</p>
+              </div>
+              <div className="space-y-2">
+                <p className="text-sm text-black/40 uppercase tracking-widest">AI Recommendations</p>
+                <p className="text-2xl font-light text-black">Real-time</p>
+              </div>
+            </motion.div>
+
+            {/* Fashion Week Live Section */}
+            <motion.div 
+              initial={{ opacity: 0, y: 20 }}
+              animate={{ opacity: 1, y: 0 }}
+              transition={{ delay: 2.8, duration: 0.6 }}
+              className="mb-16 bg-gradient-to-r from-black via-gray-900 to-black text-white relative overflow-hidden"
+            >
+              <div className="absolute inset-0">
+                <div className="absolute inset-0 bg-gradient-to-r from-purple-900/20 to-pink-900/20" />
+                <div className="absolute top-0 left-1/4 w-64 h-64 bg-purple-500/10 rounded-full blur-3xl" />
+                <div className="absolute bottom-0 right-1/4 w-96 h-96 bg-pink-500/10 rounded-full blur-3xl" />
+              </div>
+              
+              <div className="relative container mx-auto px-4 py-16">
+                <div className="flex items-center justify-between mb-12">
+                  <div>
+                    <div className="flex items-center gap-3 mb-4">
+                      <div className="w-3 h-3 bg-red-500 rounded-full animate-pulse"></div>
+                      <span className="text-sm font-medium text-red-400 uppercase tracking-widest">LIVE NOW</span>
+                    </div>
+                    <h2 className="text-4xl font-extralight mb-4 tracking-wide">FASHION WEEK LIVE</h2>
+                    <p className="text-white/70 max-w-md">Experience runway shows in real-time and shop the looks instantly</p>
+                  </div>
+                  <div className="flex items-center gap-4">
+                    <button className="px-6 py-3 bg-white text-black hover:bg-gray-100 transition-colors font-medium flex items-center gap-2">
+                      <PlayCircle className="w-4 h-4" />
+                      WATCH LIVE
+                    </button>
+                    <button className="px-6 py-3 border border-white/20 hover:border-white hover:bg-white/5 transition-all font-medium flex items-center gap-2">
+                      <Bookmark className="w-4 h-4" />
+                      SAVE SHOW
+                    </button>
+                  </div>
+                </div>
+
+                <div className="grid grid-cols-1 md:grid-cols-3 gap-8">
+                  {[
+                    { designer: "VALENTINO", location: "Paris", time: "2:30 PM", status: "LIVE", viewers: "12.3K" },
+                    { designer: "BOTTEGA VENETA", location: "Milan", time: "4:00 PM", status: "STARTING SOON", viewers: "8.7K" },
+                    { designer: "THE ROW", location: "New York", time: "6:15 PM", status: "UPCOMING", viewers: "15.2K" }
+                  ].map((show, idx) => (
+                    <motion.div
+                      key={show.designer}
+                      initial={{ opacity: 0, y: 20 }}
+                      animate={{ opacity: 1, y: 0 }}
+                      transition={{ delay: 3 + idx * 0.1 }}
+                      className="bg-white/5 backdrop-blur-sm border border-white/10 p-6 hover:bg-white/10 transition-all cursor-pointer group"
+                    >
+                      <div className="flex items-center justify-between mb-4">
+                        <div className={cn(
+                          "px-2 py-1 text-xs font-medium",
+                          show.status === "LIVE" ? "bg-red-500 text-white" :
+                          show.status === "STARTING SOON" ? "bg-orange-500 text-white" :
+                          "bg-white/20 text-white"
+                        )}>
+                          {show.status}
+                        </div>
+                        <div className="flex items-center gap-1 text-xs text-white/60">
+                          <Users className="w-3 h-3" />
+                          {show.viewers}
+                        </div>
+                      </div>
+                      <h3 className="text-xl font-light mb-2 group-hover:text-white/90 transition-colors">{show.designer}</h3>
+                      <p className="text-white/60 text-sm mb-3">{show.location} • {show.time}</p>
+                      <div className="flex items-center gap-2 text-xs text-white/40">
+                        <Clock className="w-3 h-3" />
+                        <span>45 min show</span>
+                        <span>•</span>
+                        <span>Shop instantly</span>
+                      </div>
+                    </motion.div>
+                  ))}
+                </div>
               </div>
             </motion.div>
 
@@ -579,29 +793,58 @@ export default function LuxuryMarketplace() {
                           className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500 ease-out"
                         />
                         
-                        {/* Minimal badges */}
-                        <div className="absolute top-4 left-4">
+                        {/* Fashion Intelligence Overlay */}
+                        <div className="absolute inset-0 opacity-0 group-hover:opacity-100 transition-all duration-500 bg-gradient-to-t from-black/60 via-transparent to-transparent pointer-events-none" />
+                        
+                        {/* AI Style Match Score */}
+                        <div className="absolute top-4 left-4 opacity-0 group-hover:opacity-100 transition-all duration-300">
+                          <div className="bg-white/95 backdrop-blur-sm px-2 py-1 text-xs font-medium flex items-center gap-1">
+                            <Wand2 className="w-3 h-3 text-purple-600" />
+                            <span className="text-black">94% match</span>
+                          </div>
+                        </div>
+
+                        {/* Dynamic badges */}
+                        <div className="absolute top-4 right-4 space-y-2">
                           {product.trending && (
-                            <div className="px-2 py-1 bg-black text-white text-xs font-medium">
-                              NEW
+                            <div className="bg-gradient-to-r from-pink-500 to-purple-600 text-white px-2 py-1 text-xs font-medium">
+                              TRENDING
                             </div>
                           )}
-                        </div>
-                        
-                        {/* Heart button */}
-                        <div className="absolute top-4 right-4">
                           <button
                             onClick={(e) => {
                               e.stopPropagation();
                               addToWishlist.mutate(product.id);
                             }}
-                            className="p-2 bg-white/90 hover:bg-white transition-colors opacity-0 group-hover:opacity-100"
+                            className="p-2 bg-white/95 hover:bg-white transition-colors opacity-0 group-hover:opacity-100 hover:scale-110 transform duration-200 shadow-lg block"
                           >
                             <Heart className={cn(
                               "w-4 h-4",
                               isWishlisted ? "fill-black text-black" : "text-black/60"
                             )} />
                           </button>
+                        </div>
+
+                        {/* Runway Inspiration & Quick Actions */}
+                        <div className="absolute bottom-4 left-4 right-4 opacity-0 group-hover:opacity-100 transition-all duration-300 flex items-end justify-between">
+                          <button className="bg-white/95 backdrop-blur-sm px-3 py-1 text-xs font-medium text-black hover:bg-white transition-colors flex items-center gap-1">
+                            <PlayCircle className="w-3 h-3" />
+                            Runway
+                          </button>
+                          <div className="flex gap-2">
+                            <button className="p-2 bg-white/95 backdrop-blur-sm hover:bg-white transition-colors shadow-lg hover:scale-110 transform duration-200">
+                              <Share2 className="w-3 h-3 text-black" />
+                            </button>
+                            <button 
+                              className="p-2 bg-black text-white hover:bg-black/80 transition-colors shadow-lg hover:scale-110 transform duration-200"
+                              onClick={(e) => {
+                                e.stopPropagation();
+                                setSelectedProduct(product);
+                              }}
+                            >
+                              <Eye className="w-3 h-3" />
+                            </button>
+                          </div>
                         </div>
                       </div>
                       
@@ -657,20 +900,43 @@ export default function LuxuryMarketplace() {
                             </div>
                           </div>
                           
-                          {/* Available colors/sizes preview */}
-                          <div className="flex items-center justify-between pt-2">
-                            <div className="flex items-center gap-1">
-                              {["#000", "#8B4513", "#4A4A4A"].map((color, idx) => (
-                                <div 
-                                  key={idx}
-                                  className="w-3 h-3 rounded-full border border-black/20"
-                                  style={{ backgroundColor: color }}
-                                />
-                              ))}
-                              <span className="text-xs text-black/40 ml-1">+2</span>
+                          {/* Style Intelligence Features */}
+                          <div className="space-y-3 pt-3 border-t border-black/5">
+                            {/* AI Style Insights */}
+                            <div className="flex items-center justify-between">
+                              <div className="flex items-center gap-2">
+                                <div className="w-2 h-2 bg-gradient-to-r from-purple-500 to-pink-500 rounded-full animate-pulse"></div>
+                                <span className="text-xs text-black/60">Style match for you</span>
+                              </div>
+                              <div className="text-xs font-medium text-purple-600">92%</div>
                             </div>
-                            <div className="text-xs text-black/40">
-                              XS-XL
+
+                            {/* Available colors/sizes preview */}
+                            <div className="flex items-center justify-between">
+                              <div className="flex items-center gap-1">
+                                {["#000", "#8B4513", "#4A4A4A", "#E5E5E5"].map((color, idx) => (
+                                  <div 
+                                    key={idx}
+                                    className="w-4 h-4 rounded-full border border-black/20 hover:scale-110 transition-transform cursor-pointer"
+                                    style={{ backgroundColor: color }}
+                                  />
+                                ))}
+                                <span className="text-xs text-black/40 ml-1">+3</span>
+                              </div>
+                              <div className="text-xs text-black/40 flex items-center gap-1">
+                                <span>XS-XL</span>
+                                <span>•</span>
+                                <span className="text-green-600">In Stock</span>
+                              </div>
+                            </div>
+
+                            {/* Outfit Suggestions */}
+                            <div className="flex items-center gap-2 opacity-0 group-hover:opacity-100 transition-all duration-300">
+                              <Lightbulb className="w-3 h-3 text-orange-500" />
+                              <span className="text-xs text-black/60">3 outfit ideas</span>
+                              <button className="text-xs text-purple-600 hover:text-purple-800 transition-colors ml-auto">
+                                View →
+                              </button>
                             </div>
                           </div>
                         </div>
