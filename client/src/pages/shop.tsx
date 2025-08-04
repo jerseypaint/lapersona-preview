@@ -67,8 +67,28 @@ export default function Shop() {
   const { data: products = [], isLoading, refetch } = useQuery<Product[]>({
     queryKey: ['/api/shop/products', { searchQuery, selectedBrands, selectedCategories, priceRange, sortBy }],
     queryFn: async () => {
-      // In a real implementation, this would fetch from multiple retailer APIs
-      return mockProducts;
+      const params = new URLSearchParams({
+        searchQuery,
+        minPrice: priceRange[0].toString(),
+        maxPrice: priceRange[1].toString(),
+        sortBy
+      });
+      
+      // Add brand filters if any selected
+      selectedBrands.forEach(brand => {
+        params.append('brandNames', brand);
+      });
+      
+      // Add category filters if any selected
+      selectedCategories.forEach(category => {
+        params.append('categoryNames', category);
+      });
+      
+      const response = await fetch(`/api/shop/products?${params}`);
+      if (!response.ok) {
+        throw new Error('Failed to fetch products');
+      }
+      return response.json();
     }
   });
 
@@ -252,7 +272,7 @@ export default function Shop() {
 
   const handleAddToWishlist = async (product: Product) => {
     try {
-      await apiRequest("POST", "/api/wishlist", { productId: product.id });
+      await apiRequest("POST", "/api/shop/wishlist", { productId: product.id });
       toast({
         title: "Added to Wishlist",
         description: `${product.name} has been saved to your wishlist`,
@@ -268,7 +288,7 @@ export default function Shop() {
 
   const handlePriceAlert = async (product: Product) => {
     try {
-      await apiRequest("POST", "/api/price-alerts", { 
+      await apiRequest("POST", "/api/shop/price-alerts", { 
         productId: product.id,
         targetPrice: product.lowestPrice * 0.9 
       });
