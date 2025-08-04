@@ -2352,11 +2352,12 @@ export default function ThreeDFashionStudio() {
                     <span className="text-xs font-medium">Pattern Maker</span>
                   </div>
                   <div 
-                    className="h-20 flex flex-col items-center justify-center border border-gray-300 rounded-lg hover:border-black hover:bg-gray-50 cursor-pointer transition-colors"
-                    onMouseDown={() => toast({
-                      title: "LAPERSONA Quality Assurance Suite",
-                      description: "Comprehensive quality control with defect detection, measurement verification, color accuracy testing, and production compliance monitoring."
-                    })}
+                    className="h-20 flex flex-col items-center justify-center border-2 border-gray-300 rounded-lg hover:border-black hover:bg-gray-50 cursor-pointer transition-colors"
+                    onClick={(e) => {
+                      console.log("QA Suite button clicked!");
+                      e.preventDefault();
+                      setShowQASuiteDetails(!showQASuiteDetails);
+                    }}
                     role="button"
                     tabIndex={0}
                   >
@@ -2923,6 +2924,149 @@ export default function ThreeDFashionStudio() {
                       </Button>
                       <Button variant="outline" className="flex-1 border-rose-400 text-rose-600 hover:bg-rose-50 text-xs py-1.5 px-2">
                         Save Project
+                      </Button>
+                    </div>
+                  </div>
+                )}
+
+                {/* QA Suite Details Panel */}
+                {showQASuiteDetails && (
+                  <div className="mt-4 p-6 border-4 border-green-400 rounded-lg bg-green-50 shadow-2xl">
+                    <div className="flex justify-between items-center mb-4">
+                      <h3 className="text-xl font-bold text-black">🏆 LAPERSONA Quality Assurance Suite</h3>
+                      <button 
+                        onClick={() => setShowQASuiteDetails(false)}
+                        className="p-2 hover:bg-green-100 rounded-full border border-green-400"
+                      >
+                        <X className="h-5 w-5" />
+                      </button>
+                    </div>
+                    <p className="text-sm text-gray-700 mb-6">
+                      Comprehensive quality control with defect detection, measurement verification, color accuracy testing, production compliance monitoring, and automated quality scoring for fashion manufacturing.
+                    </p>
+                    
+                    <div className="grid md:grid-cols-2 gap-6">
+                      {/* Quality Testing */}
+                      <div className="space-y-4">
+                        <h4 className="font-semibold text-black mb-3">Quality Testing Protocols</h4>
+                        <div className="space-y-3">
+                          <div className="p-3 border border-green-300 rounded-lg bg-white">
+                            <label className="block text-sm font-medium mb-1">Inspection Type</label>
+                            <select className="w-full p-2 border border-gray-200 rounded text-sm">
+                              <option>Pre-Production Sample</option>
+                              <option>In-Line Production</option>
+                              <option>Final Quality Audit</option>
+                              <option>Shipping Inspection</option>
+                              <option>Random Batch Testing</option>
+                              <option>Full Production Run</option>
+                            </select>
+                          </div>
+                          <div className="p-3 border border-green-300 rounded-lg bg-white">
+                            <label className="block text-sm font-medium mb-1">Defect Detection</label>
+                            <select className="w-full p-2 border border-gray-200 rounded text-sm">
+                              <option>AI Vision Analysis</option>
+                              <option>Manual Inspection</option>
+                              <option>Hybrid AI + Manual</option>
+                              <option>Automated Scanning</option>
+                              <option>3D Measurement</option>
+                              <option>Multi-Point Check</option>
+                            </select>
+                          </div>
+                          <div className="p-3 border border-green-300 rounded-lg bg-white">
+                            <label className="block text-sm font-medium mb-1">Testing Standards</label>
+                            <select className="w-full p-2 border border-gray-200 rounded text-sm">
+                              <option>ASTM International</option>
+                              <option>ISO 9001 Quality</option>
+                              <option>AATCC Standards</option>
+                              <option>BS EN Standards</option>
+                              <option>Custom QC Protocol</option>
+                              <option>Brand Specific</option>
+                            </select>
+                          </div>
+                        </div>
+                      </div>
+                      
+                      {/* Compliance Monitoring */}
+                      <div className="space-y-4">
+                        <h4 className="font-semibold text-black mb-3">Compliance Monitoring</h4>
+                        <div className="space-y-3">
+                          <div className="p-3 border border-green-300 rounded-lg bg-white">
+                            <label className="block text-sm font-medium mb-1">Safety Standards</label>
+                            <select className="w-full p-2 border border-gray-200 rounded text-sm">
+                              <option>CPSC Compliance</option>
+                              <option>OEKO-TEX Standard</option>
+                              <option>REACH Regulations</option>
+                              <option>CAN/CGSB Standards</option>
+                              <option>JIS Standards</option>
+                              <option>Global Compliance</option>
+                            </select>
+                          </div>
+                          <div className="p-3 border border-green-300 rounded-lg bg-white">
+                            <label className="block text-sm font-medium mb-1">Production Monitoring</label>
+                            <select className="w-full p-2 border border-gray-200 rounded text-sm">
+                              <option>Real-time Tracking</option>
+                              <option>Batch Monitoring</option>
+                              <option>Statistical Process</option>
+                              <option>Continuous Quality</option>
+                              <option>Automated Alerts</option>
+                              <option>Predictive Analysis</option>
+                            </select>
+                          </div>
+                          <div className="p-3 border border-green-300 rounded-lg bg-white">
+                            <label className="block text-sm font-medium mb-1">Documentation</label>
+                            <select className="w-full p-2 border border-gray-200 rounded text-sm">
+                              <option>Full Quality Reports</option>
+                              <option>Certificate Generation</option>
+                              <option>Audit Trail Logging</option>
+                              <option>Compliance Records</option>
+                              <option>Digital Signatures</option>
+                              <option>Blockchain Verified</option>
+                            </select>
+                          </div>
+                        </div>
+                      </div>
+                    </div>
+                    
+                    <div className="mt-6 grid md:grid-cols-3 gap-4">
+                      <div className="p-3 border border-green-300 rounded-lg bg-white">
+                        <label className="block text-sm font-medium mb-1">Quality Score</label>
+                        <input type="range" className="w-full" min="80" max="100" defaultValue="94" />
+                        <div className="text-xs text-gray-600 mt-1">94% Quality Rating</div>
+                      </div>
+                      <div className="p-3 border border-green-300 rounded-lg bg-white">
+                        <label className="block text-sm font-medium mb-1">Defect Rate</label>
+                        <input type="range" className="w-full" min="0" max="10" defaultValue="2" />
+                        <div className="text-xs text-gray-600 mt-1">2% Defect Rate</div>
+                      </div>
+                      <div className="p-3 border border-green-300 rounded-lg bg-white">
+                        <label className="block text-sm font-medium mb-1">Compliance Level</label>
+                        <input type="range" className="w-full" min="85" max="100" defaultValue="98" />
+                        <div className="text-xs text-gray-600 mt-1">98% Compliant</div>
+                      </div>
+                    </div>
+                    
+                    <div className="mt-6 p-4 bg-white rounded-lg border border-green-300">
+                      <h5 className="font-semibold mb-2">Quality Assessment Results:</h5>
+                      <div className="grid grid-cols-2 md:grid-cols-4 gap-4 text-sm text-gray-600">
+                        <div><strong>Inspection Pass:</strong> 94%</div>
+                        <div><strong>Color Accuracy:</strong> 97%</div>
+                        <div><strong>Measurement:</strong> 99%</div>
+                        <div><strong>Overall Grade:</strong> A+</div>
+                      </div>
+                      <div className="mt-3 p-2 bg-green-100 rounded text-xs text-gray-600">
+                        <strong>QA Summary:</strong> Excellent quality standards maintained. Minor color variance detected in batch #1247 - recommend dye lot adjustment. All safety and compliance standards exceeded. Ready for production approval.
+                      </div>
+                    </div>
+                    
+                    <div className="mt-6 flex flex-col sm:flex-row gap-1">
+                      <Button className="flex-1 bg-green-600 text-white hover:bg-green-700 text-xs py-1.5 px-2">
+                        Run QA Check
+                      </Button>
+                      <Button variant="outline" className="flex-1 border-green-400 text-green-600 hover:bg-green-50 text-xs py-1.5 px-2">
+                        Export Report
+                      </Button>
+                      <Button variant="outline" className="flex-1 border-green-400 text-green-600 hover:bg-green-50 text-xs py-1.5 px-2">
+                        Save Protocol
                       </Button>
                     </div>
                   </div>
