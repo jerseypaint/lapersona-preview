@@ -140,9 +140,7 @@ export default function FutureTrends() {
             transition={{ duration: 0.8 }}
           >
             <div className="flex items-center justify-center mb-6">
-              <Star className={`w-16 h-16 mr-4 ${starAnimation ? 'animate-spin text-yellow-400' : 'text-white'}`} />
               <h1 className="text-6xl font-bold">Future Trends</h1>
-              <Star className={`w-16 h-16 ml-4 ${starAnimation ? 'animate-spin text-yellow-400' : 'text-white'}`} />
             </div>
             <p className="text-2xl mb-8 max-w-4xl mx-auto">
               AI-powered fashion trend prediction platform that identifies tomorrow's styles today. 
@@ -231,7 +229,7 @@ export default function FutureTrends() {
 
             {predictionsLoading ? (
               <div className="text-center py-12">
-                <Star className="w-16 h-16 mx-auto text-purple-500 mb-4 animate-spin" />
+                <div className="w-16 h-16 mx-auto text-purple-500 mb-4 animate-spin border-4 border-purple-500 border-t-transparent rounded-full" />
                 <p className="text-gray-600">Loading trend predictions...</p>
               </div>
             ) : (
@@ -881,10 +879,8 @@ export default function FutureTrends() {
                 <CardContent className="text-center">
                   <div className="text-4xl font-bold text-green-600 mb-2">94.7%</div>
                   <p className="text-sm text-gray-600">12-month accuracy rate</p>
-                  <div className="flex items-center justify-center space-x-1 mt-3">
-                    {[1,2,3,4,5].map(i => (
-                      <Star key={i} className="w-4 h-4 fill-yellow-400 text-yellow-400" />
-                    ))}
+                  <div className="flex items-center justify-center mt-3">
+                    <Badge className="bg-yellow-100 text-yellow-800">Excellence Rating: A+</Badge>
                   </div>
                   <Badge className="bg-green-100 text-green-800 mt-3">Industry Leading</Badge>
                 </CardContent>
@@ -1108,7 +1104,7 @@ export default function FutureTrends() {
                           Ornate maximalism reaches mainstream adoption with major luxury brands launching baroque-inspired collections.
                         </p>
                         <div className="flex items-center space-x-4 text-sm text-gray-500 mb-3">
-                          <span className="flex items-center"><Star className="w-4 h-4 mr-1" />94% confidence</span>
+                          <span className="flex items-center"><Target className="w-4 h-4 mr-1" />94% confidence</span>
                           <span className="flex items-center"><DollarSign className="w-4 h-4 mr-1" />$15M projected</span>
                           <span className="flex items-center"><Users className="w-4 h-4 mr-1" />2.1M reach</span>
                         </div>
@@ -1135,7 +1131,7 @@ export default function FutureTrends() {
                           Color-changing and temperature-responsive fabrics enter luxury market with exclusive designer partnerships.
                         </p>
                         <div className="flex items-center space-x-4 text-sm text-gray-500 mb-3">
-                          <span className="flex items-center"><Star className="w-4 h-4 mr-1" />89% confidence</span>
+                          <span className="flex items-center"><Target className="w-4 h-4 mr-1" />89% confidence</span>
                           <span className="flex items-center"><DollarSign className="w-4 h-4 mr-1" />$22M projected</span>
                           <span className="flex items-center"><Users className="w-4 h-4 mr-1" />3.5M reach</span>
                         </div>
@@ -1162,7 +1158,7 @@ export default function FutureTrends() {
                           Post-apocalyptic utilitarian fashion transitions from niche to mainstream streetwear market.
                         </p>
                         <div className="flex items-center space-x-4 text-sm text-gray-500 mb-3">
-                          <span className="flex items-center"><Star className="w-4 h-4 mr-1" />92% confidence</span>
+                          <span className="flex items-center"><Target className="w-4 h-4 mr-1" />92% confidence</span>
                           <span className="flex items-center"><DollarSign className="w-4 h-4 mr-1" />$18M projected</span>
                           <span className="flex items-center"><Users className="w-4 h-4 mr-1" />4.2M reach</span>
                         </div>
@@ -1189,7 +1185,7 @@ export default function FutureTrends() {
                           Virtual fashion experiences and AR try-on technology become standard retail features.
                         </p>
                         <div className="flex items-center space-x-4 text-sm text-gray-500 mb-3">
-                          <span className="flex items-center"><Star className="w-4 h-4 mr-1" />87% confidence</span>
+                          <span className="flex items-center"><Target className="w-4 h-4 mr-1" />87% confidence</span>
                           <span className="flex items-center"><DollarSign className="w-4 h-4 mr-1" />$25M projected</span>
                           <span className="flex items-center"><Users className="w-4 h-4 mr-1" />5.8M reach</span>
                         </div>
@@ -1216,7 +1212,7 @@ export default function FutureTrends() {
                           Convergence of multiple trend movements creating new hybrid aesthetic categories.
                         </p>
                         <div className="flex items-center space-x-4 text-sm text-gray-500 mb-3">
-                          <span className="flex items-center"><Star className="w-4 h-4 mr-1" />82% confidence</span>
+                          <span className="flex items-center"><Target className="w-4 h-4 mr-1" />82% confidence</span>
                           <span className="flex items-center"><DollarSign className="w-4 h-4 mr-1" />$30M projected</span>
                           <span className="flex items-center"><Users className="w-4 h-4 mr-1" />7.1M reach</span>
                         </div>
