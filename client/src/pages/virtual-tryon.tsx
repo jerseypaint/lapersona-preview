@@ -149,14 +149,6 @@ export default function VirtualTryOn() {
       
       <div className="container mx-auto px-4 py-8">
         <div className="max-w-7xl mx-auto">
-          {/* Header */}
-          <div className="text-center mb-8">
-            <h1 className="text-4xl font-bold mb-4">Virtual Try-On Studio</h1>
-            <p className="text-xl text-gray-600 max-w-2xl mx-auto">
-              Experience the future of luxury shopping with AI-powered virtual fitting
-            </p>
-          </div>
-
           <Tabs defaultValue="tryon" className="space-y-8">
             <TabsList className="grid w-full max-w-4xl mx-auto grid-cols-6">
               <TabsTrigger value="tryon">Try-On Studio</TabsTrigger>
