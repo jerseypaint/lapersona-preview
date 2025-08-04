@@ -203,7 +203,16 @@ export default function CreativeDirectorPortfolio() {
               <Plus className="h-4 w-4 mr-2" />
               Submit Work
             </Button>
-            <Button variant="outline" className="border-black text-black hover:bg-black hover:text-white">
+            <Button 
+              variant="outline" 
+              className="border-black text-black hover:bg-black hover:text-white"
+              onClick={() => {
+                toast({
+                  title: "Verification Process",
+                  description: "We'll review your portfolio and contact you within 48 hours about verification status.",
+                });
+              }}
+            >
               <Award className="h-4 w-4 mr-2" />
               Get Verified
             </Button>
@@ -230,7 +239,7 @@ export default function CreativeDirectorPortfolio() {
             </CardHeader>
             <CardContent>
               <div className="text-2xl font-bold">1,892</div>
-              <p className="text-xs text-green-600">+18% from last month</p>
+              <p className="text-xs text-black">+18% from last month</p>
             </CardContent>
           </Card>
 
@@ -252,7 +261,7 @@ export default function CreativeDirectorPortfolio() {
             </CardHeader>
             <CardContent>
               <div className="text-2xl font-bold">$87K</div>
-              <p className="text-xs text-green-600">+12% increase</p>
+              <p className="text-xs text-black">+12% increase</p>
             </CardContent>
           </Card>
         </div>
@@ -335,7 +344,15 @@ export default function CreativeDirectorPortfolio() {
                         <div className="absolute bottom-2 right-2 bg-black/80 text-white px-2 py-1 rounded text-xs">
                           {submission.duration}
                         </div>
-                        <Button className="absolute inset-0 w-full h-full bg-black/20 hover:bg-black/30 opacity-0 hover:opacity-100 transition-opacity">
+                        <Button 
+                          className="absolute inset-0 w-full h-full bg-black/20 hover:bg-black/30 opacity-0 hover:opacity-100 transition-opacity"
+                          onClick={() => {
+                            toast({
+                              title: "Playing Video",
+                              description: `Opening video player for "${submission.title}"`,
+                            });
+                          }}
+                        >
                           <Play className="h-12 w-12 text-white" />
                         </Button>
                       </div>
@@ -387,7 +404,7 @@ export default function CreativeDirectorPortfolio() {
                           <div className="flex items-center gap-2">
                             <h3 className="font-semibold">{submission.director}</h3>
                             {submission.verified && (
-                              <CheckCircle className="h-4 w-4 text-blue-600" />
+                              <CheckCircle className="h-4 w-4 text-black" />
                             )}
                           </div>
                           <p className="text-sm text-gray-500">{submission.createdAt}</p>
@@ -516,10 +533,26 @@ export default function CreativeDirectorPortfolio() {
                     )}
 
                     <div className="flex gap-2 mt-4">
-                      <Button className="flex-1 bg-black hover:bg-gray-800">
+                      <Button 
+                        className="flex-1 bg-black hover:bg-gray-800"
+                        onClick={() => {
+                          toast({
+                            title: "Viewing Details",
+                            description: `Opening detailed view for "${submission.title}"`,
+                          });
+                        }}
+                      >
                         View Details
                       </Button>
-                      <Button variant="outline">
+                      <Button 
+                        variant="outline"
+                        onClick={() => {
+                          toast({
+                            title: "Added to Favorites",
+                            description: "This submission has been saved to your favorites.",
+                          });
+                        }}
+                      >
                         <Heart className="h-4 w-4" />
                       </Button>
                     </div>
@@ -595,7 +628,15 @@ export default function CreativeDirectorPortfolio() {
                   />
                 </div>
 
-                <Button className="bg-black hover:bg-gray-800">
+                <Button 
+                  className="bg-black hover:bg-gray-800"
+                  onClick={() => {
+                    toast({
+                      title: "Profile Updated",
+                      description: "Your creative director profile has been successfully updated.",
+                    });
+                  }}
+                >
                   Update Profile
                 </Button>
               </CardContent>
@@ -629,8 +670,8 @@ export default function CreativeDirectorPortfolio() {
               <CardContent className="space-y-6">
                 <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
                   <div className="text-center">
-                    <div className="w-16 h-16 bg-purple-100 dark:bg-purple-900 rounded-full flex items-center justify-center mx-auto mb-3">
-                      <Eye className="h-8 w-8 text-purple-600" />
+                    <div className="w-16 h-16 bg-black rounded-full flex items-center justify-center mx-auto mb-3">
+                      <Eye className="h-8 w-8 text-white" />
                     </div>
                     <h4 className="font-semibold mb-2">Browse Portfolios</h4>
                     <p className="text-sm text-gray-600 dark:text-gray-400">
@@ -639,8 +680,8 @@ export default function CreativeDirectorPortfolio() {
                   </div>
 
                   <div className="text-center">
-                    <div className="w-16 h-16 bg-green-100 dark:bg-green-900 rounded-full flex items-center justify-center mx-auto mb-3">
-                      <CheckCircle className="h-8 w-8 text-green-600" />
+                    <div className="w-16 h-16 bg-white border-2 border-black rounded-full flex items-center justify-center mx-auto mb-3">
+                      <CheckCircle className="h-8 w-8 text-black" />
                     </div>
                     <h4 className="font-semibold mb-2">Review & Shortlist</h4>
                     <p className="text-sm text-gray-600 dark:text-gray-400">
@@ -649,8 +690,8 @@ export default function CreativeDirectorPortfolio() {
                   </div>
 
                   <div className="text-center">
-                    <div className="w-16 h-16 bg-blue-100 dark:bg-blue-900 rounded-full flex items-center justify-center mx-auto mb-3">
-                      <Briefcase className="h-8 w-8 text-blue-600" />
+                    <div className="w-16 h-16 bg-black rounded-full flex items-center justify-center mx-auto mb-3">
+                      <Briefcase className="h-8 w-8 text-white" />
                     </div>
                     <h4 className="font-semibold mb-2">Hire Directly</h4>
                     <p className="text-sm text-gray-600 dark:text-gray-400">
@@ -663,30 +704,39 @@ export default function CreativeDirectorPortfolio() {
                   <h4 className="font-semibold mb-3">Benefits for Brands:</h4>
                   <ul className="space-y-2 text-sm">
                     <li className="flex items-start gap-2">
-                      <CheckCircle className="h-4 w-4 text-green-600 mt-0.5" />
+                      <CheckCircle className="h-4 w-4 text-black mt-0.5" />
                       <span>Access to global creative talent pool</span>
                     </li>
                     <li className="flex items-start gap-2">
-                      <CheckCircle className="h-4 w-4 text-green-600 mt-0.5" />
+                      <CheckCircle className="h-4 w-4 text-black mt-0.5" />
                       <span>Verified portfolios and credentials</span>
                     </li>
                     <li className="flex items-start gap-2">
-                      <CheckCircle className="h-4 w-4 text-green-600 mt-0.5" />
+                      <CheckCircle className="h-4 w-4 text-black mt-0.5" />
                       <span>Direct communication with creators</span>
                     </li>
                     <li className="flex items-start gap-2">
-                      <CheckCircle className="h-4 w-4 text-green-600 mt-0.5" />
+                      <CheckCircle className="h-4 w-4 text-black mt-0.5" />
                       <span>Secure collaboration tools</span>
                     </li>
                     <li className="flex items-start gap-2">
-                      <CheckCircle className="h-4 w-4 text-green-600 mt-0.5" />
+                      <CheckCircle className="h-4 w-4 text-black mt-0.5" />
                       <span>Budget-matched recommendations</span>
                     </li>
                   </ul>
                 </div>
 
                 <div className="text-center">
-                  <Button className="bg-black hover:bg-gray-800">
+                  <Button 
+                    className="bg-black hover:bg-gray-800"
+                    onClick={() => {
+                      setSelectedTab('browse');
+                      toast({
+                        title: "Browsing Directors",
+                        description: "Switched to director browsing view. Start exploring creative portfolios.",
+                      });
+                    }}
+                  >
                     Start Browsing Directors
                   </Button>
                 </div>
@@ -930,14 +980,14 @@ export default function CreativeDirectorPortfolio() {
                   </div>
                 </div>
 
-                <div className="p-4 bg-blue-50 dark:bg-blue-900/20 rounded-lg">
+                <div className="p-4 bg-black rounded-lg">
                   <div className="flex items-start gap-3">
-                    <AlertCircle className="h-5 w-5 text-blue-600 mt-0.5" />
+                    <AlertCircle className="h-5 w-5 text-white mt-0.5" />
                     <div className="text-sm">
-                      <p className="font-medium text-blue-900 dark:text-blue-100 mb-1">
+                      <p className="font-medium text-white mb-1">
                         Submission Guidelines
                       </p>
-                      <p className="text-blue-700 dark:text-blue-300">
+                      <p className="text-gray-300">
                         Ensure all work is original and you have rights to showcase it. 
                         Brands will review submissions within 48-72 hours.
                       </p>
