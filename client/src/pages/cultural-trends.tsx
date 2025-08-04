@@ -50,7 +50,8 @@ import {
   TrendingDown,
   Upload,
   Save,
-  MessageCircle
+  MessageCircle,
+  Bell
 } from "lucide-react";
 
 export default function CulturalTrends() {
@@ -69,6 +70,9 @@ export default function CulturalTrends() {
   const [showShareModal, setShowShareModal] = useState(false);
   const [sharedTrends, setSharedTrends] = useState<string[]>([]);
   const [shareCount, setShareCount] = useState(0);
+  const [showCommunityModal, setShowCommunityModal] = useState(false);
+  const [selectedSubculture, setSelectedSubculture] = useState<any>(null);
+  const [joinedCommunities, setJoinedCommunities] = useState<string[]>([]);
 
   // Simulate real-time data updates
   useEffect(() => {
@@ -399,6 +403,24 @@ export default function CulturalTrends() {
     // Track sharing
     setSharedTrends(prev => [...prev, currentTrend?.id || '']);
     setShareCount(prev => prev + 1);
+  };
+
+  const handleJoinCommunity = (subculture: any) => {
+    setSelectedSubculture(subculture);
+    setShowCommunityModal(true);
+  };
+
+  const confirmJoinCommunity = () => {
+    if (selectedSubculture) {
+      setJoinedCommunities(prev => [...prev, selectedSubculture.name]);
+      setShowCommunityModal(false);
+      
+      // Simulate community growth
+      const newCommunitySize = selectedSubculture.community.replace(/[^\d.]/g, '');
+      const numericSize = parseFloat(newCommunitySize);
+      const newSize = numericSize + 0.1;
+      selectedSubculture.community = `${newSize.toFixed(1)}K`;
+    }
   };
 
   const challengeDetails = {
@@ -918,9 +940,16 @@ export default function CulturalTrends() {
                               </div>
                             </div>
 
-                            <Button className="w-full bg-purple-600 text-white">
+                            <Button 
+                              className={`w-full ${
+                                joinedCommunities.includes(subculture.name) 
+                                  ? 'bg-green-600 text-white' 
+                                  : 'bg-purple-600 text-white'
+                              }`}
+                              onClick={() => handleJoinCommunity(subculture)}
+                            >
                               <Users className="h-4 w-4 mr-2" />
-                              Join Community
+                              {joinedCommunities.includes(subculture.name) ? 'Community Member' : 'Join Community'}
                             </Button>
                           </div>
                         </div>
@@ -1987,6 +2016,326 @@ export default function CulturalTrends() {
                     <Camera className="h-4 w-4 mr-2" />
                     Copy Link
                   </Button>
+                </div>
+              </div>
+            </div>
+          </div>
+        )}
+
+        {/* Join Community Modal */}
+        {showCommunityModal && selectedSubculture && (
+          <div className="fixed inset-0 bg-black bg-opacity-50 flex items-center justify-center z-50 p-4">
+            <div className="bg-white rounded-xl max-w-4xl w-full max-h-[90vh] overflow-y-auto">
+              <div className="p-6">
+                {/* Modal Header */}
+                <div className="flex items-start justify-between mb-6">
+                  <div>
+                    <h2 className="text-2xl font-bold mb-2">Join {selectedSubculture.name} Community</h2>
+                    <div className="flex items-center gap-4 text-sm text-gray-600">
+                      <div className="flex items-center">
+                        <Users className="h-4 w-4 mr-1" />
+                        {selectedSubculture.community} members
+                      </div>
+                      <div className="flex items-center">
+                        <MapPin className="h-4 w-4 mr-1" />
+                        {selectedSubculture.geography}
+                      </div>
+                      <Badge className="bg-purple-100 text-purple-700">
+                        {selectedSubculture.growth} growth
+                      </Badge>
+                    </div>
+                  </div>
+                  <Button 
+                    variant="outline" 
+                    size="sm"
+                    onClick={() => setShowCommunityModal(false)}
+                  >
+                    ✕
+                  </Button>
+                </div>
+
+                <div className="grid grid-cols-1 lg:grid-cols-3 gap-6">
+                  {/* Community Overview */}
+                  <div className="lg:col-span-2 space-y-6">
+                    <Card>
+                      <CardHeader>
+                        <CardTitle className="flex items-center">
+                          <Compass className="h-5 w-5 mr-2" />
+                          Community Overview
+                        </CardTitle>
+                      </CardHeader>
+                      <CardContent>
+                        <p className="text-gray-700 mb-4">{selectedSubculture.description}</p>
+                        
+                        <div className="space-y-4">
+                          <div>
+                            <h4 className="font-medium mb-2">Style Elements</h4>
+                            <div className="flex flex-wrap gap-2">
+                              {selectedSubculture.keyElements.map((element, index) => (
+                                <Badge key={index} variant="outline" className="text-sm">
+                                  {element}
+                                </Badge>
+                              ))}
+                            </div>
+                          </div>
+
+                          <div>
+                            <h4 className="font-medium mb-2">Active Platforms</h4>
+                            <div className="flex flex-wrap gap-2">
+                              {selectedSubculture.platforms.map((platform, index) => (
+                                <Badge key={index} className="bg-blue-100 text-blue-700 text-sm">
+                                  {platform}
+                                </Badge>
+                              ))}
+                            </div>
+                          </div>
+
+                          <div>
+                            <h4 className="font-medium mb-2">Demographics</h4>
+                            <div className="grid grid-cols-2 gap-4 text-sm">
+                              <div>
+                                <span className="text-gray-600">Age Group:</span>
+                                <div className="font-medium">{selectedSubculture.ageGroup}</div>
+                              </div>
+                              <div>
+                                <span className="text-gray-600">Primary Location:</span>
+                                <div className="font-medium">{selectedSubculture.geography}</div>
+                              </div>
+                            </div>
+                          </div>
+                        </div>
+                      </CardContent>
+                    </Card>
+
+                    <Card>
+                      <CardHeader>
+                        <CardTitle className="flex items-center">
+                          <MessageCircle className="h-5 w-5 mr-2" />
+                          Community Guidelines
+                        </CardTitle>
+                      </CardHeader>
+                      <CardContent>
+                        <div className="space-y-3">
+                          <div className="flex items-start gap-2">
+                            <div className="text-green-500 mt-1">✓</div>
+                            <p className="text-sm text-gray-700">Share authentic content that represents the subculture aesthetic</p>
+                          </div>
+                          <div className="flex items-start gap-2">
+                            <div className="text-green-500 mt-1">✓</div>
+                            <p className="text-sm text-gray-700">Support emerging creators and independent brands</p>
+                          </div>
+                          <div className="flex items-start gap-2">
+                            <div className="text-green-500 mt-1">✓</div>
+                            <p className="text-sm text-gray-700">Engage respectfully with diverse style interpretations</p>
+                          </div>
+                          <div className="flex items-start gap-2">
+                            <div className="text-green-500 mt-1">✓</div>
+                            <p className="text-sm text-gray-700">Credit original creators and sources when sharing content</p>
+                          </div>
+                          <div className="flex items-start gap-2">
+                            <div className="text-green-500 mt-1">✓</div>
+                            <p className="text-sm text-gray-700">Contribute to discussions about fashion evolution and cultural impact</p>
+                          </div>
+                        </div>
+                      </CardContent>
+                    </Card>
+
+                    <Card>
+                      <CardHeader>
+                        <CardTitle className="flex items-center">
+                          <Activity className="h-5 w-5 mr-2" />
+                          Community Activities
+                        </CardTitle>
+                      </CardHeader>
+                      <CardContent>
+                        <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
+                          <div className="space-y-2">
+                            <h4 className="font-medium text-sm">Weekly Events</h4>
+                            <div className="text-sm text-gray-600 space-y-1">
+                              <div>• Style Challenge Mondays</div>
+                              <div>• Thrift Find Wednesdays</div>
+                              <div>• Creator Spotlight Fridays</div>
+                            </div>
+                          </div>
+                          <div className="space-y-2">
+                            <h4 className="font-medium text-sm">Monthly Features</h4>
+                            <div className="text-sm text-gray-600 space-y-1">
+                              <div>• Brand Collaboration Spotlights</div>
+                              <div>• Community Style Reviews</div>
+                              <div>• Underground Fashion Reports</div>
+                            </div>
+                          </div>
+                        </div>
+                      </CardContent>
+                    </Card>
+                  </div>
+
+                  {/* Community Benefits & Actions */}
+                  <div className="space-y-6">
+                    <Card>
+                      <CardHeader>
+                        <CardTitle className="flex items-center">
+                          <Star className="h-5 w-5 mr-2" />
+                          Member Benefits
+                        </CardTitle>
+                      </CardHeader>
+                      <CardContent>
+                        <div className="space-y-3">
+                          <div className="flex items-start gap-2">
+                            <div className="text-purple-500 mt-1">🎨</div>
+                            <div>
+                              <p className="text-sm font-medium">Exclusive Content Access</p>
+                              <p className="text-xs text-gray-600">Early access to emerging trends and underground brands</p>
+                            </div>
+                          </div>
+                          <div className="flex items-start gap-2">
+                            <div className="text-blue-500 mt-1">🤝</div>
+                            <div>
+                              <p className="text-sm font-medium">Brand Collaborations</p>
+                              <p className="text-xs text-gray-600">Connect with like-minded creators and independent brands</p>
+                            </div>
+                          </div>
+                          <div className="flex items-start gap-2">
+                            <div className="text-green-500 mt-1">💡</div>
+                            <div>
+                              <p className="text-sm font-medium">Style Mentorship</p>
+                              <p className="text-xs text-gray-600">Learn from established community members</p>
+                            </div>
+                          </div>
+                          <div className="flex items-start gap-2">
+                            <div className="text-yellow-500 mt-1">🏆</div>
+                            <div>
+                              <p className="text-sm font-medium">Recognition Program</p>
+                              <p className="text-xs text-gray-600">Earn badges and featured placements</p>
+                            </div>
+                          </div>
+                        </div>
+                      </CardContent>
+                    </Card>
+
+                    <Card>
+                      <CardHeader>
+                        <CardTitle className="flex items-center">
+                          <TrendingUp className="h-5 w-5 mr-2" />
+                          Community Stats
+                        </CardTitle>
+                      </CardHeader>
+                      <CardContent>
+                        <div className="space-y-3 text-sm">
+                          <div className="flex justify-between">
+                            <span className="text-gray-600">Active Members:</span>
+                            <span className="font-medium">{selectedSubculture.community}</span>
+                          </div>
+                          <div className="flex justify-between">
+                            <span className="text-gray-600">Growth Rate:</span>
+                            <span className="font-medium text-green-600">{selectedSubculture.growth}</span>
+                          </div>
+                          <div className="flex justify-between">
+                            <span className="text-gray-600">Weekly Posts:</span>
+                            <span className="font-medium">2.4K+</span>
+                          </div>
+                          <div className="flex justify-between">
+                            <span className="text-gray-600">Avg Engagement:</span>
+                            <span className="font-medium">87%</span>
+                          </div>
+                        </div>
+                      </CardContent>
+                    </Card>
+
+                    <Card className="bg-gradient-to-r from-purple-50 to-blue-50">
+                      <CardContent className="p-4">
+                        <div className="text-center mb-4">
+                          <div className="text-3xl mb-2">🌟</div>
+                          <h3 className="font-bold mb-1">Ready to Join?</h3>
+                          <p className="text-sm text-gray-600">
+                            Become part of the {selectedSubculture.name} movement
+                          </p>
+                        </div>
+                        
+                        <div className="space-y-3">
+                          <Button 
+                            className="w-full bg-purple-600 text-white"
+                            onClick={confirmJoinCommunity}
+                          >
+                            <Users className="h-4 w-4 mr-2" />
+                            Join Community
+                          </Button>
+                          
+                          <div className="grid grid-cols-2 gap-2">
+                            <Button variant="outline" size="sm">
+                              <Eye className="h-4 w-4 mr-1" />
+                              Preview
+                            </Button>
+                            <Button variant="outline" size="sm">
+                              <Share2 className="h-4 w-4 mr-1" />
+                              Share
+                            </Button>
+                          </div>
+                        </div>
+                      </CardContent>
+                    </Card>
+
+                    <Card>
+                      <CardHeader>
+                        <CardTitle className="flex items-center">
+                          <Rocket className="h-5 w-5 mr-2" />
+                          Quick Actions
+                        </CardTitle>
+                      </CardHeader>
+                      <CardContent className="space-y-2">
+                        <Button variant="outline" className="w-full justify-start text-sm">
+                          <Camera className="h-4 w-4 mr-2" />
+                          Upload Your Style
+                        </Button>
+                        
+                        <Button variant="outline" className="w-full justify-start text-sm">
+                          <MessageCircle className="h-4 w-4 mr-2" />
+                          Join Chat Room
+                        </Button>
+                        
+                        <Button variant="outline" className="w-full justify-start text-sm">
+                          <Bookmark className="h-4 w-4 mr-2" />
+                          Save Community
+                        </Button>
+                        
+                        <Button variant="outline" className="w-full justify-start text-sm">
+                          <Bell className="h-4 w-4 mr-2" />
+                          Enable Notifications
+                        </Button>
+                      </CardContent>
+                    </Card>
+                  </div>
+                </div>
+
+                {/* Community Engagement Preview */}
+                <div className="mt-6 bg-gray-50 rounded-lg p-4">
+                  <h3 className="font-medium mb-3">Recent Community Highlights</h3>
+                  <div className="grid grid-cols-1 md:grid-cols-3 gap-3">
+                    <div className="bg-white rounded p-3 text-sm">
+                      <div className="font-medium mb-1">@stylerebel_23</div>
+                      <p className="text-gray-600 text-xs">"Just dropped my latest {selectedSubculture.name} look! Love this community's creativity 🔥"</p>
+                      <div className="flex items-center gap-2 mt-2 text-xs text-gray-500">
+                        <Heart className="h-3 w-3" /> 247
+                        <MessageCircle className="h-3 w-3" /> 18
+                      </div>
+                    </div>
+                    <div className="bg-white rounded p-3 text-sm">
+                      <div className="font-medium mb-1">@underground_fashion</div>
+                      <p className="text-gray-600 text-xs">"Weekly challenge submissions are incredible! The creativity in this space is unmatched ✨"</p>
+                      <div className="flex items-center gap-2 mt-2 text-xs text-gray-500">
+                        <Heart className="h-3 w-3" /> 189
+                        <MessageCircle className="h-3 w-3" /> 32
+                      </div>
+                    </div>
+                    <div className="bg-white rounded p-3 text-sm">
+                      <div className="font-medium mb-1">@neo_aesthetic</div>
+                      <p className="text-gray-600 text-xs">"Found my style tribe! Thanks for the warm welcome, excited to contribute 💜"</p>
+                      <div className="flex items-center gap-2 mt-2 text-xs text-gray-500">
+                        <Heart className="h-3 w-3" /> 156
+                        <MessageCircle className="h-3 w-3" /> 24
+                      </div>
+                    </div>
+                  </div>
                 </div>
               </div>
             </div>
