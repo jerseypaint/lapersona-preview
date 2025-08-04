@@ -49,6 +49,7 @@ export default function MyCreatorProfile() {
   const [showLiveStreamDialog, setShowLiveStreamDialog] = useState(false);
   const [showTokenManagement, setShowTokenManagement] = useState(false);
   const [showJoinChallenge, setShowJoinChallenge] = useState(false);
+  const [showCreatePost, setShowCreatePost] = useState(false);
   const [selectedChallenge, setSelectedChallenge] = useState<any>(null);
   const [showCreateRoom, setShowCreateRoom] = useState(false);
   const [showSupportProject, setShowSupportProject] = useState(false);
@@ -643,10 +644,7 @@ export default function MyCreatorProfile() {
               </div>
               <div className="text-center mt-8">
                 <Button 
-                  onClick={() => {
-                    setCreateType("post");
-                    setShowCreateDialog(true);
-                  }}
+                  onClick={() => setShowCreatePost(true)}
                   className="bg-black hover:bg-gray-800 text-white"
                 >
                   <Plus className="h-4 w-4 mr-2" />
@@ -4902,6 +4900,292 @@ export default function MyCreatorProfile() {
                 >
                   <Radio className="h-4 w-4 mr-2" />
                   Go Live Now
+                </Button>
+              </div>
+            </div>
+          </div>
+        </DialogContent>
+      </Dialog>
+
+      {/* Create Post Dialog */}
+      <Dialog open={showCreatePost} onOpenChange={setShowCreatePost}>
+        <DialogContent className="bg-white border-2 border-black max-w-4xl max-h-[90vh] overflow-y-auto">
+          <DialogHeader>
+            <DialogTitle className="text-2xl font-bold flex items-center gap-3">
+              <div className="p-2 bg-black rounded-lg">
+                <FileText className="h-6 w-6 text-white" />
+              </div>
+              Create New Post
+            </DialogTitle>
+          </DialogHeader>
+
+          <div className="space-y-6 mt-6">
+            {/* Post Type Selection */}
+            <div>
+              <Label className="text-base font-medium mb-3 block">Post Type</Label>
+              <div className="grid grid-cols-2 md:grid-cols-4 gap-3">
+                <Button variant="outline" className="border-2 border-black h-auto p-4 flex flex-col items-center space-y-2">
+                  <Image className="h-6 w-6" />
+                  <span className="text-sm font-medium">Photo</span>
+                </Button>
+                <Button variant="outline" className="border-2 border-black h-auto p-4 flex flex-col items-center space-y-2">
+                  <Video className="h-6 w-6" />
+                  <span className="text-sm font-medium">Video</span>
+                </Button>
+                <Button variant="outline" className="border-2 border-black h-auto p-4 flex flex-col items-center space-y-2">
+                  <FileText className="h-6 w-6" />
+                  <span className="text-sm font-medium">Text</span>
+                </Button>
+                <Button variant="outline" className="border-2 border-black h-auto p-4 flex flex-col items-center space-y-2">
+                  <Layers className="h-6 w-6" />
+                  <span className="text-sm font-medium">Carousel</span>
+                </Button>
+              </div>
+            </div>
+
+            {/* Content Upload */}
+            <div className="grid grid-cols-1 lg:grid-cols-2 gap-6">
+              <div>
+                <Label className="text-base font-medium">Media Content</Label>
+                <div className="mt-3 border-2 border-dashed border-black rounded-lg p-8 text-center">
+                  <div className="flex flex-col items-center space-y-3">
+                    <div className="p-3 bg-gray-100 rounded-full">
+                      <Upload className="h-8 w-8 text-gray-600" />
+                    </div>
+                    <div>
+                      <p className="text-sm font-medium">Upload your content</p>
+                      <p className="text-xs text-gray-600 mt-1">Drag & drop or click to browse</p>
+                    </div>
+                    <div className="flex gap-2 text-xs text-gray-500">
+                      <span>JPG, PNG, MP4</span>
+                      <span>•</span>
+                      <span>Max 50MB</span>
+                    </div>
+                  </div>
+                </div>
+                
+                {/* Media Preview */}
+                <div className="mt-4 bg-gray-50 rounded-lg p-4">
+                  <h4 className="text-sm font-medium mb-3">Preview</h4>
+                  <div className="bg-white rounded border aspect-video flex items-center justify-center">
+                    <div className="text-center text-gray-400">
+                      <Image className="h-12 w-12 mx-auto mb-2 opacity-50" />
+                      <p className="text-sm">Content preview will appear here</p>
+                    </div>
+                  </div>
+                </div>
+              </div>
+
+              <div className="space-y-4">
+                {/* Post Caption */}
+                <div>
+                  <Label className="text-sm font-medium">Caption</Label>
+                  <Textarea
+                    placeholder="Share your thoughts, style tips, or behind-the-scenes story..."
+                    className="bg-white border-2 border-black text-black mt-2 min-h-[120px]"
+                    defaultValue="Just dropped my latest fashion haul! 🛍️ These pieces are giving me major vintage vibes and I'm absolutely obsessed. What do you think of this color palette? 
+
+#FashionHaul #VintageStyle #OOTD #StyleInspo"
+                  />
+                  <div className="flex justify-between items-center mt-2">
+                    <div className="flex gap-2 text-xs">
+                      <Button variant="ghost" size="sm" className="h-6 px-2">
+                        <Hash className="h-3 w-3 mr-1" />
+                        Add hashtags
+                      </Button>
+                      <Button variant="ghost" size="sm" className="h-6 px-2">
+                        <AtSign className="h-3 w-3 mr-1" />
+                        Mention
+                      </Button>
+                      <Button variant="ghost" size="sm" className="h-6 px-2">
+                        <MapPin className="h-3 w-3 mr-1" />
+                        Location
+                      </Button>
+                    </div>
+                    <span className="text-xs text-gray-500">280/2200</span>
+                  </div>
+                </div>
+
+                {/* Product Tags */}
+                <div>
+                  <Label className="text-sm font-medium">Tag Products</Label>
+                  <div className="mt-2 space-y-2">
+                    <div className="flex items-center gap-2 p-3 bg-gray-50 rounded-lg">
+                      <div className="w-10 h-10 bg-gray-200 rounded"></div>
+                      <div className="flex-1">
+                        <p className="text-sm font-medium">Vintage Denim Jacket</p>
+                        <p className="text-xs text-gray-600">$89.00 • Available in shop</p>
+                      </div>
+                      <Button size="sm" variant="ghost">
+                        <X className="h-4 w-4" />
+                      </Button>
+                    </div>
+                    <Button variant="outline" className="w-full border-2 border-black" size="sm">
+                      <Plus className="h-4 w-4 mr-2" />
+                      Add Product
+                    </Button>
+                  </div>
+                </div>
+
+                {/* Post Settings */}
+                <div>
+                  <Label className="text-sm font-medium">Post Settings</Label>
+                  <div className="mt-2 space-y-3">
+                    <div className="flex items-center justify-between">
+                      <div>
+                        <p className="text-sm font-medium">Allow comments</p>
+                        <p className="text-xs text-gray-600">Let followers engage with your post</p>
+                      </div>
+                      <input type="checkbox" defaultChecked className="rounded border-black" />
+                    </div>
+                    <div className="flex items-center justify-between">
+                      <div>
+                        <p className="text-sm font-medium">Enable shopping</p>
+                        <p className="text-xs text-gray-600">Show product tags and links</p>
+                      </div>
+                      <input type="checkbox" defaultChecked className="rounded border-black" />
+                    </div>
+                    <div className="flex items-center justify-between">
+                      <div>
+                        <p className="text-sm font-medium">Add to story</p>
+                        <p className="text-xs text-gray-600">Also share as a 24-hour story</p>
+                      </div>
+                      <input type="checkbox" className="rounded border-black" />
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            {/* Audience & Scheduling */}
+            <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
+              <div>
+                <Label className="text-base font-medium">Audience</Label>
+                <div className="mt-3 space-y-3">
+                  <div className="flex items-center space-x-2">
+                    <input type="radio" name="audience" value="public" defaultChecked className="rounded-full border-black" />
+                    <div>
+                      <span className="text-sm font-medium">Public</span>
+                      <p className="text-xs text-gray-600">Everyone can see this post</p>
+                    </div>
+                  </div>
+                  <div className="flex items-center space-x-2">
+                    <input type="radio" name="audience" value="followers" className="rounded-full border-black" />
+                    <div>
+                      <span className="text-sm font-medium">Followers Only</span>
+                      <p className="text-xs text-gray-600">Only your followers can see this</p>
+                    </div>
+                  </div>
+                  <div className="flex items-center space-x-2">
+                    <input type="radio" name="audience" value="premium" className="rounded-full border-black" />
+                    <div>
+                      <span className="text-sm font-medium">Premium Members</span>
+                      <p className="text-xs text-gray-600">Token holders and subscribers only</p>
+                    </div>
+                  </div>
+                </div>
+              </div>
+
+              <div>
+                <Label className="text-base font-medium">Publishing</Label>
+                <div className="mt-3 space-y-3">
+                  <div className="flex items-center space-x-2">
+                    <input type="radio" name="publishing" value="now" defaultChecked className="rounded-full border-black" />
+                    <span className="text-sm font-medium">Publish now</span>
+                  </div>
+                  <div className="flex items-center space-x-2">
+                    <input type="radio" name="publishing" value="schedule" className="rounded-full border-black" />
+                    <span className="text-sm font-medium">Schedule for later</span>
+                  </div>
+                  <div className="ml-6 space-y-2">
+                    <Input 
+                      type="date" 
+                      className="border-2 border-black" 
+                      defaultValue="2024-06-25"
+                    />
+                    <Input 
+                      type="time" 
+                      className="border-2 border-black" 
+                      defaultValue="15:30"
+                    />
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            {/* Post Analytics Preview */}
+            <div className="bg-gradient-to-r from-blue-50 to-purple-50 p-4 rounded-lg border-2 border-blue-200">
+              <h4 className="font-bold text-blue-800 mb-3 flex items-center">
+                <BarChart3 className="h-4 w-4 mr-2" />
+                Expected Performance
+              </h4>
+              <div className="grid grid-cols-3 gap-4 text-center">
+                <div>
+                  <p className="text-lg font-bold text-blue-700">2,500+</p>
+                  <p className="text-xs text-blue-600">Estimated reach</p>
+                </div>
+                <div>
+                  <p className="text-lg font-bold text-blue-700">180+</p>
+                  <p className="text-xs text-blue-600">Expected likes</p>
+                </div>
+                <div>
+                  <p className="text-lg font-bold text-blue-700">25+</p>
+                  <p className="text-xs text-blue-600">Predicted comments</p>
+                </div>
+              </div>
+            </div>
+
+            {/* AI Content Suggestions */}
+            <div className="bg-gray-50 p-4 rounded-lg border-2 border-gray-200">
+              <h4 className="font-bold mb-3 flex items-center">
+                <Sparkles className="h-4 w-4 mr-2" />
+                AI Content Suggestions
+              </h4>
+              <div className="space-y-2 text-sm">
+                <div className="flex items-center gap-2">
+                  <div className="w-2 h-2 bg-green-500 rounded-full"></div>
+                  <span>Consider adding trending hashtags: #SustainableFashion #ThriftFind</span>
+                </div>
+                <div className="flex items-center gap-2">
+                  <div className="w-2 h-2 bg-yellow-500 rounded-full"></div>
+                  <span>Best posting time for your audience: 3:00 PM - 5:00 PM</span>
+                </div>
+                <div className="flex items-center gap-2">
+                  <div className="w-2 h-2 bg-blue-500 rounded-full"></div>
+                  <span>Similar posts perform 23% better with product tags</span>
+                </div>
+              </div>
+            </div>
+
+            {/* Action Buttons */}
+            <div className="flex justify-between items-center pt-4 border-t-2 border-black">
+              <div className="flex gap-2">
+                <Button variant="outline" className="border-2 border-black">
+                  <Save className="h-4 w-4 mr-2" />
+                  Save Draft
+                </Button>
+                <Button variant="outline" className="border-2 border-black">
+                  <Eye className="h-4 w-4 mr-2" />
+                  Preview
+                </Button>
+              </div>
+              
+              <div className="flex gap-3">
+                <Button variant="outline" onClick={() => setShowCreatePost(false)} className="border-2 border-black">
+                  Cancel
+                </Button>
+                <Button 
+                  onClick={() => {
+                    toast({
+                      title: "📸 Post Created!",
+                      description: "Your post has been published successfully.",
+                    });
+                    setShowCreatePost(false);
+                  }}
+                  className="bg-black hover:bg-gray-800 text-white"
+                >
+                  <Send className="h-4 w-4 mr-2" />
+                  Publish Post
                 </Button>
               </div>
             </div>
