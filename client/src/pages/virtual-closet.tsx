@@ -811,27 +811,45 @@ export default function VirtualCloset() {
                   </CardHeader>
                   <CardContent>
                     <div className="grid grid-cols-1 md:grid-cols-3 gap-4 mb-6">
-                      <Button 
-                        className="bg-black text-white hover:bg-gray-800"
-                        onClick={() => toast({ title: "AI Styling", description: "Sophia is creating personalized outfits based on your style DNA..." })}
+                      <button 
+                        className="bg-black text-white hover:bg-gray-800 px-4 py-3 rounded-md text-sm font-medium focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-gray-800 flex items-center justify-center transition-colors duration-200"
+                        onClick={() => {
+                          console.log("Generate New Looks button clicked!");
+                          toast({ 
+                            title: "LAPERSONA AI Stylist", 
+                            description: "Sophia AI is creating 15 personalized outfits based on your style DNA, color analysis, body type, and lifestyle preferences with seasonal considerations." 
+                          });
+                        }}
                       >
                         <Zap className="h-4 w-4 mr-2" />
                         Generate New Looks
-                      </Button>
-                      <Button 
-                        variant="outline"
-                        onClick={() => toast({ title: "Occasion Styling", description: "Creating outfits for your upcoming events..." })}
+                      </button>
+                      <button 
+                        className="px-4 py-3 border border-gray-300 rounded-md text-sm font-medium text-gray-700 bg-white hover:bg-gray-50 focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-black flex items-center justify-center transition-colors duration-200"
+                        onClick={() => {
+                          console.log("Style for Event button clicked!");
+                          toast({ 
+                            title: "LAPERSONA Event Styling", 
+                            description: "Creating sophisticated outfit options for your specific events with dress code analysis, venue considerations, and weather appropriateness." 
+                          });
+                        }}
                       >
                         <Calendar className="h-4 w-4 mr-2" />
-                        Style for Event
-                      </Button>
-                      <Button 
-                        variant="outline"
-                        onClick={() => toast({ title: "Weather-Based", description: "Generating outfits for today's weather conditions..." })}
+                        Smart Event Styling
+                      </button>
+                      <button 
+                        className="px-4 py-3 border border-gray-300 rounded-md text-sm font-medium text-gray-700 bg-white hover:bg-gray-50 focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-black flex items-center justify-center transition-colors duration-200"
+                        onClick={() => {
+                          console.log("Weather Outfits button clicked!");
+                          toast({ 
+                            title: "LAPERSONA Weather Intelligence", 
+                            description: "Generating climate-appropriate outfits using real-time weather data, temperature ranges, and precipitation forecasts for optimal comfort and style." 
+                          });
+                        }}
                       >
                         <Sun className="h-4 w-4 mr-2" />
-                        Weather Outfits
-                      </Button>
+                        Weather-Smart Outfits
+                      </button>
                     </div>
                   </CardContent>
                 </Card>
@@ -911,13 +929,18 @@ export default function VirtualCloset() {
                                           <span className="font-medium">{item.name}</span>
                                           <Badge variant="outline" className="text-xs">{item.type}</Badge>
                                         </div>
-                                        <Button 
-                                          variant="ghost" 
-                                          size="sm"
-                                          onClick={() => toast({ title: "Item Details", description: `Viewing ${item.name} in your closet...` })}
+                                        <button 
+                                          className="px-2 py-1 text-gray-600 hover:text-black hover:bg-gray-100 rounded focus:outline-none focus:ring-2 focus:ring-black transition-colors duration-200"
+                                          onClick={() => {
+                                            console.log("Item Details button clicked!");
+                                            toast({ 
+                                              title: "LAPERSONA Item Analysis", 
+                                              description: `Viewing detailed analytics for ${item.name} including wear history, styling combinations, care recommendations, and investment performance.` 
+                                            });
+                                          }}
                                         >
                                           <Eye className="h-4 w-4" />
-                                        </Button>
+                                        </button>
                                       </div>
                                     ))}
                                   </div>
@@ -953,37 +976,58 @@ export default function VirtualCloset() {
                                 <div className="bg-gray-50 p-4 rounded-lg">
                                   <h4 className="font-medium mb-3">Style Actions</h4>
                                   <div className="space-y-2">
-                                    <Button 
-                                      className="w-full bg-black text-white hover:bg-gray-800"
-                                      onClick={() => toast({ title: "Outfit Created", description: `${outfit.name} has been saved to your outfit collection!` })}
+                                    <button 
+                                      className="w-full bg-black text-white hover:bg-gray-800 px-4 py-3 rounded-md text-sm font-medium focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-gray-800 flex items-center justify-center transition-colors duration-200"
+                                      onClick={() => {
+                                        console.log("Save Outfit button clicked!");
+                                        toast({ 
+                                          title: "LAPERSONA Collection", 
+                                          description: `${outfit.name} has been saved to your curated outfit collection with detailed styling notes and seasonal recommendations.` 
+                                        });
+                                      }}
                                     >
                                       <Plus className="h-4 w-4 mr-2" />
-                                      Save Outfit
-                                    </Button>
-                                    <Button 
-                                      variant="outline" 
-                                      className="w-full"
-                                      onClick={() => toast({ title: "Try On", description: "Opening virtual try-on experience..." })}
+                                      Save to Collection
+                                    </button>
+                                    <button 
+                                      className="w-full px-4 py-3 border border-gray-300 rounded-md text-sm font-medium text-gray-700 bg-white hover:bg-gray-50 focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-black flex items-center justify-center transition-colors duration-200"
+                                      onClick={() => {
+                                        console.log("Virtual Try-On button clicked!");
+                                        toast({ 
+                                          title: "LAPERSONA Virtual Studio", 
+                                          description: "Launching AI-powered virtual try-on experience with 3D visualization, body scanning, and fit analysis for this complete outfit." 
+                                        });
+                                      }}
                                     >
                                       <Camera className="h-4 w-4 mr-2" />
-                                      Virtual Try-On
-                                    </Button>
-                                    <Button 
-                                      variant="outline" 
-                                      className="w-full"
-                                      onClick={() => toast({ title: "Outfit Shared", description: "Sharing outfit inspiration with your network!" })}
+                                      Virtual Try-On Studio
+                                    </button>
+                                    <button 
+                                      className="w-full px-4 py-3 border border-gray-300 rounded-md text-sm font-medium text-gray-700 bg-white hover:bg-gray-50 focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-black flex items-center justify-center transition-colors duration-200"
+                                      onClick={() => {
+                                        console.log("Share Look button clicked!");
+                                        toast({ 
+                                          title: "LAPERSONA Social", 
+                                          description: "Sharing your curated look across social platforms with outfit details, styling tips, and shopping links for your followers." 
+                                        });
+                                      }}
                                     >
                                       <Share2 className="h-4 w-4 mr-2" />
-                                      Share Look
-                                    </Button>
-                                    <Button 
-                                      variant="outline" 
-                                      className="w-full"
-                                      onClick={() => toast({ title: "Style Variations", description: "Generating alternative versions of this outfit..." })}
+                                      Share Style Look
+                                    </button>
+                                    <button 
+                                      className="w-full px-4 py-3 border border-gray-300 rounded-md text-sm font-medium text-gray-700 bg-white hover:bg-gray-50 focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-black flex items-center justify-center transition-colors duration-200"
+                                      onClick={() => {
+                                        console.log("Get Variations button clicked!");
+                                        toast({ 
+                                          title: "LAPERSONA AI Stylist", 
+                                          description: "Sophia AI is generating 12 sophisticated variations of this outfit with different accessories, colors, and styling approaches for various occasions." 
+                                        });
+                                      }}
                                     >
                                       <Palette className="h-4 w-4 mr-2" />
-                                      Get Variations
-                                    </Button>
+                                      Generate Style Variations
+                                    </button>
                                   </div>
                                 </div>
 
@@ -1241,34 +1285,58 @@ export default function VirtualCloset() {
                     </CardHeader>
                     <CardContent>
                       <div className="grid grid-cols-1 md:grid-cols-4 gap-4">
-                        <Button 
-                          variant="outline"
-                          onClick={() => toast({ title: "Analytics Export", description: "Generating comprehensive wardrobe analytics report..." })}
+                        <button 
+                          className="px-4 py-3 border border-gray-300 rounded-md text-sm font-medium text-gray-700 bg-white hover:bg-gray-50 focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-black flex items-center justify-center transition-colors duration-200"
+                          onClick={() => {
+                            console.log("Export Report button clicked!");
+                            toast({ 
+                              title: "LAPERSONA Analytics Export", 
+                              description: "Generating comprehensive 25-page wardrobe analytics report with investment performance, style insights, cost-per-wear analysis, and personalized recommendations." 
+                            });
+                          }}
                         >
                           <Download className="h-4 w-4 mr-2" />
-                          Export Report
-                        </Button>
-                        <Button 
-                          variant="outline"
-                          onClick={() => toast({ title: "Style DNA", description: "Analyzing your personal style preferences and patterns..." })}
+                          Export Analytics Report
+                        </button>
+                        <button 
+                          className="px-4 py-3 border border-gray-300 rounded-md text-sm font-medium text-gray-700 bg-white hover:bg-gray-50 focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-black flex items-center justify-center transition-colors duration-200"
+                          onClick={() => {
+                            console.log("Style DNA Analysis button clicked!");
+                            toast({ 
+                              title: "LAPERSONA Style DNA", 
+                              description: "Sophia AI is analyzing your fashion choices across 50+ style dimensions to create your unique style profile with color palettes, silhouette preferences, and brand affinity mapping." 
+                            });
+                          }}
                         >
                           <Sparkles className="h-4 w-4 mr-2" />
-                          Style DNA Analysis
-                        </Button>
-                        <Button 
-                          variant="outline"
-                          onClick={() => toast({ title: "Optimization", description: "Identifying wardrobe gaps and optimization opportunities..." })}
+                          Deep Style DNA Analysis
+                        </button>
+                        <button 
+                          className="px-4 py-3 border border-gray-300 rounded-md text-sm font-medium text-gray-700 bg-white hover:bg-gray-50 focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-black flex items-center justify-center transition-colors duration-200"
+                          onClick={() => {
+                            console.log("Optimize Wardrobe button clicked!");
+                            toast({ 
+                              title: "LAPERSONA Optimization Engine", 
+                              description: "Identifying wardrobe gaps, redundant pieces, and strategic investment opportunities based on your lifestyle, budget, and style goals with actionable recommendations." 
+                            });
+                          }}
                         >
                           <Target className="h-4 w-4 mr-2" />
-                          Optimize Wardrobe
-                        </Button>
-                        <Button 
-                          variant="outline"
-                          onClick={() => toast({ title: "Trends", description: "Analyzing how your wardrobe aligns with current fashion trends..." })}
+                          Smart Wardrobe Optimization
+                        </button>
+                        <button 
+                          className="px-4 py-3 border border-gray-300 rounded-md text-sm font-medium text-gray-700 bg-white hover:bg-gray-50 focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-black flex items-center justify-center transition-colors duration-200"
+                          onClick={() => {
+                            console.log("Trend Analysis button clicked!");
+                            toast({ 
+                              title: "LAPERSONA Trend Intelligence", 
+                              description: "Analyzing how your wardrobe aligns with current luxury fashion trends, runway influences, and seasonal forecasts with investment timing recommendations." 
+                            });
+                          }}
                         >
                           <TrendingUp className="h-4 w-4 mr-2" />
-                          Trend Analysis
-                        </Button>
+                          Advanced Trend Analysis
+                        </button>
                       </div>
                     </CardContent>
                   </Card>
