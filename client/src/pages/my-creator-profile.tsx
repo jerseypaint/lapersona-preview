@@ -23,7 +23,7 @@ import {
   ChevronUp, ChevronDown, PlayCircle, Radio, Megaphone, Mic,
   FileText, Hash, AtSign, AlertCircle, ArrowUpRight,
   Lightbulb, TrendingDown, Bookmark, Download, RefreshCw,
-  ChevronLeft, Play, Filter, Archive
+  ChevronLeft, Play, Filter, Archive, Medal
 } from "lucide-react";
 import { motion } from "framer-motion";
 
