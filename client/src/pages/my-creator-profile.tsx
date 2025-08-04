@@ -42,6 +42,7 @@ export default function MyCreatorProfile() {
   const [showCreateChallenge, setShowCreateChallenge] = useState(false);
   const [showCreateNFT, setShowCreateNFT] = useState(false);
   const [showCreateProduct, setShowCreateProduct] = useState(false);
+  const [showCreateFundraiser, setShowCreateFundraiser] = useState(false);
   const [profileData, setProfileData] = useState({
     displayName: "Your Creator Profile",
     username: "@yourhandle",
@@ -942,11 +943,8 @@ export default function MyCreatorProfile() {
               </div>
               <div className="text-center mt-8">
                 <Button 
-                  onClick={() => {
-                    setCreateType("fundraiser");
-                    setShowCreateDialog(true);
-                  }}
-                  className="bg-green-600 hover:bg-green-700 text-white"
+                  onClick={() => setShowCreateFundraiser(true)}
+                  className="bg-black hover:bg-gray-800 text-white"
                 >
                   <Plus className="h-4 w-4 mr-2" />
                   Start Fundraiser
@@ -3541,6 +3539,433 @@ export default function MyCreatorProfile() {
               >
                 <ShoppingBag className="h-4 w-4 mr-2" />
                 Launch Product
+              </Button>
+            </div>
+          </div>
+        </DialogContent>
+      </Dialog>
+
+      {/* Create Fundraiser Dialog */}
+      <Dialog open={showCreateFundraiser} onOpenChange={setShowCreateFundraiser}>
+        <DialogContent className="bg-white text-black border-2 border-black max-w-4xl max-h-[90vh] overflow-y-auto">
+          <DialogHeader>
+            <DialogTitle className="text-2xl flex items-center">
+              <Target className="h-6 w-6 mr-2 text-green-500" />
+              Start Fashion Fundraiser
+            </DialogTitle>
+          </DialogHeader>
+          
+          <div className="mt-6 space-y-6">
+            {/* Fundraiser Type Selection */}
+            <div>
+              <Label className="text-base font-medium">Choose Fundraiser Type</Label>
+              <div className="grid grid-cols-2 md:grid-cols-3 gap-4 mt-3">
+                
+                {/* Sustainable Fashion */}
+                <div className="p-4 border-2 border-black rounded-lg hover:bg-gray-50 cursor-pointer transition-colors">
+                  <div className="text-center">
+                    <Lightbulb className="h-8 w-8 mx-auto mb-2 text-green-500" />
+                    <h3 className="font-bold">Sustainable Fashion</h3>
+                    <p className="text-xs text-gray-600 mt-1">Eco-friendly fashion projects</p>
+                  </div>
+                </div>
+
+                {/* Fashion Business */}
+                <div className="p-4 border-2 border-black rounded-lg hover:bg-gray-50 cursor-pointer transition-colors">
+                  <div className="text-center">
+                    <Briefcase className="h-8 w-8 mx-auto mb-2 text-blue-500" />
+                    <h3 className="font-bold">Fashion Startup</h3>
+                    <p className="text-xs text-gray-600 mt-1">Launch your fashion brand</p>
+                  </div>
+                </div>
+
+                {/* Creative Project */}
+                <div className="p-4 border-2 border-black rounded-lg hover:bg-gray-50 cursor-pointer transition-colors">
+                  <div className="text-center">
+                    <Palette className="h-8 w-8 mx-auto mb-2 text-purple-500" />
+                    <h3 className="font-bold">Creative Project</h3>
+                    <p className="text-xs text-gray-600 mt-1">Art, photography, design</p>
+                  </div>
+                </div>
+
+                {/* Fashion Education */}
+                <div className="p-4 border-2 border-black rounded-lg hover:bg-gray-50 cursor-pointer transition-colors">
+                  <div className="text-center">
+                    <BookOpen className="h-8 w-8 mx-auto mb-2 text-orange-500" />
+                    <h3 className="font-bold">Education</h3>
+                    <p className="text-xs text-gray-600 mt-1">Fashion courses & workshops</p>
+                  </div>
+                </div>
+
+                {/* Fashion Show */}
+                <div className="p-4 border-2 border-black rounded-lg hover:bg-gray-50 cursor-pointer transition-colors">
+                  <div className="text-center">
+                    <Star className="h-8 w-8 mx-auto mb-2 text-yellow-500" />
+                    <h3 className="font-bold">Fashion Show</h3>
+                    <p className="text-xs text-gray-600 mt-1">Runway shows & events</p>
+                  </div>
+                </div>
+
+                {/* Charity Fashion */}
+                <div className="p-4 border-2 border-black rounded-lg hover:bg-gray-50 cursor-pointer transition-colors">
+                  <div className="text-center">
+                    <HandHeart className="h-8 w-8 mx-auto mb-2 text-pink-500" />
+                    <h3 className="font-bold">Charity</h3>
+                    <p className="text-xs text-gray-600 mt-1">Fashion for social causes</p>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            {/* Fundraiser Details */}
+            <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
+              <div>
+                <Label className="text-base font-medium">Fundraiser Title</Label>
+                <Input 
+                  className="bg-white border-2 border-black text-black mt-2" 
+                  placeholder="e.g., Sustainable Fashion Line for Eco Warriors" 
+                />
+              </div>
+              
+              <div>
+                <Label className="text-base font-medium">Campaign Tagline</Label>
+                <Input 
+                  className="bg-white border-2 border-black text-black mt-2" 
+                  placeholder="e.g., Fashion that doesn't cost the Earth" 
+                />
+              </div>
+            </div>
+
+            <div>
+              <Label className="text-base font-medium">Fundraiser Story</Label>
+              <Textarea
+                placeholder="Tell your story. What are you creating? Why is it important? How will the funds be used? Be authentic and compelling..."
+                className="bg-white border-2 border-black text-black mt-2"
+                rows={5}
+              />
+            </div>
+
+            {/* Funding Goals */}
+            <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
+              <div>
+                <Label className="text-base font-medium">Funding Goal</Label>
+                <div className="mt-2 flex items-center space-x-2">
+                  <span className="text-sm text-gray-600">$</span>
+                  <Input 
+                    type="number" 
+                    placeholder="5000" 
+                    className="bg-white border-2 border-black text-black" 
+                  />
+                </div>
+                <p className="text-xs text-gray-500 mt-1">Target amount to raise</p>
+              </div>
+              
+              <div>
+                <Label className="text-base font-medium">Minimum Goal</Label>
+                <div className="mt-2 flex items-center space-x-2">
+                  <span className="text-sm text-gray-600">$</span>
+                  <Input 
+                    type="number" 
+                    placeholder="2500" 
+                    className="bg-white border-2 border-black text-black" 
+                  />
+                </div>
+                <p className="text-xs text-gray-500 mt-1">Minimum to proceed</p>
+              </div>
+
+              <div>
+                <Label className="text-base font-medium">Campaign Duration</Label>
+                <select className="w-full mt-2 p-3 border-2 border-black rounded-md bg-white">
+                  <option value="30">30 days</option>
+                  <option value="45">45 days</option>
+                  <option value="60">60 days</option>
+                  <option value="90">90 days</option>
+                  <option value="custom">Custom duration</option>
+                </select>
+              </div>
+            </div>
+
+            {/* Reward Tiers */}
+            <div>
+              <Label className="text-base font-medium">Backer Rewards & Perks</Label>
+              <div className="mt-3 space-y-4">
+                
+                {/* Tier 1 */}
+                <div className="p-4 border-2 border-black rounded-lg">
+                  <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
+                    <div>
+                      <Label className="text-sm">Reward Tier 1</Label>
+                      <div className="mt-1 flex items-center space-x-2">
+                        <span className="text-sm text-gray-600">$</span>
+                        <Input 
+                          placeholder="25" 
+                          className="bg-white border border-gray-300 text-black text-sm" 
+                        />
+                      </div>
+                    </div>
+                    <div className="md:col-span-2">
+                      <Label className="text-sm">Reward Description</Label>
+                      <Input 
+                        placeholder="Exclusive early access + thank you note" 
+                        className="bg-white border border-gray-300 text-black mt-1 text-sm" 
+                      />
+                    </div>
+                  </div>
+                </div>
+
+                {/* Tier 2 */}
+                <div className="p-4 border-2 border-black rounded-lg">
+                  <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
+                    <div>
+                      <Label className="text-sm">Reward Tier 2</Label>
+                      <div className="mt-1 flex items-center space-x-2">
+                        <span className="text-sm text-gray-600">$</span>
+                        <Input 
+                          placeholder="75" 
+                          className="bg-white border border-gray-300 text-black text-sm" 
+                        />
+                      </div>
+                    </div>
+                    <div className="md:col-span-2">
+                      <Label className="text-sm">Reward Description</Label>
+                      <Input 
+                        placeholder="Signed print + behind-the-scenes content" 
+                        className="bg-white border border-gray-300 text-black mt-1 text-sm" 
+                      />
+                    </div>
+                  </div>
+                </div>
+
+                {/* Tier 3 */}
+                <div className="p-4 border-2 border-black rounded-lg">
+                  <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
+                    <div>
+                      <Label className="text-sm">Reward Tier 3</Label>
+                      <div className="mt-1 flex items-center space-x-2">
+                        <span className="text-sm text-gray-600">$</span>
+                        <Input 
+                          placeholder="150" 
+                          className="bg-white border border-gray-300 text-black text-sm" 
+                        />
+                      </div>
+                    </div>
+                    <div className="md:col-span-2">
+                      <Label className="text-sm">Reward Description</Label>
+                      <Input 
+                        placeholder="Limited edition piece from the collection" 
+                        className="bg-white border border-gray-300 text-black mt-1 text-sm" 
+                      />
+                    </div>
+                  </div>
+                </div>
+
+                <Button variant="outline" size="sm" className="border-black">
+                  <Plus className="h-3 w-3 mr-1" />
+                  Add More Reward Tiers
+                </Button>
+              </div>
+            </div>
+
+            {/* Campaign Media */}
+            <div>
+              <Label className="text-base font-medium">Campaign Media</Label>
+              <div className="mt-3 grid grid-cols-1 md:grid-cols-3 gap-4">
+                <div className="border-2 border-dashed border-black rounded-lg p-6 text-center hover:bg-gray-50 transition-colors cursor-pointer">
+                  <Upload className="h-8 w-8 mx-auto text-gray-400 mb-2" />
+                  <p className="text-sm font-medium">Cover Image</p>
+                  <p className="text-xs text-gray-600">Main campaign visual</p>
+                </div>
+                <div className="border-2 border-dashed border-black rounded-lg p-6 text-center hover:bg-gray-50 transition-colors cursor-pointer">
+                  <Upload className="h-8 w-8 mx-auto text-gray-400 mb-2" />
+                  <p className="text-sm font-medium">Video Pitch</p>
+                  <p className="text-xs text-gray-600">Optional 2-3 min video</p>
+                </div>
+                <div className="border-2 border-dashed border-black rounded-lg p-6 text-center hover:bg-gray-50 transition-colors cursor-pointer">
+                  <Upload className="h-8 w-8 mx-auto text-gray-400 mb-2" />
+                  <p className="text-sm font-medium">Gallery Images</p>
+                  <p className="text-xs text-gray-600">Progress photos & mockups</p>
+                </div>
+              </div>
+            </div>
+
+            {/* Budget Breakdown */}
+            <div>
+              <Label className="text-base font-medium">Budget Breakdown</Label>
+              <div className="mt-3 space-y-3">
+                <div className="grid grid-cols-2 gap-3">
+                  <Input placeholder="Expense Category (e.g., Materials)" className="border-2 border-black" />
+                  <div className="flex items-center space-x-2">
+                    <span className="text-sm text-gray-600">$</span>
+                    <Input placeholder="Amount" className="border-2 border-black" />
+                  </div>
+                </div>
+                <div className="grid grid-cols-2 gap-3">
+                  <Input placeholder="Expense Category (e.g., Production)" className="border-2 border-black" />
+                  <div className="flex items-center space-x-2">
+                    <span className="text-sm text-gray-600">$</span>
+                    <Input placeholder="Amount" className="border-2 border-black" />
+                  </div>
+                </div>
+                <div className="grid grid-cols-2 gap-3">
+                  <Input placeholder="Expense Category (e.g., Marketing)" className="border-2 border-black" />
+                  <div className="flex items-center space-x-2">
+                    <span className="text-sm text-gray-600">$</span>
+                    <Input placeholder="Amount" className="border-2 border-black" />
+                  </div>
+                </div>
+                <Button variant="outline" size="sm" className="border-black">
+                  <Plus className="h-3 w-3 mr-1" />
+                  Add More Expenses
+                </Button>
+              </div>
+            </div>
+
+            {/* Campaign Settings */}
+            <div>
+              <Label className="text-base font-medium">Campaign Settings</Label>
+              <div className="mt-3 space-y-4">
+                <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
+                  <div>
+                    <Label className="text-sm">Funding Model</Label>
+                    <select className="w-full mt-2 p-3 border-2 border-black rounded-md bg-white">
+                      <option value="all-or-nothing">All-or-Nothing (Kickstarter style)</option>
+                      <option value="flexible">Flexible Funding (Keep what you raise)</option>
+                      <option value="milestone">Milestone-Based Funding</option>
+                    </select>
+                  </div>
+                  <div>
+                    <Label className="text-sm">Campaign Category</Label>
+                    <select className="w-full mt-2 p-3 border-2 border-black rounded-md bg-white">
+                      <option value="fashion">Fashion & Style</option>
+                      <option value="sustainable">Sustainable Fashion</option>
+                      <option value="accessories">Accessories & Jewelry</option>
+                      <option value="tech-fashion">Fashion Tech</option>
+                      <option value="beauty">Beauty & Cosmetics</option>
+                    </select>
+                  </div>
+                </div>
+                
+                <div>
+                  <Label className="text-sm">Campaign Tags</Label>
+                  <Input 
+                    className="bg-white border-2 border-black text-black mt-2" 
+                    placeholder="e.g., sustainable, eco-friendly, slow fashion, ethical"
+                  />
+                  <p className="text-xs text-gray-500 mt-1">Separate tags with commas</p>
+                </div>
+              </div>
+            </div>
+
+            {/* Social & Community */}
+            <div>
+              <Label className="text-base font-medium">Community & Social Features</Label>
+              <div className="mt-3 space-y-3">
+                <div className="flex items-center space-x-2">
+                  <input type="checkbox" className="rounded border-black" />
+                  <span className="text-sm">Enable backer updates and progress posts</span>
+                </div>
+                <div className="flex items-center space-x-2">
+                  <input type="checkbox" className="rounded border-black" />
+                  <span className="text-sm">Allow backers to leave comments and feedback</span>
+                </div>
+                <div className="flex items-center space-x-2">
+                  <input type="checkbox" className="rounded border-black" />
+                  <span className="text-sm">Create exclusive Discord/chat room for backers</span>
+                </div>
+                <div className="flex items-center space-x-2">
+                  <input type="checkbox" className="rounded border-black" />
+                  <span className="text-sm">Send weekly progress emails to backers</span>
+                </div>
+                <div className="flex items-center space-x-2">
+                  <input type="checkbox" className="rounded border-black" />
+                  <span className="text-sm">Offer virtual meet & greet for top tier backers</span>
+                </div>
+              </div>
+            </div>
+
+            {/* Marketing Strategy */}
+            <div>
+              <Label className="text-base font-medium">Marketing & Promotion Strategy</Label>
+              <div className="mt-3 grid grid-cols-1 md:grid-cols-2 gap-6">
+                <div>
+                  <Label className="text-sm">Launch Strategy</Label>
+                  <select className="w-full mt-2 p-3 border-2 border-black rounded-md bg-white">
+                    <option value="">Select launch approach</option>
+                    <option value="soft-launch">Soft Launch (Friends & Family first)</option>
+                    <option value="public-launch">Public Launch (Immediate visibility)</option>
+                    <option value="pre-launch">Pre-Launch Campaign (Build anticipation)</option>
+                    <option value="influencer-launch">Influencer-Backed Launch</option>
+                  </select>
+                </div>
+                <div>
+                  <Label className="text-sm">Marketing Budget</Label>
+                  <select className="w-full mt-2 p-3 border-2 border-black rounded-md bg-white">
+                    <option value="">Select marketing budget</option>
+                    <option value="organic">$0 - Organic reach only</option>
+                    <option value="small">$200-500 - Social media ads</option>
+                    <option value="medium">$500-1500 - Multi-platform campaign</option>
+                    <option value="large">$1500+ - Comprehensive marketing</option>
+                  </select>
+                </div>
+              </div>
+            </div>
+
+            {/* Success Metrics */}
+            <div className="bg-gradient-to-r from-green-50 to-blue-50 p-6 rounded-lg border-2 border-green-200">
+              <h4 className="font-bold text-green-800 mb-3 flex items-center">
+                <BarChart className="h-5 w-5 mr-2" />
+                Success Metrics & Analytics
+              </h4>
+              <div className="grid grid-cols-1 md:grid-cols-3 gap-4 text-sm text-green-700">
+                <div>
+                  <p><strong>Target:</strong> $5,000 in 60 days</p>
+                  <p><strong>Min Goal:</strong> $2,500</p>
+                  <p><strong>Backers Needed:</strong> ~67 (avg $75)</p>
+                </div>
+                <div>
+                  <p><strong>Reward Tiers:</strong> 3 levels</p>
+                  <p><strong>Model:</strong> All-or-Nothing</p>
+                  <p><strong>Category:</strong> Sustainable Fashion</p>
+                </div>
+                <div>
+                  <p><strong>Marketing:</strong> Multi-platform</p>
+                  <p><strong>Community:</strong> Updates & Chat</p>
+                  <p><strong>Estimated Reach:</strong> 10,000+</p>
+                </div>
+              </div>
+            </div>
+
+            {/* Action Buttons */}
+            <div className="flex justify-end gap-3 pt-4 border-t-2 border-black">
+              <Button variant="outline" onClick={() => setShowCreateFundraiser(false)} className="border-2 border-black">
+                Cancel
+              </Button>
+              <Button 
+                variant="outline" 
+                className="border-2 border-black"
+              >
+                <Eye className="h-4 w-4 mr-2" />
+                Preview Campaign
+              </Button>
+              <Button 
+                variant="outline" 
+                className="border-2 border-black"
+              >
+                <Archive className="h-4 w-4 mr-2" />
+                Save Draft
+              </Button>
+              <Button 
+                onClick={() => {
+                  toast({
+                    title: "Fundraiser Launched! 🚀",
+                    description: "Your fashion fundraiser is now live and accepting backers.",
+                  });
+                  setShowCreateFundraiser(false);
+                }}
+                className="bg-black hover:bg-gray-800 text-white"
+              >
+                <Target className="h-4 w-4 mr-2" />
+                Launch Fundraiser
               </Button>
             </div>
           </div>
