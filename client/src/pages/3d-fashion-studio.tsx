@@ -821,12 +821,26 @@ export default function ThreeDFashionStudio() {
                 </div>
                 <div 
                   className="h-20 flex flex-col items-center justify-center border border-gray-300 rounded-lg hover:border-black hover:bg-gray-50 cursor-pointer transition-colors"
-                  onMouseDown={() => toast({
-                    title: "LAPERSONA Fabric Physics Simulator",
-                    description: "Advanced fabric simulation with realistic draping, stretch analysis, wear testing, and environmental condition modeling for accurate material behavior prediction. Interactive learning includes: fabric weight analysis, stretch and recovery testing, drape coefficient calculation, wind resistance modeling, moisture absorption simulation, and comprehensive textile engineering courses with hands-on experiments."
-                  })}
+                  onMouseDown={(e) => {
+                    console.log("Fabric Physics button clicked!");
+                    e.preventDefault();
+                    toast({
+                      title: "LAPERSONA Fabric Physics Simulator",
+                      description: "Advanced fabric simulation with realistic draping behavior, stretch and recovery testing, wear analysis, and environmental condition modeling for accurate material behavior prediction. Interactive learning modules include: fabric weight analysis, drape coefficient calculation, wind resistance modeling, moisture absorption simulation, tensile strength testing, and comprehensive textile engineering courses with hands-on laboratory experiments and industry certifications."
+                    });
+                  }}
                   role="button"
                   tabIndex={0}
+                  onKeyDown={(e) => {
+                    if (e.key === 'Enter' || e.key === ' ') {
+                      e.preventDefault();
+                      console.log("Fabric Physics keyboard activated!");
+                      toast({
+                        title: "LAPERSONA Fabric Physics Simulator",
+                        description: "Advanced fabric simulation with realistic draping behavior, stretch and recovery testing, wear analysis, and environmental condition modeling for accurate material behavior prediction. Interactive learning modules include: fabric weight analysis, drape coefficient calculation, wind resistance modeling, moisture absorption simulation, tensile strength testing, and comprehensive textile engineering courses with hands-on laboratory experiments and industry certifications."
+                      });
+                    }
+                  }}
                 >
                   <Wind className="h-6 w-6 mb-1" />
                   <span className="text-xs font-medium">Fabric Physics</span>
