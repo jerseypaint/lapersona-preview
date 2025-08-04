@@ -4662,7 +4662,7 @@ export default function MyCreatorProfile() {
 
       {/* Live Stream Setup Dialog */}
       <Dialog open={showLiveStreamDialog} onOpenChange={setShowLiveStreamDialog}>
-        <DialogContent className="bg-white text-black border-2 border-black max-w-3xl">
+        <DialogContent className="bg-white text-black border-2 border-black max-w-3xl max-h-[90vh] overflow-y-auto">
           <DialogHeader>
             <DialogTitle className="text-2xl flex items-center">
               <Radio className="h-6 w-6 mr-2 text-red-500" />
