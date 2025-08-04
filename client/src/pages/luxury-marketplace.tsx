@@ -96,66 +96,62 @@ export default function LuxuryMarketplace() {
   ];
 
   return (
-    <div className="min-h-screen bg-gradient-to-b from-gray-50 via-white to-gray-50 overflow-x-hidden">
+    <div className="min-h-screen bg-white">
       {/* Hero Section */}
       <motion.div 
         initial={{ opacity: 0 }}
         animate={{ opacity: 1 }}
         transition={{ duration: 0.8 }}
-        className="relative bg-gradient-to-br from-gray-900 via-black to-gray-900 text-white overflow-hidden"
+        className="relative bg-white text-black overflow-hidden border-b border-black/5"
       >
-        {/* Animated Background Elements */}
-        <div className="absolute inset-0">
-          <div className="absolute top-0 left-0 w-96 h-96 bg-purple-500/20 rounded-full filter blur-3xl animate-pulse" />
-          <div className="absolute bottom-0 right-0 w-96 h-96 bg-pink-500/20 rounded-full filter blur-3xl animate-pulse delay-300" />
-          <div className="absolute top-1/2 left-1/2 transform -translate-x-1/2 -translate-y-1/2 w-[800px] h-[800px] bg-gradient-to-r from-purple-500/10 to-pink-500/10 rounded-full filter blur-3xl animate-spin-slow" />
-        </div>
+        {/* Minimal geometric accent */}
+        <div className="absolute top-20 right-20 w-1 h-32 bg-black transform rotate-12 opacity-10" />
+        <div className="absolute bottom-20 left-20 w-24 h-1 bg-black opacity-10" />
         
-        <div className="relative container mx-auto px-4 py-24">
+        <div className="relative container mx-auto px-4 py-20">
           <motion.div 
             initial={{ y: 20, opacity: 0 }}
             animate={{ y: 0, opacity: 1 }}
             transition={{ delay: 0.2, duration: 0.8 }}
-            className="max-w-5xl mx-auto text-center"
+            className="max-w-4xl mx-auto text-center"
           >
-            <div className="flex items-center justify-center gap-2 mb-6">
-              <Diamond className="w-8 h-8 text-yellow-400" />
-              <span className="text-sm font-medium tracking-[0.3em] text-yellow-400 uppercase">Exclusive Access</span>
-              <Diamond className="w-8 h-8 text-yellow-400" />
-            </div>
+            <motion.div
+              initial={{ opacity: 0, scale: 0.9 }}
+              animate={{ opacity: 1, scale: 1 }}
+              transition={{ delay: 0.3, duration: 0.6 }}
+              className="text-6xl md:text-8xl font-extralight mb-8 tracking-widest leading-none"
+              style={{ fontFamily: 'Inter, sans-serif' }}
+            >
+              CURATED
+            </motion.div>
             
-            <h1 className="text-6xl md:text-7xl font-thin mb-6 tracking-tight leading-tight">
-              The Ultimate
-              <span className="block text-transparent bg-clip-text bg-gradient-to-r from-yellow-200 via-yellow-400 to-yellow-200 font-normal">
-                Luxury Fashion
-              </span>
-              Destination
-            </h1>
+            <motion.div
+              initial={{ width: 0 }}
+              animate={{ width: "120px" }}
+              transition={{ delay: 0.8, duration: 0.8 }}
+              className="h-px bg-black mx-auto mb-8"
+            />
             
-            <p className="text-xl text-gray-300 mb-12 max-w-2xl mx-auto leading-relaxed">
-              Discover <span className="text-yellow-400 font-medium">12,000+ designer brands</span> and 
-              <span className="text-yellow-400 font-medium"> 500+ premium retailers</span> in one sophisticated marketplace
+            <p className="text-lg text-black/70 mb-12 max-w-xl mx-auto font-light leading-relaxed">
+              Premium fashion from independent retailers worldwide
             </p>
             
             {/* Search Bar */}
             <motion.div 
               initial={{ scale: 0.9, opacity: 0 }}
               animate={{ scale: 1, opacity: 1 }}
-              transition={{ delay: 0.4, duration: 0.6 }}
-              className="relative max-w-2xl mx-auto"
+              transition={{ delay: 0.6, duration: 0.6 }}
+              className="relative max-w-lg mx-auto"
             >
-              <div className="absolute inset-0 bg-gradient-to-r from-purple-500 to-pink-500 rounded-full opacity-50 blur-xl" />
-              <div className="relative flex items-center bg-white/10 backdrop-blur-xl border border-white/20 rounded-full p-1">
-                <Search className="absolute left-6 text-gray-300 w-5 h-5" />
-                <Input 
+              <div className="relative group">
+                <Search className="absolute left-6 top-1/2 transform -translate-y-1/2 w-5 h-5 text-black/40 group-focus-within:text-black transition-colors" />
+                <input
                   value={searchQuery}
                   onChange={(e) => setSearchQuery(e.target.value)}
-                  placeholder="Search designers, products, or trends..."
-                  className="pl-14 pr-4 py-5 text-lg bg-transparent border-0 text-white placeholder:text-gray-400 focus:ring-0 w-full"
+                  placeholder="Search..."
+                  className="w-full pl-14 pr-6 py-4 bg-white border border-black/10 text-black placeholder:text-black/40 focus:outline-none focus:border-black transition-all duration-300 font-light text-lg"
+                  style={{ borderRadius: '0' }}
                 />
-                <Button className="bg-gradient-to-r from-purple-500 to-pink-500 hover:from-purple-600 hover:to-pink-600 text-white rounded-full px-8 py-5 mr-1">
-                  <Sparkles className="w-5 h-5" />
-                </Button>
               </div>
             </motion.div>
           </motion.div>
@@ -166,45 +162,40 @@ export default function LuxuryMarketplace() {
       <motion.div 
         initial={{ y: -20, opacity: 0 }}
         animate={{ y: 0, opacity: 1 }}
-        transition={{ delay: 0.6, duration: 0.6 }}
-        className="relative bg-white shadow-lg border-b border-gray-100"
+        transition={{ delay: 0.8, duration: 0.6 }}
+        className="bg-white border-b border-black/5"
       >
-        <div className="absolute inset-0 bg-gradient-to-r from-purple-50 via-pink-50 to-purple-50 opacity-30" />
-        <div className="relative container mx-auto px-4 py-8">
-          <div className="flex items-center justify-between flex-wrap gap-6">
-            <div className="flex items-center gap-12">
-              <motion.div 
-                whileHover={{ scale: 1.05 }}
-                className="text-center"
-              >
-                <p className="text-4xl font-bold bg-gradient-to-r from-purple-600 to-pink-600 bg-clip-text text-transparent">2.5M+</p>
-                <p className="text-sm text-gray-600 font-medium mt-1">Luxury Products</p>
-              </motion.div>
-              <motion.div 
-                whileHover={{ scale: 1.05 }}
-                className="text-center"
-              >
-                <p className="text-4xl font-bold bg-gradient-to-r from-purple-600 to-pink-600 bg-clip-text text-transparent">12K+</p>
-                <p className="text-sm text-gray-600 font-medium mt-1">Designer Brands</p>
-              </motion.div>
-              <motion.div 
-                whileHover={{ scale: 1.05 }}
-                className="text-center"
-              >
-                <p className="text-4xl font-bold bg-gradient-to-r from-purple-600 to-pink-600 bg-clip-text text-transparent">500+</p>
-                <p className="text-sm text-gray-600 font-medium mt-1">Premium Retailers</p>
-              </motion.div>
-            </div>
-            <div className="flex items-center gap-4">
-              <Badge className="px-4 py-2 bg-gradient-to-r from-purple-100 to-pink-100 text-purple-900 border-purple-200">
-                <Activity className="w-4 h-4 mr-2" />
-                Live Price Tracking
-              </Badge>
-              <Badge className="px-4 py-2 bg-gradient-to-r from-purple-100 to-pink-100 text-purple-900 border-purple-200">
-                <Globe className="w-4 h-4 mr-2" />
-                190 Countries
-              </Badge>
-            </div>
+        <div className="container mx-auto px-4 py-12">
+          <div className="flex items-center justify-center gap-16">
+            <motion.div 
+              initial={{ opacity: 0, y: 10 }}
+              animate={{ opacity: 1, y: 0 }}
+              transition={{ delay: 1, duration: 0.5 }}
+              className="text-center"
+            >
+              <p className="text-3xl font-light text-black tracking-wide">2.5M+</p>
+              <p className="text-xs text-black/60 uppercase tracking-widest mt-2">Products</p>
+            </motion.div>
+            <div className="w-px h-8 bg-black/10" />
+            <motion.div 
+              initial={{ opacity: 0, y: 10 }}
+              animate={{ opacity: 1, y: 0 }}
+              transition={{ delay: 1.1, duration: 0.5 }}
+              className="text-center"
+            >
+              <p className="text-3xl font-light text-black tracking-wide">12K+</p>
+              <p className="text-xs text-black/60 uppercase tracking-widest mt-2">Brands</p>
+            </motion.div>
+            <div className="w-px h-8 bg-black/10" />
+            <motion.div 
+              initial={{ opacity: 0, y: 10 }}
+              animate={{ opacity: 1, y: 0 }}
+              transition={{ delay: 1.2, duration: 0.5 }}
+              className="text-center"
+            >
+              <p className="text-3xl font-light text-black tracking-wide">500+</p>
+              <p className="text-xs text-black/60 uppercase tracking-widest mt-2">Retailers</p>
+            </motion.div>
           </div>
         </div>
       </motion.div>
@@ -220,59 +211,49 @@ export default function LuxuryMarketplace() {
             className="lg:col-span-1"
           >
             {/* Categories */}
-            <Card className="mb-6 border-0 shadow-xl bg-gradient-to-br from-white to-gray-50 overflow-hidden">
-              <div className="absolute top-0 right-0 w-32 h-32 bg-gradient-to-br from-purple-200 to-pink-200 rounded-full filter blur-3xl opacity-30" />
-              <CardContent className="p-6 relative">
-                <h3 className="font-bold text-lg mb-6 flex items-center">
-                  <Gem className="w-5 h-5 mr-2 text-purple-600" />
-                  Shop by Category
-                </h3>
-                <div className="space-y-1">
-                  {categories.map((cat, idx) => (
-                    <motion.button
-                      key={cat.id}
-                      initial={{ x: -10, opacity: 0 }}
-                      animate={{ x: 0, opacity: 1 }}
-                      transition={{ delay: 0.9 + idx * 0.05 }}
-                      whileHover={{ x: 5 }}
-                      className="w-full text-left p-3 hover:bg-gradient-to-r hover:from-purple-50 hover:to-pink-50 rounded-lg flex items-center justify-between group transition-all duration-300"
-                    >
-                      <span className="text-sm font-medium group-hover:text-purple-700">{cat.name}</span>
-                      <span className="text-xs text-gray-500 group-hover:text-purple-600 font-medium">
-                        {cat.count.toLocaleString()}
-                      </span>
-                    </motion.button>
-                  ))}
-                </div>
-              </CardContent>
-            </Card>
+            <div className="mb-8">
+              <h3 className="text-sm font-medium text-black mb-6 uppercase tracking-widest">Categories</h3>
+              <div className="space-y-1">
+                {categories.map((cat, idx) => (
+                  <motion.button
+                    key={cat.id}
+                    initial={{ x: -10, opacity: 0 }}
+                    animate={{ x: 0, opacity: 1 }}
+                    transition={{ delay: 1.3 + idx * 0.05 }}
+                    whileHover={{ x: 8 }}
+                    className="w-full text-left py-3 border-b border-black/5 hover:border-black/20 flex items-center justify-between group transition-all duration-300"
+                  >
+                    <span className="text-sm font-light group-hover:font-normal text-black transition-all">
+                      {cat.name}
+                    </span>
+                    <span className="text-xs text-black/40 font-light tabular-nums">
+                      {cat.count.toLocaleString()}
+                    </span>
+                  </motion.button>
+                ))}
+              </div>
+            </div>
 
             {/* Trending Brands */}
-            <Card className="border-0 shadow-xl bg-gradient-to-br from-white to-gray-50 overflow-hidden">
-              <div className="absolute bottom-0 left-0 w-32 h-32 bg-gradient-to-br from-yellow-200 to-orange-200 rounded-full filter blur-3xl opacity-30" />
-              <CardContent className="p-6 relative">
-                <h3 className="font-bold text-lg mb-6 flex items-center">
-                  <TrendingUp className="w-5 h-5 mr-2 text-orange-600" />
-                  Trending Now
-                </h3>
-                <div className="space-y-3">
-                  {trendingBrands.map((brand, idx) => (
-                    <motion.div 
-                      key={idx} 
-                      initial={{ x: -10, opacity: 0 }}
-                      animate={{ x: 0, opacity: 1 }}
-                      transition={{ delay: 1.2 + idx * 0.05 }}
-                      className="flex items-center justify-between p-2 rounded-lg hover:bg-gradient-to-r hover:from-orange-50 hover:to-yellow-50 transition-all duration-300"
-                    >
-                      <span className="text-sm font-medium">{brand.name}</span>
-                      <Badge className="text-xs bg-gradient-to-r from-green-500 to-emerald-500 text-white border-0">
-                        {brand.change}
-                      </Badge>
-                    </motion.div>
-                  ))}
-                </div>
-              </CardContent>
-            </Card>
+            <div>
+              <h3 className="text-sm font-medium text-black mb-6 uppercase tracking-widest">Trending</h3>
+              <div className="space-y-4">
+                {trendingBrands.map((brand, idx) => (
+                  <motion.div 
+                    key={idx} 
+                    initial={{ x: -10, opacity: 0 }}
+                    animate={{ x: 0, opacity: 1 }}
+                    transition={{ delay: 1.8 + idx * 0.05 }}
+                    className="flex items-center justify-between py-2 border-b border-black/5 hover:border-black/20 transition-all duration-300"
+                  >
+                    <span className="text-sm font-light text-black">{brand.name}</span>
+                    <span className="text-xs text-black font-medium tabular-nums">
+                      {brand.change}
+                    </span>
+                  </motion.div>
+                ))}
+              </div>
+            </div>
           </motion.div>
 
           {/* Main Content Area */}
@@ -283,107 +264,78 @@ export default function LuxuryMarketplace() {
             className="lg:col-span-3"
           >
             {/* Tabs and Controls */}
-            <div className="flex items-center justify-between mb-8 flex-wrap gap-4">
-              <Tabs value={activeTab} onValueChange={setActiveTab} className="w-auto">
-                <TabsList className="bg-gradient-to-r from-gray-50 to-gray-100 p-1 rounded-full shadow-lg">
-                  <TabsTrigger 
-                    value="trending" 
-                    className="data-[state=active]:bg-gradient-to-r data-[state=active]:from-purple-500 data-[state=active]:to-pink-500 data-[state=active]:text-white rounded-full px-6 py-2.5 transition-all duration-300"
+            <motion.div 
+              initial={{ y: 20, opacity: 0 }}
+              animate={{ y: 0, opacity: 1 }}
+              transition={{ delay: 1.4, duration: 0.6 }}
+              className="flex items-center justify-between mb-12"
+            >
+              <div className="flex items-center gap-1">
+                {[
+                  { id: "trending", label: "Trending" },
+                  { id: "new", label: "New" },
+                  { id: "sale", label: "Sale" },
+                ].map(tab => (
+                  <motion.button
+                    key={tab.id}
+                    whileHover={{ y: -1 }}
+                    onClick={() => setActiveTab(tab.id)}
+                    className={cn(
+                      "px-6 py-2 text-sm font-light transition-all duration-300 border-b-2",
+                      activeTab === tab.id
+                        ? "border-black text-black"
+                        : "border-transparent text-black/40 hover:text-black/70"
+                    )}
                   >
-                    <Sparkles className="w-4 h-4 mr-2" />
-                    Trending Now
-                  </TabsTrigger>
-                  <TabsTrigger 
-                    value="new"
-                    className="data-[state=active]:bg-gradient-to-r data-[state=active]:from-purple-500 data-[state=active]:to-pink-500 data-[state=active]:text-white rounded-full px-6 py-2.5 transition-all duration-300"
-                  >
-                    <Star className="w-4 h-4 mr-2" />
-                    New Arrivals
-                  </TabsTrigger>
-                  <TabsTrigger 
-                    value="sale"
-                    className="data-[state=active]:bg-gradient-to-r data-[state=active]:from-purple-500 data-[state=active]:to-pink-500 data-[state=active]:text-white rounded-full px-6 py-2.5 transition-all duration-300"
-                  >
-                    <Percent className="w-4 h-4 mr-2" />
-                    On Sale
-                  </TabsTrigger>
-                  <TabsTrigger 
-                    value="exclusive"
-                    className="data-[state=active]:bg-gradient-to-r data-[state=active]:from-purple-500 data-[state=active]:to-pink-500 data-[state=active]:text-white rounded-full px-6 py-2.5 transition-all duration-300"
-                  >
-                    <Crown className="w-4 h-4 mr-2" />
-                    Exclusive
-                  </TabsTrigger>
-                </TabsList>
-              </Tabs>
+                    {tab.label}
+                  </motion.button>
+                ))}
+              </div>
               
-              <div className="flex items-center gap-2 bg-white rounded-full p-1 shadow-lg">
-                <Button
-                  variant="ghost"
-                  size="sm"
+              <div className="flex items-center gap-1">
+                <button
                   onClick={() => setViewMode("grid")}
                   className={cn(
-                    "rounded-full px-4 py-2 transition-all duration-300",
-                    viewMode === "grid" && "bg-gradient-to-r from-purple-500 to-pink-500 text-white"
+                    "p-2 transition-colors",
+                    viewMode === "grid" ? "text-black" : "text-black/30 hover:text-black/60"
                   )}
                 >
                   <Grid3X3 className="w-4 h-4" />
-                </Button>
-                <Button
-                  variant="ghost"
-                  size="sm"
+                </button>
+                <button
                   onClick={() => setViewMode("list")}
                   className={cn(
-                    "rounded-full px-4 py-2 transition-all duration-300",
-                    viewMode === "list" && "bg-gradient-to-r from-purple-500 to-pink-500 text-white"
+                    "p-2 transition-colors",
+                    viewMode === "list" ? "text-black" : "text-black/30 hover:text-black/60"
                   )}
                 >
                   <List className="w-4 h-4" />
-                </Button>
+                </button>
               </div>
-            </div>
+            </motion.div>
 
             {/* Featured Section */}
             <motion.div 
               initial={{ y: 20, opacity: 0 }}
               animate={{ y: 0, opacity: 1 }}
-              transition={{ delay: 1.2, duration: 0.6 }}
-              className="relative bg-gradient-to-r from-purple-600 via-pink-600 to-purple-600 text-white rounded-2xl p-10 mb-10 overflow-hidden"
+              transition={{ delay: 1.6, duration: 0.6 }}
+              className="mb-16"
             >
-              <div className="absolute inset-0">
-                <div className="absolute -top-10 -right-10 w-40 h-40 bg-white/10 rounded-full blur-2xl animate-pulse" />
-                <div className="absolute -bottom-10 -left-10 w-40 h-40 bg-white/10 rounded-full blur-2xl animate-pulse delay-700" />
-              </div>
-              <div className="relative flex items-center justify-between flex-wrap gap-6">
-                <div>
-                  <div className="flex items-center gap-2 mb-3">
-                    <Zap className="w-6 h-6 text-yellow-300" />
-                    <Badge className="bg-yellow-300/20 text-yellow-300 border-yellow-300/30">
-                      Limited Time
-                    </Badge>
-                  </div>
-                  <h2 className="text-3xl font-bold mb-2">Flash Sale: Up to 70% Off</h2>
-                  <p className="text-purple-100 text-lg">Exclusive deals on luxury brands • Ends in 24 hours</p>
+              <div className="border border-black/10 p-12 bg-white">
+                <div className="text-center">
+                  <h2 className="text-2xl font-light text-black mb-4 tracking-wide">Featured Collection</h2>
+                  <div className="w-16 h-px bg-black mx-auto mb-6" />
+                  <p className="text-sm text-black/60 font-light max-w-md mx-auto leading-relaxed">
+                    Hand-selected pieces from independent designers and emerging brands
+                  </p>
                 </div>
-                <motion.div whileHover={{ scale: 1.05 }} whileTap={{ scale: 0.95 }}>
-                  <Button className="bg-white text-purple-600 hover:bg-gray-100 px-8 py-6 text-lg rounded-full shadow-xl">
-                    Shop Now
-                    <ArrowUpRight className="w-5 h-5 ml-2" />
-                  </Button>
-                </motion.div>
               </div>
             </motion.div>
 
             {/* Products Grid */}
             {isLoading ? (
               <div className="flex items-center justify-center h-64">
-                <div className="relative">
-                  <div className="animate-spin rounded-full h-16 w-16 border-t-4 border-b-4 border-purple-500"></div>
-                  <div className="absolute inset-0 animate-spin rounded-full h-16 w-16 border-t-4 border-b-4 border-pink-500 opacity-75" style={{ animationDirection: 'reverse', animationDuration: '1s' }}></div>
-                  <div className="absolute inset-0 flex items-center justify-center">
-                    <Sparkles className="w-6 h-6 text-purple-600 animate-pulse" />
-                  </div>
-                </div>
+                <div className="w-8 h-8 border-2 border-black/20 border-t-black animate-spin" />
               </div>
             ) : (
               <div className={cn(
@@ -397,115 +349,76 @@ export default function LuxuryMarketplace() {
                   const hasRetailers = product.retailers && product.retailers.length > 0;
                   
                   return viewMode === "grid" ? (
-                    // Grid View
+                    // Grid View - Minimalistic Design
                     <motion.div 
                       key={product.id}
                       initial={{ opacity: 0, y: 20 }}
                       animate={{ opacity: 1, y: 0 }}
-                      transition={{ duration: 0.5, delay: Math.min(0.1 * products.indexOf(product), 0.5) }}
-                      whileHover={{ y: -8, transition: { duration: 0.3 } }}
-                      className="relative bg-white rounded-2xl overflow-hidden shadow-xl hover:shadow-2xl transition-all duration-300 cursor-pointer group"
+                      transition={{ duration: 0.5, delay: Math.min(0.05 * products.indexOf(product), 0.3) }}
+                      whileHover={{ y: -4, transition: { duration: 0.2 } }}
+                      className="bg-white border border-black/5 hover:border-black/20 transition-all duration-300 cursor-pointer group"
                       onClick={() => setSelectedProduct(product)}
                     >
-                      <div className="relative aspect-[3/4] bg-gradient-to-br from-gray-50 to-gray-100 overflow-hidden">
+                      <div className="relative aspect-[3/4] bg-gray-50 overflow-hidden">
                         <img 
-                          src={product.images[0] || `https://via.placeholder.com/400x600`} 
+                          src={product.images[0] || `https://via.placeholder.com/400x600?text=${product.name}`} 
                           alt={product.name}
-                          className="w-full h-full object-cover group-hover:scale-110 transition-transform duration-700 ease-out"
+                          className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500 ease-out"
                         />
                         
-                        {/* Gradient overlay on hover */}
-                        <div className="absolute inset-0 bg-gradient-to-t from-black/60 via-transparent to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-500" />
-                        
-                        {/* Badges */}
-                        <div className="absolute top-3 left-3 flex flex-col gap-2">
+                        {/* Minimal badges */}
+                        <div className="absolute top-4 left-4">
                           {product.trending && (
-                            <Badge className="bg-gradient-to-r from-purple-600 to-pink-600 text-white border-0 shadow-lg px-3 py-1">
-                              <Sparkles className="w-3 h-3 mr-1" />
-                              Trending
-                            </Badge>
-                          )}
-                          {product.priceDropPercentage && (
-                            <Badge className="bg-gradient-to-r from-red-500 to-rose-600 text-white border-0 shadow-lg">
-                              <Percent className="w-3 h-3 mr-1" />
-                              {product.priceDropPercentage}% OFF
-                            </Badge>
+                            <div className="px-2 py-1 bg-black text-white text-xs font-medium">
+                              NEW
+                            </div>
                           )}
                         </div>
                         
-                        {/* Action buttons */}
-                        <div className="absolute top-3 right-3 flex flex-col gap-2">
-                          <motion.button
-                            whileHover={{ scale: 1.1 }}
-                            whileTap={{ scale: 0.9 }}
+                        {/* Heart button */}
+                        <div className="absolute top-4 right-4">
+                          <button
                             onClick={(e) => {
                               e.stopPropagation();
                               addToWishlist.mutate(product.id);
                             }}
-                            className="p-3 bg-white/90 backdrop-blur-sm rounded-full shadow-lg hover:bg-white transition-colors"
+                            className="p-2 bg-white/90 hover:bg-white transition-colors opacity-0 group-hover:opacity-100"
                           >
                             <Heart className={cn(
-                              "w-5 h-5 transition-colors",
-                              isWishlisted ? "fill-red-500 text-red-500" : "text-gray-700"
+                              "w-4 h-4",
+                              isWishlisted ? "fill-black text-black" : "text-black/60"
                             )} />
-                          </motion.button>
-                          <motion.button
-                            whileHover={{ scale: 1.1 }}
-                            whileTap={{ scale: 0.9 }}
-                            className="p-3 bg-white/90 backdrop-blur-sm rounded-full shadow-lg hover:bg-white transition-colors opacity-0 group-hover:opacity-100"
-                          >
-                            <Eye className="w-5 h-5 text-gray-700" />
-                          </motion.button>
+                          </button>
                         </div>
-                        
-                        {/* Quick Shop */}
-                        {hasRetailers && (
-                          <motion.div 
-                            initial={{ opacity: 0, y: 20 }}
-                            whileHover={{ opacity: 1, y: 0 }}
-                            className="absolute bottom-4 left-4 right-4"
-                          >
-                            <Button 
-                              className="w-full bg-white/95 backdrop-blur-sm text-black hover:bg-white shadow-xl rounded-full py-3"
-                              onClick={(e) => {
-                                e.stopPropagation();
-                                if (lowestRetailer?.link) {
-                                  window.open(lowestRetailer.link, '_blank');
-                                }
-                              }}
-                            >
-                              Quick Shop
-                              <ShoppingBag className="w-4 h-4 ml-2" />
-                            </Button>
-                          </motion.div>
-                        )}
                       </div>
                       
-                      <div className="p-5">
-                        <p className="font-bold text-base mb-1 text-gray-900">{product.brand}</p>
-                        <p className="text-sm text-gray-600 line-clamp-1 mb-3">{product.name}</p>
-                        <div className="flex items-center justify-between">
+                      <div className="p-4">
+                        <div className="mb-3">
+                          <p className="text-xs text-black/60 uppercase tracking-widest font-medium">
+                            {product.brand}
+                          </p>
+                          <p className="text-sm text-black font-light leading-tight">
+                            {product.name}
+                          </p>
+                        </div>
+                        
+                        <div className="flex items-end justify-between">
                           <div>
-                            <p className="text-2xl font-bold bg-gradient-to-r from-purple-600 to-pink-600 bg-clip-text text-transparent">
+                            <p className="text-lg font-light text-black tabular-nums">
                               ${product.lowestPrice || '1,299'}
                             </p>
-                            {lowestRetailer?.originalPrice && (
-                              <p className="text-sm text-gray-500 line-through">
-                                ${lowestRetailer.originalPrice}
+                            {product.retailers && product.retailers.length > 1 && (
+                              <p className="text-xs text-black/40 font-light">
+                                {product.retailers.length} retailers
                               </p>
                             )}
                           </div>
-                          <div className="flex items-center gap-1.5 bg-gradient-to-r from-yellow-50 to-orange-50 px-3 py-1 rounded-full">
-                            <Star className="w-4 h-4 fill-yellow-500 text-yellow-500" />
-                            <span className="text-sm font-medium text-gray-700">{product.rating}</span>
+                          
+                          <div className="text-xs text-black/60 flex items-center gap-1">
+                            <Star className="w-3 h-3 fill-black/20 text-black/40" />
+                            <span className="tabular-nums">{product.rating}</span>
                           </div>
                         </div>
-                        {product.retailers && product.retailers.length > 1 && (
-                          <p className="text-xs text-gray-500 mt-2 flex items-center">
-                            <Activity className="w-3 h-3 mr-1 text-green-500" />
-                            Available at {product.retailers.length} retailers
-                          </p>
-                        )}
                       </div>
                     </motion.div>
                   ) : (
@@ -595,108 +508,92 @@ export default function LuxuryMarketplace() {
       <AnimatePresence>
         {selectedProduct && (
           <Dialog open={!!selectedProduct} onOpenChange={() => setSelectedProduct(null)}>
-            <DialogContent className="max-w-5xl max-h-[90vh] overflow-y-auto bg-gradient-to-br from-white to-gray-50 border-0 shadow-2xl">
+            <DialogContent className="max-w-6xl max-h-[90vh] overflow-y-auto bg-white border border-black/10">
               <motion.div
-                initial={{ opacity: 0, scale: 0.95 }}
-                animate={{ opacity: 1, scale: 1 }}
-                exit={{ opacity: 0, scale: 0.95 }}
+                initial={{ opacity: 0, y: 20 }}
+                animate={{ opacity: 1, y: 0 }}
+                exit={{ opacity: 0, y: 20 }}
                 transition={{ duration: 0.3 }}
-                className="grid md:grid-cols-2 gap-10 p-2"
+                className="grid md:grid-cols-2 gap-16 p-8"
               >
                 {/* Product Images */}
-                <div className="relative">
-                  <div className="relative rounded-2xl overflow-hidden bg-gradient-to-br from-gray-100 to-gray-200">
+                <div>
+                  <div className="aspect-[4/5] bg-gray-50 mb-4">
                     <img 
                       src={selectedProduct.images[0]} 
                       alt={selectedProduct.name}
                       className="w-full h-full object-cover"
                     />
-                    <div className="absolute top-4 left-4 flex gap-2">
-                      {selectedProduct.trending && (
-                        <Badge className="bg-gradient-to-r from-purple-600 to-pink-600 text-white border-0 shadow-lg">
-                          <Sparkles className="w-3 h-3 mr-1" />
-                          Trending
-                        </Badge>
-                      )}
-                    </div>
                   </div>
                   
                   {/* Thumbnail Gallery */}
                   {selectedProduct.images.length > 1 && (
-                    <div className="flex gap-2 mt-4">
+                    <div className="flex gap-2">
                       {selectedProduct.images.slice(0, 4).map((img, idx) => (
-                        <motion.div
+                        <div
                           key={idx}
-                          whileHover={{ scale: 1.05 }}
-                          className="w-20 h-20 rounded-lg overflow-hidden bg-gray-100 cursor-pointer"
+                          className="w-16 h-16 bg-gray-50 border border-black/5 cursor-pointer"
                         >
                           <img src={img} alt="" className="w-full h-full object-cover" />
-                        </motion.div>
+                        </div>
                       ))}
                     </div>
                   )}
                 </div>
                 
                 {/* Product Details */}
-                <div className="space-y-6">
+                <div className="space-y-8">
                   <div>
-                    <h2 className="text-3xl font-bold mb-2 bg-gradient-to-r from-gray-800 to-gray-600 bg-clip-text text-transparent">
+                    <p className="text-xs text-black/40 uppercase tracking-widest font-medium mb-2">
                       {selectedProduct.brand}
+                    </p>
+                    <h2 className="text-2xl font-light text-black mb-6 leading-tight">
+                      {selectedProduct.name}
                     </h2>
-                    <p className="text-xl text-gray-700">{selectedProduct.name}</p>
                     
-                    <div className="flex items-center gap-4 mt-4">
-                      <div className="flex items-center gap-1 bg-gradient-to-r from-yellow-50 to-orange-50 px-3 py-1 rounded-full">
-                        <Star className="w-4 h-4 fill-yellow-500 text-yellow-500" />
-                        <span className="text-sm font-medium">{selectedProduct.rating}</span>
+                    <div className="flex items-center gap-6 text-sm text-black/60">
+                      <div className="flex items-center gap-1">
+                        <Star className="w-3 h-3 fill-black/20 text-black/40" />
+                        <span className="tabular-nums">{selectedProduct.rating}</span>
                       </div>
-                      <Badge className="bg-gradient-to-r from-green-100 to-emerald-100 text-green-800 border-green-200">
-                        <Activity className="w-3 h-3 mr-1" />
-                        {selectedProduct.retailers?.length || 0} Retailers
-                      </Badge>
+                      <div className="w-px h-4 bg-black/10" />
+                      <span>{selectedProduct.retailers?.length || 0} retailers</span>
                     </div>
                   </div>
                   
                   {/* Price Comparison */}
-                  <div className="bg-gradient-to-r from-purple-50 to-pink-50 rounded-2xl p-6">
-                    <h3 className="font-bold text-lg mb-4 flex items-center">
-                      <Tag className="w-5 h-5 mr-2 text-purple-600" />
-                      Compare Prices
+                  <div>
+                    <h3 className="text-sm font-medium text-black mb-6 uppercase tracking-widest">
+                      Available At
                     </h3>
                     <div className="space-y-3 max-h-64 overflow-y-auto">
                       {selectedProduct.retailers?.map((retailer, idx) => (
                         <motion.div
                           key={retailer.id}
-                          initial={{ opacity: 0, x: -20 }}
-                          animate={{ opacity: 1, x: 0 }}
-                          transition={{ delay: idx * 0.1 }}
+                          initial={{ opacity: 0, y: 10 }}
+                          animate={{ opacity: 1, y: 0 }}
+                          transition={{ delay: idx * 0.05 }}
+                          className="border border-black/5 p-4 hover:border-black/20 transition-colors"
                         >
-                          <Card className="border-0 shadow-md hover:shadow-lg transition-shadow">
-                            <CardContent className="p-4">
-                              <div className="flex items-center justify-between">
-                                <div className="flex-1">
-                                  <p className="font-semibold text-gray-800">{retailer.name}</p>
-                                  <p className="text-3xl font-bold bg-gradient-to-r from-purple-600 to-pink-600 bg-clip-text text-transparent">
-                                    ${retailer.price}
-                                  </p>
-                                  {retailer.originalPrice && (
-                                    <p className="text-sm text-gray-500 line-through">
-                                      ${retailer.originalPrice}
-                                    </p>
-                                  )}
-                                </div>
-                                <motion.div whileHover={{ scale: 1.05 }} whileTap={{ scale: 0.95 }}>
-                                  <Button
-                                    className="bg-gradient-to-r from-purple-600 to-pink-600 hover:from-purple-700 hover:to-pink-700 text-white rounded-full px-6"
-                                    onClick={() => window.open(retailer.link, '_blank')}
-                                  >
-                                    Shop Now
-                                    <ExternalLink className="w-4 h-4 ml-2" />
-                                  </Button>
-                                </motion.div>
-                              </div>
-                            </CardContent>
-                          </Card>
+                          <div className="flex items-center justify-between">
+                            <div>
+                              <p className="text-sm font-light text-black">{retailer.name}</p>
+                              <p className="text-lg font-light text-black tabular-nums">
+                                ${retailer.price}
+                              </p>
+                              {retailer.originalPrice && (
+                                <p className="text-xs text-black/40 line-through tabular-nums">
+                                  ${retailer.originalPrice}
+                                </p>
+                              )}
+                            </div>
+                            <button
+                              className="px-4 py-2 bg-black text-white text-xs font-medium hover:bg-black/80 transition-colors"
+                              onClick={() => window.open(retailer.link, '_blank')}
+                            >
+                              VISIT
+                            </button>
+                          </div>
                         </motion.div>
                       ))}
                     </div>
@@ -704,32 +601,26 @@ export default function LuxuryMarketplace() {
                   
                   {/* Action Buttons */}
                   <div className="flex gap-3">
-                    <motion.div whileHover={{ scale: 1.02 }} whileTap={{ scale: 0.98 }} className="flex-1">
-                      <Button 
-                        className="w-full py-6 text-lg bg-gradient-to-r from-purple-600 to-pink-600 hover:from-purple-700 hover:to-pink-700 text-white rounded-full shadow-xl"
-                        onClick={() => {
-                          if (selectedProduct.retailers?.[0]?.link) {
-                            window.open(selectedProduct.retailers[0].link, '_blank');
-                          }
-                        }}
-                      >
-                        <ShoppingBag className="w-5 h-5 mr-2" />
-                        Buy Now
-                      </Button>
-                    </motion.div>
-                    <motion.div whileHover={{ scale: 1.02 }} whileTap={{ scale: 0.98 }}>
-                      <Button 
-                        variant="outline"
-                        className="px-6 py-6 rounded-full border-2 border-purple-200 hover:bg-purple-50"
-                        onClick={(e) => {
-                          e.stopPropagation();
-                          addToWishlist.mutate(selectedProduct.id);
-                          setSelectedProduct(null);
-                        }}
-                      >
-                        <Heart className="w-5 h-5" />
-                      </Button>
-                    </motion.div>
+                    <button
+                      className="flex-1 py-4 bg-black text-white text-sm font-medium hover:bg-black/80 transition-colors"
+                      onClick={() => {
+                        if (selectedProduct.retailers?.[0]?.link) {
+                          window.open(selectedProduct.retailers[0].link, '_blank');
+                        }
+                      }}
+                    >
+                      SHOP NOW
+                    </button>
+                    <button
+                      className="px-4 py-4 border border-black/20 hover:border-black transition-colors"
+                      onClick={(e) => {
+                        e.stopPropagation();
+                        addToWishlist.mutate(selectedProduct.id);
+                        setSelectedProduct(null);
+                      }}
+                    >
+                      <Heart className="w-4 h-4 text-black" />
+                    </button>
                   </div>
                 </div>
               </motion.div>
