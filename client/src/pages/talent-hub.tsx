@@ -691,8 +691,8 @@ export default function TalentHub() {
           
           {post.type === 'video' && (
             <div className="absolute inset-0 flex items-center justify-center">
-              <div className="bg-white/90 rounded-full p-4 group-hover:scale-110 transition-transform">
-                <Play className="h-8 w-8 text-black ml-1" />
+              <div className="bg-black/90 rounded-full p-4 group-hover:scale-110 transition-transform">
+                <Play className="h-8 w-8 text-white ml-1" />
               </div>
             </div>
           )}
