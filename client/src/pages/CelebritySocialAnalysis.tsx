@@ -1,5 +1,5 @@
 import { useState, useEffect } from "react";
-import { useQuery } from "@tanstack/react-query";
+import { useQuery, useQueryClient } from "@tanstack/react-query";
 import { Button } from "@/components/ui/button";
 import { Card, CardContent } from "@/components/ui/card";
 import { Badge } from "@/components/ui/badge";
@@ -85,11 +85,29 @@ export default function CelebritySocialAnalysis() {
   const [searchQuery, setSearchQuery] = useState("");
   const [selectedPost, setSelectedPost] = useState<SocialPost | null>(null);
   const [analysisMode, setAnalysisMode] = useState<"grid" | "detailed">("grid");
+  const [isScanning, setIsScanning] = useState(false);
+  
+  const queryClient = useQueryClient();
 
   const { data: socialPosts = [], isLoading } = useQuery<SocialPost[]>({
     queryKey: ['/api/celebrity-outfits/search'],
     enabled: true
   });
+
+  const handleScanNewPosts = async () => {
+    setIsScanning(true);
+    try {
+      // Invalidate and refetch the celebrity outfits data
+      await queryClient.invalidateQueries({ queryKey: ['/api/celebrity-outfits/search'] });
+      await queryClient.refetchQueries({ queryKey: ['/api/celebrity-outfits/search'] });
+    } catch (error) {
+      console.error('Error scanning new posts:', error);
+    } finally {
+      setTimeout(() => {
+        setIsScanning(false);
+      }, 2000); // Show scanning state for 2 seconds for user feedback
+    }
+  };
 
   // Transform celebrity outfit data to social posts
   const transformedPosts: SocialPost[] = socialPosts.map((outfit: any, index) => ({
@@ -163,9 +181,13 @@ export default function CelebritySocialAnalysis() {
               <Badge className="bg-blue-500 text-white px-4 py-2">
                 ${Math.floor(transformedPosts.reduce((sum, post) => sum + post.creatorEarnings, 0) / 1000)}K Earnings
               </Badge>
-              <Button className="bg-black text-white hover:bg-gray-800">
-                <Scan className="w-4 h-4 mr-2" />
-                Scan New Posts
+              <Button 
+                className="bg-black text-white hover:bg-gray-800"
+                onClick={handleScanNewPosts}
+                disabled={isScanning}
+              >
+                <Scan className={`w-4 h-4 mr-2 ${isScanning ? 'animate-spin' : ''}`} />
+                {isScanning ? 'Scanning...' : 'Scan New Posts'}
               </Button>
             </div>
           </div>
