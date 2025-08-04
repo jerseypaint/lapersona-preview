@@ -569,7 +569,7 @@ export default function LuxuryMarketplace() {
               <div className="flex items-center justify-between mb-8">
                 <div>
                   <h3 className="text-xl font-extralight text-black mb-2 tracking-wide">STYLE INTELLIGENCE</h3>
-                  <p className="text-sm text-black/60">AI-powered fashion discovery tailored to your taste</p>
+                  <p className="text-sm text-black/60">Meet Sophia - your AI-powered styling assistant</p>
                 </div>
                 <div className="flex items-center gap-3">
                   <button className="px-4 py-2 border border-black/20 hover:border-black hover:bg-black hover:text-white transition-all text-sm flex items-center gap-2">
@@ -693,7 +693,7 @@ export default function LuxuryMarketplace() {
               <div className="container mx-auto px-4 py-8">
                 <div className="text-center mb-8">
                   <h2 className="text-2xl font-extralight mb-2 tracking-wide text-black">AI FASHION SUITE</h2>
-                  <p className="text-black/60 text-sm">Discover, style, and analyze with advanced AI-powered tools</p>
+                  <p className="text-black/60 text-sm">Discover, style, and analyze with Sophia - your AI fashion expert</p>
                 </div>
 
                 <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
@@ -725,7 +725,7 @@ export default function LuxuryMarketplace() {
                     </div>
                     
                     <button className="w-full py-2 bg-black text-white hover:bg-black/80 transition-colors text-xs font-medium">
-                      EXPLORE TRENDS
+                      ASK SOPHIA
                     </button>
                   </motion.div>
 
@@ -757,7 +757,7 @@ export default function LuxuryMarketplace() {
                     </div>
                     
                     <button className="w-full py-2 bg-black text-white hover:bg-black/80 transition-colors text-xs font-medium">
-                      BUILD OUTFIT
+                      STYLE WITH SOPHIA
                     </button>
                   </motion.div>
 
