@@ -73,6 +73,9 @@ export default function CulturalTrends() {
   const [showCommunityModal, setShowCommunityModal] = useState(false);
   const [selectedSubculture, setSelectedSubculture] = useState<any>(null);
   const [joinedCommunities, setJoinedCommunities] = useState<string[]>([]);
+  const [showAnalyticsModal, setShowAnalyticsModal] = useState(false);
+  const [selectedMetric, setSelectedMetric] = useState("velocity");
+  const [analyticsTimeframe, setAnalyticsTimeframe] = useState("24h");
 
   // Simulate real-time data updates
   useEffect(() => {
@@ -420,6 +423,53 @@ export default function CulturalTrends() {
       const numericSize = parseFloat(newCommunitySize);
       const newSize = numericSize + 0.1;
       selectedSubculture.community = `${newSize.toFixed(1)}K`;
+    }
+  };
+
+  const handleOpenAnalytics = () => {
+    setShowAnalyticsModal(true);
+  };
+
+  const analyticsData = {
+    velocity: {
+      title: "Trend Velocity Analysis",
+      description: "Real-time trend acceleration and momentum tracking",
+      metrics: [
+        { label: "Acceleration Rate", value: "847%", change: "+23%" },
+        { label: "Viral Coefficient", value: "3.2x", change: "+0.8x" },
+        { label: "Momentum Score", value: "94/100", change: "+12" },
+        { label: "Peak Velocity", value: "2.4M/hr", change: "+340K" }
+      ]
+    },
+    engagement: {
+      title: "Global Engagement Patterns",
+      description: "Cross-platform engagement analysis and user behavior insights",
+      metrics: [
+        { label: "Total Interactions", value: "127M", change: "+18M" },
+        { label: "Engagement Rate", value: "87.3%", change: "+4.2%" },
+        { label: "Share Velocity", value: "45K/min", change: "+12K" },
+        { label: "Comment Sentiment", value: "92% Positive", change: "+5%" }
+      ]
+    },
+    predictions: {
+      title: "AI Trend Predictions",
+      description: "Machine learning forecasts and pattern recognition",
+      metrics: [
+        { label: "Prediction Accuracy", value: "98.7%", change: "+1.2%" },
+        { label: "Trend Lifespan", value: "14.2 days", change: "+2.1 days" },
+        { label: "Peak Forecast", value: "Tomorrow 3PM", change: "Updated" },
+        { label: "Viral Probability", value: "94%", change: "+6%" }
+      ]
+    },
+    geographic: {
+      title: "Geographic Distribution",
+      description: "Regional trend adoption and cultural influence mapping",
+      metrics: [
+        { label: "Top Region", value: "North America", change: "38.2%" },
+        { label: "Fastest Growing", value: "Southeast Asia", change: "+67%" },
+        { label: "Cultural Impact", value: "High", change: "+2 levels" },
+        { label: "Global Reach", value: "167 Countries", change: "+23" }
+      ]
     }
   };
 
@@ -997,7 +1047,10 @@ export default function CulturalTrends() {
                         <div className="text-xs text-gray-600">Update Speed</div>
                       </div>
                     </div>
-                    <Button className="mt-4 bg-black text-white">
+                    <Button 
+                      className="mt-4 bg-black text-white"
+                      onClick={handleOpenAnalytics}
+                    >
                       <BarChart3 className="h-4 w-4 mr-2" />
                       Open Full Analytics
                     </Button>
@@ -2334,6 +2387,379 @@ export default function CulturalTrends() {
                         <Heart className="h-3 w-3" /> 156
                         <MessageCircle className="h-3 w-3" /> 24
                       </div>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        )}
+
+        {/* Full Analytics Modal */}
+        {showAnalyticsModal && (
+          <div className="fixed inset-0 bg-black bg-opacity-50 flex items-center justify-center z-50 p-4">
+            <div className="bg-white rounded-xl max-w-7xl w-full max-h-[95vh] overflow-y-auto">
+              <div className="p-6">
+                {/* Modal Header */}
+                <div className="flex items-start justify-between mb-6">
+                  <div>
+                    <h2 className="text-3xl font-bold mb-2">Advanced Fashion Analytics Dashboard</h2>
+                    <p className="text-gray-600">
+                      Real-time trend intelligence, predictive modeling, and comprehensive market analysis
+                    </p>
+                  </div>
+                  <Button 
+                    variant="outline" 
+                    size="sm"
+                    onClick={() => setShowAnalyticsModal(false)}
+                  >
+                    ✕
+                  </Button>
+                </div>
+
+                {/* Analytics Controls */}
+                <div className="flex items-center justify-between mb-6 p-4 bg-gray-50 rounded-lg">
+                  <div className="flex items-center gap-4">
+                    <div>
+                      <label className="block text-sm font-medium mb-1">Analysis Type</label>
+                      <select 
+                        value={selectedMetric}
+                        onChange={(e) => setSelectedMetric(e.target.value)}
+                        className="p-2 border rounded-lg text-sm"
+                      >
+                        <option value="velocity">Trend Velocity</option>
+                        <option value="engagement">Engagement Patterns</option>
+                        <option value="predictions">AI Predictions</option>
+                        <option value="geographic">Geographic Distribution</option>
+                      </select>
+                    </div>
+                    <div>
+                      <label className="block text-sm font-medium mb-1">Timeframe</label>
+                      <select 
+                        value={analyticsTimeframe}
+                        onChange={(e) => setAnalyticsTimeframe(e.target.value)}
+                        className="p-2 border rounded-lg text-sm"
+                      >
+                        <option value="1h">Last Hour</option>
+                        <option value="24h">Last 24 Hours</option>
+                        <option value="7d">Last 7 Days</option>
+                        <option value="30d">Last 30 Days</option>
+                      </select>
+                    </div>
+                  </div>
+                  <div className="flex items-center gap-2">
+                    <Badge className="bg-green-100 text-green-700 animate-pulse">
+                      Live Data
+                    </Badge>
+                    <Button variant="outline" size="sm">
+                      <Download className="h-4 w-4 mr-1" />
+                      Export
+                    </Button>
+                  </div>
+                </div>
+
+                <div className="grid grid-cols-1 lg:grid-cols-4 gap-6">
+                  {/* Main Analytics Display */}
+                  <div className="lg:col-span-3 space-y-6">
+                    {/* Current Analysis */}
+                    <Card>
+                      <CardHeader>
+                        <CardTitle className="flex items-center justify-between">
+                          <div className="flex items-center">
+                            <Activity className="h-5 w-5 mr-2" />
+                            {analyticsData[selectedMetric]?.title}
+                          </div>
+                          <Badge variant="outline">
+                            {analyticsTimeframe} view
+                          </Badge>
+                        </CardTitle>
+                        <p className="text-gray-600 text-sm">
+                          {analyticsData[selectedMetric]?.description}
+                        </p>
+                      </CardHeader>
+                      <CardContent>
+                        {/* Key Metrics Grid */}
+                        <div className="grid grid-cols-2 md:grid-cols-4 gap-4 mb-6">
+                          {analyticsData[selectedMetric]?.metrics.map((metric, index) => (
+                            <div key={index} className="bg-gray-50 rounded-lg p-4 text-center">
+                              <div className="text-2xl font-bold text-blue-600 mb-1">{metric.value}</div>
+                              <div className="text-xs text-gray-600 mb-2">{metric.label}</div>
+                              <div className="text-xs font-medium text-green-600">{metric.change}</div>
+                            </div>
+                          ))}
+                        </div>
+
+                        {/* Visualization Area */}
+                        <div className="bg-gradient-to-r from-blue-50 to-purple-50 rounded-lg p-8 text-center">
+                          <div className="text-6xl mb-4">📈</div>
+                          <h3 className="text-xl font-semibold mb-2">Interactive Data Visualization</h3>
+                          <p className="text-gray-600 mb-4">
+                            Advanced charts and graphs showing {analyticsData[selectedMetric]?.title.toLowerCase()} over time
+                          </p>
+                          <div className="grid grid-cols-3 gap-4 mt-6">
+                            <div className="bg-white rounded-lg p-3">
+                              <div className="text-lg font-bold text-purple-600">Real-time</div>
+                              <div className="text-xs text-gray-600">Data Updates</div>
+                            </div>
+                            <div className="bg-white rounded-lg p-3">
+                              <div className="text-lg font-bold text-blue-600">Multi-source</div>
+                              <div className="text-xs text-gray-600">Data Integration</div>
+                            </div>
+                            <div className="bg-white rounded-lg p-3">
+                              <div className="text-lg font-bold text-green-600">AI-powered</div>
+                              <div className="text-xs text-gray-600">Pattern Recognition</div>
+                            </div>
+                          </div>
+                        </div>
+                      </CardContent>
+                    </Card>
+
+                    {/* Detailed Insights */}
+                    <Card>
+                      <CardHeader>
+                        <CardTitle className="flex items-center">
+                          <Lightbulb className="h-5 w-5 mr-2" />
+                          AI-Generated Insights
+                        </CardTitle>
+                      </CardHeader>
+                      <CardContent>
+                        <div className="space-y-4">
+                          <div className="p-4 bg-blue-50 rounded-lg">
+                            <div className="flex items-start gap-3">
+                              <div className="text-blue-500 mt-1">🔍</div>
+                              <div>
+                                <h4 className="font-medium text-blue-800 mb-1">Pattern Detection</h4>
+                                <p className="text-sm text-blue-700">
+                                  Viral fashion trends are accelerating 34% faster than last month, with micro-influencers driving 67% of initial momentum.
+                                </p>
+                              </div>
+                            </div>
+                          </div>
+                          
+                          <div className="p-4 bg-green-50 rounded-lg">
+                            <div className="flex items-start gap-3">
+                              <div className="text-green-500 mt-1">📊</div>
+                              <div>
+                                <h4 className="font-medium text-green-800 mb-1">Market Opportunity</h4>
+                                <p className="text-sm text-green-700">
+                                  Current trend shows 89% correlation with successful brand collaborations. Optimal engagement window: 2-4 days from trend inception.
+                                </p>
+                              </div>
+                            </div>
+                          </div>
+                          
+                          <div className="p-4 bg-purple-50 rounded-lg">
+                            <div className="flex items-start gap-3">
+                              <div className="text-purple-500 mt-1">🚀</div>
+                              <div>
+                                <h4 className="font-medium text-purple-800 mb-1">Viral Prediction</h4>
+                                <p className="text-sm text-purple-700">
+                                  AI models predict 94% probability of viral breakthrough within next 18 hours. Peak engagement expected at 3PM EST tomorrow.
+                                </p>
+                              </div>
+                            </div>
+                          </div>
+                        </div>
+                      </CardContent>
+                    </Card>
+
+                    {/* Platform Breakdown */}
+                    <Card>
+                      <CardHeader>
+                        <CardTitle className="flex items-center">
+                          <Globe className="h-5 w-5 mr-2" />
+                          Platform Performance Analysis
+                        </CardTitle>
+                      </CardHeader>
+                      <CardContent>
+                        <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
+                          <div className="bg-gradient-to-r from-pink-50 to-red-50 rounded-lg p-4">
+                            <div className="flex items-center justify-between mb-3">
+                              <h4 className="font-medium">TikTok</h4>
+                              <Badge className="bg-pink-100 text-pink-700">Leader</Badge>
+                            </div>
+                            <div className="space-y-2 text-sm">
+                              <div className="flex justify-between">
+                                <span>Engagement:</span>
+                                <span className="font-medium">92.4%</span>
+                              </div>
+                              <div className="flex justify-between">
+                                <span>Viral Rate:</span>
+                                <span className="font-medium">47.2%</span>
+                              </div>
+                              <div className="flex justify-between">
+                                <span>Growth:</span>
+                                <span className="font-medium text-green-600">+23%</span>
+                              </div>
+                            </div>
+                          </div>
+                          
+                          <div className="bg-gradient-to-r from-blue-50 to-indigo-50 rounded-lg p-4">
+                            <div className="flex items-center justify-between mb-3">
+                              <h4 className="font-medium">Instagram</h4>
+                              <Badge className="bg-blue-100 text-blue-700">Strong</Badge>
+                            </div>
+                            <div className="space-y-2 text-sm">
+                              <div className="flex justify-between">
+                                <span>Engagement:</span>
+                                <span className="font-medium">78.9%</span>
+                              </div>
+                              <div className="flex justify-between">
+                                <span>Viral Rate:</span>
+                                <span className="font-medium">31.7%</span>
+                              </div>
+                              <div className="flex justify-between">
+                                <span>Growth:</span>
+                                <span className="font-medium text-green-600">+18%</span>
+                              </div>
+                            </div>
+                          </div>
+                          
+                          <div className="bg-gradient-to-r from-purple-50 to-violet-50 rounded-lg p-4">
+                            <div className="flex items-center justify-between mb-3">
+                              <h4 className="font-medium">Pinterest</h4>
+                              <Badge className="bg-purple-100 text-purple-700">Rising</Badge>
+                            </div>
+                            <div className="space-y-2 text-sm">
+                              <div className="flex justify-between">
+                                <span>Engagement:</span>
+                                <span className="font-medium">65.3%</span>
+                              </div>
+                              <div className="flex justify-between">
+                                <span>Viral Rate:</span>
+                                <span className="font-medium">24.1%</span>
+                              </div>
+                              <div className="flex justify-between">
+                                <span>Growth:</span>
+                                <span className="font-medium text-green-600">+34%</span>
+                              </div>
+                            </div>
+                          </div>
+                        </div>
+                      </CardContent>
+                    </Card>
+                  </div>
+
+                  {/* Analytics Sidebar */}
+                  <div className="space-y-6">
+                    {/* Quick Stats */}
+                    <Card>
+                      <CardHeader>
+                        <CardTitle className="flex items-center">
+                          <Zap className="h-5 w-5 mr-2" />
+                          Live Statistics
+                        </CardTitle>
+                      </CardHeader>
+                      <CardContent className="space-y-3">
+                        <div className="text-center p-3 bg-gradient-to-r from-green-50 to-emerald-50 rounded-lg">
+                          <div className="text-2xl font-bold text-green-600">847</div>
+                          <div className="text-xs text-gray-600">Active Trends</div>
+                        </div>
+                        <div className="text-center p-3 bg-gradient-to-r from-blue-50 to-cyan-50 rounded-lg">
+                          <div className="text-2xl font-bold text-blue-600">23.4M</div>
+                          <div className="text-xs text-gray-600">Data Points</div>
+                        </div>
+                        <div className="text-center p-3 bg-gradient-to-r from-purple-50 to-violet-50 rounded-lg">
+                          <div className="text-2xl font-bold text-purple-600">98.7%</div>
+                          <div className="text-xs text-gray-600">AI Accuracy</div>
+                        </div>
+                      </CardContent>
+                    </Card>
+
+                    {/* Alert System */}
+                    <Card>
+                      <CardHeader>
+                        <CardTitle className="flex items-center">
+                          <Bell className="h-5 w-5 mr-2" />
+                          Trend Alerts
+                        </CardTitle>
+                      </CardHeader>
+                      <CardContent className="space-y-3">
+                        <div className="p-3 bg-red-50 border-l-4 border-red-400">
+                          <div className="text-sm font-medium text-red-800">Viral Alert</div>
+                          <div className="text-xs text-red-600">Y2K Revival hitting peak velocity</div>
+                        </div>
+                        <div className="p-3 bg-yellow-50 border-l-4 border-yellow-400">
+                          <div className="text-sm font-medium text-yellow-800">Growth Spike</div>
+                          <div className="text-xs text-yellow-600">Cottagecore +340% in 24h</div>
+                        </div>
+                        <div className="p-3 bg-blue-50 border-l-4 border-blue-400">
+                          <div className="text-sm font-medium text-blue-800">New Trend</div>
+                          <div className="text-xs text-blue-600">Tech-wear emerging in Seoul</div>
+                        </div>
+                      </CardContent>
+                    </Card>
+
+                    {/* Quick Actions */}
+                    <Card>
+                      <CardHeader>
+                        <CardTitle className="flex items-center">
+                          <Rocket className="h-5 w-5 mr-2" />
+                          Quick Actions
+                        </CardTitle>
+                      </CardHeader>
+                      <CardContent className="space-y-2">
+                        <Button variant="outline" className="w-full justify-start text-sm">
+                          <Download className="h-4 w-4 mr-2" />
+                          Export Full Report
+                        </Button>
+                        <Button variant="outline" className="w-full justify-start text-sm">
+                          <Share2 className="h-4 w-4 mr-2" />
+                          Share Dashboard
+                        </Button>
+                        <Button variant="outline" className="w-full justify-start text-sm">
+                          <Bell className="h-4 w-4 mr-2" />
+                          Set Up Alerts
+                        </Button>
+                        <Button variant="outline" className="w-full justify-start text-sm">
+                          <Bookmark className="h-4 w-4 mr-2" />
+                          Save Analysis
+                        </Button>
+                      </CardContent>
+                    </Card>
+
+                    {/* Advanced Features */}
+                    <Card className="bg-gradient-to-r from-gray-50 to-slate-50">
+                      <CardHeader>
+                        <CardTitle className="flex items-center">
+                          <Star className="h-5 w-5 mr-2" />
+                          Pro Analytics
+                          <Badge className="ml-2 bg-yellow-100 text-yellow-700">Premium</Badge>
+                        </CardTitle>
+                      </CardHeader>
+                      <CardContent className="space-y-2">
+                        <Button variant="outline" className="w-full justify-start text-sm">
+                          <Target className="h-4 w-4 mr-2" />
+                          Competitor Analysis
+                        </Button>
+                        <Button variant="outline" className="w-full justify-start text-sm">
+                          <TrendingUp className="h-4 w-4 mr-2" />
+                          Predictive Modeling
+                        </Button>
+                        <Button variant="outline" className="w-full justify-start text-sm">
+                          <Users className="h-4 w-4 mr-2" />
+                          Audience Insights
+                        </Button>
+                      </CardContent>
+                    </Card>
+                  </div>
+                </div>
+
+                {/* Analytics Footer */}
+                <div className="mt-6 p-4 bg-gray-50 rounded-lg">
+                  <div className="flex items-center justify-between">
+                    <div className="text-sm text-gray-600">
+                      Last updated: {new Date().toLocaleTimeString()} • Data refreshes every 4.2 seconds
+                    </div>
+                    <div className="flex items-center gap-2">
+                      <Button className="bg-black text-white">
+                        <Activity className="h-4 w-4 mr-2" />
+                        Real-time Mode
+                      </Button>
+                      <Button variant="outline">
+                        <ExternalLink className="h-4 w-4 mr-2" />
+                        Full Dashboard
+                      </Button>
                     </div>
                   </div>
                 </div>
