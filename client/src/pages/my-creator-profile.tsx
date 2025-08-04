@@ -43,6 +43,7 @@ export default function MyCreatorProfile() {
   const [showCreateNFT, setShowCreateNFT] = useState(false);
   const [showCreateProduct, setShowCreateProduct] = useState(false);
   const [showCreateFundraiser, setShowCreateFundraiser] = useState(false);
+  const [showCreateCharity, setShowCreateCharity] = useState(false);
   const [profileData, setProfileData] = useState({
     displayName: "Your Creator Profile",
     username: "@yourhandle",
@@ -1604,14 +1605,11 @@ export default function MyCreatorProfile() {
               </div>
               <div className="text-center mt-8">
                 <Button 
-                  onClick={() => {
-                    setCreateType("charity");
-                    setShowCreateDialog(true);
-                  }}
-                  className="bg-pink-600 hover:bg-pink-700 text-white"
+                  onClick={() => setShowCreateCharity(true)}
+                  className="bg-black hover:bg-gray-800 text-white"
                 >
                   <Plus className="h-4 w-4 mr-2" />
-                  Start Campaign
+                  Start Charity Campaign
                 </Button>
               </div>
             </TabsContent>
@@ -3966,6 +3964,497 @@ export default function MyCreatorProfile() {
               >
                 <Target className="h-4 w-4 mr-2" />
                 Launch Fundraiser
+              </Button>
+            </div>
+          </div>
+        </DialogContent>
+      </Dialog>
+
+      {/* Create Charity Campaign Dialog */}
+      <Dialog open={showCreateCharity} onOpenChange={setShowCreateCharity}>
+        <DialogContent className="bg-white text-black border-2 border-black max-w-4xl max-h-[90vh] overflow-y-auto">
+          <DialogHeader>
+            <DialogTitle className="text-2xl flex items-center">
+              <HandHeart className="h-6 w-6 mr-2 text-pink-500" />
+              Create Charity Campaign
+            </DialogTitle>
+          </DialogHeader>
+          
+          <div className="mt-6 space-y-6">
+            {/* Charity Focus Areas */}
+            <div>
+              <Label className="text-base font-medium">Choose Charity Focus</Label>
+              <div className="grid grid-cols-2 md:grid-cols-3 gap-4 mt-3">
+                
+                {/* Sustainable Fashion */}
+                <div className="p-4 border-2 border-black rounded-lg hover:bg-gray-50 cursor-pointer transition-colors">
+                  <div className="text-center">
+                    <Leaf className="h-8 w-8 mx-auto mb-2 text-green-500" />
+                    <h3 className="font-bold">Sustainable Fashion</h3>
+                    <p className="text-xs text-gray-600 mt-1">Environmental impact & eco-fashion</p>
+                  </div>
+                </div>
+
+                {/* Fair Trade Fashion */}
+                <div className="p-4 border-2 border-black rounded-lg hover:bg-gray-50 cursor-pointer transition-colors">
+                  <div className="text-center">
+                    <Users className="h-8 w-8 mx-auto mb-2 text-blue-500" />
+                    <h3 className="font-bold">Fair Trade Fashion</h3>
+                    <p className="text-xs text-gray-600 mt-1">Support ethical labor practices</p>
+                  </div>
+                </div>
+
+                {/* Fashion Education */}
+                <div className="p-4 border-2 border-black rounded-lg hover:bg-gray-50 cursor-pointer transition-colors">
+                  <div className="text-center">
+                    <BookOpen className="h-8 w-8 mx-auto mb-2 text-purple-500" />
+                    <h3 className="font-bold">Fashion Education</h3>
+                    <p className="text-xs text-gray-600 mt-1">Skills training for underserved communities</p>
+                  </div>
+                </div>
+
+                {/* Body Positivity */}
+                <div className="p-4 border-2 border-black rounded-lg hover:bg-gray-50 cursor-pointer transition-colors">
+                  <div className="text-center">
+                    <Heart className="h-8 w-8 mx-auto mb-2 text-red-500" />
+                    <h3 className="font-bold">Body Positivity</h3>
+                    <p className="text-xs text-gray-600 mt-1">Inclusive fashion & self-acceptance</p>
+                  </div>
+                </div>
+
+                {/* Youth Empowerment */}
+                <div className="p-4 border-2 border-black rounded-lg hover:bg-gray-50 cursor-pointer transition-colors">
+                  <div className="text-center">
+                    <Star className="h-8 w-8 mx-auto mb-2 text-yellow-500" />
+                    <h3 className="font-bold">Youth Empowerment</h3>
+                    <p className="text-xs text-gray-600 mt-1">Fashion programs for young people</p>
+                  </div>
+                </div>
+
+                {/* Disaster Relief */}
+                <div className="p-4 border-2 border-black rounded-lg hover:bg-gray-50 cursor-pointer transition-colors">
+                  <div className="text-center">
+                    <HandHeart className="h-8 w-8 mx-auto mb-2 text-orange-500" />
+                    <h3 className="font-bold">Disaster Relief</h3>
+                    <p className="text-xs text-gray-600 mt-1">Clothing & fashion aid for disasters</p>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            {/* Campaign Details */}
+            <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
+              <div>
+                <Label className="text-base font-medium">Campaign Title</Label>
+                <Input 
+                  className="bg-white border-2 border-black text-black mt-2" 
+                  placeholder="e.g., Fashion for a Better Tomorrow" 
+                />
+              </div>
+              
+              <div>
+                <Label className="text-base font-medium">Partner Organization</Label>
+                <Input 
+                  className="bg-white border-2 border-black text-black mt-2" 
+                  placeholder="e.g., Fashion Revolution, Greenpeace" 
+                />
+              </div>
+            </div>
+
+            <div>
+              <Label className="text-base font-medium">Campaign Mission & Story</Label>
+              <Textarea
+                placeholder="Share your cause. What impact do you want to make? Who will benefit? Why is this important to you and the fashion community?"
+                className="bg-white border-2 border-black text-black mt-2"
+                rows={5}
+              />
+            </div>
+
+            {/* Fundraising Goals */}
+            <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
+              <div>
+                <Label className="text-base font-medium">Fundraising Goal</Label>
+                <div className="mt-2 flex items-center space-x-2">
+                  <span className="text-sm text-gray-600">$</span>
+                  <Input 
+                    type="number" 
+                    placeholder="10000" 
+                    className="bg-white border-2 border-black text-black" 
+                  />
+                </div>
+                <p className="text-xs text-gray-500 mt-1">Target amount to raise</p>
+              </div>
+              
+              <div>
+                <Label className="text-base font-medium">Campaign Duration</Label>
+                <select className="w-full mt-2 p-3 border-2 border-black rounded-md bg-white">
+                  <option value="30">30 days</option>
+                  <option value="60">60 days</option>
+                  <option value="90">90 days</option>
+                  <option value="120">120 days</option>
+                  <option value="ongoing">Ongoing campaign</option>
+                </select>
+              </div>
+
+              <div>
+                <Label className="text-base font-medium">Tax-Deductible Status</Label>
+                <select className="w-full mt-2 p-3 border-2 border-black rounded-md bg-white">
+                  <option value="">Select status</option>
+                  <option value="yes">Yes - 501(c)(3) partner</option>
+                  <option value="no">No - Direct support</option>
+                  <option value="pending">Pending verification</option>
+                </select>
+              </div>
+            </div>
+
+            {/* Impact Metrics */}
+            <div>
+              <Label className="text-base font-medium">Expected Impact & Metrics</Label>
+              <div className="mt-3 space-y-4">
+                
+                {/* Impact Goal 1 */}
+                <div className="p-4 border-2 border-black rounded-lg">
+                  <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
+                    <div>
+                      <Label className="text-sm">Impact Metric</Label>
+                      <Input 
+                        placeholder="e.g., People helped" 
+                        className="bg-white border border-gray-300 text-black mt-1 text-sm" 
+                      />
+                    </div>
+                    <div>
+                      <Label className="text-sm">Target Number</Label>
+                      <Input 
+                        placeholder="500" 
+                        className="bg-white border border-gray-300 text-black mt-1 text-sm" 
+                      />
+                    </div>
+                    <div>
+                      <Label className="text-sm">Measurement Method</Label>
+                      <Input 
+                        placeholder="Monthly reports from partner" 
+                        className="bg-white border border-gray-300 text-black mt-1 text-sm" 
+                      />
+                    </div>
+                  </div>
+                </div>
+
+                {/* Impact Goal 2 */}
+                <div className="p-4 border-2 border-black rounded-lg">
+                  <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
+                    <div>
+                      <Label className="text-sm">Impact Metric</Label>
+                      <Input 
+                        placeholder="e.g., Clothing items donated" 
+                        className="bg-white border border-gray-300 text-black mt-1 text-sm" 
+                      />
+                    </div>
+                    <div>
+                      <Label className="text-sm">Target Number</Label>
+                      <Input 
+                        placeholder="1000" 
+                        className="bg-white border border-gray-300 text-black mt-1 text-sm" 
+                      />
+                    </div>
+                    <div>
+                      <Label className="text-sm">Measurement Method</Label>
+                      <Input 
+                        placeholder="Inventory tracking system" 
+                        className="bg-white border border-gray-300 text-black mt-1 text-sm" 
+                      />
+                    </div>
+                  </div>
+                </div>
+
+                <Button variant="outline" size="sm" className="border-black">
+                  <Plus className="h-3 w-3 mr-1" />
+                  Add More Impact Goals
+                </Button>
+              </div>
+            </div>
+
+            {/* Donation Tiers */}
+            <div>
+              <Label className="text-base font-medium">Donation Tiers & Recognition</Label>
+              <div className="mt-3 space-y-4">
+                
+                {/* Tier 1 */}
+                <div className="p-4 border-2 border-black rounded-lg">
+                  <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
+                    <div>
+                      <Label className="text-sm">Supporter Level</Label>
+                      <div className="mt-1 flex items-center space-x-2">
+                        <span className="text-sm text-gray-600">$</span>
+                        <Input 
+                          placeholder="25" 
+                          className="bg-white border border-gray-300 text-black text-sm" 
+                        />
+                      </div>
+                    </div>
+                    <div className="md:col-span-2">
+                      <Label className="text-sm">Recognition & Perks</Label>
+                      <Input 
+                        placeholder="Thank you note + social media shoutout" 
+                        className="bg-white border border-gray-300 text-black mt-1 text-sm" 
+                      />
+                    </div>
+                  </div>
+                </div>
+
+                {/* Tier 2 */}
+                <div className="p-4 border-2 border-black rounded-lg">
+                  <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
+                    <div>
+                      <Label className="text-sm">Champion Level</Label>
+                      <div className="mt-1 flex items-center space-x-2">
+                        <span className="text-sm text-gray-600">$</span>
+                        <Input 
+                          placeholder="100" 
+                          className="bg-white border border-gray-300 text-black text-sm" 
+                        />
+                      </div>
+                    </div>
+                    <div className="md:col-span-2">
+                      <Label className="text-sm">Recognition & Perks</Label>
+                      <Input 
+                        placeholder="Exclusive impact reports + virtual meet & greet" 
+                        className="bg-white border border-gray-300 text-black mt-1 text-sm" 
+                      />
+                    </div>
+                  </div>
+                </div>
+
+                {/* Tier 3 */}
+                <div className="p-4 border-2 border-black rounded-lg">
+                  <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
+                    <div>
+                      <Label className="text-sm">Changemaker Level</Label>
+                      <div className="mt-1 flex items-center space-x-2">
+                        <span className="text-sm text-gray-600">$</span>
+                        <Input 
+                          placeholder="500" 
+                          className="bg-white border border-gray-300 text-black text-sm" 
+                        />
+                      </div>
+                    </div>
+                    <div className="md:col-span-2">
+                      <Label className="text-sm">Recognition & Perks</Label>
+                      <Input 
+                        placeholder="Name on campaign materials + custom fashion piece" 
+                        className="bg-white border border-gray-300 text-black mt-1 text-sm" 
+                      />
+                    </div>
+                  </div>
+                </div>
+
+                <Button variant="outline" size="sm" className="border-black">
+                  <Plus className="h-3 w-3 mr-1" />
+                  Add More Donation Tiers
+                </Button>
+              </div>
+            </div>
+
+            {/* Campaign Media */}
+            <div>
+              <Label className="text-base font-medium">Campaign Media & Assets</Label>
+              <div className="mt-3 grid grid-cols-1 md:grid-cols-4 gap-4">
+                <div className="border-2 border-dashed border-black rounded-lg p-6 text-center hover:bg-gray-50 transition-colors cursor-pointer">
+                  <Upload className="h-8 w-8 mx-auto text-gray-400 mb-2" />
+                  <p className="text-sm font-medium">Campaign Logo</p>
+                  <p className="text-xs text-gray-600">Organization branding</p>
+                </div>
+                <div className="border-2 border-dashed border-black rounded-lg p-6 text-center hover:bg-gray-50 transition-colors cursor-pointer">
+                  <Upload className="h-8 w-8 mx-auto text-gray-400 mb-2" />
+                  <p className="text-sm font-medium">Impact Video</p>
+                  <p className="text-xs text-gray-600">2-3 min story video</p>
+                </div>
+                <div className="border-2 border-dashed border-black rounded-lg p-6 text-center hover:bg-gray-50 transition-colors cursor-pointer">
+                  <Upload className="h-8 w-8 mx-auto text-gray-400 mb-2" />
+                  <p className="text-sm font-medium">Beneficiary Photos</p>
+                  <p className="text-xs text-gray-600">Who will be helped</p>
+                </div>
+                <div className="border-2 border-dashed border-black rounded-lg p-6 text-center hover:bg-gray-50 transition-colors cursor-pointer">
+                  <Upload className="h-8 w-8 mx-auto text-gray-400 mb-2" />
+                  <p className="text-sm font-medium">Progress Updates</p>
+                  <p className="text-xs text-gray-600">Current work photos</p>
+                </div>
+              </div>
+            </div>
+
+            {/* Fund Allocation */}
+            <div>
+              <Label className="text-base font-medium">Fund Allocation & Transparency</Label>
+              <div className="mt-3 space-y-3">
+                <div className="grid grid-cols-2 gap-3">
+                  <Input placeholder="Direct beneficiary support" className="border-2 border-black" />
+                  <div className="flex items-center space-x-2">
+                    <Input placeholder="70" className="border-2 border-black" />
+                    <span className="text-sm text-gray-600">%</span>
+                  </div>
+                </div>
+                <div className="grid grid-cols-2 gap-3">
+                  <Input placeholder="Operations & logistics" className="border-2 border-black" />
+                  <div className="flex items-center space-x-2">
+                    <Input placeholder="20" className="border-2 border-black" />
+                    <span className="text-sm text-gray-600">%</span>
+                  </div>
+                </div>
+                <div className="grid grid-cols-2 gap-3">
+                  <Input placeholder="Platform & processing fees" className="border-2 border-black" />
+                  <div className="flex items-center space-x-2">
+                    <Input placeholder="10" className="border-2 border-black" />
+                    <span className="text-sm text-gray-600">%</span>
+                  </div>
+                </div>
+                <Button variant="outline" size="sm" className="border-black">
+                  <Plus className="h-3 w-3 mr-1" />
+                  Add More Allocation Categories
+                </Button>
+              </div>
+            </div>
+
+            {/* Reporting & Updates */}
+            <div>
+              <Label className="text-base font-medium">Impact Reporting & Updates</Label>
+              <div className="mt-3 space-y-3">
+                <div className="flex items-center space-x-2">
+                  <input type="checkbox" className="rounded border-black" defaultChecked />
+                  <span className="text-sm">Send weekly progress updates to donors</span>
+                </div>
+                <div className="flex items-center space-x-2">
+                  <input type="checkbox" className="rounded border-black" defaultChecked />
+                  <span className="text-sm">Share photos and stories from beneficiaries</span>
+                </div>
+                <div className="flex items-center space-x-2">
+                  <input type="checkbox" className="rounded border-black" defaultChecked />
+                  <span className="text-sm">Publish monthly financial transparency reports</span>
+                </div>
+                <div className="flex items-center space-x-2">
+                  <input type="checkbox" className="rounded border-black" />
+                  <span className="text-sm">Create exclusive donor-only impact stories</span>
+                </div>
+                <div className="flex items-center space-x-2">
+                  <input type="checkbox" className="rounded border-black" />
+                  <span className="text-sm">Host virtual donor appreciation events</span>
+                </div>
+              </div>
+            </div>
+
+            {/* Legal & Compliance */}
+            <div>
+              <Label className="text-base font-medium">Legal & Compliance</Label>
+              <div className="mt-3 grid grid-cols-1 md:grid-cols-2 gap-6">
+                <div>
+                  <Label className="text-sm">Organization Type</Label>
+                  <select className="w-full mt-2 p-3 border-2 border-black rounded-md bg-white">
+                    <option value="">Select organization type</option>
+                    <option value="501c3">501(c)(3) Non-profit</option>
+                    <option value="charity">Registered Charity</option>
+                    <option value="social-enterprise">Social Enterprise</option>
+                    <option value="individual">Individual Campaign</option>
+                  </select>
+                </div>
+                <div>
+                  <Label className="text-sm">Geographic Focus</Label>
+                  <select className="w-full mt-2 p-3 border-2 border-black rounded-md bg-white">
+                    <option value="">Select geographic area</option>
+                    <option value="local">Local Community</option>
+                    <option value="national">National</option>
+                    <option value="international">International</option>
+                    <option value="global">Global Impact</option>
+                  </select>
+                </div>
+              </div>
+              
+              <div className="mt-4">
+                <Label className="text-sm">Organization Registration Number (if applicable)</Label>
+                <Input 
+                  className="bg-white border-2 border-black text-black mt-2" 
+                  placeholder="e.g., EIN, Charity Registration Number"
+                />
+                <p className="text-xs text-gray-500 mt-1">Required for tax-deductible donations</p>
+              </div>
+            </div>
+
+            {/* Community Engagement */}
+            <div>
+              <Label className="text-base font-medium">Community Engagement Strategy</Label>
+              <div className="mt-3 grid grid-cols-1 md:grid-cols-2 gap-6">
+                <div>
+                  <Label className="text-sm">Volunteer Opportunities</Label>
+                  <Textarea
+                    placeholder="How can supporters help beyond donations? Skills needed, time commitments, remote vs. local opportunities..."
+                    className="bg-white border-2 border-black text-black mt-2"
+                    rows={3}
+                  />
+                </div>
+                <div>
+                  <Label className="text-sm">Partnership Opportunities</Label>
+                  <Textarea
+                    placeholder="How can brands, other creators, or organizations partner with this campaign?"
+                    className="bg-white border-2 border-black text-black mt-2"
+                    rows={3}
+                  />
+                </div>
+              </div>
+            </div>
+
+            {/* Success Metrics Preview */}
+            <div className="bg-gradient-to-r from-pink-50 to-purple-50 p-6 rounded-lg border-2 border-pink-200">
+              <h4 className="font-bold text-pink-800 mb-3 flex items-center">
+                <BarChart className="h-5 w-5 mr-2" />
+                Campaign Impact Preview
+              </h4>
+              <div className="grid grid-cols-1 md:grid-cols-3 gap-4 text-sm text-pink-700">
+                <div>
+                  <p><strong>Goal:</strong> $10,000 in 90 days</p>
+                  <p><strong>Expected Impact:</strong> 500 people helped</p>
+                  <p><strong>Transparency:</strong> Monthly reports</p>
+                </div>
+                <div>
+                  <p><strong>Donation Tiers:</strong> 3 levels</p>
+                  <p><strong>Tax Status:</strong> Deductible</p>
+                  <p><strong>Focus:</strong> Sustainable Fashion</p>
+                </div>
+                <div>
+                  <p><strong>Updates:</strong> Weekly progress</p>
+                  <p><strong>Volunteers:</strong> Welcome</p>
+                  <p><strong>Reach:</strong> International</p>
+                </div>
+              </div>
+            </div>
+
+            {/* Action Buttons */}
+            <div className="flex justify-end gap-3 pt-4 border-t-2 border-black">
+              <Button variant="outline" onClick={() => setShowCreateCharity(false)} className="border-2 border-black">
+                Cancel
+              </Button>
+              <Button 
+                variant="outline" 
+                className="border-2 border-black"
+              >
+                <Eye className="h-4 w-4 mr-2" />
+                Preview Campaign
+              </Button>
+              <Button 
+                variant="outline" 
+                className="border-2 border-black"
+              >
+                <Archive className="h-4 w-4 mr-2" />
+                Save Draft
+              </Button>
+              <Button 
+                onClick={() => {
+                  toast({
+                    title: "Charity Campaign Launched! 💖",
+                    description: "Your charity campaign is now live and accepting donations.",
+                  });
+                  setShowCreateCharity(false);
+                }}
+                className="bg-black hover:bg-gray-800 text-white"
+              >
+                <HandHeart className="h-4 w-4 mr-2" />
+                Launch Campaign
               </Button>
             </div>
           </div>
