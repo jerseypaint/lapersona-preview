@@ -1344,6 +1344,91 @@ export default function MyCreatorProfile() {
           </div>
         </DialogContent>
       </Dialog>
+
+      {/* Footer */}
+      <footer className="bg-black text-white py-16 mt-16">
+        <div className="container max-w-6xl mx-auto px-4">
+          <div className="grid grid-cols-1 md:grid-cols-4 gap-8">
+            {/* Brand Section */}
+            <div className="space-y-4">
+              <h3 className="text-2xl font-bold">FashionSense</h3>
+              <p className="text-gray-300 text-sm leading-relaxed">
+                The ultimate platform for fashion creators to build their community, 
+                monetize their content, and shape the future of style.
+              </p>
+              <div className="flex space-x-4">
+                <Button size="icon" variant="ghost" className="text-white hover:bg-white/10">
+                  <AtSign className="h-5 w-5" />
+                </Button>
+                <Button size="icon" variant="ghost" className="text-white hover:bg-white/10">
+                  <MessageCircle className="h-5 w-5" />
+                </Button>
+                <Button size="icon" variant="ghost" className="text-white hover:bg-white/10">
+                  <Video className="h-5 w-5" />
+                </Button>
+                <Button size="icon" variant="ghost" className="text-white hover:bg-white/10">
+                  <Camera className="h-5 w-5" />
+                </Button>
+              </div>
+            </div>
+
+            {/* Creator Tools */}
+            <div className="space-y-4">
+              <h4 className="text-lg font-semibold">Creator Tools</h4>
+              <ul className="space-y-2 text-sm text-gray-300">
+                <li><a href="#" className="hover:text-white transition-colors">Content Studio</a></li>
+                <li><a href="#" className="hover:text-white transition-colors">Analytics Dashboard</a></li>
+                <li><a href="#" className="hover:text-white transition-colors">Revenue Center</a></li>
+                <li><a href="#" className="hover:text-white transition-colors">NFT Marketplace</a></li>
+                <li><a href="#" className="hover:text-white transition-colors">Token Economy</a></li>
+                <li><a href="#" className="hover:text-white transition-colors">Brand Partnerships</a></li>
+              </ul>
+            </div>
+
+            {/* Community */}
+            <div className="space-y-4">
+              <h4 className="text-lg font-semibold">Community</h4>
+              <ul className="space-y-2 text-sm text-gray-300">
+                <li><a href="#" className="hover:text-white transition-colors">Fashion Challenges</a></li>
+                <li><a href="#" className="hover:text-white transition-colors">Creator Chat</a></li>
+                <li><a href="#" className="hover:text-white transition-colors">Style Forums</a></li>
+                <li><a href="#" className="hover:text-white transition-colors">Charity Initiatives</a></li>
+                <li><a href="#" className="hover:text-white transition-colors">Events & Meetups</a></li>
+                <li><a href="#" className="hover:text-white transition-colors">Success Stories</a></li>
+              </ul>
+            </div>
+
+            {/* Support */}
+            <div className="space-y-4">
+              <h4 className="text-lg font-semibold">Support</h4>
+              <ul className="space-y-2 text-sm text-gray-300">
+                <li><a href="#" className="hover:text-white transition-colors">Help Center</a></li>
+                <li><a href="#" className="hover:text-white transition-colors">Creator Guidelines</a></li>
+                <li><a href="#" className="hover:text-white transition-colors">Safety & Privacy</a></li>
+                <li><a href="#" className="hover:text-white transition-colors">Terms of Service</a></li>
+                <li><a href="#" className="hover:text-white transition-colors">Contact Us</a></li>
+                <li><a href="#" className="hover:text-white transition-colors">Bug Reports</a></li>
+              </ul>
+            </div>
+          </div>
+
+          {/* Bottom Bar */}
+          <div className="border-t border-gray-800 mt-12 pt-8 flex flex-col md:flex-row justify-between items-center">
+            <div className="text-gray-400 text-sm mb-4 md:mb-0">
+              © 2024 FashionSense. All rights reserved. Built with passion for fashion creators.
+            </div>
+            <div className="flex items-center space-x-6 text-sm text-gray-400">
+              <a href="#" className="hover:text-white transition-colors">Privacy Policy</a>
+              <a href="#" className="hover:text-white transition-colors">Terms</a>
+              <a href="#" className="hover:text-white transition-colors">Cookies</a>
+              <div className="flex items-center space-x-2">
+                <Globe className="h-4 w-4" />
+                <span>English</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </footer>
     </div>
   );
 }
