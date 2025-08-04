@@ -246,56 +246,56 @@ export default function MyCreatorProfile() {
       </div>
 
       {/* Profile Header */}
-      <div className="container max-w-7xl mx-auto px-6 -mt-24 relative z-10">
-        <div className="bg-white rounded-2xl p-8 shadow-[0_20px_50px_rgba(0,0,0,0.08)] border border-gray-100">
-          <div className="flex flex-col md:flex-row items-start gap-8">
+      <div className="container max-w-6xl mx-auto px-4 -mt-20 relative z-10">
+        <div className="bg-white rounded-xl p-6 shadow-[0_8px_30px_rgba(0,0,0,0.12)] border border-gray-200">
+          <div className="flex flex-col lg:flex-row items-start gap-6">
             <div className="relative group">
-              <div className="absolute -inset-1 bg-gradient-to-r from-gray-200 to-gray-300 rounded-full blur opacity-25 group-hover:opacity-40 transition-opacity" />
-              <Avatar className="relative h-40 w-40 border-4 border-white shadow-xl">
+              <div className="absolute -inset-1 bg-gradient-to-r from-gray-300 to-gray-400 rounded-full blur opacity-20 group-hover:opacity-30 transition-opacity" />
+              <Avatar className="relative h-32 w-32 border-3 border-white shadow-lg">
                 <AvatarImage src={profile.profileImage} />
-                <AvatarFallback className="bg-black text-white text-2xl font-medium">YP</AvatarFallback>
+                <AvatarFallback className="bg-black text-white text-xl font-semibold">YP</AvatarFallback>
               </Avatar>
-              <Button onClick={handleChangeProfilePic} size="icon" className="absolute bottom-2 right-2 h-10 w-10 rounded-full bg-black text-white hover:bg-gray-800 shadow-lg transition-all hover:scale-105">
-                <Camera className="h-5 w-5" />
+              <Button onClick={handleChangeProfilePic} size="icon" className="absolute bottom-1 right-1 h-8 w-8 rounded-full bg-black text-white hover:bg-gray-800 shadow-md transition-all hover:scale-105">
+                <Camera className="h-4 w-4" />
               </Button>
-              <div className="absolute -bottom-1 -right-1 bg-green-500 h-6 w-6 rounded-full border-4 border-white animate-pulse" />
+              <div className="absolute -bottom-0.5 -right-0.5 bg-green-500 h-5 w-5 rounded-full border-3 border-white" />
             </div>
 
-            <div className="flex-1 space-y-4">
-              <div className="flex items-center gap-3 mb-2 border-2 border-black rounded-lg p-3">
-                <h1 className="text-4xl font-bold tracking-tight">{profile.displayName}</h1>
-                <Verified className="h-7 w-7 text-black fill-current" />
-                <Badge className="bg-black text-white px-3 py-1 text-xs font-medium tracking-wide">{profile.tokenSymbol} Creator</Badge>
+            <div className="flex-1 space-y-3">
+              <div className="flex items-center gap-3 mb-2 border-2 border-black rounded-lg p-4">
+                <h1 className="text-3xl font-bold tracking-tight">{profile.displayName}</h1>
+                <Verified className="h-6 w-6 text-black fill-current" />
+                <Badge className="bg-black text-white px-3 py-1 text-sm font-medium">{profile.tokenSymbol} Creator</Badge>
               </div>
-              <p className="text-gray-500 mb-2 font-medium">{profile.username}</p>
-              <p className="text-lg text-gray-700 leading-relaxed mb-4 max-w-3xl">{profile.bio}</p>
+              <p className="text-gray-600 mb-2 font-medium">{profile.username}</p>
+              <p className="text-base text-gray-700 leading-relaxed mb-4 max-w-2xl">{profile.bio}</p>
               
-              <div className="flex flex-wrap gap-6">
+              <div className="flex flex-wrap gap-8">
                 <div className="text-center">
-                  <span className="block text-3xl font-bold">{profile.followerCount.toLocaleString()}</span>
-                  <span className="text-sm text-gray-500 uppercase tracking-wider">Followers</span>
+                  <span className="block text-2xl font-bold">{profile.followerCount.toLocaleString()}</span>
+                  <span className="text-sm text-gray-500 uppercase tracking-wide">Followers</span>
                 </div>
                 <div className="text-center">
-                  <span className="block text-3xl font-bold">{profile.followingCount.toLocaleString()}</span>
-                  <span className="text-sm text-gray-500 uppercase tracking-wider">Following</span>
+                  <span className="block text-2xl font-bold">{profile.followingCount.toLocaleString()}</span>
+                  <span className="text-sm text-gray-500 uppercase tracking-wide">Following</span>
                 </div>
                 <div className="text-center">
-                  <span className="block text-3xl font-bold">{profile.postCount}</span>
-                  <span className="text-sm text-gray-500 uppercase tracking-wider">Posts</span>
+                  <span className="block text-2xl font-bold">{profile.postCount}</span>
+                  <span className="text-sm text-gray-500 uppercase tracking-wide">Posts</span>
                 </div>
               </div>
             </div>
 
-            <div className="flex gap-3">
-              <Button onClick={() => setShowEditProfile(true)} className="bg-black hover:bg-gray-800 text-white px-6 py-2.5 rounded-lg font-medium shadow-md hover:shadow-lg transition-all">
+            <div className="flex gap-2">
+              <Button onClick={() => setShowEditProfile(true)} className="bg-black hover:bg-gray-800 text-white px-5 py-2 rounded-lg font-medium shadow-md hover:shadow-lg transition-all">
                 <Edit className="h-4 w-4 mr-2" />
                 Edit Profile
               </Button>
-              <Button onClick={() => setShowSettings(true)} variant="outline" className="border-2 border-black text-black hover:bg-gray-50 px-6 py-2.5 rounded-lg font-medium transition-all">
+              <Button onClick={() => setShowSettings(true)} variant="outline" className="border-2 border-black text-black hover:bg-gray-50 px-5 py-2 rounded-lg font-medium transition-all">
                 <Settings className="h-4 w-4 mr-2" />
                 Settings
               </Button>
-              <Button onClick={handleShare} variant="outline" className="border-2 border-black text-black hover:bg-gray-50 px-6 py-2.5 rounded-lg font-medium transition-all">
+              <Button onClick={handleShare} variant="outline" className="border-2 border-black text-black hover:bg-gray-50 px-5 py-2 rounded-lg font-medium transition-all">
                 <Share2 className="h-4 w-4 mr-2" />
                 Share
               </Button>
@@ -303,68 +303,68 @@ export default function MyCreatorProfile() {
           </div>
 
           {/* Creator Token & Wallet Info */}
-          <div className="grid grid-cols-1 md:grid-cols-4 gap-4 mt-8">
-            <Card className="bg-white border-2 border-black hover:shadow-lg group">
-              <CardContent className="p-6">
+          <div className="grid grid-cols-1 md:grid-cols-4 gap-4 mt-6">
+            <Card className="bg-white border-2 border-black hover:shadow-md group transition-shadow">
+              <CardContent className="p-5">
                 <div className="flex items-center justify-between mb-3">
-                  <span className="text-sm font-medium text-gray-500 uppercase tracking-wider">Creator Token</span>
+                  <span className="text-xs font-medium text-gray-500 uppercase tracking-wider">Creator Token</span>
                   <div className="p-2 bg-gray-50 rounded-lg group-hover:bg-black group-hover:text-white transition-all">
-                    <Coins className="h-5 w-5" />
+                    <Coins className="h-4 w-4" />
                   </div>
                 </div>
-                <p className="text-3xl font-bold text-black mb-1">{profile.tokenSymbol}</p>
-                <p className="text-sm text-gray-600">Market Cap: {profile.marketCap}</p>
-                <div className="mt-3 flex items-center gap-2">
-                  <TrendingUp className="h-4 w-4 text-green-500" />
+                <p className="text-2xl font-bold text-black mb-1">{profile.tokenSymbol}</p>
+                <p className="text-xs text-gray-600">Market Cap: {profile.marketCap}</p>
+                <div className="mt-2 flex items-center gap-2">
+                  <TrendingUp className="h-3 w-3 text-green-500" />
                   <span className="text-xs text-green-600 font-medium">+24.5% (24h)</span>
                 </div>
               </CardContent>
             </Card>
 
-            <Card className="bg-white border-2 border-black hover:shadow-lg group">
-              <CardContent className="p-6">
+            <Card className="bg-white border-2 border-black hover:shadow-md group transition-shadow">
+              <CardContent className="p-5">
                 <div className="flex items-center justify-between mb-3">
-                  <span className="text-sm font-medium text-gray-500 uppercase tracking-wider">Wallet Balance</span>
+                  <span className="text-xs font-medium text-gray-500 uppercase tracking-wider">Wallet Balance</span>
                   <div className="p-2 bg-gray-50 rounded-lg group-hover:bg-black group-hover:text-white transition-all">
-                    <Wallet className="h-5 w-5" />
+                    <Wallet className="h-4 w-4" />
                   </div>
                 </div>
-                <p className="text-3xl font-bold text-black mb-1">{profile.balance}</p>
-                <p className="text-sm text-gray-600">{profile.holders} holders</p>
-                <Progress value={75} className="mt-3 h-1.5 bg-gray-100" />
+                <p className="text-2xl font-bold text-black mb-1">{profile.balance}</p>
+                <p className="text-xs text-gray-600">{profile.holders} holders</p>
+                <Progress value={75} className="mt-2 h-1 bg-gray-100" />
               </CardContent>
             </Card>
 
-            <Card className="bg-white border-2 border-black hover:shadow-lg group">
-              <CardContent className="p-6">
+            <Card className="bg-white border-2 border-black hover:shadow-md group transition-shadow">
+              <CardContent className="p-5">
                 <div className="flex items-center justify-between mb-3">
-                  <span className="text-sm font-medium text-gray-500 uppercase tracking-wider">Total Earnings</span>
+                  <span className="text-xs font-medium text-gray-500 uppercase tracking-wider">Total Earnings</span>
                   <div className="p-2 bg-gray-50 rounded-lg group-hover:bg-black group-hover:text-white transition-all">
-                    <DollarSign className="h-5 w-5" />
+                    <DollarSign className="h-4 w-4" />
                   </div>
                 </div>
-                <p className="text-3xl font-bold text-black mb-1">$48,234</p>
-                <p className="text-sm text-gray-600">+12.5% this month</p>
-                <div className="mt-3 flex items-center gap-2">
-                  <Sparkles className="h-4 w-4 text-yellow-500" />
+                <p className="text-2xl font-bold text-black mb-1">$48,234</p>
+                <p className="text-xs text-gray-600">+12.5% this month</p>
+                <div className="mt-2 flex items-center gap-2">
+                  <Sparkles className="h-3 w-3 text-yellow-500" />
                   <span className="text-xs text-gray-600 font-medium">Top 5% earner</span>
                 </div>
               </CardContent>
             </Card>
 
-            <Card className="bg-white border-2 border-black hover:shadow-lg group">
-              <CardContent className="p-6">
+            <Card className="bg-white border-2 border-black hover:shadow-md group transition-shadow">
+              <CardContent className="p-5">
                 <div className="flex items-center justify-between mb-3">
-                  <span className="text-sm font-medium text-gray-500 uppercase tracking-wider">Engagement Rate</span>
+                  <span className="text-xs font-medium text-gray-500 uppercase tracking-wider">Engagement Rate</span>
                   <div className="p-2 bg-gray-50 rounded-lg group-hover:bg-black group-hover:text-white transition-all">
-                    <Heart className="h-5 w-5" />
+                    <Heart className="h-4 w-4" />
                   </div>
                 </div>
-                <p className="text-3xl font-bold text-black mb-1">8.7%</p>
-                <p className="text-sm text-gray-600">Above average</p>
-                <div className="mt-3 flex items-center gap-1">
+                <p className="text-2xl font-bold text-black mb-1">8.7%</p>
+                <p className="text-xs text-gray-600">Above average</p>
+                <div className="mt-2 flex items-center gap-1">
                   {[1,2,3,4,5].map((i) => (
-                    <div key={i} className={`h-1.5 w-6 rounded ${i <= 4 ? 'bg-black' : 'bg-gray-200'}`} />
+                    <div key={i} className={`h-1 w-5 rounded ${i <= 4 ? 'bg-black' : 'bg-gray-200'}`} />
                   ))}
                 </div>
               </CardContent>
@@ -372,8 +372,282 @@ export default function MyCreatorProfile() {
           </div>
         </div>
 
-        {/* Analytics Overview Section */}
-        <div className="grid grid-cols-1 lg:grid-cols-3 gap-6 mt-8">
+        {/* Main Content Tabs */}
+        <div className="mt-6">
+          <Tabs value={selectedTab} onValueChange={setSelectedTab} className="w-full">
+            <TabsList className="grid w-full grid-cols-8 bg-white border-2 border-black rounded-lg p-1.5 shadow-sm">
+              <TabsTrigger value="posts" className="data-[state=active]:bg-black data-[state=active]:text-white rounded-md transition-all font-medium text-sm">
+                <Video className="h-4 w-4 mr-1.5" />
+                Posts
+              </TabsTrigger>
+              <TabsTrigger value="shop" className="data-[state=active]:bg-black data-[state=active]:text-white rounded-md transition-all font-medium text-sm">
+                <ShoppingBag className="h-4 w-4 mr-1.5" />
+                Shop
+              </TabsTrigger>
+              <TabsTrigger value="nfts" className="data-[state=active]:bg-black data-[state=active]:text-white rounded-md transition-all font-medium text-sm">
+                <Sparkles className="h-4 w-4 mr-1.5" />
+                NFTs
+              </TabsTrigger>
+              <TabsTrigger value="tokens" className="data-[state=active]:bg-black data-[state=active]:text-white rounded-md transition-all font-medium text-sm">
+                <Coins className="h-4 w-4 mr-1.5" />
+                Tokens
+              </TabsTrigger>
+              <TabsTrigger value="fundraisers" className="data-[state=active]:bg-black data-[state=active]:text-white rounded-md transition-all font-medium text-sm">
+                <Target className="h-4 w-4 mr-1.5" />
+                Fundraisers
+              </TabsTrigger>
+              <TabsTrigger value="challenges" className="data-[state=active]:bg-black data-[state=active]:text-white rounded-md transition-all font-medium text-sm">
+                <Trophy className="h-4 w-4 mr-1.5" />
+                Challenges
+              </TabsTrigger>
+              <TabsTrigger value="chat" className="data-[state=active]:bg-black data-[state=active]:text-white rounded-md transition-all font-medium text-sm">
+                <MessageCircle className="h-4 w-4 mr-1.5" />
+                Chat
+              </TabsTrigger>
+              <TabsTrigger value="charity" className="data-[state=active]:bg-black data-[state=active]:text-white rounded-md transition-all font-medium text-sm">
+                <HandHeart className="h-4 w-4 mr-1.5" />
+                Charity
+              </TabsTrigger>
+            </TabsList>
+
+            {/* Tab Content */}
+            <TabsContent value="posts">
+              <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+                {posts.map((post) => (
+                  <Card key={post.id} className="bg-white border-2 border-black hover:shadow-lg transition-all group">
+                    <CardContent className="p-0">
+                      <div className="relative">
+                        <img 
+                          src={post.media[0]} 
+                          alt="Post content"
+                          className="w-full h-64 object-cover rounded-t-lg"
+                        />
+                        <div className="absolute inset-0 bg-black/0 group-hover:bg-black/10 transition-all rounded-t-lg" />
+                      </div>
+                      <div className="p-4">
+                        <p className="text-gray-700 text-sm mb-3 line-clamp-3">{post.content}</p>
+                        <div className="flex items-center justify-between text-xs text-gray-500">
+                          <div className="flex items-center gap-4">
+                            <span className="flex items-center gap-1">
+                              <Heart className="h-3 w-3" />
+                              {post.likes.toLocaleString()}
+                            </span>
+                            <span className="flex items-center gap-1">
+                              <MessageCircle className="h-3 w-3" />
+                              {post.comments}
+                            </span>
+                            <span className="flex items-center gap-1">
+                              <Share2 className="h-3 w-3" />
+                              {post.shares}
+                            </span>
+                          </div>
+                          <span>{post.timestamp}</span>
+                        </div>
+                      </div>
+                    </CardContent>
+                  </Card>
+                ))}
+              </div>
+            </TabsContent>
+
+            <TabsContent value="shop">
+              <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
+                {products.map((product) => (
+                  <Card key={product.id} className="bg-white border-2 border-black hover:shadow-lg transition-all group">
+                    <CardContent className="p-0">
+                      <div className="relative">
+                        <img 
+                          src={product.image} 
+                          alt={product.name}
+                          className="w-full h-48 object-cover rounded-t-lg"
+                        />
+                        <Badge className="absolute top-2 right-2 bg-black text-white">{product.sales} sold</Badge>
+                      </div>
+                      <div className="p-4">
+                        <h3 className="font-semibold text-sm mb-2">{product.name}</h3>
+                        <p className="text-lg font-bold">{product.price}</p>
+                        <Button className="w-full mt-3 bg-black hover:bg-gray-800 text-white" size="sm">
+                          Add to Cart
+                        </Button>
+                      </div>
+                    </CardContent>
+                  </Card>
+                ))}
+              </div>
+            </TabsContent>
+
+            <TabsContent value="nfts">
+              <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+                {nfts.map((nft) => (
+                  <Card key={nft.id} className="bg-white border-2 border-black hover:shadow-lg transition-all group">
+                    <CardContent className="p-0">
+                      <div className="relative">
+                        <img 
+                          src={nft.image} 
+                          alt={nft.name}
+                          className="w-full h-64 object-cover rounded-t-lg"
+                        />
+                        <Badge className="absolute top-2 left-2 bg-purple-600 text-white">{nft.rarity}</Badge>
+                      </div>
+                      <div className="p-4">
+                        <h3 className="font-semibold mb-2">{nft.name}</h3>
+                        <p className="text-lg font-bold mb-3">{nft.price}</p>
+                        <Button className="w-full bg-black hover:bg-gray-800 text-white" size="sm">
+                          Place Bid
+                        </Button>
+                      </div>
+                    </CardContent>
+                  </Card>
+                ))}
+              </div>
+            </TabsContent>
+
+            <TabsContent value="tokens">
+              <div className="space-y-6">
+                <Card className="bg-white border-2 border-black">
+                  <CardHeader>
+                    <CardTitle className="flex items-center gap-3">
+                      <Coins className="h-6 w-6" />
+                      Token Management
+                    </CardTitle>
+                  </CardHeader>
+                  <CardContent>
+                    <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
+                      <div className="text-center p-6 bg-gray-50 rounded-lg">
+                        <div className="text-3xl font-bold">{profile.tokenSymbol}</div>
+                        <div className="text-sm text-gray-600 mt-1">Current Price</div>
+                        <div className="text-xl font-semibold mt-2">$2.34</div>
+                      </div>
+                      <div className="text-center p-6 bg-gray-50 rounded-lg">
+                        <div className="text-3xl font-bold">{profile.holders}</div>
+                        <div className="text-sm text-gray-600 mt-1">Token Holders</div>
+                        <div className="text-green-600 text-sm mt-2">+12% this week</div>
+                      </div>
+                      <div className="text-center p-6 bg-gray-50 rounded-lg">
+                        <div className="text-3xl font-bold">{profile.marketCap}</div>
+                        <div className="text-sm text-gray-600 mt-1">Market Cap</div>
+                        <div className="text-green-600 text-sm mt-2">+24% this month</div>
+                      </div>
+                    </div>
+                  </CardContent>
+                </Card>
+              </div>
+            </TabsContent>
+
+            <TabsContent value="fundraisers">
+              <div className="space-y-6">
+                {fundraisers.map((fundraiser) => (
+                  <Card key={fundraiser.id} className="bg-white border-2 border-black hover:shadow-lg transition-all">
+                    <CardContent className="p-6">
+                      <div className="flex justify-between items-start mb-4">
+                        <div>
+                          <h3 className="text-lg font-bold mb-2">{fundraiser.title}</h3>
+                          <p className="text-gray-600 text-sm">{fundraiser.backers} backers</p>
+                        </div>
+                        <Badge className="bg-green-100 text-green-800">{fundraiser.progress}% funded</Badge>
+                      </div>
+                      <div className="space-y-2 mb-4">
+                        <div className="flex justify-between text-sm">
+                          <span>Raised: {fundraiser.raised}</span>
+                          <span>Goal: {fundraiser.goal}</span>
+                        </div>
+                        <Progress value={fundraiser.progress} className="h-2" />
+                      </div>
+                      <Button className="w-full bg-black hover:bg-gray-800 text-white">
+                        Support Campaign
+                      </Button>
+                    </CardContent>
+                  </Card>
+                ))}
+              </div>
+            </TabsContent>
+
+            <TabsContent value="challenges">
+              <div className="space-y-6">
+                {challenges.map((challenge) => (
+                  <Card key={challenge.id} className="bg-white border-2 border-black hover:shadow-lg transition-all">
+                    <CardContent className="p-6">
+                      <div className="flex justify-between items-start mb-4">
+                        <div>
+                          <h3 className="text-lg font-bold mb-2">{challenge.title}</h3>
+                          <p className="text-gray-600 text-sm">{challenge.participants} participants</p>
+                        </div>
+                        <div className="text-right">
+                          <div className="text-lg font-bold text-green-600">{challenge.prize}</div>
+                          <div className="text-xs text-gray-500">Prize Pool</div>
+                        </div>
+                      </div>
+                      <div className="flex justify-between items-center mb-4">
+                        <span className="text-sm text-gray-600">Ends in {challenge.deadline}</span>
+                        <Badge className="bg-blue-100 text-blue-800">Active</Badge>
+                      </div>
+                      <Button className="w-full bg-black hover:bg-gray-800 text-white">
+                        Join Challenge
+                      </Button>
+                    </CardContent>
+                  </Card>
+                ))}
+              </div>
+            </TabsContent>
+
+            <TabsContent value="chat">
+              <Card className="bg-white border-2 border-black">
+                <CardHeader>
+                  <CardTitle className="flex items-center gap-3">
+                    <MessageCircle className="h-6 w-6" />
+                    Creator Chat Rooms
+                  </CardTitle>
+                </CardHeader>
+                <CardContent>
+                  <div className="text-center py-12">
+                    <MessageCircle className="h-16 w-16 mx-auto text-gray-400 mb-4" />
+                    <h3 className="text-lg font-semibold mb-2">No active chat rooms</h3>
+                    <p className="text-gray-600 mb-4">Create your first chat room to connect with your community</p>
+                    <Button 
+                      onClick={() => {
+                        setCreateType("chatroom");
+                        setShowCreateDialog(true);
+                      }}
+                      className="bg-black hover:bg-gray-800 text-white"
+                    >
+                      <Plus className="h-4 w-4 mr-2" />
+                      Create Chat Room
+                    </Button>
+                  </div>
+                </CardContent>
+              </Card>
+            </TabsContent>
+
+            <TabsContent value="charity">
+              <Card className="bg-white border-2 border-black">
+                <CardHeader>
+                  <CardTitle className="flex items-center gap-3">
+                    <HandHeart className="h-6 w-6" />
+                    Charity Initiatives
+                  </CardTitle>
+                </CardHeader>
+                <CardContent>
+                  <div className="text-center py-12">
+                    <HandHeart className="h-16 w-16 mx-auto text-gray-400 mb-4" />
+                    <h3 className="text-lg font-semibold mb-2">Start making a difference</h3>
+                    <p className="text-gray-600 mb-4">Launch charity campaigns and help causes you care about</p>
+                    <Button 
+                      onClick={() => {
+                        setCreateType("charity");
+                        setShowCreateDialog(true);
+                      }}
+                      className="bg-black hover:bg-gray-800 text-white"
+                    >
+                      <Plus className="h-4 w-4 mr-2" />
+                      Start Campaign
+                    </Button>
+                  </div>
+                </CardContent>
+              </Card>
+            </TabsContent>
+
+              {/* Analytics Overview Section */}
+              <div className="grid grid-cols-1 lg:grid-cols-3 gap-6 mt-6">
           {/* Performance Metrics */}
           <Card className="bg-white border-2 border-black hover:shadow-xl lg:col-span-2">
             <CardHeader className="pb-4">
@@ -1805,7 +2079,8 @@ export default function MyCreatorProfile() {
               </Card>
             </div>
           </TabsContent>
-        </Tabs>
+          </Tabs>
+        </div>
       </div>
 
       {/* Create Dialog */}
