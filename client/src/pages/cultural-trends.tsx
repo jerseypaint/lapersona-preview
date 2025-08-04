@@ -56,6 +56,9 @@ export default function CulturalTrends() {
   const [searchQuery, setSearchQuery] = useState("");
   const [activeTab, setActiveTab] = useState("trends");
   const [liveViewers, setLiveViewers] = useState(24579);
+  const [joinedChallenges, setJoinedChallenges] = useState<string[]>([]);
+  const [showChallengeModal, setShowChallengeModal] = useState(false);
+  const [selectedChallenge, setSelectedChallenge] = useState<any>(null);
 
   // Simulate real-time data updates
   useEffect(() => {
@@ -306,6 +309,46 @@ export default function CulturalTrends() {
 
   const currentTrend = culturalTrends.find(trend => trend.id === selectedTrend);
 
+  const handleJoinChallenge = (trendId: string) => {
+    setSelectedChallenge(currentTrend);
+    setShowChallengeModal(true);
+  };
+
+  const confirmJoinChallenge = () => {
+    if (selectedChallenge) {
+      setJoinedChallenges(prev => [...prev, selectedChallenge.id]);
+      setShowChallengeModal(false);
+      // Simulate participation analytics
+      const newParticipants = parseInt(selectedChallenge.participants.replace(/[^\d]/g, '')) + 1;
+      selectedChallenge.participants = `${(newParticipants / 1000000).toFixed(1)}M`;
+    }
+  };
+
+  const challengeDetails = {
+    steps: [
+      "Choose your style inspiration from the current trend",
+      "Gather required items or find creative alternatives", 
+      "Create your unique interpretation of the trend",
+      "Take photos/videos showcasing your look",
+      "Upload content with the trending hashtag",
+      "Engage with other participants for maximum reach"
+    ],
+    rewards: [
+      "Featured on trending page",
+      "Chance to win $500 fashion voucher",
+      "Collaboration opportunities with brands",
+      "Access to exclusive styling workshops",
+      "Celebrity stylist feedback on your look"
+    ],
+    tips: [
+      "Post during peak engagement hours (7-9 PM)",
+      "Use natural lighting for best photo quality",
+      "Include trending music in video content", 
+      "Tag relevant fashion brands and influencers",
+      "Write engaging captions with call-to-action"
+    ]
+  };
+
   return (
     <div className="min-h-screen bg-gray-50 py-8">
       <div className="container mx-auto px-4">
@@ -492,9 +535,25 @@ export default function CulturalTrends() {
 
                   {/* Action Buttons */}
                   <div className="flex items-center space-x-3 mb-6">
-                    <Button className="bg-black text-white">
-                      <Play className="h-4 w-4 mr-2" />
-                      Join Challenge
+                    <Button 
+                      className={`${
+                        joinedChallenges.includes(currentTrend?.id || '') 
+                          ? 'bg-green-600 text-white' 
+                          : 'bg-black text-white'
+                      }`}
+                      onClick={() => handleJoinChallenge(currentTrend?.id || '')}
+                    >
+                      {joinedChallenges.includes(currentTrend?.id || '') ? (
+                        <>
+                          <Trophy className="h-4 w-4 mr-2" />
+                          Joined
+                        </>
+                      ) : (
+                        <>
+                          <Play className="h-4 w-4 mr-2" />
+                          Join Challenge
+                        </>
+                      )}
                     </Button>
                     <Button variant="outline">
                       <Camera className="h-4 w-4 mr-2" />
@@ -1120,6 +1179,169 @@ export default function CulturalTrends() {
             </div>
           </CardContent>
         </Card>
+
+        {/* Challenge Participation Modal */}
+        {showChallengeModal && selectedChallenge && (
+          <div className="fixed inset-0 bg-black bg-opacity-50 flex items-center justify-center z-50 p-4">
+            <div className="bg-white rounded-xl max-w-4xl w-full max-h-[90vh] overflow-y-auto">
+              <div className="p-6">
+                {/* Modal Header */}
+                <div className="flex items-start justify-between mb-6">
+                  <div>
+                    <h2 className="text-2xl font-bold mb-2">Join {selectedChallenge.title}</h2>
+                    <div className="flex items-center gap-4 text-sm text-gray-600">
+                      <div className="flex items-center">
+                        <Hash className="h-4 w-4 mr-1" />
+                        {selectedChallenge.hashtag}
+                      </div>
+                      <div className="flex items-center">
+                        <Users className="h-4 w-4 mr-1" />
+                        {selectedChallenge.participants} participants
+                      </div>
+                      <Badge className="bg-green-100 text-green-700">
+                        {selectedChallenge.growth} trending
+                      </Badge>
+                    </div>
+                  </div>
+                  <Button 
+                    variant="outline" 
+                    size="sm"
+                    onClick={() => setShowChallengeModal(false)}
+                  >
+                    ✕
+                  </Button>
+                </div>
+
+                <div className="grid grid-cols-1 lg:grid-cols-3 gap-6">
+                  {/* Challenge Steps */}
+                  <div className="lg:col-span-2 space-y-6">
+                    <Card>
+                      <CardHeader>
+                        <CardTitle className="flex items-center">
+                          <BookOpen className="h-5 w-5 mr-2" />
+                          How to Participate
+                        </CardTitle>
+                      </CardHeader>
+                      <CardContent>
+                        <div className="space-y-3">
+                          {challengeDetails.steps.map((step, index) => (
+                            <div key={index} className="flex items-start gap-3">
+                              <div className="bg-black text-white rounded-full w-6 h-6 flex items-center justify-center text-xs font-bold">
+                                {index + 1}
+                              </div>
+                              <p className="text-sm text-gray-700">{step}</p>
+                            </div>
+                          ))}
+                        </div>
+                      </CardContent>
+                    </Card>
+
+                    <Card>
+                      <CardHeader>
+                        <CardTitle className="flex items-center">
+                          <Lightbulb className="h-5 w-5 mr-2" />
+                          Pro Tips for Going Viral
+                        </CardTitle>
+                      </CardHeader>
+                      <CardContent>
+                        <div className="space-y-2">
+                          {challengeDetails.tips.map((tip, index) => (
+                            <div key={index} className="flex items-start gap-2">
+                              <div className="text-yellow-500 mt-1">💡</div>
+                              <p className="text-sm text-gray-700">{tip}</p>
+                            </div>
+                          ))}
+                        </div>
+                      </CardContent>
+                    </Card>
+                  </div>
+
+                  {/* Challenge Rewards & Actions */}
+                  <div className="space-y-6">
+                    <Card>
+                      <CardHeader>
+                        <CardTitle className="flex items-center">
+                          <Trophy className="h-5 w-5 mr-2" />
+                          Rewards & Benefits
+                        </CardTitle>
+                      </CardHeader>
+                      <CardContent>
+                        <div className="space-y-3">
+                          {challengeDetails.rewards.map((reward, index) => (
+                            <div key={index} className="flex items-start gap-2">
+                              <div className="text-green-500 mt-1">🎁</div>
+                              <p className="text-sm text-gray-700">{reward}</p>
+                            </div>
+                          ))}
+                        </div>
+                      </CardContent>
+                    </Card>
+
+                    <Card className="bg-gradient-to-r from-purple-50 to-blue-50">
+                      <CardContent className="p-4">
+                        <div className="text-center mb-4">
+                          <div className="text-3xl mb-2">🚀</div>
+                          <h3 className="font-bold mb-1">Ready to Go Viral?</h3>
+                          <p className="text-sm text-gray-600">
+                            Join {selectedChallenge.participants} creators participating in this trending challenge
+                          </p>
+                        </div>
+                        
+                        <div className="space-y-3">
+                          <Button 
+                            className="w-full bg-black text-white"
+                            onClick={confirmJoinChallenge}
+                          >
+                            <Play className="h-4 w-4 mr-2" />
+                            Confirm Participation
+                          </Button>
+                          
+                          <div className="grid grid-cols-2 gap-2">
+                            <Button variant="outline" size="sm">
+                              <Camera className="h-4 w-4 mr-1" />
+                              Upload Now
+                            </Button>
+                            <Button variant="outline" size="sm">
+                              <Share2 className="h-4 w-4 mr-1" />
+                              Share Challenge
+                            </Button>
+                          </div>
+                        </div>
+                      </CardContent>
+                    </Card>
+
+                    {/* Live Stats */}
+                    <Card>
+                      <CardHeader>
+                        <CardTitle className="text-sm">Live Challenge Stats</CardTitle>
+                      </CardHeader>
+                      <CardContent>
+                        <div className="space-y-3 text-sm">
+                          <div className="flex justify-between">
+                            <span className="text-gray-600">Submissions Today:</span>
+                            <span className="font-medium">2,847</span>
+                          </div>
+                          <div className="flex justify-between">
+                            <span className="text-gray-600">Avg Engagement:</span>
+                            <span className="font-medium">15.3K likes</span>
+                          </div>
+                          <div className="flex justify-between">
+                            <span className="text-gray-600">Top Performer:</span>
+                            <span className="font-medium">@fashionista_ny</span>
+                          </div>
+                          <div className="flex justify-between">
+                            <span className="text-gray-600">Prize Pool:</span>
+                            <span className="font-medium text-green-600">$2,500</span>
+                          </div>
+                        </div>
+                      </CardContent>
+                    </Card>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        )}
       </div>
     </div>
   );
