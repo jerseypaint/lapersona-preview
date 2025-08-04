@@ -91,6 +91,7 @@ export default function ThreeDFashionStudio() {
   const [collaborators, setCollaborators] = useState(3);
   const [projectSaved, setProjectSaved] = useState(true);
   const [showDesignOptions, setShowDesignOptions] = useState(false);
+  const [showCustomParameters, setShowCustomParameters] = useState(false);
 
   // Enhanced button handlers
   const handleRender = (quality: string) => {
@@ -760,10 +761,144 @@ export default function ThreeDFashionStudio() {
                         <Button className="flex-1 bg-black text-white hover:bg-gray-800">
                           Generate All Variations
                         </Button>
-                        <Button variant="outline" className="flex-1">
+                        <Button 
+                          variant="outline" 
+                          className="flex-1"
+                          onClick={(e) => {
+                            console.log("Custom Parameters button clicked!");
+                            e.preventDefault();
+                            setShowCustomParameters(!showCustomParameters);
+                          }}
+                        >
                           Custom Parameters
                         </Button>
                       </div>
+                      
+                      {/* Custom Parameters Panel */}
+                      {showCustomParameters && (
+                        <div className="mt-4 p-6 border-4 border-gray-400 rounded-lg bg-gray-50 shadow-2xl">
+                          <div className="flex justify-between items-center mb-4">
+                            <h3 className="text-xl font-bold text-black">⚙️ Custom Design Parameters</h3>
+                            <button 
+                              onClick={() => setShowCustomParameters(false)}
+                              className="p-2 hover:bg-gray-200 rounded-full border border-gray-400"
+                            >
+                              <X className="h-5 w-5" />
+                            </button>
+                          </div>
+                          <p className="text-sm text-gray-700 mb-6">
+                            Fine-tune your AI design generation with advanced parameter controls for precise customization.
+                          </p>
+                          
+                          <div className="grid md:grid-cols-2 gap-6">
+                            {/* Style Parameters */}
+                            <div className="space-y-4">
+                              <h4 className="font-semibold text-black mb-3">Style Parameters</h4>
+                              <div className="space-y-3">
+                                <div className="p-3 border border-gray-300 rounded-lg bg-white">
+                                  <label className="block text-sm font-medium mb-1">Target Demographic</label>
+                                  <select className="w-full p-2 border border-gray-200 rounded text-sm">
+                                    <option>Gen Z (18-24)</option>
+                                    <option>Millennials (25-40)</option>
+                                    <option>Gen X (41-56)</option>
+                                    <option>Baby Boomers (57+)</option>
+                                  </select>
+                                </div>
+                                <div className="p-3 border border-gray-300 rounded-lg bg-white">
+                                  <label className="block text-sm font-medium mb-1">Price Range</label>
+                                  <select className="w-full p-2 border border-gray-200 rounded text-sm">
+                                    <option>Budget ($10-50)</option>
+                                    <option>Mid-Range ($50-200)</option>
+                                    <option>Premium ($200-500)</option>
+                                    <option>Luxury ($500+)</option>
+                                  </select>
+                                </div>
+                                <div className="p-3 border border-gray-300 rounded-lg bg-white">
+                                  <label className="block text-sm font-medium mb-1">Season Focus</label>
+                                  <select className="w-full p-2 border border-gray-200 rounded text-sm">
+                                    <option>Spring/Summer</option>
+                                    <option>Fall/Winter</option>
+                                    <option>Year-Round</option>
+                                    <option>Resort/Cruise</option>
+                                  </select>
+                                </div>
+                              </div>
+                            </div>
+                            
+                            {/* Technical Parameters */}
+                            <div className="space-y-4">
+                              <h4 className="font-semibold text-black mb-3">Technical Parameters</h4>
+                              <div className="space-y-3">
+                                <div className="p-3 border border-gray-300 rounded-lg bg-white">
+                                  <label className="block text-sm font-medium mb-1">Sustainability Level</label>
+                                  <select className="w-full p-2 border border-gray-200 rounded text-sm">
+                                    <option>Eco-Friendly Materials</option>
+                                    <option>Zero-Waste Design</option>
+                                    <option>Circular Fashion</option>
+                                    <option>Standard Production</option>
+                                  </select>
+                                </div>
+                                <div className="p-3 border border-gray-300 rounded-lg bg-white">
+                                  <label className="block text-sm font-medium mb-1">Production Complexity</label>
+                                  <select className="w-full p-2 border border-gray-200 rounded text-sm">
+                                    <option>Simple (Basic construction)</option>
+                                    <option>Moderate (Standard details)</option>
+                                    <option>Complex (Advanced techniques)</option>
+                                    <option>Couture (Hand-finished)</option>
+                                  </select>
+                                </div>
+                                <div className="p-3 border border-gray-300 rounded-lg bg-white">
+                                  <label className="block text-sm font-medium mb-1">Color Palette</label>
+                                  <select className="w-full p-2 border border-gray-200 rounded text-sm">
+                                    <option>Trending Colors</option>
+                                    <option>Classic Neutrals</option>
+                                    <option>Bold & Vibrant</option>
+                                    <option>Monochromatic</option>
+                                  </select>
+                                </div>
+                              </div>
+                            </div>
+                          </div>
+                          
+                          <div className="mt-6 grid md:grid-cols-3 gap-4">
+                            <div className="p-3 border border-gray-300 rounded-lg bg-white">
+                              <label className="block text-sm font-medium mb-1">Design Count</label>
+                              <input type="number" className="w-full p-2 border border-gray-200 rounded text-sm" 
+                                     defaultValue="12" min="1" max="50" />
+                            </div>
+                            <div className="p-3 border border-gray-300 rounded-lg bg-white">
+                              <label className="block text-sm font-medium mb-1">Innovation Level</label>
+                              <select className="w-full p-2 border border-gray-200 rounded text-sm">
+                                <option>Conservative</option>
+                                <option>Moderate</option>
+                                <option>Innovative</option>
+                                <option>Experimental</option>
+                              </select>
+                            </div>
+                            <div className="p-3 border border-gray-300 rounded-lg bg-white">
+                              <label className="block text-sm font-medium mb-1">Market Region</label>
+                              <select className="w-full p-2 border border-gray-200 rounded text-sm">
+                                <option>North America</option>
+                                <option>Europe</option>
+                                <option>Asia Pacific</option>
+                                <option>Global</option>
+                              </select>
+                            </div>
+                          </div>
+                          
+                          <div className="mt-6 flex gap-3">
+                            <Button className="flex-1 bg-black text-white hover:bg-gray-800">
+                              Generate with Custom Parameters
+                            </Button>
+                            <Button variant="outline" className="flex-1" onClick={() => setShowCustomParameters(false)}>
+                              Save Parameters
+                            </Button>
+                            <Button variant="outline" className="px-6">
+                              Reset to Defaults
+                            </Button>
+                          </div>
+                        </div>
+                      )}
                     </div>
                   )}
                   <div 
