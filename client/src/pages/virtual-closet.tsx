@@ -440,7 +440,12 @@ export default function VirtualCloset() {
               <CardContent className="space-y-3">
                 <Button 
                   className="w-full bg-black text-white hover:bg-gray-800"
-                  onClick={() => toast({ title: "Sophia AI", description: "Analyzing your wardrobe for personalized style recommendations..." })}
+                  onClick={(e) => {
+                    e.preventDefault();
+                    e.stopPropagation();
+                    console.log("Scan & Add Item button clicked!");
+                    toast({ title: "Sophia AI", description: "Analyzing your wardrobe for personalized style recommendations..." });
+                  }}
                 >
                   <Camera className="h-4 w-4 mr-2" />
                   Scan & Add Item
@@ -751,7 +756,12 @@ export default function VirtualCloset() {
                           <Button 
                             variant="outline" 
                             size="sm"
-                            onClick={() => toast({ title: "Outfit Creator", description: `Creating outfits featuring ${item.name}...` })}
+                            onClick={(e) => {
+                              e.preventDefault();
+                              e.stopPropagation();
+                              console.log("Style It button clicked!");
+                              toast({ title: "Outfit Creator", description: `Creating outfits featuring ${item.name}...` });
+                            }}
                           >
                             <Palette className="h-4 w-4 mr-2" />
                             Style It
@@ -759,7 +769,12 @@ export default function VirtualCloset() {
                           <Button 
                             variant="outline" 
                             size="sm"
-                            onClick={() => toast({ title: "Item Analytics", description: `Analyzing ${item.name} performance and styling insights...` })}
+                            onClick={(e) => {
+                              e.preventDefault();
+                              e.stopPropagation();
+                              console.log("Analytics button clicked!");
+                              toast({ title: "Item Analytics", description: `Analyzing ${item.name} performance and styling insights...` });
+                            }}
                           >
                             <BarChart3 className="h-4 w-4 mr-2" />
                             Analytics
