@@ -47,6 +47,11 @@ export default function LuxuryMarketplace() {
   const [viewMode, setViewMode] = useState<"grid" | "list">("grid");
   const [selectedProduct, setSelectedProduct] = useState<Product | null>(null);
   const [wishlist, setWishlist] = useState<Set<string>>(new Set());
+  const [sortBy, setSortBy] = useState("popularity");
+  const [priceRange, setPriceRange] = useState([0, 5000]);
+  const [selectedCategory, setSelectedCategory] = useState<string | null>(null);
+  const [selectedBrands, setSelectedBrands] = useState<string[]>([]);
+  const [showFilters, setShowFilters] = useState(false);
   const { toast } = useToast();
 
   // Fetch products
@@ -95,6 +100,24 @@ export default function LuxuryMarketplace() {
     { name: "Celine", change: "+7%" }
   ];
 
+  const luxuryBrands = [
+    "Hermès", "Chanel", "Louis Vuitton", "Gucci", "Prada", "Dior", "Cartier", 
+    "Tiffany & Co.", "Burberry", "Saint Laurent", "Bottega Veneta", "Versace",
+    "Balenciaga", "Celine", "Loewe", "Valentino", "Tom Ford", "Givenchy"
+  ];
+
+  const sortOptions = [
+    { value: "popularity", label: "Most Popular" },
+    { value: "price-low", label: "Price: Low to High" },
+    { value: "price-high", label: "Price: High to Low" },
+    { value: "newest", label: "Newest First" },
+    { value: "rating", label: "Highest Rated" },
+    { value: "discount", label: "Best Deals" }
+  ];
+
+  const sizeOptions = ["XS", "S", "M", "L", "XL", "XXL"];
+  const colorOptions = ["Black", "White", "Brown", "Navy", "Beige", "Gray", "Red"];
+
   return (
     <div className="min-h-screen bg-white">
       {/* Hero Section */}
@@ -136,27 +159,171 @@ export default function LuxuryMarketplace() {
               Premium fashion from independent retailers worldwide
             </p>
             
-            {/* Search Bar */}
+            {/* Enhanced Search Bar */}
             <motion.div 
               initial={{ scale: 0.9, opacity: 0 }}
               animate={{ scale: 1, opacity: 1 }}
               transition={{ delay: 0.6, duration: 0.6 }}
-              className="relative max-w-lg mx-auto"
+              className="relative max-w-2xl mx-auto"
             >
               <div className="relative group">
                 <Search className="absolute left-6 top-1/2 transform -translate-y-1/2 w-5 h-5 text-black/40 group-focus-within:text-black transition-colors" />
                 <input
                   value={searchQuery}
                   onChange={(e) => setSearchQuery(e.target.value)}
-                  placeholder="Search..."
-                  className="w-full pl-14 pr-6 py-4 bg-white border border-black/10 text-black placeholder:text-black/40 focus:outline-none focus:border-black transition-all duration-300 font-light text-lg"
+                  placeholder="Search by brand, item, or style..."
+                  className="w-full pl-14 pr-32 py-5 bg-white border border-black/10 text-black placeholder:text-black/40 focus:outline-none focus:border-black transition-all duration-300 font-light text-lg"
                   style={{ borderRadius: '0' }}
                 />
+                <button
+                  onClick={() => setShowFilters(!showFilters)}
+                  className="absolute right-2 top-1/2 transform -translate-y-1/2 px-4 py-2 bg-black text-white text-sm font-medium hover:bg-black/80 transition-colors flex items-center gap-2"
+                >
+                  <Filter className="w-4 h-4" />
+                  FILTERS
+                </button>
               </div>
+              
+              {/* Quick Filter Tags */}
+              <motion.div 
+                initial={{ opacity: 0, y: 10 }}
+                animate={{ opacity: 1, y: 0 }}
+                transition={{ delay: 0.8, duration: 0.5 }}
+                className="flex items-center justify-center gap-3 mt-6 flex-wrap"
+              >
+                {["New Arrivals", "Sale Items", "Designer", "Trending", "Under $500"].map((tag, idx) => (
+                  <motion.button
+                    key={tag}
+                    initial={{ opacity: 0, scale: 0.9 }}
+                    animate={{ opacity: 1, scale: 1 }}
+                    transition={{ delay: 0.9 + idx * 0.1, duration: 0.3 }}
+                    className="px-4 py-2 border border-black/20 hover:border-black hover:bg-black hover:text-white transition-all duration-300 text-sm font-light"
+                  >
+                    {tag}
+                  </motion.button>
+                ))}
+              </motion.div>
             </motion.div>
           </motion.div>
         </div>
       </motion.div>
+
+      {/* Advanced Filters Panel */}
+      <AnimatePresence>
+        {showFilters && (
+          <motion.div
+            initial={{ height: 0, opacity: 0 }}
+            animate={{ height: "auto", opacity: 1 }}
+            exit={{ height: 0, opacity: 0 }}
+            transition={{ duration: 0.3 }}
+            className="bg-gray-50 border-b border-black/5 overflow-hidden"
+          >
+            <div className="container mx-auto px-4 py-8">
+              <div className="grid grid-cols-1 md:grid-cols-4 gap-6">
+                {/* Sort By */}
+                <div>
+                  <label className="text-xs font-medium text-black mb-3 block uppercase tracking-widest">Sort By</label>
+                  <Select value={sortBy} onValueChange={setSortBy}>
+                    <SelectTrigger className="border-black/20 focus:border-black bg-white">
+                      <SelectValue />
+                    </SelectTrigger>
+                    <SelectContent>
+                      {sortOptions.map(option => (
+                        <SelectItem key={option.value} value={option.value}>
+                          {option.label}
+                        </SelectItem>
+                      ))}
+                    </SelectContent>
+                  </Select>
+                </div>
+
+                {/* Category */}
+                <div>
+                  <label className="text-xs font-medium text-black mb-3 block uppercase tracking-widest">Category</label>
+                  <Select value={selectedCategory || ""} onValueChange={setSelectedCategory}>
+                    <SelectTrigger className="border-black/20 focus:border-black bg-white">
+                      <SelectValue placeholder="All Categories" />
+                    </SelectTrigger>
+                    <SelectContent>
+                      <SelectItem value="">All Categories</SelectItem>
+                      {categories.map(cat => (
+                        <SelectItem key={cat.id} value={cat.id}>
+                          {cat.name} ({cat.count.toLocaleString()})
+                        </SelectItem>
+                      ))}
+                    </SelectContent>
+                  </Select>
+                </div>
+
+                {/* Brand */}
+                <div>
+                  <label className="text-xs font-medium text-black mb-3 block uppercase tracking-widest">Brand</label>
+                  <Select>
+                    <SelectTrigger className="border-black/20 focus:border-black bg-white">
+                      <SelectValue placeholder="All Brands" />
+                    </SelectTrigger>
+                    <SelectContent>
+                      {luxuryBrands.map(brand => (
+                        <SelectItem key={brand} value={brand.toLowerCase()}>
+                          {brand}
+                        </SelectItem>
+                      ))}
+                    </SelectContent>
+                  </Select>
+                </div>
+
+                {/* Price Range */}
+                <div>
+                  <label className="text-xs font-medium text-black mb-3 block uppercase tracking-widest">Price Range</label>
+                  <div className="space-y-2">
+                    <div className="flex items-center gap-2">
+                      <Input 
+                        placeholder="Min" 
+                        className="border-black/20 focus:border-black text-sm bg-white" 
+                        value={priceRange[0] || ""}
+                        onChange={(e) => setPriceRange([Number(e.target.value), priceRange[1]])}
+                      />
+                      <span className="text-black/40">—</span>
+                      <Input 
+                        placeholder="Max" 
+                        className="border-black/20 focus:border-black text-sm bg-white"
+                        value={priceRange[1] || ""}
+                        onChange={(e) => setPriceRange([priceRange[0], Number(e.target.value)])}
+                      />
+                    </div>
+                  </div>
+                </div>
+              </div>
+              
+              {/* Filter Actions */}
+              <div className="flex items-center justify-between mt-8 pt-6 border-t border-black/10">
+                <p className="text-sm text-black/60">
+                  {products.length} products found
+                </p>
+                <div className="flex items-center gap-3">
+                  <button 
+                    className="text-sm text-black/60 hover:text-black transition-colors"
+                    onClick={() => {
+                      setSortBy("popularity");
+                      setSelectedCategory(null);
+                      setSelectedBrands([]);
+                      setPriceRange([0, 5000]);
+                    }}
+                  >
+                    Clear All
+                  </button>
+                  <button 
+                    className="px-6 py-2 bg-black text-white text-sm font-medium hover:bg-black/80 transition-colors"
+                    onClick={() => setShowFilters(false)}
+                  >
+                    Apply Filters
+                  </button>
+                </div>
+              </div>
+            </div>
+          </motion.div>
+        )}
+      </AnimatePresence>
 
       {/* Stats Bar */}
       <motion.div 
@@ -321,14 +488,60 @@ export default function LuxuryMarketplace() {
               transition={{ delay: 1.6, duration: 0.6 }}
               className="mb-16"
             >
-              <div className="border border-black/10 p-12 bg-white">
-                <div className="text-center">
-                  <h2 className="text-2xl font-light text-black mb-4 tracking-wide">Featured Collection</h2>
-                  <div className="w-16 h-px bg-black mx-auto mb-6" />
-                  <p className="text-sm text-black/60 font-light max-w-md mx-auto leading-relaxed">
-                    Hand-selected pieces from independent designers and emerging brands
-                  </p>
+              <div className="border border-black/10 p-16 bg-white relative overflow-hidden">
+                {/* Subtle background pattern */}
+                <div className="absolute inset-0 opacity-5">
+                  <div className="absolute top-8 left-8 w-32 h-px bg-black transform rotate-45" />
+                  <div className="absolute bottom-8 right-8 w-32 h-px bg-black transform -rotate-45" />
                 </div>
+                
+                <div className="relative text-center">
+                  <motion.div
+                    initial={{ opacity: 0, scale: 0.95 }}
+                    animate={{ opacity: 1, scale: 1 }}
+                    transition={{ delay: 1.8, duration: 0.5 }}
+                  >
+                    <h2 className="text-3xl font-extralight text-black mb-6 tracking-[0.1em]">
+                      EDITORIAL SELECTION
+                    </h2>
+                    <div className="w-24 h-px bg-black mx-auto mb-8" />
+                    <p className="text-sm text-black/60 font-light max-w-lg mx-auto leading-relaxed mb-8">
+                      Curated by our fashion editors: exceptional pieces that represent the pinnacle of contemporary design and craftsmanship
+                    </p>
+                    
+                    {/* Featured brands showcase */}
+                    <div className="flex items-center justify-center gap-8 text-xs text-black/40 uppercase tracking-widest">
+                      <span>THE ROW</span>
+                      <span>•</span>
+                      <span>TOTÊME</span>
+                      <span>•</span>
+                      <span>LEMAIRE</span>
+                      <span>•</span>
+                      <span>KHAITE</span>
+                    </div>
+                  </motion.div>
+                </div>
+              </div>
+            </motion.div>
+
+            {/* Performance Stats */}
+            <motion.div 
+              initial={{ opacity: 0 }}
+              animate={{ opacity: 1 }}
+              transition={{ delay: 2, duration: 0.6 }}
+              className="mb-12 grid grid-cols-3 gap-8 text-center"
+            >
+              <div className="space-y-2">
+                <p className="text-sm text-black/40 uppercase tracking-widest">Average Savings</p>
+                <p className="text-2xl font-light text-black">23%</p>
+              </div>
+              <div className="space-y-2">
+                <p className="text-sm text-black/40 uppercase tracking-widest">Price Updates</p>
+                <p className="text-2xl font-light text-black">Hourly</p>
+              </div>
+              <div className="space-y-2">
+                <p className="text-sm text-black/40 uppercase tracking-widest">Global Shipping</p>
+                <p className="text-2xl font-light text-black">190+ Countries</p>
               </div>
             </motion.div>
 
@@ -392,31 +605,73 @@ export default function LuxuryMarketplace() {
                         </div>
                       </div>
                       
-                      <div className="p-4">
-                        <div className="mb-3">
-                          <p className="text-xs text-black/60 uppercase tracking-widest font-medium">
-                            {product.brand}
-                          </p>
-                          <p className="text-sm text-black font-light leading-tight">
-                            {product.name}
-                          </p>
-                        </div>
-                        
-                        <div className="flex items-end justify-between">
+                      <div className="p-6">
+                        <div className="space-y-4">
                           <div>
-                            <p className="text-lg font-light text-black tabular-nums">
-                              ${product.lowestPrice || '1,299'}
+                            <p className="text-xs text-black/50 uppercase tracking-[0.2em] font-medium mb-1">
+                              {product.brand}
                             </p>
-                            {product.retailers && product.retailers.length > 1 && (
-                              <p className="text-xs text-black/40 font-light">
-                                {product.retailers.length} retailers
-                              </p>
-                            )}
+                            <h3 className="text-sm text-black font-light leading-snug mb-2">
+                              {product.name}
+                            </h3>
+                            <p className="text-xs text-black/40 leading-relaxed line-clamp-2">
+                              {product.description || "Premium quality craftsmanship with attention to detail"}
+                            </p>
                           </div>
                           
-                          <div className="text-xs text-black/60 flex items-center gap-1">
-                            <Star className="w-3 h-3 fill-black/20 text-black/40" />
-                            <span className="tabular-nums">{product.rating}</span>
+                          <div className="flex items-center justify-between pt-2 border-t border-black/5">
+                            <div className="space-y-1">
+                              <div className="flex items-baseline gap-2">
+                                <p className="text-lg font-light text-black tabular-nums">
+                                  ${product.lowestPrice || '1,299'}
+                                </p>
+                                {lowestRetailer?.originalPrice && lowestRetailer.originalPrice > (product.lowestPrice || 0) && (
+                                  <p className="text-xs text-black/40 line-through tabular-nums">
+                                    ${lowestRetailer.originalPrice}
+                                  </p>
+                                )}
+                              </div>
+                              <div className="flex items-center gap-3 text-xs text-black/40">
+                                {product.retailers && product.retailers.length > 1 && (
+                                  <span>{product.retailers.length} stores</span>
+                                )}
+                                {product.reviewCount && (
+                                  <>
+                                    <span>•</span>
+                                    <span>{product.reviewCount} reviews</span>
+                                  </>
+                                )}
+                              </div>
+                            </div>
+                            
+                            <div className="text-right">
+                              <div className="flex items-center gap-1 mb-1">
+                                <Star className="w-3 h-3 fill-black/30 text-black/30" />
+                                <span className="text-xs text-black/60 tabular-nums">{product.rating}</span>
+                              </div>
+                              {product.priceDropPercentage && (
+                                <div className="text-xs text-green-600 font-medium">
+                                  -{product.priceDropPercentage}%
+                                </div>
+                              )}
+                            </div>
+                          </div>
+                          
+                          {/* Available colors/sizes preview */}
+                          <div className="flex items-center justify-between pt-2">
+                            <div className="flex items-center gap-1">
+                              {["#000", "#8B4513", "#4A4A4A"].map((color, idx) => (
+                                <div 
+                                  key={idx}
+                                  className="w-3 h-3 rounded-full border border-black/20"
+                                  style={{ backgroundColor: color }}
+                                />
+                              ))}
+                              <span className="text-xs text-black/40 ml-1">+2</span>
+                            </div>
+                            <div className="text-xs text-black/40">
+                              XS-XL
+                            </div>
                           </div>
                         </div>
                       </div>
@@ -544,58 +799,130 @@ export default function LuxuryMarketplace() {
                 {/* Product Details */}
                 <div className="space-y-8">
                   <div>
-                    <p className="text-xs text-black/40 uppercase tracking-widest font-medium mb-2">
+                    <p className="text-xs text-black/40 uppercase tracking-[0.2em] font-medium mb-2">
                       {selectedProduct.brand}
                     </p>
-                    <h2 className="text-2xl font-light text-black mb-6 leading-tight">
+                    <h2 className="text-3xl font-extralight text-black mb-4 leading-tight tracking-wide">
                       {selectedProduct.name}
                     </h2>
+                    <p className="text-sm text-black/60 leading-relaxed mb-6 max-w-md">
+                      {selectedProduct.description || "Meticulously crafted with premium materials and exceptional attention to detail. A timeless piece that embodies sophisticated elegance."}
+                    </p>
                     
-                    <div className="flex items-center gap-6 text-sm text-black/60">
-                      <div className="flex items-center gap-1">
-                        <Star className="w-3 h-3 fill-black/20 text-black/40" />
-                        <span className="tabular-nums">{selectedProduct.rating}</span>
+                    <div className="flex items-center gap-8 text-sm text-black/60">
+                      <div className="flex items-center gap-2">
+                        <Star className="w-4 h-4 fill-black/30 text-black/30" />
+                        <span className="tabular-nums font-medium">{selectedProduct.rating}</span>
+                        <span className="text-black/40">({selectedProduct.reviewCount || 127} reviews)</span>
                       </div>
-                      <div className="w-px h-4 bg-black/10" />
-                      <span>{selectedProduct.retailers?.length || 0} retailers</span>
+                      <div className="w-px h-5 bg-black/10" />
+                      <span className="flex items-center gap-1">
+                        <Globe className="w-3 h-3" />
+                        {selectedProduct.retailers?.length || 0} global retailers
+                      </span>
+                      <div className="w-px h-5 bg-black/10" />
+                      <span className="flex items-center gap-1">
+                        <Package className="w-3 h-3" />
+                        Free shipping
+                      </span>
+                    </div>
+                  </div>
+
+                  {/* Product Features */}
+                  <div className="border border-black/10 p-6 bg-gray-50/50">
+                    <h3 className="text-xs font-medium text-black mb-4 uppercase tracking-widest">Product Details</h3>
+                    <div className="grid grid-cols-2 gap-4 text-sm">
+                      <div>
+                        <span className="text-black/50 block">Material</span>
+                        <span className="text-black font-light">Premium Cotton</span>
+                      </div>
+                      <div>
+                        <span className="text-black/50 block">Origin</span>
+                        <span className="text-black font-light">Made in Italy</span>
+                      </div>
+                      <div>
+                        <span className="text-black/50 block">Care</span>
+                        <span className="text-black font-light">Dry Clean Only</span>
+                      </div>
+                      <div>
+                        <span className="text-black/50 block">Fit</span>
+                        <span className="text-black font-light">True to Size</span>
+                      </div>
                     </div>
                   </div>
                   
                   {/* Price Comparison */}
                   <div>
                     <h3 className="text-sm font-medium text-black mb-6 uppercase tracking-widest">
-                      Available At
+                      Price Comparison
                     </h3>
-                    <div className="space-y-3 max-h-64 overflow-y-auto">
+                    <div className="space-y-2 max-h-72 overflow-y-auto">
                       {selectedProduct.retailers?.map((retailer, idx) => (
                         <motion.div
                           key={retailer.id}
-                          initial={{ opacity: 0, y: 10 }}
-                          animate={{ opacity: 1, y: 0 }}
-                          transition={{ delay: idx * 0.05 }}
-                          className="border border-black/5 p-4 hover:border-black/20 transition-colors"
+                          initial={{ opacity: 0, x: -10 }}
+                          animate={{ opacity: 1, x: 0 }}
+                          transition={{ delay: idx * 0.1 }}
+                          className="group border border-black/5 hover:border-black/20 transition-all duration-300 overflow-hidden"
                         >
-                          <div className="flex items-center justify-between">
-                            <div>
-                              <p className="text-sm font-light text-black">{retailer.name}</p>
-                              <p className="text-lg font-light text-black tabular-nums">
-                                ${retailer.price}
-                              </p>
-                              {retailer.originalPrice && (
-                                <p className="text-xs text-black/40 line-through tabular-nums">
-                                  ${retailer.originalPrice}
+                          <div className="flex items-center justify-between p-4">
+                            <div className="flex-1">
+                              <div className="flex items-center gap-3 mb-2">
+                                <p className="text-sm font-light text-black">{retailer.name}</p>
+                                {idx === 0 && (
+                                  <span className="text-xs bg-green-100 text-green-800 px-2 py-0.5 font-medium">
+                                    BEST PRICE
+                                  </span>
+                                )}
+                                {retailer.availability === "In Stock" && (
+                                  <span className="w-2 h-2 bg-green-500 rounded-full"></span>
+                                )}
+                              </div>
+                              <div className="flex items-baseline gap-3">
+                                <p className="text-xl font-light text-black tabular-nums">
+                                  ${retailer.price}
                                 </p>
-                              )}
+                                {retailer.originalPrice && retailer.originalPrice > retailer.price && (
+                                  <>
+                                    <p className="text-sm text-black/40 line-through tabular-nums">
+                                      ${retailer.originalPrice}
+                                    </p>
+                                    <span className="text-xs text-green-600 font-medium">
+                                      Save ${(retailer.originalPrice - retailer.price).toFixed(0)}
+                                    </span>
+                                  </>
+                                )}
+                              </div>
+                              <p className="text-xs text-black/50 mt-1">{retailer.availability}</p>
                             </div>
-                            <button
-                              className="px-4 py-2 bg-black text-white text-xs font-medium hover:bg-black/80 transition-colors"
-                              onClick={() => window.open(retailer.link, '_blank')}
-                            >
-                              VISIT
-                            </button>
+                            <div className="flex items-center gap-2">
+                              <motion.button
+                                whileHover={{ scale: 1.05 }}
+                                whileTap={{ scale: 0.95 }}
+                                className="px-6 py-3 bg-black text-white text-xs font-medium hover:bg-black/80 transition-colors flex items-center gap-2"
+                                onClick={() => window.open(retailer.link, '_blank')}
+                              >
+                                SHOP NOW
+                                <ExternalLink className="w-3 h-3" />
+                              </motion.button>
+                            </div>
                           </div>
                         </motion.div>
                       ))}
+                    </div>
+                    
+                    {/* Price Alert */}
+                    <div className="mt-6 p-4 border border-black/10 bg-gray-50/50">
+                      <div className="flex items-center justify-between">
+                        <div>
+                          <p className="text-sm font-medium text-black mb-1">Price Alert</p>
+                          <p className="text-xs text-black/60">Get notified when the price drops</p>
+                        </div>
+                        <button className="flex items-center gap-2 px-4 py-2 border border-black/20 hover:border-black hover:bg-black hover:text-white transition-all text-sm">
+                          <Bell className="w-4 h-4" />
+                          SET ALERT
+                        </button>
+                      </div>
                     </div>
                   </div>
                   
