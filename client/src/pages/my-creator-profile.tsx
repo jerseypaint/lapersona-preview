@@ -23,11 +23,48 @@ import {
 import { motion } from "framer-motion";
 
 export default function MyCreatorProfile() {
-  const { user } = useAuth();
+  const { user, isLoading, isAuthenticated } = useAuth();
   const { toast } = useToast();
   const [selectedTab, setSelectedTab] = useState("posts");
   const [showCreateDialog, setShowCreateDialog] = useState(false);
   const [createType, setCreateType] = useState("");
+
+  // Show loading state while checking authentication
+  if (isLoading) {
+    return (
+      <div className="min-h-screen flex items-center justify-center">
+        <div className="text-center">
+          <div className="animate-spin rounded-full h-12 w-12 border-b-2 border-gray-900 mx-auto"></div>
+          <p className="mt-4 text-gray-600">Loading your profile...</p>
+        </div>
+      </div>
+    );
+  }
+
+  // Show auth prompt if not authenticated
+  if (!isAuthenticated) {
+    return (
+      <div className="min-h-screen flex items-center justify-center bg-gray-50">
+        <Card className="max-w-md w-full mx-4">
+          <CardHeader className="text-center">
+            <CardTitle className="text-2xl font-bold">Sign In Required</CardTitle>
+          </CardHeader>
+          <CardContent className="text-center">
+            <p className="text-gray-600 mb-6">
+              Please sign in to access your creator profile and manage your content.
+            </p>
+            <Button 
+              className="w-full" 
+              onClick={() => window.location.href = '/api/login'}
+            >
+              <User className="mr-2 h-4 w-4" />
+              Sign In with Replit
+            </Button>
+          </CardContent>
+        </Card>
+      </div>
+    );
+  }
 
   // Mock profile data
   const profile = {
