@@ -645,9 +645,11 @@ export default function MyCreatorProfile() {
                 </CardContent>
               </Card>
             </TabsContent>
+          </Tabs>
+        </div>
 
-              {/* Analytics Overview Section */}
-              <div className="grid grid-cols-1 lg:grid-cols-3 gap-6 mt-6">
+        {/* Analytics Overview Section */}
+        <div className="grid grid-cols-1 lg:grid-cols-3 gap-6 mt-6">
           {/* Performance Metrics */}
           <Card className="bg-white border-2 border-black hover:shadow-xl lg:col-span-2">
             <CardHeader className="pb-4">
@@ -909,121 +911,122 @@ export default function MyCreatorProfile() {
         </div>
 
         {/* Main Content Tabs */}
-        <Tabs value={selectedTab} onValueChange={setSelectedTab} className="mt-8">
-          <TabsList className="bg-white border-2 border-black shadow-sm rounded-lg p-1 w-full justify-start overflow-x-auto">
-            <TabsTrigger value="posts" className="data-[state=active]:bg-black data-[state=active]:text-white data-[state=active]:shadow-md px-4 py-2.5 rounded-md font-medium transition-all">
-              <Image className="h-4 w-4 mr-2" />
-              Posts
-            </TabsTrigger>
-            <TabsTrigger value="shop" className="data-[state=active]:bg-black data-[state=active]:text-white data-[state=active]:shadow-md px-4 py-2.5 rounded-md font-medium transition-all">
-              <ShoppingBag className="h-4 w-4 mr-2" />
-              Shop
-            </TabsTrigger>
-            <TabsTrigger value="nfts" className="data-[state=active]:bg-black data-[state=active]:text-white data-[state=active]:shadow-md px-4 py-2.5 rounded-md font-medium transition-all">
-              <Package className="h-4 w-4 mr-2" />
-              NFTs
-            </TabsTrigger>
-            <TabsTrigger value="tokens" className="data-[state=active]:bg-black data-[state=active]:text-white data-[state=active]:shadow-md px-4 py-2.5 rounded-md font-medium transition-all">
-              <Coins className="h-4 w-4 mr-2" />
-              Tokens
-            </TabsTrigger>
-            <TabsTrigger value="fundraisers" className="data-[state=active]:bg-black data-[state=active]:text-white data-[state=active]:shadow-md px-4 py-2.5 rounded-md font-medium transition-all">
-              <Target className="h-4 w-4 mr-2" />
-              Fundraisers
-            </TabsTrigger>
-            <TabsTrigger value="challenges" className="data-[state=active]:bg-black data-[state=active]:text-white data-[state=active]:shadow-md px-4 py-2.5 rounded-md font-medium transition-all">
-              <Trophy className="h-4 w-4 mr-2" />
-              Challenges
-            </TabsTrigger>
-            <TabsTrigger value="chat" className="data-[state=active]:bg-black data-[state=active]:text-white data-[state=active]:shadow-md px-4 py-2.5 rounded-md font-medium transition-all">
-              <MessageCircle className="h-4 w-4 mr-2" />
-              Chat Rooms
-            </TabsTrigger>
-            <TabsTrigger value="rewards" className="data-[state=active]:bg-black data-[state=active]:text-white data-[state=active]:shadow-md px-4 py-2.5 rounded-md font-medium transition-all">
-              <Gift className="h-4 w-4 mr-2" />
-              Rewards
-            </TabsTrigger>
-            <TabsTrigger value="charity" className="data-[state=active]:bg-black data-[state=active]:text-white data-[state=active]:shadow-md px-4 py-2.5 rounded-md font-medium transition-all">
-              <Heart className="h-4 w-4 mr-2" />
-              Charity
-            </TabsTrigger>
-            <TabsTrigger value="analytics" className="data-[state=active]:bg-black data-[state=active]:text-white data-[state=active]:shadow-md px-4 py-2.5 rounded-md font-medium transition-all">
-              <BarChart className="h-4 w-4 mr-2" />
-              Analytics
-            </TabsTrigger>
-            <TabsTrigger value="calendar" className="data-[state=active]:bg-black data-[state=active]:text-white data-[state=active]:shadow-md px-4 py-2.5 rounded-md font-medium transition-all">
-              <Calendar className="h-4 w-4 mr-2" />
-              Calendar
-            </TabsTrigger>
-            <TabsTrigger value="tools" className="data-[state=active]:bg-black data-[state=active]:text-white data-[state=active]:shadow-md px-4 py-2.5 rounded-md font-medium transition-all">
-              <Settings className="h-4 w-4 mr-2" />
-              Tools
-            </TabsTrigger>
-          </TabsList>
+        <div className="mt-6">
+          <Tabs value={selectedTab} onValueChange={setSelectedTab} className="w-full">
+            <TabsList className="bg-white border-2 border-black shadow-sm rounded-lg p-1 w-full justify-start overflow-x-auto">
+              <TabsTrigger value="posts" className="data-[state=active]:bg-black data-[state=active]:text-white data-[state=active]:shadow-md px-4 py-2.5 rounded-md font-medium transition-all">
+                <Image className="h-4 w-4 mr-2" />
+                Posts
+              </TabsTrigger>
+              <TabsTrigger value="shop" className="data-[state=active]:bg-black data-[state=active]:text-white data-[state=active]:shadow-md px-4 py-2.5 rounded-md font-medium transition-all">
+                <ShoppingBag className="h-4 w-4 mr-2" />
+                Shop
+              </TabsTrigger>
+              <TabsTrigger value="nfts" className="data-[state=active]:bg-black data-[state=active]:text-white data-[state=active]:shadow-md px-4 py-2.5 rounded-md font-medium transition-all">
+                <Package className="h-4 w-4 mr-2" />
+                NFTs
+              </TabsTrigger>
+              <TabsTrigger value="tokens" className="data-[state=active]:bg-black data-[state=active]:text-white data-[state=active]:shadow-md px-4 py-2.5 rounded-md font-medium transition-all">
+                <Coins className="h-4 w-4 mr-2" />
+                Tokens
+              </TabsTrigger>
+              <TabsTrigger value="fundraisers" className="data-[state=active]:bg-black data-[state=active]:text-white data-[state=active]:shadow-md px-4 py-2.5 rounded-md font-medium transition-all">
+                <Target className="h-4 w-4 mr-2" />
+                Fundraisers
+              </TabsTrigger>
+              <TabsTrigger value="challenges" className="data-[state=active]:bg-black data-[state=active]:text-white data-[state=active]:shadow-md px-4 py-2.5 rounded-md font-medium transition-all">
+                <Trophy className="h-4 w-4 mr-2" />
+                Challenges
+              </TabsTrigger>
+              <TabsTrigger value="chat" className="data-[state=active]:bg-black data-[state=active]:text-white data-[state=active]:shadow-md px-4 py-2.5 rounded-md font-medium transition-all">
+                <MessageCircle className="h-4 w-4 mr-2" />
+                Chat Rooms
+              </TabsTrigger>
+              <TabsTrigger value="rewards" className="data-[state=active]:bg-black data-[state=active]:text-white data-[state=active]:shadow-md px-4 py-2.5 rounded-md font-medium transition-all">
+                <Gift className="h-4 w-4 mr-2" />
+                Rewards
+              </TabsTrigger>
+              <TabsTrigger value="charity" className="data-[state=active]:bg-black data-[state=active]:text-white data-[state=active]:shadow-md px-4 py-2.5 rounded-md font-medium transition-all">
+                <Heart className="h-4 w-4 mr-2" />
+                Charity
+              </TabsTrigger>
+              <TabsTrigger value="analytics" className="data-[state=active]:bg-black data-[state=active]:text-white data-[state=active]:shadow-md px-4 py-2.5 rounded-md font-medium transition-all">
+                <BarChart className="h-4 w-4 mr-2" />
+                Analytics
+              </TabsTrigger>
+              <TabsTrigger value="calendar" className="data-[state=active]:bg-black data-[state=active]:text-white data-[state=active]:shadow-md px-4 py-2.5 rounded-md font-medium transition-all">
+                <Calendar className="h-4 w-4 mr-2" />
+                Calendar
+              </TabsTrigger>
+              <TabsTrigger value="tools" className="data-[state=active]:bg-black data-[state=active]:text-white data-[state=active]:shadow-md px-4 py-2.5 rounded-md font-medium transition-all">
+                <Settings className="h-4 w-4 mr-2" />
+                Tools
+              </TabsTrigger>
+            </TabsList>
 
-          {/* Posts Tab */}
-          <TabsContent value="posts" className="mt-6">
-            <div className="flex justify-between items-center mb-8">
-              <div>
-                <h2 className="text-3xl font-bold mb-2">Your Posts</h2>
-                <p className="text-gray-600">Share your fashion journey with your audience</p>
+            {/* Posts Tab */}
+            <TabsContent value="posts" className="mt-6">
+              <div className="flex justify-between items-center mb-8">
+                <div>
+                  <h2 className="text-3xl font-bold mb-2">Your Posts</h2>
+                  <p className="text-gray-600">Share your fashion journey with your audience</p>
+                </div>
+                <Button onClick={() => { setCreateType("post"); setShowCreateDialog(true); }} className="bg-black hover:bg-gray-800 text-white px-6 py-2.5 rounded-lg font-medium shadow-md hover:shadow-lg transition-all">
+                  <Plus className="h-4 w-4 mr-2" />
+                  Create Post
+                </Button>
               </div>
-              <Button onClick={() => { setCreateType("post"); setShowCreateDialog(true); }} className="bg-black hover:bg-gray-800 text-white px-6 py-2.5 rounded-lg font-medium shadow-md hover:shadow-lg transition-all">
-                <Plus className="h-4 w-4 mr-2" />
-                Create Post
-              </Button>
-            </div>
-            <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
-              {posts.map((post) => (
-                <motion.div key={post.id} initial={{ opacity: 0, y: 20 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.3 }}>
-                  <Card className="bg-white border-2 border-black hover:shadow-xl group overflow-hidden">
-                    <div className="relative">
-                      <img src={post.media[0]} alt="Post" className="w-full h-64 object-cover group-hover:scale-105 transition-transform duration-300" />
-                      <div className="absolute top-3 right-3 flex gap-2">
-                        <Button size="icon" className="h-8 w-8 bg-white/90 backdrop-blur-sm text-black hover:bg-white rounded-full shadow-md">
-                          <Edit className="h-4 w-4" />
-                        </Button>
-                      </div>
-                    </div>
-                    <CardContent className="p-5">
-                      <p className="text-gray-800 mb-4 line-clamp-2">{post.content}</p>
-                      <div className="flex items-center justify-between">
-                        <div className="flex gap-4">
-                          <button className="flex items-center gap-1.5 text-gray-500 hover:text-black transition-colors group">
-                            <Heart className="h-5 w-5 group-hover:fill-current" />
-                            <span className="font-medium">{post.likes.toLocaleString()}</span>
-                          </button>
-                          <button className="flex items-center gap-1.5 text-gray-500 hover:text-black transition-colors">
-                            <MessageCircle className="h-5 w-5" />
-                            <span className="font-medium">{post.comments}</span>
-                          </button>
-                          <button className="flex items-center gap-1.5 text-gray-500 hover:text-black transition-colors">
-                            <Share2 className="h-5 w-5" />
-                            <span className="font-medium">{post.shares}</span>
-                          </button>
+              <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+                {posts.map((post) => (
+                  <motion.div key={post.id} initial={{ opacity: 0, y: 20 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.3 }}>
+                    <Card className="bg-white border-2 border-black hover:shadow-xl group overflow-hidden">
+                      <div className="relative">
+                        <img src={post.media[0]} alt="Post" className="w-full h-64 object-cover group-hover:scale-105 transition-transform duration-300" />
+                        <div className="absolute top-3 right-3 flex gap-2">
+                          <Button size="icon" className="h-8 w-8 bg-white/90 backdrop-blur-sm text-black hover:bg-white rounded-full shadow-md">
+                            <Edit className="h-4 w-4" />
+                          </Button>
                         </div>
-                        <span className="text-sm text-gray-500">{post.timestamp}</span>
                       </div>
-                    </CardContent>
-                  </Card>
-                </motion.div>
-              ))}
-            </div>
-          </TabsContent>
-
-          {/* Shop Tab */}
-          <TabsContent value="shop" className="mt-6">
-            <div className="flex justify-between items-center mb-8">
-              <div>
-                <h2 className="text-3xl font-bold mb-2">Your Shop</h2>
-                <p className="text-gray-600">Showcase and sell your exclusive fashion items</p>
+                      <CardContent className="p-5">
+                        <p className="text-gray-800 mb-4 line-clamp-2">{post.content}</p>
+                        <div className="flex items-center justify-between">
+                          <div className="flex gap-4">
+                            <button className="flex items-center gap-1.5 text-gray-500 hover:text-black transition-colors group">
+                              <Heart className="h-5 w-5 group-hover:fill-current" />
+                              <span className="font-medium">{post.likes.toLocaleString()}</span>
+                            </button>
+                            <button className="flex items-center gap-1.5 text-gray-500 hover:text-black transition-colors">
+                              <MessageCircle className="h-5 w-5" />
+                              <span className="font-medium">{post.comments}</span>
+                            </button>
+                            <button className="flex items-center gap-1.5 text-gray-500 hover:text-black transition-colors">
+                              <Share2 className="h-5 w-5" />
+                              <span className="font-medium">{post.shares}</span>
+                            </button>
+                          </div>
+                          <span className="text-sm text-gray-500">{post.timestamp}</span>
+                        </div>
+                      </CardContent>
+                    </Card>
+                  </motion.div>
+                ))}
               </div>
-              <Button onClick={() => { setCreateType("product"); setShowCreateDialog(true); }} className="bg-black hover:bg-gray-800 text-white px-6 py-2.5 rounded-lg font-medium shadow-md hover:shadow-lg transition-all">
-                <Plus className="h-4 w-4 mr-2" />
-                Add Product
-              </Button>
-            </div>
-            <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
+            </TabsContent>
+
+            {/* Shop Tab */}
+            <TabsContent value="shop" className="mt-6">
+              <div className="flex justify-between items-center mb-8">
+                <div>
+                  <h2 className="text-3xl font-bold mb-2">Your Shop</h2>
+                  <p className="text-gray-600">Showcase and sell your exclusive fashion items</p>
+                </div>
+                <Button onClick={() => { setCreateType("product"); setShowCreateDialog(true); }} className="bg-black hover:bg-gray-800 text-white px-6 py-2.5 rounded-lg font-medium shadow-md hover:shadow-lg transition-all">
+                  <Plus className="h-4 w-4 mr-2" />
+                  Add Product
+                </Button>
+              </div>
+              <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
               {products.map((product) => (
                 <motion.div key={product.id} initial={{ opacity: 0, y: 20 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.3 }}>
                   <Card className="bg-white border-2 border-black hover:shadow-xl group overflow-hidden">
