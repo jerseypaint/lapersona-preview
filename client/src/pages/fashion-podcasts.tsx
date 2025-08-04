@@ -1,10 +1,30 @@
-import { useState } from 'react';
+import { useState, useEffect, useRef } from 'react';
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Badge } from "@/components/ui/badge";
-import { Play, Search, Pause, Download, Share2, Heart, MessageCircle, Clock, Headphones, Star } from "lucide-react";
+import { Label } from "@/components/ui/label";
+import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
+import { Dialog, DialogContent, DialogHeader, DialogTitle, DialogTrigger } from "@/components/ui/dialog";
+import { useToast } from "@/hooks/use-toast";
+import { Progress } from "@/components/ui/progress";
+import { Avatar, AvatarFallback, AvatarImage } from "@/components/ui/avatar";
+import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select";
+import { 
+  Play, Search, Pause, Download, Share2, Heart, MessageCircle, Clock, Headphones, Star,
+  Volume2, VolumeX, SkipBack, SkipForward, Repeat, Shuffle, List, Grid,
+  Bookmark, Mic, Radio, Rss, Upload, Edit, Trash2, Archive, Save,
+  MoreHorizontal, UserPlus, Bell, Filter, TrendingUp, Calendar, Music,
+  Award, Medal, Crown, Sparkles, Target, Lightbulb, Globe, Lock,
+  Settings, Users, Eye, Send, Copy, Link, Facebook, Twitter, Instagram,
+  Youtube, Plus, Check, X, ChevronDown, ChevronUp, ChevronLeft, ChevronRight,
+  ArrowUp, ArrowDown, ArrowLeft, ArrowRight, Hash, AtSign, DollarSign,
+  Home, Compass, Library, History, RefreshCw, Zap, Layers, Tag,
+  BarChart3, PieChart, LineChart, MonitorSpeaker, Cast, Wifi, Signal,
+  FileAudio, Waves, SpeakerIcon, Mic as Microphone, AudioLines, Volume1
+} from "lucide-react";
 
+// Enhanced interfaces for sophisticated podcast platform
 interface PodcastEpisode {
   id: string;
   title: string;
@@ -17,452 +37,1464 @@ interface PodcastEpisode {
   category: string;
   tags: string[];
   listens: number;
+  likes: number;
+  comments: number;
+  shares: number;
+  saves: number;
   rating: number;
   isExclusive: boolean;
+  isPremium: boolean;
+  isLive: boolean;
   audioUrl: string;
   transcript?: string;
   coverImage: string;
+  ageRating: 'G' | 'PG' | 'PG-13' | 'R';
+  language: string;
+  subtitles: string[];
+  quality: 'Standard' | 'High' | 'Lossless';
+  seasonNumber?: number;
+  episodeNumber?: number;
+  seriesId?: string;
+  chapters: {
+    title: string;
+    timestamp: string;
+    description: string;
+  }[];
+  engagement: {
+    averageListenTime: number;
+    completionRate: number;
+    retentionRate: number;
+    engagementScore: number;
+  };
+  monetization: {
+    revenue: number;
+    sponsoredBy?: string[];
+    advertisers: string[];
+    affiliateLinks: string[];
+  };
+  analytics: {
+    demographics: {
+      ageGroups: Record<string, number>;
+      genderSplit: Record<string, number>;
+      topCountries: Record<string, number>;
+    };
+    listenHistory: {
+      date: Date;
+      listens: number;
+      listenTime: number;
+    }[];
+  };
+  fashionItems?: {
+    brand: string;
+    item: string;
+    price?: number;
+    link?: string;
+    timestamp: string;
+  }[];
+  relatedEpisodes: string[];
+  playlistIds?: string[];
+  aiGeneratedSummary?: string;
 }
 
 interface Podcast {
   id: string;
   name: string;
   host: string;
+  coHosts?: string[];
   description: string;
   episodeCount: number;
   subscribers: number;
+  totalListens: number;
   rating: number;
   category: string;
   coverImage: string;
+  bannerImage: string;
   isVerified: boolean;
+  isPremium: boolean;
+  createdDate: Date;
+  lastEpisodeDate: Date;
+  updateFrequency: 'Daily' | 'Weekly' | 'Biweekly' | 'Monthly' | 'Irregular';
+  website?: string;
+  socialMedia: {
+    instagram?: string;
+    twitter?: string;
+    youtube?: string;
+    spotify?: string;
+    apple?: string;
+  };
+  tags: string[];
+  language: string;
+  country: string;
+  network?: string;
+  sponsors: string[];
+  achievements: string[];
+  specialFeatures: string[];
+  monetization: {
+    totalRevenue: number;
+    subscribers: number;
+    premiumSubscribers: number;
+    adRevenue: number;
+    sponsorshipDeals: number;
+  };
 }
 
-const mockPodcasts: Podcast[] = [
-  {
-    id: '1',
-    name: 'The Fashion Business',
-    host: 'Imran Amed',
-    description: 'Deep dives into the business side of fashion with industry leaders and entrepreneurs.',
-    episodeCount: 156,
-    subscribers: 890000,
-    rating: 4.8,
-    category: 'Business',
-    coverImage: '/api/placeholder/300/300',
-    isVerified: true
-  },
-  {
-    id: '2',
-    name: 'Designer Stories',
-    host: 'Sarah Mower',
-    description: 'Intimate conversations with the world\'s most influential fashion designers.',
-    episodeCount: 89,
-    subscribers: 650000,
-    rating: 4.9,
-    category: 'Interviews',
-    coverImage: '/api/placeholder/300/300',
-    isVerified: true
-  },
-  {
-    id: '3',
-    name: 'Sustainable Style',
-    host: 'Livia Firth',
-    description: 'Exploring sustainable fashion practices and eco-conscious design.',
-    episodeCount: 67,
-    subscribers: 420000,
-    rating: 4.7,
-    category: 'Sustainability',
-    coverImage: '/api/placeholder/300/300',
-    isVerified: true
-  }
-];
+interface Creator {
+  id: string;
+  name: string;
+  username: string;
+  avatar: string;
+  banner: string;
+  verified: boolean;
+  bio: string;
+  podcasts: string[];
+  totalEpisodes: number;
+  totalSubscribers: number;
+  totalListens: number;
+  joinDate: Date;
+  website?: string;
+  socialMedia: {
+    instagram?: string;
+    twitter?: string;
+    youtube?: string;
+  };
+  specialties: string[];
+  achievements: string[];
+  level: 'amateur' | 'pro' | 'expert' | 'celebrity';
+  country: string;
+  languages: string[];
+}
 
-const mockEpisodes: PodcastEpisode[] = [
-  {
-    id: '1',
-    title: 'The Future of Luxury Fashion',
-    podcastName: 'The Fashion Business',
-    host: 'Imran Amed',
-    guest: 'Bernard Arnault',
-    duration: '52:30',
-    description: 'LVMH Chairman Bernard Arnault discusses the evolution of luxury fashion and what lies ahead for the industry.',
-    releaseDate: '2024-12-15',
-    category: 'Business',
-    tags: ['Luxury', 'LVMH', 'Business Strategy', 'Future Trends'],
-    listens: 2400000,
-    rating: 4.9,
-    isExclusive: true,
-    audioUrl: '/audio/episode1.mp3',
-    coverImage: '/api/placeholder/300/300'
-  },
-  {
-    id: '2',
-    title: 'Breaking Barriers in Fashion',
-    podcastName: 'Designer Stories',
-    host: 'Sarah Mower',
-    guest: 'Virgil Abloh',
-    duration: '38:45',
-    description: 'A candid conversation about creativity, collaboration, and changing the fashion landscape.',
-    releaseDate: '2024-12-10',
-    category: 'Interviews',
-    tags: ['Streetwear', 'Creativity', 'Innovation', 'Culture'],
-    listens: 1800000,
-    rating: 4.8,
-    isExclusive: false,
-    audioUrl: '/audio/episode2.mp3',
-    coverImage: '/api/placeholder/300/300'
-  },
-  {
-    id: '3',
-    title: 'Circular Fashion Economy',
-    podcastName: 'Sustainable Style',
-    host: 'Livia Firth',
-    guest: 'Stella McCartney',
-    duration: '44:20',
-    description: 'Exploring innovative approaches to sustainable fashion and circular economy principles.',
-    releaseDate: '2024-12-08',
-    category: 'Sustainability',
-    tags: ['Sustainability', 'Innovation', 'Environment', 'Future'],
-    listens: 950000,
-    rating: 4.7,
-    isExclusive: false,
-    audioUrl: '/audio/episode3.mp3',
-    coverImage: '/api/placeholder/300/300'
-  },
-  {
-    id: '4',
-    title: 'Digital Fashion Revolution',
-    podcastName: 'The Fashion Business',
-    host: 'Imran Amed',
-    guest: 'Ronny Couto',
-    duration: '35:15',
-    description: 'How digital fashion and NFTs are transforming the industry landscape.',
-    releaseDate: '2024-12-05',
-    category: 'Technology',
-    tags: ['Digital Fashion', 'NFTs', 'Technology', 'Innovation'],
-    listens: 720000,
-    rating: 4.6,
-    isExclusive: true,
-    audioUrl: '/audio/episode4.mp3',
-    coverImage: '/api/placeholder/300/300'
-  }
-];
+interface Playlist {
+  id: string;
+  title: string;
+  description: string;
+  creator: string;
+  episodeCount: number;
+  totalDuration: string;
+  privacy: 'public' | 'unlisted' | 'private';
+  category: string;
+  tags: string[];
+  createdAt: Date;
+  updatedAt: Date;
+  listens: number;
+  likes: number;
+  episodes: string[];
+  coverImage: string;
+}
+
+interface LiveShow {
+  id: string;
+  title: string;
+  description: string;
+  host: string;
+  coverImage: string;
+  listeners: number;
+  startTime: Date;
+  category: string;
+  tags: string[];
+  isPremium: boolean;
+  hasChat: boolean;
+  language: string;
+  scheduledEnd?: Date;
+  guestList?: string[];
+}
 
 export default function FashionPodcasts() {
+  const { toast } = useToast();
+  
+  // Enhanced state management
+  const [activeTab, setActiveTab] = useState('trending');
   const [searchQuery, setSearchQuery] = useState('');
   const [selectedCategory, setSelectedCategory] = useState('all');
-  const [currentlyPlaying, setCurrentlyPlaying] = useState<string | null>(null);
-  const [activeTab, setActiveTab] = useState<'episodes' | 'podcasts'>('episodes');
-
-  const filteredEpisodes = mockEpisodes.filter(episode => {
-    const matchesSearch = episode.title.toLowerCase().includes(searchQuery.toLowerCase()) ||
-                         episode.host.toLowerCase().includes(searchQuery.toLowerCase()) ||
-                         episode.guest?.toLowerCase().includes(searchQuery.toLowerCase()) ||
-                         episode.tags.some(tag => tag.toLowerCase().includes(searchQuery.toLowerCase()));
-    const matchesCategory = selectedCategory === 'all' || episode.category.toLowerCase() === selectedCategory.toLowerCase();
-    
-    return matchesSearch && matchesCategory;
+  const [selectedLanguage, setSelectedLanguage] = useState('all');
+  const [selectedQuality, setSelectedQuality] = useState('all');
+  const [sortBy, setSortBy] = useState('trending');
+  const [viewMode, setViewMode] = useState<'grid' | 'list' | 'compact'>('grid');
+  const [showPremiumOnly, setShowPremiumOnly] = useState(false);
+  const [showLiveOnly, setShowLiveOnly] = useState(false);
+  const [activeFilters, setActiveFilters] = useState<string[]>([]);
+  const [currentEpisode, setCurrentEpisode] = useState<PodcastEpisode | null>(null);
+  const [isPlaying, setIsPlaying] = useState(false);
+  const [currentTime, setCurrentTime] = useState(0);
+  const [duration, setDuration] = useState(0);
+  const [volume, setVolume] = useState(80);
+  const [isMuted, setIsMuted] = useState(false);
+  const [playbackSpeed, setPlaybackSpeed] = useState(1.0);
+  const [isShuffleOn, setIsShuffleOn] = useState(false);
+  const [isRepeatOn, setIsRepeatOn] = useState(false);
+  const [showPlayerModal, setShowPlayerModal] = useState(false);
+  const [showCreatorModal, setShowCreatorModal] = useState(false);
+  const [showPlaylistModal, setShowPlaylistModal] = useState(false);
+  const [showAnalyticsModal, setShowAnalyticsModal] = useState(false);
+  const [showTranscript, setShowTranscript] = useState(false);
+  const [listenHistory, setListenHistory] = useState<string[]>([]);
+  const [subscriptions, setSubscriptions] = useState<string[]>([]);
+  const [likedEpisodes, setLikedEpisodes] = useState<string[]>([]);
+  const [savedEpisodes, setSavedEpisodes] = useState<string[]>([]);
+  const [currentPlaylist, setCurrentPlaylist] = useState<string[]>([]);
+  const [queue, setQueue] = useState<string[]>([]);
+  const [liveStats, setLiveStats] = useState({
+    totalPodcasts: 12456,
+    totalEpisodes: 345678,
+    totalCreators: 4567,
+    liveShows: 89,
+    premiumContent: 23456,
+    totalListens: 567890123,
+    dailyUploads: 234
   });
 
-  const filteredPodcasts = mockPodcasts.filter(podcast => {
-    const matchesSearch = podcast.name.toLowerCase().includes(searchQuery.toLowerCase()) ||
-                         podcast.host.toLowerCase().includes(searchQuery.toLowerCase()) ||
-                         podcast.description.toLowerCase().includes(searchQuery.toLowerCase());
-    const matchesCategory = selectedCategory === 'all' || podcast.category.toLowerCase() === selectedCategory.toLowerCase();
+  // Audio refs
+  const audioRef = useRef<HTMLAudioElement>(null);
+  const playerRef = useRef<HTMLDivElement>(null);
+
+  // Real-time stats simulation
+  useEffect(() => {
+    const interval = setInterval(() => {
+      setLiveStats(prev => ({
+        totalPodcasts: prev.totalPodcasts + Math.floor(Math.random() * 5),
+        totalEpisodes: prev.totalEpisodes + Math.floor(Math.random() * 20),
+        totalCreators: prev.totalCreators + Math.floor(Math.random() * 3),
+        liveShows: prev.liveShows + Math.floor(Math.random() * 2) - 1,
+        premiumContent: prev.premiumContent + Math.floor(Math.random() * 8),
+        totalListens: prev.totalListens + Math.floor(Math.random() * 5000),
+        dailyUploads: prev.dailyUploads + Math.floor(Math.random() * 3)
+      }));
+    }, 5000);
+
+    return () => clearInterval(interval);
+  }, []);
+
+  // Enhanced sample data
+  const enhancedPodcasts: Podcast[] = [
+    {
+      id: '1',
+      name: 'The Fashion Business Insider',
+      host: 'Imran Amed',
+      coHosts: ['Sarah Mower', 'Tim Blanks'],
+      description: 'Deep dives into the business side of fashion with industry leaders, entrepreneurs, and changemakers shaping the future of style.',
+      episodeCount: 256,
+      subscribers: 1890000,
+      totalListens: 45600000,
+      rating: 4.8,
+      category: 'Business',
+      coverImage: 'https://images.unsplash.com/photo-1478737270239-2f02b77fc618?w=300&h=300&fit=crop',
+      bannerImage: 'https://images.unsplash.com/photo-1478737270239-2f02b77fc618?w=800&h=200&fit=crop',
+      isVerified: true,
+      isPremium: true,
+      createdDate: new Date('2019-01-15'),
+      lastEpisodeDate: new Date('2024-01-20'),
+      updateFrequency: 'Weekly',
+      website: 'fashionbusinessinsider.com',
+      socialMedia: {
+        instagram: '@fashionbizinsider',
+        twitter: '@fashionbiz',
+        youtube: 'FashionBusinessInsider',
+        spotify: 'spotify:show:123456',
+        apple: 'apple-podcasts:123456'
+      },
+      tags: ['Business', 'Strategy', 'Leadership', 'Innovation'],
+      language: 'English',
+      country: 'United Kingdom',
+      network: 'BoF Media',
+      sponsors: ['LVMH', 'Kering', 'Fashion Institute'],
+      achievements: ['Apple Podcast Award', 'Webby Award', 'Fashion Media Award'],
+      specialFeatures: ['Exclusive Interviews', 'Industry Reports', 'Trend Analysis'],
+      monetization: {
+        totalRevenue: 2500000,
+        subscribers: 1890000,
+        premiumSubscribers: 450000,
+        adRevenue: 850000,
+        sponsorshipDeals: 12
+      }
+    },
+    {
+      id: '2',
+      name: 'Designer Stories & Secrets',
+      host: 'Sarah Mower',
+      description: 'Intimate conversations with the world\'s most influential fashion designers, revealing their creative processes and untold stories.',
+      episodeCount: 189,
+      subscribers: 1250000,
+      totalListens: 28900000,
+      rating: 4.9,
+      category: 'Interviews',
+      coverImage: 'https://images.unsplash.com/photo-1492684223066-81342ee5ff30?w=300&h=300&fit=crop',
+      bannerImage: 'https://images.unsplash.com/photo-1492684223066-81342ee5ff30?w=800&h=200&fit=crop',
+      isVerified: true,
+      isPremium: false,
+      createdDate: new Date('2020-03-10'),
+      lastEpisodeDate: new Date('2024-01-18'),
+      updateFrequency: 'Biweekly',
+      website: 'designerstories.com',
+      socialMedia: {
+        instagram: '@designerstories',
+        twitter: '@designerstories',
+        youtube: 'DesignerStoriesShow'
+      },
+      tags: ['Interviews', 'Creativity', 'Design Process', 'Fashion History'],
+      language: 'English',
+      country: 'United States',
+      sponsors: ['Chanel', 'Dior', 'Fashion Institute of Technology'],
+      achievements: ['Podcast Hall of Fame', 'Fashion Journalism Award'],
+      specialFeatures: ['Behind-the-Scenes Access', 'Archive Interviews', 'Designer Collaborations'],
+      monetization: {
+        totalRevenue: 1800000,
+        subscribers: 1250000,
+        premiumSubscribers: 0,
+        adRevenue: 600000,
+        sponsorshipDeals: 8
+      }
+    },
+    {
+      id: '3',
+      name: 'Sustainable Style Revolution',
+      host: 'Livia Firth',
+      coHosts: ['Stella McCartney'],
+      description: 'Exploring sustainable fashion practices, eco-conscious design, and the future of responsible luxury.',
+      episodeCount: 134,
+      subscribers: 890000,
+      totalListens: 18700000,
+      rating: 4.7,
+      category: 'Sustainability',
+      coverImage: 'https://images.unsplash.com/photo-1542601906990-b4d3fb778b09?w=300&h=300&fit=crop',
+      bannerImage: 'https://images.unsplash.com/photo-1542601906990-b4d3fb778b09?w=800&h=200&fit=crop',
+      isVerified: true,
+      isPremium: false,
+      createdDate: new Date('2020-06-05'),
+      lastEpisodeDate: new Date('2024-01-15'),
+      updateFrequency: 'Weekly',
+      website: 'sustainablestylerev.com',
+      socialMedia: {
+        instagram: '@sustainablestyle',
+        twitter: '@sustfashion',
+        youtube: 'SustainableStyleRev'
+      },
+      tags: ['Sustainability', 'Environment', 'Innovation', 'Future Fashion'],
+      language: 'English',
+      country: 'United Kingdom',
+      sponsors: ['Stella McCartney', 'Reformation', 'Environmental Fashion Council'],
+      achievements: ['Green Media Award', 'Sustainability Champion Award'],
+      specialFeatures: ['Expert Panel Discussions', 'Brand Spotlights', 'Impact Stories'],
+      monetization: {
+        totalRevenue: 950000,
+        subscribers: 890000,
+        premiumSubscribers: 0,
+        adRevenue: 320000,
+        sponsorshipDeals: 6
+      }
+    }
+  ];
+
+  const enhancedEpisodes: PodcastEpisode[] = [
+    {
+      id: '1',
+      title: 'The Future of Luxury Fashion: AI and Innovation',
+      podcastName: 'The Fashion Business Insider',
+      host: 'Imran Amed',
+      guest: 'Bernard Arnault',
+      duration: '52:30',
+      description: 'LVMH Chairman Bernard Arnault discusses the evolution of luxury fashion, the role of AI in design and retail, and what lies ahead for the industry in the next decade.',
+      releaseDate: '2024-01-20',
+      category: 'Business',
+      tags: ['Luxury', 'LVMH', 'AI', 'Innovation', 'Future Trends'],
+      listens: 3847563,
+      likes: 185847,
+      comments: 12934,
+      shares: 34567,
+      saves: 78901,
+      rating: 4.9,
+      isExclusive: true,
+      isPremium: true,
+      isLive: false,
+      audioUrl: 'https://www.soundjay.com/misc/sounds/bell-ringing-05.wav',
+      coverImage: 'https://images.unsplash.com/photo-1478737270239-2f02b77fc618?w=300&h=300&fit=crop',
+      ageRating: 'G',
+      language: 'English',
+      subtitles: ['French', 'Spanish', 'Italian', 'Japanese'],
+      quality: 'Lossless',
+      seasonNumber: 5,
+      episodeNumber: 12,
+      seriesId: 'fashion-business-insider',
+      chapters: [
+        { title: 'Introduction', timestamp: '0:00', description: 'Welcome and guest introduction' },
+        { title: 'LVMH Overview', timestamp: '5:30', description: 'Current state of LVMH and luxury market' },
+        { title: 'AI in Fashion', timestamp: '15:45', description: 'How AI is transforming design and retail' },
+        { title: 'Sustainability Focus', timestamp: '28:20', description: 'Luxury fashion\'s environmental responsibility' },
+        { title: 'Future Vision', timestamp: '42:15', description: 'Predictions for the next decade' }
+      ],
+      engagement: {
+        averageListenTime: 78.6,
+        completionRate: 89.2,
+        retentionRate: 92.1,
+        engagementScore: 96.8
+      },
+      monetization: {
+        revenue: 125000,
+        sponsoredBy: ['LVMH', 'Fashion Institute'],
+        advertisers: ['Mercedes-Benz', 'American Express'],
+        affiliateLinks: ['lvmh.com', 'fashioninstitute.com']
+      },
+      analytics: {
+        demographics: {
+          ageGroups: { '18-24': 12, '25-34': 35, '35-44': 32, '45-54': 18, '55+': 3 },
+          genderSplit: { 'Female': 68, 'Male': 30, 'Other': 2 },
+          topCountries: { 'USA': 28, 'UK': 18, 'France': 15, 'Italy': 12, 'Germany': 8 }
+        },
+        listenHistory: [
+          { date: new Date('2024-01-20'), listens: 125000, listenTime: 6500000 },
+          { date: new Date('2024-01-21'), listens: 98000, listenTime: 5100000 }
+        ]
+      },
+      fashionItems: [
+        { brand: 'Louis Vuitton', item: 'Capucines Bag', price: 6200, timestamp: '18:30', link: 'louisvuitton.com' },
+        { brand: 'Dior', item: 'J\'adior Pumps', price: 1250, timestamp: '35:45', link: 'dior.com' }
+      ],
+      relatedEpisodes: ['2', '3', '5'],
+      playlistIds: ['business-insights', 'luxury-leaders'],
+      aiGeneratedSummary: 'A comprehensive discussion on luxury fashion\'s future, covering AI integration, sustainability, and market evolution with LVMH\'s Bernard Arnault.'
+    },
+    {
+      id: '2',
+      title: 'Breaking Barriers: The Christopher John Rogers Story',
+      podcastName: 'Designer Stories & Secrets',
+      host: 'Sarah Mower',
+      guest: 'Christopher John Rogers',
+      duration: '45:15',
+      description: 'An intimate conversation with Christopher John Rogers about his journey from fashion school to dressing celebrities, breaking barriers in luxury fashion, and building an inclusive brand.',
+      releaseDate: '2024-01-18',
+      category: 'Interviews',
+      tags: ['Emerging Designers', 'Diversity', 'American Fashion', 'Celebrity Fashion'],
+      listens: 2134567,
+      likes: 98123,
+      comments: 8456,
+      shares: 18976,
+      saves: 45678,
+      rating: 4.8,
+      isExclusive: false,
+      isPremium: false,
+      isLive: false,
+      audioUrl: 'https://www.soundjay.com/misc/sounds/bell-ringing-05.wav',
+      coverImage: 'https://images.unsplash.com/photo-1492684223066-81342ee5ff30?w=300&h=300&fit=crop',
+      ageRating: 'G',
+      language: 'English',
+      subtitles: ['Spanish', 'French'],
+      quality: 'High',
+      seasonNumber: 3,
+      episodeNumber: 8,
+      seriesId: 'designer-stories',
+      chapters: [
+        { title: 'Early Beginnings', timestamp: '0:00', description: 'Childhood and fashion inspiration' },
+        { title: 'Fashion School Journey', timestamp: '8:20', description: 'Education and early challenges' },
+        { title: 'Celebrity Moments', timestamp: '18:45', description: 'Dressing stars and red carpet success' },
+        { title: 'Brand Philosophy', timestamp: '28:30', description: 'Inclusivity and design principles' },
+        { title: 'Future Plans', timestamp: '38:10', description: 'Upcoming projects and vision' }
+      ],
+      engagement: {
+        averageListenTime: 68.3,
+        completionRate: 82.5,
+        retentionRate: 88.7,
+        engagementScore: 91.2
+      },
+      monetization: {
+        revenue: 45000,
+        advertisers: ['Nordstrom', 'Sephora'],
+        affiliateLinks: ['christopherjohnrogers.com']
+      },
+      analytics: {
+        demographics: {
+          ageGroups: { '18-24': 28, '25-34': 38, '35-44': 22, '45-54': 10, '55+': 2 },
+          genderSplit: { 'Female': 74, 'Male': 24, 'Other': 2 },
+          topCountries: { 'USA': 45, 'Canada': 15, 'UK': 12, 'Australia': 8, 'France': 6 }
+        },
+        listenHistory: []
+      },
+      fashionItems: [
+        { brand: 'Christopher John Rogers', item: 'Signature Gown', price: 4500, timestamp: '22:15' }
+      ],
+      relatedEpisodes: ['1', '4', '6'],
+      playlistIds: ['designer-interviews', 'emerging-voices'],
+      aiGeneratedSummary: 'Christopher John Rogers shares his inspiring journey in fashion, from overcoming barriers to creating inclusive luxury fashion that celebrates individuality.'
+    },
+    {
+      id: '3',
+      title: 'Circular Fashion: Reimagining the Industry',
+      podcastName: 'Sustainable Style Revolution',
+      host: 'Livia Firth',
+      guest: 'Stella McCartney',
+      duration: '48:42',
+      description: 'Stella McCartney and Livia Firth explore innovative approaches to sustainable fashion, circular economy principles, and how luxury brands can lead environmental change.',
+      releaseDate: '2024-01-15',
+      category: 'Sustainability',
+      tags: ['Sustainability', 'Circular Economy', 'Innovation', 'Luxury Fashion'],
+      listens: 1567890,
+      likes: 76543,
+      comments: 5432,
+      shares: 12345,
+      saves: 34567,
+      rating: 4.7,
+      isExclusive: false,
+      isPremium: false,
+      isLive: false,
+      audioUrl: 'https://www.soundjay.com/misc/sounds/bell-ringing-05.wav',
+      coverImage: 'https://images.unsplash.com/photo-1542601906990-b4d3fb778b09?w=300&h=300&fit=crop',
+      ageRating: 'G',
+      language: 'English',
+      subtitles: ['German', 'French', 'Spanish'],
+      quality: 'High',
+      seasonNumber: 2,
+      episodeNumber: 15,
+      seriesId: 'sustainable-style',
+      chapters: [
+        { title: 'Sustainability Vision', timestamp: '0:00', description: 'Opening discussion on fashion\'s environmental impact' },
+        { title: 'Material Innovation', timestamp: '10:30', description: 'New sustainable materials and technologies' },
+        { title: 'Circular Principles', timestamp: '22:15', description: 'Implementing circular economy in fashion' },
+        { title: 'Consumer Education', timestamp: '32:45', description: 'Changing consumer behavior and awareness' },
+        { title: 'Future Outlook', timestamp: '42:00', description: 'Vision for sustainable fashion future' }
+      ],
+      engagement: {
+        averageListenTime: 71.8,
+        completionRate: 85.2,
+        retentionRate: 89.5,
+        engagementScore: 87.9
+      },
+      monetization: {
+        revenue: 32000,
+        advertisers: ['Patagonia', 'Eileen Fisher'],
+        affiliateLinks: ['stellamccartney.com', 'fashionrevolution.org']
+      },
+      analytics: {
+        demographics: {
+          ageGroups: { '18-24': 22, '25-34': 35, '35-44': 28, '45-54': 12, '55+': 3 },
+          genderSplit: { 'Female': 72, 'Male': 26, 'Other': 2 },
+          topCountries: { 'UK': 25, 'USA': 22, 'Germany': 15, 'Netherlands': 10, 'Sweden': 8 }
+        },
+        listenHistory: []
+      },
+      fashionItems: [
+        { brand: 'Stella McCartney', item: 'Vegan Leather Bag', price: 1850, timestamp: '28:20' }
+      ],
+      relatedEpisodes: ['4', '7', '9'],
+      playlistIds: ['sustainability-focus', 'eco-fashion'],
+      aiGeneratedSummary: 'An enlightening discussion on circular fashion principles, sustainable innovation, and how luxury brands can lead the environmental transformation of the industry.'
+    }
+  ];
+
+  // Categories with enhanced analytics
+  const categories = [
+    { id: 'all', label: 'All Podcasts', icon: Globe, count: liveStats.totalPodcasts, trend: '+8.4%', color: '#6B7280' },
+    { id: 'business', label: 'Business', icon: TrendingUp, count: 2345, trend: '+12.7%', color: '#EF4444' },
+    { id: 'interviews', label: 'Interviews', icon: Mic, count: 3456, trend: '+18.3%', color: '#F59E0B' },
+    { id: 'sustainability', label: 'Sustainability', icon: Globe, count: 1234, trend: '+25.6%', color: '#10B981' },
+    { id: 'design', label: 'Design Process', icon: Lightbulb, count: 1567, trend: '+15.2%', color: '#8B5CF6' },
+    { id: 'culture', label: 'Fashion Culture', icon: Star, count: 2789, trend: '+22.1%', color: '#F97316' },
+    { id: 'technology', label: 'Fashion Tech', icon: Zap, count: 987, trend: '+35.8%', color: '#06B6D4' },
+    { id: 'history', label: 'Fashion History', icon: Calendar, count: 654, trend: '+9.3%', color: '#84CC16' },
+    { id: 'news', label: 'Fashion News', icon: Radio, count: 1890, trend: '+28.7%', color: '#EC4899' }
+  ];
+
+  // Quick filter options
+  const quickFilters = [
+    { id: 'trending', label: 'Trending', icon: TrendingUp, color: '#EF4444', count: 1856 },
+    { id: 'premium', label: 'Premium', icon: Crown, color: '#F59E0B', count: liveStats.premiumContent },
+    { id: 'live', label: 'Live Shows', icon: Radio, color: '#EF4444', count: liveStats.liveShows },
+    { id: 'new', label: 'New Episodes', icon: Sparkles, color: '#10B981', count: liveStats.dailyUploads },
+    { id: 'exclusive', label: 'Exclusive', icon: Star, color: '#8B5CF6', count: 456 },
+    { id: 'series', label: 'Series', icon: List, color: '#06B6D4', count: 234 },
+    { id: 'lossless', label: 'Lossless Quality', icon: AudioLines, color: '#F97316', count: 789 },
+    { id: 'transcribed', label: 'Transcribed', icon: FileAudio, color: '#84CC16', count: 2345 }
+  ];
+
+  // Filter and sort logic
+  const filteredEpisodes = enhancedEpisodes.filter(episode => {
+    const matchesSearch = searchQuery === '' || 
+      episode.title.toLowerCase().includes(searchQuery.toLowerCase()) ||
+      episode.podcastName.toLowerCase().includes(searchQuery.toLowerCase()) ||
+      episode.host.toLowerCase().includes(searchQuery.toLowerCase()) ||
+      episode.guest?.toLowerCase().includes(searchQuery.toLowerCase()) ||
+      episode.description.toLowerCase().includes(searchQuery.toLowerCase()) ||
+      episode.tags.some(tag => tag.toLowerCase().includes(searchQuery.toLowerCase()));
     
-    return matchesSearch && matchesCategory;
+    const matchesCategory = selectedCategory === 'all' || episode.category.toLowerCase() === selectedCategory;
+    const matchesLanguage = selectedLanguage === 'all' || episode.language === selectedLanguage;
+    const matchesQuality = selectedQuality === 'all' || episode.quality === selectedQuality;
+    const matchesPremium = !showPremiumOnly || episode.isPremium;
+    const matchesLive = !showLiveOnly || episode.isLive;
+    
+    const matchesQuickFilters = activeFilters.length === 0 || activeFilters.every(filter => {
+      switch(filter) {
+        case 'trending': return episode.listens > 1000000;
+        case 'premium': return episode.isPremium;
+        case 'live': return episode.isLive;
+        case 'new': return new Date(episode.releaseDate) > new Date('2024-01-15');
+        case 'exclusive': return episode.isExclusive;
+        case 'series': return !!episode.seriesId;
+        case 'lossless': return episode.quality === 'Lossless';
+        case 'transcribed': return !!episode.transcript;
+        default: return true;
+      }
+    });
+
+    return matchesSearch && matchesCategory && matchesLanguage && matchesQuality && matchesPremium && matchesLive && matchesQuickFilters;
   });
 
-  const formatListens = (listens: number) => {
-    if (listens >= 1000000) return `${(listens / 1000000).toFixed(1)}M`;
-    if (listens >= 1000) return `${(listens / 1000).toFixed(0)}K`;
-    return listens.toString();
+  const sortedEpisodes = [...filteredEpisodes].sort((a, b) => {
+    switch(sortBy) {
+      case 'trending': return b.listens - a.listens;
+      case 'newest': return new Date(b.releaseDate).getTime() - new Date(a.releaseDate).getTime();
+      case 'popular': return b.likes - a.likes;
+      case 'rating': return b.rating - a.rating;
+      case 'duration': return parseInt(b.duration.split(':')[0]) * 60 + parseInt(b.duration.split(':')[1]) - (parseInt(a.duration.split(':')[0]) * 60 + parseInt(a.duration.split(':')[1]));
+      case 'engagement': return b.engagement.engagementScore - a.engagement.engagementScore;
+      default: return 0;
+    }
+  });
+
+  // Handle interactions
+  const handleQuickFilter = (filterId: string) => {
+    const isRemoving = activeFilters.includes(filterId);
+    setActiveFilters(prev => 
+      isRemoving 
+        ? prev.filter(id => id !== filterId)
+        : [...prev, filterId]
+    );
+    
+    const filter = quickFilters.find(f => f.id === filterId);
+    toast({
+      title: isRemoving ? "Filter Removed" : "Filter Applied",
+      description: `${filter?.label} filter ${isRemoving ? 'removed' : 'applied'} • ${filter?.count.toLocaleString()} episodes`,
+    });
   };
 
-  const togglePlay = (episodeId: string) => {
-    setCurrentlyPlaying(currentlyPlaying === episodeId ? null : episodeId);
+  const handleEpisodeAction = (episodeId: string, action: 'like' | 'save' | 'share' | 'play') => {
+    const episode = enhancedEpisodes.find(e => e.id === episodeId);
+    if (!episode) return;
+
+    switch(action) {
+      case 'like':
+        setLikedEpisodes(prev => 
+          prev.includes(episodeId) 
+            ? prev.filter(id => id !== episodeId)
+            : [...prev, episodeId]
+        );
+        toast({ title: likedEpisodes.includes(episodeId) ? "Removed from liked episodes" : "Added to liked episodes" });
+        break;
+      case 'save':
+        setSavedEpisodes(prev => 
+          prev.includes(episodeId) 
+            ? prev.filter(id => id !== episodeId)
+            : [...prev, episodeId]
+        );
+        toast({ title: savedEpisodes.includes(episodeId) ? "Removed from saved episodes" : "Saved to listen later" });
+        break;
+      case 'share':
+        navigator.clipboard.writeText(`${window.location.origin}/podcast/${episodeId}`);
+        toast({ title: "Link copied!", description: "Episode link copied to clipboard" });
+        break;
+      case 'play':
+        setListenHistory(prev => [episodeId, ...prev.filter(id => id !== episodeId)].slice(0, 50));
+        setCurrentEpisode(episode);
+        setShowPlayerModal(true);
+        setIsPlaying(true);
+        break;
+    }
+  };
+
+  // Enhanced Episode Card Component
+  const EnhancedEpisodeCard = ({ episode, index }: { episode: PodcastEpisode; index: number }) => {
+    const [isHovered, setIsHovered] = useState(false);
+    const [imageLoaded, setImageLoaded] = useState(false);
+
+    const formatDuration = (duration: string) => {
+      const parts = duration.split(':');
+      if (parts.length === 3) return duration;
+      return `${parts[0]}:${parts[1]}`;
+    };
+
+    const formatListens = (listens: number) => {
+      if (listens >= 1000000) return `${(listens / 1000000).toFixed(1)}M`;
+      if (listens >= 1000) return `${(listens / 1000).toFixed(0)}K`;
+      return listens.toString();
+    };
+
+    return (
+      <Card 
+        className={`group overflow-hidden cursor-pointer transition-all duration-300 hover:shadow-2xl ${
+          viewMode === 'list' ? 'flex' : ''
+        } ${isHovered ? 'scale-105' : ''}`}
+        onMouseEnter={() => setIsHovered(true)}
+        onMouseLeave={() => setIsHovered(false)}
+        onClick={() => handleEpisodeAction(episode.id, 'play')}
+      >
+        <div className={`relative ${viewMode === 'list' ? 'w-80' : ''}`}>
+          {/* Enhanced Cover Art */}
+          <div className="relative overflow-hidden rounded-t-lg">
+            <img 
+              src={episode.coverImage} 
+              alt={episode.title}
+              className={`w-full h-48 object-cover transition-all duration-500 ${
+                isHovered ? 'scale-110' : ''
+              } ${imageLoaded ? 'opacity-100' : 'opacity-0'}`}
+              onLoad={() => setImageLoaded(true)}
+              loading="lazy"
+            />
+            
+            {/* Loading placeholder */}
+            {!imageLoaded && (
+              <div className="absolute inset-0 bg-gray-200 animate-pulse flex items-center justify-center">
+                <Headphones className="w-12 h-12 text-gray-400" />
+              </div>
+            )}
+
+            {/* Audio overlay */}
+            <div className="absolute inset-0 bg-black/40 opacity-0 group-hover:opacity-100 transition-opacity duration-300" />
+
+            {/* Play button */}
+            <div className="absolute inset-0 flex items-center justify-center opacity-0 group-hover:opacity-100 transition-opacity duration-300">
+              <Button 
+                size="lg" 
+                className="bg-white/90 text-black hover:bg-white rounded-full w-16 h-16"
+                onClick={(e) => {
+                  e.stopPropagation();
+                  handleEpisodeAction(episode.id, 'play');
+                }}
+              >
+                <Play className="w-8 h-8 fill-current" />
+              </Button>
+            </div>
+
+            {/* Status badges */}
+            <div className="absolute top-3 left-3 space-y-2">
+              {episode.isPremium && (
+                <Badge className="bg-yellow-500 text-black">
+                  <Crown className="w-3 h-3 mr-1" />
+                  Premium
+                </Badge>
+              )}
+              {episode.isLive && (
+                <Badge className="bg-red-500 text-white animate-pulse">
+                  <Radio className="w-3 h-3 mr-1" />
+                  Live
+                </Badge>
+              )}
+              {episode.isExclusive && (
+                <Badge className="bg-purple-500 text-white">
+                  <Star className="w-3 h-3 mr-1" />
+                  Exclusive
+                </Badge>
+              )}
+              {episode.quality === 'Lossless' && (
+                <Badge className="bg-blue-500 text-white">
+                  <AudioLines className="w-3 h-3 mr-1" />
+                  Lossless
+                </Badge>
+              )}
+            </div>
+
+            {/* Duration and quality */}
+            <div className="absolute bottom-3 right-3 space-y-1">
+              <Badge className="bg-black/80 text-white">
+                <Clock className="w-3 h-3 mr-1" />
+                {formatDuration(episode.duration)}
+              </Badge>
+              <Badge className="bg-black/80 text-white">
+                {episode.quality}
+              </Badge>
+            </div>
+
+            {/* Progress bar for listened episodes */}
+            {listenHistory.includes(episode.id) && (
+              <div className="absolute bottom-0 left-0 right-0 h-1 bg-gray-300">
+                <div className="h-full bg-blue-500" style={{ width: `${Math.random() * 100}%` }} />
+              </div>
+            )}
+
+            {/* Quick action buttons */}
+            <div className={`absolute top-3 right-3 space-y-2 opacity-0 group-hover:opacity-100 transition-opacity duration-300`}>
+              <Button 
+                size="sm" 
+                variant="secondary" 
+                className="bg-black/80 text-white hover:bg-black w-8 h-8 p-0"
+                onClick={(e) => {
+                  e.stopPropagation();
+                  handleEpisodeAction(episode.id, 'save');
+                }}
+              >
+                <Bookmark className={`w-3 h-3 ${savedEpisodes.includes(episode.id) ? 'fill-current' : ''}`} />
+              </Button>
+              <Button 
+                size="sm" 
+                variant="secondary" 
+                className="bg-black/80 text-white hover:bg-black w-8 h-8 p-0"
+                onClick={(e) => {
+                  e.stopPropagation();
+                  handleEpisodeAction(episode.id, 'like');
+                }}
+              >
+                <Heart className={`w-3 h-3 ${likedEpisodes.includes(episode.id) ? 'fill-current text-red-500' : ''}`} />
+              </Button>
+              <Button 
+                size="sm" 
+                variant="secondary" 
+                className="bg-black/80 text-white hover:bg-black w-8 h-8 p-0"
+                onClick={(e) => {
+                  e.stopPropagation();
+                  handleEpisodeAction(episode.id, 'share');
+                }}
+              >
+                <Share2 className="w-3 h-3" />
+              </Button>
+            </div>
+          </div>
+        </div>
+
+        {/* Enhanced Content */}
+        <CardContent className={`p-4 ${viewMode === 'list' ? 'flex-1' : ''}`}>
+          {/* Podcast info */}
+          <div className="mb-3">
+            <p className="text-sm font-medium text-black mb-1">{episode.podcastName}</p>
+            <div className="flex items-center gap-2">
+              <p className="text-xs text-gray-600">by {episode.host}</p>
+              {episode.guest && (
+                <p className="text-xs text-gray-600">with {episode.guest}</p>
+              )}
+            </div>
+          </div>
+
+          {/* Episode title and category */}
+          <div className="mb-3">
+            <h3 className="font-semibold text-black mb-1 line-clamp-2">{episode.title}</h3>
+            <Badge variant="outline" className="text-xs">
+              {episode.category}
+            </Badge>
+          </div>
+
+          {/* Stats */}
+          <div className="flex items-center justify-between text-xs text-gray-500 mb-3">
+            <div className="flex items-center space-x-4">
+              <span className="flex items-center">
+                <Headphones className="w-3 h-3 mr-1" />
+                {formatListens(episode.listens)}
+              </span>
+              <span className="flex items-center">
+                <Heart className="w-3 h-3 mr-1" />
+                {formatListens(episode.likes)}
+              </span>
+              <span className="flex items-center">
+                <MessageCircle className="w-3 h-3 mr-1" />
+                {formatListens(episode.comments)}
+              </span>
+            </div>
+            <div className="flex items-center">
+              <Star className="w-3 h-3 mr-1 text-yellow-500 fill-current" />
+              <span>{episode.rating.toFixed(1)}</span>
+            </div>
+          </div>
+
+          {/* Description */}
+          <p className="text-sm text-gray-600 mb-3 line-clamp-2">{episode.description}</p>
+
+          {/* Tags */}
+          <div className="flex flex-wrap gap-1 mb-3">
+            {episode.tags.slice(0, 3).map(tag => (
+              <Badge key={tag} variant="outline" className="text-xs">
+                #{tag}
+              </Badge>
+            ))}
+            {episode.tags.length > 3 && (
+              <Badge variant="outline" className="text-xs">
+                +{episode.tags.length - 3} more
+              </Badge>
+            )}
+          </div>
+
+          {/* Engagement metrics */}
+          <div className="space-y-2 text-xs text-gray-500 mb-3">
+            <div className="flex justify-between">
+              <span>Engagement Score:</span>
+              <div className="flex items-center">
+                <Progress value={episode.engagement.engagementScore} className="w-16 h-1 mr-2" />
+                <span>{episode.engagement.engagementScore.toFixed(1)}</span>
+              </div>
+            </div>
+            <div className="flex justify-between">
+              <span>Average Listen Time:</span>
+              <span>{episode.engagement.averageListenTime.toFixed(1)}%</span>
+            </div>
+          </div>
+
+          {/* Series info */}
+          {episode.seriesId && (
+            <div className="bg-gray-50 rounded-lg p-2 mb-3">
+              <p className="text-xs font-medium text-black">{episode.podcastName}</p>
+              {episode.seasonNumber && episode.episodeNumber && (
+                <p className="text-xs text-gray-500">S{episode.seasonNumber} E{episode.episodeNumber}</p>
+              )}
+            </div>
+          )}
+
+          {/* Action buttons */}
+          <div className="flex items-center justify-between">
+            <div className="flex space-x-2">
+              <Button 
+                size="sm" 
+                variant="outline" 
+                className="text-xs"
+                onClick={(e) => {
+                  e.stopPropagation();
+                  handleEpisodeAction(episode.id, 'play');
+                }}
+              >
+                <Play className="w-3 h-3 mr-1" />
+                Listen
+              </Button>
+              <Button 
+                size="sm" 
+                variant="outline" 
+                className="text-xs"
+                onClick={(e) => {
+                  e.stopPropagation();
+                  handleEpisodeAction(episode.id, 'save');
+                }}
+              >
+                <Bookmark className="w-3 h-3 mr-1" />
+                Save
+              </Button>
+            </div>
+            <Button size="sm" variant="ghost">
+              <MoreHorizontal className="w-4 h-4" />
+            </Button>
+          </div>
+
+          {/* Release date */}
+          <p className="text-xs text-gray-400 mt-2">
+            {new Date(episode.releaseDate).toLocaleDateString()}
+          </p>
+        </CardContent>
+      </Card>
+    );
   };
 
   return (
-    <div className="min-h-screen bg-white dark:bg-black">
-      {/* Header */}
-      <div className="bg-black dark:bg-gray-900 text-white py-12">
-        <div className="container mx-auto px-4">
-          <h1 className="text-4xl font-bold mb-4">Fashion Podcasts</h1>
-          <p className="text-xl text-gray-300 max-w-3xl">
-            Listen to in-depth conversations with fashion industry leaders, designers, and innovators shaping the future of style.
-          </p>
-        </div>
-      </div>
-
+    <div className="min-h-screen bg-gradient-to-br from-blue-50 via-white to-purple-50">
       <div className="container mx-auto px-4 py-8">
-        {/* Search and Navigation */}
-        <div className="mb-8 space-y-4">
-          <div className="flex flex-col md:flex-row gap-4">
-            <div className="flex-1 relative">
-              <Search className="absolute left-3 top-1/2 transform -translate-y-1/2 h-4 w-4 text-gray-400" />
-              <Input
-                placeholder="Search podcasts, episodes, hosts, or topics..."
-                value={searchQuery}
-                onChange={(e) => setSearchQuery(e.target.value)}
-                className="pl-10"
-              />
-            </div>
-          </div>
-
-          <div className="flex flex-wrap gap-4 items-center">
-            <div className="flex bg-gray-100 dark:bg-gray-800 rounded-lg p-1">
-              <Button
-                variant={activeTab === 'episodes' ? 'default' : 'ghost'}
-                size="sm"
-                onClick={() => setActiveTab('episodes')}
-                className="rounded-md"
-              >
-                Episodes
-              </Button>
-              <Button
-                variant={activeTab === 'podcasts' ? 'default' : 'ghost'}
-                size="sm"
-                onClick={() => setActiveTab('podcasts')}
-                className="rounded-md"
-              >
-                Podcasts
-              </Button>
-            </div>
-
-            <select
-              value={selectedCategory}
-              onChange={(e) => setSelectedCategory(e.target.value)}
-              className="px-3 py-2 border border-gray-200 dark:border-gray-700 rounded-lg bg-white dark:bg-gray-800 text-gray-900 dark:text-white focus:border-black dark:focus:border-white outline-none transition-colors"
-            >
-              <option value="all">All Categories</option>
-              <option value="business">Business</option>
-              <option value="interviews">Interviews</option>
-              <option value="sustainability">Sustainability</option>
-              <option value="technology">Technology</option>
-            </select>
-          </div>
-        </div>
-
-        {/* Featured Episode */}
-        {activeTab === 'episodes' && (
-          <div className="mb-12">
-            <h2 className="text-2xl font-bold mb-6">Featured Episode</h2>
-            <Card className="overflow-hidden">
-              <div className="md:flex">
-                <div className="md:w-1/3">
-                  <div className="aspect-square bg-gray-200 dark:bg-gray-800 relative">
-                    <div className="absolute inset-0 bg-gradient-to-t from-black/60 to-transparent" />
-                    <Button
-                      size="lg"
-                      onClick={() => togglePlay(filteredEpisodes[0]?.id)}
-                      className="absolute top-1/2 left-1/2 transform -translate-x-1/2 -translate-y-1/2 rounded-full bg-white/20 hover:bg-white/30 backdrop-blur-sm"
-                    >
-                      {currentlyPlaying === filteredEpisodes[0]?.id ? (
-                        <Pause className="h-6 w-6" />
-                      ) : (
-                        <Play className="h-6 w-6 ml-1" />
-                      )}
-                    </Button>
-                    {filteredEpisodes[0]?.isExclusive && (
-                      <Badge className="absolute top-4 right-4 bg-yellow-500 text-black">
-                        EXCLUSIVE
-                      </Badge>
-                    )}
-                  </div>
-                </div>
-                <div className="md:w-2/3 p-6">
-                  <div className="flex items-center gap-2 mb-2">
-                    <Badge variant="outline">{filteredEpisodes[0]?.category}</Badge>
-                    <span className="text-sm text-gray-500">•</span>
-                    <span className="text-sm text-gray-500">{filteredEpisodes[0]?.duration}</span>
-                  </div>
-                  <h3 className="text-2xl font-bold mb-2">{filteredEpisodes[0]?.title}</h3>
-                  <p className="text-gray-600 dark:text-gray-400 mb-2">
-                    {filteredEpisodes[0]?.podcastName} with {filteredEpisodes[0]?.host}
-                    {filteredEpisodes[0]?.guest && ` • Guest: ${filteredEpisodes[0].guest}`}
-                  </p>
-                  <p className="text-gray-700 dark:text-gray-300 mb-4">{filteredEpisodes[0]?.description}</p>
-                  <div className="flex items-center justify-between">
-                    <div className="flex items-center gap-4 text-sm text-gray-500">
-                      <span className="flex items-center gap-1">
-                        <Headphones className="h-4 w-4" />
-                        {formatListens(filteredEpisodes[0]?.listens || 0)} plays
-                      </span>
-                      <span className="flex items-center gap-1">
-                        <Star className="h-4 w-4 fill-yellow-400 text-yellow-400" />
-                        {filteredEpisodes[0]?.rating}
-                      </span>
-                    </div>
-                    <div className="flex items-center gap-2">
-                      <Button variant="outline" size="sm">
-                        <Download className="h-4 w-4 mr-2" />
-                        Download
-                      </Button>
-                      <Button variant="outline" size="sm">
-                        <Share2 className="h-4 w-4" />
-                      </Button>
-                    </div>
-                  </div>
-                </div>
+        <div className="max-w-7xl mx-auto">
+          
+          {/* Enhanced Header */}
+          <div className="mb-8">
+            <div className="flex items-center justify-between mb-6">
+              <div>
+                <h1 className="text-4xl font-bold bg-gradient-to-r from-blue-600 via-purple-600 to-pink-600 bg-clip-text text-transparent mb-2">
+                  Fashion Podcast Studio
+                </h1>
+                <p className="text-lg text-black">Discover exclusive fashion podcasts, interviews, and audio content from industry leaders and innovators</p>
               </div>
+              
+              <div className="flex items-center space-x-4">
+                <Dialog open={showAnalyticsModal} onOpenChange={setShowAnalyticsModal}>
+                  <DialogTrigger asChild>
+                    <Button variant="outline" className="border-black text-black hover:bg-black hover:text-white">
+                      <BarChart3 className="h-4 w-4 mr-2" />
+                      Analytics
+                    </Button>
+                  </DialogTrigger>
+                </Dialog>
+
+                <Dialog open={showCreatorModal} onOpenChange={setShowCreatorModal}>
+                  <DialogTrigger asChild>
+                    <Button variant="outline" className="border-black text-black hover:bg-black hover:text-white">
+                      <Users className="h-4 w-4 mr-2" />
+                      Creators
+                    </Button>
+                  </DialogTrigger>
+                </Dialog>
+
+                <Button className="bg-black text-white hover:bg-gray-800">
+                  <Upload className="h-4 w-4 mr-2" />
+                  Upload Podcast
+                </Button>
+              </div>
+            </div>
+
+            {/* Real-time Stats Bar */}
+            <Card className="mb-6 bg-gradient-to-r from-blue-100 to-purple-100 border-2 border-blue-200">
+              <CardContent className="p-4">
+                <div className="flex items-center justify-between">
+                  <div className="flex items-center space-x-8">
+                    <div className="flex items-center">
+                      <div className="w-3 h-3 bg-blue-500 rounded-full mr-2 animate-pulse"></div>
+                      <span className="text-sm font-medium text-black">{liveStats.totalPodcasts.toLocaleString()} Podcasts</span>
+                    </div>
+                    <div className="flex items-center">
+                      <Headphones className="h-4 w-4 mr-1 text-black" />
+                      <span className="text-sm text-black">{liveStats.totalEpisodes.toLocaleString()} Episodes</span>
+                    </div>
+                    <div className="flex items-center">
+                      <Radio className="h-4 w-4 mr-1 text-black" />
+                      <span className="text-sm text-black">{liveStats.liveShows} Live Shows</span>
+                    </div>
+                    <div className="flex items-center">
+                      <Users className="h-4 w-4 mr-1 text-black" />
+                      <span className="text-sm text-black">{liveStats.totalCreators.toLocaleString()} Creators</span>
+                    </div>
+                    <div className="flex items-center">
+                      <Crown className="h-4 w-4 mr-1 text-black" />
+                      <span className="text-sm text-black">{liveStats.premiumContent.toLocaleString()} Premium</span>
+                    </div>
+                    <div className="flex items-center">
+                      <Volume2 className="h-4 w-4 mr-1 text-black" />
+                      <span className="text-sm text-black">{liveStats.totalListens.toLocaleString()} Total Listens</span>
+                    </div>
+                  </div>
+                </div>
+              </CardContent>
             </Card>
           </div>
-        )}
 
-        {/* Episodes Tab */}
-        {activeTab === 'episodes' && (
-          <div className="mb-8">
-            <div className="flex items-center justify-between mb-6">
-              <h2 className="text-2xl font-bold">Latest Episodes</h2>
-              <span className="text-sm text-gray-600 dark:text-gray-400">
-                {filteredEpisodes.length} episodes
-              </span>
+          {/* Enhanced Navigation */}
+          <Tabs value={activeTab} onValueChange={setActiveTab} className="space-y-6">
+            <div className="flex items-center justify-between">
+              <TabsList className="grid w-full max-w-4xl grid-cols-6 bg-white border-2 border-gray-200">
+                <TabsTrigger value="trending" className="text-black data-[state=active]:bg-black data-[state=active]:text-white">
+                  <TrendingUp className="h-4 w-4 mr-2" />
+                  Trending
+                </TabsTrigger>
+                <TabsTrigger value="live" className="text-black data-[state=active]:bg-black data-[state=active]:text-white">
+                  <Radio className="h-4 w-4 mr-2" />
+                  Live Shows
+                </TabsTrigger>
+                <TabsTrigger value="podcasts" className="text-black data-[state=active]:bg-black data-[state=active]:text-white">
+                  <Mic className="h-4 w-4 mr-2" />
+                  Podcasts
+                </TabsTrigger>
+                <TabsTrigger value="creators" className="text-black data-[state=active]:bg-black data-[state=active]:text-white">
+                  <Users className="h-4 w-4 mr-2" />
+                  Creators
+                </TabsTrigger>
+                <TabsTrigger value="playlists" className="text-black data-[state=active]:bg-black data-[state=active]:text-white">
+                  <List className="h-4 w-4 mr-2" />
+                  Playlists
+                </TabsTrigger>
+                <TabsTrigger value="library" className="text-black data-[state=active]:bg-black data-[state=active]:text-white">
+                  <Library className="h-4 w-4 mr-2" />
+                  Library
+                </TabsTrigger>
+              </TabsList>
+              
+              <div className="flex items-center space-x-3">
+                <Select value={viewMode} onValueChange={(value: any) => setViewMode(value)}>
+                  <SelectTrigger className="w-32 border-black">
+                    <SelectValue />
+                  </SelectTrigger>
+                  <SelectContent>
+                    <SelectItem value="grid">Grid</SelectItem>
+                    <SelectItem value="list">List</SelectItem>
+                    <SelectItem value="compact">Compact</SelectItem>
+                  </SelectContent>
+                </Select>
+
+                <Button variant="outline" size="sm" className="border-black text-black">
+                  <Filter className="h-4 w-4" />
+                </Button>
+              </div>
             </div>
 
-            <div className="space-y-4">
-              {filteredEpisodes.slice(1).map((episode) => (
-                <Card key={episode.id} className="hover:shadow-lg transition-all duration-300">
-                  <CardContent className="p-6">
+            {/* Trending Tab */}
+            <TabsContent value="trending" className="space-y-6">
+              <div className="grid lg:grid-cols-5 gap-6">
+                {/* Enhanced Sidebar */}
+                <div className="lg:col-span-1 space-y-6">
+                  {/* Categories */}
+                  <Card className="border-2 border-gray-200">
+                    <CardHeader>
+                      <CardTitle className="text-black flex items-center">
+                        <Grid className="h-5 w-5 mr-2" />
+                        Categories
+                      </CardTitle>
+                    </CardHeader>
+                    <CardContent className="space-y-2">
+                      {categories.map((category) => {
+                        const IconComponent = category.icon;
+                        return (
+                          <button
+                            key={category.id}
+                            onClick={() => setSelectedCategory(category.id)}
+                            className={`w-full flex items-center justify-between p-3 rounded-lg transition-colors ${
+                              selectedCategory === category.id
+                                ? 'bg-black text-white'
+                                : 'hover:bg-gray-100 text-black'
+                            }`}
+                          >
+                            <div className="flex items-center">
+                              <IconComponent className="h-4 w-4 mr-3" />
+                              <span className="text-sm">{category.label}</span>
+                            </div>
+                            <div className="flex flex-col items-end">
+                              <Badge variant="outline" className={`text-xs mb-1 ${
+                                selectedCategory === category.id ? 'border-white text-white' : 'border-black text-black'
+                              }`}>
+                                {category.count.toLocaleString()}
+                              </Badge>
+                              <span className={`text-xs ${
+                                selectedCategory === category.id ? 'text-green-300' : 'text-green-600'
+                              }`}>
+                                {category.trend}
+                              </span>
+                            </div>
+                          </button>
+                        );
+                      })}
+                    </CardContent>
+                  </Card>
+
+                  {/* Live Shows */}
+                  <Card className="border-2 border-blue-200 bg-gradient-to-br from-blue-50 to-purple-50">
+                    <CardHeader>
+                      <CardTitle className="flex items-center text-black">
+                        <Radio className="h-5 w-5 mr-2 text-blue-500" />
+                        Live Now
+                      </CardTitle>
+                    </CardHeader>
+                    <CardContent className="space-y-3">
+                      <div className="p-3 bg-white rounded-lg border border-blue-200">
+                        <div className="flex items-center justify-between mb-2">
+                          <h4 className="font-medium text-black text-sm line-clamp-1">Fashion Week Live Commentary</h4>
+                          <Badge className="bg-blue-500 text-white animate-pulse">
+                            <Radio className="w-3 h-3 mr-1" />
+                            Live
+                          </Badge>
+                        </div>
+                        <p className="text-xs text-gray-600 mb-2 line-clamp-2">Real-time analysis of Paris Fashion Week shows with expert commentary and behind-the-scenes insights.</p>
+                        <div className="flex items-center justify-between">
+                          <span className="text-xs text-blue-600">Fashion Insider Radio</span>
+                          <span className="text-xs text-gray-500">12.4K listeners</span>
+                        </div>
+                      </div>
+                      <div className="p-3 bg-white rounded-lg border border-blue-200">
+                        <div className="flex items-center justify-between mb-2">
+                          <h4 className="font-medium text-black text-sm line-clamp-1">Sustainable Style Q&A</h4>
+                          <Badge className="bg-blue-500 text-white animate-pulse">
+                            <Radio className="w-3 h-3 mr-1" />
+                            Live
+                          </Badge>
+                        </div>
+                        <p className="text-xs text-gray-600 mb-2 line-clamp-2">Live Q&A session about sustainable fashion practices with industry experts.</p>
+                        <div className="flex items-center justify-between">
+                          <span className="text-xs text-blue-600">Eco Fashion Talk</span>
+                          <span className="text-xs text-gray-500">8.7K listeners</span>
+                        </div>
+                      </div>
+                    </CardContent>
+                  </Card>
+
+                  {/* Trending Podcasts */}
+                  <Card className="border-2 border-gray-200">
+                    <CardHeader>
+                      <CardTitle className="flex items-center text-black">
+                        <Mic className="h-5 w-5 mr-2 text-purple-500" />
+                        Trending Podcasts
+                      </CardTitle>
+                    </CardHeader>
+                    <CardContent className="space-y-3">
+                      {enhancedPodcasts.slice(0, 2).map((podcast) => (
+                        <div key={podcast.id} className="flex items-center space-x-3 p-2 rounded-lg hover:bg-gray-50 cursor-pointer">
+                          <img src={podcast.coverImage} alt="" className="w-16 h-16 rounded-lg object-cover" />
+                          <div className="flex-1 min-w-0">
+                            <p className="text-sm font-medium text-black line-clamp-1">{podcast.name}</p>
+                            <p className="text-xs text-gray-600">{podcast.episodeCount} episodes • {podcast.host}</p>
+                            <div className="flex items-center mt-1">
+                              <Star className="w-3 h-3 text-yellow-500 fill-current mr-1" />
+                              <span className="text-xs text-gray-500">{podcast.rating}</span>
+                              <span className="text-xs text-gray-400 ml-2">{(podcast.subscribers / 1000000).toFixed(1)}M subs</span>
+                            </div>
+                          </div>
+                        </div>
+                      ))}
+                    </CardContent>
+                  </Card>
+                </div>
+
+                {/* Main Content */}
+                <div className="lg:col-span-4">
+                  {/* Enhanced Search and Filters */}
+                  <div className="mb-6 space-y-4">
                     <div className="flex gap-4">
-                      <div className="w-20 h-20 bg-gray-200 dark:bg-gray-800 rounded-lg flex-shrink-0 relative">
+                      <div className="relative flex-1">
+                        <Search className="absolute left-3 top-1/2 transform -translate-y-1/2 h-4 w-4 text-gray-400" />
+                        <Input
+                          placeholder="Search episodes, podcasts, hosts, or guests..."
+                          value={searchQuery}
+                          onChange={(e) => setSearchQuery(e.target.value)}
+                          className="pl-10 border-black"
+                        />
+                      </div>
+                      <Select value={sortBy} onValueChange={setSortBy}>
+                        <SelectTrigger className="w-40 border-black">
+                          <SelectValue />
+                        </SelectTrigger>
+                        <SelectContent>
+                          <SelectItem value="trending">Trending</SelectItem>
+                          <SelectItem value="newest">Newest</SelectItem>
+                          <SelectItem value="popular">Most Liked</SelectItem>
+                          <SelectItem value="rating">Highest Rated</SelectItem>
+                          <SelectItem value="duration">Duration</SelectItem>
+                          <SelectItem value="engagement">Engagement</SelectItem>
+                        </SelectContent>
+                      </Select>
+                    </div>
+
+                    {/* Quick Filters */}
+                    <div className="flex flex-wrap gap-2">
+                      {quickFilters.map((filter) => (
                         <Button
+                          key={filter.id}
+                          variant="outline"
                           size="sm"
-                          onClick={() => togglePlay(episode.id)}
-                          className="absolute top-1/2 left-1/2 transform -translate-x-1/2 -translate-y-1/2 rounded-full w-8 h-8 p-0"
+                          onClick={() => handleQuickFilter(filter.id)}
+                          className={`transition-all ${
+                            activeFilters.includes(filter.id)
+                              ? 'bg-black text-white border-black hover:bg-gray-800'
+                              : 'hover:border-gray-300'
+                          }`}
                         >
-                          {currentlyPlaying === episode.id ? (
-                            <Pause className="h-3 w-3" />
-                          ) : (
-                            <Play className="h-3 w-3 ml-0.5" />
-                          )}
+                          <filter.icon className="w-3 h-3 mr-1" style={{ color: filter.color }} />
+                          {filter.label}
+                          <Badge variant="secondary" className="ml-2 text-xs">
+                            {filter.count.toLocaleString()}
+                          </Badge>
+                        </Button>
+                      ))}
+                    </div>
+
+                    {/* Advanced Filters */}
+                    <div className="grid grid-cols-1 md:grid-cols-4 gap-4">
+                      <Select value={selectedLanguage} onValueChange={setSelectedLanguage}>
+                        <SelectTrigger className="border-black">
+                          <SelectValue placeholder="Language" />
+                        </SelectTrigger>
+                        <SelectContent>
+                          <SelectItem value="all">All Languages</SelectItem>
+                          <SelectItem value="English">English</SelectItem>
+                          <SelectItem value="French">French</SelectItem>
+                          <SelectItem value="Italian">Italian</SelectItem>
+                          <SelectItem value="Spanish">Spanish</SelectItem>
+                          <SelectItem value="German">German</SelectItem>
+                        </SelectContent>
+                      </Select>
+
+                      <Select value={selectedQuality} onValueChange={setSelectedQuality}>
+                        <SelectTrigger className="border-black">
+                          <SelectValue placeholder="Audio Quality" />
+                        </SelectTrigger>
+                        <SelectContent>
+                          <SelectItem value="all">All Qualities</SelectItem>
+                          <SelectItem value="Standard">Standard</SelectItem>
+                          <SelectItem value="High">High Quality</SelectItem>
+                          <SelectItem value="Lossless">Lossless</SelectItem>
+                        </SelectContent>
+                      </Select>
+
+                      <div className="flex items-center space-x-2">
+                        <input
+                          type="checkbox"
+                          id="premium-only"
+                          checked={showPremiumOnly}
+                          onChange={(e) => setShowPremiumOnly(e.target.checked)}
+                          className="rounded border-black"
+                        />
+                        <Label htmlFor="premium-only" className="text-sm text-black">Premium Only</Label>
+                      </div>
+
+                      <div className="flex items-center space-x-2">
+                        <input
+                          type="checkbox"
+                          id="live-only"
+                          checked={showLiveOnly}
+                          onChange={(e) => setShowLiveOnly(e.target.checked)}
+                          className="rounded border-black"
+                        />
+                        <Label htmlFor="live-only" className="text-sm text-black">Live Only</Label>
+                      </div>
+                    </div>
+
+                    {/* Results summary */}
+                    <div className="flex items-center justify-between">
+                      <p className="text-sm text-gray-600">
+                        {sortedEpisodes.length.toLocaleString()} episodes found
+                        {activeFilters.length > 0 && ` • ${activeFilters.length} filters applied`}
+                      </p>
+                    </div>
+                  </div>
+
+                  {/* Enhanced Episode Grid */}
+                  <div className={`${
+                    viewMode === 'grid' 
+                      ? 'grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6'
+                      : viewMode === 'list'
+                      ? 'space-y-4'
+                      : 'grid grid-cols-1 lg:grid-cols-2 gap-8'
+                  }`}>
+                    {sortedEpisodes.map((episode, index) => (
+                      <EnhancedEpisodeCard key={episode.id} episode={episode} index={index} />
+                    ))}
+                  </div>
+
+                  {/* Load more */}
+                  {sortedEpisodes.length > 0 && (
+                    <div className="text-center mt-8">
+                      <Button variant="outline" className="border-black text-black">
+                        <RefreshCw className="h-4 w-4 mr-2" />
+                        Load More Episodes
+                      </Button>
+                    </div>
+                  )}
+                </div>
+              </div>
+            </TabsContent>
+          </Tabs>
+
+          {/* Audio Player Modal */}
+          <Dialog open={showPlayerModal} onOpenChange={setShowPlayerModal}>
+            <DialogContent className="max-w-4xl max-h-[90vh] p-0">
+              {currentEpisode && (
+                <div className="space-y-4">
+                  {/* Audio Player */}
+                  <div className="relative bg-gradient-to-br from-blue-100 to-purple-100 rounded-t-lg overflow-hidden p-6">
+                    <div className="flex items-center space-x-6">
+                      <img 
+                        src={currentEpisode.coverImage} 
+                        alt={currentEpisode.title}
+                        className="w-32 h-32 rounded-lg object-cover"
+                      />
+                      <div className="flex-1">
+                        <h2 className="text-2xl font-bold text-black mb-2">{currentEpisode.title}</h2>
+                        <p className="text-lg text-gray-600 mb-2">{currentEpisode.podcastName}</p>
+                        <p className="text-sm text-gray-500">by {currentEpisode.host}</p>
+                        {currentEpisode.guest && (
+                          <p className="text-sm text-gray-500">with {currentEpisode.guest}</p>
+                        )}
+                      </div>
+                    </div>
+
+                    {/* Audio Controls */}
+                    <div className="mt-6 space-y-4">
+                      <div className="flex items-center justify-center space-x-4">
+                        <Button variant="outline" size="sm">
+                          <SkipBack className="w-4 h-4" />
+                        </Button>
+                        <Button size="lg" className="bg-black text-white hover:bg-gray-800">
+                          {isPlaying ? <Pause className="w-6 h-6" /> : <Play className="w-6 h-6" />}
+                        </Button>
+                        <Button variant="outline" size="sm">
+                          <SkipForward className="w-4 h-4" />
                         </Button>
                       </div>
-                      <div className="flex-1 min-w-0">
-                        <div className="flex items-start justify-between mb-2">
-                          <div className="flex-1">
-                            <div className="flex items-center gap-2 mb-1">
-                              <Badge variant="outline" className="text-xs">{episode.category}</Badge>
-                              {episode.isExclusive && (
-                                <Badge className="bg-yellow-500 text-black text-xs">EXCLUSIVE</Badge>
-                              )}
-                            </div>
-                            <h3 className="font-semibold text-lg mb-1 line-clamp-2">{episode.title}</h3>
-                            <p className="text-sm text-gray-600 dark:text-gray-400 mb-1">
-                              {episode.podcastName} • {episode.host}
-                              {episode.guest && ` with ${episode.guest}`}
-                            </p>
-                            <p className="text-sm text-gray-700 dark:text-gray-300 line-clamp-2 mb-2">
-                              {episode.description}
-                            </p>
-                          </div>
-                          <div className="flex items-center gap-2 ml-4">
-                            <Button variant="ghost" size="sm">
-                              <Heart className="h-4 w-4" />
-                            </Button>
-                            <Button variant="ghost" size="sm">
-                              <Download className="h-4 w-4" />
-                            </Button>
-                            <Button variant="ghost" size="sm">
-                              <Share2 className="h-4 w-4" />
-                            </Button>
-                          </div>
+
+                      <div className="space-y-2">
+                        <div className="flex items-center justify-between text-xs text-gray-500">
+                          <span>00:00</span>
+                          <span>{currentEpisode.duration}</span>
                         </div>
-                        <div className="flex items-center justify-between text-sm text-gray-500">
-                          <div className="flex items-center gap-4">
-                            <span className="flex items-center gap-1">
-                              <Clock className="h-3 w-3" />
-                              {episode.duration}
-                            </span>
-                            <span className="flex items-center gap-1">
-                              <Headphones className="h-3 w-3" />
-                              {formatListens(episode.listens)}
-                            </span>
-                            <span className="flex items-center gap-1">
-                              <Star className="h-3 w-3 fill-yellow-400 text-yellow-400" />
-                              {episode.rating}
-                            </span>
-                          </div>
-                          <span>{new Date(episode.releaseDate).toLocaleDateString()}</span>
+                        <Progress value={25} className="h-2" />
+                      </div>
+
+                      <div className="flex items-center justify-between">
+                        <div className="flex items-center space-x-4">
+                          <Button variant="ghost" size="sm">
+                            <Shuffle className={`w-4 h-4 ${isShuffleOn ? 'text-blue-500' : ''}`} />
+                          </Button>
+                          <Button variant="ghost" size="sm">
+                            <Repeat className={`w-4 h-4 ${isRepeatOn ? 'text-blue-500' : ''}`} />
+                          </Button>
                         </div>
-                        <div className="flex flex-wrap gap-1 mt-2">
-                          {episode.tags.slice(0, 3).map((tag) => (
-                            <Badge key={tag} variant="outline" className="text-xs">
-                              {tag}
-                            </Badge>
-                          ))}
+
+                        <div className="flex items-center space-x-2">
+                          <Button variant="ghost" size="sm">
+                            {isMuted ? <VolumeX className="w-4 h-4" /> : <Volume2 className="w-4 h-4" />}
+                          </Button>
+                          <div className="w-24">
+                            <Progress value={volume} className="h-1" />
+                          </div>
                         </div>
                       </div>
                     </div>
-                  </CardContent>
-                </Card>
-              ))}
-            </div>
-          </div>
-        )}
+                  </div>
 
-        {/* Podcasts Tab */}
-        {activeTab === 'podcasts' && (
-          <div className="mb-8">
-            <div className="flex items-center justify-between mb-6">
-              <h2 className="text-2xl font-bold">Featured Podcasts</h2>
-              <span className="text-sm text-gray-600 dark:text-gray-400">
-                {filteredPodcasts.length} podcasts
-              </span>
-            </div>
+                  {/* Episode Info */}
+                  <div className="p-6 space-y-4">
+                    <div className="flex items-center justify-between">
+                      <div className="flex items-center space-x-6">
+                        <span className="flex items-center text-sm text-gray-600">
+                          <Headphones className="w-4 h-4 mr-1" />
+                          {currentEpisode.listens.toLocaleString()} listens
+                        </span>
+                        <span className="text-sm text-gray-600">
+                          {new Date(currentEpisode.releaseDate).toLocaleDateString()}
+                        </span>
+                      </div>
+                      
+                      <div className="flex items-center space-x-2">
+                        <Button 
+                          variant="outline" 
+                          size="sm"
+                          onClick={() => handleEpisodeAction(currentEpisode.id, 'like')}
+                          className={likedEpisodes.includes(currentEpisode.id) ? 'bg-red-50 border-red-200' : ''}
+                        >
+                          <Heart className={`w-4 h-4 mr-1 ${likedEpisodes.includes(currentEpisode.id) ? 'text-red-500 fill-current' : ''}`} />
+                          {currentEpisode.likes.toLocaleString()}
+                        </Button>
+                        <Button 
+                          variant="outline" 
+                          size="sm"
+                          onClick={() => handleEpisodeAction(currentEpisode.id, 'save')}
+                        >
+                          <Bookmark className={`w-4 h-4 mr-1 ${savedEpisodes.includes(currentEpisode.id) ? 'fill-current' : ''}`} />
+                          Save
+                        </Button>
+                        <Button 
+                          variant="outline" 
+                          size="sm"
+                          onClick={() => handleEpisodeAction(currentEpisode.id, 'share')}
+                        >
+                          <Share2 className="w-4 h-4 mr-1" />
+                          Share
+                        </Button>
+                      </div>
+                    </div>
 
-            <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
-              {filteredPodcasts.map((podcast) => (
-                <Card key={podcast.id} className="hover:shadow-lg transition-all duration-300">
-                  <CardContent className="p-6 text-center">
-                    <div className="w-24 h-24 bg-gray-200 dark:bg-gray-800 rounded-lg mx-auto mb-4 relative">
-                      {podcast.isVerified && (
-                        <Badge className="absolute -top-2 -right-2 bg-blue-500 text-white text-xs">
-                          ✓
-                        </Badge>
+                    <div className="border-t pt-4">
+                      <p className="text-gray-700 mb-4">{currentEpisode.description}</p>
+                      
+                      {/* Chapters */}
+                      {currentEpisode.chapters.length > 0 && (
+                        <div>
+                          <h4 className="font-medium text-black mb-3">Chapters</h4>
+                          <div className="space-y-2">
+                            {currentEpisode.chapters.map((chapter, index) => (
+                              <div key={index} className="flex items-center justify-between p-2 rounded hover:bg-gray-50 cursor-pointer">
+                                <div>
+                                  <p className="text-sm font-medium text-black">{chapter.title}</p>
+                                  <p className="text-xs text-gray-500">{chapter.description}</p>
+                                </div>
+                                <span className="text-xs text-gray-400">{chapter.timestamp}</span>
+                              </div>
+                            ))}
+                          </div>
+                        </div>
                       )}
                     </div>
-                    <Badge variant="outline" className="mb-2">{podcast.category}</Badge>
-                    <h3 className="font-bold text-lg mb-2">{podcast.name}</h3>
-                    <p className="text-sm text-gray-600 dark:text-gray-400 mb-1">Hosted by {podcast.host}</p>
-                    <p className="text-sm text-gray-700 dark:text-gray-300 mb-4 line-clamp-3">
-                      {podcast.description}
-                    </p>
-                    <div className="flex items-center justify-center gap-4 text-sm text-gray-500 mb-4">
-                      <span>{podcast.episodeCount} episodes</span>
-                      <span>•</span>
-                      <span>{formatListens(podcast.subscribers)} subscribers</span>
-                    </div>
-                    <div className="flex items-center justify-center gap-1 mb-4">
-                      <Star className="h-4 w-4 fill-yellow-400 text-yellow-400" />
-                      <span className="text-sm font-medium">{podcast.rating}</span>
-                    </div>
-                    <Button className="w-full">
-                      Subscribe
-                    </Button>
-                  </CardContent>
-                </Card>
-              ))}
-            </div>
-          </div>
-        )}
 
-        {/* Categories Section */}
-        <div>
-          <h2 className="text-2xl font-bold mb-6">Browse by Topic</h2>
-          <div className="grid grid-cols-2 md:grid-cols-4 gap-4">
-            {[
-              { name: 'Business & Strategy', count: 156, icon: '💼' },
-              { name: 'Designer Interviews', count: 89, icon: '🎤' },
-              { name: 'Sustainability', count: 67, icon: '🌱' },
-              { name: 'Technology & Innovation', count: 45, icon: '💡' }
-            ].map((category) => (
-              <Card key={category.name} className="text-center p-6 hover:shadow-lg transition-all cursor-pointer">
-                <div className="text-3xl mb-2">{category.icon}</div>
-                <h3 className="font-semibold mb-1">{category.name}</h3>
-                <p className="text-sm text-gray-600 dark:text-gray-400">{category.count} episodes</p>
-              </Card>
-            ))}
-          </div>
+                    {/* Tags */}
+                    <div className="flex flex-wrap gap-2">
+                      {currentEpisode.tags.map(tag => (
+                        <Badge key={tag} variant="outline">
+                          #{tag}
+                        </Badge>
+                      ))}
+                    </div>
+                  </div>
+                </div>
+              )}
+            </DialogContent>
+          </Dialog>
         </div>
       </div>
     </div>
