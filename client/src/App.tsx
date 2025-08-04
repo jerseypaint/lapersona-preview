@@ -28,7 +28,7 @@ const BlockchainAuth = lazy(() => import("@/pages/blockchain-auth"));
 const LiveFashionShows = lazy(() => import("@/pages/live-fashion-shows"));
 const CulturalTrends = lazy(() => import("@/pages/cultural-trends"));
 
-const MetaverseFashion = lazy(() => import("@/pages/metaverse-fashion"));
+
 const SocialImpactFashion = lazy(() => import("@/pages/social-impact-fashion"));
 import FashionAuthority from "@/pages/fashion-authority-fixed";
 import VideoTest from "@/pages/video-test";
@@ -168,7 +168,7 @@ function Router() {
           <Route path="/live-fashion-shows" component={LiveFashionShows} />
           <Route path="/cultural-trends" component={CulturalTrends} />
 
-          <Route path="/metaverse-fashion" component={MetaverseFashion} />
+
           <Route path="/social-impact-fashion" component={SocialImpactFashion} />
           <Route path="/fashion-authority" component={FashionAuthority} />
           <Route path="/group-buying" component={GroupBuying} />
