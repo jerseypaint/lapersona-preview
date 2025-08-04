@@ -1471,14 +1471,14 @@ export default function ThreeDFashionStudio() {
                         </div>
                       </div>
                       
-                      <div className="mt-6 flex gap-3">
-                        <Button className="flex-1 bg-purple-600 text-white hover:bg-purple-700" onClick={() => handleRender('8K Ultra')}>
+                      <div className="mt-6 flex flex-col sm:flex-row gap-2">
+                        <Button className="flex-1 bg-purple-600 text-white hover:bg-purple-700 text-sm py-2" onClick={() => handleRender('8K Ultra')}>
                           Start Ultra Rendering
                         </Button>
-                        <Button variant="outline" className="flex-1 border-purple-400 text-purple-600 hover:bg-purple-50">
+                        <Button variant="outline" className="flex-1 border-purple-400 text-purple-600 hover:bg-purple-50 text-sm py-2">
                           Preview Settings
                         </Button>
-                        <Button variant="outline" className="px-6 border-purple-400 text-purple-600 hover:bg-purple-50">
+                        <Button variant="outline" className="flex-1 border-purple-400 text-purple-600 hover:bg-purple-50 text-sm py-2">
                           Save Preset
                         </Button>
                       </div>
@@ -1622,14 +1622,14 @@ export default function ThreeDFashionStudio() {
                         </div>
                       </div>
                       
-                      <div className="mt-6 flex gap-3">
-                        <Button className="flex-1 bg-green-600 text-white hover:bg-green-700">
+                      <div className="mt-6 flex flex-col sm:flex-row gap-2">
+                        <Button className="flex-1 bg-green-600 text-white hover:bg-green-700 text-sm py-2">
                           Generate 360° View
                         </Button>
-                        <Button variant="outline" className="flex-1 border-green-400 text-green-600 hover:bg-green-50">
+                        <Button variant="outline" className="flex-1 border-green-400 text-green-600 hover:bg-green-50 text-sm py-2">
                           Preview Setup
                         </Button>
-                        <Button variant="outline" className="px-6 border-green-400 text-green-600 hover:bg-green-50">
+                        <Button variant="outline" className="flex-1 border-green-400 text-green-600 hover:bg-green-50 text-sm py-2">
                           Save Template
                         </Button>
                       </div>
@@ -1776,14 +1776,14 @@ export default function ThreeDFashionStudio() {
                         </div>
                       </div>
                       
-                      <div className="mt-6 flex gap-3">
-                        <Button className="flex-1 bg-orange-600 text-white hover:bg-orange-700">
+                      <div className="mt-6 flex flex-col sm:flex-row gap-2">
+                        <Button className="flex-1 bg-orange-600 text-white hover:bg-orange-700 text-sm py-2">
                           Start Batch Process
                         </Button>
-                        <Button variant="outline" className="flex-1 border-orange-400 text-orange-600 hover:bg-orange-50">
+                        <Button variant="outline" className="flex-1 border-orange-400 text-orange-600 hover:bg-orange-50 text-sm py-2">
                           Configure Queue
                         </Button>
-                        <Button variant="outline" className="px-6 border-orange-400 text-orange-600 hover:bg-orange-50">
+                        <Button variant="outline" className="flex-1 border-orange-400 text-orange-600 hover:bg-orange-50 text-sm py-2">
                           Save Workflow
                         </Button>
                       </div>
@@ -1950,14 +1950,14 @@ export default function ThreeDFashionStudio() {
                         </div>
                       </div>
                       
-                      <div className="mt-6 flex gap-3">
-                        <Button className="flex-1 bg-blue-600 text-white hover:bg-blue-700">
+                      <div className="mt-6 flex flex-col sm:flex-row gap-2">
+                        <Button className="flex-1 bg-blue-600 text-white hover:bg-blue-700 text-sm py-2">
                           Find Manufacturers
                         </Button>
-                        <Button variant="outline" className="flex-1 border-blue-400 text-blue-600 hover:bg-blue-50">
+                        <Button variant="outline" className="flex-1 border-blue-400 text-blue-600 hover:bg-blue-50 text-sm py-2">
                           View Sample Portfolio
                         </Button>
-                        <Button variant="outline" className="px-6 border-blue-400 text-blue-600 hover:bg-blue-50">
+                        <Button variant="outline" className="flex-1 border-blue-400 text-blue-600 hover:bg-blue-50 text-sm py-2">
                           Save Search
                         </Button>
                       </div>
@@ -2110,14 +2110,14 @@ export default function ThreeDFashionStudio() {
                         </div>
                       </div>
                       
-                      <div className="mt-6 flex gap-3">
-                        <Button className="flex-1 bg-yellow-600 text-white hover:bg-yellow-700">
+                      <div className="mt-6 flex flex-col sm:flex-row gap-2">
+                        <Button className="flex-1 bg-yellow-600 text-white hover:bg-yellow-700 text-sm py-2">
                           Generate Full Report
                         </Button>
-                        <Button variant="outline" className="flex-1 border-yellow-400 text-yellow-600 hover:bg-yellow-50">
+                        <Button variant="outline" className="flex-1 border-yellow-400 text-yellow-600 hover:bg-yellow-50 text-sm py-2">
                           Export Analysis
                         </Button>
-                        <Button variant="outline" className="px-6 border-yellow-400 text-yellow-600 hover:bg-yellow-50">
+                        <Button variant="outline" className="flex-1 border-yellow-400 text-yellow-600 hover:bg-yellow-50 text-sm py-2">
                           Save Template
                         </Button>
                       </div>
@@ -2269,14 +2269,14 @@ export default function ThreeDFashionStudio() {
                         </div>
                       </div>
                       
-                      <div className="mt-6 flex gap-3">
-                        <Button className="flex-1 bg-indigo-600 text-white hover:bg-indigo-700">
+                      <div className="mt-6 flex flex-col sm:flex-row gap-2">
+                        <Button className="flex-1 bg-indigo-600 text-white hover:bg-indigo-700 text-sm py-2">
                           Launch Store Now
                         </Button>
-                        <Button variant="outline" className="flex-1 border-indigo-400 text-indigo-600 hover:bg-indigo-50">
+                        <Button variant="outline" className="flex-1 border-indigo-400 text-indigo-600 hover:bg-indigo-50 text-sm py-2">
                           Preview Themes
                         </Button>
-                        <Button variant="outline" className="px-6 border-indigo-400 text-indigo-600 hover:bg-indigo-50">
+                        <Button variant="outline" className="flex-1 border-indigo-400 text-indigo-600 hover:bg-indigo-50 text-sm py-2">
                           Get Quote
                         </Button>
                       </div>
@@ -2491,14 +2491,14 @@ export default function ThreeDFashionStudio() {
                       </div>
                     </div>
                     
-                    <div className="mt-6 flex gap-3">
-                      <Button className="flex-1 bg-purple-600 text-white hover:bg-purple-700">
+                    <div className="mt-6 flex flex-col sm:flex-row gap-2">
+                      <Button className="flex-1 bg-purple-600 text-white hover:bg-purple-700 text-sm py-2">
                         Generate Color Palette
                       </Button>
-                      <Button variant="outline" className="flex-1 border-purple-400 text-purple-600 hover:bg-purple-50">
+                      <Button variant="outline" className="flex-1 border-purple-400 text-purple-600 hover:bg-purple-50 text-sm py-2">
                         Export to Pantone
                       </Button>
-                      <Button variant="outline" className="px-6 border-purple-400 text-purple-600 hover:bg-purple-50">
+                      <Button variant="outline" className="flex-1 border-purple-400 text-purple-600 hover:bg-purple-50 text-sm py-2">
                         Save Palette
                       </Button>
                     </div>
