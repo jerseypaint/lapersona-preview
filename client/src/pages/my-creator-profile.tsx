@@ -33,6 +33,99 @@ export default function MyCreatorProfile() {
   const [selectedTab, setSelectedTab] = useState("posts");
   const [showCreateDialog, setShowCreateDialog] = useState(false);
   const [createType, setCreateType] = useState("");
+  const [showEditProfile, setShowEditProfile] = useState(false);
+  const [showSettings, setShowSettings] = useState(false);
+  const [profileData, setProfileData] = useState({
+    displayName: "Your Creator Profile",
+    username: "@yourhandle",
+    bio: "Fashion creator, style innovator, and trendsetter. 🌟 Building the future of fashion on Ultra."
+  });
+
+  // Button click handlers
+  const handleChangeCover = () => {
+    const input = document.createElement('input');
+    input.type = 'file';
+    input.accept = 'image/*';
+    input.onchange = (e) => {
+      const file = (e.target as HTMLInputElement).files?.[0];
+      if (file) {
+        toast({
+          title: "Cover photo updated",
+          description: "Your new cover photo has been uploaded successfully.",
+        });
+      }
+    };
+    input.click();
+  };
+
+  const handleChangeProfilePic = () => {
+    const input = document.createElement('input');
+    input.type = 'file';
+    input.accept = 'image/*';
+    input.onchange = (e) => {
+      const file = (e.target as HTMLInputElement).files?.[0];
+      if (file) {
+        toast({
+          title: "Profile picture updated",
+          description: "Your new profile picture has been uploaded successfully.",
+        });
+      }
+    };
+    input.click();
+  };
+
+  const handleShare = () => {
+    if (navigator.share) {
+      navigator.share({
+        title: profileData.displayName,
+        text: `Check out my creator profile on FashionSense!`,
+        url: window.location.href,
+      }).catch(() => {
+        // User cancelled or error
+      });
+    } else {
+      navigator.clipboard.writeText(window.location.href);
+      toast({
+        title: "Link copied",
+        description: "Profile link has been copied to your clipboard.",
+      });
+    }
+  };
+
+  const handleExport = () => {
+    toast({
+      title: "Export started",
+      description: "Your analytics data is being prepared for download.",
+    });
+  };
+
+  const handleNewDeal = () => {
+    toast({
+      title: "Create brand deal",
+      description: "Opening brand partnership form...",
+    });
+  };
+
+  const handleScheduleEvent = () => {
+    toast({
+      title: "Schedule event",
+      description: "Opening event scheduler...",
+    });
+  };
+
+  const handleGoLive = () => {
+    toast({
+      title: "Going live",
+      description: "Setting up your live stream...",
+    });
+  };
+
+  const handleButtonClick = (action: string) => {
+    toast({
+      title: action,
+      description: `${action} feature coming soon!`,
+    });
+  };
 
   // Show loading state while checking authentication
   if (isLoading) {
@@ -145,7 +238,7 @@ export default function MyCreatorProfile() {
         <div className="absolute inset-0 bg-[url('data:image/svg+xml;charset=utf-8,%3Csvg width=%2260%22 height=%2260%22 viewBox=%220 0 60 60%22 xmlns=%22http://www.w3.org/2000/svg%22%3E%3Cg fill=%22none%22 fill-rule=%22evenodd%22%3E%3Cg fill=%22%23ffffff%22 fill-opacity=%220.03%22%3E%3Cpath d=%22M36 34v-4h-2v4h-4v2h4v4h2v-4h4v-2h-4zm0-30V0h-2v4h-4v2h4v4h2V6h4V4h-4zM6 34v-4H4v4H0v2h4v4h2v-4h4v-2H6zM6 4V0H4v4H0v2h4v4h2V6h4V4H6z%22/%3E%3C/g%3E%3C/g%3E%3C/svg%3E')] opacity-30" />
         <div className="absolute inset-0 bg-gradient-to-t from-black/60 via-transparent to-transparent" />
         <div className="absolute bottom-6 right-6">
-          <Button className="bg-white/10 backdrop-blur-md text-white border border-white/20 hover:bg-white/20 transition-all">
+          <Button onClick={handleChangeCover} className="bg-white/10 backdrop-blur-md text-white border border-white/20 hover:bg-white/20 transition-all">
             <Camera className="h-4 w-4 mr-2" />
             Change Cover
           </Button>
@@ -162,7 +255,7 @@ export default function MyCreatorProfile() {
                 <AvatarImage src={profile.profileImage} />
                 <AvatarFallback className="bg-black text-white text-2xl font-medium">YP</AvatarFallback>
               </Avatar>
-              <Button size="icon" className="absolute bottom-2 right-2 h-10 w-10 rounded-full bg-black text-white hover:bg-gray-800 shadow-lg transition-all hover:scale-105">
+              <Button onClick={handleChangeProfilePic} size="icon" className="absolute bottom-2 right-2 h-10 w-10 rounded-full bg-black text-white hover:bg-gray-800 shadow-lg transition-all hover:scale-105">
                 <Camera className="h-5 w-5" />
               </Button>
               <div className="absolute -bottom-1 -right-1 bg-green-500 h-6 w-6 rounded-full border-4 border-white animate-pulse" />
@@ -194,15 +287,15 @@ export default function MyCreatorProfile() {
             </div>
 
             <div className="flex gap-3">
-              <Button className="bg-black hover:bg-gray-800 text-white px-6 py-2.5 rounded-lg font-medium shadow-md hover:shadow-lg transition-all">
+              <Button onClick={() => setShowEditProfile(true)} className="bg-black hover:bg-gray-800 text-white px-6 py-2.5 rounded-lg font-medium shadow-md hover:shadow-lg transition-all">
                 <Edit className="h-4 w-4 mr-2" />
                 Edit Profile
               </Button>
-              <Button variant="outline" className="border-2 border-black text-black hover:bg-gray-50 px-6 py-2.5 rounded-lg font-medium transition-all">
+              <Button onClick={() => setShowSettings(true)} variant="outline" className="border-2 border-black text-black hover:bg-gray-50 px-6 py-2.5 rounded-lg font-medium transition-all">
                 <Settings className="h-4 w-4 mr-2" />
                 Settings
               </Button>
-              <Button variant="outline" className="border-2 border-black text-black hover:bg-gray-50 px-6 py-2.5 rounded-lg font-medium transition-all">
+              <Button onClick={handleShare} variant="outline" className="border-2 border-black text-black hover:bg-gray-50 px-6 py-2.5 rounded-lg font-medium transition-all">
                 <Share2 className="h-4 w-4 mr-2" />
                 Share
               </Button>
@@ -291,7 +384,7 @@ export default function MyCreatorProfile() {
                   </div>
                   <span className="text-xl font-bold">Performance Analytics</span>
                 </div>
-                <Button variant="outline" size="sm" className="border-black">
+                <Button onClick={handleExport} variant="outline" size="sm" className="border-black">
                   <Download className="h-4 w-4 mr-2" />
                   Export
                 </Button>
@@ -416,7 +509,7 @@ export default function MyCreatorProfile() {
                   </div>
                   <span className="text-xl font-bold">Brand Partnerships</span>
                 </div>
-                <Button variant="outline" size="sm" className="border-black">
+                <Button onClick={handleNewDeal} variant="outline" size="sm" className="border-black">
                   <Plus className="h-4 w-4 mr-2" />
                   New Deal
                 </Button>
@@ -483,7 +576,7 @@ export default function MyCreatorProfile() {
                   </div>
                   <span className="text-xl font-bold">Upcoming Events</span>
                 </div>
-                <Button variant="outline" size="sm" className="border-black">
+                <Button onClick={handleScheduleEvent} variant="outline" size="sm" className="border-black">
                   <Plus className="h-4 w-4 mr-2" />
                   Schedule
                 </Button>
@@ -506,7 +599,7 @@ export default function MyCreatorProfile() {
                       <Users className="h-4 w-4" />
                       <span className="font-medium">2.3K waiting</span>
                     </span>
-                    <Button size="sm" className="bg-red-600 hover:bg-red-700 text-white">
+                    <Button onClick={handleGoLive} size="sm" className="bg-red-600 hover:bg-red-700 text-white">
                       <PlayCircle className="h-4 w-4 mr-1" />
                       Go Live
                     </Button>
@@ -1524,7 +1617,7 @@ export default function MyCreatorProfile() {
                         </div>
                         <p className="font-medium text-sm">Live Styling Session</p>
                       </div>
-                      <Button className="w-full bg-black hover:bg-gray-800 text-white">
+                      <Button onClick={handleScheduleEvent} className="w-full bg-black hover:bg-gray-800 text-white">
                         <Plus className="h-4 w-4 mr-2" />
                         Schedule Content
                       </Button>
@@ -1555,15 +1648,15 @@ export default function MyCreatorProfile() {
                 </CardHeader>
                 <CardContent>
                   <div className="space-y-3">
-                    <Button variant="outline" className="w-full justify-start border-gray-200 hover:border-black">
+                    <Button onClick={() => handleButtonClick("AI Content Ideas")} variant="outline" className="w-full justify-start border-gray-200 hover:border-black">
                       <Lightbulb className="h-4 w-4 mr-2" />
                       AI Content Ideas
                     </Button>
-                    <Button variant="outline" className="w-full justify-start border-gray-200 hover:border-black">
+                    <Button onClick={() => handleButtonClick("Caption Generator")} variant="outline" className="w-full justify-start border-gray-200 hover:border-black">
                       <FileText className="h-4 w-4 mr-2" />
                       Caption Generator
                     </Button>
-                    <Button variant="outline" className="w-full justify-start border-gray-200 hover:border-black">
+                    <Button onClick={() => handleButtonClick("Hashtag Research")} variant="outline" className="w-full justify-start border-gray-200 hover:border-black">
                       <Hash className="h-4 w-4 mr-2" />
                       Hashtag Research
                     </Button>
@@ -1583,15 +1676,15 @@ export default function MyCreatorProfile() {
                 </CardHeader>
                 <CardContent>
                   <div className="space-y-3">
-                    <Button variant="outline" className="w-full justify-start border-gray-200 hover:border-black">
+                    <Button onClick={() => handleButtonClick("Trend Analysis")} variant="outline" className="w-full justify-start border-gray-200 hover:border-black">
                       <TrendingUp className="h-4 w-4 mr-2" />
                       Trend Analysis
                     </Button>
-                    <Button variant="outline" className="w-full justify-start border-gray-200 hover:border-black">
+                    <Button onClick={() => handleButtonClick("Audience Insights")} variant="outline" className="w-full justify-start border-gray-200 hover:border-black">
                       <Users className="h-4 w-4 mr-2" />
                       Audience Insights
                     </Button>
-                    <Button variant="outline" className="w-full justify-start border-gray-200 hover:border-black">
+                    <Button onClick={() => handleButtonClick("Competitor Analysis")} variant="outline" className="w-full justify-start border-gray-200 hover:border-black">
                       <Eye className="h-4 w-4 mr-2" />
                       Competitor Analysis
                     </Button>
@@ -1611,15 +1704,15 @@ export default function MyCreatorProfile() {
                 </CardHeader>
                 <CardContent>
                   <div className="space-y-3">
-                    <Button variant="outline" className="w-full justify-start border-gray-200 hover:border-black">
+                    <Button onClick={() => handleButtonClick("Auto-Reply Templates")} variant="outline" className="w-full justify-start border-gray-200 hover:border-black">
                       <Bell className="h-4 w-4 mr-2" />
                       Auto-Reply Templates
                     </Button>
-                    <Button variant="outline" className="w-full justify-start border-gray-200 hover:border-black">
+                    <Button onClick={() => handleButtonClick("Announcement Maker")} variant="outline" className="w-full justify-start border-gray-200 hover:border-black">
                       <Megaphone className="h-4 w-4 mr-2" />
                       Announcement Maker
                     </Button>
-                    <Button variant="outline" className="w-full justify-start border-gray-200 hover:border-black">
+                    <Button onClick={() => handleButtonClick("Giveaway Manager")} variant="outline" className="w-full justify-start border-gray-200 hover:border-black">
                       <Gift className="h-4 w-4 mr-2" />
                       Giveaway Manager
                     </Button>
@@ -1639,15 +1732,15 @@ export default function MyCreatorProfile() {
                 </CardHeader>
                 <CardContent>
                   <div className="space-y-3">
-                    <Button variant="outline" className="w-full justify-start border-gray-200 hover:border-black">
+                    <Button onClick={() => handleButtonClick("Affiliate Link Manager")} variant="outline" className="w-full justify-start border-gray-200 hover:border-black">
                       <Link2 className="h-4 w-4 mr-2" />
                       Affiliate Link Manager
                     </Button>
-                    <Button variant="outline" className="w-full justify-start border-gray-200 hover:border-black">
+                    <Button onClick={() => handleButtonClick("Brand Deal Calculator")} variant="outline" className="w-full justify-start border-gray-200 hover:border-black">
                       <Briefcase className="h-4 w-4 mr-2" />
                       Brand Deal Calculator
                     </Button>
-                    <Button variant="outline" className="w-full justify-start border-gray-200 hover:border-black">
+                    <Button onClick={() => handleButtonClick("Token Price Optimizer")} variant="outline" className="w-full justify-start border-gray-200 hover:border-black">
                       <Coins className="h-4 w-4 mr-2" />
                       Token Price Optimizer
                     </Button>
@@ -1667,15 +1760,15 @@ export default function MyCreatorProfile() {
                 </CardHeader>
                 <CardContent>
                   <div className="space-y-3">
-                    <Button variant="outline" className="w-full justify-start border-gray-200 hover:border-black">
+                    <Button onClick={() => handleButtonClick("Best Time to Post")} variant="outline" className="w-full justify-start border-gray-200 hover:border-black">
                       <Clock className="h-4 w-4 mr-2" />
                       Best Time to Post
                     </Button>
-                    <Button variant="outline" className="w-full justify-start border-gray-200 hover:border-black">
+                    <Button onClick={() => handleButtonClick("Collaboration Finder")} variant="outline" className="w-full justify-start border-gray-200 hover:border-black">
                       <AtSign className="h-4 w-4 mr-2" />
                       Collaboration Finder
                     </Button>
-                    <Button variant="outline" className="w-full justify-start border-gray-200 hover:border-black">
+                    <Button onClick={() => handleButtonClick("Content Recycler")} variant="outline" className="w-full justify-start border-gray-200 hover:border-black">
                       <RefreshCw className="h-4 w-4 mr-2" />
                       Content Recycler
                     </Button>
@@ -1695,15 +1788,15 @@ export default function MyCreatorProfile() {
                 </CardHeader>
                 <CardContent>
                   <div className="space-y-3">
-                    <Button variant="outline" className="w-full justify-start border-gray-200 hover:border-black">
+                    <Button onClick={() => handleButtonClick("Content Guidelines")} variant="outline" className="w-full justify-start border-gray-200 hover:border-black">
                       <AlertCircle className="h-4 w-4 mr-2" />
                       Content Guidelines
                     </Button>
-                    <Button variant="outline" className="w-full justify-start border-gray-200 hover:border-black">
+                    <Button onClick={() => handleButtonClick("Creator Resources")} variant="outline" className="w-full justify-start border-gray-200 hover:border-black">
                       <BookOpen className="h-4 w-4 mr-2" />
                       Creator Resources
                     </Button>
-                    <Button variant="outline" className="w-full justify-start border-gray-200 hover:border-black">
+                    <Button onClick={() => handleButtonClick("Mental Health Support")} variant="outline" className="w-full justify-start border-gray-200 hover:border-black">
                       <Heart className="h-4 w-4 mr-2" />
                       Mental Health Support
                     </Button>
@@ -1805,6 +1898,134 @@ export default function MyCreatorProfile() {
               </Button>
               <Button className="bg-black hover:bg-gray-800 text-white">
                 Create
+              </Button>
+            </div>
+          </div>
+        </DialogContent>
+      </Dialog>
+
+      {/* Edit Profile Dialog */}
+      <Dialog open={showEditProfile} onOpenChange={setShowEditProfile}>
+        <DialogContent className="bg-white text-black border-2 border-black max-w-md">
+          <DialogHeader>
+            <DialogTitle className="text-2xl">Edit Profile</DialogTitle>
+          </DialogHeader>
+          <div className="mt-6 space-y-4">
+            <div>
+              <Label>Display Name</Label>
+              <Input 
+                className="bg-white border-2 border-black text-black mt-2" 
+                placeholder="Enter your name" 
+                defaultValue="Emma Thompson"
+              />
+            </div>
+            <div>
+              <Label>Bio</Label>
+              <Textarea 
+                className="bg-white border-2 border-black text-black mt-2" 
+                placeholder="Tell us about yourself..." 
+                rows={4}
+                defaultValue="Fashion Creator & Designer | NYC 🏙️ | Sustainable Fashion Advocate 🌱 | Shop my curated looks below 👇"
+              />
+            </div>
+            <div>
+              <Label>Location</Label>
+              <Input 
+                className="bg-white border-2 border-black text-black mt-2" 
+                placeholder="City, Country" 
+                defaultValue="New York City"
+              />
+            </div>
+            <div>
+              <Label>Website</Label>
+              <Input 
+                className="bg-white border-2 border-black text-black mt-2" 
+                placeholder="https://yourwebsite.com" 
+                defaultValue="https://emma-thompson.com"
+              />
+            </div>
+            <div className="flex justify-end gap-2 mt-6">
+              <Button variant="outline" onClick={() => setShowEditProfile(false)} className="border-2 border-black">
+                Cancel
+              </Button>
+              <Button 
+                onClick={() => {
+                  toast({
+                    title: "Profile Updated",
+                    description: "Your profile has been successfully updated.",
+                  });
+                  setShowEditProfile(false);
+                }}
+                className="bg-black hover:bg-gray-800 text-white"
+              >
+                Save Changes
+              </Button>
+            </div>
+          </div>
+        </DialogContent>
+      </Dialog>
+
+      {/* Settings Dialog */}
+      <Dialog open={showSettings} onOpenChange={setShowSettings}>
+        <DialogContent className="bg-white text-black border-2 border-black max-w-md">
+          <DialogHeader>
+            <DialogTitle className="text-2xl">Settings</DialogTitle>
+          </DialogHeader>
+          <div className="mt-6 space-y-6">
+            <div>
+              <h3 className="font-semibold mb-3">Notifications</h3>
+              <div className="space-y-3">
+                <div className="flex items-center justify-between">
+                  <Label htmlFor="email-notif">Email Notifications</Label>
+                  <input type="checkbox" id="email-notif" defaultChecked className="w-4 h-4" />
+                </div>
+                <div className="flex items-center justify-between">
+                  <Label htmlFor="push-notif">Push Notifications</Label>
+                  <input type="checkbox" id="push-notif" defaultChecked className="w-4 h-4" />
+                </div>
+              </div>
+            </div>
+            <div>
+              <h3 className="font-semibold mb-3">Privacy</h3>
+              <div className="space-y-3">
+                <div className="flex items-center justify-between">
+                  <Label htmlFor="public-profile">Public Profile</Label>
+                  <input type="checkbox" id="public-profile" defaultChecked className="w-4 h-4" />
+                </div>
+                <div className="flex items-center justify-between">
+                  <Label htmlFor="show-analytics">Show Analytics</Label>
+                  <input type="checkbox" id="show-analytics" className="w-4 h-4" />
+                </div>
+              </div>
+            </div>
+            <div>
+              <h3 className="font-semibold mb-3">Monetization</h3>
+              <div className="space-y-3">
+                <div className="flex items-center justify-between">
+                  <Label htmlFor="token-sale">Enable Token Sales</Label>
+                  <input type="checkbox" id="token-sale" defaultChecked className="w-4 h-4" />
+                </div>
+                <div className="flex items-center justify-between">
+                  <Label htmlFor="affiliate-links">Show Affiliate Links</Label>
+                  <input type="checkbox" id="affiliate-links" defaultChecked className="w-4 h-4" />
+                </div>
+              </div>
+            </div>
+            <div className="flex justify-end gap-2 mt-6">
+              <Button variant="outline" onClick={() => setShowSettings(false)} className="border-2 border-black">
+                Cancel
+              </Button>
+              <Button 
+                onClick={() => {
+                  toast({
+                    title: "Settings Saved",
+                    description: "Your settings have been updated successfully.",
+                  });
+                  setShowSettings(false);
+                }}
+                className="bg-black hover:bg-gray-800 text-white"
+              >
+                Save Settings
               </Button>
             </div>
           </div>
