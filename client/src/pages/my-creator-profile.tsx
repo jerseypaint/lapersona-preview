@@ -24,7 +24,7 @@ import {
   FileText, Hash, AtSign, AlertCircle, ArrowUpRight,
   Lightbulb, TrendingDown, Bookmark, Download, RefreshCw,
   ChevronLeft, Play, Filter, Archive, Medal, Upload, Leaf,
-  VideoOff, MicOff, CreditCard, Receipt, Share
+  VideoOff, MicOff, CreditCard, Receipt, Share, Smartphone
 } from "lucide-react";
 import { motion } from "framer-motion";
 
@@ -49,10 +49,10 @@ export default function MyCreatorProfile() {
   const [showLiveStreamDialog, setShowLiveStreamDialog] = useState(false);
   const [showTokenManagement, setShowTokenManagement] = useState(false);
   const [showJoinChallenge, setShowJoinChallenge] = useState(false);
-  const [selectedChallenge, setSelectedChallenge] = useState(null);
+  const [selectedChallenge, setSelectedChallenge] = useState<any>(null);
   const [showCreateRoom, setShowCreateRoom] = useState(false);
   const [showSupportProject, setShowSupportProject] = useState(false);
-  const [selectedFundraiser, setSelectedFundraiser] = useState(null);
+  const [selectedFundraiser, setSelectedFundraiser] = useState<any>(null);
   const [profileData, setProfileData] = useState({
     displayName: "Your Creator Profile",
     username: "@yourhandle",
