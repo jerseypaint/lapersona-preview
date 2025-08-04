@@ -2006,6 +2006,135 @@ export default function MyCreatorProfile() {
         </DialogContent>
       </Dialog>
 
+      {/* Settings Dialog */}
+      <Dialog open={showSettings} onOpenChange={setShowSettings}>
+        <DialogContent className="bg-white text-black border-2 border-black max-w-2xl">
+          <DialogHeader>
+            <DialogTitle className="text-2xl flex items-center">
+              <Settings className="h-6 w-6 mr-2 text-gray-600" />
+              Creator Settings
+            </DialogTitle>
+          </DialogHeader>
+          <div className="mt-6 space-y-6">
+            {/* Privacy Settings */}
+            <div>
+              <h3 className="text-lg font-semibold mb-4">Privacy & Visibility</h3>
+              <div className="space-y-4">
+                <div className="flex items-center justify-between p-4 bg-gray-50 rounded-lg border border-gray-200">
+                  <div>
+                    <p className="font-medium">Profile Visibility</p>
+                    <p className="text-sm text-gray-600">Control who can see your profile</p>
+                  </div>
+                  <div className="flex items-center space-x-2">
+                    <span className="text-sm">Public</span>
+                    <div className="w-10 h-6 bg-black rounded-full relative cursor-pointer">
+                      <div className="w-4 h-4 bg-white rounded-full absolute top-1 right-1 transition-all"></div>
+                    </div>
+                  </div>
+                </div>
+                <div className="flex items-center justify-between p-4 bg-gray-50 rounded-lg border border-gray-200">
+                  <div>
+                    <p className="font-medium">Show Analytics to Visitors</p>
+                    <p className="text-sm text-gray-600">Display earnings and performance metrics</p>
+                  </div>
+                  <div className="flex items-center space-x-2">
+                    <span className="text-sm">Off</span>
+                    <div className="w-10 h-6 bg-gray-300 rounded-full relative cursor-pointer">
+                      <div className="w-4 h-4 bg-white rounded-full absolute top-1 left-1 transition-all"></div>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            {/* Monetization Settings */}
+            <div>
+              <h3 className="text-lg font-semibold mb-4">Monetization</h3>
+              <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
+                <div className="p-4 bg-green-50 rounded-lg border border-green-200">
+                  <h4 className="font-medium mb-2">Commission Rate</h4>
+                  <p className="text-2xl font-bold text-green-600 mb-1">5.5%</p>
+                  <p className="text-xs text-gray-600">On all shop purchases</p>
+                </div>
+                <div className="p-4 bg-purple-50 rounded-lg border border-purple-200">
+                  <h4 className="font-medium mb-2">Token Transaction Fee</h4>
+                  <p className="text-2xl font-bold text-purple-600 mb-1">2.0%</p>
+                  <p className="text-xs text-gray-600">On token trades</p>
+                </div>
+              </div>
+            </div>
+
+            {/* Notification Settings */}
+            <div>
+              <h3 className="text-lg font-semibold mb-4">Notifications</h3>
+              <div className="space-y-3">
+                <div className="flex items-center justify-between">
+                  <span className="text-sm">New followers</span>
+                  <input type="checkbox" defaultChecked className="rounded border-black" />
+                </div>
+                <div className="flex items-center justify-between">
+                  <span className="text-sm">Shop purchases</span>
+                  <input type="checkbox" defaultChecked className="rounded border-black" />
+                </div>
+                <div className="flex items-center justify-between">
+                  <span className="text-sm">NFT sales</span>
+                  <input type="checkbox" defaultChecked className="rounded border-black" />
+                </div>
+                <div className="flex items-center justify-between">
+                  <span className="text-sm">Token transactions</span>
+                  <input type="checkbox" className="rounded border-black" />
+                </div>
+                <div className="flex items-center justify-between">
+                  <span className="text-sm">Challenge completions</span>
+                  <input type="checkbox" defaultChecked className="rounded border-black" />
+                </div>
+              </div>
+            </div>
+
+            {/* Content Settings */}
+            <div>
+              <h3 className="text-lg font-semibold mb-4">Content Preferences</h3>
+              <div className="space-y-4">
+                <div>
+                  <Label className="text-sm font-medium">Default Post Visibility</Label>
+                  <div className="grid grid-cols-3 gap-2 mt-2">
+                    <Button variant="outline" size="sm" className="border-2 border-black text-black">Public</Button>
+                    <Button variant="outline" size="sm" className="border-black">Followers Only</Button>
+                    <Button variant="outline" size="sm" className="border-black">Premium Members</Button>
+                  </div>
+                </div>
+                <div>
+                  <Label className="text-sm font-medium">Auto-approve Comments</Label>
+                  <div className="flex items-center space-x-2 mt-2">
+                    <input type="checkbox" defaultChecked className="rounded border-black" />
+                    <span className="text-sm text-gray-600">Allow comments without review</span>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <div className="flex justify-end gap-2 mt-8">
+              <Button variant="outline" onClick={() => setShowSettings(false)} className="border-2 border-black">
+                Cancel
+              </Button>
+              <Button 
+                onClick={() => {
+                  toast({
+                    title: "Settings Updated",
+                    description: "Your creator settings have been saved successfully.",
+                  });
+                  setShowSettings(false);
+                }}
+                className="bg-black hover:bg-gray-800 text-white"
+              >
+                <Settings className="h-4 w-4 mr-2" />
+                Save Settings
+              </Button>
+            </div>
+          </div>
+        </DialogContent>
+      </Dialog>
+
       {/* Footer */}
       <footer className="bg-black text-white py-16 mt-16">
         <div className="container max-w-6xl mx-auto px-4">
