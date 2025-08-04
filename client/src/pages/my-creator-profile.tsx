@@ -45,6 +45,7 @@ export default function MyCreatorProfile() {
   const [showCreateFundraiser, setShowCreateFundraiser] = useState(false);
   const [showCreateCharity, setShowCreateCharity] = useState(false);
   const [showDonateDialog, setShowDonateDialog] = useState(false);
+  const [showLiveStreamDialog, setShowLiveStreamDialog] = useState(false);
   const [profileData, setProfileData] = useState({
     displayName: "Your Creator Profile",
     username: "@yourhandle",
@@ -296,10 +297,7 @@ export default function MyCreatorProfile() {
   };
 
   const handleGoLive = () => {
-    toast({
-      title: "Going live",
-      description: "Setting up your live stream...",
-    });
+    setShowLiveStreamDialog(true);
   };
 
   const handleButtonClick = (action: string) => {
@@ -4642,6 +4640,255 @@ export default function MyCreatorProfile() {
                 <HandHeart className="h-4 w-4 mr-2" />
                 Complete Donation
               </Button>
+            </div>
+          </div>
+        </DialogContent>
+      </Dialog>
+
+      {/* Live Stream Setup Dialog */}
+      <Dialog open={showLiveStreamDialog} onOpenChange={setShowLiveStreamDialog}>
+        <DialogContent className="bg-white text-black border-2 border-black max-w-3xl">
+          <DialogHeader>
+            <DialogTitle className="text-2xl flex items-center">
+              <Radio className="h-6 w-6 mr-2 text-red-500" />
+              Start Live Stream
+            </DialogTitle>
+          </DialogHeader>
+          
+          <div className="mt-6 space-y-6">
+            {/* Live Preview */}
+            <div className="grid grid-cols-1 lg:grid-cols-2 gap-6">
+              <div>
+                <Label className="text-base font-medium">Live Preview</Label>
+                <div className="mt-2 bg-black rounded-lg aspect-video flex items-center justify-center relative">
+                  <div className="text-white text-center">
+                    <Video className="h-12 w-12 mx-auto mb-2 opacity-50" />
+                    <p className="text-sm opacity-75">Camera preview will appear here</p>
+                  </div>
+                  <div className="absolute top-3 left-3 bg-red-500 text-white px-2 py-1 rounded text-xs font-bold flex items-center">
+                    <div className="w-2 h-2 bg-white rounded-full mr-2 animate-pulse"></div>
+                    LIVE
+                  </div>
+                </div>
+                
+                {/* Camera Controls */}
+                <div className="flex justify-center gap-3 mt-4">
+                  <Button variant="outline" size="sm" className="border-2 border-black">
+                    <VideoOff className="h-4 w-4 mr-2" />
+                    Camera Off
+                  </Button>
+                  <Button variant="outline" size="sm" className="border-2 border-black">
+                    <MicOff className="h-4 w-4 mr-2" />
+                    Mute
+                  </Button>
+                  <Button variant="outline" size="sm" className="border-2 border-black">
+                    <Settings className="h-4 w-4 mr-2" />
+                    Quality
+                  </Button>
+                </div>
+              </div>
+
+              <div className="space-y-4">
+                {/* Stream Title */}
+                <div>
+                  <Label className="text-sm font-medium">Stream Title</Label>
+                  <Input 
+                    className="bg-white border-2 border-black text-black mt-2" 
+                    placeholder="e.g., Live Fashion Q&A - Ask Me Anything!"
+                    defaultValue="Live Fashion Q&A - Ask Me Anything!"
+                  />
+                </div>
+
+                {/* Stream Category */}
+                <div>
+                  <Label className="text-sm font-medium">Category</Label>
+                  <div className="grid grid-cols-2 gap-2 mt-2">
+                    <Button variant="outline" className="border-2 border-black h-auto p-3 flex flex-col items-start">
+                      <span className="font-bold text-sm">Fashion Show</span>
+                      <span className="text-xs text-gray-600 mt-1">Showcase outfits & styling</span>
+                    </Button>
+                    <Button variant="outline" className="border-2 border-black h-auto p-3 flex flex-col items-start">
+                      <span className="font-bold text-sm">Q&A Session</span>
+                      <span className="text-xs text-gray-600 mt-1">Answer fan questions</span>
+                    </Button>
+                    <Button variant="outline" className="border-2 border-black h-auto p-3 flex flex-col items-start">
+                      <span className="font-bold text-sm">Behind Scenes</span>
+                      <span className="text-xs text-gray-600 mt-1">Share your process</span>
+                    </Button>
+                    <Button variant="outline" className="border-2 border-black h-auto p-3 flex flex-col items-start">
+                      <span className="font-bold text-sm">Tutorial</span>
+                      <span className="text-xs text-gray-600 mt-1">Teach styling tips</span>
+                    </Button>
+                  </div>
+                </div>
+
+                {/* Stream Description */}
+                <div>
+                  <Label className="text-sm font-medium">Description</Label>
+                  <Textarea
+                    placeholder="Tell your audience what to expect from this live stream..."
+                    className="bg-white border-2 border-black text-black mt-2"
+                    rows={3}
+                    defaultValue="Join me for an interactive fashion Q&A session! I'll be answering your questions about styling, trends, and sharing some exclusive behind-the-scenes content from my latest photo shoot."
+                  />
+                </div>
+              </div>
+            </div>
+
+            {/* Stream Settings */}
+            <div className="grid grid-cols-1 lg:grid-cols-2 gap-6">
+              <div>
+                <Label className="text-base font-medium">Privacy & Access</Label>
+                <div className="space-y-3 mt-3">
+                  <div className="flex items-center space-x-2">
+                    <input type="radio" name="privacy" value="public" defaultChecked className="rounded-full border-black" />
+                    <div>
+                      <span className="text-sm font-medium">Public Stream</span>
+                      <p className="text-xs text-gray-600">Anyone can watch and join</p>
+                    </div>
+                  </div>
+                  <div className="flex items-center space-x-2">
+                    <input type="radio" name="privacy" value="followers" className="rounded-full border-black" />
+                    <div>
+                      <span className="text-sm font-medium">Followers Only</span>
+                      <p className="text-xs text-gray-600">Only your followers can watch</p>
+                    </div>
+                  </div>
+                  <div className="flex items-center space-x-2">
+                    <input type="radio" name="privacy" value="premium" className="rounded-full border-black" />
+                    <div>
+                      <span className="text-sm font-medium">Premium Members</span>
+                      <p className="text-xs text-gray-600">Token holders and subscribers only</p>
+                    </div>
+                  </div>
+                </div>
+              </div>
+
+              <div>
+                <Label className="text-base font-medium">Monetization</Label>
+                <div className="space-y-3 mt-3">
+                  <div className="flex items-center space-x-2">
+                    <input type="checkbox" defaultChecked className="rounded border-black" />
+                    <span className="text-sm">Enable tips during stream</span>
+                  </div>
+                  <div className="flex items-center space-x-2">
+                    <input type="checkbox" defaultChecked className="rounded border-black" />
+                    <span className="text-sm">Allow token donations</span>
+                  </div>
+                  <div className="flex items-center space-x-2">
+                    <input type="checkbox" className="rounded border-black" />
+                    <span className="text-sm">Enable paid super chats</span>
+                  </div>
+                  <div className="flex items-center space-x-2">
+                    <input type="checkbox" className="rounded border-black" />
+                    <span className="text-sm">Record for later viewing</span>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            {/* Technical Settings */}
+            <div>
+              <Label className="text-base font-medium">Stream Quality</Label>
+              <div className="grid grid-cols-3 gap-3 mt-3">
+                <Button variant="outline" className="border-2 border-black h-auto p-3 flex flex-col items-center">
+                  <span className="font-bold">720p HD</span>
+                  <span className="text-xs text-gray-600 mt-1">Standard quality</span>
+                  <span className="text-xs text-green-600 mt-1">Recommended</span>
+                </Button>
+                <Button variant="outline" className="border-2 border-black h-auto p-3 flex flex-col items-center">
+                  <span className="font-bold">1080p Full HD</span>
+                  <span className="text-xs text-gray-600 mt-1">High quality</span>
+                  <span className="text-xs text-orange-600 mt-1">Requires fast internet</span>
+                </Button>
+                <Button variant="outline" className="border-2 border-black h-auto p-3 flex flex-col items-center">
+                  <span className="font-bold">4K Ultra HD</span>
+                  <span className="text-xs text-gray-600 mt-1">Maximum quality</span>
+                  <span className="text-xs text-red-600 mt-1">Premium only</span>
+                </Button>
+              </div>
+            </div>
+
+            {/* Stream Analytics Preview */}
+            <div className="bg-gradient-to-r from-red-50 to-pink-50 p-4 rounded-lg border-2 border-red-200">
+              <h4 className="font-bold text-red-800 mb-3 flex items-center">
+                <TrendingUp className="h-4 w-4 mr-2" />
+                Expected Reach
+              </h4>
+              <div className="grid grid-cols-3 gap-4 text-center">
+                <div>
+                  <p className="text-lg font-bold text-red-700">12,500+</p>
+                  <p className="text-xs text-red-600">Potential viewers</p>
+                </div>
+                <div>
+                  <p className="text-lg font-bold text-red-700">2,800+</p>
+                  <p className="text-xs text-red-600">Active followers</p>
+                </div>
+                <div>
+                  <p className="text-lg font-bold text-red-700">$250+</p>
+                  <p className="text-xs text-red-600">Estimated earnings</p>
+                </div>
+              </div>
+            </div>
+
+            {/* Pre-stream Checklist */}
+            <div className="bg-gray-50 p-4 rounded-lg border-2 border-gray-200">
+              <h4 className="font-bold mb-3">Pre-Stream Checklist</h4>
+              <div className="space-y-2 text-sm">
+                <div className="flex items-center space-x-2">
+                  <input type="checkbox" defaultChecked className="rounded border-black" />
+                  <span>Camera and microphone working</span>
+                </div>
+                <div className="flex items-center space-x-2">
+                  <input type="checkbox" defaultChecked className="rounded border-black" />
+                  <span>Good lighting setup</span>
+                </div>
+                <div className="flex items-center space-x-2">
+                  <input type="checkbox" defaultChecked className="rounded border-black" />
+                  <span>Stable internet connection</span>
+                </div>
+                <div className="flex items-center space-x-2">
+                  <input type="checkbox" className="rounded border-black" />
+                  <span>Stream title and description complete</span>
+                </div>
+                <div className="flex items-center space-x-2">
+                  <input type="checkbox" className="rounded border-black" />
+                  <span>Notifications sent to followers</span>
+                </div>
+              </div>
+            </div>
+
+            {/* Action Buttons */}
+            <div className="flex justify-between items-center pt-4 border-t-2 border-black">
+              <div className="flex gap-2">
+                <Button variant="outline" className="border-2 border-black">
+                  <Clock className="h-4 w-4 mr-2" />
+                  Schedule for Later
+                </Button>
+                <Button variant="outline" className="border-2 border-black">
+                  <Share className="h-4 w-4 mr-2" />
+                  Share Stream Link
+                </Button>
+              </div>
+              
+              <div className="flex gap-3">
+                <Button variant="outline" onClick={() => setShowLiveStreamDialog(false)} className="border-2 border-black">
+                  Cancel
+                </Button>
+                <Button 
+                  onClick={() => {
+                    toast({
+                      title: "🔴 Going Live!",
+                      description: "Your live stream is starting now. Break a leg!",
+                    });
+                    setShowLiveStreamDialog(false);
+                  }}
+                  className="bg-red-500 hover:bg-red-600 text-white"
+                >
+                  <Radio className="h-4 w-4 mr-2" />
+                  Go Live Now
+                </Button>
+              </div>
             </div>
           </div>
         </DialogContent>
