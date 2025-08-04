@@ -93,6 +93,8 @@ export default function CulturalTrends() {
     requiredItems: [],
     rules: []
   });
+  const [showCommunityModal, setShowCommunityModal] = useState(false);
+  const [selectedCommunity, setSelectedCommunity] = useState<any>(null);
 
   // Simulate real-time data updates
   useEffect(() => {
@@ -517,6 +519,23 @@ export default function CulturalTrends() {
       requiredItems: [],
       rules: []
     });
+  };
+
+  const handleJoinCommunity = (subculture: any) => {
+    setSelectedCommunity(subculture);
+    setShowCommunityModal(true);
+  };
+
+  const confirmJoinCommunity = () => {
+    if (selectedCommunity) {
+      setJoinedCommunities(prev => [...prev, selectedCommunity.name]);
+      setShowCommunityModal(false);
+      
+      // Simulate community growth
+      const currentSize = parseFloat(selectedCommunity.community.replace(/[^\d.]/g, ''));
+      const newSize = currentSize + 0.1;
+      selectedCommunity.community = `${newSize.toFixed(1)}K`;
+    }
   };
 
   const leaderboardData = {
@@ -3857,6 +3876,346 @@ export default function CulturalTrends() {
                       >
                         <Rocket className="h-4 w-4 mr-2" />
                         Launch Challenge
+                      </Button>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        )}
+
+        {/* Community Join Modal */}
+        {showCommunityModal && selectedCommunity && (
+          <div className="fixed inset-0 bg-black bg-opacity-50 flex items-center justify-center z-50 p-4">
+            <div className="bg-white rounded-xl max-w-5xl w-full max-h-[95vh] overflow-y-auto">
+              <div className="p-6">
+                {/* Modal Header */}
+                <div className="flex items-start justify-between mb-6">
+                  <div>
+                    <h2 className="text-3xl font-bold mb-2">Join {selectedCommunity.name} Community</h2>
+                    <div className="flex items-center gap-4 text-sm text-gray-600 mb-3">
+                      <div className="flex items-center">
+                        <Users className="h-4 w-4 mr-1" />
+                        {selectedCommunity.community} members
+                      </div>
+                      <div className="flex items-center">
+                        <Globe className="h-4 w-4 mr-1" />
+                        {selectedCommunity.geography}
+                      </div>
+                      <Badge className="bg-purple-100 text-purple-700">
+                        {selectedCommunity.growth} growth
+                      </Badge>
+                    </div>
+                    <p className="text-gray-600">
+                      Connect with like-minded fashion enthusiasts who share your passion for {selectedCommunity.name.toLowerCase()}. 
+                      Build meaningful relationships, share inspiration, and grow your style influence.
+                    </p>
+                  </div>
+                  <Button 
+                    variant="outline" 
+                    size="sm"
+                    onClick={() => setShowCommunityModal(false)}
+                  >
+                    ✕
+                  </Button>
+                </div>
+
+                <div className="grid grid-cols-1 lg:grid-cols-3 gap-6">
+                  {/* Main Community Info */}
+                  <div className="lg:col-span-2 space-y-6">
+                    {/* Community Overview */}
+                    <Card>
+                      <CardHeader>
+                        <CardTitle className="flex items-center justify-between">
+                          <div className="flex items-center">
+                            <Globe className="h-5 w-5 mr-2" />
+                            Community Overview
+                          </div>
+                          <Badge className="bg-green-100 text-green-700">
+                            Active Community
+                          </Badge>
+                        </CardTitle>
+                      </CardHeader>
+                      <CardContent>
+                        <div className="grid grid-cols-2 md:grid-cols-4 gap-4 mb-6">
+                          <div className="bg-gray-50 rounded-lg p-4 text-center">
+                            <div className="text-2xl font-bold text-purple-600 mb-1">{selectedCommunity.community}</div>
+                            <div className="text-xs text-gray-600">Total Members</div>
+                          </div>
+                          <div className="bg-gray-50 rounded-lg p-4 text-center">
+                            <div className="text-2xl font-bold text-green-600 mb-1">{selectedCommunity.growth}</div>
+                            <div className="text-xs text-gray-600">Monthly Growth</div>
+                          </div>
+                          <div className="bg-gray-50 rounded-lg p-4 text-center">
+                            <div className="text-2xl font-bold text-blue-600 mb-1">847</div>
+                            <div className="text-xs text-gray-600">Daily Posts</div>
+                          </div>
+                          <div className="bg-gray-50 rounded-lg p-4 text-center">
+                            <div className="text-2xl font-bold text-orange-600 mb-1">92%</div>
+                            <div className="text-xs text-gray-600">Engagement Rate</div>
+                          </div>
+                        </div>
+
+                        <div className="bg-gradient-to-r from-purple-50 to-blue-50 rounded-lg p-6">
+                          <h3 className="font-medium mb-3">Community Characteristics:</h3>
+                          <div className="grid grid-cols-2 gap-4">
+                            <div>
+                              <p className="text-sm font-medium text-gray-700 mb-2">Primary Focus:</p>
+                              <p className="text-sm text-gray-600">{selectedCommunity.influence}</p>
+                            </div>
+                            <div>
+                              <p className="text-sm font-medium text-gray-700 mb-2">Geographic Reach:</p>
+                              <p className="text-sm text-gray-600">{selectedCommunity.geography}</p>
+                            </div>
+                          </div>
+                        </div>
+                      </CardContent>
+                    </Card>
+
+                    {/* Community Features */}
+                    <Card>
+                      <CardHeader>
+                        <CardTitle className="flex items-center">
+                          <Star className="h-5 w-5 mr-2" />
+                          What You'll Get as a Member
+                        </CardTitle>
+                      </CardHeader>
+                      <CardContent>
+                        <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
+                          <div className="flex items-start gap-3 p-4 bg-blue-50 rounded-lg">
+                            <div className="bg-blue-500 text-white rounded-full w-8 h-8 flex items-center justify-center text-sm font-bold flex-shrink-0">
+                              1
+                            </div>
+                            <div>
+                              <h4 className="font-medium mb-1">Exclusive Content Access</h4>
+                              <p className="text-sm text-gray-600">Get first access to trend insights, styling tips, and member-only fashion content</p>
+                            </div>
+                          </div>
+                          
+                          <div className="flex items-start gap-3 p-4 bg-green-50 rounded-lg">
+                            <div className="bg-green-500 text-white rounded-full w-8 h-8 flex items-center justify-center text-sm font-bold flex-shrink-0">
+                              2
+                            </div>
+                            <div>
+                              <h4 className="font-medium mb-1">Community Challenges</h4>
+                              <p className="text-sm text-gray-600">Participate in exclusive community-only styling challenges with special rewards</p>
+                            </div>
+                          </div>
+
+                          <div className="flex items-start gap-3 p-4 bg-purple-50 rounded-lg">
+                            <div className="bg-purple-500 text-white rounded-full w-8 h-8 flex items-center justify-center text-sm font-bold flex-shrink-0">
+                              3
+                            </div>
+                            <div>
+                              <h4 className="font-medium mb-1">Networking Opportunities</h4>
+                              <p className="text-sm text-gray-600">Connect with influencers, designers, and fashion enthusiasts in your niche</p>
+                            </div>
+                          </div>
+
+                          <div className="flex items-start gap-3 p-4 bg-orange-50 rounded-lg">
+                            <div className="bg-orange-500 text-white rounded-full w-8 h-8 flex items-center justify-center text-sm font-bold flex-shrink-0">
+                              4
+                            </div>
+                            <div>
+                              <h4 className="font-medium mb-1">Early Access</h4>
+                              <p className="text-sm text-gray-600">Be first to know about fashion drops, sales, and exclusive brand collaborations</p>
+                            </div>
+                          </div>
+                        </div>
+                      </CardContent>
+                    </Card>
+
+                    {/* Community Guidelines */}
+                    <Card>
+                      <CardHeader>
+                        <CardTitle className="flex items-center">
+                          <Heart className="h-5 w-5 mr-2" />
+                          Community Guidelines
+                        </CardTitle>
+                      </CardHeader>
+                      <CardContent>
+                        <div className="space-y-3">
+                          <div className="flex items-start gap-3">
+                            <div className="text-green-500 mt-1">✓</div>
+                            <p className="text-sm">Share authentic, original fashion content and styling inspiration</p>
+                          </div>
+                          <div className="flex items-start gap-3">
+                            <div className="text-green-500 mt-1">✓</div>
+                            <p className="text-sm">Support fellow community members with constructive feedback and encouragement</p>
+                          </div>
+                          <div className="flex items-start gap-3">
+                            <div className="text-green-500 mt-1">✓</div>
+                            <p className="text-sm">Respect diverse style perspectives and cultural fashion expressions</p>
+                          </div>
+                          <div className="flex items-start gap-3">
+                            <div className="text-green-500 mt-1">✓</div>
+                            <p className="text-sm">Engage actively in discussions, challenges, and community events</p>
+                          </div>
+                          <div className="flex items-start gap-3">
+                            <div className="text-red-500 mt-1">✗</div>
+                            <p className="text-sm">No spam, self-promotion without value, or inappropriate content</p>
+                          </div>
+                        </div>
+                      </CardContent>
+                    </Card>
+
+                    {/* Recent Community Activity */}
+                    <Card>
+                      <CardHeader>
+                        <CardTitle className="flex items-center">
+                          <Activity className="h-5 w-5 mr-2" />
+                          Recent Community Activity
+                        </CardTitle>
+                      </CardHeader>
+                      <CardContent>
+                        <div className="space-y-4">
+                          <div className="flex items-start gap-3 p-3 bg-gray-50 rounded-lg">
+                            <div className="text-2xl">👗</div>
+                            <div>
+                              <p className="text-sm font-medium">@fashionista_maya shared a vintage-inspired look</p>
+                              <p className="text-xs text-gray-600">2 hours ago • 47 likes • 12 comments</p>
+                            </div>
+                          </div>
+                          
+                          <div className="flex items-start gap-3 p-3 bg-gray-50 rounded-lg">
+                            <div className="text-2xl">🎨</div>
+                            <div>
+                              <p className="text-sm font-medium">Color palette challenge launched: "Autumn Minimalism"</p>
+                              <p className="text-xs text-gray-600">5 hours ago • 128 participants • $500 prize pool</p>
+                            </div>
+                          </div>
+
+                          <div className="flex items-start gap-3 p-3 bg-gray-50 rounded-lg">
+                            <div className="text-2xl">🏆</div>
+                            <div>
+                              <p className="text-sm font-medium">Weekly styling contest winner announced</p>
+                              <p className="text-xs text-gray-600">1 day ago • Congrats to @stylestar_jin for the perfect streetwear mix</p>
+                            </div>
+                          </div>
+                        </div>
+                      </CardContent>
+                    </Card>
+                  </div>
+
+                  {/* Sidebar with Community Stats and Actions */}
+                  <div className="space-y-6">
+                    {/* Membership Benefits */}
+                    <Card className="bg-gradient-to-r from-purple-50 to-blue-50">
+                      <CardHeader>
+                        <CardTitle className="flex items-center">
+                          <Crown className="h-5 w-5 mr-2" />
+                          Member Benefits
+                        </CardTitle>
+                      </CardHeader>
+                      <CardContent>
+                        <div className="space-y-3">
+                          <div className="flex items-center justify-between">
+                            <span className="text-sm">Community Badge</span>
+                            <Badge className="bg-purple-100 text-purple-700">Premium</Badge>
+                          </div>
+                          <div className="flex items-center justify-between">
+                            <span className="text-sm">Profile Boost</span>
+                            <span className="text-sm font-bold text-green-600">+25%</span>
+                          </div>
+                          <div className="flex items-center justify-between">
+                            <span className="text-sm">Monthly Rewards</span>
+                            <span className="text-sm font-bold">$50 Credits</span>
+                          </div>
+                          <div className="flex items-center justify-between">
+                            <span className="text-sm">Exclusive Events</span>
+                            <span className="text-sm font-bold text-blue-600">Access</span>
+                          </div>
+                        </div>
+                      </CardContent>
+                    </Card>
+
+                    {/* Top Community Members */}
+                    <Card>
+                      <CardHeader>
+                        <CardTitle className="flex items-center">
+                          <Users className="h-5 w-5 mr-2" />
+                          Top Members
+                        </CardTitle>
+                      </CardHeader>
+                      <CardContent>
+                        <div className="space-y-3">
+                          <div className="flex items-center gap-3">
+                            <div className="w-8 h-8 bg-yellow-500 rounded-full flex items-center justify-center text-white font-bold text-sm">1</div>
+                            <div>
+                              <div className="text-sm font-medium">@style_queen</div>
+                              <div className="text-xs text-gray-600">2.4K posts • Community Leader</div>
+                            </div>
+                          </div>
+                          <div className="flex items-center gap-3">
+                            <div className="w-8 h-8 bg-gray-400 rounded-full flex items-center justify-center text-white font-bold text-sm">2</div>
+                            <div>
+                              <div className="text-sm font-medium">@trend_setter</div>
+                              <div className="text-xs text-gray-600">1.8K posts • Style Innovator</div>
+                            </div>
+                          </div>
+                          <div className="flex items-center gap-3">
+                            <div className="w-8 h-8 bg-amber-600 rounded-full flex items-center justify-center text-white font-bold text-sm">3</div>
+                            <div>
+                              <div className="text-sm font-medium">@fashion_guru</div>
+                              <div className="text-xs text-gray-600">1.5K posts • Trendsetter</div>
+                            </div>
+                          </div>
+                        </div>
+                      </CardContent>
+                    </Card>
+
+                    {/* Community Statistics */}
+                    <Card>
+                      <CardHeader>
+                        <CardTitle className="flex items-center">
+                          <BarChart3 className="h-5 w-5 mr-2" />
+                          Community Stats
+                        </CardTitle>
+                      </CardHeader>
+                      <CardContent>
+                        <div className="space-y-3 text-sm">
+                          <div className="text-center bg-blue-50 rounded-lg p-3">
+                            <div className="font-bold text-blue-600">1.2K+</div>
+                            <div className="text-gray-600">Posts This Week</div>
+                          </div>
+                          <div className="text-center bg-green-50 rounded-lg p-3">
+                            <div className="font-bold text-green-600">4.7K</div>
+                            <div className="text-gray-600">Comments Today</div>
+                          </div>
+                          <div className="text-center bg-purple-50 rounded-lg p-3">
+                            <div className="font-bold text-purple-600">89%</div>
+                            <div className="text-gray-600">Member Satisfaction</div>
+                          </div>
+                        </div>
+                      </CardContent>
+                    </Card>
+                  </div>
+                </div>
+
+                {/* Action Buttons */}
+                <div className="mt-8 pt-6 border-t">
+                  <div className="flex justify-between">
+                    <div className="flex gap-3">
+                      <Button variant="outline">
+                        <Eye className="h-4 w-4 mr-2" />
+                        Browse Community
+                      </Button>
+                      <Button variant="outline">
+                        <MessageCircle className="h-4 w-4 mr-2" />
+                        Member Chat
+                      </Button>
+                    </div>
+                    <div className="flex gap-3">
+                      <Button variant="outline" onClick={() => setShowCommunityModal(false)}>
+                        Maybe Later
+                      </Button>
+                      <Button 
+                        className="bg-purple-600 text-white"
+                        onClick={confirmJoinCommunity}
+                      >
+                        <Users className="h-4 w-4 mr-2" />
+                        Join {selectedCommunity.name}
                       </Button>
                     </div>
                   </div>
