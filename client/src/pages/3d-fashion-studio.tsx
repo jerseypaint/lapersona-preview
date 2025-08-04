@@ -108,6 +108,7 @@ export default function ThreeDFashionStudio() {
   const [showCollaborationDetails, setShowCollaborationDetails] = useState(false);
   const [showViewportControlsDetails, setShowViewportControlsDetails] = useState(false);
   const [showCameraRenderDetails, setShowCameraRenderDetails] = useState(false);
+  const [showVirtualTryOnDetails, setShowVirtualTryOnDetails] = useState(false);
 
   // Enhanced button handlers
   const handleRender = (quality: string) => {
@@ -666,8 +667,9 @@ export default function ThreeDFashionStudio() {
                   <div 
                     className="px-2 py-1 border border-white/20 rounded text-xs cursor-pointer hover:bg-white/10"
                     onClick={(e) => {
+                      console.log("Virtual try-on button clicked!");
                       e.stopPropagation();
-                      handleVirtualTryOn();
+                      setShowVirtualTryOnDetails(!showVirtualTryOnDetails);
                     }}
                   >
                     <Target className="h-4 w-4" />
@@ -3679,6 +3681,173 @@ export default function ThreeDFashionStudio() {
                       </Button>
                       <Button variant="outline" className="flex-1 border-purple-400 text-purple-600 hover:bg-purple-50 text-xs py-1.5 px-2">
                         Save Camera Preset
+                      </Button>
+                    </div>
+                  </div>
+                )}
+
+                {/* Virtual Try-On Details Panel */}
+                {showVirtualTryOnDetails && (
+                  <div className="mt-4 p-6 border-4 border-teal-400 rounded-lg bg-teal-50 shadow-2xl">
+                    <div className="flex justify-between items-center mb-4">
+                      <h3 className="text-xl font-bold text-black">🎯 LAPERSONA Virtual Try-On Studio</h3>
+                      <button 
+                        onClick={() => setShowVirtualTryOnDetails(false)}
+                        className="p-2 hover:bg-teal-100 rounded-full border border-teal-400"
+                      >
+                        <X className="h-5 w-5" />
+                      </button>
+                    </div>
+                    <p className="text-sm text-gray-700 mb-6">
+                      Advanced virtual fitting system with AI-powered body scanning, real-time garment physics simulation, size prediction algorithms, and photorealistic fabric draping for accurate virtual try-on experiences.
+                    </p>
+                    
+                    <div className="grid md:grid-cols-2 gap-6">
+                      {/* Body Scanning & Fitting */}
+                      <div className="space-y-4">
+                        <h4 className="font-semibold text-black mb-3">Body Scanning & Measurement</h4>
+                        <div className="space-y-3">
+                          <div className="p-3 border border-teal-300 rounded-lg bg-white">
+                            <label className="block text-sm font-medium mb-1">Scanning Method</label>
+                            <select className="w-full p-2 border border-gray-200 rounded text-sm">
+                              <option>AI Body Recognition</option>
+                              <option>3D Depth Scanning</option>
+                              <option>Photo-based Measurement</option>
+                              <option>Manual Input</option>
+                              <option>Existing Size Profile</option>
+                              <option>Industry Standard Fit</option>
+                            </select>
+                          </div>
+                          <div className="p-3 border border-teal-300 rounded-lg bg-white">
+                            <label className="block text-sm font-medium mb-1">Body Type</label>
+                            <select className="w-full p-2 border border-gray-200 rounded text-sm">
+                              <option>Athletic Build</option>
+                              <option>Pear Shape</option>
+                              <option>Apple Shape</option>
+                              <option>Hourglass</option>
+                              <option>Rectangle</option>
+                              <option>Custom Measurements</option>
+                            </select>
+                          </div>
+                          <div className="p-3 border border-teal-300 rounded-lg bg-white">
+                            <label className="block text-sm font-medium mb-1">Size System</label>
+                            <select className="w-full p-2 border border-gray-200 rounded text-sm">
+                              <option>US Sizing (2-24)</option>
+                              <option>European Sizing (34-54)</option>
+                              <option>International (XS-3XL)</option>
+                              <option>UK Sizing (6-26)</option>
+                              <option>Asian Sizing</option>
+                              <option>Custom Measurements</option>
+                            </select>
+                          </div>
+                        </div>
+                      </div>
+                      
+                      {/* Garment Physics */}
+                      <div className="space-y-4">
+                        <h4 className="font-semibold text-black mb-3">Garment Physics & Draping</h4>
+                        <div className="space-y-3">
+                          <div className="p-3 border border-teal-300 rounded-lg bg-white">
+                            <label className="block text-sm font-medium mb-1">Fabric Simulation</label>
+                            <select className="w-full p-2 border border-gray-200 rounded text-sm">
+                              <option>Ultra Realistic Physics</option>
+                              <option>High Quality Draping</option>
+                              <option>Standard Simulation</option>
+                              <option>Fast Preview Mode</option>
+                              <option>Real-time Interactive</option>
+                              <option>Static Fit Preview</option>
+                            </select>
+                          </div>
+                          <div className="p-3 border border-teal-300 rounded-lg bg-white">
+                            <label className="block text-sm font-medium mb-1">Movement Simulation</label>
+                            <select className="w-full p-2 border border-gray-200 rounded text-sm">
+                              <option>Walking Simulation</option>
+                              <option>Sitting Position</option>
+                              <option>Arm Movement</option>
+                              <option>Full Body Motion</option>
+                              <option>Static Pose</option>
+                              <option>Custom Animation</option>
+                            </select>
+                          </div>
+                          <div className="p-3 border border-teal-300 rounded-lg bg-white">
+                            <label className="block text-sm font-medium mb-1">Fit Analysis</label>
+                            <select className="w-full p-2 border border-gray-200 rounded text-sm">
+                              <option>AI Fit Scoring</option>
+                              <option>Comfort Assessment</option>
+                              <option>Style Matching</option>
+                              <option>Size Recommendations</option>
+                              <option>Alteration Suggestions</option>
+                              <option>Comprehensive Report</option>
+                            </select>
+                          </div>
+                        </div>
+                      </div>
+                    </div>
+                    
+                    <div className="mt-6 grid md:grid-cols-3 gap-4">
+                      <div className="p-3 border border-teal-300 rounded-lg bg-white">
+                        <label className="block text-sm font-medium mb-1">Fit Accuracy</label>
+                        <input type="range" className="w-full" min="70" max="99" defaultValue="95" />
+                        <div className="text-xs text-gray-600 mt-1">95% Accurate</div>
+                      </div>
+                      <div className="p-3 border border-teal-300 rounded-lg bg-white">
+                        <label className="block text-sm font-medium mb-1">Physics Quality</label>
+                        <input type="range" className="w-full" min="1" max="10" defaultValue="8" />
+                        <div className="text-xs text-gray-600 mt-1">Ultra Realistic</div>
+                      </div>
+                      <div className="p-3 border border-teal-300 rounded-lg bg-white">
+                        <label className="block text-sm font-medium mb-1">Processing Speed</label>
+                        <input type="range" className="w-full" min="1" max="10" defaultValue="7" />
+                        <div className="text-xs text-gray-600 mt-1">Fast Rendering</div>
+                      </div>
+                    </div>
+                    
+                    <div className="mt-6 p-4 bg-white rounded-lg border border-teal-300">
+                      <h5 className="font-semibold mb-2">Try-On Results Dashboard:</h5>
+                      <div className="grid grid-cols-2 md:grid-cols-3 gap-4 text-sm text-gray-600">
+                        <div><strong>Fit Score:</strong> 9.2/10</div>
+                        <div><strong>Comfort Level:</strong> Excellent</div>
+                        <div><strong>Recommended Size:</strong> Medium</div>
+                        <div><strong>Style Match:</strong> 96%</div>
+                        <div><strong>Fabric Drape:</strong> Natural</div>
+                        <div><strong>Movement:</strong> Unrestricted</div>
+                      </div>
+                      <div className="mt-3 p-2 bg-teal-100 rounded text-xs text-gray-600">
+                        <strong>Try-On Analysis:</strong> Perfect fit detected with excellent draping characteristics. Garment moves naturally with body motion. Size Medium provides optimal comfort and style. AI confidence level: 97%. Ready for virtual photoshoot or purchase decision.
+                      </div>
+                    </div>
+                    
+                    <div className="mt-6 grid grid-cols-2 md:grid-cols-4 gap-2">
+                      <button className="p-2 border border-teal-200 rounded hover:bg-teal-50 text-sm">
+                        <div className="font-medium">360° View</div>
+                        <div className="text-xs text-gray-600">Full rotation</div>
+                      </button>
+                      <button className="p-2 border border-teal-200 rounded hover:bg-teal-50 text-sm">
+                        <div className="font-medium">Mirror Mode</div>
+                        <div className="text-xs text-gray-600">Front view</div>
+                      </button>
+                      <button className="p-2 border border-teal-200 rounded hover:bg-teal-50 text-sm">
+                        <div className="font-medium">Motion Test</div>
+                        <div className="text-xs text-gray-600">Movement sim</div>
+                      </button>
+                      <button className="p-2 border border-teal-200 rounded hover:bg-teal-50 text-sm">
+                        <div className="font-medium">Size Guide</div>
+                        <div className="text-xs text-gray-600">Fit comparison</div>
+                      </button>
+                    </div>
+                    
+                    <div className="mt-6 flex flex-col sm:flex-row gap-1">
+                      <Button 
+                        className="flex-1 bg-teal-600 text-white hover:bg-teal-700 text-xs py-1.5 px-2"
+                        onClick={() => handleVirtualTryOn()}
+                      >
+                        Start Virtual Try-On
+                      </Button>
+                      <Button variant="outline" className="flex-1 border-teal-400 text-teal-600 hover:bg-teal-50 text-xs py-1.5 px-2">
+                        Save Measurements
+                      </Button>
+                      <Button variant="outline" className="flex-1 border-teal-400 text-teal-600 hover:bg-teal-50 text-xs py-1.5 px-2">
+                        Share Try-On
                       </Button>
                     </div>
                   </div>
