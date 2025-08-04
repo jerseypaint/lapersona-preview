@@ -2326,11 +2326,12 @@ export default function ThreeDFashionStudio() {
                     <span className="text-xs font-medium">Fabric Physics</span>
                   </div>
                   <div 
-                    className="h-20 flex flex-col items-center justify-center border border-gray-300 rounded-lg hover:border-black hover:bg-gray-50 cursor-pointer transition-colors"
-                    onMouseDown={() => toast({
-                      title: "LAPERSONA Size Grading System",
-                      description: "Automated size grading with international standard compliance, fit optimization across body types, and custom size chart generation."
-                    })}
+                    className="h-20 flex flex-col items-center justify-center border-2 border-gray-300 rounded-lg hover:border-black hover:bg-gray-50 cursor-pointer transition-colors"
+                    onClick={(e) => {
+                      console.log("Size Grading button clicked!");
+                      e.preventDefault();
+                      setShowSizeGradingDetails(!showSizeGradingDetails);
+                    }}
                     role="button"
                     tabIndex={0}
                   >
@@ -2639,6 +2640,147 @@ export default function ThreeDFashionStudio() {
                       </Button>
                       <Button variant="outline" className="flex-1 border-cyan-400 text-cyan-600 hover:bg-cyan-50 text-xs py-1.5 px-2">
                         Save Settings
+                      </Button>
+                    </div>
+                  </div>
+                )}
+
+                {/* Size Grading Details Panel */}
+                {showSizeGradingDetails && (
+                  <div className="mt-4 p-6 border-4 border-amber-400 rounded-lg bg-amber-50 shadow-2xl">
+                    <div className="flex justify-between items-center mb-4">
+                      <h3 className="text-xl font-bold text-black">📏 LAPERSONA Size Grading System</h3>
+                      <button 
+                        onClick={() => setShowSizeGradingDetails(false)}
+                        className="p-2 hover:bg-amber-100 rounded-full border border-amber-400"
+                      >
+                        <X className="h-5 w-5" />
+                      </button>
+                    </div>
+                    <p className="text-sm text-gray-700 mb-6">
+                      Automated size grading with international standard compliance, fit optimization across body types, and custom size chart generation for global fashion markets.
+                    </p>
+                    
+                    <div className="grid md:grid-cols-2 gap-6">
+                      {/* Size Standards */}
+                      <div className="space-y-4">
+                        <h4 className="font-semibold text-black mb-3">Size Standards & Regions</h4>
+                        <div className="space-y-3">
+                          <div className="p-3 border border-amber-300 rounded-lg bg-white">
+                            <label className="block text-sm font-medium mb-1">Primary Standard</label>
+                            <select className="w-full p-2 border border-gray-200 rounded text-sm">
+                              <option>US Standard Sizing</option>
+                              <option>European EN 13402</option>
+                              <option>UK Sizing Standard</option>
+                              <option>Asian Fit Sizing</option>
+                              <option>International ISO 8559</option>
+                              <option>Custom Brand Sizing</option>
+                            </select>
+                          </div>
+                          <div className="p-3 border border-amber-300 rounded-lg bg-white">
+                            <label className="block text-sm font-medium mb-1">Target Demographics</label>
+                            <select className="w-full p-2 border border-gray-200 rounded text-sm">
+                              <option>Contemporary Adult</option>
+                              <option>Plus Size Inclusive</option>
+                              <option>Petite Sizing</option>
+                              <option>Tall Sizing</option>
+                              <option>Youth & Teen</option>
+                              <option>Universal Fit</option>
+                            </select>
+                          </div>
+                          <div className="p-3 border border-amber-300 rounded-lg bg-white">
+                            <label className="block text-sm font-medium mb-1">Body Type Analysis</label>
+                            <select className="w-full p-2 border border-gray-200 rounded text-sm">
+                              <option>Athletic Build</option>
+                              <option>Pear Shape</option>
+                              <option>Apple Shape</option>
+                              <option>Rectangle Shape</option>
+                              <option>Hourglass Shape</option>
+                              <option>All Body Types</option>
+                            </select>
+                          </div>
+                        </div>
+                      </div>
+                      
+                      {/* Fit Optimization */}
+                      <div className="space-y-4">
+                        <h4 className="font-semibold text-black mb-3">Fit Optimization</h4>
+                        <div className="space-y-3">
+                          <div className="p-3 border border-amber-300 rounded-lg bg-white">
+                            <label className="block text-sm font-medium mb-1">Ease Allowance</label>
+                            <select className="w-full p-2 border border-gray-200 rounded text-sm">
+                              <option>Close Fit (1-2 inches)</option>
+                              <option>Fitted (2-3 inches)</option>
+                              <option>Regular Fit (3-4 inches)</option>
+                              <option>Relaxed Fit (4-5 inches)</option>
+                              <option>Oversized (5+ inches)</option>
+                              <option>Custom Ease</option>
+                            </select>
+                          </div>
+                          <div className="p-3 border border-amber-300 rounded-lg bg-white">
+                            <label className="block text-sm font-medium mb-1">Grade Distribution</label>
+                            <select className="w-full p-2 border border-gray-200 rounded text-sm">
+                              <option>Even Grade (1" increment)</option>
+                              <option>Proportional Grade</option>
+                              <option>Nested Grade</option>
+                              <option>Jump Size Grade</option>
+                              <option>Custom Grade Rules</option>
+                            </select>
+                          </div>
+                          <div className="p-3 border border-amber-300 rounded-lg bg-white">
+                            <label className="block text-sm font-medium mb-1">Length Adjustments</label>
+                            <select className="w-full p-2 border border-gray-200 rounded text-sm">
+                              <option>Standard Length</option>
+                              <option>Petite Length (-2")</option>
+                              <option>Tall Length (+2")</option>
+                              <option>Extra Tall (+4")</option>
+                              <option>Variable Length</option>
+                            </select>
+                          </div>
+                        </div>
+                      </div>
+                    </div>
+                    
+                    <div className="mt-6 grid md:grid-cols-3 gap-4">
+                      <div className="p-3 border border-amber-300 rounded-lg bg-white">
+                        <label className="block text-sm font-medium mb-1">Size Range</label>
+                        <input type="range" className="w-full" min="6" max="30" defaultValue="14" />
+                        <div className="text-xs text-gray-600 mt-1">XS-3XL (14 sizes)</div>
+                      </div>
+                      <div className="p-3 border border-amber-300 rounded-lg bg-white">
+                        <label className="block text-sm font-medium mb-1">Grade Accuracy</label>
+                        <input type="range" className="w-full" min="85" max="99" defaultValue="96" />
+                        <div className="text-xs text-gray-600 mt-1">96% Precision</div>
+                      </div>
+                      <div className="p-3 border border-amber-300 rounded-lg bg-white">
+                        <label className="block text-sm font-medium mb-1">Fit Coverage</label>
+                        <input type="range" className="w-full" min="70" max="95" defaultValue="87" />
+                        <div className="text-xs text-gray-600 mt-1">87% Population Fit</div>
+                      </div>
+                    </div>
+                    
+                    <div className="mt-6 p-4 bg-white rounded-lg border border-amber-300">
+                      <h5 className="font-semibold mb-2">Size Grading Analysis:</h5>
+                      <div className="grid grid-cols-2 md:grid-cols-4 gap-4 text-sm text-gray-600">
+                        <div><strong>Size Count:</strong> 14 sizes</div>
+                        <div><strong>Fit Accuracy:</strong> 96%</div>
+                        <div><strong>Grade Quality:</strong> Excellent</div>
+                        <div><strong>Market Coverage:</strong> 87%</div>
+                      </div>
+                      <div className="mt-3 p-2 bg-amber-100 rounded text-xs text-gray-600">
+                        <strong>AI Recommendation:</strong> Size range optimally covers target demographic. Consider adding size 0 and 4XL for expanded market reach. Current grade rules ensure consistent fit across all sizes.
+                      </div>
+                    </div>
+                    
+                    <div className="mt-6 flex flex-col sm:flex-row gap-1">
+                      <Button className="flex-1 bg-amber-600 text-white hover:bg-amber-700 text-xs py-1.5 px-2">
+                        Generate Grades
+                      </Button>
+                      <Button variant="outline" className="flex-1 border-amber-400 text-amber-600 hover:bg-amber-50 text-xs py-1.5 px-2">
+                        Export Chart
+                      </Button>
+                      <Button variant="outline" className="flex-1 border-amber-400 text-amber-600 hover:bg-amber-50 text-xs py-1.5 px-2">
+                        Save Rules
                       </Button>
                     </div>
                   </div>
