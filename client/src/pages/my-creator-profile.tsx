@@ -44,6 +44,7 @@ export default function MyCreatorProfile() {
   const [showCreateProduct, setShowCreateProduct] = useState(false);
   const [showCreateFundraiser, setShowCreateFundraiser] = useState(false);
   const [showCreateCharity, setShowCreateCharity] = useState(false);
+  const [showDonateDialog, setShowDonateDialog] = useState(false);
   const [profileData, setProfileData] = useState({
     displayName: "Your Creator Profile",
     username: "@yourhandle",
@@ -1594,7 +1595,11 @@ export default function MyCreatorProfile() {
                         </div>
                         <div className="text-center">
                           <p className="text-sm text-gray-600 mb-3">Category: {charity.category}</p>
-                          <Button className="w-full bg-black hover:bg-gray-800 text-white" size="sm">
+                          <Button 
+                            onClick={() => setShowDonateDialog(true)}
+                            className="w-full bg-black hover:bg-gray-800 text-white" 
+                            size="sm"
+                          >
                             Donate Now
                           </Button>
                         </div>
@@ -4455,6 +4460,187 @@ export default function MyCreatorProfile() {
               >
                 <HandHeart className="h-4 w-4 mr-2" />
                 Launch Campaign
+              </Button>
+            </div>
+          </div>
+        </DialogContent>
+      </Dialog>
+
+      {/* Donation Dialog */}
+      <Dialog open={showDonateDialog} onOpenChange={setShowDonateDialog}>
+        <DialogContent className="bg-white text-black border-2 border-black max-w-2xl">
+          <DialogHeader>
+            <DialogTitle className="text-2xl flex items-center">
+              <HandHeart className="h-6 w-6 mr-2 text-pink-500" />
+              Make a Donation
+            </DialogTitle>
+          </DialogHeader>
+          
+          <div className="mt-6 space-y-6">
+            {/* Campaign Info */}
+            <div className="p-4 bg-gray-50 rounded-lg border-2 border-gray-200">
+              <h3 className="font-bold text-lg mb-2">Fashion for a Better Tomorrow</h3>
+              <p className="text-gray-700 mb-3">Supporting sustainable fashion education and providing clothing to underserved communities worldwide.</p>
+              <div className="flex items-center justify-between text-sm">
+                <span className="text-gray-600">Progress: $8,420 of $10,000 goal</span>
+                <span className="font-bold text-green-600">84% funded</span>
+              </div>
+              <div className="w-full bg-gray-200 rounded-full h-2 mt-2">
+                <div className="bg-green-500 h-2 rounded-full" style={{ width: '84%' }}></div>
+              </div>
+            </div>
+
+            {/* Donation Amount Selection */}
+            <div>
+              <Label className="text-base font-medium">Choose Donation Amount</Label>
+              <div className="grid grid-cols-3 gap-3 mt-3">
+                <Button variant="outline" className="border-2 border-black h-auto p-4 flex flex-col">
+                  <span className="text-2xl font-bold text-black">$25</span>
+                  <span className="text-xs text-gray-600 mt-1">Supporter</span>
+                  <span className="text-xs text-gray-500 mt-1">Thank you note + social shoutout</span>
+                </Button>
+                <Button variant="outline" className="border-2 border-black h-auto p-4 flex flex-col">
+                  <span className="text-2xl font-bold text-black">$100</span>
+                  <span className="text-xs text-gray-600 mt-1">Champion</span>
+                  <span className="text-xs text-gray-500 mt-1">Impact reports + virtual meet & greet</span>
+                </Button>
+                <Button variant="outline" className="border-2 border-black h-auto p-4 flex flex-col">
+                  <span className="text-2xl font-bold text-black">$500</span>
+                  <span className="text-xs text-gray-600 mt-1">Changemaker</span>
+                  <span className="text-xs text-gray-500 mt-1">Name on materials + custom piece</span>
+                </Button>
+              </div>
+              
+              <div className="mt-4">
+                <Label className="text-sm">Custom Amount</Label>
+                <div className="flex items-center space-x-2 mt-2">
+                  <span className="text-lg text-gray-600">$</span>
+                  <Input 
+                    type="number" 
+                    placeholder="Enter amount" 
+                    className="bg-white border-2 border-black text-black flex-1" 
+                  />
+                </div>
+              </div>
+            </div>
+
+            {/* Payment Method */}
+            <div>
+              <Label className="text-base font-medium">Payment Method</Label>
+              <div className="grid grid-cols-2 gap-3 mt-3">
+                <Button variant="outline" className="border-2 border-black h-auto p-3 flex items-center justify-start">
+                  <CreditCard className="h-5 w-5 mr-3 text-blue-500" />
+                  <div className="text-left">
+                    <p className="font-medium">Credit/Debit Card</p>
+                    <p className="text-xs text-gray-600">Visa, Mastercard, Amex</p>
+                  </div>
+                </Button>
+                <Button variant="outline" className="border-2 border-black h-auto p-3 flex items-center justify-start">
+                  <Wallet className="h-5 w-5 mr-3 text-purple-500" />
+                  <div className="text-left">
+                    <p className="font-medium">Digital Wallet</p>
+                    <p className="text-xs text-gray-600">PayPal, Apple Pay, Google Pay</p>
+                  </div>
+                </Button>
+              </div>
+            </div>
+
+            {/* Donor Information */}
+            <div>
+              <Label className="text-base font-medium">Donor Information</Label>
+              <div className="grid grid-cols-1 md:grid-cols-2 gap-4 mt-3">
+                <div>
+                  <Label className="text-sm">Full Name</Label>
+                  <Input 
+                    className="bg-white border-2 border-black text-black mt-1" 
+                    placeholder="Enter your full name" 
+                  />
+                </div>
+                <div>
+                  <Label className="text-sm">Email Address</Label>
+                  <Input 
+                    type="email"
+                    className="bg-white border-2 border-black text-black mt-1" 
+                    placeholder="your@email.com" 
+                  />
+                </div>
+              </div>
+            </div>
+
+            {/* Donation Options */}
+            <div>
+              <Label className="text-base font-medium">Donation Preferences</Label>
+              <div className="mt-3 space-y-3">
+                <div className="flex items-center space-x-2">
+                  <input type="checkbox" className="rounded border-black" defaultChecked />
+                  <span className="text-sm">Make this a monthly recurring donation</span>
+                </div>
+                <div className="flex items-center space-x-2">
+                  <input type="checkbox" className="rounded border-black" defaultChecked />
+                  <span className="text-sm">Receive impact updates and progress reports</span>
+                </div>
+                <div className="flex items-center space-x-2">
+                  <input type="checkbox" className="rounded border-black" />
+                  <span className="text-sm">Display my name on the public donor list</span>
+                </div>
+                <div className="flex items-center space-x-2">
+                  <input type="checkbox" className="rounded border-black" />
+                  <span className="text-sm">Cover processing fees (add 3% to help more)</span>
+                </div>
+              </div>
+            </div>
+
+            {/* Tax Information */}
+            <div className="bg-blue-50 p-4 rounded-lg border-2 border-blue-200">
+              <h4 className="font-medium text-blue-800 mb-2 flex items-center">
+                <Receipt className="h-4 w-4 mr-2" />
+                Tax Deductible Donation
+              </h4>
+              <p className="text-sm text-blue-700">This donation is tax-deductible. You will receive a receipt via email for tax purposes. Our partner organization is a registered 501(c)(3) nonprofit.</p>
+            </div>
+
+            {/* Donation Summary */}
+            <div className="bg-gray-50 p-4 rounded-lg border-2 border-gray-200">
+              <h4 className="font-bold mb-3">Donation Summary</h4>
+              <div className="space-y-2 text-sm">
+                <div className="flex justify-between">
+                  <span>Donation Amount:</span>
+                  <span className="font-medium">$100.00</span>
+                </div>
+                <div className="flex justify-between">
+                  <span>Processing Fee:</span>
+                  <span className="font-medium">$3.00</span>
+                </div>
+                <div className="flex justify-between border-t pt-2">
+                  <span className="font-bold">Total:</span>
+                  <span className="font-bold">$103.00</span>
+                </div>
+              </div>
+            </div>
+
+            {/* Impact Statement */}
+            <div className="bg-gradient-to-r from-green-50 to-blue-50 p-4 rounded-lg border-2 border-green-200">
+              <h4 className="font-bold text-green-800 mb-2">Your Impact</h4>
+              <p className="text-sm text-green-700">Your $100 donation will help provide sustainable fashion education for 10 people and clothing essentials for 5 families in need.</p>
+            </div>
+
+            {/* Action Buttons */}
+            <div className="flex justify-end gap-3 pt-4 border-t-2 border-black">
+              <Button variant="outline" onClick={() => setShowDonateDialog(false)} className="border-2 border-black">
+                Cancel
+              </Button>
+              <Button 
+                onClick={() => {
+                  toast({
+                    title: "Thank you for your donation! 💖",
+                    description: "Your contribution will make a real difference. Receipt sent to your email.",
+                  });
+                  setShowDonateDialog(false);
+                }}
+                className="bg-black hover:bg-gray-800 text-white"
+              >
+                <HandHeart className="h-4 w-4 mr-2" />
+                Complete Donation
               </Button>
             </div>
           </div>
