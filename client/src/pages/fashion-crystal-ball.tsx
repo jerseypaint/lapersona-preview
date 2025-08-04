@@ -195,7 +195,7 @@ export default function FashionCrystalBall() {
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 1 }}
           >
-            <h1 className="text-6xl font-bold mb-6 bg-gradient-to-r from-purple-400 to-blue-400 bg-clip-text text-transparent">
+            <h1 className="text-6xl font-bold mb-6 text-white">
               Future Trends
             </h1>
             <p className="text-xl text-gray-300 mb-8 max-w-3xl mx-auto">
