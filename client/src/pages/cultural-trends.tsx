@@ -1,9 +1,10 @@
-import { useState } from "react";
+import { useState, useEffect } from "react";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { Button } from "@/components/ui/button";
 import { Badge } from "@/components/ui/badge";
 import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
 import { Input } from "@/components/ui/input";
+import { Progress } from "@/components/ui/progress";
 import { 
   TrendingUp, 
   Globe, 
@@ -22,11 +23,47 @@ import {
   Play,
   Volume2,
   Camera,
-  Mic
+  Mic,
+  Eye,
+  Clock,
+  Award,
+  Target,
+  Flame,
+  BookOpen,
+  Palette,
+  ShoppingBag,
+  MessageCircle,
+  BarChart3,
+  Activity,
+  Rocket,
+  Trophy,
+  Crown,
+  Diamond,
+  Lightbulb,
+  Compass,
+  Search,
+  Filter,
+  ThumbsUp,
+  Download,
+  ExternalLink,
+  Bookmark,
+  TrendingDown
 } from "lucide-react";
 
 export default function CulturalTrends() {
   const [selectedTrend, setSelectedTrend] = useState("viral-fashion");
+  const [selectedRegion, setSelectedRegion] = useState("global");
+  const [searchQuery, setSearchQuery] = useState("");
+  const [activeTab, setActiveTab] = useState("trends");
+  const [liveViewers, setLiveViewers] = useState(24579);
+
+  // Simulate real-time data updates
+  useEffect(() => {
+    const interval = setInterval(() => {
+      setLiveViewers(prev => prev + Math.floor(Math.random() * 20) - 10);
+    }, 3000);
+    return () => clearInterval(interval);
+  }, []);
 
   const culturalTrends = [
     {
@@ -159,21 +196,236 @@ export default function CulturalTrends() {
     }
   ];
 
+  const trendPredictions = [
+    {
+      id: "ai-generated-fashion",
+      title: "AI-Generated Fashion",
+      confidence: 94,
+      timeframe: "Next 6 months",
+      impact: "Revolutionary",
+      description: "AI tools creating personalized fashion designs will explode",
+      earlySignals: ["#AIFashion rising 340%", "Major brands investing", "Gen Z adoption 78%"],
+      riskLevel: "Low",
+      investmentPotential: "High"
+    },
+    {
+      id: "climate-conscious-luxury",
+      title: "Climate Luxury Movement",
+      confidence: 89,
+      timeframe: "Next 3 months",
+      impact: "Major",
+      description: "Luxury brands pivoting to sustainable materials",
+      earlySignals: ["Sustainability searches +290%", "Celeb endorsements", "Policy changes"],
+      riskLevel: "Medium",
+      investmentPotential: "Very High"
+    },
+    {
+      id: "virtual-fashion-shows",
+      title: "Metaverse Fashion Weeks",
+      confidence: 82,
+      timeframe: "Next 9 months",
+      impact: "Transformative",
+      description: "Fashion weeks moving to virtual reality platforms",
+      earlySignals: ["VR platform growth", "Digital fashion sales", "Tech partnerships"],
+      riskLevel: "High",
+      investmentPotential: "Medium"
+    }
+  ];
+
+  const regionalTrends = [
+    {
+      region: "North America",
+      topTrend: "Sustainable Streetwear",
+      growth: "+156%",
+      uniqueFeatures: ["Thrift flipping", "Local brand support", "Minimalist aesthetics"],
+      keyInfluencers: ["@sustainablestyle", "@thriftqueen", "@minimalistfashion"],
+      averageAge: 24,
+      genderSplit: "62% Female, 35% Male, 3% Non-binary"
+    },
+    {
+      region: "Europe",
+      topTrend: "Neo-Gothic Revival",
+      growth: "+203%",
+      uniqueFeatures: ["Dark romantic", "Vintage luxury", "Artisanal crafts"],
+      keyInfluencers: ["@darkacademia_eu", "@gothicromance", "@vintage_luxury"],
+      averageAge: 27,
+      genderSplit: "58% Female, 39% Male, 3% Non-binary"
+    },
+    {
+      region: "Asia-Pacific",
+      topTrend: "Tech-Wear Fusion",
+      growth: "+278%",
+      uniqueFeatures: ["Smart fabrics", "LED integration", "Cyberpunk aesthetics"],
+      keyInfluencers: ["@techwear_tokyo", "@cyberfashion", "@smart_style"],
+      averageAge: 22,
+      genderSplit: "45% Female, 52% Male, 3% Non-binary"
+    }
+  ];
+
+  const trendAnalytics = {
+    totalEngagement: "847M",
+    growthRate: "+234%",
+    activeCreators: "2.4M",
+    brandPartnerships: "15.8K",
+    avgViralTime: "4.2 hours",
+    conversionRate: "12.7%"
+  };
+
+  const emergingSubcultures = [
+    {
+      name: "Solarpunk Fashion",
+      description: "Optimistic climate-future aesthetics",
+      keyElements: ["Living accessories", "Solar panels", "Organic shapes"],
+      platforms: ["Instagram", "Reddit", "Discord"],
+      growth: "+445%",
+      community: "287K",
+      ageGroup: "18-26",
+      geography: "Global, strong in California"
+    },
+    {
+      name: "Neo-Traditionalism",
+      description: "Modern take on cultural heritage clothing",
+      keyElements: ["Traditional cuts", "Modern materials", "Cultural fusion"],
+      platforms: ["TikTok", "Pinterest", "YouTube"],
+      growth: "+189%",
+      community: "532K",
+      ageGroup: "22-35",
+      geography: "Strong in urban areas"
+    },
+    {
+      name: "Digital Nomad Couture",
+      description: "High-fashion meets remote work lifestyle",
+      keyElements: ["Wrinkle-free luxury", "Multi-function pieces", "Travel optimization"],
+      platforms: ["LinkedIn", "Instagram", "Twitter"],
+      growth: "+167%",
+      community: "401K",
+      ageGroup: "25-40",
+      geography: "International, Asia-heavy"
+    }
+  ];
+
   const currentTrend = culturalTrends.find(trend => trend.id === selectedTrend);
 
   return (
     <div className="min-h-screen bg-gray-50 py-8">
       <div className="container mx-auto px-4">
-        {/* Header */}
-        <div className="mb-8 text-center">
-          <h1 className="text-4xl font-bold text-gray-900 mb-4">Cultural Fashion Trends</h1>
-          <p className="text-lg text-gray-600 max-w-2xl mx-auto">
-            Discover and participate in the latest fashion movements from social media, gaming, music, and pop culture.
-          </p>
+        {/* Enhanced Header with Real-time Stats */}
+        <div className="mb-8">
+          <div className="text-center mb-6">
+            <h1 className="text-5xl font-bold text-gray-900 mb-4">
+              Cultural Fashion Trends
+              <span className="inline-block ml-3">
+                <Badge className="bg-red-500 text-white animate-pulse">
+                  LIVE
+                </Badge>
+              </span>
+            </h1>
+            <p className="text-lg text-gray-600 max-w-3xl mx-auto mb-6">
+              Real-time cultural fashion intelligence powered by AI analysis of 500M+ social media posts, 
+              celebrity sightings, runway shows, and street style across 195 countries.
+            </p>
+          </div>
+
+          {/* Real-time Global Stats Bar */}
+          <div className="bg-white rounded-xl shadow-lg p-6 mb-8">
+            <div className="grid grid-cols-2 md:grid-cols-6 gap-4 text-center">
+              <div>
+                <div className="text-2xl font-bold text-green-600">{liveViewers.toLocaleString()}</div>
+                <div className="text-sm text-gray-600 flex items-center justify-center">
+                  <Eye className="h-3 w-3 mr-1" />
+                  Live Viewers
+                </div>
+              </div>
+              <div>
+                <div className="text-2xl font-bold text-blue-600">{trendAnalytics.totalEngagement}</div>
+                <div className="text-sm text-gray-600 flex items-center justify-center">
+                  <Heart className="h-3 w-3 mr-1" />
+                  Total Engagement
+                </div>
+              </div>
+              <div>
+                <div className="text-2xl font-bold text-purple-600">{trendAnalytics.growthRate}</div>
+                <div className="text-sm text-gray-600 flex items-center justify-center">
+                  <TrendingUp className="h-3 w-3 mr-1" />
+                  Growth Rate
+                </div>
+              </div>
+              <div>
+                <div className="text-2xl font-bold text-orange-600">{trendAnalytics.activeCreators}</div>
+                <div className="text-sm text-gray-600 flex items-center justify-center">
+                  <Users className="h-3 w-3 mr-1" />
+                  Active Creators
+                </div>
+              </div>
+              <div>
+                <div className="text-2xl font-bold text-pink-600">{trendAnalytics.avgViralTime}</div>
+                <div className="text-sm text-gray-600 flex items-center justify-center">
+                  <Clock className="h-3 w-3 mr-1" />
+                  Avg Viral Time
+                </div>
+              </div>
+              <div>
+                <div className="text-2xl font-bold text-teal-600">{trendAnalytics.conversionRate}</div>
+                <div className="text-sm text-gray-600 flex items-center justify-center">
+                  <Target className="h-3 w-3 mr-1" />
+                  Conversion Rate
+                </div>
+              </div>
+            </div>
+          </div>
+
+          {/* Enhanced Search and Filter Bar */}
+          <div className="bg-white rounded-xl shadow-lg p-4">
+            <div className="flex flex-col md:flex-row gap-4 items-center">
+              <div className="flex-1 relative">
+                <Search className="absolute left-3 top-1/2 transform -translate-y-1/2 h-4 w-4 text-gray-400" />
+                <Input
+                  placeholder="Search trends, influencers, hashtags, or brands..."
+                  value={searchQuery}
+                  onChange={(e) => setSearchQuery(e.target.value)}
+                  className="pl-10 bg-gray-50 border-gray-200"
+                />
+              </div>
+              <Button variant="outline" className="min-w-fit">
+                <Filter className="h-4 w-4 mr-2" />
+                Advanced Filters
+              </Button>
+              <Button className="bg-black text-white min-w-fit">
+                <Rocket className="h-4 w-4 mr-2" />
+                Trend Radar
+              </Button>
+            </div>
+          </div>
         </div>
 
-        {/* Trending Dashboard */}
-        <div className="grid grid-cols-1 lg:grid-cols-4 gap-6 mb-8">
+        {/* Enhanced Navigation Tabs */}
+        <Tabs value={activeTab} onValueChange={setActiveTab} className="mb-8">
+          <TabsList className="grid w-full grid-cols-5 bg-white shadow-lg rounded-xl p-1">
+            <TabsTrigger value="trends" className="flex items-center gap-2">
+              <TrendingUp className="h-4 w-4" />
+              Live Trends
+            </TabsTrigger>
+            <TabsTrigger value="predictions" className="flex items-center gap-2">
+              <Lightbulb className="h-4 w-4" />
+              Predictions
+            </TabsTrigger>
+            <TabsTrigger value="regions" className="flex items-center gap-2">
+              <Globe className="h-4 w-4" />
+              Regional Insights
+            </TabsTrigger>
+            <TabsTrigger value="subcultures" className="flex items-center gap-2">
+              <Compass className="h-4 w-4" />
+              Emerging Scenes
+            </TabsTrigger>
+            <TabsTrigger value="analytics" className="flex items-center gap-2">
+              <BarChart3 className="h-4 w-4" />
+              Deep Analytics
+            </TabsTrigger>
+          </TabsList>
+
+          {/* Live Trends Tab */}
+          <TabsContent value="trends">
+            <div className="grid grid-cols-1 lg:grid-cols-4 gap-6 mb-8">
           <Card className="lg:col-span-1">
             <CardHeader>
               <CardTitle className="flex items-center">
@@ -266,16 +518,355 @@ export default function CulturalTrends() {
                 </>
               )}
             </CardContent>
-          </Card>
-        </div>
+            </Card>
+            </div>
+          </TabsContent>
 
-        {/* Viral Challenges */}
+          {/* Trend Predictions Tab */}
+          <TabsContent value="predictions">
+            <Card className="mb-8">
+              <CardHeader>
+                <CardTitle className="flex items-center">
+                  <Lightbulb className="h-5 w-5 mr-2 text-yellow-500" />
+                  AI-Powered Trend Predictions
+                  <Badge className="ml-3 bg-yellow-100 text-yellow-700">Beta</Badge>
+                </CardTitle>
+                <p className="text-gray-600">
+                  Leveraging machine learning to predict the next big fashion movements before they go viral.
+                </p>
+              </CardHeader>
+              <CardContent>
+                <div className="space-y-6">
+                  {trendPredictions.map((prediction) => (
+                    <Card key={prediction.id} className="border-l-4 border-l-yellow-400">
+                      <CardContent className="p-6">
+                        <div className="flex items-start justify-between mb-4">
+                          <div className="flex-1">
+                            <h3 className="text-xl font-bold mb-2">{prediction.title}</h3>
+                            <p className="text-gray-600 mb-3">{prediction.description}</p>
+                            <div className="grid grid-cols-2 md:grid-cols-4 gap-4 text-sm">
+                              <div>
+                                <span className="text-gray-500">Confidence:</span>
+                                <div className="flex items-center mt-1">
+                                  <Progress value={prediction.confidence} className="flex-1 h-2" />
+                                  <span className="ml-2 font-bold text-green-600">{prediction.confidence}%</span>
+                                </div>
+                              </div>
+                              <div>
+                                <span className="text-gray-500">Timeframe:</span>
+                                <div className="font-medium">{prediction.timeframe}</div>
+                              </div>
+                              <div>
+                                <span className="text-gray-500">Impact:</span>
+                                <Badge className="bg-red-100 text-red-700">{prediction.impact}</Badge>
+                              </div>
+                              <div>
+                                <span className="text-gray-500">Investment:</span>
+                                <Badge className="bg-green-100 text-green-700">{prediction.investmentPotential}</Badge>
+                              </div>
+                            </div>
+                          </div>
+                          <div className="text-right">
+                            <Badge variant="outline" className="mb-2">
+                              {prediction.riskLevel} Risk
+                            </Badge>
+                          </div>
+                        </div>
+                        
+                        <div className="bg-gray-50 rounded-lg p-4">
+                          <h4 className="font-medium text-gray-700 mb-2">Early Signals Detected:</h4>
+                          <div className="flex flex-wrap gap-2">
+                            {prediction.earlySignals.map((signal, index) => (
+                              <Badge key={index} variant="outline" className="text-xs">
+                                ✓ {signal}
+                              </Badge>
+                            ))}
+                          </div>
+                        </div>
+
+                        <div className="flex gap-3 mt-4">
+                          <Button className="bg-black text-white">
+                            <Bookmark className="h-4 w-4 mr-2" />
+                            Watch Trend
+                          </Button>
+                          <Button variant="outline">
+                            <Download className="h-4 w-4 mr-2" />
+                            Download Report
+                          </Button>
+                          <Button variant="outline">
+                            <ExternalLink className="h-4 w-4 mr-2" />
+                            Deep Dive
+                          </Button>
+                        </div>
+                      </CardContent>
+                    </Card>
+                  ))}
+                </div>
+              </CardContent>
+            </Card>
+          </TabsContent>
+
+          {/* Regional Insights Tab */}
+          <TabsContent value="regions">
+            <Card className="mb-8">
+              <CardHeader>
+                <CardTitle className="flex items-center">
+                  <Globe className="h-5 w-5 mr-2 text-blue-500" />
+                  Global Regional Fashion Intelligence
+                </CardTitle>
+                <p className="text-gray-600">
+                  Discover how fashion trends evolve differently across global markets and cultures.
+                </p>
+              </CardHeader>
+              <CardContent>
+                <div className="grid gap-6 md:grid-cols-3">
+                  {regionalTrends.map((region) => (
+                    <Card key={region.region} className="overflow-hidden">
+                      <div className="bg-gradient-to-r from-blue-600 to-purple-600 text-white p-4">
+                        <div className="flex items-center justify-between mb-2">
+                          <h3 className="font-bold text-lg">{region.region}</h3>
+                          <Badge className="bg-white/20 text-white">
+                            {region.growth}
+                          </Badge>
+                        </div>
+                        <p className="text-white/90 font-medium">{region.topTrend}</p>
+                      </div>
+                      
+                      <CardContent className="p-4 space-y-4">
+                        <div>
+                          <h4 className="font-medium text-gray-700 mb-2">Unique Features:</h4>
+                          <div className="flex flex-wrap gap-1">
+                            {region.uniqueFeatures.map((feature, i) => (
+                              <Badge key={i} variant="outline" className="text-xs">
+                                {feature}
+                              </Badge>
+                            ))}
+                          </div>
+                        </div>
+
+                        <div>
+                          <h4 className="font-medium text-gray-700 mb-2">Key Influencers:</h4>
+                          <div className="space-y-1">
+                            {region.keyInfluencers.map((influencer, i) => (
+                              <div key={i} className="text-sm text-blue-600 cursor-pointer hover:underline">
+                                {influencer}
+                              </div>
+                            ))}
+                          </div>
+                        </div>
+
+                        <div className="grid grid-cols-2 gap-3 text-sm">
+                          <div>
+                            <span className="text-gray-500">Avg Age:</span>
+                            <div className="font-medium">{region.averageAge} years</div>
+                          </div>
+                          <div>
+                            <span className="text-gray-500">Demographics:</span>
+                            <div className="text-xs text-gray-600">{region.genderSplit}</div>
+                          </div>
+                        </div>
+
+                        <Button variant="outline" className="w-full">
+                          <MapPin className="h-4 w-4 mr-2" />
+                          Explore {region.region}
+                        </Button>
+                      </CardContent>
+                    </Card>
+                  ))}
+                </div>
+              </CardContent>
+            </Card>
+          </TabsContent>
+
+          {/* Emerging Subcultures Tab */}
+          <TabsContent value="subcultures">
+            <Card className="mb-8">
+              <CardHeader>
+                <CardTitle className="flex items-center">
+                  <Compass className="h-5 w-5 mr-2 text-purple-500" />
+                  Emerging Fashion Subcultures
+                  <Badge className="ml-3 bg-purple-100 text-purple-700">Underground</Badge>
+                </CardTitle>
+                <p className="text-gray-600">
+                  Discover the next generation of fashion movements before they hit the mainstream.
+                </p>
+              </CardHeader>
+              <CardContent>
+                <div className="space-y-6">
+                  {emergingSubcultures.map((subculture, index) => (
+                    <Card key={index} className="border-l-4 border-l-purple-400">
+                      <CardContent className="p-6">
+                        <div className="grid grid-cols-1 lg:grid-cols-3 gap-6">
+                          <div className="lg:col-span-2">
+                            <div className="flex items-start justify-between mb-4">
+                              <div>
+                                <h3 className="text-xl font-bold mb-2">{subculture.name}</h3>
+                                <p className="text-gray-600 mb-3">{subculture.description}</p>
+                              </div>
+                              <Badge className="bg-green-100 text-green-700">
+                                {subculture.growth}
+                              </Badge>
+                            </div>
+
+                            <div className="space-y-3">
+                              <div>
+                                <span className="text-sm font-medium text-gray-700">Key Elements:</span>
+                                <div className="flex flex-wrap gap-1 mt-1">
+                                  {subculture.keyElements.map((element, i) => (
+                                    <Badge key={i} variant="outline" className="text-xs">
+                                      {element}
+                                    </Badge>
+                                  ))}
+                                </div>
+                              </div>
+
+                              <div>
+                                <span className="text-sm font-medium text-gray-700">Active Platforms:</span>
+                                <div className="flex flex-wrap gap-1 mt-1">
+                                  {subculture.platforms.map((platform, i) => (
+                                    <Badge key={i} className="bg-blue-100 text-blue-700 text-xs">
+                                      {platform}
+                                    </Badge>
+                                  ))}
+                                </div>
+                              </div>
+                            </div>
+                          </div>
+
+                          <div className="bg-gray-50 rounded-lg p-4 space-y-3">
+                            <div className="text-center">
+                              <div className="text-2xl font-bold text-purple-600">{subculture.community}</div>
+                              <div className="text-sm text-gray-600">Community Size</div>
+                            </div>
+                            
+                            <div className="space-y-2 text-sm">
+                              <div className="flex justify-between">
+                                <span className="text-gray-600">Age Group:</span>
+                                <span className="font-medium">{subculture.ageGroup}</span>
+                              </div>
+                              <div className="flex justify-between">
+                                <span className="text-gray-600">Geography:</span>
+                                <span className="font-medium text-xs">{subculture.geography}</span>
+                              </div>
+                            </div>
+
+                            <Button className="w-full bg-purple-600 text-white">
+                              <Users className="h-4 w-4 mr-2" />
+                              Join Community
+                            </Button>
+                          </div>
+                        </div>
+                      </CardContent>
+                    </Card>
+                  ))}
+                </div>
+              </CardContent>
+            </Card>
+          </TabsContent>
+
+          {/* Deep Analytics Tab */}
+          <TabsContent value="analytics">
+            <div className="grid gap-6 mb-8">
+              {/* Trend Velocity Chart */}
+              <Card>
+                <CardHeader>
+                  <CardTitle className="flex items-center">
+                    <Activity className="h-5 w-5 mr-2 text-green-500" />
+                    Real-Time Trend Velocity
+                  </CardTitle>
+                </CardHeader>
+                <CardContent>
+                  <div className="bg-gray-50 rounded-lg p-6 text-center">
+                    <div className="text-6xl mb-4">📊</div>
+                    <h3 className="text-xl font-semibold mb-2">Advanced Analytics Dashboard</h3>
+                    <p className="text-gray-600 mb-4">
+                      Track trend acceleration, viral coefficients, and predictive modeling in real-time
+                    </p>
+                    <div className="grid grid-cols-2 md:grid-cols-4 gap-4 mt-6">
+                      <div className="bg-white rounded-lg p-3">
+                        <div className="text-lg font-bold text-green-600">847</div>
+                        <div className="text-xs text-gray-600">Trends Tracked</div>
+                      </div>
+                      <div className="bg-white rounded-lg p-3">
+                        <div className="text-lg font-bold text-blue-600">23.4M</div>
+                        <div className="text-xs text-gray-600">Data Points</div>
+                      </div>
+                      <div className="bg-white rounded-lg p-3">
+                        <div className="text-lg font-bold text-purple-600">98.7%</div>
+                        <div className="text-xs text-gray-600">Accuracy Rate</div>
+                      </div>
+                      <div className="bg-white rounded-lg p-3">
+                        <div className="text-lg font-bold text-orange-600">4.2s</div>
+                        <div className="text-xs text-gray-600">Update Speed</div>
+                      </div>
+                    </div>
+                    <Button className="mt-4 bg-black text-white">
+                      <BarChart3 className="h-4 w-4 mr-2" />
+                      Open Full Analytics
+                    </Button>
+                  </div>
+                </CardContent>
+              </Card>
+
+              {/* Engagement Heatmap */}
+              <Card>
+                <CardHeader>
+                  <CardTitle className="flex items-center">
+                    <Flame className="h-5 w-5 mr-2 text-red-500" />
+                    Global Engagement Heatmap
+                  </CardTitle>
+                </CardHeader>
+                <CardContent>
+                  <div className="bg-gradient-to-r from-blue-100 to-purple-100 rounded-lg p-6">
+                    <div className="grid grid-cols-3 gap-6">
+                      <div className="text-center">
+                        <div className="text-3xl mb-2">🌍</div>
+                        <div className="text-sm font-medium">Global Hotspots</div>
+                        <div className="text-xs text-gray-600">195 countries tracked</div>
+                      </div>
+                      <div className="text-center">
+                        <div className="text-3xl mb-2">🔥</div>
+                        <div className="text-sm font-medium">Viral Zones</div>
+                        <div className="text-xs text-gray-600">Real-time monitoring</div>
+                      </div>
+                      <div className="text-center">
+                        <div className="text-3xl mb-2">📱</div>
+                        <div className="text-sm font-medium">Platform Analysis</div>
+                        <div className="text-xs text-gray-600">Cross-platform insights</div>
+                      </div>
+                    </div>
+                  </div>
+                </CardContent>
+              </Card>
+            </div>
+          </TabsContent>
+        </Tabs>
+
+        {/* Enhanced Viral Challenges Section */}
         <Card className="mb-8">
           <CardHeader>
-            <CardTitle className="flex items-center">
-              <Zap className="h-5 w-5 mr-2" />
-              Viral Fashion Challenges
+            <CardTitle className="flex items-center justify-between">
+              <div className="flex items-center">
+                <Zap className="h-5 w-5 mr-2 text-yellow-500" />
+                Viral Fashion Challenges
+                <Badge className="ml-3 bg-red-100 text-red-700 animate-pulse">
+                  Live Updates
+                </Badge>
+              </div>
+              <div className="flex items-center gap-3">
+                <Button variant="outline" size="sm">
+                  <Trophy className="h-4 w-4 mr-2" />
+                  Leaderboard
+                </Button>
+                <Button className="bg-black text-white" size="sm">
+                  <Camera className="h-4 w-4 mr-2" />
+                  Create Challenge
+                </Button>
+              </div>
             </CardTitle>
+            <p className="text-gray-600">
+              Join millions creating viral fashion content. Track real-time engagement and discover trending challenges.
+            </p>
           </CardHeader>
           <CardContent>
             <div className="grid gap-6 md:grid-cols-3">
@@ -331,9 +922,18 @@ export default function CulturalTrends() {
                       </div>
                     </div>
                     
-                    <Button className="w-full mt-4">
-                      Join Challenge
-                    </Button>
+                    <div className="flex gap-2 mt-4">
+                      <Button className="flex-1 bg-black text-white">
+                        <Play className="h-4 w-4 mr-2" />
+                        Join Challenge
+                      </Button>
+                      <Button variant="outline" size="sm">
+                        <Eye className="h-4 w-4" />
+                      </Button>
+                      <Button variant="outline" size="sm">
+                        <Share2 className="h-4 w-4" />
+                      </Button>
+                    </div>
                   </CardContent>
                 </Card>
               ))}
@@ -341,13 +941,25 @@ export default function CulturalTrends() {
           </CardContent>
         </Card>
 
-        {/* Cultural Movements */}
+        {/* Enhanced Cultural Movements Section */}
         <Card>
           <CardHeader>
-            <CardTitle className="flex items-center">
-              <Globe className="h-5 w-5 mr-2" />
-              Cultural Fashion Movements
+            <CardTitle className="flex items-center justify-between">
+              <div className="flex items-center">
+                <Globe className="h-5 w-5 mr-2 text-blue-500" />
+                Cultural Fashion Movements
+                <Badge className="ml-3 bg-blue-100 text-blue-700">
+                  Historical Analysis
+                </Badge>
+              </div>
+              <Button variant="outline" size="sm">
+                <BookOpen className="h-4 w-4 mr-2" />
+                Movement Timeline
+              </Button>
             </CardTitle>
+            <p className="text-gray-600">
+              Explore how cultural shifts drive fashion evolution and create lasting aesthetic movements.
+            </p>
           </CardHeader>
           <CardContent>
             <div className="grid gap-6 md:grid-cols-3">
@@ -400,12 +1012,111 @@ export default function CulturalTrends() {
                       </div>
                     </div>
                     
-                    <Button variant="outline" className="w-full mt-4">
-                      Explore Movement
-                    </Button>
+                    <div className="flex gap-2 mt-4">
+                      <Button variant="outline" className="flex-1">
+                        <Compass className="h-4 w-4 mr-2" />
+                        Explore Movement
+                      </Button>
+                      <Button variant="outline" size="sm">
+                        <ShoppingBag className="h-4 w-4" />
+                      </Button>
+                      <Button variant="outline" size="sm">
+                        <Bookmark className="h-4 w-4" />
+                      </Button>
+                    </div>
                   </CardContent>
                 </Card>
               ))}
+            </div>
+          </CardContent>
+        </Card>
+
+        {/* AI Fashion Oracle Section */}
+        <Card className="mb-8 bg-gradient-to-r from-purple-50 to-blue-50">
+          <CardHeader>
+            <CardTitle className="flex items-center">
+              <Diamond className="h-5 w-5 mr-2 text-purple-500" />
+              AI Fashion Oracle
+              <Badge className="ml-3 bg-purple-100 text-purple-700">Premium</Badge>
+            </CardTitle>
+            <p className="text-gray-600">
+              Get personalized trend predictions and cultural insights powered by advanced AI analysis.
+            </p>
+          </CardHeader>
+          <CardContent>
+            <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
+              <Card className="text-center p-6">
+                <Crown className="h-12 w-12 mx-auto mb-4 text-gold-500" />
+                <h3 className="font-bold mb-2">Personal Trend DNA</h3>
+                <p className="text-sm text-gray-600 mb-4">
+                  AI analyzes your style to predict what trends you'll love
+                </p>
+                <Button className="w-full bg-purple-600 text-white">
+                  Discover My DNA
+                </Button>
+              </Card>
+
+              <Card className="text-center p-6">
+                <Rocket className="h-12 w-12 mx-auto mb-4 text-blue-500" />
+                <h3 className="font-bold mb-2">Trend Time Machine</h3>
+                <p className="text-sm text-gray-600 mb-4">
+                  See how current trends will evolve over the next 2 years
+                </p>
+                <Button className="w-full bg-blue-600 text-white">
+                  Time Travel
+                </Button>
+              </Card>
+
+              <Card className="text-center p-6">
+                <Target className="h-12 w-12 mx-auto mb-4 text-green-500" />
+                <h3 className="font-bold mb-2">Viral Prediction Engine</h3>
+                <p className="text-sm text-gray-600 mb-4">
+                  AI calculates viral potential of fashion content
+                </p>
+                <Button className="w-full bg-green-600 text-white">
+                  Analyze Content
+                </Button>
+              </Card>
+            </div>
+          </CardContent>
+        </Card>
+
+        {/* Global Trend Network */}
+        <Card className="bg-gradient-to-r from-gray-900 to-black text-white">
+          <CardHeader>
+            <CardTitle className="flex items-center">
+              <Activity className="h-5 w-5 mr-2" />
+              Global Fashion Intelligence Network
+            </CardTitle>
+            <p className="text-gray-300">
+              Real-time data from fashion capitals, runway shows, street style, and social media worldwide.
+            </p>
+          </CardHeader>
+          <CardContent>
+            <div className="grid grid-cols-2 md:grid-cols-4 gap-6 text-center">
+              <div>
+                <div className="text-3xl font-bold text-yellow-400">500M+</div>
+                <div className="text-sm text-gray-300">Posts Analyzed Daily</div>
+              </div>
+              <div>
+                <div className="text-3xl font-bold text-blue-400">195</div>
+                <div className="text-sm text-gray-300">Countries Monitored</div>
+              </div>
+              <div>
+                <div className="text-3xl font-bold text-green-400">50K+</div>
+                <div className="text-sm text-gray-300">Influencers Tracked</div>
+              </div>
+              <div>
+                <div className="text-3xl font-bold text-purple-400">24/7</div>
+                <div className="text-sm text-gray-300">Real-time Updates</div>
+              </div>
+            </div>
+            
+            <div className="mt-6 text-center">
+              <Button className="bg-white text-black hover:bg-gray-100">
+                <Globe className="h-4 w-4 mr-2" />
+                Explore Global Network
+              </Button>
             </div>
           </CardContent>
         </Card>
