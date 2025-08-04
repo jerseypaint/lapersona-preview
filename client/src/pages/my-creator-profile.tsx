@@ -23,7 +23,10 @@ import {
   ChevronUp, ChevronDown, PlayCircle, Radio, Megaphone, Mic,
   FileText, Hash, AtSign, AlertCircle, ArrowUpRight,
   Lightbulb, TrendingDown, Bookmark, Download, RefreshCw,
-  ChevronLeft, Play
+  ChevronLeft, Play, Scissors, Wand2, Scan, Layers, Wind,
+  Smartphone, Monitor, MapPin, Thermometer, Cloudy, Sun,
+  Zap as Lightning, Fingerprint, QrCode, Gauge, Cpu,
+  Network, Sparkle, Rainbow, Shuffle, Filter, Search
 } from "lucide-react";
 import { motion } from "framer-motion";
 
@@ -523,6 +526,517 @@ export default function MyCreatorProfile() {
                 <div className="mt-2 flex items-center gap-1">
                   {[1,2,3,4,5].map((i) => (
                     <div key={i} className={`h-1 w-5 rounded ${i <= 4 ? 'bg-black' : 'bg-gray-200'}`} />
+                  ))}
+                </div>
+              </CardContent>
+            </Card>
+          </div>
+
+          {/* Fashion AI Features Section */}
+          <div className="mt-8 bg-gradient-to-r from-purple-50 via-pink-50 to-blue-50 p-6 rounded-xl border-2 border-black">
+            <div className="flex items-center justify-between mb-6">
+              <div>
+                <h3 className="text-xl font-bold text-black mb-2">Fashion AI Studio</h3>
+                <p className="text-gray-600">Cutting-edge tools for creators and style enthusiasts</p>
+              </div>
+              <Badge className="bg-gradient-to-r from-purple-500 to-pink-500 text-white px-3 py-1">
+                <Cpu className="h-3 w-3 mr-1" />
+                AI Powered
+              </Badge>
+            </div>
+
+            <div className="grid grid-cols-2 md:grid-cols-4 gap-4">
+              {/* Virtual Try-On */}
+              <Card className="bg-white border-2 border-black hover:shadow-lg transition-all group cursor-pointer">
+                <CardContent className="p-4 text-center">
+                  <div className="bg-gradient-to-br from-blue-500 to-purple-500 rounded-full p-3 w-12 h-12 mx-auto mb-3 group-hover:scale-110 transition-transform">
+                    <Monitor className="h-6 w-6 text-white" />
+                  </div>
+                  <h4 className="font-bold text-sm mb-1">Virtual Try-On</h4>
+                  <p className="text-xs text-gray-600">See how outfits look on you</p>
+                </CardContent>
+              </Card>
+
+              {/* AI Style Assistant */}
+              <Card className="bg-white border-2 border-black hover:shadow-lg transition-all group cursor-pointer">
+                <CardContent className="p-4 text-center">
+                  <div className="bg-gradient-to-br from-pink-500 to-red-500 rounded-full p-3 w-12 h-12 mx-auto mb-3 group-hover:scale-110 transition-transform">
+                    <Wand2 className="h-6 w-6 text-white" />
+                  </div>
+                  <h4 className="font-bold text-sm mb-1">AI Stylist</h4>
+                  <p className="text-xs text-gray-600">Personal styling recommendations</p>
+                </CardContent>
+              </Card>
+
+              {/* Outfit Scanner */}
+              <Card className="bg-white border-2 border-black hover:shadow-lg transition-all group cursor-pointer">
+                <CardContent className="p-4 text-center">
+                  <div className="bg-gradient-to-br from-green-500 to-teal-500 rounded-full p-3 w-12 h-12 mx-auto mb-3 group-hover:scale-110 transition-transform">
+                    <Scan className="h-6 w-6 text-white" />
+                  </div>
+                  <h4 className="font-bold text-sm mb-1">Outfit Scanner</h4>
+                  <p className="text-xs text-gray-600">Identify & shop any look</p>
+                </CardContent>
+              </Card>
+
+              {/* Color Palette Generator */}
+              <Card className="bg-white border-2 border-black hover:shadow-lg transition-all group cursor-pointer">
+                <CardContent className="p-4 text-center">
+                  <div className="bg-gradient-to-br from-yellow-500 to-orange-500 rounded-full p-3 w-12 h-12 mx-auto mb-3 group-hover:scale-110 transition-transform">
+                    <Palette className="h-6 w-6 text-white" />
+                  </div>
+                  <h4 className="font-bold text-sm mb-1">Color Harmony</h4>
+                  <p className="text-xs text-gray-600">Perfect color combinations</p>
+                </CardContent>
+              </Card>
+            </div>
+
+            {/* Quick Actions */}
+            <div className="mt-6 flex flex-wrap gap-3">
+              <Button className="bg-gradient-to-r from-purple-500 to-pink-500 hover:from-purple-600 hover:to-pink-600 text-white border-0">
+                <Camera className="h-4 w-4 mr-2" />
+                Start Fashion Shoot
+              </Button>
+              <Button variant="outline" className="border-2 border-black hover:bg-gray-50">
+                <QrCode className="h-4 w-4 mr-2" />
+                QR Style Share
+              </Button>
+              <Button variant="outline" className="border-2 border-black hover:bg-gray-50">
+                <Layers className="h-4 w-4 mr-2" />
+                Layer Looks
+              </Button>
+              <Button variant="outline" className="border-2 border-black hover:bg-gray-50">
+                <Lightning className="h-4 w-4 mr-2" />
+                Trend Pulse
+              </Button>
+            </div>
+          </div>
+
+          {/* Interactive Fashion Features */}
+          <div className="mt-6 grid grid-cols-1 md:grid-cols-2 gap-6">
+            {/* Weather-Based Styling */}
+            <Card className="bg-white border-2 border-black hover:shadow-lg transition-all">
+              <CardHeader className="pb-3">
+                <div className="flex items-center justify-between">
+                  <CardTitle className="text-lg flex items-center gap-2">
+                    <Thermometer className="h-5 w-5 text-blue-500" />
+                    Smart Weather Styling
+                  </CardTitle>
+                  <Badge className="bg-blue-100 text-blue-700 text-xs">Live</Badge>
+                </div>
+              </CardHeader>
+              <CardContent>
+                <div className="space-y-3">
+                  <div className="flex items-center justify-between p-3 bg-blue-50 rounded-lg">
+                    <div className="flex items-center gap-3">
+                      <Sun className="h-6 w-6 text-yellow-500" />
+                      <div>
+                        <p className="font-medium text-sm">Today: 72°F Sunny</p>
+                        <p className="text-xs text-gray-600">Perfect for light layers</p>
+                      </div>
+                    </div>
+                    <Button size="sm" className="bg-blue-500 hover:bg-blue-600 text-white">
+                      Get Outfit
+                    </Button>
+                  </div>
+                  <div className="grid grid-cols-3 gap-2 text-center">
+                    <div className="p-2 bg-gray-50 rounded">
+                      <Shirt className="h-4 w-4 mx-auto mb-1 text-gray-600" />
+                      <p className="text-xs text-gray-600">Light Top</p>
+                    </div>
+                    <div className="p-2 bg-gray-50 rounded">
+                      <Package className="h-4 w-4 mx-auto mb-1 text-gray-600" />
+                      <p className="text-xs text-gray-600">Denim</p>
+                    </div>
+                    <div className="p-2 bg-gray-50 rounded">
+                      <Shield className="h-4 w-4 mx-auto mb-1 text-gray-600" />
+                      <p className="text-xs text-gray-600">Sneakers</p>
+                    </div>
+                  </div>
+                </div>
+              </CardContent>
+            </Card>
+
+            {/* Body Type & Style Analysis */}
+            <Card className="bg-white border-2 border-black hover:shadow-lg transition-all">
+              <CardHeader className="pb-3">
+                <div className="flex items-center justify-between">
+                  <CardTitle className="text-lg flex items-center gap-2">
+                    <Fingerprint className="h-5 w-5 text-purple-500" />
+                    Personal Style DNA
+                  </CardTitle>
+                  <Badge className="bg-purple-100 text-purple-700 text-xs">AI Analysis</Badge>
+                </div>
+              </CardHeader>
+              <CardContent>
+                <div className="space-y-3">
+                  <div className="grid grid-cols-2 gap-3">
+                    <div className="text-center p-3 bg-purple-50 rounded-lg">
+                      <p className="text-sm font-medium text-purple-700">Body Type</p>
+                      <p className="text-xs text-gray-600 mt-1">Hourglass</p>
+                    </div>
+                    <div className="text-center p-3 bg-pink-50 rounded-lg">
+                      <p className="text-sm font-medium text-pink-700">Style Profile</p>
+                      <p className="text-xs text-gray-600 mt-1">Chic Minimalist</p>
+                    </div>
+                  </div>
+                  <div className="space-y-2">
+                    <div className="flex justify-between items-center">
+                      <span className="text-xs text-gray-600">Classic</span>
+                      <div className="flex-1 mx-2 h-2 bg-gray-200 rounded-full">
+                        <div className="h-2 bg-purple-500 rounded-full" style={{width: '85%'}}></div>
+                      </div>
+                      <span className="text-xs font-medium">85%</span>
+                    </div>
+                    <div className="flex justify-between items-center">
+                      <span className="text-xs text-gray-600">Trendy</span>
+                      <div className="flex-1 mx-2 h-2 bg-gray-200 rounded-full">
+                        <div className="h-2 bg-pink-500 rounded-full" style={{width: '72%'}}></div>
+                      </div>
+                      <span className="text-xs font-medium">72%</span>
+                    </div>
+                    <div className="flex justify-between items-center">
+                      <span className="text-xs text-gray-600">Bohemian</span>
+                      <div className="flex-1 mx-2 h-2 bg-gray-200 rounded-full">
+                        <div className="h-2 bg-blue-500 rounded-full" style={{width: '45%'}}></div>
+                      </div>
+                      <span className="text-xs font-medium">45%</span>
+                    </div>
+                  </div>
+                </div>
+              </CardContent>
+            </Card>
+          </div>
+
+          {/* Real-Time Fashion Trends */}
+          <div className="mt-6">
+            <Card className="bg-white border-2 border-black">
+              <CardHeader>
+                <div className="flex items-center justify-between">
+                  <CardTitle className="text-xl flex items-center gap-2">
+                    <TrendingUp className="h-5 w-5 text-green-500" />
+                    Live Fashion Trends
+                  </CardTitle>
+                  <div className="flex gap-2">
+                    <Badge className="bg-green-100 text-green-700 text-xs">Real-time</Badge>
+                    <Button size="sm" variant="outline" className="border-black">
+                      <RefreshCw className="h-3 w-3 mr-1" />
+                      Refresh
+                    </Button>
+                  </div>
+                </div>
+              </CardHeader>
+              <CardContent>
+                <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
+                  {/* Trending Now */}
+                  <div>
+                    <h4 className="font-semibold text-sm mb-3 flex items-center gap-2">
+                      <Flame className="h-4 w-4 text-red-500" />
+                      Trending Now
+                    </h4>
+                    <div className="space-y-2">
+                      {['Oversized Blazers', 'Chunky Gold Jewelry', 'Wide-Leg Trousers', 'Statement Earrings'].map((trend, i) => (
+                        <div key={i} className="flex items-center justify-between p-2 bg-gray-50 rounded">
+                          <span className="text-sm">{trend}</span>
+                          <Badge className="bg-red-500 text-white text-xs">+{12 + i * 3}%</Badge>
+                        </div>
+                      ))}
+                    </div>
+                  </div>
+
+                  {/* Color of the Week */}
+                  <div>
+                    <h4 className="font-semibold text-sm mb-3 flex items-center gap-2">
+                      <Rainbow className="h-4 w-4 text-purple-500" />
+                      Color Spotlight
+                    </h4>
+                    <div className="space-y-2">
+                      <div className="p-3 bg-gradient-to-r from-emerald-100 to-teal-100 rounded-lg border border-emerald-200">
+                        <div className="flex items-center gap-3">
+                          <div className="w-8 h-8 bg-emerald-500 rounded-full"></div>
+                          <div>
+                            <p className="font-medium text-sm">Emerald Green</p>
+                            <p className="text-xs text-gray-600">Color of the week</p>
+                          </div>
+                        </div>
+                      </div>
+                      <div className="grid grid-cols-4 gap-2">
+                        {['#10B981', '#F59E0B', '#8B5CF6', '#EF4444'].map((color, i) => (
+                          <div key={i} className="aspect-square rounded-lg" style={{backgroundColor: color}}></div>
+                        ))}
+                      </div>
+                    </div>
+                  </div>
+
+                  {/* Celebrity Influence */}
+                  <div>
+                    <h4 className="font-semibold text-sm mb-3 flex items-center gap-2">
+                      <Star className="h-4 w-4 text-yellow-500" />
+                      Celebrity Impact
+                    </h4>
+                    <div className="space-y-2">
+                      {[
+                        {name: 'Zendaya', item: 'Vintage Band Tee', impact: '+45%'},
+                        {name: 'Harry Styles', item: 'Pearl Necklace', impact: '+38%'},
+                        {name: 'Bella Hadid', item: 'Low-Rise Jeans', impact: '+29%'}
+                      ].map((celeb, i) => (
+                        <div key={i} className="flex items-center justify-between p-2 bg-yellow-50 rounded">
+                          <div>
+                            <p className="text-sm font-medium">{celeb.name}</p>
+                            <p className="text-xs text-gray-600">{celeb.item}</p>
+                          </div>
+                          <Badge className="bg-yellow-500 text-white text-xs">{celeb.impact}</Badge>
+                        </div>
+                      ))}
+                    </div>
+                  </div>
+                </div>
+              </CardContent>
+            </Card>
+          </div>
+
+          {/* Virtual Closet & Fashion Challenges */}
+          <div className="mt-6 grid grid-cols-1 lg:grid-cols-2 gap-6">
+            {/* Virtual Closet Management */}
+            <Card className="bg-white border-2 border-black">
+              <CardHeader>
+                <div className="flex items-center justify-between">
+                  <CardTitle className="text-xl flex items-center gap-2">
+                    <Package className="h-5 w-5 text-indigo-500" />
+                    Virtual Closet
+                  </CardTitle>
+                  <Badge className="bg-indigo-100 text-indigo-700 text-xs">342 Items</Badge>
+                </div>
+              </CardHeader>
+              <CardContent>
+                <div className="space-y-4">
+                  {/* Closet Categories */}
+                  <div className="grid grid-cols-4 gap-2">
+                    {[
+                      {name: 'Tops', count: 87, icon: Shirt, color: 'bg-blue-500'},
+                      {name: 'Bottoms', count: 45, icon: Package, color: 'bg-green-500'},
+                      {name: 'Shoes', count: 32, icon: Shield, color: 'bg-purple-500'},
+                      {name: 'Accessories', count: 178, icon: Watch, color: 'bg-pink-500'}
+                    ].map((category, i) => (
+                      <div key={i} className="text-center p-3 bg-gray-50 rounded-lg hover:bg-gray-100 cursor-pointer transition-colors">
+                        <div className={`${category.color} rounded-full p-2 w-8 h-8 mx-auto mb-2 flex items-center justify-center`}>
+                          <category.icon className="h-4 w-4 text-white" />
+                        </div>
+                        <p className="text-xs font-medium">{category.name}</p>
+                        <p className="text-xs text-gray-500">{category.count}</p>
+                      </div>
+                    ))}
+                  </div>
+
+                  {/* Quick Outfit Generator */}
+                  <div className="bg-gradient-to-r from-indigo-50 to-purple-50 p-4 rounded-lg border border-indigo-200">
+                    <div className="flex items-center justify-between mb-3">
+                      <h4 className="font-semibold text-sm">Smart Outfit Generator</h4>
+                      <Button size="sm" className="bg-indigo-500 hover:bg-indigo-600 text-white">
+                        <Shuffle className="h-3 w-3 mr-1" />
+                        Generate
+                      </Button>
+                    </div>
+                    <div className="grid grid-cols-3 gap-2">
+                      <div className="bg-white p-2 rounded text-center">
+                        <div className="w-8 h-8 bg-gray-200 rounded mx-auto mb-1"></div>
+                        <p className="text-xs text-gray-600">Silk Blouse</p>
+                      </div>
+                      <div className="bg-white p-2 rounded text-center">
+                        <div className="w-8 h-8 bg-gray-200 rounded mx-auto mb-1"></div>
+                        <p className="text-xs text-gray-600">High Waist Jeans</p>
+                      </div>
+                      <div className="bg-white p-2 rounded text-center">
+                        <div className="w-8 h-8 bg-gray-200 rounded mx-auto mb-1"></div>
+                        <p className="text-xs text-gray-600">Ankle Boots</p>
+                      </div>
+                    </div>
+                  </div>
+
+                  {/* Quick Actions */}
+                  <div className="flex gap-2">
+                    <Button size="sm" variant="outline" className="border-black flex-1">
+                      <Plus className="h-3 w-3 mr-1" />
+                      Add Item
+                    </Button>
+                    <Button size="sm" variant="outline" className="border-black flex-1">
+                      <Search className="h-3 w-3 mr-1" />
+                      Browse
+                    </Button>
+                  </div>
+                </div>
+              </CardContent>
+            </Card>
+
+            {/* Fashion Challenges */}
+            <Card className="bg-white border-2 border-black">
+              <CardHeader>
+                <div className="flex items-center justify-between">
+                  <CardTitle className="text-xl flex items-center gap-2">
+                    <Trophy className="h-5 w-5 text-yellow-500" />
+                    Active Challenges
+                  </CardTitle>
+                  <Badge className="bg-yellow-100 text-yellow-700 text-xs">3 Active</Badge>
+                </div>
+              </CardHeader>
+              <CardContent>
+                <div className="space-y-4">
+                  {/* Challenge List */}
+                  {[
+                    {
+                      name: 'Sustainable Style Week',
+                      description: 'Create 7 outfits using only eco-friendly pieces',
+                      progress: 4,
+                      total: 7,
+                      reward: '500 ULTRA tokens',
+                      color: 'bg-green-500',
+                      deadline: '3 days left'
+                    },
+                    {
+                      name: 'Vintage Revival',
+                      description: 'Style modern looks with vintage accessories',
+                      progress: 2,
+                      total: 5,
+                      reward: '300 ULTRA tokens',
+                      color: 'bg-purple-500',
+                      deadline: '1 week left'
+                    },
+                    {
+                      name: 'Color Clash Master',
+                      description: 'Create bold looks with unexpected color combinations',
+                      progress: 1,
+                      total: 3,
+                      reward: '200 ULTRA tokens',
+                      color: 'bg-pink-500',
+                      deadline: '5 days left'
+                    }
+                  ].map((challenge, i) => (
+                    <div key={i} className="p-3 bg-gray-50 rounded-lg">
+                      <div className="flex items-start justify-between mb-2">
+                        <div>
+                          <h4 className="font-semibold text-sm">{challenge.name}</h4>
+                          <p className="text-xs text-gray-600 mb-2">{challenge.description}</p>
+                        </div>
+                        <Badge className="bg-yellow-500 text-white text-xs">{challenge.reward}</Badge>
+                      </div>
+                      
+                      <div className="space-y-2">
+                        <div className="flex justify-between items-center">
+                          <span className="text-xs text-gray-600">Progress: {challenge.progress}/{challenge.total}</span>
+                          <span className="text-xs text-gray-500">{challenge.deadline}</span>
+                        </div>
+                        <div className="w-full bg-gray-200 rounded-full h-2">
+                          <div 
+                            className={`${challenge.color} h-2 rounded-full`} 
+                            style={{width: `${(challenge.progress / challenge.total) * 100}%`}}
+                          ></div>
+                        </div>
+                      </div>
+                    </div>
+                  ))}
+
+                  {/* Join New Challenge */}
+                  <Button className="w-full bg-gradient-to-r from-yellow-500 to-orange-500 hover:from-yellow-600 hover:to-orange-600 text-white">
+                    <Plus className="h-4 w-4 mr-2" />
+                    Join New Challenge
+                  </Button>
+                </div>
+              </CardContent>
+            </Card>
+          </div>
+
+          {/* Fashion Discovery & Social Feed */}
+          <div className="mt-6">
+            <Card className="bg-white border-2 border-black">
+              <CardHeader>
+                <div className="flex items-center justify-between">
+                  <CardTitle className="text-xl flex items-center gap-2">
+                    <Eye className="h-5 w-5 text-blue-500" />
+                    Fashion Discovery Feed
+                  </CardTitle>
+                  <div className="flex gap-2">
+                    <Button size="sm" variant="outline" className="border-black">
+                      <Filter className="h-3 w-3 mr-1" />
+                      Filter
+                    </Button>
+                    <Button size="sm" variant="outline" className="border-black">
+                      <Bookmark className="h-3 w-3 mr-1" />
+                      Saved
+                    </Button>
+                  </div>
+                </div>
+              </CardHeader>
+              <CardContent>
+                <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-4">
+                  {[
+                    {
+                      creator: '@fashionista_maya',
+                      image: '/api/placeholder/200/250',
+                      title: 'Layered Fall Look',
+                      tags: ['Autumn', 'Layers', 'Casual'],
+                      likes: 234,
+                      saves: 45
+                    },
+                    {
+                      creator: '@stylegenius',
+                      image: '/api/placeholder/200/250',
+                      title: 'Business Chic',
+                      tags: ['Professional', 'Modern', 'Power'],
+                      likes: 189,
+                      saves: 67
+                    },
+                    {
+                      creator: '@vintage_vibes',
+                      image: '/api/placeholder/200/250',
+                      title: 'Retro Romance',
+                      tags: ['Vintage', 'Romantic', 'Soft'],
+                      likes: 156,
+                      saves: 32
+                    },
+                    {
+                      creator: '@street_style_star',
+                      image: '/api/placeholder/200/250',
+                      title: 'Urban Edge',
+                      tags: ['Streetwear', 'Bold', 'Urban'],
+                      likes: 298,
+                      saves: 78
+                    }
+                  ].map((look, i) => (
+                    <div key={i} className="group cursor-pointer">
+                      <div className="relative overflow-hidden rounded-lg mb-3">
+                        <img 
+                          src={look.image} 
+                          alt={look.title}
+                          className="w-full h-48 object-cover group-hover:scale-105 transition-transform duration-300"
+                        />
+                        <div className="absolute inset-0 bg-black/0 group-hover:bg-black/20 transition-all">
+                          <div className="absolute top-2 right-2 bg-white/90 rounded-full p-1.5 opacity-0 group-hover:opacity-100 transition-opacity">
+                            <Bookmark className="h-3 w-3 text-gray-700" />
+                          </div>
+                        </div>
+                      </div>
+                      <div>
+                        <p className="font-medium text-sm mb-1">{look.title}</p>
+                        <p className="text-xs text-gray-600 mb-2">{look.creator}</p>
+                        <div className="flex flex-wrap gap-1 mb-2">
+                          {look.tags.map((tag, j) => (
+                            <Badge key={j} className="bg-gray-100 text-gray-700 text-xs">{tag}</Badge>
+                          ))}
+                        </div>
+                        <div className="flex items-center justify-between text-xs text-gray-500">
+                          <div className="flex items-center gap-3">
+                            <span className="flex items-center gap-1">
+                              <Heart className="h-3 w-3" />
+                              {look.likes}
+                            </span>
+                            <span className="flex items-center gap-1">
+                              <Bookmark className="h-3 w-3" />
+                              {look.saves}
+                            </span>
+                          </div>
+                        </div>
+                      </div>
+                    </div>
                   ))}
                 </div>
               </CardContent>
