@@ -809,60 +809,72 @@ export default function ThreeDFashionStudio() {
               <div className="grid grid-cols-2 md:grid-cols-4 lg:grid-cols-6 gap-4">
                 <div 
                   className="h-20 flex flex-col items-center justify-center border border-gray-300 rounded-lg hover:border-black hover:bg-gray-50 cursor-pointer transition-colors"
-                  onClick={() => toast({
+                  onMouseDown={() => toast({
                     title: "LAPERSONA Advanced Color Laboratory",
-                    description: "Professional color matching system with Pantone integration, seasonal palette analysis, trend-based color recommendations, and accessibility compliance checking for inclusive design."
+                    description: "Launching professional color matching system with Pantone integration, seasonal palette analysis, trend-based color recommendations, and accessibility compliance checking. Features include: real-time color extraction from images, advanced color harmony generator, seasonal trend forecasting, brand color palette development, color accessibility validator, fabric dye matching, and comprehensive color theory learning modules with interactive tutorials."
                   })}
+                  role="button"
+                  tabIndex={0}
                 >
                   <Palette className="h-6 w-6 mb-1" />
                   <span className="text-xs font-medium">Color Lab</span>
                 </div>
                 <div 
                   className="h-20 flex flex-col items-center justify-center border border-gray-300 rounded-lg hover:border-black hover:bg-gray-50 cursor-pointer transition-colors"
-                  onClick={() => toast({
+                  onMouseDown={() => toast({
                     title: "LAPERSONA Fabric Physics Simulator",
-                    description: "Advanced fabric simulation with realistic draping, stretch analysis, wear testing, and environmental condition modeling for accurate material behavior prediction."
+                    description: "Advanced fabric simulation with realistic draping, stretch analysis, wear testing, and environmental condition modeling for accurate material behavior prediction. Interactive learning includes: fabric weight analysis, stretch and recovery testing, drape coefficient calculation, wind resistance modeling, moisture absorption simulation, and comprehensive textile engineering courses with hands-on experiments."
                   })}
+                  role="button"
+                  tabIndex={0}
                 >
                   <Wind className="h-6 w-6 mb-1" />
                   <span className="text-xs font-medium">Fabric Physics</span>
                 </div>
                 <div 
                   className="h-20 flex flex-col items-center justify-center border border-gray-300 rounded-lg hover:border-black hover:bg-gray-50 cursor-pointer transition-colors"
-                  onClick={() => toast({
+                  onMouseDown={() => toast({
                     title: "LAPERSONA Size Grading System",
-                    description: "Automated size grading with international standard compliance, fit optimization across body types, and custom size chart generation with detailed measurement specifications."
+                    description: "Automated size grading with international standard compliance, fit optimization across body types, and custom size chart generation with detailed measurement specifications. Educational modules include: anthropometric data analysis, international sizing standards comparison, grade rule development, fit model selection, technical drawing creation, and comprehensive pattern making courses with industry certifications."
                   })}
+                  role="button"
+                  tabIndex={0}
                 >
                   <Ruler className="h-6 w-6 mb-1" />
                   <span className="text-xs font-medium">Size Grading</span>
                 </div>
                 <div 
                   className="h-20 flex flex-col items-center justify-center border border-gray-300 rounded-lg hover:border-black hover:bg-gray-50 cursor-pointer transition-colors"
-                  onClick={() => toast({
+                  onMouseDown={() => toast({
                     title: "LAPERSONA Pattern Generation",
-                    description: "AI-powered pattern creation with seam optimization, fabric waste minimization, and automated technical drawings. Includes grading, markers, and cutting instructions."
+                    description: "AI-powered pattern creation with seam optimization, fabric waste minimization, and automated technical drawings. Includes grading, markers, and cutting instructions. Learning pathway features: pattern drafting fundamentals, advanced draping techniques, digital pattern software training, sustainable design principles, zero-waste pattern making, and comprehensive fashion construction masterclasses with expert guidance."
                   })}
+                  role="button"
+                  tabIndex={0}
                 >
                   <Scissors className="h-6 w-6 mb-1" />
                   <span className="text-xs font-medium">Pattern Maker</span>
                 </div>
                 <div 
                   className="h-20 flex flex-col items-center justify-center border border-gray-300 rounded-lg hover:border-black hover:bg-gray-50 cursor-pointer transition-colors"
-                  onClick={() => toast({
+                  onMouseDown={() => toast({
                     title: "LAPERSONA Quality Assurance Suite",
-                    description: "Comprehensive quality control with defect detection, measurement verification, color accuracy testing, and production compliance monitoring with detailed reporting."
+                    description: "Comprehensive quality control with defect detection, measurement verification, color accuracy testing, and production compliance monitoring with detailed reporting. Professional training includes: textile testing methodologies, international quality standards, inspection protocols, defect classification systems, statistical quality control, and certified quality management programs with industry recognition."
                   })}
+                  role="button"
+                  tabIndex={0}
                 >
                   <Award className="h-6 w-6 mb-1" />
                   <span className="text-xs font-medium">QA Suite</span>
                 </div>
                 <div 
                   className="h-20 flex flex-col items-center justify-center border border-gray-300 rounded-lg hover:border-black hover:bg-gray-50 cursor-pointer transition-colors"
-                  onClick={() => toast({
+                  onMouseDown={() => toast({
                     title: "LAPERSONA Sustainability Tracker",
-                    description: "Environmental impact analysis with carbon footprint calculation, sustainable material recommendations, circular design principles, and ethical manufacturing partner verification."
+                    description: "Environmental impact analysis with carbon footprint calculation, sustainable material recommendations, circular design principles, and ethical manufacturing partner verification. Educational resources include: life cycle assessment training, sustainable materials database, circular economy principles, ethical sourcing guidelines, environmental impact calculators, and comprehensive sustainability certification programs with global recognition."
                   })}
+                  role="button"
+                  tabIndex={0}
                 >
                   <Droplets className="h-6 w-6 mb-1" />
                   <span className="text-xs font-medium">Sustainability</span>
