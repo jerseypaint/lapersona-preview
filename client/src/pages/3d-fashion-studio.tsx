@@ -681,8 +681,10 @@ export default function ThreeDFashionStudio() {
                     className="w-full bg-black text-white hover:bg-gray-800 px-4 py-3 rounded-md text-sm font-medium cursor-pointer flex items-center justify-center"
                     onMouseDown={(e) => {
                       console.log("Generate Designs button clicked!");
+                      console.log("Current showDesignOptions state:", showDesignOptions);
                       e.preventDefault();
                       setShowDesignOptions(!showDesignOptions);
+                      console.log("Setting showDesignOptions to:", !showDesignOptions);
                     }}
                     role="button"
                     tabIndex={0}
@@ -700,14 +702,14 @@ export default function ThreeDFashionStudio() {
                   
                   {/* Design Generation Options Panel */}
                   {showDesignOptions && (
-                    <div className="mt-4 p-4 border-2 border-black rounded-lg bg-white">
+                    <div className="mt-4 p-6 border-4 border-black rounded-lg bg-white shadow-2xl">
                       <div className="flex justify-between items-center mb-4">
-                        <h3 className="text-lg font-bold text-black">LAPERSONA AI Fashion Generator</h3>
+                        <h3 className="text-xl font-bold text-black">🎨 LAPERSONA AI Fashion Generator</h3>
                         <button 
                           onClick={() => setShowDesignOptions(false)}
-                          className="p-1 hover:bg-gray-100 rounded"
+                          className="p-2 hover:bg-gray-100 rounded-full border border-gray-300"
                         >
-                          <X className="h-4 w-4" />
+                          <X className="h-5 w-5" />
                         </button>
                       </div>
                       <p className="text-sm text-gray-600 mb-4">
