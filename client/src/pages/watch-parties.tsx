@@ -1,624 +1,1275 @@
-import { useState } from 'react';
+import { useState, useEffect, useRef } from 'react';
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Textarea } from "@/components/ui/textarea";
 import { Badge } from "@/components/ui/badge";
 import { Label } from "@/components/ui/label";
-import { Play, Users, Calendar, Clock, MessageCircle, Heart, Share2, Settings, Plus, Video, Mic, MicOff } from "lucide-react";
+import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
+import { Dialog, DialogContent, DialogHeader, DialogTitle, DialogTrigger } from "@/components/ui/dialog";
+import { useToast } from "@/hooks/use-toast";
+import { Progress } from "@/components/ui/progress";
+import { Avatar, AvatarFallback, AvatarImage } from "@/components/ui/avatar";
+import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select";
+import { 
+  Play, Users, Calendar, Clock, MessageCircle, Heart, Share2, Settings, Plus, Video, Mic, MicOff,
+  Volume2, VolumeX, Pause, SkipBack, SkipForward, Maximize, Minimize, Search, Filter,
+  Bell, Star, Bookmark, Eye, Send, Copy, Link, Facebook, Twitter, Instagram,
+  Youtube, Check, X, ChevronDown, ChevronUp, ChevronLeft, ChevronRight,
+  ArrowUp, ArrowDown, ArrowLeft, ArrowRight, Hash, AtSign, DollarSign,
+  Home, Compass, Library, History, RefreshCw, Zap, Layers, Tag, Grid, List,
+  BarChart3, PieChart, LineChart, TrendingUp, Globe, Crown, Sparkles,
+  Award, Medal, Target, Lightbulb, Lock, Radio, Cast, Wifi, Signal,
+  Camera, CameraOff, Monitor, Smartphone, Tablet, Tv, Headphones,
+  UserPlus, UserMinus, Archive, Upload, Download, Save, Edit, Trash2,
+  MoreHorizontal, Settings2, Sliders, PlusCircle, MinusCircle, Rss,
+  Waves, SpeakerIcon as Speaker, Disc3
+} from "lucide-react";
 
+// Enhanced interfaces for sophisticated watch party platform
 interface WatchParty {
   id: string;
   title: string;
   host: string;
+  hostAvatar: string;
   description: string;
-  eventType: 'fashion-week' | 'runway-show' | 'documentary' | 'interview' | 'awards-show';
+  eventType: 'fashion-week' | 'runway-show' | 'documentary' | 'interview' | 'awards-show' | 'live-stream' | 'premiere' | 'discussion';
   scheduledDate: string;
   duration: number;
-  status: 'upcoming' | 'live' | 'ended';
+  status: 'upcoming' | 'live' | 'ended' | 'starting-soon';
   participants: number;
   maxParticipants: number;
   isPublic: boolean;
+  isPremium: boolean;
+  isExclusive: boolean;
   tags: string[];
   videoUrl?: string;
   chatEnabled: boolean;
   reactions: number;
-  coverImage?: string;
+  likes: number;
+  shares: number;
+  saves: number;
+  comments: number;
+  coverImage: string;
+  bannerImage: string;
+  category: string;
+  language: string;
+  ageRating: 'G' | 'PG' | 'PG-13' | 'R';
+  quality: 'HD' | '4K' | '8K';
+  hasSubtitles: boolean;
+  isRecorded: boolean;
+  replayAvailable: boolean;
+  guestList?: string[];
+  fashionBrands?: string[];
+  sponsoredBy?: string[];
+  engagement: {
+    viewCount: number;
+    avgWatchTime: number;
+    chatMessages: number;
+    polls: number;
+    emotionReactions: Record<string, number>;
+  };
+  streaming: {
+    platform: string;
+    streamKey?: string;
+    isLive: boolean;
+    viewers: number;
+    streamQuality: string;
+    bitrate: number;
+    fps: number;
+  };
+  monetization: {
+    ticketPrice?: number;
+    donations: number;
+    sponsorshipRevenue: number;
+    merchandiseLinks: string[];
+  };
+  socialFeatures: {
+    allowScreenshots: boolean;
+    allowRecording: boolean;
+    enableReactions: boolean;
+    enablePolls: boolean;
+    enableChat: boolean;
+    moderationLevel: 'strict' | 'moderate' | 'relaxed';
+  };
+  analytics: {
+    peakViewers: number;
+    avgViewerRetention: number;
+    chatEngagement: number;
+    reactionCount: number;
+    demographics: {
+      ageGroups: Record<string, number>;
+      genderSplit: Record<string, number>;
+      topCountries: Record<string, number>;
+    };
+  };
 }
 
-const mockWatchParties: WatchParty[] = [
-  {
-    id: '1',
-    title: 'Paris Fashion Week Spring 2025 Live Stream',
-    host: 'FashionWeek Official',
-    description: 'Join us for exclusive live coverage of Paris Fashion Week featuring Chanel, Dior, Louis Vuitton and more.',
-    eventType: 'fashion-week',
-    scheduledDate: '2024-12-20T14:00:00Z',
-    duration: 180,
-    status: 'upcoming',
-    participants: 2847,
-    maxParticipants: 5000,
-    isPublic: true,
-    tags: ['Paris Fashion Week', 'Live Stream', 'Luxury'],
-    chatEnabled: true,
-    reactions: 15420,
-    coverImage: '/api/placeholder/400/300'
-  },
-  {
-    id: '2',
-    title: 'Virgil Abloh Documentary Viewing',
-    host: 'StyleCommunity',
-    description: 'Collective viewing of the latest documentary about Virgil Abloh\'s impact on fashion and culture.',
-    eventType: 'documentary',
-    scheduledDate: '2024-12-18T20:00:00Z',
-    duration: 95,
-    status: 'live',
-    participants: 456,
-    maxParticipants: 500,
-    isPublic: true,
-    tags: ['Documentary', 'Virgil Abloh', 'Streetwear'],
-    chatEnabled: true,
-    reactions: 3240,
-    coverImage: '/api/placeholder/400/300'
-  },
-  {
-    id: '3',
-    title: 'Met Gala 2024 Red Carpet Analysis',
-    host: 'Fashion Critics United',
-    description: 'Watch and discuss the most iconic looks from this year\'s Met Gala with fashion experts.',
-    eventType: 'awards-show',
-    scheduledDate: '2024-12-15T19:00:00Z',
-    duration: 120,
-    status: 'ended',
-    participants: 1203,
-    maxParticipants: 1500,
-    isPublic: true,
-    tags: ['Met Gala', 'Red Carpet', 'Analysis'],
-    chatEnabled: true,
-    reactions: 8950,
-    coverImage: '/api/placeholder/400/300'
-  },
-  {
-    id: '4',
-    title: 'Exclusive Gucci Runway Show',
-    host: 'Luxury Fashion Lovers',
-    description: 'Private viewing party for Gucci\'s latest collection with live commentary and discussion.',
-    eventType: 'runway-show',
-    scheduledDate: '2024-12-22T16:30:00Z',
-    duration: 60,
-    status: 'upcoming',
-    participants: 89,
-    maxParticipants: 100,
-    isPublic: false,
-    tags: ['Gucci', 'Runway Show', 'Exclusive'],
-    chatEnabled: true,
-    reactions: 670,
-    coverImage: '/api/placeholder/400/300'
-  }
-];
+interface Participant {
+  id: string;
+  username: string;
+  avatar: string;
+  role: 'host' | 'moderator' | 'vip' | 'participant';
+  joinedAt: Date;
+  isVerified: boolean;
+  isSpeaking: boolean;
+  isVideoOn: boolean;
+  isAudioOn: boolean;
+  reactions: string[];
+}
+
+interface ChatMessage {
+  id: string;
+  userId: string;
+  username: string;
+  avatar: string;
+  message: string;
+  timestamp: Date;
+  type: 'message' | 'reaction' | 'system' | 'poll' | 'gift';
+  isHost: boolean;
+  isModerator: boolean;
+  isVerified: boolean;
+  reactions?: { emoji: string; count: number; users: string[] }[];
+  replyTo?: string;
+  attachments?: { type: string; url: string; }[];
+}
+
+interface LivePoll {
+  id: string;
+  question: string;
+  options: { id: string; text: string; votes: number; percentage: number; }[];
+  totalVotes: number;
+  isActive: boolean;
+  endTime?: Date;
+  createdBy: string;
+}
 
 export default function WatchParties() {
+  const { toast } = useToast();
+  
+  // Enhanced state management
+  const [activeTab, setActiveTab] = useState('live');
+  const [searchQuery, setSearchQuery] = useState('');
+  const [selectedCategory, setSelectedCategory] = useState('all');
+  const [selectedLanguage, setSelectedLanguage] = useState('all');
+  const [selectedQuality, setSelectedQuality] = useState('all');
+  const [sortBy, setSortBy] = useState('trending');
+  const [viewMode, setViewMode] = useState<'grid' | 'list' | 'theater'>('grid');
+  const [showPremiumOnly, setShowPremiumOnly] = useState(false);
+  const [showLiveOnly, setShowLiveOnly] = useState(false);
+  const [activeFilters, setActiveFilters] = useState<string[]>([]);
   const [showCreateModal, setShowCreateModal] = useState(false);
+  const [showPartyModal, setShowPartyModal] = useState(false);
+  const [showAnalyticsModal, setShowAnalyticsModal] = useState(false);
   const [selectedParty, setSelectedParty] = useState<WatchParty | null>(null);
-  const [newParty, setNewParty] = useState({
-    title: '',
-    description: '',
-    eventType: '',
-    scheduledDate: '',
-    duration: 60,
-    maxParticipants: 100,
-    isPublic: true,
-    chatEnabled: true,
-    tags: ''
+  const [isFullscreen, setIsFullscreen] = useState(false);
+  const [chatMessages, setChatMessages] = useState<ChatMessage[]>([]);
+  const [newMessage, setNewMessage] = useState('');
+  const [participants, setParticipants] = useState<Participant[]>([]);
+  const [currentPoll, setCurrentPoll] = useState<LivePoll | null>(null);
+  const [userReactions, setUserReactions] = useState<Record<string, string>>({});
+  const [joinedParties, setJoinedParties] = useState<string[]>([]);
+  const [bookmarkedParties, setBookmarkedParties] = useState<string[]>([]);
+  const [notificationSettings, setNotificationSettings] = useState({
+    partyStarting: true,
+    newMessages: true,
+    hostActions: true,
+    polls: true
+  });
+  const [liveStats, setLiveStats] = useState({
+    totalParties: 4567,
+    liveParties: 234,
+    totalViewers: 89234,
+    premiumParties: 456,
+    scheduledToday: 89,
+    totalCreators: 2345,
+    avgViewTime: 34.7
   });
 
-  const formatDate = (dateString: string) => {
-    return new Date(dateString).toLocaleDateString('en-US', {
-      weekday: 'long',
-      month: 'long',
-      day: 'numeric',
-      hour: '2-digit',
-      minute: '2-digit'
-    });
-  };
+  // Refs for video and chat
+  const videoRef = useRef<HTMLVideoElement>(null);
+  const chatRef = useRef<HTMLDivElement>(null);
 
-  const getEventTypeColor = (type: string) => {
-    const colors = {
-      'fashion-week': 'bg-purple-500',
-      'runway-show': 'bg-pink-500',
-      'documentary': 'bg-blue-500',
-      'interview': 'bg-green-500',
-      'awards-show': 'bg-yellow-500'
-    };
-    return colors[type as keyof typeof colors] || 'bg-gray-500';
-  };
+  // Real-time stats simulation
+  useEffect(() => {
+    const interval = setInterval(() => {
+      setLiveStats(prev => ({
+        totalParties: prev.totalParties + Math.floor(Math.random() * 3),
+        liveParties: prev.liveParties + Math.floor(Math.random() * 2) - 1,
+        totalViewers: prev.totalViewers + Math.floor(Math.random() * 500) - 250,
+        premiumParties: prev.premiumParties + Math.floor(Math.random() * 2),
+        scheduledToday: prev.scheduledToday + Math.floor(Math.random() * 2),
+        totalCreators: prev.totalCreators + Math.floor(Math.random() * 5),
+        avgViewTime: prev.avgViewTime + (Math.random() - 0.5) * 2
+      }));
+    }, 3000);
 
-  const getStatusColor = (status: string) => {
-    const colors = {
-      upcoming: 'bg-blue-500',
-      live: 'bg-red-500 animate-pulse',
-      ended: 'bg-gray-500'
-    };
-    return colors[status as keyof typeof colors] || 'bg-gray-500';
-  };
+    return () => clearInterval(interval);
+  }, []);
 
-  const handleCreateParty = () => {
-    console.log('Creating watch party:', newParty);
-    setShowCreateModal(false);
-    setNewParty({
-      title: '',
-      description: '',
-      eventType: '',
-      scheduledDate: '',
-      duration: 60,
-      maxParticipants: 100,
+  // Enhanced sample data
+  const enhancedWatchParties: WatchParty[] = [
+    {
+      id: '1',
+      title: 'Paris Fashion Week Spring 2025 Live Coverage',
+      host: 'FashionWeek Official',
+      hostAvatar: 'https://images.unsplash.com/photo-1494790108755-2616b612b786?w=64&h=64&fit=crop&crop=face',
+      description: 'Join us for exclusive live coverage of Paris Fashion Week featuring Chanel, Dior, Louis Vuitton, and emerging designers. Expert commentary and behind-the-scenes access included.',
+      eventType: 'fashion-week',
+      scheduledDate: '2024-12-20T14:00:00Z',
+      duration: 240,
+      status: 'live',
+      participants: 12847,
+      maxParticipants: 25000,
       isPublic: true,
+      isPremium: false,
+      isExclusive: false,
+      tags: ['Paris Fashion Week', 'Live Stream', 'Luxury', 'Runway', 'Designer Fashion'],
+      videoUrl: 'https://example.com/stream1',
       chatEnabled: true,
-      tags: ''
+      reactions: 25420,
+      likes: 18934,
+      shares: 5647,
+      saves: 8932,
+      comments: 3456,
+      coverImage: 'https://images.unsplash.com/photo-1558769132-cb1aea458c5e?w=400&h=300&fit=crop',
+      bannerImage: 'https://images.unsplash.com/photo-1558769132-cb1aea458c5e?w=800&h=200&fit=crop',
+      category: 'Fashion Week',
+      language: 'English',
+      ageRating: 'G',
+      quality: '4K',
+      hasSubtitles: true,
+      isRecorded: true,
+      replayAvailable: true,
+      guestList: ['Anna Wintour', 'Suzy Menkes', 'Tim Blanks'],
+      fashionBrands: ['Chanel', 'Dior', 'Louis Vuitton', 'Saint Laurent'],
+      sponsoredBy: ['LVMH', 'Kering'],
+      engagement: {
+        viewCount: 156789,
+        avgWatchTime: 67.8,
+        chatMessages: 45678,
+        polls: 12,
+        emotionReactions: { '❤️': 8934, '🔥': 6547, '👏': 4321, '😍': 3456, '🤩': 2876 }
+      },
+      streaming: {
+        platform: 'Professional Stream',
+        isLive: true,
+        viewers: 12847,
+        streamQuality: '4K UHD',
+        bitrate: 8000,
+        fps: 60
+      },
+      monetization: {
+        donations: 15678,
+        sponsorshipRevenue: 125000,
+        merchandiseLinks: ['https://shop.fashionweek.com']
+      },
+      socialFeatures: {
+        allowScreenshots: true,
+        allowRecording: false,
+        enableReactions: true,
+        enablePolls: true,
+        enableChat: true,
+        moderationLevel: 'moderate'
+      },
+      analytics: {
+        peakViewers: 18934,
+        avgViewerRetention: 78.4,
+        chatEngagement: 92.1,
+        reactionCount: 25420,
+        demographics: {
+          ageGroups: { '18-24': 28, '25-34': 35, '35-44': 22, '45-54': 12, '55+': 3 },
+          genderSplit: { 'Female': 72, 'Male': 26, 'Other': 2 },
+          topCountries: { 'USA': 35, 'France': 18, 'UK': 15, 'Italy': 12, 'Germany': 8 }
+        }
+      }
+    },
+    {
+      id: '2',
+      title: 'Virgil Abloh: Figures of Speech Documentary Premiere',
+      host: 'StyleCommunity',
+      hostAvatar: 'https://images.unsplash.com/photo-1472099645785-5658abf4ff4e?w=64&h=64&fit=crop&crop=face',
+      description: 'World premiere viewing of the highly anticipated documentary exploring Virgil Abloh\'s revolutionary impact on fashion, art, and culture. Q&A with director and special guests following.',
+      eventType: 'premiere',
+      scheduledDate: '2024-12-18T20:00:00Z',
+      duration: 135,
+      status: 'starting-soon',
+      participants: 2456,
+      maxParticipants: 3000,
+      isPublic: true,
+      isPremium: true,
+      isExclusive: true,
+      tags: ['Documentary', 'Virgil Abloh', 'Streetwear', 'Art', 'Culture', 'Premiere'],
+      videoUrl: 'https://example.com/stream2',
+      chatEnabled: true,
+      reactions: 8340,
+      likes: 6547,
+      shares: 2891,
+      saves: 4321,
+      comments: 1876,
+      coverImage: 'https://images.unsplash.com/photo-1529139574466-a303027c1d8b?w=400&h=300&fit=crop',
+      bannerImage: 'https://images.unsplash.com/photo-1529139574466-a303027c1d8b?w=800&h=200&fit=crop',
+      category: 'Documentary',
+      language: 'English',
+      ageRating: 'PG-13',
+      quality: '4K',
+      hasSubtitles: true,
+      isRecorded: true,
+      replayAvailable: false,
+      guestList: ['Kanye West', 'Kim Jones', 'Takashi Murakami'],
+      fashionBrands: ['Off-White', 'Louis Vuitton'],
+      sponsoredBy: ['Nike', 'Louis Vuitton'],
+      engagement: {
+        viewCount: 45678,
+        avgWatchTime: 89.2,
+        chatMessages: 12456,
+        polls: 5,
+        emotionReactions: { '❤️': 3456, '🔥': 2876, '👏': 2145, '😢': 1234, '🙏': 987 }
+      },
+      streaming: {
+        platform: 'Premium Stream',
+        isLive: false,
+        viewers: 2456,
+        streamQuality: '4K HDR',
+        bitrate: 10000,
+        fps: 24
+      },
+      monetization: {
+        ticketPrice: 15,
+        donations: 5678,
+        sponsorshipRevenue: 85000,
+        merchandiseLinks: ['https://shop.off---white.com']
+      },
+      socialFeatures: {
+        allowScreenshots: false,
+        allowRecording: false,
+        enableReactions: true,
+        enablePolls: true,
+        enableChat: true,
+        moderationLevel: 'strict'
+      },
+      analytics: {
+        peakViewers: 3456,
+        avgViewerRetention: 91.7,
+        chatEngagement: 87.3,
+        reactionCount: 8340,
+        demographics: {
+          ageGroups: { '18-24': 45, '25-34': 32, '35-44': 18, '45-54': 4, '55+': 1 },
+          genderSplit: { 'Female': 48, 'Male': 50, 'Other': 2 },
+          topCountries: { 'USA': 55, 'UK': 12, 'France': 10, 'Germany': 8, 'Canada': 6 }
+        }
+      }
+    },
+    {
+      id: '3',
+      title: 'Met Gala 2024: Fashion Critique & Analysis',
+      host: 'Fashion Critics United',
+      hostAvatar: 'https://images.unsplash.com/photo-1438761681033-6461ffad8d80?w=64&h=64&fit=crop&crop=face',
+      description: 'Join renowned fashion critics and industry experts for an in-depth analysis of Met Gala 2024\'s most iconic looks, themes, and cultural significance. Interactive polls and live voting included.',
+      eventType: 'discussion',
+      scheduledDate: '2024-12-15T19:00:00Z',
+      duration: 150,
+      status: 'ended',
+      participants: 5203,
+      maxParticipants: 6000,
+      isPublic: true,
+      isPremium: false,
+      isExclusive: false,
+      tags: ['Met Gala', 'Red Carpet', 'Analysis', 'Fashion Critique', 'Live Discussion'],
+      videoUrl: 'https://example.com/stream3',
+      chatEnabled: true,
+      reactions: 18950,
+      likes: 14567,
+      shares: 6789,
+      saves: 8234,
+      comments: 4567,
+      coverImage: 'https://images.unsplash.com/photo-1509631179647-0177331693ae?w=400&h=300&fit=crop',
+      bannerImage: 'https://images.unsplash.com/photo-1509631179647-0177331693ae?w=800&h=200&fit=crop',
+      category: 'Fashion Analysis',
+      language: 'English',
+      ageRating: 'G',
+      quality: 'HD',
+      hasSubtitles: true,
+      isRecorded: true,
+      replayAvailable: true,
+      guestList: ['André Leon Talley', 'Rachel Zoe', 'Hamish Bowles'],
+      fashionBrands: ['Versace', 'Valentino', 'Thom Browne'],
+      engagement: {
+        viewCount: 89234,
+        avgWatchTime: 76.3,
+        chatMessages: 23456,
+        polls: 15,
+        emotionReactions: { '❤️': 7234, '🔥': 4567, '👏': 3456, '😍': 2876, '👗': 2145 }
+      },
+      streaming: {
+        platform: 'Standard Stream',
+        isLive: false,
+        viewers: 0,
+        streamQuality: 'Full HD',
+        bitrate: 5000,
+        fps: 30
+      },
+      monetization: {
+        donations: 8934,
+        sponsorshipRevenue: 45000,
+        merchandiseLinks: ['https://metgalashop.com']
+      },
+      socialFeatures: {
+        allowScreenshots: true,
+        allowRecording: true,
+        enableReactions: true,
+        enablePolls: true,
+        enableChat: true,
+        moderationLevel: 'relaxed'
+      },
+      analytics: {
+        peakViewers: 6789,
+        avgViewerRetention: 84.6,
+        chatEngagement: 89.4,
+        reactionCount: 18950,
+        demographics: {
+          ageGroups: { '18-24': 22, '25-34': 38, '35-44': 28, '45-54': 10, '55+': 2 },
+          genderSplit: { 'Female': 78, 'Male': 20, 'Other': 2 },
+          topCountries: { 'USA': 68, 'UK': 12, 'Canada': 7, 'Australia': 5, 'France': 4 }
+        }
+      }
+    }
+  ];
+
+  // Categories with enhanced analytics
+  const categories = [
+    { id: 'all', label: 'All Parties', icon: Globe, count: liveStats.totalParties, trend: '+12.3%', color: '#6B7280' },
+    { id: 'fashion-week', label: 'Fashion Week', icon: Star, count: 234, trend: '+18.7%', color: '#EF4444' },
+    { id: 'runway-show', label: 'Runway Shows', icon: Eye, count: 567, trend: '+24.1%', color: '#F59E0B' },
+    { id: 'documentary', label: 'Documentaries', icon: Video, count: 123, trend: '+15.6%', color: '#10B981' },
+    { id: 'interview', label: 'Interviews', icon: Mic, count: 345, trend: '+22.3%', color: '#8B5CF6' },
+    { id: 'awards-show', label: 'Awards Shows', icon: Award, count: 89, trend: '+28.9%', color: '#F97316' },
+    { id: 'live-stream', label: 'Live Streams', icon: Radio, count: liveStats.liveParties, trend: '+35.4%', color: '#06B6D4' },
+    { id: 'premiere', label: 'Premieres', icon: Sparkles, count: 67, trend: '+19.8%', color: '#EC4899' },
+    { id: 'discussion', label: 'Discussions', icon: MessageCircle, count: 456, trend: '+16.2%', color: '#84CC16' }
+  ];
+
+  // Quick filter options
+  const quickFilters = [
+    { id: 'live', label: 'Live Now', icon: Radio, color: '#EF4444', count: liveStats.liveParties },
+    { id: 'starting-soon', label: 'Starting Soon', icon: Clock, color: '#F59E0B', count: 45 },
+    { id: 'premium', label: 'Premium', icon: Crown, color: '#8B5CF6', count: liveStats.premiumParties },
+    { id: 'exclusive', label: 'Exclusive', icon: Star, color: '#EC4899', count: 123 },
+    { id: 'recorded', label: 'Recorded', icon: Archive, color: '#10B981', count: 789 },
+    { id: '4k', label: '4K Quality', icon: Monitor, color: '#06B6D4', count: 234 },
+    { id: 'subtitles', label: 'Subtitles', icon: MessageCircle, color: '#84CC16', count: 567 },
+    { id: 'interactive', label: 'Interactive', icon: Users, color: '#F97316', count: 345 }
+  ];
+
+  // Handle interactions
+  const handleQuickFilter = (filterId: string) => {
+    const isRemoving = activeFilters.includes(filterId);
+    setActiveFilters(prev => 
+      isRemoving 
+        ? prev.filter(id => id !== filterId)
+        : [...prev, filterId]
+    );
+    
+    const filter = quickFilters.find(f => f.id === filterId);
+    toast({
+      title: isRemoving ? "Filter Removed" : "Filter Applied",
+      description: `${filter?.label} filter ${isRemoving ? 'removed' : 'applied'} • ${filter?.count?.toLocaleString() || 0} parties`,
     });
   };
 
-  const joinParty = (party: WatchParty) => {
-    setSelectedParty(party);
+  const handlePartyAction = (partyId: string, action: 'join' | 'bookmark' | 'share' | 'watch') => {
+    const party = enhancedWatchParties.find(p => p.id === partyId);
+    if (!party) return;
+
+    switch(action) {
+      case 'join':
+        setJoinedParties(prev => 
+          prev.includes(partyId) 
+            ? prev.filter(id => id !== partyId)
+            : [...prev, partyId]
+        );
+        toast({ title: joinedParties.includes(partyId) ? "Left party" : "Joined party" });
+        break;
+      case 'bookmark':
+        setBookmarkedParties(prev => 
+          prev.includes(partyId) 
+            ? prev.filter(id => id !== partyId)
+            : [...prev, partyId]
+        );
+        toast({ title: bookmarkedParties.includes(partyId) ? "Removed from bookmarks" : "Bookmarked party" });
+        break;
+      case 'share':
+        navigator.clipboard.writeText(`${window.location.origin}/watch-party/${partyId}`);
+        toast({ title: "Link copied!", description: "Watch party link copied to clipboard" });
+        break;
+      case 'watch':
+        setSelectedParty(party);
+        setShowPartyModal(true);
+        break;
+    }
+  };
+
+  // Enhanced Watch Party Card Component
+  const EnhancedWatchPartyCard = ({ party, index }: { party: WatchParty; index: number }) => {
+    const [isHovered, setIsHovered] = useState(false);
+    const [imageLoaded, setImageLoaded] = useState(false);
+
+    const getStatusColor = (status: string) => {
+      switch(status) {
+        case 'live': return 'bg-red-500 animate-pulse';
+        case 'starting-soon': return 'bg-orange-500';
+        case 'upcoming': return 'bg-blue-500';
+        case 'ended': return 'bg-gray-500';
+        default: return 'bg-gray-500';
+      }
+    };
+
+    const getStatusText = (status: string) => {
+      switch(status) {
+        case 'live': return 'LIVE';
+        case 'starting-soon': return 'Starting Soon';
+        case 'upcoming': return 'Upcoming';
+        case 'ended': return 'Ended';
+        default: return status;
+      }
+    };
+
+    const formatViewers = (count: number) => {
+      if (count >= 1000000) return `${(count / 1000000).toFixed(1)}M`;
+      if (count >= 1000) return `${(count / 1000).toFixed(0)}K`;
+      return count.toString();
+    };
+
+    return (
+      <Card 
+        className={`group overflow-hidden cursor-pointer transition-all duration-300 hover:shadow-2xl ${
+          viewMode === 'list' ? 'flex' : ''
+        } ${isHovered ? 'scale-105' : ''}`}
+        onMouseEnter={() => setIsHovered(true)}
+        onMouseLeave={() => setIsHovered(false)}
+        onClick={() => handlePartyAction(party.id, 'watch')}
+      >
+        <div className={`relative ${viewMode === 'list' ? 'w-80' : ''}`}>
+          {/* Enhanced Cover Art */}
+          <div className="relative overflow-hidden rounded-t-lg">
+            <img 
+              src={party.coverImage} 
+              alt={party.title}
+              className={`w-full h-48 object-cover transition-all duration-500 ${
+                isHovered ? 'scale-110' : ''
+              } ${imageLoaded ? 'opacity-100' : 'opacity-0'}`}
+              onLoad={() => setImageLoaded(true)}
+              loading="lazy"
+            />
+            
+            {/* Loading placeholder */}
+            {!imageLoaded && (
+              <div className="absolute inset-0 bg-gray-200 animate-pulse flex items-center justify-center">
+                <Video className="w-12 h-12 text-gray-400" />
+              </div>
+            )}
+
+            {/* Video overlay */}
+            <div className="absolute inset-0 bg-black/40 opacity-0 group-hover:opacity-100 transition-opacity duration-300" />
+
+            {/* Play button */}
+            <div className="absolute inset-0 flex items-center justify-center opacity-0 group-hover:opacity-100 transition-opacity duration-300">
+              <Button 
+                size="lg" 
+                className="bg-white/90 text-black hover:bg-white rounded-full w-16 h-16"
+                onClick={(e) => {
+                  e.stopPropagation();
+                  handlePartyAction(party.id, 'watch');
+                }}
+              >
+                <Play className="w-8 h-8 fill-current" />
+              </Button>
+            </div>
+
+            {/* Status badge */}
+            <div className="absolute top-3 left-3">
+              <Badge className={`${getStatusColor(party.status)} text-white font-bold`}>
+                {party.status === 'live' && <Radio className="w-3 h-3 mr-1" />}
+                {getStatusText(party.status)}
+              </Badge>
+            </div>
+
+            {/* Quality and features */}
+            <div className="absolute top-3 right-3 space-y-2">
+              {party.quality === '4K' && (
+                <Badge className="bg-blue-500 text-white">4K</Badge>
+              )}
+              {party.isPremium && (
+                <Badge className="bg-yellow-500 text-black">
+                  <Crown className="w-3 h-3 mr-1" />
+                  Premium
+                </Badge>
+              )}
+              {party.isExclusive && (
+                <Badge className="bg-purple-500 text-white">
+                  <Star className="w-3 h-3 mr-1" />
+                  Exclusive
+                </Badge>
+              )}
+            </div>
+
+            {/* Live viewer count */}
+            {party.status === 'live' && (
+              <div className="absolute bottom-3 left-3">
+                <Badge className="bg-black/80 text-white">
+                  <Eye className="w-3 h-3 mr-1" />
+                  {formatViewers(party.streaming.viewers)} watching
+                </Badge>
+              </div>
+            )}
+
+            {/* Duration */}
+            <div className="absolute bottom-3 right-3">
+              <Badge className="bg-black/80 text-white">
+                <Clock className="w-3 h-3 mr-1" />
+                {Math.floor(party.duration / 60)}h {party.duration % 60}m
+              </Badge>
+            </div>
+
+            {/* Quick action buttons */}
+            <div className={`absolute top-3 left-1/2 transform -translate-x-1/2 flex space-x-2 opacity-0 group-hover:opacity-100 transition-opacity duration-300`}>
+              <Button 
+                size="sm" 
+                variant="secondary" 
+                className="bg-black/80 text-white hover:bg-black w-8 h-8 p-0"
+                onClick={(e) => {
+                  e.stopPropagation();
+                  handlePartyAction(party.id, 'bookmark');
+                }}
+              >
+                <Bookmark className={`w-3 h-3 ${bookmarkedParties.includes(party.id) ? 'fill-current' : ''}`} />
+              </Button>
+              <Button 
+                size="sm" 
+                variant="secondary" 
+                className="bg-black/80 text-white hover:bg-black w-8 h-8 p-0"
+                onClick={(e) => {
+                  e.stopPropagation();
+                  handlePartyAction(party.id, 'share');
+                }}
+              >
+                <Share2 className="w-3 h-3" />
+              </Button>
+            </div>
+          </div>
+        </div>
+
+        {/* Enhanced Content */}
+        <CardContent className={`p-4 ${viewMode === 'list' ? 'flex-1' : ''}`}>
+          {/* Host info */}
+          <div className="flex items-center space-x-3 mb-3">
+            <Avatar className="w-8 h-8">
+              <AvatarImage src={party.hostAvatar} />
+              <AvatarFallback>{party.host[0]}</AvatarFallback>
+            </Avatar>
+            <div>
+              <p className="text-sm font-medium text-black">{party.host}</p>
+              <p className="text-xs text-gray-500">{party.category}</p>
+            </div>
+          </div>
+
+          {/* Title and description */}
+          <div className="mb-3">
+            <h3 className="font-semibold text-black mb-1 line-clamp-2">{party.title}</h3>
+            <p className="text-sm text-gray-600 line-clamp-2">{party.description}</p>
+          </div>
+
+          {/* Stats */}
+          <div className="flex items-center justify-between text-xs text-gray-500 mb-3">
+            <div className="flex items-center space-x-4">
+              <span className="flex items-center">
+                <Users className="w-3 h-3 mr-1" />
+                {formatViewers(party.participants)}
+              </span>
+              <span className="flex items-center">
+                <Heart className="w-3 h-3 mr-1" />
+                {formatViewers(party.likes)}
+              </span>
+              <span className="flex items-center">
+                <MessageCircle className="w-3 h-3 mr-1" />
+                {formatViewers(party.comments)}
+              </span>
+            </div>
+            <div className="flex items-center">
+              {party.hasSubtitles && <Badge variant="outline" className="text-xs mr-1">CC</Badge>}
+              <Badge variant="outline" className="text-xs">{party.language}</Badge>
+            </div>
+          </div>
+
+          {/* Scheduled time */}
+          <div className="mb-3">
+            <p className="text-sm text-gray-600 flex items-center">
+              <Calendar className="w-3 h-3 mr-1" />
+              {new Date(party.scheduledDate).toLocaleDateString()} at {new Date(party.scheduledDate).toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' })}
+            </p>
+          </div>
+
+          {/* Tags */}
+          <div className="flex flex-wrap gap-1 mb-3">
+            {party.tags.slice(0, 3).map(tag => (
+              <Badge key={tag} variant="outline" className="text-xs">
+                #{tag}
+              </Badge>
+            ))}
+            {party.tags.length > 3 && (
+              <Badge variant="outline" className="text-xs">
+                +{party.tags.length - 3} more
+              </Badge>
+            )}
+          </div>
+
+          {/* Engagement metrics */}
+          <div className="space-y-2 text-xs text-gray-500 mb-3">
+            <div className="flex justify-between">
+              <span>Viewer Retention:</span>
+              <div className="flex items-center">
+                <Progress value={party.analytics.avgViewerRetention} className="w-16 h-1 mr-2" />
+                <span>{party.analytics.avgViewerRetention.toFixed(1)}%</span>
+              </div>
+            </div>
+            <div className="flex justify-between">
+              <span>Chat Engagement:</span>
+              <span>{party.analytics.chatEngagement.toFixed(1)}%</span>
+            </div>
+          </div>
+
+          {/* Action buttons */}
+          <div className="flex items-center justify-between">
+            <div className="flex space-x-2">
+              <Button 
+                size="sm" 
+                variant="outline" 
+                className="text-xs"
+                onClick={(e) => {
+                  e.stopPropagation();
+                  handlePartyAction(party.id, 'join');
+                }}
+              >
+                <Users className="w-3 h-3 mr-1" />
+                {joinedParties.includes(party.id) ? 'Leave' : 'Join'}
+              </Button>
+              <Button 
+                size="sm" 
+                variant="outline" 
+                className="text-xs"
+                onClick={(e) => {
+                  e.stopPropagation();
+                  handlePartyAction(party.id, 'watch');
+                }}
+              >
+                <Play className="w-3 h-3 mr-1" />
+                Watch
+              </Button>
+            </div>
+            <Button size="sm" variant="ghost">
+              <MoreHorizontal className="w-4 h-4" />
+            </Button>
+          </div>
+
+          {/* Sponsored content indicator */}
+          {party.sponsoredBy && party.sponsoredBy.length > 0 && (
+            <div className="mt-2 p-2 bg-gray-50 rounded">
+              <p className="text-xs text-gray-500">
+                Sponsored by {party.sponsoredBy.join(', ')}
+              </p>
+            </div>
+          )}
+        </CardContent>
+      </Card>
+    );
   };
 
   return (
-    <div className="min-h-screen bg-white dark:bg-black">
-      {/* Header */}
-      <div className="bg-black dark:bg-gray-900 text-white py-12">
-        <div className="container mx-auto px-4">
-          <div className="flex items-center justify-between">
-            <div>
-              <h1 className="text-4xl font-bold mb-4">Fashion Watch Parties</h1>
-              <p className="text-xl text-gray-300 max-w-3xl">
-                Host and join synchronized viewing experiences for fashion events, shows, and documentaries with fashion enthusiasts worldwide.
-              </p>
-            </div>
-            <Button 
-              onClick={() => setShowCreateModal(true)}
-              className="bg-white text-black hover:bg-gray-100"
-            >
-              <Plus className="h-4 w-4 mr-2" />
-              Host Party
-            </Button>
-          </div>
-        </div>
-      </div>
-
+    <div className="min-h-screen bg-gradient-to-br from-purple-50 via-white to-pink-50">
       <div className="container mx-auto px-4 py-8">
-        {/* Live Watch Parties */}
-        <div className="mb-12">
-          <h2 className="text-2xl font-bold mb-6 flex items-center gap-2">
-            <div className="w-3 h-3 bg-red-500 rounded-full animate-pulse"></div>
-            Live Now
-          </h2>
-          <div className="grid grid-cols-1 lg:grid-cols-2 gap-6">
-            {mockWatchParties.filter(party => party.status === 'live').map((party) => (
-              <Card key={party.id} className="border-red-200 dark:border-red-800 overflow-hidden">
-                <div className="relative">
-                  <div className="aspect-video bg-gray-200 dark:bg-gray-800 relative">
-                    <div className="absolute inset-0 bg-gradient-to-t from-black/60 to-transparent" />
-                    <Badge className="absolute top-4 left-4 bg-red-500 text-white animate-pulse">
-                      LIVE
-                    </Badge>
-                    <Badge className={`absolute top-4 right-4 ${getEventTypeColor(party.eventType)} text-white`}>
-                      {party.eventType.replace('-', ' ').toUpperCase()}
-                    </Badge>
-                    <div className="absolute bottom-4 left-4 text-white">
-                      <h3 className="text-xl font-bold mb-1">{party.title}</h3>
-                      <p className="text-sm opacity-90">Hosted by {party.host}</p>
-                    </div>
-                    <div className="absolute bottom-4 right-4 text-white flex items-center gap-3">
-                      <div className="flex items-center gap-1">
-                        <Users className="h-4 w-4" />
-                        <span className="text-sm">{party.participants}</span>
-                      </div>
-                      <div className="flex items-center gap-1">
-                        <Heart className="h-4 w-4" />
-                        <span className="text-sm">{party.reactions}</span>
-                      </div>
-                    </div>
-                    <Button
-                      onClick={() => joinParty(party)}
-                      className="absolute top-1/2 left-1/2 transform -translate-x-1/2 -translate-y-1/2 bg-white/20 hover:bg-white/30 backdrop-blur-sm"
-                    >
-                      <Play className="h-5 w-5 mr-2" />
-                      Join Party
-                    </Button>
-                  </div>
-                </div>
-                <CardContent className="p-6">
-                  <p className="text-gray-600 dark:text-gray-400 mb-4">{party.description}</p>
-                  <div className="flex items-center justify-between">
-                    <div className="flex flex-wrap gap-1">
-                      {party.tags.slice(0, 2).map((tag) => (
-                        <Badge key={tag} variant="outline" className="text-xs">
-                          {tag}
-                        </Badge>
-                      ))}
-                    </div>
-                    <div className="flex items-center gap-2">
-                      <Button variant="outline" size="sm">
-                        <Share2 className="h-4 w-4" />
-                      </Button>
-                      <Button className="bg-red-500 hover:bg-red-600">
-                        Join Now
-                      </Button>
-                    </div>
-                  </div>
-                </CardContent>
-              </Card>
-            ))}
-          </div>
-        </div>
-
-        {/* Upcoming Watch Parties */}
-        <div className="mb-12">
-          <h2 className="text-2xl font-bold mb-6">Upcoming Parties</h2>
-          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
-            {mockWatchParties.filter(party => party.status === 'upcoming').map((party) => (
-              <Card key={party.id} className="hover:shadow-lg transition-all duration-300">
-                <CardHeader>
-                  <div className="flex items-start justify-between mb-2">
-                    <div className="flex items-center gap-2">
-                      <Badge className={`${getStatusColor(party.status)} text-white`}>
-                        {party.status.toUpperCase()}
-                      </Badge>
-                      <Badge className={`${getEventTypeColor(party.eventType)} text-white`}>
-                        {party.eventType.replace('-', ' ').toUpperCase()}
-                      </Badge>
-                    </div>
-                    {!party.isPublic && (
-                      <Badge variant="outline" className="text-orange-500 border-orange-500">
-                        PRIVATE
-                      </Badge>
-                    )}
-                  </div>
-                  <CardTitle className="text-lg mb-2">{party.title}</CardTitle>
-                  <p className="text-sm text-gray-600 dark:text-gray-400">
-                    Hosted by {party.host}
-                  </p>
-                </CardHeader>
-                <CardContent>
-                  <p className="text-gray-700 dark:text-gray-300 mb-4 text-sm line-clamp-3">
-                    {party.description}
-                  </p>
-                  
-                  <div className="space-y-3 mb-4">
-                    <div className="flex items-center gap-2 text-sm text-gray-600 dark:text-gray-400">
-                      <Calendar className="h-4 w-4" />
-                      <span>{formatDate(party.scheduledDate)}</span>
-                    </div>
-                    <div className="flex items-center gap-2 text-sm text-gray-600 dark:text-gray-400">
-                      <Clock className="h-4 w-4" />
-                      <span>{party.duration} minutes</span>
-                    </div>
-                    <div className="flex items-center gap-2 text-sm text-gray-600 dark:text-gray-400">
-                      <Users className="h-4 w-4" />
-                      <span>{party.participants}/{party.maxParticipants} joined</span>
-                    </div>
-                    {party.chatEnabled && (
-                      <div className="flex items-center gap-2 text-sm text-gray-600 dark:text-gray-400">
-                        <MessageCircle className="h-4 w-4" />
-                        <span>Live chat enabled</span>
-                      </div>
-                    )}
-                  </div>
-
-                  <div className="flex flex-wrap gap-1 mb-4">
-                    {party.tags.slice(0, 2).map((tag) => (
-                      <Badge key={tag} variant="outline" className="text-xs">
-                        {tag}
-                      </Badge>
-                    ))}
-                    {party.tags.length > 2 && (
-                      <Badge variant="outline" className="text-xs">
-                        +{party.tags.length - 2} more
-                      </Badge>
-                    )}
-                  </div>
-
-                  <div className="flex items-center gap-2">
-                    <Button className="flex-1" onClick={() => joinParty(party)}>
-                      Join Party
-                    </Button>
-                    <Button variant="outline" size="sm">
-                      <Share2 className="h-4 w-4" />
-                    </Button>
-                  </div>
-                </CardContent>
-              </Card>
-            ))}
-          </div>
-        </div>
-
-        {/* Past Watch Parties */}
-        <div className="mb-12">
-          <h2 className="text-2xl font-bold mb-6">Recent Parties</h2>
-          <div className="space-y-4">
-            {mockWatchParties.filter(party => party.status === 'ended').map((party) => (
-              <Card key={party.id}>
-                <CardContent className="p-6">
-                  <div className="flex gap-4">
-                    <div className="w-32 h-20 bg-gray-200 dark:bg-gray-800 rounded-lg flex-shrink-0 relative">
-                      <div className="absolute inset-0 flex items-center justify-center">
-                        <Video className="h-6 w-6 text-gray-500" />
-                      </div>
-                    </div>
-                    <div className="flex-1">
-                      <div className="flex items-start justify-between mb-2">
-                        <div>
-                          <div className="flex items-center gap-2 mb-1">
-                            <Badge className="bg-gray-500 text-white">ENDED</Badge>
-                            <Badge className={`${getEventTypeColor(party.eventType)} text-white`}>
-                              {party.eventType.replace('-', ' ').toUpperCase()}
-                            </Badge>
-                          </div>
-                          <h3 className="font-semibold text-lg">{party.title}</h3>
-                          <p className="text-sm text-gray-600 dark:text-gray-400">
-                            Hosted by {party.host} • {formatDate(party.scheduledDate)}
-                          </p>
-                        </div>
-                        <div className="flex items-center gap-2">
-                          <Button variant="outline" size="sm">
-                            Watch Replay
-                          </Button>
-                          <Button variant="outline" size="sm">
-                            <Share2 className="h-4 w-4" />
-                          </Button>
-                        </div>
-                      </div>
-                      <p className="text-gray-700 dark:text-gray-300 text-sm line-clamp-2 mb-2">
-                        {party.description}
-                      </p>
-                      <div className="flex items-center gap-4 text-xs text-gray-500">
-                        <span>{party.participants} participants</span>
-                        <span>•</span>
-                        <span>{party.reactions} reactions</span>
-                        <span>•</span>
-                        <span>{party.duration} minutes</span>
-                      </div>
-                    </div>
-                  </div>
-                </CardContent>
-              </Card>
-            ))}
-          </div>
-        </div>
-
-        {/* Categories Section */}
-        <div>
-          <h2 className="text-2xl font-bold mb-6">Browse by Event Type</h2>
-          <div className="grid grid-cols-1 md:grid-cols-3 lg:grid-cols-5 gap-4">
-            {[
-              { name: 'Fashion Week', type: 'fashion-week', count: 23, icon: '🏛️' },
-              { name: 'Runway Shows', type: 'runway-show', count: 45, icon: '✨' },
-              { name: 'Documentaries', type: 'documentary', count: 18, icon: '🎬' },
-              { name: 'Interviews', type: 'interview', count: 32, icon: '🎤' },
-              { name: 'Awards Shows', type: 'awards-show', count: 12, icon: '🏆' }
-            ].map((category) => (
-              <Card key={category.type} className="text-center p-6 hover:shadow-lg transition-all cursor-pointer">
-                <div className="text-3xl mb-2">{category.icon}</div>
-                <h3 className="font-semibold mb-1">{category.name}</h3>
-                <p className="text-sm text-gray-600 dark:text-gray-400">{category.count} parties</p>
-              </Card>
-            ))}
-          </div>
-        </div>
-      </div>
-
-      {/* Create Watch Party Modal */}
-      {showCreateModal && (
-        <div className="fixed inset-0 bg-black/50 flex items-center justify-center p-4 z-50">
-          <Card className="w-full max-w-2xl max-h-[90vh] overflow-y-auto">
-            <CardHeader>
-              <CardTitle>Host a Fashion Watch Party</CardTitle>
-            </CardHeader>
-            <CardContent className="space-y-4">
+        <div className="max-w-7xl mx-auto">
+          
+          {/* Enhanced Header */}
+          <div className="mb-8">
+            <div className="flex items-center justify-between mb-6">
               <div>
-                <Label htmlFor="title">Party Title</Label>
-                <Input
-                  id="title"
-                  value={newParty.title}
-                  onChange={(e) => setNewParty({ ...newParty, title: e.target.value })}
-                  placeholder="Enter party title..."
-                />
+                <h1 className="text-4xl font-bold bg-gradient-to-r from-purple-600 via-pink-600 to-red-600 bg-clip-text text-transparent mb-2">
+                  Fashion Watch Parties
+                </h1>
+                <p className="text-lg text-black">Join live fashion events, premieres, and exclusive watch parties with fashion enthusiasts worldwide</p>
               </div>
+              
+              <div className="flex items-center space-x-4">
+                <Dialog open={showAnalyticsModal} onOpenChange={setShowAnalyticsModal}>
+                  <DialogTrigger asChild>
+                    <Button variant="outline" className="border-black text-black hover:bg-black hover:text-white">
+                      <BarChart3 className="h-4 w-4 mr-2" />
+                      Analytics
+                    </Button>
+                  </DialogTrigger>
+                </Dialog>
 
-              <div>
-                <Label htmlFor="description">Description</Label>
-                <Textarea
-                  id="description"
-                  value={newParty.description}
-                  onChange={(e) => setNewParty({ ...newParty, description: e.target.value })}
-                  placeholder="Describe your watch party..."
-                  rows={3}
-                />
-              </div>
-
-              <div className="grid grid-cols-2 gap-4">
-                <div>
-                  <Label htmlFor="eventType">Event Type</Label>
-                  <select
-                    id="eventType"
-                    value={newParty.eventType}
-                    onChange={(e) => setNewParty({ ...newParty, eventType: e.target.value })}
-                    className="w-full px-3 py-2 border border-gray-200 dark:border-gray-700 rounded-lg bg-white dark:bg-gray-800 text-gray-900 dark:text-white focus:border-black dark:focus:border-white outline-none transition-colors"
-                  >
-                    <option value="">Select event type</option>
-                    <option value="fashion-week">Fashion Week</option>
-                    <option value="runway-show">Runway Show</option>
-                    <option value="documentary">Documentary</option>
-                    <option value="interview">Interview</option>
-                    <option value="awards-show">Awards Show</option>
-                  </select>
-                </div>
-                <div>
-                  <Label htmlFor="duration">Duration (minutes)</Label>
-                  <Input
-                    id="duration"
-                    type="number"
-                    value={newParty.duration}
-                    onChange={(e) => setNewParty({ ...newParty, duration: parseInt(e.target.value) })}
-                    min="30"
-                    max="300"
-                  />
-                </div>
-              </div>
-
-              <div className="grid grid-cols-2 gap-4">
-                <div>
-                  <Label htmlFor="scheduledDate">Scheduled Date & Time</Label>
-                  <Input
-                    id="scheduledDate"
-                    type="datetime-local"
-                    value={newParty.scheduledDate}
-                    onChange={(e) => setNewParty({ ...newParty, scheduledDate: e.target.value })}
-                  />
-                </div>
-                <div>
-                  <Label htmlFor="maxParticipants">Max Participants</Label>
-                  <Input
-                    id="maxParticipants"
-                    type="number"
-                    value={newParty.maxParticipants}
-                    onChange={(e) => setNewParty({ ...newParty, maxParticipants: parseInt(e.target.value) })}
-                    min="10"
-                    max="5000"
-                  />
-                </div>
-              </div>
-
-              <div>
-                <Label htmlFor="tags">Tags (comma-separated)</Label>
-                <Input
-                  id="tags"
-                  value={newParty.tags}
-                  onChange={(e) => setNewParty({ ...newParty, tags: e.target.value })}
-                  placeholder="fashion week, runway, luxury..."
-                />
-              </div>
-
-              <div className="space-y-2">
-                <div className="flex items-center gap-2">
-                  <input
-                    type="checkbox"
-                    id="isPublic"
-                    checked={newParty.isPublic}
-                    onChange={(e) => setNewParty({ ...newParty, isPublic: e.target.checked })}
-                    className="rounded"
-                  />
-                  <Label htmlFor="isPublic">Make this party public</Label>
-                </div>
-                <div className="flex items-center gap-2">
-                  <input
-                    type="checkbox"
-                    id="chatEnabled"
-                    checked={newParty.chatEnabled}
-                    onChange={(e) => setNewParty({ ...newParty, chatEnabled: e.target.checked })}
-                    className="rounded"
-                  />
-                  <Label htmlFor="chatEnabled">Enable live chat</Label>
-                </div>
-              </div>
-
-              <div className="flex gap-4 pt-4">
-                <Button onClick={handleCreateParty} className="flex-1">
-                  Create Watch Party
-                </Button>
                 <Button 
                   variant="outline" 
-                  onClick={() => setShowCreateModal(false)}
-                  className="flex-1"
+                  className="border-black text-black hover:bg-black hover:text-white"
+                  onClick={() => setShowCreateModal(true)}
                 >
-                  Cancel
+                  <Plus className="h-4 w-4 mr-2" />
+                  Create Party
                 </Button>
-              </div>
-            </CardContent>
-          </Card>
-        </div>
-      )}
 
-      {/* Watch Party Viewer Modal */}
-      {selectedParty && (
-        <div className="fixed inset-0 bg-black z-50 flex">
-          <div className="flex-1 flex flex-col">
-            {/* Video Player */}
-            <div className="flex-1 bg-black relative">
-              <div className="absolute inset-0 flex items-center justify-center">
-                <div className="text-white text-center">
-                  <Video className="h-16 w-16 mx-auto mb-4" />
-                  <h3 className="text-2xl font-bold mb-2">{selectedParty.title}</h3>
-                  <p className="text-gray-300">Video player would be embedded here</p>
+                <Button className="bg-black text-white hover:bg-gray-800">
+                  <Radio className="h-4 w-4 mr-2" />
+                  Go Live
+                </Button>
+              </div>
+            </div>
+
+            {/* Real-time Stats Bar */}
+            <Card className="mb-6 bg-gradient-to-r from-purple-100 to-pink-100 border-2 border-purple-200">
+              <CardContent className="p-4">
+                <div className="flex items-center justify-between">
+                  <div className="flex items-center space-x-8">
+                    <div className="flex items-center">
+                      <div className="w-3 h-3 bg-red-500 rounded-full mr-2 animate-pulse"></div>
+                      <span className="text-sm font-medium text-black">{liveStats.liveParties} Live Parties</span>
+                    </div>
+                    <div className="flex items-center">
+                      <Users className="h-4 w-4 mr-1 text-black" />
+                      <span className="text-sm text-black">{liveStats.totalViewers.toLocaleString()} Watching</span>
+                    </div>
+                    <div className="flex items-center">
+                      <Calendar className="h-4 w-4 mr-1 text-black" />
+                      <span className="text-sm text-black">{liveStats.scheduledToday} Scheduled Today</span>
+                    </div>
+                    <div className="flex items-center">
+                      <Crown className="h-4 w-4 mr-1 text-black" />
+                      <span className="text-sm text-black">{liveStats.premiumParties} Premium</span>
+                    </div>
+                    <div className="flex items-center">
+                      <Video className="h-4 w-4 mr-1 text-black" />
+                      <span className="text-sm text-black">{liveStats.totalParties.toLocaleString()} Total Parties</span>
+                    </div>
+                    <div className="flex items-center">
+                      <Clock className="h-4 w-4 mr-1 text-black" />
+                      <span className="text-sm text-black">{liveStats.avgViewTime.toFixed(1)}m Avg Watch</span>
+                    </div>
+                  </div>
                 </div>
-              </div>
-              <Button
-                onClick={() => setSelectedParty(null)}
-                className="absolute top-4 right-4 bg-black/50 hover:bg-black/70"
-              >
-                ✕
-              </Button>
-            </div>
-            
-            {/* Controls */}
-            <div className="bg-gray-900 text-white p-4 flex items-center justify-between">
-              <div className="flex items-center gap-4">
-                <Button variant="ghost" size="sm">
-                  <Play className="h-4 w-4" />
-                </Button>
-                <span className="text-sm">
-                  {selectedParty.participants} watching
-                </span>
-              </div>
-              <div className="flex items-center gap-2">
-                <Button variant="ghost" size="sm">
-                  <Mic className="h-4 w-4" />
-                </Button>
-                <Button variant="ghost" size="sm">
-                  <Video className="h-4 w-4" />
-                </Button>
-                <Button variant="ghost" size="sm">
-                  <Settings className="h-4 w-4" />
-                </Button>
-              </div>
-            </div>
+              </CardContent>
+            </Card>
           </div>
-          
-          {/* Chat Sidebar */}
-          {selectedParty.chatEnabled && (
-            <div className="w-80 bg-white dark:bg-gray-800 flex flex-col">
-              <div className="p-4 border-b border-gray-200 dark:border-gray-700">
-                <h4 className="font-semibold">Live Chat</h4>
-                <p className="text-sm text-gray-600 dark:text-gray-400">
-                  {selectedParty.participants} participants
-                </p>
-              </div>
-              <div className="flex-1 p-4 overflow-y-auto">
-                <div className="space-y-3">
-                  <div className="text-sm">
-                    <span className="font-medium text-blue-600">Host:</span>
-                    <span className="ml-2">Welcome everyone to our watch party! 🎉</span>
-                  </div>
-                  <div className="text-sm">
-                    <span className="font-medium text-green-600">User123:</span>
-                    <span className="ml-2">So excited for this! Love this collection 💕</span>
-                  </div>
-                  <div className="text-sm">
-                    <span className="font-medium text-purple-600">FashionFan:</span>
-                    <span className="ml-2">The lighting on this runway is incredible</span>
-                  </div>
-                </div>
-              </div>
-              <div className="p-4 border-t border-gray-200 dark:border-gray-700">
-                <div className="flex gap-2">
-                  <Input placeholder="Type a message..." className="flex-1" />
-                  <Button size="sm">Send</Button>
-                </div>
+
+          {/* Enhanced Navigation */}
+          <Tabs value={activeTab} onValueChange={setActiveTab} className="space-y-6">
+            <div className="flex items-center justify-between">
+              <TabsList className="grid w-full max-w-4xl grid-cols-6 bg-white border-2 border-gray-200">
+                <TabsTrigger value="live" className="text-black data-[state=active]:bg-black data-[state=active]:text-white">
+                  <Radio className="h-4 w-4 mr-2" />
+                  Live Now
+                </TabsTrigger>
+                <TabsTrigger value="upcoming" className="text-black data-[state=active]:bg-black data-[state=active]:text-white">
+                  <Clock className="h-4 w-4 mr-2" />
+                  Upcoming
+                </TabsTrigger>
+                <TabsTrigger value="trending" className="text-black data-[state=active]:bg-black data-[state=active]:text-white">
+                  <TrendingUp className="h-4 w-4 mr-2" />
+                  Trending
+                </TabsTrigger>
+                <TabsTrigger value="premium" className="text-black data-[state=active]:bg-black data-[state=active]:text-white">
+                  <Crown className="h-4 w-4 mr-2" />
+                  Premium
+                </TabsTrigger>
+                <TabsTrigger value="following" className="text-black data-[state=active]:bg-black data-[state=active]:text-white">
+                  <Bell className="h-4 w-4 mr-2" />
+                  Following
+                </TabsTrigger>
+                <TabsTrigger value="library" className="text-black data-[state=active]:bg-black data-[state=active]:text-white">
+                  <Library className="h-4 w-4 mr-2" />
+                  Library
+                </TabsTrigger>
+              </TabsList>
+              
+              <div className="flex items-center space-x-3">
+                <Select value={viewMode} onValueChange={(value: any) => setViewMode(value)}>
+                  <SelectTrigger className="w-32 border-black">
+                    <SelectValue />
+                  </SelectTrigger>
+                  <SelectContent>
+                    <SelectItem value="grid">Grid</SelectItem>
+                    <SelectItem value="list">List</SelectItem>
+                    <SelectItem value="theater">Theater</SelectItem>
+                  </SelectContent>
+                </Select>
+
+                <Button variant="outline" size="sm" className="border-black text-black">
+                  <Filter className="h-4 w-4" />
+                </Button>
               </div>
             </div>
-          )}
+
+            {/* Live Tab */}
+            <TabsContent value="live" className="space-y-6">
+              <div className="grid lg:grid-cols-5 gap-6">
+                {/* Enhanced Sidebar */}
+                <div className="lg:col-span-1 space-y-6">
+                  {/* Categories */}
+                  <Card className="border-2 border-gray-200">
+                    <CardHeader>
+                      <CardTitle className="text-black flex items-center">
+                        <Grid className="h-5 w-5 mr-2" />
+                        Categories
+                      </CardTitle>
+                    </CardHeader>
+                    <CardContent className="space-y-2">
+                      {categories.map((category) => {
+                        const IconComponent = category.icon;
+                        return (
+                          <button
+                            key={category.id}
+                            onClick={() => setSelectedCategory(category.id)}
+                            className={`w-full flex items-center justify-between p-3 rounded-lg transition-colors ${
+                              selectedCategory === category.id
+                                ? 'bg-black text-white'
+                                : 'hover:bg-gray-100 text-black'
+                            }`}
+                          >
+                            <div className="flex items-center">
+                              <IconComponent className="h-4 w-4 mr-3" />
+                              <span className="text-sm">{category.label}</span>
+                            </div>
+                            <div className="flex flex-col items-end">
+                              <Badge variant="outline" className={`text-xs mb-1 ${
+                                selectedCategory === category.id ? 'border-white text-white' : 'border-black text-black'
+                              }`}>
+                                {category.count.toLocaleString()}
+                              </Badge>
+                              <span className={`text-xs ${
+                                selectedCategory === category.id ? 'text-green-300' : 'text-green-600'
+                              }`}>
+                                {category.trend}
+                              </span>
+                            </div>
+                          </button>
+                        );
+                      })}
+                    </CardContent>
+                  </Card>
+
+                  {/* Live Parties */}
+                  <Card className="border-2 border-red-200 bg-gradient-to-br from-red-50 to-pink-50">
+                    <CardHeader>
+                      <CardTitle className="flex items-center text-black">
+                        <Radio className="h-5 w-5 mr-2 text-red-500 animate-pulse" />
+                        Live Now
+                      </CardTitle>
+                    </CardHeader>
+                    <CardContent className="space-y-3">
+                      {enhancedWatchParties.filter(p => p.status === 'live').slice(0, 2).map((party) => (
+                        <div key={party.id} className="p-3 bg-white rounded-lg border border-red-200 cursor-pointer hover:shadow-md transition-shadow"
+                             onClick={() => handlePartyAction(party.id, 'watch')}>
+                          <div className="flex items-center justify-between mb-2">
+                            <h4 className="font-medium text-black text-sm line-clamp-1">{party.title}</h4>
+                            <Badge className="bg-red-500 text-white animate-pulse">
+                              <Radio className="w-3 h-3 mr-1" />
+                              Live
+                            </Badge>
+                          </div>
+                          <p className="text-xs text-gray-600 mb-2 line-clamp-2">{party.description}</p>
+                          <div className="flex items-center justify-between">
+                            <span className="text-xs text-red-600">{party.host}</span>
+                            <span className="text-xs text-gray-500">{party.streaming.viewers.toLocaleString()} watching</span>
+                          </div>
+                        </div>
+                      ))}
+                    </CardContent>
+                  </Card>
+
+                  {/* Trending Hosts */}
+                  <Card className="border-2 border-gray-200">
+                    <CardHeader>
+                      <CardTitle className="flex items-center text-black">
+                        <Users className="h-5 w-5 mr-2 text-purple-500" />
+                        Trending Hosts
+                      </CardTitle>
+                    </CardHeader>
+                    <CardContent className="space-y-3">
+                      {enhancedWatchParties.slice(0, 3).map((party) => (
+                        <div key={party.id} className="flex items-center space-x-3 p-2 rounded-lg hover:bg-gray-50 cursor-pointer">
+                          <Avatar className="w-12 h-12">
+                            <AvatarImage src={party.hostAvatar} />
+                            <AvatarFallback>{party.host[0]}</AvatarFallback>
+                          </Avatar>
+                          <div className="flex-1 min-w-0">
+                            <p className="text-sm font-medium text-black line-clamp-1">{party.host}</p>
+                            <p className="text-xs text-gray-600">{party.category}</p>
+                            <div className="flex items-center mt-1">
+                              <Badge variant="outline" className="text-xs mr-2">{party.participants.toLocaleString()} followers</Badge>
+                              {party.status === 'live' && (
+                                <Badge className="bg-red-500 text-white text-xs">Live</Badge>
+                              )}
+                            </div>
+                          </div>
+                        </div>
+                      ))}
+                    </CardContent>
+                  </Card>
+                </div>
+
+                {/* Main Content */}
+                <div className="lg:col-span-4">
+                  {/* Enhanced Search and Filters */}
+                  <div className="mb-6 space-y-4">
+                    <div className="flex gap-4">
+                      <div className="relative flex-1">
+                        <Search className="absolute left-3 top-1/2 transform -translate-y-1/2 h-4 w-4 text-gray-400" />
+                        <Input
+                          placeholder="Search watch parties, hosts, or events..."
+                          value={searchQuery}
+                          onChange={(e) => setSearchQuery(e.target.value)}
+                          className="pl-10 border-black"
+                        />
+                      </div>
+                      <Select value={sortBy} onValueChange={setSortBy}>
+                        <SelectTrigger className="w-40 border-black">
+                          <SelectValue />
+                        </SelectTrigger>
+                        <SelectContent>
+                          <SelectItem value="trending">Trending</SelectItem>
+                          <SelectItem value="viewers">Most Viewers</SelectItem>
+                          <SelectItem value="newest">Newest</SelectItem>
+                          <SelectItem value="starting-soon">Starting Soon</SelectItem>
+                          <SelectItem value="duration">Duration</SelectItem>
+                          <SelectItem value="engagement">Engagement</SelectItem>
+                        </SelectContent>
+                      </Select>
+                    </div>
+
+                    {/* Quick Filters */}
+                    <div className="flex flex-wrap gap-2">
+                      {quickFilters.map((filter) => (
+                        <Button
+                          key={filter.id}
+                          variant="outline"
+                          size="sm"
+                          onClick={() => handleQuickFilter(filter.id)}
+                          className={`transition-all ${
+                            activeFilters.includes(filter.id)
+                              ? 'bg-black text-white border-black hover:bg-gray-800'
+                              : 'hover:border-gray-300'
+                          }`}
+                        >
+                          <filter.icon className="w-3 h-3 mr-1" style={{ color: filter.color }} />
+                          {filter.label}
+                          <Badge variant="secondary" className="ml-2 text-xs">
+                            {filter.count?.toLocaleString() || '0'}
+                          </Badge>
+                        </Button>
+                      ))}
+                    </div>
+
+                    {/* Results summary */}
+                    <div className="flex items-center justify-between">
+                      <p className="text-sm text-gray-600">
+                        {enhancedWatchParties.length.toLocaleString()} watch parties found
+                        {activeFilters.length > 0 && ` • ${activeFilters.length} filters applied`}
+                      </p>
+                    </div>
+                  </div>
+
+                  {/* Enhanced Watch Party Grid */}
+                  <div className={`${
+                    viewMode === 'grid' 
+                      ? 'grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6'
+                      : viewMode === 'list'
+                      ? 'space-y-4'
+                      : 'grid grid-cols-1 lg:grid-cols-2 gap-8'
+                  }`}>
+                    {enhancedWatchParties.map((party, index) => (
+                      <EnhancedWatchPartyCard key={party.id} party={party} index={index} />
+                    ))}
+                  </div>
+
+                  {/* Load more */}
+                  {enhancedWatchParties.length > 0 && (
+                    <div className="text-center mt-8">
+                      <Button variant="outline" className="border-black text-black">
+                        <RefreshCw className="h-4 w-4 mr-2" />
+                        Load More Parties
+                      </Button>
+                    </div>
+                  )}
+                </div>
+              </div>
+            </TabsContent>
+          </Tabs>
+
+          {/* Watch Party Modal */}
+          <Dialog open={showPartyModal} onOpenChange={setShowPartyModal}>
+            <DialogContent className="max-w-6xl max-h-[90vh] p-0">
+              {selectedParty && (
+                <div className="space-y-4">
+                  {/* Video Player */}
+                  <div className="relative bg-black rounded-t-lg overflow-hidden aspect-video">
+                    <video 
+                      ref={videoRef}
+                      className="w-full h-full object-cover"
+                      poster={selectedParty.bannerImage}
+                      controls
+                    >
+                      <source src={selectedParty.videoUrl} type="video/mp4" />
+                    </video>
+                    
+                    {/* Live indicator */}
+                    {selectedParty.status === 'live' && (
+                      <div className="absolute top-4 left-4">
+                        <Badge className="bg-red-500 text-white animate-pulse">
+                          <Radio className="w-3 h-3 mr-1" />
+                          LIVE • {selectedParty.streaming.viewers.toLocaleString()} watching
+                        </Badge>
+                      </div>
+                    )}
+
+                    {/* Quality indicator */}
+                    <div className="absolute top-4 right-4">
+                      <Badge className="bg-black/80 text-white">
+                        {selectedParty.quality} • {selectedParty.streaming.streamQuality}
+                      </Badge>
+                    </div>
+                  </div>
+
+                  {/* Party Info and Chat */}
+                  <div className="grid grid-cols-3 gap-6 p-6">
+                    {/* Party Info */}
+                    <div className="col-span-2 space-y-4">
+                      <div>
+                        <h2 className="text-2xl font-bold text-black mb-2">{selectedParty.title}</h2>
+                        <div className="flex items-center space-x-4 mb-3">
+                          <Avatar className="w-12 h-12">
+                            <AvatarImage src={selectedParty.hostAvatar} />
+                            <AvatarFallback>{selectedParty.host[0]}</AvatarFallback>
+                          </Avatar>
+                          <div>
+                            <p className="font-medium text-black">{selectedParty.host}</p>
+                            <p className="text-sm text-gray-600">{selectedParty.category}</p>
+                          </div>
+                        </div>
+                        <p className="text-gray-700 mb-4">{selectedParty.description}</p>
+                      </div>
+
+                      {/* Stats */}
+                      <div className="grid grid-cols-4 gap-4">
+                        <div className="text-center">
+                          <p className="text-2xl font-bold text-black">{selectedParty.participants.toLocaleString()}</p>
+                          <p className="text-sm text-gray-600">Participants</p>
+                        </div>
+                        <div className="text-center">
+                          <p className="text-2xl font-bold text-black">{selectedParty.likes.toLocaleString()}</p>
+                          <p className="text-sm text-gray-600">Likes</p>
+                        </div>
+                        <div className="text-center">
+                          <p className="text-2xl font-bold text-black">{selectedParty.engagement.chatMessages.toLocaleString()}</p>
+                          <p className="text-sm text-gray-600">Messages</p>
+                        </div>
+                        <div className="text-center">
+                          <p className="text-2xl font-bold text-black">{selectedParty.analytics.avgViewerRetention.toFixed(1)}%</p>
+                          <p className="text-sm text-gray-600">Retention</p>
+                        </div>
+                      </div>
+
+                      {/* Action buttons */}
+                      <div className="flex items-center space-x-4">
+                        <Button 
+                          className="bg-black text-white hover:bg-gray-800"
+                          onClick={() => handlePartyAction(selectedParty.id, 'join')}
+                        >
+                          <Users className="w-4 h-4 mr-2" />
+                          {joinedParties.includes(selectedParty.id) ? 'Leave Party' : 'Join Party'}
+                        </Button>
+                        <Button 
+                          variant="outline"
+                          onClick={() => handlePartyAction(selectedParty.id, 'bookmark')}
+                        >
+                          <Bookmark className={`w-4 h-4 mr-2 ${bookmarkedParties.includes(selectedParty.id) ? 'fill-current' : ''}`} />
+                          {bookmarkedParties.includes(selectedParty.id) ? 'Bookmarked' : 'Bookmark'}
+                        </Button>
+                        <Button 
+                          variant="outline"
+                          onClick={() => handlePartyAction(selectedParty.id, 'share')}
+                        >
+                          <Share2 className="w-4 h-4 mr-2" />
+                          Share
+                        </Button>
+                      </div>
+
+                      {/* Tags */}
+                      <div className="flex flex-wrap gap-2">
+                        {selectedParty.tags.map(tag => (
+                          <Badge key={tag} variant="outline">
+                            #{tag}
+                          </Badge>
+                        ))}
+                      </div>
+                    </div>
+
+                    {/* Live Chat */}
+                    <div className="border-2 border-gray-200 rounded-lg">
+                      <div className="border-b p-4">
+                        <h3 className="font-semibold text-black">Live Chat</h3>
+                        <p className="text-sm text-gray-600">{selectedParty.engagement.chatMessages.toLocaleString()} messages</p>
+                      </div>
+                      
+                      <div className="h-80 overflow-y-auto p-4 space-y-3">
+                        <div className="flex items-start space-x-3">
+                          <Avatar className="w-8 h-8">
+                            <AvatarImage src="https://images.unsplash.com/photo-1472099645785-5658abf4ff4e?w=32&h=32&fit=crop&crop=face" />
+                            <AvatarFallback>U</AvatarFallback>
+                          </Avatar>
+                          <div className="flex-1">
+                            <div className="flex items-center space-x-2 mb-1">
+                              <span className="text-sm font-medium text-black">fashionlover2024</span>
+                              <Badge variant="outline" className="text-xs">VIP</Badge>
+                            </div>
+                            <p className="text-sm text-gray-700">This show is absolutely incredible! The details on that Chanel piece 😍</p>
+                          </div>
+                        </div>
+                        
+                        <div className="flex items-start space-x-3">
+                          <Avatar className="w-8 h-8">
+                            <AvatarImage src="https://images.unsplash.com/photo-1494790108755-2616b612b786?w=32&h=32&fit=crop&crop=face" />
+                            <AvatarFallback>S</AvatarFallback>
+                          </Avatar>
+                          <div className="flex-1">
+                            <div className="flex items-center space-x-2 mb-1">
+                              <span className="text-sm font-medium text-black">styleguru</span>
+                              <Badge className="bg-purple-500 text-white text-xs">Host</Badge>
+                            </div>
+                            <p className="text-sm text-gray-700">Welcome everyone! We're about to see some amazing pieces from emerging designers</p>
+                          </div>
+                        </div>
+                      </div>
+                      
+                      <div className="border-t p-4">
+                        <div className="flex items-center space-x-2">
+                          <Input 
+                            placeholder="Type a message..."
+                            value={newMessage}
+                            onChange={(e) => setNewMessage(e.target.value)}
+                            className="flex-1"
+                          />
+                          <Button size="sm">
+                            <Send className="w-4 h-4" />
+                          </Button>
+                        </div>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+              )}
+            </DialogContent>
+          </Dialog>
         </div>
-      )}
+      </div>
     </div>
   );
 }
