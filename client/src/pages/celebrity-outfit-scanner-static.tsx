@@ -675,7 +675,7 @@ export default function INeedIt() {
                     Processing: 2.4TB/s
                   </Badge>
                   <Button size="sm" className="bg-white text-orange-600 hover:bg-gray-100 rounded-full px-4">
-                    Fashion Crystal Ball
+                    Future Trends
                   </Button>
                 </div>
               </div>
