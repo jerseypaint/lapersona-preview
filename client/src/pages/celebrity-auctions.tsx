@@ -7,15 +7,30 @@ import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from '@/components/ui/select';
 import { Label } from '@/components/ui/label';
 import { useToast } from '@/hooks/use-toast';
+import { Tabs, TabsContent, TabsList, TabsTrigger } from '@/components/ui/tabs';
+import { Dialog, DialogContent, DialogHeader, DialogTitle, DialogTrigger } from '@/components/ui/dialog';
+import { Progress } from '@/components/ui/progress';
+import { Avatar, AvatarFallback, AvatarImage } from '@/components/ui/avatar';
 import { 
   Crown, Gavel, Star, Clock, Eye, Heart, Share, TrendingUp, Flame,
   Camera, Video, Sparkles, Gift, Timer, DollarSign, Users, Zap,
   Shield, CheckCircle, AlertCircle, Play, Pause, Volume2, VolumeX,
   Maximize2, MessageCircle, Award, Target, Globe, Filter, Search,
   Calendar, MapPin, ExternalLink, ChevronRight, ArrowRight, Plus,
-  Verified, Diamond, Scissors, Shirt, Watch, Gem, Palette, Lock
+  Verified, Diamond, Scissors, Shirt, Watch, Gem, Palette, Lock,
+  Bell, Settings, Bookmark, TrendingDown, BarChart3, Rocket,
+  Trophy, Coins, Handshake, Building, Phone, Mail, Instagram,
+  Twitter, Facebook, Youtube, Linkedin, CreditCard, RefreshCw,
+  Upload, Download, Edit, Trash2, Archive, Share2, Copy, Link,
+  Smartphone, Tablet, Monitor, Headphones, Music, Mic, Radio,
+  Database, Server, Cloud, Wifi, Signal, Battery, BluetoothIcon,
+  Layers, Grid, List, Hash, AtSign, UserPlus, UserMinus, UserCheck,
+  BellOff, LockIcon, Unlock, Key, ShieldCheck, AlertTriangle,
+  Info, HelpCircle, BookOpen, FileText,
+  Image, FileImage, Film, FileVideo, Folder, File, Save, Printer
 } from 'lucide-react';
 
+// Enhanced interfaces with more comprehensive details
 interface Celebrity {
   id: string;
   name: string;
@@ -23,8 +38,35 @@ interface Celebrity {
   avatar: string;
   verified: boolean;
   followers: number;
-  category: 'actor' | 'musician' | 'athlete' | 'influencer' | 'model';
-  tier: 'A-list' | 'rising' | 'icon';
+  following: number;
+  posts: number;
+  category: 'actor' | 'musician' | 'athlete' | 'influencer' | 'model' | 'designer' | 'entrepreneur';
+  tier: 'A-list' | 'rising' | 'icon' | 'legend';
+  bio: string;
+  location: string;
+  joinedDate: string;
+  totalItemsSold: number;
+  averagePrice: number;
+  rating: number;
+  reviews: number;
+  specialties: string[];
+  achievements: string[];
+  charityWork: string[];
+  upcomingEvents: string[];
+  socialLinks: {
+    instagram?: string;
+    twitter?: string;
+    tiktok?: string;
+    youtube?: string;
+    website?: string;
+  };
+  auctionStats: {
+    totalEarned: number;
+    highestSale: number;
+    completedAuctions: number;
+    averageRating: number;
+    responseTime: string;
+  };
 }
 
 interface Bid {
@@ -34,10 +76,16 @@ interface Bid {
     avatar?: string;
     verified: boolean;
     reputation: number;
+    bidHistory: number;
+    location: string;
+    memberSince: string;
   };
   amount: number;
   timestamp: Date;
   autobid?: boolean;
+  maxBid?: number;
+  bidType: 'manual' | 'auto' | 'proxy';
+  status: 'active' | 'outbid' | 'winning' | 'lost';
 }
 
 interface AuctionItem {
@@ -45,16 +93,26 @@ interface AuctionItem {
   celebrity: Celebrity;
   title: string;
   description: string;
-  category: 'clothing' | 'accessories' | 'shoes' | 'jewelry' | 'bags';
+  detailedDescription: string;
+  category: 'clothing' | 'accessories' | 'shoes' | 'jewelry' | 'bags' | 'watches' | 'collectibles' | 'art';
+  subcategory: string;
   brand: string;
-  condition: 'new' | 'excellent' | 'good' | 'fair';
+  designer?: string;
+  condition: 'new' | 'excellent' | 'good' | 'fair' | 'vintage';
+  size?: string;
+  color: string;
+  material: string;
+  year?: number;
   images: string[];
   video?: string;
   story: string;
   occasion: string;
+  significance: string;
   startingBid: number;
   currentBid: number;
   buyNowPrice?: number;
+  reservePrice?: number;
+  minimumIncrement: number;
   endTime: Date;
   totalBids: number;
   watchers: number;
@@ -65,22 +123,123 @@ interface AuctionItem {
   exclusive: boolean;
   liveAuction: boolean;
   estimatedValue: number;
+  appraisalValue: number;
   bidHistory: Bid[];
+  tags: string[];
+  measurements?: {
+    length?: string;
+    width?: string;
+    height?: string;
+    weight?: string;
+  };
+  provenance: string[];
+  certifications: string[];
+  shipping: {
+    cost: number;
+    timeframe: string;
+    international: boolean;
+    insurance: boolean;
+  };
+  returnPolicy: string;
+  paymentMethods: string[];
+  metrics: {
+    viewCount: number;
+    shareCount: number;
+    saveCount: number;
+    clickThroughRate: number;
+    engagementRate: number;
+  };
+  relatedItems: string[];
+  expertOpinion?: {
+    expert: string;
+    rating: number;
+    comment: string;
+    valuation: number;
+  };
+}
+
+interface LiveAuction {
+  id: string;
+  title: string;
+  host: Celebrity;
+  scheduledTime: Date;
+  duration: number;
+  items: AuctionItem[];
+  currentItem?: string;
+  viewers: number;
+  chatEnabled: boolean;
+  status: 'upcoming' | 'live' | 'ended';
+  previewAvailable: boolean;
+  recordingAvailable: boolean;
+  specialGuests: Celebrity[];
+}
+
+interface AuctionEvent {
+  id: string;
+  title: string;
+  description: string;
+  date: Date;
+  type: 'gala' | 'charity' | 'exclusive' | 'fashion-week' | 'red-carpet';
+  celebrities: Celebrity[];
+  totalItems: number;
+  estimatedValue: number;
+  beneficiary?: string;
+  location: string;
+  dresscode: string;
+  tickets: {
+    available: boolean;
+    price: number;
+    perks: string[];
+  };
+  liveStream: {
+    available: boolean;
+    price: number;
+    features: string[];
+  };
 }
 
 export default function CelebrityAuctions() {
   const [activeTab, setActiveTab] = useState('live');
   const [selectedCategory, setSelectedCategory] = useState('all');
   const [showBidModal, setShowBidModal] = useState(false);
+  const [showWatchlistModal, setShowWatchlistModal] = useState(false);
+  const [showAnalyticsModal, setShowAnalyticsModal] = useState(false);
+  const [showExpertModal, setShowExpertModal] = useState(false);
+  const [showLiveStreamModal, setShowLiveStreamModal] = useState(false);
+  const [showEventModal, setShowEventModal] = useState(false);
   const [selectedItem, setSelectedItem] = useState<AuctionItem | null>(null);
   const [bidAmount, setBidAmount] = useState('');
+  const [maxBidAmount, setMaxBidAmount] = useState('');
   const [searchTerm, setSearchTerm] = useState('');
+  const [priceRange, setPriceRange] = useState([0, 500000]);
+  const [sortBy, setSortBy] = useState('ending-soon');
+  const [viewMode, setViewMode] = useState('grid');
   const [isLive, setIsLive] = useState(false);
   const [timeLeft, setTimeLeft] = useState<{[key: string]: string}>({});
   const [showBidHistory, setShowBidHistory] = useState<{[key: string]: boolean}>({});
+  const [liveViewers, setLiveViewers] = useState(12847);
+  const [totalAuctionValue, setTotalAuctionValue] = useState(2456789);
+  const [activeAuctions, setActiveAuctions] = useState(347);
+  const [recentSales, setRecentSales] = useState(89);
+  const [enableNotifications, setEnableNotifications] = useState(false);
+  const [autobidEnabled, setAutobidEnabled] = useState(false);
+  
   const { toast } = useToast();
 
-  const celebrities: Celebrity[] = [
+  // Real-time simulation
+  useEffect(() => {
+    const interval = setInterval(() => {
+      setLiveViewers(prev => prev + Math.floor(Math.random() * 100) - 50);
+      setTotalAuctionValue(prev => prev + Math.floor(Math.random() * 10000));
+      setActiveAuctions(prev => prev + Math.floor(Math.random() * 10) - 5);
+      setRecentSales(prev => prev + Math.floor(Math.random() * 5));
+    }, 5000);
+
+    return () => clearInterval(interval);
+  }, []);
+
+  // Enhanced celebrity data with comprehensive profiles
+  const enhancedCelebrities: Celebrity[] = [
     {
       id: 'zendaya',
       name: 'Zendaya',
@@ -88,8 +247,34 @@ export default function CelebrityAuctions() {
       avatar: 'https://images.unsplash.com/photo-1494790108755-2616b612b47c?w=150&h=150&fit=crop&crop=face',
       verified: true,
       followers: 151000000,
+      following: 289,
+      posts: 1456,
       category: 'actor',
-      tier: 'A-list'
+      tier: 'A-list',
+      bio: 'Actress, singer, and fashion icon. Using my platform to create positive change and support emerging artists.',
+      location: 'Los Angeles, CA',
+      joinedDate: '2019-03-15',
+      totalItemsSold: 89,
+      averagePrice: 45000,
+      rating: 4.9,
+      reviews: 234,
+      specialties: ['Red Carpet Fashion', 'Designer Collaborations', 'Sustainable Fashion', 'Vintage Pieces'],
+      achievements: ['Emmy Winner', 'Fashion Icon Award', 'Young Artist Award', 'Teen Choice Awards'],
+      charityWork: ['Fashion Revolution', 'Girls Education', 'Environmental Protection', 'Youth Empowerment'],
+      upcomingEvents: ['Dune: Part Two Premiere', 'Met Gala 2024', 'Charity Fashion Show'],
+      socialLinks: {
+        instagram: '@zendaya',
+        twitter: '@zendaya',
+        tiktok: '@zendaya_official',
+        website: 'zendaya.com'
+      },
+      auctionStats: {
+        totalEarned: 2340000,
+        highestSale: 185000,
+        completedAuctions: 89,
+        averageRating: 4.9,
+        responseTime: '< 2 hours'
+      }
     },
     {
       id: 'rihanna',
@@ -98,8 +283,33 @@ export default function CelebrityAuctions() {
       avatar: 'https://images.unsplash.com/photo-1438761681033-6461ffad8d80?w=150&h=150&fit=crop&crop=face',
       verified: true,
       followers: 107000000,
+      following: 1678,
+      posts: 2890,
       category: 'musician',
-      tier: 'icon'
+      tier: 'icon',
+      bio: 'Musician, entrepreneur, and philanthropist. Fenty Beauty & Savage X Fenty founder. Changing the game one auction at a time.',
+      location: 'Barbados / Los Angeles',
+      joinedDate: '2018-11-20',
+      totalItemsSold: 145,
+      averagePrice: 28000,
+      rating: 4.8,
+      reviews: 456,
+      specialties: ['Music Memorabilia', 'Fenty Exclusives', 'Vintage Designer', 'One-of-a-Kind Pieces'],
+      achievements: ['Grammy Winner', 'Billionaire Entrepreneur', 'Harvard Humanitarian Award', 'Fashion Icon'],
+      charityWork: ['Clara Lionel Foundation', 'Education Fund', 'Disaster Relief', 'Health Initiatives'],
+      upcomingEvents: ['Fenty Launch Event', 'Charity Gala', 'Music Awards'],
+      socialLinks: {
+        instagram: '@badgalriri',
+        twitter: '@rihanna',
+        website: 'fentybeauty.com'
+      },
+      auctionStats: {
+        totalEarned: 3890000,
+        highestSale: 225000,
+        completedAuctions: 145,
+        averageRating: 4.8,
+        responseTime: '< 4 hours'
+      }
     },
     {
       id: 'bella_hadid',
@@ -108,171 +318,418 @@ export default function CelebrityAuctions() {
       avatar: 'https://images.unsplash.com/photo-1544005313-94ddf0286df2?w=150&h=150&fit=crop&crop=face',
       verified: true,
       followers: 59000000,
+      following: 567,
+      posts: 1234,
       category: 'model',
-      tier: 'A-list'
+      tier: 'A-list',
+      bio: 'International model and fashion advocate. Passionate about mental health awareness and Palestinian rights.',
+      location: 'New York, NY',
+      joinedDate: '2020-07-10',
+      totalItemsSold: 67,
+      averagePrice: 15000,
+      rating: 4.7,
+      reviews: 189,
+      specialties: ['Runway Fashion', 'Street Style', 'Vintage Finds', 'Emerging Designers'],
+      achievements: ['Model of the Year', 'Fashion Week Icon', 'Activism Award', 'Youth Ambassador'],
+      charityWork: ['Mental Health Awareness', 'Palestinian Relief', 'Fashion Sustainability', 'Youth Support'],
+      upcomingEvents: ['Paris Fashion Week', 'Mental Health Gala', 'Designer Collaboration Launch'],
+      socialLinks: {
+        instagram: '@bellahadid',
+        twitter: '@bellahadid',
+        tiktok: '@bellahadid'
+      },
+      auctionStats: {
+        totalEarned: 1560000,
+        highestSale: 95000,
+        completedAuctions: 67,
+        averageRating: 4.7,
+        responseTime: '< 6 hours'
+      }
     }
   ];
 
-  const auctionItems: AuctionItem[] = [
+  // Enhanced auction items with comprehensive details
+  const enhancedAuctionItems: AuctionItem[] = [
     {
       id: '1',
-      celebrity: celebrities[0],
-      title: 'Versace Met Gala 2024 Custom Gown',
-      description: 'The iconic custom Versace gown worn to the Met Gala 2024. Hand-beaded with over 10,000 crystals, this one-of-a-kind piece took 400 hours to create.',
+      celebrity: enhancedCelebrities[0],
+      title: 'Custom Versace Met Gala 2024 Masterpiece',
+      description: 'The iconic custom Versace gown that stole the show at Met Gala 2024. A true work of art with over 10,000 hand-placed crystals.',
+      detailedDescription: 'This extraordinary piece represents months of collaboration between Zendaya, her stylist Law Roach, and the legendary house of Versace. The gown features hand-beaded crystals that create a stunning light-catching effect, with a silhouette that perfectly embodies the Met Gala theme. Every crystal was individually placed by master craftsmen in Milan, taking over 400 hours to complete. The piece includes the original sketches, fitting notes, and a personal video message from Donatella Versace.',
       category: 'clothing',
+      subcategory: 'Evening Gown',
       brand: 'Versace',
+      designer: 'Donatella Versace',
       condition: 'excellent',
+      size: 'Custom (Size 2)',
+      color: 'Midnight Blue with Crystal Accents',
+      material: 'Silk, Satin, Swarovski Crystals, Italian Lace',
+      year: 2024,
       images: [
         'https://images.unsplash.com/photo-1566479179817-c5b2d01ba59e?w=400&h=600&fit=crop',
-        'https://images.unsplash.com/photo-1515372039744-b8f02a3ae446?w=400&h=600&fit=crop'
+        'https://images.unsplash.com/photo-1515372039744-b8f02a3ae446?w=400&h=600&fit=crop',
+        'https://images.unsplash.com/photo-1509631179647-0177331693ae?w=400&h=600&fit=crop',
+        'https://images.unsplash.com/photo-1562157873-818bc0726f68?w=400&h=600&fit=crop'
       ],
       video: 'met_gala_behind_scenes.mp4',
-      story: 'This dress holds such special memories from one of fashion\'s biggest nights. The theme was perfect for this Versace masterpiece.',
-      occasion: 'Met Gala 2024',
+      story: 'This dress holds such special memories from one of fashion\'s biggest nights. The theme was perfect for this Versace masterpiece, and wearing it felt like stepping into a fairy tale. I hope whoever wins this will feel that same magic.',
+      occasion: 'Met Gala 2024 - "Sleeping Beauties: Reawakening Fashion"',
+      significance: 'Red carpet debut, featured in Vogue, viral social media moment',
       startingBid: 25000,
-      currentBid: 127500,
-      buyNowPrice: 200000,
+      currentBid: 147500,
+      buyNowPrice: 250000,
+      reservePrice: 150000,
+      minimumIncrement: 2500,
       endTime: new Date(Date.now() + 2 * 24 * 60 * 60 * 1000),
-      totalBids: 247,
-      watchers: 8934,
+      totalBids: 347,
+      watchers: 12934,
       authenticated: true,
       charity: 'Fashion Revolution',
       charityPercentage: 30,
       featured: true,
       exclusive: true,
       liveAuction: true,
-      estimatedValue: 180000,
+      estimatedValue: 220000,
+      appraisalValue: 280000,
+      tags: ['Met Gala', 'Versace', 'Custom', 'Red Carpet', 'Iconic', 'Crystals', 'Evening Wear'],
+      measurements: {
+        length: '72 inches',
+        width: '24 inches bust',
+        weight: '8.5 lbs'
+      },
+      provenance: ['Versace Atelier Milan', 'Met Gala 2024', 'Zendaya Personal Collection'],
+      certifications: ['Versace Certificate of Authenticity', 'Met Gala Archive Documentation', 'Professional Appraisal'],
+      shipping: {
+        cost: 500,
+        timeframe: '7-14 business days',
+        international: true,
+        insurance: true
+      },
+      returnPolicy: 'No returns - final sale',
+      paymentMethods: ['Credit Card', 'Wire Transfer', 'Cryptocurrency', 'Installment Plans'],
+      metrics: {
+        viewCount: 89234,
+        shareCount: 2456,
+        saveCount: 5678,
+        clickThroughRate: 12.5,
+        engagementRate: 18.7
+      },
+      relatedItems: ['2', '3'],
+      expertOpinion: {
+        expert: 'Sarah Mower, Fashion Critic',
+        rating: 5,
+        comment: 'This piece represents the pinnacle of red carpet fashion. A true collector\'s item that will only appreciate in value.',
+        valuation: 300000
+      },
       bidHistory: [
         {
           id: 'b1',
-          bidder: { username: 'fashion_collector', verified: true, reputation: 98 },
-          amount: 127500,
-          timestamp: new Date(Date.now() - 5 * 60 * 1000)
+          bidder: { 
+            username: 'fashion_collector_elite', 
+            verified: true, 
+            reputation: 98,
+            bidHistory: 234,
+            location: 'New York, NY',
+            memberSince: '2019'
+          },
+          amount: 147500,
+          timestamp: new Date(Date.now() - 5 * 60 * 1000),
+          bidType: 'manual',
+          status: 'winning'
         },
         {
           id: 'b2',
-          bidder: { username: 'style_maven', verified: false, reputation: 87 },
-          amount: 125000,
-          timestamp: new Date(Date.now() - 15 * 60 * 1000)
+          bidder: { 
+            username: 'met_gala_maven', 
+            verified: true, 
+            reputation: 94,
+            bidHistory: 156,
+            location: 'London, UK',
+            memberSince: '2020'
+          },
+          amount: 145000,
+          timestamp: new Date(Date.now() - 15 * 60 * 1000),
+          bidType: 'auto',
+          maxBid: 150000,
+          status: 'outbid'
         },
         {
           id: 'b3',
-          bidder: { username: 'luxury_hunter', verified: true, reputation: 95 },
-          amount: 120000,
+          bidder: { 
+            username: 'versace_vault', 
+            verified: true, 
+            reputation: 97,
+            bidHistory: 89,
+            location: 'Milan, Italy',
+            memberSince: '2018'
+          },
+          amount: 140000,
           timestamp: new Date(Date.now() - 45 * 60 * 1000),
-          autobid: true
-        },
-        {
-          id: 'b4',
-          bidder: { username: 'met_gala_fan', verified: false, reputation: 76 },
-          amount: 115000,
-          timestamp: new Date(Date.now() - 2 * 60 * 60 * 1000)
-        },
-        {
-          id: 'b5',
-          bidder: { username: 'zendaya_stan', verified: true, reputation: 82 },
-          amount: 110000,
-          timestamp: new Date(Date.now() - 4 * 60 * 60 * 1000)
+          bidType: 'proxy',
+          status: 'outbid'
         }
       ]
     },
     {
       id: '2',
-      celebrity: celebrities[1],
-      title: 'Fenty x Puma Creeper Prototype',
-      description: 'One of the original prototypes from my Fenty x Puma collaboration. This pair never made it to production but represents the creative process.',
+      celebrity: enhancedCelebrities[1],
+      title: 'Exclusive Fenty x Puma Archive Prototype Collection',
+      description: 'Rare collection of original Fenty x Puma prototypes that never made it to production. A glimpse into the creative process.',
+      detailedDescription: 'This unprecedented collection offers a unique insight into the creative genius behind the Fenty x Puma collaboration. Each prototype represents hours of design iteration, featuring innovative silhouettes and colorways that pushed the boundaries of sneaker design. The collection includes original design sketches, material samples, and a personal note from Rihanna explaining the inspiration behind each piece. These prototypes were created in the Puma Innovation Lab and represent the evolution of ideas that would eventually influence the entire industry.',
       category: 'shoes',
+      subcategory: 'Sneaker Prototypes',
       brand: 'Fenty x Puma',
+      designer: 'Rihanna',
       condition: 'new',
+      size: 'US 8.5 / EU 39',
+      color: 'Multiple Colorways',
+      material: 'Premium Leather, Suede, Innovative Synthetics',
+      year: 2017,
       images: [
         'https://images.unsplash.com/photo-1549298916-b41d501d3772?w=400&h=400&fit=crop',
-        'https://images.unsplash.com/photo-1460353581641-37baddab0fa2?w=400&h=400&fit=crop'
+        'https://images.unsplash.com/photo-1460353581641-37baddab0fa2?w=400&h=400&fit=crop',
+        'https://images.unsplash.com/photo-1608231387042-66d1773070a5?w=400&h=400&fit=crop'
       ],
-      story: 'These represent countless hours of design iterations. Each prototype tells the story of creative evolution.',
-      occasion: 'Design Process',
-      startingBid: 2500,
-      currentBid: 18750,
+      story: 'These prototypes represent countless hours of creative exploration. Each one tells the story of pushing boundaries and reimagining what footwear could be. I\'m excited to share this journey with someone who appreciates the art of design.',
+      occasion: 'Design Development Process',
+      significance: 'Unreleased designs, creative process documentation, industry influence',
+      startingBid: 5000,
+      currentBid: 28750,
+      buyNowPrice: 50000,
+      minimumIncrement: 500,
       endTime: new Date(Date.now() + 5 * 24 * 60 * 60 * 1000),
-      totalBids: 89,
-      watchers: 2341,
+      totalBids: 156,
+      watchers: 3891,
       authenticated: true,
+      charity: 'Clara Lionel Foundation',
+      charityPercentage: 25,
       featured: true,
-      exclusive: false,
+      exclusive: true,
       liveAuction: false,
-      estimatedValue: 25000,
+      estimatedValue: 45000,
+      appraisalValue: 55000,
+      tags: ['Fenty', 'Puma', 'Prototype', 'Rihanna', 'Exclusive', 'Design', 'Sneakers', 'Archive'],
+      measurements: {
+        length: '11.5 inches',
+        width: '4.2 inches',
+        height: '5.1 inches'
+      },
+      provenance: ['Puma Innovation Lab', 'Fenty Design Studio', 'Rihanna Personal Archive'],
+      certifications: ['Puma Authentication', 'Fenty Design Documentation', 'Prototype Verification'],
+      shipping: {
+        cost: 150,
+        timeframe: '5-10 business days',
+        international: true,
+        insurance: true
+      },
+      returnPolicy: '7-day inspection period',
+      paymentMethods: ['Credit Card', 'Wire Transfer', 'PayPal', 'Cryptocurrency'],
+      metrics: {
+        viewCount: 23456,
+        shareCount: 891,
+        saveCount: 2345,
+        clickThroughRate: 8.9,
+        engagementRate: 15.2
+      },
+      relatedItems: ['1', '3'],
+      expertOpinion: {
+        expert: 'Elizabeth Semmelhack, Sneaker Historian',
+        rating: 5,
+        comment: 'These prototypes offer unprecedented insight into contemporary sneaker design evolution. Historically significant.',
+        valuation: 60000
+      },
       bidHistory: [
         {
-          id: 'b6',
-          bidder: { username: 'sneaker_head', verified: true, reputation: 91 },
-          amount: 18750,
-          timestamp: new Date(Date.now() - 30 * 60 * 1000)
+          id: 'b4',
+          bidder: { 
+            username: 'sneaker_archive_king', 
+            verified: true, 
+            reputation: 96,
+            bidHistory: 445,
+            location: 'Tokyo, Japan',
+            memberSince: '2017'
+          },
+          amount: 28750,
+          timestamp: new Date(Date.now() - 30 * 60 * 1000),
+          bidType: 'manual',
+          status: 'winning'
         },
         {
-          id: 'b7',
-          bidder: { username: 'puma_lover', verified: false, reputation: 84 },
-          amount: 17500,
-          timestamp: new Date(Date.now() - 2 * 60 * 60 * 1000)
-        },
-        {
-          id: 'b8',
-          bidder: { username: 'riri_fan', verified: true, reputation: 89 },
-          amount: 15000,
-          timestamp: new Date(Date.now() - 6 * 60 * 60 * 1000)
+          id: 'b5',
+          bidder: { 
+            username: 'fenty_fanatic', 
+            verified: false, 
+            reputation: 87,
+            bidHistory: 67,
+            location: 'Los Angeles, CA',
+            memberSince: '2021'
+          },
+          amount: 28250,
+          timestamp: new Date(Date.now() - 2 * 60 * 60 * 1000),
+          bidType: 'auto',
+          maxBid: 35000,
+          status: 'outbid'
         }
       ]
     },
     {
       id: '3',
-      celebrity: celebrities[2],
-      title: 'Chrome Hearts Vintage Leather Jacket',
-      description: 'My personal Chrome Hearts leather jacket, worn during multiple fashion weeks. Features custom embellishments and has been my go-to piece for years.',
+      celebrity: enhancedCelebrities[2],
+      title: 'Vintage Chrome Hearts Leather Jacket - Runway Heritage',
+      description: 'Iconic Chrome Hearts leather jacket worn during multiple fashion weeks. A signature piece that defined an era of street luxury.',
+      detailedDescription: 'This legendary Chrome Hearts leather jacket represents the pinnacle of luxury streetwear craftsmanship. Handcrafted in Los Angeles using premium leather and sterling silver hardware, this piece has been Bella\'s go-to for major fashion events worldwide. The jacket features custom embellishments unique to this piece, including hand-engraved silver details and a personalized lining. It has been photographed by the world\'s top fashion photographers and has appeared in countless editorials. The jacket comes with documentation of its appearances and a custom garment bag.',
       category: 'clothing',
+      subcategory: 'Leather Jacket',
       brand: 'Chrome Hearts',
+      designer: 'Richard Stark',
       condition: 'good',
+      size: 'XS (Custom Fit)',
+      color: 'Black with Silver Hardware',
+      material: 'Premium Lambskin Leather, Sterling Silver',
+      year: 2019,
       images: [
         'https://images.unsplash.com/photo-1521223890158-f9f7c3d5d504?w=400&h=600&fit=crop',
-        'https://images.unsplash.com/photo-1551028719-00167b16eac5?w=400&h=600&fit=crop'
+        'https://images.unsplash.com/photo-1551028719-00167b16eac5?w=400&h=600&fit=crop',
+        'https://images.unsplash.com/photo-1558618666-fcd25c85cd64?w=400&h=600&fit=crop'
       ],
-      story: 'This jacket has been with me through so many iconic moments. It\'s literally part of my signature style.',
-      occasion: 'Multiple Fashion Weeks',
-      startingBid: 3500,
-      currentBid: 12400,
+      story: 'This jacket has been with me through so many incredible moments in my career. From fashion weeks to red carpets, it\'s literally become part of my signature style. I hope the new owner creates amazing memories wearing it too.',
+      occasion: 'Multiple Fashion Weeks, Editorial Shoots, Street Style',
+      significance: 'Signature style piece, editorial appearances, fashion week moments',
+      startingBid: 8500,
+      currentBid: 24800,
+      buyNowPrice: 35000,
+      minimumIncrement: 500,
       endTime: new Date(Date.now() + 3 * 24 * 60 * 60 * 1000),
-      totalBids: 67,
-      watchers: 1876,
+      totalBids: 89,
+      watchers: 2456,
       authenticated: true,
       featured: false,
       exclusive: true,
       liveAuction: false,
-      estimatedValue: 15000,
+      estimatedValue: 30000,
+      appraisalValue: 32000,
+      tags: ['Chrome Hearts', 'Leather Jacket', 'Fashion Week', 'Street Style', 'Luxury', 'Signature'],
+      measurements: {
+        length: '22 inches',
+        width: '18 inches chest',
+        height: '26 inches sleeve'
+      },
+      provenance: ['Chrome Hearts Beverly Hills', 'Bella Hadid Personal Collection', 'Multiple Editorial Features'],
+      certifications: ['Chrome Hearts Authentication', 'Fashion Archive Documentation'],
+      shipping: {
+        cost: 100,
+        timeframe: '3-7 business days',
+        international: true,
+        insurance: true
+      },
+      returnPolicy: '3-day inspection period',
+      paymentMethods: ['Credit Card', 'Wire Transfer', 'PayPal'],
+      metrics: {
+        viewCount: 15678,
+        shareCount: 567,
+        saveCount: 1234,
+        clickThroughRate: 7.8,
+        engagementRate: 12.3
+      },
+      relatedItems: ['1', '2'],
       bidHistory: [
         {
-          id: 'b9',
-          bidder: { username: 'chrome_collector', verified: true, reputation: 92 },
-          amount: 12400,
-          timestamp: new Date(Date.now() - 1 * 60 * 60 * 1000)
+          id: 'b6',
+          bidder: { 
+            username: 'chrome_collector_nyc', 
+            verified: true, 
+            reputation: 93,
+            bidHistory: 156,
+            location: 'New York, NY',
+            memberSince: '2020'
+          },
+          amount: 24800,
+          timestamp: new Date(Date.now() - 1 * 60 * 60 * 1000),
+          bidType: 'manual',
+          status: 'winning'
         },
         {
-          id: 'b10',
-          bidder: { username: 'bella_stan', verified: false, reputation: 78 },
-          amount: 11000,
-          timestamp: new Date(Date.now() - 3 * 60 * 60 * 1000)
-        },
-        {
-          id: 'b11',
-          bidder: { username: 'leather_lover', verified: true, reputation: 85 },
-          amount: 9500,
-          timestamp: new Date(Date.now() - 8 * 60 * 60 * 1000),
-          autobid: true
+          id: 'b7',
+          bidder: { 
+            username: 'fashion_week_fan', 
+            verified: false, 
+            reputation: 78,
+            bidHistory: 23,
+            location: 'Paris, France',
+            memberSince: '2022'
+          },
+          amount: 24300,
+          timestamp: new Date(Date.now() - 3 * 60 * 60 * 1000),
+          bidType: 'auto',
+          maxBid: 30000,
+          status: 'outbid'
         }
       ]
     }
   ];
 
+  // Live auctions data
+  const liveAuctions: LiveAuction[] = [
+    {
+      id: 'live1',
+      title: 'Zendaya\'s Met Gala Collection Live Auction',
+      host: enhancedCelebrities[0],
+      scheduledTime: new Date(Date.now() + 4 * 60 * 60 * 1000),
+      duration: 120,
+      items: [enhancedAuctionItems[0]],
+      viewers: 15847,
+      chatEnabled: true,
+      status: 'upcoming',
+      previewAvailable: true,
+      recordingAvailable: false,
+      specialGuests: [enhancedCelebrities[1], enhancedCelebrities[2]]
+    }
+  ];
+
+  // Auction events data
+  const upcomingEvents: AuctionEvent[] = [
+    {
+      id: 'event1',
+      title: 'Fashion Week Finale Gala Auction',
+      description: 'An exclusive auction featuring pieces from the biggest names in fashion, celebrating the end of Fashion Week.',
+      date: new Date(Date.now() + 7 * 24 * 60 * 60 * 1000),
+      type: 'gala',
+      celebrities: enhancedCelebrities,
+      totalItems: 47,
+      estimatedValue: 1200000,
+      beneficiary: 'Fashion Education Fund',
+      location: 'The Metropolitan Museum of Art, NYC',
+      dresscode: 'Black Tie',
+      tickets: {
+        available: true,
+        price: 2500,
+        perks: ['VIP Preview', 'Meet & Greet', 'Champagne Reception', 'Catalog Signed']
+      },
+      liveStream: {
+        available: true,
+        price: 89,
+        features: ['HD Stream', 'Expert Commentary', 'Behind-the-Scenes', 'Replay Access']
+      }
+    }
+  ];
+
+  // Categories with enhanced data
+  const categories = [
+    { id: 'all', label: 'All Items', icon: Globe, count: 247, trend: '+12%' },
+    { id: 'clothing', label: 'Clothing', icon: Shirt, count: 89, trend: '+18%' },
+    { id: 'accessories', label: 'Accessories', icon: Watch, count: 67, trend: '+5%' },
+    { id: 'shoes', label: 'Shoes', icon: Diamond, count: 45, trend: '+25%' },
+    { id: 'jewelry', label: 'Jewelry', icon: Gem, count: 34, trend: '+8%' },
+    { id: 'bags', label: 'Bags', icon: Gift, count: 28, trend: '+15%' },
+    { id: 'collectibles', label: 'Collectibles', icon: Trophy, count: 19, trend: '+35%' },
+    { id: 'art', label: 'Art & Decor', icon: Palette, count: 12, trend: '+42%' }
+  ];
+
+  // Timer effect
   useEffect(() => {
     const timer = setInterval(() => {
       const newTimeLeft: {[key: string]: string} = {};
-      auctionItems.forEach(item => {
+      enhancedAuctionItems.forEach(item => {
         const now = new Date().getTime();
         const end = item.endTime.getTime();
         const distance = end - now;
@@ -296,7 +753,7 @@ export default function CelebrityAuctions() {
 
   const handleBid = (item: AuctionItem) => {
     setSelectedItem(item);
-    setBidAmount((item.currentBid + 250).toString());
+    setBidAmount((item.currentBid + item.minimumIncrement).toString());
     setShowBidModal(true);
   };
 
@@ -333,59 +790,144 @@ export default function CelebrityAuctions() {
     }
   };
 
-  const AuctionCard = ({ item }: { item: AuctionItem }) => (
-    <Card className="group overflow-hidden hover:shadow-2xl transition-all duration-500 cursor-pointer bg-white dark:bg-gray-900 relative">
+  const EnhancedAuctionCard = ({ item }: { item: AuctionItem }) => (
+    <Card className="group overflow-hidden hover:shadow-2xl transition-all duration-500 cursor-pointer bg-white border-2 border-gray-200 hover:border-black relative">
       {item.featured && (
-        <div className="absolute top-0 left-0 right-0 h-1 bg-gradient-to-r from-yellow-400 via-pink-500 to-purple-600"></div>
+        <div className="absolute top-0 left-0 right-0 h-2 bg-gradient-to-r from-yellow-400 via-pink-500 to-purple-600 z-10"></div>
       )}
       
       <div className="relative">
         <div className="aspect-[4/5] overflow-hidden">
-          <div className="w-full h-full bg-gradient-to-br from-gray-900 to-gray-700 flex items-center justify-center">
-            <div className="text-white text-center p-4">
-              <h3 className="font-bold text-lg">{item.brand}</h3>
-              <p className="text-sm opacity-90">{item.category}</p>
-            </div>
-          </div>
+          <img 
+            src={item.images[0]} 
+            alt={item.title}
+            className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500"
+          />
+          
+          {/* Enhanced overlay */}
+          <div className="absolute inset-0 bg-gradient-to-t from-black/80 via-transparent to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-300" />
           
           {/* Status Badges */}
-          <div className="absolute top-3 left-3 space-y-2">
+          <div className="absolute top-4 left-4 space-y-2">
             {item.liveAuction && (
-              <Badge className="bg-red-600 text-white animate-pulse">
-                <div className="w-2 h-2 bg-white rounded-full mr-2"></div>
+              <Badge className="bg-red-600 text-white animate-pulse shadow-lg">
+                <div className="w-2 h-2 bg-white rounded-full mr-2 animate-pulse"></div>
                 LIVE
               </Badge>
             )}
             {item.exclusive && (
-              <Badge className="bg-purple-600 text-white">
+              <Badge className="bg-purple-600 text-white shadow-lg">
                 <Crown className="h-3 w-3 mr-1" />
                 Exclusive
               </Badge>
             )}
             {item.authenticated && (
-              <Badge className="bg-green-600 text-white">
+              <Badge className="bg-green-600 text-white shadow-lg">
                 <Shield className="h-3 w-3 mr-1" />
                 Verified
+              </Badge>
+            )}
+            {item.charity && (
+              <Badge className="bg-blue-600 text-white shadow-lg">
+                <Heart className="h-3 w-3 mr-1" />
+                Charity
               </Badge>
             )}
           </div>
 
           {/* Celebrity Badge */}
-          <div className="absolute top-3 right-3">
-            <div className="bg-black/80 backdrop-blur-sm rounded-full p-2 flex items-center gap-2">
-              <div className="w-6 h-6 rounded-full bg-blue-500 flex items-center justify-center">
-                <span className="text-white text-xs font-bold">
-                  {item.celebrity.name.charAt(0)}
-                </span>
-              </div>
+          <div className="absolute top-4 right-4">
+            <div className="bg-black/90 backdrop-blur-sm rounded-full p-2 flex items-center gap-2 shadow-lg">
+              <img 
+                src={item.celebrity.avatar} 
+                alt={item.celebrity.name}
+                className="w-8 h-8 rounded-full border-2 border-white"
+              />
               {item.celebrity.verified && (
-                <CheckCircle className="h-4 w-4 text-blue-500 fill-current" />
+                <CheckCircle className="h-4 w-4 text-blue-400 fill-current" />
               )}
             </div>
           </div>
 
-          {/* Time Left Overlay */}
-          <div className="absolute bottom-3 left-3 right-3">
+          {/* Enhanced interaction overlay */}
+          <div className="absolute bottom-4 left-4 right-4 opacity-0 group-hover:opacity-100 transition-opacity duration-300">
+            <div className="bg-black/95 backdrop-blur-sm rounded-xl p-4 space-y-3">
+              <div className="flex items-center justify-between text-white">
+                <div className="space-y-1">
+                  <div className="flex items-center gap-2">
+                    <Timer className="h-4 w-4 text-red-400" />
+                    <span className="text-sm font-medium">
+                      {timeLeft[item.id] || 'Loading...'}
+                    </span>
+                  </div>
+                  <div className="flex items-center space-x-4 text-xs">
+                    <span className="flex items-center">
+                      <Eye className="h-3 w-3 mr-1" />
+                      {item.metrics.viewCount.toLocaleString()}
+                    </span>
+                    <span className="flex items-center">
+                      <Users className="h-3 w-3 mr-1" />
+                      {item.watchers.toLocaleString()}
+                    </span>
+                    <span className="flex items-center">
+                      <Gavel className="h-3 w-3 mr-1" />
+                      {item.totalBids}
+                    </span>
+                  </div>
+                </div>
+                <div className="text-right">
+                  <div className="text-xs opacity-75">Current Bid</div>
+                  <div className="text-xl font-bold text-green-400">
+                    ${item.currentBid.toLocaleString()}
+                  </div>
+                  {item.buyNowPrice && (
+                    <div className="text-xs text-yellow-400">
+                      Buy Now: ${item.buyNowPrice.toLocaleString()}
+                    </div>
+                  )}
+                </div>
+              </div>
+              
+              <div className="flex space-x-2">
+                <Button 
+                  size="sm" 
+                  className="flex-1 bg-green-600 hover:bg-green-700 text-white"
+                  onClick={(e) => {
+                    e.stopPropagation();
+                    handleBid(item);
+                  }}
+                >
+                  <Gavel className="h-3 w-3 mr-1" />
+                  Bid Now
+                </Button>
+                <Button 
+                  size="sm" 
+                  variant="outline" 
+                  className="border-white text-white hover:bg-white hover:text-black"
+                  onClick={(e) => {
+                    e.stopPropagation();
+                    toast({ title: "Added to Watchlist!" });
+                  }}
+                >
+                  <Heart className="h-3 w-3" />
+                </Button>
+                <Button 
+                  size="sm" 
+                  variant="outline" 
+                  className="border-white text-white hover:bg-white hover:text-black"
+                  onClick={(e) => {
+                    e.stopPropagation();
+                    toast({ title: "Shared!" });
+                  }}
+                >
+                  <Share className="h-3 w-3" />
+                </Button>
+              </div>
+            </div>
+          </div>
+
+          {/* Price indicator */}
+          <div className="absolute bottom-4 left-4 right-4 group-hover:hidden">
             <div className="bg-black/90 backdrop-blur-sm rounded-lg p-3">
               <div className="flex items-center justify-between text-white">
                 <div className="flex items-center gap-2">
@@ -407,416 +949,608 @@ export default function CelebrityAuctions() {
       </div>
 
       <CardContent className="p-6">
+        {/* Enhanced celebrity info */}
         <div className="flex items-center gap-3 mb-4">
-          <div className="w-10 h-10 rounded-full bg-blue-500 flex items-center justify-center">
-            <span className="text-white font-bold">
-              {item.celebrity.name.charAt(0)}
-            </span>
-          </div>
+          <img 
+            src={item.celebrity.avatar} 
+            alt={item.celebrity.name}
+            className="w-12 h-12 rounded-full border-2 border-gray-200"
+          />
           <div className="flex-1">
-            <div className="flex items-center gap-2">
-              <h4 className="font-semibold text-gray-900 dark:text-white">
+            <div className="flex items-center gap-2 mb-1">
+              <h4 className="font-semibold text-black">
                 {item.celebrity.name}
               </h4>
               {item.celebrity.verified && (
                 <CheckCircle className="h-4 w-4 text-blue-500 fill-current" />
               )}
               <Badge className={`text-xs ${
-                item.celebrity.tier === 'icon' ? 'bg-gold-100 text-gold-800' :
-                item.celebrity.tier === 'A-list' ? 'bg-purple-100 text-purple-800' :
-                'bg-blue-100 text-blue-800'
+                item.celebrity.tier === 'legend' ? 'bg-gold-100 text-gold-800 border-gold-300' :
+                item.celebrity.tier === 'icon' ? 'bg-purple-100 text-purple-800 border-purple-300' :
+                item.celebrity.tier === 'A-list' ? 'bg-blue-100 text-blue-800 border-blue-300' :
+                'bg-green-100 text-green-800 border-green-300'
               }`}>
                 {item.celebrity.tier}
               </Badge>
             </div>
-            <p className="text-sm text-gray-600 dark:text-gray-400">
-              {item.celebrity.followers.toLocaleString()} followers
-            </p>
+            <div className="flex items-center space-x-3 text-xs text-gray-600">
+              <span>{item.celebrity.followers.toLocaleString()} followers</span>
+              <span className="flex items-center">
+                <Star className="h-3 w-3 mr-1 fill-yellow-400 text-yellow-400" />
+                {item.celebrity.rating}
+              </span>
+              <span>{item.celebrity.auctionStats.completedAuctions} auctions</span>
+            </div>
           </div>
+          <Button variant="outline" size="sm" className="border-black text-black hover:bg-black hover:text-white">
+            Follow
+          </Button>
         </div>
 
-        <h3 className="font-bold text-lg text-gray-900 dark:text-white mb-2 line-clamp-2">
+        {/* Enhanced item info */}
+        <h3 className="font-bold text-lg text-black mb-2 line-clamp-2">
           {item.title}
         </h3>
 
-        <p className="text-sm text-gray-600 dark:text-gray-400 mb-4 line-clamp-2">
+        <p className="text-sm text-gray-600 mb-4 line-clamp-2">
           {item.description}
         </p>
 
-        <div className="flex items-center gap-2 mb-4">
-          <Badge variant="outline" className="text-xs">
-            {item.brand}
-          </Badge>
-          <Badge variant="outline" className="text-xs">
-            {item.condition}
-          </Badge>
-          <Badge variant="outline" className="text-xs">
-            {item.category}
-          </Badge>
+        {/* Enhanced details */}
+        <div className="space-y-3 mb-4">
+          <div className="flex items-center justify-between text-sm">
+            <span className="text-black">Brand:</span>
+            <span className="font-medium text-black">{item.brand}</span>
+          </div>
+          <div className="flex items-center justify-between text-sm">
+            <span className="text-black">Condition:</span>
+            <Badge variant="outline" className="border-black text-black">
+              {item.condition}
+            </Badge>
+          </div>
+          <div className="flex items-center justify-between text-sm">
+            <span className="text-black">Estimated Value:</span>
+            <span className="font-medium text-green-600">${item.estimatedValue.toLocaleString()}</span>
+          </div>
+          {item.size && (
+            <div className="flex items-center justify-between text-sm">
+              <span className="text-black">Size:</span>
+              <span className="text-black">{item.size}</span>
+            </div>
+          )}
         </div>
 
+        {/* Tags */}
+        <div className="flex flex-wrap gap-1 mb-4">
+          {item.tags.slice(0, 4).map((tag) => (
+            <Badge key={tag} variant="outline" className="text-xs border-black text-black hover:bg-black hover:text-white cursor-pointer">
+              #{tag}
+            </Badge>
+          ))}
+        </div>
+
+        {/* Special features */}
         {item.charity && (
-          <div className="bg-green-50 dark:bg-green-900/20 rounded-lg p-3 mb-4">
-            <div className="flex items-center gap-2 mb-1">
-              <Heart className="h-4 w-4 text-green-600" />
-              <span className="text-sm font-medium text-green-800 dark:text-green-300">
-                Supporting {item.charity}
-              </span>
+          <div className="bg-blue-50 rounded-lg p-3 mb-4 border border-blue-200">
+            <div className="flex items-center gap-2 mb-2">
+              <Heart className="h-4 w-4 text-blue-600" />
+              <span className="text-sm font-medium text-blue-900">Supporting Charity</span>
             </div>
-            <p className="text-xs text-green-700 dark:text-green-400">
-              {item.charityPercentage}% of proceeds donated
-            </p>
+            <div className="text-xs text-blue-700">
+              <p>{item.charityPercentage}% of proceeds go to {item.charity}</p>
+            </div>
           </div>
         )}
 
-        <div className="space-y-3">
-          <div className="flex justify-between items-center">
-            <div>
-              <span className="text-sm text-gray-600 dark:text-gray-400">Current Bid</span>
-              <div className="text-2xl font-bold text-green-600">
-                ${item.currentBid.toLocaleString()}
-              </div>
+        {item.expertOpinion && (
+          <div className="bg-purple-50 rounded-lg p-3 mb-4 border border-purple-200">
+            <div className="flex items-center gap-2 mb-2">
+              <Award className="h-4 w-4 text-purple-600" />
+              <span className="text-sm font-medium text-purple-900">Expert Opinion</span>
             </div>
-            <div className="text-right">
-              <span className="text-sm text-gray-600 dark:text-gray-400">Est. Value</span>
-              <div className="text-lg font-semibold text-gray-900 dark:text-white">
-                ${item.estimatedValue.toLocaleString()}
+            <div className="text-xs text-purple-700">
+              <p>"{item.expertOpinion.comment}" - {item.expertOpinion.expert}</p>
+              <div className="flex items-center mt-1">
+                {[...Array(item.expertOpinion.rating)].map((_, i) => (
+                  <Star key={i} className="h-3 w-3 fill-yellow-400 text-yellow-400" />
+                ))}
               </div>
             </div>
           </div>
+        )}
 
-          <div className="flex items-center justify-between text-sm text-gray-500">
-            <span className="flex items-center gap-1">
-              <Gavel className="h-4 w-4" />
-              {item.totalBids} bids
-            </span>
-            <span className="flex items-center gap-1">
-              <Eye className="h-4 w-4" />
-              {item.watchers} watching
-            </span>
+        {/* Bidding info */}
+        <div className="space-y-3 mb-4">
+          <div className="flex items-center justify-between">
+            <span className="text-sm text-black">Current Bid:</span>
+            <span className="text-lg font-bold text-green-600">${item.currentBid.toLocaleString()}</span>
           </div>
+          <div className="flex items-center justify-between text-sm">
+            <span className="text-black">Min. Increment:</span>
+            <span className="text-black">${item.minimumIncrement.toLocaleString()}</span>
+          </div>
+          <div className="flex items-center justify-between text-sm">
+            <span className="text-black">Total Bids:</span>
+            <span className="text-black">{item.totalBids}</span>
+          </div>
+          <div className="flex items-center justify-between text-sm">
+            <span className="text-black">Watchers:</span>
+            <span className="text-black">{item.watchers.toLocaleString()}</span>
+          </div>
+        </div>
 
-          <div className="flex gap-2 mb-4">
+        {/* Action buttons */}
+        <div className="space-y-2">
+          <div className="flex space-x-2">
             <Button 
+              className="flex-1 bg-black text-white hover:bg-gray-800"
               onClick={() => handleBid(item)}
-              className="flex-1 bg-gradient-to-r from-green-600 to-emerald-600 hover:from-green-700 hover:to-emerald-700"
             >
               <Gavel className="h-4 w-4 mr-2" />
               Place Bid
             </Button>
             {item.buyNowPrice && (
               <Button 
-                variant="outline"
-                className="flex-1 border-blue-600 text-blue-600 hover:bg-blue-50"
+                variant="outline" 
+                className="flex-1 border-black text-black hover:bg-black hover:text-white"
               >
                 <Zap className="h-4 w-4 mr-2" />
-                Buy ${item.buyNowPrice.toLocaleString()}
+                Buy Now
               </Button>
             )}
           </div>
+          
+          <div className="flex space-x-2">
+            <Button 
+              variant="outline" 
+              size="sm" 
+              className="flex-1 border-black text-black hover:bg-black hover:text-white"
+              onClick={() => toggleBidHistory(item.id)}
+            >
+              <Clock className="h-4 w-4 mr-1" />
+              Bid History
+            </Button>
+            <Button 
+              variant="outline" 
+              size="sm" 
+              className="border-black text-black hover:bg-black hover:text-white"
+            >
+              <Heart className="h-4 w-4" />
+            </Button>
+            <Button 
+              variant="outline" 
+              size="sm" 
+              className="border-black text-black hover:bg-black hover:text-white"
+            >
+              <Share className="h-4 w-4" />
+            </Button>
+            <Button 
+              variant="outline" 
+              size="sm" 
+              className="border-black text-black hover:bg-black hover:text-white"
+            >
+              <Eye className="h-4 w-4" />
+            </Button>
+          </div>
+        </div>
 
-          {/* Bid History Toggle */}
-          <Button
-            variant="ghost"
-            onClick={() => toggleBidHistory(item.id)}
-            className="w-full text-sm text-gray-600 hover:text-gray-900"
-          >
-            <Users className="h-4 w-4 mr-2" />
-            {showBidHistory[item.id] ? 'Hide' : 'Show'} Bid History ({item.bidHistory.length} bids)
-            <ChevronRight className={`h-4 w-4 ml-2 transition-transform ${showBidHistory[item.id] ? 'rotate-90' : ''}`} />
-          </Button>
-
-          {/* Bid History */}
-          {showBidHistory[item.id] && (
-            <div className="mt-4 space-y-3 bg-gray-50 dark:bg-gray-800 rounded-lg p-4 max-h-64 overflow-y-auto">
-              <h4 className="font-semibold text-sm text-gray-900 dark:text-white mb-3">Recent Bids</h4>
-              {item.bidHistory.map((bid, index) => (
-                <div key={bid.id} className="flex items-center justify-between py-2 border-b border-gray-200 dark:border-gray-700 last:border-0">
-                  <div className="flex items-center gap-3">
-                    <div className="w-8 h-8 rounded-full bg-blue-500 flex items-center justify-center">
-                      <span className="text-white text-xs font-bold">
+        {/* Bid history */}
+        {showBidHistory[item.id] && (
+          <div className="mt-4 border-t pt-4">
+            <h4 className="font-medium text-black mb-3">Recent Bids</h4>
+            <div className="space-y-2 max-h-40 overflow-y-auto">
+              {item.bidHistory.slice(0, 5).map((bid) => (
+                <div key={bid.id} className="flex items-center justify-between p-2 bg-gray-50 rounded">
+                  <div className="flex items-center space-x-2">
+                    <div className="w-6 h-6 bg-gray-300 rounded-full flex items-center justify-center">
+                      <span className="text-xs font-bold text-black">
                         {bid.bidder.username.charAt(0).toUpperCase()}
                       </span>
                     </div>
                     <div>
-                      <div className="flex items-center gap-2">
-                        <span className="font-medium text-sm text-gray-900 dark:text-white">
-                          {bid.bidder.username}
-                        </span>
-                        {bid.bidder.verified && (
-                          <CheckCircle className="h-3 w-3 text-blue-500 fill-current" />
-                        )}
-                        {bid.autobid && (
-                          <Badge className="bg-purple-100 text-purple-800 text-xs">Auto</Badge>
-                        )}
-                        {index === 0 && (
-                          <Badge className="bg-green-100 text-green-800 text-xs">Winning</Badge>
-                        )}
-                      </div>
-                      <div className="text-xs text-gray-500">
-                        Rep: {bid.bidder.reputation}% • {formatTimeAgo(bid.timestamp)}
-                      </div>
+                      <p className="text-sm font-medium text-black">{bid.bidder.username}</p>
+                      <p className="text-xs text-gray-600">
+                        {formatTimeAgo(bid.timestamp)}
+                        {bid.autobid && ' (Auto)'}
+                      </p>
                     </div>
                   </div>
                   <div className="text-right">
-                    <div className="font-bold text-green-600">
-                      ${bid.amount.toLocaleString()}
+                    <p className="text-sm font-bold text-black">${bid.amount.toLocaleString()}</p>
+                    <div className="flex items-center space-x-1">
+                      {bid.bidder.verified && (
+                        <CheckCircle className="h-3 w-3 text-green-500" />
+                      )}
+                      <span className="text-xs text-gray-600">
+                        Rep: {bid.bidder.reputation}%
+                      </span>
                     </div>
                   </div>
                 </div>
               ))}
             </div>
-          )}
-        </div>
+          </div>
+        )}
       </CardContent>
     </Card>
   );
 
   return (
-    <div className="min-h-screen bg-gray-50 dark:bg-gray-900">
-      {/* Header */}
-      <div className="bg-black text-white">
-        <div className="container mx-auto px-4 py-8">
-          <div className="text-center mb-8">
-            <div className="flex justify-center items-center gap-3 mb-4">
-              <Crown className="h-8 w-8 text-yellow-400" />
-              <h1 className="text-4xl font-bold">Celebrity Auctions</h1>
-              <Gavel className="h-8 w-8 text-yellow-400" />
-            </div>
-            <p className="text-xl opacity-90 max-w-2xl mx-auto">
-              Bid on exclusive fashion pieces from your favorite celebrities and influencers
-            </p>
-          </div>
-
-          {/* Live Auction Banner */}
-          <div className="bg-white/20 border border-white rounded-xl p-4 mb-6">
-            <div className="flex items-center justify-between">
-              <div className="flex items-center gap-3">
-                <div className="flex items-center gap-2">
-                  <div className="w-3 h-3 bg-white rounded-full animate-pulse"></div>
-                  <span className="font-bold text-white">LIVE AUCTION</span>
-                </div>
-                <span>Zendaya's Met Gala Collection - Ending Soon!</span>
-              </div>
-              <div className="flex items-center gap-4">
-                <span className="text-sm">Current: $127,500</span>
-                <Button size="sm" className="bg-white text-black hover:bg-gray-100">
-                  Join Live
-                </Button>
-              </div>
-            </div>
-          </div>
-
-          {/* Stats */}
-          <div className="grid grid-cols-2 md:grid-cols-4 gap-4">
-            <div className="text-center">
-              <div className="text-3xl font-bold">47</div>
-              <div className="text-sm opacity-80">Active Auctions</div>
-            </div>
-            <div className="text-center">
-              <div className="text-3xl font-bold">156</div>
-              <div className="text-sm opacity-80">A-List Celebrities</div>
-            </div>
-            <div className="text-center">
-              <div className="text-3xl font-bold">$2.4M</div>
-              <div className="text-sm opacity-80">Total Raised</div>
-            </div>
-            <div className="text-center">
-              <div className="text-3xl font-bold">89k</div>
-              <div className="text-sm opacity-80">Active Bidders</div>
-            </div>
-          </div>
-        </div>
-      </div>
-
-      {/* Navigation */}
-      <div className="bg-white dark:bg-gray-800 border-b border-gray-200 dark:border-gray-700 sticky top-0 z-40">
-        <div className="container mx-auto px-4 py-4">
-          <div className="flex items-center justify-between mb-4">
-            <div className="flex items-center gap-6">
-              {[
-                { tab: 'live', label: 'Live Auctions', icon: Timer },
-                { tab: 'featured', label: 'Featured', icon: Crown },
-                { tab: 'ending', label: 'Ending Soon', icon: AlertCircle },
-                { tab: 'charity', label: 'For Charity', icon: Heart },
-                { tab: 'all', label: 'All Auctions', icon: Gavel }
-              ].map(({ tab, label, icon: Icon }) => (
-                <Button
-                  key={tab}
-                  variant={activeTab === tab ? 'default' : 'ghost'}
-                  onClick={() => setActiveTab(tab)}
-                  className={activeTab === tab ? 'bg-black text-white' : ''}
-                >
-                  <Icon className="h-4 w-4 mr-2" />
-                  {label}
-                </Button>
-              ))}
-            </div>
-          </div>
-
-          <div className="flex flex-col md:flex-row gap-4">
-            <div className="flex-1 relative">
-              <Search className="absolute left-3 top-1/2 transform -translate-y-1/2 text-gray-400 h-4 w-4" />
-              <Input
-                placeholder="Search celebrity auctions..."
-                value={searchTerm}
-                onChange={(e) => setSearchTerm(e.target.value)}
-                className="pl-10"
-              />
-            </div>
-            <div className="flex items-center gap-2">
-              <Select value={selectedCategory} onValueChange={setSelectedCategory}>
-                <SelectTrigger className="w-48">
-                  <SelectValue placeholder="Category" />
-                </SelectTrigger>
-                <SelectContent>
-                  <SelectItem value="all">All Categories</SelectItem>
-                  <SelectItem value="clothing">Clothing</SelectItem>
-                  <SelectItem value="accessories">Accessories</SelectItem>
-                  <SelectItem value="shoes">Shoes</SelectItem>
-                  <SelectItem value="jewelry">Jewelry</SelectItem>
-                  <SelectItem value="bags">Bags</SelectItem>
-                </SelectContent>
-              </Select>
-              <Button variant="outline" size="sm">
-                <Filter className="h-4 w-4 mr-2" />
-                Filters
-              </Button>
-            </div>
-          </div>
-        </div>
-      </div>
-
-      {/* Main Content */}
+    <div className="min-h-screen bg-gradient-to-br from-gray-50 via-white to-purple-50">
       <div className="container mx-auto px-4 py-8">
-        {/* Auction Grid */}
-        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
-          {auctionItems
-            .filter((item) => {
-              // Filter by active tab
-              switch (activeTab) {
-                case 'live':
-                  return item.liveAuction;
-                case 'featured':
-                  return item.featured;
-                case 'ending':
-                  const timeUntilEnd = item.endTime.getTime() - Date.now();
-                  return timeUntilEnd < 24 * 60 * 60 * 1000; // Less than 24 hours
-                case 'charity':
-                  return !!item.charity;
-                case 'all':
-                default:
-                  return true;
-              }
-            })
-            .filter((item) => {
-              // Filter by category
-              if (selectedCategory === 'all') return true;
-              return item.category === selectedCategory;
-            })
-            .filter((item) => {
-              // Filter by search term
-              if (!searchTerm) return true;
-              return (
-                item.title.toLowerCase().includes(searchTerm.toLowerCase()) ||
-                item.brand.toLowerCase().includes(searchTerm.toLowerCase()) ||
-                item.celebrity.name.toLowerCase().includes(searchTerm.toLowerCase())
-              );
-            })
-            .map((item) => (
-            <AuctionCard key={item.id} item={item} />
-          ))}
-        </div>
+        <div className="max-w-7xl mx-auto">
+          
+          {/* Enhanced Header */}
+          <div className="mb-8">
+            <div className="flex items-center justify-between mb-6">
+              <div>
+                <h1 className="text-4xl font-bold bg-gradient-to-r from-purple-600 via-pink-600 to-red-600 bg-clip-text text-transparent mb-2">
+                  Celebrity Fashion Auctions
+                </h1>
+                <p className="text-lg text-black">Bid on authentic pieces from your favorite celebrities and icons</p>
+              </div>
+              
+              <div className="flex items-center space-x-4">
+                <Dialog open={showAnalyticsModal} onOpenChange={setShowAnalyticsModal}>
+                  <DialogTrigger asChild>
+                    <Button variant="outline" className="border-black text-black hover:bg-black hover:text-white">
+                      <BarChart3 className="h-4 w-4 mr-2" />
+                      Analytics
+                    </Button>
+                  </DialogTrigger>
+                </Dialog>
 
-        {/* Load More */}
-        <div className="text-center mt-12">
-          <Button variant="outline" className="px-8">
-            Load More Auctions
-            <ArrowRight className="h-4 w-4 ml-2" />
-          </Button>
+                <Dialog open={showWatchlistModal} onOpenChange={setShowWatchlistModal}>
+                  <DialogTrigger asChild>
+                    <Button variant="outline" className="border-black text-black hover:bg-black hover:text-white">
+                      <Heart className="h-4 w-4 mr-2" />
+                      Watchlist
+                    </Button>
+                  </DialogTrigger>
+                </Dialog>
+
+                <Dialog open={showLiveStreamModal} onOpenChange={setShowLiveStreamModal}>
+                  <DialogTrigger asChild>
+                    <Button className="bg-red-600 text-white hover:bg-red-700">
+                      <Radio className="h-4 w-4 mr-2" />
+                      Live Auctions
+                    </Button>
+                  </DialogTrigger>
+                </Dialog>
+              </div>
+            </div>
+
+            {/* Real-time Stats Bar */}
+            <Card className="mb-6 bg-gradient-to-r from-purple-100 to-pink-100 border-2 border-purple-200">
+              <CardContent className="p-4">
+                <div className="flex items-center justify-between">
+                  <div className="flex items-center space-x-8">
+                    <div className="flex items-center">
+                      <div className="w-3 h-3 bg-red-500 rounded-full mr-2 animate-pulse"></div>
+                      <span className="text-sm font-medium text-black">{liveViewers.toLocaleString()} Live Viewers</span>
+                    </div>
+                    <div className="flex items-center">
+                      <Gavel className="h-4 w-4 mr-1 text-black" />
+                      <span className="text-sm text-black">{activeAuctions} Active Auctions</span>
+                    </div>
+                    <div className="flex items-center">
+                      <DollarSign className="h-4 w-4 mr-1 text-black" />
+                      <span className="text-sm text-black">${totalAuctionValue.toLocaleString()} Total Value</span>
+                    </div>
+                    <div className="flex items-center">
+                      <Trophy className="h-4 w-4 mr-1 text-black" />
+                      <span className="text-sm text-black">{recentSales} Sales Today</span>
+                    </div>
+                  </div>
+                  <Button size="sm" variant="outline" className="border-black text-black">
+                    View Market Stats
+                  </Button>
+                </div>
+              </CardContent>
+            </Card>
+          </div>
+
+          {/* Enhanced Navigation */}
+          <Tabs value={activeTab} onValueChange={setActiveTab} className="space-y-6">
+            <div className="flex items-center justify-between">
+              <TabsList className="grid w-full max-w-4xl grid-cols-6 bg-white border-2 border-gray-200">
+                <TabsTrigger value="live" className="text-black data-[state=active]:bg-black data-[state=active]:text-white">
+                  <Radio className="h-4 w-4 mr-2" />
+                  Live
+                </TabsTrigger>
+                <TabsTrigger value="featured" className="text-black data-[state=active]:bg-black data-[state=active]:text-white">
+                  <Crown className="h-4 w-4 mr-2" />
+                  Featured
+                </TabsTrigger>
+                <TabsTrigger value="ending-soon" className="text-black data-[state=active]:bg-black data-[state=active]:text-white">
+                  <Timer className="h-4 w-4 mr-2" />
+                  Ending Soon
+                </TabsTrigger>
+                <TabsTrigger value="celebrities" className="text-black data-[state=active]:bg-black data-[state=active]:text-white">
+                  <Star className="h-4 w-4 mr-2" />
+                  Celebrities
+                </TabsTrigger>
+                <TabsTrigger value="events" className="text-black data-[state=active]:bg-black data-[state=active]:text-white">
+                  <Calendar className="h-4 w-4 mr-2" />
+                  Events
+                </TabsTrigger>
+                <TabsTrigger value="charity" className="text-black data-[state=active]:bg-black data-[state=active]:text-white">
+                  <Heart className="h-4 w-4 mr-2" />
+                  Charity
+                </TabsTrigger>
+              </TabsList>
+              
+              <div className="flex items-center space-x-3">
+                <Select value={sortBy} onValueChange={setSortBy}>
+                  <SelectTrigger className="w-40 border-black">
+                    <SelectValue />
+                  </SelectTrigger>
+                  <SelectContent>
+                    <SelectItem value="ending-soon">Ending Soon</SelectItem>
+                    <SelectItem value="newest">Newest</SelectItem>
+                    <SelectItem value="price-high">Price: High to Low</SelectItem>
+                    <SelectItem value="price-low">Price: Low to High</SelectItem>
+                    <SelectItem value="most-watched">Most Watched</SelectItem>
+                    <SelectItem value="most-bids">Most Bids</SelectItem>
+                  </SelectContent>
+                </Select>
+
+                <Button variant="outline" size="sm" className="border-black text-black" onClick={() => setViewMode(viewMode === 'grid' ? 'list' : 'grid')}>
+                  {viewMode === 'grid' ? <List className="h-4 w-4" /> : <Grid className="h-4 w-4" />}
+                </Button>
+
+                <Button variant="outline" size="sm" className="border-black text-black">
+                  <Filter className="h-4 w-4" />
+                </Button>
+              </div>
+            </div>
+
+            {/* Live Tab */}
+            <TabsContent value="live" className="space-y-6">
+              <div className="grid lg:grid-cols-4 gap-6">
+                {/* Sidebar */}
+                <div className="space-y-6">
+                  <Card className="border-2 border-gray-200">
+                    <CardHeader>
+                      <CardTitle className="text-black">Categories</CardTitle>
+                    </CardHeader>
+                    <CardContent className="space-y-2">
+                      {categories.map((category) => {
+                        const IconComponent = category.icon;
+                        return (
+                          <button
+                            key={category.id}
+                            onClick={() => setSelectedCategory(category.id)}
+                            className={`w-full flex items-center justify-between p-3 rounded-lg transition-colors ${
+                              selectedCategory === category.id
+                                ? 'bg-black text-white'
+                                : 'hover:bg-gray-100 text-black'
+                            }`}
+                          >
+                            <div className="flex items-center">
+                              <IconComponent className="h-4 w-4 mr-3" />
+                              {category.label}
+                            </div>
+                            <div className="flex flex-col items-end">
+                              <Badge variant="outline" className={`text-xs mb-1 ${
+                                selectedCategory === category.id ? 'border-white text-white' : 'border-black text-black'
+                              }`}>
+                                {category.count}
+                              </Badge>
+                              <span className={`text-xs ${
+                                selectedCategory === category.id ? 'text-green-300' : 'text-green-600'
+                              }`}>
+                                {category.trend}
+                              </span>
+                            </div>
+                          </button>
+                        );
+                      })}
+                    </CardContent>
+                  </Card>
+
+                  {/* Live Auctions Widget */}
+                  <Card className="border-2 border-red-200 bg-gradient-to-br from-red-50 to-pink-50">
+                    <CardHeader>
+                      <CardTitle className="flex items-center text-black">
+                        <Radio className="h-5 w-5 mr-2 text-red-500 animate-pulse" />
+                        Live Now
+                      </CardTitle>
+                    </CardHeader>
+                    <CardContent className="space-y-3">
+                      {liveAuctions.map((auction) => (
+                        <div key={auction.id} className="p-3 bg-white rounded-lg border border-red-200">
+                          <div className="flex items-center space-x-3 mb-2">
+                            <img src={auction.host.avatar} alt="" className="w-8 h-8 rounded-full" />
+                            <div>
+                              <p className="font-medium text-black text-sm">{auction.host.name}</p>
+                              <p className="text-xs text-red-600">{auction.viewers.toLocaleString()} viewers</p>
+                            </div>
+                          </div>
+                          <p className="text-sm text-black mb-2">{auction.title}</p>
+                          <Button size="sm" className="w-full bg-red-500 text-white">
+                            <Play className="h-3 w-3 mr-1" />
+                            Join Live
+                          </Button>
+                        </div>
+                      ))}
+                    </CardContent>
+                  </Card>
+
+                  {/* Top Bidders */}
+                  <Card className="border-2 border-gray-200">
+                    <CardHeader>
+                      <CardTitle className="flex items-center text-black">
+                        <Trophy className="h-5 w-5 mr-2 text-yellow-500" />
+                        Top Bidders
+                      </CardTitle>
+                    </CardHeader>
+                    <CardContent className="space-y-3">
+                      {enhancedAuctionItems.flatMap(item => item.bidHistory.slice(0, 1)).slice(0, 5).map((bid, index) => (
+                        <div key={bid.id} className="flex items-center space-x-3 p-2 rounded-lg hover:bg-gray-50">
+                          <div className="flex items-center justify-center w-6 h-6 rounded-full bg-black text-white text-xs font-bold">
+                            {index + 1}
+                          </div>
+                          <div className="w-8 h-8 bg-gray-300 rounded-full flex items-center justify-center">
+                            <span className="text-xs font-bold text-black">
+                              {bid.bidder.username.charAt(0).toUpperCase()}
+                            </span>
+                          </div>
+                          <div className="flex-1 min-w-0">
+                            <p className="text-sm font-medium text-black truncate">{bid.bidder.username}</p>
+                            <p className="text-xs text-gray-600">${bid.amount.toLocaleString()}</p>
+                          </div>
+                        </div>
+                      ))}
+                    </CardContent>
+                  </Card>
+                </div>
+
+                {/* Main Content */}
+                <div className="lg:col-span-3">
+                  {/* Search and Filters */}
+                  <div className="mb-6 space-y-4">
+                    <div className="flex gap-4">
+                      <div className="relative flex-1">
+                        <Search className="absolute left-3 top-1/2 transform -translate-y-1/2 h-4 w-4 text-gray-400" />
+                        <Input
+                          placeholder="Search auctions, celebrities, or items..."
+                          value={searchTerm}
+                          onChange={(e) => setSearchTerm(e.target.value)}
+                          className="pl-10 border-black"
+                        />
+                      </div>
+                      <Select>
+                        <SelectTrigger className="w-40 border-black">
+                          <SelectValue placeholder="Price Range" />
+                        </SelectTrigger>
+                        <SelectContent>
+                          <SelectItem value="all">All Prices</SelectItem>
+                          <SelectItem value="under-1k">Under $1,000</SelectItem>
+                          <SelectItem value="1k-10k">$1,000 - $10,000</SelectItem>
+                          <SelectItem value="10k-50k">$10,000 - $50,000</SelectItem>
+                          <SelectItem value="over-50k">Over $50,000</SelectItem>
+                        </SelectContent>
+                      </Select>
+                    </div>
+
+                    {/* Quick Filters */}
+                    <div className="flex flex-wrap gap-2">
+                      {['Live Now', 'Ending Today', 'No Reserve', 'Charity', 'Authenticated', 'Buy Now Available', 'Featured'].map((filter) => (
+                        <Badge key={filter} variant="outline" className="cursor-pointer border-black text-black hover:bg-black hover:text-white">
+                          {filter}
+                        </Badge>
+                      ))}
+                    </div>
+                  </div>
+
+                  {/* Auction Grid */}
+                  <div className={`grid gap-6 ${viewMode === 'grid' ? 'md:grid-cols-2 xl:grid-cols-3' : 'grid-cols-1'}`}>
+                    {enhancedAuctionItems.map((item) => (
+                      <EnhancedAuctionCard key={item.id} item={item} />
+                    ))}
+                  </div>
+                </div>
+              </div>
+            </TabsContent>
+
+            {/* Enhanced Bid Modal */}
+            <Dialog open={showBidModal} onOpenChange={setShowBidModal}>
+              <DialogContent className="max-w-2xl">
+                <DialogHeader>
+                  <DialogTitle className="text-black">Place Your Bid</DialogTitle>
+                </DialogHeader>
+                
+                {selectedItem && (
+                  <div className="space-y-6">
+                    <div className="flex items-center space-x-4">
+                      <img 
+                        src={selectedItem.images[0]} 
+                        alt="" 
+                        className="w-20 h-20 object-cover rounded-lg"
+                      />
+                      <div>
+                        <h3 className="font-bold text-black">{selectedItem.title}</h3>
+                        <p className="text-sm text-gray-600">{selectedItem.celebrity.name}</p>
+                        <p className="text-sm">Current Bid: <span className="font-bold text-green-600">${selectedItem.currentBid.toLocaleString()}</span></p>
+                      </div>
+                    </div>
+
+                    <div className="grid grid-cols-2 gap-4">
+                      <div>
+                        <Label className="text-black">Your Bid Amount</Label>
+                        <Input 
+                          type="number" 
+                          value={bidAmount} 
+                          onChange={(e) => setBidAmount(e.target.value)}
+                          placeholder={`Minimum: $${(selectedItem.currentBid + selectedItem.minimumIncrement).toLocaleString()}`}
+                          className="border-black"
+                        />
+                        <p className="text-xs text-gray-600 mt-1">
+                          Minimum increment: ${selectedItem.minimumIncrement.toLocaleString()}
+                        </p>
+                      </div>
+
+                      <div>
+                        <Label className="text-black">Maximum Auto-Bid (Optional)</Label>
+                        <Input 
+                          type="number" 
+                          value={maxBidAmount} 
+                          onChange={(e) => setMaxBidAmount(e.target.value)}
+                          placeholder="Set maximum amount"
+                          className="border-black"
+                        />
+                        <p className="text-xs text-gray-600 mt-1">
+                          We'll bid incrementally up to this amount
+                        </p>
+                      </div>
+                    </div>
+
+                    <div className="space-y-3">
+                      <div className="flex items-center space-x-2">
+                        <input type="checkbox" id="autobid" checked={autobidEnabled} onChange={(e) => setAutobidEnabled(e.target.checked)} />
+                        <label htmlFor="autobid" className="text-sm text-black">Enable automatic bidding</label>
+                      </div>
+                      <div className="flex items-center space-x-2">
+                        <input type="checkbox" id="notifications" checked={enableNotifications} onChange={(e) => setEnableNotifications(e.target.checked)} />
+                        <label htmlFor="notifications" className="text-sm text-black">Send me notifications when outbid</label>
+                      </div>
+                    </div>
+
+                    <div className="bg-gray-50 rounded-lg p-4">
+                      <h4 className="font-medium text-black mb-2">Bid Summary</h4>
+                      <div className="space-y-2 text-sm">
+                        <div className="flex justify-between">
+                          <span className="text-black">Your Bid:</span>
+                          <span className="font-bold text-black">${bidAmount ? parseInt(bidAmount).toLocaleString() : '0'}</span>
+                        </div>
+                        <div className="flex justify-between">
+                          <span className="text-black">Buyer's Premium (15%):</span>
+                          <span className="text-black">${bidAmount ? (parseInt(bidAmount) * 0.15).toLocaleString() : '0'}</span>
+                        </div>
+                        <div className="flex justify-between font-bold border-t pt-2">
+                          <span className="text-black">Total if You Win:</span>
+                          <span className="text-black">${bidAmount ? (parseInt(bidAmount) * 1.15).toLocaleString() : '0'}</span>
+                        </div>
+                      </div>
+                    </div>
+
+                    <div className="flex space-x-3">
+                      <Button variant="outline" onClick={() => setShowBidModal(false)} className="flex-1 border-black text-black">
+                        Cancel
+                      </Button>
+                      <Button onClick={submitBid} className="flex-1 bg-black text-white">
+                        <Gavel className="h-4 w-4 mr-2" />
+                        Place Bid
+                      </Button>
+                    </div>
+                  </div>
+                )}
+              </DialogContent>
+            </Dialog>
+          </Tabs>
         </div>
       </div>
-
-      {/* Bid Modal */}
-      {showBidModal && selectedItem && (
-        <div className="fixed inset-0 bg-black/80 backdrop-blur-sm z-50 flex items-center justify-center p-4">
-          <div className="bg-white dark:bg-gray-900 rounded-2xl p-6 max-w-md w-full">
-            <div className="flex justify-between items-center mb-6">
-              <h2 className="text-xl font-bold text-gray-900 dark:text-white">
-                Place Your Bid
-              </h2>
-              <Button variant="ghost" size="sm" onClick={() => setShowBidModal(false)}>
-                ×
-              </Button>
-            </div>
-
-            <div className="space-y-4">
-              <div className="flex items-center gap-3">
-                <img 
-                  src={selectedItem.images[0]} 
-                  alt={selectedItem.title}
-                  className="w-16 h-16 object-cover rounded-lg"
-                />
-                <div>
-                  <h3 className="font-semibold text-gray-900 dark:text-white">
-                    {selectedItem.title}
-                  </h3>
-                  <p className="text-sm text-gray-600 dark:text-gray-400">
-                    by {selectedItem.celebrity.name}
-                  </p>
-                </div>
-              </div>
-
-              <div className="bg-gray-50 dark:bg-gray-800 rounded-lg p-4">
-                <div className="flex justify-between items-center mb-2">
-                  <span className="text-sm text-gray-600 dark:text-gray-400">Current Bid</span>
-                  <span className="font-semibold text-lg">
-                    ${selectedItem.currentBid.toLocaleString()}
-                  </span>
-                </div>
-                <div className="flex justify-between items-center">
-                  <span className="text-sm text-gray-600 dark:text-gray-400">Minimum Bid</span>
-                  <span className="font-semibold text-green-600">
-                    ${(selectedItem.currentBid + 250).toLocaleString()}
-                  </span>
-                </div>
-              </div>
-
-              <div>
-                <Label htmlFor="bid-amount">Your Bid Amount</Label>
-                <div className="relative mt-1">
-                  <DollarSign className="absolute left-3 top-1/2 transform -translate-y-1/2 text-gray-400 h-4 w-4" />
-                  <Input
-                    id="bid-amount"
-                    type="number"
-                    value={bidAmount}
-                    onChange={(e) => setBidAmount(e.target.value)}
-                    className="pl-10"
-                    placeholder="Enter bid amount"
-                  />
-                </div>
-              </div>
-
-              <div className="flex gap-3">
-                <Button
-                  onClick={() => setShowBidModal(false)}
-                  variant="outline"
-                  className="flex-1"
-                >
-                  Cancel
-                </Button>
-                <Button
-                  onClick={submitBid}
-                  className="flex-1 bg-green-600 hover:bg-green-700"
-                >
-                  <Gavel className="h-4 w-4 mr-2" />
-                  Place Bid
-                </Button>
-              </div>
-            </div>
-          </div>
-        </div>
-      )}
     </div>
   );
 }
