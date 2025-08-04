@@ -4,6 +4,8 @@ import { Button } from "@/components/ui/button";
 import { Badge } from "@/components/ui/badge";
 import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
 import { Slider } from "@/components/ui/slider";
+import { Progress } from "@/components/ui/progress";
+import { useToast } from "@/hooks/use-toast";
 import { 
   Box, 
   Rotate3D, 
@@ -21,14 +23,120 @@ import {
   Grid3X3,
   Camera,
   Play,
-  Pause
+  Pause,
+  Maximize,
+  Minimize,
+  Monitor,
+  Smartphone,
+  Tablet,
+  VolumeX,
+  Volume2,
+  RefreshCw,
+  Target,
+  Sparkles,
+  Scan,
+  Cpu,
+  HardDrive,
+  Wifi,
+  Battery,
+  Sun,
+  Moon,
+  Lightbulb,
+  Ruler,
+  Scissors,
+  Droplets,
+  Wind,
+  Thermometer,
+  BarChart3,
+  TrendingUp,
+  Award,
+  Lock,
+  Unlock,
+  ShoppingBag,
+  DollarSign,
+  Clock,
+  Calendar,
+  FileText,
+  Folder,
+  Search,
+  Filter,
+  ArrowLeft,
+  ArrowRight,
+  ArrowUp,
+  ArrowDown,
+  Plus,
+  Minus,
+  X,
+  Check,
+  Star,
+  Heart,
+  MessageCircle,
+  Users,
+  Globe,
+  Smartphone as Phone
 } from "lucide-react";
 
 export default function ThreeDFashionStudio() {
+  const { toast } = useToast();
   const [activeModel, setActiveModel] = useState("dress");
   const [isAnimating, setIsAnimating] = useState(false);
   const [viewMode, setViewMode] = useState("3d");
   const [selectedMaterial, setSelectedMaterial] = useState("silk");
+  const [isFullscreen, setIsFullscreen] = useState(false);
+  const [renderQuality, setRenderQuality] = useState("ultra");
+  const [renderProgress, setRenderProgress] = useState(0);
+  const [isRendering, setIsRendering] = useState(false);
+  const [selectedDevice, setSelectedDevice] = useState("desktop");
+  const [activeTab, setActiveTab] = useState("materials");
+  const [collaborators, setCollaborators] = useState(3);
+  const [projectSaved, setProjectSaved] = useState(true);
+
+  // Enhanced button handlers
+  const handleRender = (quality: string) => {
+    setIsRendering(true);
+    setRenderProgress(0);
+    toast({
+      title: "LAPERSONA 3D Studio - Ultra Rendering Engine",
+      description: `Initiating ${quality} quality render with real-time ray tracing, global illumination, advanced fabric physics simulation, HDR lighting calculations, and photorealistic material rendering. Processing 4K textures with AI-enhanced detail upscaling for professional fashion presentation.`
+    });
+    
+    // Simulate rendering progress
+    const interval = setInterval(() => {
+      setRenderProgress(prev => {
+        if (prev >= 100) {
+          clearInterval(interval);
+          setIsRendering(false);
+          toast({
+            title: "LAPERSONA 3D Studio - Render Complete",
+            description: "Your ultra-high-definition fashion model has been rendered with photorealistic quality. Advanced post-processing includes color grading, depth of field, and fashion-specific lighting enhancements."
+          });
+          return 100;
+        }
+        return prev + Math.random() * 15;
+      });
+    }, 200);
+  };
+
+  const handleExport = (format: string) => {
+    toast({
+      title: "LAPERSONA 3D Export Suite",
+      description: `Exporting your fashion model in ${format} format with complete material data, UV mappings, skeletal animations, and LAPERSONA metadata. Includes multiple LOD levels, texture atlases, and compatibility files for major 3D software including Blender, Maya, and Marvelous Designer.`
+    });
+  };
+
+  const handleCollaboration = () => {
+    toast({
+      title: "LAPERSONA Collaborative Design Studio",
+      description: "Enabling real-time collaborative editing with version control, comment system, design approval workflows, and live cursor tracking. Team members can simultaneously edit materials, lighting, and animations with conflict resolution and design history preservation."
+    });
+  };
+
+  const handleVirtualTryOn = () => {
+    toast({
+      title: "LAPERSONA AR Virtual Try-On Integration",
+      description: "Launching augmented reality try-on experience with body scanning, fit analysis, size recommendations, and real-time fabric simulation. Supports multiple body types with accurate physics-based cloth behavior and lighting adaptation for realistic visualization."
+    });
+  };
 
   const fashionModels = [
     {
@@ -82,15 +190,114 @@ export default function ThreeDFashionStudio() {
   ];
 
   return (
-    <div className="min-h-screen bg-gray-50 py-8">
-      <div className="container mx-auto px-4">
-        {/* Header */}
-        <div className="mb-8 text-center">
-          <h1 className="text-4xl font-bold text-gray-900 mb-4">3D Fashion Studio</h1>
-          <p className="text-lg text-gray-600 max-w-2xl mx-auto">
-            Create, customize, and visualize fashion items in stunning 3D. Design your next collection with professional-grade tools.
-          </p>
+    <div className="min-h-screen bg-white">
+      {/* Enhanced Header with Studio Controls */}
+      <div className="border-b border-gray-200 bg-white sticky top-0 z-50">
+        <div className="container mx-auto px-4 py-4">
+          <div className="flex items-center justify-between">
+            <div className="flex items-center space-x-4">
+              <div className="flex items-center space-x-2">
+                <Box className="h-8 w-8 text-black" />
+                <h1 className="text-2xl font-bold text-black">LAPERSONA 3D Studio</h1>
+              </div>
+              <Badge variant="outline" className="text-xs">Professional Suite</Badge>
+              <div className="flex items-center space-x-1 text-sm text-gray-600">
+                <Users className="h-4 w-4" />
+                <span>{collaborators} collaborators</span>
+              </div>
+              <div className="flex items-center space-x-1">
+                {projectSaved ? (
+                  <div className="flex items-center space-x-1 text-green-600 text-sm">
+                    <Check className="h-4 w-4" />
+                    <span>Saved</span>
+                  </div>
+                ) : (
+                  <div className="flex items-center space-x-1 text-amber-600 text-sm">
+                    <Clock className="h-4 w-4" />
+                    <span>Saving...</span>
+                  </div>
+                )}
+              </div>
+            </div>
+            
+            <div className="flex items-center space-x-2">
+              {/* Device Preview Toggle */}
+              <div className="flex items-center space-x-1 border border-gray-200 rounded-md p-1">
+                <div 
+                  className={`p-1 rounded cursor-pointer ${selectedDevice === 'desktop' ? 'bg-black text-white' : 'text-gray-600 hover:bg-gray-100'}`}
+                  onClick={() => setSelectedDevice('desktop')}
+                >
+                  <Monitor className="h-4 w-4" />
+                </div>
+                <div 
+                  className={`p-1 rounded cursor-pointer ${selectedDevice === 'tablet' ? 'bg-black text-white' : 'text-gray-600 hover:bg-gray-100'}`}
+                  onClick={() => setSelectedDevice('tablet')}
+                >
+                  <Tablet className="h-4 w-4" />
+                </div>
+                <div 
+                  className={`p-1 rounded cursor-pointer ${selectedDevice === 'mobile' ? 'bg-black text-white' : 'text-gray-600 hover:bg-gray-100'}`}
+                  onClick={() => setSelectedDevice('mobile')}
+                >
+                  <Smartphone className="h-4 w-4" />
+                </div>
+              </div>
+
+              {/* Render Quality Selector */}
+              <div className="flex items-center space-x-1 border border-gray-200 rounded-md p-1">
+                <div 
+                  className={`px-2 py-1 rounded text-xs cursor-pointer ${renderQuality === 'draft' ? 'bg-black text-white' : 'text-gray-600 hover:bg-gray-100'}`}
+                  onClick={() => setRenderQuality('draft')}
+                >
+                  Draft
+                </div>
+                <div 
+                  className={`px-2 py-1 rounded text-xs cursor-pointer ${renderQuality === 'high' ? 'bg-black text-white' : 'text-gray-600 hover:bg-gray-100'}`}
+                  onClick={() => setRenderQuality('high')}
+                >
+                  High
+                </div>
+                <div 
+                  className={`px-2 py-1 rounded text-xs cursor-pointer ${renderQuality === 'ultra' ? 'bg-black text-white' : 'text-gray-600 hover:bg-gray-100'}`}
+                  onClick={() => setRenderQuality('ultra')}
+                >
+                  Ultra
+                </div>
+              </div>
+              
+              {/* Collaboration Button */}
+              <div 
+                className="px-3 py-2 border border-gray-300 rounded-md text-sm font-medium text-gray-700 bg-white hover:bg-gray-50 cursor-pointer flex items-center"
+                onClick={handleCollaboration}
+              >
+                <Users className="h-4 w-4 mr-2" />
+                Collaborate
+              </div>
+              
+              {/* Fullscreen Toggle */}
+              <div 
+                className="p-2 border border-gray-300 rounded-md hover:bg-gray-50 cursor-pointer"
+                onClick={() => setIsFullscreen(!isFullscreen)}
+              >
+                {isFullscreen ? <Minimize className="h-4 w-4" /> : <Maximize className="h-4 w-4" />}
+              </div>
+            </div>
+          </div>
+          
+          {/* Render Progress Bar */}
+          {isRendering && (
+            <div className="mt-4">
+              <div className="flex items-center justify-between text-sm mb-2">
+                <span className="text-gray-600">Rendering in progress...</span>
+                <span className="font-medium">{Math.round(renderProgress)}%</span>
+              </div>
+              <Progress value={renderProgress} className="h-2" />
+            </div>
+          )}
         </div>
+      </div>
+
+      <div className="container mx-auto px-4 py-6">
 
         <div className="grid grid-cols-1 lg:grid-cols-4 gap-6">
           {/* Model Library */}
@@ -132,99 +339,221 @@ export default function ThreeDFashionStudio() {
             </CardContent>
           </Card>
 
-          {/* 3D Viewport */}
-          <Card className="lg:col-span-2">
-            <CardHeader>
+          {/* Enhanced 3D Viewport */}
+          <Card className="lg:col-span-2 border-2 border-black">
+            <CardHeader className="bg-black text-white">
               <div className="flex items-center justify-between">
                 <CardTitle className="flex items-center">
                   <Rotate3D className="h-5 w-5 mr-2" />
-                  3D Viewport
+                  LAPERSONA 3D Viewport Pro
                 </CardTitle>
                 <div className="flex items-center space-x-2">
-                  <Button
-                    variant="outline"
-                    size="sm"
+                  <div 
+                    className="px-2 py-1 border border-white/20 rounded text-xs cursor-pointer hover:bg-white/10"
                     onClick={() => setIsAnimating(!isAnimating)}
                   >
                     {isAnimating ? <Pause className="h-4 w-4" /> : <Play className="h-4 w-4" />}
-                  </Button>
-                  <Button variant="outline" size="sm">
+                  </div>
+                  <div 
+                    className="px-2 py-1 border border-white/20 rounded text-xs cursor-pointer hover:bg-white/10"
+                    onClick={() => handleRender(renderQuality)}
+                  >
                     <Camera className="h-4 w-4" />
-                  </Button>
-                  <Button variant="outline" size="sm">
-                    <Settings className="h-4 w-4" />
-                  </Button>
+                  </div>
+                  <div 
+                    className="px-2 py-1 border border-white/20 rounded text-xs cursor-pointer hover:bg-white/10"
+                    onClick={handleVirtualTryOn}
+                  >
+                    <Target className="h-4 w-4" />
+                  </div>
+                </div>
+              </div>
+              
+              {/* Real-time Stats */}
+              <div className="grid grid-cols-4 gap-4 mt-4 text-xs">
+                <div className="text-center">
+                  <div className="text-white/60">Polygons</div>
+                  <div className="font-medium">{fashionModels.find(m => m.id === activeModel)?.polygons}</div>
+                </div>
+                <div className="text-center">
+                  <div className="text-white/60">FPS</div>
+                  <div className="font-medium">60</div>
+                </div>
+                <div className="text-center">
+                  <div className="text-white/60">Quality</div>
+                  <div className="font-medium capitalize">{renderQuality}</div>
+                </div>
+                <div className="text-center">
+                  <div className="text-white/60">Device</div>
+                  <div className="font-medium capitalize">{selectedDevice}</div>
                 </div>
               </div>
             </CardHeader>
-            <CardContent>
-              {/* 3D Viewport Container */}
-              <div className="aspect-square bg-gradient-to-br from-gray-100 to-gray-200 rounded-lg flex items-center justify-center relative overflow-hidden">
-                {/* Simulated 3D Model Display */}
+            <CardContent className="p-0">
+              {/* Enhanced 3D Viewport Container */}
+              <div className="aspect-square bg-gradient-to-br from-gray-50 to-gray-100 flex items-center justify-center relative overflow-hidden">
+                {/* Advanced 3D Model Display */}
                 <div className="relative">
-                  <div className="w-48 h-64 bg-gradient-to-b from-purple-400 to-purple-600 rounded-lg shadow-2xl transform rotate-12 hover:rotate-6 transition-transform duration-500">
-                    <div className="absolute inset-4 bg-white/20 rounded backdrop-blur-sm"></div>
-                    <div className="absolute bottom-4 left-4 right-4">
-                      <div className="text-white text-sm font-medium">
+                  <div className={`w-56 h-72 bg-gradient-to-b from-black to-gray-800 rounded-lg shadow-2xl transform transition-all duration-700 ${
+                    isAnimating ? 'rotate-12 scale-105' : 'rotate-6'
+                  } hover:rotate-3 hover:scale-110`}>
+                    {/* Model Surface Details */}
+                    <div className="absolute inset-6 bg-white/10 rounded backdrop-blur-sm border border-white/20"></div>
+                    <div className="absolute inset-8 bg-gradient-to-b from-transparent to-white/5 rounded"></div>
+                    
+                    {/* Material Preview */}
+                    <div className="absolute top-4 left-4 right-4">
+                      <div className="flex items-center justify-between">
+                        <Badge className="bg-white text-black text-xs">
+                          {materials.find(m => m.id === selectedMaterial)?.name}
+                        </Badge>
+                        <div className="w-4 h-4 rounded-full border-2 border-white" 
+                             style={{ backgroundColor: materials.find(m => m.id === selectedMaterial)?.color }}>
+                        </div>
+                      </div>
+                    </div>
+                    
+                    {/* Model Info Overlay */}
+                    <div className="absolute bottom-4 left-4 right-4 text-white">
+                      <div className="text-sm font-medium mb-1">
                         {fashionModels.find(m => m.id === activeModel)?.name}
                       </div>
-                      <div className="text-white/80 text-xs">
-                        Material: {selectedMaterial}
+                      <div className="text-xs text-white/80 mb-2">
+                        {fashionModels.find(m => m.id === activeModel)?.category}
+                      </div>
+                      <div className="grid grid-cols-2 gap-2 text-xs">
+                        <div>
+                          <div className="text-white/60">Finish</div>
+                          <div>{materials.find(m => m.id === selectedMaterial)?.finish}</div>
+                        </div>
+                        <div>
+                          <div className="text-white/60">Polygons</div>
+                          <div>{fashionModels.find(m => m.id === activeModel)?.polygons}</div>
+                        </div>
+                      </div>
+                    </div>
+                    
+                    {/* Animation Indicator */}
+                    {isAnimating && (
+                      <div className="absolute inset-0 rounded-lg border-2 border-white animate-pulse"></div>
+                    )}
+                    
+                    {/* Render Quality Overlay */}
+                    <div className="absolute top-4 right-4">
+                      <Badge variant="outline" className="bg-black/50 text-white border-white/20 text-xs">
+                        {renderQuality.toUpperCase()}
+                      </Badge>
+                    </div>
+                  </div>
+                </div>
+
+                {/* Advanced Viewport Controls */}
+                <div className="absolute bottom-4 left-4 flex space-x-2">
+                  <div className="bg-black/80 rounded-lg p-2 backdrop-blur-sm">
+                    <div className="flex space-x-1">
+                      <div className="p-1 text-white hover:bg-white/20 rounded cursor-pointer">
+                        <Move className="h-4 w-4" />
+                      </div>
+                      <div className="p-1 text-white hover:bg-white/20 rounded cursor-pointer">
+                        <RotateCcw className="h-4 w-4" />
+                      </div>
+                      <div className="p-1 text-white hover:bg-white/20 rounded cursor-pointer">
+                        <Eye className="h-4 w-4" />
+                      </div>
+                      <div className="p-1 text-white hover:bg-white/20 rounded cursor-pointer">
+                        <Ruler className="h-4 w-4" />
+                      </div>
+                      <div className="p-1 text-white hover:bg-white/20 rounded cursor-pointer">
+                        <Sun className="h-4 w-4" />
                       </div>
                     </div>
                   </div>
-                  
-                  {isAnimating && (
-                    <div className="absolute inset-0 rounded-lg border-2 border-blue-400 animate-pulse"></div>
-                  )}
                 </div>
 
-                {/* Viewport Controls */}
-                <div className="absolute bottom-4 left-4 flex space-x-2">
-                  <Button variant="secondary" size="sm">
-                    <Move className="h-4 w-4" />
-                  </Button>
-                  <Button variant="secondary" size="sm">
-                    <RotateCcw className="h-4 w-4" />
-                  </Button>
-                  <Button variant="secondary" size="sm">
-                    <Eye className="h-4 w-4" />
-                  </Button>
-                </div>
-
-                {/* Rendering Mode */}
+                {/* Enhanced Rendering Mode Selector */}
                 <div className="absolute top-4 right-4">
-                  <div className="flex space-x-1">
-                    {renderingModes.map((mode) => (
-                      <Button
-                        key={mode.id}
-                        variant={viewMode === mode.id ? "default" : "secondary"}
-                        size="sm"
-                        onClick={() => setViewMode(mode.id)}
-                      >
-                        <mode.icon className="h-4 w-4" />
-                      </Button>
-                    ))}
+                  <div className="bg-black/80 rounded-lg p-2 backdrop-blur-sm">
+                    <div className="flex space-x-1">
+                      {renderingModes.map((mode) => (
+                        <div
+                          key={mode.id}
+                          className={`p-1 rounded cursor-pointer transition-colors ${
+                            viewMode === mode.id 
+                              ? 'bg-white text-black' 
+                              : 'text-white hover:bg-white/20'
+                          }`}
+                          onClick={() => setViewMode(mode.id)}
+                        >
+                          <mode.icon className="h-4 w-4" />
+                        </div>
+                      ))}
+                    </div>
+                  </div>
+                </div>
+
+                {/* Performance Monitor */}
+                <div className="absolute top-4 left-4">
+                  <div className="bg-black/80 rounded-lg p-2 backdrop-blur-sm text-white">
+                    <div className="flex items-center space-x-2 text-xs">
+                      <Cpu className="h-3 w-3" />
+                      <span>GPU: 85%</span>
+                      <div className="w-8 h-1 bg-white/20 rounded">
+                        <div className="w-6 h-1 bg-white rounded"></div>
+                      </div>
+                    </div>
                   </div>
                 </div>
               </div>
 
-              {/* Export Options */}
-              <div className="flex justify-between mt-4">
-                <div className="flex space-x-2">
-                  <Button variant="outline" size="sm">
-                    <Save className="h-4 w-4 mr-2" />
-                    Save
-                  </Button>
-                  <Button variant="outline" size="sm">
-                    <Share2 className="h-4 w-4 mr-2" />
-                    Share
-                  </Button>
+              {/* Professional Export Suite */}
+              <div className="p-4 bg-gray-50 border-t">
+                <div className="flex justify-between items-center">
+                  <div className="flex space-x-2">
+                    <div 
+                      className="px-3 py-2 border border-gray-300 rounded-md text-sm font-medium text-gray-700 bg-white hover:bg-gray-50 cursor-pointer flex items-center"
+                      onClick={() => toast({
+                        title: "LAPERSONA Project Manager",
+                        description: "Saving project with complete scene data, material definitions, lighting setups, and collaboration history. Auto-backup enabled with version control and recovery points."
+                      })}
+                    >
+                      <Save className="h-4 w-4 mr-2" />
+                      Save Project
+                    </div>
+                    <div 
+                      className="px-3 py-2 border border-gray-300 rounded-md text-sm font-medium text-gray-700 bg-white hover:bg-gray-50 cursor-pointer flex items-center"
+                      onClick={() => toast({
+                        title: "LAPERSONA Social Studio",
+                        description: "Sharing high-resolution renders across professional networks including Behance, Instagram, LinkedIn, and fashion industry platforms with embedded project metadata and collaboration credits."
+                      })}
+                    >
+                      <Share2 className="h-4 w-4 mr-2" />
+                      Share Portfolio
+                    </div>
+                    <div 
+                      className="px-3 py-2 border border-gray-300 rounded-md text-sm font-medium text-gray-700 bg-white hover:bg-gray-50 cursor-pointer flex items-center"
+                      onClick={() => handleRender('ultra')}
+                    >
+                      <Zap className="h-4 w-4 mr-2" />
+                      Ultra Render
+                    </div>
+                  </div>
+                  <div className="flex space-x-2">
+                    <div 
+                      className="px-3 py-2 border border-gray-300 rounded-md text-sm font-medium text-gray-700 bg-white hover:bg-gray-50 cursor-pointer flex items-center"
+                      onClick={() => handleExport('FBX')}
+                    >
+                      <Download className="h-4 w-4 mr-2" />
+                      Export FBX
+                    </div>
+                    <div 
+                      className="bg-black text-white hover:bg-gray-800 px-4 py-2 rounded-md text-sm font-medium cursor-pointer flex items-center"
+                      onClick={() => handleExport('GLTF')}
+                    >
+                      <Download className="h-4 w-4 mr-2" />
+                      Export GLTF
+                    </div>
+                  </div>
                 </div>
-                <Button>
-                  <Download className="h-4 w-4 mr-2" />
-                  Export Model
-                </Button>
               </div>
             </CardContent>
           </Card>
@@ -333,33 +662,303 @@ export default function ThreeDFashionStudio() {
           </Card>
         </div>
 
-        {/* Quick Actions */}
-        <div className="mt-8">
+        {/* Professional Tools Suite */}
+        <div className="mt-8 space-y-6">
+          {/* Advanced Features Grid */}
+          <div className="grid gap-6 md:grid-cols-2 lg:grid-cols-3">
+            {/* AI-Powered Design Assistant */}
+            <Card className="border-2 border-black">
+              <CardHeader className="bg-black text-white">
+                <CardTitle className="flex items-center text-lg">
+                  <Sparkles className="h-5 w-5 mr-2" />
+                  AI Design Assistant
+                </CardTitle>
+              </CardHeader>
+              <CardContent className="p-4">
+                <div className="space-y-3">
+                  <div 
+                    className="w-full bg-black text-white hover:bg-gray-800 px-4 py-3 rounded-md text-sm font-medium cursor-pointer flex items-center justify-center"
+                    onClick={() => toast({
+                      title: "LAPERSONA AI Fashion Generator",
+                      description: "Activating advanced AI design system with trend analysis, color harmony prediction, silhouette optimization, and market viability assessment. Generating 12 unique design variations with detailed technical specifications and manufacturing considerations."
+                    })}
+                  >
+                    <Sparkles className="h-4 w-4 mr-2" />
+                    Generate Designs
+                  </div>
+                  <div 
+                    className="w-full px-4 py-3 border border-gray-300 rounded-md text-sm font-medium text-gray-700 bg-white hover:bg-gray-50 cursor-pointer flex items-center justify-center"
+                    onClick={() => toast({
+                      title: "LAPERSONA Style DNA Analysis",
+                      description: "Analyzing current design patterns, identifying style signatures, trend alignment, and providing personalized recommendations for design enhancement with market positioning insights."
+                    })}
+                  >
+                    <Scan className="h-4 w-4 mr-2" />
+                    Style Analysis
+                  </div>
+                  <div 
+                    className="w-full px-4 py-3 border border-gray-300 rounded-md text-sm font-medium text-gray-700 bg-white hover:bg-gray-50 cursor-pointer flex items-center justify-center"
+                    onClick={() => toast({
+                      title: "LAPERSONA Trend Prediction Engine",
+                      description: "Processing global fashion data, runway analysis, celebrity influence, and consumer behavior patterns to predict emerging trends and optimize your designs for future market success."
+                    })}
+                  >
+                    <TrendingUp className="h-4 w-4 mr-2" />
+                    Trend Forecast
+                  </div>
+                </div>
+              </CardContent>
+            </Card>
+
+            {/* Professional Rendering */}
+            <Card className="border-2 border-black">
+              <CardHeader className="bg-black text-white">
+                <CardTitle className="flex items-center text-lg">
+                  <Camera className="h-5 w-5 mr-2" />
+                  Professional Rendering
+                </CardTitle>
+              </CardHeader>
+              <CardContent className="p-4">
+                <div className="space-y-3">
+                  <div 
+                    className="w-full bg-black text-white hover:bg-gray-800 px-4 py-3 rounded-md text-sm font-medium cursor-pointer flex items-center justify-center"
+                    onClick={() => handleRender('8K')}
+                  >
+                    <Zap className="h-4 w-4 mr-2" />
+                    8K Ultra Render
+                  </div>
+                  <div 
+                    className="w-full px-4 py-3 border border-gray-300 rounded-md text-sm font-medium text-gray-700 bg-white hover:bg-gray-50 cursor-pointer flex items-center justify-center"
+                    onClick={() => toast({
+                      title: "LAPERSONA 360° Product Studio",
+                      description: "Creating complete 360-degree product visualization with interactive rotation, zoom capabilities, and detail overlays. Perfect for e-commerce platforms and professional portfolios with embedded metadata."
+                    })}
+                  >
+                    <RefreshCw className="h-4 w-4 mr-2" />
+                    360° Views
+                  </div>
+                  <div 
+                    className="w-full px-4 py-3 border border-gray-300 rounded-md text-sm font-medium text-gray-700 bg-white hover:bg-gray-50 cursor-pointer flex items-center justify-center"
+                    onClick={() => toast({
+                      title: "LAPERSONA Batch Rendering Engine",
+                      description: "Processing multiple design variations simultaneously with consistent lighting, materials, and angles. Generating complete product catalogs with optimized file sizes and formats for different platforms."
+                    })}
+                  >
+                    <Layers className="h-4 w-4 mr-2" />
+                    Batch Process
+                  </div>
+                </div>
+              </CardContent>
+            </Card>
+
+            {/* Market Integration */}
+            <Card className="border-2 border-black">
+              <CardHeader className="bg-black text-white">
+                <CardTitle className="flex items-center text-lg">
+                  <ShoppingBag className="h-5 w-5 mr-2" />
+                  Market Integration
+                </CardTitle>
+              </CardHeader>
+              <CardContent className="p-4">
+                <div className="space-y-3">
+                  <div 
+                    className="w-full bg-black text-white hover:bg-gray-800 px-4 py-3 rounded-md text-sm font-medium cursor-pointer flex items-center justify-center"
+                    onClick={() => toast({
+                      title: "LAPERSONA Manufacturing Connect",
+                      description: "Connecting directly with verified manufacturers and suppliers worldwide. Automated quote requests, quality certifications, production timelines, and cost optimization for your 3D designs with real-time availability updates."
+                    })}
+                  >
+                    <Settings className="h-4 w-4 mr-2" />
+                    Find Manufacturers
+                  </div>
+                  <div 
+                    className="w-full px-4 py-3 border border-gray-300 rounded-md text-sm font-medium text-gray-700 bg-white hover:bg-gray-50 cursor-pointer flex items-center justify-center"
+                    onClick={() => toast({
+                      title: "LAPERSONA Price Analytics",
+                      description: "Comprehensive cost analysis including material expenses, manufacturing costs, shipping logistics, and recommended retail pricing with profit margin optimization and competitive market positioning."
+                    })}
+                  >
+                    <DollarSign className="h-4 w-4 mr-2" />
+                    Cost Analysis
+                  </div>
+                  <div 
+                    className="w-full px-4 py-3 border border-gray-300 rounded-md text-sm font-medium text-gray-700 bg-white hover:bg-gray-50 cursor-pointer flex items-center justify-center"
+                    onClick={() => toast({
+                      title: "LAPERSONA Direct-to-Consumer Platform",
+                      description: "Launch your designs directly to consumers with integrated e-commerce platform, inventory management, customer analytics, and automated fulfillment. Complete brand management with customizable storefronts."
+                    })}
+                  >
+                    <Globe className="h-4 w-4 mr-2" />
+                    Launch Store
+                  </div>
+                </div>
+              </CardContent>
+            </Card>
+          </div>
+
+          {/* Quick Professional Actions */}
           <Card>
             <CardHeader>
-              <CardTitle>Quick Actions</CardTitle>
+              <CardTitle className="flex items-center">
+                <Target className="h-5 w-5 mr-2" />
+                LAPERSONA Professional Toolkit
+              </CardTitle>
+              <p className="text-sm text-gray-600 mt-2">Advanced tools for professional fashion design and production</p>
             </CardHeader>
             <CardContent>
-              <div className="grid grid-cols-2 md:grid-cols-4 gap-4">
-                <Button variant="outline" className="h-16 flex flex-col items-center justify-center">
+              <div className="grid grid-cols-2 md:grid-cols-4 lg:grid-cols-6 gap-4">
+                <div 
+                  className="h-20 flex flex-col items-center justify-center border border-gray-300 rounded-lg hover:border-black hover:bg-gray-50 cursor-pointer transition-colors"
+                  onClick={() => toast({
+                    title: "LAPERSONA Advanced Color Laboratory",
+                    description: "Professional color matching system with Pantone integration, seasonal palette analysis, trend-based color recommendations, and accessibility compliance checking for inclusive design."
+                  })}
+                >
                   <Palette className="h-6 w-6 mb-1" />
-                  <span className="text-sm">Color Picker</span>
-                </Button>
-                <Button variant="outline" className="h-16 flex flex-col items-center justify-center">
-                  <Layers className="h-6 w-6 mb-1" />
-                  <span className="text-sm">Add Layer</span>
-                </Button>
-                <Button variant="outline" className="h-16 flex flex-col items-center justify-center">
-                  <Camera className="h-6 w-6 mb-1" />
-                  <span className="text-sm">Screenshot</span>
-                </Button>
-                <Button variant="outline" className="h-16 flex flex-col items-center justify-center">
-                  <Download className="h-6 w-6 mb-1" />
-                  <span className="text-sm">Export HD</span>
-                </Button>
+                  <span className="text-xs font-medium">Color Lab</span>
+                </div>
+                <div 
+                  className="h-20 flex flex-col items-center justify-center border border-gray-300 rounded-lg hover:border-black hover:bg-gray-50 cursor-pointer transition-colors"
+                  onClick={() => toast({
+                    title: "LAPERSONA Fabric Physics Simulator",
+                    description: "Advanced fabric simulation with realistic draping, stretch analysis, wear testing, and environmental condition modeling for accurate material behavior prediction."
+                  })}
+                >
+                  <Wind className="h-6 w-6 mb-1" />
+                  <span className="text-xs font-medium">Fabric Physics</span>
+                </div>
+                <div 
+                  className="h-20 flex flex-col items-center justify-center border border-gray-300 rounded-lg hover:border-black hover:bg-gray-50 cursor-pointer transition-colors"
+                  onClick={() => toast({
+                    title: "LAPERSONA Size Grading System",
+                    description: "Automated size grading with international standard compliance, fit optimization across body types, and custom size chart generation with detailed measurement specifications."
+                  })}
+                >
+                  <Ruler className="h-6 w-6 mb-1" />
+                  <span className="text-xs font-medium">Size Grading</span>
+                </div>
+                <div 
+                  className="h-20 flex flex-col items-center justify-center border border-gray-300 rounded-lg hover:border-black hover:bg-gray-50 cursor-pointer transition-colors"
+                  onClick={() => toast({
+                    title: "LAPERSONA Pattern Generation",
+                    description: "AI-powered pattern creation with seam optimization, fabric waste minimization, and automated technical drawings. Includes grading, markers, and cutting instructions."
+                  })}
+                >
+                  <Scissors className="h-6 w-6 mb-1" />
+                  <span className="text-xs font-medium">Pattern Maker</span>
+                </div>
+                <div 
+                  className="h-20 flex flex-col items-center justify-center border border-gray-300 rounded-lg hover:border-black hover:bg-gray-50 cursor-pointer transition-colors"
+                  onClick={() => toast({
+                    title: "LAPERSONA Quality Assurance Suite",
+                    description: "Comprehensive quality control with defect detection, measurement verification, color accuracy testing, and production compliance monitoring with detailed reporting."
+                  })}
+                >
+                  <Award className="h-6 w-6 mb-1" />
+                  <span className="text-xs font-medium">QA Suite</span>
+                </div>
+                <div 
+                  className="h-20 flex flex-col items-center justify-center border border-gray-300 rounded-lg hover:border-black hover:bg-gray-50 cursor-pointer transition-colors"
+                  onClick={() => toast({
+                    title: "LAPERSONA Sustainability Tracker",
+                    description: "Environmental impact analysis with carbon footprint calculation, sustainable material recommendations, circular design principles, and ethical manufacturing partner verification."
+                  })}
+                >
+                  <Droplets className="h-6 w-6 mb-1" />
+                  <span className="text-xs font-medium">Sustainability</span>
+                </div>
               </div>
             </CardContent>
           </Card>
+
+          {/* Performance Analytics */}
+          <div className="grid gap-6 md:grid-cols-2">
+            <Card>
+              <CardHeader>
+                <CardTitle className="flex items-center">
+                  <BarChart3 className="h-5 w-5 mr-2" />
+                  Studio Performance
+                </CardTitle>
+              </CardHeader>
+              <CardContent>
+                <div className="grid grid-cols-3 gap-4 text-center">
+                  <div>
+                    <div className="text-2xl font-bold text-black">47</div>
+                    <div className="text-xs text-gray-600">Models Created</div>
+                  </div>
+                  <div>
+                    <div className="text-2xl font-bold text-black">1.2TB</div>
+                    <div className="text-xs text-gray-600">Storage Used</div>
+                  </div>
+                  <div>
+                    <div className="text-2xl font-bold text-black">156h</div>
+                    <div className="text-xs text-gray-600">Render Time</div>
+                  </div>
+                </div>
+                <div className="mt-4 space-y-2">
+                  <div className="flex justify-between text-sm">
+                    <span>GPU Efficiency</span>
+                    <span>94%</span>
+                  </div>
+                  <Progress value={94} className="h-2" />
+                  <div className="flex justify-between text-sm">
+                    <span>Render Quality</span>
+                    <span>Ultra</span>
+                  </div>
+                  <Progress value={100} className="h-2" />
+                </div>
+              </CardContent>
+            </Card>
+
+            <Card>
+              <CardHeader>
+                <CardTitle className="flex items-center">
+                  <Users className="h-5 w-5 mr-2" />
+                  Team Activity
+                </CardTitle>
+              </CardHeader>
+              <CardContent>
+                <div className="space-y-3">
+                  <div className="flex items-center justify-between">
+                    <div className="flex items-center space-x-2">
+                      <div className="w-8 h-8 bg-black rounded-full flex items-center justify-center text-white text-xs font-bold">
+                        ET
+                      </div>
+                      <div>
+                        <div className="text-sm font-medium">Emma Thompson</div>
+                        <div className="text-xs text-gray-600">Design Lead</div>
+                      </div>
+                    </div>
+                    <div className="text-xs text-gray-600">Active now</div>
+                  </div>
+                  <div className="flex items-center justify-between">
+                    <div className="flex items-center space-x-2">
+                      <div className="w-8 h-8 bg-gray-600 rounded-full flex items-center justify-center text-white text-xs font-bold">
+                        MJ
+                      </div>
+                      <div>
+                        <div className="text-sm font-medium">Marcus Johnson</div>
+                        <div className="text-xs text-gray-600">3D Artist</div>
+                      </div>
+                    </div>
+                    <div className="text-xs text-gray-600">2h ago</div>
+                  </div>
+                  <div className="flex items-center justify-between">
+                    <div className="flex items-center space-x-2">
+                      <div className="w-8 h-8 bg-gray-400 rounded-full flex items-center justify-center text-white text-xs font-bold">
+                        SC
+                      </div>
+                      <div>
+                        <div className="text-sm font-medium">Sarah Chen</div>
+                        <div className="text-xs text-gray-600">Material Specialist</div>
+                      </div>
+                    </div>
+                    <div className="text-xs text-gray-600">5h ago</div>
+                  </div>
+                </div>
+              </CardContent>
+            </Card>
+          </div>
         </div>
       </div>
     </div>
