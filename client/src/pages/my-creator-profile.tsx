@@ -36,6 +36,7 @@ export default function MyCreatorProfile() {
   const [showEditProfile, setShowEditProfile] = useState(false);
   const [showSettings, setShowSettings] = useState(false);
   const [showCreateMarket, setShowCreateMarket] = useState(false);
+  const [showCreatePoll, setShowCreatePoll] = useState(false);
   const [profileData, setProfileData] = useState({
     displayName: "Your Creator Profile",
     username: "@yourhandle",
@@ -1694,7 +1695,7 @@ export default function MyCreatorProfile() {
                   <Radio className="h-4 w-4 mr-2" />
                   Start Live Stream
                 </Button>
-                <Button onClick={() => handleButtonClick("Create Poll")} variant="outline" className="w-full justify-start border-black">
+                <Button onClick={() => setShowCreatePoll(true)} variant="outline" className="w-full justify-start border-black">
                   <BarChart3 className="h-4 w-4 mr-2" />
                   Create Poll
                 </Button>
@@ -2129,6 +2130,149 @@ export default function MyCreatorProfile() {
               >
                 <Settings className="h-4 w-4 mr-2" />
                 Save Settings
+              </Button>
+            </div>
+          </div>
+        </DialogContent>
+      </Dialog>
+
+      {/* Create Poll Dialog */}
+      <Dialog open={showCreatePoll} onOpenChange={setShowCreatePoll}>
+        <DialogContent className="bg-white text-black border-2 border-black max-w-2xl">
+          <DialogHeader>
+            <DialogTitle className="text-2xl flex items-center">
+              <BarChart3 className="h-6 w-6 mr-2 text-blue-600" />
+              Create Fashion Poll
+            </DialogTitle>
+          </DialogHeader>
+          <div className="mt-6 space-y-6">
+            <div>
+              <Label className="text-base font-medium">Poll Question</Label>
+              <Input 
+                className="bg-white border-2 border-black text-black mt-2" 
+                placeholder="e.g., Which color will dominate fall 2025?" 
+              />
+              <p className="text-xs text-gray-500 mt-1">Ask an engaging question your community will want to vote on</p>
+            </div>
+            
+            <div>
+              <Label className="text-base font-medium">Poll Type</Label>
+              <div className="grid grid-cols-2 gap-3 mt-2">
+                <Button variant="outline" className="border-2 border-blue-500 text-blue-600 h-auto p-4 flex flex-col items-start">
+                  <span className="font-bold">Multiple Choice</span>
+                  <span className="text-xs text-gray-600 mt-1">2-6 options for users to choose from</span>
+                </Button>
+                <Button variant="outline" className="border-2 border-black h-auto p-4 flex flex-col items-start">
+                  <span className="font-bold">Yes/No</span>
+                  <span className="text-xs text-gray-600 mt-1">Simple binary choice poll</span>
+                </Button>
+              </div>
+            </div>
+
+            <div>
+              <Label className="text-base font-medium">Poll Options</Label>
+              <div className="space-y-3 mt-2">
+                <div className="flex items-center gap-2">
+                  <span className="text-sm font-medium w-8">A.</span>
+                  <Input 
+                    className="bg-white border-2 border-black text-black flex-1" 
+                    placeholder="First option"
+                  />
+                </div>
+                <div className="flex items-center gap-2">
+                  <span className="text-sm font-medium w-8">B.</span>
+                  <Input 
+                    className="bg-white border-2 border-black text-black flex-1" 
+                    placeholder="Second option"
+                  />
+                </div>
+                <div className="flex items-center gap-2">
+                  <span className="text-sm font-medium w-8">C.</span>
+                  <Input 
+                    className="bg-white border-2 border-black text-black flex-1" 
+                    placeholder="Third option (optional)"
+                  />
+                </div>
+                <div className="flex items-center gap-2">
+                  <span className="text-sm font-medium w-8">D.</span>
+                  <Input 
+                    className="bg-white border-2 border-black text-black flex-1" 
+                    placeholder="Fourth option (optional)"
+                  />
+                </div>
+                <Button variant="outline" size="sm" className="border-dashed border-gray-400 text-gray-600">
+                  <Plus className="h-4 w-4 mr-2" />
+                  Add Another Option
+                </Button>
+              </div>
+            </div>
+
+            <div>
+              <Label className="text-base font-medium">Category</Label>
+              <div className="grid grid-cols-4 gap-2 mt-2">
+                <Button variant="outline" size="sm" className="border-black">Fashion Trends</Button>
+                <Button variant="outline" size="sm" className="border-black">Styling Tips</Button>
+                <Button variant="outline" size="sm" className="border-black">Brand Opinions</Button>
+                <Button variant="outline" size="sm" className="border-black">Color Choices</Button>
+                <Button variant="outline" size="sm" className="border-black">Seasonal</Button>
+                <Button variant="outline" size="sm" className="border-black">Accessories</Button>
+                <Button variant="outline" size="sm" className="border-black">Makeup</Button>
+                <Button variant="outline" size="sm" className="border-black">General</Button>
+              </div>
+            </div>
+
+            <div className="grid grid-cols-2 gap-4">
+              <div>
+                <Label className="text-base font-medium">Poll Duration</Label>
+                <select className="w-full mt-2 p-2 border-2 border-black rounded-md bg-white">
+                  <option>1 hour</option>
+                  <option>6 hours</option>
+                  <option>1 day</option>
+                  <option>3 days</option>
+                  <option>1 week</option>
+                </select>
+              </div>
+              <div>
+                <Label className="text-base font-medium">Visibility</Label>
+                <select className="w-full mt-2 p-2 border-2 border-black rounded-md bg-white">
+                  <option>All Followers</option>
+                  <option>Premium Members Only</option>
+                  <option>Token Holders Only</option>
+                  <option>Public</option>
+                </select>
+              </div>
+            </div>
+
+            <div className="bg-gradient-to-r from-blue-50 to-indigo-50 p-4 rounded-lg border-2 border-blue-200">
+              <h4 className="font-medium text-blue-800 mb-2">Poll Engagement</h4>
+              <div className="grid grid-cols-2 gap-4 text-sm">
+                <div>
+                  <p className="text-blue-700">• Boost community interaction</p>
+                  <p className="text-blue-700">• Gather fashion insights</p>
+                </div>
+                <div>
+                  <p className="text-blue-700">• Drive content engagement</p>
+                  <p className="text-blue-700">• Build follower loyalty</p>
+                </div>
+              </div>
+            </div>
+
+            <div className="flex justify-end gap-2 mt-6">
+              <Button variant="outline" onClick={() => setShowCreatePoll(false)} className="border-2 border-black">
+                Cancel
+              </Button>
+              <Button 
+                onClick={() => {
+                  toast({
+                    title: "Poll Created! 📊",
+                    description: "Your fashion poll is now live for your community to vote on.",
+                  });
+                  setShowCreatePoll(false);
+                }}
+                className="bg-gradient-to-r from-blue-500 to-indigo-500 hover:from-blue-600 hover:to-indigo-600 text-white"
+              >
+                <BarChart3 className="h-4 w-4 mr-2" />
+                Create Poll
               </Button>
             </div>
           </div>
