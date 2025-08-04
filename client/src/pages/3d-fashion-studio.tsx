@@ -2312,92 +2312,198 @@ export default function ThreeDFashionStudio() {
                     <Palette className="h-6 w-6 mb-1" />
                     <span className="text-xs font-medium">Color Lab</span>
                   </div>
-                <div 
-                  className="h-20 flex flex-col items-center justify-center border border-gray-300 rounded-lg hover:border-black hover:bg-gray-50 cursor-pointer transition-colors"
-                  onMouseDown={(e) => {
-                    console.log("Fabric Physics button clicked!");
-                    e.preventDefault();
-                    try {
-                      console.log("About to call toast...");
-                      toast({
-                        title: "LAPERSONA Fabric Physics Simulator",
-                        description: "Advanced fabric simulation with realistic draping behavior, stretch and recovery testing, wear analysis, and environmental condition modeling for accurate material behavior prediction. Interactive learning modules include: fabric weight analysis, drape coefficient calculation, wind resistance modeling, moisture absorption simulation, tensile strength testing, and comprehensive textile engineering courses with hands-on laboratory experiments and industry certifications."
-                      });
-                      console.log("Toast called successfully!");
-                    } catch (error) {
-                      console.error("Toast error:", error);
-                      alert("LAPERSONA Fabric Physics Simulator: Advanced fabric simulation with realistic draping behavior, stretch and recovery testing, wear analysis, and environmental condition modeling for accurate material behavior prediction. Interactive learning modules include: fabric weight analysis, drape coefficient calculation, wind resistance modeling, moisture absorption simulation, tensile strength testing, and comprehensive textile engineering courses with hands-on laboratory experiments and industry certifications.");
-                    }
-                  }}
-                  role="button"
-                  tabIndex={0}
-                  onKeyDown={(e) => {
-                    if (e.key === 'Enter' || e.key === ' ') {
-                      e.preventDefault();
-                      console.log("Fabric Physics keyboard activated!");
-                      try {
-                        toast({
-                          title: "LAPERSONA Fabric Physics Simulator",
-                          description: "Advanced fabric simulation with realistic draping behavior, stretch and recovery testing, wear analysis, and environmental condition modeling for accurate material behavior prediction. Interactive learning modules include: fabric weight analysis, drape coefficient calculation, wind resistance modeling, moisture absorption simulation, tensile strength testing, and comprehensive textile engineering courses with hands-on laboratory experiments and industry certifications."
-                        });
-                      } catch (error) {
-                        console.error("Toast keyboard error:", error);
-                        alert("LAPERSONA Fabric Physics Simulator activated via keyboard!");
-                      }
-                    }
-                  }}
-                >
-                  <Wind className="h-6 w-6 mb-1" />
-                  <span className="text-xs font-medium">Fabric Physics</span>
+                  <div 
+                    className="h-20 flex flex-col items-center justify-center border border-gray-300 rounded-lg hover:border-black hover:bg-gray-50 cursor-pointer transition-colors"
+                    onMouseDown={() => toast({
+                      title: "LAPERSONA Fabric Physics Simulator",
+                      description: "Advanced fabric simulation with realistic draping behavior, stretch and recovery testing, wear analysis, and environmental condition modeling for accurate material behavior prediction."
+                    })}
+                    role="button"
+                    tabIndex={0}
+                  >
+                    <Wind className="h-6 w-6 mb-1" />
+                    <span className="text-xs font-medium">Fabric Physics</span>
+                  </div>
+                  <div 
+                    className="h-20 flex flex-col items-center justify-center border border-gray-300 rounded-lg hover:border-black hover:bg-gray-50 cursor-pointer transition-colors"
+                    onMouseDown={() => toast({
+                      title: "LAPERSONA Size Grading System",
+                      description: "Automated size grading with international standard compliance, fit optimization across body types, and custom size chart generation."
+                    })}
+                    role="button"
+                    tabIndex={0}
+                  >
+                    <Ruler className="h-6 w-6 mb-1" />
+                    <span className="text-xs font-medium">Size Grading</span>
+                  </div>
+                  <div 
+                    className="h-20 flex flex-col items-center justify-center border border-gray-300 rounded-lg hover:border-black hover:bg-gray-50 cursor-pointer transition-colors"
+                    onMouseDown={() => toast({
+                      title: "LAPERSONA Pattern Generation",
+                      description: "AI-powered pattern creation with seam optimization, fabric waste minimization, and automated technical drawings."
+                    })}
+                    role="button"
+                    tabIndex={0}
+                  >
+                    <Scissors className="h-6 w-6 mb-1" />
+                    <span className="text-xs font-medium">Pattern Maker</span>
+                  </div>
+                  <div 
+                    className="h-20 flex flex-col items-center justify-center border border-gray-300 rounded-lg hover:border-black hover:bg-gray-50 cursor-pointer transition-colors"
+                    onMouseDown={() => toast({
+                      title: "LAPERSONA Quality Assurance Suite",
+                      description: "Comprehensive quality control with defect detection, measurement verification, color accuracy testing, and production compliance monitoring."
+                    })}
+                    role="button"
+                    tabIndex={0}
+                  >
+                    <Award className="h-6 w-6 mb-1" />
+                    <span className="text-xs font-medium">QA Suite</span>
+                  </div>
+                  <div 
+                    className="h-20 flex flex-col items-center justify-center border border-gray-300 rounded-lg hover:border-black hover:bg-gray-50 cursor-pointer transition-colors"
+                    onMouseDown={() => toast({
+                      title: "LAPERSONA Sustainability Tracker",
+                      description: "Environmental impact analysis with carbon footprint calculation, sustainable material recommendations, and circular design principles."
+                    })}
+                    role="button"
+                    tabIndex={0}
+                  >
+                    <Droplets className="h-6 w-6 mb-1" />
+                    <span className="text-xs font-medium">Sustainability</span>
+                  </div>
                 </div>
-                <div 
-                  className="h-20 flex flex-col items-center justify-center border border-gray-300 rounded-lg hover:border-black hover:bg-gray-50 cursor-pointer transition-colors"
-                  onMouseDown={() => toast({
-                    title: "LAPERSONA Size Grading System",
-                    description: "Automated size grading with international standard compliance, fit optimization across body types, and custom size chart generation with detailed measurement specifications. Educational modules include: anthropometric data analysis, international sizing standards comparison, grade rule development, fit model selection, technical drawing creation, and comprehensive pattern making courses with industry certifications."
-                  })}
-                  role="button"
-                  tabIndex={0}
-                >
-                  <Ruler className="h-6 w-6 mb-1" />
-                  <span className="text-xs font-medium">Size Grading</span>
-                </div>
-                <div 
-                  className="h-20 flex flex-col items-center justify-center border border-gray-300 rounded-lg hover:border-black hover:bg-gray-50 cursor-pointer transition-colors"
-                  onMouseDown={() => toast({
-                    title: "LAPERSONA Pattern Generation",
-                    description: "AI-powered pattern creation with seam optimization, fabric waste minimization, and automated technical drawings. Includes grading, markers, and cutting instructions. Learning pathway features: pattern drafting fundamentals, advanced draping techniques, digital pattern software training, sustainable design principles, zero-waste pattern making, and comprehensive fashion construction masterclasses with expert guidance."
-                  })}
-                  role="button"
-                  tabIndex={0}
-                >
-                  <Scissors className="h-6 w-6 mb-1" />
-                  <span className="text-xs font-medium">Pattern Maker</span>
-                </div>
-                <div 
-                  className="h-20 flex flex-col items-center justify-center border border-gray-300 rounded-lg hover:border-black hover:bg-gray-50 cursor-pointer transition-colors"
-                  onMouseDown={() => toast({
-                    title: "LAPERSONA Quality Assurance Suite",
-                    description: "Comprehensive quality control with defect detection, measurement verification, color accuracy testing, and production compliance monitoring with detailed reporting. Professional training includes: textile testing methodologies, international quality standards, inspection protocols, defect classification systems, statistical quality control, and certified quality management programs with industry recognition."
-                  })}
-                  role="button"
-                  tabIndex={0}
-                >
-                  <Award className="h-6 w-6 mb-1" />
-                  <span className="text-xs font-medium">QA Suite</span>
-                </div>
-                <div 
-                  className="h-20 flex flex-col items-center justify-center border border-gray-300 rounded-lg hover:border-black hover:bg-gray-50 cursor-pointer transition-colors"
-                  onMouseDown={() => toast({
-                    title: "LAPERSONA Sustainability Tracker",
-                    description: "Environmental impact analysis with carbon footprint calculation, sustainable material recommendations, circular design principles, and ethical manufacturing partner verification. Educational resources include: life cycle assessment training, sustainable materials database, circular economy principles, ethical sourcing guidelines, environmental impact calculators, and comprehensive sustainability certification programs with global recognition."
-                  })}
-                  role="button"
-                  tabIndex={0}
-                >
-                  <Droplets className="h-6 w-6 mb-1" />
-                  <span className="text-xs font-medium">Sustainability</span>
-                </div>
+
+                {/* Color Lab Details Panel */}
+                {showColorLabDetails && (
+                  <div className="mt-4 p-6 border-4 border-purple-400 rounded-lg bg-purple-50 shadow-2xl">
+                    <div className="flex justify-between items-center mb-4">
+                      <h3 className="text-xl font-bold text-black">🎨 LAPERSONA Advanced Color Laboratory</h3>
+                      <button 
+                        onClick={() => setShowColorLabDetails(false)}
+                        className="p-2 hover:bg-purple-100 rounded-full border border-purple-400"
+                      >
+                        <X className="h-5 w-5" />
+                      </button>
+                    </div>
+                    <p className="text-sm text-gray-700 mb-6">
+                      Professional color matching system with Pantone integration, seasonal palette analysis, trend-based color recommendations, and accessibility compliance checking.
+                    </p>
+                    
+                    <div className="grid md:grid-cols-2 gap-6">
+                      {/* Color Analysis Tools */}
+                      <div className="space-y-4">
+                        <h4 className="font-semibold text-black mb-3">Color Analysis Tools</h4>
+                        <div className="space-y-3">
+                          <div className="p-3 border border-purple-300 rounded-lg bg-white">
+                            <label className="block text-sm font-medium mb-1">Color Extraction Mode</label>
+                            <select className="w-full p-2 border border-gray-200 rounded text-sm">
+                              <option>Advanced AI Recognition</option>
+                              <option>Pantone Matching System</option>
+                              <option>RAL Color Standard</option>
+                              <option>Custom Color Space</option>
+                            </select>
+                          </div>
+                          <div className="p-3 border border-purple-300 rounded-lg bg-white">
+                            <label className="block text-sm font-medium mb-1">Harmony Generator</label>
+                            <select className="w-full p-2 border border-gray-200 rounded text-sm">
+                              <option>Complementary Colors</option>
+                              <option>Analogous Palette</option>
+                              <option>Triadic Scheme</option>
+                              <option>Monochromatic Range</option>
+                            </select>
+                          </div>
+                          <div className="p-3 border border-purple-300 rounded-lg bg-white">
+                            <label className="block text-sm font-medium mb-1">Trend Forecasting</label>
+                            <select className="w-full p-2 border border-gray-200 rounded text-sm">
+                              <option>Current Season Analysis</option>
+                              <option>Next Season Prediction</option>
+                              <option>Long-term Trend Cycle</option>
+                              <option>Custom Trend Research</option>
+                            </select>
+                          </div>
+                        </div>
+                      </div>
+                      
+                      {/* Professional Features */}
+                      <div className="space-y-4">
+                        <h4 className="font-semibold text-black mb-3">Professional Features</h4>
+                        <div className="space-y-3">
+                          <div className="p-3 border border-purple-300 rounded-lg bg-white">
+                            <label className="block text-sm font-medium mb-1">Brand Color Development</label>
+                            <select className="w-full p-2 border border-gray-200 rounded text-sm">
+                              <option>Complete Brand Palette</option>
+                              <option>Logo Color Optimization</option>
+                              <option>Multi-platform Consistency</option>
+                              <option>Print vs Digital Adjustment</option>
+                            </select>
+                          </div>
+                          <div className="p-3 border border-purple-300 rounded-lg bg-white">
+                            <label className="block text-sm font-medium mb-1">Accessibility Testing</label>
+                            <select className="w-full p-2 border border-gray-200 rounded text-sm">
+                              <option>WCAG AAA Compliance</option>
+                              <option>Color Blind Testing</option>
+                              <option>High Contrast Analysis</option>
+                              <option>Universal Design Check</option>
+                            </select>
+                          </div>
+                          <div className="p-3 border border-purple-300 rounded-lg bg-white">
+                            <label className="block text-sm font-medium mb-1">Fabric Dye Matching</label>
+                            <select className="w-full p-2 border border-gray-200 rounded text-sm">
+                              <option>Textile Color Accuracy</option>
+                              <option>Natural Dye Solutions</option>
+                              <option>Synthetic Color Matching</option>
+                              <option>Eco-Friendly Alternatives</option>
+                            </select>
+                          </div>
+                        </div>
+                      </div>
+                    </div>
+                    
+                    <div className="mt-6 grid md:grid-cols-3 gap-4">
+                      <div className="p-3 border border-purple-300 rounded-lg bg-white">
+                        <label className="block text-sm font-medium mb-1">Color Temperature</label>
+                        <input type="range" className="w-full" min="2700" max="6500" defaultValue="5000" />
+                        <div className="text-xs text-gray-600 mt-1">5000K (Daylight)</div>
+                      </div>
+                      <div className="p-3 border border-purple-300 rounded-lg bg-white">
+                        <label className="block text-sm font-medium mb-1">Saturation Level</label>
+                        <input type="range" className="w-full" min="0" max="100" defaultValue="75" />
+                        <div className="text-xs text-gray-600 mt-1">75% Vibrant</div>
+                      </div>
+                      <div className="p-3 border border-purple-300 rounded-lg bg-white">
+                        <label className="block text-sm font-medium mb-1">Brightness</label>
+                        <input type="range" className="w-full" min="0" max="100" defaultValue="85" />
+                        <div className="text-xs text-gray-600 mt-1">85% Bright</div>
+                      </div>
+                    </div>
+                    
+                    <div className="mt-6 p-4 bg-white rounded-lg border border-purple-300">
+                      <h5 className="font-semibold mb-2">Color Analysis Results:</h5>
+                      <div className="grid grid-cols-2 md:grid-cols-4 gap-4 text-sm text-gray-600">
+                        <div><strong>Primary Colors:</strong> 5 detected</div>
+                        <div><strong>Harmony Score:</strong> 92/100</div>
+                        <div><strong>Accessibility:</strong> AAA Compliant</div>
+                        <div><strong>Trend Match:</strong> 87% current</div>
+                      </div>
+                      <div className="mt-3 p-2 bg-purple-100 rounded text-xs text-gray-600">
+                        <strong>AI Recommendation:</strong> Your color palette shows excellent harmony with current fashion trends. Consider adjusting the secondary blue tone by +5% saturation for optimal digital display.
+                      </div>
+                    </div>
+                    
+                    <div className="mt-6 flex gap-3">
+                      <Button className="flex-1 bg-purple-600 text-white hover:bg-purple-700">
+                        Generate Color Palette
+                      </Button>
+                      <Button variant="outline" className="flex-1 border-purple-400 text-purple-600 hover:bg-purple-50">
+                        Export to Pantone
+                      </Button>
+                      <Button variant="outline" className="px-6 border-purple-400 text-purple-600 hover:bg-purple-50">
+                        Save Palette
+                      </Button>
+                    </div>
+                  </div>
+                )}
               </div>
             </CardContent>
           </Card>
