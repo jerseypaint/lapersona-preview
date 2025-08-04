@@ -613,20 +613,20 @@ export default function LiveFashionShows() {
                         {currentShow?.date} at {currentShow?.time}
                       </div>
                       <div className="flex items-center">
-                        <Clock className="h-4 w-4 mr-2 text-green-400" />
+                        <Clock className="h-4 w-4 mr-2 text-gray-700" />
                         {currentShow?.duration}
                       </div>
                       <div className="flex items-center">
-                        <ShoppingBag className="h-4 w-4 mr-2 text-pink-400" />
+                        <ShoppingBag className="h-4 w-4 mr-2 text-gray-700" />
                         {currentShow?.shoppableOutfits} shoppable items
                       </div>
                     </div>
 
                     {/* Languages Available */}
                     <div className="mb-4">
-                      <span className="text-sm text-gray-400 mr-2">Available in:</span>
+                      <span className="text-sm text-gray-600 mr-2">Available in:</span>
                       {currentShow?.languages.map((lang, index) => (
-                        <Badge key={lang} variant="outline" className="mr-2 text-xs border-gray-600 text-gray-300">
+                        <Badge key={lang} variant="outline" className="mr-2 text-xs border-gray-300 text-gray-700">
                           {lang}
                         </Badge>
                       ))}
@@ -634,22 +634,22 @@ export default function LiveFashionShows() {
                   </div>
                   
                   <div className="flex flex-col space-y-2">
-                    <Button variant="outline" size="sm" className="border-purple-500 text-purple-400 hover:bg-purple-600 hover:text-white">
+                    <Button variant="outline" size="sm" className="border-gray-300 text-black hover:bg-gray-100">
                       <Heart className="h-4 w-4 mr-2" />
                       Save Show
                     </Button>
-                    <Button variant="outline" size="sm" className="border-blue-500 text-blue-400 hover:bg-blue-600 hover:text-white">
+                    <Button variant="outline" size="sm" className="border-gray-300 text-black hover:bg-gray-100">
                       <Share2 className="h-4 w-4 mr-2" />
                       Share
                     </Button>
-                    <Button variant="outline" size="sm" className="border-green-500 text-green-400 hover:bg-green-600 hover:text-white">
+                    <Button variant="outline" size="sm" className="border-gray-300 text-black hover:bg-gray-100">
                       <Download className="h-4 w-4 mr-2" />
                       Download
                     </Button>
                     <Button 
                       variant="outline" 
                       size="sm" 
-                      className="border-pink-500 text-pink-400 hover:bg-pink-600 hover:text-white"
+                      className="border-gray-300 text-black hover:bg-gray-100"
                       onClick={() => setShowShoppableOutfits(!showShoppableOutfits)}
                     >
                       <ShoppingBag className="h-4 w-4 mr-2" />
@@ -661,18 +661,18 @@ export default function LiveFashionShows() {
                 {/* Enhanced Tags and Features */}
                 <div className="space-y-4">
                   <div className="flex flex-wrap gap-2">
-                    <Badge className="bg-purple-600 text-white">{currentShow?.category}</Badge>
-                    <Badge className="bg-blue-600 text-white">{currentShow?.season}</Badge>
-                    <Badge className="bg-pink-600 text-white">{currentShow?.designer}</Badge>
-                    <Badge className="bg-green-600 text-white">{currentShow?.exclusivity}</Badge>
+                    <Badge className="bg-gray-200 text-black">{currentShow?.category}</Badge>
+                    <Badge className="bg-gray-200 text-black">{currentShow?.season}</Badge>
+                    <Badge className="bg-gray-200 text-black">{currentShow?.designer}</Badge>
+                    <Badge className="bg-gray-200 text-black">{currentShow?.exclusivity}</Badge>
                   </div>
 
                   {/* Show Highlights */}
                   <div>
-                    <h4 className="text-sm font-semibold text-gray-300 mb-2">Show Highlights:</h4>
+                    <h4 className="text-sm font-semibold text-gray-700 mb-2">Show Highlights:</h4>
                     <div className="flex flex-wrap gap-2">
                       {currentShow?.highlights.map((highlight, index) => (
-                        <span key={index} className="text-xs bg-gray-800 text-gray-300 px-3 py-1 rounded-full border border-gray-700">
+                        <span key={index} className="text-xs bg-gray-100 text-gray-700 px-3 py-1 rounded-full border border-gray-300">
                           ✨ {highlight}
                         </span>
                       ))}
