@@ -1169,7 +1169,7 @@ export async function registerRoutes(app: Express): Promise<Server> {
     }
   });
 
-  // Fashion Crystal Ball API endpoints
+  // Future Trends API endpoints
   app.get("/api/trend-predictions", async (req, res) => {
     try {
       const predictions = await trendPredictionService.generateTrendPredictions();
