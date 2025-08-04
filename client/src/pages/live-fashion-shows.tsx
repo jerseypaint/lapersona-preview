@@ -269,16 +269,16 @@ export default function LiveFashionShows() {
   };
 
   return (
-    <div className="min-h-screen bg-black text-white">
+    <div className="min-h-screen bg-white text-black">
       {/* Premium Header with Live Stats */}
-      <div className="bg-gradient-to-r from-purple-900 via-black to-purple-900 py-8">
+      <div className="bg-white border-b border-gray-200 py-8">
         <div className="container mx-auto px-4">
           <div className="flex items-center justify-between mb-6">
             <div>
-              <h1 className="text-5xl font-bold bg-gradient-to-r from-white to-purple-400 bg-clip-text text-transparent mb-2">
+              <h1 className="text-5xl font-bold text-black mb-2">
                 🌟 LAPERSONA Live Fashion Shows
               </h1>
-              <p className="text-xl text-purple-200">
+              <p className="text-xl text-gray-600">
                 Immersive fashion experiences with AI insights, virtual front row access, and real-time shopping
               </p>
             </div>
@@ -288,34 +288,34 @@ export default function LiveFashionShows() {
                   <div className="w-3 h-3 bg-white rounded-full mr-2 animate-ping"></div>
                   LIVE NOW
                 </Badge>
-                <div className="text-purple-200">
+                <div className="text-gray-600">
                   <Coins className="h-5 w-5 inline mr-2" />
                   {userPoints} Points
                 </div>
               </div>
-              <div className="text-sm text-purple-300">
+              <div className="text-sm text-gray-500">
                 🌍 {currentShow?.viewers.toLocaleString()} viewers worldwide
               </div>
             </div>
           </div>
           
           {/* Live Global Stats Bar */}
-          <div className="grid grid-cols-4 gap-4 p-4 bg-white/10 backdrop-blur-sm rounded-xl border border-purple-500/30">
+          <div className="grid grid-cols-4 gap-4 p-4 bg-gray-50 rounded-xl border border-gray-200">
             <div className="text-center">
-              <div className="text-2xl font-bold text-white">{fashionShows.filter(s => s.status === 'live').length}</div>
-              <div className="text-sm text-purple-200">Shows Live</div>
+              <div className="text-2xl font-bold text-black">{fashionShows.filter(s => s.status === 'live').length}</div>
+              <div className="text-sm text-gray-600">Shows Live</div>
             </div>
             <div className="text-center">
-              <div className="text-2xl font-bold text-white">298K</div>
-              <div className="text-sm text-purple-200">Active Viewers</div>
+              <div className="text-2xl font-bold text-black">298K</div>
+              <div className="text-sm text-gray-600">Active Viewers</div>
             </div>
             <div className="text-center">
-              <div className="text-2xl font-bold text-white">15</div>
-              <div className="text-sm text-purple-200">Cities</div>
+              <div className="text-2xl font-bold text-black">15</div>
+              <div className="text-sm text-gray-600">Cities</div>
             </div>
             <div className="text-center">
-              <div className="text-2xl font-bold text-white">47</div>
-              <div className="text-sm text-purple-200">Designers</div>
+              <div className="text-2xl font-bold text-black">47</div>
+              <div className="text-sm text-gray-600">Designers</div>
             </div>
           </div>
         </div>
@@ -325,14 +325,14 @@ export default function LiveFashionShows() {
       <div className="container mx-auto px-4 py-8">
         <div className="grid grid-cols-1 lg:grid-cols-4 gap-6">
           {/* Enhanced Show List */}
-          <Card className="lg:col-span-1 bg-gray-900 border-purple-500/30">
+          <Card className="lg:col-span-1 bg-white border-gray-200">
             <CardHeader>
-              <CardTitle className="flex items-center justify-between text-white">
+              <CardTitle className="flex items-center justify-between text-black">
                 <span className="flex items-center">
-                  <Sparkles className="h-5 w-5 mr-2 text-purple-400" />
+                  <Sparkles className="h-5 w-5 mr-2 text-black" />
                   Fashion Shows
                 </span>
-                <Button variant="ghost" size="sm" className="text-purple-400 hover:bg-purple-500/20">
+                <Button variant="ghost" size="sm" className="text-black hover:bg-gray-100">
                   <Filter className="h-4 w-4" />
                 </Button>
               </CardTitle>
@@ -343,8 +343,8 @@ export default function LiveFashionShows() {
                   key={show.id}
                   className={`cursor-pointer rounded-xl p-4 border transition-all duration-300 transform hover:scale-105 ${
                     selectedShow === show.id 
-                      ? 'border-purple-500 bg-purple-900/30 shadow-lg shadow-purple-500/25' 
-                      : 'border-gray-700 hover:border-purple-500/50 bg-gray-800/50'
+                      ? 'border-black bg-gray-100 shadow-lg' 
+                      : 'border-gray-200 hover:border-black bg-gray-50'
                   }`}
                   onClick={() => setSelectedShow(show.id)}
                 >
@@ -397,38 +397,38 @@ export default function LiveFashionShows() {
                   
                   <div className="space-y-2">
                     <div className="flex items-center justify-between">
-                      <h4 className="font-bold text-white text-sm">{show.designer}</h4>
-                      <div className="flex items-center text-yellow-400">
+                      <h4 className="font-bold text-black text-sm">{show.designer}</h4>
+                      <div className="flex items-center text-yellow-600">
                         <Star className="h-3 w-3 mr-1 fill-current" />
                         <span className="text-xs">{show.rating}</span>
                       </div>
                     </div>
                     
-                    <p className="text-xs text-purple-300 mb-2">{show.category}</p>
+                    <p className="text-xs text-gray-600 mb-2">{show.category}</p>
                     
                     {/* Enhanced Features Icons */}
                     <div className="flex items-center space-x-2 mb-2">
                       {show.vrExperience && (
-                        <Badge variant="outline" className="text-xs border-purple-400 text-purple-300">
+                        <Badge variant="outline" className="text-xs border-gray-400 text-gray-600">
                           <Eye className="h-3 w-3 mr-1" />
                           VR
                         </Badge>
                       )}
                       {show.aiInsights && (
-                        <Badge variant="outline" className="text-xs border-blue-400 text-blue-300">
+                        <Badge variant="outline" className="text-xs border-gray-400 text-gray-600">
                           <Zap className="h-3 w-3 mr-1" />
                           AI
                         </Badge>
                       )}
                       {show.backstageAccess && (
-                        <Badge variant="outline" className="text-xs border-green-400 text-green-300">
+                        <Badge variant="outline" className="text-xs border-gray-400 text-gray-600">
                           <Camera className="h-3 w-3 mr-1" />
                           Backstage
                         </Badge>
                       )}
                     </div>
                     
-                    <div className="flex items-center justify-between text-xs text-gray-400">
+                    <div className="flex items-center justify-between text-xs text-gray-500">
                       <div className="flex items-center">
                         <ShoppingBag className="h-3 w-3 mr-1" />
                         {show.shoppableOutfits} items
@@ -442,7 +442,7 @@ export default function LiveFashionShows() {
                     {/* Show highlights */}
                     <div className="flex flex-wrap gap-1 mt-2">
                       {show.highlights.slice(0, 2).map((highlight, index) => (
-                        <span key={index} className="text-xs bg-purple-800/50 text-purple-200 px-2 py-1 rounded-full">
+                        <span key={index} className="text-xs bg-gray-200 text-gray-700 px-2 py-1 rounded-full">
                           {highlight}
                         </span>
                       ))}
@@ -454,32 +454,32 @@ export default function LiveFashionShows() {
           </Card>
 
           {/* Enhanced Main Player */}
-          <Card className="lg:col-span-2 bg-gray-900 border-purple-500/30 overflow-hidden">
+          <Card className="lg:col-span-2 bg-white border-gray-200 overflow-hidden">
             <CardContent className="p-0">
               {/* Immersive Video Player */}
-              <div className="relative bg-black overflow-hidden">
-                <div className="aspect-video bg-gradient-to-br from-purple-900 via-black to-blue-900 flex items-center justify-center relative">
-                  <div className="text-center text-white z-10">
+              <div className="relative bg-gray-100 overflow-hidden">
+                <div className="aspect-video bg-gray-200 flex items-center justify-center relative">
+                  <div className="text-center text-black z-10">
                     <div 
                       className={`w-24 h-24 rounded-full flex items-center justify-center mx-auto mb-4 cursor-pointer transition-all duration-300 ${
-                        isPlaying ? 'bg-purple-600/40 animate-pulse' : 'bg-white/20 hover:bg-purple-600/60'
+                        isPlaying ? 'bg-black/20 animate-pulse' : 'bg-gray-300 hover:bg-black/30'
                       }`}
                       onClick={() => setIsPlaying(!isPlaying)}
                     >
-                      {isPlaying ? <Pause className="h-12 w-12 ml-1" /> : <Play className="h-12 w-12 ml-1" />}
+                      {isPlaying ? <Pause className="h-12 w-12 ml-1 text-black" /> : <Play className="h-12 w-12 ml-1 text-black" />}
                     </div>
-                    <h3 className="text-2xl font-bold mb-2 bg-gradient-to-r from-white to-purple-300 bg-clip-text text-transparent">
+                    <h3 className="text-2xl font-bold mb-2 text-black">
                       {currentShow?.designer}
                     </h3>
-                    <p className="text-purple-200 mb-4">{currentShow?.title}</p>
+                    <p className="text-gray-600 mb-4">{currentShow?.title}</p>
                     
                     {/* Progress Bar */}
                     <div className="w-64 mx-auto">
                       <Progress 
                         value={(currentPlayTime / totalDuration) * 100} 
-                        className="h-2 bg-white/20"
+                        className="h-2 bg-gray-300"
                       />
-                      <div className="flex justify-between text-xs text-purple-300 mt-1">
+                      <div className="flex justify-between text-xs text-gray-600 mt-1">
                         <span>{formatTime(currentPlayTime)}</span>
                         <span>{formatTime(totalDuration)}</span>
                       </div>
@@ -509,7 +509,7 @@ export default function LiveFashionShows() {
                   <Button 
                     variant="ghost" 
                     size="sm" 
-                    className="bg-purple-600/80 text-white hover:bg-purple-700/90 backdrop-blur-sm"
+                    className="bg-black/80 text-white hover:bg-black backdrop-blur-sm"
                     onClick={() => setShowVirtualFrontRow(!showVirtualFrontRow)}
                   >
                     <Eye className="h-4 w-4 mr-2" />
@@ -519,15 +519,15 @@ export default function LiveFashionShows() {
 
                 {/* Enhanced Viewer Stats */}
                 <div className="absolute top-4 right-4 flex items-center space-x-3">
-                  <div className="bg-black/80 text-white text-sm px-3 py-2 rounded-full backdrop-blur-sm flex items-center">
-                    <Users className="h-4 w-4 mr-2 text-purple-400" />
+                  <div className="bg-white/90 text-black text-sm px-3 py-2 rounded-full backdrop-blur-sm flex items-center border border-gray-300">
+                    <Users className="h-4 w-4 mr-2 text-black" />
                     <span className="font-bold">{currentShow?.viewers.toLocaleString()}</span>
-                    <span className="text-purple-300 ml-1">watching</span>
+                    <span className="text-gray-600 ml-1">watching</span>
                   </div>
-                  <div className="bg-black/80 text-white text-sm px-3 py-2 rounded-full backdrop-blur-sm flex items-center">
-                    <Globe className="h-4 w-4 mr-2 text-blue-400" />
+                  <div className="bg-white/90 text-black text-sm px-3 py-2 rounded-full backdrop-blur-sm flex items-center border border-gray-300">
+                    <Globe className="h-4 w-4 mr-2 text-black" />
                     <span className="font-bold">15</span>
-                    <span className="text-blue-300 ml-1">countries</span>
+                    <span className="text-gray-600 ml-1">countries</span>
                   </div>
                 </div>
 
@@ -538,10 +538,10 @@ export default function LiveFashionShows() {
                       key={camera.id}
                       variant="ghost"
                       size="sm"
-                      className={`text-xs px-3 py-1 backdrop-blur-sm ${
+                      className={`text-xs px-3 py-1 backdrop-blur-sm border ${
                         selectedCamera === camera.id 
-                          ? 'bg-purple-600 text-white' 
-                          : 'bg-black/60 text-white hover:bg-purple-600/70'
+                          ? 'bg-black text-white border-black' 
+                          : 'bg-white/90 text-black border-gray-300 hover:bg-gray-100'
                       }`}
                       onClick={() => setSelectedCamera(camera.id)}
                     >
@@ -556,7 +556,7 @@ export default function LiveFashionShows() {
                   <Button 
                     variant="ghost" 
                     size="sm" 
-                    className={`backdrop-blur-sm ${volume[0] > 0 ? 'bg-purple-600/80 text-white' : 'bg-black/60 text-white'} hover:bg-purple-700/90`}
+                    className={`backdrop-blur-sm border ${volume[0] > 0 ? 'bg-black text-white border-black' : 'bg-white/90 text-black border-gray-300'} hover:bg-gray-100`}
                     onClick={() => setVolume(volume[0] > 0 ? [0] : [80])}
                   >
                     {volume[0] > 0 ? <Volume2 className="h-4 w-4" /> : <VolumeX className="h-4 w-4" />}
@@ -564,7 +564,7 @@ export default function LiveFashionShows() {
                   <Button 
                     variant="ghost" 
                     size="sm" 
-                    className="bg-black/60 text-white hover:bg-purple-600/80 backdrop-blur-sm"
+                    className="bg-white/90 text-black hover:bg-gray-100 backdrop-blur-sm border border-gray-300"
                     onClick={() => setShowBehindScenes(!showBehindScenes)}
                   >
                     <Camera className="h-4 w-4" />
@@ -572,7 +572,7 @@ export default function LiveFashionShows() {
                   <Button 
                     variant="ghost" 
                     size="sm" 
-                    className="bg-black/60 text-white hover:bg-purple-600/80 backdrop-blur-sm"
+                    className="bg-white/90 text-black hover:bg-gray-100 backdrop-blur-sm border border-gray-300"
                     onClick={() => setShowAIInsights(!showAIInsights)}
                   >
                     <Zap className="h-4 w-4" />
@@ -580,7 +580,7 @@ export default function LiveFashionShows() {
                   <Button 
                     variant="ghost" 
                     size="sm" 
-                    className="bg-black/60 text-white hover:bg-purple-600/80 backdrop-blur-sm"
+                    className="bg-white/90 text-black hover:bg-gray-100 backdrop-blur-sm border border-gray-300"
                     onClick={() => setIsFullscreen(!isFullscreen)}
                   >
                     <Fullscreen className="h-4 w-4" />
@@ -600,27 +600,27 @@ export default function LiveFashionShows() {
               </div>
 
               {/* Enhanced Show Info */}
-              <div className="p-6 bg-gray-900 text-white">
+              <div className="p-6 bg-white text-black border-t border-gray-200">
                 <div className="flex items-start justify-between mb-6">
                   <div className="flex-1">
                     <div className="flex items-center mb-3">
-                      <h2 className="text-3xl font-bold mr-4 bg-gradient-to-r from-white to-purple-300 bg-clip-text text-transparent">
+                      <h2 className="text-3xl font-bold mr-4 text-black">
                         {currentShow?.title}
                       </h2>
-                      <div className="flex items-center text-yellow-400">
+                      <div className="flex items-center text-yellow-600">
                         <Star className="h-5 w-5 mr-1 fill-current" />
                         <span className="font-bold">{currentShow?.rating}</span>
-                        <span className="text-sm text-gray-400 ml-1">/5.0</span>
+                        <span className="text-sm text-gray-600 ml-1">/5.0</span>
                       </div>
                     </div>
                     
-                    <div className="grid grid-cols-2 gap-4 text-sm text-gray-300 mb-4">
+                    <div className="grid grid-cols-2 gap-4 text-sm text-gray-600 mb-4">
                       <div className="flex items-center">
-                        <MapPin className="h-4 w-4 mr-2 text-purple-400" />
+                        <MapPin className="h-4 w-4 mr-2 text-gray-700" />
                         {currentShow?.location}
                       </div>
                       <div className="flex items-center">
-                        <Calendar className="h-4 w-4 mr-2 text-blue-400" />
+                        <Calendar className="h-4 w-4 mr-2 text-gray-700" />
                         {currentShow?.date} at {currentShow?.time}
                       </div>
                       <div className="flex items-center">
@@ -695,23 +695,23 @@ export default function LiveFashionShows() {
           </Card>
 
           {/* Interactive Social Sidebar */}
-          <Card className="lg:col-span-1 bg-gray-900 border-purple-500/30">
+          <Card className="lg:col-span-1 bg-white border-gray-200">
             <CardHeader>
-              <CardTitle className="flex items-center justify-between text-white">
+              <CardTitle className="flex items-center justify-between text-black">
                 <span className="flex items-center">
-                  <MessageCircle className="h-5 w-5 mr-2 text-purple-400" />
+                  <MessageCircle className="h-5 w-5 mr-2 text-gray-700" />
                   Live Experience
                 </span>
                 <div className="flex items-center space-x-2">
                   <Button 
                     variant="ghost" 
                     size="sm" 
-                    className="text-purple-400 hover:bg-purple-500/20"
+                    className="text-gray-700 hover:bg-gray-100"
                     onClick={() => setShowChat(!showChat)}
                   >
                     <MessageCircle className="h-4 w-4" />
                   </Button>
-                  <div className="text-xs text-purple-300 bg-purple-800/50 px-2 py-1 rounded-full">
+                  <div className="text-xs text-gray-700 bg-gray-200 px-2 py-1 rounded-full">
                     {userPoints} pts
                   </div>
                 </div>
@@ -719,7 +719,7 @@ export default function LiveFashionShows() {
             </CardHeader>
             <CardContent>
               <Tabs defaultValue="chat" className="w-full">
-                <TabsList className="grid w-full grid-cols-4 bg-gray-800">
+                <TabsList className="grid w-full grid-cols-4 bg-gray-100">
                   <TabsTrigger value="chat" className="text-xs">Chat</TabsTrigger>
                   <TabsTrigger value="shop" className="text-xs">Shop</TabsTrigger>
                   <TabsTrigger value="schedule" className="text-xs">Shows</TabsTrigger>
@@ -728,17 +728,17 @@ export default function LiveFashionShows() {
 
                 {/* Live Chat Tab */}
                 <TabsContent value="chat" className="space-y-3">
-                  <div className="bg-gray-800 rounded-lg p-3 max-h-64 overflow-y-auto space-y-2">
+                  <div className="bg-gray-50 rounded-lg p-3 max-h-64 overflow-y-auto space-y-2 border border-gray-200">
                     {chatMessages.map((msg) => (
                       <div key={msg.id} className="text-sm">
                         <div className="flex items-center justify-between mb-1">
-                          <span className="font-semibold text-purple-300">{msg.user}</span>
-                          <div className="flex items-center text-xs text-gray-400">
+                          <span className="font-semibold text-gray-700">{msg.user}</span>
+                          <div className="flex items-center text-xs text-gray-500">
                             <Coins className="h-3 w-3 mr-1" />
                             {msg.points}
                           </div>
                         </div>
-                        <p className="text-gray-200 text-xs">{msg.message}</p>
+                        <p className="text-gray-800 text-xs">{msg.message}</p>
                         <span className="text-xs text-gray-500">{msg.timestamp}</span>
                       </div>
                     ))}
@@ -750,12 +750,12 @@ export default function LiveFashionShows() {
                       value={chatMessage}
                       onChange={(e) => setChatMessage(e.target.value)}
                       onKeyPress={(e) => e.key === 'Enter' && sendChatMessage()}
-                      className="bg-gray-800 border-gray-700 text-white text-sm"
+                      className="bg-white border-gray-300 text-black text-sm"
                     />
                     <Button 
                       size="sm" 
                       onClick={sendChatMessage}
-                      className="bg-purple-600 hover:bg-purple-700"
+                      className="bg-black hover:bg-gray-800 text-white"
                     >
                       <Send className="h-4 w-4" />
                     </Button>
@@ -763,13 +763,13 @@ export default function LiveFashionShows() {
                   
                   {/* Quick Reactions */}
                   <div className="flex space-x-2">
-                    <Button variant="outline" size="sm" className="text-xs border-gray-700 text-gray-300 hover:bg-red-600">
+                    <Button variant="outline" size="sm" className="text-xs border-gray-300 text-gray-600 hover:bg-red-50">
                       ❤️ Love
                     </Button>
-                    <Button variant="outline" size="sm" className="text-xs border-gray-700 text-gray-300 hover:bg-yellow-600">
+                    <Button variant="outline" size="sm" className="text-xs border-gray-300 text-gray-600 hover:bg-yellow-50">
                       🔥 Fire
                     </Button>
-                    <Button variant="outline" size="sm" className="text-xs border-gray-700 text-gray-300 hover:bg-blue-600">
+                    <Button variant="outline" size="sm" className="text-xs border-gray-300 text-gray-600 hover:bg-blue-50">
                       👏 Clap
                     </Button>
                   </div>
@@ -779,7 +779,7 @@ export default function LiveFashionShows() {
                 <TabsContent value="shop" className="space-y-3">
                   <div className="space-y-3">
                     {[1, 2, 3, 4].map((outfit) => (
-                      <div key={outfit} className="bg-gray-800 rounded-lg p-3 border border-gray-700">
+                      <div key={outfit} className="bg-gray-50 rounded-lg p-3 border border-gray-200">
                         <div className="flex items-center space-x-3">
                           <img
                             src="/api/placeholder/60/80"
@@ -787,15 +787,15 @@ export default function LiveFashionShows() {
                             className="w-12 h-16 object-cover rounded"
                           />
                           <div className="flex-1">
-                            <h4 className="text-sm font-semibold text-white">Look {outfit}</h4>
-                            <p className="text-xs text-gray-400">From runway minute {outfit * 3}:30</p>
+                            <h4 className="text-sm font-semibold text-black">Look {outfit}</h4>
+                            <p className="text-xs text-gray-600">From runway minute {outfit * 3}:30</p>
                             <div className="flex items-center justify-between mt-2">
-                              <span className="text-purple-400 font-bold text-sm">$2,890</span>
+                              <span className="text-black font-bold text-sm">$2,890</span>
                               <div className="flex space-x-1">
                                 <Button 
                                   variant="ghost" 
                                   size="sm" 
-                                  className="p-1 text-pink-400 hover:bg-pink-600/20"
+                                  className="p-1 text-gray-600 hover:bg-gray-200"
                                   onClick={() => toggleFavoriteOutfit(`outfit-${outfit}`)}
                                 >
                                   <Heart className="h-3 w-3" />
@@ -803,7 +803,7 @@ export default function LiveFashionShows() {
                                 <Button 
                                   variant="ghost" 
                                   size="sm" 
-                                  className="p-1 text-green-400 hover:bg-green-600/20"
+                                  className="p-1 text-gray-600 hover:bg-gray-200"
                                 >
                                   <ShoppingBag className="h-3 w-3" />
                                 </Button>
@@ -815,7 +815,7 @@ export default function LiveFashionShows() {
                     ))}
                   </div>
                   
-                  <Button className="w-full bg-gradient-to-r from-purple-600 to-pink-600 hover:from-purple-700 hover:to-pink-700">
+                  <Button className="w-full bg-black text-white hover:bg-gray-800">
                     <ShoppingBag className="h-4 w-4 mr-2" />
                     Shop Full Collection
                   </Button>
