@@ -439,14 +439,16 @@ export default function VirtualCloset() {
               </CardHeader>
               <CardContent className="space-y-3">
                 <button 
-                  className="w-full bg-black text-white hover:bg-gray-800 px-4 py-2 rounded-md text-sm font-medium focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-gray-800 flex items-center justify-center"
+                  className="w-full bg-red-600 text-white hover:bg-red-700 px-4 py-2 rounded-md text-sm font-medium focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-red-600 flex items-center justify-center z-50 relative"
                   onClick={() => {
-                    console.log("Scan & Add Item button clicked!");
-                    toast({ title: "Sophia AI", description: "Analyzing your wardrobe for personalized style recommendations..." });
+                    console.log("TEST BUTTON CLICKED!");
+                    alert("TEST: This button is working!");
+                    toast({ title: "TEST", description: "Button test successful!" });
                   }}
+                  style={{ pointerEvents: 'auto' }}
                 >
                   <Camera className="h-4 w-4 mr-2" />
-                  Scan & Add Item
+                  TEST BUTTON
                 </button>
                 <button 
                   className="w-full px-4 py-2 border border-gray-300 rounded-md text-sm font-medium text-gray-700 bg-white hover:bg-gray-50 focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-black flex items-center justify-center"
@@ -813,8 +815,11 @@ export default function VirtualCloset() {
                     <div className="grid grid-cols-1 md:grid-cols-3 gap-4 mb-6">
                       <button 
                         className="bg-black text-white hover:bg-gray-800 px-4 py-3 rounded-md text-sm font-medium focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-gray-800 flex items-center justify-center transition-colors duration-200"
-                        onClick={() => {
-                          console.log("Generate New Looks button clicked!");
+                        onClick={(e) => {
+                          e.preventDefault();
+                          e.stopPropagation();
+                          console.log("BUTTON CLICKED TEST!");
+                          alert("Button working! Testing JavaScript functionality.");
                           toast({ 
                             title: "LAPERSONA AI Stylist", 
                             description: "Sophia AI is creating 15 personalized outfits based on your style DNA, color analysis, body type, and lifestyle preferences with seasonal considerations." 
