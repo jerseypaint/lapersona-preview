@@ -105,6 +105,7 @@ export default function ThreeDFashionStudio() {
   const [showPatternMakerDetails, setShowPatternMakerDetails] = useState(false);
   const [showQASuiteDetails, setShowQASuiteDetails] = useState(false);
   const [showSustainabilityDetails, setShowSustainabilityDetails] = useState(false);
+  const [showCollaborationDetails, setShowCollaborationDetails] = useState(false);
 
   // Enhanced button handlers
   const handleRender = (quality: string) => {
@@ -550,7 +551,11 @@ export default function ThreeDFashionStudio() {
               {/* Collaboration Button */}
               <div 
                 className="px-3 py-2 border border-gray-300 rounded-md text-sm font-medium text-gray-700 bg-white hover:bg-gray-50 cursor-pointer flex items-center"
-                onClick={handleCollaboration}
+                onClick={(e) => {
+                  console.log("Collaboration button clicked!");
+                  e.preventDefault();
+                  setShowCollaborationDetails(!showCollaborationDetails);
+                }}
               >
                 <Users className="h-4 w-4 mr-2" />
                 Collaborate
@@ -3211,6 +3216,149 @@ export default function ThreeDFashionStudio() {
                       </Button>
                       <Button variant="outline" className="flex-1 border-emerald-400 text-emerald-600 hover:bg-emerald-50 text-xs py-1.5 px-2">
                         Save Assessment
+                      </Button>
+                    </div>
+                  </div>
+                )}
+
+                {/* Collaboration Details Panel */}
+                {showCollaborationDetails && (
+                  <div className="mt-4 p-6 border-4 border-blue-400 rounded-lg bg-blue-50 shadow-2xl">
+                    <div className="flex justify-between items-center mb-4">
+                      <h3 className="text-xl font-bold text-black">👥 LAPERSONA Collaborative Design Studio</h3>
+                      <button 
+                        onClick={() => setShowCollaborationDetails(false)}
+                        className="p-2 hover:bg-blue-100 rounded-full border border-blue-400"
+                      >
+                        <X className="h-5 w-5" />
+                      </button>
+                    </div>
+                    <p className="text-sm text-gray-700 mb-6">
+                      Real-time collaborative editing with version control, design approval workflows, live cursor tracking, and integrated communication tools for distributed fashion design teams.
+                    </p>
+                    
+                    <div className="grid md:grid-cols-2 gap-6">
+                      {/* Team Management */}
+                      <div className="space-y-4">
+                        <h4 className="font-semibold text-black mb-3">Team Management</h4>
+                        <div className="space-y-3">
+                          <div className="p-3 border border-blue-300 rounded-lg bg-white">
+                            <label className="block text-sm font-medium mb-1">Team Role</label>
+                            <select className="w-full p-2 border border-gray-200 rounded text-sm">
+                              <option>Lead Designer</option>
+                              <option>Pattern Maker</option>
+                              <option>Colorist</option>
+                              <option>Technical Designer</option>
+                              <option>Creative Director</option>
+                              <option>Design Assistant</option>
+                            </select>
+                          </div>
+                          <div className="p-3 border border-blue-300 rounded-lg bg-white">
+                            <label className="block text-sm font-medium mb-1">Permission Level</label>
+                            <select className="w-full p-2 border border-gray-200 rounded text-sm">
+                              <option>Full Edit Access</option>
+                              <option>Review & Comment</option>
+                              <option>View Only</option>
+                              <option>Material Editor</option>
+                              <option>Color Consultant</option>
+                              <option>Pattern Specialist</option>
+                            </select>
+                          </div>
+                          <div className="p-3 border border-blue-300 rounded-lg bg-white">
+                            <label className="block text-sm font-medium mb-1">Workflow Stage</label>
+                            <select className="w-full p-2 border border-gray-200 rounded text-sm">
+                              <option>Concept Development</option>
+                              <option>Design Refinement</option>
+                              <option>Technical Review</option>
+                              <option>Approval Process</option>
+                              <option>Production Ready</option>
+                              <option>Final Approval</option>
+                            </select>
+                          </div>
+                        </div>
+                      </div>
+                      
+                      {/* Communication Tools */}
+                      <div className="space-y-4">
+                        <h4 className="font-semibold text-black mb-3">Communication Tools</h4>
+                        <div className="space-y-3">
+                          <div className="p-3 border border-blue-300 rounded-lg bg-white">
+                            <label className="block text-sm font-medium mb-1">Chat Integration</label>
+                            <select className="w-full p-2 border border-gray-200 rounded text-sm">
+                              <option>Slack Integration</option>
+                              <option>Microsoft Teams</option>
+                              <option>Discord Channel</option>
+                              <option>Built-in Chat</option>
+                              <option>Email Notifications</option>
+                              <option>Custom Webhook</option>
+                            </select>
+                          </div>
+                          <div className="p-3 border border-blue-300 rounded-lg bg-white">
+                            <label className="block text-sm font-medium mb-1">Video Conferencing</label>
+                            <select className="w-full p-2 border border-gray-200 rounded text-sm">
+                              <option>Zoom Integration</option>
+                              <option>Google Meet</option>
+                              <option>Microsoft Teams</option>
+                              <option>Built-in Video</option>
+                              <option>Screen Sharing</option>
+                              <option>Recording Session</option>
+                            </select>
+                          </div>
+                          <div className="p-3 border border-blue-300 rounded-lg bg-white">
+                            <label className="block text-sm font-medium mb-1">Feedback System</label>
+                            <select className="w-full p-2 border border-gray-200 rounded text-sm">
+                              <option>Annotation Tools</option>
+                              <option>Voice Comments</option>
+                              <option>Design Markups</option>
+                              <option>Approval Stamps</option>
+                              <option>Change Requests</option>
+                              <option>Version Comparison</option>
+                            </select>
+                          </div>
+                        </div>
+                      </div>
+                    </div>
+                    
+                    <div className="mt-6 grid md:grid-cols-3 gap-4">
+                      <div className="p-3 border border-blue-300 rounded-lg bg-white">
+                        <label className="block text-sm font-medium mb-1">Active Collaborators</label>
+                        <input type="range" className="w-full" min="1" max="20" defaultValue="8" />
+                        <div className="text-xs text-gray-600 mt-1">8 Team Members</div>
+                      </div>
+                      <div className="p-3 border border-blue-300 rounded-lg bg-white">
+                        <label className="block text-sm font-medium mb-1">Version Control</label>
+                        <input type="range" className="w-full" min="1" max="50" defaultValue="12" />
+                        <div className="text-xs text-gray-600 mt-1">Version 1.2.12</div>
+                      </div>
+                      <div className="p-3 border border-blue-300 rounded-lg bg-white">
+                        <label className="block text-sm font-medium mb-1">Sync Status</label>
+                        <input type="range" className="w-full" min="0" max="100" defaultValue="98" />
+                        <div className="text-xs text-gray-600 mt-1">98% Synchronized</div>
+                      </div>
+                    </div>
+                    
+                    <div className="mt-6 p-4 bg-white rounded-lg border border-blue-300">
+                      <h5 className="font-semibold mb-2">Collaboration Activity:</h5>
+                      <div className="grid grid-cols-2 md:grid-cols-4 gap-4 text-sm text-gray-600">
+                        <div><strong>Active Users:</strong> 8 online</div>
+                        <div><strong>Comments:</strong> 24 pending</div>
+                        <div><strong>Approvals:</strong> 3 needed</div>
+                        <div><strong>Last Sync:</strong> 2 min ago</div>
+                      </div>
+                      <div className="mt-3 p-2 bg-blue-100 rounded text-xs text-gray-600">
+                        <strong>Team Status:</strong> All team members are synchronized with the latest design version. 3 pending approvals from Creative Director. Design review meeting scheduled for tomorrow at 2 PM EST.
+                      </div>
+                    </div>
+                    
+                    <div className="mt-6 flex flex-col sm:flex-row gap-1">
+                      <Button className="flex-1 bg-blue-600 text-white hover:bg-blue-700 text-xs py-1.5 px-2">
+                        Start Session
+                      </Button>
+                      <Button variant="outline" className="flex-1 border-blue-400 text-blue-600 hover:bg-blue-50 text-xs py-1.5 px-2">
+                        Invite Team
+                      </Button>
+                      <Button variant="outline" className="flex-1 border-blue-400 text-blue-600 hover:bg-blue-50 text-xs py-1.5 px-2">
+                        Save Settings
                       </Button>
                     </div>
                   </div>
