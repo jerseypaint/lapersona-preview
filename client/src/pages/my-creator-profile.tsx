@@ -23,7 +23,7 @@ import {
   ChevronUp, ChevronDown, PlayCircle, Radio, Megaphone, Mic,
   FileText, Hash, AtSign, AlertCircle, ArrowUpRight,
   Lightbulb, TrendingDown, Bookmark, Download, RefreshCw,
-  ChevronLeft, Play
+  ChevronLeft, Play, Filter, Archive
 } from "lucide-react";
 import { motion } from "framer-motion";
 
@@ -738,7 +738,7 @@ export default function MyCreatorProfile() {
                             <p className="text-sm font-medium text-purple-600">{nft.rarity}</p>
                           </div>
                         </div>
-                        <Button className="w-full bg-purple-600 hover:bg-purple-700 text-white" size="sm">
+                        <Button className="w-full bg-black hover:bg-gray-800 text-white" size="sm">
                           View Details
                         </Button>
                       </div>
