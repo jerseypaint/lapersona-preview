@@ -216,8 +216,8 @@ export class TrendPredictionService {
       {
         id: 'pre-1',
         brandName: 'COSMIC LUXE',
-        itemName: 'Quantum Shimmer Dress',
-        trendId: 'quantum-textiles-2025',
+        itemName: 'Shimmer Dress',
+        trendId: 'responsive-textiles-2025',
         presalePrice: 1200,
         retailPrice: 1800,
         availableSlots: 50,
