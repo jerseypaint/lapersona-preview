@@ -41,6 +41,7 @@ export default function MyCreatorProfile() {
   const [showMessages, setShowMessages] = useState(false);
   const [showCreateChallenge, setShowCreateChallenge] = useState(false);
   const [showCreateNFT, setShowCreateNFT] = useState(false);
+  const [showCreateProduct, setShowCreateProduct] = useState(false);
   const [profileData, setProfileData] = useState({
     displayName: "Your Creator Profile",
     username: "@yourhandle",
@@ -692,14 +693,11 @@ export default function MyCreatorProfile() {
               </div>
               <div className="text-center mt-8">
                 <Button 
-                  onClick={() => {
-                    setCreateType("product");
-                    setShowCreateDialog(true);
-                  }}
+                  onClick={() => setShowCreateProduct(true)}
                   className="bg-black hover:bg-gray-800 text-white"
                 >
                   <Plus className="h-4 w-4 mr-2" />
-                  Add New Product
+                  Launch New Product
                 </Button>
               </div>
             </TabsContent>
@@ -3139,6 +3137,410 @@ export default function MyCreatorProfile() {
               >
                 <Sparkles className="h-4 w-4 mr-2" />
                 Mint NFT
+              </Button>
+            </div>
+          </div>
+        </DialogContent>
+      </Dialog>
+
+      {/* Create Product Launch Dialog */}
+      <Dialog open={showCreateProduct} onOpenChange={setShowCreateProduct}>
+        <DialogContent className="bg-white text-black border-2 border-black max-w-5xl max-h-[90vh] overflow-y-auto">
+          <DialogHeader>
+            <DialogTitle className="text-2xl flex items-center">
+              <ShoppingBag className="h-6 w-6 mr-2 text-blue-500" />
+              Launch New Fashion Product
+            </DialogTitle>
+          </DialogHeader>
+          
+          <div className="mt-6 space-y-6">
+            {/* Product Type Selection */}
+            <div>
+              <Label className="text-base font-medium">Choose Product Type</Label>
+              <div className="grid grid-cols-2 md:grid-cols-4 gap-4 mt-3">
+                
+                {/* Fashion Item */}
+                <div className="p-4 border-2 border-black rounded-lg hover:bg-gray-50 cursor-pointer transition-colors">
+                  <div className="text-center">
+                    <Shirt className="h-8 w-8 mx-auto mb-2 text-blue-500" />
+                    <h3 className="font-bold">Fashion Item</h3>
+                    <p className="text-xs text-gray-600 mt-1">Clothing, shoes, accessories</p>
+                  </div>
+                </div>
+
+                {/* Beauty Product */}
+                <div className="p-4 border-2 border-black rounded-lg hover:bg-gray-50 cursor-pointer transition-colors">
+                  <div className="text-center">
+                    <Sparkles className="h-8 w-8 mx-auto mb-2 text-pink-500" />
+                    <h3 className="font-bold">Beauty</h3>
+                    <p className="text-xs text-gray-600 mt-1">Makeup, skincare, fragrance</p>
+                  </div>
+                </div>
+
+                {/* Lifestyle Product */}
+                <div className="p-4 border-2 border-black rounded-lg hover:bg-gray-50 cursor-pointer transition-colors">
+                  <div className="text-center">
+                    <Coffee className="h-8 w-8 mx-auto mb-2 text-amber-500" />
+                    <h3 className="font-bold">Lifestyle</h3>
+                    <p className="text-xs text-gray-600 mt-1">Home, wellness, gadgets</p>
+                  </div>
+                </div>
+
+                {/* Digital Product */}
+                <div className="p-4 border-2 border-black rounded-lg hover:bg-gray-50 cursor-pointer transition-colors">
+                  <div className="text-center">
+                    <Download className="h-8 w-8 mx-auto mb-2 text-purple-500" />
+                    <h3 className="font-bold">Digital</h3>
+                    <p className="text-xs text-gray-600 mt-1">E-books, courses, presets</p>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            {/* Product Details */}
+            <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
+              <div>
+                <Label className="text-base font-medium">Product Name</Label>
+                <Input 
+                  className="bg-white border-2 border-black text-black mt-2" 
+                  placeholder="e.g., Emma's Autumn Collection Blazer" 
+                />
+              </div>
+              
+              <div>
+                <Label className="text-base font-medium">Brand/Collection</Label>
+                <Input 
+                  className="bg-white border-2 border-black text-black mt-2" 
+                  placeholder="e.g., Emma Thompson Fashion" 
+                />
+              </div>
+            </div>
+
+            <div>
+              <Label className="text-base font-medium">Product Description</Label>
+              <Textarea
+                placeholder="Describe your product, its unique features, quality, and what makes it special..."
+                className="bg-white border-2 border-black text-black mt-2"
+                rows={4}
+              />
+            </div>
+
+            {/* Product Images */}
+            <div>
+              <Label className="text-base font-medium">Product Images</Label>
+              <div className="mt-3 grid grid-cols-1 md:grid-cols-3 gap-4">
+                <div className="border-2 border-dashed border-black rounded-lg p-6 text-center hover:bg-gray-50 transition-colors cursor-pointer">
+                  <Upload className="h-8 w-8 mx-auto text-gray-400 mb-2" />
+                  <p className="text-sm font-medium">Main Image</p>
+                  <p className="text-xs text-gray-600">1080x1080 recommended</p>
+                </div>
+                <div className="border-2 border-dashed border-black rounded-lg p-6 text-center hover:bg-gray-50 transition-colors cursor-pointer">
+                  <Upload className="h-8 w-8 mx-auto text-gray-400 mb-2" />
+                  <p className="text-sm font-medium">Gallery Images</p>
+                  <p className="text-xs text-gray-600">Multiple angles & details</p>
+                </div>
+                <div className="border-2 border-dashed border-black rounded-lg p-6 text-center hover:bg-gray-50 transition-colors cursor-pointer">
+                  <Upload className="h-8 w-8 mx-auto text-gray-400 mb-2" />
+                  <p className="text-sm font-medium">Lifestyle Photos</p>
+                  <p className="text-xs text-gray-600">Product in use</p>
+                </div>
+              </div>
+            </div>
+
+            {/* Pricing & Inventory */}
+            <div className="grid grid-cols-1 md:grid-cols-4 gap-6">
+              <div>
+                <Label className="text-base font-medium">Regular Price</Label>
+                <div className="mt-2 flex items-center space-x-2">
+                  <span className="text-sm text-gray-600">$</span>
+                  <Input 
+                    type="number" 
+                    placeholder="99.00" 
+                    className="bg-white border-2 border-black text-black" 
+                  />
+                </div>
+              </div>
+              
+              <div>
+                <Label className="text-base font-medium">Sale Price (Optional)</Label>
+                <div className="mt-2 flex items-center space-x-2">
+                  <span className="text-sm text-gray-600">$</span>
+                  <Input 
+                    type="number" 
+                    placeholder="79.00" 
+                    className="bg-white border-2 border-black text-black" 
+                  />
+                </div>
+              </div>
+
+              <div>
+                <Label className="text-base font-medium">Stock Quantity</Label>
+                <Input 
+                  type="number" 
+                  placeholder="50" 
+                  className="bg-white border-2 border-black text-black mt-2" 
+                />
+              </div>
+
+              <div>
+                <Label className="text-base font-medium">SKU (Optional)</Label>
+                <Input 
+                  placeholder="ETC-BLZ-001" 
+                  className="bg-white border-2 border-black text-black mt-2" 
+                />
+              </div>
+            </div>
+
+            {/* Product Variants */}
+            <div>
+              <Label className="text-base font-medium">Product Variants</Label>
+              <div className="mt-3 space-y-4">
+                <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
+                  <div>
+                    <Label className="text-sm">Size Options</Label>
+                    <div className="mt-2 flex flex-wrap gap-2">
+                      {["XS", "S", "M", "L", "XL", "XXL"].map((size) => (
+                        <button key={size} className="px-3 py-1 border-2 border-black rounded hover:bg-black hover:text-white transition-colors text-sm">
+                          {size}
+                        </button>
+                      ))}
+                    </div>
+                  </div>
+                  <div>
+                    <Label className="text-sm">Color Options</Label>
+                    <div className="mt-2 flex flex-wrap gap-2">
+                      {["Black", "White", "Gray", "Navy", "Beige", "Pink"].map((color) => (
+                        <button key={color} className="px-3 py-1 border-2 border-black rounded hover:bg-black hover:text-white transition-colors text-sm">
+                          {color}
+                        </button>
+                      ))}
+                    </div>
+                  </div>
+                  <div>
+                    <Label className="text-sm">Material</Label>
+                    <select className="w-full mt-2 p-2 border-2 border-black rounded-md bg-white text-sm">
+                      <option value="">Select material</option>
+                      <option value="cotton">Cotton</option>
+                      <option value="wool">Wool</option>
+                      <option value="silk">Silk</option>
+                      <option value="polyester">Polyester</option>
+                      <option value="leather">Leather</option>
+                      <option value="denim">Denim</option>
+                    </select>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            {/* Launch Strategy */}
+            <div>
+              <Label className="text-base font-medium">Launch Strategy</Label>
+              <div className="mt-3 grid grid-cols-1 md:grid-cols-3 gap-4">
+                <div className="p-4 border-2 border-black rounded-lg hover:bg-gray-50 cursor-pointer transition-colors">
+                  <div className="text-center">
+                    <Zap className="h-6 w-6 mx-auto mb-2 text-blue-500" />
+                    <h4 className="font-bold">Instant Launch</h4>
+                    <p className="text-xs text-gray-600 mt-1">Available immediately after approval</p>
+                  </div>
+                </div>
+                <div className="p-4 border-2 border-black rounded-lg hover:bg-gray-50 cursor-pointer transition-colors">
+                  <div className="text-center">
+                    <Clock className="h-6 w-6 mx-auto mb-2 text-orange-500" />
+                    <h4 className="font-bold">Pre-Order</h4>
+                    <p className="text-xs text-gray-600 mt-1">Take orders before production</p>
+                  </div>
+                </div>
+                <div className="p-4 border-2 border-black rounded-lg hover:bg-gray-50 cursor-pointer transition-colors">
+                  <div className="text-center">
+                    <Star className="h-6 w-6 mx-auto mb-2 text-yellow-500" />
+                    <h4 className="font-bold">Exclusive Drop</h4>
+                    <p className="text-xs text-gray-600 mt-1">Limited-time exclusive release</p>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            {/* Marketing & Promotion */}
+            <div>
+              <Label className="text-base font-medium">Marketing & Promotion</Label>
+              <div className="mt-3 space-y-4">
+                <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
+                  <div>
+                    <Label className="text-sm">Target Audience</Label>
+                    <select className="w-full mt-2 p-3 border-2 border-black rounded-md bg-white">
+                      <option value="">Select target audience</option>
+                      <option value="young-professionals">Young Professionals (25-35)</option>
+                      <option value="students">Students (18-25)</option>
+                      <option value="luxury-buyers">Luxury Buyers (35+)</option>
+                      <option value="eco-conscious">Eco-Conscious Shoppers</option>
+                      <option value="trend-followers">Trend Followers</option>
+                    </select>
+                  </div>
+                  <div>
+                    <Label className="text-sm">Launch Budget</Label>
+                    <select className="w-full mt-2 p-3 border-2 border-black rounded-md bg-white">
+                      <option value="">Select marketing budget</option>
+                      <option value="organic">$0 - Organic reach only</option>
+                      <option value="small">$100-500 - Small campaign</option>
+                      <option value="medium">$500-2000 - Medium campaign</option>
+                      <option value="large">$2000+ - Large campaign</option>
+                    </select>
+                  </div>
+                </div>
+                
+                <div>
+                  <Label className="text-sm">Promotional Tags & Keywords</Label>
+                  <Input 
+                    className="bg-white border-2 border-black text-black mt-2" 
+                    placeholder="e.g., sustainable fashion, autumn collection, business casual"
+                  />
+                  <p className="text-xs text-gray-500 mt-1">Separate tags with commas</p>
+                </div>
+              </div>
+            </div>
+
+            {/* Creator Benefits */}
+            <div>
+              <Label className="text-base font-medium">Creator Benefits & Perks</Label>
+              <div className="mt-3 space-y-3">
+                <div className="flex items-center space-x-2">
+                  <input type="checkbox" className="rounded border-black" />
+                  <span className="text-sm">Early access for VIP fans (24 hours before public)</span>
+                </div>
+                <div className="flex items-center space-x-2">
+                  <input type="checkbox" className="rounded border-black" />
+                  <span className="text-sm">Exclusive discount for token holders (10% off)</span>
+                </div>
+                <div className="flex items-center space-x-2">
+                  <input type="checkbox" className="rounded border-black" />
+                  <span className="text-sm">Limited edition creator signature packaging</span>
+                </div>
+                <div className="flex items-center space-x-2">
+                  <input type="checkbox" className="rounded border-black" />
+                  <span className="text-sm">Personal styling note with each purchase</span>
+                </div>
+                <div className="flex items-center space-x-2">
+                  <input type="checkbox" className="rounded border-black" />
+                  <span className="text-sm">Free shipping for all orders</span>
+                </div>
+              </div>
+            </div>
+
+            {/* Analytics & Tracking */}
+            <div>
+              <Label className="text-base font-medium">Analytics & Performance Tracking</Label>
+              <div className="mt-3 grid grid-cols-1 md:grid-cols-3 gap-4">
+                <div className="p-3 bg-blue-50 rounded-lg border-2 border-blue-200">
+                  <div className="flex items-center gap-2 mb-2">
+                    <BarChart className="h-4 w-4 text-blue-600" />
+                    <span className="text-sm font-medium">Sales Analytics</span>
+                  </div>
+                  <p className="text-xs text-gray-600">Track revenue, conversion rates, and customer behavior</p>
+                </div>
+                <div className="p-3 bg-green-50 rounded-lg border-2 border-green-200">
+                  <div className="flex items-center gap-2 mb-2">
+                    <Users className="h-4 w-4 text-green-600" />
+                    <span className="text-sm font-medium">Audience Insights</span>
+                  </div>
+                  <p className="text-xs text-gray-600">Understand customer demographics and preferences</p>
+                </div>
+                <div className="p-3 bg-purple-50 rounded-lg border-2 border-purple-200">
+                  <div className="flex items-center gap-2 mb-2">
+                    <TrendingUp className="h-4 w-4 text-purple-600" />
+                    <span className="text-sm font-medium">Growth Metrics</span>
+                  </div>
+                  <p className="text-xs text-gray-600">Monitor growth trends and optimization opportunities</p>
+                </div>
+              </div>
+            </div>
+
+            {/* Affiliate & Commission Settings */}
+            <div>
+              <Label className="text-base font-medium">Affiliate & Commission Settings</Label>
+              <div className="mt-3 grid grid-cols-1 md:grid-cols-2 gap-6">
+                <div>
+                  <Label className="text-sm">Your Commission Rate</Label>
+                  <div className="mt-2 flex items-center space-x-2">
+                    <Input 
+                      type="number" 
+                      placeholder="15" 
+                      max="50"
+                      className="bg-white border-2 border-black text-black" 
+                    />
+                    <span className="text-sm text-gray-600">%</span>
+                  </div>
+                  <p className="text-xs text-gray-500 mt-1">Your earnings per sale</p>
+                </div>
+                
+                <div>
+                  <Label className="text-sm">Affiliate Commission (Optional)</Label>
+                  <div className="mt-2 flex items-center space-x-2">
+                    <Input 
+                      type="number" 
+                      placeholder="5" 
+                      max="20"
+                      className="bg-white border-2 border-black text-black" 
+                    />
+                    <span className="text-sm text-gray-600">%</span>
+                  </div>
+                  <p className="text-xs text-gray-500 mt-1">Commission for other creators promoting your product</p>
+                </div>
+              </div>
+            </div>
+
+            {/* Product Preview */}
+            <div className="bg-gradient-to-r from-blue-50 to-purple-50 p-6 rounded-lg border-2 border-blue-200">
+              <h4 className="font-bold text-blue-800 mb-3 flex items-center">
+                <Eye className="h-5 w-5 mr-2" />
+                Product Launch Preview
+              </h4>
+              <div className="grid grid-cols-1 md:grid-cols-2 gap-4 text-sm text-blue-700">
+                <div>
+                  <p><strong>Product:</strong> Emma's Autumn Collection Blazer</p>
+                  <p><strong>Type:</strong> Fashion Item</p>
+                  <p><strong>Price:</strong> $99.00 (Sale: $79.00)</p>
+                  <p><strong>Stock:</strong> 50 units</p>
+                </div>
+                <div>
+                  <p><strong>Launch:</strong> Instant Launch</p>
+                  <p><strong>Commission:</strong> 15%</p>
+                  <p><strong>Target:</strong> Young Professionals</p>
+                  <p><strong>Perks:</strong> VIP Early Access, Token Discount</p>
+                </div>
+              </div>
+            </div>
+
+            {/* Action Buttons */}
+            <div className="flex justify-end gap-3 pt-4 border-t-2 border-black">
+              <Button variant="outline" onClick={() => setShowCreateProduct(false)} className="border-2 border-black">
+                Cancel
+              </Button>
+              <Button 
+                variant="outline" 
+                className="border-2 border-black"
+              >
+                <Eye className="h-4 w-4 mr-2" />
+                Preview
+              </Button>
+              <Button 
+                variant="outline" 
+                className="border-2 border-black"
+              >
+                <Archive className="h-4 w-4 mr-2" />
+                Save Draft
+              </Button>
+              <Button 
+                onClick={() => {
+                  toast({
+                    title: "Product Launched! 🚀",
+                    description: "Your fashion product is now live and available for purchase.",
+                  });
+                  setShowCreateProduct(false);
+                }}
+                className="bg-black hover:bg-gray-800 text-white"
+              >
+                <ShoppingBag className="h-4 w-4 mr-2" />
+                Launch Product
               </Button>
             </div>
           </div>
