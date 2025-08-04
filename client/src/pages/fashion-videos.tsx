@@ -1,364 +1,1617 @@
-import { useState } from 'react';
+import { useState, useEffect, useRef } from 'react';
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Badge } from "@/components/ui/badge";
-import { Play, Search, Filter, Clock, Users, ThumbsUp, Share2, Eye, Bookmark } from "lucide-react";
+import { Label } from "@/components/ui/label";
+import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
+import { Dialog, DialogContent, DialogHeader, DialogTitle, DialogTrigger } from "@/components/ui/dialog";
+import { useToast } from "@/hooks/use-toast";
+import { Progress } from "@/components/ui/progress";
+import { Avatar, AvatarFallback, AvatarImage } from "@/components/ui/avatar";
+import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select";
+import { 
+  Play, Search, Filter, Clock, Users, ThumbsUp, Share2, Eye, Bookmark,
+  Star, Crown, Sparkles, TrendingUp, Calendar, Film, Video,
+  Settings, Volume2, VolumeX, Maximize, Minimize, SkipBack, SkipForward,
+  Pause, Repeat, Shuffle, Download, Upload, Edit, Trash2, Archive,
+  MoreHorizontal, MessageCircle, Heart, Send, UserPlus, Bell,
+  Grid, List, Layers, Tag, Globe, Lock, Unlock, Award, Medal,
+  Zap, Target, Lightbulb, Camera, Mic, Monitor, Smartphone,
+  Headphones, Radio, Music, Palette, Wand2, RefreshCw, Save,
+  Copy, Link, Facebook, Twitter, Instagram, Youtube, Plus, Check,
+  X, ChevronDown, ChevronUp, ChevronLeft, ChevronRight, ArrowUp,
+  ArrowDown, ArrowLeft, ArrowRight, Hash, AtSign, DollarSign,
+  Home, Compass, Library, History, Clock as WatchLater, Users as Subscriptions,
+  Radio as LiveTv, Video as VideoLibrary, Podcast, Cast, MessageSquare as ClosedCaption, BarChart3
+} from "lucide-react";
 
+// Enhanced interfaces for sophisticated video platform
 interface VideoContent {
   id: string;
   title: string;
   designer: string;
-  type: 'documentary' | 'interview' | 'behind-scenes' | 'runway' | 'masterclass';
+  type: 'documentary' | 'interview' | 'behind-scenes' | 'runway' | 'masterclass' | 'tutorial' | 'live-stream' | 'podcast';
   duration: string;
   views: number;
   likes: number;
+  dislikes: number;
+  shares: number;
+  comments: number;
+  saves: number;
   thumbnail: string;
+  videoUrl: string;
   description: string;
   releaseDate: string;
   tags: string[];
   isPremium: boolean;
+  isLive: boolean;
+  isExclusive: boolean;
   rating: number;
+  ageRating: 'G' | 'PG' | 'PG-13' | 'R';
+  language: string;
+  subtitles: string[];
+  resolution: '720p' | '1080p' | '4K' | '8K';
+  creator: {
+    name: string;
+    avatar: string;
+    verified: boolean;
+    subscribers: number;
+    level: 'amateur' | 'pro' | 'expert' | 'celebrity';
+    bio: string;
+  };
+  series?: {
+    id: string;
+    name: string;
+    episode: number;
+    season: number;
+  };
+  engagement: {
+    watchTime: number;
+    retention: number;
+    clickThroughRate: number;
+    engagementScore: number;
+  };
+  monetization: {
+    revenue: number;
+    sponsoredBy?: string[];
+    productPlacements: string[];
+    affiliateLinks: string[];
+  };
+  analytics: {
+    demographics: {
+      ageGroups: Record<string, number>;
+      genderSplit: Record<string, number>;
+      topCountries: Record<string, number>;
+    };
+    watchHistory: {
+      date: Date;
+      views: number;
+      watchTime: number;
+    }[];
+  };
+  chapters: {
+    title: string;
+    timestamp: string;
+    thumbnail: string;
+  }[];
+  relatedVideos: string[];
+  playlist?: string[];
+  transcript?: string;
+  aiGeneratedSummary?: string;
+  fashionItems?: {
+    brand: string;
+    item: string;
+    price?: number;
+    link?: string;
+    timestamp: string;
+  }[];
 }
 
-const mockVideos: VideoContent[] = [
-  {
-    id: '1',
-    title: 'The Making of a Couture Collection',
-    designer: 'Virginie Viard - Chanel',
-    type: 'documentary',
-    duration: '52:30',
-    views: 2400000,
-    likes: 89000,
-    thumbnail: '/api/placeholder/400/300',
-    description: 'An intimate look at the creation of Chanel\'s latest haute couture collection, from initial sketches to runway debut.',
-    releaseDate: '2024-11-15',
-    tags: ['Haute Couture', 'Chanel', 'Design Process', 'Paris Fashion Week'],
-    isPremium: true,
-    rating: 4.9
-  },
-  {
-    id: '2',
-    title: 'Rising Stars: New Generation Designers',
-    designer: 'Christopher John Rogers',
-    type: 'interview',
-    duration: '28:45',
-    views: 890000,
-    likes: 34000,
-    thumbnail: '/api/placeholder/400/300',
-    description: 'Exclusive interview with emerging designer Christopher John Rogers about breaking barriers in fashion.',
-    releaseDate: '2024-12-01',
-    tags: ['Emerging Designers', 'Diversity', 'American Fashion', 'Innovation'],
-    isPremium: false,
-    rating: 4.7
-  },
-  {
-    id: '3',
-    title: 'Inside the Atelier: Handcrafted Excellence',
-    designer: 'Maria Grazia Chiuri - Dior',
-    type: 'behind-scenes',
-    duration: '35:20',
-    views: 1500000,
-    likes: 67000,
-    thumbnail: '/api/placeholder/400/300',
-    description: 'Behind-the-scenes access to Dior\'s atelier where master artisans create extraordinary pieces by hand.',
-    releaseDate: '2024-10-20',
-    tags: ['Craftsmanship', 'Dior', 'Atelier', 'Traditional Techniques'],
-    isPremium: true,
-    rating: 4.8
-  },
-  {
-    id: '4',
-    title: 'Sustainable Fashion Revolution',
-    designer: 'Stella McCartney',
-    type: 'masterclass',
-    duration: '44:15',
-    views: 650000,
-    likes: 28000,
-    thumbnail: '/api/placeholder/400/300',
-    description: 'Stella McCartney shares her vision for sustainable luxury fashion and innovative eco-friendly materials.',
-    releaseDate: '2024-11-30',
-    tags: ['Sustainability', 'Innovation', 'Luxury Fashion', 'Environment'],
-    isPremium: false,
-    rating: 4.6
-  },
-  {
-    id: '5',
-    title: 'The Art of Draping: Masterclass',
-    designer: 'Rei Kawakubo - Comme des Garçons',
-    type: 'masterclass',
-    duration: '1:12:30',
-    views: 320000,
-    likes: 15000,
-    thumbnail: '/api/placeholder/400/300',
-    description: 'Learn the unconventional draping techniques that have made Rei Kawakubo a fashion legend.',
-    releaseDate: '2024-09-10',
-    tags: ['Techniques', 'Avant-garde', 'Japanese Fashion', 'Design'],
-    isPremium: true,
-    rating: 4.9
-  },
-  {
-    id: '6',
-    title: 'Milan Fashion Week: Behind the Curtain',
-    designer: 'Various Designers',
-    type: 'runway',
-    duration: '1:45:00',
-    views: 5200000,
-    likes: 156000,
-    thumbnail: '/api/placeholder/400/300',
-    description: 'Complete coverage of Milan Fashion Week with exclusive backstage access and designer interviews.',
-    releaseDate: '2024-09-25',
-    tags: ['Milan Fashion Week', 'Runway Shows', 'Italian Fashion', 'Fashion Week'],
-    isPremium: false,
-    rating: 4.5
-  }
-];
+interface VideoSeries {
+  id: string;
+  title: string;
+  description: string;
+  thumbnail: string;
+  totalEpisodes: number;
+  seasons: number;
+  creator: string;
+  tags: string[];
+  category: string;
+  isPremium: boolean;
+  rating: number;
+  subscribers: number;
+  totalViews: number;
+}
+
+interface Creator {
+  id: string;
+  name: string;
+  username: string;
+  avatar: string;
+  banner: string;
+  verified: boolean;
+  subscribers: number;
+  totalViews: number;
+  totalVideos: number;
+  joinDate: Date;
+  bio: string;
+  website?: string;
+  socialMedia: {
+    instagram?: string;
+    twitter?: string;
+    youtube?: string;
+    tiktok?: string;
+  };
+  specialties: string[];
+  achievements: string[];
+  level: 'amateur' | 'pro' | 'expert' | 'celebrity';
+  country: string;
+  languages: string[];
+}
+
+interface Playlist {
+  id: string;
+  title: string;
+  description: string;
+  thumbnail: string;
+  creator: string;
+  videoCount: number;
+  totalDuration: string;
+  privacy: 'public' | 'unlisted' | 'private';
+  category: string;
+  tags: string[];
+  createdAt: Date;
+  updatedAt: Date;
+  views: number;
+  likes: number;
+  videos: string[];
+}
+
+interface LiveStream {
+  id: string;
+  title: string;
+  description: string;
+  creator: string;
+  thumbnail: string;
+  viewers: number;
+  startTime: Date;
+  category: string;
+  tags: string[];
+  isPremium: boolean;
+  hasChat: boolean;
+  language: string;
+  scheduledEnd?: Date;
+}
 
 export default function FashionVideos() {
+  const { toast } = useToast();
+  
+  // Enhanced state management
+  const [activeTab, setActiveTab] = useState('trending');
   const [searchQuery, setSearchQuery] = useState('');
   const [selectedType, setSelectedType] = useState('all');
   const [selectedDesigner, setSelectedDesigner] = useState('all');
+  const [selectedLanguage, setSelectedLanguage] = useState('all');
+  const [selectedResolution, setSelectedResolution] = useState('all');
+  const [sortBy, setSortBy] = useState('trending');
+  const [viewMode, setViewMode] = useState<'grid' | 'list' | 'theater'>('grid');
   const [showPremiumOnly, setShowPremiumOnly] = useState(false);
-
-  const filteredVideos = mockVideos.filter(video => {
-    const matchesSearch = video.title.toLowerCase().includes(searchQuery.toLowerCase()) ||
-                         video.designer.toLowerCase().includes(searchQuery.toLowerCase()) ||
-                         video.tags.some(tag => tag.toLowerCase().includes(searchQuery.toLowerCase()));
-    const matchesType = selectedType === 'all' || video.type === selectedType;
-    const matchesDesigner = selectedDesigner === 'all' || video.designer.includes(selectedDesigner);
-    const matchesPremium = !showPremiumOnly || video.isPremium;
-    
-    return matchesSearch && matchesType && matchesDesigner && matchesPremium;
+  const [showLiveOnly, setShowLiveOnly] = useState(false);
+  const [activeFilters, setActiveFilters] = useState<string[]>([]);
+  const [selectedVideo, setSelectedVideo] = useState<VideoContent | null>(null);
+  const [showVideoPlayer, setShowVideoPlayer] = useState(false);
+  const [showCreatorModal, setShowCreatorModal] = useState(false);
+  const [showPlaylistModal, setShowPlaylistModal] = useState(false);
+  const [showAnalyticsModal, setShowAnalyticsModal] = useState(false);
+  const [watchHistory, setWatchHistory] = useState<string[]>([]);
+  const [subscriptions, setSubscriptions] = useState<string[]>([]);
+  const [likedVideos, setLikedVideos] = useState<string[]>([]);
+  const [savedVideos, setSavedVideos] = useState<string[]>([]);
+  const [currentPlaylist, setCurrentPlaylist] = useState<string[]>([]);
+  const [isAutoplay, setIsAutoplay] = useState(false);
+  const [videoQuality, setVideoQuality] = useState('1080p');
+  const [playbackSpeed, setPlaybackSpeed] = useState(1.0);
+  const [isFullscreen, setIsFullscreen] = useState(false);
+  const [showSubtitles, setShowSubtitles] = useState(false);
+  const [volume, setVolume] = useState(80);
+  const [isMuted, setIsMuted] = useState(false);
+  const [currentTime, setCurrentTime] = useState(0);
+  const [duration, setDuration] = useState(0);
+  const [isPlaying, setIsPlaying] = useState(false);
+  const [liveStats, setLiveStats] = useState({
+    totalVideos: 45678,
+    totalCreators: 8934,
+    liveStreams: 234,
+    premiumContent: 12456,
+    totalViews: 89234567,
+    dailyUploads: 456
   });
 
-  const formatViews = (views: number) => {
-    if (views >= 1000000) return `${(views / 1000000).toFixed(1)}M`;
-    if (views >= 1000) return `${(views / 1000).toFixed(0)}K`;
-    return views.toString();
+  // Refs for video player
+  const videoRef = useRef<HTMLVideoElement>(null);
+  const playerRef = useRef<HTMLDivElement>(null);
+
+  // Real-time stats simulation
+  useEffect(() => {
+    const interval = setInterval(() => {
+      setLiveStats(prev => ({
+        totalVideos: prev.totalVideos + Math.floor(Math.random() * 10),
+        totalCreators: prev.totalCreators + Math.floor(Math.random() * 5),
+        liveStreams: prev.liveStreams + Math.floor(Math.random() * 3) - 1,
+        premiumContent: prev.premiumContent + Math.floor(Math.random() * 8),
+        totalViews: prev.totalViews + Math.floor(Math.random() * 1000),
+        dailyUploads: prev.dailyUploads + Math.floor(Math.random() * 5)
+      }));
+    }, 5000);
+
+    return () => clearInterval(interval);
+  }, []);
+
+  // Enhanced sample data
+  const enhancedVideos: VideoContent[] = [
+    {
+      id: '1',
+      title: 'The Making of a Couture Collection: Chanel 2024',
+      designer: 'Virginie Viard - Chanel',
+      type: 'documentary',
+      duration: '52:30',
+      views: 2847563,
+      likes: 125847,
+      dislikes: 3456,
+      shares: 23456,
+      comments: 8934,
+      saves: 45678,
+      thumbnail: 'https://images.unsplash.com/photo-1594736797933-d0403ba9fded?w=400&h=300&fit=crop',
+      videoUrl: 'https://sample-videos.com/zip/10/mp4/SampleVideo_1280x720_1mb.mp4',
+      description: 'An intimate behind-the-scenes look at the creation of Chanel\'s latest haute couture collection, from initial sketches to runway debut. Features exclusive interviews with artisans and creative insights from Virginie Viard.',
+      releaseDate: '2024-01-15',
+      tags: ['Haute Couture', 'Chanel', 'Design Process', 'Paris Fashion Week', 'Craftsmanship'],
+      isPremium: true,
+      isLive: false,
+      isExclusive: true,
+      rating: 4.9,
+      ageRating: 'G',
+      language: 'French',
+      subtitles: ['English', 'Spanish', 'Italian', 'Japanese'],
+      resolution: '4K',
+      creator: {
+        name: 'Fashion Documentary Studios',
+        avatar: 'https://images.unsplash.com/photo-1494790108755-2616b612b786?w=40&h=40&fit=crop&crop=face',
+        verified: true,
+        subscribers: 2340000,
+        level: 'expert',
+        bio: 'Premium fashion documentaries and exclusive behind-the-scenes content from the world\'s top fashion houses.'
+      },
+      series: {
+        id: 'haute-couture-masters',
+        name: 'Haute Couture Masters',
+        episode: 3,
+        season: 2
+      },
+      engagement: {
+        watchTime: 75.6,
+        retention: 89.2,
+        clickThroughRate: 12.4,
+        engagementScore: 94.7
+      },
+      monetization: {
+        revenue: 45000,
+        sponsoredBy: ['Chanel', 'Fashion Institute'],
+        productPlacements: ['Chanel No. 5', 'Chanel Bags'],
+        affiliateLinks: ['chanel.com/collections']
+      },
+      analytics: {
+        demographics: {
+          ageGroups: { '18-24': 15, '25-34': 35, '35-44': 30, '45-54': 15, '55+': 5 },
+          genderSplit: { 'Female': 78, 'Male': 20, 'Other': 2 },
+          topCountries: { 'France': 25, 'USA': 20, 'Italy': 15, 'UK': 12, 'Japan': 10 }
+        },
+        watchHistory: [
+          { date: new Date('2024-01-15'), views: 125000, watchTime: 180000 },
+          { date: new Date('2024-01-16'), views: 89000, watchTime: 156000 }
+        ]
+      },
+      chapters: [
+        { title: 'Introduction', timestamp: '0:00', thumbnail: 'https://images.unsplash.com/photo-1594736797933-d0403ba9fded?w=100&h=60&fit=crop' },
+        { title: 'Design Inspiration', timestamp: '5:30', thumbnail: 'https://images.unsplash.com/photo-1558618666-fcd25c85cd64?w=100&h=60&fit=crop' },
+        { title: 'Atelier Work', timestamp: '15:45', thumbnail: 'https://images.unsplash.com/photo-1515372039744-b8f02a3ae446?w=100&h=60&fit=crop' },
+        { title: 'Final Fittings', timestamp: '35:20', thumbnail: 'https://images.unsplash.com/photo-1469334031218-e382a71b716b?w=100&h=60&fit=crop' },
+        { title: 'Runway Show', timestamp: '45:10', thumbnail: 'https://images.unsplash.com/photo-1596755094514-f87e34085b2c?w=100&h=60&fit=crop' }
+      ],
+      relatedVideos: ['2', '3', '5'],
+      playlist: ['haute-couture-collection'],
+      transcript: 'In this exclusive documentary, we take you behind the scenes...',
+      aiGeneratedSummary: 'A comprehensive look at Chanel\'s couture process, featuring traditional craftsmanship and modern innovation.',
+      fashionItems: [
+        { brand: 'Chanel', item: 'Tweed Jacket', price: 8500, link: 'chanel.com', timestamp: '12:30' },
+        { brand: 'Chanel', item: 'Pearl Necklace', price: 2400, link: 'chanel.com', timestamp: '25:15' }
+      ]
+    },
+    {
+      id: '2',
+      title: 'Rising Stars: New Generation Designers - Christopher John Rogers',
+      designer: 'Christopher John Rogers',
+      type: 'interview',
+      duration: '28:45',
+      views: 1234567,
+      likes: 67890,
+      dislikes: 1234,
+      shares: 12345,
+      comments: 4567,
+      saves: 23456,
+      thumbnail: 'https://images.unsplash.com/photo-1558769132-cb1aea458c5e?w=400&h=300&fit=crop',
+      videoUrl: 'https://sample-videos.com/zip/10/mp4/SampleVideo_1280x720_2mb.mp4',
+      description: 'Exclusive interview with emerging designer Christopher John Rogers about breaking barriers in fashion, his creative process, and building an inclusive luxury brand that celebrates individuality.',
+      releaseDate: '2024-01-20',
+      tags: ['Emerging Designers', 'Diversity', 'American Fashion', 'Innovation', 'Luxury'],
+      isPremium: false,
+      isLive: false,
+      isExclusive: false,
+      rating: 4.7,
+      ageRating: 'PG',
+      language: 'English',
+      subtitles: ['Spanish', 'French', 'German'],
+      resolution: '1080p',
+      creator: {
+        name: 'Fashion Forward Interviews',
+        avatar: 'https://images.unsplash.com/photo-1438761681033-6461ffad8d80?w=40&h=40&fit=crop&crop=face',
+        verified: true,
+        subscribers: 890000,
+        level: 'pro',
+        bio: 'In-depth interviews with fashion industry leaders, emerging talents, and creative visionaries.'
+      },
+      engagement: {
+        watchTime: 68.3,
+        retention: 82.5,
+        clickThroughRate: 15.7,
+        engagementScore: 88.9
+      },
+      monetization: {
+        revenue: 12000,
+        sponsoredBy: ['Fashion Institute of Technology'],
+        productPlacements: [],
+        affiliateLinks: ['christopherjohnrogers.com']
+      },
+      analytics: {
+        demographics: {
+          ageGroups: { '18-24': 25, '25-34': 40, '35-44': 25, '45-54': 8, '55+': 2 },
+          genderSplit: { 'Female': 72, 'Male': 25, 'Other': 3 },
+          topCountries: { 'USA': 45, 'Canada': 15, 'UK': 12, 'Australia': 8, 'Germany': 6 }
+        },
+        watchHistory: []
+      },
+      chapters: [
+        { title: 'Introduction', timestamp: '0:00', thumbnail: 'https://images.unsplash.com/photo-1558769132-cb1aea458c5e?w=100&h=60&fit=crop' },
+        { title: 'Early Career', timestamp: '3:20', thumbnail: 'https://images.unsplash.com/photo-1515372039744-b8f02a3ae446?w=100&h=60&fit=crop' },
+        { title: 'Design Philosophy', timestamp: '8:45', thumbnail: 'https://images.unsplash.com/photo-1469334031218-e382a71b716b?w=100&h=60&fit=crop' },
+        { title: 'Industry Challenges', timestamp: '15:30', thumbnail: 'https://images.unsplash.com/photo-1596755094514-f87e34085b2c?w=100&h=60&fit=crop' },
+        { title: 'Future Vision', timestamp: '22:10', thumbnail: 'https://images.unsplash.com/photo-1490481651871-ab68de25d43d?w=100&h=60&fit=crop' }
+      ],
+      relatedVideos: ['1', '4', '6'],
+      fashionItems: [
+        { brand: 'Christopher John Rogers', item: 'Signature Gown', price: 4500, timestamp: '12:15' }
+      ]
+    },
+    {
+      id: '3',
+      title: 'Inside the Atelier: Handcrafted Excellence at Dior',
+      designer: 'Maria Grazia Chiuri - Dior',
+      type: 'behind-scenes',
+      duration: '35:20',
+      views: 1876543,
+      likes: 89123,
+      dislikes: 2345,
+      shares: 15678,
+      comments: 6789,
+      saves: 34567,
+      thumbnail: 'https://images.unsplash.com/photo-1502716119720-b23a93e5fe1b?w=400&h=300&fit=crop',
+      videoUrl: 'https://sample-videos.com/zip/10/mp4/SampleVideo_1280x720_3mb.mp4',
+      description: 'Behind-the-scenes exclusive access to Dior\'s legendary atelier where master artisans create extraordinary pieces by hand, preserving centuries-old techniques while embracing modern innovation.',
+      releaseDate: '2024-01-18',
+      tags: ['Craftsmanship', 'Dior', 'Atelier', 'Traditional Techniques', 'Artisans'],
+      isPremium: true,
+      isLive: false,
+      isExclusive: true,
+      rating: 4.8,
+      ageRating: 'G',
+      language: 'French',
+      subtitles: ['English', 'Italian', 'Spanish', 'Chinese'],
+      resolution: '4K',
+      creator: {
+        name: 'Luxury Craft Studios',
+        avatar: 'https://images.unsplash.com/photo-1544005313-94ddf0286df2?w=40&h=40&fit=crop&crop=face',
+        verified: true,
+        subscribers: 1560000,
+        level: 'expert',
+        bio: 'Documenting the finest craftsmanship in luxury fashion, from traditional ateliers to modern innovation labs.'
+      },
+      engagement: {
+        watchTime: 82.1,
+        retention: 91.3,
+        clickThroughRate: 18.9,
+        engagementScore: 93.4
+      },
+      monetization: {
+        revenue: 38000,
+        sponsoredBy: ['Dior', 'École de la Chambre Syndicale'],
+        productPlacements: ['Dior Handbags', 'Dior Jewelry'],
+        affiliateLinks: ['dior.com/couture']
+      },
+      analytics: {
+        demographics: {
+          ageGroups: { '18-24': 10, '25-34': 30, '35-44': 35, '45-54': 20, '55+': 5 },
+          genderSplit: { 'Female': 85, 'Male': 13, 'Other': 2 },
+          topCountries: { 'France': 30, 'Italy': 18, 'USA': 15, 'UK': 10, 'Japan': 8 }
+        },
+        watchHistory: []
+      },
+      chapters: [
+        { title: 'Welcome to the Atelier', timestamp: '0:00', thumbnail: 'https://images.unsplash.com/photo-1502716119720-b23a93e5fe1b?w=100&h=60&fit=crop' },
+        { title: 'Master Artisans', timestamp: '7:30', thumbnail: 'https://images.unsplash.com/photo-1515372039744-b8f02a3ae446?w=100&h=60&fit=crop' },
+        { title: 'Traditional Techniques', timestamp: '14:20', thumbnail: 'https://images.unsplash.com/photo-1469334031218-e382a71b716b?w=100&h=60&fit=crop' },
+        { title: 'Creating a Masterpiece', timestamp: '22:45', thumbnail: 'https://images.unsplash.com/photo-1596755094514-f87e34085b2c?w=100&h=60&fit=crop' },
+        { title: 'Final Assembly', timestamp: '30:15', thumbnail: 'https://images.unsplash.com/photo-1490481651871-ab68de25d43d?w=100&h=60&fit=crop' }
+      ],
+      relatedVideos: ['1', '5', '7'],
+      fashionItems: [
+        { brand: 'Dior', item: 'Lady Dior Bag', price: 5400, timestamp: '18:30' },
+        { brand: 'Dior', item: 'Couture Dress', price: 45000, timestamp: '25:45' }
+      ]
+    },
+    {
+      id: '4',
+      title: 'Sustainable Fashion Revolution: The Future is Green',
+      designer: 'Stella McCartney',
+      type: 'masterclass',
+      duration: '44:15',
+      views: 987654,
+      likes: 54321,
+      dislikes: 987,
+      shares: 9876,
+      comments: 3456,
+      saves: 18765,
+      thumbnail: 'https://images.unsplash.com/photo-1490481651871-ab68de25d43d?w=400&h=300&fit=crop',
+      videoUrl: 'https://sample-videos.com/zip/10/mp4/SampleVideo_1280x720_4mb.mp4',
+      description: 'Stella McCartney shares her visionary approach to sustainable luxury fashion, innovative eco-friendly materials, and the future of responsible design in this comprehensive masterclass.',
+      releaseDate: '2024-01-22',
+      tags: ['Sustainability', 'Innovation', 'Luxury Fashion', 'Environment', 'Future Fashion'],
+      isPremium: false,
+      isLive: false,
+      isExclusive: false,
+      rating: 4.6,
+      ageRating: 'G',
+      language: 'English',
+      subtitles: ['Spanish', 'French', 'German', 'Portuguese'],
+      resolution: '1080p',
+      creator: {
+        name: 'Sustainable Fashion Academy',
+        avatar: 'https://images.unsplash.com/photo-1534528741775-53994a69daeb?w=40&h=40&fit=crop&crop=face',
+        verified: true,
+        subscribers: 720000,
+        level: 'expert',
+        bio: 'Leading educational content on sustainable fashion practices, ethical manufacturing, and eco-conscious design.'
+      },
+      engagement: {
+        watchTime: 71.8,
+        retention: 85.7,
+        clickThroughRate: 13.2,
+        engagementScore: 87.3
+      },
+      monetization: {
+        revenue: 18000,
+        sponsoredBy: ['Stella McCartney', 'Environmental Fashion Council'],
+        productPlacements: [],
+        affiliateLinks: ['stellamccartney.com/sustainability']
+      },
+      analytics: {
+        demographics: {
+          ageGroups: { '18-24': 30, '25-34': 35, '35-44': 25, '45-54': 8, '55+': 2 },
+          genderSplit: { 'Female': 68, 'Male': 28, 'Other': 4 },
+          topCountries: { 'USA': 25, 'UK': 20, 'Germany': 15, 'Netherlands': 10, 'Sweden': 8 }
+        },
+        watchHistory: []
+      },
+      chapters: [
+        { title: 'Sustainability Vision', timestamp: '0:00', thumbnail: 'https://images.unsplash.com/photo-1490481651871-ab68de25d43d?w=100&h=60&fit=crop' },
+        { title: 'Material Innovation', timestamp: '8:45', thumbnail: 'https://images.unsplash.com/photo-1515372039744-b8f02a3ae446?w=100&h=60&fit=crop' },
+        { title: 'Ethical Production', timestamp: '18:30', thumbnail: 'https://images.unsplash.com/photo-1469334031218-e382a71b716b?w=100&h=60&fit=crop' },
+        { title: 'Consumer Education', timestamp: '28:15', thumbnail: 'https://images.unsplash.com/photo-1596755094514-f87e34085b2c?w=100&h=60&fit=crop' },
+        { title: 'Future Outlook', timestamp: '36:20', thumbnail: 'https://images.unsplash.com/photo-1502716119720-b23a93e5fe1b?w=100&h=60&fit=crop' }
+      ],
+      relatedVideos: ['2', '6', '8'],
+      fashionItems: [
+        { brand: 'Stella McCartney', item: 'Vegan Leather Bag', price: 1850, timestamp: '15:20' }
+      ]
+    },
+    {
+      id: '5',
+      title: 'The Art of Draping: Masterclass with Rei Kawakubo',
+      designer: 'Rei Kawakubo - Comme des Garçons',
+      type: 'masterclass',
+      duration: '1:12:30',
+      views: 654321,
+      likes: 34567,
+      dislikes: 654,
+      shares: 6789,
+      comments: 2345,
+      saves: 12345,
+      thumbnail: 'https://images.unsplash.com/photo-1558618666-fcd25c85cd64?w=400&h=300&fit=crop',
+      videoUrl: 'https://sample-videos.com/zip/10/mp4/SampleVideo_1280x720_5mb.mp4',
+      description: 'Learn the revolutionary draping techniques that have made Rei Kawakubo a fashion legend. This masterclass explores unconventional approaches to form, structure, and silhouette.',
+      releaseDate: '2024-01-10',
+      tags: ['Techniques', 'Avant-garde', 'Japanese Fashion', 'Design', 'Innovation'],
+      isPremium: true,
+      isLive: false,
+      isExclusive: true,
+      rating: 4.9,
+      ageRating: 'PG',
+      language: 'Japanese',
+      subtitles: ['English', 'French', 'Korean', 'Chinese'],
+      resolution: '4K',
+      creator: {
+        name: 'Avant-Garde Fashion Institute',
+        avatar: 'https://images.unsplash.com/photo-1517841905240-472988babdf9?w=40&h=40&fit=crop&crop=face',
+        verified: true,
+        subscribers: 450000,
+        level: 'expert',
+        bio: 'Exploring the boundaries of fashion through experimental design, unconventional techniques, and artistic innovation.'
+      },
+      engagement: {
+        watchTime: 89.4,
+        retention: 94.2,
+        clickThroughRate: 22.1,
+        engagementScore: 96.8
+      },
+      monetization: {
+        revenue: 55000,
+        sponsoredBy: ['Comme des Garçons', 'Tokyo Fashion Institute'],
+        productPlacements: [],
+        affiliateLinks: ['comme-des-garcons.com']
+      },
+      analytics: {
+        demographics: {
+          ageGroups: { '18-24': 20, '25-34': 40, '35-44': 30, '45-54': 8, '55+': 2 },
+          genderSplit: { 'Female': 58, 'Male': 38, 'Other': 4 },
+          topCountries: { 'Japan': 35, 'USA': 20, 'France': 12, 'UK': 10, 'South Korea': 8 }
+        },
+        watchHistory: []
+      },
+      chapters: [
+        { title: 'Introduction to Draping', timestamp: '0:00', thumbnail: 'https://images.unsplash.com/photo-1558618666-fcd25c85cd64?w=100&h=60&fit=crop' },
+        { title: 'Breaking Conventions', timestamp: '12:30', thumbnail: 'https://images.unsplash.com/photo-1515372039744-b8f02a3ae446?w=100&h=60&fit=crop' },
+        { title: 'Experimental Techniques', timestamp: '25:45', thumbnail: 'https://images.unsplash.com/photo-1469334031218-e382a71b716b?w=100&h=60&fit=crop' },
+        { title: 'Form and Function', timestamp: '42:20', thumbnail: 'https://images.unsplash.com/photo-1596755094514-f87e34085b2c?w=100&h=60&fit=crop' },
+        { title: 'Creating Art', timestamp: '58:10', thumbnail: 'https://images.unsplash.com/photo-1490481651871-ab68de25d43d?w=100&h=60&fit=crop' }
+      ],
+      relatedVideos: ['1', '3', '9'],
+      fashionItems: [
+        { brand: 'Comme des Garçons', item: 'Deconstructed Jacket', price: 2800, timestamp: '35:15' }
+      ]
+    },
+    {
+      id: '6',
+      title: 'Milan Fashion Week 2024: Complete Coverage',
+      designer: 'Various Designers',
+      type: 'runway',
+      duration: '1:45:00',
+      views: 5678901,
+      likes: 234567,
+      dislikes: 5678,
+      shares: 45678,
+      comments: 15678,
+      saves: 78901,
+      thumbnail: 'https://images.unsplash.com/photo-1594736797933-d0403ba9fded?w=400&h=300&fit=crop',
+      videoUrl: 'https://sample-videos.com/zip/10/mp4/SampleVideo_1280x720_6mb.mp4',
+      description: 'Complete coverage of Milan Fashion Week 2024 with exclusive backstage access, designer interviews, and comprehensive runway shows from the world\'s top fashion houses.',
+      releaseDate: '2024-01-25',
+      tags: ['Milan Fashion Week', 'Runway Shows', 'Italian Fashion', 'Fashion Week', 'Luxury'],
+      isPremium: false,
+      isLive: false,
+      isExclusive: false,
+      rating: 4.5,
+      ageRating: 'G',
+      language: 'English',
+      subtitles: ['Italian', 'French', 'Spanish', 'German', 'Chinese'],
+      resolution: '4K',
+      creator: {
+        name: 'Global Fashion Network',
+        avatar: 'https://images.unsplash.com/photo-1472099645785-5658abf4ff4e?w=40&h=40&fit=crop&crop=face',
+        verified: true,
+        subscribers: 3450000,
+        level: 'celebrity',
+        bio: 'The world\'s leading fashion media network covering major fashion weeks, industry events, and exclusive content.'
+      },
+      engagement: {
+        watchTime: 65.3,
+        retention: 78.9,
+        clickThroughRate: 16.7,
+        engagementScore: 84.6
+      },
+      monetization: {
+        revenue: 125000,
+        sponsoredBy: ['Camera Nazionale della Moda Italiana', 'Mercedes-Benz'],
+        productPlacements: ['Various Designer Brands'],
+        affiliateLinks: ['milanfashionweek.com', 'various-brand-links']
+      },
+      analytics: {
+        demographics: {
+          ageGroups: { '18-24': 25, '25-34': 35, '35-44': 25, '45-54': 12, '55+': 3 },
+          genderSplit: { 'Female': 75, 'Male': 22, 'Other': 3 },
+          topCountries: { 'Italy': 25, 'USA': 20, 'France': 15, 'UK': 10, 'Germany': 8 }
+        },
+        watchHistory: []
+      },
+      chapters: [
+        { title: 'Opening Day Highlights', timestamp: '0:00', thumbnail: 'https://images.unsplash.com/photo-1594736797933-d0403ba9fded?w=100&h=60&fit=crop' },
+        { title: 'Prada Show', timestamp: '15:30', thumbnail: 'https://images.unsplash.com/photo-1515372039744-b8f02a3ae446?w=100&h=60&fit=crop' },
+        { title: 'Versace Collection', timestamp: '32:45', thumbnail: 'https://images.unsplash.com/photo-1469334031218-e382a71b716b?w=100&h=60&fit=crop' },
+        { title: 'Armani Showcase', timestamp: '58:20', thumbnail: 'https://images.unsplash.com/photo-1596755094514-f87e34085b2c?w=100&h=60&fit=crop' },
+        { title: 'Weekend Wrap-up', timestamp: '1:25:15', thumbnail: 'https://images.unsplash.com/photo-1490481651871-ab68de25d43d?w=100&h=60&fit=crop' }
+      ],
+      relatedVideos: ['1', '2', '3'],
+      fashionItems: [
+        { brand: 'Prada', item: 'Runway Bag', price: 3200, timestamp: '18:45' },
+        { brand: 'Versace', item: 'Statement Dress', price: 8500, timestamp: '38:20' }
+      ]
+    }
+  ];
+
+  // Video series data
+  const videoSeries: VideoSeries[] = [
+    {
+      id: 'haute-couture-masters',
+      title: 'Haute Couture Masters',
+      description: 'Exclusive behind-the-scenes access to the world\'s most prestigious fashion houses',
+      thumbnail: 'https://images.unsplash.com/photo-1594736797933-d0403ba9fded?w=300&h=200&fit=crop',
+      totalEpisodes: 8,
+      seasons: 2,
+      creator: 'Fashion Documentary Studios',
+      tags: ['Haute Couture', 'Luxury', 'Craftsmanship'],
+      category: 'documentary',
+      isPremium: true,
+      rating: 4.8,
+      subscribers: 450000,
+      totalViews: 12500000
+    },
+    {
+      id: 'emerging-voices',
+      title: 'Emerging Voices in Fashion',
+      description: 'Spotlighting the next generation of fashion innovators and change-makers',
+      thumbnail: 'https://images.unsplash.com/photo-1558769132-cb1aea458c5e?w=300&h=200&fit=crop',
+      totalEpisodes: 12,
+      seasons: 1,
+      creator: 'Fashion Forward Interviews',
+      tags: ['Emerging Designers', 'Innovation', 'Diversity'],
+      category: 'interview',
+      isPremium: false,
+      rating: 4.6,
+      subscribers: 320000,
+      totalViews: 8900000
+    }
+  ];
+
+  // Creators data
+  const featuredCreators: Creator[] = [
+    {
+      id: 'fashion-doc-studios',
+      name: 'Fashion Documentary Studios',
+      username: '@fashiondocstudios',
+      avatar: 'https://images.unsplash.com/photo-1494790108755-2616b612b786?w=80&h=80&fit=crop&crop=face',
+      banner: 'https://images.unsplash.com/photo-1594736797933-d0403ba9fded?w=800&h=200&fit=crop',
+      verified: true,
+      subscribers: 2340000,
+      totalViews: 125000000,
+      totalVideos: 156,
+      joinDate: new Date('2020-03-15'),
+      bio: 'Creating premium fashion documentaries and exclusive behind-the-scenes content from the world\'s top fashion houses.',
+      website: 'fashiondocumentaries.com',
+      socialMedia: {
+        instagram: '@fashiondocstudios',
+        twitter: '@fashiondocs',
+        youtube: 'FashionDocumentaryStudios'
+      },
+      specialties: ['Documentaries', 'Behind-the-Scenes', 'Haute Couture'],
+      achievements: ['Emmy Nominated', 'Cannes Film Festival', 'Fashion Film Award'],
+      level: 'celebrity',
+      country: 'France',
+      languages: ['French', 'English', 'Italian']
+    }
+  ];
+
+  // Live streams data
+  const liveStreams: LiveStream[] = [
+    {
+      id: 'live-1',
+      title: 'Live: Paris Fashion Week Backstage Access',
+      description: 'Exclusive live coverage from behind the scenes at Paris Fashion Week',
+      creator: 'Global Fashion Network',
+      thumbnail: 'https://images.unsplash.com/photo-1594736797933-d0403ba9fded?w=400&h=300&fit=crop',
+      viewers: 15234,
+      startTime: new Date(),
+      category: 'live-stream',
+      tags: ['Live', 'Paris Fashion Week', 'Backstage'],
+      isPremium: false,
+      hasChat: true,
+      language: 'English'
+    }
+  ];
+
+  // Enhanced categories with analytics
+  const categories = [
+    { id: 'all', label: 'All Videos', icon: Globe, count: liveStats.totalVideos, trend: '+12.4%', color: '#6B7280' },
+    { id: 'documentary', label: 'Documentaries', icon: Film, count: 8945, trend: '+18.7%', color: '#EF4444' },
+    { id: 'interview', label: 'Interviews', icon: Mic, count: 5678, trend: '+25.3%', color: '#F59E0B' },
+    { id: 'behind-scenes', label: 'Behind the Scenes', icon: Camera, count: 3456, trend: '+15.2%', color: '#10B981' },
+    { id: 'runway', label: 'Runway Shows', icon: Users, count: 4567, trend: '+22.1%', color: '#8B5CF6' },
+    { id: 'masterclass', label: 'Masterclasses', icon: Lightbulb, count: 2345, trend: '+19.8%', color: '#F97316' },
+    { id: 'tutorial', label: 'Tutorials', icon: Play, count: 6789, trend: '+35.6%', color: '#06B6D4' },
+    { id: 'live-stream', label: 'Live Streams', icon: LiveTv, count: liveStats.liveStreams, trend: '+28.4%', color: '#84CC16' },
+    { id: 'podcast', label: 'Podcasts', icon: Podcast, count: 1234, trend: '+42.1%', color: '#EC4899' }
+  ];
+
+  // Quick filter options
+  const quickFilters = [
+    { id: 'trending', label: 'Trending', icon: TrendingUp, color: '#EF4444', count: 1564 },
+    { id: 'premium', label: 'Premium', icon: Crown, color: '#F59E0B', count: liveStats.premiumContent },
+    { id: 'live', label: 'Live Now', icon: LiveTv, color: '#EF4444', count: liveStats.liveStreams },
+    { id: 'new', label: 'New Uploads', icon: Sparkles, color: '#10B981', count: liveStats.dailyUploads },
+    { id: 'exclusive', label: 'Exclusive', icon: Star, color: '#8B5CF6', count: 234 },
+    { id: 'series', label: 'Series', icon: VideoLibrary, color: '#06B6D4', count: 89 },
+    { id: '4k', label: '4K Quality', icon: Monitor, color: '#F97316', count: 567 },
+    { id: 'subtitled', label: 'Subtitled', icon: ClosedCaption, color: '#84CC16', count: 1234 }
+  ];
+
+  // Filter logic
+  const filteredVideos = enhancedVideos.filter(video => {
+    const matchesSearch = searchQuery === '' || 
+      video.title.toLowerCase().includes(searchQuery.toLowerCase()) ||
+      video.designer.toLowerCase().includes(searchQuery.toLowerCase()) ||
+      video.description.toLowerCase().includes(searchQuery.toLowerCase()) ||
+      video.tags.some(tag => tag.toLowerCase().includes(searchQuery.toLowerCase()));
+    
+    const matchesType = selectedType === 'all' || video.type === selectedType;
+    const matchesLanguage = selectedLanguage === 'all' || video.language === selectedLanguage;
+    const matchesResolution = selectedResolution === 'all' || video.resolution === selectedResolution;
+    const matchesPremium = !showPremiumOnly || video.isPremium;
+    const matchesLive = !showLiveOnly || video.isLive;
+    
+    const matchesQuickFilters = activeFilters.length === 0 || activeFilters.every(filter => {
+      switch(filter) {
+        case 'trending': return video.views > 1000000;
+        case 'premium': return video.isPremium;
+        case 'live': return video.isLive;
+        case 'new': return new Date(video.releaseDate) > new Date('2024-01-20');
+        case 'exclusive': return video.isExclusive;
+        case 'series': return !!video.series;
+        case '4k': return video.resolution === '4K';
+        case 'subtitled': return video.subtitles.length > 0;
+        default: return true;
+      }
+    });
+
+    return matchesSearch && matchesType && matchesLanguage && matchesResolution && matchesPremium && matchesLive && matchesQuickFilters;
+  });
+
+  // Sort logic
+  const sortedVideos = [...filteredVideos].sort((a, b) => {
+    switch(sortBy) {
+      case 'trending': return b.views - a.views;
+      case 'newest': return new Date(b.releaseDate).getTime() - new Date(a.releaseDate).getTime();
+      case 'popular': return b.likes - a.likes;
+      case 'rating': return b.rating - a.rating;
+      case 'duration': return parseInt(b.duration.split(':')[0]) * 60 + parseInt(b.duration.split(':')[1]) - (parseInt(a.duration.split(':')[0]) * 60 + parseInt(a.duration.split(':')[1]));
+      case 'engagement': return b.engagement.engagementScore - a.engagement.engagementScore;
+      default: return 0;
+    }
+  });
+
+  // Handle interactions
+  const handleQuickFilter = (filterId: string) => {
+    const isRemoving = activeFilters.includes(filterId);
+    setActiveFilters(prev => 
+      isRemoving 
+        ? prev.filter(id => id !== filterId)
+        : [...prev, filterId]
+    );
+    
+    const filter = quickFilters.find(f => f.id === filterId);
+    toast({
+      title: isRemoving ? "Filter Removed" : "Filter Applied",
+      description: `${filter?.label} filter ${isRemoving ? 'removed' : 'applied'} • ${filter?.count.toLocaleString()} videos`,
+    });
   };
 
-  const getTypeColor = (type: string) => {
-    const colors = {
-      documentary: 'bg-purple-500',
-      interview: 'bg-blue-500',
-      'behind-scenes': 'bg-green-500',
-      runway: 'bg-red-500',
-      masterclass: 'bg-yellow-500'
+  const handleVideoAction = (videoId: string, action: 'like' | 'save' | 'share' | 'watch') => {
+    const video = enhancedVideos.find(v => v.id === videoId);
+    if (!video) return;
+
+    switch(action) {
+      case 'like':
+        setLikedVideos(prev => 
+          prev.includes(videoId) 
+            ? prev.filter(id => id !== videoId)
+            : [...prev, videoId]
+        );
+        toast({ title: likedVideos.includes(videoId) ? "Removed from liked videos" : "Added to liked videos" });
+        break;
+      case 'save':
+        setSavedVideos(prev => 
+          prev.includes(videoId) 
+            ? prev.filter(id => id !== videoId)
+            : [...prev, videoId]
+        );
+        toast({ title: savedVideos.includes(videoId) ? "Removed from saved videos" : "Saved to watch later" });
+        break;
+      case 'share':
+        navigator.clipboard.writeText(`${window.location.origin}/video/${videoId}`);
+        toast({ title: "Link copied!", description: "Video link copied to clipboard" });
+        break;
+      case 'watch':
+        setWatchHistory(prev => [videoId, ...prev.filter(id => id !== videoId)].slice(0, 50));
+        setSelectedVideo(video);
+        setShowVideoPlayer(true);
+        break;
+    }
+  };
+
+  // Enhanced Video Card Component
+  const EnhancedVideoCard = ({ video, index }: { video: VideoContent; index: number }) => {
+    const [isHovered, setIsHovered] = useState(false);
+    const [imageLoaded, setImageLoaded] = useState(false);
+
+    const formatDuration = (duration: string) => {
+      const parts = duration.split(':');
+      if (parts.length === 3) return duration;
+      return `${parts[0]}:${parts[1]}`;
     };
-    return colors[type as keyof typeof colors] || 'bg-gray-500';
-  };
 
-  return (
-    <div className="min-h-screen bg-white dark:bg-black">
-      {/* Header */}
-      <div className="bg-black dark:bg-gray-900 text-white py-12">
-        <div className="container mx-auto px-4">
-          <h1 className="text-4xl font-bold mb-4">Fashion Videos & Documentaries</h1>
-          <p className="text-xl text-gray-300 max-w-3xl">
-            Explore exclusive documentaries, interviews, and behind-the-scenes content featuring the world's most influential fashion designers and emerging talents.
-          </p>
-        </div>
-      </div>
+    const formatViews = (views: number) => {
+      if (views >= 1000000) return `${(views / 1000000).toFixed(1)}M`;
+      if (views >= 1000) return `${(views / 1000).toFixed(0)}K`;
+      return views.toString();
+    };
 
-      <div className="container mx-auto px-4 py-8">
-        {/* Search and Filters */}
-        <div className="mb-8 space-y-4">
-          <div className="flex flex-col md:flex-row gap-4">
-            <div className="flex-1 relative">
-              <Search className="absolute left-3 top-1/2 transform -translate-y-1/2 h-4 w-4 text-gray-400" />
-              <Input
-                placeholder="Search videos, designers, or topics..."
-                value={searchQuery}
-                onChange={(e) => setSearchQuery(e.target.value)}
-                className="pl-10"
-              />
+    return (
+      <Card 
+        className={`group overflow-hidden cursor-pointer transition-all duration-300 hover:shadow-2xl ${
+          viewMode === 'list' ? 'flex' : ''
+        } ${isHovered ? 'scale-105' : ''}`}
+        onMouseEnter={() => setIsHovered(true)}
+        onMouseLeave={() => setIsHovered(false)}
+        onClick={() => handleVideoAction(video.id, 'watch')}
+      >
+        <div className={`relative ${viewMode === 'list' ? 'w-80' : ''}`}>
+          {/* Enhanced Thumbnail */}
+          <div className="relative overflow-hidden rounded-t-lg">
+            <img 
+              src={video.thumbnail} 
+              alt={video.title}
+              className={`w-full h-48 object-cover transition-all duration-500 ${
+                isHovered ? 'scale-110' : ''
+              } ${imageLoaded ? 'opacity-100' : 'opacity-0'}`}
+              onLoad={() => setImageLoaded(true)}
+              loading="lazy"
+            />
+            
+            {/* Loading placeholder */}
+            {!imageLoaded && (
+              <div className="absolute inset-0 bg-gray-200 animate-pulse flex items-center justify-center">
+                <Video className="w-12 h-12 text-gray-400" />
+              </div>
+            )}
+
+            {/* Video overlay */}
+            <div className="absolute inset-0 bg-black/40 opacity-0 group-hover:opacity-100 transition-opacity duration-300" />
+
+            {/* Play button */}
+            <div className="absolute inset-0 flex items-center justify-center opacity-0 group-hover:opacity-100 transition-opacity duration-300">
+              <Button 
+                size="lg" 
+                className="bg-white/90 text-black hover:bg-white rounded-full w-16 h-16"
+                onClick={(e) => {
+                  e.stopPropagation();
+                  handleVideoAction(video.id, 'watch');
+                }}
+              >
+                <Play className="w-8 h-8 fill-current" />
+              </Button>
             </div>
-            <Button variant="outline" className="flex items-center gap-2">
-              <Filter className="h-4 w-4" />
-              Advanced Filters
+
+            {/* Status badges */}
+            <div className="absolute top-3 left-3 space-y-2">
+              {video.isPremium && (
+                <Badge className="bg-yellow-500 text-black">
+                  <Crown className="w-3 h-3 mr-1" />
+                  Premium
+                </Badge>
+              )}
+              {video.isLive && (
+                <Badge className="bg-red-500 text-white animate-pulse">
+                  <LiveTv className="w-3 h-3 mr-1" />
+                  Live
+                </Badge>
+              )}
+              {video.isExclusive && (
+                <Badge className="bg-purple-500 text-white">
+                  <Star className="w-3 h-3 mr-1" />
+                  Exclusive
+                </Badge>
+              )}
+              {video.resolution === '4K' && (
+                <Badge className="bg-blue-500 text-white">
+                  4K
+                </Badge>
+              )}
+            </div>
+
+            {/* Duration and quality */}
+            <div className="absolute bottom-3 right-3 space-y-1">
+              <Badge className="bg-black/80 text-white">
+                {formatDuration(video.duration)}
+              </Badge>
+              <Badge className="bg-black/80 text-white">
+                {video.resolution}
+              </Badge>
+            </div>
+
+            {/* Progress bar for watched videos */}
+            {watchHistory.includes(video.id) && (
+              <div className="absolute bottom-0 left-0 right-0 h-1 bg-gray-300">
+                <div className="h-full bg-red-500" style={{ width: `${Math.random() * 100}%` }} />
+              </div>
+            )}
+
+            {/* Quick action buttons */}
+            <div className={`absolute top-3 right-3 space-y-2 opacity-0 group-hover:opacity-100 transition-opacity duration-300`}>
+              <Button 
+                size="sm" 
+                variant="secondary" 
+                className="bg-black/80 text-white hover:bg-black w-8 h-8 p-0"
+                onClick={(e) => {
+                  e.stopPropagation();
+                  handleVideoAction(video.id, 'save');
+                }}
+              >
+                <Bookmark className={`w-3 h-3 ${savedVideos.includes(video.id) ? 'fill-current' : ''}`} />
+              </Button>
+              <Button 
+                size="sm" 
+                variant="secondary" 
+                className="bg-black/80 text-white hover:bg-black w-8 h-8 p-0"
+                onClick={(e) => {
+                  e.stopPropagation();
+                  handleVideoAction(video.id, 'like');
+                }}
+              >
+                <Heart className={`w-3 h-3 ${likedVideos.includes(video.id) ? 'fill-current text-red-500' : ''}`} />
+              </Button>
+              <Button 
+                size="sm" 
+                variant="secondary" 
+                className="bg-black/80 text-white hover:bg-black w-8 h-8 p-0"
+                onClick={(e) => {
+                  e.stopPropagation();
+                  handleVideoAction(video.id, 'share');
+                }}
+              >
+                <Share2 className="w-3 h-3" />
+              </Button>
+            </div>
+          </div>
+        </div>
+
+        {/* Enhanced Content */}
+        <CardContent className={`p-4 ${viewMode === 'list' ? 'flex-1' : ''}`}>
+          {/* Creator info */}
+          <div className="flex items-center gap-3 mb-3">
+            <img 
+              src={video.creator.avatar} 
+              alt={video.creator.name}
+              className="w-10 h-10 rounded-full"
+            />
+            <div className="flex-1 min-w-0">
+              <div className="flex items-center gap-2">
+                <p className="text-sm font-medium text-black truncate">{video.creator.name}</p>
+                {video.creator.verified && <Star className="w-3 h-3 text-blue-500 fill-current" />}
+                <Badge variant="outline" className="text-xs">
+                  {video.creator.level}
+                </Badge>
+              </div>
+              <p className="text-xs text-gray-500">{video.creator.subscribers.toLocaleString()} subscribers</p>
+            </div>
+          </div>
+
+          {/* Video title and type */}
+          <div className="mb-3">
+            <h3 className="font-semibold text-black mb-1 line-clamp-2">{video.title}</h3>
+            <p className="text-sm text-gray-600 mb-2">{video.designer}</p>
+            <Badge variant="outline" className="text-xs">
+              {video.type.replace('-', ' ')}
+            </Badge>
+          </div>
+
+          {/* Stats */}
+          <div className="flex items-center justify-between text-xs text-gray-500 mb-3">
+            <div className="flex items-center space-x-4">
+              <span className="flex items-center">
+                <Eye className="w-3 h-3 mr-1" />
+                {formatViews(video.views)}
+              </span>
+              <span className="flex items-center">
+                <ThumbsUp className="w-3 h-3 mr-1" />
+                {formatViews(video.likes)}
+              </span>
+              <span className="flex items-center">
+                <MessageCircle className="w-3 h-3 mr-1" />
+                {formatViews(video.comments)}
+              </span>
+            </div>
+            <div className="flex items-center">
+              <Star className="w-3 h-3 mr-1 text-yellow-500 fill-current" />
+              <span>{video.rating.toFixed(1)}</span>
+            </div>
+          </div>
+
+          {/* Description */}
+          <p className="text-sm text-gray-600 mb-3 line-clamp-2">{video.description}</p>
+
+          {/* Tags */}
+          <div className="flex flex-wrap gap-1 mb-3">
+            {video.tags.slice(0, 3).map(tag => (
+              <Badge key={tag} variant="outline" className="text-xs">
+                #{tag}
+              </Badge>
+            ))}
+            {video.tags.length > 3 && (
+              <Badge variant="outline" className="text-xs">
+                +{video.tags.length - 3} more
+              </Badge>
+            )}
+          </div>
+
+          {/* Engagement metrics */}
+          <div className="space-y-2 text-xs text-gray-500 mb-3">
+            <div className="flex justify-between">
+              <span>Engagement Score:</span>
+              <div className="flex items-center">
+                <Progress value={video.engagement.engagementScore} className="w-16 h-1 mr-2" />
+                <span>{video.engagement.engagementScore.toFixed(1)}</span>
+              </div>
+            </div>
+            <div className="flex justify-between">
+              <span>Watch Time:</span>
+              <span>{video.engagement.watchTime.toFixed(1)}%</span>
+            </div>
+          </div>
+
+          {/* Series info */}
+          {video.series && (
+            <div className="bg-gray-50 rounded-lg p-2 mb-3">
+              <p className="text-xs font-medium text-black">{video.series.name}</p>
+              <p className="text-xs text-gray-500">S{video.series.season} E{video.series.episode}</p>
+            </div>
+          )}
+
+          {/* Action buttons */}
+          <div className="flex items-center justify-between">
+            <div className="flex space-x-2">
+              <Button 
+                size="sm" 
+                variant="outline" 
+                className="text-xs"
+                onClick={(e) => {
+                  e.stopPropagation();
+                  handleVideoAction(video.id, 'watch');
+                }}
+              >
+                <Play className="w-3 h-3 mr-1" />
+                Watch
+              </Button>
+              <Button 
+                size="sm" 
+                variant="outline" 
+                className="text-xs"
+                onClick={(e) => {
+                  e.stopPropagation();
+                  handleVideoAction(video.id, 'save');
+                }}
+              >
+                <Bookmark className="w-3 h-3 mr-1" />
+                Save
+              </Button>
+            </div>
+            <Button size="sm" variant="ghost">
+              <MoreHorizontal className="w-4 h-4" />
             </Button>
           </div>
 
-          <div className="flex flex-wrap gap-4">
-            <div>
-              <select
-                value={selectedType}
-                onChange={(e) => setSelectedType(e.target.value)}
-                className="px-3 py-2 border border-gray-200 dark:border-gray-700 rounded-lg bg-white dark:bg-gray-800 text-gray-900 dark:text-white focus:border-black dark:focus:border-white outline-none transition-colors"
-              >
-                <option value="all">All Types</option>
-                <option value="documentary">Documentaries</option>
-                <option value="interview">Interviews</option>
-                <option value="behind-scenes">Behind the Scenes</option>
-                <option value="runway">Runway Shows</option>
-                <option value="masterclass">Masterclasses</option>
-              </select>
-            </div>
+          {/* Release date */}
+          <p className="text-xs text-gray-400 mt-2">
+            {new Date(video.releaseDate).toLocaleDateString()}
+          </p>
+        </CardContent>
+      </Card>
+    );
+  };
 
-            <div>
-              <select
-                value={selectedDesigner}
-                onChange={(e) => setSelectedDesigner(e.target.value)}
-                className="px-3 py-2 border border-gray-200 dark:border-gray-700 rounded-lg bg-white dark:bg-gray-800 text-gray-900 dark:text-white focus:border-black dark:focus:border-white outline-none transition-colors"
-              >
-                <option value="all">All Designers</option>
-                <option value="Chanel">Chanel</option>
-                <option value="Dior">Dior</option>
-                <option value="Stella McCartney">Stella McCartney</option>
-                <option value="Comme des Garçons">Comme des Garçons</option>
-              </select>
-            </div>
-
-            <label className="flex items-center gap-2 cursor-pointer">
-              <input
-                type="checkbox"
-                checked={showPremiumOnly}
-                onChange={(e) => setShowPremiumOnly(e.target.checked)}
-                className="rounded"
-              />
-              <span className="text-sm">Premium Only</span>
-            </label>
-          </div>
-        </div>
-
-        {/* Featured Content */}
-        <div className="mb-12">
-          <h2 className="text-2xl font-bold mb-6">Featured This Week</h2>
-          <div className="grid grid-cols-1 lg:grid-cols-2 gap-8">
-            {filteredVideos.slice(0, 2).map((video) => (
-              <Card key={video.id} className="group hover:shadow-lg transition-all duration-300">
-                <div className="relative">
-                  <div className="aspect-video bg-gray-200 dark:bg-gray-800 rounded-t-lg relative overflow-hidden">
-                    <div className="absolute inset-0 bg-gradient-to-t from-black/60 to-transparent" />
-                    <Button
-                      size="lg"
-                      className="absolute top-1/2 left-1/2 transform -translate-x-1/2 -translate-y-1/2 rounded-full bg-white/20 hover:bg-white/30 backdrop-blur-sm"
-                    >
-                      <Play className="h-6 w-6 ml-1" />
+  return (
+    <div className="min-h-screen bg-gradient-to-br from-red-50 via-white to-purple-50">
+      <div className="container mx-auto px-4 py-8">
+        <div className="max-w-7xl mx-auto">
+          
+          {/* Enhanced Header */}
+          <div className="mb-8">
+            <div className="flex items-center justify-between mb-6">
+              <div>
+                <h1 className="text-4xl font-bold bg-gradient-to-r from-red-600 via-purple-600 to-pink-600 bg-clip-text text-transparent mb-2">
+                  Fashion Video Studio
+                </h1>
+                <p className="text-lg text-black">Discover exclusive fashion content, documentaries, and live streams from the world's top creators</p>
+              </div>
+              
+              <div className="flex items-center space-x-4">
+                <Dialog open={showAnalyticsModal} onOpenChange={setShowAnalyticsModal}>
+                  <DialogTrigger asChild>
+                    <Button variant="outline" className="border-black text-black hover:bg-black hover:text-white">
+                      <BarChart3 className="h-4 w-4 mr-2" />
+                      Analytics
                     </Button>
-                    <div className="absolute bottom-4 left-4 text-white">
-                      <Badge className={`${getTypeColor(video.type)} text-white mb-2`}>
-                        {video.type.replace('-', ' ').toUpperCase()}
-                      </Badge>
-                      <h3 className="text-xl font-bold mb-1">{video.title}</h3>
-                      <p className="text-sm opacity-90">{video.designer}</p>
+                  </DialogTrigger>
+                </Dialog>
+
+                <Dialog open={showCreatorModal} onOpenChange={setShowCreatorModal}>
+                  <DialogTrigger asChild>
+                    <Button variant="outline" className="border-black text-black hover:bg-black hover:text-white">
+                      <Users className="h-4 w-4 mr-2" />
+                      Creators
+                    </Button>
+                  </DialogTrigger>
+                </Dialog>
+
+                <Button className="bg-black text-white hover:bg-gray-800">
+                  <Upload className="h-4 w-4 mr-2" />
+                  Upload Video
+                </Button>
+              </div>
+            </div>
+
+            {/* Real-time Stats Bar */}
+            <Card className="mb-6 bg-gradient-to-r from-red-100 to-purple-100 border-2 border-red-200">
+              <CardContent className="p-4">
+                <div className="flex items-center justify-between">
+                  <div className="flex items-center space-x-8">
+                    <div className="flex items-center">
+                      <div className="w-3 h-3 bg-red-500 rounded-full mr-2 animate-pulse"></div>
+                      <span className="text-sm font-medium text-black">{liveStats.totalVideos.toLocaleString()} Total Videos</span>
                     </div>
-                    <div className="absolute bottom-4 right-4 text-white text-sm bg-black/50 px-2 py-1 rounded">
-                      {video.duration}
+                    <div className="flex items-center">
+                      <LiveTv className="h-4 w-4 mr-1 text-black" />
+                      <span className="text-sm text-black">{liveStats.liveStreams} Live Now</span>
                     </div>
-                    {video.isPremium && (
-                      <Badge className="absolute top-4 right-4 bg-yellow-500 text-black">
-                        PREMIUM
-                      </Badge>
-                    )}
+                    <div className="flex items-center">
+                      <Users className="h-4 w-4 mr-1 text-black" />
+                      <span className="text-sm text-black">{liveStats.totalCreators.toLocaleString()} Creators</span>
+                    </div>
+                    <div className="flex items-center">
+                      <Crown className="h-4 w-4 mr-1 text-black" />
+                      <span className="text-sm text-black">{liveStats.premiumContent.toLocaleString()} Premium</span>
+                    </div>
+                    <div className="flex items-center">
+                      <Eye className="h-4 w-4 mr-1 text-black" />
+                      <span className="text-sm text-black">{liveStats.totalViews.toLocaleString()} Total Views</span>
+                    </div>
                   </div>
                 </div>
-                <CardContent className="p-6">
-                  <p className="text-gray-600 dark:text-gray-400 mb-4">{video.description}</p>
-                  <div className="flex items-center justify-between text-sm text-gray-500 dark:text-gray-400">
-                    <div className="flex items-center gap-4">
-                      <span className="flex items-center gap-1">
-                        <Eye className="h-4 w-4" />
-                        {formatViews(video.views)} views
-                      </span>
-                      <span className="flex items-center gap-1">
-                        <ThumbsUp className="h-4 w-4" />
-                        {formatViews(video.likes)}
-                      </span>
-                    </div>
-                    <div className="flex items-center gap-2">
-                      <Button variant="ghost" size="sm">
-                        <Bookmark className="h-4 w-4" />
-                      </Button>
-                      <Button variant="ghost" size="sm">
-                        <Share2 className="h-4 w-4" />
-                      </Button>
-                    </div>
-                  </div>
-                </CardContent>
-              </Card>
-            ))}
+              </CardContent>
+            </Card>
           </div>
-        </div>
 
-        {/* Video Grid */}
-        <div className="mb-8">
-          <div className="flex items-center justify-between mb-6">
-            <h2 className="text-2xl font-bold">All Videos</h2>
-            <div className="flex items-center gap-2 text-sm text-gray-600 dark:text-gray-400">
-              <span>{filteredVideos.length} videos</span>
+          {/* Enhanced Navigation */}
+          <Tabs value={activeTab} onValueChange={setActiveTab} className="space-y-6">
+            <div className="flex items-center justify-between">
+              <TabsList className="grid w-full max-w-4xl grid-cols-6 bg-white border-2 border-gray-200">
+                <TabsTrigger value="trending" className="text-black data-[state=active]:bg-black data-[state=active]:text-white">
+                  <TrendingUp className="h-4 w-4 mr-2" />
+                  Trending
+                </TabsTrigger>
+                <TabsTrigger value="live" className="text-black data-[state=active]:bg-black data-[state=active]:text-white">
+                  <LiveTv className="h-4 w-4 mr-2" />
+                  Live
+                </TabsTrigger>
+                <TabsTrigger value="series" className="text-black data-[state=active]:bg-black data-[state=active]:text-white">
+                  <VideoLibrary className="h-4 w-4 mr-2" />
+                  Series
+                </TabsTrigger>
+                <TabsTrigger value="creators" className="text-black data-[state=active]:bg-black data-[state=active]:text-white">
+                  <Users className="h-4 w-4 mr-2" />
+                  Creators
+                </TabsTrigger>
+                <TabsTrigger value="playlists" className="text-black data-[state=active]:bg-black data-[state=active]:text-white">
+                  <List className="h-4 w-4 mr-2" />
+                  Playlists
+                </TabsTrigger>
+                <TabsTrigger value="library" className="text-black data-[state=active]:bg-black data-[state=active]:text-white">
+                  <Library className="h-4 w-4 mr-2" />
+                  Library
+                </TabsTrigger>
+              </TabsList>
+              
+              <div className="flex items-center space-x-3">
+                <Select value={viewMode} onValueChange={(value: any) => setViewMode(value)}>
+                  <SelectTrigger className="w-32 border-black">
+                    <SelectValue />
+                  </SelectTrigger>
+                  <SelectContent>
+                    <SelectItem value="grid">Grid</SelectItem>
+                    <SelectItem value="list">List</SelectItem>
+                    <SelectItem value="theater">Theater</SelectItem>
+                  </SelectContent>
+                </Select>
+
+                <Button variant="outline" size="sm" className="border-black text-black">
+                  <Filter className="h-4 w-4" />
+                </Button>
+              </div>
             </div>
-          </div>
 
-          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
-            {filteredVideos.slice(2).map((video) => (
-              <Card key={video.id} className="group hover:shadow-lg transition-all duration-300">
-                <div className="relative">
-                  <div className="aspect-video bg-gray-200 dark:bg-gray-800 rounded-t-lg relative overflow-hidden">
-                    <div className="absolute inset-0 bg-gradient-to-t from-black/40 to-transparent opacity-0 group-hover:opacity-100 transition-opacity" />
-                    <Button
-                      size="sm"
-                      className="absolute top-1/2 left-1/2 transform -translate-x-1/2 -translate-y-1/2 rounded-full bg-white/20 hover:bg-white/30 backdrop-blur-sm opacity-0 group-hover:opacity-100 transition-opacity"
-                    >
-                      <Play className="h-4 w-4 ml-1" />
-                    </Button>
-                    <div className="absolute bottom-2 right-2 text-white text-xs bg-black/50 px-2 py-1 rounded">
-                      {video.duration}
-                    </div>
-                    {video.isPremium && (
-                      <Badge className="absolute top-2 right-2 bg-yellow-500 text-black text-xs">
-                        PREMIUM
-                      </Badge>
-                    )}
-                  </div>
+            {/* Trending Tab */}
+            <TabsContent value="trending" className="space-y-6">
+              <div className="grid lg:grid-cols-5 gap-6">
+                {/* Enhanced Sidebar */}
+                <div className="lg:col-span-1 space-y-6">
+                  {/* Categories */}
+                  <Card className="border-2 border-gray-200">
+                    <CardHeader>
+                      <CardTitle className="text-black flex items-center">
+                        <Grid className="h-5 w-5 mr-2" />
+                        Categories
+                      </CardTitle>
+                    </CardHeader>
+                    <CardContent className="space-y-2">
+                      {categories.map((category) => {
+                        const IconComponent = category.icon;
+                        return (
+                          <button
+                            key={category.id}
+                            onClick={() => setSelectedType(category.id)}
+                            className={`w-full flex items-center justify-between p-3 rounded-lg transition-colors ${
+                              selectedType === category.id
+                                ? 'bg-black text-white'
+                                : 'hover:bg-gray-100 text-black'
+                            }`}
+                          >
+                            <div className="flex items-center">
+                              <IconComponent className="h-4 w-4 mr-3" />
+                              <span className="text-sm">{category.label}</span>
+                            </div>
+                            <div className="flex flex-col items-end">
+                              <Badge variant="outline" className={`text-xs mb-1 ${
+                                selectedType === category.id ? 'border-white text-white' : 'border-black text-black'
+                              }`}>
+                                {category.count.toLocaleString()}
+                              </Badge>
+                              <span className={`text-xs ${
+                                selectedType === category.id ? 'text-green-300' : 'text-green-600'
+                              }`}>
+                                {category.trend}
+                              </span>
+                            </div>
+                          </button>
+                        );
+                      })}
+                    </CardContent>
+                  </Card>
+
+                  {/* Live Streams */}
+                  <Card className="border-2 border-red-200 bg-gradient-to-br from-red-50 to-pink-50">
+                    <CardHeader>
+                      <CardTitle className="flex items-center text-black">
+                        <LiveTv className="h-5 w-5 mr-2 text-red-500" />
+                        Live Now
+                      </CardTitle>
+                    </CardHeader>
+                    <CardContent className="space-y-3">
+                      {liveStreams.slice(0, 2).map((stream) => (
+                        <div key={stream.id} className="p-3 bg-white rounded-lg border border-red-200">
+                          <div className="flex items-center justify-between mb-2">
+                            <h4 className="font-medium text-black text-sm line-clamp-1">{stream.title}</h4>
+                            <Badge className="bg-red-500 text-white animate-pulse">
+                              <LiveTv className="w-3 h-3 mr-1" />
+                              Live
+                            </Badge>
+                          </div>
+                          <p className="text-xs text-gray-600 mb-2 line-clamp-2">{stream.description}</p>
+                          <div className="flex items-center justify-between">
+                            <span className="text-xs text-red-600">{stream.creator}</span>
+                            <span className="text-xs text-gray-500">{stream.viewers.toLocaleString()} viewers</span>
+                          </div>
+                        </div>
+                      ))}
+                    </CardContent>
+                  </Card>
+
+                  {/* Trending Series */}
+                  <Card className="border-2 border-gray-200">
+                    <CardHeader>
+                      <CardTitle className="flex items-center text-black">
+                        <VideoLibrary className="h-5 w-5 mr-2 text-purple-500" />
+                        Trending Series
+                      </CardTitle>
+                    </CardHeader>
+                    <CardContent className="space-y-3">
+                      {videoSeries.slice(0, 2).map((series) => (
+                        <div key={series.id} className="flex items-center space-x-3 p-2 rounded-lg hover:bg-gray-50 cursor-pointer">
+                          <img src={series.thumbnail} alt="" className="w-16 h-12 rounded-lg object-cover" />
+                          <div className="flex-1 min-w-0">
+                            <p className="text-sm font-medium text-black line-clamp-1">{series.title}</p>
+                            <p className="text-xs text-gray-600">{series.totalEpisodes} episodes • S{series.seasons}</p>
+                            <div className="flex items-center mt-1">
+                              <Star className="w-3 h-3 text-yellow-500 fill-current mr-1" />
+                              <span className="text-xs text-gray-500">{series.rating}</span>
+                            </div>
+                          </div>
+                        </div>
+                      ))}
+                    </CardContent>
+                  </Card>
                 </div>
-                <CardContent className="p-4">
-                  <Badge className={`${getTypeColor(video.type)} text-white text-xs mb-2`}>
-                    {video.type.replace('-', ' ').toUpperCase()}
-                  </Badge>
-                  <h3 className="font-semibold mb-1 line-clamp-2">{video.title}</h3>
-                  <p className="text-sm text-gray-600 dark:text-gray-400 mb-2">{video.designer}</p>
-                  <div className="flex items-center justify-between text-xs text-gray-500 dark:text-gray-400">
-                    <span className="flex items-center gap-1">
-                      <Eye className="h-3 w-3" />
-                      {formatViews(video.views)}
-                    </span>
-                    <span className="flex items-center gap-1">
-                      <ThumbsUp className="h-3 w-3" />
-                      {formatViews(video.likes)}
-                    </span>
+
+                {/* Main Content */}
+                <div className="lg:col-span-4">
+                  {/* Enhanced Search and Filters */}
+                  <div className="mb-6 space-y-4">
+                    <div className="flex gap-4">
+                      <div className="relative flex-1">
+                        <Search className="absolute left-3 top-1/2 transform -translate-y-1/2 h-4 w-4 text-gray-400" />
+                        <Input
+                          placeholder="Search videos, creators, or series..."
+                          value={searchQuery}
+                          onChange={(e) => setSearchQuery(e.target.value)}
+                          className="pl-10 border-black"
+                        />
+                      </div>
+                      <Select value={sortBy} onValueChange={setSortBy}>
+                        <SelectTrigger className="w-40 border-black">
+                          <SelectValue />
+                        </SelectTrigger>
+                        <SelectContent>
+                          <SelectItem value="trending">Trending</SelectItem>
+                          <SelectItem value="newest">Newest</SelectItem>
+                          <SelectItem value="popular">Most Liked</SelectItem>
+                          <SelectItem value="rating">Highest Rated</SelectItem>
+                          <SelectItem value="duration">Duration</SelectItem>
+                          <SelectItem value="engagement">Engagement</SelectItem>
+                        </SelectContent>
+                      </Select>
+                    </div>
+
+                    {/* Quick Filters */}
+                    <div className="flex flex-wrap gap-2">
+                      {quickFilters.map((filter) => (
+                        <Button
+                          key={filter.id}
+                          variant="outline"
+                          size="sm"
+                          onClick={() => handleQuickFilter(filter.id)}
+                          className={`transition-all ${
+                            activeFilters.includes(filter.id)
+                              ? 'bg-black text-white border-black hover:bg-gray-800'
+                              : 'hover:border-gray-300'
+                          }`}
+                        >
+                          <filter.icon className="w-3 h-3 mr-1" style={{ color: filter.color }} />
+                          {filter.label}
+                          <Badge variant="secondary" className="ml-2 text-xs">
+                            {filter.count.toLocaleString()}
+                          </Badge>
+                        </Button>
+                      ))}
+                    </div>
+
+                    {/* Advanced Filters */}
+                    <div className="grid grid-cols-1 md:grid-cols-4 gap-4">
+                      <Select value={selectedLanguage} onValueChange={setSelectedLanguage}>
+                        <SelectTrigger className="border-black">
+                          <SelectValue placeholder="Language" />
+                        </SelectTrigger>
+                        <SelectContent>
+                          <SelectItem value="all">All Languages</SelectItem>
+                          <SelectItem value="English">English</SelectItem>
+                          <SelectItem value="French">French</SelectItem>
+                          <SelectItem value="Italian">Italian</SelectItem>
+                          <SelectItem value="Japanese">Japanese</SelectItem>
+                          <SelectItem value="Spanish">Spanish</SelectItem>
+                        </SelectContent>
+                      </Select>
+
+                      <Select value={selectedResolution} onValueChange={setSelectedResolution}>
+                        <SelectTrigger className="border-black">
+                          <SelectValue placeholder="Quality" />
+                        </SelectTrigger>
+                        <SelectContent>
+                          <SelectItem value="all">All Qualities</SelectItem>
+                          <SelectItem value="720p">720p HD</SelectItem>
+                          <SelectItem value="1080p">1080p FHD</SelectItem>
+                          <SelectItem value="4K">4K UHD</SelectItem>
+                          <SelectItem value="8K">8K</SelectItem>
+                        </SelectContent>
+                      </Select>
+
+                      <div className="flex items-center space-x-2">
+                        <input
+                          type="checkbox"
+                          id="premium-only"
+                          checked={showPremiumOnly}
+                          onChange={(e) => setShowPremiumOnly(e.target.checked)}
+                          className="rounded border-black"
+                        />
+                        <Label htmlFor="premium-only" className="text-sm text-black">Premium Only</Label>
+                      </div>
+
+                      <div className="flex items-center space-x-2">
+                        <input
+                          type="checkbox"
+                          id="live-only"
+                          checked={showLiveOnly}
+                          onChange={(e) => setShowLiveOnly(e.target.checked)}
+                          className="rounded border-black"
+                        />
+                        <Label htmlFor="live-only" className="text-sm text-black">Live Only</Label>
+                      </div>
+                    </div>
+
+                    {/* Results summary */}
+                    <div className="flex items-center justify-between">
+                      <p className="text-sm text-gray-600">
+                        {sortedVideos.length.toLocaleString()} videos found
+                        {activeFilters.length > 0 && ` • ${activeFilters.length} filters applied`}
+                      </p>
+                      <div className="flex items-center space-x-2">
+                        <Button 
+                          size="sm" 
+                          variant="outline" 
+                          className="border-black text-black"
+                          onClick={() => setIsAutoplay(!isAutoplay)}
+                        >
+                          <Play className={`h-3 w-3 mr-1 ${isAutoplay ? 'text-green-500' : ''}`} />
+                          Autoplay: {isAutoplay ? 'On' : 'Off'}
+                        </Button>
+                      </div>
+                    </div>
                   </div>
-                  <div className="flex flex-wrap gap-1 mt-2">
-                    {video.tags.slice(0, 2).map((tag) => (
-                      <Badge key={tag} variant="outline" className="text-xs">
-                        {tag}
-                      </Badge>
+
+                  {/* Enhanced Video Grid */}
+                  <div className={`${
+                    viewMode === 'grid' 
+                      ? 'grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6'
+                      : viewMode === 'list'
+                      ? 'space-y-4'
+                      : 'grid grid-cols-1 lg:grid-cols-2 gap-8'
+                  }`}>
+                    {sortedVideos.map((video, index) => (
+                      <EnhancedVideoCard key={video.id} video={video} index={index} />
                     ))}
                   </div>
-                </CardContent>
-              </Card>
-            ))}
-          </div>
-        </div>
 
-        {/* Categories Section */}
-        <div className="mb-12">
-          <h2 className="text-2xl font-bold mb-6">Browse by Category</h2>
-          <div className="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-5 gap-4">
-            {[
-              { name: 'Documentaries', count: 45, icon: '🎬' },
-              { name: 'Interviews', count: 78, icon: '🎤' },
-              { name: 'Behind the Scenes', count: 92, icon: '🎭' },
-              { name: 'Runway Shows', count: 156, icon: '✨' },
-              { name: 'Masterclasses', count: 34, icon: '🎓' }
-            ].map((category) => (
-              <Card key={category.name} className="text-center p-6 hover:shadow-lg transition-all cursor-pointer">
-                <div className="text-3xl mb-2">{category.icon}</div>
-                <h3 className="font-semibold mb-1">{category.name}</h3>
-                <p className="text-sm text-gray-600 dark:text-gray-400">{category.count} videos</p>
-              </Card>
-            ))}
-          </div>
+                  {/* Load more */}
+                  {sortedVideos.length > 0 && (
+                    <div className="text-center mt-8">
+                      <Button variant="outline" className="border-black text-black">
+                        <RefreshCw className="h-4 w-4 mr-2" />
+                        Load More Videos
+                      </Button>
+                    </div>
+                  )}
+                </div>
+              </div>
+            </TabsContent>
+          </Tabs>
+
+          {/* Video Player Modal */}
+          <Dialog open={showVideoPlayer} onOpenChange={setShowVideoPlayer}>
+            <DialogContent className="max-w-6xl max-h-[90vh] p-0">
+              {selectedVideo && (
+                <div className="space-y-4">
+                  {/* Video Player */}
+                  <div className="relative bg-black rounded-t-lg overflow-hidden">
+                    <div className="aspect-video relative">
+                      <video
+                        ref={videoRef}
+                        className="w-full h-full object-cover"
+                        poster={selectedVideo.thumbnail}
+                        controls
+                        autoPlay={isAutoplay}
+                      >
+                        <source src={selectedVideo.videoUrl} type="video/mp4" />
+                        Your browser does not support the video tag.
+                      </video>
+                    </div>
+                  </div>
+
+                  {/* Video Info */}
+                  <div className="p-6 space-y-4">
+                    <div>
+                      <h2 className="text-2xl font-bold text-black mb-2">{selectedVideo.title}</h2>
+                      <p className="text-lg text-gray-600">{selectedVideo.designer}</p>
+                    </div>
+
+                    <div className="flex items-center justify-between">
+                      <div className="flex items-center space-x-6">
+                        <span className="flex items-center text-sm text-gray-600">
+                          <Eye className="w-4 h-4 mr-1" />
+                          {selectedVideo.views.toLocaleString()} views
+                        </span>
+                        <span className="text-sm text-gray-600">
+                          {new Date(selectedVideo.releaseDate).toLocaleDateString()}
+                        </span>
+                      </div>
+                      
+                      <div className="flex items-center space-x-2">
+                        <Button 
+                          variant="outline" 
+                          size="sm"
+                          onClick={() => handleVideoAction(selectedVideo.id, 'like')}
+                          className={likedVideos.includes(selectedVideo.id) ? 'bg-red-50 border-red-200' : ''}
+                        >
+                          <ThumbsUp className={`w-4 h-4 mr-1 ${likedVideos.includes(selectedVideo.id) ? 'text-red-500 fill-current' : ''}`} />
+                          {selectedVideo.likes.toLocaleString()}
+                        </Button>
+                        <Button 
+                          variant="outline" 
+                          size="sm"
+                          onClick={() => handleVideoAction(selectedVideo.id, 'save')}
+                        >
+                          <Bookmark className={`w-4 h-4 mr-1 ${savedVideos.includes(selectedVideo.id) ? 'fill-current' : ''}`} />
+                          Save
+                        </Button>
+                        <Button 
+                          variant="outline" 
+                          size="sm"
+                          onClick={() => handleVideoAction(selectedVideo.id, 'share')}
+                        >
+                          <Share2 className="w-4 h-4 mr-1" />
+                          Share
+                        </Button>
+                      </div>
+                    </div>
+
+                    <div className="border-t pt-4">
+                      <div className="flex items-center gap-3 mb-3">
+                        <img 
+                          src={selectedVideo.creator.avatar} 
+                          alt={selectedVideo.creator.name}
+                          className="w-12 h-12 rounded-full"
+                        />
+                        <div className="flex-1">
+                          <div className="flex items-center gap-2">
+                            <p className="font-medium text-black">{selectedVideo.creator.name}</p>
+                            {selectedVideo.creator.verified && <Star className="w-4 h-4 text-blue-500 fill-current" />}
+                          </div>
+                          <p className="text-sm text-gray-600">{selectedVideo.creator.subscribers.toLocaleString()} subscribers</p>
+                        </div>
+                        <Button variant="outline" size="sm">
+                          <UserPlus className="w-4 h-4 mr-1" />
+                          Subscribe
+                        </Button>
+                      </div>
+                      
+                      <p className="text-gray-700">{selectedVideo.description}</p>
+                    </div>
+
+                    {/* Tags */}
+                    <div className="flex flex-wrap gap-2">
+                      {selectedVideo.tags.map(tag => (
+                        <Badge key={tag} variant="outline">
+                          #{tag}
+                        </Badge>
+                      ))}
+                    </div>
+                  </div>
+                </div>
+              )}
+            </DialogContent>
+          </Dialog>
         </div>
       </div>
     </div>
