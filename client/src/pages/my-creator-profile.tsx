@@ -164,7 +164,7 @@ export default function MyCreatorProfile() {
             </div>
 
             <div className="flex-1 space-y-4">
-              <div className="flex items-center gap-3 mb-2">
+              <div className="flex items-center gap-3 mb-2 border-2 border-black rounded-lg p-3">
                 <h1 className="text-4xl font-bold tracking-tight">{profile.displayName}</h1>
                 <Verified className="h-7 w-7 text-black fill-current" />
                 <Badge className="bg-black text-white px-3 py-1 text-xs font-medium tracking-wide">{profile.tokenSymbol} Creator</Badge>
