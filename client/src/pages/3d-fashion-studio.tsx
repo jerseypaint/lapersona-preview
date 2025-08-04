@@ -92,6 +92,7 @@ export default function ThreeDFashionStudio() {
   const [projectSaved, setProjectSaved] = useState(true);
   const [showDesignOptions, setShowDesignOptions] = useState(false);
   const [showCustomParameters, setShowCustomParameters] = useState(false);
+  const [selectedDesignCategory, setSelectedDesignCategory] = useState<string | null>(null);
 
   // Enhanced button handlers
   const handleRender = (quality: string) => {
@@ -138,6 +139,273 @@ export default function ThreeDFashionStudio() {
       title: "LAPERSONA AR Virtual Try-On Integration",
       description: "Launching augmented reality try-on experience with body scanning, fit analysis, size recommendations, and real-time fabric simulation. Supports multiple body types with accurate physics-based cloth behavior and lighting adaptation for realistic visualization."
     });
+  };
+
+  // Helper functions for design category content
+  const getCategoryTitle = (category: string) => {
+    const titles: { [key: string]: string } = {
+      seasonal: "Seasonal Collections",
+      capsule: "Capsule Wardrobes",
+      sustainable: "Sustainable Fashion",
+      luxury: "Luxury Accessories",
+      streetwear: "Streetwear Concepts",
+      formal: "Formal Wear",
+      activewear: "Activewear",
+      couture: "Custom Couture",
+      technical: "Technical Specifications"
+    };
+    return titles[category] || "Design Category";
+  };
+
+  const getCategoryContent = (category: string) => {
+    const content: { [key: string]: JSX.Element } = {
+      seasonal: (
+        <div>
+          <p className="text-gray-700 mb-4">
+            Create sophisticated seasonal collections with AI-powered trend analysis and climate-appropriate designs.
+          </p>
+          <div className="grid md:grid-cols-2 gap-4 mb-4">
+            <div className="bg-white p-4 rounded-lg border">
+              <h5 className="font-semibold mb-2">Spring/Summer Features:</h5>
+              <ul className="text-sm text-gray-600 space-y-1">
+                <li>• Lightweight fabrics & breathable materials</li>
+                <li>• Bright colors & floral patterns</li>
+                <li>• UV protection & moisture-wicking</li>
+                <li>• Resort wear & vacation pieces</li>
+              </ul>
+            </div>
+            <div className="bg-white p-4 rounded-lg border">
+              <h5 className="font-semibold mb-2">Fall/Winter Features:</h5>
+              <ul className="text-sm text-gray-600 space-y-1">
+                <li>• Thermal insulation & layering systems</li>
+                <li>• Rich textures & warm color palettes</li>
+                <li>• Weather-resistant outerwear</li>
+                <li>• Holiday & formal winter pieces</li>
+              </ul>
+            </div>
+          </div>
+        </div>
+      ),
+      capsule: (
+        <div>
+          <p className="text-gray-700 mb-4">
+            Design versatile capsule wardrobes with 15-20 essential pieces that create 50+ outfit combinations.
+          </p>
+          <div className="bg-white p-4 rounded-lg border mb-4">
+            <h5 className="font-semibold mb-2">Core Pieces Include:</h5>
+            <div className="grid grid-cols-2 gap-2 text-sm text-gray-600">
+              <div>• Classic blazer</div>
+              <div>• White button-down shirt</div>
+              <div>• Dark wash jeans</div>
+              <div>• Little black dress</div>
+              <div>• Neutral trench coat</div>
+              <div>• Quality T-shirts (3 colors)</div>
+              <div>• Versatile knitwear</div>
+              <div>• Professional trousers</div>
+            </div>
+          </div>
+        </div>
+      ),
+      sustainable: (
+        <div>
+          <p className="text-gray-700 mb-4">
+            Eco-conscious fashion design with sustainable materials, zero-waste patterns, and circular design principles.
+          </p>
+          <div className="grid md:grid-cols-3 gap-4 mb-4">
+            <div className="bg-white p-4 rounded-lg border">
+              <h5 className="font-semibold mb-2">Materials:</h5>
+              <ul className="text-sm text-gray-600 space-y-1">
+                <li>• Organic cotton</li>
+                <li>• Recycled polyester</li>
+                <li>• Hemp & linen</li>
+                <li>• Tencel & bamboo</li>
+              </ul>
+            </div>
+            <div className="bg-white p-4 rounded-lg border">
+              <h5 className="font-semibold mb-2">Processes:</h5>
+              <ul className="text-sm text-gray-600 space-y-1">
+                <li>• Zero-waste cutting</li>
+                <li>• Low-impact dyes</li>
+                <li>• Water conservation</li>
+                <li>• Local production</li>
+              </ul>
+            </div>
+            <div className="bg-white p-4 rounded-lg border">
+              <h5 className="font-semibold mb-2">Features:</h5>
+              <ul className="text-sm text-gray-600 space-y-1">
+                <li>• Biodegradable threads</li>
+                <li>• Recyclable hardware</li>
+                <li>• Minimal packaging</li>
+                <li>• Repair guides</li>
+              </ul>
+            </div>
+          </div>
+        </div>
+      ),
+      luxury: (
+        <div>
+          <p className="text-gray-700 mb-4">
+            Premium accessories with exquisite craftsmanship, precious materials, and timeless design aesthetic.
+          </p>
+          <div className="grid md:grid-cols-2 gap-4 mb-4">
+            <div className="bg-white p-4 rounded-lg border">
+              <h5 className="font-semibold mb-2">Handbags & Leather Goods:</h5>
+              <ul className="text-sm text-gray-600 space-y-1">
+                <li>• Italian leather construction</li>
+                <li>• Hand-stitched details</li>
+                <li>• Precious metal hardware</li>
+                <li>• Limited edition designs</li>
+              </ul>
+            </div>
+            <div className="bg-white p-4 rounded-lg border">
+              <h5 className="font-semibold mb-2">Jewelry & Timepieces:</h5>
+              <ul className="text-sm text-gray-600 space-y-1">
+                <li>• Precious stones & metals</li>
+                <li>• Master craftsman techniques</li>
+                <li>• Heirloom quality pieces</li>
+                <li>• Custom engraving options</li>
+              </ul>
+            </div>
+          </div>
+        </div>
+      ),
+      streetwear: (
+        <div>
+          <p className="text-gray-700 mb-4">
+            Urban-inspired designs blending comfort, style, and cultural expression with contemporary street aesthetics.
+          </p>
+          <div className="bg-white p-4 rounded-lg border mb-4">
+            <h5 className="font-semibold mb-2">Key Elements:</h5>
+            <div className="grid grid-cols-2 gap-4 text-sm text-gray-600">
+              <div>
+                <strong>Silhouettes:</strong>
+                <ul className="mt-1 space-y-1">
+                  <li>• Oversized fits</li>
+                  <li>• Relaxed proportions</li>
+                  <li>• Layering pieces</li>
+                </ul>
+              </div>
+              <div>
+                <strong>Details:</strong>
+                <ul className="mt-1 space-y-1">
+                  <li>• Bold graphics</li>
+                  <li>• Statement logos</li>
+                  <li>• Cultural references</li>
+                </ul>
+              </div>
+            </div>
+          </div>
+        </div>
+      ),
+      formal: (
+        <div>
+          <p className="text-gray-700 mb-4">
+            Elegant formal wear for special occasions, featuring sophisticated silhouettes and luxurious fabrics.
+          </p>
+          <div className="grid md:grid-cols-2 gap-4 mb-4">
+            <div className="bg-white p-4 rounded-lg border">
+              <h5 className="font-semibold mb-2">Evening Gowns:</h5>
+              <ul className="text-sm text-gray-600 space-y-1">
+                <li>• Floor-length elegance</li>
+                <li>• Intricate beadwork</li>
+                <li>• Flowing silhouettes</li>
+                <li>• Red carpet worthy</li>
+              </ul>
+            </div>
+            <div className="bg-white p-4 rounded-lg border">
+              <h5 className="font-semibold mb-2">Formal Suits:</h5>
+              <ul className="text-sm text-gray-600 space-y-1">
+                <li>• Tailored precision</li>
+                <li>• Premium wool fabrics</li>
+                <li>• Classic & modern cuts</li>
+                <li>• Custom fitting options</li>
+              </ul>
+            </div>
+          </div>
+        </div>
+      ),
+      activewear: (
+        <div>
+          <p className="text-gray-700 mb-4">
+            High-performance athletic wear combining functionality, comfort, and style for active lifestyles.
+          </p>
+          <div className="grid md:grid-cols-3 gap-4 mb-4">
+            <div className="bg-white p-4 rounded-lg border">
+              <h5 className="font-semibold mb-2">Performance:</h5>
+              <ul className="text-sm text-gray-600 space-y-1">
+                <li>• Moisture-wicking</li>
+                <li>• 4-way stretch</li>
+                <li>• Breathable mesh</li>
+                <li>• Anti-odor treatment</li>
+              </ul>
+            </div>
+            <div className="bg-white p-4 rounded-lg border">
+              <h5 className="font-semibold mb-2">Sports:</h5>
+              <ul className="text-sm text-gray-600 space-y-1">
+                <li>• Yoga & pilates</li>
+                <li>• Running & cycling</li>
+                <li>• CrossFit & HIIT</li>
+                <li>• Tennis & golf</li>
+              </ul>
+            </div>
+            <div className="bg-white p-4 rounded-lg border">
+              <h5 className="font-semibold mb-2">Features:</h5>
+              <ul className="text-sm text-gray-600 space-y-1">
+                <li>• Seamless construction</li>
+                <li>• Reflective elements</li>
+                <li>• Compression zones</li>
+                <li>• Quick-dry technology</li>
+              </ul>
+            </div>
+          </div>
+        </div>
+      ),
+      couture: (
+        <div>
+          <p className="text-gray-700 mb-4">
+            Bespoke haute couture pieces with meticulous hand-craftsmanship and exclusive design elements.
+          </p>
+          <div className="bg-white p-4 rounded-lg border mb-4">
+            <h5 className="font-semibold mb-2">Couture Process:</h5>
+            <div className="space-y-3 text-sm text-gray-600">
+              <div><strong>1. Consultation:</strong> Personal style analysis & vision development</div>
+              <div><strong>2. Design:</strong> Custom sketches & fabric selection</div>
+              <div><strong>3. Fitting:</strong> Multiple fittings for perfect proportions</div>
+              <div><strong>4. Construction:</strong> Hand-sewn details & finishing</div>
+              <div><strong>5. Delivery:</strong> Final fitting & styling consultation</div>
+            </div>
+          </div>
+        </div>
+      ),
+      technical: (
+        <div>
+          <p className="text-gray-700 mb-4">
+            Detailed technical specifications and production blueprints for professional manufacturing.
+          </p>
+          <div className="grid md:grid-cols-2 gap-4 mb-4">
+            <div className="bg-white p-4 rounded-lg border">
+              <h5 className="font-semibold mb-2">Pattern Specifications:</h5>
+              <ul className="text-sm text-gray-600 space-y-1">
+                <li>• Graded size charts</li>
+                <li>• Seam allowances</li>
+                <li>• Construction details</li>
+                <li>• Fit adjustments</li>
+              </ul>
+            </div>
+            <div className="bg-white p-4 rounded-lg border">
+              <h5 className="font-semibold mb-2">Production Docs:</h5>
+              <ul className="text-sm text-gray-600 space-y-1">
+                <li>• Material requirements</li>
+                <li>• Assembly instructions</li>
+                <li>• Quality checkpoints</li>
+                <li>• Packaging guidelines</li>
+              </ul>
+            </div>
+          </div>
+        </div>
+      )
+    };
+    return content[category] || <p>Select a design category to see details.</p>;
   };
 
   const fashionModels = [
@@ -719,43 +987,135 @@ export default function ThreeDFashionStudio() {
                       </p>
                       
                       <div className="grid grid-cols-2 md:grid-cols-3 gap-3">
-                        <div className="p-3 border border-gray-200 rounded-lg hover:border-black hover:bg-gray-50 cursor-pointer">
+                        <div 
+                          className="p-3 border-2 border-gray-200 rounded-lg hover:border-black hover:bg-gray-50 cursor-pointer transition-all"
+                          onClick={(e) => {
+                            console.log("Seasonal Collections clicked!");
+                            e.preventDefault();
+                            setSelectedDesignCategory(selectedDesignCategory === 'seasonal' ? null : 'seasonal');
+                          }}
+                        >
                           <div className="font-medium text-sm">Seasonal Collections</div>
                           <div className="text-xs text-gray-500 mt-1">Spring/Summer & Fall/Winter designs</div>
                         </div>
-                        <div className="p-3 border border-gray-200 rounded-lg hover:border-black hover:bg-gray-50 cursor-pointer">
+                        <div 
+                          className="p-3 border-2 border-gray-200 rounded-lg hover:border-black hover:bg-gray-50 cursor-pointer transition-all"
+                          onClick={(e) => {
+                            console.log("Capsule Wardrobes clicked!");
+                            e.preventDefault();
+                            setSelectedDesignCategory(selectedDesignCategory === 'capsule' ? null : 'capsule');
+                          }}
+                        >
                           <div className="font-medium text-sm">Capsule Wardrobes</div>
                           <div className="text-xs text-gray-500 mt-1">Essential versatile pieces</div>
                         </div>
-                        <div className="p-3 border border-gray-200 rounded-lg hover:border-black hover:bg-gray-50 cursor-pointer">
+                        <div 
+                          className="p-3 border-2 border-gray-200 rounded-lg hover:border-black hover:bg-gray-50 cursor-pointer transition-all"
+                          onClick={(e) => {
+                            console.log("Sustainable Fashion clicked!");
+                            e.preventDefault();
+                            setSelectedDesignCategory(selectedDesignCategory === 'sustainable' ? null : 'sustainable');
+                          }}
+                        >
                           <div className="font-medium text-sm">Sustainable Fashion</div>
                           <div className="text-xs text-gray-500 mt-1">Eco-friendly materials & processes</div>
                         </div>
-                        <div className="p-3 border border-gray-200 rounded-lg hover:border-black hover:bg-gray-50 cursor-pointer">
+                        <div 
+                          className="p-3 border-2 border-gray-200 rounded-lg hover:border-black hover:bg-gray-50 cursor-pointer transition-all"
+                          onClick={(e) => {
+                            console.log("Luxury Accessories clicked!");
+                            e.preventDefault();
+                            setSelectedDesignCategory(selectedDesignCategory === 'luxury' ? null : 'luxury');
+                          }}
+                        >
                           <div className="font-medium text-sm">Luxury Accessories</div>
                           <div className="text-xs text-gray-500 mt-1">Premium bags, jewelry & shoes</div>
                         </div>
-                        <div className="p-3 border border-gray-200 rounded-lg hover:border-black hover:bg-gray-50 cursor-pointer">
+                        <div 
+                          className="p-3 border-2 border-gray-200 rounded-lg hover:border-black hover:bg-gray-50 cursor-pointer transition-all"
+                          onClick={(e) => {
+                            console.log("Streetwear Concepts clicked!");
+                            e.preventDefault();
+                            setSelectedDesignCategory(selectedDesignCategory === 'streetwear' ? null : 'streetwear');
+                          }}
+                        >
                           <div className="font-medium text-sm">Streetwear Concepts</div>
                           <div className="text-xs text-gray-500 mt-1">Urban & contemporary styles</div>
                         </div>
-                        <div className="p-3 border border-gray-200 rounded-lg hover:border-black hover:bg-gray-50 cursor-pointer">
+                        <div 
+                          className="p-3 border-2 border-gray-200 rounded-lg hover:border-black hover:bg-gray-50 cursor-pointer transition-all"
+                          onClick={(e) => {
+                            console.log("Formal Wear clicked!");
+                            e.preventDefault();
+                            setSelectedDesignCategory(selectedDesignCategory === 'formal' ? null : 'formal');
+                          }}
+                        >
                           <div className="font-medium text-sm">Formal Wear</div>
                           <div className="text-xs text-gray-500 mt-1">Evening gowns & suits</div>
                         </div>
-                        <div className="p-3 border border-gray-200 rounded-lg hover:border-black hover:bg-gray-50 cursor-pointer">
+                        <div 
+                          className="p-3 border-2 border-gray-200 rounded-lg hover:border-black hover:bg-gray-50 cursor-pointer transition-all"
+                          onClick={(e) => {
+                            console.log("Activewear clicked!");
+                            e.preventDefault();
+                            setSelectedDesignCategory(selectedDesignCategory === 'activewear' ? null : 'activewear');
+                          }}
+                        >
                           <div className="font-medium text-sm">Activewear</div>
                           <div className="text-xs text-gray-500 mt-1">Athletic & performance wear</div>
                         </div>
-                        <div className="p-3 border border-gray-200 rounded-lg hover:border-black hover:bg-gray-50 cursor-pointer">
+                        <div 
+                          className="p-3 border-2 border-gray-200 rounded-lg hover:border-black hover:bg-gray-50 cursor-pointer transition-all"
+                          onClick={(e) => {
+                            console.log("Custom Couture clicked!");
+                            e.preventDefault();
+                            setSelectedDesignCategory(selectedDesignCategory === 'couture' ? null : 'couture');
+                          }}
+                        >
                           <div className="font-medium text-sm">Custom Couture</div>
                           <div className="text-xs text-gray-500 mt-1">Bespoke high-end pieces</div>
                         </div>
-                        <div className="p-3 border border-gray-200 rounded-lg hover:border-black hover:bg-gray-50 cursor-pointer">
+                        <div 
+                          className="p-3 border-2 border-gray-200 rounded-lg hover:border-black hover:bg-gray-50 cursor-pointer transition-all"
+                          onClick={(e) => {
+                            console.log("Technical Specifications clicked!");
+                            e.preventDefault();
+                            setSelectedDesignCategory(selectedDesignCategory === 'technical' ? null : 'technical');
+                          }}
+                        >
                           <div className="font-medium text-sm">Technical Specifications</div>
                           <div className="text-xs text-gray-500 mt-1">Detailed production blueprints</div>
                         </div>
                       </div>
+                      
+                      {/* Design Category Details Panel */}
+                      {selectedDesignCategory && (
+                        <div className="mt-6 p-6 border-4 border-blue-400 rounded-lg bg-blue-50 shadow-2xl">
+                          <div className="flex justify-between items-center mb-4">
+                            <h3 className="text-xl font-bold text-black">🎯 {getCategoryTitle(selectedDesignCategory)}</h3>
+                            <button 
+                              onClick={() => setSelectedDesignCategory(null)}
+                              className="p-2 hover:bg-blue-100 rounded-full border border-blue-400"
+                            >
+                              <X className="h-5 w-5" />
+                            </button>
+                          </div>
+                          <div className="prose prose-sm max-w-none">
+                            {getCategoryContent(selectedDesignCategory)}
+                          </div>
+                          <div className="mt-6 flex gap-3">
+                            <Button className="flex-1 bg-blue-600 text-white hover:bg-blue-700">
+                              Generate {getCategoryTitle(selectedDesignCategory)}
+                            </Button>
+                            <Button variant="outline" className="flex-1 border-blue-400 text-blue-600 hover:bg-blue-50">
+                              Learn More
+                            </Button>
+                            <Button variant="outline" className="px-6 border-blue-400 text-blue-600 hover:bg-blue-50">
+                              Save Template
+                            </Button>
+                          </div>
+                        </div>
+                      )}
                       
                       <div className="mt-4 flex gap-2">
                         <Button className="flex-1 bg-black text-white hover:bg-gray-800">
