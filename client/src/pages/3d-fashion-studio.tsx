@@ -2313,11 +2313,12 @@ export default function ThreeDFashionStudio() {
                     <span className="text-xs font-medium">Color Lab</span>
                   </div>
                   <div 
-                    className="h-20 flex flex-col items-center justify-center border border-gray-300 rounded-lg hover:border-black hover:bg-gray-50 cursor-pointer transition-colors"
-                    onMouseDown={() => toast({
-                      title: "LAPERSONA Fabric Physics Simulator",
-                      description: "Advanced fabric simulation with realistic draping behavior, stretch and recovery testing, wear analysis, and environmental condition modeling for accurate material behavior prediction."
-                    })}
+                    className="h-20 flex flex-col items-center justify-center border-2 border-gray-300 rounded-lg hover:border-black hover:bg-gray-50 cursor-pointer transition-colors"
+                    onClick={(e) => {
+                      console.log("Fabric Physics button clicked!");
+                      e.preventDefault();
+                      setShowFabricPhysicsDetails(!showFabricPhysicsDetails);
+                    }}
                     role="button"
                     tabIndex={0}
                   >
@@ -2500,6 +2501,144 @@ export default function ThreeDFashionStudio() {
                       </Button>
                       <Button variant="outline" className="flex-1 border-purple-400 text-purple-600 hover:bg-purple-50 text-xs py-1.5 px-2">
                         Save
+                      </Button>
+                    </div>
+                  </div>
+                )}
+
+                {/* Fabric Physics Details Panel */}
+                {showFabricPhysicsDetails && (
+                  <div className="mt-4 p-6 border-4 border-cyan-400 rounded-lg bg-cyan-50 shadow-2xl">
+                    <div className="flex justify-between items-center mb-4">
+                      <h3 className="text-xl font-bold text-black">🌪️ LAPERSONA Fabric Physics Simulator</h3>
+                      <button 
+                        onClick={() => setShowFabricPhysicsDetails(false)}
+                        className="p-2 hover:bg-cyan-100 rounded-full border border-cyan-400"
+                      >
+                        <X className="h-5 w-5" />
+                      </button>
+                    </div>
+                    <p className="text-sm text-gray-700 mb-6">
+                      Advanced fabric simulation with realistic draping behavior, stretch and recovery testing, wear analysis, and environmental condition modeling for accurate material behavior prediction.
+                    </p>
+                    
+                    <div className="grid md:grid-cols-2 gap-6">
+                      {/* Physical Properties */}
+                      <div className="space-y-4">
+                        <h4 className="font-semibold text-black mb-3">Physical Properties</h4>
+                        <div className="space-y-3">
+                          <div className="p-3 border border-cyan-300 rounded-lg bg-white">
+                            <label className="block text-sm font-medium mb-1">Fabric Type</label>
+                            <select className="w-full p-2 border border-gray-200 rounded text-sm">
+                              <option>Cotton Woven</option>
+                              <option>Silk Charmeuse</option>
+                              <option>Wool Crepe</option>
+                              <option>Synthetic Blend</option>
+                              <option>Denim</option>
+                              <option>Custom Material</option>
+                            </select>
+                          </div>
+                          <div className="p-3 border border-cyan-300 rounded-lg bg-white">
+                            <label className="block text-sm font-medium mb-1">Drape Behavior</label>
+                            <select className="w-full p-2 border border-gray-200 rounded text-sm">
+                              <option>Fluid Draping</option>
+                              <option>Structured Hold</option>
+                              <option>Crisp Fall</option>
+                              <option>Soft Cascade</option>
+                              <option>Memory Shape</option>
+                            </select>
+                          </div>
+                          <div className="p-3 border border-cyan-300 rounded-lg bg-white">
+                            <label className="block text-sm font-medium mb-1">Stretch Properties</label>
+                            <select className="w-full p-2 border border-gray-200 rounded text-sm">
+                              <option>2-Way Stretch</option>
+                              <option>4-Way Stretch</option>
+                              <option>No Stretch</option>
+                              <option>Recovery Stretch</option>
+                              <option>Mechanical Stretch</option>
+                            </select>
+                          </div>
+                        </div>
+                      </div>
+                      
+                      {/* Environmental Simulation */}
+                      <div className="space-y-4">
+                        <h4 className="font-semibold text-black mb-3">Environmental Simulation</h4>
+                        <div className="space-y-3">
+                          <div className="p-3 border border-cyan-300 rounded-lg bg-white">
+                            <label className="block text-sm font-medium mb-1">Wind Simulation</label>
+                            <select className="w-full p-2 border border-gray-200 rounded text-sm">
+                              <option>No Wind</option>
+                              <option>Light Breeze (5-10 mph)</option>
+                              <option>Moderate Wind (15-25 mph)</option>
+                              <option>Strong Wind (30+ mph)</option>
+                              <option>Variable Gusts</option>
+                            </select>
+                          </div>
+                          <div className="p-3 border border-cyan-300 rounded-lg bg-white">
+                            <label className="block text-sm font-medium mb-1">Gravity Effects</label>
+                            <select className="w-full p-2 border border-gray-200 rounded text-sm">
+                              <option>Standard Earth (9.8 m/s²)</option>
+                              <option>Low Gravity</option>
+                              <option>High Gravity</option>
+                              <option>Zero Gravity</option>
+                              <option>Variable Gravity</option>
+                            </select>
+                          </div>
+                          <div className="p-3 border border-cyan-300 rounded-lg bg-white">
+                            <label className="block text-sm font-medium mb-1">Humidity & Temperature</label>
+                            <select className="w-full p-2 border border-gray-200 rounded text-sm">
+                              <option>Standard (20°C, 50% RH)</option>
+                              <option>Hot & Dry (35°C, 20% RH)</option>
+                              <option>Cold & Dry (-5°C, 30% RH)</option>
+                              <option>Humid Tropical (30°C, 85% RH)</option>
+                              <option>Custom Environment</option>
+                            </select>
+                          </div>
+                        </div>
+                      </div>
+                    </div>
+                    
+                    <div className="mt-6 grid md:grid-cols-3 gap-4">
+                      <div className="p-3 border border-cyan-300 rounded-lg bg-white">
+                        <label className="block text-sm font-medium mb-1">Elasticity</label>
+                        <input type="range" className="w-full" min="0" max="100" defaultValue="45" />
+                        <div className="text-xs text-gray-600 mt-1">45% Elastic Recovery</div>
+                      </div>
+                      <div className="p-3 border border-cyan-300 rounded-lg bg-white">
+                        <label className="block text-sm font-medium mb-1">Friction Coefficient</label>
+                        <input type="range" className="w-full" min="0" max="100" defaultValue="65" />
+                        <div className="text-xs text-gray-600 mt-1">0.65 Static Friction</div>
+                      </div>
+                      <div className="p-3 border border-cyan-300 rounded-lg bg-white">
+                        <label className="block text-sm font-medium mb-1">Air Resistance</label>
+                        <input type="range" className="w-full" min="0" max="100" defaultValue="30" />
+                        <div className="text-xs text-gray-600 mt-1">30% Air Drag</div>
+                      </div>
+                    </div>
+                    
+                    <div className="mt-6 p-4 bg-white rounded-lg border border-cyan-300">
+                      <h5 className="font-semibold mb-2">Physics Simulation Results:</h5>
+                      <div className="grid grid-cols-2 md:grid-cols-4 gap-4 text-sm text-gray-600">
+                        <div><strong>Drape Accuracy:</strong> 96%</div>
+                        <div><strong>Movement Realism:</strong> 94%</div>
+                        <div><strong>Stretch Analysis:</strong> 98%</div>
+                        <div><strong>Collision Detection:</strong> 99%</div>
+                      </div>
+                      <div className="mt-3 p-2 bg-cyan-100 rounded text-xs text-gray-600">
+                        <strong>AI Analysis:</strong> Fabric shows excellent draping characteristics with natural fall. Recommended for flowing garments. Consider adding interfacing for structured areas.
+                      </div>
+                    </div>
+                    
+                    <div className="mt-6 flex flex-col sm:flex-row gap-1">
+                      <Button className="flex-1 bg-cyan-600 text-white hover:bg-cyan-700 text-xs py-1.5 px-2">
+                        Run Simulation
+                      </Button>
+                      <Button variant="outline" className="flex-1 border-cyan-400 text-cyan-600 hover:bg-cyan-50 text-xs py-1.5 px-2">
+                        Export Data
+                      </Button>
+                      <Button variant="outline" className="flex-1 border-cyan-400 text-cyan-600 hover:bg-cyan-50 text-xs py-1.5 px-2">
+                        Save Settings
                       </Button>
                     </div>
                   </div>
