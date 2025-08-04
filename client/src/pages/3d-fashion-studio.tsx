@@ -93,6 +93,7 @@ export default function ThreeDFashionStudio() {
   const [showDesignOptions, setShowDesignOptions] = useState(false);
   const [showCustomParameters, setShowCustomParameters] = useState(false);
   const [selectedDesignCategory, setSelectedDesignCategory] = useState<string | null>(null);
+  const [showRenderingDetails, setShowRenderingDetails] = useState(false);
 
   // Enhanced button handlers
   const handleRender = (quality: string) => {
@@ -1326,12 +1327,152 @@ export default function ThreeDFashionStudio() {
               <CardContent className="p-4">
                 <div className="space-y-3">
                   <div 
-                    className="w-full bg-black text-white hover:bg-gray-800 px-4 py-3 rounded-md text-sm font-medium cursor-pointer flex items-center justify-center"
-                    onClick={() => handleRender('8K')}
+                    className="w-full bg-black text-white hover:bg-gray-800 px-4 py-3 rounded-md text-sm font-medium cursor-pointer flex items-center justify-center border-4 border-black transition-all"
+                    onClick={(e) => {
+                      console.log("8K Ultra Render button clicked!");
+                      e.preventDefault();
+                      setShowRenderingDetails(!showRenderingDetails);
+                    }}
                   >
                     <Zap className="h-4 w-4 mr-2" />
                     8K Ultra Render
                   </div>
+                  
+                  {/* Ultra Rendering Details Panel */}
+                  {showRenderingDetails && (
+                    <div className="mt-4 p-6 border-4 border-purple-400 rounded-lg bg-purple-50 shadow-2xl">
+                      <div className="flex justify-between items-center mb-4">
+                        <h3 className="text-xl font-bold text-black">⚡ LAPERSONA Ultra Rendering Engine</h3>
+                        <button 
+                          onClick={() => setShowRenderingDetails(false)}
+                          className="p-2 hover:bg-purple-100 rounded-full border border-purple-400"
+                        >
+                          <X className="h-5 w-5" />
+                        </button>
+                      </div>
+                      <p className="text-sm text-gray-700 mb-6">
+                        Professional-grade rendering with real-time ray tracing, global illumination, and AI-enhanced detail upscaling.
+                      </p>
+                      
+                      <div className="grid md:grid-cols-2 gap-6">
+                        {/* Quality Settings */}
+                        <div className="space-y-4">
+                          <h4 className="font-semibold text-black mb-3">Quality Settings</h4>
+                          <div className="space-y-3">
+                            <div className="p-3 border border-purple-300 rounded-lg bg-white">
+                              <label className="block text-sm font-medium mb-1">Resolution</label>
+                              <select className="w-full p-2 border border-gray-200 rounded text-sm">
+                                <option>8K Ultra (7680×4320)</option>
+                                <option>4K UHD (3840×2160)</option>
+                                <option>2K QHD (2560×1440)</option>
+                                <option>1080p Full HD</option>
+                              </select>
+                            </div>
+                            <div className="p-3 border border-purple-300 rounded-lg bg-white">
+                              <label className="block text-sm font-medium mb-1">Ray Tracing Quality</label>
+                              <select className="w-full p-2 border border-gray-200 rounded text-sm">
+                                <option>Ultra (Max bounces: 512)</option>
+                                <option>High (Max bounces: 256)</option>
+                                <option>Medium (Max bounces: 128)</option>
+                                <option>Low (Max bounces: 64)</option>
+                              </select>
+                            </div>
+                            <div className="p-3 border border-purple-300 rounded-lg bg-white">
+                              <label className="block text-sm font-medium mb-1">Anti-Aliasing</label>
+                              <select className="w-full p-2 border border-gray-200 rounded text-sm">
+                                <option>DLSS 3.0 (AI Enhanced)</option>
+                                <option>MSAA 8x</option>
+                                <option>FXAA</option>
+                                <option>TAA</option>
+                              </select>
+                            </div>
+                          </div>
+                        </div>
+                        
+                        {/* Advanced Features */}
+                        <div className="space-y-4">
+                          <h4 className="font-semibold text-black mb-3">Advanced Features</h4>
+                          <div className="space-y-3">
+                            <div className="p-3 border border-purple-300 rounded-lg bg-white">
+                              <label className="block text-sm font-medium mb-1">Global Illumination</label>
+                              <select className="w-full p-2 border border-gray-200 rounded text-sm">
+                                <option>Real-time GI (Ultra)</option>
+                                <option>Screen Space GI</option>
+                                <option>Lightmap Baking</option>
+                                <option>Standard Lighting</option>
+                              </select>
+                            </div>
+                            <div className="p-3 border border-purple-300 rounded-lg bg-white">
+                              <label className="block text-sm font-medium mb-1">Fabric Physics</label>
+                              <select className="w-full p-2 border border-gray-200 rounded text-sm">
+                                <option>Ultra Realistic (GPU Compute)</option>
+                                <option>High Quality</option>
+                                <option>Standard</option>
+                                <option>Optimized</option>
+                              </select>
+                            </div>
+                            <div className="p-3 border border-purple-300 rounded-lg bg-white">
+                              <label className="block text-sm font-medium mb-1">Post-Processing</label>
+                              <select className="w-full p-2 border border-gray-200 rounded text-sm">
+                                <option>Professional Grade</option>
+                                <option>Enhanced</option>
+                                <option>Standard</option>
+                                <option>Minimal</option>
+                              </select>
+                            </div>
+                          </div>
+                        </div>
+                      </div>
+                      
+                      <div className="mt-6 grid md:grid-cols-3 gap-4">
+                        <div className="p-3 border border-purple-300 rounded-lg bg-white">
+                          <label className="block text-sm font-medium mb-1">Render Samples</label>
+                          <input type="number" className="w-full p-2 border border-gray-200 rounded text-sm" 
+                                 defaultValue="2048" min="64" max="8192" />
+                        </div>
+                        <div className="p-3 border border-purple-300 rounded-lg bg-white">
+                          <label className="block text-sm font-medium mb-1">Denoising</label>
+                          <select className="w-full p-2 border border-gray-200 rounded text-sm">
+                            <option>AI OptiX Denoiser</option>
+                            <option>Intel Open Image Denoise</option>
+                            <option>NVIDIA NRD</option>
+                            <option>None</option>
+                          </select>
+                        </div>
+                        <div className="p-3 border border-purple-300 rounded-lg bg-white">
+                          <label className="block text-sm font-medium mb-1">Output Format</label>
+                          <select className="w-full p-2 border border-gray-200 rounded text-sm">
+                            <option>EXR (32-bit HDR)</option>
+                            <option>PNG (16-bit)</option>
+                            <option>TIFF (Uncompressed)</option>
+                            <option>JPEG (High Quality)</option>
+                          </select>
+                        </div>
+                      </div>
+                      
+                      <div className="mt-6 p-4 bg-white rounded-lg border border-purple-300">
+                        <h5 className="font-semibold mb-2">Estimated Render Time & Resources:</h5>
+                        <div className="grid grid-cols-2 md:grid-cols-4 gap-4 text-sm text-gray-600">
+                          <div><strong>Time:</strong> ~12-18 minutes</div>
+                          <div><strong>GPU Memory:</strong> 16GB required</div>
+                          <div><strong>File Size:</strong> ~250MB</div>
+                          <div><strong>Quality Score:</strong> 98/100</div>
+                        </div>
+                      </div>
+                      
+                      <div className="mt-6 flex gap-3">
+                        <Button className="flex-1 bg-purple-600 text-white hover:bg-purple-700" onClick={() => handleRender('8K Ultra')}>
+                          Start Ultra Rendering
+                        </Button>
+                        <Button variant="outline" className="flex-1 border-purple-400 text-purple-600 hover:bg-purple-50">
+                          Preview Settings
+                        </Button>
+                        <Button variant="outline" className="px-6 border-purple-400 text-purple-600 hover:bg-purple-50">
+                          Save Preset
+                        </Button>
+                      </div>
+                    </div>
+                  )}
                   <div 
                     className="w-full px-4 py-3 border border-gray-300 rounded-md text-sm font-medium text-gray-700 bg-white hover:bg-gray-50 cursor-pointer flex items-center justify-center"
                     onClick={() => toast({
