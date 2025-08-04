@@ -47,6 +47,7 @@ export default function MyCreatorProfile() {
   const [showCreateCharity, setShowCreateCharity] = useState(false);
   const [showDonateDialog, setShowDonateDialog] = useState(false);
   const [showLiveStreamDialog, setShowLiveStreamDialog] = useState(false);
+  const [showTokenManagement, setShowTokenManagement] = useState(false);
   const [profileData, setProfileData] = useState({
     displayName: "Your Creator Profile",
     username: "@yourhandle",
@@ -878,13 +879,10 @@ export default function MyCreatorProfile() {
               </div>
               <div className="text-center mt-8">
                 <Button 
-                  onClick={() => {
-                    setCreateType("token");
-                    setShowCreateDialog(true);
-                  }}
-                  className="bg-amber-500 hover:bg-amber-600 text-white"
+                  onClick={() => setShowTokenManagement(true)}
+                  className="bg-black hover:bg-gray-800 text-white"
                 >
-                  <Plus className="h-4 w-4 mr-2" />
+                  <Settings className="h-4 w-4 mr-2" />
                   Manage Tokens
                 </Button>
               </div>
@@ -4979,6 +4977,336 @@ export default function MyCreatorProfile() {
           </div>
         </div>
       </footer>
+
+      {/* Token Management Dialog */}
+      <Dialog open={showTokenManagement} onOpenChange={setShowTokenManagement}>
+        <DialogContent className="bg-white border-2 border-black max-w-4xl max-h-[90vh] overflow-y-auto">
+          <DialogHeader>
+            <DialogTitle className="text-2xl font-bold flex items-center gap-3">
+              <div className="p-2 bg-black rounded-lg">
+                <Coins className="h-6 w-6 text-white" />
+              </div>
+              Token Management Center
+            </DialogTitle>
+          </DialogHeader>
+
+          <div className="space-y-6 mt-6">
+            {/* Token Overview */}
+            <div className="bg-gradient-to-r from-purple-50 to-pink-50 p-6 rounded-xl border border-purple-200">
+              <h3 className="text-xl font-bold mb-4">Your Token Economy</h3>
+              <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
+                <div className="bg-white p-4 rounded-lg border">
+                  <div className="flex items-center gap-3 mb-2">
+                    <Coins className="h-5 w-5 text-purple-600" />
+                    <span className="font-medium">EMMA Token</span>
+                  </div>
+                  <p className="text-2xl font-bold text-purple-600">2.5M</p>
+                  <p className="text-sm text-gray-600">Total Supply</p>
+                </div>
+                <div className="bg-white p-4 rounded-lg border">
+                  <div className="flex items-center gap-3 mb-2">
+                    <Wallet className="h-5 w-5 text-green-600" />
+                    <span className="font-medium">Market Value</span>
+                  </div>
+                  <p className="text-2xl font-bold text-green-600">$0.68</p>
+                  <p className="text-sm text-gray-600">Per Token</p>
+                </div>
+                <div className="bg-white p-4 rounded-lg border">
+                  <div className="flex items-center gap-3 mb-2">
+                    <Users className="h-5 w-5 text-blue-600" />
+                    <span className="font-medium">Holders</span>
+                  </div>
+                  <p className="text-2xl font-bold text-blue-600">1,847</p>
+                  <p className="text-sm text-gray-600">Community Members</p>
+                </div>
+              </div>
+            </div>
+
+            {/* Token Actions */}
+            <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
+              {/* Create New Token */}
+              <Card className="border-2 border-black">
+                <CardHeader>
+                  <CardTitle className="flex items-center gap-2">
+                    <Plus className="h-5 w-5" />
+                    Create New Token
+                  </CardTitle>
+                </CardHeader>
+                <CardContent className="space-y-4">
+                  <div>
+                    <Label>Token Name</Label>
+                    <Input placeholder="e.g., Emma's Style Token" className="border-2 border-black" />
+                  </div>
+                  <div>
+                    <Label>Token Symbol</Label>
+                    <Input placeholder="e.g., EMMA" className="border-2 border-black" />
+                  </div>
+                  <div>
+                    <Label>Initial Supply</Label>
+                    <Input placeholder="e.g., 1,000,000" className="border-2 border-black" />
+                  </div>
+                  <div>
+                    <Label>Token Purpose</Label>
+                    <Textarea 
+                      placeholder="Describe what this token will be used for..." 
+                      className="border-2 border-black"
+                    />
+                  </div>
+                  <Button className="w-full bg-black hover:bg-gray-800 text-white">
+                    <Rocket className="h-4 w-4 mr-2" />
+                    Launch Token
+                  </Button>
+                </CardContent>
+              </Card>
+
+              {/* Token Distribution */}
+              <Card className="border-2 border-black">
+                <CardHeader>
+                  <CardTitle className="flex items-center gap-2">
+                    <Send className="h-5 w-5" />
+                    Token Distribution
+                  </CardTitle>
+                </CardHeader>
+                <CardContent className="space-y-4">
+                  <div>
+                    <Label>Recipient Address/Username</Label>
+                    <Input placeholder="Enter wallet address or @username" className="border-2 border-black" />
+                  </div>
+                  <div>
+                    <Label>Amount to Send</Label>
+                    <Input placeholder="e.g., 100" className="border-2 border-black" />
+                  </div>
+                  <div>
+                    <Label>Message (Optional)</Label>
+                    <Textarea 
+                      placeholder="Add a personal message..." 
+                      className="border-2 border-black"
+                    />
+                  </div>
+                  <div className="grid grid-cols-2 gap-3">
+                    <Button className="bg-blue-600 hover:bg-blue-700 text-white">
+                      <Send className="h-4 w-4 mr-2" />
+                      Send Tokens
+                    </Button>
+                    <Button variant="outline" className="border-2 border-black">
+                      <Users className="h-4 w-4 mr-2" />
+                      Bulk Send
+                    </Button>
+                  </div>
+                </CardContent>
+              </Card>
+            </div>
+
+            {/* Token Analytics */}
+            <Card className="border-2 border-black">
+              <CardHeader>
+                <CardTitle className="flex items-center gap-2">
+                  <BarChart3 className="h-5 w-5" />
+                  Token Analytics
+                </CardTitle>
+              </CardHeader>
+              <CardContent>
+                <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-4 mb-6">
+                  <div className="bg-blue-50 p-4 rounded-lg">
+                    <div className="flex items-center gap-2 mb-2">
+                      <TrendingUp className="h-4 w-4 text-blue-600" />
+                      <span className="text-sm font-medium">24h Volume</span>
+                    </div>
+                    <p className="text-xl font-bold text-blue-600">$15,240</p>
+                    <p className="text-xs text-green-600">+12.5%</p>
+                  </div>
+                  <div className="bg-green-50 p-4 rounded-lg">
+                    <div className="flex items-center gap-2 mb-2">
+                      <Activity className="h-4 w-4 text-green-600" />
+                      <span className="text-sm font-medium">Active Holders</span>
+                    </div>
+                    <p className="text-xl font-bold text-green-600">1,234</p>
+                    <p className="text-xs text-green-600">+8.3%</p>
+                  </div>
+                  <div className="bg-purple-50 p-4 rounded-lg">
+                    <div className="flex items-center gap-2 mb-2">
+                      <Star className="h-4 w-4 text-purple-600" />
+                      <span className="text-sm font-medium">Staked Tokens</span>
+                    </div>
+                    <p className="text-xl font-bold text-purple-600">892K</p>
+                    <p className="text-xs text-purple-600">35.7% of supply</p>
+                  </div>
+                  <div className="bg-orange-50 p-4 rounded-lg">
+                    <div className="flex items-center gap-2 mb-2">
+                      <Flame className="h-4 w-4 text-orange-600" />
+                      <span className="text-sm font-medium">Burned Tokens</span>
+                    </div>
+                    <p className="text-xl font-bold text-orange-600">125K</p>
+                    <p className="text-xs text-orange-600">5% of supply</p>
+                  </div>
+                </div>
+              </CardContent>
+            </Card>
+
+            {/* Token Utility Settings */}
+            <Card className="border-2 border-black">
+              <CardHeader>
+                <CardTitle className="flex items-center gap-2">
+                  <Settings className="h-5 w-5" />
+                  Token Utility & Rewards
+                </CardTitle>
+              </CardHeader>
+              <CardContent className="space-y-4">
+                <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
+                  <div>
+                    <h4 className="font-semibold mb-3">Exclusive Benefits</h4>
+                    <div className="space-y-3">
+                      <div className="flex items-center justify-between p-3 bg-gray-50 rounded-lg">
+                        <div className="flex items-center gap-3">
+                          <Crown className="h-4 w-4 text-yellow-600" />
+                          <span className="text-sm">VIP Content Access</span>
+                        </div>
+                        <div className="flex items-center gap-2">
+                          <span className="text-xs text-gray-600">100 tokens</span>
+                          <Button size="sm" variant="outline" className="border-black h-6">Edit</Button>
+                        </div>
+                      </div>
+                      <div className="flex items-center justify-between p-3 bg-gray-50 rounded-lg">
+                        <div className="flex items-center gap-3">
+                          <Gift className="h-4 w-4 text-purple-600" />
+                          <span className="text-sm">Early Product Access</span>
+                        </div>
+                        <div className="flex items-center gap-2">
+                          <span className="text-xs text-gray-600">250 tokens</span>
+                          <Button size="sm" variant="outline" className="border-black h-6">Edit</Button>
+                        </div>
+                      </div>
+                      <div className="flex items-center justify-between p-3 bg-gray-50 rounded-lg">
+                        <div className="flex items-center gap-3">
+                          <Video className="h-4 w-4 text-blue-600" />
+                          <span className="text-sm">1-on-1 Styling Session</span>
+                        </div>
+                        <div className="flex items-center gap-2">
+                          <span className="text-xs text-gray-600">1,000 tokens</span>
+                          <Button size="sm" variant="outline" className="border-black h-6">Edit</Button>
+                        </div>
+                      </div>
+                    </div>
+                  </div>
+
+                  <div>
+                    <h4 className="font-semibold mb-3">Earning Opportunities</h4>
+                    <div className="space-y-3">
+                      <div className="flex items-center justify-between p-3 bg-gray-50 rounded-lg">
+                        <div className="flex items-center gap-3">
+                          <Heart className="h-4 w-4 text-red-600" />
+                          <span className="text-sm">Daily Check-in</span>
+                        </div>
+                        <div className="flex items-center gap-2">
+                          <span className="text-xs text-gray-600">+5 tokens</span>
+                          <Button size="sm" variant="outline" className="border-black h-6">Edit</Button>
+                        </div>
+                      </div>
+                      <div className="flex items-center justify-between p-3 bg-gray-50 rounded-lg">
+                        <div className="flex items-center gap-3">
+                          <Share2 className="h-4 w-4 text-green-600" />
+                          <span className="text-sm">Share Content</span>
+                        </div>
+                        <div className="flex items-center gap-2">
+                          <span className="text-xs text-gray-600">+15 tokens</span>
+                          <Button size="sm" variant="outline" className="border-black h-6">Edit</Button>
+                        </div>
+                      </div>
+                      <div className="flex items-center justify-between p-3 bg-gray-50 rounded-lg">
+                        <div className="flex items-center gap-3">
+                          <MessageCircle className="h-4 w-4 text-blue-600" />
+                          <span className="text-sm">Community Engagement</span>
+                        </div>
+                        <div className="flex items-center gap-2">
+                          <span className="text-xs text-gray-600">+25 tokens</span>
+                          <Button size="sm" variant="outline" className="border-black h-6">Edit</Button>
+                        </div>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+
+                <div className="flex gap-3 pt-4">
+                  <Button className="bg-black hover:bg-gray-800 text-white">
+                    <Plus className="h-4 w-4 mr-2" />
+                    Add New Reward
+                  </Button>
+                  <Button variant="outline" className="border-2 border-black">
+                    <RefreshCw className="h-4 w-4 mr-2" />
+                    Refresh Rates
+                  </Button>
+                </div>
+              </CardContent>
+            </Card>
+
+            {/* Recent Token Activity */}
+            <Card className="border-2 border-black">
+              <CardHeader>
+                <CardTitle className="flex items-center gap-2">
+                  <Clock className="h-5 w-5" />
+                  Recent Token Activity
+                </CardTitle>
+              </CardHeader>
+              <CardContent>
+                <div className="space-y-3">
+                  <div className="flex items-center justify-between p-3 bg-green-50 rounded-lg">
+                    <div className="flex items-center gap-3">
+                      <div className="w-8 h-8 bg-green-500 rounded-full flex items-center justify-center text-white text-xs font-bold">
+                        +
+                      </div>
+                      <div>
+                        <p className="text-sm font-medium">Token Purchase</p>
+                        <p className="text-xs text-gray-600">@fashionlover bought 500 EMMA tokens</p>
+                      </div>
+                    </div>
+                    <div className="text-right">
+                      <p className="text-sm font-medium text-green-600">+$340</p>
+                      <p className="text-xs text-gray-500">2 min ago</p>
+                    </div>
+                  </div>
+
+                  <div className="flex items-center justify-between p-3 bg-blue-50 rounded-lg">
+                    <div className="flex items-center gap-3">
+                      <div className="w-8 h-8 bg-blue-500 rounded-full flex items-center justify-center text-white text-xs font-bold">
+                        S
+                      </div>
+                      <div>
+                        <p className="text-sm font-medium">Token Staking</p>
+                        <p className="text-xs text-gray-600">@stylist_pro staked 1,000 tokens</p>
+                      </div>
+                    </div>
+                    <div className="text-right">
+                      <p className="text-sm font-medium text-blue-600">1,000 tokens</p>
+                      <p className="text-xs text-gray-500">15 min ago</p>
+                    </div>
+                  </div>
+
+                  <div className="flex items-center justify-between p-3 bg-purple-50 rounded-lg">
+                    <div className="flex items-center gap-3">
+                      <div className="w-8 h-8 bg-purple-500 rounded-full flex items-center justify-center text-white text-xs font-bold">
+                        R
+                      </div>
+                      <div>
+                        <p className="text-sm font-medium">Reward Claimed</p>
+                        <p className="text-xs text-gray-600">@trendsetter redeemed VIP content access</p>
+                      </div>
+                    </div>
+                    <div className="text-right">
+                      <p className="text-sm font-medium text-purple-600">100 tokens</p>
+                      <p className="text-xs text-gray-500">1 hour ago</p>
+                    </div>
+                  </div>
+                </div>
+
+                <Button variant="outline" className="w-full mt-4 border-2 border-black">
+                  <Eye className="h-4 w-4 mr-2" />
+                  View All Activity
+                </Button>
+              </CardContent>
+            </Card>
+          </div>
+        </DialogContent>
+      </Dialog>
     </div>
   );
 }
