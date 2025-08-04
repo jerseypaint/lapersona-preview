@@ -378,6 +378,17 @@ export default function MyCreatorProfile() {
       shares: 45,
       saves: 234,
       timestamp: "5 hours ago"
+    },
+    {
+      id: 3,
+      type: "photo",
+      content: "Styling this vintage Hermès piece with modern accessories - the perfect blend of classic and contemporary fashion ✨",
+      media: ["/api/placeholder/400/400"],
+      likes: 18567,
+      comments: 892,
+      shares: 234,
+      saves: 1456,
+      timestamp: "8 hours ago"
     }
   ];
 
