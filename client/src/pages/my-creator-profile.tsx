@@ -722,7 +722,7 @@ export default function MyCreatorProfile() {
                           </div>
                         </div>
                         <div className="absolute top-3 right-3">
-                          <div className="bg-purple-500 text-white text-xs px-2 py-1 rounded-full font-medium">
+                          <div className="bg-black text-white text-xs px-2 py-1 rounded-full font-medium">
                             NFT
                           </div>
                         </div>
