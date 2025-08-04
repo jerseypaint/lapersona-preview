@@ -48,6 +48,8 @@ export default function MyCreatorProfile() {
   const [showDonateDialog, setShowDonateDialog] = useState(false);
   const [showLiveStreamDialog, setShowLiveStreamDialog] = useState(false);
   const [showTokenManagement, setShowTokenManagement] = useState(false);
+  const [showJoinChallenge, setShowJoinChallenge] = useState(false);
+  const [selectedChallenge, setSelectedChallenge] = useState(null);
   const [profileData, setProfileData] = useState({
     displayName: "Your Creator Profile",
     username: "@yourhandle",
@@ -979,7 +981,14 @@ export default function MyCreatorProfile() {
                         </div>
                         <div className="text-center">
                           <p className="text-sm text-gray-600 mb-2">Ends in {challenge.timeLeft}</p>
-                          <Button className="w-full bg-yellow-500 hover:bg-yellow-600 text-white" size="sm">
+                          <Button 
+                            onClick={() => {
+                              setSelectedChallenge(challenge);
+                              setShowJoinChallenge(true);
+                            }}
+                            className="w-full bg-black hover:bg-gray-800 text-white" 
+                            size="sm"
+                          >
                             Join Challenge
                           </Button>
                         </div>
@@ -5305,6 +5314,232 @@ export default function MyCreatorProfile() {
               </CardContent>
             </Card>
           </div>
+        </DialogContent>
+      </Dialog>
+
+      {/* Join Challenge Dialog */}
+      <Dialog open={showJoinChallenge} onOpenChange={setShowJoinChallenge}>
+        <DialogContent className="bg-white border-2 border-black max-w-2xl">
+          <DialogHeader>
+            <DialogTitle className="text-2xl font-bold flex items-center gap-3">
+              <div className="p-2 bg-black rounded-lg">
+                <Trophy className="h-6 w-6 text-white" />
+              </div>
+              Join Challenge
+            </DialogTitle>
+          </DialogHeader>
+
+          {selectedChallenge && (
+            <div className="space-y-6 mt-6">
+              {/* Challenge Overview */}
+              <div className="bg-gradient-to-r from-yellow-50 to-orange-50 p-6 rounded-xl border border-yellow-200">
+                <div className="flex items-start gap-4">
+                  <div className="p-3 bg-yellow-500 rounded-lg">
+                    <Trophy className="h-6 w-6 text-white" />
+                  </div>
+                  <div className="flex-1">
+                    <h3 className="text-xl font-bold mb-2">{selectedChallenge.title}</h3>
+                    <p className="text-gray-700 mb-4">{selectedChallenge.description}</p>
+                    <div className="grid grid-cols-3 gap-4">
+                      <div className="text-center">
+                        <p className="text-2xl font-bold text-yellow-600">{selectedChallenge.reward}</p>
+                        <p className="text-sm text-gray-600">Prize Pool</p>
+                      </div>
+                      <div className="text-center">
+                        <p className="text-2xl font-bold text-black">{selectedChallenge.participants}</p>
+                        <p className="text-sm text-gray-600">Participants</p>
+                      </div>
+                      <div className="text-center">
+                        <p className="text-2xl font-bold text-red-600">{selectedChallenge.timeLeft}</p>
+                        <p className="text-sm text-gray-600">Time Left</p>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+              </div>
+
+              {/* Challenge Rules */}
+              <Card className="border-2 border-black">
+                <CardHeader>
+                  <CardTitle className="flex items-center gap-2">
+                    <FileText className="h-5 w-5" />
+                    Challenge Rules & Requirements
+                  </CardTitle>
+                </CardHeader>
+                <CardContent className="space-y-4">
+                  <div className="space-y-3">
+                    <div className="flex items-start gap-3 p-3 bg-blue-50 rounded-lg">
+                      <Check className="h-5 w-5 text-blue-600 mt-0.5" />
+                      <div>
+                        <p className="font-medium text-blue-900">Content Creation</p>
+                        <p className="text-sm text-blue-700">Create at least 3 original fashion posts showcasing the theme</p>
+                      </div>
+                    </div>
+                    <div className="flex items-start gap-3 p-3 bg-green-50 rounded-lg">
+                      <Check className="h-5 w-5 text-green-600 mt-0.5" />
+                      <div>
+                        <p className="font-medium text-green-900">Community Engagement</p>
+                        <p className="text-sm text-green-700">Get minimum 100 likes and 20 comments on your submissions</p>
+                      </div>
+                    </div>
+                    <div className="flex items-start gap-3 p-3 bg-purple-50 rounded-lg">
+                      <Check className="h-5 w-5 text-purple-600 mt-0.5" />
+                      <div>
+                        <p className="font-medium text-purple-900">Use Challenge Hashtag</p>
+                        <p className="text-sm text-purple-700">Include #EmmaStyleChallenge in all your posts</p>
+                      </div>
+                    </div>
+                    <div className="flex items-start gap-3 p-3 bg-orange-50 rounded-lg">
+                      <Clock className="h-5 w-5 text-orange-600 mt-0.5" />
+                      <div>
+                        <p className="font-medium text-orange-900">Submission Deadline</p>
+                        <p className="text-sm text-orange-700">All entries must be submitted before the challenge ends</p>
+                      </div>
+                    </div>
+                  </div>
+                </CardContent>
+              </Card>
+
+              {/* Participation Form */}
+              <Card className="border-2 border-black">
+                <CardHeader>
+                  <CardTitle className="flex items-center gap-2">
+                    <User className="h-5 w-5" />
+                    Join the Challenge
+                  </CardTitle>
+                </CardHeader>
+                <CardContent className="space-y-4">
+                  <div>
+                    <Label>Your Challenge Goal (Optional)</Label>
+                    <Textarea 
+                      placeholder="Share what you hope to achieve in this challenge..." 
+                      className="border-2 border-black"
+                    />
+                  </div>
+                  <div>
+                    <Label>Instagram Handle</Label>
+                    <Input 
+                      placeholder="@your_instagram_handle" 
+                      className="border-2 border-black"
+                    />
+                  </div>
+                  <div>
+                    <Label>TikTok Handle (Optional)</Label>
+                    <Input 
+                      placeholder="@your_tiktok_handle" 
+                      className="border-2 border-black"
+                    />
+                  </div>
+                  
+                  {/* Challenge Perks */}
+                  <div className="bg-gray-50 p-4 rounded-lg">
+                    <h4 className="font-semibold mb-3">What You'll Get:</h4>
+                    <div className="space-y-2">
+                      <div className="flex items-center gap-3">
+                        <Crown className="h-4 w-4 text-yellow-600" />
+                        <span className="text-sm">Exclusive challenge badge on your profile</span>
+                      </div>
+                      <div className="flex items-center gap-3">
+                        <Star className="h-4 w-4 text-yellow-600" />
+                        <span className="text-sm">Featured in Emma's story highlights</span>
+                      </div>
+                      <div className="flex items-center gap-3">
+                        <Gift className="h-4 w-4 text-purple-600" />
+                        <span className="text-sm">Early access to new collections</span>
+                      </div>
+                      <div className="flex items-center gap-3">
+                        <Users className="h-4 w-4 text-blue-600" />
+                        <span className="text-sm">Entry to exclusive creator community</span>
+                      </div>
+                    </div>
+                  </div>
+
+                  {/* Agreement */}
+                  <div className="bg-blue-50 p-4 rounded-lg border border-blue-200">
+                    <div className="flex items-start gap-3">
+                      <AlertCircle className="h-5 w-5 text-blue-600 mt-0.5" />
+                      <div>
+                        <h4 className="font-medium text-blue-900 mb-2">Challenge Agreement</h4>
+                        <p className="text-sm text-blue-700">
+                          By joining this challenge, you agree to follow the community guidelines and submit original content. 
+                          Winners will be selected based on creativity, engagement, and adherence to challenge rules.
+                        </p>
+                      </div>
+                    </div>
+                  </div>
+
+                  <div className="flex gap-3 pt-4">
+                    <Button 
+                      className="flex-1 bg-black hover:bg-gray-800 text-white"
+                      onClick={() => {
+                        toast({
+                          title: "Challenge Joined!",
+                          description: `You've successfully joined "${selectedChallenge.title}". Good luck!`,
+                        });
+                        setShowJoinChallenge(false);
+                      }}
+                    >
+                      <Trophy className="h-4 w-4 mr-2" />
+                      Join Challenge
+                    </Button>
+                    <Button 
+                      variant="outline" 
+                      className="border-2 border-black"
+                      onClick={() => setShowJoinChallenge(false)}
+                    >
+                      Cancel
+                    </Button>
+                  </div>
+                </CardContent>
+              </Card>
+
+              {/* Recent Participants */}
+              <Card className="border-2 border-black">
+                <CardHeader>
+                  <CardTitle className="flex items-center gap-2">
+                    <Users className="h-5 w-5" />
+                    Recent Participants
+                  </CardTitle>
+                </CardHeader>
+                <CardContent>
+                  <div className="space-y-3">
+                    <div className="flex items-center gap-3 p-3 bg-gray-50 rounded-lg">
+                      <div className="w-10 h-10 bg-purple-500 rounded-full flex items-center justify-center text-white font-bold">
+                        S
+                      </div>
+                      <div className="flex-1">
+                        <p className="font-medium">@stylista_maya</p>
+                        <p className="text-sm text-gray-600">Joined 2 hours ago</p>
+                      </div>
+                      <Badge className="bg-green-100 text-green-800">Active</Badge>
+                    </div>
+
+                    <div className="flex items-center gap-3 p-3 bg-gray-50 rounded-lg">
+                      <div className="w-10 h-10 bg-blue-500 rounded-full flex items-center justify-center text-white font-bold">
+                        F
+                      </div>
+                      <div className="flex-1">
+                        <p className="font-medium">@fashion_forward_alex</p>
+                        <p className="text-sm text-gray-600">Joined 5 hours ago</p>
+                      </div>
+                      <Badge className="bg-yellow-100 text-yellow-800">1 Post</Badge>
+                    </div>
+
+                    <div className="flex items-center gap-3 p-3 bg-gray-50 rounded-lg">
+                      <div className="w-10 h-10 bg-green-500 rounded-full flex items-center justify-center text-white font-bold">
+                        T
+                      </div>
+                      <div className="flex-1">
+                        <p className="font-medium">@trendsetter_jamie</p>
+                        <p className="text-sm text-gray-600">Joined yesterday</p>
+                      </div>
+                      <Badge className="bg-purple-100 text-purple-800">3 Posts</Badge>
+                    </div>
+                  </div>
+                </CardContent>
+              </Card>
+            </div>
+          )}
         </DialogContent>
       </Dialog>
     </div>
