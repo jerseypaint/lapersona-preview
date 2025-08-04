@@ -1601,7 +1601,7 @@ export default function MyCreatorProfile() {
                         </div>
                         <div className="text-center">
                           <p className="text-sm text-gray-600 mb-3">Category: {charity.category}</p>
-                          <Button className="w-full bg-pink-600 hover:bg-pink-700 text-white" size="sm">
+                          <Button className="w-full bg-black hover:bg-gray-800 text-white" size="sm">
                             Donate Now
                           </Button>
                         </div>
