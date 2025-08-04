@@ -180,7 +180,7 @@ function Router() {
           <Route path="/fashion-history-timeline" component={FashionHistoryTimeline} />
           <Route path="/live-style-sessions" component={LiveStyleSessions} />
           <Route path="/wholesale-ordering" component={WholesaleOrdering} />
-          <Route path="/fashion-crystal-ball" component={FashionCrystalBall} />
+          <Route path="/future-trends" component={FashionCrystalBall} />
           <Route path="/brand-creator-marketplace" component={BrandCreatorMarketplace} />
           <Route path="/story-commerce" component={StoryCommerce} />
           <Route path="/creator-rewards-platform" component={CreatorRewardsPlatform} />

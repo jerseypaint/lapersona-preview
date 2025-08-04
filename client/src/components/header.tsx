@@ -38,7 +38,7 @@ export default function Header({ onSearch }: HeaderProps) {
   const navigationCategories = {
     "AI & Tech": [
       { name: "AI Styling Assistant", path: "/ai-styling" },
-      { name: "Future Trends", path: "/fashion-crystal-ball" },
+      { name: "Future Trends", path: "/future-trends" },
       { name: "Story Commerce", path: "/story-commerce" },
       { name: "Social Analysis", path: "/celebrity-social-analysis" },
       { name: "Celebrity Scanner", path: "/celebrity-outfit-scanner" },
