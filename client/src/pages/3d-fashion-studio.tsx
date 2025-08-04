@@ -2365,11 +2365,12 @@ export default function ThreeDFashionStudio() {
                     <span className="text-xs font-medium">QA Suite</span>
                   </div>
                   <div 
-                    className="h-20 flex flex-col items-center justify-center border border-gray-300 rounded-lg hover:border-black hover:bg-gray-50 cursor-pointer transition-colors"
-                    onMouseDown={() => toast({
-                      title: "LAPERSONA Sustainability Tracker",
-                      description: "Environmental impact analysis with carbon footprint calculation, sustainable material recommendations, and circular design principles."
-                    })}
+                    className="h-20 flex flex-col items-center justify-center border-2 border-gray-300 rounded-lg hover:border-black hover:bg-gray-50 cursor-pointer transition-colors"
+                    onClick={(e) => {
+                      console.log("Sustainability button clicked!");
+                      e.preventDefault();
+                      setShowSustainabilityDetails(!showSustainabilityDetails);
+                    }}
                     role="button"
                     tabIndex={0}
                   >
@@ -3067,6 +3068,149 @@ export default function ThreeDFashionStudio() {
                       </Button>
                       <Button variant="outline" className="flex-1 border-green-400 text-green-600 hover:bg-green-50 text-xs py-1.5 px-2">
                         Save Protocol
+                      </Button>
+                    </div>
+                  </div>
+                )}
+
+                {/* Sustainability Details Panel */}
+                {showSustainabilityDetails && (
+                  <div className="mt-4 p-6 border-4 border-emerald-400 rounded-lg bg-emerald-50 shadow-2xl">
+                    <div className="flex justify-between items-center mb-4">
+                      <h3 className="text-xl font-bold text-black">🌱 LAPERSONA Sustainability Tracker</h3>
+                      <button 
+                        onClick={() => setShowSustainabilityDetails(false)}
+                        className="p-2 hover:bg-emerald-100 rounded-full border border-emerald-400"
+                      >
+                        <X className="h-5 w-5" />
+                      </button>
+                    </div>
+                    <p className="text-sm text-gray-700 mb-6">
+                      Environmental impact analysis with carbon footprint calculation, sustainable material recommendations, circular design principles, and comprehensive lifecycle assessment for eco-conscious fashion production.
+                    </p>
+                    
+                    <div className="grid md:grid-cols-2 gap-6">
+                      {/* Environmental Impact */}
+                      <div className="space-y-4">
+                        <h4 className="font-semibold text-black mb-3">Environmental Impact Analysis</h4>
+                        <div className="space-y-3">
+                          <div className="p-3 border border-emerald-300 rounded-lg bg-white">
+                            <label className="block text-sm font-medium mb-1">Carbon Footprint</label>
+                            <select className="w-full p-2 border border-gray-200 rounded text-sm">
+                              <option>Full Lifecycle Assessment</option>
+                              <option>Production Phase Only</option>
+                              <option>Transportation Analysis</option>
+                              <option>Usage Phase Impact</option>
+                              <option>End-of-Life Analysis</option>
+                              <option>Supply Chain Mapping</option>
+                            </select>
+                          </div>
+                          <div className="p-3 border border-emerald-300 rounded-lg bg-white">
+                            <label className="block text-sm font-medium mb-1">Water Usage</label>
+                            <select className="w-full p-2 border border-gray-200 rounded text-sm">
+                              <option>Total Water Footprint</option>
+                              <option>Blue Water Usage</option>
+                              <option>Grey Water Impact</option>
+                              <option>Green Water Analysis</option>
+                              <option>Water Efficiency Score</option>
+                              <option>Regional Water Stress</option>
+                            </select>
+                          </div>
+                          <div className="p-3 border border-emerald-300 rounded-lg bg-white">
+                            <label className="block text-sm font-medium mb-1">Chemical Impact</label>
+                            <select className="w-full p-2 border border-gray-200 rounded text-sm">
+                              <option>Chemical Safety Score</option>
+                              <option>Toxic Substance Analysis</option>
+                              <option>Biodegradability Test</option>
+                              <option>Eco-toxicity Assessment</option>
+                              <option>Chemical Reduction Plan</option>
+                              <option>Green Chemistry Options</option>
+                            </select>
+                          </div>
+                        </div>
+                      </div>
+                      
+                      {/* Sustainable Materials */}
+                      <div className="space-y-4">
+                        <h4 className="font-semibold text-black mb-3">Sustainable Materials</h4>
+                        <div className="space-y-3">
+                          <div className="p-3 border border-emerald-300 rounded-lg bg-white">
+                            <label className="block text-sm font-medium mb-1">Material Source</label>
+                            <select className="w-full p-2 border border-gray-200 rounded text-sm">
+                              <option>Recycled Fibers</option>
+                              <option>Organic Materials</option>
+                              <option>Bio-based Synthetics</option>
+                              <option>Renewable Resources</option>
+                              <option>Deadstock Fabrics</option>
+                              <option>Circular Economy</option>
+                            </select>
+                          </div>
+                          <div className="p-3 border border-emerald-300 rounded-lg bg-white">
+                            <label className="block text-sm font-medium mb-1">Certification Level</label>
+                            <select className="w-full p-2 border border-gray-200 rounded text-sm">
+                              <option>GOTS Certified</option>
+                              <option>OEKO-TEX Standard</option>
+                              <option>Cradle to Cradle</option>
+                              <option>Bluesign Approved</option>
+                              <option>GRS Certified</option>
+                              <option>Multiple Standards</option>
+                            </select>
+                          </div>
+                          <div className="p-3 border border-emerald-300 rounded-lg bg-white">
+                            <label className="block text-sm font-medium mb-1">Circular Design</label>
+                            <select className="w-full p-2 border border-gray-200 rounded text-sm">
+                              <option>Design for Disassembly</option>
+                              <option>Mono-material Design</option>
+                              <option>Recyclable Components</option>
+                              <option>Biodegradable Elements</option>
+                              <option>Repair & Refurbish</option>
+                              <option>Closed Loop System</option>
+                            </select>
+                          </div>
+                        </div>
+                      </div>
+                    </div>
+                    
+                    <div className="mt-6 grid md:grid-cols-3 gap-4">
+                      <div className="p-3 border border-emerald-300 rounded-lg bg-white">
+                        <label className="block text-sm font-medium mb-1">Sustainability Score</label>
+                        <input type="range" className="w-full" min="0" max="100" defaultValue="78" />
+                        <div className="text-xs text-gray-600 mt-1">78% Sustainable</div>
+                      </div>
+                      <div className="p-3 border border-emerald-300 rounded-lg bg-white">
+                        <label className="block text-sm font-medium mb-1">Carbon Reduction</label>
+                        <input type="range" className="w-full" min="0" max="100" defaultValue="65" />
+                        <div className="text-xs text-gray-600 mt-1">65% CO₂ Reduction</div>
+                      </div>
+                      <div className="p-3 border border-emerald-300 rounded-lg bg-white">
+                        <label className="block text-sm font-medium mb-1">Circularity Index</label>
+                        <input type="range" className="w-full" min="0" max="100" defaultValue="82" />
+                        <div className="text-xs text-gray-600 mt-1">82% Circular</div>
+                      </div>
+                    </div>
+                    
+                    <div className="mt-6 p-4 bg-white rounded-lg border border-emerald-300">
+                      <h5 className="font-semibold mb-2">Environmental Impact Assessment:</h5>
+                      <div className="grid grid-cols-2 md:grid-cols-4 gap-4 text-sm text-gray-600">
+                        <div><strong>Carbon Footprint:</strong> 2.1 kg CO₂e</div>
+                        <div><strong>Water Usage:</strong> 1,850L saved</div>
+                        <div><strong>Waste Reduction:</strong> 85%</div>
+                        <div><strong>Eco Rating:</strong> A+ Grade</div>
+                      </div>
+                      <div className="mt-3 p-2 bg-emerald-100 rounded text-xs text-gray-600">
+                        <strong>Sustainability Summary:</strong> Excellent environmental performance with 65% carbon reduction vs. conventional methods. Sustainable material choices and circular design principles implemented. Recommend exploring bio-based dyes for further improvement.
+                      </div>
+                    </div>
+                    
+                    <div className="mt-6 flex flex-col sm:flex-row gap-1">
+                      <Button className="flex-1 bg-emerald-600 text-white hover:bg-emerald-700 text-xs py-1.5 px-2">
+                        Analyze Impact
+                      </Button>
+                      <Button variant="outline" className="flex-1 border-emerald-400 text-emerald-600 hover:bg-emerald-50 text-xs py-1.5 px-2">
+                        Export Report
+                      </Button>
+                      <Button variant="outline" className="flex-1 border-emerald-400 text-emerald-600 hover:bg-emerald-50 text-xs py-1.5 px-2">
+                        Save Assessment
                       </Button>
                     </div>
                   </div>
