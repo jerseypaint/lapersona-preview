@@ -50,6 +50,7 @@ export default function MyCreatorProfile() {
   const [showTokenManagement, setShowTokenManagement] = useState(false);
   const [showJoinChallenge, setShowJoinChallenge] = useState(false);
   const [selectedChallenge, setSelectedChallenge] = useState(null);
+  const [showCreateRoom, setShowCreateRoom] = useState(false);
   const [profileData, setProfileData] = useState({
     displayName: "Your Creator Profile",
     username: "@yourhandle",
@@ -1035,11 +1036,8 @@ export default function MyCreatorProfile() {
                       ))}
                     </div>
                     <Button 
-                      onClick={() => {
-                        setCreateType("chatroom");
-                        setShowCreateDialog(true);
-                      }}
-                      className="w-full mt-4 bg-blue-600 hover:bg-blue-700 text-white" 
+                      onClick={() => setShowCreateRoom(true)}
+                      className="w-full mt-4 bg-black hover:bg-gray-800 text-white" 
                       size="sm"
                     >
                       <Plus className="h-4 w-4 mr-2" />
@@ -5540,6 +5538,433 @@ export default function MyCreatorProfile() {
               </Card>
             </div>
           )}
+        </DialogContent>
+      </Dialog>
+
+      {/* Create Room Dialog */}
+      <Dialog open={showCreateRoom} onOpenChange={setShowCreateRoom}>
+        <DialogContent className="bg-white border-2 border-black max-w-3xl max-h-[90vh] overflow-y-auto">
+          <DialogHeader>
+            <DialogTitle className="text-2xl font-bold flex items-center gap-3">
+              <div className="p-2 bg-black rounded-lg">
+                <Users className="h-6 w-6 text-white" />
+              </div>
+              Create Chat Room
+            </DialogTitle>
+          </DialogHeader>
+
+          <div className="space-y-6 mt-6">
+            {/* Room Type Selection */}
+            <Card className="border-2 border-black">
+              <CardHeader>
+                <CardTitle className="flex items-center gap-2">
+                  <Settings className="h-5 w-5" />
+                  Room Type & Settings
+                </CardTitle>
+              </CardHeader>
+              <CardContent className="space-y-4">
+                <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
+                  <div className="border-2 border-blue-500 bg-blue-50 p-4 rounded-lg cursor-pointer hover:bg-blue-100 transition-colors">
+                    <div className="flex items-center gap-3 mb-2">
+                      <Users className="h-5 w-5 text-blue-600" />
+                      <h3 className="font-semibold text-blue-900">General Chat</h3>
+                    </div>
+                    <p className="text-sm text-blue-700">Open conversation for all topics</p>
+                    <Badge className="mt-2 bg-blue-500 text-white">Most Popular</Badge>
+                  </div>
+
+                  <div className="border-2 border-gray-300 hover:border-purple-500 bg-gray-50 hover:bg-purple-50 p-4 rounded-lg cursor-pointer transition-colors">
+                    <div className="flex items-center gap-3 mb-2">
+                      <Crown className="h-5 w-5 text-purple-600" />
+                      <h3 className="font-semibold">VIP Lounge</h3>
+                    </div>
+                    <p className="text-sm text-gray-700">Exclusive access for premium supporters</p>
+                    <Badge className="mt-2 bg-purple-500 text-white">Premium</Badge>
+                  </div>
+
+                  <div className="border-2 border-gray-300 hover:border-green-500 bg-gray-50 hover:bg-green-50 p-4 rounded-lg cursor-pointer transition-colors">
+                    <div className="flex items-center gap-3 mb-2">
+                      <Zap className="h-5 w-5 text-green-600" />
+                      <h3 className="font-semibold">Live Event</h3>
+                    </div>
+                    <p className="text-sm text-gray-700">Real-time discussions during events</p>
+                    <Badge className="mt-2 bg-green-500 text-white">Event</Badge>
+                  </div>
+                </div>
+
+                <div className="space-y-4">
+                  <div>
+                    <Label className="text-base font-medium">Room Name</Label>
+                    <Input 
+                      placeholder="Enter a catchy room name..." 
+                      className="border-2 border-black mt-1"
+                    />
+                  </div>
+
+                  <div>
+                    <Label className="text-base font-medium">Description</Label>
+                    <Textarea 
+                      placeholder="What will people talk about in this room?" 
+                      className="border-2 border-black mt-1"
+                      rows={3}
+                    />
+                  </div>
+
+                  <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
+                    <div>
+                      <Label className="text-base font-medium">Room Category</Label>
+                      <select className="w-full mt-1 p-2 border-2 border-black rounded-md">
+                        <option>Fashion & Style</option>
+                        <option>Beauty & Makeup</option>
+                        <option>Shopping & Trends</option>
+                        <option>Celebrity Fashion</option>
+                        <option>Vintage & Thrift</option>
+                        <option>Sustainable Fashion</option>
+                        <option>General Discussion</option>
+                      </select>
+                    </div>
+
+                    <div>
+                      <Label className="text-base font-medium">Max Members</Label>
+                      <select className="w-full mt-1 p-2 border-2 border-black rounded-md">
+                        <option>50 members</option>
+                        <option>100 members</option>
+                        <option>250 members</option>
+                        <option>500 members</option>
+                        <option>1000 members</option>
+                        <option>Unlimited</option>
+                      </select>
+                    </div>
+                  </div>
+                </div>
+              </CardContent>
+            </Card>
+
+            {/* Privacy & Access Controls */}
+            <Card className="border-2 border-black">
+              <CardHeader>
+                <CardTitle className="flex items-center gap-2">
+                  <Shield className="h-5 w-5" />
+                  Privacy & Access Controls
+                </CardTitle>
+              </CardHeader>
+              <CardContent className="space-y-4">
+                <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
+                  <div className="space-y-4">
+                    <h4 className="font-medium">Room Visibility</h4>
+                    <div className="space-y-3">
+                      <div className="flex items-center gap-3 p-3 border-2 border-green-500 bg-green-50 rounded-lg">
+                        <input type="radio" name="visibility" className="w-4 h-4" defaultChecked />
+                        <div>
+                          <p className="font-medium text-green-900">Public</p>
+                          <p className="text-sm text-green-700">Anyone can find and join</p>
+                        </div>
+                      </div>
+                      <div className="flex items-center gap-3 p-3 border border-gray-300 bg-gray-50 rounded-lg">
+                        <input type="radio" name="visibility" className="w-4 h-4" />
+                        <div>
+                          <p className="font-medium">Invite Only</p>
+                          <p className="text-sm text-gray-600">Members need an invitation</p>
+                        </div>
+                      </div>
+                      <div className="flex items-center gap-3 p-3 border border-gray-300 bg-gray-50 rounded-lg">
+                        <input type="radio" name="visibility" className="w-4 h-4" />
+                        <div>
+                          <p className="font-medium">Supporters Only</p>
+                          <p className="text-sm text-gray-600">Only paying supporters can join</p>
+                        </div>
+                      </div>
+                    </div>
+                  </div>
+
+                  <div className="space-y-4">
+                    <h4 className="font-medium">Moderation Settings</h4>
+                    <div className="space-y-3">
+                      <div className="flex items-center justify-between p-3 bg-gray-50 rounded-lg">
+                        <div>
+                          <p className="font-medium">Auto-moderation</p>
+                          <p className="text-sm text-gray-600">AI filters inappropriate content</p>
+                        </div>
+                        <input type="checkbox" className="w-4 h-4" defaultChecked />
+                      </div>
+                      <div className="flex items-center justify-between p-3 bg-gray-50 rounded-lg">
+                        <div>
+                          <p className="font-medium">Message approval</p>
+                          <p className="text-sm text-gray-600">Review messages before posting</p>
+                        </div>
+                        <input type="checkbox" className="w-4 h-4" />
+                      </div>
+                      <div className="flex items-center justify-between p-3 bg-gray-50 rounded-lg">
+                        <div>
+                          <p className="font-medium">Slow mode</p>
+                          <p className="text-sm text-gray-600">Limit message frequency</p>
+                        </div>
+                        <input type="checkbox" className="w-4 h-4" />
+                      </div>
+                    </div>
+                  </div>
+                </div>
+              </CardContent>
+            </Card>
+
+            {/* Features & Capabilities */}
+            <Card className="border-2 border-black">
+              <CardHeader>
+                <CardTitle className="flex items-center gap-2">
+                  <Zap className="h-5 w-5" />
+                  Room Features
+                </CardTitle>
+              </CardHeader>
+              <CardContent>
+                <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4">
+                  <div className="flex items-start gap-3 p-3 border border-gray-300 rounded-lg hover:border-blue-500 hover:bg-blue-50 transition-colors">
+                    <input type="checkbox" className="w-4 h-4 mt-1" defaultChecked />
+                    <div>
+                      <div className="flex items-center gap-2 mb-1">
+                        <Camera className="h-4 w-4 text-blue-600" />
+                        <p className="font-medium">Photo Sharing</p>
+                      </div>
+                      <p className="text-sm text-gray-600">Members can share outfit photos</p>
+                    </div>
+                  </div>
+
+                  <div className="flex items-start gap-3 p-3 border border-gray-300 rounded-lg hover:border-purple-500 hover:bg-purple-50 transition-colors">
+                    <input type="checkbox" className="w-4 h-4 mt-1" />
+                    <div>
+                      <div className="flex items-center gap-2 mb-1">
+                        <Video className="h-4 w-4 text-purple-600" />
+                        <p className="font-medium">Video Calls</p>
+                      </div>
+                      <p className="text-sm text-gray-600">Enable group video chats</p>
+                    </div>
+                  </div>
+
+                  <div className="flex items-start gap-3 p-3 border border-gray-300 rounded-lg hover:border-green-500 hover:bg-green-50 transition-colors">
+                    <input type="checkbox" className="w-4 h-4 mt-1" defaultChecked />
+                    <div>
+                      <div className="flex items-center gap-2 mb-1">
+                        <BarChart3 className="h-4 w-4 text-green-600" />
+                        <p className="font-medium">Polls & Voting</p>
+                      </div>
+                      <p className="text-sm text-gray-600">Create interactive polls</p>
+                    </div>
+                  </div>
+
+                  <div className="flex items-start gap-3 p-3 border border-gray-300 rounded-lg hover:border-yellow-500 hover:bg-yellow-50 transition-colors">
+                    <input type="checkbox" className="w-4 h-4 mt-1" />
+                    <div>
+                      <div className="flex items-center gap-2 mb-1">
+                        <Gift className="h-4 w-4 text-yellow-600" />
+                        <p className="font-medium">Gift Drops</p>
+                      </div>
+                      <p className="text-sm text-gray-600">Send surprise gifts to members</p>
+                    </div>
+                  </div>
+
+                  <div className="flex items-start gap-3 p-3 border border-gray-300 rounded-lg hover:border-red-500 hover:bg-red-50 transition-colors">
+                    <input type="checkbox" className="w-4 h-4 mt-1" defaultChecked />
+                    <div>
+                      <div className="flex items-center gap-2 mb-1">
+                        <Mic className="h-4 w-4 text-red-600" />
+                        <p className="font-medium">Voice Messages</p>
+                      </div>
+                      <p className="text-sm text-gray-600">Allow audio message sharing</p>
+                    </div>
+                  </div>
+
+                  <div className="flex items-start gap-3 p-3 border border-gray-300 rounded-lg hover:border-indigo-500 hover:bg-indigo-50 transition-colors">
+                    <input type="checkbox" className="w-4 h-4 mt-1" />
+                    <div>
+                      <div className="flex items-center gap-2 mb-1">
+                        <Star className="h-4 w-4 text-indigo-600" />
+                        <p className="font-medium">Reactions</p>
+                      </div>
+                      <p className="text-sm text-gray-600">Enhanced emoji reactions</p>
+                    </div>
+                  </div>
+                </div>
+              </CardContent>
+            </Card>
+
+            {/* Room Rules & Guidelines */}
+            <Card className="border-2 border-black">
+              <CardHeader>
+                <CardTitle className="flex items-center gap-2">
+                  <FileText className="h-5 w-5" />
+                  Room Rules & Guidelines
+                </CardTitle>
+              </CardHeader>
+              <CardContent className="space-y-4">
+                <div>
+                  <Label className="text-base font-medium">Custom Rules (Optional)</Label>
+                  <Textarea 
+                    placeholder="Add specific rules for your room members to follow..." 
+                    className="border-2 border-black mt-1"
+                    rows={4}
+                  />
+                </div>
+
+                <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
+                  <div className="space-y-3">
+                    <h4 className="font-medium">Suggested Rules</h4>
+                    <div className="space-y-2">
+                      <div className="flex items-center gap-2">
+                        <input type="checkbox" className="w-4 h-4" defaultChecked />
+                        <span className="text-sm">Be respectful to all members</span>
+                      </div>
+                      <div className="flex items-center gap-2">
+                        <input type="checkbox" className="w-4 h-4" defaultChecked />
+                        <span className="text-sm">No spam or self-promotion</span>
+                      </div>
+                      <div className="flex items-center gap-2">
+                        <input type="checkbox" className="w-4 h-4" defaultChecked />
+                        <span className="text-sm">Keep discussions on-topic</span>
+                      </div>
+                      <div className="flex items-center gap-2">
+                        <input type="checkbox" className="w-4 h-4" />
+                        <span className="text-sm">English only conversations</span>
+                      </div>
+                    </div>
+                  </div>
+
+                  <div className="space-y-3">
+                    <h4 className="font-medium">Content Guidelines</h4>
+                    <div className="space-y-2">
+                      <div className="flex items-center gap-2">
+                        <input type="checkbox" className="w-4 h-4" defaultChecked />
+                        <span className="text-sm">No inappropriate content</span>
+                      </div>
+                      <div className="flex items-center gap-2">
+                        <input type="checkbox" className="w-4 h-4" defaultChecked />
+                        <span className="text-sm">Respect intellectual property</span>
+                      </div>
+                      <div className="flex items-center gap-2">
+                        <input type="checkbox" className="w-4 h-4" />
+                        <span className="text-sm">No political discussions</span>
+                      </div>
+                      <div className="flex items-center gap-2">
+                        <input type="checkbox" className="w-4 h-4" />
+                        <span className="text-sm">Fashion-related content only</span>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+              </CardContent>
+            </Card>
+
+            {/* Welcome Message */}
+            <Card className="border-2 border-black">
+              <CardHeader>
+                <CardTitle className="flex items-center gap-2">
+                  <MessageCircle className="h-5 w-5" />
+                  Welcome Experience
+                </CardTitle>
+              </CardHeader>
+              <CardContent className="space-y-4">
+                <div>
+                  <Label className="text-base font-medium">Welcome Message</Label>
+                  <Textarea 
+                    placeholder="Write a warm welcome message for new members..." 
+                    className="border-2 border-black mt-1"
+                    rows={3}
+                    defaultValue="Welcome to the room! 👋 Feel free to introduce yourself and share your style inspiration. Let's create an amazing fashion community together!"
+                  />
+                </div>
+
+                <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
+                  <div className="space-y-3">
+                    <h4 className="font-medium">Onboarding Options</h4>
+                    <div className="space-y-2">
+                      <div className="flex items-center gap-2">
+                        <input type="checkbox" className="w-4 h-4" defaultChecked />
+                        <span className="text-sm">Show room tour for new members</span>
+                      </div>
+                      <div className="flex items-center gap-2">
+                        <input type="checkbox" className="w-4 h-4" defaultChecked />
+                        <span className="text-sm">Auto-introduce new joiners</span>
+                      </div>
+                      <div className="flex items-center gap-2">
+                        <input type="checkbox" className="w-4 h-4" />
+                        <span className="text-sm">Require introduction post</span>
+                      </div>
+                    </div>
+                  </div>
+
+                  <div className="space-y-3">
+                    <h4 className="font-medium">Member Roles</h4>
+                    <div className="space-y-2">
+                      <div className="flex items-center gap-2">
+                        <input type="checkbox" className="w-4 h-4" defaultChecked />
+                        <span className="text-sm">Auto-assign "New Member" badge</span>
+                      </div>
+                      <div className="flex items-center gap-2">
+                        <input type="checkbox" className="w-4 h-4" />
+                        <span className="text-sm">VIP roles for top supporters</span>
+                      </div>
+                      <div className="flex items-center gap-2">
+                        <input type="checkbox" className="w-4 h-4" />
+                        <span className="text-sm">Moderator recruitment</span>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+              </CardContent>
+            </Card>
+
+            {/* Action Buttons */}
+            <div className="flex gap-3 pt-4">
+              <Button 
+                className="flex-1 bg-black hover:bg-gray-800 text-white"
+                onClick={() => {
+                  toast({
+                    title: "Chat Room Created!",
+                    description: "Your new room is ready and members can start joining.",
+                  });
+                  setShowCreateRoom(false);
+                }}
+              >
+                <Users className="h-4 w-4 mr-2" />
+                Create Room
+              </Button>
+              <Button 
+                variant="outline" 
+                className="border-2 border-black"
+                onClick={() => setShowCreateRoom(false)}
+              >
+                Cancel
+              </Button>
+            </div>
+
+            {/* Quick Preview */}
+            <Card className="bg-gradient-to-r from-blue-50 to-purple-50 border-2 border-blue-200">
+              <CardHeader>
+                <CardTitle className="flex items-center gap-2 text-blue-900">
+                  <Eye className="h-5 w-5" />
+                  Room Preview
+                </CardTitle>
+              </CardHeader>
+              <CardContent>
+                <div className="bg-white p-4 rounded-lg border-2 border-blue-300">
+                  <div className="flex items-center gap-3 mb-3">
+                    <div className="w-12 h-12 bg-gradient-to-br from-blue-500 to-purple-600 rounded-lg flex items-center justify-center text-white font-bold">
+                      FC
+                    </div>
+                    <div>
+                      <h3 className="font-bold text-lg">Fashion Chat Room</h3>
+                      <p className="text-sm text-gray-600">0 members • Just created</p>
+                    </div>
+                    <Badge className="ml-auto bg-green-500 text-white">Public</Badge>
+                  </div>
+                  <p className="text-sm text-gray-700 mb-3">A place to discuss the latest fashion trends and share styling tips.</p>
+                  <div className="flex gap-2">
+                    <Badge variant="outline" className="text-xs">📸 Photos</Badge>
+                    <Badge variant="outline" className="text-xs">📊 Polls</Badge>
+                    <Badge variant="outline" className="text-xs">🎤 Voice</Badge>
+                  </div>
+                </div>
+              </CardContent>
+            </Card>
+          </div>
         </DialogContent>
       </Dialog>
     </div>
