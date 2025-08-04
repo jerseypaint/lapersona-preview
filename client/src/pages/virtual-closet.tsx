@@ -438,34 +438,36 @@ export default function VirtualCloset() {
                 </CardTitle>
               </CardHeader>
               <CardContent className="space-y-3">
-                <Button 
-                  className="w-full bg-black text-white hover:bg-gray-800"
-                  onClick={(e) => {
-                    e.preventDefault();
-                    e.stopPropagation();
+                <button 
+                  className="w-full bg-black text-white hover:bg-gray-800 px-4 py-2 rounded-md text-sm font-medium focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-gray-800 flex items-center justify-center"
+                  onClick={() => {
                     console.log("Scan & Add Item button clicked!");
                     toast({ title: "Sophia AI", description: "Analyzing your wardrobe for personalized style recommendations..." });
                   }}
                 >
                   <Camera className="h-4 w-4 mr-2" />
                   Scan & Add Item
-                </Button>
-                <Button 
-                  variant="outline" 
-                  className="w-full"
-                  onClick={() => toast({ title: "Outfit Generator", description: "Creating smart outfit combinations based on your preferences..." })}
+                </button>
+                <button 
+                  className="w-full px-4 py-2 border border-gray-300 rounded-md text-sm font-medium text-gray-700 bg-white hover:bg-gray-50 focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-black flex items-center justify-center"
+                  onClick={() => {
+                    console.log("Generate Outfits button clicked!");
+                    toast({ title: "Outfit Generator", description: "Creating smart outfit combinations based on your preferences..." });
+                  }}
                 >
                   <Palette className="h-4 w-4 mr-2" />
                   Generate Outfits
-                </Button>
-                <Button 
-                  variant="outline" 
-                  className="w-full"
-                  onClick={() => toast({ title: "Style Analysis", description: "Performing comprehensive style DNA analysis..." })}
+                </button>
+                <button 
+                  className="w-full px-4 py-2 border border-gray-300 rounded-md text-sm font-medium text-gray-700 bg-white hover:bg-gray-50 focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-black flex items-center justify-center"
+                  onClick={() => {
+                    console.log("Style Analysis button clicked!");
+                    toast({ title: "Style Analysis", description: "Performing comprehensive style DNA analysis..." });
+                  }}
                 >
                   <BarChart3 className="h-4 w-4 mr-2" />
                   Style Analysis
-                </Button>
+                </button>
               </CardContent>
             </Card>
 
@@ -753,32 +755,26 @@ export default function VirtualCloset() {
 
                         {/* Action Buttons */}
                         <div className="grid grid-cols-2 gap-2">
-                          <Button 
-                            variant="outline" 
-                            size="sm"
-                            onClick={(e) => {
-                              e.preventDefault();
-                              e.stopPropagation();
+                          <button 
+                            className="px-4 py-2 border border-gray-300 rounded-md text-sm font-medium text-gray-700 bg-white hover:bg-gray-50 focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-black flex items-center justify-center"
+                            onClick={() => {
                               console.log("Style It button clicked!");
                               toast({ title: "Outfit Creator", description: `Creating outfits featuring ${item.name}...` });
                             }}
                           >
                             <Palette className="h-4 w-4 mr-2" />
                             Style It
-                          </Button>
-                          <Button 
-                            variant="outline" 
-                            size="sm"
-                            onClick={(e) => {
-                              e.preventDefault();
-                              e.stopPropagation();
+                          </button>
+                          <button 
+                            className="px-4 py-2 border border-gray-300 rounded-md text-sm font-medium text-gray-700 bg-white hover:bg-gray-50 focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-black flex items-center justify-center"
+                            onClick={() => {
                               console.log("Analytics button clicked!");
                               toast({ title: "Item Analytics", description: `Analyzing ${item.name} performance and styling insights...` });
                             }}
                           >
                             <BarChart3 className="h-4 w-4 mr-2" />
                             Analytics
-                          </Button>
+                          </button>
                         </div>
 
                         {/* Care Instructions */}
