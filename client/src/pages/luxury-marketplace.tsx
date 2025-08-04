@@ -688,20 +688,20 @@ export default function LuxuryMarketplace() {
               initial={{ opacity: 0, y: 20 }}
               animate={{ opacity: 1, y: 0 }}
               transition={{ delay: 2.8, duration: 0.6 }}
-              className="mb-16 bg-gradient-to-r from-black via-gray-900 to-black text-white relative overflow-hidden"
+              className="mb-16 bg-black text-white relative overflow-hidden"
             >
               <div className="absolute inset-0">
-                <div className="absolute inset-0 bg-gradient-to-r from-purple-900/20 to-pink-900/20" />
-                <div className="absolute top-0 left-1/4 w-64 h-64 bg-purple-500/10 rounded-full blur-3xl" />
-                <div className="absolute bottom-0 right-1/4 w-96 h-96 bg-pink-500/10 rounded-full blur-3xl" />
+                <div className="absolute top-0 left-1/4 w-64 h-64 bg-white/5 rounded-full blur-3xl" />
+                <div className="absolute bottom-0 right-1/4 w-96 h-96 bg-white/5 rounded-full blur-3xl" />
+                <div className="absolute top-1/2 left-1/2 transform -translate-x-1/2 -translate-y-1/2 w-px h-32 bg-white/10" />
               </div>
               
               <div className="relative container mx-auto px-4 py-16">
                 <div className="flex items-center justify-between mb-12">
                   <div>
                     <div className="flex items-center gap-3 mb-4">
-                      <div className="w-3 h-3 bg-red-500 rounded-full animate-pulse"></div>
-                      <span className="text-sm font-medium text-red-400 uppercase tracking-widest">LIVE NOW</span>
+                      <div className="w-3 h-3 bg-white rounded-full animate-pulse"></div>
+                      <span className="text-sm font-medium text-white uppercase tracking-widest">LIVE NOW</span>
                     </div>
                     <h2 className="text-4xl font-extralight mb-4 tracking-wide">FASHION WEEK LIVE</h2>
                     <p className="text-white/70 max-w-md">Experience runway shows in real-time and shop the looks instantly</p>
@@ -733,10 +733,10 @@ export default function LuxuryMarketplace() {
                     >
                       <div className="flex items-center justify-between mb-4">
                         <div className={cn(
-                          "px-2 py-1 text-xs font-medium",
-                          show.status === "LIVE" ? "bg-red-500 text-white" :
-                          show.status === "STARTING SOON" ? "bg-orange-500 text-white" :
-                          "bg-white/20 text-white"
+                          "px-2 py-1 text-xs font-medium border",
+                          show.status === "LIVE" ? "bg-white text-black border-white" :
+                          show.status === "STARTING SOON" ? "bg-black text-white border-white" :
+                          "bg-white/10 text-white border-white/20"
                         )}>
                           {show.status}
                         </div>
@@ -799,7 +799,7 @@ export default function LuxuryMarketplace() {
                         {/* AI Style Match Score */}
                         <div className="absolute top-4 left-4 opacity-0 group-hover:opacity-100 transition-all duration-300">
                           <div className="bg-white/95 backdrop-blur-sm px-2 py-1 text-xs font-medium flex items-center gap-1">
-                            <Wand2 className="w-3 h-3 text-purple-600" />
+                            <Wand2 className="w-3 h-3 text-black" />
                             <span className="text-black">94% match</span>
                           </div>
                         </div>
@@ -807,7 +807,7 @@ export default function LuxuryMarketplace() {
                         {/* Dynamic badges */}
                         <div className="absolute top-4 right-4 space-y-2">
                           {product.trending && (
-                            <div className="bg-gradient-to-r from-pink-500 to-purple-600 text-white px-2 py-1 text-xs font-medium">
+                            <div className="bg-black text-white px-2 py-1 text-xs font-medium">
                               TRENDING
                             </div>
                           )}
@@ -905,10 +905,10 @@ export default function LuxuryMarketplace() {
                             {/* AI Style Insights */}
                             <div className="flex items-center justify-between">
                               <div className="flex items-center gap-2">
-                                <div className="w-2 h-2 bg-gradient-to-r from-purple-500 to-pink-500 rounded-full animate-pulse"></div>
+                                <div className="w-2 h-2 bg-black rounded-full animate-pulse"></div>
                                 <span className="text-xs text-black/60">Style match for you</span>
                               </div>
-                              <div className="text-xs font-medium text-purple-600">92%</div>
+                              <div className="text-xs font-medium text-black">92%</div>
                             </div>
 
                             {/* Available colors/sizes preview */}
@@ -932,9 +932,9 @@ export default function LuxuryMarketplace() {
 
                             {/* Outfit Suggestions */}
                             <div className="flex items-center gap-2 opacity-0 group-hover:opacity-100 transition-all duration-300">
-                              <Lightbulb className="w-3 h-3 text-orange-500" />
+                              <Lightbulb className="w-3 h-3 text-black" />
                               <span className="text-xs text-black/60">3 outfit ideas</span>
-                              <button className="text-xs text-purple-600 hover:text-purple-800 transition-colors ml-auto">
+                              <button className="text-xs text-black hover:text-black/70 transition-colors ml-auto">
                                 View →
                               </button>
                             </div>
