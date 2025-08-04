@@ -276,7 +276,7 @@ export default function MyCreatorProfile() {
 
         {/* Main Content Tabs */}
         <Tabs value={selectedTab} onValueChange={setSelectedTab} className="mt-8">
-          <TabsList className="bg-white border border-gray-200 shadow-sm rounded-lg p-1 w-full justify-start overflow-x-auto">
+          <TabsList className="bg-white border-2 border-black shadow-sm rounded-lg p-1 w-full justify-start overflow-x-auto">
             <TabsTrigger value="posts" className="data-[state=active]:bg-black data-[state=active]:text-white data-[state=active]:shadow-md px-4 py-2.5 rounded-md font-medium transition-all">
               <Image className="h-4 w-4 mr-2" />
               Posts
