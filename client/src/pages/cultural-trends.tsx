@@ -49,7 +49,8 @@ import {
   Bookmark,
   TrendingDown,
   Upload,
-  Save
+  Save,
+  MessageCircle
 } from "lucide-react";
 
 export default function CulturalTrends() {
@@ -65,6 +66,9 @@ export default function CulturalTrends() {
   const [uploadProgress, setUploadProgress] = useState(0);
   const [uploading, setUploading] = useState(false);
   const [uploadedLooks, setUploadedLooks] = useState<string[]>([]);
+  const [showShareModal, setShowShareModal] = useState(false);
+  const [sharedTrends, setSharedTrends] = useState<string[]>([]);
+  const [shareCount, setShareCount] = useState(0);
 
   // Simulate real-time data updates
   useEffect(() => {
@@ -355,6 +359,48 @@ export default function CulturalTrends() {
     }, 200);
   };
 
+  const handleShareTrend = () => {
+    setShowShareModal(true);
+  };
+
+  const handleSocialShare = (platform: string) => {
+    const trendUrl = `https://fashionsense.com/trends/${currentTrend?.id}`;
+    const shareText = `Check out this trending fashion: ${currentTrend?.title} ${currentTrend?.hashtag}`;
+    
+    let shareUrl = '';
+    switch (platform) {
+      case 'twitter':
+        shareUrl = `https://twitter.com/intent/tweet?text=${encodeURIComponent(shareText)}&url=${encodeURIComponent(trendUrl)}`;
+        break;
+      case 'facebook':
+        shareUrl = `https://facebook.com/sharer/sharer.php?u=${encodeURIComponent(trendUrl)}`;
+        break;
+      case 'instagram':
+        // Instagram doesn't support direct URL sharing, so we copy to clipboard
+        navigator.clipboard.writeText(`${shareText} ${trendUrl}`);
+        alert('Link copied to clipboard! Paste it in your Instagram story or post.');
+        return;
+      case 'tiktok':
+        shareUrl = `https://www.tiktok.com/share?url=${encodeURIComponent(trendUrl)}`;
+        break;
+      case 'pinterest':
+        shareUrl = `https://pinterest.com/pin/create/button/?url=${encodeURIComponent(trendUrl)}&description=${encodeURIComponent(shareText)}`;
+        break;
+      default:
+        navigator.clipboard.writeText(`${shareText} ${trendUrl}`);
+        alert('Link copied to clipboard!');
+        return;
+    }
+    
+    if (shareUrl) {
+      window.open(shareUrl, '_blank', 'width=600,height=400');
+    }
+    
+    // Track sharing
+    setSharedTrends(prev => [...prev, currentTrend?.id || '']);
+    setShareCount(prev => prev + 1);
+  };
+
   const challengeDetails = {
     steps: [
       "Choose your style inspiration from the current trend",
@@ -618,9 +664,13 @@ export default function CulturalTrends() {
                       <Camera className="h-4 w-4 mr-2" />
                       {uploadedLooks.includes(currentTrend?.id || '') ? 'Look Uploaded' : 'Upload Look'}
                     </Button>
-                    <Button variant="outline">
+                    <Button 
+                      variant="outline"
+                      onClick={handleShareTrend}
+                      className={sharedTrends.includes(currentTrend?.id || '') ? 'border-blue-500 text-blue-600' : ''}
+                    >
                       <Share2 className="h-4 w-4 mr-2" />
-                      Share Trend
+                      {sharedTrends.includes(currentTrend?.id || '') ? 'Shared' : 'Share Trend'}
                     </Button>
                   </div>
 
@@ -1664,6 +1714,279 @@ export default function CulturalTrends() {
                       </div>
                     </div>
                   </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        )}
+
+        {/* Share Trend Modal */}
+        {showShareModal && (
+          <div className="fixed inset-0 bg-black bg-opacity-50 flex items-center justify-center z-50 p-4">
+            <div className="bg-white rounded-xl max-w-3xl w-full max-h-[90vh] overflow-y-auto">
+              <div className="p-6">
+                {/* Modal Header */}
+                <div className="flex items-start justify-between mb-6">
+                  <div>
+                    <h2 className="text-2xl font-bold mb-2">Share Fashion Trend</h2>
+                    <p className="text-gray-600">
+                      Spread the word about <span className="font-medium">{currentTrend?.title}</span>
+                    </p>
+                  </div>
+                  <Button 
+                    variant="outline" 
+                    size="sm"
+                    onClick={() => setShowShareModal(false)}
+                  >
+                    ✕
+                  </Button>
+                </div>
+
+                <div className="grid grid-cols-1 lg:grid-cols-2 gap-8">
+                  {/* Trend Preview */}
+                  <div className="space-y-6">
+                    <Card>
+                      <CardHeader>
+                        <CardTitle className="flex items-center">
+                          <Eye className="h-5 w-5 mr-2" />
+                          Trend Preview
+                        </CardTitle>
+                      </CardHeader>
+                      <CardContent>
+                        <div className="bg-gradient-to-r from-gray-50 to-gray-100 rounded-lg p-4 border">
+                          <div className="flex items-start justify-between mb-3">
+                            <div>
+                              <h3 className="font-bold text-lg">{currentTrend?.title}</h3>
+                              <p className="text-sm text-gray-600 mb-2">{currentTrend?.description}</p>
+                            </div>
+                            <Badge className={currentTrend?.color}>
+                              {currentTrend?.growth}
+                            </Badge>
+                          </div>
+                          
+                          <div className="flex items-center gap-4 text-sm mb-3">
+                            <div className="flex items-center">
+                              <Hash className="h-3 w-3 mr-1" />
+                              {currentTrend?.hashtag}
+                            </div>
+                            <div className="flex items-center">
+                              <Users className="h-3 w-3 mr-1" />
+                              {currentTrend?.participants}
+                            </div>
+                          </div>
+                          
+                          <div className="text-xs text-gray-500">
+                            fashionsense.com/trends/{currentTrend?.id}
+                          </div>
+                        </div>
+                      </CardContent>
+                    </Card>
+
+                    {/* Custom Message */}
+                    <Card>
+                      <CardHeader>
+                        <CardTitle className="flex items-center">
+                          <MessageCircle className="h-5 w-5 mr-2" />
+                          Customize Your Share
+                        </CardTitle>
+                      </CardHeader>
+                      <CardContent className="space-y-4">
+                        <div>
+                          <label className="block text-sm font-medium mb-2">Personal Message</label>
+                          <textarea
+                            className="w-full p-3 border rounded-lg resize-none"
+                            rows={3}
+                            placeholder="Add your thoughts about this trend..."
+                            defaultValue={`Loving this trending fashion style! ${currentTrend?.hashtag} is absolutely viral right now 🔥`}
+                          />
+                        </div>
+                        
+                        <div>
+                          <label className="block text-sm font-medium mb-2">Additional Tags</label>
+                          <input
+                            type="text"
+                            className="w-full p-3 border rounded-lg"
+                            placeholder="#fashion #style #trending #ootd"
+                          />
+                        </div>
+                      </CardContent>
+                    </Card>
+                  </div>
+
+                  {/* Social Sharing Options */}
+                  <div className="space-y-6">
+                    <Card>
+                      <CardHeader>
+                        <CardTitle className="flex items-center">
+                          <Share2 className="h-5 w-5 mr-2" />
+                          Share on Social Media
+                        </CardTitle>
+                      </CardHeader>
+                      <CardContent>
+                        <div className="grid grid-cols-2 gap-3">
+                          <Button 
+                            variant="outline" 
+                            className="flex items-center justify-center p-4 h-auto"
+                            onClick={() => handleSocialShare('twitter')}
+                          >
+                            <div className="text-center">
+                              <div className="text-2xl mb-2">🐦</div>
+                              <div className="font-medium">Twitter</div>
+                              <div className="text-xs text-gray-600">Share instantly</div>
+                            </div>
+                          </Button>
+                          
+                          <Button 
+                            variant="outline" 
+                            className="flex items-center justify-center p-4 h-auto"
+                            onClick={() => handleSocialShare('facebook')}
+                          >
+                            <div className="text-center">
+                              <div className="text-2xl mb-2">📘</div>
+                              <div className="font-medium">Facebook</div>
+                              <div className="text-xs text-gray-600">Share to feed</div>
+                            </div>
+                          </Button>
+                          
+                          <Button 
+                            variant="outline" 
+                            className="flex items-center justify-center p-4 h-auto"
+                            onClick={() => handleSocialShare('instagram')}
+                          >
+                            <div className="text-center">
+                              <div className="text-2xl mb-2">📷</div>
+                              <div className="font-medium">Instagram</div>
+                              <div className="text-xs text-gray-600">Copy link</div>
+                            </div>
+                          </Button>
+                          
+                          <Button 
+                            variant="outline" 
+                            className="flex items-center justify-center p-4 h-auto"
+                            onClick={() => handleSocialShare('tiktok')}
+                          >
+                            <div className="text-center">
+                              <div className="text-2xl mb-2">🎵</div>
+                              <div className="font-medium">TikTok</div>
+                              <div className="text-xs text-gray-600">Share trend</div>
+                            </div>
+                          </Button>
+                          
+                          <Button 
+                            variant="outline" 
+                            className="flex items-center justify-center p-4 h-auto"
+                            onClick={() => handleSocialShare('pinterest')}
+                          >
+                            <div className="text-center">
+                              <div className="text-2xl mb-2">📌</div>
+                              <div className="font-medium">Pinterest</div>
+                              <div className="text-xs text-gray-600">Pin trend</div>
+                            </div>
+                          </Button>
+                          
+                          <Button 
+                            variant="outline" 
+                            className="flex items-center justify-center p-4 h-auto"
+                            onClick={() => handleSocialShare('copy')}
+                          >
+                            <div className="text-center">
+                              <div className="text-2xl mb-2">🔗</div>
+                              <div className="font-medium">Copy Link</div>
+                              <div className="text-xs text-gray-600">Share anywhere</div>
+                            </div>
+                          </Button>
+                        </div>
+                      </CardContent>
+                    </Card>
+
+                    {/* Advanced Sharing Options */}
+                    <Card>
+                      <CardHeader>
+                        <CardTitle className="flex items-center">
+                          <Rocket className="h-5 w-5 mr-2" />
+                          Advanced Sharing
+                        </CardTitle>
+                      </CardHeader>
+                      <CardContent className="space-y-3">
+                        <Button variant="outline" className="w-full justify-start">
+                          <Download className="h-4 w-4 mr-2" />
+                          Download Trend Image
+                        </Button>
+                        
+                        <Button variant="outline" className="w-full justify-start">
+                          <MessageCircle className="h-4 w-4 mr-2" />
+                          Share via WhatsApp
+                        </Button>
+                        
+                        <Button variant="outline" className="w-full justify-start">
+                          <Star className="h-4 w-4 mr-2" />
+                          Add to Favorites
+                        </Button>
+                        
+                        <Button variant="outline" className="w-full justify-start">
+                          <Bookmark className="h-4 w-4 mr-2" />
+                          Save for Later
+                        </Button>
+                      </CardContent>
+                    </Card>
+
+                    {/* Sharing Analytics */}
+                    <Card className="bg-gradient-to-r from-blue-50 to-purple-50">
+                      <CardContent className="p-4">
+                        <div className="text-center mb-4">
+                          <div className="text-3xl mb-2">📊</div>
+                          <h3 className="font-bold mb-1">Sharing Impact</h3>
+                          <p className="text-sm text-gray-600">
+                            Help this trend reach more fashion enthusiasts
+                          </p>
+                        </div>
+                        
+                        <div className="space-y-2 text-sm">
+                          <div className="flex justify-between">
+                            <span>Your Shares Today:</span>
+                            <span className="font-medium text-blue-600">{shareCount}</span>
+                          </div>
+                          <div className="flex justify-between">
+                            <span>Influence Points:</span>
+                            <span className="font-medium text-purple-600">+{shareCount * 15}</span>
+                          </div>
+                          <div className="flex justify-between">
+                            <span>Trend Boost:</span>
+                            <span className="font-medium text-green-600">+{shareCount * 5}%</span>
+                          </div>
+                        </div>
+                        
+                        <div className="mt-3 p-2 bg-white rounded text-xs text-center">
+                          💡 <strong>Tip:</strong> Share across multiple platforms to maximize trend visibility
+                        </div>
+                      </CardContent>
+                    </Card>
+                  </div>
+                </div>
+
+                {/* Quick Actions */}
+                <div className="mt-6 flex gap-3">
+                  <Button 
+                    className="flex-1 bg-black text-white"
+                    onClick={() => {
+                      handleSocialShare('twitter');
+                      setShowShareModal(false);
+                    }}
+                  >
+                    <Share2 className="h-4 w-4 mr-2" />
+                    Quick Share to Twitter
+                  </Button>
+                  
+                  <Button 
+                    variant="outline"
+                    onClick={() => {
+                      navigator.clipboard.writeText(`Check out this trending fashion: ${currentTrend?.title} ${currentTrend?.hashtag} https://fashionsense.com/trends/${currentTrend?.id}`);
+                      alert('Trend link copied to clipboard!');
+                    }}
+                  >
+                    <Camera className="h-4 w-4 mr-2" />
+                    Copy Link
+                  </Button>
                 </div>
               </div>
             </div>
