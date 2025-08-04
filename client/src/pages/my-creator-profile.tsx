@@ -39,6 +39,7 @@ export default function MyCreatorProfile() {
   const [showCreatePoll, setShowCreatePoll] = useState(false);
   const [showCreateQA, setShowCreateQA] = useState(false);
   const [showMessages, setShowMessages] = useState(false);
+  const [showCreateChallenge, setShowCreateChallenge] = useState(false);
   const [profileData, setProfileData] = useState({
     displayName: "Your Creator Profile",
     username: "@yourhandle",
@@ -996,11 +997,8 @@ export default function MyCreatorProfile() {
               </div>
               <div className="text-center mt-8">
                 <Button 
-                  onClick={() => {
-                    setCreateType("challenge");
-                    setShowCreateDialog(true);
-                  }}
-                  className="bg-yellow-500 hover:bg-yellow-600 text-white"
+                  onClick={() => setShowCreateChallenge(true)}
+                  className="bg-black hover:bg-gray-800 text-white"
                 >
                   <Plus className="h-4 w-4 mr-2" />
                   Create Challenge
@@ -2617,6 +2615,234 @@ export default function MyCreatorProfile() {
               <Bell className="h-4 w-4 mr-2" />
               Mark All as Handled
             </Button>
+          </div>
+        </DialogContent>
+      </Dialog>
+
+      {/* Create Challenge Dialog */}
+      <Dialog open={showCreateChallenge} onOpenChange={setShowCreateChallenge}>
+        <DialogContent className="bg-white text-black border-2 border-black max-w-4xl max-h-[90vh] overflow-y-auto">
+          <DialogHeader>
+            <DialogTitle className="text-2xl flex items-center">
+              <Trophy className="h-6 w-6 mr-2 text-yellow-500" />
+              Create Fashion Challenge
+            </DialogTitle>
+          </DialogHeader>
+          
+          <div className="mt-6 space-y-6">
+            {/* Challenge Type Selection */}
+            <div>
+              <Label className="text-base font-medium">Choose Challenge Type</Label>
+              <div className="grid grid-cols-2 md:grid-cols-3 gap-4 mt-3">
+                
+                {/* Style Challenge */}
+                <div className="p-4 border-2 border-black rounded-lg hover:bg-gray-50 cursor-pointer transition-colors">
+                  <div className="text-center">
+                    <Sparkles className="h-8 w-8 mx-auto mb-2 text-purple-500" />
+                    <h3 className="font-bold">Style Challenge</h3>
+                    <p className="text-xs text-gray-600 mt-1">Create outfit inspiration challenges</p>
+                  </div>
+                </div>
+
+                {/* Photo Challenge */}
+                <div className="p-4 border-2 border-black rounded-lg hover:bg-gray-50 cursor-pointer transition-colors">
+                  <div className="text-center">
+                    <Camera className="h-8 w-8 mx-auto mb-2 text-blue-500" />
+                    <h3 className="font-bold">Photo Challenge</h3>
+                    <p className="text-xs text-gray-600 mt-1">Photography and visual content challenges</p>
+                  </div>
+                </div>
+
+                {/* Shopping Challenge */}
+                <div className="p-4 border-2 border-black rounded-lg hover:bg-gray-50 cursor-pointer transition-colors">
+                  <div className="text-center">
+                    <ShoppingBag className="h-8 w-8 mx-auto mb-2 text-green-500" />
+                    <h3 className="font-bold">Shopping Challenge</h3>
+                    <p className="text-xs text-gray-600 mt-1">Budget styling and thrift finds</p>
+                  </div>
+                </div>
+
+                {/* Sustainability Challenge */}
+                <div className="p-4 border-2 border-black rounded-lg hover:bg-gray-50 cursor-pointer transition-colors">
+                  <div className="text-center">
+                    <Lightbulb className="h-8 w-8 mx-auto mb-2 text-emerald-500" />
+                    <h3 className="font-bold">Eco Challenge</h3>
+                    <p className="text-xs text-gray-600 mt-1">Sustainable fashion and upcycling</p>
+                  </div>
+                </div>
+
+                {/* Transformation Challenge */}
+                <div className="p-4 border-2 border-black rounded-lg hover:bg-gray-50 cursor-pointer transition-colors">
+                  <div className="text-center">
+                    <RefreshCw className="h-8 w-8 mx-auto mb-2 text-orange-500" />
+                    <h3 className="font-bold">Transformation</h3>
+                    <p className="text-xs text-gray-600 mt-1">Before/after styling makeovers</p>
+                  </div>
+                </div>
+
+                {/* Trend Challenge */}
+                <div className="p-4 border-2 border-black rounded-lg hover:bg-gray-50 cursor-pointer transition-colors">
+                  <div className="text-center">
+                    <TrendingUp className="h-8 w-8 mx-auto mb-2 text-pink-500" />
+                    <h3 className="font-bold">Trend Challenge</h3>
+                    <p className="text-xs text-gray-600 mt-1">Recreate or predict fashion trends</p>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            {/* Challenge Details */}
+            <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
+              <div>
+                <Label className="text-base font-medium">Challenge Title</Label>
+                <Input 
+                  className="bg-white border-2 border-black text-black mt-2" 
+                  placeholder="e.g., 30-Day Sustainable Style Challenge" 
+                />
+              </div>
+              
+              <div>
+                <Label className="text-base font-medium">Duration</Label>
+                <select className="w-full mt-2 p-3 border-2 border-black rounded-md bg-white">
+                  <option value="7">7 Days</option>
+                  <option value="14">14 Days</option>
+                  <option value="30">30 Days</option>
+                  <option value="60">60 Days</option>
+                  <option value="custom">Custom Duration</option>
+                </select>
+              </div>
+            </div>
+
+            <div>
+              <Label className="text-base font-medium">Challenge Description</Label>
+              <Textarea
+                placeholder="Describe your challenge, rules, and what participants should expect..."
+                className="bg-white border-2 border-black text-black mt-2"
+                rows={4}
+              />
+            </div>
+
+            {/* Challenge Rules & Guidelines */}
+            <div>
+              <Label className="text-base font-medium">Challenge Rules & Guidelines</Label>
+              <div className="mt-3 space-y-3">
+                <div className="flex items-center space-x-2">
+                  <input type="checkbox" className="rounded border-black" defaultChecked />
+                  <span className="text-sm">Daily posting required</span>
+                </div>
+                <div className="flex items-center space-x-2">
+                  <input type="checkbox" className="rounded border-black" />
+                  <span className="text-sm">Must use specific hashtags</span>
+                </div>
+                <div className="flex items-center space-x-2">
+                  <input type="checkbox" className="rounded border-black" />
+                  <span className="text-sm">Budget restrictions apply</span>
+                </div>
+                <div className="flex items-center space-x-2">
+                  <input type="checkbox" className="rounded border-black" />
+                  <span className="text-sm">Must feature sustainable items</span>
+                </div>
+                <div className="flex items-center space-x-2">
+                  <input type="checkbox" className="rounded border-black" />
+                  <span className="text-sm">Photography style requirements</span>
+                </div>
+              </div>
+            </div>
+
+            {/* Prizes & Incentives */}
+            <div>
+              <Label className="text-base font-medium">Prizes & Incentives</Label>
+              <div className="grid grid-cols-1 md:grid-cols-3 gap-4 mt-3">
+                <div className="p-4 bg-yellow-50 border-2 border-yellow-300 rounded-lg">
+                  <div className="text-center">
+                    <Crown className="h-6 w-6 mx-auto mb-2 text-yellow-600" />
+                    <h4 className="font-bold text-yellow-800">1st Place</h4>
+                    <Input placeholder="Prize value" className="mt-2 text-center" />
+                  </div>
+                </div>
+                <div className="p-4 bg-gray-50 border-2 border-gray-300 rounded-lg">
+                  <div className="text-center">
+                    <Award className="h-6 w-6 mx-auto mb-2 text-gray-600" />
+                    <h4 className="font-bold text-gray-800">2nd Place</h4>
+                    <Input placeholder="Prize value" className="mt-2 text-center" />
+                  </div>
+                </div>
+                <div className="p-4 bg-orange-50 border-2 border-orange-300 rounded-lg">
+                  <div className="text-center">
+                    <Medal className="h-6 w-6 mx-auto mb-2 text-orange-600" />
+                    <h4 className="font-bold text-orange-800">3rd Place</h4>
+                    <Input placeholder="Prize value" className="mt-2 text-center" />
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            {/* Additional Settings */}
+            <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
+              <div>
+                <Label className="text-base font-medium">Participation Fee</Label>
+                <div className="mt-2 flex items-center space-x-2">
+                  <Input 
+                    type="number" 
+                    placeholder="0" 
+                    className="bg-white border-2 border-black text-black" 
+                  />
+                  <span className="text-sm text-gray-600">tokens</span>
+                </div>
+                <p className="text-xs text-gray-500 mt-1">Leave 0 for free challenges</p>
+              </div>
+              
+              <div>
+                <Label className="text-base font-medium">Maximum Participants</Label>
+                <Input 
+                  type="number" 
+                  placeholder="100" 
+                  className="bg-white border-2 border-black text-black mt-2" 
+                />
+                <p className="text-xs text-gray-500 mt-1">Leave empty for unlimited</p>
+              </div>
+            </div>
+
+            {/* Hashtags */}
+            <div>
+              <Label className="text-base font-medium">Challenge Hashtags</Label>
+              <Input 
+                className="bg-white border-2 border-black text-black mt-2" 
+                placeholder="#MyStyleChallenge #FashionChallenge #StyleGoals" 
+              />
+              <p className="text-xs text-gray-500 mt-1">Separate hashtags with spaces</p>
+            </div>
+
+            {/* Challenge Preview */}
+            <div className="bg-gradient-to-r from-purple-50 to-pink-50 p-6 rounded-lg border-2 border-purple-200">
+              <h4 className="font-bold text-purple-800 mb-3">Challenge Preview</h4>
+              <div className="space-y-2 text-sm text-purple-700">
+                <p><strong>Duration:</strong> 30 days</p>
+                <p><strong>Participation:</strong> Free to join</p>
+                <p><strong>Prizes:</strong> Winner receives featured spotlight + rewards</p>
+                <p><strong>Requirements:</strong> Daily posts with challenge hashtags</p>
+              </div>
+            </div>
+
+            {/* Action Buttons */}
+            <div className="flex justify-end gap-3 pt-4 border-t-2 border-black">
+              <Button variant="outline" onClick={() => setShowCreateChallenge(false)} className="border-2 border-black">
+                Cancel
+              </Button>
+              <Button 
+                onClick={() => {
+                  toast({
+                    title: "Challenge Created! 🏆",
+                    description: "Your fashion challenge is now live and ready for participants.",
+                  });
+                  setShowCreateChallenge(false);
+                }}
+                className="bg-black hover:bg-gray-800 text-white"
+              >
+                <Trophy className="h-4 w-4 mr-2" />
+                Launch Challenge
+              </Button>
+            </div>
           </div>
         </DialogContent>
       </Dialog>
