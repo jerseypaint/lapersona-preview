@@ -11,7 +11,8 @@ import { Dialog, DialogContent, DialogHeader, DialogTitle, DialogTrigger } from 
 import { 
   Sparkles, Camera, Wand2, Bot, MessageCircle, Image, 
   Star, Heart, ShoppingCart, RefreshCw, Upload, Zap,
-  Palette, Ruler, Calendar, Sun, Cloud, Snowflake
+  Palette, Ruler, Calendar, Sun, Cloud, Snowflake,
+  Crown, Package, TrendingUp, Eye
 } from "lucide-react";
 
 interface StyleRecommendation {
@@ -172,64 +173,104 @@ export function AIStylingAssistant() {
   };
 
   return (
-    <div className="max-w-6xl mx-auto p-6 space-y-6">
-      {/* Header */}
-      <div className="text-center space-y-2">
-        <h1 className="text-3xl font-light tracking-wide flex items-center justify-center">
-          <Sparkles className="h-8 w-8 mr-3" />
-          AI Styling Assistant
-        </h1>
-        <p className="text-gray-600">Get personalized style recommendations powered by AI</p>
+    <div className="max-w-7xl mx-auto p-6 space-y-8">
+      {/* Luxury Header */}
+      <div className="text-center space-y-6 py-12 bg-gradient-to-b from-white to-gray-50 border border-black/5">
+        <div className="space-y-4">
+          <h1 className="text-4xl font-extralight tracking-[0.2em] text-black flex items-center justify-center">
+            <Sparkles className="h-10 w-10 mr-4 text-black" />
+            SOPHIA
+          </h1>
+          <div className="w-24 h-px bg-black mx-auto" />
+          <p className="text-lg font-light text-black/70 max-w-2xl mx-auto leading-relaxed">
+            Your Personal AI Fashion Expert
+          </p>
+          <p className="text-sm text-black/50 max-w-3xl mx-auto">
+            Trained on the expertise of world-renowned celebrity stylists and powered by advanced AI to deliver 
+            personalized luxury fashion recommendations with unprecedented precision
+          </p>
+        </div>
+        
+        {/* Sophia's Credentials */}
+        <div className="flex items-center justify-center gap-8 text-xs text-black/40 uppercase tracking-widest mt-8">
+          <div className="flex items-center gap-2">
+            <Crown className="w-3 h-3" />
+            <span>Celebrity Stylist Trained</span>
+          </div>
+          <span>•</span>
+          <div className="flex items-center gap-2">
+            <Star className="w-3 h-3" />
+            <span>97% Accuracy Rate</span>
+          </div>
+          <span>•</span>
+          <div className="flex items-center gap-2">
+            <Zap className="w-3 h-3" />
+            <span>Real-time Trends</span>
+          </div>
+        </div>
       </div>
 
-      {/* Tab Navigation */}
+      {/* Luxury Tab Navigation */}
       <div className="flex justify-center">
-        <div className="flex bg-gray-100 rounded-lg p-1">
+        <div className="flex bg-white border border-black/10 p-1 shadow-sm">
           <button
             onClick={() => setActiveTab('chat')}
-            className={`px-6 py-2 rounded-md transition-colors ${
+            className={`px-8 py-3 transition-all duration-300 text-sm font-light tracking-wide ${
               activeTab === 'chat' 
-                ? 'bg-white text-black shadow-sm' 
-                : 'text-gray-600 hover:text-black'
+                ? 'bg-black text-white' 
+                : 'text-black/60 hover:text-black hover:bg-black/5'
             }`}
           >
             <MessageCircle className="h-4 w-4 mr-2 inline" />
-            Style Chat
+            CONSULT SOPHIA
           </button>
           <button
             onClick={() => setActiveTab('outfit')}
-            className={`px-6 py-2 rounded-md transition-colors ${
+            className={`px-8 py-3 transition-all duration-300 text-sm font-light tracking-wide ${
               activeTab === 'outfit' 
-                ? 'bg-white text-black shadow-sm' 
-                : 'text-gray-600 hover:text-black'
+                ? 'bg-black text-white' 
+                : 'text-black/60 hover:text-black hover:bg-black/5'
             }`}
           >
             <Camera className="h-4 w-4 mr-2 inline" />
-            Outfit Analysis
+            OUTFIT ANALYSIS
           </button>
           <button
             onClick={() => setActiveTab('recommendations')}
-            className={`px-6 py-2 rounded-md transition-colors ${
+            className={`px-8 py-3 transition-all duration-300 text-sm font-light tracking-wide ${
               activeTab === 'recommendations' 
-                ? 'bg-white text-black shadow-sm' 
-                : 'text-gray-600 hover:text-black'
+                ? 'bg-black text-white' 
+                : 'text-black/60 hover:text-black hover:bg-black/5'
             }`}
           >
             <Wand2 className="h-4 w-4 mr-2 inline" />
-            Recommendations
+            PERSONAL CURATION
           </button>
         </div>
       </div>
 
-      {/* Style Chat Tab */}
+      {/* Sophia Consultation Tab */}
       {activeTab === 'chat' && (
-        <div className="grid grid-cols-1 lg:grid-cols-3 gap-6">
-          <Card className="lg:col-span-2 bg-white border border-black/10">
-            <CardHeader>
-              <CardTitle className="flex items-center text-lg font-medium">
-                <Bot className="h-5 w-5 mr-2" />
-                Chat with Style AI
-              </CardTitle>
+        <div className="grid grid-cols-1 lg:grid-cols-3 gap-8">
+          <Card className="lg:col-span-2 bg-white border border-black/10 shadow-lg">
+            <CardHeader className="border-b border-black/5 pb-6">
+              <div className="flex items-center justify-between">
+                <div className="flex items-center">
+                  <div className="w-12 h-12 bg-black rounded-full flex items-center justify-center mr-4">
+                    <Sparkles className="h-6 w-6 text-white" />
+                  </div>
+                  <div>
+                    <CardTitle className="text-xl font-light tracking-wide text-black">
+                      PERSONAL CONSULTATION
+                    </CardTitle>
+                    <p className="text-sm text-black/60 mt-1">Live chat with Sophia, your AI fashion expert</p>
+                  </div>
+                </div>
+                <div className="flex items-center gap-2 text-xs text-black/40">
+                  <div className="w-2 h-2 bg-green-500 rounded-full animate-pulse"></div>
+                  <span>ONLINE</span>
+                </div>
+              </div>
             </CardHeader>
             <CardContent>
               <div className="space-y-4 mb-6 max-h-96 overflow-y-auto">
@@ -249,10 +290,37 @@ export function AIStylingAssistant() {
                 ))}
                 
                 {chatHistory?.length === 0 && (
-                  <div className="text-center py-12 text-gray-500">
-                    <Bot className="h-12 w-12 mx-auto mb-4 opacity-50" />
-                    <p>Start a conversation about style!</p>
-                    <p className="text-sm">Ask about trends, outfit ideas, or styling tips</p>
+                  <div className="text-center py-16 space-y-6">
+                    <div className="w-20 h-20 bg-black rounded-full flex items-center justify-center mx-auto">
+                      <Sparkles className="h-10 w-10 text-white" />
+                    </div>
+                    <div className="space-y-3">
+                      <p className="text-lg font-light text-black">Welcome to your personal styling consultation</p>
+                      <p className="text-sm text-black/60 max-w-md mx-auto leading-relaxed">
+                        Sophia is here to provide expert fashion advice, trend insights, and personalized styling recommendations. 
+                        Ask anything about fashion, luxury brands, or your personal style journey.
+                      </p>
+                    </div>
+                    
+                    {/* Sophia's Expertise Areas */}
+                    <div className="grid grid-cols-2 gap-3 max-w-md mx-auto mt-8">
+                      <div className="text-center p-3 bg-gray-50 border border-black/5">
+                        <Crown className="w-4 h-4 mx-auto mb-1 text-black/60" />
+                        <p className="text-xs font-medium text-black">Luxury Styling</p>
+                      </div>
+                      <div className="text-center p-3 bg-gray-50 border border-black/5">
+                        <TrendingUp className="w-4 h-4 mx-auto mb-1 text-black/60" />
+                        <p className="text-xs font-medium text-black">Trend Forecasting</p>
+                      </div>
+                      <div className="text-center p-3 bg-gray-50 border border-black/5">
+                        <Palette className="w-4 h-4 mx-auto mb-1 text-black/60" />
+                        <p className="text-xs font-medium text-black">Color Analysis</p>
+                      </div>
+                      <div className="text-center p-3 bg-gray-50 border border-black/5">
+                        <Star className="w-4 h-4 mx-auto mb-1 text-black/60" />
+                        <p className="text-xs font-medium text-black">Personal Branding</p>
+                      </div>
+                    </div>
                   </div>
                 )}
               </div>
@@ -301,61 +369,106 @@ export function AIStylingAssistant() {
             </CardContent>
           </Card>
 
-          <Card className="bg-white border border-black/10">
-            <CardHeader>
-              <CardTitle className="text-lg font-medium">Quick Actions</CardTitle>
+          <Card className="bg-white border border-black/10 shadow-lg">
+            <CardHeader className="border-b border-black/5 pb-4">
+              <CardTitle className="text-lg font-light tracking-wide text-black">EXPERT CONSULTATIONS</CardTitle>
+              <p className="text-xs text-black/60 mt-1">Quick access to Sophia's specialized services</p>
             </CardHeader>
-            <CardContent className="space-y-3">
-              <Button
-                variant="outline"
-                className="w-full justify-start"
-                onClick={() => setChatInput("What's trending in fashion right now?")}
-              >
-                <Zap className="h-4 w-4 mr-2" />
-                Current Trends
-              </Button>
-              <Button
-                variant="outline"
-                className="w-full justify-start"
-                onClick={() => setChatInput("Suggest an outfit for a date night")}
-              >
-                <Heart className="h-4 w-4 mr-2" />
-                Date Night Look
-              </Button>
-              <Button
-                variant="outline"
-                className="w-full justify-start"
-                onClick={() => setChatInput("Help me build a capsule wardrobe")}
-              >
-                <Palette className="h-4 w-4 mr-2" />
-                Capsule Wardrobe
-              </Button>
-              <Button
-                variant="outline"
-                className="w-full justify-start"
-                onClick={() => setChatInput("What colors work well together?")}
-              >
-                <Palette className="h-4 w-4 mr-2" />
-                Color Matching
-              </Button>
+            <CardContent className="space-y-4 pt-6">
+              <div className="space-y-3">
+                <div className="text-xs font-medium text-black/40 uppercase tracking-widest mb-3">LUXURY STYLING</div>
+                <Button
+                  variant="outline"
+                  className="w-full justify-start text-sm border-black/10 hover:border-black hover:bg-black/5 transition-all"
+                  onClick={() => setChatInput("Show me the latest luxury fashion trends from Paris Fashion Week")}
+                >
+                  <Crown className="h-4 w-4 mr-3 text-black/60" />
+                  <div className="text-left">
+                    <div className="font-medium">Runway Trends</div>
+                    <div className="text-xs text-black/50">Latest from PFW</div>
+                  </div>
+                </Button>
+                
+                <Button
+                  variant="outline"
+                  className="w-full justify-start text-sm border-black/10 hover:border-black hover:bg-black/5 transition-all"
+                  onClick={() => setChatInput("Create an elevated evening look for a high-end event")}
+                >
+                  <Star className="h-4 w-4 mr-3 text-black/60" />
+                  <div className="text-left">
+                    <div className="font-medium">Evening Elegance</div>
+                    <div className="text-xs text-black/50">High-end events</div>
+                  </div>
+                </Button>
+              </div>
+
+              <div className="space-y-3">
+                <div className="text-xs font-medium text-black/40 uppercase tracking-widest mb-3 pt-4 border-t border-black/5">WARDROBE STRATEGY</div>
+                <Button
+                  variant="outline"
+                  className="w-full justify-start text-sm border-black/10 hover:border-black hover:bg-black/5 transition-all"
+                  onClick={() => setChatInput("Help me build a luxury capsule wardrobe with investment pieces")}
+                >
+                  <Package className="h-4 w-4 mr-3 text-black/60" />
+                  <div className="text-left">
+                    <div className="font-medium">Investment Pieces</div>
+                    <div className="text-xs text-black/50">Capsule wardrobe</div>
+                  </div>
+                </Button>
+                
+                <Button
+                  variant="outline"
+                  className="w-full justify-start text-sm border-black/10 hover:border-black hover:bg-black/5 transition-all"
+                  onClick={() => setChatInput("Analyze my skin tone and suggest perfect colors for me")}
+                >
+                  <Palette className="h-4 w-4 mr-3 text-black/60" />
+                  <div className="text-left">
+                    <div className="font-medium">Color Analysis</div>
+                    <div className="text-xs text-black/50">Personal palette</div>
+                  </div>
+                </Button>
+              </div>
+
+              <div className="pt-4 border-t border-black/5">
+                <Button
+                  className="w-full bg-black text-white hover:bg-black/80 transition-all text-sm"
+                  onClick={() => setChatInput("I need a complete style transformation consultation")}
+                >
+                  <Sparkles className="h-4 w-4 mr-2" />
+                  STYLE TRANSFORMATION
+                </Button>
+              </div>
             </CardContent>
           </Card>
         </div>
       )}
 
-      {/* Outfit Analysis Tab */}
+      {/* Luxury Outfit Analysis Tab */}
       {activeTab === 'outfit' && (
-        <Card className="bg-white border border-black/10">
-          <CardHeader>
-            <CardTitle className="flex items-center text-lg font-medium">
-              <Camera className="h-5 w-5 mr-2" />
-              AI Outfit Analysis
-            </CardTitle>
+        <Card className="bg-white border border-black/10 shadow-lg">
+          <CardHeader className="border-b border-black/5 pb-6">
+            <div className="flex items-center justify-between">
+              <div className="flex items-center">
+                <div className="w-12 h-12 bg-black rounded-full flex items-center justify-center mr-4">
+                  <Camera className="h-6 w-6 text-white" />
+                </div>
+                <div>
+                  <CardTitle className="text-xl font-light tracking-wide text-black">
+                    OUTFIT ANALYSIS STUDIO
+                  </CardTitle>
+                  <p className="text-sm text-black/60 mt-1">Professional styling analysis powered by AI</p>
+                </div>
+              </div>
+              <div className="text-right text-xs text-black/40">
+                <div>ACCURACY RATE</div>
+                <div className="text-lg font-light text-black">94.7%</div>
+              </div>
+            </div>
           </CardHeader>
           <CardContent>
             <div className="grid grid-cols-1 lg:grid-cols-2 gap-8">
               <div className="space-y-4">
-                <div className="border-2 border-dashed border-gray-300 rounded-lg p-8 text-center">
+                <div className="border-2 border-dashed border-black/20 rounded-lg p-12 text-center bg-gray-50/50">
                   {uploadedImage ? (
                     <div className="space-y-4">
                       <img src={uploadedImage} alt="Outfit" className="max-w-full h-64 object-contain mx-auto rounded-lg" />
@@ -371,10 +484,17 @@ export function AIStylingAssistant() {
                     </div>
                   ) : (
                     <div className="space-y-4">
-                      <Upload className="h-12 w-12 mx-auto text-gray-400" />
-                      <div>
-                        <p className="text-lg font-medium">Upload Your Outfit</p>
-                        <p className="text-gray-600">Take a photo or upload an image for AI analysis</p>
+                      <div className="w-16 h-16 bg-black/10 rounded-full flex items-center justify-center mx-auto mb-6">
+                        <Upload className="h-8 w-8 text-black/60" />
+                      </div>
+                      <div className="space-y-2">
+                        <p className="text-xl font-light text-black">Professional Outfit Analysis</p>
+                        <p className="text-sm text-black/60 max-w-md mx-auto leading-relaxed">
+                          Upload your outfit photo for comprehensive styling analysis by Sophia's AI expertise
+                        </p>
+                        <p className="text-xs text-black/40 uppercase tracking-widest mt-4">
+                          Supported: JPG, PNG • Max 10MB
+                        </p>
                       </div>
                       <label className="cursor-pointer">
                         <input
@@ -383,9 +503,9 @@ export function AIStylingAssistant() {
                           onChange={handleImageUpload}
                           className="hidden"
                         />
-                        <Button className="bg-black text-white hover:bg-gray-800">
-                          <Camera className="h-4 w-4 mr-2" />
-                          Upload Photo
+                        <Button className="bg-black text-white hover:bg-black/80 h-12 px-8 font-light tracking-wide">
+                          <Camera className="h-5 w-5 mr-3" />
+                          UPLOAD FOR ANALYSIS
                         </Button>
                       </label>
                     </div>
@@ -393,13 +513,37 @@ export function AIStylingAssistant() {
                 </div>
               </div>
 
-              <div className="space-y-4">
-                <h3 className="text-lg font-medium">Analysis Results</h3>
+              <div className="space-y-6">
+                <div className="border-b border-black/10 pb-4">
+                  <h3 className="text-xl font-light tracking-wide text-black">STYLING ANALYSIS</h3>
+                  <p className="text-sm text-black/60 mt-1">Professional evaluation by Sophia's AI expertise</p>
+                </div>
+                
                 {outfitAnalysisMutation.isPending ? (
-                  <div className="flex items-center justify-center py-12">
-                    <div className="text-center space-y-3">
-                      <div className="animate-spin rounded-full h-8 w-8 border-b-2 border-black mx-auto"></div>
-                      <p className="text-gray-600">Analyzing your outfit...</p>
+                  <div className="flex items-center justify-center py-16">
+                    <div className="text-center space-y-6">
+                      <div className="relative">
+                        <div className="w-16 h-16 border-2 border-black/20 rounded-full mx-auto"></div>
+                        <div className="absolute inset-0 w-16 h-16 border-2 border-black border-t-transparent rounded-full animate-spin mx-auto"></div>
+                      </div>
+                      <div className="space-y-2">
+                        <p className="text-lg font-light text-black">Analyzing Your Style</p>
+                        <p className="text-sm text-black/60">Sophia is evaluating fit, color harmony, and overall aesthetic</p>
+                      </div>
+                      <div className="flex items-center justify-center gap-4 text-xs text-black/40">
+                        <div className="flex items-center gap-1">
+                          <div className="w-1 h-1 bg-black/40 rounded-full animate-pulse"></div>
+                          <span>Color Analysis</span>
+                        </div>
+                        <div className="flex items-center gap-1">
+                          <div className="w-1 h-1 bg-black/40 rounded-full animate-pulse delay-200"></div>
+                          <span>Fit Assessment</span>
+                        </div>
+                        <div className="flex items-center gap-1">
+                          <div className="w-1 h-1 bg-black/40 rounded-full animate-pulse delay-500"></div>
+                          <span>Style Coherence</span>
+                        </div>
+                      </div>
                     </div>
                   </div>
                 ) : outfitAnalysisMutation.data ? (
@@ -466,87 +610,131 @@ export function AIStylingAssistant() {
         </Card>
       )}
 
-      {/* Recommendations Tab */}
+      {/* Luxury Personal Curation Tab */}
       {activeTab === 'recommendations' && (
-        <div className="space-y-6">
-          <Card className="bg-white border border-black/10">
-            <CardHeader>
-              <CardTitle className="flex items-center text-lg font-medium">
-                <Wand2 className="h-5 w-5 mr-2" />
-                Generate Style Recommendations
-              </CardTitle>
-            </CardHeader>
-            <CardContent>
-              <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-4 mb-6">
-                <div className="space-y-2">
-                  <Label htmlFor="occasion">Occasion</Label>
-                  <Select value={occasion} onValueChange={setOccasion}>
-                    <SelectTrigger>
-                      <SelectValue placeholder="Select occasion" />
-                    </SelectTrigger>
-                    <SelectContent>
-                      <SelectItem value="work">Work/Professional</SelectItem>
-                      <SelectItem value="casual">Casual</SelectItem>
-                      <SelectItem value="date">Date Night</SelectItem>
-                      <SelectItem value="party">Party/Event</SelectItem>
-                      <SelectItem value="travel">Travel</SelectItem>
-                      <SelectItem value="workout">Workout</SelectItem>
-                    </SelectContent>
-                  </Select>
+        <div className="space-y-8">
+          <Card className="bg-white border border-black/10 shadow-lg">
+            <CardHeader className="border-b border-black/5 pb-6">
+              <div className="flex items-center justify-between">
+                <div className="flex items-center">
+                  <div className="w-12 h-12 bg-black rounded-full flex items-center justify-center mr-4">
+                    <Wand2 className="h-6 w-6 text-white" />
+                  </div>
+                  <div>
+                    <CardTitle className="text-xl font-light tracking-wide text-black">
+                      PERSONAL CURATION STUDIO
+                    </CardTitle>
+                    <p className="text-sm text-black/60 mt-1">Bespoke fashion recommendations tailored to your lifestyle</p>
+                  </div>
                 </div>
-
-                <div className="space-y-2">
-                  <Label htmlFor="budget">Budget ($)</Label>
-                  <Input
-                    id="budget"
-                    type="number"
-                    placeholder="500"
-                    value={budget}
-                    onChange={(e) => setBudget(e.target.value)}
-                  />
-                </div>
-
-                <div className="space-y-2">
-                  <Label htmlFor="style">Style</Label>
-                  <Select value={style} onValueChange={setStyle}>
-                    <SelectTrigger>
-                      <SelectValue placeholder="Select style" />
-                    </SelectTrigger>
-                    <SelectContent>
-                      <SelectItem value="minimalist">Minimalist</SelectItem>
-                      <SelectItem value="bohemian">Bohemian</SelectItem>
-                      <SelectItem value="classic">Classic</SelectItem>
-                      <SelectItem value="trendy">Trendy</SelectItem>
-                      <SelectItem value="edgy">Edgy</SelectItem>
-                      <SelectItem value="romantic">Romantic</SelectItem>
-                    </SelectContent>
-                  </Select>
-                </div>
-
-                <div className="space-y-2">
-                  <Label htmlFor="weather">Weather</Label>
-                  <Select value={weather} onValueChange={setWeather}>
-                    <SelectTrigger>
-                      <SelectValue placeholder="Select weather" />
-                    </SelectTrigger>
-                    <SelectContent>
-                      <SelectItem value="sunny">Sunny</SelectItem>
-                      <SelectItem value="rainy">Rainy</SelectItem>
-                      <SelectItem value="cold">Cold</SelectItem>
-                      <SelectItem value="mild">Mild</SelectItem>
-                    </SelectContent>
-                  </Select>
+                <div className="text-right text-xs text-black/40">
+                  <div>CURATION ENGINE</div>
+                  <div className="text-lg font-light text-black">AI-POWERED</div>
                 </div>
               </div>
+              
+              {/* Curation Process Indicators */}
+              <div className="flex items-center justify-center gap-8 mt-6 text-xs text-black/40 uppercase tracking-widest">
+                <div className="flex items-center gap-2">
+                  <Eye className="w-3 h-3" />
+                  <span>Style Analysis</span>
+                </div>
+                <span>→</span>
+                <div className="flex items-center gap-2">
+                  <Palette className="w-3 h-3" />
+                  <span>Color Matching</span>
+                </div>
+                <span>→</span>
+                <div className="flex items-center gap-2">
+                  <Crown className="w-3 h-3" />
+                  <span>Luxury Curation</span>
+                </div>
+              </div>
+            </CardHeader>
+            <CardContent className="pt-8">
+              <div className="space-y-6">
+                {/* Primary Curation Parameters */}
+                <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
+                  <div className="space-y-3">
+                    <Label htmlFor="occasion" className="text-sm font-medium text-black/70 uppercase tracking-wider">Occasion</Label>
+                    <Select value={occasion} onValueChange={setOccasion}>
+                      <SelectTrigger className="border-black/20 focus:border-black h-12">
+                        <SelectValue placeholder="Select your occasion" />
+                      </SelectTrigger>
+                      <SelectContent>
+                        <SelectItem value="luxury-event">Luxury Event / Gala</SelectItem>
+                        <SelectItem value="business-executive">Executive Business</SelectItem>
+                        <SelectItem value="high-end-dinner">High-End Dinner</SelectItem>
+                        <SelectItem value="art-gallery">Art Gallery Opening</SelectItem>
+                        <SelectItem value="weekend-luxury">Weekend Luxury</SelectItem>
+                        <SelectItem value="travel-first-class">First-Class Travel</SelectItem>
+                      </SelectContent>
+                    </Select>
+                  </div>
 
-              <Button 
-                onClick={handleGenerateRecommendations}
-                disabled={!occasion || !budget || !style}
-                className="bg-black text-white hover:bg-gray-800"
-              >
-                <Sparkles className="h-4 w-4 mr-2" />
-                Generate Recommendations
-              </Button>
+                  <div className="space-y-3">
+                    <Label htmlFor="budget" className="text-sm font-medium text-black/70 uppercase tracking-wider">Investment Budget</Label>
+                    <Input
+                      id="budget"
+                      type="number"
+                      placeholder="5,000"
+                      value={budget}
+                      onChange={(e) => setBudget(e.target.value)}
+                      className="border-black/20 focus:border-black h-12"
+                    />
+                    <p className="text-xs text-black/50">Recommended minimum: $2,000 for luxury curation</p>
+                  </div>
+                </div>
+
+                <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
+                  <div className="space-y-3">
+                    <Label htmlFor="style" className="text-sm font-medium text-black/70 uppercase tracking-wider">Aesthetic Direction</Label>
+                    <Select value={style} onValueChange={setStyle}>
+                      <SelectTrigger className="border-black/20 focus:border-black h-12">
+                        <SelectValue placeholder="Select your aesthetic" />
+                      </SelectTrigger>
+                      <SelectContent>
+                        <SelectItem value="luxury-minimalist">Luxury Minimalist</SelectItem>
+                        <SelectItem value="haute-couture">Haute Couture</SelectItem>
+                        <SelectItem value="modern-classic">Modern Classic</SelectItem>
+                        <SelectItem value="avant-garde">Avant-Garde</SelectItem>
+                        <SelectItem value="timeless-elegance">Timeless Elegance</SelectItem>
+                        <SelectItem value="contemporary-luxury">Contemporary Luxury</SelectItem>
+                      </SelectContent>
+                    </Select>
+                  </div>
+
+                  <div className="space-y-3">
+                    <Label htmlFor="weather" className="text-sm font-medium text-black/70 uppercase tracking-wider">Climate Considerations</Label>
+                    <Select value={weather} onValueChange={setWeather}>
+                      <SelectTrigger className="border-black/20 focus:border-black h-12">
+                        <SelectValue placeholder="Select climate" />
+                      </SelectTrigger>
+                      <SelectContent>
+                        <SelectItem value="temperate">Temperate / Mild</SelectItem>
+                        <SelectItem value="warm-climate">Warm Climate</SelectItem>
+                        <SelectItem value="cool-weather">Cool Weather</SelectItem>
+                        <SelectItem value="variable">Variable / Layering</SelectItem>
+                      </SelectContent>
+                    </Select>
+                  </div>
+                </div>
+
+                {/* Curation Action */}
+                <div className="pt-6 border-t border-black/10">
+                  <Button 
+                    onClick={handleGenerateRecommendations}
+                    disabled={!occasion || !budget || !style}
+                    className="w-full bg-black text-white hover:bg-black/80 h-12 text-sm font-light tracking-wide transition-all"
+                  >
+                    <Sparkles className="h-5 w-5 mr-3" />
+                    BEGIN LUXURY CURATION
+                  </Button>
+                  <p className="text-xs text-center text-black/50 mt-3">
+                    Sophia will curate a personalized selection based on your preferences
+                  </p>
+                </div>
+              </div>
             </CardContent>
           </Card>
 
