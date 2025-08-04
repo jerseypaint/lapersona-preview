@@ -247,6 +247,20 @@ export default function Header({ onSearch }: HeaderProps) {
               HOME
             </Link>
             
+            {/* Luxury Marketplace Button */}
+            <Link href="/luxury-marketplace" className="relative">
+              <Button 
+                size="sm" 
+                className="bg-black text-white hover:bg-gray-900 font-medium text-xs px-4 py-2 tracking-wide uppercase"
+              >
+                <span className="flex items-center gap-2">
+                  <Crown className="h-4 w-4 text-yellow-400" />
+                  LUXURY MARKETPLACE
+                  <Badge className="bg-red-500 text-white text-[10px] px-1.5 py-0.5 ml-1">NEW</Badge>
+                </span>
+              </Button>
+            </Link>
+            
             {/* Unified Luxury Collections & Designer Categories Dropdown */}
             <UnifiedLuxuryDropdown />
             
