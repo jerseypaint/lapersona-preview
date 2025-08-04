@@ -914,12 +914,12 @@ export default function LiveFashionShows() {
         {/* Enhanced Fashion Week Experiences */}
         <div className="mt-8 space-y-6">
           {/* Virtual Front Row Experience */}
-          <Card className="bg-gradient-to-r from-purple-900 via-black to-blue-900 border-purple-500/30">
+          <Card className="bg-white border-gray-200">
             <CardHeader>
-              <CardTitle className="flex items-center text-white">
-                <Eye className="h-6 w-6 mr-3 text-purple-400" />
+              <CardTitle className="flex items-center text-black">
+                <Eye className="h-6 w-6 mr-3 text-gray-700" />
                 Virtual Front Row Experiences
-                <Badge className="ml-3 bg-gold-500 text-black">VIP EXCLUSIVE</Badge>
+                <Badge className="ml-3 bg-black text-white">VIP EXCLUSIVE</Badge>
               </CardTitle>
             </CardHeader>
             <CardContent>
@@ -933,13 +933,13 @@ export default function LiveFashionShows() {
                     />
                     <div className="absolute inset-0 bg-gradient-to-t from-black/60 to-transparent rounded-lg"></div>
                     <div className="absolute bottom-4 left-4 text-white">
-                      <Badge className="bg-purple-600 text-white mb-2">360° VIEW</Badge>
+                      <Badge className="bg-black text-white mb-2">360° VIEW</Badge>
                       <h4 className="font-bold">Immersive Runway</h4>
                     </div>
                   </div>
-                  <h3 className="font-semibold mb-2 text-white">360° Runway Experience</h3>
-                  <p className="text-sm text-purple-200 mb-3">Feel like you're sitting front row with 360° virtual reality views</p>
-                  <Button className="bg-purple-600 hover:bg-purple-700 text-white">
+                  <h3 className="font-semibold mb-2 text-black">360° Runway Experience</h3>
+                  <p className="text-sm text-gray-600 mb-3">Feel like you're sitting front row with 360° virtual reality views</p>
+                  <Button className="bg-black hover:bg-gray-800 text-white">
                     <Eye className="h-4 w-4 mr-2" />
                     Experience VR
                   </Button>
@@ -954,13 +954,13 @@ export default function LiveFashionShows() {
                     />
                     <div className="absolute inset-0 bg-gradient-to-t from-black/60 to-transparent rounded-lg"></div>
                     <div className="absolute bottom-4 left-4 text-white">
-                      <Badge className="bg-green-600 text-white mb-2">EXCLUSIVE</Badge>
+                      <Badge className="bg-black text-white mb-2">EXCLUSIVE</Badge>
                       <h4 className="font-bold">Backstage</h4>
                     </div>
                   </div>
-                  <h3 className="font-semibold mb-2 text-white">Backstage Access</h3>
-                  <p className="text-sm text-blue-200 mb-3">Go behind the scenes with exclusive backstage footage and interviews</p>
-                  <Button className="bg-blue-600 hover:bg-blue-700 text-white">
+                  <h3 className="font-semibold mb-2 text-black">Backstage Access</h3>
+                  <p className="text-sm text-gray-600 mb-3">Go behind the scenes with exclusive backstage footage and interviews</p>
+                  <Button className="bg-black hover:bg-gray-800 text-white">
                     <Camera className="h-4 w-4 mr-2" />
                     Go Backstage
                   </Button>
@@ -975,13 +975,13 @@ export default function LiveFashionShows() {
                     />
                     <div className="absolute inset-0 bg-gradient-to-t from-black/60 to-transparent rounded-lg"></div>
                     <div className="absolute bottom-4 left-4 text-white">
-                      <Badge className="bg-yellow-600 text-black mb-2">AI POWERED</Badge>
+                      <Badge className="bg-black text-white mb-2">AI POWERED</Badge>
                       <h4 className="font-bold">Style AI</h4>
                     </div>
                   </div>
-                  <h3 className="font-semibold mb-2 text-white">AI Style Insights</h3>
-                  <p className="text-sm text-pink-200 mb-3">Get real-time AI analysis of trends, colors, and styling tips</p>
-                  <Button className="bg-pink-600 hover:bg-pink-700 text-white">
+                  <h3 className="font-semibold mb-2 text-black">AI Style Insights</h3>
+                  <p className="text-sm text-gray-600 mb-3">Get real-time AI analysis of trends, colors, and styling tips</p>
+                  <Button className="bg-black hover:bg-gray-800 text-white">
                     <Zap className="h-4 w-4 mr-2" />
                     Get AI Insights
                   </Button>
@@ -991,53 +991,53 @@ export default function LiveFashionShows() {
           </Card>
 
           {/* Live Engagement Features */}
-          <Card className="bg-gray-900 border-purple-500/30">
+          <Card className="bg-white border-gray-200">
             <CardHeader>
-              <CardTitle className="flex items-center justify-between text-white">
+              <CardTitle className="flex items-center justify-between text-black">
                 <span className="flex items-center">
-                  <Flame className="h-6 w-6 mr-3 text-orange-400" />
+                  <Flame className="h-6 w-6 mr-3 text-gray-700" />
                   Live Engagement & Rewards
                 </span>
                 <div className="flex items-center space-x-3">
-                  <Badge className="bg-orange-600 text-white">EARN POINTS</Badge>
-                  <div className="text-sm text-purple-300">Your Points: {userPoints}</div>
+                  <Badge className="bg-black text-white">EARN POINTS</Badge>
+                  <div className="text-sm text-gray-600">Your Points: {userPoints}</div>
                 </div>
               </CardTitle>
             </CardHeader>
             <CardContent>
               <div className="grid grid-cols-1 md:grid-cols-4 gap-4">
-                <div className="bg-gray-800 rounded-lg p-4 text-center border border-gray-700">
-                  <MessageCircle className="h-8 w-8 mx-auto mb-2 text-blue-400" />
-                  <h4 className="font-semibold text-white mb-1">Live Chat</h4>
-                  <p className="text-xs text-gray-400 mb-3">Join the conversation with fashion enthusiasts worldwide</p>
-                  <Button size="sm" className="bg-blue-600 hover:bg-blue-700 text-white w-full">
+                <div className="bg-gray-50 rounded-lg p-4 text-center border border-gray-200">
+                  <MessageCircle className="h-8 w-8 mx-auto mb-2 text-gray-700" />
+                  <h4 className="font-semibold text-black mb-1">Live Chat</h4>
+                  <p className="text-xs text-gray-600 mb-3">Join the conversation with fashion enthusiasts worldwide</p>
+                  <Button size="sm" className="bg-black hover:bg-gray-800 text-white w-full">
                     Join Chat
                   </Button>
                 </div>
 
-                <div className="bg-gray-800 rounded-lg p-4 text-center border border-gray-700">
-                  <ShoppingBag className="h-8 w-8 mx-auto mb-2 text-green-400" />
-                  <h4 className="font-semibold text-white mb-1">Shop Live</h4>
-                  <p className="text-xs text-gray-400 mb-3">Purchase runway looks instantly as models walk</p>
-                  <Button size="sm" className="bg-green-600 hover:bg-green-700 text-white w-full">
+                <div className="bg-gray-50 rounded-lg p-4 text-center border border-gray-200">
+                  <ShoppingBag className="h-8 w-8 mx-auto mb-2 text-gray-700" />
+                  <h4 className="font-semibold text-black mb-1">Shop Live</h4>
+                  <p className="text-xs text-gray-600 mb-3">Purchase runway looks instantly as models walk</p>
+                  <Button size="sm" className="bg-black hover:bg-gray-800 text-white w-full">
                     Shop Now
                   </Button>
                 </div>
 
-                <div className="bg-gray-800 rounded-lg p-4 text-center border border-gray-700">
-                  <Trophy className="h-8 w-8 mx-auto mb-2 text-yellow-400" />
-                  <h4 className="font-semibold text-white mb-1">Style Quiz</h4>
-                  <p className="text-xs text-gray-400 mb-3">Test your fashion knowledge and earn rewards</p>
-                  <Button size="sm" className="bg-yellow-600 hover:bg-yellow-700 text-black w-full">
+                <div className="bg-gray-50 rounded-lg p-4 text-center border border-gray-200">
+                  <Trophy className="h-8 w-8 mx-auto mb-2 text-gray-700" />
+                  <h4 className="font-semibold text-black mb-1">Style Quiz</h4>
+                  <p className="text-xs text-gray-600 mb-3">Test your fashion knowledge and earn rewards</p>
+                  <Button size="sm" className="bg-black hover:bg-gray-800 text-white w-full">
                     Take Quiz
                   </Button>
                 </div>
 
-                <div className="bg-gray-800 rounded-lg p-4 text-center border border-gray-700">
-                  <Gift className="h-8 w-8 mx-auto mb-2 text-pink-400" />
-                  <h4 className="font-semibold text-white mb-1">VIP Rewards</h4>
-                  <p className="text-xs text-gray-400 mb-3">Unlock exclusive content and early access</p>
-                  <Button size="sm" className="bg-pink-600 hover:bg-pink-700 text-white w-full">
+                <div className="bg-gray-50 rounded-lg p-4 text-center border border-gray-200">
+                  <Gift className="h-8 w-8 mx-auto mb-2 text-gray-700" />
+                  <h4 className="font-semibold text-black mb-1">VIP Rewards</h4>
+                  <p className="text-xs text-gray-600 mb-3">Unlock exclusive content and early access</p>
+                  <Button size="sm" className="bg-black hover:bg-gray-800 text-white w-full">
                     View Rewards
                   </Button>
                 </div>
