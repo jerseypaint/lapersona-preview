@@ -47,7 +47,9 @@ import {
   Download,
   ExternalLink,
   Bookmark,
-  TrendingDown
+  TrendingDown,
+  Upload,
+  Save
 } from "lucide-react";
 
 export default function CulturalTrends() {
@@ -59,6 +61,10 @@ export default function CulturalTrends() {
   const [joinedChallenges, setJoinedChallenges] = useState<string[]>([]);
   const [showChallengeModal, setShowChallengeModal] = useState(false);
   const [selectedChallenge, setSelectedChallenge] = useState<any>(null);
+  const [showUploadModal, setShowUploadModal] = useState(false);
+  const [uploadProgress, setUploadProgress] = useState(0);
+  const [uploading, setUploading] = useState(false);
+  const [uploadedLooks, setUploadedLooks] = useState<string[]>([]);
 
   // Simulate real-time data updates
   useEffect(() => {
@@ -324,6 +330,31 @@ export default function CulturalTrends() {
     }
   };
 
+  const handleUploadLook = () => {
+    setShowUploadModal(true);
+  };
+
+  const handleFileUpload = async (files: FileList | null) => {
+    if (!files || files.length === 0) return;
+    
+    setUploading(true);
+    setUploadProgress(0);
+    
+    // Simulate upload progress
+    const interval = setInterval(() => {
+      setUploadProgress(prev => {
+        if (prev >= 100) {
+          clearInterval(interval);
+          setUploading(false);
+          setUploadedLooks(prev => [...prev, currentTrend?.id || '']);
+          setShowUploadModal(false);
+          return 100;
+        }
+        return prev + 10;
+      });
+    }, 200);
+  };
+
   const challengeDetails = {
     steps: [
       "Choose your style inspiration from the current trend",
@@ -346,6 +377,30 @@ export default function CulturalTrends() {
       "Include trending music in video content", 
       "Tag relevant fashion brands and influencers",
       "Write engaging captions with call-to-action"
+    ]
+  };
+
+  const uploadTips = {
+    photoTips: [
+      "Use natural light or professional lighting setup",
+      "Shoot from multiple angles (front, side, back, detail shots)",
+      "Include full body shots and close-ups of key pieces",
+      "Ensure background is clean and uncluttered",
+      "Take photos in high resolution (minimum 1080p)"
+    ],
+    videoTips: [
+      "Record in vertical format for social media optimization",
+      "Include outfit transitions or styling process",
+      "Add trending audio or original commentary",
+      "Keep videos between 15-60 seconds for maximum engagement",
+      "Show movement and fabric flow for dynamic content"
+    ],
+    stylingTips: [
+      "Include accessories and styling details",
+      "Mix high and low price points creatively",
+      "Show personality through unique combinations",
+      "Consider color coordination and visual harmony",
+      "Add a signature element that makes the look memorable"
     ]
   };
 
@@ -555,9 +610,13 @@ export default function CulturalTrends() {
                         </>
                       )}
                     </Button>
-                    <Button variant="outline">
+                    <Button 
+                      variant="outline"
+                      onClick={handleUploadLook}
+                      className={uploadedLooks.includes(currentTrend?.id || '') ? 'border-green-500 text-green-600' : ''}
+                    >
                       <Camera className="h-4 w-4 mr-2" />
-                      Upload Look
+                      {uploadedLooks.includes(currentTrend?.id || '') ? 'Look Uploaded' : 'Upload Look'}
                     </Button>
                     <Button variant="outline">
                       <Share2 className="h-4 w-4 mr-2" />
@@ -1336,6 +1395,274 @@ export default function CulturalTrends() {
                         </div>
                       </CardContent>
                     </Card>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        )}
+
+        {/* Upload Look Modal */}
+        {showUploadModal && (
+          <div className="fixed inset-0 bg-black bg-opacity-50 flex items-center justify-center z-50 p-4">
+            <div className="bg-white rounded-xl max-w-5xl w-full max-h-[90vh] overflow-y-auto">
+              <div className="p-6">
+                {/* Modal Header */}
+                <div className="flex items-start justify-between mb-6">
+                  <div>
+                    <h2 className="text-2xl font-bold mb-2">Upload Your Fashion Look</h2>
+                    <p className="text-gray-600">
+                      Share your interpretation of <span className="font-medium">{currentTrend?.title}</span> with the community
+                    </p>
+                  </div>
+                  <Button 
+                    variant="outline" 
+                    size="sm"
+                    onClick={() => setShowUploadModal(false)}
+                  >
+                    ✕
+                  </Button>
+                </div>
+
+                <div className="grid grid-cols-1 lg:grid-cols-2 gap-8">
+                  {/* Upload Section */}
+                  <div className="space-y-6">
+                    <Card>
+                      <CardHeader>
+                        <CardTitle className="flex items-center">
+                          <Upload className="h-5 w-5 mr-2" />
+                          Upload Content
+                        </CardTitle>
+                      </CardHeader>
+                      <CardContent className="space-y-4">
+                        {/* File Upload Area */}
+                        <div className="border-2 border-dashed border-gray-300 rounded-lg p-8 text-center hover:border-gray-400 transition-colors">
+                          <input
+                            type="file"
+                            multiple
+                            accept="image/*,video/*"
+                            onChange={(e) => handleFileUpload(e.target.files)}
+                            className="hidden"
+                            id="file-upload"
+                          />
+                          <label htmlFor="file-upload" className="cursor-pointer">
+                            <div className="text-4xl mb-4">📸</div>
+                            <h3 className="text-lg font-medium mb-2">Drop files or click to upload</h3>
+                            <p className="text-sm text-gray-600 mb-4">
+                              Support for images (JPG, PNG) and videos (MP4, MOV)
+                            </p>
+                            <Button className="bg-black text-white">
+                              <Camera className="h-4 w-4 mr-2" />
+                              Choose Files
+                            </Button>
+                          </label>
+                        </div>
+
+                        {/* Upload Progress */}
+                        {uploading && (
+                          <div className="space-y-2">
+                            <div className="flex justify-between text-sm">
+                              <span>Uploading...</span>
+                              <span>{uploadProgress}%</span>
+                            </div>
+                            <Progress value={uploadProgress} className="w-full" />
+                          </div>
+                        )}
+
+                        {/* Content Details Form */}
+                        <div className="space-y-4">
+                          <div>
+                            <label className="block text-sm font-medium mb-2">Caption</label>
+                            <textarea
+                              className="w-full p-3 border rounded-lg resize-none"
+                              rows={3}
+                              placeholder="Describe your look and inspiration..."
+                            />
+                          </div>
+                          
+                          <div>
+                            <label className="block text-sm font-medium mb-2">Tags</label>
+                            <input
+                              type="text"
+                              className="w-full p-3 border rounded-lg"
+                              placeholder="#ViralFashion #OOTD #TrendingNow"
+                            />
+                          </div>
+
+                          <div>
+                            <label className="block text-sm font-medium mb-2">Style Category</label>
+                            <select className="w-full p-3 border rounded-lg">
+                              <option value="">Select Category</option>
+                              <option value="streetwear">Streetwear</option>
+                              <option value="formal">Formal</option>
+                              <option value="casual">Casual</option>
+                              <option value="avant-garde">Avant-garde</option>
+                              <option value="vintage">Vintage</option>
+                              <option value="minimalist">Minimalist</option>
+                            </select>
+                          </div>
+                        </div>
+                      </CardContent>
+                    </Card>
+
+                    {/* Style Analysis */}
+                    <Card>
+                      <CardHeader>
+                        <CardTitle className="flex items-center">
+                          <Sparkles className="h-5 w-5 mr-2" />
+                          AI Style Analysis
+                          <Badge className="ml-2 bg-purple-100 text-purple-700">Premium</Badge>
+                        </CardTitle>
+                      </CardHeader>
+                      <CardContent>
+                        <div className="space-y-3">
+                          <div className="flex items-center justify-between">
+                            <span className="text-sm">Trend Alignment</span>
+                            <div className="flex items-center">
+                              <Progress value={92} className="w-16 h-2 mr-2" />
+                              <span className="text-sm font-medium">92%</span>
+                            </div>
+                          </div>
+                          <div className="flex items-center justify-between">
+                            <span className="text-sm">Viral Potential</span>
+                            <div className="flex items-center">
+                              <Progress value={87} className="w-16 h-2 mr-2" />
+                              <span className="text-sm font-medium">87%</span>
+                            </div>
+                          </div>
+                          <div className="flex items-center justify-between">
+                            <span className="text-sm">Style Uniqueness</span>
+                            <div className="flex items-center">
+                              <Progress value={95} className="w-16 h-2 mr-2" />
+                              <span className="text-sm font-medium">95%</span>
+                            </div>
+                          </div>
+                        </div>
+                        
+                        <div className="mt-4 p-3 bg-purple-50 rounded-lg">
+                          <p className="text-sm text-purple-700">
+                            <strong>AI Insight:</strong> Your look shows strong trend alignment with current viral aesthetics. 
+                            Consider adding a statement accessory to boost uniqueness score.
+                          </p>
+                        </div>
+                      </CardContent>
+                    </Card>
+                  </div>
+
+                  {/* Tips & Guidelines */}
+                  <div className="space-y-6">
+                    <Card>
+                      <CardHeader>
+                        <CardTitle className="flex items-center">
+                          <Lightbulb className="h-5 w-5 mr-2" />
+                          Pro Photography Tips
+                        </CardTitle>
+                      </CardHeader>
+                      <CardContent>
+                        <div className="space-y-4">
+                          <div>
+                            <h4 className="font-medium mb-2">📸 Photo Guidelines</h4>
+                            <div className="space-y-1">
+                              {uploadTips.photoTips.map((tip, index) => (
+                                <div key={index} className="flex items-start gap-2">
+                                  <div className="text-green-500 mt-1">✓</div>
+                                  <span className="text-sm text-gray-700">{tip}</span>
+                                </div>
+                              ))}
+                            </div>
+                          </div>
+
+                          <div>
+                            <h4 className="font-medium mb-2">🎥 Video Guidelines</h4>
+                            <div className="space-y-1">
+                              {uploadTips.videoTips.map((tip, index) => (
+                                <div key={index} className="flex items-start gap-2">
+                                  <div className="text-blue-500 mt-1">✓</div>
+                                  <span className="text-sm text-gray-700">{tip}</span>
+                                </div>
+                              ))}
+                            </div>
+                          </div>
+                        </div>
+                      </CardContent>
+                    </Card>
+
+                    <Card>
+                      <CardHeader>
+                        <CardTitle className="flex items-center">
+                          <Star className="h-5 w-5 mr-2" />
+                          Styling Excellence
+                        </CardTitle>
+                      </CardHeader>
+                      <CardContent>
+                        <div className="space-y-1">
+                          {uploadTips.stylingTips.map((tip, index) => (
+                            <div key={index} className="flex items-start gap-2">
+                              <div className="text-yellow-500 mt-1">⭐</div>
+                              <span className="text-sm text-gray-700">{tip}</span>
+                            </div>
+                          ))}
+                        </div>
+                      </CardContent>
+                    </Card>
+
+                    <Card className="bg-gradient-to-r from-green-50 to-blue-50">
+                      <CardContent className="p-4">
+                        <div className="text-center mb-4">
+                          <div className="text-3xl mb-2">🏆</div>
+                          <h3 className="font-bold mb-1">Upload Rewards</h3>
+                          <p className="text-sm text-gray-600">
+                            Earn points and unlock exclusive benefits
+                          </p>
+                        </div>
+                        
+                        <div className="space-y-2 text-sm">
+                          <div className="flex justify-between">
+                            <span>Upload Bonus:</span>
+                            <span className="font-medium text-green-600">+50 points</span>
+                          </div>
+                          <div className="flex justify-between">
+                            <span>Trend Participation:</span>
+                            <span className="font-medium text-blue-600">+25 points</span>
+                          </div>
+                          <div className="flex justify-between">
+                            <span>Community Engagement:</span>
+                            <span className="font-medium text-purple-600">+10 points/like</span>
+                          </div>
+                        </div>
+                      </CardContent>
+                    </Card>
+
+                    {/* Action Buttons */}
+                    <div className="space-y-3">
+                      <Button 
+                        className="w-full bg-black text-white"
+                        disabled={uploading}
+                      >
+                        {uploading ? (
+                          <>
+                            <div className="animate-spin w-4 h-4 mr-2 border-2 border-white border-t-transparent rounded-full" />
+                            Uploading...
+                          </>
+                        ) : (
+                          <>
+                            <Upload className="h-4 w-4 mr-2" />
+                            Publish Look
+                          </>
+                        )}
+                      </Button>
+                      
+                      <div className="grid grid-cols-2 gap-2">
+                        <Button variant="outline" size="sm">
+                          <Eye className="h-4 w-4 mr-1" />
+                          Preview
+                        </Button>
+                        <Button variant="outline" size="sm">
+                          <Save className="h-4 w-4 mr-1" />
+                          Save Draft
+                        </Button>
+                      </div>
+                    </div>
                   </div>
                 </div>
               </div>
