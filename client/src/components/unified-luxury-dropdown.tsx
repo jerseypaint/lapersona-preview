@@ -53,12 +53,16 @@ import {
   Users,
   Clock,
   Tag,
+  DollarSign,
+  Store,
+  Shirt,
   Palette,
   Scissors,
   Diamond,
   Watch,
   Glasses,
-  Shirt
+  BarChart3,
+  Link
 } from "lucide-react";
 import { useLocation } from "wouter";
 
@@ -444,375 +448,487 @@ export function UnifiedLuxuryDropdown() {
   };
 
   return (
-    <DropdownMenu>
-      <DropdownMenuTrigger asChild>
+    <Popover>
+      <PopoverTrigger asChild>
         <Button variant="ghost" className="h-auto px-0 text-sm font-medium text-gray-700 hover:text-black focus:outline-none transition-colors duration-200 tracking-wide">
           <span className="flex items-center space-x-1">
-            <span>LUXURY COLLECTIONS</span>
+            <span>SHOP</span>
             <ChevronDown className="h-3 w-3" />
           </span>
         </Button>
-      </DropdownMenuTrigger>
+      </PopoverTrigger>
       
-      <DropdownMenuContent className="w-[900px] p-0" align="start">
+      <PopoverContent className="w-[1200px] p-0" align="start">
         <div className="flex">
-          {/* Left Sidebar - Categories & Brands */}
-          <div className="w-80 bg-gray-50 border-r">
-            <div className="p-4 border-b">
+          {/* Left Sidebar - Shop Categories & Platforms */}
+          <div className="w-96 bg-gradient-to-b from-black to-gray-900 text-white border-r">
+            <div className="p-4 border-b border-gray-700">
+              <div className="flex items-center gap-2 mb-4">
+                <div className="p-2 bg-white rounded-lg">
+                  <ShoppingBag className="h-5 w-5 text-black" />
+                </div>
+                <div>
+                  <h3 className="font-bold text-lg">Shop</h3>
+                  <p className="text-xs text-gray-300">Multi-Platform Affiliate Hub</p>
+                </div>
+              </div>
+              
               <div className="relative">
                 <Search className="absolute left-3 top-1/2 transform -translate-y-1/2 h-4 w-4 text-gray-400" />
                 <Input
-                  placeholder="Search luxury items..."
+                  placeholder="Search across all platforms..."
                   value={searchQuery}
                   onChange={(e) => setSearchQuery(e.target.value)}
-                  className="pl-10 h-9"
+                  className="pl-10 h-9 bg-gray-800 border-gray-600 text-white placeholder-gray-400"
                 />
               </div>
               
+              {/* Platform Selection */}
               <div className="flex gap-1 mt-3 flex-wrap">
                 <Button 
                   variant={selectedFilter === "all" ? "default" : "outline"} 
                   size="sm" 
                   onClick={() => setSelectedFilter("all")}
-                  className="h-7 px-2 text-xs"
+                  className="h-7 px-2 text-xs bg-white text-black hover:bg-gray-100"
                 >
-                  All
+                  All Platforms
                 </Button>
                 <Button 
                   variant={selectedFilter === "trending" ? "default" : "outline"} 
                   size="sm" 
                   onClick={() => setSelectedFilter("trending")}
-                  className="h-7 px-2 text-xs"
+                  className="h-7 px-2 text-xs bg-green-600 text-white hover:bg-green-700"
                 >
                   <TrendingUp className="h-3 w-3 mr-1" />
-                  Trending
+                  Hot Deals
                 </Button>
                 <Button 
                   variant={selectedFilter === "featured" ? "default" : "outline"} 
                   size="sm" 
                   onClick={() => setSelectedFilter("featured")}
-                  className="h-7 px-2 text-xs"
+                  className="h-7 px-2 text-xs bg-purple-600 text-white hover:bg-purple-700"
                 >
                   <Star className="h-3 w-3 mr-1" />
-                  Featured
+                  High Commission
                 </Button>
                 <Button 
                   variant={selectedFilter === "ultra-luxury" ? "default" : "outline"} 
                   size="sm" 
                   onClick={() => setSelectedFilter("ultra-luxury")}
-                  className="h-7 px-2 text-xs"
+                  className="h-7 px-2 text-xs bg-yellow-600 text-white hover:bg-yellow-700"
                 >
                   <Crown className="h-3 w-3 mr-1" />
-                  Ultra
+                  Premium
                 </Button>
+              </div>
+              
+              {/* Commission Tracker */}
+              <div className="mt-4 p-3 bg-gray-800 rounded-lg border border-gray-600">
+                <div className="flex items-center justify-between mb-2">
+                  <span className="text-sm font-medium text-gray-300">Today's Earnings</span>
+                  <div className="flex items-center gap-1">
+                    <DollarSign className="h-3 w-3 text-green-400" />
+                    <span className="text-sm font-bold text-green-400">$847.50</span>
+                  </div>
+                </div>
+                <div className="flex items-center justify-between text-xs text-gray-400">
+                  <span>32 clicks • 8 conversions</span>
+                  <span className="text-green-400">+24% vs yesterday</span>
+                </div>
               </div>
             </div>
 
+            {/* Affiliate Platform Integrations */}
             <div className="max-h-96 overflow-y-auto">
-              {filteredCategories.map((category) => (
+              {[
+                {
+                  id: 'amazon',
+                  name: 'Amazon Associates',
+                  icon: ShoppingBag,
+                  commission: '8-12%',
+                  items: '500M+',
+                  status: 'active',
+                  earnings: '$2,847',
+                  color: 'bg-orange-500'
+                },
+                {
+                  id: 'shopify',
+                  name: 'Shopify Partners',
+                  icon: Store,
+                  commission: '15-25%',
+                  items: '2M+',
+                  status: 'active',
+                  earnings: '$1,234',
+                  color: 'bg-green-500'
+                },
+                {
+                  id: 'fashion-nova',
+                  name: 'Fashion Nova',
+                  icon: Sparkles,
+                  commission: '20%',
+                  items: '50K+',
+                  status: 'trending',
+                  earnings: '$890',
+                  color: 'bg-pink-500'
+                },
+                {
+                  id: 'nordstrom',
+                  name: 'Nordstrom Affiliate',
+                  icon: Crown,
+                  commission: '12-18%',
+                  items: '100K+',
+                  status: 'active',
+                  earnings: '$567',
+                  color: 'bg-blue-500'
+                },
+                {
+                  id: 'asos',
+                  name: 'ASOS Partner',
+                  icon: Shirt,
+                  commission: '6-10%',
+                  items: '80K+',
+                  status: 'active',
+                  earnings: '$445',
+                  color: 'bg-purple-500'
+                },
+                {
+                  id: 'revolve',
+                  name: 'Revolve Collective',
+                  icon: Star,
+                  commission: '15-20%',
+                  items: '45K+',
+                  status: 'premium',
+                  earnings: '$1,123',
+                  color: 'bg-yellow-500'
+                }
+              ].map((platform) => (
                 <div
-                  key={category.id}
-                  className={`p-3 border-b hover:bg-white cursor-pointer transition-colors ${
-                    hoveredCategory === category.id ? 'bg-white' : ''
+                  key={platform.id}
+                  className={`p-3 border-b border-gray-700 hover:bg-gray-800 cursor-pointer transition-all duration-200 ${
+                    hoveredCategory === platform.id ? 'bg-gray-800 shadow-lg' : ''
                   }`}
-                  onMouseEnter={() => setHoveredCategory(category.id)}
-                  onClick={() => handleCategoryClick(`/luxury-collections?category=${category.id}`)}
+                  onMouseEnter={() => setHoveredCategory(platform.id)}
+                  onClick={() => handleCategoryClick(`/shop/${platform.id}`)}
                 >
                   <div className="flex items-center justify-between">
                     <div className="flex items-center gap-3">
-                      <category.icon className="h-5 w-5 text-gray-600" />
+                      <div className={`p-2 ${platform.color} rounded-lg`}>
+                        <platform.icon className="h-4 w-4 text-white" />
+                      </div>
                       <div>
-                        <div className="font-medium text-sm flex items-center gap-2">
-                          {category.name}
-                          {category.trending && (
-                            <Badge className="bg-green-100 text-green-700 text-xs px-1.5 py-0.5">
+                        <div className="font-medium text-sm flex items-center gap-2 text-white">
+                          {platform.name}
+                          {platform.status === 'trending' && (
+                            <Badge className="bg-red-600 text-white text-xs px-1.5 py-0.5">
                               <TrendingUp className="h-2.5 w-2.5 mr-1" />
                               Hot
                             </Badge>
                           )}
+                          {platform.status === 'premium' && (
+                            <Badge className="bg-yellow-600 text-white text-xs px-1.5 py-0.5">
+                              <Crown className="h-2.5 w-2.5 mr-1" />
+                              VIP
+                            </Badge>
+                          )}
                         </div>
-                        <div className="text-xs text-gray-500">
-                          {category.itemCount.toLocaleString()} items • {category.avgPrice} avg
+                        <div className="text-xs text-gray-300">
+                          {platform.items} items • {platform.commission} commission
+                        </div>
+                        <div className="text-xs text-green-400 mt-1">
+                          Today: {platform.earnings}
                         </div>
                       </div>
                     </div>
                     <ChevronRight className="h-4 w-4 text-gray-400" />
                   </div>
-                  
-                  <Badge className={`mt-2 text-xs ${getExclusivityColor(category.exclusivityLevel)}`}>
-                    {category.exclusivityLevel}
-                  </Badge>
                 </div>
               ))}
             </div>
 
-            <Separator />
+            <Separator className="border-gray-600" />
 
-            {/* Top Luxury Brands */}
-            <div className="p-4">
-              <div className="font-medium text-sm mb-3 flex items-center gap-2">
-                <Award className="h-4 w-4 text-yellow-600" />
-                Featured Brands
+            {/* Quick Actions */}
+            <div className="p-4 space-y-3">
+              <div className="font-medium text-sm mb-3 flex items-center gap-2 text-white">
+                <Zap className="h-4 w-4 text-yellow-400" />
+                Quick Actions
               </div>
-              <div className="space-y-2">
-                {luxuryBrands.slice(0, 4).map((brand) => (
-                  <div
-                    key={brand.id}
-                    onClick={() => handleCategoryClick(brand.path)}
-                    className="flex items-center gap-3 p-2 rounded hover:bg-white cursor-pointer transition-colors"
-                  >
-                    <div className="w-8 h-8 bg-gray-100 rounded flex items-center justify-center">
-                      <img src={brand.logo} alt={brand.name} className="max-w-6 max-h-6 object-contain" />
-                    </div>
-                    <div className="flex-1">
-                      <div className="font-medium text-xs">{brand.name}</div>
-                      <div className="text-xs text-gray-500">{brand.itemCount} items</div>
-                    </div>
-                    {brand.verified && (
-                      <Award className="h-3 w-3 text-green-600" />
-                    )}
-                  </div>
-                ))}
-              </div>
+              
+              <Button 
+                className="w-full bg-gradient-to-r from-green-600 to-green-700 hover:from-green-700 hover:to-green-800 text-white h-8 text-xs"
+                onClick={() => handleCategoryClick('/shop/trending-deals')}
+              >
+                <TrendingUp className="h-3 w-3 mr-2" />
+                View Hot Deals (50% commission boost)
+              </Button>
+              
+              <Button 
+                className="w-full bg-gradient-to-r from-purple-600 to-purple-700 hover:from-purple-700 hover:to-purple-800 text-white h-8 text-xs"
+                onClick={() => handleCategoryClick('/shop/affiliate-dashboard')}
+              >
+                <Award className="h-3 w-3 mr-2" />
+                Affiliate Dashboard
+              </Button>
+              
+              <Button 
+                className="w-full bg-gradient-to-r from-blue-600 to-blue-700 hover:from-blue-700 hover:to-blue-800 text-white h-8 text-xs"
+                onClick={() => handleCategoryClick('/shop/link-generator')}
+              >
+                <Link className="h-3 w-3 mr-2" />
+                Generate Affiliate Links
+              </Button>
             </div>
           </div>
 
-          {/* Right Content - Category Details */}
-          <div className="flex-1 p-6">
+          {/* Right Content - Affiliate Shopping Hub */}
+          <div className="flex-1 p-6 bg-gradient-to-br from-white to-gray-50">
             {hoveredCategory ? (
               <div>
                 {(() => {
-                  const category = filteredCategories.find(c => c.id === hoveredCategory);
-                  if (!category) return null;
+                  // Show platform-specific content based on hovered platform
+                  const platformData = {
+                    'amazon': {
+                      name: 'Amazon Associates',
+                      color: 'orange',
+                      commission: '8-12%',
+                      todayEarnings: '$2,847',
+                      specialOffers: [
+                        { name: 'Prime Day Fashion Boost', rate: '+5% commission', expires: '2 days' },
+                        { name: 'Electronics Category', rate: '12% flat rate', expires: '7 days' }
+                      ],
+                      topProducts: [
+                        { name: 'Apple AirPods Pro', price: '$249', commission: '$24.90', clicks: 847 },
+                        { name: 'Nike Air Force 1', price: '$90', commission: '$9.00', clicks: 623 },
+                        { name: 'Levi\'s 501 Jeans', price: '$69', commission: '$6.90', clicks: 445 }
+                      ]
+                    },
+                    'shopify': {
+                      name: 'Shopify Partners',
+                      color: 'green',
+                      commission: '15-25%',
+                      todayEarnings: '$1,234',
+                      specialOffers: [
+                        { name: 'Fashion Store Partnership', rate: '25% commission', expires: '14 days' },
+                        { name: 'Beauty Brands Collab', rate: '20% flat rate', expires: '30 days' }
+                      ],
+                      topProducts: [
+                        { name: 'Minimalist Watch Co.', price: '$199', commission: '$49.75', clicks: 234 },
+                        { name: 'Eco-Friendly Tote', price: '$45', commission: '$11.25', clicks: 189 },
+                        { name: 'Handcrafted Jewelry', price: '$129', commission: '$32.25', clicks: 156 }
+                      ]
+                    },
+                    'fashion-nova': {
+                      name: 'Fashion Nova',
+                      color: 'pink',
+                      commission: '20%',
+                      todayEarnings: '$890',
+                      specialOffers: [
+                        { name: 'Influencer Bonus Program', rate: '+10% extra', expires: '5 days' },
+                        { name: 'New Collection Launch', rate: '30% limited time', expires: '3 days' }
+                      ],
+                      topProducts: [
+                        { name: 'Bodycon Dress', price: '$29.99', commission: '$6.00', clicks: 567 },
+                        { name: 'High-Waist Jeans', price: '$39.99', commission: '$8.00', clicks: 423 },
+                        { name: 'Crop Top Set', price: '$24.99', commission: '$5.00', clicks: 345 }
+                      ]
+                    }
+                  };
+
+                  const platform = platformData[hoveredCategory as keyof typeof platformData];
+                  if (!platform) return null;
 
                   return (
                     <>
-                      <div className="flex items-center justify-between mb-4">
+                      <div className="flex items-center justify-between mb-6">
                         <div>
-                          <h3 className="font-semibold text-lg flex items-center gap-2">
-                            <category.icon className="h-5 w-5 text-gray-600" />
-                            {category.name}
-                            {category.trending && (
-                              <Badge className="bg-green-100 text-green-700">
-                                <TrendingUp className="h-3 w-3 mr-1" />
-                                Trending {category.growthRate}
-                              </Badge>
-                            )}
+                          <h3 className="font-bold text-2xl flex items-center gap-3">
+                            <div className={`p-3 bg-${platform.color}-500 rounded-xl`}>
+                              <ShoppingBag className="h-6 w-6 text-white" />
+                            </div>
+                            {platform.name}
+                            <Badge className="bg-green-100 text-green-800 px-3 py-1">
+                              <DollarSign className="h-3 w-3 mr-1" />
+                              {platform.commission} commission
+                            </Badge>
                           </h3>
-                          <p className="text-sm text-gray-600 mt-1">{category.description}</p>
+                          <p className="text-gray-600 mt-2">Multi-platform affiliate integration with real-time tracking</p>
                         </div>
-                        <Badge className={getExclusivityColor(category.exclusivityLevel)}>
-                          {category.exclusivityLevel}
-                        </Badge>
-                      </div>
-
-                      <div className="grid grid-cols-3 gap-4 mb-6">
-                        <div className="text-center p-3 bg-gray-50 rounded-lg">
-                          <div className="font-semibold text-lg">{category.itemCount.toLocaleString()}</div>
-                          <div className="text-xs text-gray-600">Total Items</div>
-                        </div>
-                        <div className="text-center p-3 bg-green-50 rounded-lg">
-                          <div className="font-semibold text-lg text-green-700">{category.newArrivals}</div>
-                          <div className="text-xs text-gray-600">New Arrivals</div>
-                        </div>
-                        <div className="text-center p-3 bg-red-50 rounded-lg">
-                          <div className="font-semibold text-lg text-red-700">{category.saleItems}</div>
-                          <div className="text-xs text-gray-600">On Sale</div>
+                        <div className="text-right">
+                          <div className="text-2xl font-bold text-green-600">{platform.todayEarnings}</div>
+                          <div className="text-sm text-gray-500">Today's earnings</div>
                         </div>
                       </div>
 
-                      <Tabs defaultValue="subcategories" className="space-y-4">
-                        <TabsList className="grid w-full grid-cols-3">
-                          <TabsTrigger value="subcategories" className="text-xs">Categories</TabsTrigger>
-                          <TabsTrigger value="collections" className="text-xs">Collections</TabsTrigger>
-                          <TabsTrigger value="brands" className="text-xs">Top Brands</TabsTrigger>
-                        </TabsList>
+                      {/* Special Offers & Boosts */}
+                      <div className="grid grid-cols-1 md:grid-cols-2 gap-4 mb-6">
+                        {platform.specialOffers.map((offer, index) => (
+                          <div key={index} className="bg-gradient-to-r from-yellow-50 to-orange-50 p-4 rounded-xl border-2 border-yellow-200">
+                            <div className="flex items-center gap-2 mb-2">
+                              <Zap className="h-4 w-4 text-yellow-600" />
+                              <span className="font-semibold text-yellow-800">Special Offer</span>
+                              <Badge className="bg-red-600 text-white text-xs">
+                                {offer.expires} left
+                              </Badge>
+                            </div>
+                            <h4 className="font-bold text-gray-800">{offer.name}</h4>
+                            <p className="text-sm text-gray-600 mb-3">Earn {offer.rate} on all qualifying purchases</p>
+                            <Button 
+                              size="sm" 
+                              className="bg-yellow-600 hover:bg-yellow-700 text-white"
+                              onClick={() => handleCategoryClick(`/shop/${hoveredCategory}/activate-offer`)}
+                            >
+                              <Star className="h-3 w-3 mr-1" />
+                              Activate Now
+                            </Button>
+                          </div>
+                        ))}
+                      </div>
 
-                        <TabsContent value="subcategories" className="space-y-3">
-                          <div className="grid grid-cols-2 gap-3">
-                            {category.subcategories.map((sub) => (
-                              <div
-                                key={sub.id}
-                                onClick={() => handleCategoryClick(sub.path)}
-                                className="p-3 border rounded-lg hover:border-gray-300 cursor-pointer transition-colors group"
-                              >
-                                <div className="flex items-center justify-between mb-2">
-                                  <div className="font-medium text-sm group-hover:text-blue-600 transition-colors">
-                                    {sub.name}
-                                  </div>
-                                  {sub.trending && (
-                                    <TrendingUp className="h-3 w-3 text-green-600" />
-                                  )}
+                      {/* Performance Analytics */}
+                      <div className="bg-white p-4 rounded-xl border-2 border-gray-200 mb-6">
+                        <h4 className="font-bold text-lg mb-4 flex items-center gap-2">
+                          <TrendingUp className="h-5 w-5 text-blue-600" />
+                          Performance Analytics
+                        </h4>
+                        <div className="grid grid-cols-4 gap-4">
+                          <div className="text-center">
+                            <div className="text-2xl font-bold text-blue-600">156</div>
+                            <div className="text-xs text-gray-600">Clicks Today</div>
+                          </div>
+                          <div className="text-center">
+                            <div className="text-2xl font-bold text-green-600">23</div>
+                            <div className="text-xs text-gray-600">Conversions</div>
+                          </div>
+                          <div className="text-center">
+                            <div className="text-2xl font-bold text-purple-600">14.7%</div>
+                            <div className="text-xs text-gray-600">Conversion Rate</div>
+                          </div>
+                          <div className="text-center">
+                            <div className="text-2xl font-bold text-orange-600">$18.25</div>
+                            <div className="text-xs text-gray-600">Avg. Commission</div>
+                          </div>
+                        </div>
+                      </div>
+
+                      {/* Top Performing Products */}
+                      <div className="bg-white rounded-xl border-2 border-gray-200">
+                        <div className="p-4 border-b border-gray-200">
+                          <h4 className="font-bold text-lg flex items-center gap-2">
+                            <Crown className="h-5 w-5 text-yellow-600" />
+                            Top Performing Products
+                          </h4>
+                        </div>
+                        <div className="p-4 space-y-3">
+                          {platform.topProducts.map((product, index) => (
+                            <div key={index} className="flex items-center justify-between p-3 bg-gray-50 rounded-lg hover:bg-gray-100 transition-colors">
+                              <div className="flex items-center gap-3">
+                                <div className="w-12 h-12 bg-gradient-to-br from-gray-200 to-gray-300 rounded-lg flex items-center justify-center">
+                                  <ShoppingBag className="h-6 w-6 text-gray-600" />
                                 </div>
-                                <div className="text-xs text-gray-500">
-                                  {sub.itemCount.toLocaleString()} items • {sub.priceRange}
+                                <div>
+                                  <div className="font-medium">{product.name}</div>
+                                  <div className="text-sm text-gray-600">{product.price} • {product.clicks} clicks today</div>
                                 </div>
-                                {sub.avgDiscount && (
-                                  <Badge variant="outline" className="text-xs mt-2 text-red-600 border-red-200">
-                                    Up to {sub.avgDiscount} off
-                                  </Badge>
-                                )}
                               </div>
-                            ))}
-                          </div>
-                        </TabsContent>
-
-                        <TabsContent value="collections" className="space-y-3">
-                          {category.designerCollections.length > 0 ? (
-                            <div className="space-y-3">
-                              {category.designerCollections.map((collection) => (
-                                <div
-                                  key={collection.id}
-                                  onClick={() => handleCategoryClick(collection.path)}
-                                  className="flex items-center gap-4 p-3 border rounded-lg hover:border-gray-300 cursor-pointer transition-colors"
+                              <div className="text-right">
+                                <div className="font-bold text-green-600">{product.commission}</div>
+                                <Button 
+                                  size="sm" 
+                                  className="bg-black hover:bg-gray-800 text-white mt-1"
+                                  onClick={() => handleCategoryClick(`/shop/${hoveredCategory}/product/${product.name}`)}
                                 >
-                                  <div className="w-16 h-16 bg-gray-100 rounded-lg overflow-hidden">
-                                    <img
-                                      src={collection.image}
-                                      alt={collection.name}
-                                      className="w-full h-full object-cover"
-                                    />
-                                  </div>
-                                  <div className="flex-1">
-                                    <div className="font-medium text-sm flex items-center gap-2">
-                                      {collection.name}
-                                      {collection.trending && (
-                                        <Badge className="bg-green-100 text-green-700 text-xs">
-                                          Trending
-                                        </Badge>
-                                      )}
-                                    </div>
-                                    <div className="text-xs text-gray-600">
-                                      {collection.designer} • {collection.season} {collection.year}
-                                    </div>
-                                    <div className="text-xs text-gray-500 mt-1">
-                                      {collection.itemCount} pieces • {collection.priceRange}
-                                    </div>
-                                    <Badge variant="outline" className="text-xs mt-1">
-                                      {collection.exclusivity}
-                                    </Badge>
-                                  </div>
-                                </div>
-                              ))}
+                                  <Link className="h-3 w-3 mr-1" />
+                                  Get Link
+                                </Button>
+                              </div>
                             </div>
-                          ) : (
-                            <div className="text-center py-6 text-gray-500">
-                              <Globe className="h-8 w-8 mx-auto mb-2 text-gray-300" />
-                              <div className="text-sm">No designer collections available</div>
-                              <div className="text-xs">Check back soon for new arrivals</div>
-                            </div>
-                          )}
-                        </TabsContent>
-
-                        <TabsContent value="brands" className="space-y-3">
-                          <div className="space-y-3">
-                            {category.topBrands.map((brandName, index) => {
-                              const brand = luxuryBrands.find(b => b.name === brandName);
-                              return (
-                                <div
-                                  key={index}
-                                  onClick={() => brand && handleCategoryClick(brand.path)}
-                                  className="flex items-center justify-between p-3 border rounded-lg hover:border-gray-300 cursor-pointer transition-colors"
-                                >
-                                  <div className="flex items-center gap-3">
-                                    {brand && (
-                                      <div className="w-10 h-10 bg-gray-100 rounded flex items-center justify-center">
-                                        <img src={brand.logo} alt={brand.name} className="max-w-8 max-h-8 object-contain" />
-                                      </div>
-                                    )}
-                                    <div>
-                                      <div className="font-medium text-sm">{brandName}</div>
-                                      {brand && (
-                                        <div className="text-xs text-gray-500">
-                                          {brand.heritage} • {brand.itemCount} items
-                                        </div>
-                                      )}
-                                    </div>
-                                  </div>
-                                  {brand && brand.verified && (
-                                    <Award className="h-4 w-4 text-green-600" />
-                                  )}
-                                </div>
-                              );
-                            })}
-                          </div>
-                        </TabsContent>
-                      </Tabs>
+                          ))}
+                        </div>
+                      </div>
                     </>
                   );
                 })()}
               </div>
             ) : (
               <div className="text-center py-12">
-                <Sparkles className="h-12 w-12 mx-auto text-gray-300 mb-4" />
-                <h3 className="font-semibold text-lg mb-2">Discover Luxury Collections</h3>
-                <p className="text-gray-600 text-sm mb-6">
-                  Hover over a category to explore curated luxury items, designer collections, and exclusive brands
-                </p>
-                
-                <div className="grid grid-cols-2 gap-4 max-w-md mx-auto">
-                  <Button 
-                    variant="outline" 
-                    size="sm"
-                    onClick={() => handleCategoryClick('/luxury-collections')}
-                    className="flex items-center gap-2"
-                  >
-                    <Grid className="h-4 w-4" />
-                    Browse All
-                  </Button>
-                  <Dialog open={showAdvancedSearch} onOpenChange={setShowAdvancedSearch}>
-                    <DialogTrigger asChild>
-                      <Button variant="outline" size="sm" className="flex items-center gap-2">
-                        <Filter className="h-4 w-4" />
-                        Advanced Search
-                      </Button>
-                    </DialogTrigger>
-                    <DialogContent className="max-w-2xl">
-                      <DialogHeader>
-                        <DialogTitle>Advanced Luxury Search</DialogTitle>
-                        <DialogDescription>
-                          Find exactly what you're looking for with our advanced filters
-                        </DialogDescription>
-                      </DialogHeader>
-                      <div className="space-y-4">
-                        <div className="grid grid-cols-2 gap-4">
-                          <div>
-                            <label className="text-sm font-medium">Price Range</label>
-                            <div className="flex gap-2 mt-1">
-                              <Input placeholder="Min" />
-                              <Input placeholder="Max" />
-                            </div>
-                          </div>
-                          <div>
-                            <label className="text-sm font-medium">Exclusivity Level</label>
-                            <select className="w-full mt-1 p-2 border rounded">
-                              <option>All Levels</option>
-                              <option>Ultra Luxury</option>
-                              <option>High Luxury</option>
-                              <option>Accessible Luxury</option>
-                            </select>
-                          </div>
-                        </div>
-                        <Button className="w-full">Search Luxury Items</Button>
+                <div className="bg-gradient-to-r from-black to-gray-800 p-8 rounded-2xl text-white mb-8">
+                  <ShoppingBag className="h-16 w-16 mx-auto text-white mb-4" />
+                  <h3 className="font-bold text-2xl mb-2">Multi-Platform Affiliate Shop</h3>
+                  <p className="text-gray-300 text-sm mb-6">
+                    Generate affiliate links across multiple platforms and earn commission on every sale. 
+                    Hover over a platform to see detailed analytics and top-performing products.
+                  </p>
+                  
+                  <div className="grid grid-cols-2 gap-4 max-w-md mx-auto mb-6">
+                    <Button 
+                      className="bg-white text-black hover:bg-gray-100"
+                      size="sm"
+                      onClick={() => handleCategoryClick('/shop/all-platforms')}
+                    >
+                      <Grid className="h-4 w-4 mr-2" />
+                      Browse All Platforms
+                    </Button>
+                    <Button 
+                      className="bg-green-600 hover:bg-green-700 text-white"
+                      size="sm"
+                      onClick={() => handleCategoryClick('/shop/link-generator')}
+                    >
+                      <Link className="h-4 w-4 mr-2" />
+                      Generate Links
+                    </Button>
+                  </div>
+                  
+                  <div className="grid grid-cols-3 gap-4 text-center">
+                    <div>
+                      <div className="text-2xl font-bold text-green-400">$12,847</div>
+                      <div className="text-xs text-gray-300">Total Earnings</div>
+                    </div>
+                    <div>
+                      <div className="text-2xl font-bold text-blue-400">2,156</div>
+                      <div className="text-xs text-gray-300">Active Links</div>
+                    </div>
+                    <div>
+                      <div className="text-2xl font-bold text-purple-400">15.7%</div>
+                      <div className="text-xs text-gray-300">Avg. Conversion</div>
+                    </div>
+                  </div>
+                </div>
+
+                {/* Featured Platform Integrations */}
+                <div className="space-y-4">
+                  <h4 className="font-bold text-lg text-center mb-4">Available Platform Integrations</h4>
+                  <div className="grid grid-cols-2 md:grid-cols-3 gap-3">
+                    {[
+                      { name: 'Amazon Associates', logo: '🛒', commission: '8-12%', color: 'bg-orange-100 text-orange-800' },
+                      { name: 'Shopify Partners', logo: '🏪', commission: '15-25%', color: 'bg-green-100 text-green-800' },
+                      { name: 'Fashion Nova', logo: '👗', commission: '20%', color: 'bg-pink-100 text-pink-800' },
+                      { name: 'Nordstrom', logo: '👜', commission: '12-18%', color: 'bg-blue-100 text-blue-800' },
+                      { name: 'ASOS Partner', logo: '👕', commission: '6-10%', color: 'bg-purple-100 text-purple-800' },
+                      { name: 'Revolve', logo: '✨', commission: '15-20%', color: 'bg-yellow-100 text-yellow-800' }
+                    ].map((platform, index) => (
+                      <div key={index} className={`p-3 rounded-lg border-2 ${platform.color} text-center`}>
+                        <div className="text-2xl mb-1">{platform.logo}</div>
+                        <div className="font-medium text-sm">{platform.name}</div>
+                        <div className="text-xs">{platform.commission} commission</div>
                       </div>
-                    </DialogContent>
-                  </Dialog>
+                    ))}
+                  </div>
                 </div>
                 
-                <div className="mt-8 text-xs text-gray-500">
+                <div className="mt-8 text-xs text-gray-500 text-center">
                   <div className="flex items-center justify-center gap-4">
-                    <span>{luxuryCategories.reduce((acc, cat) => acc + cat.itemCount, 0).toLocaleString()} luxury items</span>
+                    <span>6 platform integrations active</span>
                     <span>•</span>
-                    <span>{luxuryBrands.length} premium brands</span>
+                    <span>Real-time commission tracking</span>
                     <span>•</span>
-                    <span>Updated daily</span>
+                    <span>Auto-redirected affiliate links</span>
                   </div>
                 </div>
               </div>
             )}
           </div>
         </div>
-      </DropdownMenuContent>
-    </DropdownMenu>
+      </PopoverContent>
+    </Popover>
   );
-}
+};
