@@ -64,7 +64,7 @@ import {
   BarChart3,
   Link
 } from "lucide-react";
-import { useLocation } from "wouter";
+import { useLocation, Link as RouterLink } from "wouter";
 
 interface LuxuryCategory {
   id: string;
@@ -923,6 +923,17 @@ export function UnifiedLuxuryDropdown() {
                     <span>•</span>
                     <span>Auto-redirected affiliate links</span>
                   </div>
+                </div>
+                
+                {/* Shop All Products Button */}
+                <div className="mt-6 text-center">
+                  <RouterLink to="/shop">
+                    <Button className="bg-black text-white hover:bg-gray-800 px-8 py-3 text-sm font-medium">
+                      <ShoppingBag className="w-4 h-4 mr-2" />
+                      Shop All Products
+                      <ArrowRight className="w-4 h-4 ml-2" />
+                    </Button>
+                  </RouterLink>
                 </div>
               </div>
             )}

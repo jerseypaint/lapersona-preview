@@ -2,6 +2,7 @@ import type { Express } from "express";
 import { createServer, type Server } from "http";
 import { storage } from "./storage";
 import { setupAuth, isAuthenticated } from "./replitAuth";
+import shopRoutes from "./routes/shop";
 import { productAggregator } from "./productAggregationService";
 import { marketplaceService } from "./marketplaceIntegrations";
 import { advancedMonetization } from "./advancedMonetization";
@@ -3387,6 +3388,9 @@ export async function registerRoutes(app: Express): Promise<Server> {
 
   // Register luxury management routes
   registerLuxuryRoutes(app);
+  
+  // Register shop routes
+  app.use("/api/shop", shopRoutes);
   
   // Register creator routes
   app.use("/api/creators", creatorRoutes);
