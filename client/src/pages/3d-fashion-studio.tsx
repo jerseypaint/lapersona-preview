@@ -824,10 +824,17 @@ export default function ThreeDFashionStudio() {
                   onMouseDown={(e) => {
                     console.log("Fabric Physics button clicked!");
                     e.preventDefault();
-                    toast({
-                      title: "LAPERSONA Fabric Physics Simulator",
-                      description: "Advanced fabric simulation with realistic draping behavior, stretch and recovery testing, wear analysis, and environmental condition modeling for accurate material behavior prediction. Interactive learning modules include: fabric weight analysis, drape coefficient calculation, wind resistance modeling, moisture absorption simulation, tensile strength testing, and comprehensive textile engineering courses with hands-on laboratory experiments and industry certifications."
-                    });
+                    try {
+                      console.log("About to call toast...");
+                      toast({
+                        title: "LAPERSONA Fabric Physics Simulator",
+                        description: "Advanced fabric simulation with realistic draping behavior, stretch and recovery testing, wear analysis, and environmental condition modeling for accurate material behavior prediction. Interactive learning modules include: fabric weight analysis, drape coefficient calculation, wind resistance modeling, moisture absorption simulation, tensile strength testing, and comprehensive textile engineering courses with hands-on laboratory experiments and industry certifications."
+                      });
+                      console.log("Toast called successfully!");
+                    } catch (error) {
+                      console.error("Toast error:", error);
+                      alert("LAPERSONA Fabric Physics Simulator: Advanced fabric simulation with realistic draping behavior, stretch and recovery testing, wear analysis, and environmental condition modeling for accurate material behavior prediction. Interactive learning modules include: fabric weight analysis, drape coefficient calculation, wind resistance modeling, moisture absorption simulation, tensile strength testing, and comprehensive textile engineering courses with hands-on laboratory experiments and industry certifications.");
+                    }
                   }}
                   role="button"
                   tabIndex={0}
@@ -835,10 +842,15 @@ export default function ThreeDFashionStudio() {
                     if (e.key === 'Enter' || e.key === ' ') {
                       e.preventDefault();
                       console.log("Fabric Physics keyboard activated!");
-                      toast({
-                        title: "LAPERSONA Fabric Physics Simulator",
-                        description: "Advanced fabric simulation with realistic draping behavior, stretch and recovery testing, wear analysis, and environmental condition modeling for accurate material behavior prediction. Interactive learning modules include: fabric weight analysis, drape coefficient calculation, wind resistance modeling, moisture absorption simulation, tensile strength testing, and comprehensive textile engineering courses with hands-on laboratory experiments and industry certifications."
-                      });
+                      try {
+                        toast({
+                          title: "LAPERSONA Fabric Physics Simulator",
+                          description: "Advanced fabric simulation with realistic draping behavior, stretch and recovery testing, wear analysis, and environmental condition modeling for accurate material behavior prediction. Interactive learning modules include: fabric weight analysis, drape coefficient calculation, wind resistance modeling, moisture absorption simulation, tensile strength testing, and comprehensive textile engineering courses with hands-on laboratory experiments and industry certifications."
+                        });
+                      } catch (error) {
+                        console.error("Toast keyboard error:", error);
+                        alert("LAPERSONA Fabric Physics Simulator activated via keyboard!");
+                      }
                     }
                   }}
                 >
