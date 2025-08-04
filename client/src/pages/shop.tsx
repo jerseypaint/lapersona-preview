@@ -1,20 +1,16 @@
-import { useState, useEffect } from "react";
-import { useQuery } from "@tanstack/react-query";
-import { Card, CardContent } from "@/components/ui/card";
+import { useState } from "react";
+import { useQuery, useMutation } from "@tanstack/react-query";
 import { Button } from "@/components/ui/button";
 import { Badge } from "@/components/ui/badge";
 import { Input } from "@/components/ui/input";
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select";
-import { Slider } from "@/components/ui/slider";
-import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
+import { Dialog, DialogContent, DialogHeader, DialogTitle } from "@/components/ui/dialog";
 import { 
-  Search, Filter, Heart, ShoppingBag, TrendingDown, TrendingUp, 
-  Sparkles, Clock, Package, Star, ChevronDown, Grid3X3, List,
-  ArrowUpDown, RefreshCw, Zap, Shield, Globe, DollarSign,
-  Bell, ExternalLink, X, ChevronRight, Tag, Percent
+  Heart, Search, ChevronDown, X, ExternalLink, ShoppingBag, Package, RefreshCw
 } from "lucide-react";
-import { apiRequest } from "@/lib/queryClient";
+import { apiRequest, queryClient } from "@/lib/queryClient";
 import { useToast } from "@/hooks/use-toast";
+import { cn } from "@/lib/utils";
 
 interface Retailer {
   id: string;
@@ -53,745 +49,448 @@ interface Product {
 }
 
 export default function Shop() {
-  const [viewMode, setViewMode] = useState<'grid' | 'list'>('grid');
-  const [searchQuery, setSearchQuery] = useState("");
+  const [selectedCategory, setSelectedCategory] = useState<string>("all");
   const [selectedBrands, setSelectedBrands] = useState<string[]>([]);
-  const [selectedCategories, setSelectedCategories] = useState<string[]>([]);
-  const [priceRange, setPriceRange] = useState([0, 10000]);
-  const [sortBy, setSortBy] = useState("trending");
-  const [showFilters, setShowFilters] = useState(true);
+  const [priceRange, setPriceRange] = useState([0, 5000]);
+  const [sortBy, setSortBy] = useState("recommended");
+  const [wishlistItems, setWishlistItems] = useState<Set<string>>(new Set());
   const [selectedProduct, setSelectedProduct] = useState<Product | null>(null);
+  const [showProductModal, setShowProductModal] = useState(false);
   const { toast } = useToast();
 
-  // Fetch products with real-time multi-retailer data
-  const { data: products = [], isLoading, refetch } = useQuery<Product[]>({
-    queryKey: ['/api/shop/products', { searchQuery, selectedBrands, selectedCategories, priceRange, sortBy }],
+  // Fetch products from API
+  const { data: products = [], isLoading } = useQuery<Product[]>({
+    queryKey: ['/api/shop/products', { 
+      category: selectedCategory, 
+      brandNames: selectedBrands, 
+      minPrice: priceRange[0], 
+      maxPrice: priceRange[1], 
+      sortBy 
+    }],
     queryFn: async () => {
       const params = new URLSearchParams({
-        searchQuery,
         minPrice: priceRange[0].toString(),
         maxPrice: priceRange[1].toString(),
         sortBy
       });
       
-      // Add brand filters if any selected
+      if (selectedCategory !== "all") {
+        params.append('categoryNames', selectedCategory);
+      }
+      
       selectedBrands.forEach(brand => {
         params.append('brandNames', brand);
       });
       
-      // Add category filters if any selected
-      selectedCategories.forEach(category => {
-        params.append('categoryNames', category);
-      });
-      
       const response = await fetch(`/api/shop/products?${params}`);
-      if (!response.ok) {
-        throw new Error('Failed to fetch products');
-      }
+      if (!response.ok) throw new Error('Failed to fetch products');
       return response.json();
     }
   });
 
-  // Mock product data with multi-retailer information
-  const mockProducts: Product[] = [
-    {
-      id: "1",
-      name: "Oversized Wool Coat",
-      brand: "The Row",
-      category: "Clothing",
-      subcategory: "Coats",
-      images: ["https://images.unsplash.com/photo-1539533018447-63fcce2678e3?w=400"],
-      description: "Luxurious oversized wool coat with minimalist design",
-      retailers: [
-        {
-          id: "net-a-porter",
-          name: "Net-A-Porter",
-          logo: "https://www.net-a-porter.com/favicon.ico",
-          price: 3200,
-          originalPrice: 4000,
-          currency: "USD",
-          availability: "in-stock",
-          shippingInfo: "Free Express Shipping",
-          returnPolicy: "14 days return",
-          link: "https://net-a-porter.com"
-        },
-        {
-          id: "ssense",
-          name: "SSENSE",
-          logo: "https://www.ssense.com/favicon.ico",
-          price: 3150,
-          currency: "USD",
-          availability: "low-stock",
-          shippingInfo: "Free shipping over $300",
-          returnPolicy: "30 days return",
-          link: "https://ssense.com"
-        },
-        {
-          id: "farfetch",
-          name: "Farfetch",
-          logo: "https://www.farfetch.com/favicon.ico",
-          price: 3400,
-          currency: "USD",
-          availability: "in-stock",
-          shippingInfo: "Express delivery available",
-          returnPolicy: "14 days return",
-          link: "https://farfetch.com"
-        }
-      ],
-      lowestPrice: 3150,
-      highestPrice: 3400,
-      priceHistory: [
-        { date: "2024-12-01", price: 4000 },
-        { date: "2024-12-15", price: 3500 },
-        { date: "2025-01-01", price: 3150 }
-      ],
-      rating: 4.8,
-      reviewCount: 127,
-      sizes: ["XS", "S", "M", "L"],
-      colors: ["Black", "Camel", "Grey"],
-      tags: ["minimalist", "luxury", "winter", "bestseller"],
-      trending: true,
-      priceDropPercentage: 21,
-      lastPriceUpdate: new Date(),
-      similarProducts: ["2", "3", "4"]
+  // Add to wishlist mutation
+  const addToWishlist = useMutation({
+    mutationFn: async (productId: string) => {
+      await apiRequest("POST", "/api/shop/wishlist", { productId });
     },
-    {
-      id: "2",
-      name: "GG Marmont Small Shoulder Bag",
-      brand: "Gucci",
-      category: "Bags",
-      subcategory: "Shoulder Bags",
-      images: ["https://images.unsplash.com/photo-1584917865442-de89df76afd3?w=400"],
-      description: "Iconic GG Marmont matelassé leather shoulder bag",
-      retailers: [
-        {
-          id: "gucci",
-          name: "Gucci Official",
-          logo: "https://www.gucci.com/favicon.ico",
-          price: 2300,
-          currency: "USD",
-          availability: "in-stock",
-          shippingInfo: "Complimentary shipping",
-          returnPolicy: "30 days return",
-          link: "https://gucci.com"
-        },
-        {
-          id: "nordstrom",
-          name: "Nordstrom",
-          logo: "https://www.nordstrom.com/favicon.ico",
-          price: 2300,
-          currency: "USD",
-          availability: "in-stock",
-          shippingInfo: "Free shipping & returns",
-          returnPolicy: "No time limit returns",
-          link: "https://nordstrom.com"
-        },
-        {
-          id: "saks",
-          name: "Saks Fifth Avenue",
-          logo: "https://www.saksfifthavenue.com/favicon.ico",
-          price: 2300,
-          currency: "USD",
-          availability: "low-stock",
-          shippingInfo: "Free shipping over $150",
-          returnPolicy: "30 days return",
-          link: "https://saksfifthavenue.com"
-        }
-      ],
-      lowestPrice: 2300,
-      highestPrice: 2300,
-      priceHistory: [
-        { date: "2024-11-01", price: 2300 },
-        { date: "2024-12-01", price: 2300 },
-        { date: "2025-01-01", price: 2300 }
-      ],
-      rating: 4.9,
-      reviewCount: 892,
-      sizes: ["One Size"],
-      colors: ["Black", "Dusty Pink", "White"],
-      tags: ["iconic", "luxury", "trending", "investment"],
-      trending: true,
-      lastPriceUpdate: new Date(),
-      similarProducts: ["5", "6", "7"]
-    },
-    {
-      id: "3",
-      name: "Chunky Sneakers",
-      brand: "Balenciaga",
-      category: "Shoes",
-      subcategory: "Sneakers",
-      images: ["https://images.unsplash.com/photo-1552346154-21d32810aba3?w=400"],
-      description: "Triple S chunky sneakers in mixed materials",
-      retailers: [
-        {
-          id: "balenciaga",
-          name: "Balenciaga",
-          logo: "https://www.balenciaga.com/favicon.ico",
-          price: 995,
-          originalPrice: 1150,
-          currency: "USD",
-          availability: "in-stock",
-          shippingInfo: "Express delivery",
-          returnPolicy: "14 days return",
-          link: "https://balenciaga.com"
-        },
-        {
-          id: "matches",
-          name: "MatchesFashion",
-          logo: "https://www.matchesfashion.com/favicon.ico",
-          price: 950,
-          originalPrice: 1150,
-          currency: "USD",
-          availability: "in-stock",
-          shippingInfo: "Next day delivery available",
-          returnPolicy: "28 days return",
-          link: "https://matchesfashion.com"
-        }
-      ],
-      lowestPrice: 950,
-      highestPrice: 995,
-      priceHistory: [
-        { date: "2024-11-01", price: 1150 },
-        { date: "2024-12-15", price: 995 },
-        { date: "2025-01-01", price: 950 }
-      ],
-      rating: 4.3,
-      reviewCount: 445,
-      sizes: ["36", "37", "38", "39", "40", "41", "42", "43", "44", "45"],
-      colors: ["White/Grey", "Black", "Neon Yellow"],
-      tags: ["streetwear", "chunky", "designer", "sale"],
-      trending: false,
-      priceDropPercentage: 17,
-      lastPriceUpdate: new Date(),
-      similarProducts: ["8", "9", "10"]
-    }
-  ];
-
-  const brands = ["Gucci", "Balenciaga", "The Row", "Bottega Veneta", "Saint Laurent", "Prada", "Celine"];
-  const categories = ["Clothing", "Bags", "Shoes", "Accessories", "Jewelry"];
-
-  const handleAddToWishlist = async (product: Product) => {
-    try {
-      await apiRequest("POST", "/api/shop/wishlist", { productId: product.id });
+    onSuccess: (_, productId) => {
+      setWishlistItems(prev => new Set(prev).add(productId));
+      queryClient.invalidateQueries({ queryKey: ['/api/shop/wishlist'] });
       toast({
         title: "Added to Wishlist",
-        description: `${product.name} has been saved to your wishlist`,
+        description: "Item saved to your wishlist",
       });
-    } catch (error) {
+    },
+    onError: () => {
       toast({
         title: "Error",
         description: "Failed to add to wishlist",
         variant: "destructive",
       });
     }
-  };
-
-  const handlePriceAlert = async (product: Product) => {
-    try {
-      await apiRequest("POST", "/api/shop/price-alerts", { 
-        productId: product.id,
-        targetPrice: product.lowestPrice * 0.9 
-      });
-      toast({
-        title: "Price Alert Set",
-        description: `You'll be notified when the price drops below $${(product.lowestPrice * 0.9).toFixed(2)}`,
-      });
-    } catch (error) {
-      toast({
-        title: "Error",
-        description: "Failed to set price alert",
-        variant: "destructive",
-      });
-    }
-  };
-
-  const filteredProducts = products.filter(product => {
-    const matchesSearch = searchQuery === "" || 
-      product.name.toLowerCase().includes(searchQuery.toLowerCase()) ||
-      product.brand.toLowerCase().includes(searchQuery.toLowerCase());
-    
-    const matchesBrand = selectedBrands.length === 0 || selectedBrands.includes(product.brand);
-    const matchesCategory = selectedCategories.length === 0 || selectedCategories.includes(product.category);
-    const matchesPrice = product.lowestPrice >= priceRange[0] && product.lowestPrice <= priceRange[1];
-    
-    return matchesSearch && matchesBrand && matchesCategory && matchesPrice;
   });
 
-  const sortedProducts = [...filteredProducts].sort((a, b) => {
-    switch (sortBy) {
-      case "price-low":
-        return a.lowestPrice - b.lowestPrice;
-      case "price-high":
-        return b.lowestPrice - a.lowestPrice;
-      case "newest":
-        return new Date(b.lastPriceUpdate).getTime() - new Date(a.lastPriceUpdate).getTime();
-      case "trending":
-        return (b.trending ? 1 : 0) - (a.trending ? 1 : 0);
-      case "discount":
-        return (b.priceDropPercentage || 0) - (a.priceDropPercentage || 0);
-      default:
-        return 0;
-    }
-  });
+  const categories = [
+    { id: "all", name: "All", count: 500 },
+    { id: "sale", name: "Sale", count: 145 },
+    { id: "new", name: "New In", count: 89 },
+    { id: "clothing", name: "Clothing", count: 234 },
+    { id: "bags", name: "Bags", count: 98 },
+    { id: "shoes", name: "Shoes", count: 156 },
+    { id: "accessories", name: "Accessories", count: 87 }
+  ];
+
+  const brands = ["Gucci", "Balenciaga", "Saint Laurent", "Bottega Veneta", "Prada", "Versace", "Givenchy"];
 
   return (
-    <div className="min-h-screen bg-gray-50">
+    <div className="min-h-screen bg-white">
       {/* Header */}
-      <div className="bg-white border-b sticky top-0 z-40">
-        <div className="max-w-7xl mx-auto px-6 py-4">
+      <div className="border-b">
+        <div className="container mx-auto px-4 py-8">
+          <h1 className="text-3xl font-light mb-6">Designer Clothing for Women</h1>
+          
+          {/* Category Navigation */}
+          <div className="flex items-center gap-8 mb-6">
+            {categories.map(category => (
+              <button
+                key={category.id}
+                onClick={() => setSelectedCategory(category.id)}
+                className={cn(
+                  "text-sm font-medium transition-colors relative pb-2",
+                  selectedCategory === category.id
+                    ? "text-black border-b-2 border-black"
+                    : "text-gray-600 hover:text-black"
+                )}
+              >
+                {category.name}
+                {category.count > 0 && (
+                  <span className="ml-1 text-xs text-gray-500">({category.count})</span>
+                )}
+              </button>
+            ))}
+          </div>
+
+          {/* Filters Row */}
           <div className="flex items-center justify-between">
             <div className="flex items-center gap-4">
-              <h1 className="text-2xl font-bold">Shop All Products</h1>
-              <Badge className="bg-red-500 text-white">
-                {filteredProducts.length} Items
-              </Badge>
-            </div>
-            
-            <div className="flex items-center gap-4">
-              <Button
-                variant="outline"
-                size="sm"
-                onClick={() => refetch()}
-                className="flex items-center gap-2"
+              {/* Brand Filter */}
+              <Select 
+                value={selectedBrands[0] || ""} 
+                onValueChange={(value) => {
+                  if (value) setSelectedBrands([value]);
+                  else setSelectedBrands([]);
+                }}
               >
-                <RefreshCw className="w-4 h-4" />
-                Refresh Prices
-              </Button>
-              
-              <div className="flex items-center gap-2 border rounded-lg p-1">
-                <Button
-                  variant={viewMode === 'grid' ? 'default' : 'ghost'}
-                  size="sm"
-                  onClick={() => setViewMode('grid')}
-                  className="px-2"
-                >
-                  <Grid3X3 className="w-4 h-4" />
-                </Button>
-                <Button
-                  variant={viewMode === 'list' ? 'default' : 'ghost'}
-                  size="sm"
-                  onClick={() => setViewMode('list')}
-                  className="px-2"
-                >
-                  <List className="w-4 h-4" />
-                </Button>
-              </div>
-            </div>
-          </div>
-        </div>
-      </div>
-
-      <div className="max-w-7xl mx-auto px-6 py-8">
-        <div className="flex gap-8">
-          {/* Filters Sidebar */}
-          <div className={`${showFilters ? 'w-80' : 'w-0'} transition-all duration-300 overflow-hidden`}>
-            <div className="bg-white rounded-lg p-6 sticky top-24 space-y-6">
-              <div className="flex items-center justify-between">
-                <h3 className="font-semibold text-lg">Filters</h3>
-                <Button
-                  variant="ghost"
-                  size="sm"
-                  onClick={() => setShowFilters(!showFilters)}
-                >
-                  <X className="w-4 h-4" />
-                </Button>
-              </div>
-
-              {/* Search */}
-              <div className="relative">
-                <Search className="absolute left-3 top-1/2 transform -translate-y-1/2 text-gray-400 w-4 h-4" />
-                <Input
-                  placeholder="Search products..."
-                  value={searchQuery}
-                  onChange={(e) => setSearchQuery(e.target.value)}
-                  className="pl-10"
-                />
-              </div>
-
-              {/* Sort */}
-              <div>
-                <label className="text-sm font-medium mb-2 block">Sort By</label>
-                <Select value={sortBy} onValueChange={setSortBy}>
-                  <SelectTrigger>
-                    <SelectValue />
-                  </SelectTrigger>
-                  <SelectContent>
-                    <SelectItem value="trending">Trending</SelectItem>
-                    <SelectItem value="newest">Newest</SelectItem>
-                    <SelectItem value="price-low">Price: Low to High</SelectItem>
-                    <SelectItem value="price-high">Price: High to Low</SelectItem>
-                    <SelectItem value="discount">Biggest Discount</SelectItem>
-                  </SelectContent>
-                </Select>
-              </div>
-
-              {/* Price Range */}
-              <div>
-                <label className="text-sm font-medium mb-2 block">
-                  Price Range: ${priceRange[0]} - ${priceRange[1]}
-                </label>
-                <Slider
-                  value={priceRange}
-                  onValueChange={setPriceRange}
-                  max={10000}
-                  step={100}
-                  className="mt-3"
-                />
-              </div>
-
-              {/* Brands */}
-              <div>
-                <label className="text-sm font-medium mb-3 block">Brands</label>
-                <div className="space-y-2 max-h-48 overflow-y-auto">
+                <SelectTrigger className="w-[140px] border-gray-300">
+                  <SelectValue placeholder="Brands" />
+                </SelectTrigger>
+                <SelectContent>
+                  <SelectItem value="">All Brands</SelectItem>
                   {brands.map(brand => (
-                    <label key={brand} className="flex items-center gap-2 cursor-pointer">
-                      <input
-                        type="checkbox"
-                        checked={selectedBrands.includes(brand)}
-                        onChange={(e) => {
-                          if (e.target.checked) {
-                            setSelectedBrands([...selectedBrands, brand]);
-                          } else {
-                            setSelectedBrands(selectedBrands.filter(b => b !== brand));
-                          }
-                        }}
-                        className="rounded border-gray-300"
-                      />
-                      <span className="text-sm">{brand}</span>
-                    </label>
+                    <SelectItem key={brand} value={brand}>
+                      {brand}
+                    </SelectItem>
                   ))}
-                </div>
-              </div>
+                </SelectContent>
+              </Select>
 
-              {/* Categories */}
-              <div>
-                <label className="text-sm font-medium mb-3 block">Categories</label>
-                <div className="space-y-2">
-                  {categories.map(category => (
-                    <label key={category} className="flex items-center gap-2 cursor-pointer">
-                      <input
-                        type="checkbox"
-                        checked={selectedCategories.includes(category)}
-                        onChange={(e) => {
-                          if (e.target.checked) {
-                            setSelectedCategories([...selectedCategories, category]);
-                          } else {
-                            setSelectedCategories(selectedCategories.filter(c => c !== category));
-                          }
-                        }}
-                        className="rounded border-gray-300"
-                      />
-                      <span className="text-sm">{category}</span>
-                    </label>
+              {/* Size Filter */}
+              <Select>
+                <SelectTrigger className="w-[100px] border-gray-300">
+                  <SelectValue placeholder="Size" />
+                </SelectTrigger>
+                <SelectContent>
+                  {["XS", "S", "M", "L", "XL", "XXL"].map(size => (
+                    <SelectItem key={size} value={size}>
+                      {size}
+                    </SelectItem>
                   ))}
-                </div>
-              </div>
+                </SelectContent>
+              </Select>
+
+              {/* Price Filter */}
+              <Select
+                onValueChange={(value) => {
+                  switch(value) {
+                    case "0-250":
+                      setPriceRange([0, 250]);
+                      break;
+                    case "250-500":
+                      setPriceRange([250, 500]);
+                      break;
+                    case "500-1000":
+                      setPriceRange([500, 1000]);
+                      break;
+                    case "1000+":
+                      setPriceRange([1000, 5000]);
+                      break;
+                    default:
+                      setPriceRange([0, 5000]);
+                  }
+                }}
+              >
+                <SelectTrigger className="w-[120px] border-gray-300">
+                  <SelectValue placeholder="Price" />
+                </SelectTrigger>
+                <SelectContent>
+                  <SelectItem value="0-250">Under $250</SelectItem>
+                  <SelectItem value="250-500">$250 - $500</SelectItem>
+                  <SelectItem value="500-1000">$500 - $1000</SelectItem>
+                  <SelectItem value="1000+">Over $1000</SelectItem>
+                </SelectContent>
+              </Select>
+
+              {/* Color Filter */}
+              <Select>
+                <SelectTrigger className="w-[100px] border-gray-300">
+                  <SelectValue placeholder="Color" />
+                </SelectTrigger>
+                <SelectContent>
+                  {["Black", "White", "Red", "Blue", "Green", "Pink"].map(color => (
+                    <SelectItem key={color} value={color.toLowerCase()}>
+                      {color}
+                    </SelectItem>
+                  ))}
+                </SelectContent>
+              </Select>
 
               <Button 
                 variant="outline" 
-                className="w-full"
+                size="sm"
                 onClick={() => {
-                  setSearchQuery("");
+                  setSelectedCategory("all");
                   setSelectedBrands([]);
-                  setSelectedCategories([]);
-                  setPriceRange([0, 10000]);
-                  setSortBy("trending");
+                  setPriceRange([0, 5000]);
                 }}
               >
-                Clear All Filters
+                Clear all
               </Button>
             </div>
-          </div>
 
-          {/* Products Grid/List */}
-          <div className="flex-1">
-            {!showFilters && (
-              <Button
-                variant="outline"
-                size="sm"
-                onClick={() => setShowFilters(true)}
-                className="mb-4"
-              >
-                <Filter className="w-4 h-4 mr-2" />
-                Show Filters
-              </Button>
-            )}
-
-            {isLoading ? (
-              <div className="grid grid-cols-3 gap-6">
-                {[1, 2, 3, 4, 5, 6].map(i => (
-                  <Card key={i} className="animate-pulse">
-                    <div className="bg-gray-200 h-96 rounded-t-lg"></div>
-                    <CardContent className="p-4">
-                      <div className="bg-gray-200 h-4 rounded mb-2"></div>
-                      <div className="bg-gray-200 h-4 rounded w-2/3"></div>
-                    </CardContent>
-                  </Card>
-                ))}
-              </div>
-            ) : (
-              <div className={viewMode === 'grid' ? 'grid grid-cols-3 gap-6' : 'space-y-4'}>
-                {sortedProducts.map(product => (
-                  <Card 
-                    key={product.id} 
-                    className="group hover:shadow-xl transition-all duration-300 overflow-hidden cursor-pointer"
-                    onClick={() => setSelectedProduct(product)}
-                  >
-                    {viewMode === 'grid' ? (
-                      <>
-                        <div className="relative">
-                          <img 
-                            src={product.images[0]} 
-                            alt={product.name}
-                            className="w-full h-96 object-cover group-hover:scale-105 transition-transform duration-300"
-                          />
-                          
-                          {product.priceDropPercentage && (
-                            <Badge className="absolute top-3 left-3 bg-red-500 text-white">
-                              -{product.priceDropPercentage}%
-                            </Badge>
-                          )}
-                          
-                          {product.trending && (
-                            <Badge className="absolute top-3 right-3 bg-black text-white">
-                              <TrendingUp className="w-3 h-3 mr-1" />
-                              Trending
-                            </Badge>
-                          )}
-                          
-                          <div className="absolute bottom-3 left-3 right-3 flex justify-between opacity-0 group-hover:opacity-100 transition-opacity">
-                            <Button 
-                              size="sm" 
-                              variant="secondary"
-                              onClick={(e) => {
-                                e.stopPropagation();
-                                handleAddToWishlist(product);
-                              }}
-                            >
-                              <Heart className="w-4 h-4" />
-                            </Button>
-                            <Button 
-                              size="sm" 
-                              variant="secondary"
-                              onClick={(e) => {
-                                e.stopPropagation();
-                                handlePriceAlert(product);
-                              }}
-                            >
-                              <Bell className="w-4 h-4" />
-                            </Button>
-                          </div>
-                        </div>
-                        
-                        <CardContent className="p-4">
-                          <h3 className="font-medium text-sm text-gray-600">{product.brand}</h3>
-                          <p className="font-semibold mt-1">{product.name}</p>
-                          
-                          <div className="mt-3 flex items-center justify-between">
-                            <div>
-                              <p className="text-lg font-bold">${product.lowestPrice}</p>
-                              {product.retailers.length > 1 && (
-                                <p className="text-xs text-gray-500">
-                                  at {product.retailers.find(r => r.price === product.lowestPrice)?.name}
-                                </p>
-                              )}
-                            </div>
-                            <Badge variant="outline" className="text-xs">
-                              {product.retailers.length} stores
-                            </Badge>
-                          </div>
-                          
-                          <div className="mt-2 flex items-center gap-2">
-                            <div className="flex items-center">
-                              <Star className="w-4 h-4 text-yellow-400 fill-current" />
-                              <span className="text-xs ml-1">{product.rating}</span>
-                            </div>
-                            <span className="text-xs text-gray-400">({product.reviewCount})</span>
-                          </div>
-                        </CardContent>
-                      </>
-                    ) : (
-                      <div className="flex">
-                        <img 
-                          src={product.images[0]} 
-                          alt={product.name}
-                          className="w-48 h-48 object-cover"
-                        />
-                        <CardContent className="flex-1 p-6">
-                          <div className="flex justify-between items-start">
-                            <div>
-                              <h3 className="font-medium text-gray-600">{product.brand}</h3>
-                              <p className="font-semibold text-lg mt-1">{product.name}</p>
-                              <p className="text-gray-600 text-sm mt-2">{product.description}</p>
-                            </div>
-                            <div className="text-right">
-                              <p className="text-2xl font-bold">${product.lowestPrice}</p>
-                              {product.priceDropPercentage && (
-                                <Badge className="bg-red-500 text-white mt-2">
-                                  -{product.priceDropPercentage}%
-                                </Badge>
-                              )}
-                            </div>
-                          </div>
-                          
-                          <div className="mt-4 flex items-center gap-4">
-                            {product.retailers.slice(0, 3).map(retailer => (
-                              <div key={retailer.id} className="flex items-center gap-2">
-                                <img src={retailer.logo} alt={retailer.name} className="w-6 h-6" />
-                                <span className="text-sm">${retailer.price}</span>
-                              </div>
-                            ))}
-                            {product.retailers.length > 3 && (
-                              <span className="text-sm text-gray-500">
-                                +{product.retailers.length - 3} more
-                              </span>
-                            )}
-                          </div>
-                          
-                          <div className="mt-4 flex items-center gap-3">
-                            <Button size="sm" className="bg-black text-white hover:bg-gray-800">
-                              View Details
-                            </Button>
-                            <Button 
-                              size="sm" 
-                              variant="outline"
-                              onClick={(e) => {
-                                e.stopPropagation();
-                                handleAddToWishlist(product);
-                              }}
-                            >
-                              <Heart className="w-4 h-4 mr-2" />
-                              Save
-                            </Button>
-                            <Button 
-                              size="sm" 
-                              variant="outline"
-                              onClick={(e) => {
-                                e.stopPropagation();
-                                handlePriceAlert(product);
-                              }}
-                            >
-                              <Bell className="w-4 h-4 mr-2" />
-                              Price Alert
-                            </Button>
-                          </div>
-                        </CardContent>
-                      </div>
-                    )}
-                  </Card>
-                ))}
-              </div>
-            )}
+            {/* Sort and Results Count */}
+            <div className="flex items-center gap-4">
+              <span className="text-sm text-gray-600">
+                We've found <strong>{products.length}+</strong> products
+                {selectedBrands.length > 0 && ` from ${selectedBrands.length} of our partner stores`}
+              </span>
+              
+              <Select value={sortBy} onValueChange={setSortBy}>
+                <SelectTrigger className="w-[160px] border-gray-300">
+                  <SelectValue />
+                </SelectTrigger>
+                <SelectContent>
+                  <SelectItem value="recommended">Recommended</SelectItem>
+                  <SelectItem value="newest">Newest</SelectItem>
+                  <SelectItem value="price-low">Price: Low to High</SelectItem>
+                  <SelectItem value="price-high">Price: High to Low</SelectItem>
+                  <SelectItem value="discount">Biggest Discount</SelectItem>
+                </SelectContent>
+              </Select>
+            </div>
           </div>
         </div>
       </div>
 
-      {/* Product Detail Modal */}
-      {selectedProduct && (
-        <div className="fixed inset-0 bg-black/50 z-50 flex items-center justify-center p-4">
-          <div className="bg-white rounded-lg max-w-6xl w-full max-h-[90vh] overflow-y-auto">
-            <div className="p-6">
-              <div className="flex items-center justify-between mb-6">
-                <h2 className="text-2xl font-bold">{selectedProduct.brand} - {selectedProduct.name}</h2>
-                <Button
-                  variant="ghost"
-                  size="sm"
-                  onClick={() => setSelectedProduct(null)}
+      {/* Products Grid */}
+      <div className="container mx-auto px-4 py-8">
+        {isLoading ? (
+          <div className="flex items-center justify-center min-h-[400px]">
+            <div className="text-center">
+              <div className="animate-spin rounded-full h-12 w-12 border-b-2 border-gray-900 mx-auto mb-4"></div>
+              <p className="text-gray-600">Loading products...</p>
+            </div>
+          </div>
+        ) : (
+          <div className="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-6">
+            {products.map(product => {
+              const lowestRetailer = product.retailers.find(r => r.price === product.lowestPrice);
+              const hasDiscount = product.priceDropPercentage && product.priceDropPercentage > 0;
+              const isWishlisted = wishlistItems.has(product.id);
+
+              return (
+                <div 
+                  key={product.id} 
+                  className="group cursor-pointer"
+                  onClick={() => {
+                    setSelectedProduct(product);
+                    setShowProductModal(true);
+                  }}
                 >
-                  <X className="w-5 h-5" />
-                </Button>
-              </div>
-              
-              <div className="grid grid-cols-2 gap-8">
-                <div>
+                  <div className="relative overflow-hidden bg-gray-50 rounded-sm mb-3">
+                    {/* Wishlist Button */}
+                    <button
+                      onClick={(e) => {
+                        e.stopPropagation();
+                        addToWishlist.mutate(product.id);
+                      }}
+                      className="absolute top-3 right-3 z-10 bg-white rounded-full p-2 shadow-sm opacity-0 group-hover:opacity-100 transition-opacity"
+                    >
+                      <Heart 
+                        className={cn(
+                          "w-4 h-4",
+                          isWishlisted ? "fill-red-500 text-red-500" : "text-gray-600"
+                        )} 
+                      />
+                    </button>
+
+                    {/* Product Image */}
+                    <img 
+                      src={product.images[0] || `https://via.placeholder.com/400x600/f8f8f8/333?text=${encodeURIComponent(product.name)}`} 
+                      alt={product.name}
+                      className="w-full aspect-[3/4] object-cover group-hover:scale-105 transition-transform duration-300"
+                    />
+
+                    {/* Sale Badge */}
+                    {hasDiscount && (
+                      <div className="absolute top-3 left-3">
+                        <Badge className="bg-red-500 text-white border-0">
+                          SALE
+                        </Badge>
+                      </div>
+                    )}
+                  </div>
+
+                  {/* Product Info */}
+                  <div className="space-y-1">
+                    {/* Brand */}
+                    <p className="text-sm font-medium text-gray-900">{product.brand}</p>
+                    
+                    {/* Product Name */}
+                    <p className="text-sm text-gray-700 line-clamp-2">{product.name}</p>
+                    
+                    {/* Price */}
+                    <div className="flex items-center gap-2 mt-2">
+                      {hasDiscount && product.retailers[0]?.originalPrice && (
+                        <span className="text-sm text-gray-500 line-through">
+                          ${product.retailers[0].originalPrice}
+                        </span>
+                      )}
+                      <span className="text-sm font-semibold text-gray-900">
+                        ${product.lowestPrice}
+                      </span>
+                      {hasDiscount && (
+                        <span className="text-xs text-red-500 font-medium">
+                          ({product.priceDropPercentage}% OFF)
+                        </span>
+                      )}
+                    </div>
+                    
+                    {/* Retailer Info */}
+                    {lowestRetailer && (
+                      <p className="text-xs text-gray-500">
+                        From {lowestRetailer.name}
+                      </p>
+                    )}
+                  </div>
+                </div>
+              );
+            })}
+          </div>
+        )}
+
+        {/* Load More */}
+        {products.length > 0 && (
+          <div className="flex justify-center mt-12">
+            <Button variant="outline" size="lg" className="min-w-[200px]">
+              Load More Products
+            </Button>
+          </div>
+        )}
+      </div>
+
+      {/* Product Detail Modal */}
+      <Dialog open={showProductModal} onOpenChange={setShowProductModal}>
+        <DialogContent className="max-w-6xl max-h-[90vh] overflow-y-auto">
+          {selectedProduct && (
+            <div className="grid md:grid-cols-2 gap-8">
+              {/* Product Images */}
+              <div className="space-y-4">
+                <div className="bg-gray-50 rounded-lg overflow-hidden">
                   <img 
                     src={selectedProduct.images[0]} 
                     alt={selectedProduct.name}
-                    className="w-full rounded-lg"
+                    className="w-full aspect-[3/4] object-cover"
                   />
-                  <div className="grid grid-cols-4 gap-2 mt-4">
-                    {selectedProduct.images.slice(1, 5).map((img, i) => (
-                      <img 
-                        key={i}
-                        src={img} 
-                        alt={`${selectedProduct.name} ${i + 2}`}
-                        className="w-full h-24 object-cover rounded cursor-pointer hover:opacity-80"
-                      />
+                </div>
+                {selectedProduct.images.length > 1 && (
+                  <div className="grid grid-cols-4 gap-2">
+                    {selectedProduct.images.slice(1, 5).map((image, idx) => (
+                      <div key={idx} className="bg-gray-50 rounded overflow-hidden">
+                        <img 
+                          src={image} 
+                          alt={`${selectedProduct.name} ${idx + 2}`}
+                          className="w-full aspect-square object-cover cursor-pointer hover:opacity-80 transition-opacity"
+                        />
+                      </div>
                     ))}
                   </div>
-                </div>
-                
+                )}
+              </div>
+
+              {/* Product Info */}
+              <div className="space-y-6">
                 <div>
-                  <p className="text-gray-600 mb-4">{selectedProduct.description}</p>
-                  
-                  <div className="mb-6">
-                    <h3 className="font-semibold mb-3">Available at {selectedProduct.retailers.length} Retailers</h3>
-                    <div className="space-y-3">
-                      {selectedProduct.retailers.map(retailer => (
-                        <div key={retailer.id} className="border rounded-lg p-4 hover:border-black transition-colors">
-                          <div className="flex items-center justify-between">
-                            <div className="flex items-center gap-3">
-                              <img src={retailer.logo} alt={retailer.name} className="w-8 h-8" />
-                              <div>
-                                <p className="font-medium">{retailer.name}</p>
-                                <p className="text-sm text-gray-500">{retailer.shippingInfo}</p>
-                              </div>
-                            </div>
-                            <div className="text-right">
-                              <p className="font-bold text-lg">${retailer.price}</p>
-                              {retailer.originalPrice && (
-                                <p className="text-sm text-gray-500 line-through">
+                  <h2 className="text-3xl font-light mb-2">{selectedProduct.brand}</h2>
+                  <p className="text-xl text-gray-700">{selectedProduct.name}</p>
+                  {selectedProduct.priceDropPercentage && (
+                    <Badge className="mt-2 bg-red-500 text-white">
+                      {selectedProduct.priceDropPercentage}% OFF
+                    </Badge>
+                  )}
+                </div>
+
+                <div className="border-t pt-6">
+                  <h3 className="text-lg font-medium mb-4">Available at {selectedProduct.retailers.length} stores</h3>
+                  <div className="space-y-3">
+                    {selectedProduct.retailers.sort((a, b) => a.price - b.price).map(retailer => (
+                      <div key={retailer.id} className="border rounded-lg p-4">
+                        <div className="flex items-center justify-between">
+                          <div>
+                            <p className="font-medium">{retailer.name}</p>
+                            <div className="flex items-center gap-4 mt-1">
+                              {retailer.originalPrice && retailer.originalPrice > retailer.price && (
+                                <span className="text-sm text-gray-500 line-through">
                                   ${retailer.originalPrice}
-                                </p>
+                                </span>
                               )}
-                              <Badge 
-                                variant="outline" 
-                                className={`text-xs mt-1 ${
-                                  retailer.availability === 'in-stock' ? 'text-green-600' : 
-                                  retailer.availability === 'low-stock' ? 'text-orange-600' : 
-                                  'text-red-600'
-                                }`}
-                              >
+                              <span className="text-lg font-semibold">${retailer.price}</span>
+                              <Badge variant="secondary" className="text-xs">
                                 {retailer.availability.replace('-', ' ')}
                               </Badge>
                             </div>
+                            <p className="text-xs text-gray-500 mt-1">{retailer.shippingInfo}</p>
                           </div>
                           <Button 
-                            className="w-full mt-3 bg-black text-white hover:bg-gray-800"
-                            onClick={() => window.open(retailer.link, '_blank')}
+                            className="bg-black text-white hover:bg-gray-800"
+                            onClick={(e) => {
+                              e.stopPropagation();
+                              window.open(retailer.link, '_blank');
+                            }}
                           >
-                            Shop at {retailer.name}
+                            Shop Now
                             <ExternalLink className="w-4 h-4 ml-2" />
                           </Button>
                         </div>
-                      ))}
-                    </div>
+                      </div>
+                    ))}
                   </div>
-                  
-                  <div className="flex items-center gap-3">
-                    <Button 
-                      variant="outline" 
-                      className="flex-1"
-                      onClick={() => handleAddToWishlist(selectedProduct)}
-                    >
-                      <Heart className="w-4 h-4 mr-2" />
-                      Add to Wishlist
-                    </Button>
-                    <Button 
-                      variant="outline" 
-                      className="flex-1"
-                      onClick={() => handlePriceAlert(selectedProduct)}
-                    >
-                      <Bell className="w-4 h-4 mr-2" />
-                      Set Price Alert
-                    </Button>
-                  </div>
+                </div>
+
+                <div className="border-t pt-6">
+                  <h3 className="text-lg font-medium mb-2">Description</h3>
+                  <p className="text-gray-700">{selectedProduct.description}</p>
+                </div>
+
+                <div className="flex gap-3">
+                  <Button 
+                    variant="outline" 
+                    className="flex-1"
+                    onClick={() => {
+                      addToWishlist.mutate(selectedProduct.id);
+                      setShowProductModal(false);
+                    }}
+                  >
+                    <Heart className="w-4 h-4 mr-2" />
+                    Add to Wishlist
+                  </Button>
+                  <Button 
+                    className="flex-1 bg-black text-white hover:bg-gray-800"
+                    onClick={() => {
+                      const lowestRetailer = selectedProduct.retailers.sort((a, b) => a.price - b.price)[0];
+                      if (lowestRetailer) {
+                        window.open(lowestRetailer.link, '_blank');
+                      }
+                    }}
+                  >
+                    <ShoppingBag className="w-4 h-4 mr-2" />
+                    Shop Best Price
+                  </Button>
                 </div>
               </div>
             </div>
-          </div>
-        </div>
-      )}
+          )}
+        </DialogContent>
+      </Dialog>
     </div>
   );
 }
