@@ -256,7 +256,8 @@ export default function LuxuryMarketplace() {
               )}>
                 {products.map(product => {
                   const isWishlisted = wishlist.has(product.id);
-                  const lowestRetailer = product.retailers[0];
+                  const lowestRetailer = product.retailers?.[0];
+                  const hasRetailers = product.retailers && product.retailers.length > 0;
                   
                   return viewMode === "grid" ? (
                     // Grid View
@@ -299,19 +300,23 @@ export default function LuxuryMarketplace() {
                         </button>
                         
                         {/* Quick Shop */}
-                        <div className="absolute bottom-0 left-0 right-0 p-4 bg-gradient-to-t from-black/60 to-transparent opacity-0 group-hover:opacity-100 transition-opacity">
-                          <Button 
-                            size="sm" 
-                            className="w-full bg-white text-black hover:bg-gray-100"
-                            onClick={(e) => {
-                              e.stopPropagation();
-                              window.open(lowestRetailer.link, '_blank');
-                            }}
-                          >
-                            Quick Shop
-                            <ExternalLink className="w-3 h-3 ml-2" />
-                          </Button>
-                        </div>
+                        {hasRetailers && (
+                          <div className="absolute bottom-0 left-0 right-0 p-4 bg-gradient-to-t from-black/60 to-transparent opacity-0 group-hover:opacity-100 transition-opacity">
+                            <Button 
+                              size="sm" 
+                              className="w-full bg-white text-black hover:bg-gray-100"
+                              onClick={(e) => {
+                                e.stopPropagation();
+                                if (lowestRetailer?.link) {
+                                  window.open(lowestRetailer.link, '_blank');
+                                }
+                              }}
+                            >
+                              Quick Shop
+                              <ExternalLink className="w-3 h-3 ml-2" />
+                            </Button>
+                          </div>
+                        )}
                       </div>
                       
                       <div className="p-4">
@@ -319,8 +324,8 @@ export default function LuxuryMarketplace() {
                         <p className="text-sm text-gray-600 line-clamp-1 mb-2">{product.name}</p>
                         <div className="flex items-center justify-between">
                           <div>
-                            <p className="font-semibold">${product.lowestPrice}</p>
-                            {lowestRetailer.originalPrice && (
+                            <p className="font-semibold">${product.lowestPrice || 'Price on request'}</p>
+                            {lowestRetailer?.originalPrice && (
                               <p className="text-xs text-gray-500 line-through">
                                 ${lowestRetailer.originalPrice}
                               </p>
@@ -365,8 +370,8 @@ export default function LuxuryMarketplace() {
                             
                             <div className="flex items-center gap-4 mb-4">
                               <div>
-                                <p className="text-2xl font-semibold">${product.lowestPrice}</p>
-                                {lowestRetailer.originalPrice && (
+                                <p className="text-2xl font-semibold">${product.lowestPrice || 'Price on request'}</p>
+                                {lowestRetailer?.originalPrice && (
                                   <p className="text-sm text-gray-500 line-through">
                                     ${lowestRetailer.originalPrice}
                                   </p>
@@ -388,14 +393,20 @@ export default function LuxuryMarketplace() {
                               >
                                 View Details
                               </Button>
-                              <Button
-                                onClick={() => window.open(lowestRetailer.link, '_blank')}
-                              >
-                                Shop Now
-                                <ExternalLink className="w-4 h-4 ml-2" />
-                              </Button>
+                              {hasRetailers && (
+                                <Button
+                                  onClick={() => {
+                                    if (lowestRetailer?.link) {
+                                      window.open(lowestRetailer.link, '_blank');
+                                    }
+                                  }}
+                                >
+                                  Shop Now
+                                  <ExternalLink className="w-4 h-4 ml-2" />
+                                </Button>
+                              )}
                               <span className="text-sm text-gray-500 ml-auto">
-                                Available at {product.retailers.length} stores
+                                Available at {product.retailers?.length || 0} stores
                               </span>
                             </div>
                           </div>
