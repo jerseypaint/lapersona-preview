@@ -81,6 +81,18 @@ export default function CulturalTrends() {
   const [joinedChallenges, setJoinedChallenges] = useState<string[]>([]);
   const [showLeaderboardModal, setShowLeaderboardModal] = useState(false);
   const [selectedLeaderboardCategory, setSelectedLeaderboardCategory] = useState("overall");
+  const [showCreateChallengeModal, setShowCreateChallengeModal] = useState(false);
+  const [challengeFormData, setChallengeFormData] = useState({
+    title: '',
+    description: '',
+    category: 'streetwear',
+    difficulty: 'Beginner',
+    duration: '7',
+    prizePool: '500',
+    hashtag: '',
+    requiredItems: [],
+    rules: []
+  });
 
   // Simulate real-time data updates
   useEffect(() => {
@@ -455,6 +467,56 @@ export default function CulturalTrends() {
 
   const handleShowLeaderboard = () => {
     setShowLeaderboardModal(true);
+  };
+
+  const handleCreateChallenge = () => {
+    setShowCreateChallengeModal(true);
+  };
+
+  const updateChallengeForm = (field: string, value: any) => {
+    setChallengeFormData(prev => ({
+      ...prev,
+      [field]: value
+    }));
+  };
+
+  const addRequiredItem = (item: string) => {
+    if (item.trim() && !challengeFormData.requiredItems.includes(item.trim())) {
+      updateChallengeForm('requiredItems', [...challengeFormData.requiredItems, item.trim()]);
+    }
+  };
+
+  const removeRequiredItem = (item: string) => {
+    updateChallengeForm('requiredItems', challengeFormData.requiredItems.filter(i => i !== item));
+  };
+
+  const addRule = (rule: string) => {
+    if (rule.trim() && !challengeFormData.rules.includes(rule.trim())) {
+      updateChallengeForm('rules', [...challengeFormData.rules, rule.trim()]);
+    }
+  };
+
+  const removeRule = (rule: string) => {
+    updateChallengeForm('rules', challengeFormData.rules.filter(r => r !== rule));
+  };
+
+  const submitChallenge = () => {
+    // Here you would typically submit to your backend
+    console.log('Creating challenge:', challengeFormData);
+    setShowCreateChallengeModal(false);
+    
+    // Reset form
+    setChallengeFormData({
+      title: '',
+      description: '',
+      category: 'streetwear',
+      difficulty: 'Beginner',
+      duration: '7',
+      prizePool: '500',
+      hashtag: '',
+      requiredItems: [],
+      rules: []
+    });
   };
 
   const leaderboardData = {
@@ -1190,7 +1252,7 @@ export default function CulturalTrends() {
                   <Trophy className="h-4 w-4 mr-2" />
                   Leaderboard
                 </Button>
-                <Button className="bg-black text-white" size="sm">
+                <Button className="bg-black text-white" size="sm" onClick={handleCreateChallenge}>
                   <Camera className="h-4 w-4 mr-2" />
                   Create Challenge
                 </Button>
@@ -3405,6 +3467,398 @@ export default function CulturalTrends() {
                       <Zap className="h-4 w-4 mr-2" />
                       Join Next Challenge
                     </Button>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        )}
+
+        {/* Create Challenge Modal */}
+        {showCreateChallengeModal && (
+          <div className="fixed inset-0 bg-black bg-opacity-50 flex items-center justify-center z-50 p-4">
+            <div className="bg-white rounded-xl max-w-6xl w-full max-h-[95vh] overflow-y-auto">
+              <div className="p-6">
+                {/* Modal Header */}
+                <div className="flex items-start justify-between mb-6">
+                  <div>
+                    <h2 className="text-3xl font-bold mb-2">Create Viral Fashion Challenge</h2>
+                    <p className="text-gray-600">
+                      Launch your own fashion challenge and build a community of creators around your unique vision
+                    </p>
+                  </div>
+                  <Button 
+                    variant="outline" 
+                    size="sm"
+                    onClick={() => setShowCreateChallengeModal(false)}
+                  >
+                    ✕
+                  </Button>
+                </div>
+
+                <div className="grid grid-cols-1 lg:grid-cols-3 gap-6">
+                  {/* Main Form */}
+                  <div className="lg:col-span-2 space-y-6">
+                    {/* Basic Information */}
+                    <Card>
+                      <CardHeader>
+                        <CardTitle className="flex items-center">
+                          <Star className="h-5 w-5 mr-2" />
+                          Challenge Details
+                        </CardTitle>
+                      </CardHeader>
+                      <CardContent className="space-y-4">
+                        <div>
+                          <label className="block text-sm font-medium mb-2">Challenge Title *</label>
+                          <input
+                            type="text"
+                            value={challengeFormData.title}
+                            onChange={(e) => updateChallengeForm('title', e.target.value)}
+                            placeholder="e.g., Sustainable Summer Style Challenge"
+                            className="w-full px-3 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-transparent"
+                          />
+                        </div>
+
+                        <div>
+                          <label className="block text-sm font-medium mb-2">Description *</label>
+                          <textarea
+                            value={challengeFormData.description}
+                            onChange={(e) => updateChallengeForm('description', e.target.value)}
+                            placeholder="Describe your challenge, what makes it unique, and what participants should showcase..."
+                            rows={4}
+                            className="w-full px-3 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-transparent"
+                          />
+                        </div>
+
+                        <div className="grid grid-cols-2 gap-4">
+                          <div>
+                            <label className="block text-sm font-medium mb-2">Category</label>
+                            <select
+                              value={challengeFormData.category}
+                              onChange={(e) => updateChallengeForm('category', e.target.value)}
+                              className="w-full px-3 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-transparent"
+                            >
+                              <option value="streetwear">Streetwear</option>
+                              <option value="vintage">Vintage</option>
+                              <option value="luxury">Luxury</option>
+                              <option value="sustainable">Sustainable</option>
+                              <option value="minimalist">Minimalist</option>
+                              <option value="maximalist">Maximalist</option>
+                              <option value="business">Business Casual</option>
+                              <option value="evening">Evening Wear</option>
+                              <option value="accessories">Accessories</option>
+                              <option value="seasonal">Seasonal</option>
+                            </select>
+                          </div>
+
+                          <div>
+                            <label className="block text-sm font-medium mb-2">Difficulty Level</label>
+                            <select
+                              value={challengeFormData.difficulty}
+                              onChange={(e) => updateChallengeForm('difficulty', e.target.value)}
+                              className="w-full px-3 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-transparent"
+                            >
+                              <option value="Beginner">Beginner</option>
+                              <option value="Intermediate">Intermediate</option>
+                              <option value="Advanced">Advanced</option>
+                              <option value="Expert">Expert</option>
+                            </select>
+                          </div>
+                        </div>
+
+                        <div className="grid grid-cols-2 gap-4">
+                          <div>
+                            <label className="block text-sm font-medium mb-2">Duration (Days)</label>
+                            <select
+                              value={challengeFormData.duration}
+                              onChange={(e) => updateChallengeForm('duration', e.target.value)}
+                              className="w-full px-3 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-transparent"
+                            >
+                              <option value="3">3 Days</option>
+                              <option value="7">1 Week</option>
+                              <option value="14">2 Weeks</option>
+                              <option value="21">3 Weeks</option>
+                              <option value="30">1 Month</option>
+                            </select>
+                          </div>
+
+                          <div>
+                            <label className="block text-sm font-medium mb-2">Prize Pool ($)</label>
+                            <select
+                              value={challengeFormData.prizePool}
+                              onChange={(e) => updateChallengeForm('prizePool', e.target.value)}
+                              className="w-full px-3 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-transparent"
+                            >
+                              <option value="500">$500</option>
+                              <option value="1000">$1,000</option>
+                              <option value="2500">$2,500</option>
+                              <option value="5000">$5,000</option>
+                              <option value="10000">$10,000</option>
+                            </select>
+                          </div>
+                        </div>
+
+                        <div>
+                          <label className="block text-sm font-medium mb-2">Challenge Hashtag</label>
+                          <div className="flex">
+                            <span className="inline-flex items-center px-3 rounded-l-lg border border-r-0 border-gray-300 bg-gray-50 text-gray-500 text-sm">
+                              #
+                            </span>
+                            <input
+                              type="text"
+                              value={challengeFormData.hashtag}
+                              onChange={(e) => updateChallengeForm('hashtag', e.target.value.replace(/[^a-zA-Z0-9]/g, ''))}
+                              placeholder="sustainablesummer2025"
+                              className="flex-1 px-3 py-2 border border-gray-300 rounded-r-lg focus:ring-2 focus:ring-blue-500 focus:border-transparent"
+                            />
+                          </div>
+                        </div>
+                      </CardContent>
+                    </Card>
+
+                    {/* Required Items */}
+                    <Card>
+                      <CardHeader>
+                        <CardTitle className="flex items-center">
+                          <ShoppingBag className="h-5 w-5 mr-2" />
+                          Required Items
+                        </CardTitle>
+                      </CardHeader>
+                      <CardContent>
+                        <div className="space-y-4">
+                          <div className="flex gap-2">
+                            <input
+                              type="text"
+                              placeholder="Add required item (e.g., denim jacket, sneakers)"
+                              className="flex-1 px-3 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-transparent"
+                              onKeyPress={(e) => {
+                                if (e.key === 'Enter') {
+                                  addRequiredItem(e.currentTarget.value);
+                                  e.currentTarget.value = '';
+                                }
+                              }}
+                            />
+                            <Button
+                              type="button"
+                              onClick={(e) => {
+                                const input = e.currentTarget.previousElementSibling as HTMLInputElement;
+                                addRequiredItem(input.value);
+                                input.value = '';
+                              }}
+                            >
+                              Add Item
+                            </Button>
+                          </div>
+
+                          {challengeFormData.requiredItems.length > 0 && (
+                            <div className="flex flex-wrap gap-2">
+                              {challengeFormData.requiredItems.map((item, index) => (
+                                <Badge key={index} variant="outline" className="flex items-center gap-2">
+                                  {item}
+                                  <button
+                                    onClick={() => removeRequiredItem(item)}
+                                    className="text-red-500 hover:text-red-700"
+                                  >
+                                    ✕
+                                  </button>
+                                </Badge>
+                              ))}
+                            </div>
+                          )}
+                        </div>
+                      </CardContent>
+                    </Card>
+
+                    {/* Challenge Rules */}
+                    <Card>
+                      <CardHeader>
+                        <CardTitle className="flex items-center">
+                          <FileText className="h-5 w-5 mr-2" />
+                          Challenge Rules
+                        </CardTitle>
+                      </CardHeader>
+                      <CardContent>
+                        <div className="space-y-4">
+                          <div className="flex gap-2">
+                            <input
+                              type="text"
+                              placeholder="Add a rule (e.g., Must be original content, No brand logos visible)"
+                              className="flex-1 px-3 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-transparent"
+                              onKeyPress={(e) => {
+                                if (e.key === 'Enter') {
+                                  addRule(e.currentTarget.value);
+                                  e.currentTarget.value = '';
+                                }
+                              }}
+                            />
+                            <Button
+                              type="button"
+                              onClick={(e) => {
+                                const input = e.currentTarget.previousElementSibling as HTMLInputElement;
+                                addRule(input.value);
+                                input.value = '';
+                              }}
+                            >
+                              Add Rule
+                            </Button>
+                          </div>
+
+                          {challengeFormData.rules.length > 0 && (
+                            <div className="space-y-2">
+                              {challengeFormData.rules.map((rule, index) => (
+                                <div key={index} className="flex items-center justify-between p-3 bg-gray-50 rounded-lg">
+                                  <span className="text-sm">{index + 1}. {rule}</span>
+                                  <button
+                                    onClick={() => removeRule(rule)}
+                                    className="text-red-500 hover:text-red-700"
+                                  >
+                                    ✕
+                                  </button>
+                                </div>
+                              ))}
+                            </div>
+                          )}
+                        </div>
+                      </CardContent>
+                    </Card>
+                  </div>
+
+                  {/* Sidebar with Preview and Tips */}
+                  <div className="space-y-6">
+                    {/* Challenge Preview */}
+                    <Card>
+                      <CardHeader>
+                        <CardTitle className="flex items-center">
+                          <Eye className="h-5 w-5 mr-2" />
+                          Preview
+                        </CardTitle>
+                      </CardHeader>
+                      <CardContent>
+                        <div className="bg-gradient-to-br from-black to-gray-800 text-white p-4 rounded-lg mb-4">
+                          <div className="flex items-center justify-between mb-2">
+                            <Badge variant="outline" className="text-white border-white">
+                              {challengeFormData.category}
+                            </Badge>
+                            <div className="flex items-center text-sm">
+                              <Play className="h-4 w-4 mr-1" />
+                              0 views
+                            </div>
+                          </div>
+                          <h3 className="font-bold text-lg mb-2">
+                            {challengeFormData.title || 'Challenge Title'}
+                          </h3>
+                          <p className="text-white/80 text-sm">
+                            {challengeFormData.description || 'Challenge description will appear here...'}
+                          </p>
+                        </div>
+
+                        <div className="space-y-2 text-sm">
+                          <div className="flex justify-between">
+                            <span>Difficulty:</span>
+                            <Badge variant="outline">{challengeFormData.difficulty}</Badge>
+                          </div>
+                          <div className="flex justify-between">
+                            <span>Duration:</span>
+                            <span>{challengeFormData.duration} days</span>
+                          </div>
+                          <div className="flex justify-between">
+                            <span>Prize Pool:</span>
+                            <span className="font-bold text-green-600">${challengeFormData.prizePool}</span>
+                          </div>
+                          {challengeFormData.hashtag && (
+                            <div className="flex justify-between">
+                              <span>Hashtag:</span>
+                              <span className="text-blue-600">#{challengeFormData.hashtag}</span>
+                            </div>
+                          )}
+                        </div>
+                      </CardContent>
+                    </Card>
+
+                    {/* Success Tips */}
+                    <Card className="bg-gradient-to-r from-green-50 to-emerald-50">
+                      <CardHeader>
+                        <CardTitle className="flex items-center">
+                          <Lightbulb className="h-5 w-5 mr-2" />
+                          Success Tips
+                        </CardTitle>
+                      </CardHeader>
+                      <CardContent className="space-y-3">
+                        <div className="text-sm space-y-2">
+                          <div className="flex items-start gap-2">
+                            <div className="text-green-500 mt-1">💡</div>
+                            <p>Clear, specific titles get 3x more participation</p>
+                          </div>
+                          <div className="flex items-start gap-2">
+                            <div className="text-green-500 mt-1">💡</div>
+                            <p>Include 3-5 required items for best results</p>
+                          </div>
+                          <div className="flex items-start gap-2">
+                            <div className="text-green-500 mt-1">💡</div>
+                            <p>7-14 day challenges have highest completion rates</p>
+                          </div>
+                          <div className="flex items-start gap-2">
+                            <div className="text-green-500 mt-1">💡</div>
+                            <p>Unique hashtags help build community</p>
+                          </div>
+                        </div>
+                      </CardContent>
+                    </Card>
+
+                    {/* Challenge Analytics */}
+                    <Card>
+                      <CardHeader>
+                        <CardTitle className="flex items-center">
+                          <BarChart3 className="h-5 w-5 mr-2" />
+                          Expected Impact
+                        </CardTitle>
+                      </CardHeader>
+                      <CardContent>
+                        <div className="space-y-3 text-sm">
+                          <div className="text-center bg-blue-50 rounded-lg p-3">
+                            <div className="font-bold text-blue-600">5K-15K</div>
+                            <div className="text-gray-600">Estimated Participants</div>
+                          </div>
+                          <div className="text-center bg-purple-50 rounded-lg p-3">
+                            <div className="font-bold text-purple-600">2.5M+</div>
+                            <div className="text-gray-600">Projected Reach</div>
+                          </div>
+                          <div className="text-center bg-green-50 rounded-lg p-3">
+                            <div className="font-bold text-green-600">850K+</div>
+                            <div className="text-gray-600">Expected Engagement</div>
+                          </div>
+                        </div>
+                      </CardContent>
+                    </Card>
+                  </div>
+                </div>
+
+                {/* Action Buttons */}
+                <div className="mt-8 pt-6 border-t">
+                  <div className="flex justify-between">
+                    <div className="flex gap-3">
+                      <Button variant="outline">
+                        <Eye className="h-4 w-4 mr-2" />
+                        Preview Challenge
+                      </Button>
+                      <Button variant="outline">
+                        <Save className="h-4 w-4 mr-2" />
+                        Save Draft
+                      </Button>
+                    </div>
+                    <div className="flex gap-3">
+                      <Button variant="outline" onClick={() => setShowCreateChallengeModal(false)}>
+                        Cancel
+                      </Button>
+                      <Button 
+                        className="bg-black text-white"
+                        onClick={submitChallenge}
+                        disabled={!challengeFormData.title || !challengeFormData.description}
+                      >
+                        <Rocket className="h-4 w-4 mr-2" />
+                        Launch Challenge
+                      </Button>
+                    </div>
                   </div>
                 </div>
               </div>
