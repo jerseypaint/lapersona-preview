@@ -94,6 +94,8 @@ export default function ThreeDFashionStudio() {
   const [showCustomParameters, setShowCustomParameters] = useState(false);
   const [selectedDesignCategory, setSelectedDesignCategory] = useState<string | null>(null);
   const [showRenderingDetails, setShowRenderingDetails] = useState(false);
+  const [show360Details, setShow360Details] = useState(false);
+  const [showBatchDetails, setShowBatchDetails] = useState(false);
 
   // Enhanced button handlers
   const handleRender = (quality: string) => {
@@ -1474,25 +1476,310 @@ export default function ThreeDFashionStudio() {
                     </div>
                   )}
                   <div 
-                    className="w-full px-4 py-3 border border-gray-300 rounded-md text-sm font-medium text-gray-700 bg-white hover:bg-gray-50 cursor-pointer flex items-center justify-center"
-                    onClick={() => toast({
-                      title: "LAPERSONA 360° Product Studio",
-                      description: "Creating complete 360-degree product visualization with interactive rotation, zoom capabilities, and detail overlays. Perfect for e-commerce platforms and professional portfolios with embedded metadata."
-                    })}
+                    className="w-full px-4 py-3 border-2 border-gray-300 rounded-md text-sm font-medium text-gray-700 bg-white hover:bg-gray-50 cursor-pointer flex items-center justify-center transition-all"
+                    onClick={(e) => {
+                      console.log("360° Views button clicked!");
+                      e.preventDefault();
+                      setShow360Details(!show360Details);
+                    }}
                   >
                     <RefreshCw className="h-4 w-4 mr-2" />
                     360° Views
                   </div>
+                  
+                  {/* 360° Views Details Panel */}
+                  {show360Details && (
+                    <div className="mt-4 p-6 border-4 border-green-400 rounded-lg bg-green-50 shadow-2xl">
+                      <div className="flex justify-between items-center mb-4">
+                        <h3 className="text-xl font-bold text-black">🔄 LAPERSONA 360° Product Studio</h3>
+                        <button 
+                          onClick={() => setShow360Details(false)}
+                          className="p-2 hover:bg-green-100 rounded-full border border-green-400"
+                        >
+                          <X className="h-5 w-5" />
+                        </button>
+                      </div>
+                      <p className="text-sm text-gray-700 mb-6">
+                        Create immersive 360-degree product visualizations with interactive rotation, zoom capabilities, and professional e-commerce integration.
+                      </p>
+                      
+                      <div className="grid md:grid-cols-2 gap-6">
+                        {/* Capture Settings */}
+                        <div className="space-y-4">
+                          <h4 className="font-semibold text-black mb-3">Capture Settings</h4>
+                          <div className="space-y-3">
+                            <div className="p-3 border border-green-300 rounded-lg bg-white">
+                              <label className="block text-sm font-medium mb-1">Rotation Frames</label>
+                              <select className="w-full p-2 border border-gray-200 rounded text-sm">
+                                <option>72 frames (5° steps)</option>
+                                <option>36 frames (10° steps)</option>
+                                <option>24 frames (15° steps)</option>
+                                <option>18 frames (20° steps)</option>
+                              </select>
+                            </div>
+                            <div className="p-3 border border-green-300 rounded-lg bg-white">
+                              <label className="block text-sm font-medium mb-1">Camera Angle</label>
+                              <select className="w-full p-2 border border-gray-200 rounded text-sm">
+                                <option>Eye Level (0°)</option>
+                                <option>Slightly Above (+15°)</option>
+                                <option>High Angle (+30°)</option>
+                                <option>Low Angle (-15°)</option>
+                              </select>
+                            </div>
+                            <div className="p-3 border border-green-300 rounded-lg bg-white">
+                              <label className="block text-sm font-medium mb-1">Background</label>
+                              <select className="w-full p-2 border border-gray-200 rounded text-sm">
+                                <option>Pure White Studio</option>
+                                <option>Gradient Background</option>
+                                <option>Transparent (PNG)</option>
+                                <option>Custom Environment</option>
+                              </select>
+                            </div>
+                          </div>
+                        </div>
+                        
+                        {/* Output Options */}
+                        <div className="space-y-4">
+                          <h4 className="font-semibold text-black mb-3">Output Options</h4>
+                          <div className="space-y-3">
+                            <div className="p-3 border border-green-300 rounded-lg bg-white">
+                              <label className="block text-sm font-medium mb-1">Output Format</label>
+                              <select className="w-full p-2 border border-gray-200 rounded text-sm">
+                                <option>Interactive HTML5 Viewer</option>
+                                <option>GIF Animation</option>
+                                <option>Video (MP4)</option>
+                                <option>Image Sequence</option>
+                              </select>
+                            </div>
+                            <div className="p-3 border border-green-300 rounded-lg bg-white">
+                              <label className="block text-sm font-medium mb-1">Image Quality</label>
+                              <select className="w-full p-2 border border-gray-200 rounded text-sm">
+                                <option>Ultra High (4K per frame)</option>
+                                <option>High (2K per frame)</option>
+                                <option>Standard (1080p per frame)</option>
+                                <option>Web Optimized (720p)</option>
+                              </select>
+                            </div>
+                            <div className="p-3 border border-green-300 rounded-lg bg-white">
+                              <label className="block text-sm font-medium mb-1">Viewer Features</label>
+                              <select className="w-full p-2 border border-gray-200 rounded text-sm">
+                                <option>Full Interactive (Zoom, Pan, Hotspots)</option>
+                                <option>Zoom + Rotation</option>
+                                <option>Rotation Only</option>
+                                <option>Basic Viewer</option>
+                              </select>
+                            </div>
+                          </div>
+                        </div>
+                      </div>
+                      
+                      <div className="mt-6 grid md:grid-cols-3 gap-4">
+                        <div className="p-3 border border-green-300 rounded-lg bg-white">
+                          <label className="block text-sm font-medium mb-1">Lighting Style</label>
+                          <select className="w-full p-2 border border-gray-200 rounded text-sm">
+                            <option>Studio Professional</option>
+                            <option>Natural Daylight</option>
+                            <option>Dramatic Shadows</option>
+                            <option>Soft Ambient</option>
+                          </select>
+                        </div>
+                        <div className="p-3 border border-green-300 rounded-lg bg-white">
+                          <label className="block text-sm font-medium mb-1">Auto-Play Speed</label>
+                          <select className="w-full p-2 border border-gray-200 rounded text-sm">
+                            <option>Slow (3 sec/rotation)</option>
+                            <option>Medium (2 sec/rotation)</option>
+                            <option>Fast (1 sec/rotation)</option>
+                            <option>Manual Only</option>
+                          </select>
+                        </div>
+                        <div className="p-3 border border-green-300 rounded-lg bg-white">
+                          <label className="block text-sm font-medium mb-1">File Compression</label>
+                          <select className="w-full p-2 border border-gray-200 rounded text-sm">
+                            <option>Balanced Quality</option>
+                            <option>Maximum Quality</option>
+                            <option>Web Optimized</option>
+                            <option>Mobile Friendly</option>
+                          </select>
+                        </div>
+                      </div>
+                      
+                      <div className="mt-6 p-4 bg-white rounded-lg border border-green-300">
+                        <h5 className="font-semibold mb-2">360° Generation Estimates:</h5>
+                        <div className="grid grid-cols-2 md:grid-cols-4 gap-4 text-sm text-gray-600">
+                          <div><strong>Total Frames:</strong> 72 images</div>
+                          <div><strong>Generation Time:</strong> ~8-12 minutes</div>
+                          <div><strong>Final Size:</strong> ~85MB</div>
+                          <div><strong>Loading Speed:</strong> 2-3 seconds</div>
+                        </div>
+                      </div>
+                      
+                      <div className="mt-6 flex gap-3">
+                        <Button className="flex-1 bg-green-600 text-white hover:bg-green-700">
+                          Generate 360° View
+                        </Button>
+                        <Button variant="outline" className="flex-1 border-green-400 text-green-600 hover:bg-green-50">
+                          Preview Setup
+                        </Button>
+                        <Button variant="outline" className="px-6 border-green-400 text-green-600 hover:bg-green-50">
+                          Save Template
+                        </Button>
+                      </div>
+                    </div>
+                  )}
                   <div 
-                    className="w-full px-4 py-3 border border-gray-300 rounded-md text-sm font-medium text-gray-700 bg-white hover:bg-gray-50 cursor-pointer flex items-center justify-center"
-                    onClick={() => toast({
-                      title: "LAPERSONA Batch Rendering Engine",
-                      description: "Processing multiple design variations simultaneously with consistent lighting, materials, and angles. Generating complete product catalogs with optimized file sizes and formats for different platforms."
-                    })}
+                    className="w-full px-4 py-3 border-2 border-gray-300 rounded-md text-sm font-medium text-gray-700 bg-white hover:bg-gray-50 cursor-pointer flex items-center justify-center transition-all"
+                    onClick={(e) => {
+                      console.log("Batch Process button clicked!");
+                      e.preventDefault();
+                      setShowBatchDetails(!showBatchDetails);
+                    }}
                   >
                     <Layers className="h-4 w-4 mr-2" />
                     Batch Process
                   </div>
+                  
+                  {/* Batch Process Details Panel */}
+                  {showBatchDetails && (
+                    <div className="mt-4 p-6 border-4 border-orange-400 rounded-lg bg-orange-50 shadow-2xl">
+                      <div className="flex justify-between items-center mb-4">
+                        <h3 className="text-xl font-bold text-black">📊 LAPERSONA Batch Processing Engine</h3>
+                        <button 
+                          onClick={() => setShowBatchDetails(false)}
+                          className="p-2 hover:bg-orange-100 rounded-full border border-orange-400"
+                        >
+                          <X className="h-5 w-5" />
+                        </button>
+                      </div>
+                      <p className="text-sm text-gray-700 mb-6">
+                        Process multiple design variations simultaneously with consistent settings, automated workflows, and intelligent resource management.
+                      </p>
+                      
+                      <div className="grid md:grid-cols-2 gap-6">
+                        {/* Batch Configuration */}
+                        <div className="space-y-4">
+                          <h4 className="font-semibold text-black mb-3">Batch Configuration</h4>
+                          <div className="space-y-3">
+                            <div className="p-3 border border-orange-300 rounded-lg bg-white">
+                              <label className="block text-sm font-medium mb-1">Processing Type</label>
+                              <select className="w-full p-2 border border-gray-200 rounded text-sm">
+                                <option>Multiple Variations (Colors/Materials)</option>
+                                <option>Size Range Generation</option>
+                                <option>Multiple Angles/Views</option>
+                                <option>Season Collection Batch</option>
+                              </select>
+                            </div>
+                            <div className="p-3 border border-orange-300 rounded-lg bg-white">
+                              <label className="block text-sm font-medium mb-1">Queue Priority</label>
+                              <select className="w-full p-2 border border-gray-200 rounded text-sm">
+                                <option>High Priority (GPU Boost)</option>
+                                <option>Standard Processing</option>
+                                <option>Economy Mode</option>
+                                <option>Overnight Queue</option>
+                              </select>
+                            </div>
+                            <div className="p-3 border border-orange-300 rounded-lg bg-white">
+                              <label className="block text-sm font-medium mb-1">Batch Size</label>
+                              <select className="w-full p-2 border border-gray-200 rounded text-sm">
+                                <option>Large Batch (50+ items)</option>
+                                <option>Medium Batch (20-49 items)</option>
+                                <option>Small Batch (5-19 items)</option>
+                                <option>Custom Size</option>
+                              </select>
+                            </div>
+                          </div>
+                        </div>
+                        
+                        {/* Output Management */}
+                        <div className="space-y-4">
+                          <h4 className="font-semibold text-black mb-3">Output Management</h4>
+                          <div className="space-y-3">
+                            <div className="p-3 border border-orange-300 rounded-lg bg-white">
+                              <label className="block text-sm font-medium mb-1">File Organization</label>
+                              <select className="w-full p-2 border border-gray-200 rounded text-sm">
+                                <option>Auto-Organized Folders</option>
+                                <option>By Material/Color</option>
+                                <option>By Size/Variation</option>
+                                <option>Custom Structure</option>
+                              </select>
+                            </div>
+                            <div className="p-3 border border-orange-300 rounded-lg bg-white">
+                              <label className="block text-sm font-medium mb-1">Naming Convention</label>
+                              <select className="w-full p-2 border border-gray-200 rounded text-sm">
+                                <option>Product_Variation_Quality</option>
+                                <option>SKU_Based_Naming</option>
+                                <option>Sequential_Numbering</option>
+                                <option>Custom Template</option>
+                              </select>
+                            </div>
+                            <div className="p-3 border border-orange-300 rounded-lg bg-white">
+                              <label className="block text-sm font-medium mb-1">Delivery Method</label>
+                              <select className="w-full p-2 border border-gray-200 rounded text-sm">
+                                <option>Cloud Download Package</option>
+                                <option>Direct Cloud Storage</option>
+                                <option>Email Notification + Link</option>
+                                <option>API Integration</option>
+                              </select>
+                            </div>
+                          </div>
+                        </div>
+                      </div>
+                      
+                      <div className="mt-6 grid md:grid-cols-3 gap-4">
+                        <div className="p-3 border border-orange-300 rounded-lg bg-white">
+                          <label className="block text-sm font-medium mb-1">Quality Consistency</label>
+                          <select className="w-full p-2 border border-gray-200 rounded text-sm">
+                            <option>Ultra Consistent</option>
+                            <option>High Consistency</option>
+                            <option>Balanced</option>
+                            <option>Speed Optimized</option>
+                          </select>
+                        </div>
+                        <div className="p-3 border border-orange-300 rounded-lg bg-white">
+                          <label className="block text-sm font-medium mb-1">Error Handling</label>
+                          <select className="w-full p-2 border border-gray-200 rounded text-sm">
+                            <option>Auto-Retry Failed Items</option>
+                            <option>Skip & Continue</option>
+                            <option>Pause on Errors</option>
+                            <option>Manual Review</option>
+                          </select>
+                        </div>
+                        <div className="p-3 border border-orange-300 rounded-lg bg-white">
+                          <label className="block text-sm font-medium mb-1">Progress Updates</label>
+                          <select className="w-full p-2 border border-gray-200 rounded text-sm">
+                            <option>Real-time Dashboard</option>
+                            <option>Email Milestones</option>
+                            <option>SMS Notifications</option>
+                            <option>Completion Only</option>
+                          </select>
+                        </div>
+                      </div>
+                      
+                      <div className="mt-6 p-4 bg-white rounded-lg border border-orange-300">
+                        <h5 className="font-semibold mb-2">Batch Processing Estimates:</h5>
+                        <div className="grid grid-cols-2 md:grid-cols-4 gap-4 text-sm text-gray-600">
+                          <div><strong>Queue Position:</strong> #3 in line</div>
+                          <div><strong>Start Time:</strong> ~5 minutes</div>
+                          <div><strong>Total Duration:</strong> ~2-3 hours</div>
+                          <div><strong>Items Per Hour:</strong> 15-20 renders</div>
+                        </div>
+                        <div className="mt-3 p-2 bg-orange-100 rounded text-xs text-gray-600">
+                          <strong>Resource Optimization:</strong> Batch processing reduces individual render time by 40% through intelligent GPU scheduling and shared resource allocation.
+                        </div>
+                      </div>
+                      
+                      <div className="mt-6 flex gap-3">
+                        <Button className="flex-1 bg-orange-600 text-white hover:bg-orange-700">
+                          Start Batch Process
+                        </Button>
+                        <Button variant="outline" className="flex-1 border-orange-400 text-orange-600 hover:bg-orange-50">
+                          Configure Queue
+                        </Button>
+                        <Button variant="outline" className="px-6 border-orange-400 text-orange-600 hover:bg-orange-50">
+                          Save Workflow
+                        </Button>
+                      </div>
+                    </div>
+                  )}
                 </div>
               </CardContent>
             </Card>
