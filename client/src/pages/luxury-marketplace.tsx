@@ -146,7 +146,7 @@ export default function LuxuryMarketplace() {
               className="text-6xl md:text-8xl font-extralight mb-8 tracking-widest leading-none"
               style={{ fontFamily: 'Inter, sans-serif' }}
             >
-              CURATED
+              LAPERSONA
             </motion.div>
             
             <motion.div
