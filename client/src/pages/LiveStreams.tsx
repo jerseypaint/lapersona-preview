@@ -1,9 +1,1764 @@
-import { LiveStream } from "@/components/live-stream";
+import { useState, useEffect, useRef } from "react";
+import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
+import { Badge } from "@/components/ui/badge";
+import { Button } from "@/components/ui/button";
+import { Input } from "@/components/ui/input";
+import { Label } from "@/components/ui/label";
+import { Progress } from "@/components/ui/progress";
+import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
+import { Slider } from "@/components/ui/slider";
+import { Switch } from "@/components/ui/switch";
+import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select";
+import { Dialog, DialogContent, DialogDescription, DialogHeader, DialogTitle, DialogTrigger } from "@/components/ui/dialog";
+import { ScrollArea } from "@/components/ui/scroll-area";
+import { Separator } from "@/components/ui/separator";
+import { Avatar, AvatarFallback, AvatarImage } from "@/components/ui/avatar";
+import { 
+  Search, TrendingUp, Star, Crown, DollarSign, Users, Target, Zap, Award, Calendar, 
+  Clock, ArrowUp, ArrowDown, Brain, Rocket, Globe, Shield, Trophy, Flame, Eye, 
+  BarChart3, Coins, Timer, AlertTriangle, CheckCircle, XCircle, Activity, LineChart, 
+  PieChart, Sparkles, Bot, Wallet, CreditCard, Gamepad2, Share2, MessageCircle, 
+  ThumbsUp, Bookmark, RefreshCw, Filter, SortAsc, TrendingDown, Percent, Play, 
+  Pause, Volume2, VolumeX, Maximize, Monitor, Smartphone, Radio, Hash,
+  Gift, Gem, Lock, Unlock, Bell, Settings, MoreHorizontal, ChevronDown, ChevronUp,
+  Plus, Minus, X, Check, Home, Library, Headphones, SkipBack, SkipForward,
+  Shuffle, Repeat, Menu, Disc, Lightbulb, Flag, PhoneCall, Mail, ExternalLink,
+  Wifi, Bluetooth, Battery, Signal, VolumeOff, AlarmClock, CalendarDays, History,
+  Archive, Layers, Grid, List, Copy, Link, Save, Edit, Trash2, Upload, Download,
+  Info, HelpCircle, Crosshair, Navigation, MapPin, Compass, Database, Server,
+  Cloud, CloudRain, Sun, Moon, Sunrise, Sunset, Wind, Thermometer, Droplets,
+  Snowflake, Umbrella, Gauge, Radar, Satellite, Telescope, Microscope, Atom,
+  Dna, Fingerprint, Scan, QrCode, Barcode, CameraOff, MicOff, VideoOff,
+  WifiOff, BluetoothOff, Airplay, Cast, PowerOff, Power, Cpu, HardDrive,
+  Usb, Mouse, Keyboard, Printer, Webcam, Gamepad,
+  Joystick, Headset, Speaker, Radio as RadioIcon,
+  Tv, Monitor as MonitorIcon, Tablet, Watch, Smartphone as SmartphoneIcon,
+  Camera, Video, Mic, MessageSquare, Heart, Send, Layers as StreamIcon, 
+  TrendingUp as LiveIcon, Waves, Fullscreen, PictureInPicture
+} from "lucide-react";
+import { FaTiktok, FaDiscord, FaTwitch, FaSnapchat, FaInstagram, FaYoutube, FaTwitter, FaFacebook, FaReddit, FaPinterest, FaTelegram, FaWhatsapp } from "react-icons/fa";
+import { useToast } from "@/hooks/use-toast";
+
+// Enhanced interfaces for sophisticated live streaming platform
+interface EnhancedLiveStream {
+  id: string;
+  title: string;
+  description: string;
+  extendedDescription: string;
+  category: 'fashion-shows' | 'styling-sessions' | 'brand-reveals' | 'celebrity-talks' | 'tutorials' | 'behind-scenes' | 'shopping-live' | 'trend-discussions' | 'expert-panels' | 'challenges' | 'collaborations' | 'qa-sessions';
+  subcategory: string;
+  streamer: {
+    id: string;
+    name: string;
+    username: string;
+    avatar: string;
+    verified: boolean;
+    tier: 'bronze' | 'silver' | 'gold' | 'platinum' | 'diamond';
+    followers: number;
+    reputation: number;
+    badges: string[];
+    socialMedia: {
+      instagram?: string;
+      tiktok?: string;
+      youtube?: string;
+      twitter?: string;
+    };
+    specializations: string[];
+    location: string;
+    languages: string[];
+  };
+  viewers: {
+    current: number;
+    peak: number;
+    total: number;
+    engagement: number;
+    demographics: {
+      ageGroups: { range: string; percentage: number }[];
+      genders: { type: string; percentage: number }[];
+      locations: { country: string; percentage: number }[];
+    };
+  };
+  status: 'live' | 'starting-soon' | 'ended' | 'scheduled' | 'replaying' | 'premium-only';
+  startTime: Date;
+  duration: number;
+  estimatedEndTime: Date;
+  thumbnail: string;
+  quality: '720p' | '1080p' | '4K' | 'VR';
+  features: {
+    chat: boolean;
+    donations: boolean;
+    shopping: boolean;
+    polls: boolean;
+    qa: boolean;
+    multiCamera: boolean;
+    screenShare: boolean;
+    guestMode: boolean;
+    recording: boolean;
+    highlights: boolean;
+  };
+  monetization: {
+    subscriptions: boolean;
+    donations: boolean;
+    shopping: boolean;
+    sponsorship: boolean;
+    exclusiveContent: boolean;
+    virtualGifts: boolean;
+    tipGoals: { goal: number; current: number; description: string }[];
+  };
+  engagement: {
+    likes: number;
+    comments: number;
+    shares: number;
+    saves: number;
+    reactions: { type: string; count: number; emoji: string }[];
+    polls: { question: string; options: string[]; votes: number[] }[];
+    trending: boolean;
+    featured: boolean;
+  };
+  content: {
+    products: { id: string; name: string; price: number; link: string; featured: boolean }[];
+    brands: string[];
+    collections: string[];
+    trends: string[];
+    hashtags: string[];
+    mentions: string[];
+  };
+  technical: {
+    streamUrl: string;
+    chatUrl: string;
+    quality: string[];
+    languages: string[];
+    subtitles: boolean;
+    accessibility: string[];
+    latency: 'low' | 'medium' | 'high';
+    buffering: number;
+    connectionQuality: number;
+  };
+  moderation: {
+    moderators: string[];
+    rules: string[];
+    bannedWords: string[];
+    slowMode: boolean;
+    subscribersOnly: boolean;
+    verified: boolean;
+    aiModeration: boolean;
+  };
+  analytics: {
+    impressions: number;
+    clickThrough: number;
+    conversionRate: number;
+    revenue: number;
+    avgWatchTime: number;
+    retentionRate: number;
+    peakMoments: { time: number; description: string; viewers: number }[];
+    socialMentions: number;
+    viralityScore: number;
+  };
+  collaboration: {
+    guests: string[];
+    brands: string[];
+    sponsors: string[];
+    partnerships: string[];
+    crossPromotion: string[];
+  };
+  premium: {
+    exclusive: boolean;
+    membershipRequired: boolean;
+    tierAccess: string[];
+    specialPerks: string[];
+    price: number;
+  };
+  recording: {
+    available: boolean;
+    highlights: string[];
+    timestamps: { time: number; label: string; thumbnail: string }[];
+    downloadable: boolean;
+    socialClips: string[];
+  };
+  interactivity: {
+    shoppableProducts: boolean;
+    livePolls: boolean;
+    qaSessions: boolean;
+    giveaways: boolean;
+    challenges: boolean;
+    virtualTryOn: boolean;
+    ar3dModels: boolean;
+  };
+}
+
+interface StreamAnalytics {
+  totalViewers: number;
+  liveStreams: number;
+  totalRevenue: number;
+  avgEngagement: number;
+  topCategories: string[];
+  trendingStreams: string[];
+  newStreamers: number;
+  premiumSubscribers: number;
+  dailyGrowth: number;
+  globalViewers: { country: string; count: number }[];
+}
+
+interface UserProfile {
+  userId: string;
+  username: string;
+  avatar: string;
+  tier: 'viewer' | 'supporter' | 'vip' | 'moderator' | 'creator';
+  subscriptions: string[];
+  following: string[];
+  watchHistory: string[];
+  preferences: {
+    categories: string[];
+    languages: string[];
+    notifications: boolean;
+    autoPlay: boolean;
+    quality: string;
+    chatEnabled: boolean;
+  };
+  achievements: string[];
+  totalWatchTime: number;
+  donationsGiven: number;
+  reputation: number;
+}
+
+interface LiveEvent {
+  id: string;
+  title: string;
+  description: string;
+  category: string;
+  startTime: Date;
+  endTime: Date;
+  hosts: string[];
+  guests: string[];
+  sponsors: string[];
+  prizes: string[];
+  participants: number;
+  featured: boolean;
+  premium: boolean;
+  streamUrl: string;
+  chatUrl: string;
+}
 
 export default function LiveStreams() {
+  const { toast } = useToast();
+
+  // Enhanced state management
+  const [activeTab, setActiveTab] = useState("live-now");
+  const [searchTerm, setSearchTerm] = useState("");
+  const [selectedCategory, setSelectedCategory] = useState<string>("all");
+  const [selectedQuality, setSelectedQuality] = useState<string>("all");
+  const [selectedLanguage, setSelectedLanguage] = useState<string>("all");
+  const [sortBy, setSortBy] = useState("viewers");
+  const [viewMode, setViewMode] = useState<"grid" | "list" | "featured">("grid");
+  const [showFilters, setShowFilters] = useState(false);
+  const [selectedStream, setSelectedStream] = useState<EnhancedLiveStream | null>(null);
+  const [showStreamModal, setShowStreamModal] = useState(false);
+  const [showCreateStreamModal, setShowCreateStreamModal] = useState(false);
+  const [showAnalyticsModal, setShowAnalyticsModal] = useState(false);
+  const [isFullscreen, setIsFullscreen] = useState(false);
+  const [chatEnabled, setChatEnabled] = useState(true);
+  const [autoPlay, setAutoPlay] = useState(true);
+  const [notificationsEnabled, setNotificationsEnabled] = useState(true);
+  const [followingOnly, setFollowingOnly] = useState(false);
+  const [premiumOnly, setPremiumOnly] = useState(false);
+  const [favoriteStreams, setFavoriteStreams] = useState<string[]>([]);
+  const [subscribedStreams, setSubscribedStreams] = useState<string[]>([]);
+  const [realTimeAnalytics, setRealTimeAnalytics] = useState<StreamAnalytics>({
+    totalViewers: 847392,
+    liveStreams: 2847,
+    totalRevenue: 1847392,
+    avgEngagement: 78.4,
+    topCategories: ["fashion-shows", "styling-sessions", "brand-reveals"],
+    trendingStreams: ["Fashion Week Live", "Celebrity Style Talk", "Designer Showcase"],
+    newStreamers: 234,
+    premiumSubscribers: 45829,
+    dailyGrowth: 12.7,
+    globalViewers: [
+      { country: "United States", count: 234892 },
+      { country: "United Kingdom", count: 189473 },
+      { country: "France", count: 156382 },
+      { country: "Italy", count: 134827 },
+      { country: "Japan", count: 89473 }
+    ]
+  });
+  const [userProfile, setUserProfile] = useState<UserProfile>({
+    userId: "user123",
+    username: "FashionEnthusiast",
+    avatar: "👗",
+    tier: "vip",
+    subscriptions: ["fashion-oracle", "style-guru", "trend-master"],
+    following: ["designer-streams", "celebrity-talks", "fashion-weeks"],
+    watchHistory: ["stream1", "stream2", "stream3"],
+    preferences: {
+      categories: ["fashion-shows", "styling-sessions", "brand-reveals"],
+      languages: ["English", "French", "Italian"],
+      notifications: true,
+      autoPlay: true,
+      quality: "1080p",
+      chatEnabled: true
+    },
+    achievements: ["Early Supporter", "Fashion Expert", "Community Leader", "Trendsetter"],
+    totalWatchTime: 2847,
+    donationsGiven: 1294,
+    reputation: 87
+  });
+  const [liveEvents, setLiveEvents] = useState<LiveEvent[]>([
+    {
+      id: "event-1",
+      title: "Paris Fashion Week Live Coverage",
+      description: "Exclusive behind-the-scenes access to Paris Fashion Week with top designers and celebrities",
+      category: "fashion-shows",
+      startTime: new Date(Date.now() + 30 * 60 * 1000),
+      endTime: new Date(Date.now() + 8 * 60 * 60 * 1000),
+      hosts: ["Fashion Oracle", "Style Guru"],
+      guests: ["Anna Wintour", "Virgil Abloh", "Stella McCartney"],
+      sponsors: ["Chanel", "Dior", "Louis Vuitton"],
+      prizes: ["VIP Fashion Week Access", "Designer Goodie Bags", "Meet & Greet"],
+      participants: 89473,
+      featured: true,
+      premium: true,
+      streamUrl: "https://live.example.com/paris-fashion-week",
+      chatUrl: "https://chat.example.com/paris-fashion-week"
+    }
+  ]);
+
+  // Real-time updates simulation
+  useEffect(() => {
+    const interval = setInterval(() => {
+      setRealTimeAnalytics(prev => ({
+        totalViewers: prev.totalViewers + Math.floor(Math.random() * 1000 - 500),
+        liveStreams: prev.liveStreams + Math.floor(Math.random() * 10 - 5),
+        totalRevenue: prev.totalRevenue + Math.floor(Math.random() * 50000),
+        avgEngagement: Math.max(60, Math.min(95, prev.avgEngagement + (Math.random() - 0.5) * 2)),
+        topCategories: prev.topCategories,
+        trendingStreams: prev.trendingStreams,
+        newStreamers: prev.newStreamers + Math.floor(Math.random() * 5),
+        premiumSubscribers: prev.premiumSubscribers + Math.floor(Math.random() * 100),
+        dailyGrowth: Math.max(5, Math.min(25, prev.dailyGrowth + (Math.random() - 0.5) * 1)),
+        globalViewers: prev.globalViewers.map(viewer => ({
+          ...viewer,
+          count: viewer.count + Math.floor(Math.random() * 1000 - 500)
+        }))
+      }));
+    }, 5000);
+    return () => clearInterval(interval);
+  }, []);
+
+  // Enhanced sample data
+  const enhancedLiveStreams: EnhancedLiveStream[] = [
+    {
+      id: "stream-1",
+      title: "LIVE: Milan Fashion Week 2025 - Exclusive Designer Runway Shows",
+      description: "Join us for live coverage of Milan Fashion Week featuring exclusive designer presentations",
+      extendedDescription: "Experience the pinnacle of fashion as we bring you exclusive live coverage from Milan Fashion Week 2025. Get unprecedented behind-the-scenes access to the world's most prestigious runway shows, featuring collections from Versace, Prada, Armani, and emerging designers. Our expert commentators will provide real-time insights into trends, techniques, and the business of high fashion.",
+      category: "fashion-shows",
+      subcategory: "runway-coverage",
+      streamer: {
+        id: "fashionoracle",
+        name: "Isabella Rossi",
+        username: "@fashionoracle",
+        avatar: "👑",
+        verified: true,
+        tier: "diamond",
+        followers: 2847392,
+        reputation: 98,
+        badges: ["Fashion Week Expert", "Verified Insider", "Trend Prophet", "Industry Legend"],
+        socialMedia: {
+          instagram: "@fashionoracle",
+          tiktok: "@fashionoracle",
+          youtube: "FashionOracle",
+          twitter: "@fashionoracle"
+        },
+        specializations: ["Runway Analysis", "Designer Interviews", "Fashion Business", "Trend Forecasting"],
+        location: "Milan, Italy",
+        languages: ["English", "Italian", "French", "Spanish"]
+      },
+      viewers: {
+        current: 189473,
+        peak: 234827,
+        total: 1847392,
+        engagement: 89.4,
+        demographics: {
+          ageGroups: [
+            { range: "18-24", percentage: 32 },
+            { range: "25-34", percentage: 28 },
+            { range: "35-44", percentage: 24 },
+            { range: "45-54", percentage: 12 },
+            { range: "55+", percentage: 4 }
+          ],
+          genders: [
+            { type: "Female", percentage: 68 },
+            { type: "Male", percentage: 29 },
+            { type: "Non-binary", percentage: 3 }
+          ],
+          locations: [
+            { country: "Italy", percentage: 28 },
+            { country: "United States", percentage: 24 },
+            { country: "France", percentage: 18 },
+            { country: "United Kingdom", percentage: 15 },
+            { country: "Other", percentage: 15 }
+          ]
+        }
+      },
+      status: "live",
+      startTime: new Date(Date.now() - 2 * 60 * 60 * 1000),
+      duration: 180,
+      estimatedEndTime: new Date(Date.now() + 1 * 60 * 60 * 1000),
+      thumbnail: "https://example.com/milan-fw-thumb.jpg",
+      quality: "4K",
+      features: {
+        chat: true,
+        donations: true,
+        shopping: true,
+        polls: true,
+        qa: true,
+        multiCamera: true,
+        screenShare: false,
+        guestMode: true,
+        recording: true,
+        highlights: true
+      },
+      monetization: {
+        subscriptions: true,
+        donations: true,
+        shopping: true,
+        sponsorship: true,
+        exclusiveContent: true,
+        virtualGifts: true,
+        tipGoals: [
+          { goal: 50000, current: 34782, description: "VIP Backstage Access" },
+          { goal: 25000, current: 25000, description: "Designer Interview Unlocked!" },
+          { goal: 10000, current: 10000, description: "Exclusive Content Package!" }
+        ]
+      },
+      engagement: {
+        likes: 89473,
+        comments: 234827,
+        shares: 45829,
+        saves: 78394,
+        reactions: [
+          { type: "love", count: 45829, emoji: "❤️" },
+          { type: "fire", count: 38472, emoji: "🔥" },
+          { type: "wow", count: 28947, emoji: "😮" },
+          { type: "clap", count: 19473, emoji: "👏" },
+          { type: "fashion", count: 67382, emoji: "👗" }
+        ],
+        polls: [
+          { 
+            question: "Which collection impressed you most?", 
+            options: ["Versace", "Prada", "Armani", "Emerging Designers"], 
+            votes: [45829, 38472, 28947, 34827] 
+          }
+        ],
+        trending: true,
+        featured: true
+      },
+      content: {
+        products: [
+          { id: "prod-1", name: "Versace Silk Dress", price: 2800, link: "/product/versace-silk-dress", featured: true },
+          { id: "prod-2", name: "Prada Leather Bag", price: 3200, link: "/product/prada-leather-bag", featured: true },
+          { id: "prod-3", name: "Armani Blazer", price: 1800, link: "/product/armani-blazer", featured: false }
+        ],
+        brands: ["Versace", "Prada", "Armani", "Dolce & Gabbana", "Moschino"],
+        collections: ["Spring/Summer 2025", "Resort 2025", "Capsule Collections"],
+        trends: ["Sustainable Luxury", "Digital Fashion", "Maximalist Prints", "Architectural Silhouettes"],
+        hashtags: ["#MilanFashionWeek", "#Runway2025", "#LuxuryFashion", "#DesignerSpotlight"],
+        mentions: ["@versace", "@prada", "@armani", "@dolcegabbana"]
+      },
+      technical: {
+        streamUrl: "https://live.fashionstream.com/milan-fw-2025",
+        chatUrl: "https://chat.fashionstream.com/milan-fw-2025",
+        quality: ["4K", "1080p", "720p", "480p"],
+        languages: ["English", "Italian", "French", "Spanish"],
+        subtitles: true,
+        accessibility: ["Audio Description", "Sign Language", "Closed Captions"],
+        latency: "low",
+        buffering: 0.02,
+        connectionQuality: 98
+      },
+      moderation: {
+        moderators: ["@moderator1", "@moderator2", "@moderator3"],
+        rules: ["Be respectful", "No spam", "No self-promotion", "Stay on topic"],
+        bannedWords: ["inappropriate", "spam", "promotion"],
+        slowMode: false,
+        subscribersOnly: false,
+        verified: true,
+        aiModeration: true
+      },
+      analytics: {
+        impressions: 5847392,
+        clickThrough: 12.4,
+        conversionRate: 8.7,
+        revenue: 284739,
+        avgWatchTime: 142,
+        retentionRate: 78.4,
+        peakMoments: [
+          { time: 3600, description: "Versace Collection Reveal", viewers: 234827 },
+          { time: 5400, description: "Celebrity Guest Appearance", viewers: 198473 },
+          { time: 7200, description: "Designer Interview", viewers: 189473 }
+        ],
+        socialMentions: 89473,
+        viralityScore: 94
+      },
+      collaboration: {
+        guests: ["Anna Wintour", "Donatella Versace", "Miuccia Prada"],
+        brands: ["Versace", "Prada", "Armani"],
+        sponsors: ["Fashion Institute", "Milan Fashion Council"],
+        partnerships: ["Vogue Italia", "Harper's Bazaar", "Elle"],
+        crossPromotion: ["Fashion Week Official", "Designer Collective"]
+      },
+      premium: {
+        exclusive: false,
+        membershipRequired: false,
+        tierAccess: ["all"],
+        specialPerks: ["Exclusive Chat", "Priority Support", "Bonus Content"],
+        price: 0
+      },
+      recording: {
+        available: true,
+        highlights: ["Best Moments", "Designer Interviews", "Behind Scenes"],
+        timestamps: [
+          { time: 0, label: "Stream Start", thumbnail: "thumb1.jpg" },
+          { time: 1800, label: "First Collection", thumbnail: "thumb2.jpg" },
+          { time: 3600, label: "Versace Show", thumbnail: "thumb3.jpg" },
+          { time: 5400, label: "Celebrity Moment", thumbnail: "thumb4.jpg" }
+        ],
+        downloadable: true,
+        socialClips: ["clip1.mp4", "clip2.mp4", "clip3.mp4"]
+      },
+      interactivity: {
+        shoppableProducts: true,
+        livePolls: true,
+        qaSessions: true,
+        giveaways: true,
+        challenges: false,
+        virtualTryOn: true,
+        ar3dModels: true
+      }
+    },
+    {
+      id: "stream-2",
+      title: "Exclusive: Celebrity Style Breakdown with A-List Fashion Expert",
+      description: "Get insider analysis of the latest celebrity red carpet looks and street style moments",
+      extendedDescription: "Join celebrity stylist Marcus Chen for an exclusive deep-dive into the most talked-about celebrity fashion moments of the week. From red carpet glamour to casual street style, we'll break down every detail, reveal styling secrets, and show you how to recreate these iconic looks on any budget. Plus, live Q&A with fashion industry insiders.",
+      category: "celebrity-talks",
+      subcategory: "style-analysis",
+      streamer: {
+        id: "styleguru",
+        name: "Marcus Chen",
+        username: "@styleguru",
+        avatar: "✨",
+        verified: true,
+        tier: "platinum",
+        followers: 1847392,
+        reputation: 94,
+        badges: ["Celebrity Stylist", "Red Carpet Expert", "Trend Setter", "Fashion Insider"],
+        socialMedia: {
+          instagram: "@styleguru",
+          tiktok: "@styleguru",
+          youtube: "StyleGuruOfficial"
+        },
+        specializations: ["Celebrity Styling", "Red Carpet Analysis", "Street Style", "Budget Fashion"],
+        location: "Los Angeles, USA",
+        languages: ["English", "Mandarin", "Korean"]
+      },
+      viewers: {
+        current: 89473,
+        peak: 134827,
+        total: 847392,
+        engagement: 92.7,
+        demographics: {
+          ageGroups: [
+            { range: "18-24", percentage: 38 },
+            { range: "25-34", percentage: 31 },
+            { range: "35-44", percentage: 19 },
+            { range: "45-54", percentage: 9 },
+            { range: "55+", percentage: 3 }
+          ],
+          genders: [
+            { type: "Female", percentage: 74 },
+            { type: "Male", percentage: 23 },
+            { type: "Non-binary", percentage: 3 }
+          ],
+          locations: [
+            { country: "United States", percentage: 42 },
+            { country: "Canada", percentage: 18 },
+            { country: "United Kingdom", percentage: 15 },
+            { country: "Australia", percentage: 12 },
+            { country: "Other", percentage: 13 }
+          ]
+        }
+      },
+      status: "live",
+      startTime: new Date(Date.now() - 1 * 60 * 60 * 1000),
+      duration: 120,
+      estimatedEndTime: new Date(Date.now() + 1 * 60 * 60 * 1000),
+      thumbnail: "https://example.com/celebrity-style-thumb.jpg",
+      quality: "1080p",
+      features: {
+        chat: true,
+        donations: true,
+        shopping: true,
+        polls: true,
+        qa: true,
+        multiCamera: false,
+        screenShare: true,
+        guestMode: true,
+        recording: true,
+        highlights: true
+      },
+      monetization: {
+        subscriptions: true,
+        donations: true,
+        shopping: true,
+        sponsorship: true,
+        exclusiveContent: false,
+        virtualGifts: true,
+        tipGoals: [
+          { goal: 30000, current: 28947, description: "Celebrity Stylist Q&A" },
+          { goal: 15000, current: 15000, description: "Budget Recreation Tutorial!" },
+          { goal: 7500, current: 7500, description: "Styling Tips Unlocked!" }
+        ]
+      },
+      engagement: {
+        likes: 67382,
+        comments: 189473,
+        shares: 34827,
+        saves: 56394,
+        reactions: [
+          { type: "love", count: 34827, emoji: "❤️" },
+          { type: "star", count: 28947, emoji: "⭐" },
+          { type: "fashion", count: 45829, emoji: "👗" },
+          { type: "fire", count: 23847, emoji: "🔥" }
+        ],
+        polls: [
+          { 
+            question: "Which celebrity had the best look this week?", 
+            options: ["Zendaya", "Timothée Chalamet", "Anya Taylor-Joy", "Michael B. Jordan"], 
+            votes: [28947, 23847, 19473, 16829] 
+          }
+        ],
+        trending: true,
+        featured: true
+      },
+      content: {
+        products: [
+          { id: "prod-4", name: "Celebrity-Inspired Dress", price: 89, link: "/product/celebrity-dress", featured: true },
+          { id: "prod-5", name: "Statement Accessories Set", price: 45, link: "/product/accessories-set", featured: true },
+          { id: "prod-6", name: "Designer Dupe Bag", price: 129, link: "/product/designer-dupe", featured: false }
+        ],
+        brands: ["Zara", "H&M", "ASOS", "Shein", "Affordable Luxury"],
+        collections: ["Celebrity Dupes", "Red Carpet Inspired", "Street Style Essentials"],
+        trends: ["Celebrity Minimalism", "Statement Accessories", "Color Blocking", "Vintage Revival"],
+        hashtags: ["#CelebrityStyle", "#RedCarpet", "#StyleBreakdown", "#FashionAnalysis"],
+        mentions: ["@zendaya", "@tchalamet", "@anyataylorjoy", "@michaelbjordan"]
+      },
+      technical: {
+        streamUrl: "https://live.fashionstream.com/celebrity-style",
+        chatUrl: "https://chat.fashionstream.com/celebrity-style",
+        quality: ["1080p", "720p", "480p"],
+        languages: ["English", "Spanish"],
+        subtitles: true,
+        accessibility: ["Closed Captions", "Audio Description"],
+        latency: "medium",
+        buffering: 0.05,
+        connectionQuality: 95
+      },
+      moderation: {
+        moderators: ["@fashionmod", "@stylemod"],
+        rules: ["Respectful discussion", "No personal attacks", "Stay fashion-focused"],
+        bannedWords: ["inappropriate", "spam"],
+        slowMode: true,
+        subscribersOnly: false,
+        verified: true,
+        aiModeration: true
+      },
+      analytics: {
+        impressions: 3847392,
+        clickThrough: 15.7,
+        conversionRate: 11.2,
+        revenue: 189473,
+        avgWatchTime: 98,
+        retentionRate: 84.3,
+        peakMoments: [
+          { time: 1800, description: "Zendaya Look Analysis", viewers: 134827 },
+          { time: 3600, description: "Budget Recreation Demo", viewers: 128947 },
+          { time: 4500, description: "Live Q&A Session", viewers: 119473 }
+        ],
+        socialMentions: 67382,
+        viralityScore: 88
+      },
+      collaboration: {
+        guests: ["Fashion Editor", "Celebrity Stylist"],
+        brands: ["Fashion Brands", "Makeup Brands"],
+        sponsors: ["Style Platform", "Fashion App"],
+        partnerships: ["Celebrity Magazine", "Fashion Blog"],
+        crossPromotion: ["Style Influencers", "Fashion Reviewers"]
+      },
+      premium: {
+        exclusive: false,
+        membershipRequired: false,
+        tierAccess: ["all"],
+        specialPerks: ["Style Guide Download", "Exclusive Tips"],
+        price: 0
+      },
+      recording: {
+        available: true,
+        highlights: ["Best Looks", "Styling Tips", "Q&A Highlights"],
+        timestamps: [
+          { time: 0, label: "Welcome", thumbnail: "thumb1.jpg" },
+          { time: 900, label: "First Look", thumbnail: "thumb2.jpg" },
+          { time: 1800, label: "Zendaya Analysis", thumbnail: "thumb3.jpg" },
+          { time: 3600, label: "Budget Tips", thumbnail: "thumb4.jpg" }
+        ],
+        downloadable: true,
+        socialClips: ["clip1.mp4", "clip2.mp4"]
+      },
+      interactivity: {
+        shoppableProducts: true,
+        livePolls: true,
+        qaSessions: true,
+        giveaways: true,
+        challenges: true,
+        virtualTryOn: false,
+        ar3dModels: false
+      }
+    },
+    {
+      id: "stream-3",
+      title: "BREAKING: Designer Brand Collaboration Reveal + Exclusive Shopping",
+      description: "World premiere of the most anticipated fashion collaboration of the year with exclusive shopping access",
+      extendedDescription: "Be among the first to witness the unveiling of the year's most secretive fashion collaboration between two iconic brands. This exclusive live event features the designers themselves presenting the collection, behind-the-scenes creation stories, and immediate shopping access for viewers. Limited quantities available during the stream only!",
+      category: "brand-reveals",
+      subcategory: "collaboration-launch",
+      streamer: {
+        id: "trendmaster",
+        name: "Sofia Rodriguez",
+        username: "@trendmaster",
+        avatar: "🚀",
+        verified: true,
+        tier: "gold",
+        followers: 1294738,
+        reputation: 91,
+        badges: ["Exclusive Access", "Brand Partner", "Shopping Expert", "First Look"],
+        socialMedia: {
+          instagram: "@trendmaster",
+          tiktok: "@trendmaster",
+          youtube: "TrendMasterTV"
+        },
+        specializations: ["Brand Collaborations", "Exclusive Reveals", "Shopping Guidance", "Fashion Business"],
+        location: "New York, USA",
+        languages: ["English", "Spanish", "Portuguese"]
+      },
+      viewers: {
+        current: 156382,
+        peak: 189473,
+        total: 1294738,
+        engagement: 94.8,
+        demographics: {
+          ageGroups: [
+            { range: "18-24", percentage: 35 },
+            { range: "25-34", percentage: 33 },
+            { range: "35-44", percentage: 22 },
+            { range: "45-54", percentage: 8 },
+            { range: "55+", percentage: 2 }
+          ],
+          genders: [
+            { type: "Female", percentage: 72 },
+            { type: "Male", percentage: 25 },
+            { type: "Non-binary", percentage: 3 }
+          ],
+          locations: [
+            { country: "United States", percentage: 35 },
+            { country: "Brazil", percentage: 20 },
+            { country: "Mexico", percentage: 15 },
+            { country: "Spain", percentage: 12 },
+            { country: "Other", percentage: 18 }
+          ]
+        }
+      },
+      status: "live",
+      startTime: new Date(Date.now() - 45 * 60 * 1000),
+      duration: 90,
+      estimatedEndTime: new Date(Date.now() + 45 * 60 * 1000),
+      thumbnail: "https://example.com/brand-collab-thumb.jpg",
+      quality: "1080p",
+      features: {
+        chat: true,
+        donations: true,
+        shopping: true,
+        polls: true,
+        qa: false,
+        multiCamera: true,
+        screenShare: false,
+        guestMode: true,
+        recording: false,
+        highlights: true
+      },
+      monetization: {
+        subscriptions: true,
+        donations: true,
+        shopping: true,
+        sponsorship: true,
+        exclusiveContent: true,
+        virtualGifts: true,
+        tipGoals: [
+          { goal: 40000, current: 38472, description: "Designer Meet & Greet" },
+          { goal: 20000, current: 20000, description: "Exclusive Discount Code!" },
+          { goal: 10000, current: 10000, description: "Behind Scenes Access!" }
+        ]
+      },
+      engagement: {
+        likes: 78394,
+        comments: 298473,
+        shares: 56382,
+        saves: 89473,
+        reactions: [
+          { type: "fire", count: 45829, emoji: "🔥" },
+          { type: "love", count: 39847, emoji: "❤️" },
+          { type: "wow", count: 34782, emoji: "😮" },
+          { type: "money", count: 28947, emoji: "💸" },
+          { type: "fashion", count: 67382, emoji: "👗" }
+        ],
+        polls: [
+          { 
+            question: "Which piece will you buy first?", 
+            options: ["Limited Edition Bag", "Signature Dress", "Statement Jacket", "Complete Set"], 
+            votes: [34827, 28947, 23847, 45829] 
+          }
+        ],
+        trending: true,
+        featured: true
+      },
+      content: {
+        products: [
+          { id: "collab-1", name: "Limited Edition Collaboration Bag", price: 450, link: "/product/collab-bag", featured: true },
+          { id: "collab-2", name: "Signature Collaboration Dress", price: 280, link: "/product/collab-dress", featured: true },
+          { id: "collab-3", name: "Statement Collaboration Jacket", price: 380, link: "/product/collab-jacket", featured: true }
+        ],
+        brands: ["Brand A", "Brand B", "Collaboration Partners"],
+        collections: ["Exclusive Collaboration", "Limited Edition", "Designer Partnership"],
+        trends: ["Brand Fusion", "Limited Releases", "Exclusive Access", "Collaboration Culture"],
+        hashtags: ["#BrandCollab", "#ExclusiveReveal", "#LimitedEdition", "#DesignerPartnership"],
+        mentions: ["@brandsecret", "@designerreveal", "@exclusiveaccess"]
+      },
+      technical: {
+        streamUrl: "https://live.fashionstream.com/brand-reveal",
+        chatUrl: "https://chat.fashionstream.com/brand-reveal",
+        quality: ["1080p", "720p", "480p"],
+        languages: ["English", "Spanish"],
+        subtitles: true,
+        accessibility: ["Closed Captions"],
+        latency: "low",
+        buffering: 0.03,
+        connectionQuality: 97
+      },
+      moderation: {
+        moderators: ["@brandmod", "@shoppingmod", "@exclusivemod"],
+        rules: ["No spam", "Respectful shopping", "No price complaints", "Enjoy the reveal"],
+        bannedWords: ["spam", "fake", "scam"],
+        slowMode: true,
+        subscribersOnly: true,
+        verified: true,
+        aiModeration: true
+      },
+      analytics: {
+        impressions: 4582947,
+        clickThrough: 18.9,
+        conversionRate: 14.7,
+        revenue: 384729,
+        avgWatchTime: 67,
+        retentionRate: 89.2,
+        peakMoments: [
+          { time: 900, description: "Collaboration Reveal", viewers: 189473 },
+          { time: 2700, description: "Shopping Launch", viewers: 178394 },
+          { time: 3600, description: "Designer Interview", viewers: 156382 }
+        ],
+        socialMentions: 89473,
+        viralityScore: 96
+      },
+      collaboration: {
+        guests: ["Brand Designers", "Creative Directors"],
+        brands: ["Collaboration Brands", "Partner Retailers"],
+        sponsors: ["Fashion Platform", "Shopping App"],
+        partnerships: ["Fashion Media", "Influencer Network"],
+        crossPromotion: ["Brand Accounts", "Designer Profiles"]
+      },
+      premium: {
+        exclusive: true,
+        membershipRequired: true,
+        tierAccess: ["gold", "platinum", "diamond"],
+        specialPerks: ["Early Access", "Exclusive Discounts", "VIP Shopping"],
+        price: 25
+      },
+      recording: {
+        available: false,
+        highlights: ["Reveal Moment", "Shopping Launch", "Designer Interview"],
+        timestamps: [
+          { time: 0, label: "Stream Start", thumbnail: "thumb1.jpg" },
+          { time: 900, label: "Big Reveal", thumbnail: "thumb2.jpg" },
+          { time: 2700, label: "Shopping Opens", thumbnail: "thumb3.jpg" }
+        ],
+        downloadable: false,
+        socialClips: ["reveal-clip.mp4", "shopping-clip.mp4"]
+      },
+      interactivity: {
+        shoppableProducts: true,
+        livePolls: true,
+        qaSessions: false,
+        giveaways: true,
+        challenges: false,
+        virtualTryOn: true,
+        ar3dModels: true
+      }
+    }
+  ];
+
+  // Enhanced categories
+  const categories = [
+    { id: "all", name: "All Streams", icon: Target, count: enhancedLiveStreams.length, color: "#6B7280" },
+    { id: "fashion-shows", name: "Fashion Shows", icon: Star, count: 1, color: "#8B5CF6" },
+    { id: "styling-sessions", name: "Styling Sessions", icon: Sparkles, count: 0, color: "#10B981" },
+    { id: "brand-reveals", name: "Brand Reveals", icon: Crown, count: 1, color: "#F59E0B" },
+    { id: "celebrity-talks", name: "Celebrity Talks", icon: Users, count: 1, color: "#EF4444" },
+    { id: "tutorials", name: "Tutorials", icon: Brain, count: 0, color: "#06B6D4" },
+    { id: "behind-scenes", name: "Behind Scenes", icon: Eye, count: 0, color: "#84CC16" },
+    { id: "shopping-live", name: "Shopping Live", icon: DollarSign, count: 0, color: "#EC4899" },
+    { id: "trend-discussions", name: "Trend Discussions", icon: TrendingUp, count: 0, color: "#F97316" },
+    { id: "expert-panels", name: "Expert Panels", icon: Award, count: 0, color: "#059669" }
+  ];
+
+  // Quality options
+  const qualityOptions = [
+    { id: "all", name: "All Quality", color: "#6B7280" },
+    { id: "4K", name: "4K Ultra HD", color: "#8B5CF6" },
+    { id: "1080p", name: "1080p Full HD", color: "#10B981" },
+    { id: "720p", name: "720p HD", color: "#F59E0B" },
+    { id: "VR", name: "VR Experience", color: "#EF4444" }
+  ];
+
+  // Language options
+  const languageOptions = [
+    { id: "all", name: "All Languages" },
+    { id: "English", name: "English" },
+    { id: "French", name: "French" },
+    { id: "Italian", name: "Italian" },
+    { id: "Spanish", name: "Spanish" },
+    { id: "German", name: "German" },
+    { id: "Japanese", name: "Japanese" },
+    { id: "Korean", name: "Korean" },
+    { id: "Mandarin", name: "Mandarin" }
+  ];
+
+  // Enhanced functions
+  const handleJoinStream = (stream: EnhancedLiveStream) => {
+    setSelectedStream(stream);
+    setShowStreamModal(true);
+    toast({
+      title: "Joining Stream! 🔴",
+      description: `Connecting to ${stream.title}`,
+    });
+  };
+
+  const handleFollowStreamer = (streamerId: string) => {
+    const updatedFollowing = userProfile.following.includes(streamerId)
+      ? userProfile.following.filter(id => id !== streamerId)
+      : [...userProfile.following, streamerId];
+    
+    setUserProfile(prev => ({
+      ...prev,
+      following: updatedFollowing
+    }));
+
+    toast({
+      title: updatedFollowing.includes(streamerId) ? "Following!" : "Unfollowed",
+      description: updatedFollowing.includes(streamerId) 
+        ? "You'll get notifications for this streamer" 
+        : "No longer following this streamer"
+    });
+  };
+
+  const handleSubscribeStream = (streamId: string) => {
+    const updatedSubscriptions = subscribedStreams.includes(streamId)
+      ? subscribedStreams.filter(id => id !== streamId)
+      : [...subscribedStreams, streamId];
+    
+    setSubscribedStreams(updatedSubscriptions);
+
+    toast({
+      title: updatedSubscriptions.includes(streamId) ? "Subscribed!" : "Unsubscribed",
+      description: updatedSubscriptions.includes(streamId)
+        ? "Premium features unlocked for this stream"
+        : "Subscription cancelled"
+    });
+  };
+
+  const handleFavoriteStream = (streamId: string) => {
+    const updatedFavorites = favoriteStreams.includes(streamId)
+      ? favoriteStreams.filter(id => id !== streamId)
+      : [...favoriteStreams, streamId];
+    
+    setFavoriteStreams(updatedFavorites);
+  };
+
+  const shareStream = (stream: EnhancedLiveStream) => {
+    navigator.clipboard.writeText(`${window.location.origin}/stream/${stream.id}`);
+    toast({
+      title: "Link copied!",
+      description: "Stream link copied to clipboard"
+    });
+  };
+
+  const getStatusColor = (status: string) => {
+    switch (status) {
+      case 'live': return 'bg-red-500 text-white animate-pulse';
+      case 'starting-soon': return 'bg-yellow-500 text-black';
+      case 'ended': return 'bg-gray-500 text-white';
+      case 'scheduled': return 'bg-blue-500 text-white';
+      case 'replaying': return 'bg-green-500 text-white';
+      case 'premium-only': return 'bg-purple-500 text-white';
+      default: return 'bg-gray-500 text-white';
+    }
+  };
+
+  const getViewerCount = (count: number) => {
+    if (count >= 1000000) return `${(count / 1000000).toFixed(1)}M`;
+    if (count >= 1000) return `${(count / 1000).toFixed(1)}K`;
+    return count.toString();
+  };
+
+  // Enhanced Stream Card Component
+  const EnhancedStreamCard = ({ stream, index }: { stream: EnhancedLiveStream; index: number }) => {
+    const [isHovered, setIsHovered] = useState(false);
+    const [showPreview, setShowPreview] = useState(false);
+    const isFavorited = favoriteStreams.includes(stream.id);
+    const isSubscribed = subscribedStreams.includes(stream.id);
+    const isFollowing = userProfile.following.includes(stream.streamer.id);
+
+    return (
+      <Card 
+        className={`group overflow-hidden cursor-pointer transition-all duration-500 transform ${
+          isHovered ? 'scale-105 shadow-2xl border-red-500' : 'hover:shadow-lg border-gray-200'
+        } bg-gradient-to-br from-white to-gray-50 border-2`}
+        onMouseEnter={() => {
+          setIsHovered(true);
+          setTimeout(() => setShowPreview(true), 500);
+        }}
+        onMouseLeave={() => {
+          setIsHovered(false);
+          setShowPreview(false);
+        }}
+        onClick={() => handleJoinStream(stream)}
+      >
+        {/* Thumbnail with overlay */}
+        <div className="relative aspect-video bg-gradient-to-br from-black via-red-900 to-purple-900">
+          <div className="absolute inset-0 bg-gradient-to-t from-black/80 via-transparent to-transparent" />
+          
+          {/* Status badges */}
+          <div className="absolute top-3 left-3 flex gap-2">
+            <Badge className={getStatusColor(stream.status)}>
+              <Radio className="w-2 h-2 mr-1" />
+              {stream.status.toUpperCase()}
+            </Badge>
+            {stream.quality === '4K' && (
+              <Badge className="bg-purple-600 text-white">4K</Badge>
+            )}
+            {stream.features.multiCamera && (
+              <Badge className="bg-blue-600 text-white">Multi-Cam</Badge>
+            )}
+            {stream.premium.exclusive && (
+              <Badge className="bg-yellow-600 text-black">
+                <Crown className="w-2 h-2 mr-1" />
+                PREMIUM
+              </Badge>
+            )}
+          </div>
+
+          {/* Viewer count */}
+          <div className="absolute top-3 right-3 bg-black/70 rounded-full px-3 py-1">
+            <div className="flex items-center text-white text-sm">
+              <Eye className="w-3 h-3 mr-1" />
+              {getViewerCount(stream.viewers.current)}
+            </div>
+          </div>
+
+          {/* Duration */}
+          <div className="absolute bottom-3 right-3 bg-black/70 rounded px-2 py-1">
+            <div className="text-white text-xs">
+              {Math.floor(stream.duration / 60)}:{(stream.duration % 60).toString().padStart(2, '0')}
+            </div>
+          </div>
+
+          {/* Play button overlay */}
+          <div className="absolute inset-0 flex items-center justify-center">
+            <div className={`bg-red-600 rounded-full p-4 transform transition-all duration-300 ${
+              isHovered ? 'scale-110' : 'scale-100'
+            }`}>
+              <Play className="w-8 h-8 text-white fill-current" />
+            </div>
+          </div>
+
+          {/* Preview overlay */}
+          {showPreview && stream.status === 'live' && (
+            <div className="absolute inset-0 bg-black/50 flex items-center justify-center">
+              <div className="text-white text-center">
+                <div className="text-lg font-bold mb-2">Live Preview</div>
+                <div className="text-sm">Click to join stream</div>
+              </div>
+            </div>
+          )}
+        </div>
+
+        {/* Content */}
+        <div className="p-4">
+          {/* Streamer info */}
+          <div className="flex items-center justify-between mb-3">
+            <div className="flex items-center space-x-3">
+              <div className="text-2xl">{stream.streamer.avatar}</div>
+              <div>
+                <div className="flex items-center space-x-2">
+                  <span className="font-medium text-black">{stream.streamer.name}</span>
+                  {stream.streamer.verified && (
+                    <CheckCircle className="w-4 h-4 text-blue-500" />
+                  )}
+                  <Badge 
+                    className="text-xs"
+                    style={{ 
+                      backgroundColor: stream.streamer.tier === 'diamond' ? '#8B5CF6' :
+                                     stream.streamer.tier === 'platinum' ? '#06B6D4' :
+                                     stream.streamer.tier === 'gold' ? '#F59E0B' :
+                                     stream.streamer.tier === 'silver' ? '#6B7280' : '#84CC16'
+                    }}
+                  >
+                    {stream.streamer.tier.toUpperCase()}
+                  </Badge>
+                </div>
+                <div className="text-sm text-gray-500">{stream.streamer.username}</div>
+              </div>
+            </div>
+            
+            <div className="flex items-center space-x-2">
+              <Button
+                size="sm"
+                variant="ghost"
+                onClick={(e) => {
+                  e.stopPropagation();
+                  handleFavoriteStream(stream.id);
+                }}
+                className="text-gray-600 hover:text-red-500"
+              >
+                <Heart className={`w-4 h-4 ${isFavorited ? 'fill-current text-red-500' : ''}`} />
+              </Button>
+              <Button
+                size="sm"
+                variant="ghost"
+                onClick={(e) => {
+                  e.stopPropagation();
+                  shareStream(stream);
+                }}
+                className="text-gray-600 hover:text-blue-500"
+              >
+                <Share2 className="w-4 h-4" />
+              </Button>
+            </div>
+          </div>
+
+          {/* Title and description */}
+          <div className="mb-3">
+            <h3 className="font-bold text-lg line-clamp-2 text-black mb-1">{stream.title}</h3>
+            <p className="text-sm text-gray-600 line-clamp-2">{stream.description}</p>
+          </div>
+
+          {/* Metrics */}
+          <div className="grid grid-cols-3 gap-3 mb-4 text-center">
+            <div>
+              <div className="text-lg font-bold text-red-500">{getViewerCount(stream.viewers.current)}</div>
+              <div className="text-xs text-gray-500">Watching</div>
+            </div>
+            <div>
+              <div className="text-lg font-bold text-green-500">{stream.viewers.engagement.toFixed(1)}%</div>
+              <div className="text-xs text-gray-500">Engagement</div>
+            </div>
+            <div>
+              <div className="text-lg font-bold text-blue-500">{getViewerCount(stream.streamer.followers)}</div>
+              <div className="text-xs text-gray-500">Followers</div>
+            </div>
+          </div>
+
+          {/* Tags */}
+          <div className="flex flex-wrap gap-1 mb-4">
+            {stream.content.hashtags.slice(0, 3).map((tag, idx) => (
+              <Badge key={idx} variant="outline" className="text-xs border-gray-300 text-gray-600">
+                {tag}
+              </Badge>
+            ))}
+          </div>
+
+          {/* Features */}
+          <div className="grid grid-cols-4 gap-2 text-center text-xs mb-4">
+            {stream.features.shopping && (
+              <div className="flex flex-col items-center">
+                <DollarSign className="w-3 h-3 text-green-500 mb-1" />
+                <span className="text-gray-600">Shop</span>
+              </div>
+            )}
+            {stream.features.chat && (
+              <div className="flex flex-col items-center">
+                <MessageCircle className="w-3 h-3 text-blue-500 mb-1" />
+                <span className="text-gray-600">Chat</span>
+              </div>
+            )}
+            {stream.features.polls && (
+              <div className="flex flex-col items-center">
+                <BarChart3 className="w-3 h-3 text-purple-500 mb-1" />
+                <span className="text-gray-600">Polls</span>
+              </div>
+            )}
+            {stream.interactivity.virtualTryOn && (
+              <div className="flex flex-col items-center">
+                <Zap className="w-3 h-3 text-yellow-500 mb-1" />
+                <span className="text-gray-600">AR</span>
+              </div>
+            )}
+          </div>
+
+          {/* Engagement reactions */}
+          <div className="flex justify-between items-center text-xs text-gray-500 mb-4">
+            <div className="flex space-x-3">
+              {stream.engagement.reactions.slice(0, 3).map((reaction, idx) => (
+                <div key={idx} className="flex items-center space-x-1">
+                  <span>{reaction.emoji}</span>
+                  <span>{(reaction.count / 1000).toFixed(0)}K</span>
+                </div>
+              ))}
+            </div>
+            <div className="flex items-center space-x-1">
+              <MessageCircle className="w-3 h-3" />
+              <span>{(stream.engagement.comments / 1000).toFixed(0)}K</span>
+            </div>
+          </div>
+        </div>
+
+        {/* Action buttons */}
+        <div className="border-t bg-gray-50 p-4">
+          <div className="flex space-x-2">
+            <Button 
+              className="flex-1 bg-gradient-to-r from-red-600 to-pink-600 hover:from-red-700 hover:to-pink-700 text-white"
+              onClick={(e) => {
+                e.stopPropagation();
+                handleJoinStream(stream);
+              }}
+            >
+              <Radio className="w-4 h-4 mr-2" />
+              {stream.status === 'live' ? 'Join Live' : 'Watch'}
+            </Button>
+            <Button 
+              variant={isFollowing ? "default" : "outline"}
+              size="sm"
+              onClick={(e) => {
+                e.stopPropagation();
+                handleFollowStreamer(stream.streamer.id);
+              }}
+              className={isFollowing ? "bg-blue-600 text-white" : "border-blue-600 text-blue-600"}
+            >
+              <Users className="w-4 h-4 mr-1" />
+              {isFollowing ? 'Following' : 'Follow'}
+            </Button>
+            {stream.premium.exclusive && (
+              <Button 
+                variant={isSubscribed ? "default" : "outline"}
+                size="sm"
+                onClick={(e) => {
+                  e.stopPropagation();
+                  handleSubscribeStream(stream.id);
+                }}
+                className={isSubscribed ? "bg-purple-600 text-white" : "border-purple-600 text-purple-600"}
+              >
+                <Crown className="w-4 h-4" />
+              </Button>
+            )}
+          </div>
+        </div>
+
+        {/* Hover overlay with bonus info */}
+        {isHovered && (
+          <div className="absolute inset-0 bg-gradient-to-t from-black/80 via-transparent to-transparent flex items-end p-4 transition-opacity duration-300 pointer-events-none">
+            <div className="w-full text-white">
+              <div className="flex items-center justify-between mb-2">
+                <Badge className="bg-red-600 text-white font-bold">
+                  <Radio className="w-3 h-3 mr-1" />
+                  LIVE NOW
+                </Badge>
+                <div className="text-sm">{stream.viewers.current.toLocaleString()} viewers</div>
+              </div>
+              <p className="text-sm line-clamp-2">{stream.extendedDescription}</p>
+            </div>
+          </div>
+        )}
+      </Card>
+    );
+  };
+
   return (
-    <div className="min-h-screen bg-white">
-      <LiveStream />
+    <div className="min-h-screen bg-black text-white">
+      <div className="container mx-auto px-4 py-8">
+        <div className="max-w-7xl mx-auto">
+          
+          {/* Enhanced Header */}
+          <div className="text-center mb-8">
+            <div className="flex items-center justify-center gap-4 mb-6">
+              <Radio className="h-16 w-16 text-red-500 animate-pulse" />
+              <h1 className="text-6xl font-bold bg-gradient-to-r from-red-400 via-pink-400 to-purple-400 bg-clip-text text-transparent">
+                Live Fashion Streams
+              </h1>
+              <Camera className="h-16 w-16 text-pink-500 animate-bounce" />
+            </div>
+            
+            <p className="text-xl text-gray-300 max-w-4xl mx-auto mb-8 leading-relaxed">
+              Experience fashion like never before with live streaming from top designers, celebrities, and style experts. 
+              Join exclusive shows, shop in real-time, and connect with the global fashion community.
+            </p>
+
+            {/* Real-time analytics */}
+            <Card className="bg-gradient-to-r from-red-900/50 to-purple-900/50 border-2 border-red-400 mb-8">
+              <CardContent className="p-4">
+                <div className="grid grid-cols-2 md:grid-cols-4 lg:grid-cols-8 gap-4 text-center">
+                  <div>
+                    <div className="text-2xl font-bold text-red-400">{getViewerCount(realTimeAnalytics.totalViewers)}</div>
+                    <div className="text-xs text-gray-300">Total Viewers</div>
+                  </div>
+                  <div>
+                    <div className="text-2xl font-bold text-green-400">{realTimeAnalytics.liveStreams.toLocaleString()}</div>
+                    <div className="text-xs text-gray-300">Live Now</div>
+                  </div>
+                  <div>
+                    <div className="text-2xl font-bold text-purple-400">${(realTimeAnalytics.totalRevenue / 1000).toFixed(0)}K</div>
+                    <div className="text-xs text-gray-300">Revenue Today</div>
+                  </div>
+                  <div>
+                    <div className="text-2xl font-bold text-blue-400">{realTimeAnalytics.avgEngagement.toFixed(1)}%</div>
+                    <div className="text-xs text-gray-300">Avg Engagement</div>
+                  </div>
+                  <div>
+                    <div className="text-2xl font-bold text-yellow-400">{realTimeAnalytics.newStreamers}</div>
+                    <div className="text-xs text-gray-300">New Streamers</div>
+                  </div>
+                  <div>
+                    <div className="text-2xl font-bold text-orange-400">{(realTimeAnalytics.premiumSubscribers / 1000).toFixed(0)}K</div>
+                    <div className="text-xs text-gray-300">Premium Subs</div>
+                  </div>
+                  <div>
+                    <div className="text-2xl font-bold text-pink-400">{realTimeAnalytics.dailyGrowth.toFixed(1)}%</div>
+                    <div className="text-xs text-gray-300">Daily Growth</div>
+                  </div>
+                  <div>
+                    <div className="text-2xl font-bold text-cyan-400">🔴 LIVE</div>
+                    <div className="text-xs text-gray-300">Status</div>
+                  </div>
+                </div>
+              </CardContent>
+            </Card>
+
+            {/* Featured live event */}
+            {liveEvents.length > 0 && (
+              <Card className="bg-gradient-to-r from-purple-900/50 to-pink-900/50 border-2 border-purple-400 mb-8">
+                <CardContent className="p-4">
+                  <div className="flex items-center justify-center space-x-6">
+                    <div className="flex items-center text-purple-400">
+                      <Crown className="w-5 h-5 mr-2 animate-pulse" />
+                      <span className="font-bold">FEATURED EVENT</span>
+                    </div>
+                    <div className="text-center">
+                      <div className="font-bold text-white">{liveEvents[0].title}</div>
+                      <div className="text-sm text-gray-300">{liveEvents[0].participants.toLocaleString()} participants • Starting soon</div>
+                    </div>
+                    <div className="flex space-x-2">
+                      <Button 
+                        className="bg-purple-600 hover:bg-purple-700"
+                        onClick={() => window.open(liveEvents[0].streamUrl, '_blank')}
+                      >
+                        <Star className="w-4 h-4 mr-2" />
+                        Get VIP Access
+                      </Button>
+                      <Button 
+                        variant="outline"
+                        className="border-purple-400 text-purple-400"
+                        onClick={() => toast({ title: "Notification set!", description: "You'll be notified when the event starts" })}
+                      >
+                        <Bell className="w-4 h-4 mr-2" />
+                        Notify Me
+                      </Button>
+                    </div>
+                  </div>
+                </CardContent>
+              </Card>
+            )}
+
+            {/* User status */}
+            <Card className="bg-gray-800/50 border-2 border-green-400 mb-8">
+              <CardContent className="p-4">
+                <div className="flex items-center justify-between">
+                  <div className="flex items-center space-x-4">
+                    <div className="text-3xl">{userProfile.avatar}</div>
+                    <div className="text-left">
+                      <div className="font-bold text-white">{userProfile.username}</div>
+                      <div className="text-sm text-gray-300">{userProfile.tier.charAt(0).toUpperCase() + userProfile.tier.slice(1)} Member • {userProfile.totalWatchTime}h watched</div>
+                    </div>
+                  </div>
+                  <div className="grid grid-cols-4 gap-4 text-center">
+                    <div>
+                      <div className="text-lg font-bold text-blue-400">{userProfile.following.length}</div>
+                      <div className="text-xs text-gray-300">Following</div>
+                    </div>
+                    <div>
+                      <div className="text-lg font-bold text-purple-400">{userProfile.subscriptions.length}</div>
+                      <div className="text-xs text-gray-300">Subscriptions</div>
+                    </div>
+                    <div>
+                      <div className="text-lg font-bold text-green-400">${userProfile.donationsGiven}</div>
+                      <div className="text-xs text-gray-300">Donated</div>
+                    </div>
+                    <div>
+                      <div className="text-lg font-bold text-yellow-400">{userProfile.reputation}</div>
+                      <div className="text-xs text-gray-300">Reputation</div>
+                    </div>
+                  </div>
+                  <Button 
+                    className="bg-red-600 hover:bg-red-700"
+                    onClick={() => setShowCreateStreamModal(true)}
+                  >
+                    <Radio className="w-4 h-4 mr-2" />
+                    Go Live
+                  </Button>
+                </div>
+              </CardContent>
+            </Card>
+          </div>
+
+          {/* Enhanced Navigation */}
+          <Tabs value={activeTab} onValueChange={setActiveTab} className="space-y-6">
+            <div className="flex items-center justify-between">
+              <TabsList className="grid w-full max-w-4xl grid-cols-6 bg-gray-800 border-2 border-red-400">
+                <TabsTrigger value="live-now" className="text-white data-[state=active]:bg-red-600 data-[state=active]:text-white">
+                  <Radio className="h-4 w-4 mr-2" />
+                  Live Now
+                </TabsTrigger>
+                <TabsTrigger value="trending" className="text-white data-[state=active]:bg-red-600 data-[state=active]:text-white">
+                  <TrendingUp className="h-4 w-4 mr-2" />
+                  Trending
+                </TabsTrigger>
+                <TabsTrigger value="following" className="text-white data-[state=active]:bg-red-600 data-[state=active]:text-white">
+                  <Users className="h-4 w-4 mr-2" />
+                  Following
+                </TabsTrigger>
+                <TabsTrigger value="premium" className="text-white data-[state=active]:bg-red-600 data-[state=active]:text-white">
+                  <Crown className="h-4 w-4 mr-2" />
+                  Premium
+                </TabsTrigger>
+                <TabsTrigger value="categories" className="text-white data-[state=active]:bg-red-600 data-[state=active]:text-white">
+                  <Grid className="h-4 w-4 mr-2" />
+                  Categories
+                </TabsTrigger>
+                <TabsTrigger value="events" className="text-white data-[state=active]:bg-red-600 data-[state=active]:text-white">
+                  <Calendar className="h-4 w-4 mr-2" />
+                  Events
+                </TabsTrigger>
+              </TabsList>
+              
+              <div className="flex items-center space-x-3">
+                <Select value={viewMode} onValueChange={(value: any) => setViewMode(value)}>
+                  <SelectTrigger className="w-32 border-red-400 text-white bg-gray-800">
+                    <SelectValue />
+                  </SelectTrigger>
+                  <SelectContent className="bg-gray-800 border-red-400">
+                    <SelectItem value="grid">Grid View</SelectItem>
+                    <SelectItem value="list">List View</SelectItem>
+                    <SelectItem value="featured">Featured</SelectItem>
+                  </SelectContent>
+                </Select>
+
+                <Button 
+                  variant="outline" 
+                  size="sm" 
+                  className="border-red-400 text-red-400"
+                  onClick={() => setShowFilters(!showFilters)}
+                >
+                  <Filter className="h-4 w-4" />
+                </Button>
+
+                <Button 
+                  variant="outline" 
+                  size="sm" 
+                  className="border-purple-400 text-purple-400"
+                  onClick={() => setShowAnalyticsModal(true)}
+                >
+                  <BarChart3 className="h-4 w-4" />
+                </Button>
+              </div>
+            </div>
+
+            {/* Enhanced Filters */}
+            {showFilters && (
+              <Card className="border-2 border-red-400 bg-gray-800/50">
+                <CardContent className="p-6">
+                  <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
+                    {/* Search */}
+                    <div className="lg:col-span-2">
+                      <Label className="text-white mb-2 block">Search Streams</Label>
+                      <div className="relative">
+                        <Search className="absolute left-3 top-1/2 transform -translate-y-1/2 h-4 w-4 text-gray-400" />
+                        <Input
+                          placeholder="Search streamers, topics, brands..."
+                          value={searchTerm}
+                          onChange={(e) => setSearchTerm(e.target.value)}
+                          className="pl-10 bg-gray-700 border-gray-600 text-white"
+                        />
+                      </div>
+                    </div>
+
+                    {/* Category */}
+                    <div>
+                      <Label className="text-white mb-2 block">Category</Label>
+                      <Select value={selectedCategory} onValueChange={setSelectedCategory}>
+                        <SelectTrigger className="border-gray-600 text-white bg-gray-700">
+                          <SelectValue />
+                        </SelectTrigger>
+                        <SelectContent className="bg-gray-700 border-gray-600">
+                          {categories.map(category => (
+                            <SelectItem key={category.id} value={category.id}>
+                              {category.name} ({category.count})
+                            </SelectItem>
+                          ))}
+                        </SelectContent>
+                      </Select>
+                    </div>
+
+                    {/* Sort */}
+                    <div>
+                      <Label className="text-white mb-2 block">Sort By</Label>
+                      <Select value={sortBy} onValueChange={setSortBy}>
+                        <SelectTrigger className="border-gray-600 text-white bg-gray-700">
+                          <SelectValue />
+                        </SelectTrigger>
+                        <SelectContent className="bg-gray-700 border-gray-600">
+                          <SelectItem value="viewers">Most Viewers</SelectItem>
+                          <SelectItem value="engagement">Highest Engagement</SelectItem>
+                          <SelectItem value="newest">Recently Started</SelectItem>
+                          <SelectItem value="trending">Trending Now</SelectItem>
+                          <SelectItem value="revenue">Top Earning</SelectItem>
+                          <SelectItem value="quality">Best Quality</SelectItem>
+                        </SelectContent>
+                      </Select>
+                    </div>
+
+                    {/* Quality */}
+                    <div>
+                      <Label className="text-white mb-2 block">Quality</Label>
+                      <Select value={selectedQuality} onValueChange={setSelectedQuality}>
+                        <SelectTrigger className="border-gray-600 text-white bg-gray-700">
+                          <SelectValue />
+                        </SelectTrigger>
+                        <SelectContent className="bg-gray-700 border-gray-600">
+                          {qualityOptions.map(option => (
+                            <SelectItem key={option.id} value={option.id}>
+                              <span style={{ color: option.color }}>{option.name}</span>
+                            </SelectItem>
+                          ))}
+                        </SelectContent>
+                      </Select>
+                    </div>
+
+                    {/* Language */}
+                    <div>
+                      <Label className="text-white mb-2 block">Language</Label>
+                      <Select value={selectedLanguage} onValueChange={setSelectedLanguage}>
+                        <SelectTrigger className="border-gray-600 text-white bg-gray-700">
+                          <SelectValue />
+                        </SelectTrigger>
+                        <SelectContent className="bg-gray-700 border-gray-600">
+                          {languageOptions.map(option => (
+                            <SelectItem key={option.id} value={option.id}>
+                              {option.name}
+                            </SelectItem>
+                          ))}
+                        </SelectContent>
+                      </Select>
+                    </div>
+
+                    {/* Quick toggles */}
+                    <div className="lg:col-span-4 space-y-3">
+                      <Label className="text-white block">Filters</Label>
+                      <div className="grid grid-cols-2 md:grid-cols-4 gap-4">
+                        <div className="flex items-center space-x-2">
+                          <Switch 
+                            checked={followingOnly} 
+                            onCheckedChange={setFollowingOnly}
+                            className="data-[state=checked]:bg-blue-600"
+                          />
+                          <Label className="text-sm text-white">Following Only</Label>
+                        </div>
+                        <div className="flex items-center space-x-2">
+                          <Switch 
+                            checked={premiumOnly} 
+                            onCheckedChange={setPremiumOnly}
+                            className="data-[state=checked]:bg-purple-600"
+                          />
+                          <Label className="text-sm text-white">Premium Only</Label>
+                        </div>
+                        <div className="flex items-center space-x-2">
+                          <Switch 
+                            checked={chatEnabled} 
+                            onCheckedChange={setChatEnabled}
+                            className="data-[state=checked]:bg-green-600"
+                          />
+                          <Label className="text-sm text-white">Chat Enabled</Label>
+                        </div>
+                        <div className="flex items-center space-x-2">
+                          <Switch 
+                            checked={autoPlay} 
+                            onCheckedChange={setAutoPlay}
+                            className="data-[state=checked]:bg-red-600"
+                          />
+                          <Label className="text-sm text-white">Auto Play</Label>
+                        </div>
+                      </div>
+                    </div>
+                  </div>
+                </CardContent>
+              </Card>
+            )}
+
+            {/* Main Content */}
+            <TabsContent value="live-now" className="space-y-6">
+              <div className={`${
+                viewMode === 'grid' 
+                  ? 'grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6'
+                  : viewMode === 'list'
+                  ? 'space-y-4'
+                  : 'grid grid-cols-1 lg:grid-cols-2 xl:grid-cols-3 gap-8'
+              }`}>
+                {enhancedLiveStreams.filter(stream => stream.status === 'live').map((stream, index) => (
+                  <EnhancedStreamCard key={stream.id} stream={stream} index={index} />
+                ))}
+              </div>
+            </TabsContent>
+
+            {/* Other tab contents would be similar */}
+            <TabsContent value="trending" className="space-y-6">
+              <div className={`${
+                viewMode === 'grid' 
+                  ? 'grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6'
+                  : viewMode === 'list'
+                  ? 'space-y-4'
+                  : 'grid grid-cols-1 lg:grid-cols-2 xl:grid-cols-3 gap-8'
+              }`}>
+                {enhancedLiveStreams.filter(stream => stream.engagement.trending).map((stream, index) => (
+                  <EnhancedStreamCard key={stream.id} stream={stream} index={index} />
+                ))}
+              </div>
+            </TabsContent>
+          </Tabs>
+
+          {/* Enhanced Stream Modal */}
+          <Dialog open={showStreamModal} onOpenChange={setShowStreamModal}>
+            <DialogContent className="max-w-6xl max-h-[90vh] p-0 bg-gray-900 text-white border-red-400">
+              {selectedStream && (
+                <div className="space-y-6 p-6">
+                  {/* Header */}
+                  <div className="flex items-start justify-between">
+                    <div className="flex-1">
+                      <div className="flex items-center gap-4 mb-4">
+                        <div className="text-4xl">{selectedStream.streamer.avatar}</div>
+                        <div>
+                          <h2 className="text-2xl font-bold">{selectedStream.title}</h2>
+                          <p className="text-gray-300">{selectedStream.extendedDescription}</p>
+                        </div>
+                      </div>
+                    </div>
+                    <div className="text-right">
+                      <div className="text-3xl font-bold text-red-400">{getViewerCount(selectedStream.viewers.current)}</div>
+                      <div className="text-sm text-gray-400">Watching Now</div>
+                    </div>
+                  </div>
+
+                  {/* Stream player placeholder */}
+                  <div className="aspect-video bg-black rounded-lg flex items-center justify-center border-2 border-red-500">
+                    <div className="text-center">
+                      <Play className="w-16 h-16 text-red-500 mx-auto mb-4" />
+                      <div className="text-xl font-bold">Live Stream Player</div>
+                      <div className="text-gray-400">Click to start watching</div>
+                    </div>
+                  </div>
+
+                  {/* Stream info grid */}
+                  <div className="grid grid-cols-1 lg:grid-cols-3 gap-6">
+                    {/* Streamer info */}
+                    <Card className="bg-gray-800 border-gray-700">
+                      <CardContent className="p-4">
+                        <h3 className="text-lg font-bold mb-3">Streamer</h3>
+                        <div className="space-y-3">
+                          <div className="flex items-center space-x-3">
+                            <div className="text-2xl">{selectedStream.streamer.avatar}</div>
+                            <div>
+                              <div className="font-medium">{selectedStream.streamer.name}</div>
+                              <div className="text-sm text-gray-400">{selectedStream.streamer.username}</div>
+                            </div>
+                          </div>
+                          <div className="text-sm">
+                            <div><strong>Followers:</strong> {getViewerCount(selectedStream.streamer.followers)}</div>
+                            <div><strong>Location:</strong> {selectedStream.streamer.location}</div>
+                            <div><strong>Languages:</strong> {selectedStream.streamer.languages.join(', ')}</div>
+                          </div>
+                          <div className="flex flex-wrap gap-1">
+                            {selectedStream.streamer.badges.map((badge, idx) => (
+                              <Badge key={idx} className="text-xs">{badge}</Badge>
+                            ))}
+                          </div>
+                        </div>
+                      </CardContent>
+                    </Card>
+
+                    {/* Stream details */}
+                    <Card className="bg-gray-800 border-gray-700">
+                      <CardContent className="p-4">
+                        <h3 className="text-lg font-bold mb-3">Stream Details</h3>
+                        <div className="space-y-2 text-sm">
+                          <div><strong>Quality:</strong> {selectedStream.quality}</div>
+                          <div><strong>Duration:</strong> {Math.floor(selectedStream.duration / 60)}h {selectedStream.duration % 60}m</div>
+                          <div><strong>Peak Viewers:</strong> {getViewerCount(selectedStream.viewers.peak)}</div>
+                          <div><strong>Engagement:</strong> {selectedStream.viewers.engagement.toFixed(1)}%</div>
+                          <div><strong>Revenue:</strong> ${selectedStream.analytics.revenue.toLocaleString()}</div>
+                        </div>
+                      </CardContent>
+                    </Card>
+
+                    {/* Features */}
+                    <Card className="bg-gray-800 border-gray-700">
+                      <CardContent className="p-4">
+                        <h3 className="text-lg font-bold mb-3">Features</h3>
+                        <div className="grid grid-cols-2 gap-2 text-sm">
+                          {Object.entries(selectedStream.features).map(([feature, enabled]) => (
+                            <div key={feature} className="flex items-center space-x-2">
+                              {enabled ? (
+                                <CheckCircle className="w-4 h-4 text-green-500" />
+                              ) : (
+                                <XCircle className="w-4 h-4 text-gray-500" />
+                              )}
+                              <span className={enabled ? 'text-white' : 'text-gray-500'}>
+                                {feature.charAt(0).toUpperCase() + feature.slice(1)}
+                              </span>
+                            </div>
+                          ))}
+                        </div>
+                      </CardContent>
+                    </Card>
+                  </div>
+                </div>
+              )}
+            </DialogContent>
+          </Dialog>
+        </div>
+      </div>
     </div>
   );
 }
