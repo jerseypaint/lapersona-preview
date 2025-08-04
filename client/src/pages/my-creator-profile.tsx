@@ -23,7 +23,7 @@ import {
   ChevronUp, ChevronDown, PlayCircle, Radio, Megaphone, Mic,
   FileText, Hash, AtSign, AlertCircle, ArrowUpRight,
   Lightbulb, TrendingDown, Bookmark, Download, RefreshCw,
-  ChevronLeft, Play, Filter, Archive, Medal
+  ChevronLeft, Play, Filter, Archive, Medal, Upload
 } from "lucide-react";
 import { motion } from "framer-motion";
 
@@ -40,6 +40,7 @@ export default function MyCreatorProfile() {
   const [showCreateQA, setShowCreateQA] = useState(false);
   const [showMessages, setShowMessages] = useState(false);
   const [showCreateChallenge, setShowCreateChallenge] = useState(false);
+  const [showCreateNFT, setShowCreateNFT] = useState(false);
   const [profileData, setProfileData] = useState({
     displayName: "Your Creator Profile",
     username: "@yourhandle",
@@ -749,11 +750,8 @@ export default function MyCreatorProfile() {
               </div>
               <div className="text-center mt-8">
                 <Button 
-                  onClick={() => {
-                    setCreateType("nft");
-                    setShowCreateDialog(true);
-                  }}
-                  className="bg-purple-600 hover:bg-purple-700 text-white"
+                  onClick={() => setShowCreateNFT(true)}
+                  className="bg-black hover:bg-gray-800 text-white"
                 >
                   <Plus className="h-4 w-4 mr-2" />
                   Create NFT
@@ -2841,6 +2839,306 @@ export default function MyCreatorProfile() {
               >
                 <Trophy className="h-4 w-4 mr-2" />
                 Launch Challenge
+              </Button>
+            </div>
+          </div>
+        </DialogContent>
+      </Dialog>
+
+      {/* Create NFT Dialog */}
+      <Dialog open={showCreateNFT} onOpenChange={setShowCreateNFT}>
+        <DialogContent className="bg-white text-black border-2 border-black max-w-4xl max-h-[90vh] overflow-y-auto">
+          <DialogHeader>
+            <DialogTitle className="text-2xl flex items-center">
+              <Sparkles className="h-6 w-6 mr-2 text-purple-500" />
+              Create Fashion NFT
+            </DialogTitle>
+          </DialogHeader>
+          
+          <div className="mt-6 space-y-6">
+            {/* NFT Type Selection */}
+            <div>
+              <Label className="text-base font-medium">Choose NFT Type</Label>
+              <div className="grid grid-cols-2 md:grid-cols-3 gap-4 mt-3">
+                
+                {/* Digital Fashion */}
+                <div className="p-4 border-2 border-black rounded-lg hover:bg-gray-50 cursor-pointer transition-colors">
+                  <div className="text-center">
+                    <Shirt className="h-8 w-8 mx-auto mb-2 text-blue-500" />
+                    <h3 className="font-bold">Digital Fashion</h3>
+                    <p className="text-xs text-gray-600 mt-1">Wearable digital clothing items</p>
+                  </div>
+                </div>
+
+                {/* Fashion Photography */}
+                <div className="p-4 border-2 border-black rounded-lg hover:bg-gray-50 cursor-pointer transition-colors">
+                  <div className="text-center">
+                    <Camera className="h-8 w-8 mx-auto mb-2 text-green-500" />
+                    <h3 className="font-bold">Fashion Photography</h3>
+                    <p className="text-xs text-gray-600 mt-1">Exclusive fashion photos and shoots</p>
+                  </div>
+                </div>
+
+                {/* Style Guide */}
+                <div className="p-4 border-2 border-black rounded-lg hover:bg-gray-50 cursor-pointer transition-colors">
+                  <div className="text-center">
+                    <BookOpen className="h-8 w-8 mx-auto mb-2 text-purple-500" />
+                    <h3 className="font-bold">Style Guide</h3>
+                    <p className="text-xs text-gray-600 mt-1">Digital styling guides and lookbooks</p>
+                  </div>
+                </div>
+
+                {/* Fashion Art */}
+                <div className="p-4 border-2 border-black rounded-lg hover:bg-gray-50 cursor-pointer transition-colors">
+                  <div className="text-center">
+                    <Palette className="h-8 w-8 mx-auto mb-2 text-orange-500" />
+                    <h3 className="font-bold">Fashion Art</h3>
+                    <p className="text-xs text-gray-600 mt-1">Original fashion illustrations and designs</p>
+                  </div>
+                </div>
+
+                {/* Accessory Collection */}
+                <div className="p-4 border-2 border-black rounded-lg hover:bg-gray-50 cursor-pointer transition-colors">
+                  <div className="text-center">
+                    <Watch className="h-8 w-8 mx-auto mb-2 text-amber-500" />
+                    <h3 className="font-bold">Accessories</h3>
+                    <p className="text-xs text-gray-600 mt-1">Digital jewelry and accessories</p>
+                  </div>
+                </div>
+
+                {/* Lifestyle Content */}
+                <div className="p-4 border-2 border-black rounded-lg hover:bg-gray-50 cursor-pointer transition-colors">
+                  <div className="text-center">
+                    <Coffee className="h-8 w-8 mx-auto mb-2 text-pink-500" />
+                    <h3 className="font-bold">Lifestyle</h3>
+                    <p className="text-xs text-gray-600 mt-1">Fashion lifestyle and behind-the-scenes</p>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            {/* NFT Details */}
+            <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
+              <div>
+                <Label className="text-base font-medium">NFT Title</Label>
+                <Input 
+                  className="bg-white border-2 border-black text-black mt-2" 
+                  placeholder="e.g., Autumn Elegance #001" 
+                />
+              </div>
+              
+              <div>
+                <Label className="text-base font-medium">Collection Name</Label>
+                <Input 
+                  className="bg-white border-2 border-black text-black mt-2" 
+                  placeholder="e.g., Emma's Fashion Forward Collection" 
+                />
+              </div>
+            </div>
+
+            <div>
+              <Label className="text-base font-medium">NFT Description</Label>
+              <Textarea
+                placeholder="Describe your NFT, its story, and what makes it unique..."
+                className="bg-white border-2 border-black text-black mt-2"
+                rows={4}
+              />
+            </div>
+
+            {/* File Upload */}
+            <div>
+              <Label className="text-base font-medium">Upload Artwork</Label>
+              <div className="mt-3 border-2 border-dashed border-black rounded-lg p-8 text-center hover:bg-gray-50 transition-colors cursor-pointer">
+                <Upload className="h-12 w-12 mx-auto text-gray-400 mb-4" />
+                <div className="space-y-2">
+                  <p className="text-lg font-medium">Drop your file here or click to browse</p>
+                  <p className="text-sm text-gray-600">Support for JPG, PNG, GIF, MP4, WebM up to 50MB</p>
+                </div>
+              </div>
+            </div>
+
+            {/* Pricing & Rarity */}
+            <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
+              <div>
+                <Label className="text-base font-medium">Starting Price</Label>
+                <div className="mt-2 flex items-center space-x-2">
+                  <Input 
+                    type="number" 
+                    placeholder="0.5" 
+                    className="bg-white border-2 border-black text-black" 
+                  />
+                  <span className="text-sm text-gray-600">ETH</span>
+                </div>
+              </div>
+              
+              <div>
+                <Label className="text-base font-medium">Rarity Level</Label>
+                <select className="w-full mt-2 p-3 border-2 border-black rounded-md bg-white">
+                  <option value="common">Common</option>
+                  <option value="rare">Rare</option>
+                  <option value="epic">Epic</option>
+                  <option value="legendary">Legendary</option>
+                  <option value="ultra-rare">Ultra Rare</option>
+                </select>
+              </div>
+
+              <div>
+                <Label className="text-base font-medium">Edition Size</Label>
+                <Input 
+                  type="number" 
+                  placeholder="1" 
+                  className="bg-white border-2 border-black text-black mt-2" 
+                />
+                <p className="text-xs text-gray-500 mt-1">1 = Unique, &gt;1 = Limited edition</p>
+              </div>
+            </div>
+
+            {/* Properties & Traits */}
+            <div>
+              <Label className="text-base font-medium">NFT Properties & Traits</Label>
+              <div className="mt-3 space-y-3">
+                <div className="grid grid-cols-2 gap-3">
+                  <Input placeholder="Property (e.g., Style)" className="border-2 border-black" />
+                  <Input placeholder="Value (e.g., Vintage)" className="border-2 border-black" />
+                </div>
+                <div className="grid grid-cols-2 gap-3">
+                  <Input placeholder="Property (e.g., Season)" className="border-2 border-black" />
+                  <Input placeholder="Value (e.g., Fall 2024)" className="border-2 border-black" />
+                </div>
+                <div className="grid grid-cols-2 gap-3">
+                  <Input placeholder="Property (e.g., Brand)" className="border-2 border-black" />
+                  <Input placeholder="Value (e.g., Designer)" className="border-2 border-black" />
+                </div>
+                <Button variant="outline" size="sm" className="border-black">
+                  <Plus className="h-3 w-3 mr-1" />
+                  Add More Properties
+                </Button>
+              </div>
+            </div>
+
+            {/* Unlock Content */}
+            <div>
+              <Label className="text-base font-medium">Unlockable Content (Optional)</Label>
+              <div className="mt-3 space-y-3">
+                <div className="flex items-center space-x-2">
+                  <input type="checkbox" className="rounded border-black" />
+                  <span className="text-sm">Include high-resolution version</span>
+                </div>
+                <div className="flex items-center space-x-2">
+                  <input type="checkbox" className="rounded border-black" />
+                  <span className="text-sm">Exclusive styling tips</span>
+                </div>
+                <div className="flex items-center space-x-2">
+                  <input type="checkbox" className="rounded border-black" />
+                  <span className="text-sm">Behind-the-scenes content</span>
+                </div>
+                <div className="flex items-center space-x-2">
+                  <input type="checkbox" className="rounded border-black" />
+                  <span className="text-sm">Personal video message</span>
+                </div>
+                <Textarea
+                  placeholder="Describe additional unlockable content..."
+                  className="bg-white border-2 border-black text-black"
+                  rows={2}
+                />
+              </div>
+            </div>
+
+            {/* Royalties */}
+            <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
+              <div>
+                <Label className="text-base font-medium">Creator Royalties</Label>
+                <div className="mt-2 flex items-center space-x-2">
+                  <Input 
+                    type="number" 
+                    placeholder="10" 
+                    max="50"
+                    className="bg-white border-2 border-black text-black" 
+                  />
+                  <span className="text-sm text-gray-600">%</span>
+                </div>
+                <p className="text-xs text-gray-500 mt-1">You'll receive this % on all future sales</p>
+              </div>
+              
+              <div>
+                <Label className="text-base font-medium">Split Royalties (Optional)</Label>
+                <Input 
+                  placeholder="Collaborator wallet address" 
+                  className="bg-white border-2 border-black text-black mt-2" 
+                />
+                <p className="text-xs text-gray-500 mt-1">Share royalties with collaborators</p>
+              </div>
+            </div>
+
+            {/* Launch Options */}
+            <div>
+              <Label className="text-base font-medium">Launch Options</Label>
+              <div className="mt-3 grid grid-cols-1 md:grid-cols-3 gap-4">
+                <div className="p-4 border-2 border-black rounded-lg hover:bg-gray-50 cursor-pointer transition-colors">
+                  <div className="text-center">
+                    <Zap className="h-6 w-6 mx-auto mb-2 text-blue-500" />
+                    <h4 className="font-bold">Fixed Price</h4>
+                    <p className="text-xs text-gray-600 mt-1">Set a fixed price for instant purchase</p>
+                  </div>
+                </div>
+                <div className="p-4 border-2 border-black rounded-lg hover:bg-gray-50 cursor-pointer transition-colors">
+                  <div className="text-center">
+                    <Trophy className="h-6 w-6 mx-auto mb-2 text-yellow-500" />
+                    <h4 className="font-bold">Auction</h4>
+                    <p className="text-xs text-gray-600 mt-1">Let buyers bid on your NFT</p>
+                  </div>
+                </div>
+                <div className="p-4 border-2 border-black rounded-lg hover:bg-gray-50 cursor-pointer transition-colors">
+                  <div className="text-center">
+                    <Clock className="h-6 w-6 mx-auto mb-2 text-green-500" />
+                    <h4 className="font-bold">Timed Drop</h4>
+                    <p className="text-xs text-gray-600 mt-1">Schedule a limited-time release</p>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            {/* NFT Preview */}
+            <div className="bg-gradient-to-r from-purple-50 to-pink-50 p-6 rounded-lg border-2 border-purple-200">
+              <h4 className="font-bold text-purple-800 mb-3">NFT Preview</h4>
+              <div className="grid grid-cols-1 md:grid-cols-2 gap-4 text-sm text-purple-700">
+                <div>
+                  <p><strong>Type:</strong> Digital Fashion</p>
+                  <p><strong>Rarity:</strong> Rare</p>
+                  <p><strong>Edition:</strong> 1 of 1</p>
+                </div>
+                <div>
+                  <p><strong>Starting Price:</strong> 0.5 ETH</p>
+                  <p><strong>Royalties:</strong> 10%</p>
+                  <p><strong>Launch:</strong> Fixed Price</p>
+                </div>
+              </div>
+            </div>
+
+            {/* Action Buttons */}
+            <div className="flex justify-end gap-3 pt-4 border-t-2 border-black">
+              <Button variant="outline" onClick={() => setShowCreateNFT(false)} className="border-2 border-black">
+                Cancel
+              </Button>
+              <Button 
+                variant="outline" 
+                className="border-2 border-black"
+              >
+                <Eye className="h-4 w-4 mr-2" />
+                Preview
+              </Button>
+              <Button 
+                onClick={() => {
+                  toast({
+                    title: "NFT Created! ✨",
+                    description: "Your fashion NFT has been minted and is now available for purchase.",
+                  });
+                  setShowCreateNFT(false);
+                }}
+                className="bg-black hover:bg-gray-800 text-white"
+              >
+                <Sparkles className="h-4 w-4 mr-2" />
+                Mint NFT
               </Button>
             </div>
           </div>
