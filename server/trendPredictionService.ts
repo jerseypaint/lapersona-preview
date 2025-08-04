@@ -83,8 +83,8 @@ export class TrendPredictionService {
         }
       },
       {
-        id: 'quantum-textiles-2025',
-        name: 'Quantum-Responsive Textiles',
+        id: 'responsive-textiles-2025',
+        name: 'Responsive Textiles',
         description: 'Color-changing fabrics that respond to mood, temperature, and environment through embedded nanotechnology',
         confidence: 89,
         timeToTrend: '6-8 months',

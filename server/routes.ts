@@ -1464,7 +1464,7 @@ export async function registerRoutes(app: Express): Promise<Server> {
   });
 
   // Revolutionary AI Revenue Optimization Routes
-  app.post("/api/quantum-fashion/trend-prediction", async (req, res) => {
+  app.post("/api/advanced-fashion/trend-prediction", async (req, res) => {
     try {
       const { trendData } = req.body;
       const prediction = await aiRevenueOptimizer.predictTrendValue(trendData);
@@ -1480,7 +1480,7 @@ export async function registerRoutes(app: Express): Promise<Server> {
     }
   });
 
-  app.post("/api/quantum-fashion/fashion-dna", isAuthenticated, async (req: any, res) => {
+  app.post("/api/advanced-fashion/fashion-dna", isAuthenticated, async (req: any, res) => {
     try {
       const userId = req.user.claims.sub;
       const fashionDNA = await aiRevenueOptimizer.createFashionDNARevenue(userId);
@@ -1496,7 +1496,7 @@ export async function registerRoutes(app: Express): Promise<Server> {
     }
   });
 
-  app.get("/api/quantum-fashion/emotional-commerce", async (req, res) => {
+  app.get("/api/advanced-fashion/emotional-commerce", async (req, res) => {
     try {
       const emotionalCommerce = await aiRevenueOptimizer.emotionalCommerceSystem();
       
@@ -1511,7 +1511,7 @@ export async function registerRoutes(app: Express): Promise<Server> {
     }
   });
 
-  app.get("/api/quantum-fashion/celebrity-cloning", async (req, res) => {
+  app.get("/api/advanced-fashion/celebrity-cloning", async (req, res) => {
     try {
       const celebrityRevenue = await aiRevenueOptimizer.celebrityStyleRevenue();
       
@@ -1526,7 +1526,7 @@ export async function registerRoutes(app: Express): Promise<Server> {
     }
   });
 
-  app.get("/api/quantum-fashion/neuro-interface", async (req, res) => {
+  app.get("/api/advanced-fashion/neuro-interface", async (req, res) => {
     try {
       const neuroFashion = await aiRevenueOptimizer.neuroFashionRevenue();
       
@@ -1541,7 +1541,7 @@ export async function registerRoutes(app: Express): Promise<Server> {
     }
   });
 
-  app.get("/api/quantum-fashion/time-travel", async (req, res) => {
+  app.get("/api/advanced-fashion/time-travel", async (req, res) => {
     try {
       const timeTravelFashion = await aiRevenueOptimizer.timeTravelFashionRevenue();
       
@@ -1556,7 +1556,7 @@ export async function registerRoutes(app: Express): Promise<Server> {
     }
   });
 
-  app.get("/api/quantum-fashion/holographic-shows", async (req, res) => {
+  app.get("/api/advanced-fashion/holographic-shows", async (req, res) => {
     try {
       const holographicRevenue = await aiRevenueOptimizer.holographicRevenueSystem();
       
@@ -1571,7 +1571,7 @@ export async function registerRoutes(app: Express): Promise<Server> {
     }
   });
 
-  app.get("/api/quantum-fashion/fashion-genetics", async (req, res) => {
+  app.get("/api/advanced-fashion/fashion-genetics", async (req, res) => {
     try {
       const fashionGenetics = await aiRevenueOptimizer.fashionGeneticsRevenue();
       
@@ -1586,7 +1586,7 @@ export async function registerRoutes(app: Express): Promise<Server> {
     }
   });
 
-  app.get("/api/quantum-fashion/fashion-oracle", async (req, res) => {
+  app.get("/api/advanced-fashion/fashion-oracle", async (req, res) => {
     try {
       const fashionOracle = await aiRevenueOptimizer.fashionOracleRevenue();
       
@@ -1601,7 +1601,7 @@ export async function registerRoutes(app: Express): Promise<Server> {
     }
   });
 
-  app.get("/api/quantum-fashion/revenue-potential", async (req, res) => {
+  app.get("/api/advanced-fashion/revenue-potential", async (req, res) => {
     try {
       const potential = await aiRevenueOptimizer.calculateMonetizationPotential();
       
