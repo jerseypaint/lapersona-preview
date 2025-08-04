@@ -206,7 +206,7 @@ export default function MyCreatorProfile() {
 
           {/* Creator Token & Wallet Info */}
           <div className="grid grid-cols-1 md:grid-cols-4 gap-4 mt-8">
-            <Card className="bg-white border border-gray-200 hover:border-black transition-all hover:shadow-lg group">
+            <Card className="bg-white border-2 border-black hover:shadow-lg group">
               <CardContent className="p-6">
                 <div className="flex items-center justify-between mb-3">
                   <span className="text-sm font-medium text-gray-500 uppercase tracking-wider">Creator Token</span>
@@ -223,7 +223,7 @@ export default function MyCreatorProfile() {
               </CardContent>
             </Card>
 
-            <Card className="bg-white border border-gray-200 hover:border-black transition-all hover:shadow-lg group">
+            <Card className="bg-white border-2 border-black hover:shadow-lg group">
               <CardContent className="p-6">
                 <div className="flex items-center justify-between mb-3">
                   <span className="text-sm font-medium text-gray-500 uppercase tracking-wider">Wallet Balance</span>
@@ -237,7 +237,7 @@ export default function MyCreatorProfile() {
               </CardContent>
             </Card>
 
-            <Card className="bg-white border border-gray-200 hover:border-black transition-all hover:shadow-lg group">
+            <Card className="bg-white border-2 border-black hover:shadow-lg group">
               <CardContent className="p-6">
                 <div className="flex items-center justify-between mb-3">
                   <span className="text-sm font-medium text-gray-500 uppercase tracking-wider">Total Earnings</span>
@@ -254,7 +254,7 @@ export default function MyCreatorProfile() {
               </CardContent>
             </Card>
 
-            <Card className="bg-white border border-gray-200 hover:border-black transition-all hover:shadow-lg group">
+            <Card className="bg-white border-2 border-black hover:shadow-lg group">
               <CardContent className="p-6">
                 <div className="flex items-center justify-between mb-3">
                   <span className="text-sm font-medium text-gray-500 uppercase tracking-wider">Engagement Rate</span>
@@ -330,7 +330,7 @@ export default function MyCreatorProfile() {
             <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
               {posts.map((post) => (
                 <motion.div key={post.id} initial={{ opacity: 0, y: 20 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.3 }}>
-                  <Card className="bg-white border border-gray-200 hover:border-black transition-all hover:shadow-xl group overflow-hidden">
+                  <Card className="bg-white border-2 border-black hover:shadow-xl group overflow-hidden">
                     <div className="relative">
                       <img src={post.media[0]} alt="Post" className="w-full h-64 object-cover group-hover:scale-105 transition-transform duration-300" />
                       <div className="absolute top-3 right-3 flex gap-2">
@@ -380,7 +380,7 @@ export default function MyCreatorProfile() {
             <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
               {products.map((product) => (
                 <motion.div key={product.id} initial={{ opacity: 0, y: 20 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.3 }}>
-                  <Card className="bg-white border border-gray-200 hover:border-black transition-all hover:shadow-xl group overflow-hidden">
+                  <Card className="bg-white border-2 border-black hover:shadow-xl group overflow-hidden">
                     <div className="relative">
                       <img src={product.image} alt={product.name} className="w-full h-56 object-cover group-hover:scale-105 transition-transform duration-300" />
                       <Badge className="absolute top-3 left-3 bg-black text-white">Best Seller</Badge>
@@ -427,7 +427,7 @@ export default function MyCreatorProfile() {
             <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
               {nfts.map((nft) => (
                 <motion.div key={nft.id} initial={{ opacity: 0, y: 20 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.3 }}>
-                  <Card className="bg-white border border-gray-200 hover:border-black transition-all hover:shadow-xl group overflow-hidden">
+                  <Card className="bg-white border-2 border-black hover:shadow-xl group overflow-hidden">
                     <div className="relative">
                       <img src={nft.image} alt={nft.name} className="w-full h-80 object-cover group-hover:scale-105 transition-transform duration-300" />
                       <div className="absolute inset-0 bg-gradient-to-t from-black/60 via-transparent to-transparent opacity-0 group-hover:opacity-100 transition-opacity" />
@@ -472,7 +472,7 @@ export default function MyCreatorProfile() {
               <p className="text-gray-600">Manage your creator tokens and view analytics</p>
             </div>
             <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
-              <Card className="bg-white border border-gray-200 hover:border-black transition-all hover:shadow-lg">
+              <Card className="bg-white border-2 border-black hover:shadow-lg">
                 <CardHeader className="pb-4">
                   <CardTitle className="flex items-center gap-3 text-xl">
                     <div className="p-2 bg-black text-white rounded-lg">
@@ -514,7 +514,7 @@ export default function MyCreatorProfile() {
                 </CardContent>
               </Card>
 
-              <Card className="bg-white border border-gray-200 hover:border-black transition-all hover:shadow-lg">
+              <Card className="bg-white border-2 border-black hover:shadow-lg">
                 <CardHeader className="pb-4">
                   <CardTitle className="flex items-center gap-3 text-xl">
                     <div className="p-2 bg-black text-white rounded-lg">
@@ -574,7 +574,7 @@ export default function MyCreatorProfile() {
             <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
               {fundraisers.map((fundraiser) => (
                 <motion.div key={fundraiser.id} initial={{ opacity: 0, y: 20 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.3 }}>
-                  <Card className="bg-white border border-gray-200 hover:border-black transition-all hover:shadow-xl group">
+                  <Card className="bg-white border-2 border-black hover:shadow-xl group">
                     <CardContent className="p-7">
                       <div className="flex items-start justify-between mb-4">
                         <h3 className="text-xl font-bold flex-1">{fundraiser.title}</h3>
@@ -634,7 +634,7 @@ export default function MyCreatorProfile() {
             <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
               {challenges.map((challenge) => (
                 <motion.div key={challenge.id} initial={{ opacity: 0, y: 20 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.3 }}>
-                  <Card className="bg-white border border-gray-200 hover:border-black transition-all hover:shadow-xl group">
+                  <Card className="bg-white border-2 border-black hover:shadow-xl group">
                     <CardContent className="p-7">
                       <div className="flex items-start justify-between mb-5">
                         <div className="flex-1">
@@ -690,7 +690,7 @@ export default function MyCreatorProfile() {
             </div>
             <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
               <motion.div initial={{ opacity: 0, y: 20 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.3 }}>
-                <Card className="bg-white border border-gray-200 hover:border-black transition-all hover:shadow-xl group">
+                <Card className="bg-white border-2 border-black hover:shadow-xl group">
                   <CardContent className="p-6">
                     <div className="flex items-center justify-between mb-4">
                       <h3 className="font-bold text-lg">VIP Lounge</h3>
@@ -721,7 +721,7 @@ export default function MyCreatorProfile() {
               </motion.div>
 
               <motion.div initial={{ opacity: 0, y: 20 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.3, delay: 0.1 }}>
-                <Card className="bg-white border border-gray-200 hover:border-black transition-all hover:shadow-xl group">
+                <Card className="bg-white border-2 border-black hover:shadow-xl group">
                   <CardContent className="p-6">
                     <div className="flex items-center justify-between mb-4">
                       <h3 className="font-bold text-lg">Fashion Talk</h3>
@@ -752,7 +752,7 @@ export default function MyCreatorProfile() {
               </motion.div>
 
               <motion.div initial={{ opacity: 0, y: 20 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.3, delay: 0.2 }}>
-                <Card className="bg-white border border-gray-200 hover:border-black transition-all hover:shadow-xl group">
+                <Card className="bg-white border-2 border-black hover:shadow-xl group">
                   <CardContent className="p-6">
                     <div className="flex items-center justify-between mb-4">
                       <h3 className="font-bold text-lg">Style Q&A</h3>
@@ -792,7 +792,7 @@ export default function MyCreatorProfile() {
             </div>
             <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
               <motion.div initial={{ opacity: 0, y: 20 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.3 }}>
-                <Card className="bg-white border border-gray-200 hover:border-black transition-all hover:shadow-xl group">
+                <Card className="bg-white border-2 border-black hover:shadow-xl group">
                   <CardContent className="p-7">
                     <div className="flex items-center justify-between mb-5">
                       <div className="p-3 bg-gradient-to-br from-gray-100 to-gray-200 rounded-lg">
@@ -837,7 +837,7 @@ export default function MyCreatorProfile() {
               </motion.div>
 
               <motion.div initial={{ opacity: 0, y: 20 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.3, delay: 0.1 }}>
-                <Card className="bg-white border border-gray-200 hover:border-black transition-all hover:shadow-xl group">
+                <Card className="bg-white border-2 border-black hover:shadow-xl group">
                   <CardContent className="p-7">
                     <div className="flex items-center justify-between mb-5">
                       <div className="p-3 bg-gradient-to-br from-gray-100 to-gray-200 rounded-lg">
@@ -870,7 +870,7 @@ export default function MyCreatorProfile() {
               </motion.div>
 
               <motion.div initial={{ opacity: 0, y: 20 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.3, delay: 0.2 }}>
-                <Card className="bg-white border border-gray-200 hover:border-black transition-all hover:shadow-xl group">
+                <Card className="bg-white border-2 border-black hover:shadow-xl group">
                   <CardContent className="p-7">
                     <div className="flex items-center justify-between mb-5">
                       <div className="p-3 bg-gradient-to-br from-yellow-100 to-yellow-200 rounded-lg">
@@ -922,7 +922,7 @@ export default function MyCreatorProfile() {
             </div>
             <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
               <motion.div initial={{ opacity: 0, y: 20 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.3 }}>
-                <Card className="bg-white border border-gray-200 hover:border-black transition-all hover:shadow-xl group">
+                <Card className="bg-white border-2 border-black hover:shadow-xl group">
                   <CardContent className="p-7">
                     <div className="flex items-center gap-4 mb-6">
                       <div className="p-4 bg-gradient-to-br from-red-100 to-red-200 rounded-full">
@@ -965,7 +965,7 @@ export default function MyCreatorProfile() {
               </motion.div>
 
               <motion.div initial={{ opacity: 0, y: 20 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.3, delay: 0.1 }}>
-                <Card className="bg-white border border-gray-200 hover:border-black transition-all hover:shadow-xl group">
+                <Card className="bg-white border-2 border-black hover:shadow-xl group">
                   <CardContent className="p-7">
                     <div className="flex items-center gap-4 mb-6">
                       <div className="p-4 bg-gradient-to-br from-blue-100 to-blue-200 rounded-full">
