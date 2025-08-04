@@ -688,30 +688,30 @@ export default function LuxuryMarketplace() {
               initial={{ opacity: 0, y: 20 }}
               animate={{ opacity: 1, y: 0 }}
               transition={{ delay: 2.8, duration: 0.6 }}
-              className="mb-16 bg-black text-white relative overflow-hidden"
+              className="mb-16 bg-white text-black border border-black/10 relative overflow-hidden"
             >
               <div className="absolute inset-0">
-                <div className="absolute top-0 left-1/4 w-64 h-64 bg-white/5 rounded-full blur-3xl" />
-                <div className="absolute bottom-0 right-1/4 w-96 h-96 bg-white/5 rounded-full blur-3xl" />
-                <div className="absolute top-1/2 left-1/2 transform -translate-x-1/2 -translate-y-1/2 w-px h-32 bg-white/10" />
+                <div className="absolute top-0 left-1/4 w-64 h-64 bg-black/5 rounded-full blur-3xl" />
+                <div className="absolute bottom-0 right-1/4 w-96 h-96 bg-black/5 rounded-full blur-3xl" />
+                <div className="absolute top-1/2 left-1/2 transform -translate-x-1/2 -translate-y-1/2 w-px h-32 bg-black/10" />
               </div>
               
               <div className="relative container mx-auto px-4 py-16">
                 <div className="flex items-center justify-between mb-12">
                   <div>
                     <div className="flex items-center gap-3 mb-4">
-                      <div className="w-3 h-3 bg-white rounded-full animate-pulse"></div>
-                      <span className="text-sm font-medium text-white uppercase tracking-widest">LIVE NOW</span>
+                      <div className="w-3 h-3 bg-black rounded-full animate-pulse"></div>
+                      <span className="text-sm font-medium text-black uppercase tracking-widest">LIVE NOW</span>
                     </div>
-                    <h2 className="text-4xl font-extralight mb-4 tracking-wide">FASHION WEEK LIVE</h2>
-                    <p className="text-white/70 max-w-md">Experience runway shows in real-time and shop the looks instantly</p>
+                    <h2 className="text-4xl font-extralight mb-4 tracking-wide text-black">FASHION WEEK LIVE</h2>
+                    <p className="text-black/70 max-w-md">Experience runway shows in real-time and shop the looks instantly</p>
                   </div>
                   <div className="flex items-center gap-4">
-                    <button className="px-6 py-3 bg-white text-black hover:bg-gray-100 transition-colors font-medium flex items-center gap-2">
+                    <button className="px-6 py-3 bg-black text-white hover:bg-black/80 transition-colors font-medium flex items-center gap-2">
                       <PlayCircle className="w-4 h-4" />
                       WATCH LIVE
                     </button>
-                    <button className="px-6 py-3 border border-white/20 hover:border-white hover:bg-white/5 transition-all font-medium flex items-center gap-2">
+                    <button className="px-6 py-3 border border-black/20 hover:border-black hover:bg-black/5 transition-all font-medium flex items-center gap-2 text-black">
                       <Bookmark className="w-4 h-4" />
                       SAVE SHOW
                     </button>
@@ -729,25 +729,25 @@ export default function LuxuryMarketplace() {
                       initial={{ opacity: 0, y: 20 }}
                       animate={{ opacity: 1, y: 0 }}
                       transition={{ delay: 3 + idx * 0.1 }}
-                      className="bg-white/5 backdrop-blur-sm border border-white/10 p-6 hover:bg-white/10 transition-all cursor-pointer group"
+                      className="bg-black/5 backdrop-blur-sm border border-black/10 p-6 hover:bg-black/10 transition-all cursor-pointer group"
                     >
                       <div className="flex items-center justify-between mb-4">
                         <div className={cn(
                           "px-2 py-1 text-xs font-medium border",
-                          show.status === "LIVE" ? "bg-white text-black border-white" :
-                          show.status === "STARTING SOON" ? "bg-black text-white border-white" :
-                          "bg-white/10 text-white border-white/20"
+                          show.status === "LIVE" ? "bg-black text-white border-black" :
+                          show.status === "STARTING SOON" ? "bg-white text-black border-black" :
+                          "bg-black/10 text-black border-black/20"
                         )}>
                           {show.status}
                         </div>
-                        <div className="flex items-center gap-1 text-xs text-white/60">
+                        <div className="flex items-center gap-1 text-xs text-black/60">
                           <Users className="w-3 h-3" />
                           {show.viewers}
                         </div>
                       </div>
-                      <h3 className="text-xl font-light mb-2 group-hover:text-white/90 transition-colors">{show.designer}</h3>
-                      <p className="text-white/60 text-sm mb-3">{show.location} • {show.time}</p>
-                      <div className="flex items-center gap-2 text-xs text-white/40">
+                      <h3 className="text-xl font-light mb-2 group-hover:text-black/90 transition-colors text-black">{show.designer}</h3>
+                      <p className="text-black/60 text-sm mb-3">{show.location} • {show.time}</p>
+                      <div className="flex items-center gap-2 text-xs text-black/40">
                         <Clock className="w-3 h-3" />
                         <span>45 min show</span>
                         <span>•</span>
