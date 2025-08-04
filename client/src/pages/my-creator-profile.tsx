@@ -18,12 +18,12 @@ import {
   Gift, Sparkles, TrendingUp, Star, Eye, Lock, Globe,
   DollarSign, Zap, Crown, Shield, Rocket, Trophy, Send,
   Coffee, Shirt, Watch, Headphones, Palette, Package,
-  Check, Circle, HandHeart, BarChart, Activity, Briefcase,
-  Clock, Flame, BookOpen, Link2, ThumbsUp, Bell, 
-  ChevronUp, ChevronDown, PlayCircle, Radio, Megaphone,
+  Check, Circle, HandHeart, BarChart, BarChart3, Activity, Briefcase,
+  Clock, Flame, BookOpen, Link2, ThumbsUp, Bell, MessageSquare, 
+  ChevronUp, ChevronDown, PlayCircle, Radio, Megaphone, Mic,
   FileText, Hash, AtSign, AlertCircle, ArrowUpRight,
   Lightbulb, TrendingDown, Bookmark, Download, RefreshCw,
-  ChevronLeft
+  ChevronLeft, Play
 } from "lucide-react";
 import { motion } from "framer-motion";
 
@@ -1050,40 +1050,190 @@ export default function MyCreatorProfile() {
                   <CardContent>
                     <div className="h-80 bg-gray-50 rounded-lg p-4 mb-4 overflow-y-auto">
                       <div className="space-y-4">
+                        {/* Live Activity Banner */}
+                        <div className="bg-green-100 border border-green-300 rounded-lg p-3 flex items-center justify-between">
+                          <div className="flex items-center gap-2">
+                            <div className="w-2 h-2 bg-green-500 rounded-full animate-pulse"></div>
+                            <span className="text-sm font-medium text-green-800">12 people are typing...</span>
+                          </div>
+                          <Badge className="bg-green-500 text-white">LIVE</Badge>
+                        </div>
+
                         <div className="flex items-start gap-3">
                           <div className="w-8 h-8 bg-purple-500 rounded-full flex items-center justify-center text-white text-sm font-bold">
                             M
                           </div>
-                          <div>
+                          <div className="flex-1">
                             <div className="flex items-center gap-2 mb-1">
                               <span className="font-medium text-sm">Maya Chen</span>
+                              <Badge variant="outline" className="text-xs">VIP Fan</Badge>
                               <span className="text-xs text-gray-500">2:30 PM</span>
                             </div>
-                            <p className="text-sm bg-white p-2 rounded-lg border">Just got the new Jacquemus bag! The craftsmanship is incredible 😍</p>
+                            <div className="bg-white p-3 rounded-lg border">
+                              <p className="text-sm">Just got the new Jacquemus bag! The craftsmanship is incredible 😍</p>
+                              <div className="flex items-center gap-2 mt-2">
+                                <Button size="sm" variant="ghost" className="h-6 px-2 text-xs hover:bg-red-50">
+                                  <Heart className="h-3 w-3 mr-1 text-red-500" />
+                                  12
+                                </Button>
+                                <Button size="sm" variant="ghost" className="h-6 px-2 text-xs hover:bg-blue-50">
+                                  <MessageCircle className="h-3 w-3 mr-1 text-blue-500" />
+                                  Reply
+                                </Button>
+                                <Button size="sm" variant="ghost" className="h-6 px-2 text-xs hover:bg-yellow-50">
+                                  <Star className="h-3 w-3 mr-1 text-yellow-500" />
+                                </Button>
+                              </div>
+                            </div>
                           </div>
                         </div>
+
                         <div className="flex items-start gap-3">
                           <div className="w-8 h-8 bg-green-500 rounded-full flex items-center justify-center text-white text-sm font-bold">
                             A
                           </div>
-                          <div>
+                          <div className="flex-1">
                             <div className="flex items-center gap-2 mb-1">
                               <span className="font-medium text-sm">Alex Rivera</span>
+                              <Badge variant="outline" className="text-xs">Top Supporter</Badge>
                               <span className="text-xs text-gray-500">2:32 PM</span>
                             </div>
-                            <p className="text-sm bg-white p-2 rounded-lg border">Which color did you get? I'm torn between the sage green and cream</p>
+                            <div className="bg-white p-3 rounded-lg border">
+                              <p className="text-sm">Which color did you get? I'm torn between the sage green and cream</p>
+                              <div className="flex items-center gap-2 mt-2">
+                                <Button size="sm" variant="ghost" className="h-6 px-2 text-xs hover:bg-red-50">
+                                  <Heart className="h-3 w-3 mr-1 text-red-500" />
+                                  8
+                                </Button>
+                                <Button size="sm" variant="ghost" className="h-6 px-2 text-xs hover:bg-blue-50">
+                                  <MessageCircle className="h-3 w-3 mr-1 text-blue-500" />
+                                  Reply
+                                </Button>
+                              </div>
+                            </div>
+                          </div>
+                        </div>
+
+                        {/* Voice Message */}
+                        <div className="flex items-start gap-3">
+                          <div className="w-8 h-8 bg-blue-500 rounded-full flex items-center justify-center text-white text-sm font-bold">
+                            S
+                          </div>
+                          <div className="flex-1">
+                            <div className="flex items-center gap-2 mb-1">
+                              <span className="font-medium text-sm">Sofia Martinez</span>
+                              <Crown className="h-3 w-3 text-yellow-500" />
+                              <span className="text-xs text-gray-500">2:35 PM</span>
+                            </div>
+                            <div className="bg-white p-3 rounded-lg border">
+                              <div className="flex items-center gap-3">
+                                <Button size="sm" className="bg-blue-500 hover:bg-blue-600 text-white rounded-full">
+                                  <Play className="h-3 w-3" />
+                                </Button>
+                                <div className="flex-1 bg-gray-200 rounded-full h-1">
+                                  <div className="bg-blue-500 h-1 rounded-full w-1/3"></div>
+                                </div>
+                                <span className="text-xs text-gray-500">0:15</span>
+                              </div>
+                              <div className="flex items-center gap-2 mt-2">
+                                <Button size="sm" variant="ghost" className="h-6 px-2 text-xs hover:bg-red-50">
+                                  <Heart className="h-3 w-3 mr-1 text-red-500" />
+                                  24
+                                </Button>
+                                <Button size="sm" variant="ghost" className="h-6 px-2 text-xs hover:bg-blue-50">
+                                  <MessageCircle className="h-3 w-3 mr-1 text-blue-500" />
+                                  Reply
+                                </Button>
+                              </div>
+                            </div>
+                          </div>
+                        </div>
+
+                        {/* Poll Message */}
+                        <div className="flex items-start gap-3">
+                          <div className="w-8 h-8 bg-yellow-500 rounded-full flex items-center justify-center text-white text-sm font-bold">
+                            ET
+                          </div>
+                          <div className="flex-1">
+                            <div className="flex items-center gap-2 mb-1">
+                              <span className="font-medium text-sm">Emma Thompson</span>
+                              <Badge className="bg-purple-500 text-white text-xs">Creator</Badge>
+                              <span className="text-xs text-gray-500">2:40 PM</span>
+                            </div>
+                            <div className="bg-gradient-to-r from-purple-50 to-pink-50 p-3 rounded-lg border-2 border-purple-200">
+                              <p className="text-sm font-medium mb-3">Quick poll: What's your favorite fall trend? 🍂</p>
+                              <div className="space-y-2">
+                                <div className="flex items-center justify-between p-2 bg-white rounded hover:bg-gray-50 cursor-pointer">
+                                  <span className="text-sm">Oversized blazers</span>
+                                  <span className="text-xs text-gray-500">45%</span>
+                                </div>
+                                <div className="flex items-center justify-between p-2 bg-white rounded hover:bg-gray-50 cursor-pointer">
+                                  <span className="text-sm">Chunky knits</span>
+                                  <span className="text-xs text-gray-500">35%</span>
+                                </div>
+                                <div className="flex items-center justify-between p-2 bg-white rounded hover:bg-gray-50 cursor-pointer">
+                                  <span className="text-sm">Statement boots</span>
+                                  <span className="text-xs text-gray-500">20%</span>
+                                </div>
+                              </div>
+                              <p className="text-xs text-gray-500 mt-2">89 votes • Poll ends in 2 hours</p>
+                            </div>
                           </div>
                         </div>
                       </div>
                     </div>
-                    <div className="flex gap-2">
-                      <Input 
-                        placeholder="Type your message..." 
-                        className="flex-1 border-2 border-black"
-                      />
-                      <Button className="bg-blue-600 hover:bg-blue-700 text-white">
-                        <Send className="h-4 w-4" />
-                      </Button>
+                    {/* Enhanced Chat Input */}
+                    <div className="space-y-3">
+                      <div className="flex gap-2">
+                        <Input 
+                          placeholder="Share your thoughts with the community..." 
+                          className="flex-1 border-2 border-black focus:border-blue-500"
+                        />
+                        <Button className="bg-blue-600 hover:bg-blue-700 text-white">
+                          <Send className="h-4 w-4" />
+                        </Button>
+                      </div>
+                      
+                      {/* Quick Actions Row */}
+                      <div className="flex items-center justify-between">
+                        <div className="flex gap-2">
+                          <Button size="sm" variant="outline" className="border-black">
+                            <Camera className="h-3 w-3 mr-1" />
+                            Photo
+                          </Button>
+                          <Button size="sm" variant="outline" className="border-black">
+                            <Mic className="h-3 w-3 mr-1" />
+                            Voice
+                          </Button>
+                          <Button size="sm" variant="outline" className="border-black">
+                            <BarChart3 className="h-3 w-3 mr-1" />
+                            Poll
+                          </Button>
+                          <Button size="sm" variant="outline" className="border-black">
+                            <Gift className="h-3 w-3 mr-1" />
+                            Gift
+                          </Button>
+                        </div>
+                        
+                        {/* Quick Emoji Reactions */}
+                        <div className="flex gap-1">
+                          <Button size="sm" variant="ghost" className="hover:bg-red-50">
+                            ❤️
+                          </Button>
+                          <Button size="sm" variant="ghost" className="hover:bg-yellow-50">
+                            😍
+                          </Button>
+                          <Button size="sm" variant="ghost" className="hover:bg-blue-50">
+                            🔥
+                          </Button>
+                          <Button size="sm" variant="ghost" className="hover:bg-green-50">
+                            👏
+                          </Button>
+                          <Button size="sm" variant="ghost" className="hover:bg-purple-50">
+                            ✨
+                          </Button>
+                        </div>
+                      </div>
                     </div>
                   </CardContent>
                 </Card>
@@ -1214,6 +1364,32 @@ export default function MyCreatorProfile() {
             </CardContent>
           </Card>
 
+          {/* Live Social Features */}
+          <Card className="bg-gradient-to-r from-purple-50 to-pink-50 border-2 border-black hover:shadow-xl">
+            <CardHeader className="pb-4">
+              <CardTitle className="text-lg font-bold flex items-center">
+                <Radio className="h-5 w-5 mr-2 text-red-500" />
+                Go Live & Engage
+              </CardTitle>
+            </CardHeader>
+            <CardContent>
+              <div className="space-y-3">
+                <Button onClick={handleGoLive} className="w-full justify-start bg-red-500 hover:bg-red-600 text-white">
+                  <Radio className="h-4 w-4 mr-2" />
+                  Start Live Stream
+                </Button>
+                <Button onClick={() => handleButtonClick("Create Poll")} variant="outline" className="w-full justify-start border-black">
+                  <BarChart3 className="h-4 w-4 mr-2" />
+                  Create Poll
+                </Button>
+                <Button onClick={() => handleButtonClick("Q&A Session")} variant="outline" className="w-full justify-start border-black">
+                  <MessageSquare className="h-4 w-4 mr-2" />
+                  Host Q&A
+                </Button>
+              </div>
+            </CardContent>
+          </Card>
+
           {/* Quick Actions */}
           <Card className="bg-white border-2 border-black hover:shadow-xl">
             <CardHeader className="pb-4">
@@ -1232,6 +1408,75 @@ export default function MyCreatorProfile() {
                 <Button onClick={() => handleButtonClick("Settings")} variant="outline" className="w-full justify-start border-black">
                   <Settings className="h-4 w-4 mr-2" />
                   Settings
+                </Button>
+              </div>
+            </CardContent>
+          </Card>
+
+          {/* Story Highlights */}
+          <Card className="bg-white border-2 border-black hover:shadow-xl">
+            <CardHeader className="pb-4">
+              <CardTitle className="text-lg font-bold flex items-center">
+                <Sparkles className="h-5 w-5 mr-2 text-yellow-500" />
+                Story Highlights
+              </CardTitle>
+            </CardHeader>
+            <CardContent>
+              <div className="flex gap-3 overflow-x-auto pb-2">
+                <div className="flex-shrink-0 text-center">
+                  <div className="w-16 h-16 rounded-full border-2 border-dashed border-gray-300 flex items-center justify-center cursor-pointer hover:border-black transition-colors">
+                    <Plus className="h-6 w-6 text-gray-400" />
+                  </div>
+                  <p className="text-xs mt-1 text-gray-600">New</p>
+                </div>
+                {["Style Tips", "BTS", "Reviews", "Outfits"].map((highlight, index) => (
+                  <div key={index} className="flex-shrink-0 text-center">
+                    <div className="w-16 h-16 rounded-full bg-gradient-to-br from-purple-400 to-pink-400 p-0.5 cursor-pointer hover:scale-105 transition-transform">
+                      <div className="w-full h-full rounded-full bg-white flex items-center justify-center">
+                        <Sparkles className="h-6 w-6 text-purple-500" />
+                      </div>
+                    </div>
+                    <p className="text-xs mt-1 text-gray-600">{highlight}</p>
+                  </div>
+                ))}
+              </div>
+            </CardContent>
+          </Card>
+
+          {/* Real-time Engagement */}
+          <Card className="bg-white border-2 border-black hover:shadow-xl">
+            <CardHeader className="pb-4">
+              <CardTitle className="text-lg font-bold flex items-center">
+                <Activity className="h-5 w-5 mr-2 text-green-500" />
+                Live Activity
+              </CardTitle>
+            </CardHeader>
+            <CardContent>
+              <div className="space-y-3">
+                <div className="flex items-center justify-between p-3 bg-green-50 rounded-lg border border-green-200">
+                  <div className="flex items-center">
+                    <div className="w-2 h-2 bg-green-500 rounded-full animate-pulse mr-2"></div>
+                    <span className="text-sm font-medium">12 viewers online</span>
+                  </div>
+                  <Badge variant="secondary" className="bg-green-100 text-green-800">Live</Badge>
+                </div>
+                <div className="space-y-2">
+                  <div className="flex items-center justify-between text-sm">
+                    <span className="text-gray-600">New followers today</span>
+                    <span className="font-bold text-green-600">+24</span>
+                  </div>
+                  <div className="flex items-center justify-between text-sm">
+                    <span className="text-gray-600">Comments pending</span>
+                    <span className="font-bold text-blue-600">8</span>
+                  </div>
+                  <div className="flex items-center justify-between text-sm">
+                    <span className="text-gray-600">DMs to respond</span>
+                    <span className="font-bold text-purple-600">3</span>
+                  </div>
+                </div>
+                <Button variant="outline" className="w-full border-black" onClick={() => handleButtonClick("View Messages")}>
+                  <Bell className="h-4 w-4 mr-2" />
+                  Respond to Fans
                 </Button>
               </div>
             </CardContent>
