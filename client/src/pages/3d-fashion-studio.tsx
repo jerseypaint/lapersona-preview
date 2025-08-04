@@ -96,6 +96,9 @@ export default function ThreeDFashionStudio() {
   const [showRenderingDetails, setShowRenderingDetails] = useState(false);
   const [show360Details, setShow360Details] = useState(false);
   const [showBatchDetails, setShowBatchDetails] = useState(false);
+  const [showManufacturingDetails, setShowManufacturingDetails] = useState(false);
+  const [showCostAnalysisDetails, setShowCostAnalysisDetails] = useState(false);
+  const [showLaunchStoreDetails, setShowLaunchStoreDetails] = useState(false);
 
   // Enhanced button handlers
   const handleRender = (quality: string) => {
@@ -1795,35 +1798,484 @@ export default function ThreeDFashionStudio() {
               <CardContent className="p-4">
                 <div className="space-y-3">
                   <div 
-                    className="w-full bg-black text-white hover:bg-gray-800 px-4 py-3 rounded-md text-sm font-medium cursor-pointer flex items-center justify-center"
-                    onClick={() => toast({
-                      title: "LAPERSONA Manufacturing Connect",
-                      description: "Connecting directly with verified manufacturers and suppliers worldwide. Automated quote requests, quality certifications, production timelines, and cost optimization for your 3D designs with real-time availability updates."
-                    })}
+                    className="w-full bg-black text-white hover:bg-gray-800 px-4 py-3 rounded-md text-sm font-medium cursor-pointer flex items-center justify-center border-4 border-black transition-all"
+                    onClick={(e) => {
+                      console.log("Find Manufacturers button clicked!");
+                      e.preventDefault();
+                      setShowManufacturingDetails(!showManufacturingDetails);
+                    }}
                   >
                     <Settings className="h-4 w-4 mr-2" />
                     Find Manufacturers
                   </div>
+                  
+                  {/* Manufacturing Details Panel */}
+                  {showManufacturingDetails && (
+                    <div className="mt-4 p-6 border-4 border-blue-400 rounded-lg bg-blue-50 shadow-2xl">
+                      <div className="flex justify-between items-center mb-4">
+                        <h3 className="text-xl font-bold text-black">🏭 LAPERSONA Manufacturing Connect</h3>
+                        <button 
+                          onClick={() => setShowManufacturingDetails(false)}
+                          className="p-2 hover:bg-blue-100 rounded-full border border-blue-400"
+                        >
+                          <X className="h-5 w-5" />
+                        </button>
+                      </div>
+                      <p className="text-sm text-gray-700 mb-6">
+                        Connect with verified manufacturers worldwide. Get automated quotes, quality certifications, and production timelines for your designs.
+                      </p>
+                      
+                      <div className="grid md:grid-cols-2 gap-6">
+                        {/* Manufacturing Requirements */}
+                        <div className="space-y-4">
+                          <h4 className="font-semibold text-black mb-3">Manufacturing Requirements</h4>
+                          <div className="space-y-3">
+                            <div className="p-3 border border-blue-300 rounded-lg bg-white">
+                              <label className="block text-sm font-medium mb-1">Production Type</label>
+                              <select className="w-full p-2 border border-gray-200 rounded text-sm">
+                                <option>Cut & Sew Manufacturing</option>
+                                <option>3D Printing Services</option>
+                                <option>Knitting & Weaving</option>
+                                <option>Leather Goods Production</option>
+                                <option>Accessories Manufacturing</option>
+                                <option>Footwear Production</option>
+                              </select>
+                            </div>
+                            <div className="p-3 border border-blue-300 rounded-lg bg-white">
+                              <label className="block text-sm font-medium mb-1">Minimum Order Quantity</label>
+                              <select className="w-full p-2 border border-gray-200 rounded text-sm">
+                                <option>50-100 units</option>
+                                <option>100-500 units</option>
+                                <option>500-1000 units</option>
+                                <option>1000+ units</option>
+                                <option>Custom MOQ</option>
+                              </select>
+                            </div>
+                            <div className="p-3 border border-blue-300 rounded-lg bg-white">
+                              <label className="block text-sm font-medium mb-1">Production Timeline</label>
+                              <select className="w-full p-2 border border-gray-200 rounded text-sm">
+                                <option>Rush Order (2-4 weeks)</option>
+                                <option>Standard (4-8 weeks)</option>
+                                <option>Extended (8-12 weeks)</option>
+                                <option>Flexible Timeline</option>
+                              </select>
+                            </div>
+                          </div>
+                        </div>
+                        
+                        {/* Manufacturer Criteria */}
+                        <div className="space-y-4">
+                          <h4 className="font-semibold text-black mb-3">Manufacturer Criteria</h4>
+                          <div className="space-y-3">
+                            <div className="p-3 border border-blue-300 rounded-lg bg-white">
+                              <label className="block text-sm font-medium mb-1">Geographic Region</label>
+                              <select className="w-full p-2 border border-gray-200 rounded text-sm">
+                                <option>Global (All Regions)</option>
+                                <option>North America</option>
+                                <option>Europe</option>
+                                <option>Asia-Pacific</option>
+                                <option>South America</option>
+                                <option>Domestic Only</option>
+                              </select>
+                            </div>
+                            <div className="p-3 border border-blue-300 rounded-lg bg-white">
+                              <label className="block text-sm font-medium mb-1">Certifications Required</label>
+                              <select className="w-full p-2 border border-gray-200 rounded text-sm">
+                                <option>ISO 9001 + OEKO-TEX</option>
+                                <option>GOTS Certified Organic</option>
+                                <option>Fair Trade Certified</option>
+                                <option>WRAP Compliance</option>
+                                <option>All Certifications</option>
+                              </select>
+                            </div>
+                            <div className="p-3 border border-blue-300 rounded-lg bg-white">
+                              <label className="block text-sm font-medium mb-1">Sustainability Level</label>
+                              <select className="w-full p-2 border border-gray-200 rounded text-sm">
+                                <option>Eco-Friendly Priority</option>
+                                <option>Carbon Neutral</option>
+                                <option>Zero Waste Certified</option>
+                                <option>Standard Practices</option>
+                              </select>
+                            </div>
+                          </div>
+                        </div>
+                      </div>
+                      
+                      <div className="mt-6 grid md:grid-cols-3 gap-4">
+                        <div className="p-3 border border-blue-300 rounded-lg bg-white">
+                          <label className="block text-sm font-medium mb-1">Budget Range</label>
+                          <select className="w-full p-2 border border-gray-200 rounded text-sm">
+                            <option>Premium ($50-100/unit)</option>
+                            <option>Mid-Range ($20-50/unit)</option>
+                            <option>Budget ($5-20/unit)</option>
+                            <option>Negotiable</option>
+                          </select>
+                        </div>
+                        <div className="p-3 border border-blue-300 rounded-lg bg-white">
+                          <label className="block text-sm font-medium mb-1">Communication</label>
+                          <select className="w-full p-2 border border-gray-200 rounded text-sm">
+                            <option>English + Local Language</option>
+                            <option>English Only</option>
+                            <option>24/7 Support Required</option>
+                            <option>Standard Business Hours</option>
+                          </select>
+                        </div>
+                        <div className="p-3 border border-blue-300 rounded-lg bg-white">
+                          <label className="block text-sm font-medium mb-1">Sample Policy</label>
+                          <select className="w-full p-2 border border-gray-200 rounded text-sm">
+                            <option>Free Samples Available</option>
+                            <option>Paid Samples ($50-200)</option>
+                            <option>Sample Fee Refundable</option>
+                            <option>No Sample Required</option>
+                          </select>
+                        </div>
+                      </div>
+                      
+                      <div className="mt-6 p-4 bg-white rounded-lg border border-blue-300">
+                        <h5 className="font-semibold mb-2">Manufacturer Matching Results:</h5>
+                        <div className="grid grid-cols-2 md:grid-cols-4 gap-4 text-sm text-gray-600">
+                          <div><strong>Verified Partners:</strong> 247 manufacturers</div>
+                          <div><strong>Average Quote Time:</strong> 24-48 hours</div>
+                          <div><strong>Success Rate:</strong> 94% match rate</div>
+                          <div><strong>Avg. Cost Savings:</strong> 15-25%</div>
+                        </div>
+                        <div className="mt-3 p-2 bg-blue-100 rounded text-xs text-gray-600">
+                          <strong>AI Matching:</strong> Our system analyzes 50+ factors to match you with the perfect manufacturing partners based on your specific requirements.
+                        </div>
+                      </div>
+                      
+                      <div className="mt-6 flex gap-3">
+                        <Button className="flex-1 bg-blue-600 text-white hover:bg-blue-700">
+                          Find Manufacturers
+                        </Button>
+                        <Button variant="outline" className="flex-1 border-blue-400 text-blue-600 hover:bg-blue-50">
+                          View Sample Portfolio
+                        </Button>
+                        <Button variant="outline" className="px-6 border-blue-400 text-blue-600 hover:bg-blue-50">
+                          Save Search
+                        </Button>
+                      </div>
+                    </div>
+                  )}
                   <div 
-                    className="w-full px-4 py-3 border border-gray-300 rounded-md text-sm font-medium text-gray-700 bg-white hover:bg-gray-50 cursor-pointer flex items-center justify-center"
-                    onClick={() => toast({
-                      title: "LAPERSONA Price Analytics",
-                      description: "Comprehensive cost analysis including material expenses, manufacturing costs, shipping logistics, and recommended retail pricing with profit margin optimization and competitive market positioning."
-                    })}
+                    className="w-full px-4 py-3 border-2 border-gray-300 rounded-md text-sm font-medium text-gray-700 bg-white hover:bg-gray-50 cursor-pointer flex items-center justify-center transition-all"
+                    onClick={(e) => {
+                      console.log("Cost Analysis button clicked!");
+                      e.preventDefault();
+                      setShowCostAnalysisDetails(!showCostAnalysisDetails);
+                    }}
                   >
                     <DollarSign className="h-4 w-4 mr-2" />
                     Cost Analysis
                   </div>
+                  
+                  {/* Cost Analysis Details Panel */}
+                  {showCostAnalysisDetails && (
+                    <div className="mt-4 p-6 border-4 border-yellow-400 rounded-lg bg-yellow-50 shadow-2xl">
+                      <div className="flex justify-between items-center mb-4">
+                        <h3 className="text-xl font-bold text-black">💰 LAPERSONA Price Analytics</h3>
+                        <button 
+                          onClick={() => setShowCostAnalysisDetails(false)}
+                          className="p-2 hover:bg-yellow-100 rounded-full border border-yellow-400"
+                        >
+                          <X className="h-5 w-5" />
+                        </button>
+                      </div>
+                      <p className="text-sm text-gray-700 mb-6">
+                        Comprehensive cost analysis with material expenses, manufacturing costs, shipping logistics, and profit margin optimization.
+                      </p>
+                      
+                      <div className="grid md:grid-cols-2 gap-6">
+                        {/* Cost Breakdown */}
+                        <div className="space-y-4">
+                          <h4 className="font-semibold text-black mb-3">Cost Breakdown</h4>
+                          <div className="space-y-3">
+                            <div className="p-3 border border-yellow-300 rounded-lg bg-white">
+                              <label className="block text-sm font-medium mb-1">Material Costs</label>
+                              <select className="w-full p-2 border border-gray-200 rounded text-sm">
+                                <option>Detailed Material Analysis</option>
+                                <option>Fabric Cost per Yard</option>
+                                <option>Trim & Hardware Costs</option>
+                                <option>Sustainable Material Premium</option>
+                                <option>Bulk Purchase Discounts</option>
+                              </select>
+                            </div>
+                            <div className="p-3 border border-yellow-300 rounded-lg bg-white">
+                              <label className="block text-sm font-medium mb-1">Manufacturing Costs</label>
+                              <select className="w-full p-2 border border-gray-200 rounded text-sm">
+                                <option>Labor Cost Analysis</option>
+                                <option>Production Time Estimation</option>
+                                <option>Equipment & Overhead</option>
+                                <option>Quality Control Costs</option>
+                                <option>Regional Cost Variations</option>
+                              </select>
+                            </div>
+                            <div className="p-3 border border-yellow-300 rounded-lg bg-white">
+                              <label className="block text-sm font-medium mb-1">Logistics & Shipping</label>
+                              <select className="w-full p-2 border border-gray-200 rounded text-sm">
+                                <option>Global Shipping Analysis</option>
+                                <option>Packaging & Handling</option>
+                                <option>Customs & Duties</option>
+                                <option>Express vs Standard</option>
+                                <option>Carbon Offset Costs</option>
+                              </select>
+                            </div>
+                          </div>
+                        </div>
+                        
+                        {/* Pricing Strategy */}
+                        <div className="space-y-4">
+                          <h4 className="font-semibold text-black mb-3">Pricing Strategy</h4>
+                          <div className="space-y-3">
+                            <div className="p-3 border border-yellow-300 rounded-lg bg-white">
+                              <label className="block text-sm font-medium mb-1">Target Profit Margin</label>
+                              <select className="w-full p-2 border border-gray-200 rounded text-sm">
+                                <option>Premium Brand (60-80%)</option>
+                                <option>Mid-Market (40-60%)</option>
+                                <option>Competitive (20-40%)</option>
+                                <option>Volume-Based (10-20%)</option>
+                                <option>Custom Margin</option>
+                              </select>
+                            </div>
+                            <div className="p-3 border border-yellow-300 rounded-lg bg-white">
+                              <label className="block text-sm font-medium mb-1">Market Positioning</label>
+                              <select className="w-full p-2 border border-gray-200 rounded text-sm">
+                                <option>Luxury Premium</option>
+                                <option>Designer Contemporary</option>
+                                <option>Accessible Luxury</option>
+                                <option>Mass Market</option>
+                                <option>Direct-to-Consumer</option>
+                              </select>
+                            </div>
+                            <div className="p-3 border border-yellow-300 rounded-lg bg-white">
+                              <label className="block text-sm font-medium mb-1">Competitive Analysis</label>
+                              <select className="w-full p-2 border border-gray-200 rounded text-sm">
+                                <option>Comprehensive Market Scan</option>
+                                <option>Similar Product Analysis</option>
+                                <option>Brand Positioning Map</option>
+                                <option>Price Point Comparison</option>
+                                <option>Value Proposition Analysis</option>
+                              </select>
+                            </div>
+                          </div>
+                        </div>
+                      </div>
+                      
+                      <div className="mt-6 grid md:grid-cols-3 gap-4">
+                        <div className="p-3 border border-yellow-300 rounded-lg bg-white">
+                          <label className="block text-sm font-medium mb-1">Sales Channel</label>
+                          <select className="w-full p-2 border border-gray-200 rounded text-sm">
+                            <option>Multi-Channel Analysis</option>
+                            <option>Direct-to-Consumer Only</option>
+                            <option>Wholesale Distribution</option>
+                            <option>Retail Partnership</option>
+                          </select>
+                        </div>
+                        <div className="p-3 border border-yellow-300 rounded-lg bg-white">
+                          <label className="block text-sm font-medium mb-1">Volume Forecasting</label>
+                          <select className="w-full p-2 border border-gray-200 rounded text-sm">
+                            <option>Conservative (100-500 units)</option>
+                            <option>Moderate (500-2000 units)</option>
+                            <option>Aggressive (2000+ units)</option>
+                            <option>Data-Driven Model</option>
+                          </select>
+                        </div>
+                        <div className="p-3 border border-yellow-300 rounded-lg bg-white">
+                          <label className="block text-sm font-medium mb-1">Currency & Region</label>
+                          <select className="w-full p-2 border border-gray-200 rounded text-sm">
+                            <option>USD - North America</option>
+                            <option>EUR - Europe</option>
+                            <option>GBP - United Kingdom</option>
+                            <option>Multi-Currency Analysis</option>
+                          </select>
+                        </div>
+                      </div>
+                      
+                      <div className="mt-6 p-4 bg-white rounded-lg border border-yellow-300">
+                        <h5 className="font-semibold mb-2">Estimated Pricing Analysis:</h5>
+                        <div className="grid grid-cols-2 md:grid-cols-4 gap-4 text-sm text-gray-600">
+                          <div><strong>Total Cost:</strong> $47.50/unit</div>
+                          <div><strong>Recommended Price:</strong> $120-140</div>
+                          <div><strong>Profit Margin:</strong> 62-68%</div>
+                          <div><strong>Break-even Volume:</strong> 285 units</div>
+                        </div>
+                        <div className="mt-3 p-2 bg-yellow-100 rounded text-xs text-gray-600">
+                          <strong>Market Intelligence:</strong> Based on 500+ similar products, current market trends, and regional pricing variations. Updated every 24 hours.
+                        </div>
+                      </div>
+                      
+                      <div className="mt-6 flex gap-3">
+                        <Button className="flex-1 bg-yellow-600 text-white hover:bg-yellow-700">
+                          Generate Full Report
+                        </Button>
+                        <Button variant="outline" className="flex-1 border-yellow-400 text-yellow-600 hover:bg-yellow-50">
+                          Export Analysis
+                        </Button>
+                        <Button variant="outline" className="px-6 border-yellow-400 text-yellow-600 hover:bg-yellow-50">
+                          Save Template
+                        </Button>
+                      </div>
+                    </div>
+                  )}
                   <div 
-                    className="w-full px-4 py-3 border border-gray-300 rounded-md text-sm font-medium text-gray-700 bg-white hover:bg-gray-50 cursor-pointer flex items-center justify-center"
-                    onClick={() => toast({
-                      title: "LAPERSONA Direct-to-Consumer Platform",
-                      description: "Launch your designs directly to consumers with integrated e-commerce platform, inventory management, customer analytics, and automated fulfillment. Complete brand management with customizable storefronts."
-                    })}
+                    className="w-full px-4 py-3 border-2 border-gray-300 rounded-md text-sm font-medium text-gray-700 bg-white hover:bg-gray-50 cursor-pointer flex items-center justify-center transition-all"
+                    onClick={(e) => {
+                      console.log("Launch Store button clicked!");
+                      e.preventDefault();
+                      setShowLaunchStoreDetails(!showLaunchStoreDetails);
+                    }}
                   >
                     <Globe className="h-4 w-4 mr-2" />
                     Launch Store
                   </div>
+                  
+                  {/* Launch Store Details Panel */}
+                  {showLaunchStoreDetails && (
+                    <div className="mt-4 p-6 border-4 border-indigo-400 rounded-lg bg-indigo-50 shadow-2xl">
+                      <div className="flex justify-between items-center mb-4">
+                        <h3 className="text-xl font-bold text-black">🏪 LAPERSONA Direct-to-Consumer Platform</h3>
+                        <button 
+                          onClick={() => setShowLaunchStoreDetails(false)}
+                          className="p-2 hover:bg-indigo-100 rounded-full border border-indigo-400"
+                        >
+                          <X className="h-5 w-5" />
+                        </button>
+                      </div>
+                      <p className="text-sm text-gray-700 mb-6">
+                        Launch your designs directly to consumers with integrated e-commerce, inventory management, customer analytics, and automated fulfillment.
+                      </p>
+                      
+                      <div className="grid md:grid-cols-2 gap-6">
+                        {/* Store Configuration */}
+                        <div className="space-y-4">
+                          <h4 className="font-semibold text-black mb-3">Store Configuration</h4>
+                          <div className="space-y-3">
+                            <div className="p-3 border border-indigo-300 rounded-lg bg-white">
+                              <label className="block text-sm font-medium mb-1">Platform Type</label>
+                              <select className="w-full p-2 border border-gray-200 rounded text-sm">
+                                <option>Full E-commerce Store</option>
+                                <option>Product Showcase + Orders</option>
+                                <option>Pre-order Campaign</option>
+                                <option>Limited Collection Drop</option>
+                                <option>Made-to-Order Platform</option>
+                              </select>
+                            </div>
+                            <div className="p-3 border border-indigo-300 rounded-lg bg-white">
+                              <label className="block text-sm font-medium mb-1">Brand Identity</label>
+                              <select className="w-full p-2 border border-gray-200 rounded text-sm">
+                                <option>Custom Brand Design</option>
+                                <option>Minimalist Template</option>
+                                <option>Luxury Fashion Theme</option>
+                                <option>Contemporary Style</option>
+                                <option>Streetwear Aesthetic</option>
+                              </select>
+                            </div>
+                            <div className="p-3 border border-indigo-300 rounded-lg bg-white">
+                              <label className="block text-sm font-medium mb-1">Domain & Hosting</label>
+                              <select className="w-full p-2 border border-gray-200 rounded text-sm">
+                                <option>Custom Domain Included</option>
+                                <option>LAPERSONA Subdomain</option>
+                                <option>Existing Domain Integration</option>
+                                <option>Multi-Domain Setup</option>
+                              </select>
+                            </div>
+                          </div>
+                        </div>
+                        
+                        {/* Business Operations */}
+                        <div className="space-y-4">
+                          <h4 className="font-semibold text-black mb-3">Business Operations</h4>
+                          <div className="space-y-3">
+                            <div className="p-3 border border-indigo-300 rounded-lg bg-white">
+                              <label className="block text-sm font-medium mb-1">Inventory Management</label>
+                              <select className="w-full p-2 border border-gray-200 rounded text-sm">
+                                <option>Auto-Sync with Production</option>
+                                <option>Manual Inventory Control</option>
+                                <option>Just-in-Time Orders</option>
+                                <option>Pre-order Management</option>
+                                <option>Dropship Integration</option>
+                              </select>
+                            </div>
+                            <div className="p-3 border border-indigo-300 rounded-lg bg-white">
+                              <label className="block text-sm font-medium mb-1">Payment Processing</label>
+                              <select className="w-full p-2 border border-gray-200 rounded text-sm">
+                                <option>Multi-Payment Gateway</option>
+                                <option>Stripe + PayPal</option>
+                                <option>Buy Now Pay Later</option>
+                                <option>Cryptocurrency Support</option>
+                                <option>Regional Payment Methods</option>
+                              </select>
+                            </div>
+                            <div className="p-3 border border-indigo-300 rounded-lg bg-white">
+                              <label className="block text-sm font-medium mb-1">Fulfillment Strategy</label>
+                              <select className="w-full p-2 border border-gray-200 rounded text-sm">
+                                <option>Automated 3PL Integration</option>
+                                <option>Self-Fulfillment</option>
+                                <option>Hybrid Model</option>
+                                <option>Global Distribution</option>
+                                <option>Local Shipping Partners</option>
+                              </select>
+                            </div>
+                          </div>
+                        </div>
+                      </div>
+                      
+                      <div className="mt-6 grid md:grid-cols-3 gap-4">
+                        <div className="p-3 border border-indigo-300 rounded-lg bg-white">
+                          <label className="block text-sm font-medium mb-1">Marketing Tools</label>
+                          <select className="w-full p-2 border border-gray-200 rounded text-sm">
+                            <option>Full Marketing Suite</option>
+                            <option>Social Media Integration</option>
+                            <option>Email Marketing</option>
+                            <option>Influencer Partnerships</option>
+                          </select>
+                        </div>
+                        <div className="p-3 border border-indigo-300 rounded-lg bg-white">
+                          <label className="block text-sm font-medium mb-1">Analytics & Insights</label>
+                          <select className="w-full p-2 border border-gray-200 rounded text-sm">
+                            <option>Advanced Analytics</option>
+                            <option>Customer Behavior</option>
+                            <option>Sales Performance</option>
+                            <option>Market Intelligence</option>
+                          </select>
+                        </div>
+                        <div className="p-3 border border-indigo-300 rounded-lg bg-white">
+                          <label className="block text-sm font-medium mb-1">Customer Support</label>
+                          <select className="w-full p-2 border border-gray-200 rounded text-sm">
+                            <option>24/7 Live Chat</option>
+                            <option>AI-Powered Support</option>
+                            <option>Email & Phone</option>
+                            <option>Self-Service Portal</option>
+                          </select>
+                        </div>
+                      </div>
+                      
+                      <div className="mt-6 p-4 bg-white rounded-lg border border-indigo-300">
+                        <h5 className="font-semibold mb-2">Store Launch Estimates:</h5>
+                        <div className="grid grid-cols-2 md:grid-cols-4 gap-4 text-sm text-gray-600">
+                          <div><strong>Setup Time:</strong> 3-5 business days</div>
+                          <div><strong>Monthly Cost:</strong> $149-399/month</div>
+                          <div><strong>Transaction Fee:</strong> 2.9% + $0.30</div>
+                          <div><strong>Break-even:</strong> ~45 sales/month</div>
+                        </div>
+                        <div className="mt-3 p-2 bg-indigo-100 rounded text-xs text-gray-600">
+                          <strong>White Glove Service:</strong> Our team handles the complete setup including design customization, product uploads, payment configuration, and testing.
+                        </div>
+                      </div>
+                      
+                      <div className="mt-6 flex gap-3">
+                        <Button className="flex-1 bg-indigo-600 text-white hover:bg-indigo-700">
+                          Launch Store Now
+                        </Button>
+                        <Button variant="outline" className="flex-1 border-indigo-400 text-indigo-600 hover:bg-indigo-50">
+                          Preview Themes
+                        </Button>
+                        <Button variant="outline" className="px-6 border-indigo-400 text-indigo-600 hover:bg-indigo-50">
+                          Get Quote
+                        </Button>
+                      </div>
+                    </div>
+                  )}
                 </div>
               </CardContent>
             </Card>
