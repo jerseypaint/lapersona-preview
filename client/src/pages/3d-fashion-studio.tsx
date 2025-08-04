@@ -90,6 +90,7 @@ export default function ThreeDFashionStudio() {
   const [activeTab, setActiveTab] = useState("materials");
   const [collaborators, setCollaborators] = useState(3);
   const [projectSaved, setProjectSaved] = useState(true);
+  const [showDesignOptions, setShowDesignOptions] = useState(false);
 
   // Enhanced button handlers
   const handleRender = (quality: string) => {
@@ -681,10 +682,7 @@ export default function ThreeDFashionStudio() {
                     onMouseDown={(e) => {
                       console.log("Generate Designs button clicked!");
                       e.preventDefault();
-                      toast({
-                        title: "LAPERSONA AI Fashion Generator",
-                        description: "Activating advanced AI design system with comprehensive trend analysis, color harmony prediction, silhouette optimization, and market viability assessment. Generating 12 unique design variations with detailed technical specifications, manufacturing considerations, size grading, fabric recommendations, and cost analysis. Design options include: seasonal collections, capsule wardrobes, sustainable fashion lines, luxury accessories, streetwear concepts, formal wear, activewear, and custom couture pieces with complete style guides and production blueprints."
-                      });
+                      setShowDesignOptions(!showDesignOptions);
                     }}
                     role="button"
                     tabIndex={0}
@@ -692,16 +690,80 @@ export default function ThreeDFashionStudio() {
                       if (e.key === 'Enter' || e.key === ' ') {
                         e.preventDefault();
                         console.log("Generate Designs keyboard activated!");
-                        toast({
-                          title: "LAPERSONA AI Fashion Generator",
-                          description: "Activating advanced AI design system with comprehensive trend analysis, color harmony prediction, silhouette optimization, and market viability assessment. Generating 12 unique design variations with detailed technical specifications, manufacturing considerations, size grading, fabric recommendations, and cost analysis. Design options include: seasonal collections, capsule wardrobes, sustainable fashion lines, luxury accessories, streetwear concepts, formal wear, activewear, and custom couture pieces with complete style guides and production blueprints."
-                        });
+                        setShowDesignOptions(!showDesignOptions);
                       }
                     }}
                   >
                     <Sparkles className="h-4 w-4 mr-2" />
                     Generate Designs
                   </div>
+                  
+                  {/* Design Generation Options Panel */}
+                  {showDesignOptions && (
+                    <div className="mt-4 p-4 border-2 border-black rounded-lg bg-white">
+                      <div className="flex justify-between items-center mb-4">
+                        <h3 className="text-lg font-bold text-black">LAPERSONA AI Fashion Generator</h3>
+                        <button 
+                          onClick={() => setShowDesignOptions(false)}
+                          className="p-1 hover:bg-gray-100 rounded"
+                        >
+                          <X className="h-4 w-4" />
+                        </button>
+                      </div>
+                      <p className="text-sm text-gray-600 mb-4">
+                        Activating advanced AI design system with comprehensive trend analysis, color harmony prediction, 
+                        silhouette optimization, and market viability assessment.
+                      </p>
+                      
+                      <div className="grid grid-cols-2 md:grid-cols-3 gap-3">
+                        <div className="p-3 border border-gray-200 rounded-lg hover:border-black hover:bg-gray-50 cursor-pointer">
+                          <div className="font-medium text-sm">Seasonal Collections</div>
+                          <div className="text-xs text-gray-500 mt-1">Spring/Summer & Fall/Winter designs</div>
+                        </div>
+                        <div className="p-3 border border-gray-200 rounded-lg hover:border-black hover:bg-gray-50 cursor-pointer">
+                          <div className="font-medium text-sm">Capsule Wardrobes</div>
+                          <div className="text-xs text-gray-500 mt-1">Essential versatile pieces</div>
+                        </div>
+                        <div className="p-3 border border-gray-200 rounded-lg hover:border-black hover:bg-gray-50 cursor-pointer">
+                          <div className="font-medium text-sm">Sustainable Fashion</div>
+                          <div className="text-xs text-gray-500 mt-1">Eco-friendly materials & processes</div>
+                        </div>
+                        <div className="p-3 border border-gray-200 rounded-lg hover:border-black hover:bg-gray-50 cursor-pointer">
+                          <div className="font-medium text-sm">Luxury Accessories</div>
+                          <div className="text-xs text-gray-500 mt-1">Premium bags, jewelry & shoes</div>
+                        </div>
+                        <div className="p-3 border border-gray-200 rounded-lg hover:border-black hover:bg-gray-50 cursor-pointer">
+                          <div className="font-medium text-sm">Streetwear Concepts</div>
+                          <div className="text-xs text-gray-500 mt-1">Urban & contemporary styles</div>
+                        </div>
+                        <div className="p-3 border border-gray-200 rounded-lg hover:border-black hover:bg-gray-50 cursor-pointer">
+                          <div className="font-medium text-sm">Formal Wear</div>
+                          <div className="text-xs text-gray-500 mt-1">Evening gowns & suits</div>
+                        </div>
+                        <div className="p-3 border border-gray-200 rounded-lg hover:border-black hover:bg-gray-50 cursor-pointer">
+                          <div className="font-medium text-sm">Activewear</div>
+                          <div className="text-xs text-gray-500 mt-1">Athletic & performance wear</div>
+                        </div>
+                        <div className="p-3 border border-gray-200 rounded-lg hover:border-black hover:bg-gray-50 cursor-pointer">
+                          <div className="font-medium text-sm">Custom Couture</div>
+                          <div className="text-xs text-gray-500 mt-1">Bespoke high-end pieces</div>
+                        </div>
+                        <div className="p-3 border border-gray-200 rounded-lg hover:border-black hover:bg-gray-50 cursor-pointer">
+                          <div className="font-medium text-sm">Technical Specifications</div>
+                          <div className="text-xs text-gray-500 mt-1">Detailed production blueprints</div>
+                        </div>
+                      </div>
+                      
+                      <div className="mt-4 flex gap-2">
+                        <Button className="flex-1 bg-black text-white hover:bg-gray-800">
+                          Generate All Variations
+                        </Button>
+                        <Button variant="outline" className="flex-1">
+                          Custom Parameters
+                        </Button>
+                      </div>
+                    </div>
+                  )}
                   <div 
                     className="w-full px-4 py-3 border border-gray-300 rounded-md text-sm font-medium text-gray-700 bg-white hover:bg-gray-50 cursor-pointer flex items-center justify-center"
                     onMouseDown={(e) => {
