@@ -35,6 +35,7 @@ export default function MyCreatorProfile() {
   const [createType, setCreateType] = useState("");
   const [showEditProfile, setShowEditProfile] = useState(false);
   const [showSettings, setShowSettings] = useState(false);
+  const [showCreateMarket, setShowCreateMarket] = useState(false);
   const [profileData, setProfileData] = useState({
     displayName: "Your Creator Profile",
     username: "@yourhandle",
@@ -533,7 +534,7 @@ export default function MyCreatorProfile() {
         {/* Main Content Tabs */}
         <div className="mt-6">
           <Tabs value={selectedTab} onValueChange={setSelectedTab} className="w-full">
-            <TabsList className="grid w-full grid-cols-8 bg-white border-2 border-black rounded-lg p-1.5 shadow-sm">
+            <TabsList className="grid w-full grid-cols-9 bg-white border-2 border-black rounded-lg p-1.5 shadow-sm">
               <TabsTrigger value="posts" className="data-[state=active]:bg-black data-[state=active]:text-white rounded-md transition-all font-medium text-sm">
                 <Video className="h-4 w-4 mr-1.5" />
                 Posts
@@ -561,6 +562,10 @@ export default function MyCreatorProfile() {
               <TabsTrigger value="chat" className="data-[state=active]:bg-black data-[state=active]:text-white rounded-md transition-all font-medium text-sm">
                 <MessageCircle className="h-4 w-4 mr-1.5" />
                 Chat
+              </TabsTrigger>
+              <TabsTrigger value="predictions" className="data-[state=active]:bg-black data-[state=active]:text-white rounded-md transition-all font-medium text-sm">
+                <TrendingUp className="h-4 w-4 mr-1.5" />
+                Predictions
               </TabsTrigger>
               <TabsTrigger value="charity" className="data-[state=active]:bg-black data-[state=active]:text-white rounded-md transition-all font-medium text-sm">
                 <HandHeart className="h-4 w-4 mr-1.5" />
@@ -1240,6 +1245,306 @@ export default function MyCreatorProfile() {
               </div>
             </TabsContent>
 
+            {/* Fashion Prediction Markets Tab */}
+            <TabsContent value="predictions">
+              <div className="space-y-6">
+                {/* Header Section */}
+                <div className="bg-gradient-to-r from-purple-500 to-pink-500 p-6 rounded-xl text-white">
+                  <div className="flex items-center justify-between">
+                    <div>
+                      <h2 className="text-2xl font-bold mb-2">Fashion Prediction Markets</h2>
+                      <p className="text-purple-100">Create markets, predict trends, and let your community bet on fashion outcomes</p>
+                    </div>
+                    <Button 
+                      onClick={() => setShowCreateMarket(true)}
+                      className="bg-white text-purple-600 hover:bg-gray-100 font-medium"
+                    >
+                      <Plus className="h-4 w-4 mr-2" />
+                      Create Market
+                    </Button>
+                  </div>
+                  
+                  {/* Quick Stats */}
+                  <div className="grid grid-cols-3 gap-4 mt-6">
+                    <div className="bg-white/10 backdrop-blur-sm rounded-lg p-4">
+                      <p className="text-lg font-bold">24</p>
+                      <p className="text-sm text-purple-100">Active Markets</p>
+                    </div>
+                    <div className="bg-white/10 backdrop-blur-sm rounded-lg p-4">
+                      <p className="text-lg font-bold">$12,450</p>
+                      <p className="text-sm text-purple-100">Total Volume</p>
+                    </div>
+                    <div className="bg-white/10 backdrop-blur-sm rounded-lg p-4">
+                      <p className="text-lg font-bold">1,284</p>
+                      <p className="text-sm text-purple-100">Participants</p>
+                    </div>
+                  </div>
+                </div>
+
+                {/* Active Markets */}
+                <div className="grid grid-cols-1 lg:grid-cols-2 gap-6">
+                  {/* Market 1 - Color Trend */}
+                  <Card className="bg-white border-2 border-black hover:shadow-lg transition-all">
+                    <CardHeader className="pb-4">
+                      <div className="flex items-start justify-between">
+                        <div>
+                          <CardTitle className="text-lg font-bold">Will Sage Green be the dominant color in Spring 2025?</CardTitle>
+                          <p className="text-sm text-gray-600 mt-1">Resolves based on fashion week analysis</p>
+                        </div>
+                        <Badge className="bg-green-100 text-green-800">Active</Badge>
+                      </div>
+                    </CardHeader>
+                    <CardContent>
+                      <div className="space-y-4">
+                        {/* Betting Options */}
+                        <div className="grid grid-cols-2 gap-3">
+                          <Button className="bg-green-500 hover:bg-green-600 text-white p-4 h-auto flex flex-col">
+                            <span className="font-bold text-lg">YES</span>
+                            <span className="text-sm opacity-90">$0.72</span>
+                            <span className="text-xs opacity-75">72% chance</span>
+                          </Button>
+                          <Button variant="outline" className="border-2 border-red-500 text-red-600 hover:bg-red-50 p-4 h-auto flex flex-col">
+                            <span className="font-bold text-lg">NO</span>
+                            <span className="text-sm">$0.28</span>
+                            <span className="text-xs opacity-75">28% chance</span>
+                          </Button>
+                        </div>
+                        
+                        {/* Market Info */}
+                        <div className="grid grid-cols-2 gap-4 text-sm">
+                          <div>
+                            <p className="text-gray-600">Volume</p>
+                            <p className="font-medium">$2,847</p>
+                          </div>
+                          <div>
+                            <p className="text-gray-600">Traders</p>
+                            <p className="font-medium">156</p>
+                          </div>
+                        </div>
+                        
+                        <div className="flex items-center justify-between text-xs text-gray-500">
+                          <span>Closes: Mar 15, 2025</span>
+                          <span>Created by Emma</span>
+                        </div>
+                      </div>
+                    </CardContent>
+                  </Card>
+
+                  {/* Market 2 - Brand Success */}
+                  <Card className="bg-white border-2 border-black hover:shadow-lg transition-all">
+                    <CardHeader className="pb-4">
+                      <div className="flex items-start justify-between">
+                        <div>
+                          <CardTitle className="text-lg font-bold">Will Jacquemus surpass 10M Instagram followers by 2025?</CardTitle>
+                          <p className="text-sm text-gray-600 mt-1">Current: 8.2M followers</p>
+                        </div>
+                        <Badge className="bg-blue-100 text-blue-800">Trending</Badge>
+                      </div>
+                    </CardHeader>
+                    <CardContent>
+                      <div className="space-y-4">
+                        <div className="grid grid-cols-2 gap-3">
+                          <Button className="bg-blue-500 hover:bg-blue-600 text-white p-4 h-auto flex flex-col">
+                            <span className="font-bold text-lg">YES</span>
+                            <span className="text-sm opacity-90">$0.63</span>
+                            <span className="text-xs opacity-75">63% chance</span>
+                          </Button>
+                          <Button variant="outline" className="border-2 border-gray-500 text-gray-600 hover:bg-gray-50 p-4 h-auto flex flex-col">
+                            <span className="font-bold text-lg">NO</span>
+                            <span className="text-sm">$0.37</span>
+                            <span className="text-xs opacity-75">37% chance</span>
+                          </Button>
+                        </div>
+                        
+                        <div className="grid grid-cols-2 gap-4 text-sm">
+                          <div>
+                            <p className="text-gray-600">Volume</p>
+                            <p className="font-medium">$4,923</p>
+                          </div>
+                          <div>
+                            <p className="text-gray-600">Traders</p>
+                            <p className="font-medium">203</p>
+                          </div>
+                        </div>
+                        
+                        <div className="flex items-center justify-between text-xs text-gray-500">
+                          <span>Closes: Dec 31, 2025</span>
+                          <span>Created by Emma</span>
+                        </div>
+                      </div>
+                    </CardContent>
+                  </Card>
+
+                  {/* Market 3 - Trend Prediction */}
+                  <Card className="bg-white border-2 border-black hover:shadow-lg transition-all">
+                    <CardHeader className="pb-4">
+                      <div className="flex items-start justify-between">
+                        <div>
+                          <CardTitle className="text-lg font-bold">Which will be the biggest fashion trend in Summer 2025?</CardTitle>
+                          <p className="text-sm text-gray-600 mt-1">Multi-choice market</p>
+                        </div>
+                        <Badge className="bg-purple-100 text-purple-800">Multi-Choice</Badge>
+                      </div>
+                    </CardHeader>
+                    <CardContent>
+                      <div className="space-y-3">
+                        <div className="grid grid-cols-1 gap-2">
+                          <Button className="bg-gradient-to-r from-pink-400 to-pink-500 text-white p-3 justify-between">
+                            <span>Crochet Everything</span>
+                            <span className="text-xs bg-white/20 px-2 py-1 rounded">42%</span>
+                          </Button>
+                          <Button variant="outline" className="border-2 border-orange-400 text-orange-600 hover:bg-orange-50 p-3 justify-between">
+                            <span>Y2K Revival</span>
+                            <span className="text-xs bg-orange-100 px-2 py-1 rounded text-orange-700">28%</span>
+                          </Button>
+                          <Button variant="outline" className="border-2 border-green-400 text-green-600 hover:bg-green-50 p-3 justify-between">
+                            <span>Sustainable Luxury</span>
+                            <span className="text-xs bg-green-100 px-2 py-1 rounded text-green-700">30%</span>
+                          </Button>
+                        </div>
+                        
+                        <div className="grid grid-cols-2 gap-4 text-sm">
+                          <div>
+                            <p className="text-gray-600">Volume</p>
+                            <p className="font-medium">$3,156</p>
+                          </div>
+                          <div>
+                            <p className="text-gray-600">Traders</p>
+                            <p className="font-medium">89</p>
+                          </div>
+                        </div>
+                        
+                        <div className="flex items-center justify-between text-xs text-gray-500">
+                          <span>Closes: Jun 1, 2025</span>
+                          <span>Created by Emma</span>
+                        </div>
+                      </div>
+                    </CardContent>
+                  </Card>
+
+                  {/* Market 4 - Celebrity Fashion */}
+                  <Card className="bg-white border-2 border-black hover:shadow-lg transition-all">
+                    <CardHeader className="pb-4">
+                      <div className="flex items-start justify-between">
+                        <div>
+                          <CardTitle className="text-lg font-bold">Will Bella Hadid wear vintage Galliano to the Met Gala 2025?</CardTitle>
+                          <p className="text-sm text-gray-600 mt-1">Based on her styling history and theme</p>
+                        </div>
+                        <Badge className="bg-yellow-100 text-yellow-800">Celebrity</Badge>
+                      </div>
+                    </CardHeader>
+                    <CardContent>
+                      <div className="space-y-4">
+                        <div className="grid grid-cols-2 gap-3">
+                          <Button className="bg-purple-500 hover:bg-purple-600 text-white p-4 h-auto flex flex-col">
+                            <span className="font-bold text-lg">YES</span>
+                            <span className="text-sm opacity-90">$0.45</span>
+                            <span className="text-xs opacity-75">45% chance</span>
+                          </Button>
+                          <Button variant="outline" className="border-2 border-purple-500 text-purple-600 hover:bg-purple-50 p-4 h-auto flex flex-col">
+                            <span className="font-bold text-lg">NO</span>
+                            <span className="text-sm">$0.55</span>
+                            <span className="text-xs opacity-75">55% chance</span>
+                          </Button>
+                        </div>
+                        
+                        <div className="grid grid-cols-2 gap-4 text-sm">
+                          <div>
+                            <p className="text-gray-600">Volume</p>
+                            <p className="font-medium">$1,834</p>
+                          </div>
+                          <div>
+                            <p className="text-gray-600">Traders</p>
+                            <p className="font-medium">67</p>
+                          </div>
+                        </div>
+                        
+                        <div className="flex items-center justify-between text-xs text-gray-500">
+                          <span>Closes: May 5, 2025</span>
+                          <span>Created by Emma</span>
+                        </div>
+                      </div>
+                    </CardContent>
+                  </Card>
+                </div>
+
+                {/* Recent Activity Feed */}
+                <Card className="bg-white border-2 border-black">
+                  <CardHeader>
+                    <CardTitle className="flex items-center gap-2">
+                      <Activity className="h-5 w-5" />
+                      Recent Market Activity
+                    </CardTitle>
+                  </CardHeader>
+                  <CardContent>
+                    <div className="space-y-4">
+                      <div className="flex items-center gap-3 p-3 bg-green-50 rounded-lg">
+                        <div className="w-2 h-2 bg-green-500 rounded-full"></div>
+                        <div className="flex-1">
+                          <p className="text-sm font-medium">@stylehunter bought 50 YES shares in "Sage Green dominance"</p>
+                          <p className="text-xs text-gray-600">2 minutes ago • $36 volume</p>
+                        </div>
+                      </div>
+                      
+                      <div className="flex items-center gap-3 p-3 bg-blue-50 rounded-lg">
+                        <div className="w-2 h-2 bg-blue-500 rounded-full"></div>
+                        <div className="flex-1">
+                          <p className="text-sm font-medium">@trendwatcher sold 25 NO shares in "Jacquemus 10M followers"</p>
+                          <p className="text-xs text-gray-600">5 minutes ago • $18 volume</p>
+                        </div>
+                      </div>
+                      
+                      <div className="flex items-center gap-3 p-3 bg-purple-50 rounded-lg">
+                        <div className="w-2 h-2 bg-purple-500 rounded-full"></div>
+                        <div className="flex-1">
+                          <p className="text-sm font-medium">@fashionista created new market "Will Olivia Rodrigo influence Gen Z fashion in 2025?"</p>
+                          <p className="text-xs text-gray-600">12 minutes ago</p>
+                        </div>
+                      </div>
+                      
+                      <div className="flex items-center gap-3 p-3 bg-yellow-50 rounded-lg">
+                        <div className="w-2 h-2 bg-yellow-500 rounded-full"></div>
+                        <div className="flex-1">
+                          <p className="text-sm font-medium">Market "Crochet trend dominance" reached $1,000 volume milestone</p>
+                          <p className="text-xs text-gray-600">18 minutes ago</p>
+                        </div>
+                      </div>
+                    </div>
+                  </CardContent>
+                </Card>
+
+                {/* Your Performance */}
+                <Card className="bg-gradient-to-r from-gray-900 to-black text-white border-2 border-black">
+                  <CardHeader>
+                    <CardTitle className="flex items-center gap-2">
+                      <Trophy className="h-5 w-5 text-yellow-400" />
+                      Your Prediction Performance
+                    </CardTitle>
+                  </CardHeader>
+                  <CardContent>
+                    <div className="grid grid-cols-4 gap-4 text-center">
+                      <div>
+                        <p className="text-2xl font-bold text-yellow-400">87%</p>
+                        <p className="text-xs text-gray-300">Win Rate</p>
+                      </div>
+                      <div>
+                        <p className="text-2xl font-bold text-green-400">+$2,847</p>
+                        <p className="text-xs text-gray-300">Total Profit</p>
+                      </div>
+                      <div>
+                        <p className="text-2xl font-bold text-blue-400">24</p>
+                        <p className="text-xs text-gray-300">Markets Created</p>
+                      </div>
+                      <div>
+                        <p className="text-2xl font-bold text-purple-400">156</p>
+                        <p className="text-xs text-gray-300">Total Trades</p>
+                      </div>
+                    </div>
+                  </CardContent>
+                </Card>
+              </div>
+            </TabsContent>
+
             {/* Charity Tab */}
             <TabsContent value="charity">
               <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
@@ -1584,6 +1889,106 @@ export default function MyCreatorProfile() {
                 className="bg-black hover:bg-gray-800 text-white"
               >
                 Save Changes
+              </Button>
+            </div>
+          </div>
+        </DialogContent>
+      </Dialog>
+
+      {/* Create Market Dialog */}
+      <Dialog open={showCreateMarket} onOpenChange={setShowCreateMarket}>
+        <DialogContent className="bg-white text-black border-2 border-black max-w-2xl">
+          <DialogHeader>
+            <DialogTitle className="text-2xl flex items-center">
+              <TrendingUp className="h-6 w-6 mr-2 text-purple-600" />
+              Create Prediction Market
+            </DialogTitle>
+          </DialogHeader>
+          <div className="mt-6 space-y-6">
+            <div>
+              <Label className="text-base font-medium">Market Question</Label>
+              <Input 
+                className="bg-white border-2 border-black text-black mt-2" 
+                placeholder="e.g., Will Dior dominate Paris Fashion Week 2025?" 
+              />
+              <p className="text-xs text-gray-500 mt-1">Ask a clear, specific question that can be resolved objectively</p>
+            </div>
+            
+            <div>
+              <Label className="text-base font-medium">Market Type</Label>
+              <div className="grid grid-cols-2 gap-3 mt-2">
+                <Button variant="outline" className="border-2 border-purple-500 text-purple-600 h-auto p-4 flex flex-col items-start">
+                  <span className="font-bold">Yes/No Market</span>
+                  <span className="text-xs text-gray-600 mt-1">Binary outcome prediction</span>
+                </Button>
+                <Button variant="outline" className="border-2 border-black h-auto p-4 flex flex-col items-start">
+                  <span className="font-bold">Multi-Choice</span>
+                  <span className="text-xs text-gray-600 mt-1">Multiple possible outcomes</span>
+                </Button>
+              </div>
+            </div>
+
+            <div>
+              <Label className="text-base font-medium">Category</Label>
+              <div className="grid grid-cols-3 gap-2 mt-2">
+                <Button variant="outline" size="sm" className="border-black">Fashion Trends</Button>
+                <Button variant="outline" size="sm" className="border-black">Celebrity Style</Button>
+                <Button variant="outline" size="sm" className="border-black">Brand Success</Button>
+                <Button variant="outline" size="sm" className="border-black">Color Trends</Button>
+                <Button variant="outline" size="sm" className="border-black">Runway Shows</Button>
+                <Button variant="outline" size="sm" className="border-black">Social Media</Button>
+              </div>
+            </div>
+
+            <div>
+              <Label className="text-base font-medium">Market Description</Label>
+              <Textarea
+                placeholder="Provide context and resolution criteria for your market..."
+                className="bg-white border-2 border-black text-black mt-2"
+                rows={3}
+              />
+            </div>
+
+            <div className="grid grid-cols-2 gap-4">
+              <div>
+                <Label className="text-base font-medium">Close Date</Label>
+                <Input 
+                  type="date"
+                  className="bg-white border-2 border-black text-black mt-2" 
+                />
+              </div>
+              <div>
+                <Label className="text-base font-medium">Initial Liquidity</Label>
+                <Input 
+                  type="number"
+                  placeholder="100"
+                  className="bg-white border-2 border-black text-black mt-2" 
+                />
+                <p className="text-xs text-gray-500 mt-1">Your tokens to seed the market</p>
+              </div>
+            </div>
+
+            <div className="bg-gradient-to-r from-purple-50 to-pink-50 p-4 rounded-lg border-2 border-purple-200">
+              <h4 className="font-medium text-purple-800 mb-2">Market Preview</h4>
+              <p className="text-sm text-purple-700">Your followers will be able to bet on the outcome using their tokens. You earn a small fee from all trades.</p>
+            </div>
+
+            <div className="flex justify-end gap-2 mt-6">
+              <Button variant="outline" onClick={() => setShowCreateMarket(false)} className="border-2 border-black">
+                Cancel
+              </Button>
+              <Button 
+                onClick={() => {
+                  toast({
+                    title: "Market Created! 🎯",
+                    description: "Your prediction market is now live for your community.",
+                  });
+                  setShowCreateMarket(false);
+                }}
+                className="bg-gradient-to-r from-purple-500 to-pink-500 hover:from-purple-600 hover:to-pink-600 text-white"
+              >
+                <TrendingUp className="h-4 w-4 mr-2" />
+                Create Market
               </Button>
             </div>
           </div>
