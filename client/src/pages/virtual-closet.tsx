@@ -408,7 +408,7 @@ export default function VirtualCloset() {
             <div className="flex gap-2">
               <Button 
                 variant="outline" 
-                className="border-white text-white hover:bg-white hover:text-black"
+                className="border-2 border-white bg-transparent text-white hover:bg-white hover:text-black font-medium"
                 onClick={() => toast({ title: "Sophia AI", description: "AI styling assistant activated. Analyzing your wardrobe..." })}
               >
                 <Sparkles className="h-4 w-4 mr-2" />
@@ -416,7 +416,7 @@ export default function VirtualCloset() {
               </Button>
               <Button 
                 variant="outline" 
-                className="border-white text-white hover:bg-white hover:text-black"
+                className="border-2 border-white bg-transparent text-white hover:bg-white hover:text-black font-medium"
                 onClick={() => toast({ title: "Export Data", description: "Generating comprehensive wardrobe report..." })}
               >
                 <Download className="h-4 w-4 mr-2" />
