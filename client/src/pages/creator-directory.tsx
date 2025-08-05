@@ -55,7 +55,7 @@ export default function CreatorDirectory() {
   });
 
   return (
-    <div className="min-h-screen bg-gray-50 pt-6 pb-12">
+    <div className="min-h-screen bg-white pt-6 pb-12">
       <div className="container mx-auto px-4">
         {/* Header */}
         <div className="mb-8">
@@ -65,54 +65,54 @@ export default function CreatorDirectory() {
 
         {/* Stats Bar */}
         <div className="grid grid-cols-1 md:grid-cols-4 gap-4 mb-8">
-          <Card className="bg-gradient-to-br from-purple-500 to-pink-500 text-white border-0">
+          <Card className="bg-white border-2 border-black">
             <CardContent className="p-4">
               <div className="flex items-center justify-between">
                 <div>
-                  <p className="text-sm opacity-90">Total Creators</p>
-                  <p className="text-2xl font-bold">{creators.length}</p>
+                  <p className="text-sm text-gray-600">Total Creators</p>
+                  <p className="text-2xl font-bold text-black">{creators.length}</p>
                 </div>
-                <Users className="h-8 w-8 opacity-80" />
+                <Users className="h-8 w-8 text-black" />
               </div>
             </CardContent>
           </Card>
-          <Card className="bg-gradient-to-br from-blue-500 to-cyan-500 text-white border-0">
+          <Card className="bg-white border-2 border-black">
             <CardContent className="p-4">
               <div className="flex items-center justify-between">
                 <div>
-                  <p className="text-sm opacity-90">Verified Creators</p>
-                  <p className="text-2xl font-bold">{creators.filter(c => c.verified).length}</p>
+                  <p className="text-sm text-gray-600">Verified Creators</p>
+                  <p className="text-2xl font-bold text-black">{creators.filter(c => c.verified).length}</p>
                 </div>
-                <Verified className="h-8 w-8 opacity-80" />
+                <Verified className="h-8 w-8 text-black" />
               </div>
             </CardContent>
           </Card>
-          <Card className="bg-gradient-to-br from-green-500 to-teal-500 text-white border-0">
+          <Card className="bg-white border-2 border-black">
             <CardContent className="p-4">
               <div className="flex items-center justify-between">
                 <div>
-                  <p className="text-sm opacity-90">Total Followers</p>
-                  <p className="text-2xl font-bold">2.3B+</p>
+                  <p className="text-sm text-gray-600">Total Followers</p>
+                  <p className="text-2xl font-bold text-black">2.3B+</p>
                 </div>
-                <Heart className="h-8 w-8 opacity-80" />
+                <Heart className="h-8 w-8 text-black" />
               </div>
             </CardContent>
           </Card>
-          <Card className="bg-gradient-to-br from-orange-500 to-red-500 text-white border-0">
+          <Card className="bg-white border-2 border-black">
             <CardContent className="p-4">
               <div className="flex items-center justify-between">
                 <div>
-                  <p className="text-sm opacity-90">Avg Engagement</p>
-                  <p className="text-2xl font-bold">10.2%</p>
+                  <p className="text-sm text-gray-600">Avg Engagement</p>
+                  <p className="text-2xl font-bold text-black">10.2%</p>
                 </div>
-                <TrendingUp className="h-8 w-8 opacity-80" />
+                <TrendingUp className="h-8 w-8 text-black" />
               </div>
             </CardContent>
           </Card>
         </div>
 
         {/* Search and Filters */}
-        <div className="bg-white rounded-lg shadow-sm p-6 mb-8">
+        <div className="bg-white border-2 border-black rounded-lg p-6 mb-8">
           <div className="flex flex-col md:flex-row gap-4">
             <div className="flex-1 relative">
               <Search className="absolute left-3 top-1/2 transform -translate-y-1/2 text-gray-400 h-5 w-5" />
@@ -120,13 +120,13 @@ export default function CreatorDirectory() {
                 value={searchQuery}
                 onChange={(e) => setSearchQuery(e.target.value)}
                 placeholder="Search creators by name or username..."
-                className="pl-10"
+                className="pl-10 border-black text-black"
               />
             </div>
             <div className="flex gap-2">
               <Button
                 variant="outline"
-                className="flex items-center gap-2"
+                className="flex items-center gap-2 border-black text-black"
               >
                 <Filter className="h-4 w-4" />
                 Filters
@@ -142,7 +142,7 @@ export default function CreatorDirectory() {
                 variant={selectedCategory === category ? "default" : "outline"}
                 size="sm"
                 onClick={() => setSelectedCategory(category)}
-                className={selectedCategory === category ? "bg-purple-600 hover:bg-purple-700" : ""}
+                className={selectedCategory === category ? "bg-black text-white border-black" : "border-black text-black"}
               >
                 {category}
               </Button>
@@ -156,19 +156,19 @@ export default function CreatorDirectory() {
             <Link
               key={creator.username}
               href={`/creator/${creator.username}`}
-              className="block hover:transform hover:scale-105 transition-transform"
+              className="block"
             >
-              <Card className="bg-white hover:shadow-xl transition-shadow h-full">
+              <Card className="bg-white border-2 border-black h-full">
                 <CardContent className="p-6">
                   {/* Profile Header */}
                   <div className="flex items-start justify-between mb-4">
                     <div className="flex items-center space-x-3">
-                      <div className="w-16 h-16 rounded-full bg-gradient-to-br from-purple-400 to-pink-400 flex items-center justify-center text-white font-bold text-xl">
+                      <div className="w-16 h-16 rounded-full bg-black flex items-center justify-center text-white font-bold text-xl">
                         {creator.name.charAt(0)}
                       </div>
                       <div>
                         <div className="flex items-center gap-1">
-                          <h3 className="font-semibold text-lg">{creator.name}</h3>
+                          <h3 className="font-semibold text-lg text-black">{creator.name}</h3>
                           {creator.verified && (
                             <Verified className="h-4 w-4 text-blue-500 fill-current" />
                           )}
@@ -182,30 +182,30 @@ export default function CreatorDirectory() {
                   <div className="space-y-3 mb-4">
                     <div className="flex items-center justify-between">
                       <span className="text-sm text-gray-600">Followers</span>
-                      <span className="font-semibold">{creator.followers}</span>
+                      <span className="font-semibold text-black">{creator.followers}</span>
                     </div>
                     {creator.posts && (
                       <div className="flex items-center justify-between">
                         <span className="text-sm text-gray-600">Posts</span>
-                        <span className="font-semibold">{creator.posts.toLocaleString()}</span>
+                        <span className="font-semibold text-black">{creator.posts.toLocaleString()}</span>
                       </div>
                     )}
                     {creator.engagement && (
                       <div className="flex items-center justify-between">
                         <span className="text-sm text-gray-600">Engagement</span>
-                        <span className="font-semibold text-green-600">{creator.engagement}%</span>
+                        <span className="font-semibold text-black">{creator.engagement}%</span>
                       </div>
                     )}
                   </div>
                   
                   {/* Category Badge */}
-                  <Badge className="bg-purple-100 text-purple-700 mb-4">
+                  <Badge className="bg-gray-100 text-black border border-black mb-4">
                     {creator.category}
                   </Badge>
                   
                   {/* Action Button */}
                   <Button 
-                    className="w-full bg-black text-white hover:bg-gray-800"
+                    className="w-full bg-black text-white border-black"
                     size="sm"
                   >
                     View Profile
