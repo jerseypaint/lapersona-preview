@@ -1592,7 +1592,605 @@ export default function FashionVideos() {
                               </Card>
                             </TabsContent>
 
-                            {/* Revenue Analytics would continue with more tabs... */}
+                            {/* Content Tab */}
+                            <TabsContent value="content" className="space-y-6">
+                              <div className="grid lg:grid-cols-3 gap-6">
+                                {/* Content Performance */}
+                                <Card className="bg-white border-2 border-gray-300">
+                                  <CardHeader>
+                                    <CardTitle className="text-black flex items-center">
+                                      <VideoLibrary className="h-5 w-5 mr-2" />
+                                      Content Performance
+                                    </CardTitle>
+                                  </CardHeader>
+                                  <CardContent className="space-y-4">
+                                    {[
+                                      { metric: 'Total Videos', value: '2,847', change: '+12.3%', trend: 'up' },
+                                      { metric: 'Avg. View Duration', value: '8:42', change: '+5.7%', trend: 'up' },
+                                      { metric: 'Completion Rate', value: '67%', change: '+2.1%', trend: 'up' },
+                                      { metric: 'Engagement Score', value: '8.9/10', change: '+0.8', trend: 'up' },
+                                      { metric: 'Click-through Rate', value: '4.2%', change: '-0.3%', trend: 'down' }
+                                    ].map((item, index) => (
+                                      <div key={index} className="flex items-center justify-between p-3 bg-gray-50 border border-gray-300 rounded-lg">
+                                        <div>
+                                          <div className="font-medium text-black text-sm">{item.metric}</div>
+                                          <div className="text-2xl font-bold text-black">{item.value}</div>
+                                        </div>
+                                        <div className={`text-sm font-medium ${item.trend === 'up' ? 'text-green-600' : 'text-red-600'}`}>
+                                          {item.change}
+                                        </div>
+                                      </div>
+                                    ))}
+                                  </CardContent>
+                                </Card>
+
+                                {/* Content Types Breakdown */}
+                                <Card className="bg-white border-2 border-gray-300">
+                                  <CardHeader>
+                                    <CardTitle className="text-black">Content Types</CardTitle>
+                                  </CardHeader>
+                                  <CardContent className="space-y-3">
+                                    {[
+                                      { type: 'Fashion Shows', count: 485, percentage: 32, engagement: '12.3%' },
+                                      { type: 'Tutorials', count: 427, percentage: 28, engagement: '9.8%' },
+                                      { type: 'Interviews', count: 318, percentage: 20, engagement: '11.2%' },
+                                      { type: 'Behind Scenes', count: 195, percentage: 12, engagement: '8.5%' },
+                                      { type: 'Reviews', count: 142, percentage: 8, engagement: '7.1%' }
+                                    ].map((type, index) => (
+                                      <div key={index} className="space-y-2">
+                                        <div className="flex justify-between items-center">
+                                          <span className="text-sm font-medium text-black">{type.type}</span>
+                                          <span className="text-xs text-gray-600">{type.count} videos</span>
+                                        </div>
+                                        <div className="flex items-center gap-2">
+                                          <div className="flex-1 bg-gray-200 rounded-full h-2">
+                                            <div 
+                                              className="bg-black h-2 rounded-full" 
+                                              style={{ width: `${type.percentage * 2}%` }}
+                                            ></div>
+                                          </div>
+                                          <span className="text-xs text-gray-500">{type.engagement}</span>
+                                        </div>
+                                      </div>
+                                    ))}
+                                  </CardContent>
+                                </Card>
+
+                                {/* Upload Statistics */}
+                                <Card className="bg-white border-2 border-gray-300">
+                                  <CardHeader>
+                                    <CardTitle className="text-black">Upload Activity</CardTitle>
+                                  </CardHeader>
+                                  <CardContent className="space-y-4">
+                                    <div className="text-center p-4 bg-gray-50 border border-gray-300 rounded-lg">
+                                      <div className="text-3xl font-bold text-black">142</div>
+                                      <div className="text-sm text-gray-600">Videos This Month</div>
+                                      <div className="text-xs text-green-600 mt-1">+23% vs last month</div>
+                                    </div>
+                                    <div className="space-y-2">
+                                      <div className="flex justify-between text-sm">
+                                        <span className="text-black">Daily Average</span>
+                                        <span className="text-gray-600">4.7 videos</span>
+                                      </div>
+                                      <div className="flex justify-between text-sm">
+                                        <span className="text-black">Peak Upload Day</span>
+                                        <span className="text-gray-600">Tuesday (18%)</span>
+                                      </div>
+                                      <div className="flex justify-between text-sm">
+                                        <span className="text-black">Avg. Processing Time</span>
+                                        <span className="text-gray-600">12:34 mins</span>
+                                      </div>
+                                      <div className="flex justify-between text-sm">
+                                        <span className="text-black">Success Rate</span>
+                                        <span className="text-green-600">98.7%</span>
+                                      </div>
+                                    </div>
+                                  </CardContent>
+                                </Card>
+                              </div>
+
+                              {/* Content Quality Metrics */}
+                              <div className="grid lg:grid-cols-2 gap-6">
+                                <Card className="bg-white border-2 border-gray-300">
+                                  <CardHeader>
+                                    <CardTitle className="text-black">Quality Metrics</CardTitle>
+                                  </CardHeader>
+                                  <CardContent className="space-y-4">
+                                    {[
+                                      { metric: 'Video Resolution', breakdown: [
+                                        { quality: '4K UHD', percentage: 35 },
+                                        { quality: '1080p FHD', percentage: 45 },
+                                        { quality: '720p HD', percentage: 20 }
+                                      ]},
+                                      { metric: 'Audio Quality', breakdown: [
+                                        { quality: 'Studio Quality', percentage: 60 },
+                                        { quality: 'High Quality', percentage: 30 },
+                                        { quality: 'Standard', percentage: 10 }
+                                      ]}
+                                    ].map((category, index) => (
+                                      <div key={index} className="p-3 bg-gray-50 border border-gray-300 rounded-lg">
+                                        <h4 className="font-medium text-black text-sm mb-3">{category.metric}</h4>
+                                        <div className="space-y-2">
+                                          {category.breakdown.map((item, i) => (
+                                            <div key={i} className="flex items-center justify-between text-xs">
+                                              <span className="text-black">{item.quality}</span>
+                                              <div className="flex items-center gap-2">
+                                                <div className="w-16 bg-gray-200 rounded-full h-1">
+                                                  <div 
+                                                    className="bg-black h-1 rounded-full" 
+                                                    style={{ width: `${item.percentage}%` }}
+                                                  ></div>
+                                                </div>
+                                                <span className="text-gray-600">{item.percentage}%</span>
+                                              </div>
+                                            </div>
+                                          ))}
+                                        </div>
+                                      </div>
+                                    ))}
+                                  </CardContent>
+                                </Card>
+
+                                <Card className="bg-white border-2 border-gray-300">
+                                  <CardHeader>
+                                    <CardTitle className="text-black">Top Performing Content</CardTitle>
+                                  </CardHeader>
+                                  <CardContent className="space-y-3">
+                                    {[
+                                      { title: 'Milan Fashion Week 2024', views: '3.2M', engagement: '15.2%', duration: '28:45' },
+                                      { title: 'Sustainable Fashion Innovations', views: '2.8M', engagement: '12.8%', duration: '22:15' },
+                                      { title: 'Celebrity Red Carpet Analysis', views: '2.1M', engagement: '11.5%', duration: '18:32' },
+                                      { title: 'Designer Studio Tour', views: '1.9M', engagement: '10.8%', duration: '35:20' }
+                                    ].map((content, index) => (
+                                      <div key={index} className="p-3 bg-gray-50 border border-gray-300 rounded-lg">
+                                        <h4 className="font-medium text-black text-sm mb-2">{content.title}</h4>
+                                        <div className="grid grid-cols-3 gap-2 text-xs">
+                                          <div>
+                                            <div className="text-gray-600">Views</div>
+                                            <div className="font-medium text-black">{content.views}</div>
+                                          </div>
+                                          <div>
+                                            <div className="text-gray-600">Engagement</div>
+                                            <div className="font-medium text-black">{content.engagement}</div>
+                                          </div>
+                                          <div>
+                                            <div className="text-gray-600">Duration</div>
+                                            <div className="font-medium text-black">{content.duration}</div>
+                                          </div>
+                                        </div>
+                                      </div>
+                                    ))}
+                                  </CardContent>
+                                </Card>
+                              </div>
+                            </TabsContent>
+
+                            {/* Revenue Tab */}
+                            <TabsContent value="revenue" className="space-y-6">
+                              <div className="grid lg:grid-cols-4 gap-6">
+                                {/* Revenue Overview */}
+                                <Card className="bg-white border-2 border-gray-300">
+                                  <CardHeader>
+                                    <CardTitle className="text-black flex items-center">
+                                      <DollarSign className="h-5 w-5 mr-2" />
+                                      Revenue Overview
+                                    </CardTitle>
+                                  </CardHeader>
+                                  <CardContent className="space-y-4">
+                                    <div className="text-center">
+                                      <div className="text-3xl font-bold text-black">$186K</div>
+                                      <div className="text-sm text-gray-600">Total Revenue</div>
+                                      <div className="text-sm text-green-600">+15.7% growth</div>
+                                    </div>
+                                    <div className="space-y-2">
+                                      <div className="flex justify-between text-sm">
+                                        <span className="text-black">Daily Average</span>
+                                        <span className="text-gray-600">$6,200</span>
+                                      </div>
+                                      <div className="flex justify-between text-sm">
+                                        <span className="text-black">Monthly Goal</span>
+                                        <span className="text-gray-600">$200K</span>
+                                      </div>
+                                      <div className="w-full bg-gray-200 rounded-full h-2">
+                                        <div className="bg-black h-2 rounded-full" style={{ width: '93%' }}></div>
+                                      </div>
+                                      <div className="text-xs text-center text-gray-500">93% of monthly goal</div>
+                                    </div>
+                                  </CardContent>
+                                </Card>
+
+                                {/* Revenue Streams */}
+                                <Card className="bg-white border-2 border-gray-300">
+                                  <CardHeader>
+                                    <CardTitle className="text-black text-lg">Revenue Streams</CardTitle>
+                                  </CardHeader>
+                                  <CardContent className="space-y-3">
+                                    {[
+                                      { source: 'Ad Revenue', amount: '$89K', percentage: 48, growth: '+12%' },
+                                      { source: 'Premium Subscriptions', amount: '$52K', percentage: 28, growth: '+18%' },
+                                      { source: 'Brand Partnerships', amount: '$31K', percentage: 17, growth: '+8%' },
+                                      { source: 'Merchandise', amount: '$14K', percentage: 7, growth: '+25%' }
+                                    ].map((stream, index) => (
+                                      <div key={index} className="space-y-2">
+                                        <div className="flex justify-between items-center">
+                                          <span className="text-sm font-medium text-black">{stream.source}</span>
+                                          <div className="text-right">
+                                            <div className="text-sm font-bold text-black">{stream.amount}</div>
+                                            <div className="text-xs text-green-600">{stream.growth}</div>
+                                          </div>
+                                        </div>
+                                        <div className="w-full bg-gray-200 rounded-full h-2">
+                                          <div 
+                                            className="bg-black h-2 rounded-full" 
+                                            style={{ width: `${stream.percentage * 2}%` }}
+                                          ></div>
+                                        </div>
+                                      </div>
+                                    ))}
+                                  </CardContent>
+                                </Card>
+
+                                {/* Top Earning Videos */}
+                                <Card className="bg-white border-2 border-gray-300 lg:col-span-2">
+                                  <CardHeader>
+                                    <CardTitle className="text-black">Top Earning Videos</CardTitle>
+                                  </CardHeader>
+                                  <CardContent className="space-y-3">
+                                    {[
+                                      { title: 'Paris Fashion Week Exclusive Coverage', revenue: '$28K', views: '2.4M', rpm: '$11.67' },
+                                      { title: 'Luxury Brand Documentary Series', revenue: '$24K', views: '1.8M', rpm: '$13.33' },
+                                      { title: 'Celebrity Fashion Analysis', revenue: '$19K', views: '1.5M', rpm: '$12.67' },
+                                      { title: 'Sustainable Fashion Movement', revenue: '$16K', views: '1.2M', rpm: '$13.33' },
+                                      { title: 'Designer Collaboration Story', revenue: '$14K', views: '1.1M', rpm: '$12.73' }
+                                    ].map((video, index) => (
+                                      <div key={index} className="flex items-center justify-between p-3 bg-gray-50 border border-gray-300 rounded-lg">
+                                        <div className="flex-1 min-w-0">
+                                          <h4 className="font-medium text-black text-sm line-clamp-1">{video.title}</h4>
+                                          <div className="flex items-center gap-4 text-xs text-gray-600 mt-1">
+                                            <span>{video.views} views</span>
+                                            <span>RPM: {video.rpm}</span>
+                                          </div>
+                                        </div>
+                                        <div className="text-right">
+                                          <div className="font-bold text-black">{video.revenue}</div>
+                                          <Badge variant="outline" className="border-gray-300 text-gray-600 text-xs">
+                                            #{index + 1}
+                                          </Badge>
+                                        </div>
+                                      </div>
+                                    ))}
+                                  </CardContent>
+                                </Card>
+                              </div>
+
+                              {/* Revenue Analytics */}
+                              <div className="grid lg:grid-cols-2 gap-6">
+                                <Card className="bg-white border-2 border-gray-300">
+                                  <CardHeader>
+                                    <CardTitle className="text-black">Monthly Revenue Trend</CardTitle>
+                                  </CardHeader>
+                                  <CardContent>
+                                    <div className="h-48 bg-gray-50 border border-gray-300 rounded-lg flex items-center justify-center">
+                                      <div className="text-center">
+                                        <TrendingUp className="h-12 w-12 text-gray-400 mx-auto mb-2" />
+                                        <p className="text-gray-600">Revenue growth chart</p>
+                                        <p className="text-sm text-gray-500">Consistent 15% monthly growth</p>
+                                      </div>
+                                    </div>
+                                  </CardContent>
+                                </Card>
+
+                                <Card className="bg-white border-2 border-gray-300">
+                                  <CardHeader>
+                                    <CardTitle className="text-black">Revenue by Category</CardTitle>
+                                  </CardHeader>
+                                  <CardContent className="space-y-4">
+                                    {[
+                                      { category: 'Fashion Shows', revenue: '$67K', percentage: 36 },
+                                      { category: 'Tutorial Content', revenue: '$45K', percentage: 24 },
+                                      { category: 'Brand Content', revenue: '$38K', percentage: 20 },
+                                      { category: 'Live Streams', revenue: '$24K', percentage: 13 },
+                                      { category: 'Other', revenue: '$12K', percentage: 7 }
+                                    ].map((cat, index) => (
+                                      <div key={index} className="flex items-center justify-between">
+                                        <div className="flex items-center gap-3">
+                                          <div className="w-4 h-4 bg-black rounded"></div>
+                                          <span className="text-sm font-medium text-black">{cat.category}</span>
+                                        </div>
+                                        <div className="text-right">
+                                          <div className="font-bold text-black">{cat.revenue}</div>
+                                          <div className="text-xs text-gray-600">{cat.percentage}%</div>
+                                        </div>
+                                      </div>
+                                    ))}
+                                  </CardContent>
+                                </Card>
+                              </div>
+                            </TabsContent>
+
+                            {/* Trends Tab */}
+                            <TabsContent value="trends" className="space-y-6">
+                              <div className="grid lg:grid-cols-3 gap-6">
+                                {/* Trending Topics */}
+                                <Card className="bg-white border-2 border-gray-300">
+                                  <CardHeader>
+                                    <CardTitle className="text-black flex items-center">
+                                      <TrendingUp className="h-5 w-5 mr-2" />
+                                      Trending Topics
+                                    </CardTitle>
+                                  </CardHeader>
+                                  <CardContent className="space-y-3">
+                                    {[
+                                      { topic: 'Sustainable Fashion', growth: '+45%', searches: '125K' },
+                                      { topic: 'Y2K Revival', growth: '+38%', searches: '98K' },
+                                      { topic: 'Gender-Neutral Fashion', growth: '+32%', searches: '87K' },
+                                      { topic: 'Virtual Fashion Shows', growth: '+28%', searches: '76K' },
+                                      { topic: 'Tech-Wear Integration', growth: '+25%', searches: '65K' },
+                                      { topic: 'Upcycling Tutorials', growth: '+22%', searches: '54K' }
+                                    ].map((trend, index) => (
+                                      <div key={index} className="flex items-center justify-between p-3 bg-gray-50 border border-gray-300 rounded-lg">
+                                        <div>
+                                          <div className="font-medium text-black text-sm">{trend.topic}</div>
+                                          <div className="text-xs text-gray-600">{trend.searches} searches</div>
+                                        </div>
+                                        <div className="text-sm font-bold text-green-600">{trend.growth}</div>
+                                      </div>
+                                    ))}
+                                  </CardContent>
+                                </Card>
+
+                                {/* Seasonal Trends */}
+                                <Card className="bg-white border-2 border-gray-300">
+                                  <CardHeader>
+                                    <CardTitle className="text-black">Seasonal Patterns</CardTitle>
+                                  </CardHeader>
+                                  <CardContent className="space-y-4">
+                                    {[
+                                      { season: 'Spring 2024', peak: 'March', content: 'Pastel Colors, Florals' },
+                                      { season: 'Summer 2024', peak: 'June', content: 'Beachwear, Sustainable' },
+                                      { season: 'Fall 2024', peak: 'September', content: 'Layering, Earth Tones' },
+                                      { season: 'Winter 2024', peak: 'December', content: 'Luxury Coats, Parties' }
+                                    ].map((season, index) => (
+                                      <div key={index} className="p-3 bg-gray-50 border border-gray-300 rounded-lg">
+                                        <div className="flex justify-between items-center mb-2">
+                                          <span className="font-medium text-black text-sm">{season.season}</span>
+                                          <span className="text-xs text-gray-600">Peak: {season.peak}</span>
+                                        </div>
+                                        <div className="text-xs text-gray-600">{season.content}</div>
+                                      </div>
+                                    ))}
+                                  </CardContent>
+                                </Card>
+
+                                {/* Viral Content Patterns */}
+                                <Card className="bg-white border-2 border-gray-300">
+                                  <CardHeader>
+                                    <CardTitle className="text-black">Viral Patterns</CardTitle>
+                                  </CardHeader>
+                                  <CardContent className="space-y-3">
+                                    <div className="text-center p-4 bg-gray-50 border border-gray-300 rounded-lg">
+                                      <div className="text-2xl font-bold text-black">7-15</div>
+                                      <div className="text-sm text-gray-600">Optimal Video Length (mins)</div>
+                                    </div>
+                                    <div className="space-y-2">
+                                      <div className="flex justify-between text-sm">
+                                        <span className="text-black">Best Upload Time</span>
+                                        <span className="text-gray-600">2-4 PM EST</span>
+                                      </div>
+                                      <div className="flex justify-between text-sm">
+                                        <span className="text-black">Peak Engagement Day</span>
+                                        <span className="text-gray-600">Tuesday</span>
+                                      </div>
+                                      <div className="flex justify-between text-sm">
+                                        <span className="text-black">Viral Hashtag Count</span>
+                                        <span className="text-gray-600">8-12 tags</span>
+                                      </div>
+                                      <div className="flex justify-between text-sm">
+                                        <span className="text-black">Thumbnail CTR</span>
+                                        <span className="text-green-600">12.3%</span>
+                                      </div>
+                                    </div>
+                                  </CardContent>
+                                </Card>
+                              </div>
+
+                              {/* Trend Analysis */}
+                              <Card className="bg-white border-2 border-gray-300">
+                                <CardHeader>
+                                  <CardTitle className="text-black">Fashion Trend Predictions</CardTitle>
+                                </CardHeader>
+                                <CardContent>
+                                  <div className="grid lg:grid-cols-2 gap-6">
+                                    <div>
+                                      <h4 className="font-medium text-black mb-4">Emerging Trends (Next 6 Months)</h4>
+                                      <div className="space-y-3">
+                                        {[
+                                          { trend: 'AI-Generated Fashion Design', confidence: 85, impact: 'High' },
+                                          { trend: 'Circular Fashion Economy', confidence: 78, impact: 'Very High' },
+                                          { trend: 'Virtual Fitting Technology', confidence: 72, impact: 'Medium' },
+                                          { trend: 'Biofabricated Materials', confidence: 68, impact: 'High' }
+                                        ].map((prediction, index) => (
+                                          <div key={index} className="p-3 bg-gray-50 border border-gray-300 rounded-lg">
+                                            <div className="flex justify-between items-center mb-2">
+                                              <span className="font-medium text-black text-sm">{prediction.trend}</span>
+                                              <Badge variant="outline" className="border-gray-300 text-gray-600 text-xs">
+                                                {prediction.impact} Impact
+                                              </Badge>
+                                            </div>
+                                            <div className="flex items-center gap-2">
+                                              <div className="flex-1 bg-gray-200 rounded-full h-2">
+                                                <div 
+                                                  className="bg-black h-2 rounded-full" 
+                                                  style={{ width: `${prediction.confidence}%` }}
+                                                ></div>
+                                              </div>
+                                              <span className="text-xs text-gray-600">{prediction.confidence}% confidence</span>
+                                            </div>
+                                          </div>
+                                        ))}
+                                      </div>
+                                    </div>
+
+                                    <div>
+                                      <h4 className="font-medium text-black mb-4">Market Insights</h4>
+                                      <div className="space-y-4">
+                                        <div className="p-4 bg-gray-50 border border-gray-300 rounded-lg">
+                                          <h5 className="font-medium text-black text-sm mb-2">Global Fashion Market</h5>
+                                          <div className="text-xs text-gray-600 space-y-1">
+                                            <div>• Market size: $2.4 trillion (+3.2% YoY)</div>
+                                            <div>• Online penetration: 23% (+4.1% YoY)</div>
+                                            <div>• Sustainability focus: 67% consumers</div>
+                                            <div>• Mobile commerce: 45% of online sales</div>
+                                          </div>
+                                        </div>
+                                        <div className="p-4 bg-gray-50 border border-gray-300 rounded-lg">
+                                          <h5 className="font-medium text-black text-sm mb-2">Content Consumption</h5>
+                                          <div className="text-xs text-gray-600 space-y-1">
+                                            <div>• Video content: 78% preferred format</div>
+                                            <div>• Mobile viewing: 82% of fashion content</div>
+                                            <div>• Short-form content: 65% engagement boost</div>
+                                            <div>• Live streaming: 43% growth in viewers</div>
+                                          </div>
+                                        </div>
+                                      </div>
+                                    </div>
+                                  </div>
+                                </CardContent>
+                              </Card>
+                            </TabsContent>
+
+                            {/* Real-time Tab */}
+                            <TabsContent value="realtime" className="space-y-6">
+                              <div className="grid lg:grid-cols-4 gap-6">
+                                {/* Live Metrics */}
+                                <Card className="bg-white border-2 border-gray-300">
+                                  <CardHeader>
+                                    <CardTitle className="text-black flex items-center">
+                                      <LiveTv className="h-5 w-5 mr-2 text-red-500" />
+                                      Live Metrics
+                                    </CardTitle>
+                                  </CardHeader>
+                                  <CardContent className="space-y-4">
+                                    <div className="text-center">
+                                      <div className="flex items-center justify-center mb-2">
+                                        <div className="w-3 h-3 bg-red-500 rounded-full animate-pulse mr-2"></div>
+                                        <span className="text-sm text-black">LIVE NOW</span>
+                                      </div>
+                                      <div className="text-2xl font-bold text-black">14,523</div>
+                                      <div className="text-sm text-gray-600">Active Viewers</div>
+                                    </div>
+                                    <div className="space-y-2">
+                                      <div className="flex justify-between text-sm">
+                                        <span className="text-black">Peak Today</span>
+                                        <span className="text-gray-600">18,942</span>
+                                      </div>
+                                      <div className="flex justify-between text-sm">
+                                        <span className="text-black">New Visitors</span>
+                                        <span className="text-gray-600">2,847</span>
+                                      </div>
+                                      <div className="flex justify-between text-sm">
+                                        <span className="text-black">Avg. Session</span>
+                                        <span className="text-gray-600">12:34</span>
+                                      </div>
+                                    </div>
+                                  </CardContent>
+                                </Card>
+
+                                {/* Current Popular */}
+                                <Card className="bg-white border-2 border-gray-300 lg:col-span-2">
+                                  <CardHeader>
+                                    <CardTitle className="text-black">Trending Right Now</CardTitle>
+                                  </CardHeader>
+                                  <CardContent className="space-y-3">
+                                    {[
+                                      { title: 'Live: Paris Fashion Week Finale', viewers: '8,423', growth: '+45%' },
+                                      { title: 'Breaking: New Sustainable Collection Launch', viewers: '6,789', growth: '+32%' },
+                                      { title: 'Celebrity Red Carpet Analysis', viewers: '4,567', growth: '+28%' },
+                                      { title: 'Designer Q&A Session', viewers: '3,234', growth: '+18%' }
+                                    ].map((trending, index) => (
+                                      <div key={index} className="flex items-center justify-between p-3 bg-gray-50 border border-gray-300 rounded-lg">
+                                        <div className="flex-1 min-w-0">
+                                          <h4 className="font-medium text-black text-sm line-clamp-1">{trending.title}</h4>
+                                          <div className="text-xs text-gray-600">{trending.viewers} current viewers</div>
+                                        </div>
+                                        <div className="text-sm font-bold text-green-600">{trending.growth}</div>
+                                      </div>
+                                    ))}
+                                  </CardContent>
+                                </Card>
+
+                                {/* Live Activity */}
+                                <Card className="bg-white border-2 border-gray-300">
+                                  <CardHeader>
+                                    <CardTitle className="text-black">Live Activity</CardTitle>
+                                  </CardHeader>
+                                  <CardContent className="space-y-3">
+                                    <div className="text-center p-3 bg-gray-50 border border-gray-300 rounded-lg">
+                                      <div className="text-xl font-bold text-black">847</div>
+                                      <div className="text-xs text-gray-600">Comments/min</div>
+                                    </div>
+                                    <div className="space-y-2">
+                                      <div class="flex justify-between text-sm">
+                                        <span className="text-black">Likes/min</span>
+                                        <span className="text-gray-600">234</span>
+                                      </div>
+                                      <div className="flex justify-between text-sm">
+                                        <span className="text-black">Shares/min</span>
+                                        <span className="text-gray-600">67</span>
+                                      </div>
+                                      <div className="flex justify-between text-sm">
+                                        <span className="text-black">New Follows</span>
+                                        <span className="text-gray-600">89/min</span>
+                                      </div>
+                                    </div>
+                                  </CardContent>
+                                </Card>
+                              </div>
+
+                              {/* Real-time Dashboard */}
+                              <div className="grid lg:grid-cols-2 gap-6">
+                                <Card className="bg-white border-2 border-gray-300">
+                                  <CardHeader>
+                                    <CardTitle className="text-black">Live Performance Chart</CardTitle>
+                                  </CardHeader>
+                                  <CardContent>
+                                    <div className="h-48 bg-gray-50 border border-gray-300 rounded-lg flex items-center justify-center">
+                                      <div className="text-center">
+                                        <Activity className="h-12 w-12 text-gray-400 mx-auto mb-2" />
+                                        <p className="text-gray-600">Real-time performance visualization</p>
+                                        <p className="text-sm text-gray-500">Updates every 30 seconds</p>
+                                      </div>
+                                    </div>
+                                  </CardContent>
+                                </Card>
+
+                                <Card className="bg-white border-2 border-gray-300">
+                                  <CardHeader>
+                                    <CardTitle className="text-black">Geographic Activity</CardTitle>
+                                  </CardHeader>
+                                  <CardContent className="space-y-3">
+                                    <div className="text-sm font-medium text-black mb-3">Top Active Regions</div>
+                                    {[
+                                      { region: 'North America', viewers: '6,842', percentage: 47 },
+                                      { region: 'Europe', viewers: '4,523', percentage: 31 },
+                                      { region: 'Asia Pacific', viewers: '2,156', percentage: 15 },
+                                      { region: 'Others', viewers: '1,002', percentage: 7 }
+                                    ].map((region, index) => (
+                                      <div key={index} className="flex items-center justify-between">
+                                        <div className="flex items-center gap-2">
+                                          <div className="w-3 h-3 bg-black rounded-full"></div>
+                                          <span className="text-sm text-black">{region.region}</span>
+                                        </div>
+                                        <div className="text-right">
+                                          <div className="text-sm font-medium text-black">{region.viewers}</div>
+                                          <div className="text-xs text-gray-600">{region.percentage}%</div>
+                                        </div>
+                                      </div>
+                                    ))}
+                                  </CardContent>
+                                </Card>
+                              </div>
+                            </TabsContent>
                           </Tabs>
                         </div>
                       </div>
