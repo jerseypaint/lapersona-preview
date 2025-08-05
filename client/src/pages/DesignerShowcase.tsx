@@ -1101,74 +1101,74 @@ export default function DesignerShowcase() {
   };
 
   return (
-    <div className="min-h-screen bg-black text-white">
+    <div className="min-h-screen bg-white text-black">
       <div className="container mx-auto px-4 py-8">
         <div className="max-w-7xl mx-auto">
           
           {/* Enhanced Header */}
           <div className="text-center mb-8">
             <div className="flex items-center justify-center gap-4 mb-6">
-              <Palette className="h-16 w-16 text-purple-500 animate-pulse" />
-              <h1 className="text-6xl font-bold bg-gradient-to-r from-purple-400 via-pink-400 to-blue-400 bg-clip-text text-transparent">
+              <Palette className="h-16 w-16 text-black animate-pulse" />
+              <h1 className="text-6xl font-bold text-black">
                 Designer Showcase
               </h1>
-              <Brush className="h-16 w-16 text-pink-500 animate-bounce" />
+              <Brush className="h-16 w-16 text-black animate-bounce" />
             </div>
             
-            <p className="text-xl text-gray-300 max-w-4xl mx-auto mb-8 leading-relaxed">
+            <p className="text-xl text-gray-600 max-w-4xl mx-auto mb-8 leading-relaxed">
               Discover the world's most innovative fashion designers and emerging talents. 
               Explore exclusive collections, connect with creative visionaries, and shop directly from designer studios.
             </p>
 
             {/* Real-time analytics */}
-            <Card className="bg-gradient-to-r from-purple-900/50 to-pink-900/50 border-2 border-purple-400 mb-8">
+            <Card className="bg-white border-2 border-black mb-8">
               <CardContent className="p-4">
                 <div className="grid grid-cols-2 md:grid-cols-4 lg:grid-cols-6 gap-4 text-center">
                   <div>
-                    <div className="text-2xl font-bold text-purple-400">{realTimeAnalytics.totalDesigners.toLocaleString()}</div>
-                    <div className="text-xs text-gray-300">Total Designers</div>
+                    <div className="text-2xl font-bold text-black">{realTimeAnalytics.totalDesigners.toLocaleString()}</div>
+                    <div className="text-xs text-gray-600">Total Designers</div>
                   </div>
                   <div>
-                    <div className="text-2xl font-bold text-pink-400">{realTimeAnalytics.activeBrands.toLocaleString()}</div>
-                    <div className="text-xs text-gray-300">Active Brands</div>
+                    <div className="text-2xl font-bold text-black">{realTimeAnalytics.activeBrands.toLocaleString()}</div>
+                    <div className="text-xs text-gray-600">Active Brands</div>
                   </div>
                   <div>
-                    <div className="text-2xl font-bold text-blue-400">{realTimeAnalytics.totalCollections.toLocaleString()}</div>
-                    <div className="text-xs text-gray-300">Collections</div>
+                    <div className="text-2xl font-bold text-black">{realTimeAnalytics.totalCollections.toLocaleString()}</div>
+                    <div className="text-xs text-gray-600">Collections</div>
                   </div>
                   <div>
-                    <div className="text-2xl font-bold text-green-400">${(realTimeAnalytics.totalRevenue / 1000000).toFixed(1)}M</div>
-                    <div className="text-xs text-gray-300">Total Revenue</div>
+                    <div className="text-2xl font-bold text-black">${(realTimeAnalytics.totalRevenue / 1000000).toFixed(1)}M</div>
+                    <div className="text-xs text-gray-600">Total Revenue</div>
                   </div>
                   <div>
-                    <div className="text-2xl font-bold text-yellow-400">{realTimeAnalytics.emergingTalent}</div>
-                    <div className="text-xs text-gray-300">Emerging Talent</div>
+                    <div className="text-2xl font-bold text-black">{realTimeAnalytics.emergingTalent}</div>
+                    <div className="text-xs text-gray-600">Emerging Talent</div>
                   </div>
                   <div>
-                    <div className="text-2xl font-bold text-orange-400">{realTimeAnalytics.sustainableBrands}</div>
-                    <div className="text-xs text-gray-300">Sustainable</div>
+                    <div className="text-2xl font-bold text-black">{realTimeAnalytics.sustainableBrands}</div>
+                    <div className="text-xs text-gray-600">Sustainable</div>
                   </div>
                 </div>
               </CardContent>
             </Card>
 
             {/* Trending highlights */}
-            <Card className="bg-gradient-to-r from-blue-900/50 to-purple-900/50 border-2 border-blue-400 mb-8">
+            <Card className="bg-white border-2 border-black mb-8">
               <CardContent className="p-4">
                 <div className="flex items-center justify-center space-x-8">
-                  <div className="flex items-center text-blue-400">
+                  <div className="flex items-center text-black">
                     <TrendingUp className="w-5 h-5 mr-2 animate-pulse" />
                     <span className="font-bold">TRENDING NOW</span>
                   </div>
-                  <div className="flex space-x-6 text-sm text-gray-300">
+                  <div className="flex space-x-6 text-sm text-gray-600">
                     {realTimeAnalytics.trendingNow.map((trend, idx) => (
                       <div key={idx} className="flex items-center">
-                        <Flame className="w-3 h-3 mr-1 text-orange-400" />
+                        <Flame className="w-3 h-3 mr-1 text-black" />
                         {trend}
                       </div>
                     ))}
                   </div>
-                  <div className="text-sm text-gray-400">
+                  <div className="text-sm text-gray-500">
                     {realTimeAnalytics.avgEngagement.toFixed(1)}% avg engagement
                   </div>
                 </div>
@@ -1179,28 +1179,28 @@ export default function DesignerShowcase() {
           {/* Enhanced Navigation */}
           <Tabs value={activeTab} onValueChange={setActiveTab} className="space-y-6">
             <div className="flex items-center justify-between">
-              <TabsList className="grid w-full max-w-4xl grid-cols-6 bg-gray-800 border-2 border-purple-400">
-                <TabsTrigger value="featured" className="text-white data-[state=active]:bg-purple-600 data-[state=active]:text-white">
+              <TabsList className="grid w-full max-w-4xl grid-cols-6 bg-white border-2 border-black">
+                <TabsTrigger value="featured" className="text-black data-[state=active]:bg-black data-[state=active]:text-white">
                   <Star className="h-4 w-4 mr-2" />
                   Featured
                 </TabsTrigger>
-                <TabsTrigger value="emerging" className="text-white data-[state=active]:bg-purple-600 data-[state=active]:text-white">
+                <TabsTrigger value="emerging" className="text-black data-[state=active]:bg-black data-[state=active]:text-white">
                   <Zap className="h-4 w-4 mr-2" />
                   Emerging
                 </TabsTrigger>
-                <TabsTrigger value="luxury" className="text-white data-[state=active]:bg-purple-600 data-[state=active]:text-white">
+                <TabsTrigger value="luxury" className="text-black data-[state=active]:bg-black data-[state=active]:text-white">
                   <Crown className="h-4 w-4 mr-2" />
                   Luxury
                 </TabsTrigger>
-                <TabsTrigger value="sustainable" className="text-white data-[state=active]:bg-purple-600 data-[state=active]:text-white">
+                <TabsTrigger value="sustainable" className="text-black data-[state=active]:bg-black data-[state=active]:text-white">
                   <Sparkles className="h-4 w-4 mr-2" />
                   Sustainable
                 </TabsTrigger>
-                <TabsTrigger value="collections" className="text-white data-[state=active]:bg-purple-600 data-[state=active]:text-white">
+                <TabsTrigger value="collections" className="text-black data-[state=active]:bg-black data-[state=active]:text-white">
                   <Package className="h-4 w-4 mr-2" />
                   Collections
                 </TabsTrigger>
-                <TabsTrigger value="global" className="text-white data-[state=active]:bg-purple-600 data-[state=active]:text-white">
+                <TabsTrigger value="global" className="text-black data-[state=active]:bg-black data-[state=active]:text-white">
                   <Globe className="h-4 w-4 mr-2" />
                   Global
                 </TabsTrigger>
@@ -1208,10 +1208,10 @@ export default function DesignerShowcase() {
               
               <div className="flex items-center space-x-3">
                 <Select value={viewMode} onValueChange={(value: any) => setViewMode(value)}>
-                  <SelectTrigger className="w-32 border-purple-400 text-white bg-gray-800">
+                  <SelectTrigger className="w-32 border-black text-black bg-white">
                     <SelectValue />
                   </SelectTrigger>
-                  <SelectContent className="bg-gray-800 border-purple-400">
+                  <SelectContent className="bg-white border-black">
                     <SelectItem value="grid">Grid View</SelectItem>
                     <SelectItem value="list">List View</SelectItem>
                     <SelectItem value="masonry">Masonry</SelectItem>
@@ -1221,7 +1221,7 @@ export default function DesignerShowcase() {
                 <Button 
                   variant="outline" 
                   size="sm" 
-                  className="border-purple-400 text-purple-400"
+                  className="border-black text-black hover:bg-black hover:text-white"
                   onClick={() => setShowFilters(!showFilters)}
                 >
                   <Filter className="h-4 w-4" />
@@ -1230,7 +1230,7 @@ export default function DesignerShowcase() {
                 <Button 
                   variant="outline" 
                   size="sm" 
-                  className="border-pink-400 text-pink-400"
+                  className="border-black text-black hover:bg-black hover:text-white"
                   onClick={() => setShowAnalyticsModal(true)}
                 >
                   <BarChart3 className="h-4 w-4" />
@@ -1240,31 +1240,31 @@ export default function DesignerShowcase() {
 
             {/* Enhanced Filters */}
             {showFilters && (
-              <Card className="border-2 border-purple-400 bg-gray-800/50">
+              <Card className="border-2 border-black bg-white">
                 <CardContent className="p-6">
                   <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
                     {/* Search */}
                     <div className="lg:col-span-2">
-                      <Label className="text-white mb-2 block">Search Designers</Label>
+                      <Label className="text-black mb-2 block">Search Designers</Label>
                       <div className="relative">
-                        <Search className="absolute left-3 top-1/2 transform -translate-y-1/2 h-4 w-4 text-gray-400" />
+                        <Search className="absolute left-3 top-1/2 transform -translate-y-1/2 h-4 w-4 text-gray-500" />
                         <Input
                           placeholder="Search by name, brand, or style..."
                           value={searchTerm}
                           onChange={(e) => setSearchTerm(e.target.value)}
-                          className="pl-10 bg-gray-700 border-gray-600 text-white"
+                          className="pl-10 bg-white border-gray-300 text-black"
                         />
                       </div>
                     </div>
 
                     {/* Category */}
                     <div>
-                      <Label className="text-white mb-2 block">Category</Label>
+                      <Label className="text-black mb-2 block">Category</Label>
                       <Select value={selectedCategory} onValueChange={setSelectedCategory}>
-                        <SelectTrigger className="border-gray-600 text-white bg-gray-700">
+                        <SelectTrigger className="border-gray-300 text-black bg-white">
                           <SelectValue />
                         </SelectTrigger>
-                        <SelectContent className="bg-gray-700 border-gray-600">
+                        <SelectContent className="bg-white border-gray-300">
                           {categories.map(category => (
                             <SelectItem key={category.id} value={category.id}>
                               {category.name} ({category.count})
@@ -1276,12 +1276,12 @@ export default function DesignerShowcase() {
 
                     {/* Sort */}
                     <div>
-                      <Label className="text-white mb-2 block">Sort By</Label>
+                      <Label className="text-black mb-2 block">Sort By</Label>
                       <Select value={sortBy} onValueChange={setSortBy}>
-                        <SelectTrigger className="border-gray-600 text-white bg-gray-700">
+                        <SelectTrigger className="border-gray-300 text-black bg-white">
                           <SelectValue />
                         </SelectTrigger>
-                        <SelectContent className="bg-gray-700 border-gray-600">
+                        <SelectContent className="bg-white border-gray-300">
                           <SelectItem value="trending">Trending</SelectItem>
                           <SelectItem value="followers">Most Followers</SelectItem>
                           <SelectItem value="engagement">Highest Engagement</SelectItem>
@@ -1294,12 +1294,12 @@ export default function DesignerShowcase() {
 
                     {/* Tier */}
                     <div>
-                      <Label className="text-white mb-2 block">Designer Tier</Label>
+                      <Label className="text-black mb-2 block">Designer Tier</Label>
                       <Select value={selectedTier} onValueChange={setSelectedTier}>
-                        <SelectTrigger className="border-gray-600 text-white bg-gray-700">
+                        <SelectTrigger className="border-gray-300 text-black bg-white">
                           <SelectValue />
                         </SelectTrigger>
-                        <SelectContent className="bg-gray-700 border-gray-600">
+                        <SelectContent className="bg-white border-gray-300">
                           {designerTiers.map(tier => (
                             <SelectItem key={tier.id} value={tier.id}>
                               <span style={{ color: tier.color }}>{tier.name}</span>
@@ -1311,12 +1311,12 @@ export default function DesignerShowcase() {
 
                     {/* Location */}
                     <div>
-                      <Label className="text-white mb-2 block">Location</Label>
+                      <Label className="text-black mb-2 block">Location</Label>
                       <Select value={selectedLocation} onValueChange={setSelectedLocation}>
-                        <SelectTrigger className="border-gray-600 text-white bg-gray-700">
+                        <SelectTrigger className="border-gray-300 text-black bg-white">
                           <SelectValue />
                         </SelectTrigger>
-                        <SelectContent className="bg-gray-700 border-gray-600">
+                        <SelectContent className="bg-white border-gray-300">
                           {locations.map(location => (
                             <SelectItem key={location.id} value={location.id}>
                               {location.name}
@@ -1328,31 +1328,31 @@ export default function DesignerShowcase() {
 
                     {/* Quick toggles */}
                     <div className="lg:col-span-4 space-y-3">
-                      <Label className="text-white block">Quick Filters</Label>
+                      <Label className="text-black block">Quick Filters</Label>
                       <div className="grid grid-cols-2 md:grid-cols-4 gap-4">
                         <div className="flex items-center space-x-2">
                           <Switch 
                             checked={sustainableOnly} 
                             onCheckedChange={setSustainableOnly}
-                            className="data-[state=checked]:bg-green-600"
+                            className="data-[state=checked]:bg-black"
                           />
-                          <Label className="text-sm text-white">Sustainable Only</Label>
+                          <Label className="text-sm text-black">Sustainable Only</Label>
                         </div>
                         <div className="flex items-center space-x-2">
                           <Switch 
                             checked={emergingOnly} 
                             onCheckedChange={setEmergingOnly}
-                            className="data-[state=checked]:bg-blue-600"
+                            className="data-[state=checked]:bg-black"
                           />
-                          <Label className="text-sm text-white">Emerging Talent</Label>
+                          <Label className="text-sm text-black">Emerging Talent</Label>
                         </div>
                         <div className="flex items-center space-x-2">
                           <Switch 
                             checked={availableOnly} 
                             onCheckedChange={setAvailableOnly}
-                            className="data-[state=checked]:bg-purple-600"
+                            className="data-[state=checked]:bg-black"
                           />
-                          <Label className="text-sm text-white">Available Now</Label>
+                          <Label className="text-sm text-black">Available Now</Label>
                         </div>
                         <div className="flex items-center space-x-2">
                           <Switch 
@@ -1361,9 +1361,9 @@ export default function DesignerShowcase() {
                               ...prev,
                               preferences: { ...prev.preferences, notifications: checked }
                             }))}
-                            className="data-[state=checked]:bg-pink-600"
+                            className="data-[state=checked]:bg-black"
                           />
-                          <Label className="text-sm text-white">Get Notifications</Label>
+                          <Label className="text-sm text-black">Get Notifications</Label>
                         </div>
                       </div>
                     </div>
@@ -1433,7 +1433,7 @@ export default function DesignerShowcase() {
 
           {/* Enhanced Designer Modal */}
           <Dialog open={showDesignerModal} onOpenChange={setShowDesignerModal}>
-            <DialogContent className="max-w-6xl max-h-[90vh] p-0 bg-gray-900 text-white border-purple-400">
+            <DialogContent className="max-w-6xl max-h-[90vh] p-0 bg-white text-black border-black">
               {selectedDesigner && (
                 <ScrollArea className="h-[90vh]">
                   <div className="space-y-6 p-6">
@@ -1443,42 +1443,42 @@ export default function DesignerShowcase() {
                         <div className="flex items-center gap-4 mb-4">
                           <div className="text-6xl">{selectedDesigner.avatar}</div>
                           <div>
-                            <h2 className="text-3xl font-bold">{selectedDesigner.name}</h2>
-                            <p className="text-xl text-purple-400">{selectedDesigner.brand}</p>
-                            <p className="text-gray-300">{selectedDesigner.location.city}, {selectedDesigner.location.country}</p>
+                            <h2 className="text-3xl font-bold text-black">{selectedDesigner.name}</h2>
+                            <p className="text-xl text-black">{selectedDesigner.brand}</p>
+                            <p className="text-gray-600">{selectedDesigner.location.city}, {selectedDesigner.location.country}</p>
                           </div>
                         </div>
                       </div>
                       <div className="text-right">
-                        <div className="text-2xl font-bold text-purple-400">{getMetricDisplay(selectedDesigner.metrics.followers, 'followers')}</div>
-                        <div className="text-sm text-gray-400">Followers</div>
+                        <div className="text-2xl font-bold text-black">{getMetricDisplay(selectedDesigner.metrics.followers, 'followers')}</div>
+                        <div className="text-sm text-gray-500">Followers</div>
                       </div>
                     </div>
 
                     {/* Biography */}
-                    <Card className="bg-gray-800 border-gray-700">
+                    <Card className="bg-white border-black">
                       <CardContent className="p-6">
-                        <h3 className="text-xl font-bold mb-4">About</h3>
-                        <p className="text-gray-300 mb-4">{selectedDesigner.biography.story}</p>
-                        <p className="text-sm text-purple-300 italic">"{selectedDesigner.biography.philosophy}"</p>
+                        <h3 className="text-xl font-bold mb-4 text-black">About</h3>
+                        <p className="text-gray-600 mb-4">{selectedDesigner.biography.story}</p>
+                        <p className="text-sm text-black italic">"{selectedDesigner.biography.philosophy}"</p>
                       </CardContent>
                     </Card>
 
                     {/* Collections grid */}
-                    <Card className="bg-gray-800 border-gray-700">
+                    <Card className="bg-white border-black">
                       <CardContent className="p-6">
-                        <h3 className="text-xl font-bold mb-4">Collections</h3>
+                        <h3 className="text-xl font-bold mb-4 text-black">Collections</h3>
                         <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
                           {selectedDesigner.collections.map((collection) => (
-                            <Card key={collection.id} className="bg-gray-700 border-gray-600">
+                            <Card key={collection.id} className="bg-white border-gray-300">
                               <CardContent className="p-4">
-                                <h4 className="font-bold mb-2">{collection.name}</h4>
-                                <p className="text-sm text-gray-400 mb-3">{collection.description}</p>
+                                <h4 className="font-bold mb-2 text-black">{collection.name}</h4>
+                                <p className="text-sm text-gray-500 mb-3">{collection.description}</p>
                                 <div className="flex justify-between items-center">
-                                  <Badge className={collection.featured ? "bg-yellow-600" : "bg-gray-600"}>
+                                  <Badge className={collection.featured ? "bg-black text-white" : "bg-gray-300 text-black"}>
                                     {collection.season} {collection.year}
                                   </Badge>
-                                  <div className="text-sm text-purple-400">
+                                  <div className="text-sm text-black">
                                     ${collection.priceRange.min} - ${collection.priceRange.max}
                                   </div>
                                 </div>
@@ -1491,54 +1491,54 @@ export default function DesignerShowcase() {
 
                     {/* Metrics dashboard */}
                     <div className="grid grid-cols-1 lg:grid-cols-3 gap-6">
-                      <Card className="bg-gray-800 border-gray-700">
+                      <Card className="bg-white border-black">
                         <CardContent className="p-4">
-                          <h3 className="text-lg font-bold mb-3">Performance</h3>
+                          <h3 className="text-lg font-bold mb-3 text-black">Performance</h3>
                           <div className="space-y-3">
                             <div className="flex justify-between">
-                              <span className="text-gray-400">Engagement</span>
-                              <span className="text-green-400">{selectedDesigner.metrics.engagement.toFixed(1)}%</span>
+                              <span className="text-gray-500">Engagement</span>
+                              <span className="text-black">{selectedDesigner.metrics.engagement.toFixed(1)}%</span>
                             </div>
                             <div className="flex justify-between">
-                              <span className="text-gray-400">Growth</span>
-                              <span className="text-blue-400">{selectedDesigner.metrics.growth.toFixed(1)}%</span>
+                              <span className="text-gray-500">Growth</span>
+                              <span className="text-black">{selectedDesigner.metrics.growth.toFixed(1)}%</span>
                             </div>
                             <div className="flex justify-between">
-                              <span className="text-gray-400">Revenue</span>
-                              <span className="text-purple-400">{getMetricDisplay(selectedDesigner.metrics.revenue, 'revenue')}</span>
+                              <span className="text-gray-500">Revenue</span>
+                              <span className="text-black">{getMetricDisplay(selectedDesigner.metrics.revenue, 'revenue')}</span>
                             </div>
                           </div>
                         </CardContent>
                       </Card>
 
-                      <Card className="bg-gray-800 border-gray-700">
+                      <Card className="bg-white border-black">
                         <CardContent className="p-4">
-                          <h3 className="text-lg font-bold mb-3">Sustainability</h3>
+                          <h3 className="text-lg font-bold mb-3 text-black">Sustainability</h3>
                           <div className="space-y-3">
                             <div className="flex justify-between">
-                              <span className="text-gray-400">Eco Rating</span>
-                              <span className="text-green-400">{selectedDesigner.business.sustainability.rating}/100</span>
+                              <span className="text-gray-500">Eco Rating</span>
+                              <span className="text-black">{selectedDesigner.business.sustainability.rating}/100</span>
                             </div>
                             <div className="space-y-1">
                               {selectedDesigner.business.sustainability.certifications.map((cert, idx) => (
-                                <Badge key={idx} className="text-xs bg-green-600 mr-1">{cert}</Badge>
+                                <Badge key={idx} className="text-xs bg-black text-white mr-1">{cert}</Badge>
                               ))}
                             </div>
                           </div>
                         </CardContent>
                       </Card>
 
-                      <Card className="bg-gray-800 border-gray-700">
+                      <Card className="bg-white border-black">
                         <CardContent className="p-4">
-                          <h3 className="text-lg font-bold mb-3">Social Reach</h3>
+                          <h3 className="text-lg font-bold mb-3 text-black">Social Reach</h3>
                           <div className="space-y-2">
                             {selectedDesigner.socialMedia.instagram && (
                               <div className="flex items-center justify-between">
                                 <div className="flex items-center">
                                   <FaInstagram className="w-4 h-4 mr-2 text-pink-500" />
-                                  <span className="text-sm">Instagram</span>
+                                  <span className="text-sm text-black">Instagram</span>
                                 </div>
-                                <span className="text-sm text-purple-400">
+                                <span className="text-sm text-black">
                                   {getMetricDisplay(selectedDesigner.socialMedia.instagram.followers, 'followers')}
                                 </span>
                               </div>
@@ -1547,9 +1547,9 @@ export default function DesignerShowcase() {
                               <div className="flex items-center justify-between">
                                 <div className="flex items-center">
                                   <FaTiktok className="w-4 h-4 mr-2 text-black" />
-                                  <span className="text-sm">TikTok</span>
+                                  <span className="text-sm text-black">TikTok</span>
                                 </div>
-                                <span className="text-sm text-purple-400">
+                                <span className="text-sm text-black">
                                   {getMetricDisplay(selectedDesigner.socialMedia.tiktok.followers, 'followers')}
                                 </span>
                               </div>
