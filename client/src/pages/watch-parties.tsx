@@ -716,8 +716,7 @@ export default function WatchParties() {
             <div className="flex space-x-2">
               <Button 
                 size="sm" 
-                variant="outline" 
-                className="text-xs border-black text-black bg-white"
+                className="text-xs bg-black text-white border border-black"
                 onClick={(e) => {
                   e.stopPropagation();
                   setShowJoinModal(true);
@@ -728,8 +727,7 @@ export default function WatchParties() {
               </Button>
               <Button 
                 size="sm" 
-                variant="outline" 
-                className="text-xs border-black text-black bg-white"
+                className="text-xs bg-black text-white border border-black"
                 onClick={(e) => {
                   e.stopPropagation();
                   setSelectedParty(party);
