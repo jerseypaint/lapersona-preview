@@ -310,6 +310,7 @@ export default function WholesaleOrdering() {
   const [showTraderProfileModal, setShowTraderProfileModal] = useState(false);
   const [selectedTraderProfile, setSelectedTraderProfile] = useState<any>(null);
   const [showNewQuoteRequestModal, setShowNewQuoteRequestModal] = useState(false);
+  const [showExportQuotesModal, setShowExportQuotesModal] = useState(false);
   
   // Trading marketplace states
   const [selectedTradeOffer, setSelectedTradeOffer] = useState<TradeOffer | null>(null);
@@ -1445,7 +1446,11 @@ export default function WholesaleOrdering() {
                       <Plus className="h-4 w-4 mr-2" />
                       New Quote Request
                     </Button>
-                    <Button variant="outline" className="border-gray-300 text-black bg-white">
+                    <Button 
+                      variant="outline" 
+                      className="border-gray-300 text-black bg-white"
+                      onClick={() => setShowExportQuotesModal(true)}
+                    >
                       <Download className="h-4 w-4 mr-2" />
                       Export Quotes
                     </Button>
@@ -1620,7 +1625,7 @@ export default function WholesaleOrdering() {
                   lastActivity: '2 days ago'
                 }
               ].map((quote) => (
-                <Card key={quote.id} className="bg-white border-gray-200 hover:border-black/50 transition-all duration-300 shadow-sm">
+                <Card key={quote.id} className="bg-white border-gray-200 shadow-sm">
                   <CardContent className="p-6">
                     <div className="flex items-start justify-between mb-4">
                       <div className="flex-1">
@@ -1684,7 +1689,7 @@ export default function WholesaleOrdering() {
 
                     <div className="flex gap-3">
                       <Button 
-                        className="bg-black hover:bg-gray-800 text-white"
+                        className="bg-black text-white"
                         onClick={() => {
                           setSelectedQuoteDetails(quote);
                           setShowQuoteDetailsModal(true);
@@ -1696,7 +1701,7 @@ export default function WholesaleOrdering() {
                       {quote.status === 'pending' && (
                         <>
                           <Button 
-                            className="bg-green-600 hover:bg-green-700 text-white"
+                            className="bg-green-600 text-white"
                             onClick={() => {}}
                           >
                             <CheckCircle className="h-4 w-4 mr-2" />
@@ -1704,7 +1709,7 @@ export default function WholesaleOrdering() {
                           </Button>
                           <Button 
                             variant="outline"
-                            className="border-gray-300 text-black hover:bg-gray-50"
+                            className="border-gray-300 text-black bg-white"
                             onClick={() => {}}
                           >
                             <Edit className="h-4 w-4 mr-2" />
@@ -1714,7 +1719,7 @@ export default function WholesaleOrdering() {
                       )}
                       <Button 
                         variant="outline"
-                        className="border-gray-300 text-black hover:bg-gray-50"
+                        className="border-gray-300 text-black bg-white"
                         onClick={() => {}}
                       >
                         <Mail className="h-4 w-4 mr-2" />
@@ -1722,7 +1727,7 @@ export default function WholesaleOrdering() {
                       </Button>
                       <Button 
                         variant="outline"
-                        className="border-gray-300 text-black hover:bg-gray-50"
+                        className="border-gray-300 text-black bg-white"
                         onClick={() => {}}
                       >
                         <Download className="h-4 w-4 mr-2" />
@@ -1797,15 +1802,15 @@ export default function WholesaleOrdering() {
                 </div>
 
                 <div className="flex gap-3">
-                  <Button className="bg-black hover:bg-gray-800">
+                  <Button className="bg-black text-white">
                     <Calculator className="h-4 w-4 mr-2" />
                     Calculate Quote
                   </Button>
-                  <Button variant="outline" className="border-gray-300 text-black hover:bg-gray-50">
+                  <Button variant="outline" className="border-gray-300 text-black bg-white">
                     <Send className="h-4 w-4 mr-2" />
                     Send to Client
                   </Button>
-                  <Button variant="outline" className="border-gray-300 text-black hover:bg-gray-50">
+                  <Button variant="outline" className="border-gray-300 text-black bg-white">
                     <Copy className="h-4 w-4 mr-2" />
                     Copy Pricing
                   </Button>
@@ -1926,13 +1931,13 @@ export default function WholesaleOrdering() {
                   </div>
                   <div className="flex gap-3">
                     <Button
-                      className="bg-black hover:bg-gray-800"
+                      className="bg-black text-white"
                       onClick={() => {}}
                     >
                       <Plus className="h-4 w-4 mr-2" />
                       Add Tracking Info
                     </Button>
-                    <Button variant="outline" className="border-gray-300 text-black hover:bg-gray-50">
+                    <Button variant="outline" className="border-gray-300 text-black bg-white">
                       <Download className="h-4 w-4 mr-2" />
                       Export Report
                     </Button>
@@ -6679,6 +6684,434 @@ export default function WholesaleOrdering() {
                 >
                   <Send className="h-4 w-4 mr-2" />
                   Generate & Send Quote
+                </Button>
+              </div>
+            </div>
+          </DialogContent>
+        </Dialog>
+      )}
+
+      {/* Export Quotes Modal */}
+      {showExportQuotesModal && (
+        <Dialog open={showExportQuotesModal} onOpenChange={setShowExportQuotesModal}>
+          <DialogContent className="bg-white border-black text-black max-w-4xl max-h-[90vh] overflow-y-auto">
+            <DialogHeader>
+              <DialogTitle className="flex items-center gap-3 text-black text-2xl">
+                <Download className="h-8 w-8 text-black" />
+                Export Quote Data
+              </DialogTitle>
+              <DialogDescription className="text-gray-600 text-lg">
+                Export comprehensive quote reports with advanced filtering and customizable data fields
+              </DialogDescription>
+            </DialogHeader>
+            
+            <div className="space-y-6">
+              {/* Export Configuration */}
+              <Card className="bg-gray-50 border-gray-300">
+                <CardHeader>
+                  <CardTitle className="text-black flex items-center gap-2">
+                    <Settings className="h-5 w-5" />
+                    Export Configuration
+                  </CardTitle>
+                </CardHeader>
+                <CardContent className="space-y-4">
+                  <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
+                    <div>
+                      <Label className="text-black font-semibold">Export Format</Label>
+                      <Select>
+                        <SelectTrigger className="bg-white border-black mt-1">
+                          <SelectValue placeholder="Select format" />
+                        </SelectTrigger>
+                        <SelectContent className="bg-white border-black">
+                          <SelectItem value="excel">Excel (.xlsx)</SelectItem>
+                          <SelectItem value="csv">CSV (.csv)</SelectItem>
+                          <SelectItem value="pdf">PDF Report</SelectItem>
+                          <SelectItem value="json">JSON Data</SelectItem>
+                        </SelectContent>
+                      </Select>
+                    </div>
+                    <div>
+                      <Label className="text-black font-semibold">Date Range</Label>
+                      <Select>
+                        <SelectTrigger className="bg-white border-black mt-1">
+                          <SelectValue placeholder="Select range" />
+                        </SelectTrigger>
+                        <SelectContent className="bg-white border-black">
+                          <SelectItem value="today">Today</SelectItem>
+                          <SelectItem value="week">This Week</SelectItem>
+                          <SelectItem value="month">This Month</SelectItem>
+                          <SelectItem value="quarter">This Quarter</SelectItem>
+                          <SelectItem value="year">This Year</SelectItem>
+                          <SelectItem value="custom">Custom Range</SelectItem>
+                          <SelectItem value="all">All Time</SelectItem>
+                        </SelectContent>
+                      </Select>
+                    </div>
+                    <div>
+                      <Label className="text-black font-semibold">Quote Status</Label>
+                      <Select>
+                        <SelectTrigger className="bg-white border-black mt-1">
+                          <SelectValue placeholder="Filter by status" />
+                        </SelectTrigger>
+                        <SelectContent className="bg-white border-black">
+                          <SelectItem value="all">All Statuses</SelectItem>
+                          <SelectItem value="pending">Pending Only</SelectItem>
+                          <SelectItem value="approved">Approved Only</SelectItem>
+                          <SelectItem value="converted">Converted Only</SelectItem>
+                          <SelectItem value="rejected">Rejected Only</SelectItem>
+                          <SelectItem value="expired">Expired Only</SelectItem>
+                        </SelectContent>
+                      </Select>
+                    </div>
+                  </div>
+
+                  <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
+                    <div>
+                      <Label className="text-black font-semibold">From Date</Label>
+                      <Input
+                        type="date"
+                        className="bg-white border-black mt-1"
+                      />
+                    </div>
+                    <div>
+                      <Label className="text-black font-semibold">To Date</Label>
+                      <Input
+                        type="date"
+                        className="bg-white border-black mt-1"
+                      />
+                    </div>
+                  </div>
+                </CardContent>
+              </Card>
+
+              {/* Data Fields Selection */}
+              <Card className="bg-white border-gray-300">
+                <CardHeader>
+                  <CardTitle className="text-black flex items-center gap-2">
+                    <CheckCircle className="h-5 w-5" />
+                    Select Data Fields
+                  </CardTitle>
+                </CardHeader>
+                <CardContent className="space-y-4">
+                  <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
+                    <div className="space-y-3">
+                      <h4 className="text-black font-semibold">Basic Information</h4>
+                      {[
+                        { id: 'quote_id', label: 'Quote ID', checked: true },
+                        { id: 'company_name', label: 'Company Name', checked: true },
+                        { id: 'contact_person', label: 'Contact Person', checked: true },
+                        { id: 'email', label: 'Email Address', checked: true },
+                        { id: 'phone', label: 'Phone Number', checked: false },
+                        { id: 'business_type', label: 'Business Type', checked: false }
+                      ].map((field) => (
+                        <div key={field.id} className="flex items-center space-x-2">
+                          <input
+                            type="checkbox"
+                            id={field.id}
+                            defaultChecked={field.checked}
+                            className="w-4 h-4 text-black border-gray-300 rounded"
+                          />
+                          <Label htmlFor={field.id} className="text-black text-sm">
+                            {field.label}
+                          </Label>
+                        </div>
+                      ))}
+                    </div>
+
+                    <div className="space-y-3">
+                      <h4 className="text-black font-semibold">Quote Details</h4>
+                      {[
+                        { id: 'status', label: 'Quote Status', checked: true },
+                        { id: 'priority', label: 'Priority Level', checked: true },
+                        { id: 'request_date', label: 'Request Date', checked: true },
+                        { id: 'valid_until', label: 'Valid Until', checked: true },
+                        { id: 'total_value', label: 'Total Value', checked: true },
+                        { id: 'discount_percent', label: 'Discount %', checked: true }
+                      ].map((field) => (
+                        <div key={field.id} className="flex items-center space-x-2">
+                          <input
+                            type="checkbox"
+                            id={field.id}
+                            defaultChecked={field.checked}
+                            className="w-4 h-4 text-black border-gray-300 rounded"
+                          />
+                          <Label htmlFor={field.id} className="text-black text-sm">
+                            {field.label}
+                          </Label>
+                        </div>
+                      ))}
+                    </div>
+
+                    <div className="space-y-3">
+                      <h4 className="text-black font-semibold">Product & Analytics</h4>
+                      {[
+                        { id: 'product_list', label: 'Product List', checked: true },
+                        { id: 'item_count', label: 'Item Count', checked: true },
+                        { id: 'last_activity', label: 'Last Activity', checked: false },
+                        { id: 'payment_terms', label: 'Payment Terms', checked: false },
+                        { id: 'shipping_method', label: 'Shipping Method', checked: false },
+                        { id: 'notes', label: 'Special Notes', checked: false }
+                      ].map((field) => (
+                        <div key={field.id} className="flex items-center space-x-2">
+                          <input
+                            type="checkbox"
+                            id={field.id}
+                            defaultChecked={field.checked}
+                            className="w-4 h-4 text-black border-gray-300 rounded"
+                          />
+                          <Label htmlFor={field.id} className="text-black text-sm">
+                            {field.label}
+                          </Label>
+                        </div>
+                      ))}
+                    </div>
+                  </div>
+
+                  <div className="flex gap-3 pt-2">
+                    <Button
+                      variant="outline"
+                      className="border-black text-black bg-white"
+                      onClick={() => {}}
+                    >
+                      Select All
+                    </Button>
+                    <Button
+                      variant="outline"
+                      className="border-black text-black bg-white"
+                      onClick={() => {}}
+                    >
+                      Clear All
+                    </Button>
+                    <Button
+                      variant="outline"
+                      className="border-black text-black bg-white"
+                      onClick={() => {}}
+                    >
+                      Default Selection
+                    </Button>
+                  </div>
+                </CardContent>
+              </Card>
+
+              {/* Export Preview */}
+              <Card className="bg-white border-gray-300">
+                <CardHeader>
+                  <CardTitle className="text-black flex items-center gap-2">
+                    <FileText className="h-5 w-5" />
+                    Export Preview
+                  </CardTitle>
+                </CardHeader>
+                <CardContent>
+                  <div className="bg-gray-50 rounded-lg p-4">
+                    <div className="grid grid-cols-1 md:grid-cols-4 gap-4 mb-4">
+                      <div className="text-center">
+                        <div className="text-2xl font-bold text-black">24</div>
+                        <div className="text-gray-600 text-sm">Total Quotes</div>
+                      </div>
+                      <div className="text-center">
+                        <div className="text-2xl font-bold text-green-600">$1.2M</div>
+                        <div className="text-gray-600 text-sm">Combined Value</div>
+                      </div>
+                      <div className="text-center">
+                        <div className="text-2xl font-bold text-blue-600">16</div>
+                        <div className="text-gray-600 text-sm">Data Fields</div>
+                      </div>
+                      <div className="text-center">
+                        <div className="text-2xl font-bold text-purple-600">2.4MB</div>
+                        <div className="text-gray-600 text-sm">Est. File Size</div>
+                      </div>
+                    </div>
+
+                    <div className="border border-gray-300 rounded-lg overflow-hidden">
+                      <div className="bg-white p-3 border-b border-gray-300">
+                        <h4 className="text-black font-semibold text-sm">Sample Export Data</h4>
+                      </div>
+                      <div className="overflow-x-auto">
+                        <table className="w-full text-sm">
+                          <thead className="bg-gray-100">
+                            <tr>
+                              <th className="text-left p-2 text-black font-semibold">Quote ID</th>
+                              <th className="text-left p-2 text-black font-semibold">Company</th>
+                              <th className="text-left p-2 text-black font-semibold">Status</th>
+                              <th className="text-left p-2 text-black font-semibold">Value</th>
+                              <th className="text-left p-2 text-black font-semibold">Date</th>
+                            </tr>
+                          </thead>
+                          <tbody>
+                            {[
+                              { id: 'QT-2024-001', company: 'Fashion Forward Boutique', status: 'Pending', value: '$45,000', date: '2024-03-15' },
+                              { id: 'QT-2024-002', company: 'Metro Style Collective', status: 'Approved', value: '$78,000', date: '2024-03-14' },
+                              { id: 'QT-2024-003', company: 'Luxury Retail Partners', status: 'Converted', value: '$125,000', date: '2024-03-13' }
+                            ].map((row, index) => (
+                              <tr key={index} className="border-t border-gray-200">
+                                <td className="p-2 text-black font-medium">{row.id}</td>
+                                <td className="p-2 text-black">{row.company}</td>
+                                <td className="p-2">
+                                  <Badge className={`text-xs ${
+                                    row.status === 'Pending' ? 'bg-yellow-100 text-yellow-700' :
+                                    row.status === 'Approved' ? 'bg-green-100 text-green-700' :
+                                    'bg-blue-100 text-blue-700'
+                                  }`}>
+                                    {row.status}
+                                  </Badge>
+                                </td>
+                                <td className="p-2 text-green-600 font-semibold">{row.value}</td>
+                                <td className="p-2 text-gray-600">{row.date}</td>
+                              </tr>
+                            ))}
+                          </tbody>
+                        </table>
+                      </div>
+                    </div>
+                  </div>
+                </CardContent>
+              </Card>
+
+              {/* Advanced Options */}
+              <Card className="bg-gray-50 border-gray-300">
+                <CardHeader>
+                  <CardTitle className="text-black flex items-center gap-2">
+                    <Settings className="h-5 w-5" />
+                    Advanced Export Options
+                  </CardTitle>
+                </CardHeader>
+                <CardContent className="space-y-4">
+                  <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
+                    <div className="space-y-3">
+                      <h4 className="text-black font-semibold">File Options</h4>
+                      <div className="space-y-2">
+                        <div className="flex items-center space-x-2">
+                          <input
+                            type="checkbox"
+                            id="include_summary"
+                            defaultChecked={true}
+                            className="w-4 h-4 text-black border-gray-300 rounded"
+                          />
+                          <Label htmlFor="include_summary" className="text-black text-sm">
+                            Include Executive Summary
+                          </Label>
+                        </div>
+                        <div className="flex items-center space-x-2">
+                          <input
+                            type="checkbox"
+                            id="include_charts"
+                            defaultChecked={true}
+                            className="w-4 h-4 text-black border-gray-300 rounded"
+                          />
+                          <Label htmlFor="include_charts" className="text-black text-sm">
+                            Include Charts & Analytics
+                          </Label>
+                        </div>
+                        <div className="flex items-center space-x-2">
+                          <input
+                            type="checkbox"
+                            id="separate_sheets"
+                            defaultChecked={false}
+                            className="w-4 h-4 text-black border-gray-300 rounded"
+                          />
+                          <Label htmlFor="separate_sheets" className="text-black text-sm">
+                            Separate Sheets by Status
+                          </Label>
+                        </div>
+                      </div>
+                    </div>
+
+                    <div className="space-y-3">
+                      <h4 className="text-black font-semibold">Delivery Options</h4>
+                      <div className="space-y-2">
+                        <div className="flex items-center space-x-2">
+                          <input
+                            type="radio"
+                            id="download_now"
+                            name="delivery"
+                            defaultChecked={true}
+                            className="w-4 h-4 text-black border-gray-300"
+                          />
+                          <Label htmlFor="download_now" className="text-black text-sm">
+                            Download Immediately
+                          </Label>
+                        </div>
+                        <div className="flex items-center space-x-2">
+                          <input
+                            type="radio"
+                            id="email_report"
+                            name="delivery"
+                            className="w-4 h-4 text-black border-gray-300"
+                          />
+                          <Label htmlFor="email_report" className="text-black text-sm">
+                            Email Report
+                          </Label>
+                        </div>
+                        <div className="flex items-center space-x-2">
+                          <input
+                            type="radio"
+                            id="schedule_export"
+                            name="delivery"
+                            className="w-4 h-4 text-black border-gray-300"
+                          />
+                          <Label htmlFor="schedule_export" className="text-black text-sm">
+                            Schedule Regular Export
+                          </Label>
+                        </div>
+                      </div>
+                    </div>
+                  </div>
+
+                  <div>
+                    <Label className="text-black font-semibold">Export File Name</Label>
+                    <Input
+                      placeholder="wholesale_quotes_export_2024-03-15"
+                      className="bg-white border-black mt-1"
+                    />
+                  </div>
+
+                  <div>
+                    <Label className="text-black font-semibold">Additional Notes</Label>
+                    <textarea
+                      placeholder="Add any special notes or requirements for this export..."
+                      className="w-full p-3 border border-black rounded-lg bg-white text-black mt-1 min-h-[80px]"
+                    />
+                  </div>
+                </CardContent>
+              </Card>
+
+              {/* Action Buttons */}
+              <div className="flex gap-4 pt-4">
+                <Button
+                  variant="outline"
+                  onClick={() => setShowExportQuotesModal(false)}
+                  className="border-black text-black bg-white"
+                >
+                  Cancel
+                </Button>
+                <Button
+                  variant="outline"
+                  className="border-black text-black bg-white"
+                  onClick={() => {}}
+                >
+                  <Eye className="h-4 w-4 mr-2" />
+                  Preview Export
+                </Button>
+                <Button
+                  variant="outline"
+                  className="border-black text-black bg-white"
+                  onClick={() => {}}
+                >
+                  <Save className="h-4 w-4 mr-2" />
+                  Save Template
+                </Button>
+                <Button
+                  className="bg-black text-white flex-1"
+                  onClick={() => {
+                    setShowExportQuotesModal(false);
+                    toast({
+                      title: "Export Started",
+                      description: "Your quote export is being generated. You'll receive a download link shortly.",
+                    });
+                  }}
+                >
+                  <Download className="h-4 w-4 mr-2" />
+                  Generate Export
                 </Button>
               </div>
             </div>
