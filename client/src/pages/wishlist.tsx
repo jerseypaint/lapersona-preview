@@ -200,7 +200,7 @@ export default function Wishlist() {
       <div className="min-h-screen bg-black text-white">
         <Header />
         <div className="container mx-auto px-4 py-8 flex items-center justify-center">
-          <div className="animate-spin rounded-full h-12 w-12 border-4 border-purple-500 border-t-transparent"></div>
+          <div className="animate-spin rounded-full h-12 w-12 border-4 border-white border-t-transparent"></div>
         </div>
       </div>
     );
@@ -216,13 +216,13 @@ export default function Wishlist() {
           <div className="flex items-center justify-between mb-8">
             <div className="flex items-center space-x-4">
               <div className="relative">
-                <Heart className="h-12 w-12 text-pink-500" />
-                <div className="absolute -top-2 -right-2 bg-purple-500 text-white text-xs rounded-full h-6 w-6 flex items-center justify-center font-bold">
+                <Heart className="h-12 w-12 text-white" />
+                <div className="absolute -top-2 -right-2 bg-black text-white text-xs rounded-full h-6 w-6 flex items-center justify-center font-bold border border-white">
                   {wishlist?.length || 0}
                 </div>
               </div>
               <div>
-                <h1 className="text-4xl font-bold bg-gradient-to-r from-purple-400 to-pink-500 bg-clip-text text-transparent mb-2">
+                <h1 className="text-4xl font-bold text-white mb-2">
                   My Wishlist
                 </h1>
                 <p className="text-gray-400">
@@ -234,21 +234,21 @@ export default function Wishlist() {
             <div className="flex items-center space-x-3">
               <Dialog open={showShareModal} onOpenChange={setShowShareModal}>
                 <DialogTrigger asChild>
-                  <Button variant="outline" className="border-purple-500 text-purple-400 hover:bg-purple-500/10">
+                  <Button variant="outline" className="border-white text-white bg-black">
                     <Share2 className="h-4 w-4 mr-2" />
                     Share
                   </Button>
                 </DialogTrigger>
               </Dialog>
               
-              <Button variant="outline" className="border-pink-500 text-pink-400 hover:bg-pink-500/10">
+              <Button variant="outline" className="border-white text-white bg-black">
                 <Download className="h-4 w-4 mr-2" />
                 Export
               </Button>
               
               <Button 
                 variant="outline" 
-                className="border-blue-500 text-blue-400 hover:bg-blue-500/10"
+                className="border-white text-white bg-black"
                 onClick={() => setShowNotificationSettings(true)}
               >
                 <Bell className="h-4 w-4 mr-2" />
