@@ -1006,39 +1006,39 @@ export default function WholesaleOrdering() {
         <Tabs value={activeTab} onValueChange={setActiveTab} className="space-y-8">
           {/* Enhanced Navigation */}
           <TabsList className="grid w-full grid-cols-9 bg-gray-100 border border-gray-200 rounded-xl p-2">
-            <TabsTrigger value="brands" className="data-[state=active]:bg-blue-600 data-[state=active]:text-white">
+            <TabsTrigger value="brands" className="data-[state=active]:bg-black data-[state=active]:text-white">
               <Building className="h-4 w-4 mr-2" />
               Brands
             </TabsTrigger>
-            <TabsTrigger value="products" className="data-[state=active]:bg-blue-600 data-[state=active]:text-white">
+            <TabsTrigger value="products" className="data-[state=active]:bg-black data-[state=active]:text-white">
               <Package className="h-4 w-4 mr-2" />
               Products
             </TabsTrigger>
-            <TabsTrigger value="cart" className="data-[state=active]:bg-blue-600 data-[state=active]:text-white">
+            <TabsTrigger value="cart" className="data-[state=active]:bg-black data-[state=active]:text-white">
               <ShoppingCart className="h-4 w-4 mr-2" />
               Cart
             </TabsTrigger>
-            <TabsTrigger value="trading" className="data-[state=active]:bg-purple-600 data-[state=active]:text-white">
+            <TabsTrigger value="trading" className="data-[state=active]:bg-black data-[state=active]:text-white">
               <Handshake className="h-4 w-4 mr-2" />
               Trading
             </TabsTrigger>
-            <TabsTrigger value="quotes" className="data-[state=active]:bg-blue-600 data-[state=active]:text-white">
+            <TabsTrigger value="quotes" className="data-[state=active]:bg-black data-[state=active]:text-white">
               <Calculator className="h-4 w-4 mr-2" />
               Quotes
             </TabsTrigger>
-            <TabsTrigger value="orders" className="data-[state=active]:bg-blue-600 data-[state=active]:text-white">
+            <TabsTrigger value="orders" className="data-[state=active]:bg-black data-[state=active]:text-white">
               <FileText className="h-4 w-4 mr-2" />
               Orders
             </TabsTrigger>
-            <TabsTrigger value="tracking" className="data-[state=active]:bg-blue-600 data-[state=active]:text-white">
+            <TabsTrigger value="tracking" className="data-[state=active]:bg-black data-[state=active]:text-white">
               <Truck className="h-4 w-4 mr-2" />
               Tracking
             </TabsTrigger>
-            <TabsTrigger value="analytics" className="data-[state=active]:bg-blue-600 data-[state=active]:text-white">
+            <TabsTrigger value="analytics" className="data-[state=active]:bg-black data-[state=active]:text-white">
               <BarChart3 className="h-4 w-4 mr-2" />
               Analytics
             </TabsTrigger>
-            <TabsTrigger value="directory" className="data-[state=active]:bg-blue-600 data-[state=active]:text-white">
+            <TabsTrigger value="directory" className="data-[state=active]:bg-black data-[state=active]:text-white">
               <Network className="h-4 w-4 mr-2" />
               Directory
             </TabsTrigger>
