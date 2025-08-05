@@ -23,11 +23,11 @@ import {
   List, Download, BookmarkPlus, Home, Lightbulb, Rocket, Code, Brain,
   Cpu, Database, Monitor, Smartphone, Play, Upload, Palette, Wand2,
   Building, ChevronRight, ExternalLink, Linkedin, Youtube, ThumbsUp,
-  Gift, ArrowRight, Plus, Bell, X, Bookmark, Share2, Flame, Lightning,
+  Gift, ArrowRight, Plus, Bell, X, Bookmark, Share2, Flame, Zap as Lightning,
   Trophy, Megaphone, ShoppingBag, Store, CreditCard, Coins, Music,
   Film, Radio, Headphones, Shirt, Scissors, Edit, Copy, Hash, Percent
 } from 'lucide-react';
-import { SiInstagram, SiLinkedin, SiYoutube, SiTiktok, SiTwitter } from "react-icons/si";
+import { SiInstagram, SiLinkedin, SiYoutube, SiTiktok, SiX as SiTwitter } from "react-icons/si";
 
 interface Creator {
   id: string;
@@ -1019,42 +1019,42 @@ export default function BrandCreatorMarketplace() {
 
           {/* Active Campaigns Tab */}
           <TabsContent value="campaigns" className="space-y-6">
-            <Card className="bg-gradient-to-r from-orange-900/50 to-red-900/50 border-orange-500/30">
+            <Card className="bg-white border-2 border-black">
               <CardHeader>
-                <CardTitle className="text-white flex items-center text-2xl">
-                  <Megaphone className="h-8 w-8 mr-3 text-orange-400" />
+                <CardTitle className="text-black flex items-center text-2xl">
+                  <Megaphone className="h-8 w-8 mr-3 text-black" />
                   Active Brand Campaigns
                 </CardTitle>
-                <CardDescription className="text-orange-200 text-lg">
+                <CardDescription className="text-gray-600 text-lg">
                   Discover high-value collaboration opportunities with premium brands
                 </CardDescription>
               </CardHeader>
               <CardContent className="space-y-6">
                 <div className="grid grid-cols-1 lg:grid-cols-2 gap-6">
                   {filteredCampaigns.map((campaign) => (
-                    <Card key={campaign.id} className={`bg-gray-900/50 border-gray-800 hover:border-orange-500/50 transition-all duration-300 ${
-                      campaign.featured ? 'ring-2 ring-orange-500/30' : ''
+                    <Card key={campaign.id} className={`bg-white border-2 border-gray-300 ${
+                      campaign.featured ? 'border-black' : ''
                     }`}>
                       <CardContent className="p-6">
                         <div className="flex items-start justify-between mb-4">
                           <div className="flex items-center gap-4">
-                            <div className="w-12 h-12 rounded-xl bg-gradient-to-r from-orange-600 to-red-600 flex items-center justify-center text-white font-bold text-lg">
+                            <div className="w-12 h-12 rounded-xl bg-black flex items-center justify-center text-white font-bold text-lg">
                               {campaign.brandLogo}
                             </div>
                             <div>
-                              <h3 className="text-xl font-semibold text-white">{campaign.title}</h3>
-                              <p className="text-orange-400 font-medium">{campaign.brand}</p>
+                              <h3 className="text-xl font-semibold text-black">{campaign.title}</h3>
+                              <p className="text-gray-600 font-medium">{campaign.brand}</p>
                             </div>
                           </div>
                           <div className="flex flex-col gap-2">
                             {campaign.urgent && (
-                              <Badge className="bg-red-500 text-white animate-pulse">
+                              <Badge className="bg-black text-white">
                                 <Zap className="h-3 w-3 mr-1" />
                                 Urgent
                               </Badge>
                             )}
                             {campaign.featured && (
-                              <Badge className="bg-gradient-to-r from-orange-600 to-red-600 text-white">
+                              <Badge className="bg-gray-100 text-black border border-black">
                                 <Crown className="h-3 w-3 mr-1" />
                                 Featured
                               </Badge>
@@ -1062,47 +1062,47 @@ export default function BrandCreatorMarketplace() {
                           </div>
                         </div>
 
-                        <p className="text-gray-300 text-sm leading-relaxed mb-4">
+                        <p className="text-gray-600 text-sm leading-relaxed mb-4">
                           {campaign.description}
                         </p>
 
                         <div className="grid grid-cols-2 gap-4 mb-4">
                           <div>
                             <div className="text-gray-500 text-xs mb-1">Budget</div>
-                            <div className="text-green-400 font-semibold">{campaign.budget}</div>
+                            <div className="text-black font-semibold">{campaign.budget}</div>
                           </div>
                           <div>
                             <div className="text-gray-500 text-xs mb-1">Duration</div>
-                            <div className="text-white font-medium">{campaign.duration}</div>
+                            <div className="text-black font-medium">{campaign.duration}</div>
                           </div>
                           <div>
                             <div className="text-gray-500 text-xs mb-1">Deadline</div>
-                            <div className="text-white font-medium">{campaign.deadline}</div>
+                            <div className="text-black font-medium">{campaign.deadline}</div>
                           </div>
                           <div>
                             <div className="text-gray-500 text-xs mb-1">Category</div>
-                            <div className="text-purple-400 font-medium">{campaign.category}</div>
+                            <div className="text-black font-medium">{campaign.category}</div>
                           </div>
                         </div>
 
                         <div className="space-y-3 mb-4">
                           <div>
-                            <h4 className="text-white font-medium text-sm mb-2">Requirements:</h4>
+                            <h4 className="text-black font-medium text-sm mb-2">Requirements:</h4>
                             <div className="space-y-1">
                               {campaign.requirements.slice(0, 3).map((req, index) => (
                                 <div key={index} className="flex items-center gap-2">
-                                  <CheckCircle className="h-3 w-3 text-green-400 flex-shrink-0" />
-                                  <span className="text-gray-300 text-sm">{req}</span>
+                                  <CheckCircle className="h-3 w-3 text-black flex-shrink-0" />
+                                  <span className="text-gray-600 text-sm">{req}</span>
                                 </div>
                               ))}
                             </div>
                           </div>
 
                           <div>
-                            <h4 className="text-white font-medium text-sm mb-2">Platforms:</h4>
+                            <h4 className="text-black font-medium text-sm mb-2">Platforms:</h4>
                             <div className="flex flex-wrap gap-2">
                               {campaign.platforms.map((platform) => (
-                                <Badge key={platform} className="bg-blue-500/20 text-blue-400">
+                                <Badge key={platform} className="bg-gray-100 text-black border border-black">
                                   {platform}
                                 </Badge>
                               ))}
@@ -1110,23 +1110,19 @@ export default function BrandCreatorMarketplace() {
                           </div>
                         </div>
 
-                        <div className="flex items-center justify-between pt-4 border-t border-gray-800">
+                        <div className="flex items-center justify-between pt-4 border-t border-gray-300">
                           <div className="flex items-center gap-4 text-sm text-gray-500">
                             <span className="flex items-center gap-1">
                               <Users className="h-3 w-3" />
                               {campaign.applicants} applied
                             </span>
-                            <Badge className={`${
-                              campaign.status === 'open' ? 'bg-green-500/20 text-green-400' :
-                              campaign.status === 'closed' ? 'bg-red-500/20 text-red-400' :
-                              'bg-blue-500/20 text-blue-400'
-                            }`}>
+                            <Badge className="bg-gray-100 text-black border border-black">
                               {campaign.status.charAt(0).toUpperCase() + campaign.status.slice(1)}
                             </Badge>
                           </div>
                           <Button 
                             size="sm" 
-                            className="bg-gradient-to-r from-orange-600 to-red-600 hover:from-orange-700 hover:to-red-700 text-white"
+                            className="bg-black text-white"
                             disabled={campaign.status !== 'open'}
                           >
                             <Send className="h-4 w-4 mr-2" />
@@ -1144,76 +1140,76 @@ export default function BrandCreatorMarketplace() {
           {/* Analytics Tab */}
           <TabsContent value="analytics" className="space-y-6">
             <div className="grid grid-cols-1 md:grid-cols-4 gap-6">
-              <Card className="bg-gradient-to-r from-blue-900/50 to-blue-800/50 border-blue-500/30">
+              <Card className="bg-white border-2 border-black">
                 <CardContent className="p-6">
                   <div className="flex items-center justify-between">
                     <div>
-                      <p className="text-blue-300 text-sm font-medium">Total Creators</p>
-                      <p className="text-3xl font-bold text-white">{marketplaceAnalytics.totalCreators}</p>
+                      <p className="text-gray-600 text-sm font-medium">Total Creators</p>
+                      <p className="text-3xl font-bold text-black">{marketplaceAnalytics.totalCreators}</p>
                       <div className="flex items-center mt-2">
-                        <TrendingUp className="h-3 w-3 text-green-400 mr-1" />
-                        <span className="text-xs text-green-400">+{marketplaceAnalytics.growthRate}% this month</span>
+                        <TrendingUp className="h-3 w-3 text-black mr-1" />
+                        <span className="text-xs text-black">+{marketplaceAnalytics.growthRate}% this month</span>
                       </div>
                     </div>
-                    <Users className="h-10 w-10 text-blue-400" />
+                    <Users className="h-10 w-10 text-black" />
                   </div>
                 </CardContent>
               </Card>
 
-              <Card className="bg-gradient-to-r from-green-900/50 to-green-800/50 border-green-500/30">
+              <Card className="bg-white border-2 border-black">
                 <CardContent className="p-6">
                   <div className="flex items-center justify-between">
                     <div>
-                      <p className="text-green-300 text-sm font-medium">Active Campaigns</p>
-                      <p className="text-3xl font-bold text-white">{marketplaceAnalytics.activeCampaigns}</p>
+                      <p className="text-gray-600 text-sm font-medium">Active Campaigns</p>
+                      <p className="text-3xl font-bold text-black">{marketplaceAnalytics.activeCampaigns}</p>
                       <div className="flex items-center mt-2">
-                        <Megaphone className="h-3 w-3 text-green-400 mr-1" />
-                        <span className="text-xs text-green-400">High demand</span>
+                        <Megaphone className="h-3 w-3 text-black mr-1" />
+                        <span className="text-xs text-black">High demand</span>
                       </div>
                     </div>
-                    <Megaphone className="h-10 w-10 text-green-400" />
+                    <Megaphone className="h-10 w-10 text-black" />
                   </div>
                 </CardContent>
               </Card>
 
-              <Card className="bg-gradient-to-r from-purple-900/50 to-purple-800/50 border-purple-500/30">
+              <Card className="bg-white border-2 border-black">
                 <CardContent className="p-6">
                   <div className="flex items-center justify-between">
                     <div>
-                      <p className="text-purple-300 text-sm font-medium">Monthly Revenue</p>
-                      <p className="text-3xl font-bold text-white">${(marketplaceAnalytics.monthlyRevenue / 1000000).toFixed(1)}M</p>
+                      <p className="text-gray-600 text-sm font-medium">Monthly Revenue</p>
+                      <p className="text-3xl font-bold text-black">${(marketplaceAnalytics.monthlyRevenue / 1000000).toFixed(1)}M</p>
                       <div className="flex items-center mt-2">
-                        <DollarSign className="h-3 w-3 text-yellow-400 mr-1" />
-                        <span className="text-xs text-yellow-400">+22% vs last month</span>
+                        <DollarSign className="h-3 w-3 text-black mr-1" />
+                        <span className="text-xs text-black">+22% vs last month</span>
                       </div>
                     </div>
-                    <DollarSign className="h-10 w-10 text-purple-400" />
+                    <DollarSign className="h-10 w-10 text-black" />
                   </div>
                 </CardContent>
               </Card>
 
-              <Card className="bg-gradient-to-r from-pink-900/50 to-pink-800/50 border-pink-500/30">
+              <Card className="bg-white border-2 border-black">
                 <CardContent className="p-6">
                   <div className="flex items-center justify-between">
                     <div>
-                      <p className="text-pink-300 text-sm font-medium">Success Rate</p>
-                      <p className="text-3xl font-bold text-white">{marketplaceAnalytics.successRate}%</p>
+                      <p className="text-gray-600 text-sm font-medium">Success Rate</p>
+                      <p className="text-3xl font-bold text-black">{marketplaceAnalytics.successRate}%</p>
                       <div className="flex items-center mt-2">
-                        <CheckCircle className="h-3 w-3 text-green-400 mr-1" />
-                        <span className="text-xs text-green-400">Industry leading</span>
+                        <CheckCircle className="h-3 w-3 text-black mr-1" />
+                        <span className="text-xs text-black">Industry leading</span>
                       </div>
                     </div>
-                    <Trophy className="h-10 w-10 text-pink-400" />
+                    <Trophy className="h-10 w-10 text-black" />
                   </div>
                 </CardContent>
               </Card>
             </div>
 
             <div className="grid grid-cols-1 lg:grid-cols-2 gap-6">
-              <Card className="bg-gray-900/50 border-gray-800">
+              <Card className="bg-white border-2 border-black">
                 <CardHeader>
-                  <CardTitle className="text-white flex items-center">
-                    <TrendingUp className="h-5 w-5 mr-2 text-purple-400" />
+                  <CardTitle className="text-black flex items-center">
+                    <TrendingUp className="h-5 w-5 mr-2 text-black" />
                     Top Performing Categories
                   </CardTitle>
                 </CardHeader>
@@ -1221,19 +1217,15 @@ export default function BrandCreatorMarketplace() {
                   {marketplaceAnalytics.topCategories.map((category, index) => (
                     <div key={category} className="flex items-center justify-between">
                       <div className="flex items-center gap-3">
-                        <div className={`w-8 h-8 rounded-full flex items-center justify-center text-white font-bold ${
-                          index === 0 ? 'bg-yellow-500' :
-                          index === 1 ? 'bg-gray-400' : 
-                          index === 2 ? 'bg-amber-600' : 'bg-blue-500'
-                        }`}>
+                        <div className="w-8 h-8 rounded-full flex items-center justify-center text-white font-bold bg-black">
                           {index + 1}
                         </div>
                         <div>
-                          <p className="text-white font-medium">{category}</p>
-                          <p className="text-gray-400 text-sm">{Math.floor(Math.random() * 500) + 200} creators</p>
+                          <p className="text-black font-medium">{category}</p>
+                          <p className="text-gray-600 text-sm">{Math.floor(Math.random() * 500) + 200} creators</p>
                         </div>
                       </div>
-                      <div className="text-green-400 font-semibold">
+                      <div className="text-black font-semibold">
                         {(Math.random() * 5 + 5).toFixed(1)}% engagement
                       </div>
                     </div>
@@ -1241,43 +1233,43 @@ export default function BrandCreatorMarketplace() {
                 </CardContent>
               </Card>
 
-              <Card className="bg-gray-900/50 border-gray-800">
+              <Card className="bg-white border-2 border-black">
                 <CardHeader>
-                  <CardTitle className="text-white flex items-center">
-                    <BarChart3 className="h-5 w-5 mr-2 text-pink-400" />
+                  <CardTitle className="text-black flex items-center">
+                    <BarChart3 className="h-5 w-5 mr-2 text-black" />
                     Platform Performance
                   </CardTitle>
                 </CardHeader>
                 <CardContent className="space-y-4">
                   <div className="space-y-3">
                     <div className="flex items-center justify-between">
-                      <span className="text-gray-300 flex items-center gap-2">
-                        <SiInstagram className="h-4 w-4 text-pink-400" />
+                      <span className="text-gray-600 flex items-center gap-2">
+                        <SiInstagram className="h-4 w-4 text-black" />
                         Instagram
                       </span>
-                      <span className="text-white font-semibold">8.4% avg engagement</span>
+                      <span className="text-black font-semibold">8.4% avg engagement</span>
                     </div>
                     <Progress value={84} className="h-2" />
                   </div>
                   
                   <div className="space-y-3">
                     <div className="flex items-center justify-between">
-                      <span className="text-gray-300 flex items-center gap-2">
-                        <SiTiktok className="h-4 w-4 text-purple-400" />
+                      <span className="text-gray-600 flex items-center gap-2">
+                        <SiTiktok className="h-4 w-4 text-black" />
                         TikTok
                       </span>
-                      <span className="text-white font-semibold">12.7% avg engagement</span>
+                      <span className="text-black font-semibold">12.7% avg engagement</span>
                     </div>
                     <Progress value={95} className="h-2" />
                   </div>
 
                   <div className="space-y-3">
                     <div className="flex items-center justify-between">
-                      <span className="text-gray-300 flex items-center gap-2">
-                        <SiYoutube className="h-4 w-4 text-red-400" />
+                      <span className="text-gray-600 flex items-center gap-2">
+                        <SiYoutube className="h-4 w-4 text-black" />
                         YouTube
                       </span>
-                      <span className="text-white font-semibold">6.8% avg engagement</span>
+                      <span className="text-black font-semibold">6.8% avg engagement</span>
                     </div>
                     <Progress value={68} className="h-2" />
                   </div>
@@ -1288,13 +1280,13 @@ export default function BrandCreatorMarketplace() {
 
           {/* Brands Tab */}
           <TabsContent value="brands" className="space-y-6">
-            <Card className="bg-gradient-to-r from-indigo-900/50 to-blue-900/50 border-indigo-500/30">
+            <Card className="bg-white border-2 border-black">
               <CardHeader>
-                <CardTitle className="text-white flex items-center text-2xl">
-                  <Building className="h-8 w-8 mr-3 text-indigo-400" />
+                <CardTitle className="text-black flex items-center text-2xl">
+                  <Building className="h-8 w-8 mr-3 text-black" />
                   Premium Brand Partners
                 </CardTitle>
-                <CardDescription className="text-indigo-200 text-lg">
+                <CardDescription className="text-gray-600 text-lg">
                   Elite brands seeking authentic creator partnerships
                 </CardDescription>
               </CardHeader>
@@ -1308,35 +1300,33 @@ export default function BrandCreatorMarketplace() {
                     { name: "Tesla", tier: "Enterprise", campaigns: 12, budget: "$2.5M+", satisfaction: 97 },
                     { name: "Dior", tier: "Luxury", campaigns: 9, budget: "$1.8M+", satisfaction: 98 }
                   ].map((brand) => (
-                    <Card key={brand.name} className="bg-gray-900/50 border-gray-800 hover:border-indigo-500/50 transition-all duration-300">
+                    <Card key={brand.name} className="bg-white border-2 border-gray-300">
                       <CardContent className="p-6">
                         <div className="flex items-center justify-between mb-4">
                           <div>
-                            <h3 className="text-white font-semibold text-lg">{brand.name}</h3>
-                            <Badge className={`${
-                              brand.tier === 'Luxury' ? 'bg-yellow-500/20 text-yellow-400' : 'bg-blue-500/20 text-blue-400'
-                            }`}>
+                            <h3 className="text-black font-semibold text-lg">{brand.name}</h3>
+                            <Badge className="bg-gray-100 text-black border border-black">
                               {brand.tier}
                             </Badge>
                           </div>
                           <div className="text-center">
-                            <div className="text-indigo-400 font-bold text-2xl">{brand.campaigns}</div>
-                            <div className="text-gray-400 text-xs">Active Campaigns</div>
+                            <div className="text-black font-bold text-2xl">{brand.campaigns}</div>
+                            <div className="text-gray-600 text-xs">Active Campaigns</div>
                           </div>
                         </div>
                         
                         <div className="space-y-2 text-sm">
                           <div className="flex justify-between">
-                            <span className="text-gray-400">Budget</span>
-                            <span className="text-green-400 font-semibold">{brand.budget}</span>
+                            <span className="text-gray-600">Budget</span>
+                            <span className="text-black font-semibold">{brand.budget}</span>
                           </div>
                           <div className="flex justify-between">
-                            <span className="text-gray-400">Satisfaction</span>
-                            <span className="text-yellow-400 font-semibold">{brand.satisfaction}%</span>
+                            <span className="text-gray-600">Satisfaction</span>
+                            <span className="text-black font-semibold">{brand.satisfaction}%</span>
                           </div>
                         </div>
 
-                        <Button size="sm" className="w-full mt-4 bg-gradient-to-r from-indigo-600 to-blue-600 hover:from-indigo-700 hover:to-blue-700">
+                        <Button size="sm" className="w-full mt-4 bg-black text-white">
                           View Campaigns
                         </Button>
                       </CardContent>
@@ -1349,29 +1339,29 @@ export default function BrandCreatorMarketplace() {
 
           {/* Performance Tab */}
           <TabsContent value="performance" className="space-y-6">
-            <Card className="bg-gradient-to-r from-yellow-900/50 to-orange-900/50 border-yellow-500/30">
+            <Card className="bg-white border-2 border-black">
               <CardHeader>
-                <CardTitle className="text-white flex items-center text-2xl">
-                  <Trophy className="h-8 w-8 mr-3 text-yellow-400" />
+                <CardTitle className="text-black flex items-center text-2xl">
+                  <Trophy className="h-8 w-8 mr-3 text-black" />
                   Creator Performance Insights
                 </CardTitle>
-                <CardDescription className="text-yellow-200 text-lg">
+                <CardDescription className="text-gray-600 text-lg">
                   Comprehensive analytics and performance benchmarks
                 </CardDescription>
               </CardHeader>
               <CardContent className="space-y-6">
                 <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
-                  <div className="bg-black/30 rounded-lg p-4 text-center">
-                    <div className="text-3xl font-bold text-yellow-400">{marketplaceAnalytics.averageEngagement}%</div>
-                    <div className="text-yellow-300 text-sm">Average Engagement</div>
+                  <div className="bg-gray-100 border-2 border-black rounded-lg p-4 text-center">
+                    <div className="text-3xl font-bold text-black">{marketplaceAnalytics.averageEngagement}%</div>
+                    <div className="text-gray-600 text-sm">Average Engagement</div>
                   </div>
-                  <div className="bg-black/30 rounded-lg p-4 text-center">
-                    <div className="text-3xl font-bold text-green-400">{marketplaceAnalytics.brandsSatisfaction}%</div>
-                    <div className="text-yellow-300 text-sm">Brand Satisfaction</div>
+                  <div className="bg-gray-100 border-2 border-black rounded-lg p-4 text-center">
+                    <div className="text-3xl font-bold text-black">{marketplaceAnalytics.brandsSatisfaction}%</div>
+                    <div className="text-gray-600 text-sm">Brand Satisfaction</div>
                   </div>
-                  <div className="bg-black/30 rounded-lg p-4 text-center">
-                    <div className="text-3xl font-bold text-blue-400">4.7</div>
-                    <div className="text-yellow-300 text-sm">Average Rating</div>
+                  <div className="bg-gray-100 border-2 border-black rounded-lg p-4 text-center">
+                    <div className="text-3xl font-bold text-black">4.7</div>
+                    <div className="text-gray-600 text-sm">Average Rating</div>
                   </div>
                 </div>
               </CardContent>
@@ -1380,13 +1370,13 @@ export default function BrandCreatorMarketplace() {
 
           {/* Partnerships Tab */}
           <TabsContent value="partnerships" className="space-y-6">
-            <Card className="bg-gradient-to-r from-emerald-900/50 to-teal-900/50 border-emerald-500/30">
+            <Card className="bg-white border-2 border-black">
               <CardHeader>
-                <CardTitle className="text-white flex items-center text-2xl">
-                  <Gem className="h-8 w-8 mr-3 text-emerald-400" />
+                <CardTitle className="text-black flex items-center text-2xl">
+                  <Gem className="h-8 w-8 mr-3 text-black" />
                   Strategic Partnerships
                 </CardTitle>
-                <CardDescription className="text-emerald-200 text-lg">
+                <CardDescription className="text-gray-600 text-lg">
                   Exclusive collaboration opportunities and partnership tiers
                 </CardDescription>
               </CardHeader>
@@ -1398,22 +1388,22 @@ export default function BrandCreatorMarketplace() {
                     { type: "Campaign Partnerships", count: 156, value: "$45M", color: "from-purple-600 to-purple-800" },
                     { type: "Influencer Ambassadorships", count: 89, value: "$18M", color: "from-pink-600 to-pink-800" }
                   ].map((partnership) => (
-                    <Card key={partnership.type} className="border border-gray-700 bg-gray-900/30">
+                    <Card key={partnership.type} className="border-2 border-gray-300 bg-white">
                       <CardContent className="p-6">
                         <div className="flex items-center justify-between mb-4">
-                          <h4 className="text-white font-semibold">{partnership.type}</h4>
-                          <div className={`w-12 h-12 rounded-xl bg-gradient-to-r ${partnership.color} flex items-center justify-center`}>
+                          <h4 className="text-black font-semibold">{partnership.type}</h4>
+                          <div className="w-12 h-12 rounded-xl bg-black flex items-center justify-center">
                             <Gem className="h-6 w-6 text-white" />
                           </div>
                         </div>
                         <div className="space-y-2">
                           <div className="flex justify-between text-sm">
-                            <span className="text-gray-400">Active Count</span>
-                            <span className="text-white font-medium">{partnership.count}</span>
+                            <span className="text-gray-600">Active Count</span>
+                            <span className="text-black font-medium">{partnership.count}</span>
                           </div>
                           <div className="flex justify-between text-sm">
-                            <span className="text-gray-400">Total Value</span>
-                            <span className="text-emerald-400 font-semibold">{partnership.value}</span>
+                            <span className="text-gray-600">Total Value</span>
+                            <span className="text-black font-semibold">{partnership.value}</span>
                           </div>
                         </div>
                       </CardContent>
@@ -1427,47 +1417,47 @@ export default function BrandCreatorMarketplace() {
           {/* Revenue Tab */}
           <TabsContent value="revenue" className="space-y-6">
             <div className="grid grid-cols-1 md:grid-cols-4 gap-6">
-              <Card className="bg-gradient-to-r from-green-900/50 to-emerald-800/50 border-green-500/30">
+              <Card className="bg-white border-2 border-black">
                 <CardContent className="p-6">
                   <div className="flex items-center justify-between">
                     <div>
-                      <p className="text-green-300 text-sm font-medium">Monthly Revenue</p>
-                      <p className="text-3xl font-bold text-white">${(marketplaceAnalytics.monthlyRevenue / 1000000).toFixed(1)}M</p>
+                      <p className="text-gray-600 text-sm font-medium">Monthly Revenue</p>
+                      <p className="text-3xl font-bold text-black">${(marketplaceAnalytics.monthlyRevenue / 1000000).toFixed(1)}M</p>
                     </div>
-                    <DollarSign className="h-10 w-10 text-green-400" />
+                    <DollarSign className="h-10 w-10 text-black" />
                   </div>
                 </CardContent>
               </Card>
-              <Card className="bg-gradient-to-r from-blue-900/50 to-blue-800/50 border-blue-500/30">
+              <Card className="bg-white border-2 border-black">
                 <CardContent className="p-6">
                   <div className="flex items-center justify-between">
                     <div>
-                      <p className="text-blue-300 text-sm font-medium">Commission Rate</p>
-                      <p className="text-3xl font-bold text-white">15%</p>
+                      <p className="text-gray-600 text-sm font-medium">Commission Rate</p>
+                      <p className="text-3xl font-bold text-black">15%</p>
                     </div>
-                    <Percent className="h-10 w-10 text-blue-400" />
+                    <Percent className="h-10 w-10 text-black" />
                   </div>
                 </CardContent>
               </Card>
-              <Card className="bg-gradient-to-r from-purple-900/50 to-purple-800/50 border-purple-500/30">
+              <Card className="bg-white border-2 border-black">
                 <CardContent className="p-6">
                   <div className="flex items-center justify-between">
                     <div>
-                      <p className="text-purple-300 text-sm font-medium">Avg Deal Size</p>
-                      <p className="text-3xl font-bold text-white">$18K</p>
+                      <p className="text-gray-600 text-sm font-medium">Avg Deal Size</p>
+                      <p className="text-3xl font-bold text-black">$18K</p>
                     </div>
-                    <Calculator className="h-10 w-10 text-purple-400" />
+                    <Calculator className="h-10 w-10 text-black" />
                   </div>
                 </CardContent>
               </Card>
-              <Card className="bg-gradient-to-r from-pink-900/50 to-pink-800/50 border-pink-500/30">
+              <Card className="bg-white border-2 border-black">
                 <CardContent className="p-6">
                   <div className="flex items-center justify-between">
                     <div>
-                      <p className="text-pink-300 text-sm font-medium">Growth Rate</p>
-                      <p className="text-3xl font-bold text-white">+{marketplaceAnalytics.growthRate}%</p>
+                      <p className="text-gray-600 text-sm font-medium">Growth Rate</p>
+                      <p className="text-3xl font-bold text-black">+{marketplaceAnalytics.growthRate}%</p>
                     </div>
-                    <TrendingUp className="h-10 w-10 text-pink-400" />
+                    <TrendingUp className="h-10 w-10 text-black" />
                   </div>
                 </CardContent>
               </Card>
@@ -1476,29 +1466,29 @@ export default function BrandCreatorMarketplace() {
 
           {/* Marketplace Hub Tab */}
           <TabsContent value="marketplace-hub" className="space-y-6">
-            <Card className="bg-gradient-to-r from-slate-900/50 to-gray-900/50 border-slate-500/30">
+            <Card className="bg-white border-2 border-black">
               <CardHeader>
-                <CardTitle className="text-white flex items-center text-2xl">
-                  <Store className="h-8 w-8 mr-3 text-slate-400" />
+                <CardTitle className="text-black flex items-center text-2xl">
+                  <Store className="h-8 w-8 mr-3 text-black" />
                   LAPERSONA Marketplace Command Center
                 </CardTitle>
-                <CardDescription className="text-slate-200 text-lg">
+                <CardDescription className="text-gray-600 text-lg">
                   Comprehensive marketplace management and optimization tools
                 </CardDescription>
               </CardHeader>
               <CardContent className="space-y-6">
                 <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
                   {[
-                    { label: 'Creator Acquisition', value: '+156', trend: 'up', color: 'text-green-400' },
-                    { label: 'Campaign Success', value: '94%', trend: 'stable', color: 'text-blue-400' },
-                    { label: 'Revenue Growth', value: '+34%', trend: 'up', color: 'text-purple-400' },
-                    { label: 'Brand Retention', value: '96%', trend: 'up', color: 'text-yellow-400' }
+                    { label: 'Creator Acquisition', value: '+156', trend: 'up', color: 'text-black' },
+                    { label: 'Campaign Success', value: '94%', trend: 'stable', color: 'text-black' },
+                    { label: 'Revenue Growth', value: '+34%', trend: 'up', color: 'text-black' },
+                    { label: 'Brand Retention', value: '96%', trend: 'up', color: 'text-black' }
                   ].map((metric) => (
-                    <Card key={metric.label} className="bg-gray-800/50 border-gray-700">
+                    <Card key={metric.label} className="bg-white border-2 border-gray-300">
                       <CardContent className="p-4">
                         <div className="text-center">
                           <div className={`text-2xl font-bold ${metric.color}`}>{metric.value}</div>
-                          <div className="text-gray-400 text-sm">{metric.label}</div>
+                          <div className="text-gray-600 text-sm">{metric.label}</div>
                           <div className="flex items-center justify-center mt-2">
                             <TrendingUp className={`h-3 w-3 ${metric.color}`} />
                           </div>
@@ -1516,7 +1506,7 @@ export default function BrandCreatorMarketplace() {
       {/* Collaboration Modal */}
       {showCollaborationModal && selectedCreator && (
         <Dialog open={showCollaborationModal} onOpenChange={setShowCollaborationModal}>
-          <DialogContent className="bg-gray-900 border-gray-800 text-white max-w-2xl">
+          <DialogContent className="bg-white border-2 border-black text-black max-w-2xl">
             <DialogHeader>
               <DialogTitle className="flex items-center gap-3">
                 <img 
@@ -1526,7 +1516,7 @@ export default function BrandCreatorMarketplace() {
                 />
                 Collaborate with {selectedCreator.name}
               </DialogTitle>
-              <DialogDescription className="text-gray-400">
+              <DialogDescription className="text-gray-600">
                 {selectedCreator.categories.join(', ')} • {selectedCreator.followers >= 1000000 ? `${(selectedCreator.followers / 1000000).toFixed(1)}M` : `${Math.floor(selectedCreator.followers / 1000)}K`} followers
               </DialogDescription>
             </DialogHeader>
@@ -1534,9 +1524,9 @@ export default function BrandCreatorMarketplace() {
             <div className="space-y-6">
               <div className="grid grid-cols-2 gap-4">
                 <div>
-                  <Label className="text-gray-300">Campaign Type</Label>
+                  <Label className="text-black">Campaign Type</Label>
                   <Select>
-                    <SelectTrigger className="bg-gray-800 border-gray-700">
+                    <SelectTrigger className="bg-white border-2 border-black">
                       <SelectValue placeholder="Select type" />
                     </SelectTrigger>
                     <SelectContent>
@@ -1549,9 +1539,9 @@ export default function BrandCreatorMarketplace() {
                   </Select>
                 </div>
                 <div>
-                  <Label className="text-gray-300">Budget Range</Label>
+                  <Label className="text-black">Budget Range</Label>
                   <Select>
-                    <SelectTrigger className="bg-gray-800 border-gray-700">
+                    <SelectTrigger className="bg-white border-2 border-black">
                       <SelectValue placeholder="Select budget" />
                     </SelectTrigger>
                     <SelectContent>
@@ -1565,10 +1555,10 @@ export default function BrandCreatorMarketplace() {
               </div>
 
               <div>
-                <Label className="text-gray-300">Campaign Brief</Label>
+                <Label className="text-black">Campaign Brief</Label>
                 <Textarea
                   placeholder="Describe your campaign goals, brand message, and creative direction..."
-                  className="bg-gray-800 border-gray-700 min-h-[100px]"
+                  className="bg-white border-2 border-black min-h-[100px]"
                 />
               </div>
 
@@ -1576,7 +1566,7 @@ export default function BrandCreatorMarketplace() {
                 <Button
                   variant="outline"
                   onClick={() => setShowCollaborationModal(false)}
-                  className="flex-1 border-gray-600 text-gray-300 hover:bg-gray-800"
+                  className="flex-1 border-2 border-black text-black bg-white"
                 >
                   Cancel
                 </Button>
@@ -1588,7 +1578,7 @@ export default function BrandCreatorMarketplace() {
                       description: `Your collaboration request has been sent to ${selectedCreator.name}.`,
                     });
                   }}
-                  className="flex-1 bg-gradient-to-r from-purple-600 to-pink-600 hover:from-purple-700 hover:to-pink-700"
+                  className="flex-1 bg-black text-white"
                 >
                   <Send className="h-4 w-4 mr-2" />
                   Send Proposal
