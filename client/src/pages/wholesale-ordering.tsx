@@ -297,6 +297,8 @@ export default function WholesaleOrdering() {
   const [showBrandModal, setShowBrandModal] = useState(false);
   const [showProductDetailsModal, setShowProductDetailsModal] = useState(false);
   const [selectedProduct, setSelectedProduct] = useState<Product | null>(null);
+  const [showQuoteDetailsModal, setShowQuoteDetailsModal] = useState(false);
+  const [selectedQuoteDetails, setSelectedQuoteDetails] = useState<any>(null);
   
   // Trading marketplace states
   const [selectedTradeOffer, setSelectedTradeOffer] = useState<TradeOffer | null>(null);
@@ -1689,7 +1691,10 @@ export default function WholesaleOrdering() {
                     <div className="flex gap-3">
                       <Button 
                         className="bg-black hover:bg-gray-800 text-white"
-                        onClick={() => {}}
+                        onClick={() => {
+                          setSelectedQuoteDetails(quote);
+                          setShowQuoteDetailsModal(true);
+                        }}
                       >
                         <Eye className="h-4 w-4 mr-2" />
                         View Details
@@ -3632,6 +3637,382 @@ export default function WholesaleOrdering() {
                 <Plus className="h-4 w-4 mr-2" />
                 Add to Cart
               </Button>
+            </div>
+          </DialogContent>
+        </Dialog>
+      )}
+
+      {/* Quote Details Modal */}
+      {showQuoteDetailsModal && selectedQuoteDetails && (
+        <Dialog open={showQuoteDetailsModal} onOpenChange={setShowQuoteDetailsModal}>
+          <DialogContent className="bg-white border-black text-black max-w-6xl max-h-[90vh] overflow-y-auto">
+            <DialogHeader>
+              <DialogTitle className="flex items-center gap-3 text-black text-2xl">
+                <Calculator className="h-8 w-8 text-black" />
+                Quote Details: {selectedQuoteDetails.id}
+              </DialogTitle>
+              <DialogDescription className="text-gray-600 text-lg">
+                {selectedQuoteDetails.company} • {selectedQuoteDetails.contactName} • ${selectedQuoteDetails.totalValue.toLocaleString()} Quote
+              </DialogDescription>
+            </DialogHeader>
+            
+            <div className="space-y-8">
+              {/* Quote Overview */}
+              <div className="grid grid-cols-1 lg:grid-cols-2 gap-8">
+                {/* Client Information */}
+                <Card className="bg-gray-50 border-gray-300">
+                  <CardHeader>
+                    <CardTitle className="text-black flex items-center gap-2">
+                      <Building className="h-5 w-5" />
+                      Client Information
+                    </CardTitle>
+                  </CardHeader>
+                  <CardContent className="space-y-4">
+                    <div>
+                      <Label className="text-gray-600">Company Name</Label>
+                      <p className="text-black font-semibold text-lg">{selectedQuoteDetails.company}</p>
+                    </div>
+                    <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
+                      <div>
+                        <Label className="text-gray-600">Contact Person</Label>
+                        <p className="text-black font-medium">{selectedQuoteDetails.contactName}</p>
+                      </div>
+                      <div>
+                        <Label className="text-gray-600">Email Address</Label>
+                        <p className="text-black font-medium">{selectedQuoteDetails.email}</p>
+                      </div>
+                    </div>
+                    <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
+                      <div>
+                        <Label className="text-gray-600">Quote Priority</Label>
+                        <Badge className={`${
+                          selectedQuoteDetails.priority === 'high' ? 'bg-red-100 text-red-700' :
+                          selectedQuoteDetails.priority === 'medium' ? 'bg-orange-100 text-orange-700' :
+                          'bg-gray-100 text-gray-700'
+                        } mt-1`}>
+                          {selectedQuoteDetails.priority.toUpperCase()} PRIORITY
+                        </Badge>
+                      </div>
+                      <div>
+                        <Label className="text-gray-600">Last Activity</Label>
+                        <p className="text-black font-medium">{selectedQuoteDetails.lastActivity}</p>
+                      </div>
+                    </div>
+                  </CardContent>
+                </Card>
+
+                {/* Quote Summary */}
+                <Card className="bg-gray-50 border-gray-300">
+                  <CardHeader>
+                    <CardTitle className="text-black flex items-center gap-2">
+                      <DollarSign className="h-5 w-5" />
+                      Quote Summary
+                    </CardTitle>
+                  </CardHeader>
+                  <CardContent className="space-y-4">
+                    <div className="text-center">
+                      <p className="text-gray-600 text-sm">Total Quote Value</p>
+                      <p className="text-4xl font-bold text-green-600">${selectedQuoteDetails.totalValue.toLocaleString()}</p>
+                    </div>
+                    <Separator className="border-gray-300" />
+                    <div className="grid grid-cols-2 gap-4 text-center">
+                      <div>
+                        <p className="text-gray-600 text-sm">Wholesale Discount</p>
+                        <p className="text-2xl font-bold text-black">{selectedQuoteDetails.discount}%</p>
+                      </div>
+                      <div>
+                        <p className="text-gray-600 text-sm">Total Items</p>
+                        <p className="text-2xl font-bold text-black">{selectedQuoteDetails.items}</p>
+                      </div>
+                    </div>
+                    <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
+                      <div>
+                        <Label className="text-gray-600">Request Date</Label>
+                        <p className="text-black font-semibold">{new Date(selectedQuoteDetails.requestDate).toLocaleDateString()}</p>
+                      </div>
+                      <div>
+                        <Label className="text-gray-600">Valid Until</Label>
+                        <p className="text-black font-semibold">{new Date(selectedQuoteDetails.validUntil).toLocaleDateString()}</p>
+                      </div>
+                    </div>
+                  </CardContent>
+                </Card>
+              </div>
+
+              {/* Quote Status */}
+              <Card className="bg-gray-50 border-gray-300">
+                <CardContent className="p-6">
+                  <div className="flex items-center justify-between">
+                    <div className="flex items-center gap-4">
+                      <div className="flex items-center gap-2">
+                        <span className="text-black font-semibold">Current Status:</span>
+                        <Badge className={`text-sm ${
+                          selectedQuoteDetails.status === 'pending' ? 'bg-yellow-100 text-yellow-700' :
+                          selectedQuoteDetails.status === 'approved' ? 'bg-green-100 text-green-700' :
+                          selectedQuoteDetails.status === 'converted' ? 'bg-blue-100 text-blue-700' :
+                          selectedQuoteDetails.status === 'rejected' ? 'bg-red-100 text-red-700' :
+                          'bg-gray-100 text-gray-700'
+                        }`}>
+                          {selectedQuoteDetails.status.toUpperCase()}
+                        </Badge>
+                      </div>
+                    </div>
+                    <div className="flex gap-3">
+                      {selectedQuoteDetails.status === 'pending' && (
+                        <>
+                          <Button className="bg-green-600 text-white">
+                            <CheckCircle className="h-4 w-4 mr-2" />
+                            Approve Quote
+                          </Button>
+                          <Button variant="outline" className="border-black">
+                            <Edit className="h-4 w-4 mr-2" />
+                            Modify Quote
+                          </Button>
+                        </>
+                      )}
+                      <Button variant="outline" className="border-black">
+                        <Mail className="h-4 w-4 mr-2" />
+                        Contact Client
+                      </Button>
+                    </div>
+                  </div>
+                </CardContent>
+              </Card>
+
+              {/* Requested Products */}
+              <Card className="bg-white border-gray-300">
+                <CardHeader>
+                  <CardTitle className="text-black flex items-center gap-2">
+                    <Package className="h-5 w-5" />
+                    Requested Products ({selectedQuoteDetails.items} items)
+                  </CardTitle>
+                </CardHeader>
+                <CardContent>
+                  <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4">
+                    {selectedQuoteDetails.products.map((product, index) => (
+                      <Card key={index} className="bg-gray-50 border-gray-300">
+                        <CardContent className="p-4">
+                          <div className="aspect-square bg-gray-200 rounded-lg mb-3 flex items-center justify-center">
+                            <Package className="h-12 w-12 text-gray-400" />
+                          </div>
+                          <h4 className="text-black font-semibold text-sm mb-2">{product}</h4>
+                          <div className="space-y-2 text-xs">
+                            <div className="flex justify-between">
+                              <span className="text-gray-600">Quantity:</span>
+                              <span className="text-black font-medium">{Math.floor(Math.random() * 50) + 10} units</span>
+                            </div>
+                            <div className="flex justify-between">
+                              <span className="text-gray-600">Unit Price:</span>
+                              <span className="text-green-600 font-semibold">${Math.floor(Math.random() * 200) + 50}</span>
+                            </div>
+                            <div className="flex justify-between">
+                              <span className="text-gray-600">Total:</span>
+                              <span className="text-black font-bold">${(Math.floor(Math.random() * 200) + 50) * (Math.floor(Math.random() * 50) + 10)}</span>
+                            </div>
+                          </div>
+                        </CardContent>
+                      </Card>
+                    ))}
+                  </div>
+                </CardContent>
+              </Card>
+
+              {/* Pricing Breakdown */}
+              <Card className="bg-white border-gray-300">
+                <CardHeader>
+                  <CardTitle className="text-black flex items-center gap-2">
+                    <Calculator className="h-5 w-5" />
+                    Pricing Breakdown
+                  </CardTitle>
+                </CardHeader>
+                <CardContent>
+                  <div className="space-y-4">
+                    <div className="grid grid-cols-1 md:grid-cols-2 gap-8">
+                      <div className="space-y-3">
+                        <div className="flex justify-between">
+                          <span className="text-gray-600">Subtotal (Before Discount)</span>
+                          <span className="text-black font-semibold">${Math.floor(selectedQuoteDetails.totalValue / (1 - selectedQuoteDetails.discount / 100)).toLocaleString()}</span>
+                        </div>
+                        <div className="flex justify-between">
+                          <span className="text-gray-600">Wholesale Discount ({selectedQuoteDetails.discount}%)</span>
+                          <span className="text-red-600 font-semibold">-${Math.floor(selectedQuoteDetails.totalValue / (1 - selectedQuoteDetails.discount / 100) * selectedQuoteDetails.discount / 100).toLocaleString()}</span>
+                        </div>
+                        <div className="flex justify-between">
+                          <span className="text-gray-600">Volume Bonus (5%)</span>
+                          <span className="text-green-600 font-semibold">-${Math.floor(selectedQuoteDetails.totalValue * 0.05).toLocaleString()}</span>
+                        </div>
+                        <Separator className="border-gray-300" />
+                        <div className="flex justify-between text-lg">
+                          <span className="text-black font-bold">Total Quote Value</span>
+                          <span className="text-green-600 font-bold">${selectedQuoteDetails.totalValue.toLocaleString()}</span>
+                        </div>
+                      </div>
+                      <div className="bg-gray-50 rounded-lg p-4">
+                        <h4 className="text-black font-semibold mb-3">Savings Summary</h4>
+                        <div className="space-y-2 text-sm">
+                          <div className="flex justify-between">
+                            <span className="text-gray-600">You Save:</span>
+                            <span className="text-green-600 font-bold">${Math.floor(selectedQuoteDetails.totalValue * 0.4).toLocaleString()}</span>
+                          </div>
+                          <div className="flex justify-between">
+                            <span className="text-gray-600">Compared to Retail:</span>
+                            <span className="text-green-600 font-bold">{Math.floor(selectedQuoteDetails.discount + 15)}% OFF</span>
+                          </div>
+                          <div className="flex justify-between">
+                            <span className="text-gray-600">Estimated ROI:</span>
+                            <span className="text-green-600 font-bold">45-60%</span>
+                          </div>
+                        </div>
+                      </div>
+                    </div>
+                  </div>
+                </CardContent>
+              </Card>
+
+              {/* Terms & Conditions */}
+              <Card className="bg-white border-gray-300">
+                <CardHeader>
+                  <CardTitle className="text-black flex items-center gap-2">
+                    <FileText className="h-5 w-5" />
+                    Terms & Conditions
+                  </CardTitle>
+                </CardHeader>
+                <CardContent>
+                  <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
+                    <div>
+                      <h5 className="text-black font-semibold mb-3">Payment Terms</h5>
+                      <ul className="space-y-2 text-sm text-gray-600">
+                        <li>• Net 30 payment terms</li>
+                        <li>• 2% discount for payment within 10 days</li>
+                        <li>• Wire transfer or ACH preferred</li>
+                        <li>• Credit terms available for qualified buyers</li>
+                      </ul>
+                    </div>
+                    <div>
+                      <h5 className="text-black font-semibold mb-3">Shipping & Delivery</h5>
+                      <ul className="space-y-2 text-sm text-gray-600">
+                        <li>• Free shipping on orders over $5,000</li>
+                        <li>• 2-3 weeks standard delivery</li>
+                        <li>• Express shipping available</li>
+                        <li>• International shipping supported</li>
+                      </ul>
+                    </div>
+                    <div>
+                      <h5 className="text-black font-semibold mb-3">Return Policy</h5>
+                      <ul className="space-y-2 text-sm text-gray-600">
+                        <li>• 14-day return window</li>
+                        <li>• Items must be in original condition</li>
+                        <li>• Return shipping at buyer's expense</li>
+                        <li>• Restocking fee may apply</li>
+                      </ul>
+                    </div>
+                    <div>
+                      <h5 className="text-black font-semibold mb-3">Special Conditions</h5>
+                      <ul className="space-y-2 text-sm text-gray-600">
+                        <li>• Minimum order quantities apply</li>
+                        <li>• Seasonal items non-returnable</li>
+                        <li>• Customized items final sale</li>
+                        <li>• Quality guarantee included</li>
+                      </ul>
+                    </div>
+                  </div>
+                </CardContent>
+              </Card>
+
+              {/* Communication History */}
+              <Card className="bg-white border-gray-300">
+                <CardHeader>
+                  <CardTitle className="text-black flex items-center gap-2">
+                    <Mail className="h-5 w-5" />
+                    Communication History
+                  </CardTitle>
+                </CardHeader>
+                <CardContent>
+                  <div className="space-y-4">
+                    {[
+                      {
+                        date: '2024-03-15 10:30 AM',
+                        type: 'email',
+                        from: 'Sarah Chen',
+                        subject: 'Initial quote request submitted',
+                        message: 'Submitted wholesale quote request for spring collection items.'
+                      },
+                      {
+                        date: '2024-03-15 2:15 PM',
+                        type: 'system',
+                        from: 'LAPERSONA System',
+                        subject: 'Quote automatically generated',
+                        message: 'Quote QT-2024-001 generated with 25% wholesale discount.'
+                      },
+                      {
+                        date: '2024-03-16 9:45 AM',
+                        type: 'email',
+                        from: 'Sales Team',
+                        subject: 'Quote review and additional discount applied',
+                        message: 'Reviewed client history and applied additional 5% volume discount.'
+                      }
+                    ].map((comm, index) => (
+                      <div key={index} className="flex gap-4 p-4 bg-gray-50 rounded-lg">
+                        <div className="flex-shrink-0">
+                          {comm.type === 'email' ? (
+                            <Mail className="h-5 w-5 text-blue-600 mt-1" />
+                          ) : (
+                            <Settings className="h-5 w-5 text-gray-600 mt-1" />
+                          )}
+                        </div>
+                        <div className="flex-1">
+                          <div className="flex justify-between items-start mb-1">
+                            <h6 className="text-black font-semibold text-sm">{comm.subject}</h6>
+                            <span className="text-gray-500 text-xs">{comm.date}</span>
+                          </div>
+                          <p className="text-gray-600 text-sm mb-1">From: {comm.from}</p>
+                          <p className="text-black text-sm">{comm.message}</p>
+                        </div>
+                      </div>
+                    ))}
+                  </div>
+                </CardContent>
+              </Card>
+
+              {/* Action Buttons */}
+              <div className="flex gap-3 pt-4 border-t border-gray-300">
+                <Button
+                  variant="outline"
+                  onClick={() => setShowQuoteDetailsModal(false)}
+                  className="flex-1 border-black text-black bg-white"
+                >
+                  Close
+                </Button>
+                <Button
+                  onClick={() => {
+                    setShowQuoteDetailsModal(false);
+                    toast({
+                      title: "Quote Exported",
+                      description: `Quote ${selectedQuoteDetails.id} has been exported as PDF.`,
+                    });
+                  }}
+                  variant="outline"
+                  className="border-black text-black bg-white"
+                >
+                  <Download className="h-4 w-4 mr-2" />
+                  Export PDF
+                </Button>
+                {selectedQuoteDetails.status === 'pending' && (
+                  <Button
+                    onClick={() => {
+                      setShowQuoteDetailsModal(false);
+                      toast({
+                        title: "Quote Approved",
+                        description: `Quote ${selectedQuoteDetails.id} has been approved and sent to client.`,
+                      });
+                    }}
+                    className="bg-green-600 text-white"
+                  >
+                    <CheckCircle className="h-4 w-4 mr-2" />
+                    Approve Quote
+                  </Button>
+                )}
+              </div>
             </div>
           </DialogContent>
         </Dialog>
