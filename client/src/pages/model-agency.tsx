@@ -1282,31 +1282,31 @@ export default function ModelAgency() {
 
           {/* Agency Hub Tab */}
           <TabsContent value="agency-hub" className="space-y-6">
-            <Card className="bg-gradient-to-r from-indigo-900/50 to-blue-900/50 border-indigo-500/30">
+            <Card className="bg-white border-black">
               <CardHeader>
-                <CardTitle className="text-white flex items-center text-2xl">
-                  <Building className="h-8 w-8 mr-3 text-indigo-400" />
+                <CardTitle className="text-black flex items-center text-2xl">
+                  <Building className="h-8 w-8 mr-3 text-black" />
                   LAPERSONA Agency Command Center
                 </CardTitle>
-                <CardDescription className="text-indigo-200 text-lg">
+                <CardDescription className="text-gray-600 text-lg">
                   Comprehensive agency management and growth analytics
                 </CardDescription>
               </CardHeader>
               <CardContent className="space-y-6">
                 <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
                   {[
-                    { label: 'Model Acquisition', value: '+23', trend: 'up', color: 'text-green-400' },
-                    { label: 'Client Retention', value: '89%', trend: 'up', color: 'text-blue-400' },
-                    { label: 'Market Share', value: '18%', trend: 'up', color: 'text-purple-400' },
-                    { label: 'Profit Margin', value: '34%', trend: 'stable', color: 'text-yellow-400' }
+                    { label: 'Model Acquisition', value: '+23', trend: 'up' },
+                    { label: 'Client Retention', value: '89%', trend: 'up' },
+                    { label: 'Market Share', value: '18%', trend: 'up' },
+                    { label: 'Profit Margin', value: '34%', trend: 'stable' }
                   ].map((metric) => (
-                    <Card key={metric.label} className="bg-gray-800/50 border-gray-700">
+                    <Card key={metric.label} className="bg-white border-black">
                       <CardContent className="p-4">
                         <div className="text-center">
-                          <div className={`text-2xl font-bold ${metric.color}`}>{metric.value}</div>
-                          <div className="text-gray-400 text-sm">{metric.label}</div>
+                          <div className="text-2xl font-bold text-black">{metric.value}</div>
+                          <div className="text-gray-600 text-sm">{metric.label}</div>
                           <div className="flex items-center justify-center mt-2">
-                            <TrendingUp className={`h-3 w-3 ${metric.color}`} />
+                            <TrendingUp className="h-3 w-3 text-black" />
                           </div>
                         </div>
                       </CardContent>
