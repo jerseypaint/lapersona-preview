@@ -311,6 +311,8 @@ export default function WholesaleOrdering() {
   const [selectedTraderProfile, setSelectedTraderProfile] = useState<any>(null);
   const [showNewQuoteRequestModal, setShowNewQuoteRequestModal] = useState(false);
   const [showExportQuotesModal, setShowExportQuotesModal] = useState(false);
+  const [showApproveQuoteModal, setShowApproveQuoteModal] = useState(false);
+  const [selectedQuoteForApproval, setSelectedQuoteForApproval] = useState<any>(null);
   
   // Trading marketplace states
   const [selectedTradeOffer, setSelectedTradeOffer] = useState<TradeOffer | null>(null);
@@ -1702,7 +1704,10 @@ export default function WholesaleOrdering() {
                         <>
                           <Button 
                             className="bg-green-600 text-white"
-                            onClick={() => {}}
+                            onClick={() => {
+                              setSelectedQuoteForApproval(quote);
+                              setShowApproveQuoteModal(true);
+                            }}
                           >
                             <CheckCircle className="h-4 w-4 mr-2" />
                             Approve Quote
@@ -2154,7 +2159,7 @@ export default function WholesaleOrdering() {
                   ]
                 }
               ].map((shipment) => (
-                <Card key={shipment.orderNumber} className="bg-white border-gray-200 hover:border-black/50 transition-all duration-300 shadow-sm">
+                <Card key={shipment.orderNumber} className="bg-white border-gray-200 shadow-sm">
                   <CardContent className="p-6">
                     <div className="flex items-start justify-between mb-4">
                       <div className="flex-1">
@@ -7112,6 +7117,369 @@ export default function WholesaleOrdering() {
                 >
                   <Download className="h-4 w-4 mr-2" />
                   Generate Export
+                </Button>
+              </div>
+            </div>
+          </DialogContent>
+        </Dialog>
+      )}
+
+      {/* Approve Quote Modal */}
+      {showApproveQuoteModal && selectedQuoteForApproval && (
+        <Dialog open={showApproveQuoteModal} onOpenChange={setShowApproveQuoteModal}>
+          <DialogContent className="bg-white border-black text-black max-w-4xl max-h-[90vh] overflow-y-auto">
+            <DialogHeader>
+              <DialogTitle className="flex items-center gap-3 text-black text-2xl">
+                <CheckCircle className="h-8 w-8 text-green-600" />
+                Approve Quote Request
+              </DialogTitle>
+              <DialogDescription className="text-gray-600 text-lg">
+                Review and approve wholesale quote {selectedQuoteForApproval.id} for {selectedQuoteForApproval.company}
+              </DialogDescription>
+            </DialogHeader>
+            
+            <div className="space-y-6">
+              {/* Quote Summary */}
+              <Card className="bg-green-50 border-green-300">
+                <CardHeader>
+                  <CardTitle className="text-black flex items-center gap-2">
+                    <FileText className="h-5 w-5" />
+                    Quote Summary
+                  </CardTitle>
+                </CardHeader>
+                <CardContent className="space-y-4">
+                  <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
+                    <div>
+                      <Label className="text-black font-semibold">Quote ID</Label>
+                      <div className="text-lg font-bold text-black mt-1">{selectedQuoteForApproval.id}</div>
+                    </div>
+                    <div>
+                      <Label className="text-black font-semibold">Total Value</Label>
+                      <div className="text-2xl font-bold text-green-600 mt-1">
+                        ${selectedQuoteForApproval.totalValue.toLocaleString()}
+                      </div>
+                    </div>
+                    <div>
+                      <Label className="text-black font-semibold">Discount Applied</Label>
+                      <div className="text-lg font-bold text-black mt-1">{selectedQuoteForApproval.discount}%</div>
+                    </div>
+                  </div>
+
+                  <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
+                    <div>
+                      <Label className="text-black font-semibold">Company</Label>
+                      <div className="text-black mt-1">{selectedQuoteForApproval.company}</div>
+                    </div>
+                    <div>
+                      <Label className="text-black font-semibold">Contact Person</Label>
+                      <div className="text-black mt-1">{selectedQuoteForApproval.contactName}</div>
+                    </div>
+                    <div>
+                      <Label className="text-black font-semibold">Valid Until</Label>
+                      <div className="text-black mt-1">{new Date(selectedQuoteForApproval.validUntil).toLocaleDateString()}</div>
+                    </div>
+                    <div>
+                      <Label className="text-black font-semibold">Items Count</Label>
+                      <div className="text-black mt-1">{selectedQuoteForApproval.items} products</div>
+                    </div>
+                  </div>
+
+                  <div>
+                    <Label className="text-black font-semibold">Requested Products</Label>
+                    <div className="flex flex-wrap gap-2 mt-1">
+                      {selectedQuoteForApproval.products.map((product: string, index: number) => (
+                        <Badge key={index} className="bg-white text-black border border-gray-300">
+                          {product}
+                        </Badge>
+                      ))}
+                    </div>
+                  </div>
+                </CardContent>
+              </Card>
+
+              {/* Final Pricing Review */}
+              <Card className="bg-white border-gray-300">
+                <CardHeader>
+                  <CardTitle className="text-black flex items-center gap-2">
+                    <DollarSign className="h-5 w-5" />
+                    Final Pricing Review
+                  </CardTitle>
+                </CardHeader>
+                <CardContent className="space-y-4">
+                  <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
+                    <div>
+                      <Label className="text-black font-semibold">Adjust Base Discount %</Label>
+                      <Input
+                        type="number"
+                        defaultValue={selectedQuoteForApproval.discount}
+                        className="bg-white border-black mt-1"
+                        min="0"
+                        max="50"
+                      />
+                    </div>
+                    <div>
+                      <Label className="text-black font-semibold">Additional Volume Bonus %</Label>
+                      <Input
+                        type="number"
+                        placeholder="5"
+                        className="bg-white border-black mt-1"
+                        min="0"
+                        max="15"
+                      />
+                    </div>
+                  </div>
+
+                  <div className="bg-gray-50 rounded-lg p-4">
+                    <h4 className="text-black font-semibold mb-3">Updated Pricing Breakdown</h4>
+                    <div className="space-y-2">
+                      <div className="flex justify-between">
+                        <span className="text-gray-600">Original Quote Value</span>
+                        <span className="text-black font-semibold">${(selectedQuoteForApproval.totalValue / (1 - selectedQuoteForApproval.discount / 100)).toLocaleString()}</span>
+                      </div>
+                      <div className="flex justify-between">
+                        <span className="text-gray-600">Base Discount ({selectedQuoteForApproval.discount}%)</span>
+                        <span className="text-green-600">-${((selectedQuoteForApproval.totalValue / (1 - selectedQuoteForApproval.discount / 100)) * selectedQuoteForApproval.discount / 100).toLocaleString()}</span>
+                      </div>
+                      <div className="flex justify-between">
+                        <span className="text-gray-600">Volume Bonus (5%)</span>
+                        <span className="text-green-600">-${(selectedQuoteForApproval.totalValue * 0.05).toLocaleString()}</span>
+                      </div>
+                      <div className="flex justify-between">
+                        <span className="text-gray-600">Processing Fee</span>
+                        <span className="text-black">$500</span>
+                      </div>
+                      <Separator className="border-gray-300 my-2" />
+                      <div className="flex justify-between text-lg">
+                        <span className="text-black font-bold">Final Approved Amount</span>
+                        <span className="text-green-600 font-bold">${(selectedQuoteForApproval.totalValue - (selectedQuoteForApproval.totalValue * 0.05) + 500).toLocaleString()}</span>
+                      </div>
+                    </div>
+                  </div>
+                </CardContent>
+              </Card>
+
+              {/* Approval Terms & Conditions */}
+              <Card className="bg-white border-gray-300">
+                <CardHeader>
+                  <CardTitle className="text-black flex items-center gap-2">
+                    <Shield className="h-5 w-5" />
+                    Approval Terms & Conditions
+                  </CardTitle>
+                </CardHeader>
+                <CardContent className="space-y-4">
+                  <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
+                    <div>
+                      <Label className="text-black font-semibold">Payment Terms</Label>
+                      <Select>
+                        <SelectTrigger className="bg-white border-black mt-1">
+                          <SelectValue placeholder="Select payment terms" />
+                        </SelectTrigger>
+                        <SelectContent className="bg-white border-black">
+                          <SelectItem value="net15">Net 15 Days</SelectItem>
+                          <SelectItem value="net30">Net 30 Days</SelectItem>
+                          <SelectItem value="net45">Net 45 Days</SelectItem>
+                          <SelectItem value="cod">Cash on Delivery</SelectItem>
+                          <SelectItem value="prepaid">50% Prepaid, 50% on Delivery</SelectItem>
+                        </SelectContent>
+                      </Select>
+                    </div>
+                    <div>
+                      <Label className="text-black font-semibold">Shipping Terms</Label>
+                      <Select>
+                        <SelectTrigger className="bg-white border-black mt-1">
+                          <SelectValue placeholder="Select shipping terms" />
+                        </SelectTrigger>
+                        <SelectContent className="bg-white border-black">
+                          <SelectItem value="fob">FOB Origin</SelectItem>
+                          <SelectItem value="fob-destination">FOB Destination</SelectItem>
+                          <SelectItem value="freight-included">Freight Included</SelectItem>
+                          <SelectItem value="customer-collect">Customer Collect</SelectItem>
+                        </SelectContent>
+                      </Select>
+                    </div>
+                    <div>
+                      <Label className="text-black font-semibold">Delivery Timeline</Label>
+                      <Select>
+                        <SelectTrigger className="bg-white border-black mt-1">
+                          <SelectValue placeholder="Select timeline" />
+                        </SelectTrigger>
+                        <SelectContent className="bg-white border-black">
+                          <SelectItem value="7-10">7-10 Business Days</SelectItem>
+                          <SelectItem value="10-14">10-14 Business Days</SelectItem>
+                          <SelectItem value="14-21">14-21 Business Days</SelectItem>
+                          <SelectItem value="21-30">21-30 Business Days</SelectItem>
+                          <SelectItem value="custom">Custom Timeline</SelectItem>
+                        </SelectContent>
+                      </Select>
+                    </div>
+                    <div>
+                      <Label className="text-black font-semibold">Return Policy</Label>
+                      <Select>
+                        <SelectTrigger className="bg-white border-black mt-1">
+                          <SelectValue placeholder="Select return policy" />
+                        </SelectTrigger>
+                        <SelectContent className="bg-white border-black">
+                          <SelectItem value="30-days">30 Day Returns</SelectItem>
+                          <SelectItem value="60-days">60 Day Returns</SelectItem>
+                          <SelectItem value="90-days">90 Day Returns</SelectItem>
+                          <SelectItem value="final-sale">Final Sale - No Returns</SelectItem>
+                          <SelectItem value="defective-only">Defective Items Only</SelectItem>
+                        </SelectContent>
+                      </Select>
+                    </div>
+                  </div>
+
+                  <div>
+                    <Label className="text-black font-semibold">Special Conditions & Notes</Label>
+                    <textarea
+                      placeholder="Add any special conditions, requirements, or notes for this approved quote..."
+                      className="w-full p-3 border border-black rounded-lg bg-white text-black mt-1 min-h-[100px]"
+                    />
+                  </div>
+
+                  <div className="space-y-3">
+                    <h4 className="text-black font-semibold">Standard Approval Terms:</h4>
+                    <div className="grid grid-cols-1 md:grid-cols-2 gap-2">
+                      {[
+                        "All products subject to availability at time of order",
+                        "Prices valid for the specified quote period only",
+                        "Minimum order quantities may apply to certain items",
+                        "Quality guarantee on all wholesale merchandise",
+                        "Professional packaging and handling included",
+                        "Dedicated wholesale account support provided",
+                        "Bulk shipping discounts automatically applied",
+                        "Product authenticity and quality certification"
+                      ].map((term, index) => (
+                        <div key={index} className="flex items-center gap-2">
+                          <CheckCircle className="h-4 w-4 text-green-600 flex-shrink-0" />
+                          <span className="text-gray-600 text-sm">{term}</span>
+                        </div>
+                      ))}
+                    </div>
+                  </div>
+                </CardContent>
+              </Card>
+
+              {/* Internal Approval Workflow */}
+              <Card className="bg-gray-50 border-gray-300">
+                <CardHeader>
+                  <CardTitle className="text-black flex items-center gap-2">
+                    <Users className="h-5 w-5" />
+                    Internal Approval Workflow
+                  </CardTitle>
+                </CardHeader>
+                <CardContent className="space-y-4">
+                  <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
+                    <div>
+                      <Label className="text-black font-semibold">Approving Manager</Label>
+                      <Input
+                        defaultValue="Sarah Johnson"
+                        disabled
+                        className="bg-gray-100 border-gray-300 mt-1"
+                      />
+                    </div>
+                    <div>
+                      <Label className="text-black font-semibold">Department</Label>
+                      <Input
+                        defaultValue="Wholesale Sales"
+                        disabled
+                        className="bg-gray-100 border-gray-300 mt-1"
+                      />
+                    </div>
+                    <div>
+                      <Label className="text-black font-semibold">Approval Date</Label>
+                      <Input
+                        type="date"
+                        defaultValue={new Date().toISOString().split('T')[0]}
+                        className="bg-white border-black mt-1"
+                      />
+                    </div>
+                    <div>
+                      <Label className="text-black font-semibold">Priority Level</Label>
+                      <Select defaultValue={selectedQuoteForApproval.priority}>
+                        <SelectTrigger className="bg-white border-black mt-1">
+                          <SelectValue />
+                        </SelectTrigger>
+                        <SelectContent className="bg-white border-black">
+                          <SelectItem value="low">Low Priority</SelectItem>
+                          <SelectItem value="medium">Medium Priority</SelectItem>
+                          <SelectItem value="high">High Priority</SelectItem>
+                          <SelectItem value="urgent">Urgent Processing</SelectItem>
+                        </SelectContent>
+                      </Select>
+                    </div>
+                  </div>
+
+                  <div className="space-y-2">
+                    <Label className="text-black font-semibold">Required Approvals</Label>
+                    <div className="space-y-2">
+                      {[
+                        { name: "Credit Check Approval", status: "completed", approver: "Finance Team" },
+                        { name: "Inventory Verification", status: "completed", approver: "Warehouse Manager" },
+                        { name: "Pricing Authorization", status: "pending", approver: "Sales Director" },
+                        { name: "Terms & Conditions Review", status: "pending", approver: "Legal Department" }
+                      ].map((approval, index) => (
+                        <div key={index} className="flex items-center justify-between p-3 bg-white rounded-lg border border-gray-300">
+                          <div className="flex items-center gap-3">
+                            {approval.status === 'completed' ? (
+                              <CheckCircle className="h-5 w-5 text-green-600" />
+                            ) : (
+                              <Clock className="h-5 w-5 text-yellow-600" />
+                            )}
+                            <div>
+                              <p className="text-black font-medium">{approval.name}</p>
+                              <p className="text-gray-600 text-sm">{approval.approver}</p>
+                            </div>
+                          </div>
+                          <Badge className={`${
+                            approval.status === 'completed' ? 'bg-green-100 text-green-700' : 'bg-yellow-100 text-yellow-700'
+                          }`}>
+                            {approval.status === 'completed' ? 'Approved' : 'Pending'}
+                          </Badge>
+                        </div>
+                      ))}
+                    </div>
+                  </div>
+                </CardContent>
+              </Card>
+
+              {/* Action Buttons */}
+              <div className="flex gap-4 pt-4">
+                <Button
+                  variant="outline"
+                  onClick={() => setShowApproveQuoteModal(false)}
+                  className="border-black text-black bg-white"
+                >
+                  Cancel
+                </Button>
+                <Button
+                  variant="outline"
+                  className="border-black text-black bg-white"
+                  onClick={() => {}}
+                >
+                  <Eye className="h-4 w-4 mr-2" />
+                  Preview Approval
+                </Button>
+                <Button
+                  variant="outline"
+                  className="border-black text-black bg-white"
+                  onClick={() => {}}
+                >
+                  <Mail className="h-4 w-4 mr-2" />
+                  Request Additional Approval
+                </Button>
+                <Button
+                  className="bg-green-600 text-white flex-1"
+                  onClick={() => {
+                    setShowApproveQuoteModal(false);
+                    toast({
+                      title: "Quote Approved Successfully",
+                      description: `Quote ${selectedQuoteForApproval.id} has been approved and the client has been notified.`,
+                    });
+                  }}
+                >
+                  <CheckCircle className="h-4 w-4 mr-2" />
+                  Approve Quote & Notify Client
                 </Button>
               </div>
             </div>
