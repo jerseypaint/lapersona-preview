@@ -1322,17 +1322,17 @@ export default function ModelAgency() {
       {/* Booking Modal */}
       {showBookingModal && selectedModel && (
         <Dialog open={showBookingModal} onOpenChange={setShowBookingModal}>
-          <DialogContent className="bg-gray-900 border-gray-800 text-white max-w-2xl">
+          <DialogContent className="bg-white border-black text-black max-w-2xl">
             <DialogHeader>
-              <DialogTitle className="flex items-center gap-3">
+              <DialogTitle className="flex items-center gap-3 text-black">
                 <img 
                   src={selectedModel.profileImage} 
                   alt={selectedModel.name}
-                  className="w-12 h-12 rounded-full object-cover"
+                  className="w-12 h-12 rounded-full object-cover border border-black"
                 />
                 Book {selectedModel.name}
               </DialogTitle>
-              <DialogDescription className="text-gray-400">
+              <DialogDescription className="text-gray-600">
                 {selectedModel.specialties.join(', ')} • ${selectedModel.hourlyRate}/hour
               </DialogDescription>
             </DialogHeader>
@@ -1340,9 +1340,9 @@ export default function ModelAgency() {
             <div className="space-y-6">
               <div className="grid grid-cols-2 gap-4">
                 <div>
-                  <Label className="text-gray-300">Project Type</Label>
+                  <Label className="text-black">Project Type</Label>
                   <Select>
-                    <SelectTrigger className="bg-gray-800 border-gray-700">
+                    <SelectTrigger className="bg-white border-black">
                       <SelectValue placeholder="Select type" />
                     </SelectTrigger>
                     <SelectContent>
@@ -1354,9 +1354,9 @@ export default function ModelAgency() {
                   </Select>
                 </div>
                 <div>
-                  <Label className="text-gray-300">Duration</Label>
+                  <Label className="text-black">Duration</Label>
                   <Select>
-                    <SelectTrigger className="bg-gray-800 border-gray-700">
+                    <SelectTrigger className="bg-white border-black">
                       <SelectValue placeholder="Select duration" />
                     </SelectTrigger>
                     <SelectContent>
@@ -1369,10 +1369,10 @@ export default function ModelAgency() {
               </div>
 
               <div>
-                <Label className="text-gray-300">Project Details</Label>
+                <Label className="text-black">Project Details</Label>
                 <Textarea
                   placeholder="Describe your project, location, styling requirements..."
-                  className="bg-gray-800 border-gray-700 min-h-[100px]"
+                  className="bg-white border-black min-h-[100px]"
                 />
               </div>
 
@@ -1380,7 +1380,7 @@ export default function ModelAgency() {
                 <Button
                   variant="outline"
                   onClick={() => setShowBookingModal(false)}
-                  className="flex-1 border-gray-600 text-gray-300 hover:bg-gray-800"
+                  className="flex-1 border-black text-black bg-white"
                 >
                   Cancel
                 </Button>
@@ -1392,7 +1392,7 @@ export default function ModelAgency() {
                       description: `Your booking request has been sent to ${selectedModel.name}.`,
                     });
                   }}
-                  className="flex-1 bg-gradient-to-r from-purple-600 to-pink-600 hover:from-purple-700 hover:to-pink-700"
+                  className="flex-1 bg-black text-white border-0"
                 >
                   <Send className="h-4 w-4 mr-2" />
                   Send Booking Request
