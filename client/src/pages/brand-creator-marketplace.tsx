@@ -644,25 +644,25 @@ export default function BrandCreatorMarketplace() {
   );
 
   return (
-    <div className="min-h-screen bg-black text-white">
+    <div className="min-h-screen bg-white text-black">
       {/* LAPERSONA Header */}
-      <div className="border-b border-gray-800 bg-gradient-to-r from-purple-900/30 to-pink-900/30">
+      <div className="border-b border-black bg-white">
         <div className="max-w-7xl mx-auto px-4 py-8">
           <div className="flex items-center justify-between">
             <div>
-              <h1 className="text-4xl font-bold bg-gradient-to-r from-purple-400 to-pink-400 bg-clip-text text-transparent">
+              <h1 className="text-4xl font-bold text-black">
                 LAPERSONA Creator Marketplace
               </h1>
-              <p className="text-gray-400 text-lg mt-2">
+              <p className="text-gray-600 text-lg mt-2">
                 Connect brands with elite creators for authentic, high-impact collaborations
               </p>
             </div>
             <div className="flex items-center gap-4">
-              <Badge className="bg-purple-500/20 text-purple-400 px-4 py-2">
+              <Badge className="bg-white text-black border border-black px-4 py-2">
                 <Sparkles className="h-4 w-4 mr-2" />
                 {creators.filter(creator => creator.featured).length} Featured Creators
               </Badge>
-              <Badge className="bg-green-500/20 text-green-400 px-4 py-2">
+              <Badge className="bg-white text-black border border-black px-4 py-2">
                 <TrendingUp className="h-4 w-4 mr-2" />
                 {campaigns.filter(campaign => campaign.status === 'open').length} Active Campaigns
               </Badge>
@@ -674,36 +674,36 @@ export default function BrandCreatorMarketplace() {
       <div className="max-w-7xl mx-auto px-4 py-8">
         <Tabs defaultValue="creators" className="space-y-8">
           {/* Enhanced Navigation */}
-          <TabsList className="grid w-full grid-cols-8 bg-gray-900/50 border border-gray-800 rounded-xl p-2">
-            <TabsTrigger value="creators" className="data-[state=active]:bg-purple-600 data-[state=active]:text-white">
+          <TabsList className="grid w-full grid-cols-8 bg-white border border-black rounded-xl p-2">
+            <TabsTrigger value="creators" className="data-[state=active]:bg-black data-[state=active]:text-white">
               <Users className="h-4 w-4 mr-2" />
               Creators
             </TabsTrigger>
-            <TabsTrigger value="campaigns" className="data-[state=active]:bg-purple-600 data-[state=active]:text-white">
+            <TabsTrigger value="campaigns" className="data-[state=active]:bg-black data-[state=active]:text-white">
               <Megaphone className="h-4 w-4 mr-2" />
               Campaigns
             </TabsTrigger>
-            <TabsTrigger value="analytics" className="data-[state=active]:bg-purple-600 data-[state=active]:text-white">
+            <TabsTrigger value="analytics" className="data-[state=active]:bg-black data-[state=active]:text-white">
               <BarChart3 className="h-4 w-4 mr-2" />
               Analytics
             </TabsTrigger>
-            <TabsTrigger value="brands" className="data-[state=active]:bg-purple-600 data-[state=active]:text-white">
+            <TabsTrigger value="brands" className="data-[state=active]:bg-black data-[state=active]:text-white">
               <Building className="h-4 w-4 mr-2" />
               Brands
             </TabsTrigger>
-            <TabsTrigger value="performance" className="data-[state=active]:bg-purple-600 data-[state=active]:text-white">
+            <TabsTrigger value="performance" className="data-[state=active]:bg-black data-[state=active]:text-white">
               <Trophy className="h-4 w-4 mr-2" />
               Performance
             </TabsTrigger>
-            <TabsTrigger value="partnerships" className="data-[state=active]:bg-purple-600 data-[state=active]:text-white">
+            <TabsTrigger value="partnerships" className="data-[state=active]:bg-black data-[state=active]:text-white">
               <Gem className="h-4 w-4 mr-2" />
               Partnerships
             </TabsTrigger>
-            <TabsTrigger value="revenue" className="data-[state=active]:bg-purple-600 data-[state=active]:text-white">
+            <TabsTrigger value="revenue" className="data-[state=active]:bg-black data-[state=active]:text-white">
               <DollarSign className="h-4 w-4 mr-2" />
               Revenue
             </TabsTrigger>
-            <TabsTrigger value="marketplace-hub" className="data-[state=active]:bg-purple-600 data-[state=active]:text-white">
+            <TabsTrigger value="marketplace-hub" className="data-[state=active]:bg-black data-[state=active]:text-white">
               <Store className="h-4 w-4 mr-2" />
               Hub
             </TabsTrigger>
@@ -712,32 +712,32 @@ export default function BrandCreatorMarketplace() {
           {/* Creators Discovery Tab */}
           <TabsContent value="creators" className="space-y-8">
             {/* Advanced Search & Filters */}
-            <Card className="bg-gray-900/50 border-gray-800">
+            <Card className="bg-white border-black">
               <CardHeader>
-                <CardTitle className="text-white flex items-center">
-                  <Search className="h-5 w-5 mr-2 text-purple-400" />
+                <CardTitle className="text-black flex items-center">
+                  <Search className="h-5 w-5 mr-2 text-black" />
                   Advanced Creator Search
                 </CardTitle>
               </CardHeader>
               <CardContent className="space-y-6">
                 <div className="grid grid-cols-1 md:grid-cols-4 gap-4">
                   <div className="space-y-2">
-                    <Label className="text-gray-300">Search Creators</Label>
+                    <Label className="text-black">Search Creators</Label>
                     <div className="relative">
-                      <Search className="absolute left-3 top-3 h-4 w-4 text-gray-400" />
+                      <Search className="absolute left-3 top-3 h-4 w-4 text-gray-600" />
                       <Input
                         placeholder="Name, category, platform..."
                         value={searchTerm}
                         onChange={(e) => setSearchTerm(e.target.value)}
-                        className="pl-10 bg-gray-800 border-gray-700 text-white"
+                        className="pl-10 bg-white border-black text-black"
                       />
                     </div>
                   </div>
                   
                   <div className="space-y-2">
-                    <Label className="text-gray-300">Category</Label>
+                    <Label className="text-black">Category</Label>
                     <Select value={filterCategory} onValueChange={setFilterCategory}>
-                      <SelectTrigger className="bg-gray-800 border-gray-700">
+                      <SelectTrigger className="bg-white border-black">
                         <SelectValue placeholder="All Categories" />
                       </SelectTrigger>
                       <SelectContent>
@@ -753,9 +753,9 @@ export default function BrandCreatorMarketplace() {
                   </div>
 
                   <div className="space-y-2">
-                    <Label className="text-gray-300">Location</Label>
+                    <Label className="text-black">Location</Label>
                     <Select value={filterLocation} onValueChange={setFilterLocation}>
-                      <SelectTrigger className="bg-gray-800 border-gray-700">
+                      <SelectTrigger className="bg-white border-black">
                         <SelectValue placeholder="All Locations" />
                       </SelectTrigger>
                       <SelectContent>
@@ -775,14 +775,14 @@ export default function BrandCreatorMarketplace() {
                       variant="outline"
                       size="sm"
                       onClick={() => setViewMode(viewMode === 'grid' ? 'list' : 'grid')}
-                      className="border-gray-600 text-gray-300 hover:bg-gray-800"
+                      className="border-black text-black bg-white"
                     >
                       {viewMode === 'grid' ? <List className="h-4 w-4" /> : <Grid className="h-4 w-4" />}
                     </Button>
                     <Button
                       variant="outline"
                       size="sm"
-                      className="border-gray-600 text-gray-300 hover:bg-gray-800"
+                      className="border-black text-black bg-white"
                     >
                       <Filter className="h-4 w-4 mr-2" />
                       Filters
@@ -791,7 +791,7 @@ export default function BrandCreatorMarketplace() {
                 </div>
 
                 <div className="space-y-2">
-                  <Label className="text-gray-300">Budget Range: ${filterBudget[0].toLocaleString()} - ${filterBudget[1].toLocaleString()}</Label>
+                  <Label className="text-black">Budget Range: ${filterBudget[0].toLocaleString()} - ${filterBudget[1].toLocaleString()}</Label>
                   <Slider
                     value={filterBudget}
                     onValueChange={setFilterBudget}
@@ -806,52 +806,52 @@ export default function BrandCreatorMarketplace() {
 
             {/* Creator Stats */}
             <div className="grid grid-cols-1 md:grid-cols-4 gap-6">
-              <Card className="bg-gradient-to-r from-blue-900/50 to-blue-800/50 border-blue-500/30">
+              <Card className="bg-white border-black">
                 <CardContent className="p-6">
                   <div className="flex items-center justify-between">
                     <div>
-                      <p className="text-blue-300 text-sm font-medium">Total Creators</p>
-                      <p className="text-3xl font-bold text-white">{filteredCreators.length}</p>
+                      <p className="text-gray-600 text-sm font-medium">Total Creators</p>
+                      <p className="text-3xl font-bold text-black">{filteredCreators.length}</p>
                     </div>
-                    <Users className="h-10 w-10 text-blue-400" />
+                    <Users className="h-10 w-10 text-black" />
                   </div>
                 </CardContent>
               </Card>
 
-              <Card className="bg-gradient-to-r from-green-900/50 to-green-800/50 border-green-500/30">
+              <Card className="bg-white border-black">
                 <CardContent className="p-6">
                   <div className="flex items-center justify-between">
                     <div>
-                      <p className="text-green-300 text-sm font-medium">Available Now</p>
-                      <p className="text-3xl font-bold text-white">{filteredCreators.filter(creator => creator.availability === 'available').length}</p>
+                      <p className="text-gray-600 text-sm font-medium">Available Now</p>
+                      <p className="text-3xl font-bold text-black">{filteredCreators.filter(creator => creator.availability === 'available').length}</p>
                     </div>
-                    <CheckCircle className="h-10 w-10 text-green-400" />
+                    <CheckCircle className="h-10 w-10 text-black" />
                   </div>
                 </CardContent>
               </Card>
 
-              <Card className="bg-gradient-to-r from-purple-900/50 to-purple-800/50 border-purple-500/30">
+              <Card className="bg-white border-black">
                 <CardContent className="p-6">
                   <div className="flex items-center justify-between">
                     <div>
-                      <p className="text-purple-300 text-sm font-medium">Avg Engagement</p>
-                      <p className="text-3xl font-bold text-white">
+                      <p className="text-gray-600 text-sm font-medium">Avg Engagement</p>
+                      <p className="text-3xl font-bold text-black">
                         {(filteredCreators.reduce((sum, creator) => sum + creator.engagement, 0) / filteredCreators.length).toFixed(1)}%
                       </p>
                     </div>
-                    <TrendingUp className="h-10 w-10 text-purple-400" />
+                    <TrendingUp className="h-10 w-10 text-black" />
                   </div>
                 </CardContent>
               </Card>
 
-              <Card className="bg-gradient-to-r from-pink-900/50 to-pink-800/50 border-pink-500/30">
+              <Card className="bg-white border-black">
                 <CardContent className="p-6">
                   <div className="flex items-center justify-between">
                     <div>
-                      <p className="text-pink-300 text-sm font-medium">Elite Creators</p>
-                      <p className="text-3xl font-bold text-white">{filteredCreators.filter(creator => creator.tier === 'elite' || creator.tier === 'superstar').length}</p>
+                      <p className="text-gray-600 text-sm font-medium">Elite Creators</p>
+                      <p className="text-3xl font-bold text-black">{filteredCreators.filter(creator => creator.tier === 'elite' || creator.tier === 'superstar').length}</p>
                     </div>
-                    <Crown className="h-10 w-10 text-pink-400" />
+                    <Crown className="h-10 w-10 text-black" />
                   </div>
                 </CardContent>
               </Card>
@@ -862,14 +862,14 @@ export default function BrandCreatorMarketplace() {
               {filteredCreators.map((creator) => (
                 <Card 
                   key={creator.id} 
-                  className={`group bg-gray-900/50 border-gray-800 hover:border-purple-500/50 transition-all duration-500 hover:shadow-2xl hover:shadow-purple-500/20 ${
-                    creator.featured ? 'ring-2 ring-purple-500/30' : ''
+                  className={`bg-white border-black ${
+                    creator.featured ? 'border-2 border-black' : ''
                   }`}
                 >
                   <div className="relative">
                     {creator.featured && (
                       <div className="absolute -top-2 -right-2 z-10">
-                        <Badge className="bg-gradient-to-r from-purple-600 to-pink-600 text-white">
+                        <Badge className="bg-black text-white">
                           <Crown className="h-3 w-3 mr-1" />
                           Featured
                         </Badge>
@@ -877,7 +877,7 @@ export default function BrandCreatorMarketplace() {
                     )}
                     {creator.tier === 'superstar' && (
                       <div className="absolute -top-2 -left-2 z-10">
-                        <Badge className="bg-yellow-500 text-black animate-pulse">
+                        <Badge className="bg-black text-white">
                           <Star className="h-3 w-3 mr-1" />
                           Superstar
                         </Badge>
@@ -894,7 +894,7 @@ export default function BrandCreatorMarketplace() {
                         <img 
                           src={creator.profileImage} 
                           alt={creator.name}
-                          className="w-16 h-16 rounded-full border-4 border-gray-900 object-cover"
+                          className="w-16 h-16 rounded-full border-4 border-white object-cover"
                         />
                       </div>
                       <div className="absolute top-4 right-4">
@@ -902,9 +902,9 @@ export default function BrandCreatorMarketplace() {
                           variant="ghost"
                           size="sm"
                           onClick={() => handleSaveCreator(creator.id)}
-                          className="p-2 h-8 w-8 text-white hover:text-pink-400 bg-black/50 hover:bg-black/70"
+                          className="p-2 h-8 w-8 text-black bg-white/80"
                         >
-                          <Bookmark className={`h-4 w-4 ${savedCreators.includes(creator.id) ? 'fill-current text-pink-400' : ''}`} />
+                          <Bookmark className={`h-4 w-4 ${savedCreators.includes(creator.id) ? 'fill-current text-black' : ''}`} />
                         </Button>
                       </div>
                     </div>
@@ -912,98 +912,89 @@ export default function BrandCreatorMarketplace() {
                     <CardContent className="pt-12 p-6 space-y-4">
                       <div className="flex items-start justify-between">
                         <div>
-                          <h3 className="text-xl font-semibold text-white group-hover:text-purple-400 transition-colors">
+                          <h3 className="text-xl font-semibold text-black">
                             {creator.name}
                           </h3>
-                          <p className="text-purple-400 text-sm">{creator.username}</p>
+                          <p className="text-gray-600 text-sm">{creator.username}</p>
                           <div className="flex items-center gap-2 mt-1">
-                            <MapPin className="h-3 w-3 text-gray-400" />
-                            <span className="text-gray-400 text-sm">{creator.location}</span>
+                            <MapPin className="h-3 w-3 text-gray-600" />
+                            <span className="text-gray-600 text-sm">{creator.location}</span>
                             {creator.verified && (
-                              <CheckCircle className="h-4 w-4 text-blue-400" />
+                              <CheckCircle className="h-4 w-4 text-black" />
                             )}
                           </div>
                         </div>
                         <div className="text-right">
-                          <div className="text-green-400 font-bold text-lg">${creator.averagePrice.toLocaleString()}</div>
+                          <div className="text-black font-bold text-lg">${creator.averagePrice.toLocaleString()}</div>
                           <div className="flex items-center gap-1 mt-1">
-                            <Star className="h-3 w-3 text-yellow-400 fill-current" />
-                            <span className="text-white text-sm">{creator.rating}</span>
-                            <span className="text-gray-500 text-xs">({creator.totalCampaigns})</span>
+                            <Star className="h-3 w-3 text-black fill-current" />
+                            <span className="text-black text-sm">{creator.rating}</span>
+                            <span className="text-gray-600 text-xs">({creator.totalCampaigns})</span>
                           </div>
                         </div>
                       </div>
 
-                      <p className="text-gray-300 text-sm line-clamp-2 leading-relaxed">
+                      <p className="text-gray-600 text-sm line-clamp-2 leading-relaxed">
                         {creator.bio}
                       </p>
 
                       <div className="flex flex-wrap gap-2">
                         {creator.categories.slice(0, 3).map((category) => (
-                          <Badge key={category} className="bg-purple-500/20 text-purple-400 hover:bg-purple-500/30">
+                          <Badge key={category} className="bg-white text-black border border-black">
                             {category}
                           </Badge>
                         ))}
                         {creator.categories.length > 3 && (
-                          <Badge className="bg-gray-500/20 text-gray-400">
+                          <Badge className="bg-gray-100 text-gray-600 border border-gray-300">
                             +{creator.categories.length - 3} more
                           </Badge>
                         )}
                       </div>
 
-                      <div className="grid grid-cols-3 gap-4 p-4 bg-gray-800/50 rounded-lg">
+                      <div className="grid grid-cols-3 gap-4 p-4 bg-gray-100 border border-gray-300 rounded-lg">
                         <div className="text-center">
-                          <div className="text-gray-500 text-xs mb-1">Followers</div>
-                          <div className="text-white text-sm font-medium">
+                          <div className="text-gray-600 text-xs mb-1">Followers</div>
+                          <div className="text-black text-sm font-medium">
                             {creator.followers >= 1000000 ? `${(creator.followers / 1000000).toFixed(1)}M` : `${Math.floor(creator.followers / 1000)}K`}
                           </div>
                         </div>
                         <div className="text-center">
-                          <div className="text-gray-500 text-xs mb-1">Engagement</div>
-                          <div className="text-white text-sm font-medium">{creator.engagement}%</div>
+                          <div className="text-gray-600 text-xs mb-1">Engagement</div>
+                          <div className="text-black text-sm font-medium">{creator.engagement}%</div>
                         </div>
                         <div className="text-center">
-                          <div className="text-gray-500 text-xs mb-1">Response</div>
-                          <div className="text-white text-sm font-medium">{creator.responseTime}</div>
+                          <div className="text-gray-600 text-xs mb-1">Response</div>
+                          <div className="text-black text-sm font-medium">{creator.responseTime}</div>
                         </div>
                       </div>
 
                       <div className="flex items-center justify-between">
                         <div className="flex items-center gap-3">
-                          <Badge className={`${
-                            creator.availability === 'available' ? 'bg-green-500/20 text-green-400' :
-                            creator.availability === 'busy' ? 'bg-yellow-500/20 text-yellow-400' :
-                            'bg-red-500/20 text-red-400'
-                          }`}>
+                          <Badge className="bg-white text-black border border-black">
                             {creator.availability.charAt(0).toUpperCase() + creator.availability.slice(1)}
                           </Badge>
-                          <Badge className={`${
-                            creator.tier === 'superstar' ? 'bg-yellow-500/20 text-yellow-400' :
-                            creator.tier === 'elite' ? 'bg-purple-500/20 text-purple-400' :
-                            creator.tier === 'established' ? 'bg-blue-500/20 text-blue-400' :
-                            'bg-green-500/20 text-green-400'
-                          }`}>
+                          <Badge className="bg-white text-black border border-black">
                             {creator.tier.charAt(0).toUpperCase() + creator.tier.slice(1)}
                           </Badge>
                         </div>
                         <div className="flex items-center gap-2">
                           {creator.platforms.instagram && (
-                            <SiInstagram className="h-4 w-4 text-pink-400" />
+                            <SiInstagram className="h-4 w-4 text-black" />
                           )}
                           {creator.platforms.tiktok && (
-                            <SiTiktok className="h-4 w-4 text-purple-400" />
+                            <SiTiktok className="h-4 w-4 text-black" />
                           )}
                           {creator.platforms.youtube && (
-                            <SiYoutube className="h-4 w-4 text-red-400" />
+                            <SiYoutube className="h-4 w-4 text-black" />
                           )}
                         </div>
                       </div>
 
-                      <div className="flex items-center gap-3 pt-4 border-t border-gray-800">
+                      <div className="flex items-center gap-3 pt-4 border-t border-black">
                         <Button 
                           variant="outline"
                           size="sm"
-                          className="flex-1 border-gray-600 text-gray-300 hover:border-purple-500 hover:text-purple-400"
+                          className="flex-1 border-black text-black bg-white"
                           onClick={() => setSelectedCreator(creator)}
                         >
                           <Eye className="h-4 w-4 mr-2" />
@@ -1012,7 +1003,7 @@ export default function BrandCreatorMarketplace() {
                         <Button 
                           size="sm" 
                           onClick={() => handleCollaborate(creator)}
-                          className="flex-1 bg-gradient-to-r from-purple-600 to-pink-600 hover:from-purple-700 hover:to-pink-700 text-white border-0"
+                          className="flex-1 bg-black text-white border-0"
                           disabled={creator.availability === 'unavailable'}
                         >
                           <Send className="h-4 w-4 mr-2" />
