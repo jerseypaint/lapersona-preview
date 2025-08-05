@@ -117,6 +117,8 @@ export default function ModelAgency() {
   const [viewMode, setViewMode] = useState<'grid' | 'list'>('grid');
   const [savedModels, setSavedModels] = useState<string[]>([]);
   const [showCastingModal, setShowCastingModal] = useState(false);
+  const [showCastingApplicationModal, setShowCastingApplicationModal] = useState(false);
+  const [selectedCasting, setSelectedCasting] = useState<CastingCall | null>(null);
   const fileInputRef = useRef<HTMLInputElement>(null);
   const { toast } = useToast();
 
@@ -1029,6 +1031,10 @@ export default function ModelAgency() {
                               size="sm" 
                               className="bg-black text-white"
                               disabled={casting.status !== 'open'}
+                              onClick={() => {
+                                setSelectedCasting(casting);
+                                setShowCastingApplicationModal(true);
+                              }}
                             >
                               <Send className="h-4 w-4 mr-2" />
                               Apply Now
@@ -1643,6 +1649,244 @@ export default function ModelAgency() {
                 >
                   <X className="h-4 w-4 mr-2" />
                   Close
+                </Button>
+              </div>
+            </div>
+          </DialogContent>
+        </Dialog>
+      )}
+
+      {/* Casting Application Modal */}
+      {showCastingApplicationModal && selectedCasting && (
+        <Dialog open={showCastingApplicationModal} onOpenChange={setShowCastingApplicationModal}>
+          <DialogContent className="bg-white border-black text-black max-w-3xl max-h-[90vh] overflow-y-auto">
+            <DialogHeader>
+              <DialogTitle className="flex items-center gap-3 text-black text-2xl">
+                <Send className="h-8 w-8 text-black" />
+                Apply for Casting: {selectedCasting.title}
+              </DialogTitle>
+              <DialogDescription className="text-gray-600 text-lg">
+                {selectedCasting.brand} • {selectedCasting.location} • {selectedCasting.type.charAt(0).toUpperCase() + selectedCasting.type.slice(1)} • {selectedCasting.budget}
+              </DialogDescription>
+            </DialogHeader>
+            
+            <div className="space-y-6">
+              {/* Casting Details Summary */}
+              <Card className="bg-gray-50 border-gray-300">
+                <CardContent className="p-4">
+                  <div className="grid grid-cols-2 gap-4 text-sm">
+                    <div>
+                      <span className="text-gray-600">Shoot Date:</span>
+                      <span className="text-black font-medium ml-2">{selectedCasting.date}</span>
+                    </div>
+                    <div>
+                      <span className="text-gray-600">Applications:</span>
+                      <span className="text-black font-medium ml-2">{selectedCasting.applicants} submitted</span>
+                    </div>
+                  </div>
+                  <div className="mt-3">
+                    <span className="text-gray-600">Description:</span>
+                    <p className="text-black mt-1">{selectedCasting.description}</p>
+                  </div>
+                  <div className="mt-3">
+                    <span className="text-gray-600">Requirements:</span>
+                    <div className="flex flex-wrap gap-2 mt-1">
+                      {selectedCasting.requirements.map((req, index) => (
+                        <Badge key={index} className="bg-white text-black border border-black text-xs">
+                          {req}
+                        </Badge>
+                      ))}
+                    </div>
+                  </div>
+                </CardContent>
+              </Card>
+
+              {/* Application Form */}
+              <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
+                <div>
+                  <Label className="text-black font-semibold">Full Name *</Label>
+                  <Input
+                    placeholder="Enter your full name"
+                    className="bg-white border-black mt-1"
+                  />
+                </div>
+                <div>
+                  <Label className="text-black font-semibold">Email Address *</Label>
+                  <Input
+                    type="email"
+                    placeholder="your.email@example.com"
+                    className="bg-white border-black mt-1"
+                  />
+                </div>
+              </div>
+
+              <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
+                <div>
+                  <Label className="text-black font-semibold">Phone Number *</Label>
+                  <Input
+                    placeholder="+1 (555) 123-4567"
+                    className="bg-white border-black mt-1"
+                  />
+                </div>
+                <div>
+                  <Label className="text-black font-semibold">Age *</Label>
+                  <Input
+                    type="number"
+                    placeholder="25"
+                    className="bg-white border-black mt-1"
+                  />
+                </div>
+                <div>
+                  <Label className="text-black font-semibold">Height *</Label>
+                  <Input
+                    placeholder="5'8&quot; / 173cm"
+                    className="bg-white border-black mt-1"
+                  />
+                </div>
+              </div>
+
+              <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
+                <div>
+                  <Label className="text-black font-semibold">Location *</Label>
+                  <Input
+                    placeholder="City, State/Country"
+                    className="bg-white border-black mt-1"
+                  />
+                </div>
+                <div>
+                  <Label className="text-black font-semibold">Experience Level</Label>
+                  <Select>
+                    <SelectTrigger className="bg-white border-black mt-1">
+                      <SelectValue placeholder="Select experience level" />
+                    </SelectTrigger>
+                    <SelectContent className="bg-white border-black">
+                      <SelectItem value="beginner">Beginner (0-1 years)</SelectItem>
+                      <SelectItem value="intermediate">Intermediate (2-4 years)</SelectItem>
+                      <SelectItem value="experienced">Experienced (5-9 years)</SelectItem>
+                      <SelectItem value="expert">Expert (10+ years)</SelectItem>
+                    </SelectContent>
+                  </Select>
+                </div>
+              </div>
+
+              <div>
+                <Label className="text-black font-semibold">Specialties & Skills</Label>
+                <div className="grid grid-cols-2 md:grid-cols-4 gap-2 mt-2">
+                  {['Fashion', 'Commercial', 'Editorial', 'Beauty', 'Fitness', 'Lifestyle', 'Runway', 'Print'].map((specialty) => (
+                    <label key={specialty} className="flex items-center space-x-2 text-sm">
+                      <input type="checkbox" className="rounded border-black" />
+                      <span className="text-black">{specialty}</span>
+                    </label>
+                  ))}
+                </div>
+              </div>
+
+              <div>
+                <Label className="text-black font-semibold">Cover Letter / Why You're Perfect for This Role *</Label>
+                <Textarea
+                  placeholder="Tell us why you're the perfect fit for this casting. Include relevant experience, unique qualities, and what excites you about this opportunity..."
+                  className="bg-white border-black mt-1 min-h-[120px]"
+                />
+              </div>
+
+              <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
+                <div>
+                  <Label className="text-black font-semibold">Portfolio Website</Label>
+                  <Input
+                    type="url"
+                    placeholder="https://yourportfolio.com"
+                    className="bg-white border-black mt-1"
+                  />
+                </div>
+                <div>
+                  <Label className="text-black font-semibold">Instagram Handle</Label>
+                  <Input
+                    placeholder="@yourusername"
+                    className="bg-white border-black mt-1"
+                  />
+                </div>
+              </div>
+
+              <div>
+                <Label className="text-black font-semibold">Upload Headshot & Portfolio Images *</Label>
+                <div className="mt-2 border-2 border-dashed border-black rounded-lg p-6 text-center">
+                  <Upload className="h-12 w-12 text-gray-400 mx-auto mb-3" />
+                  <p className="text-black font-medium">Drag & drop your photos here, or click to browse</p>
+                  <p className="text-gray-600 text-sm mt-1">Max 10 files, 5MB each. JPG, PNG accepted.</p>
+                  <Button 
+                    variant="outline" 
+                    className="mt-3 border-black text-black bg-white"
+                    onClick={() => fileInputRef.current?.click()}
+                  >
+                    Choose Files
+                  </Button>
+                  <input
+                    ref={fileInputRef}
+                    type="file"
+                    multiple
+                    accept="image/*"
+                    className="hidden"
+                  />
+                </div>
+              </div>
+
+              <div>
+                <Label className="text-black font-semibold">Additional Information</Label>
+                <Textarea
+                  placeholder="Any additional information you'd like to share (special skills, availability, travel willingness, etc.)"
+                  className="bg-white border-black mt-1 min-h-[80px]"
+                />
+              </div>
+
+              {/* Availability */}
+              <div>
+                <Label className="text-black font-semibold">Availability for {selectedCasting.date}</Label>
+                <div className="grid grid-cols-3 gap-4 mt-2">
+                  {['Full Day Available', 'Morning Only', 'Afternoon Only'].map((option) => (
+                    <label key={option} className="flex items-center space-x-2">
+                      <input type="radio" name="availability" className="border-black" />
+                      <span className="text-black text-sm">{option}</span>
+                    </label>
+                  ))}
+                </div>
+              </div>
+
+              {/* Terms and Conditions */}
+              <div className="bg-gray-50 border border-gray-300 rounded-lg p-4">
+                <div className="flex items-start space-x-3">
+                  <input type="checkbox" className="mt-1 border-black" />
+                  <div className="text-sm">
+                    <p className="text-black font-medium">Agreement & Terms</p>
+                    <p className="text-gray-600 mt-1">
+                      I confirm that all information provided is accurate and I agree to the casting terms. 
+                      I understand that submitting this application does not guarantee selection and that 
+                      LAPERSONA reserves the right to use submitted materials for casting purposes only.
+                    </p>
+                  </div>
+                </div>
+              </div>
+
+              {/* Action Buttons */}
+              <div className="flex gap-3 pt-4 border-t border-gray-300">
+                <Button
+                  variant="outline"
+                  onClick={() => setShowCastingApplicationModal(false)}
+                  className="flex-1 border-black text-black bg-white"
+                >
+                  Cancel
+                </Button>
+                <Button
+                  onClick={() => {
+                    setShowCastingApplicationModal(false);
+                    toast({
+                      title: "Application Submitted Successfully!",
+                      description: `Your application for "${selectedCasting.title}" has been submitted to ${selectedCasting.brand}. You'll hear back within 2-3 business days.`,
+                    });
+                  }}
+                  className="flex-2 bg-black text-white border-0"
+                >
+                  <Send className="h-4 w-4 mr-2" />
+                  Submit Application
                 </Button>
               </div>
             </div>
