@@ -1049,73 +1049,73 @@ export default function SocialFashionChallenges() {
   };
 
   return (
-    <div className="min-h-screen bg-black text-white">
+    <div className="min-h-screen bg-white text-black">
       <div className="container mx-auto px-4 py-8">
         <div className="max-w-7xl mx-auto">
           
           {/* Enhanced Header */}
           <div className="text-center mb-8">
             <div className="flex items-center justify-center gap-4 mb-6">
-              <Trophy className="h-16 w-16 text-purple-500 animate-pulse" />
-              <h1 className="text-6xl font-bold bg-gradient-to-r from-purple-400 via-pink-400 to-blue-400 bg-clip-text text-transparent">
+              <Trophy className="h-16 w-16 text-black animate-pulse" />
+              <h1 className="text-6xl font-bold text-black">
                 Fashion Challenges
               </h1>
-              <Award className="h-16 w-16 text-pink-500 animate-bounce" />
+              <Award className="h-16 w-16 text-black animate-bounce" />
             </div>
             
-            <p className="text-xl text-gray-300 max-w-4xl mx-auto mb-8 leading-relaxed">
+            <p className="text-xl text-gray-600 max-w-4xl mx-auto mb-8 leading-relaxed">
               Join weekly challenges, showcase your creativity, compete with fashion enthusiasts worldwide, 
               and win amazing prizes. Transform your style journey into an adventure.
             </p>
 
             {/* Real-time analytics */}
-            <Card className="bg-gradient-to-r from-purple-900/50 to-pink-900/50 border-2 border-purple-400 mb-8">
+            <Card className="bg-white border-gray-200 shadow-sm mb-8">
               <CardContent className="p-4">
                 <div className="grid grid-cols-2 md:grid-cols-4 lg:grid-cols-6 gap-4 text-center">
                   <div>
-                    <div className="text-2xl font-bold text-purple-400">{realTimeAnalytics.activeChallenges}</div>
-                    <div className="text-xs text-gray-300">Active Challenges</div>
+                    <div className="text-2xl font-bold text-black">{realTimeAnalytics.activeChallenges}</div>
+                    <div className="text-xs text-gray-600">Active Challenges</div>
                   </div>
                   <div>
-                    <div className="text-2xl font-bold text-pink-400">{(realTimeAnalytics.totalParticipants / 1000).toFixed(0)}K</div>
-                    <div className="text-xs text-gray-300">Participants</div>
+                    <div className="text-2xl font-bold text-black">{(realTimeAnalytics.totalParticipants / 1000).toFixed(0)}K</div>
+                    <div className="text-xs text-gray-600">Participants</div>
                   </div>
                   <div>
-                    <div className="text-2xl font-bold text-blue-400">{(realTimeAnalytics.totalSubmissions / 1000).toFixed(0)}K</div>
-                    <div className="text-xs text-gray-300">Submissions</div>
+                    <div className="text-2xl font-bold text-black">{(realTimeAnalytics.totalSubmissions / 1000).toFixed(0)}K</div>
+                    <div className="text-xs text-gray-600">Submissions</div>
                   </div>
                   <div>
-                    <div className="text-2xl font-bold text-green-400">${(realTimeAnalytics.totalPrizePool / 1000).toFixed(0)}K</div>
-                    <div className="text-xs text-gray-300">Prize Pool</div>
+                    <div className="text-2xl font-bold text-green-600">${(realTimeAnalytics.totalPrizePool / 1000).toFixed(0)}K</div>
+                    <div className="text-xs text-gray-600">Prize Pool</div>
                   </div>
                   <div>
-                    <div className="text-2xl font-bold text-yellow-400">{realTimeAnalytics.avgEngagement.toFixed(1)}%</div>
-                    <div className="text-xs text-gray-300">Engagement</div>
+                    <div className="text-2xl font-bold text-black">{realTimeAnalytics.avgEngagement.toFixed(1)}%</div>
+                    <div className="text-xs text-gray-600">Engagement</div>
                   </div>
                   <div>
-                    <div className="text-2xl font-bold text-orange-400">{realTimeAnalytics.globalReach}</div>
-                    <div className="text-xs text-gray-300">Countries</div>
+                    <div className="text-2xl font-bold text-black">{realTimeAnalytics.globalReach}</div>
+                    <div className="text-xs text-gray-600">Countries</div>
                   </div>
                 </div>
               </CardContent>
             </Card>
 
             {/* User progress card */}
-            <Card className="bg-gradient-to-r from-blue-900/50 to-purple-900/50 border-2 border-blue-400 mb-8">
+            <Card className="bg-white border-gray-200 shadow-sm mb-8">
               <CardContent className="p-4">
                 <div className="flex items-center justify-between">
                   <div className="flex items-center space-x-4">
                     <div className="text-4xl">🎯</div>
                     <div className="text-left">
-                      <div className="text-lg font-bold text-white">Level {userProfile.challengeStats.level} Style Challenger</div>
-                      <div className="text-sm text-gray-300">
+                      <div className="text-lg font-bold text-black">Level {userProfile.challengeStats.level} Style Challenger</div>
+                      <div className="text-sm text-gray-600">
                         {userProfile.challengeStats.participated} challenges joined • {userProfile.challengeStats.won} wins • {userProfile.challengeStats.streak} day streak
                       </div>
                     </div>
                   </div>
                   <div className="text-right">
-                    <div className="text-2xl font-bold text-blue-400">{userProfile.challengeStats.experience}</div>
-                    <div className="text-xs text-gray-300">Experience Points</div>
+                    <div className="text-2xl font-bold text-black">{userProfile.challengeStats.experience}</div>
+                    <div className="text-xs text-gray-600">Experience Points</div>
                     <Progress value={userProfile.challengeStats.nextLevelProgress} className="w-24 h-2 mt-1" />
                   </div>
                 </div>
@@ -1126,28 +1126,28 @@ export default function SocialFashionChallenges() {
           {/* Enhanced Navigation */}
           <Tabs value={activeTab} onValueChange={setActiveTab} className="space-y-6">
             <div className="flex items-center justify-between">
-              <TabsList className="grid w-full max-w-4xl grid-cols-6 bg-gray-800 border-2 border-purple-400">
-                <TabsTrigger value="trending" className="text-white data-[state=active]:bg-purple-600 data-[state=active]:text-white">
+              <TabsList className="grid w-full max-w-4xl grid-cols-6 bg-white border border-gray-200">
+                <TabsTrigger value="trending" className="text-black data-[state=active]:bg-black data-[state=active]:text-white">
                   <Flame className="h-4 w-4 mr-2" />
                   Trending
                 </TabsTrigger>
-                <TabsTrigger value="new" className="text-white data-[state=active]:bg-purple-600 data-[state=active]:text-white">
+                <TabsTrigger value="new" className="text-black data-[state=active]:bg-black data-[state=active]:text-white">
                   <Sparkles className="h-4 w-4 mr-2" />
                   New
                 </TabsTrigger>
-                <TabsTrigger value="ending" className="text-white data-[state=active]:bg-purple-600 data-[state=active]:text-white">
+                <TabsTrigger value="ending" className="text-black data-[state=active]:bg-black data-[state=active]:text-white">
                   <Timer className="h-4 w-4 mr-2" />
                   Ending Soon
                 </TabsTrigger>
-                <TabsTrigger value="winners" className="text-white data-[state=active]:bg-purple-600 data-[state=active]:text-white">
+                <TabsTrigger value="winners" className="text-black data-[state=active]:bg-black data-[state=active]:text-white">
                   <Trophy className="h-4 w-4 mr-2" />
                   Winners
                 </TabsTrigger>
-                <TabsTrigger value="joined" className="text-white data-[state=active]:bg-purple-600 data-[state=active]:text-white">
+                <TabsTrigger value="joined" className="text-black data-[state=active]:bg-black data-[state=active]:text-white">
                   <Users className="h-4 w-4 mr-2" />
                   My Challenges
                 </TabsTrigger>
-                <TabsTrigger value="leaderboard" className="text-white data-[state=active]:bg-purple-600 data-[state=active]:text-white">
+                <TabsTrigger value="leaderboard" className="text-black data-[state=active]:bg-black data-[state=active]:text-white">
                   <Crown className="h-4 w-4 mr-2" />
                   Leaderboard
                 </TabsTrigger>
@@ -1155,10 +1155,10 @@ export default function SocialFashionChallenges() {
               
               <div className="flex items-center space-x-3">
                 <Select value={viewMode} onValueChange={(value: any) => setViewMode(value)}>
-                  <SelectTrigger className="w-32 border-purple-400 text-white bg-gray-800">
+                  <SelectTrigger className="w-32 border-gray-300 text-black bg-white">
                     <SelectValue />
                   </SelectTrigger>
-                  <SelectContent className="bg-gray-800 border-purple-400">
+                  <SelectContent className="bg-white border-gray-300">
                     <SelectItem value="grid">Grid View</SelectItem>
                     <SelectItem value="list">List View</SelectItem>
                     <SelectItem value="featured">Featured</SelectItem>
@@ -1168,7 +1168,7 @@ export default function SocialFashionChallenges() {
                 <Button 
                   variant="outline" 
                   size="sm" 
-                  className="border-purple-400 text-purple-400"
+                  className="border-gray-300 text-black hover:bg-gray-50"
                   onClick={() => setShowFilters(!showFilters)}
                 >
                   <Filter className="h-4 w-4" />
@@ -1177,7 +1177,7 @@ export default function SocialFashionChallenges() {
                 <Button 
                   variant="outline" 
                   size="sm" 
-                  className="border-pink-400 text-pink-400"
+                  className="border-gray-300 text-black hover:bg-gray-50"
                   onClick={() => setShowAnalyticsModal(true)}
                 >
                   <BarChart3 className="h-4 w-4" />
@@ -1187,31 +1187,31 @@ export default function SocialFashionChallenges() {
 
             {/* Enhanced Filters */}
             {showFilters && (
-              <Card className="border-2 border-purple-400 bg-gray-800/50">
+              <Card className="bg-white border-gray-200 shadow-sm">
                 <CardContent className="p-6">
                   <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
                     {/* Search */}
                     <div className="lg:col-span-2">
-                      <Label className="text-white mb-2 block">Search Challenges</Label>
+                      <Label className="text-black mb-2 block">Search Challenges</Label>
                       <div className="relative">
                         <Search className="absolute left-3 top-1/2 transform -translate-y-1/2 h-4 w-4 text-gray-400" />
                         <Input
                           placeholder="Search by name, category, or sponsor..."
                           value={searchTerm}
                           onChange={(e) => setSearchTerm(e.target.value)}
-                          className="pl-10 bg-gray-700 border-gray-600 text-white"
+                          className="pl-10 bg-white border-gray-300 text-black"
                         />
                       </div>
                     </div>
 
                     {/* Category */}
                     <div>
-                      <Label className="text-white mb-2 block">Category</Label>
+                      <Label className="text-black mb-2 block">Category</Label>
                       <Select value={selectedCategory} onValueChange={setSelectedCategory}>
-                        <SelectTrigger className="border-gray-600 text-white bg-gray-700">
+                        <SelectTrigger className="border-gray-300 text-black bg-white">
                           <SelectValue />
                         </SelectTrigger>
-                        <SelectContent className="bg-gray-700 border-gray-600">
+                        <SelectContent className="bg-white border-gray-300">
                           {categories.map(category => (
                             <SelectItem key={category.id} value={category.id}>
                               {category.name} ({category.count})
@@ -1223,12 +1223,12 @@ export default function SocialFashionChallenges() {
 
                     {/* Sort */}
                     <div>
-                      <Label className="text-white mb-2 block">Sort By</Label>
+                      <Label className="text-black mb-2 block">Sort By</Label>
                       <Select value={sortBy} onValueChange={setSortBy}>
-                        <SelectTrigger className="border-gray-600 text-white bg-gray-700">
+                        <SelectTrigger className="border-gray-300 text-black bg-white">
                           <SelectValue />
                         </SelectTrigger>
-                        <SelectContent className="bg-gray-700 border-gray-600">
+                        <SelectContent className="bg-white border-gray-300">
                           <SelectItem value="trending">Trending</SelectItem>
                           <SelectItem value="prize">Highest Prize</SelectItem>
                           <SelectItem value="participants">Most Participants</SelectItem>
@@ -1241,12 +1241,12 @@ export default function SocialFashionChallenges() {
 
                     {/* Difficulty */}
                     <div>
-                      <Label className="text-white mb-2 block">Difficulty</Label>
+                      <Label className="text-black mb-2 block">Difficulty</Label>
                       <Select value={selectedDifficulty} onValueChange={setSelectedDifficulty}>
-                        <SelectTrigger className="border-gray-600 text-white bg-gray-700">
+                        <SelectTrigger className="border-gray-300 text-black bg-white">
                           <SelectValue />
                         </SelectTrigger>
-                        <SelectContent className="bg-gray-700 border-gray-600">
+                        <SelectContent className="bg-white border-gray-300">
                           {difficultyLevels.map(level => (
                             <SelectItem key={level.id} value={level.id}>
                               <span style={{ color: level.color }}>{level.name}</span>
@@ -1258,12 +1258,12 @@ export default function SocialFashionChallenges() {
 
                     {/* Prize Range */}
                     <div>
-                      <Label className="text-white mb-2 block">Prize Range</Label>
+                      <Label className="text-black mb-2 block">Prize Range</Label>
                       <Select value={selectedPrize} onValueChange={setSelectedPrize}>
-                        <SelectTrigger className="border-gray-600 text-white bg-gray-700">
+                        <SelectTrigger className="border-gray-300 text-black bg-white">
                           <SelectValue />
                         </SelectTrigger>
-                        <SelectContent className="bg-gray-700 border-gray-600">
+                        <SelectContent className="bg-white border-gray-300">
                           {prizeRanges.map(range => (
                             <SelectItem key={range.id} value={range.id}>
                               {range.name}
@@ -1275,31 +1275,31 @@ export default function SocialFashionChallenges() {
 
                     {/* Quick toggles */}
                     <div className="lg:col-span-4 space-y-3">
-                      <Label className="text-white block">Quick Filters</Label>
+                      <Label className="text-black block">Quick Filters</Label>
                       <div className="grid grid-cols-2 md:grid-cols-4 gap-4">
                         <div className="flex items-center space-x-2">
                           <Switch 
                             checked={onlyActive} 
                             onCheckedChange={setOnlyActive}
-                            className="data-[state=checked]:bg-green-600"
+                            className="data-[state=checked]:bg-black"
                           />
-                          <Label className="text-sm text-white">Active Only</Label>
+                          <Label className="text-sm text-black">Active Only</Label>
                         </div>
                         <div className="flex items-center space-x-2">
                           <Switch 
                             checked={onlyEligible} 
                             onCheckedChange={setOnlyEligible}
-                            className="data-[state=checked]:bg-blue-600"
+                            className="data-[state=checked]:bg-black"
                           />
-                          <Label className="text-sm text-white">Eligible for Me</Label>
+                          <Label className="text-sm text-black">Eligible for Me</Label>
                         </div>
                         <div className="flex items-center space-x-2">
                           <Switch 
                             checked={showOnlyFollowing} 
                             onCheckedChange={setShowOnlyFollowing}
-                            className="data-[state=checked]:bg-purple-600"
+                            className="data-[state=checked]:bg-black"
                           />
-                          <Label className="text-sm text-white">Following Only</Label>
+                          <Label className="text-sm text-black">Following Only</Label>
                         </div>
                         <div className="flex items-center space-x-2">
                           <Switch 
@@ -1308,9 +1308,9 @@ export default function SocialFashionChallenges() {
                               ...prev,
                               preferences: { ...prev.preferences, notifications: checked }
                             }))}
-                            className="data-[state=checked]:bg-pink-600"
+                            className="data-[state=checked]:bg-black"
                           />
-                          <Label className="text-sm text-white">Get Notifications</Label>
+                          <Label className="text-sm text-black">Get Notifications</Label>
                         </div>
                       </div>
                     </div>
@@ -1337,9 +1337,9 @@ export default function SocialFashionChallenges() {
             {/* Other tab contents would be similar */}
             <TabsContent value="new" className="space-y-6">
               <div className="text-center py-12">
-                <Sparkles className="h-16 w-16 mx-auto mb-4 text-purple-400 animate-spin" />
-                <h3 className="text-2xl font-bold mb-4 text-white">Fresh Challenges Coming Soon</h3>
-                <p className="text-gray-300 max-w-2xl mx-auto">
+                <Sparkles className="h-16 w-16 mx-auto mb-4 text-black animate-spin" />
+                <h3 className="text-2xl font-bold mb-4 text-black">Fresh Challenges Coming Soon</h3>
+                <p className="text-gray-600 max-w-2xl mx-auto">
                   New exciting challenges are added every Monday. Get ready for innovative themes, bigger prizes, 
                   and celebrity collaborations. Set your notifications to never miss out!
                 </p>
@@ -1348,9 +1348,9 @@ export default function SocialFashionChallenges() {
 
             <TabsContent value="ending" className="space-y-6">
               <div className="text-center py-12">
-                <Timer className="h-16 w-16 mx-auto mb-4 text-red-400 animate-pulse" />
-                <h3 className="text-2xl font-bold mb-4 text-white">Hurry! Last Chance to Win</h3>
-                <p className="text-gray-300 max-w-2xl mx-auto">
+                <Timer className="h-16 w-16 mx-auto mb-4 text-red-500 animate-pulse" />
+                <h3 className="text-2xl font-bold mb-4 text-black">Hurry! Last Chance to Win</h3>
+                <p className="text-gray-600 max-w-2xl mx-auto">
                   These challenges are ending soon! Don't miss your final opportunity to showcase your style 
                   and compete for amazing prizes. Join now before it's too late!
                 </p>
@@ -1359,9 +1359,9 @@ export default function SocialFashionChallenges() {
 
             <TabsContent value="winners" className="space-y-6">
               <div className="text-center py-12">
-                <Trophy className="h-16 w-16 mx-auto mb-4 text-yellow-400 animate-bounce" />
-                <h3 className="text-2xl font-bold mb-4 text-white">Hall of Fame</h3>
-                <p className="text-gray-300 max-w-2xl mx-auto">
+                <Trophy className="h-16 w-16 mx-auto mb-4 text-yellow-500 animate-bounce" />
+                <h3 className="text-2xl font-bold mb-4 text-black">Hall of Fame</h3>
+                <p className="text-gray-600 max-w-2xl mx-auto">
                   Celebrating our most creative and inspiring challenge winners! Learn from the best, 
                   get inspired by their stories, and see what it takes to become a fashion challenge champion.
                 </p>
@@ -1371,7 +1371,7 @@ export default function SocialFashionChallenges() {
 
           {/* Enhanced Challenge Modal */}
           <Dialog open={showChallengeModal} onOpenChange={setShowChallengeModal}>
-            <DialogContent className="max-w-6xl max-h-[90vh] p-0 bg-gray-900 text-white border-purple-400">
+            <DialogContent className="max-w-6xl max-h-[90vh] p-0 bg-white text-black border-gray-200">
               {selectedChallenge && (
                 <ScrollArea className="h-[90vh]">
                   <div className="space-y-6 p-6">
@@ -1381,39 +1381,39 @@ export default function SocialFashionChallenges() {
                         <div className="flex items-center gap-4 mb-4">
                           <div className="text-6xl">{selectedChallenge.sponsor.logo}</div>
                           <div>
-                            <h2 className="text-3xl font-bold">{selectedChallenge.title}</h2>
-                            <p className="text-xl text-purple-400">{selectedChallenge.category.toUpperCase()}</p>
-                            <p className="text-gray-300">by {selectedChallenge.sponsor.name}</p>
+                            <h2 className="text-3xl font-bold text-black">{selectedChallenge.title}</h2>
+                            <p className="text-xl text-black">{selectedChallenge.category.toUpperCase()}</p>
+                            <p className="text-gray-600">by {selectedChallenge.sponsor.name}</p>
                           </div>
                         </div>
                       </div>
                       <div className="text-right">
-                        <div className="text-3xl font-bold text-green-400">${selectedChallenge.prize.cash.toLocaleString()}</div>
-                        <div className="text-sm text-gray-400">Cash Prize</div>
-                        <div className="text-lg text-purple-400">${selectedChallenge.prize.totalValue.toLocaleString()} Total Value</div>
+                        <div className="text-3xl font-bold text-green-600">${selectedChallenge.prize.cash.toLocaleString()}</div>
+                        <div className="text-sm text-gray-600">Cash Prize</div>
+                        <div className="text-lg text-black">${selectedChallenge.prize.totalValue.toLocaleString()} Total Value</div>
                       </div>
                     </div>
 
                     {/* Description */}
-                    <Card className="bg-gray-800 border-gray-700">
+                    <Card className="bg-white border-gray-200 shadow-sm">
                       <CardContent className="p-6">
-                        <h3 className="text-xl font-bold mb-4">Challenge Description</h3>
-                        <p className="text-gray-300 mb-4">{selectedChallenge.longDescription}</p>
+                        <h3 className="text-xl font-bold mb-4 text-black">Challenge Description</h3>
+                        <p className="text-gray-600 mb-4">{selectedChallenge.longDescription}</p>
                         <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
                           <div>
-                            <h4 className="font-bold mb-2">Requirements</h4>
-                            <ul className="text-sm text-gray-400 space-y-1">
+                            <h4 className="font-bold mb-2 text-black">Requirements</h4>
+                            <ul className="text-sm text-gray-600 space-y-1">
                               {selectedChallenge.rules.requirements.map((req, idx) => (
                                 <li key={idx} className="flex items-start">
-                                  <CheckCircle className="w-4 h-4 mr-2 text-green-500 mt-0.5 flex-shrink-0" />
+                                  <CheckCircle className="w-4 h-4 mr-2 text-green-600 mt-0.5 flex-shrink-0" />
                                   {req}
                                 </li>
                               ))}
                             </ul>
                           </div>
                           <div>
-                            <h4 className="font-bold mb-2">Judging Criteria</h4>
-                            <ul className="text-sm text-gray-400 space-y-1">
+                            <h4 className="font-bold mb-2 text-black">Judging Criteria</h4>
+                            <ul className="text-sm text-gray-600 space-y-1">
                               {selectedChallenge.rules.judgingCriteria.map((criteria, idx) => (
                                 <li key={idx} className="flex items-start">
                                   <Award className="w-4 h-4 mr-2 text-yellow-500 mt-0.5 flex-shrink-0" />
@@ -1428,61 +1428,61 @@ export default function SocialFashionChallenges() {
 
                     {/* Analytics dashboard */}
                     <div className="grid grid-cols-1 lg:grid-cols-3 gap-6">
-                      <Card className="bg-gray-800 border-gray-700">
+                      <Card className="bg-white border-gray-200 shadow-sm">
                         <CardContent className="p-4">
-                          <h3 className="text-lg font-bold mb-3">Participation</h3>
+                          <h3 className="text-lg font-bold mb-3 text-black">Participation</h3>
                           <div className="space-y-3">
                             <div className="flex justify-between">
-                              <span className="text-gray-400">Participants</span>
-                              <span className="text-blue-400">{selectedChallenge.participants.toLocaleString()}</span>
+                              <span className="text-gray-600">Participants</span>
+                              <span className="text-black">{selectedChallenge.participants.toLocaleString()}</span>
                             </div>
                             <div className="flex justify-between">
-                              <span className="text-gray-400">Submissions</span>
-                              <span className="text-green-400">{selectedChallenge.submissions.toLocaleString()}</span>
+                              <span className="text-gray-600">Submissions</span>
+                              <span className="text-green-600">{selectedChallenge.submissions.toLocaleString()}</span>
                             </div>
                             <div className="flex justify-between">
-                              <span className="text-gray-400">Engagement</span>
-                              <span className="text-purple-400">{selectedChallenge.engagement.toFixed(1)}%</span>
+                              <span className="text-gray-600">Engagement</span>
+                              <span className="text-black">{selectedChallenge.engagement.toFixed(1)}%</span>
                             </div>
                           </div>
                         </CardContent>
                       </Card>
 
-                      <Card className="bg-gray-800 border-gray-700">
+                      <Card className="bg-white border-gray-200 shadow-sm">
                         <CardContent className="p-4">
-                          <h3 className="text-lg font-bold mb-3">Timeline</h3>
+                          <h3 className="text-lg font-bold mb-3 text-black">Timeline</h3>
                           <div className="space-y-3">
                             <div className="flex justify-between">
-                              <span className="text-gray-400">Started</span>
-                              <span className="text-blue-400">{selectedChallenge.startDate.toLocaleDateString()}</span>
+                              <span className="text-gray-600">Started</span>
+                              <span className="text-black">{selectedChallenge.startDate.toLocaleDateString()}</span>
                             </div>
                             <div className="flex justify-between">
-                              <span className="text-gray-400">Ends</span>
-                              <span className="text-red-400">{selectedChallenge.endDate.toLocaleDateString()}</span>
+                              <span className="text-gray-600">Ends</span>
+                              <span className="text-red-600">{selectedChallenge.endDate.toLocaleDateString()}</span>
                             </div>
                             <div className="flex justify-between">
-                              <span className="text-gray-400">Time Left</span>
-                              <span className="text-yellow-400">{selectedChallenge.timeLeft}</span>
+                              <span className="text-gray-600">Time Left</span>
+                              <span className="text-black">{selectedChallenge.timeLeft}</span>
                             </div>
                           </div>
                         </CardContent>
                       </Card>
 
-                      <Card className="bg-gray-800 border-gray-700">
+                      <Card className="bg-white border-gray-200 shadow-sm">
                         <CardContent className="p-4">
-                          <h3 className="text-lg font-bold mb-3">Rewards</h3>
+                          <h3 className="text-lg font-bold mb-3 text-black">Rewards</h3>
                           <div className="space-y-2">
                             <div className="flex justify-between">
-                              <span className="text-gray-400">1st Place</span>
-                              <span className="text-yellow-400">${selectedChallenge.rewards.first.value.toLocaleString()}</span>
+                              <span className="text-gray-600">1st Place</span>
+                              <span className="text-yellow-600">${selectedChallenge.rewards.first.value.toLocaleString()}</span>
                             </div>
                             <div className="flex justify-between">
-                              <span className="text-gray-400">2nd Place</span>
-                              <span className="text-gray-400">${selectedChallenge.rewards.second.value.toLocaleString()}</span>
+                              <span className="text-gray-600">2nd Place</span>
+                              <span className="text-gray-600">${selectedChallenge.rewards.second.value.toLocaleString()}</span>
                             </div>
                             <div className="flex justify-between">
-                              <span className="text-gray-400">3rd Place</span>
-                              <span className="text-orange-400">${selectedChallenge.rewards.third.value.toLocaleString()}</span>
+                              <span className="text-gray-600">3rd Place</span>
+                              <span className="text-orange-600">${selectedChallenge.rewards.third.value.toLocaleString()}</span>
                             </div>
                           </div>
                         </CardContent>
