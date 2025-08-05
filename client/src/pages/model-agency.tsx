@@ -950,25 +950,25 @@ export default function ModelAgency() {
 
           {/* Casting Calls Tab */}
           <TabsContent value="casting" className="space-y-6">
-            <Card className="bg-gradient-to-r from-red-900/50 to-orange-900/50 border-red-500/30">
+            <Card className="bg-white border-black">
               <CardHeader>
-                <CardTitle className="text-white flex items-center text-2xl">
-                  <Camera className="h-8 w-8 mr-3 text-red-400" />
+                <CardTitle className="text-black flex items-center text-2xl">
+                  <Camera className="h-8 w-8 mr-3 text-black" />
                   Active Casting Calls
                 </CardTitle>
-                <CardDescription className="text-red-200 text-lg">
+                <CardDescription className="text-gray-600 text-lg">
                   Exclusive opportunities for our talent network
                 </CardDescription>
               </CardHeader>
               <CardContent className="space-y-6">
                 <div className="grid grid-cols-1 lg:grid-cols-2 xl:grid-cols-3 gap-6">
                   {castingCalls.map((casting) => (
-                    <Card key={casting.id} className={`bg-gray-900/50 border-gray-800 hover:border-red-500/50 transition-all duration-300 ${
-                      casting.featured ? 'ring-2 ring-red-500/30' : ''
+                    <Card key={casting.id} className={`bg-white border-black ${
+                      casting.featured ? 'border-2' : ''
                     }`}>
                       <CardContent className="p-6">
                         {casting.urgent && (
-                          <Badge className="bg-red-500 text-white animate-pulse mb-4">
+                          <Badge className="bg-black text-white mb-4">
                             <Zap className="h-3 w-3 mr-1" />
                             Urgent
                           </Badge>
@@ -976,58 +976,58 @@ export default function ModelAgency() {
                         
                         <div className="space-y-4">
                           <div>
-                            <h3 className="text-xl font-semibold text-white">{casting.title}</h3>
-                            <p className="text-gray-400 text-lg font-medium">{casting.brand}</p>
+                            <h3 className="text-xl font-semibold text-black">{casting.title}</h3>
+                            <p className="text-gray-600 text-lg font-medium">{casting.brand}</p>
                           </div>
 
                           <div className="space-y-2 text-sm">
                             <div className="flex items-center gap-2">
-                              <MapPin className="h-4 w-4 text-gray-400" />
-                              <span className="text-gray-300">{casting.location}</span>
+                              <MapPin className="h-4 w-4 text-gray-600" />
+                              <span className="text-black">{casting.location}</span>
                             </div>
                             <div className="flex items-center gap-2">
-                              <Calendar className="h-4 w-4 text-gray-400" />
-                              <span className="text-gray-300">{casting.date}</span>
+                              <Calendar className="h-4 w-4 text-gray-600" />
+                              <span className="text-black">{casting.date}</span>
                             </div>
                             <div className="flex items-center gap-2">
-                              <DollarSign className="h-4 w-4 text-gray-400" />
-                              <span className="text-green-400 font-medium">{casting.budget}</span>
+                              <DollarSign className="h-4 w-4 text-gray-600" />
+                              <span className="text-black font-medium">{casting.budget}</span>
                             </div>
                           </div>
 
-                          <p className="text-gray-300 text-sm leading-relaxed">
+                          <p className="text-black text-sm leading-relaxed">
                             {casting.description}
                           </p>
 
                           <div className="space-y-2">
-                            <h4 className="text-white font-medium text-sm">Requirements:</h4>
+                            <h4 className="text-black font-medium text-sm">Requirements:</h4>
                             <div className="space-y-1">
                               {casting.requirements.map((req, index) => (
                                 <div key={index} className="flex items-center gap-2">
-                                  <CheckCircle className="h-3 w-3 text-green-400 flex-shrink-0" />
-                                  <span className="text-gray-300 text-sm">{req}</span>
+                                  <CheckCircle className="h-3 w-3 text-black flex-shrink-0" />
+                                  <span className="text-black text-sm">{req}</span>
                                 </div>
                               ))}
                             </div>
                           </div>
 
-                          <div className="flex items-center justify-between pt-4 border-t border-gray-800">
-                            <div className="flex items-center gap-4 text-sm text-gray-500">
+                          <div className="flex items-center justify-between pt-4 border-t border-black">
+                            <div className="flex items-center gap-4 text-sm text-gray-600">
                               <span className="flex items-center gap-1">
                                 <Users className="h-3 w-3" />
                                 {casting.applicants} applied
                               </span>
                               <Badge className={`${
-                                casting.status === 'open' ? 'bg-green-500/20 text-green-400' :
-                                casting.status === 'closed' ? 'bg-red-500/20 text-red-400' :
-                                'bg-blue-500/20 text-blue-400'
+                                casting.status === 'open' ? 'bg-white text-black border border-black' :
+                                casting.status === 'closed' ? 'bg-gray-200 text-black border border-gray-400' :
+                                'bg-gray-100 text-black border border-gray-300'
                               }`}>
                                 {casting.status.charAt(0).toUpperCase() + casting.status.slice(1)}
                               </Badge>
                             </div>
                             <Button 
                               size="sm" 
-                              className="bg-gradient-to-r from-red-600 to-orange-600 hover:from-red-700 hover:to-orange-700 text-white"
+                              className="bg-black text-white"
                               disabled={casting.status !== 'open'}
                             >
                               <Send className="h-4 w-4 mr-2" />
