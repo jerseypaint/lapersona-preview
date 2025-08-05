@@ -24,7 +24,7 @@ import {
   Palette, Wand2, Store, Layers, Activity, LineChart, DollarSign,
   Wallet, Coins, Tag, Percent, Volume2, Megaphone, Handshake, Scale,
   Factory, Boxes, Gauge, Network, Workflow, Command, Database, Server, Send,
-  Paperclip, Image, Smile, Share
+  Paperclip, Image, Smile, Share, Phone, Globe, Award, MapPin
 } from 'lucide-react';
 import { SiInstagram, SiTiktok, SiYoutube, SiTwitter, SiLinkedin } from "react-icons/si";
 
@@ -307,6 +307,8 @@ export default function WholesaleOrdering() {
   const [selectedTraderId, setSelectedTraderId] = useState<string | null>(null);
   const [showFavoritesModal, setShowFavoritesModal] = useState(false);
   const [selectedOfferForFavorites, setSelectedOfferForFavorites] = useState<any>(null);
+  const [showTraderProfileModal, setShowTraderProfileModal] = useState(false);
+  const [selectedTraderProfile, setSelectedTraderProfile] = useState<any>(null);
   
   // Trading marketplace states
   const [selectedTradeOffer, setSelectedTradeOffer] = useState<TradeOffer | null>(null);
@@ -930,6 +932,11 @@ export default function WholesaleOrdering() {
   const handleAddToFavorites = (offer: any) => {
     setSelectedOfferForFavorites(offer);
     setShowFavoritesModal(true);
+  };
+
+  const handleViewTraderProfile = (trader: any) => {
+    setSelectedTraderProfile(trader);
+    setShowTraderProfileModal(true);
   };
 
   const generateQuote = () => {
@@ -2966,6 +2973,7 @@ export default function WholesaleOrdering() {
                             size="sm" 
                             variant="outline" 
                             className="w-full border-gray-300 text-black bg-white text-xs"
+                            onClick={() => handleViewTraderProfile(trader)}
                           >
                             View Profile
                           </Button>
@@ -5876,6 +5884,399 @@ export default function WholesaleOrdering() {
                 >
                   <Heart className="h-4 w-4 mr-2 fill-current" />
                   Add to Favorites
+                </Button>
+              </div>
+            </div>
+          </DialogContent>
+        </Dialog>
+      )}
+
+      {/* Trader Profile Modal */}
+      {showTraderProfileModal && selectedTraderProfile && (
+        <Dialog open={showTraderProfileModal} onOpenChange={setShowTraderProfileModal}>
+          <DialogContent className="bg-white border-black text-black max-w-6xl max-h-[90vh] overflow-y-auto">
+            <DialogHeader>
+              <DialogTitle className="flex items-center gap-3 text-black text-2xl">
+                <Users className="h-8 w-8 text-black" />
+                Trader Profile
+              </DialogTitle>
+              <DialogDescription className="text-gray-600">
+                Complete professional trader verification and portfolio overview
+              </DialogDescription>
+            </DialogHeader>
+            
+            <div className="grid grid-cols-1 lg:grid-cols-3 gap-8">
+              {/* Main Profile Information */}
+              <div className="lg:col-span-2 space-y-6">
+                {/* Header Profile Card */}
+                <Card className="bg-gray-50 border-gray-300">
+                  <CardContent className="p-6">
+                    <div className="flex items-start gap-6">
+                      <Avatar className="h-24 w-24">
+                        <AvatarImage src={selectedTraderProfile.avatar} />
+                        <AvatarFallback className="text-2xl font-bold">{selectedTraderProfile.name.slice(0, 2)}</AvatarFallback>
+                      </Avatar>
+                      <div className="flex-1">
+                        <div className="flex items-center gap-3 mb-3">
+                          <h2 className="text-black font-bold text-2xl">{selectedTraderProfile.name}</h2>
+                          <Badge className={`${
+                            selectedTraderProfile.verificationLevel === 'elite' ? 'bg-purple-100 text-purple-700' :
+                            selectedTraderProfile.verificationLevel === 'premium' ? 'bg-blue-100 text-blue-700' :
+                            'bg-green-100 text-green-700'
+                          }`}>
+                            <Shield className="h-3 w-3 mr-1" />
+                            {selectedTraderProfile.verificationLevel.toUpperCase()} VERIFIED
+                          </Badge>
+                          <Badge className="bg-yellow-100 text-yellow-700">
+                            {selectedTraderProfile.type === 'retail_store' ? 'Retail Store' : 'Individual Trader'}
+                          </Badge>
+                        </div>
+                        
+                        <div className="grid grid-cols-2 md:grid-cols-4 gap-4 mb-4">
+                          <div className="text-center p-3 bg-white rounded-lg">
+                            <div className="flex items-center justify-center gap-1 mb-1">
+                              <Star className="h-4 w-4 text-yellow-500 fill-current" />
+                              <span className="text-2xl font-bold text-black">{selectedTraderProfile.rating}</span>
+                            </div>
+                            <p className="text-gray-600 text-xs">Rating</p>
+                          </div>
+                          <div className="text-center p-3 bg-white rounded-lg">
+                            <p className="text-2xl font-bold text-green-600">{selectedTraderProfile.completedTrades}</p>
+                            <p className="text-gray-600 text-xs">Completed</p>
+                          </div>
+                          <div className="text-center p-3 bg-white rounded-lg">
+                            <p className="text-2xl font-bold text-blue-600">{selectedTraderProfile.successRate}%</p>
+                            <p className="text-gray-600 text-xs">Success Rate</p>
+                          </div>
+                          <div className="text-center p-3 bg-white rounded-lg">
+                            <p className="text-2xl font-bold text-purple-600">{selectedTraderProfile.responseTime}</p>
+                            <p className="text-gray-600 text-xs">Response</p>
+                          </div>
+                        </div>
+
+                        <div className="flex flex-wrap gap-2">
+                          {selectedTraderProfile.badges.map((badge, index) => (
+                            <Badge key={index} className="bg-yellow-100 text-yellow-700 text-xs">
+                              {badge}
+                            </Badge>
+                          ))}
+                        </div>
+                      </div>
+                    </div>
+                    
+                    <div className="mt-6 pt-4 border-t border-gray-300">
+                      <p className="text-gray-600 text-sm mb-2">Professional Bio</p>
+                      <p className="text-black">
+                        Experienced luxury fashion trader specializing in authenticated designer pieces. 
+                        Over 5 years in the wholesale market with extensive connections to premium retailers 
+                        and brands worldwide. Verified member since 2019 with perfect authentication record.
+                      </p>
+                    </div>
+                  </CardContent>
+                </Card>
+
+                {/* Trading Statistics */}
+                <Card className="bg-white border-gray-300">
+                  <CardHeader>
+                    <CardTitle className="text-black flex items-center gap-2">
+                      <BarChart3 className="h-5 w-5" />
+                      Trading Performance
+                    </CardTitle>
+                  </CardHeader>
+                  <CardContent className="space-y-6">
+                    <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
+                      <div className="bg-gray-50 p-4 rounded-lg">
+                        <h4 className="text-black font-semibold mb-3">Monthly Volume</h4>
+                        <div className="space-y-2">
+                          <div className="flex justify-between">
+                            <span className="text-gray-600 text-sm">This Month</span>
+                            <span className="text-black font-bold">$2.4M</span>
+                          </div>
+                          <div className="flex justify-between">
+                            <span className="text-gray-600 text-sm">Last Month</span>
+                            <span className="text-gray-500">$2.1M</span>
+                          </div>
+                          <div className="flex justify-between">
+                            <span className="text-gray-600 text-sm">3 Months Avg</span>
+                            <span className="text-gray-500">$1.9M</span>
+                          </div>
+                        </div>
+                      </div>
+                      
+                      <div className="bg-gray-50 p-4 rounded-lg">
+                        <h4 className="text-black font-semibold mb-3">Category Breakdown</h4>
+                        <div className="space-y-2">
+                          <div className="flex justify-between">
+                            <span className="text-gray-600 text-sm">Handbags</span>
+                            <span className="text-black font-bold">45%</span>
+                          </div>
+                          <div className="flex justify-between">
+                            <span className="text-gray-600 text-sm">Clothing</span>
+                            <span className="text-black font-bold">30%</span>
+                          </div>
+                          <div className="flex justify-between">
+                            <span className="text-gray-600 text-sm">Accessories</span>
+                            <span className="text-black font-bold">25%</span>
+                          </div>
+                        </div>
+                      </div>
+                      
+                      <div className="bg-gray-50 p-4 rounded-lg">
+                        <h4 className="text-black font-semibold mb-3">Quality Metrics</h4>
+                        <div className="space-y-2">
+                          <div className="flex justify-between">
+                            <span className="text-gray-600 text-sm">Authentication Rate</span>
+                            <span className="text-green-600 font-bold">100%</span>
+                          </div>
+                          <div className="flex justify-between">
+                            <span className="text-gray-600 text-sm">Return Rate</span>
+                            <span className="text-green-600 font-bold">0.2%</span>
+                          </div>
+                          <div className="flex justify-between">
+                            <span className="text-gray-600 text-sm">Dispute Rate</span>
+                            <span className="text-green-600 font-bold">0.1%</span>
+                          </div>
+                        </div>
+                      </div>
+                    </div>
+
+                    <div className="bg-gray-50 p-4 rounded-lg">
+                      <h4 className="text-black font-semibold mb-3">Recent Trading Activity</h4>
+                      <div className="space-y-3">
+                        {[
+                          { date: '2024-08-05', item: 'Hermès Birkin 30cm', value: 24500, status: 'completed' },
+                          { date: '2024-08-04', item: 'Chanel Classic Flap Medium', value: 8900, status: 'completed' },
+                          { date: '2024-08-03', item: 'Louis Vuitton Capucines MM', value: 6200, status: 'in_progress' },
+                          { date: '2024-08-02', item: 'Bottega Veneta Cassette', value: 3400, status: 'completed' },
+                          { date: '2024-08-01', item: 'Gucci Jackie 1961', value: 4100, status: 'completed' }
+                        ].map((trade, index) => (
+                          <div key={index} className="flex items-center justify-between p-3 bg-white rounded-lg">
+                            <div className="flex-1">
+                              <p className="text-black font-medium text-sm">{trade.item}</p>
+                              <p className="text-gray-600 text-xs">{trade.date}</p>
+                            </div>
+                            <div className="text-right">
+                              <p className="text-green-600 font-bold">${trade.value.toLocaleString()}</p>
+                              <Badge className={`text-xs ${
+                                trade.status === 'completed' ? 'bg-green-100 text-green-700' :
+                                trade.status === 'in_progress' ? 'bg-yellow-100 text-yellow-700' :
+                                'bg-gray-100 text-gray-700'
+                              }`}>
+                                {trade.status.replace('_', ' ').toUpperCase()}
+                              </Badge>
+                            </div>
+                          </div>
+                        ))}
+                      </div>
+                    </div>
+                  </CardContent>
+                </Card>
+
+                {/* Professional Credentials */}
+                <Card className="bg-white border-gray-300">
+                  <CardHeader>
+                    <CardTitle className="text-black flex items-center gap-2">
+                      <Award className="h-5 w-5" />
+                      Professional Credentials
+                    </CardTitle>
+                  </CardHeader>
+                  <CardContent className="space-y-4">
+                    <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
+                      <div>
+                        <h4 className="text-black font-semibold mb-3">Certifications</h4>
+                        <div className="space-y-2">
+                          {[
+                            { name: 'Certified Luxury Authentication Specialist', issuer: 'LuxCert Institute', year: '2023' },
+                            { name: 'Professional Fashion Trading License', issuer: 'Fashion Trade Board', year: '2022' },
+                            { name: 'Wholesale Business Certification', issuer: 'Commerce Authority', year: '2021' }
+                          ].map((cert, index) => (
+                            <div key={index} className="flex items-center gap-3 p-3 bg-gray-50 rounded-lg">
+                              <Award className="h-4 w-4 text-yellow-500" />
+                              <div className="flex-1">
+                                <p className="text-black font-medium text-sm">{cert.name}</p>
+                                <p className="text-gray-600 text-xs">{cert.issuer} • {cert.year}</p>
+                              </div>
+                            </div>
+                          ))}
+                        </div>
+                      </div>
+                      
+                      <div>
+                        <h4 className="text-black font-semibold mb-3">Business Information</h4>
+                        <div className="space-y-3">
+                          <div>
+                            <p className="text-gray-600 text-sm">Business License</p>
+                            <p className="text-black font-semibold">LLC-2019-FT-8847</p>
+                          </div>
+                          <div>
+                            <p className="text-gray-600 text-sm">Tax Registration</p>
+                            <p className="text-black font-semibold">Verified ✓</p>
+                          </div>
+                          <div>
+                            <p className="text-gray-600 text-sm">Insurance Coverage</p>
+                            <p className="text-black font-semibold">$5M Commercial Policy</p>
+                          </div>
+                          <div>
+                            <p className="text-gray-600 text-sm">Member Since</p>
+                            <p className="text-black font-semibold">January 2019</p>
+                          </div>
+                        </div>
+                      </div>
+                    </div>
+                  </CardContent>
+                </Card>
+              </div>
+
+              {/* Sidebar - Quick Actions & Stats */}
+              <div className="space-y-6">
+                {/* Quick Actions */}
+                <Card className="bg-gray-50 border-gray-300">
+                  <CardHeader>
+                    <CardTitle className="text-black text-lg">Quick Actions</CardTitle>
+                  </CardHeader>
+                  <CardContent className="space-y-3">
+                    <Button 
+                      className="w-full bg-black text-white"
+                      onClick={() => handleMessageTrader(selectedTraderProfile.id)}
+                    >
+                      <Mail className="h-4 w-4 mr-2" />
+                      Send Message
+                    </Button>
+                    <Button variant="outline" className="w-full border-black text-black bg-white">
+                      <Phone className="h-4 w-4 mr-2" />
+                      Schedule Call
+                    </Button>
+                    <Button variant="outline" className="w-full border-black text-black bg-white">
+                      <Heart className="h-4 w-4 mr-2" />
+                      Add to Favorites
+                    </Button>
+                    <Button variant="outline" className="w-full border-black text-black bg-white">
+                      <Share className="h-4 w-4 mr-2" />
+                      Share Profile
+                    </Button>
+                  </CardContent>
+                </Card>
+
+                {/* Trust & Safety */}
+                <Card className="bg-white border-gray-300">
+                  <CardHeader>
+                    <CardTitle className="text-black text-sm">Trust & Safety</CardTitle>
+                  </CardHeader>
+                  <CardContent className="space-y-4">
+                    <div className="space-y-3">
+                      <div className="flex items-center justify-between">
+                        <span className="text-gray-600 text-sm">Identity Verified</span>
+                        <div className="flex items-center gap-1">
+                          <CheckCircle className="h-4 w-4 text-green-500" />
+                          <span className="text-green-600 font-semibold text-sm">Yes</span>
+                        </div>
+                      </div>
+                      <div className="flex items-center justify-between">
+                        <span className="text-gray-600 text-sm">Background Check</span>
+                        <div className="flex items-center gap-1">
+                          <CheckCircle className="h-4 w-4 text-green-500" />
+                          <span className="text-green-600 font-semibold text-sm">Passed</span>
+                        </div>
+                      </div>
+                      <div className="flex items-center justify-between">
+                        <span className="text-gray-600 text-sm">Financial Verified</span>
+                        <div className="flex items-center gap-1">
+                          <CheckCircle className="h-4 w-4 text-green-500" />
+                          <span className="text-green-600 font-semibold text-sm">Yes</span>
+                        </div>
+                      </div>
+                      <div className="flex items-center justify-between">
+                        <span className="text-gray-600 text-sm">Insurance Coverage</span>
+                        <div className="flex items-center gap-1">
+                          <Shield className="h-4 w-4 text-blue-500" />
+                          <span className="text-blue-600 font-semibold text-sm">Protected</span>
+                        </div>
+                      </div>
+                    </div>
+                  </CardContent>
+                </Card>
+
+                {/* Contact Information */}
+                <Card className="bg-white border-gray-300">
+                  <CardHeader>
+                    <CardTitle className="text-black text-sm">Contact Information</CardTitle>
+                  </CardHeader>
+                  <CardContent className="space-y-3">
+                    <div className="flex items-center gap-3">
+                      <MapPin className="h-4 w-4 text-gray-500" />
+                      <div>
+                        <p className="text-black font-medium text-sm">Location</p>
+                        <p className="text-gray-600 text-xs">New York, NY</p>
+                      </div>
+                    </div>
+                    <div className="flex items-center gap-3">
+                      <Clock className="h-4 w-4 text-gray-500" />
+                      <div>
+                        <p className="text-black font-medium text-sm">Business Hours</p>
+                        <p className="text-gray-600 text-xs">Mon-Fri, 9AM-6PM EST</p>
+                      </div>
+                    </div>
+                    <div className="flex items-center gap-3">
+                      <Globe className="h-4 w-4 text-gray-500" />
+                      <div>
+                        <p className="text-black font-medium text-sm">Languages</p>
+                        <p className="text-gray-600 text-xs">English, Spanish, French</p>
+                      </div>
+                    </div>
+                  </CardContent>
+                </Card>
+
+                {/* Recent Reviews */}
+                <Card className="bg-white border-gray-300">
+                  <CardHeader>
+                    <CardTitle className="text-black text-sm">Recent Reviews</CardTitle>
+                  </CardHeader>
+                  <CardContent className="space-y-3">
+                    {[
+                      { rating: 5, text: "Excellent trader, authentic products, fast shipping!", author: "Sarah M." },
+                      { rating: 5, text: "Professional service and great communication throughout.", author: "Mike R." },
+                      { rating: 5, text: "Highly recommend for luxury wholesale purchases.", author: "Emma L." }
+                    ].map((review, index) => (
+                      <div key={index} className="p-3 bg-gray-50 rounded-lg">
+                        <div className="flex items-center gap-2 mb-2">
+                          <div className="flex">
+                            {[...Array(review.rating)].map((_, i) => (
+                              <Star key={i} className="h-3 w-3 text-yellow-500 fill-current" />
+                            ))}
+                          </div>
+                          <span className="text-gray-600 text-xs">{review.author}</span>
+                        </div>
+                        <p className="text-black text-xs">{review.text}</p>
+                      </div>
+                    ))}
+                  </CardContent>
+                </Card>
+              </div>
+            </div>
+
+            {/* Modal Footer */}
+            <div className="flex justify-between items-center pt-6 border-t border-gray-300">
+              <div className="flex items-center gap-2 text-sm text-gray-600">
+                <Shield className="h-4 w-4 text-green-500" />
+                <span>Verified Professional Trader • Member since 2019</span>
+              </div>
+              <div className="flex gap-3">
+                <Button
+                  variant="outline"
+                  onClick={() => setShowTraderProfileModal(false)}
+                  className="border-black text-black bg-white"
+                >
+                  Close
+                </Button>
+                <Button
+                  className="bg-black text-white"
+                  onClick={() => {
+                    setShowTraderProfileModal(false);
+                    handleMessageTrader(selectedTraderProfile.id);
+                  }}
+                >
+                  <Mail className="h-4 w-4 mr-2" />
+                  Start Conversation
                 </Button>
               </div>
             </div>
