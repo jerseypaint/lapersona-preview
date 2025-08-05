@@ -2332,6 +2332,555 @@ export default function FashionVideos() {
                 </DialogContent>
               </Dialog>
             </TabsContent>
+
+            {/* Playlists Tab */}
+            <TabsContent value="playlists" className="space-y-6">
+              <div className="grid lg:grid-cols-4 gap-6">
+                {/* Playlists Sidebar */}
+                <div className="lg:col-span-1 space-y-6">
+                  {/* Playlist Stats */}
+                  <Card className="bg-white border-2 border-black">
+                    <CardHeader>
+                      <CardTitle className="text-black flex items-center">
+                        <List className="h-5 w-5 mr-2" />
+                        Playlist Statistics
+                      </CardTitle>
+                    </CardHeader>
+                    <CardContent className="space-y-4">
+                      <div className="text-center">
+                        <div className="text-3xl font-bold text-black">342</div>
+                        <div className="text-sm text-gray-600">Total Playlists</div>
+                      </div>
+                      <div className="grid grid-cols-2 gap-4 text-center">
+                        <div>
+                          <div className="text-xl font-bold text-black">6.8K</div>
+                          <div className="text-xs text-gray-600">Total Videos</div>
+                        </div>
+                        <div>
+                          <div className="text-xl font-bold text-black">18</div>
+                          <div className="text-xs text-gray-600">Categories</div>
+                        </div>
+                      </div>
+                    </CardContent>
+                  </Card>
+
+                  {/* Playlist Categories */}
+                  <Card className="bg-white border-2 border-black">
+                    <CardHeader>
+                      <CardTitle className="text-black flex items-center">
+                        <Grid className="h-5 w-5 mr-2" />
+                        Playlist Categories
+                      </CardTitle>
+                    </CardHeader>
+                    <CardContent className="space-y-2">
+                      {[
+                        { name: 'Fashion Week Collections', count: 45, videos: 892 },
+                        { name: 'Designer Spotlights', count: 38, videos: 756 },
+                        { name: 'Styling Tutorials', count: 67, videos: 1234 },
+                        { name: 'Trend Forecasts', count: 23, videos: 445 },
+                        { name: 'Brand Documentaries', count: 31, videos: 623 },
+                        { name: 'Celebrity Style', count: 52, videos: 987 }
+                      ].map((category, index) => (
+                        <div key={index} className="flex items-center justify-between p-3 rounded-lg bg-gray-50 border border-gray-300">
+                          <div>
+                            <div className="font-medium text-black text-sm">{category.name}</div>
+                            <div className="text-xs text-gray-600">{category.count} playlists</div>
+                          </div>
+                          <div className="text-right">
+                            <div className="text-sm font-bold text-black">{category.videos}</div>
+                            <div className="text-xs text-gray-500">videos</div>
+                          </div>
+                        </div>
+                      ))}
+                    </CardContent>
+                  </Card>
+
+                  {/* My Playlists */}
+                  <Card className="bg-white border-2 border-black">
+                    <CardHeader>
+                      <CardTitle className="text-black flex items-center justify-between">
+                        <div className="flex items-center">
+                          <Heart className="h-5 w-5 mr-2" />
+                          My Playlists
+                        </div>
+                        <Button size="sm" className="bg-black text-white">
+                          <Plus className="w-3 h-3 mr-1" />
+                          New
+                        </Button>
+                      </CardTitle>
+                    </CardHeader>
+                    <CardContent className="space-y-3">
+                      {[
+                        {
+                          name: 'Liked Videos',
+                          count: 47,
+                          icon: Heart,
+                          color: 'text-red-500'
+                        },
+                        {
+                          name: 'Watch Later',
+                          count: 23,
+                          icon: Clock,
+                          color: 'text-blue-500'
+                        },
+                        {
+                          name: 'Favorites',
+                          count: 19,
+                          icon: Star,
+                          color: 'text-yellow-500'
+                        },
+                        {
+                          name: 'Shopping Inspiration',
+                          count: 35,
+                          icon: ShoppingBag,
+                          color: 'text-green-500'
+                        }
+                      ].map((playlist, index) => (
+                        <div key={index} className="flex items-center justify-between p-2 rounded-lg bg-gray-50 border border-gray-300">
+                          <div className="flex items-center gap-2">
+                            <playlist.icon className={`w-4 h-4 ${playlist.color}`} />
+                            <div>
+                              <div className="text-sm font-medium text-black">{playlist.name}</div>
+                              <div className="text-xs text-gray-600">{playlist.count} videos</div>
+                            </div>
+                          </div>
+                          <Button size="sm" variant="outline" className="border-gray-300 text-black">
+                            <Play className="w-3 h-3" />
+                          </Button>
+                        </div>
+                      ))}
+                    </CardContent>
+                  </Card>
+
+                  {/* Trending Playlists */}
+                  <Card className="bg-white border-2 border-black">
+                    <CardHeader>
+                      <CardTitle className="text-black flex items-center">
+                        <TrendingUp className="h-5 w-5 mr-2" />
+                        Trending This Week
+                      </CardTitle>
+                    </CardHeader>
+                    <CardContent className="space-y-3">
+                      {[
+                        {
+                          title: 'Paris Fashion Week 2024 Highlights',
+                          videos: 28,
+                          views: '2.4M',
+                          thumbnail: 'https://images.unsplash.com/photo-1558769132-cb1aea458c5e?w=100&h=60&fit=crop'
+                        },
+                        {
+                          title: 'Sustainable Fashion Revolution',
+                          videos: 15,
+                          views: '1.8M',
+                          thumbnail: 'https://images.unsplash.com/photo-1441986300917-64674bd600d8?w=100&h=60&fit=crop'
+                        },
+                        {
+                          title: 'Celebrity Red Carpet Looks',
+                          videos: 42,
+                          views: '3.1M',
+                          thumbnail: 'https://images.unsplash.com/photo-1558769132-cb1aea458c5e?w=100&h=60&fit=crop'
+                        }
+                      ].map((playlist, index) => (
+                        <div key={index} className="flex items-center space-x-3 p-2 rounded-lg bg-gray-50 border border-gray-300">
+                          <img src={playlist.thumbnail} alt="" className="w-16 h-10 rounded object-cover" />
+                          <div className="flex-1 min-w-0">
+                            <p className="text-sm font-medium text-black line-clamp-1">{playlist.title}</p>
+                            <p className="text-xs text-gray-600">{playlist.videos} videos • {playlist.views} views</p>
+                          </div>
+                        </div>
+                      ))}
+                    </CardContent>
+                  </Card>
+                </div>
+
+                {/* Main Playlists Content */}
+                <div className="lg:col-span-3 space-y-6">
+                  {/* Featured Playlist */}
+                  <Card className="bg-white border-2 border-black">
+                    <CardHeader>
+                      <CardTitle className="text-black flex items-center justify-between">
+                        <div className="flex items-center">
+                          <Crown className="h-5 w-5 mr-2 text-yellow-500" />
+                          Featured Playlist
+                        </div>
+                        <Badge className="bg-yellow-100 text-yellow-800 border border-yellow-300">
+                          Editor's Choice
+                        </Badge>
+                      </CardTitle>
+                    </CardHeader>
+                    <CardContent>
+                      <div className="relative aspect-video bg-black rounded-lg overflow-hidden mb-4">
+                        <img 
+                          src="https://images.unsplash.com/photo-1558769132-cb1aea458c5e?w=800&h=450&fit=crop" 
+                          alt="Featured Playlist" 
+                          className="w-full h-full object-cover"
+                        />
+                        <div className="absolute inset-0 bg-black bg-opacity-40 flex items-center justify-center">
+                          <Button size="lg" className="bg-white text-black">
+                            <Play className="h-6 w-6 mr-2" />
+                            Play Playlist
+                          </Button>
+                        </div>
+                        <div className="absolute top-4 left-4">
+                          <Badge className="bg-yellow-600 text-white">
+                            <Crown className="w-3 h-3 mr-1" />
+                            Featured Playlist
+                          </Badge>
+                        </div>
+                        <div className="absolute top-4 right-4">
+                          <Badge className="bg-black bg-opacity-70 text-white">
+                            35 videos
+                          </Badge>
+                        </div>
+                        <div className="absolute bottom-4 left-4 right-4">
+                          <h3 className="text-white font-bold text-xl mb-2">The Evolution of Haute Couture</h3>
+                          <p className="text-white text-sm opacity-90">A comprehensive journey through the history and artistry of haute couture fashion</p>
+                        </div>
+                      </div>
+
+                      <div className="space-y-4">
+                        <div className="flex items-center justify-between">
+                          <div className="flex items-center gap-3">
+                            <img 
+                              src="https://images.unsplash.com/photo-1472099645785-5658abf4ff4e?w=40&h=40&fit=crop&crop=face" 
+                              alt="Creator" 
+                              className="w-10 h-10 rounded-full"
+                            />
+                            <div>
+                              <div className="flex items-center gap-2">
+                                <span className="font-medium text-black">Fashion History Institute</span>
+                                <Star className="w-4 h-4 text-blue-500 fill-current" />
+                              </div>
+                              <span className="text-sm text-gray-600">892K subscribers</span>
+                            </div>
+                          </div>
+                          <div className="flex gap-2">
+                            <Button variant="outline" size="sm" className="border-black text-black">
+                              <Heart className="w-4 h-4 mr-1" />
+                              Save
+                            </Button>
+                            <Button variant="outline" size="sm" className="border-black text-black">
+                              <Share2 className="w-4 h-4 mr-1" />
+                              Share
+                            </Button>
+                            <Button size="sm" className="bg-black text-white">
+                              <UserPlus className="w-4 h-4 mr-1" />
+                              Follow
+                            </Button>
+                          </div>
+                        </div>
+
+                        {/* Playlist Info */}
+                        <div className="grid grid-cols-2 md:grid-cols-4 gap-4 p-4 bg-gray-50 border border-gray-300 rounded-lg">
+                          <div className="text-center">
+                            <div className="text-lg font-bold text-black">35</div>
+                            <div className="text-xs text-gray-600">Videos</div>
+                          </div>
+                          <div className="text-center">
+                            <div className="text-lg font-bold text-black">4.8</div>
+                            <div className="text-xs text-gray-600">Rating</div>
+                          </div>
+                          <div className="text-center">
+                            <div className="text-lg font-bold text-black">1.8M</div>
+                            <div className="text-xs text-gray-600">Views</div>
+                          </div>
+                          <div className="text-center">
+                            <div className="text-lg font-bold text-black">18h</div>
+                            <div className="text-xs text-gray-600">Duration</div>
+                          </div>
+                        </div>
+                      </div>
+                    </CardContent>
+                  </Card>
+
+                  {/* Playlist Search & Filters */}
+                  <div className="space-y-4">
+                    <div className="flex items-center justify-between">
+                      <h3 className="text-xl font-bold text-black">All Playlists</h3>
+                      <div className="flex gap-2">
+                        <Select defaultValue="popular">
+                          <SelectTrigger className="w-40 border-black">
+                            <SelectValue />
+                          </SelectTrigger>
+                          <SelectContent>
+                            <SelectItem value="popular">Most Popular</SelectItem>
+                            <SelectItem value="newest">Newest</SelectItem>
+                            <SelectItem value="trending">Trending</SelectItem>
+                            <SelectItem value="duration">Longest</SelectItem>
+                          </SelectContent>
+                        </Select>
+                        <Button variant="outline" size="sm" className="border-black text-black">
+                          <Filter className="h-4 w-4" />
+                        </Button>
+                      </div>
+                    </div>
+
+                    <div className="flex gap-4">
+                      <div className="relative flex-1">
+                        <Search className="absolute left-3 top-1/2 transform -translate-y-1/2 h-4 w-4 text-gray-400" />
+                        <Input
+                          placeholder="Search playlists by name, creator, or theme..."
+                          className="pl-10 border-black"
+                        />
+                      </div>
+                      <Select defaultValue="all">
+                        <SelectTrigger className="w-40 border-black">
+                          <SelectValue placeholder="Category" />
+                        </SelectTrigger>
+                        <SelectContent>
+                          <SelectItem value="all">All Categories</SelectItem>
+                          <SelectItem value="fashion-week">Fashion Week</SelectItem>
+                          <SelectItem value="tutorials">Tutorials</SelectItem>
+                          <SelectItem value="documentaries">Documentaries</SelectItem>
+                          <SelectItem value="celebrity">Celebrity Style</SelectItem>
+                        </SelectContent>
+                      </Select>
+                    </div>
+                  </div>
+
+                  {/* Playlists Grid */}
+                  <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
+                    {[
+                      {
+                        id: 1,
+                        title: 'Street Style Chronicles: Global Fashion Capitals',
+                        description: 'Exploring street fashion from New York, Paris, Milan, and Tokyo',
+                        creator: 'Street Style Global',
+                        videos: 42,
+                        duration: '12h 35m',
+                        views: '2.4M',
+                        rating: 4.7,
+                        thumbnail: 'https://images.unsplash.com/photo-1558769132-cb1aea458c5e?w=400&h=225&fit=crop',
+                        category: 'Street Style'
+                      },
+                      {
+                        id: 2,
+                        title: 'Sustainable Fashion: The Future is Green',
+                        description: 'A comprehensive look at eco-friendly fashion brands and practices',
+                        creator: 'EcoFashion TV',
+                        videos: 28,
+                        duration: '8h 42m',
+                        views: '1.8M',
+                        rating: 4.9,
+                        thumbnail: 'https://images.unsplash.com/photo-1441986300917-64674bd600d8?w=400&h=225&fit=crop',
+                        category: 'Sustainability'
+                      },
+                      {
+                        id: 3,
+                        title: 'Luxury Brand Masterclass Collection',
+                        description: 'Inside stories and craftsmanship of the world\'s most prestigious brands',
+                        creator: 'Luxury Insider',
+                        videos: 35,
+                        duration: '15h 20m',
+                        views: '3.2M',
+                        rating: 4.8,
+                        thumbnail: 'https://images.unsplash.com/photo-1558769132-cb1aea458c5e?w=400&h=225&fit=crop',
+                        category: 'Luxury'
+                      },
+                      {
+                        id: 4,
+                        title: 'Fashion Photography: Behind the Lens',
+                        description: 'Techniques and stories from top fashion photographers',
+                        creator: 'Photo Fashion Hub',
+                        videos: 24,
+                        duration: '6h 15m',
+                        views: '1.5M',
+                        rating: 4.6,
+                        thumbnail: 'https://images.unsplash.com/photo-1441986300917-64674bd600d8?w=400&h=225&fit=crop',
+                        category: 'Photography'
+                      },
+                      {
+                        id: 5,
+                        title: 'Vintage Fashion Revival: Decades of Style',
+                        description: 'Exploring fashion trends from the 1920s to the 2000s',
+                        creator: 'Vintage Vibes',
+                        videos: 50,
+                        duration: '18h 45m',
+                        views: '2.7M',
+                        rating: 4.7,
+                        thumbnail: 'https://images.unsplash.com/photo-1558769132-cb1aea458c5e?w=400&h=225&fit=crop',
+                        category: 'Vintage'
+                      },
+                      {
+                        id: 6,
+                        title: 'Fashion Technology Innovation Lab',
+                        description: '3D printing, AI, and the future of fashion technology',
+                        creator: 'Tech Fashion Forward',
+                        videos: 18,
+                        duration: '5h 30m',
+                        views: '980K',
+                        rating: 4.5,
+                        thumbnail: 'https://images.unsplash.com/photo-1441986300917-64674bd600d8?w=400&h=225&fit=crop',
+                        category: 'Technology'
+                      }
+                    ].map((playlist) => (
+                      <Card key={playlist.id} className="bg-white border-2 border-gray-300">
+                        <CardContent className="p-4">
+                          <div className="relative aspect-video bg-black rounded-lg overflow-hidden mb-3">
+                            <img 
+                              src={playlist.thumbnail}
+                              alt={playlist.title}
+                              className="w-full h-full object-cover"
+                            />
+                            <div className="absolute inset-0 bg-black bg-opacity-30 flex items-center justify-center opacity-0">
+                              <Button size="sm" className="bg-white text-black">
+                                <Play className="h-4 w-4 mr-1" />
+                                Play All
+                              </Button>
+                            </div>
+                            <div className="absolute top-2 left-2">
+                              <Badge className="bg-black bg-opacity-70 text-white text-xs">
+                                <List className="w-2 h-2 mr-1" />
+                                Playlist
+                              </Badge>
+                            </div>
+                            <div className="absolute top-2 right-2">
+                              <Badge className="bg-black bg-opacity-70 text-white text-xs">
+                                {playlist.videos} videos
+                              </Badge>
+                            </div>
+                            <div className="absolute bottom-2 left-2 right-2">
+                              <div className="bg-black bg-opacity-70 rounded px-2 py-1">
+                                <div className="text-white text-sm font-medium line-clamp-1">{playlist.title}</div>
+                              </div>
+                            </div>
+                          </div>
+
+                          <div className="space-y-3">
+                            <div className="flex items-start justify-between">
+                              <div className="min-w-0 flex-1">
+                                <h4 className="font-medium text-black text-sm line-clamp-2 mb-1">{playlist.title}</h4>
+                                <p className="text-xs text-gray-600 line-clamp-2 mb-2">{playlist.description}</p>
+                              </div>
+                            </div>
+
+                            <div className="flex items-center justify-between">
+                              <div className="flex items-center gap-2">
+                                <div className="w-6 h-6 rounded-full bg-black flex items-center justify-center text-white text-xs font-bold">
+                                  {playlist.creator[0]}
+                                </div>
+                                <div>
+                                  <div className="text-xs font-medium text-black">{playlist.creator}</div>
+                                  <div className="text-xs text-gray-500">{playlist.duration} • {playlist.views} views</div>
+                                </div>
+                              </div>
+                              <div className="flex items-center gap-1">
+                                <Star className="w-3 h-3 text-yellow-500 fill-current" />
+                                <span className="text-xs text-gray-600">{playlist.rating}</span>
+                              </div>
+                            </div>
+
+                            <div className="flex items-center justify-between pt-2 border-t border-gray-200">
+                              <div className="flex gap-1">
+                                <Button variant="outline" size="sm" className="border-gray-300 text-black text-xs px-2 py-1">
+                                  <Heart className="w-3 h-3" />
+                                </Button>
+                                <Button variant="outline" size="sm" className="border-gray-300 text-black text-xs px-2 py-1">
+                                  <Bookmark className="w-3 h-3" />
+                                </Button>
+                                <Button variant="outline" size="sm" className="border-gray-300 text-black text-xs px-2 py-1">
+                                  <Share2 className="w-3 h-3" />
+                                </Button>
+                              </div>
+                              <Badge variant="outline" className="text-xs border-gray-300 text-gray-600">
+                                {playlist.category}
+                              </Badge>
+                            </div>
+                          </div>
+                        </CardContent>
+                      </Card>
+                    ))}
+                  </div>
+
+                  {/* Load More Playlists */}
+                  <div className="text-center pt-6">
+                    <Button variant="outline" className="border-black text-black">
+                      <RefreshCw className="h-4 w-4 mr-2" />
+                      Load More Playlists
+                    </Button>
+                  </div>
+                </div>
+              </div>
+
+              {/* Playlist Viewer Modal */}
+              <Dialog>
+                <DialogContent className="max-w-6xl max-h-[90vh] p-0">
+                  <div className="space-y-4">
+                    {/* Playlist Header */}
+                    <div className="p-6 border-b border-gray-200">
+                      <div className="flex items-start gap-4">
+                        <img 
+                          src="https://images.unsplash.com/photo-1558769132-cb1aea458c5e?w=200&h=120&fit=crop"
+                          alt="Playlist"
+                          className="w-32 h-20 rounded-lg object-cover"
+                        />
+                        <div className="flex-1">
+                          <div className="flex items-center gap-2 mb-2">
+                            <Badge className="bg-purple-100 text-purple-800 border border-purple-300">Playlist</Badge>
+                            <Badge variant="outline" className="border-gray-300 text-gray-600">35 videos</Badge>
+                          </div>
+                          <h2 className="text-2xl font-bold text-black mb-2">Street Style Chronicles: Global Fashion Capitals</h2>
+                          <p className="text-lg text-gray-600 mb-3">Exploring street fashion from New York, Paris, Milan, and Tokyo</p>
+                          <div className="flex items-center gap-4">
+                            <span className="text-sm text-gray-600">by Fashion Street Global</span>
+                            <span className="text-sm text-gray-600">2.4M views</span>
+                            <span className="text-sm text-gray-600">Updated 2 days ago</span>
+                          </div>
+                        </div>
+                        <div className="flex flex-col gap-2">
+                          <Button className="bg-black text-white">
+                            <Play className="w-4 h-4 mr-2" />
+                            Play All
+                          </Button>
+                          <Button variant="outline" className="border-black text-black">
+                            <Shuffle className="w-4 h-4 mr-2" />
+                            Shuffle
+                          </Button>
+                        </div>
+                      </div>
+                    </div>
+
+                    {/* Playlist Videos */}
+                    <div className="p-6">
+                      <div className="space-y-3 max-h-96 overflow-y-auto">
+                        {[1, 2, 3, 4, 5, 6, 7, 8].map((video) => (
+                          <div key={video} className="flex items-center gap-4 p-3 rounded-lg bg-gray-50 border border-gray-300">
+                            <div className="flex items-center gap-3">
+                              <span className="text-sm text-gray-500 w-6 text-center">{video}</span>
+                              <img 
+                                src={`https://images.unsplash.com/photo-${video % 2 === 0 ? '1558769132-cb1aea458c5e' : '1441986300917-64674bd600d8'}?w=120&h=68&fit=crop`}
+                                alt={`Video ${video}`}
+                                className="w-24 h-14 rounded object-cover"
+                              />
+                            </div>
+                            <div className="flex-1 min-w-0">
+                              <h4 className="text-sm font-medium text-black line-clamp-2 mb-1">
+                                Street Style Analysis: {video % 2 === 0 ? 'Paris Fashion Week' : 'Tokyo Harajuku District'}
+                              </h4>
+                              <p className="text-xs text-gray-600">Fashion Street Global • 45K views • 3 days ago</p>
+                              <div className="flex items-center gap-2 mt-1">
+                                <Badge variant="outline" className="text-xs border-gray-300 text-gray-600">
+                                  8:45
+                                </Badge>
+                                <span className="text-xs text-gray-500">HD</span>
+                              </div>
+                            </div>
+                            <div className="flex items-center gap-2">
+                              <Button size="sm" variant="outline" className="border-gray-300 text-black">
+                                <Play className="w-3 h-3" />
+                              </Button>
+                              <Button size="sm" variant="outline" className="border-gray-300 text-black">
+                                <MoreHorizontal className="w-3 h-3" />
+                              </Button>
+                            </div>
+                          </div>
+                        ))}
+                      </div>
+                    </div>
+                  </div>
+                </DialogContent>
+              </Dialog>
+            </TabsContent>
           </Tabs>
 
           {/* Video Player Modal */}
