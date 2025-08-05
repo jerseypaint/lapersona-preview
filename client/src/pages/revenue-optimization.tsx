@@ -941,27 +941,347 @@ export default function RevenueOptimization() {
 
           {/* Analytics Tab */}
           <TabsContent value="analytics" className="space-y-6">
+            {/* Analytics Overview Metrics */}
+            <div className="grid grid-cols-1 md:grid-cols-4 gap-6">
+              <Card className="bg-white border-gray-200 shadow-sm">
+                <CardContent className="p-6">
+                  <div className="flex items-center justify-between">
+                    <div>
+                      <p className="text-gray-600 text-sm font-medium">Total Sessions</p>
+                      <p className="text-3xl font-bold text-black">847K</p>
+                      <div className="flex items-center mt-2">
+                        <ArrowUpRight className="h-3 w-3 text-green-600 mr-1" />
+                        <span className="text-xs text-green-600">+24.3% vs last month</span>
+                      </div>
+                    </div>
+                    <Users className="h-10 w-10 text-black" />
+                  </div>
+                </CardContent>
+              </Card>
+
+              <Card className="bg-white border-gray-200 shadow-sm">
+                <CardContent className="p-6">
+                  <div className="flex items-center justify-between">
+                    <div>
+                      <p className="text-gray-600 text-sm font-medium">Avg Session Duration</p>
+                      <p className="text-3xl font-bold text-black">4:32</p>
+                      <div className="flex items-center mt-2">
+                        <ArrowUpRight className="h-3 w-3 text-green-600 mr-1" />
+                        <span className="text-xs text-green-600">+18% improvement</span>
+                      </div>
+                    </div>
+                    <Clock className="h-10 w-10 text-black" />
+                  </div>
+                </CardContent>
+              </Card>
+
+              <Card className="bg-white border-gray-200 shadow-sm">
+                <CardContent className="p-6">
+                  <div className="flex items-center justify-between">
+                    <div>
+                      <p className="text-gray-600 text-sm font-medium">Bounce Rate</p>
+                      <p className="text-3xl font-bold text-black">23.4%</p>
+                      <div className="flex items-center mt-2">
+                        <ArrowDownRight className="h-3 w-3 text-green-600 mr-1" />
+                        <span className="text-xs text-green-600">-5.2% improvement</span>
+                      </div>
+                    </div>
+                    <Activity className="h-10 w-10 text-black" />
+                  </div>
+                </CardContent>
+              </Card>
+
+              <Card className="bg-white border-gray-200 shadow-sm">
+                <CardContent className="p-6">
+                  <div className="flex items-center justify-between">
+                    <div>
+                      <p className="text-gray-600 text-sm font-medium">Revenue per Visitor</p>
+                      <p className="text-3xl font-bold text-black">$12.84</p>
+                      <div className="flex items-center mt-2">
+                        <ArrowUpRight className="h-3 w-3 text-green-600 mr-1" />
+                        <span className="text-xs text-green-600">+31.5% increase</span>
+                      </div>
+                    </div>
+                    <Calculator className="h-10 w-10 text-black" />
+                  </div>
+                </CardContent>
+              </Card>
+            </div>
+
+            {/* Main Analytics Charts */}
             <div className="grid grid-cols-1 lg:grid-cols-2 gap-6">
               <Card className="bg-white border-gray-200 shadow-sm">
                 <CardHeader>
-                  <CardTitle className="text-black">Revenue Trends</CardTitle>
+                  <CardTitle className="text-black flex items-center">
+                    <LineChart className="h-6 w-6 mr-2 text-black" />
+                    Revenue Trends (Last 6 Months)
+                  </CardTitle>
+                  <CardDescription className="text-gray-600">
+                    Monthly revenue performance across all streams
+                  </CardDescription>
                 </CardHeader>
                 <CardContent>
-                  <div className="h-64 flex items-center justify-center text-gray-600">
-                    <LineChart className="h-16 w-16 mr-4 text-black" />
-                    <span>Revenue trend visualization would be displayed here</span>
+                  <div className="space-y-4">
+                    {[
+                      { month: "July 2024", revenue: 89200, growth: 12.3 },
+                      { month: "August 2024", revenue: 94500, growth: 5.9 },
+                      { month: "September 2024", revenue: 102800, growth: 8.8 },
+                      { month: "October 2024", revenue: 118600, growth: 15.4 },
+                      { month: "November 2024", revenue: 134200, growth: 13.2 },
+                      { month: "December 2024", revenue: 156300, growth: 16.5 }
+                    ].map((data, index) => (
+                      <div key={index} className="flex items-center justify-between p-3 bg-gray-50 rounded-lg border border-gray-200">
+                        <div className="flex items-center gap-3">
+                          <div className="w-3 h-3 bg-black rounded-full" />
+                          <span className="text-black font-medium">{data.month}</span>
+                        </div>
+                        <div className="flex items-center gap-4">
+                          <span className="text-black font-bold">${data.revenue.toLocaleString()}</span>
+                          <div className="flex items-center">
+                            <ArrowUpRight className="h-3 w-3 text-green-600 mr-1" />
+                            <span className="text-green-600 text-sm">+{data.growth}%</span>
+                          </div>
+                        </div>
+                      </div>
+                    ))}
                   </div>
                 </CardContent>
               </Card>
 
               <Card className="bg-white border-gray-200 shadow-sm">
                 <CardHeader>
-                  <CardTitle className="text-black">Performance Distribution</CardTitle>
+                  <CardTitle className="text-black flex items-center">
+                    <PieChart className="h-6 w-6 mr-2 text-black" />
+                    Revenue by Source
+                  </CardTitle>
+                  <CardDescription className="text-gray-600">
+                    Distribution of revenue across different channels
+                  </CardDescription>
                 </CardHeader>
                 <CardContent>
-                  <div className="h-64 flex items-center justify-center text-gray-600">
-                    <PieChart className="h-16 w-16 mr-4 text-black" />
-                    <span>Performance distribution chart would be displayed here</span>
+                  <div className="space-y-4">
+                    {[
+                      { source: "Affiliate Marketing", percentage: 42, revenue: 65646, color: "bg-blue-500" },
+                      { source: "Direct Sales", percentage: 28, revenue: 43764, color: "bg-green-500" },
+                      { source: "Commission Tiers", percentage: 18, revenue: 28134, color: "bg-purple-500" },
+                      { source: "Subscriptions", percentage: 8, revenue: 12504, color: "bg-yellow-500" },
+                      { source: "Advertising", percentage: 4, revenue: 6252, color: "bg-red-500" }
+                    ].map((source, index) => (
+                      <div key={index} className="space-y-2">
+                        <div className="flex items-center justify-between">
+                          <div className="flex items-center gap-3">
+                            <div className={`w-4 h-4 ${source.color} rounded`} />
+                            <span className="text-black font-medium">{source.source}</span>
+                          </div>
+                          <div className="text-right">
+                            <span className="text-black font-bold">{source.percentage}%</span>
+                            <p className="text-gray-600 text-sm">${source.revenue.toLocaleString()}</p>
+                          </div>
+                        </div>
+                        <Progress value={source.percentage} className="h-2" />
+                      </div>
+                    ))}
+                  </div>
+                </CardContent>
+              </Card>
+            </div>
+
+            {/* Conversion Funnel Analysis */}
+            <Card className="bg-white border-gray-200 shadow-sm">
+              <CardHeader>
+                <CardTitle className="text-black flex items-center">
+                  <Target className="h-6 w-6 mr-2 text-black" />
+                  Conversion Funnel Analysis
+                </CardTitle>
+                <CardDescription className="text-gray-600">
+                  Track user journey from impression to purchase
+                </CardDescription>
+              </CardHeader>
+              <CardContent>
+                <div className="grid grid-cols-1 md:grid-cols-5 gap-6">
+                  {[
+                    { stage: "Impressions", count: 2847291, conversion: 100, color: "bg-gray-100" },
+                    { stage: "Clicks", count: 284729, conversion: 10.0, color: "bg-blue-100" },
+                    { stage: "Page Views", count: 198110, conversion: 6.96, color: "bg-green-100" },
+                    { stage: "Add to Cart", count: 23773, conversion: 0.83, color: "bg-yellow-100" },
+                    { stage: "Purchases", count: 7132, conversion: 0.25, color: "bg-purple-100" }
+                  ].map((stage, index) => (
+                    <Card key={index} className={`${stage.color} border-gray-200`}>
+                      <CardContent className="p-6 text-center">
+                        <h3 className="text-black font-semibold text-lg mb-2">{stage.stage}</h3>
+                        <p className="text-3xl font-bold text-black mb-2">{stage.count.toLocaleString()}</p>
+                        <p className="text-gray-600 text-sm">{stage.conversion}% of total</p>
+                        {index < 4 && (
+                          <div className="mt-4 flex justify-center">
+                            <ArrowUpRight className="h-6 w-6 text-gray-500" />
+                          </div>
+                        )}
+                      </CardContent>
+                    </Card>
+                  ))}
+                </div>
+              </CardContent>
+            </Card>
+
+            {/* Performance Metrics Grid */}
+            <div className="grid grid-cols-1 lg:grid-cols-2 gap-6">
+              <Card className="bg-white border-gray-200 shadow-sm">
+                <CardHeader>
+                  <CardTitle className="text-black flex items-center">
+                    <BarChart3 className="h-6 w-6 mr-2 text-black" />
+                    Top Performing Content
+                  </CardTitle>
+                  <CardDescription className="text-gray-600">
+                    Content pieces driving the highest revenue
+                  </CardDescription>
+                </CardHeader>
+                <CardContent>
+                  <div className="space-y-4">
+                    {[
+                      { title: "Summer Fashion Trends 2024", views: 284729, revenue: 12450, ctr: 8.7 },
+                      { title: "Luxury Handbag Buying Guide", views: 198456, revenue: 18920, ctr: 12.3 },
+                      { title: "Sustainable Fashion Brands", views: 156320, revenue: 9680, ctr: 6.2 },
+                      { title: "Designer Shoe Collection", views: 142890, revenue: 15670, ctr: 11.8 },
+                      { title: "Seasonal Wardrobe Essentials", views: 124560, revenue: 8940, ctr: 7.4 }
+                    ].map((content, index) => (
+                      <div key={index} className="flex items-center justify-between p-4 bg-gray-50 rounded-lg border border-gray-200">
+                        <div className="flex-1">
+                          <h4 className="text-black font-semibold mb-1">{content.title}</h4>
+                          <div className="flex items-center gap-4 text-sm text-gray-600">
+                            <span>{content.views.toLocaleString()} views</span>
+                            <span>{content.ctr}% CTR</span>
+                          </div>
+                        </div>
+                        <div className="text-right">
+                          <p className="text-green-600 font-bold">${content.revenue.toLocaleString()}</p>
+                          <p className="text-gray-600 text-sm">Revenue</p>
+                        </div>
+                      </div>
+                    ))}
+                  </div>
+                </CardContent>
+              </Card>
+
+              <Card className="bg-white border-gray-200 shadow-sm">
+                <CardHeader>
+                  <CardTitle className="text-black flex items-center">
+                    <Globe className="h-6 w-6 mr-2 text-black" />
+                    Geographic Performance
+                  </CardTitle>
+                  <CardDescription className="text-gray-600">
+                    Revenue distribution by region
+                  </CardDescription>
+                </CardHeader>
+                <CardContent>
+                  <div className="space-y-4">
+                    {[
+                      { region: "North America", revenue: 67890, percentage: 43.5, growth: 18.2 },
+                      { region: "Europe", revenue: 45620, percentage: 29.2, growth: 22.1 },
+                      { region: "Asia Pacific", revenue: 28940, percentage: 18.5, growth: 31.5 },
+                      { region: "South America", revenue: 8760, percentage: 5.6, growth: 15.8 },
+                      { region: "Middle East & Africa", revenue: 5090, percentage: 3.2, growth: 28.9 }
+                    ].map((region, index) => (
+                      <div key={index} className="space-y-2">
+                        <div className="flex items-center justify-between">
+                          <span className="text-black font-medium">{region.region}</span>
+                          <div className="flex items-center gap-3">
+                            <span className="text-black font-bold">${region.revenue.toLocaleString()}</span>
+                            <div className="flex items-center">
+                              <ArrowUpRight className="h-3 w-3 text-green-600 mr-1" />
+                              <span className="text-green-600 text-sm">+{region.growth}%</span>
+                            </div>
+                          </div>
+                        </div>
+                        <div className="flex items-center gap-2">
+                          <Progress value={region.percentage} className="flex-1 h-2" />
+                          <span className="text-gray-600 text-sm">{region.percentage}%</span>
+                        </div>
+                      </div>
+                    ))}
+                  </div>
+                </CardContent>
+              </Card>
+            </div>
+
+            {/* Advanced Analytics */}
+            <div className="grid grid-cols-1 lg:grid-cols-3 gap-6">
+              <Card className="bg-white border-gray-200 shadow-sm">
+                <CardHeader>
+                  <CardTitle className="text-black flex items-center">
+                    <Smartphone className="h-6 w-6 mr-2 text-black" />
+                    Device Analytics
+                  </CardTitle>
+                </CardHeader>
+                <CardContent>
+                  <div className="space-y-3">
+                    {[
+                      { device: "Mobile", percentage: 68, revenue: 106284 },
+                      { device: "Desktop", percentage: 24, revenue: 37512 },
+                      { device: "Tablet", percentage: 8, revenue: 12504 }
+                    ].map((device, index) => (
+                      <div key={index} className="flex items-center justify-between">
+                        <div className="flex items-center gap-3">
+                          <div className="w-3 h-3 bg-black rounded-full" />
+                          <span className="text-black font-medium">{device.device}</span>
+                        </div>
+                        <div className="text-right">
+                          <span className="text-black font-bold">{device.percentage}%</span>
+                          <p className="text-gray-600 text-sm">${device.revenue.toLocaleString()}</p>
+                        </div>
+                      </div>
+                    ))}
+                  </div>
+                </CardContent>
+              </Card>
+
+              <Card className="bg-white border-gray-200 shadow-sm">
+                <CardHeader>
+                  <CardTitle className="text-black flex items-center">
+                    <Clock className="h-6 w-6 mr-2 text-black" />
+                    Peak Hours
+                  </CardTitle>
+                </CardHeader>
+                <CardContent>
+                  <div className="space-y-3">
+                    {[
+                      { time: "2:00 PM - 4:00 PM", activity: 89, revenue: 23450 },
+                      { time: "7:00 PM - 9:00 PM", activity: 76, revenue: 19680 },
+                      { time: "10:00 AM - 12:00 PM", activity: 64, revenue: 16240 },
+                      { time: "8:00 PM - 10:00 PM", activity: 52, revenue: 13520 }
+                    ].map((hour, index) => (
+                      <div key={index} className="space-y-1">
+                        <div className="flex items-center justify-between">
+                          <span className="text-black font-medium text-sm">{hour.time}</span>
+                          <span className="text-green-600 font-bold text-sm">${hour.revenue.toLocaleString()}</span>
+                        </div>
+                        <Progress value={hour.activity} className="h-2" />
+                      </div>
+                    ))}
+                  </div>
+                </CardContent>
+              </Card>
+
+              <Card className="bg-white border-gray-200 shadow-sm">
+                <CardHeader>
+                  <CardTitle className="text-black flex items-center">
+                    <Trophy className="h-6 w-6 mr-2 text-black" />
+                    Key Achievements
+                  </CardTitle>
+                </CardHeader>
+                <CardContent>
+                  <div className="space-y-4">
+                    {[
+                      { achievement: "Highest Monthly Revenue", value: "$156.3K", period: "December 2024" },
+                      { achievement: "Best Conversion Rate", value: "4.2%", period: "Holiday Season" },
+                      { achievement: "Peak Daily Traffic", value: "47.2K visitors", period: "Black Friday" },
+                      { achievement: "Top Commission Day", value: "$8,940", period: "Cyber Monday" }
+                    ].map((achievement, index) => (
+                      <div key={index} className="p-3 bg-gray-50 rounded-lg border border-gray-200">
+                        <p className="text-black font-semibold text-sm">{achievement.achievement}</p>
+                        <p className="text-green-600 font-bold">{achievement.value}</p>
+                        <p className="text-gray-600 text-xs">{achievement.period}</p>
+                      </div>
+                    ))}
                   </div>
                 </CardContent>
               </Card>
