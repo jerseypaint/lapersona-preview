@@ -1,1271 +1,1401 @@
-import { useState, useEffect } from 'react';
-import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
+import React, { useState, useEffect } from 'react';
 import { Button } from '@/components/ui/button';
 import { Badge } from '@/components/ui/badge';
 import { Input } from '@/components/ui/input';
-import { Slider } from '@/components/ui/slider';
-import { Switch } from '@/components/ui/switch';
-import { Tabs, TabsContent, TabsList, TabsTrigger } from '@/components/ui/tabs';
-import { Dialog, DialogContent, DialogHeader, DialogTitle, DialogTrigger } from '@/components/ui/dialog';
-import { Label } from '@/components/ui/label';
 import { Textarea } from '@/components/ui/textarea';
+import { Card, CardContent, CardHeader, CardTitle, CardDescription } from '@/components/ui/card';
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from '@/components/ui/select';
+import { Label } from '@/components/ui/label';
+import { Progress } from '@/components/ui/progress';
+import { Tabs, TabsContent, TabsList, TabsTrigger } from '@/components/ui/tabs';
+import { Dialog, DialogContent, DialogHeader, DialogTitle, DialogDescription } from '@/components/ui/dialog';
+import { Switch } from '@/components/ui/switch';
+import { Slider } from '@/components/ui/slider';
+import { Avatar, AvatarFallback, AvatarImage } from '@/components/ui/avatar';
 import { useToast } from '@/hooks/use-toast';
 import { 
-  TrendingUp, 
-  DollarSign, 
-  Users, 
-  Zap,
-  Star,
-  Crown,
-  Gift,
-  Target,
-  Eye,
-  Heart,
-  MessageCircle,
-  Share,
-  ShoppingBag,
-  Camera,
-  Video,
-  Clock,
-  Wallet,
-  CreditCard,
-  Banknote,
-  Coins,
-  Trophy,
-  Flame,
-  ArrowUp,
-  CheckCircle
+  DollarSign, TrendingUp, Users, Star, Crown, Zap, Target, Gift,
+  Wallet, CreditCard, Coins, Trophy, Flame, Lightning, Gem, Diamond,
+  Award, ShoppingBag, Eye, Heart, MessageCircle, Share2, Calendar,
+  Clock, CheckCircle, AlertCircle, ArrowUp, ArrowDown, Plus, Minus,
+  BarChart3, PieChart, LineChart, Activity, Layers, Settings, Filter,
+  Search, Bell, Mail, Phone, MapPin, Globe, Instagram, Youtube,
+  Play, Pause, Download, Upload, Archive, Bookmark, Edit, Copy,
+  ExternalLink, ChevronRight, RefreshCw, Sparkles, Brain, Cpu,
+  Palette, Wand2, Building, Store, Package, Truck, Shield, Verified
 } from 'lucide-react';
+import { SiInstagram, SiTiktok, SiYoutube, SiTwitter, SiLinkedin } from "react-icons/si";
 
-interface AdvertisingRevenue {
-  adImpressions: number;
-  adClicks: number;
-  adRevenue: number;
-  creatorShare: number;
-  ctr: number;
-  rpm: number;
+interface Creator {
+  id: string;
+  name: string;
+  username: string;
+  profileImage: string;
+  coverImage: string;
+  tier: 'nano' | 'micro' | 'macro' | 'mega' | 'elite';
+  followers: number;
+  totalEarnings: number;
+  monthlyEarnings: number;
+  performanceScore: number;
+  level: number;
+  xp: number;
+  nextLevelXp: number;
+  badges: string[];
+  streakDays: number;
+  verified: boolean;
+  platforms: {
+    instagram?: { followers: number; engagement: number };
+    tiktok?: { followers: number; engagement: number };
+    youtube?: { followers: number; engagement: number };
+    twitter?: { followers: number; engagement: number };
+  };
+  recentActivity: Activity[];
+  rewards: Reward[];
+  achievements: Achievement[];
+  payoutHistory: PayoutRecord[];
+  currentChallenges: Challenge[];
 }
 
-interface CreatorFundEarnings {
-  fundType: 'platform_fund' | 'brand_fund' | 'viral_bonus' | 'quality_fund';
-  amount: number;
-  criteria: string;
-  eligibilityScore: number;
-}
-
-interface CreatorPost {
-  id: number;
-  creatorId: string;
-  creatorName: string;
-  creatorTier: 'nano' | 'micro' | 'macro' | 'mega';
-  content: {
-    type: 'image' | 'video' | 'reel' | 'story';
-    caption: string;
-    hashtags: string[];
-    products: number;
-    duration?: number;
-  };
-  performance: {
-    views: number;
-    likes: number;
-    comments: number;
-    shares: number;
-    saves: number;
-    purchases: number;
-    engagementRate: number;
-    viewsPerHour: number;
-    viralityScore: number;
-    watchTime: number;
-    retention: number;
-  };
-  earnings: {
-    viewsPayment: number;
-    engagementPayment: number;
-    viralBonus: number;
-    qualityBonus: number;
-    advertisingRevenue: AdvertisingRevenue;
-    creatorFundEarnings: CreatorFundEarnings[];
-    totalEarned: number;
-    projectedEarnings: number;
-  };
-  paymentMetrics: {
-    cpm: number;
-    cpe: number;
-    hourlyRate: number;
-    peakPerformancePeriod: string;
-  };
+interface Activity {
+  id: string;
+  type: 'post' | 'engagement' | 'milestone' | 'payout' | 'bonus';
+  description: string;
+  earnings: number;
   timestamp: string;
-  status: 'live' | 'trending' | 'completed' | 'paid';
-  liveTracking: {
-    isLive: boolean;
-    lastUpdate: string;
-    nextPayout: string;
-    realTimeEarnings: number;
+  metrics?: {
+    views?: number;
+    likes?: number;
+    comments?: number;
+    shares?: number;
   };
 }
 
-interface PaymentTier {
-  tier: string;
+interface Reward {
+  id: string;
+  type: 'cash' | 'bonus' | 'gift' | 'experience' | 'unlock';
+  title: string;
+  description: string;
+  value: number;
+  status: 'available' | 'claimed' | 'locked';
+  requirements?: string[];
+  expiresAt?: string;
+  category: 'performance' | 'engagement' | 'streak' | 'milestone' | 'special';
+}
+
+interface Achievement {
+  id: string;
+  title: string;
+  description: string;
+  icon: string;
+  rarity: 'common' | 'rare' | 'epic' | 'legendary';
+  progress: number;
+  maxProgress: number;
+  reward: number;
+  unlockedAt?: string;
+  category: 'content' | 'engagement' | 'earnings' | 'community' | 'special';
+}
+
+interface Challenge {
+  id: string;
+  title: string;
+  description: string;
+  type: 'daily' | 'weekly' | 'monthly' | 'special';
+  target: number;
+  current: number;
+  reward: number;
+  bonusReward?: number;
+  deadline: string;
+  difficulty: 'easy' | 'medium' | 'hard' | 'expert';
+  category: string;
+  participants: number;
+  featured: boolean;
+}
+
+interface PayoutRecord {
+  id: string;
+  amount: number;
+  date: string;
+  method: 'paypal' | 'bank' | 'crypto' | 'gift_card';
+  status: 'pending' | 'processing' | 'completed' | 'failed';
+  breakdown: {
+    base: number;
+    bonuses: number;
+    challenges: number;
+    achievements: number;
+  };
+}
+
+interface RewardTier {
+  name: string;
   minFollowers: number;
   maxFollowers: number;
-  viewsPayment: {
-    perThousandViews: number;
-    bonusThreshold: number;
-    viralMultiplier: number;
-  };
-  engagementPayment: {
-    perLike: number;
-    perComment: number;
-    perShare: number;
-    perSave: number;
-  };
-  performanceBonuses: {
-    trendingBonus: number;
-    qualityScore: number;
-    consistencyBonus: number;
-  };
-  premiumPerks: string[];
+  baseRate: number;
+  bonusMultiplier: number;
+  perks: string[];
+  color: string;
+  icon: string;
 }
 
-interface RevenueStream {
-  name: string;
-  description: string;
-  revenueShare: number;
-  monthlyRevenue: number;
-  creatorPayout: number;
+interface PlatformStats {
+  totalCreators: number;
+  totalPaidOut: number;
+  averageEarnings: number;
+  topEarners: number;
+  activeChallenges: number;
+  rewardsDistributed: number;
 }
 
 export default function CreatorRewardsPlatform() {
-  const [selectedCreator, setSelectedCreator] = useState('');
-  const [activeTab, setActiveTab] = useState('dashboard');
-  const [selectedTier, setSelectedTier] = useState('micro');
+  const [selectedCreator, setSelectedCreator] = useState<Creator | null>(null);
+  const [searchTerm, setSearchTerm] = useState('');
+  const [filterTier, setFilterTier] = useState('all');
+  const [showRewardModal, setShowRewardModal] = useState(false);
+  const [selectedReward, setSelectedReward] = useState<Reward | null>(null);
+  const [viewMode, setViewMode] = useState<'grid' | 'list'>('grid');
+  const [timeRange, setTimeRange] = useState('7d');
+  const [showLeaderboard, setShowLeaderboard] = useState(false);
   const { toast } = useToast();
 
-  const paymentTiers: PaymentTier[] = [
+  // Mock platform statistics
+  const platformStats: PlatformStats = {
+    totalCreators: 25847,
+    totalPaidOut: 18500000,
+    averageEarnings: 2840,
+    topEarners: 1256,
+    activeChallenges: 47,
+    rewardsDistributed: 156890
+  };
+
+  // Reward tiers configuration
+  const rewardTiers: RewardTier[] = [
     {
-      tier: 'Nano Influencer',
+      name: 'Nano Creator',
       minFollowers: 1000,
       maxFollowers: 10000,
-      viewsPayment: {
-        perThousandViews: 2.5,
-        bonusThreshold: 50000,
-        viralMultiplier: 2.0
-      },
-      engagementPayment: {
-        perLike: 0.02,
-        perComment: 0.15,
-        perShare: 0.25,
-        perSave: 0.30
-      },
-      performanceBonuses: {
-        trendingBonus: 50,
-        qualityScore: 1.2,
-        consistencyBonus: 25
-      },
-      premiumPerks: ['Real-time Analytics', 'Instant Payouts', 'Performance Coaching']
+      baseRate: 2.5,
+      bonusMultiplier: 1.0,
+      perks: ['Real-time Analytics', 'Instant Payouts'],
+      color: 'from-green-600 to-green-800',
+      icon: '🌱'
     },
     {
-      tier: 'Micro Influencer',
+      name: 'Micro Influencer',
       minFollowers: 10000,
       maxFollowers: 100000,
-      viewsPayment: {
-        perThousandViews: 4.0,
-        bonusThreshold: 100000,
-        viralMultiplier: 2.5
-      },
-      engagementPayment: {
-        perLike: 0.03,
-        perComment: 0.20,
-        perShare: 0.35,
-        perSave: 0.40
-      },
-      performanceBonuses: {
-        trendingBonus: 100,
-        qualityScore: 1.5,
-        consistencyBonus: 50
-      },
-      premiumPerks: ['Priority Support', 'Brand Partnerships', 'Advanced Analytics']
+      baseRate: 4.0,
+      bonusMultiplier: 1.25,
+      perks: ['Priority Support', 'Exclusive Challenges', 'Brand Collaborations'],
+      color: 'from-blue-600 to-blue-800',
+      icon: '⭐'
     },
     {
-      tier: 'Macro Influencer',
+      name: 'Macro Creator',
       minFollowers: 100000,
       maxFollowers: 1000000,
-      viewsPayment: {
-        perThousandViews: 6.0,
-        bonusThreshold: 500000,
-        viralMultiplier: 3.0
-      },
-      engagementPayment: {
-        perLike: 0.05,
-        perComment: 0.30,
-        perShare: 0.50,
-        perSave: 0.60
-      },
-      performanceBonuses: {
-        trendingBonus: 250,
-        qualityScore: 2.0,
-        consistencyBonus: 100
-      },
-      premiumPerks: ['Account Manager', 'Custom Campaigns', 'Revenue Optimization']
+      baseRate: 6.5,
+      bonusMultiplier: 1.5,
+      perks: ['Personal Manager', 'Premium Analytics', 'Custom Campaigns'],
+      color: 'from-purple-600 to-purple-800',
+      icon: '👑'
     },
     {
-      tier: 'Mega Influencer',
+      name: 'Mega Influencer',
       minFollowers: 1000000,
       maxFollowers: 10000000,
-      viewsPayment: {
-        perThousandViews: 10.0,
-        bonusThreshold: 1000000,
-        viralMultiplier: 4.0
-      },
-      engagementPayment: {
-        perLike: 0.08,
-        perComment: 0.50,
-        perShare: 0.75,
-        perSave: 1.00
-      },
-      performanceBonuses: {
-        trendingBonus: 500,
-        qualityScore: 3.0,
-        consistencyBonus: 200
-      },
-      premiumPerks: ['Celebrity Treatment', 'Equity Options', 'Global Campaigns']
+      baseRate: 10.0,
+      bonusMultiplier: 2.0,
+      perks: ['VIP Treatment', 'Guaranteed Minimums', 'Revenue Sharing'],
+      color: 'from-yellow-600 to-yellow-800',
+      icon: '💎'
+    },
+    {
+      name: 'Elite Creator',
+      minFollowers: 10000000,
+      maxFollowers: 999999999,
+      baseRate: 15.0,
+      bonusMultiplier: 3.0,
+      perks: ['Custom Contracts', 'Equity Opportunities', 'Platform Partnership'],
+      color: 'from-pink-600 to-pink-800',
+      icon: '🚀'
     }
   ];
 
-  const revenueStreams: RevenueStream[] = [
+  // Mock creators data
+  const creators: Creator[] = [
     {
-      name: 'Premium Content Subscriptions',
-      description: 'Users pay for exclusive content access',
-      revenueShare: 70,
-      monthlyRevenue: 2400000,
-      creatorPayout: 1680000
-    },
-    {
-      name: 'Live Shopping Events',
-      description: 'Real-time product sales during live streams',
-      revenueShare: 60,
-      monthlyRevenue: 1800000,
-      creatorPayout: 1080000
-    },
-    {
-      name: 'AI Beauty Consultations',
-      description: 'Personalized beauty advice powered by creator expertise',
-      revenueShare: 80,
-      monthlyRevenue: 950000,
-      creatorPayout: 760000
-    },
-    {
-      name: 'Virtual Try-On Technology',
-      description: 'AR filters and virtual makeup trials',
-      revenueShare: 50,
-      monthlyRevenue: 1200000,
-      creatorPayout: 600000
-    },
-    {
-      name: 'Fashion Trend Predictions',
-      description: 'Creator insights monetized as market intelligence',
-      revenueShare: 75,
-      monthlyRevenue: 680000,
-      creatorPayout: 510000
-    }
-  ];
-
-  const creatorPosts: CreatorPost[] = [
-    {
-      id: 1,
-      creatorId: 'beauty_maven_sarah',
-      creatorName: 'Sarah Beauty Maven',
-      creatorTier: 'macro',
-      content: {
-        type: 'reel',
-        caption: 'Get ready with me using this amazing skincare routine! ✨ #GRWM #SkincareRoutine #GlowUp',
-        hashtags: ['#GRWM', '#SkincareRoutine', '#GlowUp', '#BeautyTips'],
-        products: 5,
-        duration: 90
+      id: '1',
+      name: 'Sophia Martinez',
+      username: '@sophiastyle',
+      profileImage: 'https://images.unsplash.com/photo-1494790108755-2616b612b515?w=150&h=150&fit=crop&crop=face',
+      coverImage: 'https://images.unsplash.com/photo-1441986300917-64674bd600d8?w=800&h=400&fit=crop',
+      tier: 'mega',
+      followers: 2400000,
+      totalEarnings: 485000,
+      monthlyEarnings: 45800,
+      performanceScore: 94,
+      level: 47,
+      xp: 18650,
+      nextLevelXp: 20000,
+      badges: ['Top Performer', 'Consistency King', 'Viral Sensation', 'Community Favorite'],
+      streakDays: 89,
+      verified: true,
+      platforms: {
+        instagram: { followers: 1800000, engagement: 7.2 },
+        tiktok: { followers: 600000, engagement: 12.1 },
+        youtube: { followers: 450000, engagement: 6.8 }
       },
-      performance: {
-        views: 1247856,
-        likes: 89425,
-        comments: 4567,
-        shares: 2341,
-        saves: 8965,
-        purchases: 234,
-        engagementRate: 8.2,
-        viewsPerHour: 52327,
-        viralityScore: 9.3,
-        watchTime: 78,
-        retention: 85.4
-      },
-      earnings: {
-        viewsPayment: 7487,
-        engagementPayment: 3247,
-        viralBonus: 1500,
-        qualityBonus: 850,
-        advertisingRevenue: {
-          adImpressions: 1247856,
-          adClicks: 18718,
-          adRevenue: 2496,
-          creatorShare: 1747,
-          ctr: 1.5,
-          rpm: 2.0
+      recentActivity: [
+        {
+          id: '1',
+          type: 'post',
+          description: 'New fashion post went viral',
+          earnings: 2840,
+          timestamp: '2024-08-05T10:30:00Z',
+          metrics: { views: 890000, likes: 125000, comments: 8400, shares: 15600 }
         },
-        creatorFundEarnings: [
-          {
-            fundType: 'platform_fund',
-            amount: 2500,
-            criteria: 'Viral Content Reward (>1M views)',
-            eligibilityScore: 9.3
-          },
-          {
-            fundType: 'quality_fund',
-            amount: 850,
-            criteria: 'High Retention Rate (>80%)',
-            eligibilityScore: 8.5
-          }
-        ],
-        totalEarned: 17134,
-        projectedEarnings: 19850
-      },
-      paymentMetrics: {
-        cpm: 6.0,
-        cpe: 0.45,
-        hourlyRate: 714,
-        peakPerformancePeriod: '14:00-18:00'
-      },
-      timestamp: '2024-01-20T14:30:00Z',
-      status: 'trending',
-      liveTracking: {
-        isLive: true,
-        lastUpdate: '2024-01-20T16:45:00Z',
-        nextPayout: '2024-01-20T20:00:00Z',
-        realTimeEarnings: 17134
-      }
+        {
+          id: '2',
+          type: 'milestone',
+          description: 'Reached 2.4M followers milestone',
+          earnings: 5000,
+          timestamp: '2024-08-04T15:45:00Z'
+        },
+        {
+          id: '3',
+          type: 'bonus',
+          description: 'Weekly consistency bonus',
+          earnings: 1200,
+          timestamp: '2024-08-03T09:00:00Z'
+        }
+      ],
+      rewards: [
+        {
+          id: '1',
+          type: 'cash',
+          title: 'Performance Bonus',
+          description: 'For exceeding engagement targets this month',
+          value: 2500,
+          status: 'available',
+          category: 'performance'
+        },
+        {
+          id: '2',
+          type: 'experience',
+          title: 'Double XP Weekend',
+          description: 'Earn 2x experience points for all activities',
+          value: 0,
+          status: 'available',
+          category: 'special',
+          expiresAt: '2024-08-10T23:59:59Z'
+        }
+      ],
+      achievements: [
+        {
+          id: '1',
+          title: 'Viral Master',
+          description: 'Create 10 viral posts (1M+ views)',
+          icon: '🔥',
+          rarity: 'epic',
+          progress: 8,
+          maxProgress: 10,
+          reward: 5000,
+          category: 'content'
+        },
+        {
+          id: '2',
+          title: 'Community Builder',
+          description: 'Reach 2M followers',
+          icon: '👥',
+          rarity: 'rare',
+          progress: 2400000,
+          maxProgress: 2000000,
+          reward: 10000,
+          category: 'community',
+          unlockedAt: '2024-08-04T15:45:00Z'
+        }
+      ],
+      payoutHistory: [
+        {
+          id: '1',
+          amount: 12500,
+          date: '2024-08-01',
+          method: 'paypal',
+          status: 'completed',
+          breakdown: { base: 10000, bonuses: 1500, challenges: 800, achievements: 200 }
+        }
+      ],
+      currentChallenges: [
+        {
+          id: '1',
+          title: 'Engagement Master',
+          description: 'Achieve 15% average engagement rate this week',
+          type: 'weekly',
+          target: 15,
+          current: 12.4,
+          reward: 1000,
+          bonusReward: 500,
+          deadline: '2024-08-11T23:59:59Z',
+          difficulty: 'hard',
+          category: 'Engagement',
+          participants: 1247,
+          featured: true
+        }
+      ]
     },
     {
-      id: 2,
-      creatorId: 'fashion_forward_alex',
-      creatorName: 'Alex Fashion Forward',
-      creatorTier: 'micro',
-      content: {
-        type: 'video',
-        caption: 'Styling this vintage jacket 3 different ways! Which look is your fav? 💫',
-        hashtags: ['#StyleChallenge', '#VintageFashion', '#OOTD'],
-        products: 3,
-        duration: 180
+      id: '2',
+      name: 'Marcus Johnson',
+      username: '@marcusstyle',
+      profileImage: 'https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?w=150&h=150&fit=crop&crop=face',
+      coverImage: 'https://images.unsplash.com/photo-1516975080664-ed2fc6a32937?w=800&h=400&fit=crop',
+      tier: 'macro',
+      followers: 850000,
+      totalEarnings: 186000,
+      monthlyEarnings: 18600,
+      performanceScore: 87,
+      level: 32,
+      xp: 12400,
+      nextLevelXp: 15000,
+      badges: ['Rising Star', 'Authentic Creator', 'Trendsetter'],
+      streakDays: 45,
+      verified: true,
+      platforms: {
+        instagram: { followers: 600000, engagement: 8.1 },
+        tiktok: { followers: 150000, engagement: 15.3 },
+        youtube: { followers: 100000, engagement: 7.4 }
       },
-      performance: {
-        views: 156789,
-        likes: 12456,
-        comments: 987,
-        shares: 456,
-        saves: 1234,
-        purchases: 67,
-        engagementRate: 9.6,
-        viewsPerHour: 6533,
-        viralityScore: 7.8,
-        watchTime: 145,
-        retention: 80.6
+      recentActivity: [
+        {
+          id: '1',
+          type: 'post',
+          description: 'Lifestyle content performing well',
+          earnings: 1560,
+          timestamp: '2024-08-05T14:20:00Z',
+          metrics: { views: 425000, likes: 65000, comments: 3200, shares: 8900 }
+        }
+      ],
+      rewards: [
+        {
+          id: '1',
+          type: 'cash',
+          title: 'Monthly Goal Bonus',
+          description: 'For reaching monthly content goal',
+          value: 800,
+          status: 'available',
+          category: 'milestone'
+        }
+      ],
+      achievements: [
+        {
+          id: '1',
+          title: 'Consistency Champion',
+          description: 'Post content for 30 consecutive days',
+          icon: '📅',
+          rarity: 'rare',
+          progress: 28,
+          maxProgress: 30,
+          reward: 2000,
+          category: 'content'
+        }
+      ],
+      payoutHistory: [
+        {
+          id: '1',
+          amount: 5400,
+          date: '2024-08-01',
+          method: 'bank',
+          status: 'completed',
+          breakdown: { base: 4500, bonuses: 600, challenges: 200, achievements: 100 }
+        }
+      ],
+      currentChallenges: [
+        {
+          id: '1',
+          title: 'Content Creator Sprint',
+          description: 'Create 7 posts this week',
+          type: 'weekly',
+          target: 7,
+          current: 5,
+          reward: 500,
+          deadline: '2024-08-11T23:59:59Z',
+          difficulty: 'medium',
+          category: 'Content',
+          participants: 3456,
+          featured: false
+        }
+      ]
+    },
+    {
+      id: '3',
+      name: 'Aria Chen',
+      username: '@ariabeauty',
+      profileImage: 'https://images.unsplash.com/photo-1438761681033-6461ffad8d80?w=150&h=150&fit=crop&crop=face',
+      coverImage: 'https://images.unsplash.com/photo-1596462502278-27bfdc403348?w=800&h=400&fit=crop',
+      tier: 'micro',
+      followers: 95000,
+      totalEarnings: 45000,
+      monthlyEarnings: 6800,
+      performanceScore: 92,
+      level: 24,
+      xp: 8900,
+      nextLevelXp: 10000,
+      badges: ['Beauty Expert', 'Tutorial Master', 'Engagement Pro'],
+      streakDays: 67,
+      verified: true,
+      platforms: {
+        instagram: { followers: 70000, engagement: 9.8 },
+        tiktok: { followers: 20000, engagement: 18.2 },
+        youtube: { followers: 5000, engagement: 8.9 }
       },
-      earnings: {
-        viewsPayment: 627,
-        engagementPayment: 586,
-        viralBonus: 100,
-        qualityBonus: 75,
-        advertisingRevenue: {
-          adImpressions: 156789,
-          adClicks: 1881,
-          adRevenue: 314,
-          creatorShare: 220,
-          ctr: 1.2,
-          rpm: 2.0
-        },
-        creatorFundEarnings: [
-          {
-            fundType: 'platform_fund',
-            amount: 400,
-            criteria: 'Quality Content Bonus (>100K views)',
-            eligibilityScore: 7.8
-          },
-          {
-            fundType: 'brand_fund',
-            amount: 250,
-            criteria: 'Fashion Brand Partnership Pool',
-            eligibilityScore: 8.2
-          }
-        ],
-        totalEarned: 2258,
-        projectedEarnings: 2650
-      },
-      paymentMetrics: {
-        cpm: 4.0,
-        cpe: 0.27,
-        hourlyRate: 94,
-        peakPerformancePeriod: '10:00-14:00'
-      },
-      timestamp: '2024-01-20T10:15:00Z',
-      status: 'live',
-      liveTracking: {
-        isLive: true,
-        lastUpdate: '2024-01-20T16:30:00Z',
-        nextPayout: '2024-01-20T18:00:00Z',
-        realTimeEarnings: 2258
-      }
+      recentActivity: [
+        {
+          id: '1',
+          type: 'post',
+          description: 'Beauty tutorial trending',
+          earnings: 680,
+          timestamp: '2024-08-05T11:15:00Z',
+          metrics: { views: 156000, likes: 28000, comments: 1200, shares: 3400 }
+        }
+      ],
+      rewards: [
+        {
+          id: '1',
+          type: 'gift',
+          title: 'Beauty Brand Collaboration',
+          description: 'Exclusive partnership opportunity',
+          value: 1500,
+          status: 'available',
+          category: 'special'
+        }
+      ],
+      achievements: [
+        {
+          id: '1',
+          title: 'Tutorial Expert',
+          description: 'Create 50 tutorial videos',
+          icon: '🎥',
+          rarity: 'rare',
+          progress: 42,
+          maxProgress: 50,
+          reward: 1000,
+          category: 'content'
+        }
+      ],
+      payoutHistory: [
+        {
+          id: '1',
+          amount: 2100,
+          date: '2024-08-01',
+          method: 'paypal',
+          status: 'completed',
+          breakdown: { base: 1800, bonuses: 200, challenges: 80, achievements: 20 }
+        }
+      ],
+      currentChallenges: [
+        {
+          id: '1',
+          title: 'Beauty Challenge',
+          description: 'Get 100K total views this week',
+          type: 'weekly',
+          target: 100000,
+          current: 78500,
+          reward: 300,
+          deadline: '2024-08-11T23:59:59Z',
+          difficulty: 'medium',
+          category: 'Views',
+          participants: 892,
+          featured: false
+        }
+      ]
     }
   ];
 
-  const CreatorPaymentCalculator = () => {
-    const [followers, setFollowers] = useState(50000);
-    const [views, setViews] = useState(100000);
-    const [likes, setLikes] = useState(8500);
-    const [comments, setComments] = useState(450);
-    const [shares, setShares] = useState(230);
-    const [saves, setSaves] = useState(670);
-
-    const getTierFromFollowers = (count: number) => {
-      return paymentTiers.find(tier => count >= tier.minFollowers && count <= tier.maxFollowers) || paymentTiers[0];
-    };
-
-    const calculateViewsPayment = () => {
-      const tier = getTierFromFollowers(followers);
-      const baseViewsPayment = (views / 1000) * tier.viewsPayment.perThousandViews;
-      const viralBonus = views > tier.viewsPayment.bonusThreshold ? 
-        baseViewsPayment * (tier.viewsPayment.viralMultiplier - 1) : 0;
-      return baseViewsPayment + viralBonus;
-    };
-
-    const calculateEngagementPayment = () => {
-      const tier = getTierFromFollowers(followers);
-      return (
-        likes * tier.engagementPayment.perLike +
-        comments * tier.engagementPayment.perComment +
-        shares * tier.engagementPayment.perShare +
-        saves * tier.engagementPayment.perSave
-      );
-    };
-
-    const calculatePerformanceBonuses = () => {
-      const tier = getTierFromFollowers(followers);
-      const engagementRate = ((likes + comments + shares + saves) / views) * 100;
-      const trendingBonus = engagementRate > 5 ? tier.performanceBonuses.trendingBonus : 0;
-      const qualityBonus = engagementRate > 8 ? tier.performanceBonuses.qualityScore * 50 : 0;
-      return trendingBonus + qualityBonus;
-    };
-
-    const tier = getTierFromFollowers(followers);
-    const viewsPayment = calculateViewsPayment();
-    const engagementPayment = calculateEngagementPayment();
-    const bonuses = calculatePerformanceBonuses();
-    const totalPayment = viewsPayment + engagementPayment + bonuses;
-    const engagementRate = ((likes + comments + shares + saves) / views) * 100;
-
-    return (
-      <Card className="border border-gray-200 dark:border-gray-800">
-        <CardHeader>
-          <CardTitle className="text-black dark:text-white">Real-Time Payment Calculator</CardTitle>
-        </CardHeader>
-        <CardContent className="space-y-6">
-          <div>
-            <Label className="text-black dark:text-white">Follower Count: {followers.toLocaleString()}</Label>
-            <Slider
-              value={[followers]}
-              onValueChange={(value) => setFollowers(value[0])}
-              max={5000000}
-              min={1000}
-              step={1000}
-              className="mt-2"
-            />
-            <Badge className="mt-2 bg-black text-white dark:bg-white dark:text-black">
-              {tier.tier}
-            </Badge>
-          </div>
-
-          <div className="grid grid-cols-2 gap-4">
-            <div>
-              <Label className="text-black dark:text-white">Views: {views.toLocaleString()}</Label>
-              <Slider
-                value={[views]}
-                onValueChange={(value) => setViews(value[0])}
-                max={5000000}
-                min={1000}
-                step={1000}
-                className="mt-2"
-              />
-            </div>
-            <div>
-              <Label className="text-black dark:text-white">Likes: {likes.toLocaleString()}</Label>
-              <Slider
-                value={[likes]}
-                onValueChange={(value) => setLikes(value[0])}
-                max={views * 0.2}
-                min={0}
-                step={10}
-                className="mt-2"
-              />
-            </div>
-          </div>
-
-          <div className="grid grid-cols-2 gap-4">
-            <div>
-              <Label className="text-black dark:text-white">Comments: {comments.toLocaleString()}</Label>
-              <Slider
-                value={[comments]}
-                onValueChange={(value) => setComments(value[0])}
-                max={views * 0.05}
-                min={0}
-                step={5}
-                className="mt-2"
-              />
-            </div>
-            <div>
-              <Label className="text-black dark:text-white">Shares: {shares.toLocaleString()}</Label>
-              <Slider
-                value={[shares]}
-                onValueChange={(value) => setShares(value[0])}
-                max={views * 0.02}
-                min={0}
-                step={5}
-                className="mt-2"
-              />
-            </div>
-          </div>
-
-          <div>
-            <Label className="text-black dark:text-white">Saves: {saves.toLocaleString()}</Label>
-            <Slider
-              value={[saves]}
-              onValueChange={(value) => setSaves(value[0])}
-              max={views * 0.03}
-              min={0}
-              step={5}
-              className="mt-2"
-            />
-          </div>
-
-          <div className="space-y-3">
-            <div className="bg-blue-50 dark:bg-blue-900/20 p-3 rounded-lg">
-              <div className="flex justify-between items-center">
-                <span className="text-sm text-black dark:text-white">Views Payment:</span>
-                <span className="font-bold text-blue-600 dark:text-blue-400">${viewsPayment.toFixed(2)}</span>
-              </div>
-              <p className="text-xs text-gray-600 dark:text-gray-400">
-                ${tier.viewsPayment.perThousandViews}/1K views
-              </p>
-            </div>
-
-            <div className="bg-purple-50 dark:bg-purple-900/20 p-3 rounded-lg">
-              <div className="flex justify-between items-center">
-                <span className="text-sm text-black dark:text-white">Engagement Payment:</span>
-                <span className="font-bold text-purple-600 dark:text-purple-400">${engagementPayment.toFixed(2)}</span>
-              </div>
-              <p className="text-xs text-gray-600 dark:text-gray-400">
-                Rate: {engagementRate.toFixed(1)}%
-              </p>
-            </div>
-
-            <div className="bg-yellow-50 dark:bg-yellow-900/20 p-3 rounded-lg">
-              <div className="flex justify-between items-center">
-                <span className="text-sm text-black dark:text-white">Performance Bonus:</span>
-                <span className="font-bold text-yellow-600 dark:text-yellow-400">${bonuses.toFixed(2)}</span>
-              </div>
-              <p className="text-xs text-gray-600 dark:text-gray-400">
-                {engagementRate > 8 ? 'High Quality' : engagementRate > 5 ? 'Trending' : 'Standard'}
-              </p>
-            </div>
-
-            <div className="bg-green-50 dark:bg-green-900/20 p-4 rounded-lg border-2 border-green-200 dark:border-green-800">
-              <div className="flex items-center justify-between">
-                <span className="text-black dark:text-white font-medium">Total Payment:</span>
-                <span className="text-3xl font-bold text-green-600 dark:text-green-400">
-                  ${totalPayment.toFixed(2)}
-                </span>
-              </div>
-              <div className="flex justify-between mt-2 text-xs text-gray-600 dark:text-gray-400">
-                <span>CPM: ${(totalPayment / (views/1000)).toFixed(2)}</span>
-                <span>Per Hour: ${(totalPayment / 24).toFixed(2)}</span>
-              </div>
-            </div>
-          </div>
-        </CardContent>
-      </Card>
-    );
+  const handleClaimReward = (reward: Reward) => {
+    setSelectedReward(reward);
+    setShowRewardModal(true);
   };
 
-  const AdvertisingRevenueTracker = () => {
-    const [adRevenue, setAdRevenue] = useState(4967);
-    const [creatorFunds, setCreatorFunds] = useState(8750);
-    const [isTracking, setIsTracking] = useState(true);
-
-    useEffect(() => {
-      if (isTracking) {
-        const interval = setInterval(() => {
-          setAdRevenue(prev => prev + Math.random() * 8);
-          setCreatorFunds(prev => prev + Math.random() * 12);
-        }, 3000);
-        return () => clearInterval(interval);
-      }
-    }, [isTracking]);
-
-    return (
-      <Card className="border border-gray-200 dark:border-gray-800">
-        <CardHeader>
-          <div className="flex items-center justify-between">
-            <CardTitle className="text-black dark:text-white">Ad Revenue & Creator Funds</CardTitle>
-            <div className="flex items-center gap-2">
-              <div className="w-2 h-2 bg-green-500 rounded-full animate-pulse"></div>
-              <span className="text-xs text-green-500">LIVE</span>
-            </div>
-          </div>
-        </CardHeader>
-        <CardContent className="space-y-4">
-          <div className="grid grid-cols-2 gap-4">
-            <div className="text-center">
-              <p className="text-2xl font-bold text-blue-600 dark:text-blue-400">
-                ${adRevenue.toFixed(2)}
-              </p>
-              <p className="text-sm text-gray-600 dark:text-gray-400">Ad Revenue Share</p>
-              <p className="text-xs text-blue-500">65% creator share</p>
-            </div>
-            <div className="text-center">
-              <p className="text-2xl font-bold text-purple-600 dark:text-purple-400">
-                ${creatorFunds.toFixed(2)}
-              </p>
-              <p className="text-sm text-gray-600 dark:text-gray-400">Creator Fund Pools</p>
-              <p className="text-xs text-purple-500">4 active funds</p>
-            </div>
-          </div>
-          
-          <div className="space-y-3 text-sm">
-            <div className="bg-green-50 dark:bg-green-900/20 p-3 rounded-lg">
-              <div className="flex justify-between items-center">
-                <span className="text-green-600 dark:text-green-400 font-medium">Platform Fund</span>
-                <span className="font-bold text-black dark:text-white">$3,250</span>
-              </div>
-              <p className="text-xs text-gray-600 dark:text-gray-400 mt-1">
-                Viral content rewards (&gt;1M views)
-              </p>
-            </div>
-            
-            <div className="bg-blue-50 dark:bg-blue-900/20 p-3 rounded-lg">
-              <div className="flex justify-between items-center">
-                <span className="text-blue-600 dark:text-blue-400 font-medium">Quality Fund</span>
-                <span className="font-bold text-black dark:text-white">$2,150</span>
-              </div>
-              <p className="text-xs text-gray-600 dark:text-gray-400 mt-1">
-                High retention rate bonuses (&gt;80%)
-              </p>
-            </div>
-
-            <div className="bg-yellow-50 dark:bg-yellow-900/20 p-3 rounded-lg">
-              <div className="flex justify-between items-center">
-                <span className="text-yellow-600 dark:text-yellow-400 font-medium">Brand Fund</span>
-                <span className="font-bold text-black dark:text-white">$1,950</span>
-              </div>
-              <p className="text-xs text-gray-600 dark:text-gray-400 mt-1">
-                Fashion brand partnership pool
-              </p>
-            </div>
-
-            <div className="bg-red-50 dark:bg-red-900/20 p-3 rounded-lg">
-              <div className="flex justify-between items-center">
-                <span className="text-red-600 dark:text-red-400 font-medium">Viral Bonus</span>
-                <span className="font-bold text-black dark:text-white">$1,400</span>
-              </div>
-              <p className="text-xs text-gray-600 dark:text-gray-400 mt-1">
-                Trending content multipliers
-              </p>
-            </div>
-          </div>
-
-          <div className="bg-gray-50 dark:bg-gray-900/50 p-3 rounded-lg">
-            <div className="flex justify-between items-center">
-              <span className="text-sm font-medium text-black dark:text-white">Total Available:</span>
-              <span className="text-lg font-bold text-green-600 dark:text-green-400">
-                ${(adRevenue + creatorFunds).toFixed(2)}
-              </span>
-            </div>
-            <p className="text-xs text-gray-600 dark:text-gray-400 mt-1">
-              Updated every 24 hours • Next distribution in 18h 42m
-            </p>
-          </div>
-        </CardContent>
-      </Card>
-    );
+  const confirmClaimReward = () => {
+    if (selectedReward) {
+      toast({
+        title: "Reward Claimed!",
+        description: `You've claimed ${selectedReward.title} worth $${selectedReward.value}`,
+      });
+      setShowRewardModal(false);
+    }
   };
 
-  const CreatorDashboard = () => (
-    <div className="space-y-6">
-      <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-4">
-        <Card className="border border-gray-200 dark:border-gray-800">
-          <CardContent className="p-4">
-            <div className="flex items-center justify-between">
-              <div>
-                <p className="text-sm text-gray-600 dark:text-gray-400">Ad Revenue Share</p>
-                <p className="text-2xl font-bold text-black dark:text-white">$4,967</p>
-                <p className="text-xs text-blue-500">65% creator cut</p>
-              </div>
-              <div className="relative">
-                <DollarSign className="h-8 w-8 text-blue-500" />
-                <div className="absolute -top-1 -right-1 w-3 h-3 bg-blue-500 rounded-full animate-pulse"></div>
-              </div>
-            </div>
-          </CardContent>
-        </Card>
-
-        <Card className="border border-gray-200 dark:border-gray-800">
-          <CardContent className="p-4">
-            <div className="flex items-center justify-between">
-              <div>
-                <p className="text-sm text-gray-600 dark:text-gray-400">Creator Fund Pools</p>
-                <p className="text-2xl font-bold text-black dark:text-white">$8,750</p>
-                <p className="text-xs text-purple-500">4 active funds</p>
-              </div>
-              <Coins className="h-8 w-8 text-purple-500" />
-            </div>
-          </CardContent>
-        </Card>
-
-        <Card className="border border-gray-200 dark:border-gray-800">
-          <CardContent className="p-4">
-            <div className="flex items-center justify-between">
-              <div>
-                <p className="text-sm text-gray-600 dark:text-gray-400">Performance Bonus</p>
-                <p className="text-2xl font-bold text-black dark:text-white">$3,350</p>
-                <p className="text-xs text-yellow-500">Quality + viral</p>
-              </div>
-              <Trophy className="h-8 w-8 text-yellow-500" />
-            </div>
-          </CardContent>
-        </Card>
-
-        <Card className="border border-gray-200 dark:border-gray-800">
-          <CardContent className="p-4">
-            <div className="flex items-center justify-between">
-              <div>
-                <p className="text-sm text-gray-600 dark:text-gray-400">Total Earnings</p>
-                <p className="text-2xl font-bold text-black dark:text-white">$19,392</p>
-                <p className="text-xs text-green-500">Daily total</p>
-              </div>
-              <Wallet className="h-8 w-8 text-green-500" />
-            </div>
-          </CardContent>
-        </Card>
-      </div>
-
-      {/* Creator Posts - YouTube Style Horizontal Grid */}
-      <Card className="border border-gray-200 dark:border-gray-800">
-        <CardHeader>
-          <CardTitle className="text-black dark:text-white">Active Posts Performance</CardTitle>
-        </CardHeader>
-        <CardContent>
-          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-4">
-            {creatorPosts.map((post) => (
-              <div key={post.id} className="bg-gray-50 dark:bg-gray-900 rounded-lg overflow-hidden hover:shadow-lg transition-shadow">
-                {/* Video Thumbnail */}
-                <div className="relative aspect-video bg-gradient-to-br from-purple-400 to-pink-600 flex items-center justify-center">
-                  {post.content.type === 'reel' ? (
-                    <Video size={32} className="text-white" />
-                  ) : (
-                    <Camera size={32} className="text-white" />
-                  )}
-                  
-                  {/* Duration Badge */}
-                  {post.content.duration && (
-                    <div className="absolute bottom-2 right-2 bg-black/80 text-white text-xs px-2 py-1 rounded">
-                      {Math.floor(post.content.duration / 60)}:{(post.content.duration % 60).toString().padStart(2, '0')}
-                    </div>
-                  )}
-                  
-                  {/* Status Badge */}
-                  <div className="absolute top-2 left-2">
-                    <Badge 
-                      variant={post.status === 'trending' ? 'default' : 'secondary'} 
-                      className={`text-xs ${post.status === 'trending' ? 'bg-red-500 text-white animate-pulse' : ''}`}
-                    >
-                      {post.status === 'trending' ? '🔥 TRENDING' : post.status.toUpperCase()}
-                    </Badge>
-                  </div>
-                </div>
-
-                {/* Post Info */}
-                <div className="p-3">
-                  <div className="mb-2">
-                    <h4 className="font-medium text-black dark:text-white text-sm line-clamp-2 mb-1">
-                      {post.content.caption}
-                    </h4>
-                    <p className="text-xs text-gray-600 dark:text-gray-400">{post.creatorName}</p>
-                  </div>
-
-                  <div className="flex items-center justify-between mb-2 text-xs text-gray-600 dark:text-gray-400">
-                    <span>{(post.performance.views / 1000).toFixed(0)}K views</span>
-                    <span>{post.performance.engagementRate}% engagement</span>
-                  </div>
-
-                  {/* Earnings */}
-                  <div className="bg-green-50 dark:bg-green-900/20 p-2 rounded-lg">
-                    <div className="flex justify-between items-center">
-                      <span className="text-xs text-green-600 dark:text-green-400">Total Earned:</span>
-                      <span className="text-sm font-bold text-green-600 dark:text-green-400">
-                        ${post.earnings.totalEarned.toLocaleString()}
-                      </span>
-                    </div>
-                    <div className="text-xs text-gray-600 dark:text-gray-400 mt-1">
-                      ${post.paymentMetrics.hourlyRate}/hr • {post.performance.retention}% retention
-                    </div>
-                  </div>
-
-                  {post.liveTracking.isLive && (
-                    <div className="mt-2 flex items-center gap-1">
-                      <div className="w-2 h-2 bg-red-500 rounded-full animate-pulse"></div>
-                      <span className="text-xs text-red-500">LIVE EARNING</span>
-                    </div>
-                  )}
-                </div>
-              </div>
-              ))}
-            </div>
-          </CardContent>
-        </Card>
-
-      <div className="grid grid-cols-1 lg:grid-cols-2 gap-6">
-        <AdvertisingRevenueTracker />
-        
-        <Card className="border border-gray-200 dark:border-gray-800">
-          <CardHeader>
-            <CardTitle className="text-black dark:text-white">Creator Analytics</CardTitle>
-          </CardHeader>
-          <CardContent>
-            <div className="space-y-4">
-              <div className="grid grid-cols-2 gap-4 text-center">
-                <div className="p-3 bg-blue-50 dark:bg-blue-900/20 rounded-lg">
-                  <p className="text-lg font-bold text-blue-600 dark:text-blue-400">156.2K</p>
-                  <p className="text-xs text-gray-600 dark:text-gray-400">Total Views Today</p>
-                </div>
-                <div className="p-3 bg-green-50 dark:bg-green-900/20 rounded-lg">
-                  <p className="text-lg font-bold text-green-600 dark:text-green-400">$1,847</p>
-                  <p className="text-xs text-gray-600 dark:text-gray-400">Total Earnings Today</p>
-                </div>
-              </div>
-              
-              <div className="space-y-2">
-                <div className="flex justify-between items-center">
-                  <span className="text-sm text-black dark:text-white">Engagement Rate</span>
-                  <span className="text-sm font-medium text-black dark:text-white">8.4%</span>
-                </div>
-                <div className="w-full bg-gray-200 dark:bg-gray-700 rounded-full h-2">
-                  <div className="bg-purple-500 h-2 rounded-full" style={{ width: '84%' }}></div>
-                </div>
-              </div>
-              
-              <div className="space-y-2">
-                <div className="flex justify-between items-center">
-                  <span className="text-sm text-black dark:text-white">Watch Time</span>
-                  <span className="text-sm font-medium text-black dark:text-white">76%</span>
-                </div>
-                <div className="w-full bg-gray-200 dark:bg-gray-700 rounded-full h-2">
-                  <div className="bg-yellow-500 h-2 rounded-full" style={{ width: '76%' }}></div>
-                </div>
-              </div>
-            </div>
-          </CardContent>
-        </Card>
-      </div>
-    </div>
-  );
-
-  const PaymentTierDisplay = () => (
-    <div className="space-y-6">
-      <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-4">
-        {paymentTiers.map((tier, index) => (
-          <Card key={tier.tier} className={`border-2 ${index === 1 ? 'border-blue-500 bg-blue-50 dark:bg-blue-900/20' : 'border-gray-200 dark:border-gray-800'}`}>
-            <CardHeader>
-              <div className="flex items-center justify-between">
-                <CardTitle className="text-lg text-black dark:text-white">{tier.tier}</CardTitle>
-                {index === 1 && <Badge className="bg-blue-500 text-white">Popular</Badge>}
-              </div>
-              <p className="text-sm text-gray-600 dark:text-gray-400">
-                {tier.minFollowers.toLocaleString()} - {tier.maxFollowers.toLocaleString()} followers
-              </p>
-            </CardHeader>
-            <CardContent className="space-y-4">
-              <div>
-                <p className="font-medium text-black dark:text-white mb-2">Base Rates</p>
-                <div className="space-y-1 text-sm">
-                  <div className="flex justify-between">
-                    <span className="text-gray-600 dark:text-gray-400">Per 1K Views:</span>
-                    <span className="text-black dark:text-white">${tier.viewsPayment.perThousandViews}</span>
-                  </div>
-                  <div className="flex justify-between">
-                    <span className="text-gray-600 dark:text-gray-400">Viral Multiplier:</span>
-                    <span className="text-black dark:text-white">{tier.viewsPayment.viralMultiplier}x</span>
-                  </div>
-                  <div className="flex justify-between">
-                    <span className="text-gray-600 dark:text-gray-400">Per Like:</span>
-                    <span className="text-black dark:text-white">${tier.engagementPayment.perLike}</span>
-                  </div>
-                  <div className="flex justify-between">
-                    <span className="text-gray-600 dark:text-gray-400">Per Comment:</span>
-                    <span className="text-black dark:text-white">${tier.engagementPayment.perComment}</span>
-                  </div>
-                </div>
-              </div>
-
-              <div>
-                <p className="font-medium text-black dark:text-white mb-2">Performance Bonuses</p>
-                <div className="space-y-1 text-sm">
-                  <div className="flex justify-between">
-                    <span className="text-gray-600 dark:text-gray-400">Trending:</span>
-                    <span className="text-green-500">${tier.performanceBonuses.trendingBonus}</span>
-                  </div>
-                  <div className="flex justify-between">
-                    <span className="text-gray-600 dark:text-gray-400">Quality Score:</span>
-                    <span className="text-green-500">{tier.performanceBonuses.qualityScore}x</span>
-                  </div>
-                  <div className="flex justify-between">
-                    <span className="text-gray-600 dark:text-gray-400">Consistency:</span>
-                    <span className="text-green-500">${tier.performanceBonuses.consistencyBonus}</span>
-                  </div>
-                </div>
-              </div>
-
-              <div>
-                <p className="font-medium text-black dark:text-white mb-2">Premium Perks</p>
-                <div className="space-y-1">
-                  {tier.premiumPerks.map((perk) => (
-                    <div key={perk} className="flex items-center gap-2">
-                      <CheckCircle size={12} className="text-green-500" />
-                      <span className="text-xs text-gray-600 dark:text-gray-400">{perk}</span>
-                    </div>
-                  ))}
-                </div>
-              </div>
-            </CardContent>
-          </Card>
-        ))}
-      </div>
-    </div>
-  );
-
-  const RevenueStreamDisplay = () => (
-    <div className="space-y-6">
-      <div className="grid grid-cols-1 lg:grid-cols-2 gap-6">
-        <Card className="border border-gray-200 dark:border-gray-800">
-          <CardHeader>
-            <CardTitle className="text-black dark:text-white">Monthly Revenue Distribution</CardTitle>
-          </CardHeader>
-          <CardContent>
-            <div className="space-y-4">
-              {revenueStreams.map((stream) => (
-                <div key={stream.name} className="space-y-2">
-                  <div className="flex items-center justify-between">
-                    <span className="text-sm font-medium text-black dark:text-white">{stream.name}</span>
-                    <span className="text-sm text-gray-600 dark:text-gray-400">{stream.revenueShare}% to creators</span>
-                  </div>
-                  <div className="w-full bg-gray-200 dark:bg-gray-700 rounded-full h-2">
-                    <div 
-                      className="bg-blue-500 h-2 rounded-full transition-all duration-500"
-                      style={{ width: `${(stream.monthlyRevenue / 2400000) * 100}%` }}
-                    />
-                  </div>
-                  <div className="flex items-center justify-between text-xs">
-                    <span className="text-gray-600 dark:text-gray-400">${stream.monthlyRevenue.toLocaleString()} total</span>
-                    <span className="text-green-500 font-medium">${stream.creatorPayout.toLocaleString()} to creators</span>
-                  </div>
-                </div>
-              ))}
-            </div>
-          </CardContent>
-        </Card>
-
-        <Card className="border border-gray-200 dark:border-gray-800">
-          <CardHeader>
-            <CardTitle className="text-black dark:text-white">Creator Payout Summary</CardTitle>
-          </CardHeader>
-          <CardContent>
-            <div className="space-y-4">
-              <div className="text-center p-6 bg-green-50 dark:bg-green-900/20 rounded-lg">
-                <p className="text-sm text-gray-600 dark:text-gray-400">Total Monthly Creator Payments</p>
-                <p className="text-3xl font-bold text-green-600 dark:text-green-400">
-                  ${revenueStreams.reduce((sum, stream) => sum + stream.creatorPayout, 0).toLocaleString()}
-                </p>
-                <p className="text-xs text-gray-600 dark:text-gray-400 mt-2">
-                  Average: ${Math.round(revenueStreams.reduce((sum, stream) => sum + stream.creatorPayout, 0) / revenueStreams.length).toLocaleString()} per stream
-                </p>
-              </div>
-
-              <div className="space-y-3">
-                <h4 className="font-medium text-black dark:text-white">Payment Benefits</h4>
-                <div className="space-y-2">
-                  <div className="flex items-center gap-2">
-                    <CheckCircle size={16} className="text-green-500" />
-                    <span className="text-sm text-gray-700 dark:text-gray-300">Instant payments upon content approval</span>
-                  </div>
-                  <div className="flex items-center gap-2">
-                    <CheckCircle size={16} className="text-green-500" />
-                    <span className="text-sm text-gray-700 dark:text-gray-300">Performance bonuses up to 4x base rate</span>
-                  </div>
-                  <div className="flex items-center gap-2">
-                    <CheckCircle size={16} className="text-green-500" />
-                    <span className="text-sm text-gray-700 dark:text-gray-300">Multiple revenue streams per post</span>
-                  </div>
-                  <div className="flex items-center gap-2">
-                    <CheckCircle size={16} className="text-green-500" />
-                    <span className="text-sm text-gray-700 dark:text-gray-300">No minimum payout threshold</span>
-                  </div>
-                </div>
-              </div>
-            </div>
-          </CardContent>
-        </Card>
-      </div>
-    </div>
-  );
+  const filteredCreators = creators.filter(creator => {
+    const matchesSearch = creator.name.toLowerCase().includes(searchTerm.toLowerCase()) ||
+                         creator.username.toLowerCase().includes(searchTerm.toLowerCase());
+    const matchesTier = filterTier === 'all' || creator.tier === filterTier;
+    return matchesSearch && matchesTier;
+  });
 
   return (
-    <div className="min-h-screen bg-white dark:bg-black">
-      <div className="container mx-auto px-4 py-8">
-        <div className="mb-8">
-          <h1 className="text-4xl font-bold text-black dark:text-white mb-4">Creator Rewards Platform</h1>
-          <p className="text-gray-600 dark:text-gray-400 text-lg">
-            Revolutionary payment system that pays fashion and beauty creators for every post
-          </p>
+    <div className="min-h-screen bg-black text-white">
+      {/* LAPERSONA Header */}
+      <div className="border-b border-gray-800 bg-gradient-to-r from-purple-900/30 to-pink-900/30">
+        <div className="max-w-7xl mx-auto px-4 py-8">
+          <div className="flex items-center justify-between">
+            <div>
+              <h1 className="text-4xl font-bold bg-gradient-to-r from-purple-400 to-pink-400 bg-clip-text text-transparent">
+                LAPERSONA Creator Rewards
+              </h1>
+              <p className="text-gray-400 text-lg mt-2">
+                Earn, level up, and unlock exclusive rewards for your creative content
+              </p>
+            </div>
+            <div className="flex items-center gap-4">
+              <Badge className="bg-green-500/20 text-green-400 px-4 py-2">
+                <DollarSign className="h-4 w-4 mr-2" />
+                ${platformStats.totalPaidOut.toLocaleString()} Paid Out
+              </Badge>
+              <Badge className="bg-purple-500/20 text-purple-400 px-4 py-2">
+                <Users className="h-4 w-4 mr-2" />
+                {platformStats.totalCreators.toLocaleString()} Creators
+              </Badge>
+            </div>
+          </div>
         </div>
+      </div>
 
-        <Tabs value={activeTab} onValueChange={setActiveTab} className="space-y-6">
-          <TabsList className="grid w-full grid-cols-5 bg-gray-100 dark:bg-gray-900">
-            <TabsTrigger value="dashboard" className="text-black dark:text-white data-[state=active]:bg-black data-[state=active]:text-white dark:data-[state=active]:bg-white dark:data-[state=active]:text-black">
+      <div className="max-w-7xl mx-auto px-4 py-8">
+        <Tabs defaultValue="dashboard" className="space-y-8">
+          {/* Enhanced Navigation */}
+          <TabsList className="grid w-full grid-cols-8 bg-gray-900/50 border border-gray-800 rounded-xl p-2">
+            <TabsTrigger value="dashboard" className="data-[state=active]:bg-purple-600 data-[state=active]:text-white">
+              <BarChart3 className="h-4 w-4 mr-2" />
               Dashboard
             </TabsTrigger>
-            <TabsTrigger value="calculator" className="text-black dark:text-white data-[state=active]:bg-black data-[state=active]:text-white dark:data-[state=active]:bg-white dark:data-[state=active]:text-black">
-              Calculator
+            <TabsTrigger value="earnings" className="data-[state=active]:bg-purple-600 data-[state=active]:text-white">
+              <DollarSign className="h-4 w-4 mr-2" />
+              Earnings
             </TabsTrigger>
-            <TabsTrigger value="funds" className="text-black dark:text-white data-[state=active]:bg-black data-[state=active]:text-white dark:data-[state=active]:bg-white dark:data-[state=active]:text-black">
-              Creator Funds
+            <TabsTrigger value="rewards" className="data-[state=active]:bg-purple-600 data-[state=active]:text-white">
+              <Gift className="h-4 w-4 mr-2" />
+              Rewards
             </TabsTrigger>
-            <TabsTrigger value="tiers" className="text-black dark:text-white data-[state=active]:bg-black data-[state=active]:text-white dark:data-[state=active]:bg-white dark:data-[state=active]:text-black">
-              Payment Tiers
+            <TabsTrigger value="challenges" className="data-[state=active]:bg-purple-600 data-[state=active]:text-white">
+              <Target className="h-4 w-4 mr-2" />
+              Challenges
             </TabsTrigger>
-            <TabsTrigger value="revenue" className="text-black dark:text-white data-[state=active]:bg-black data-[state=active]:text-white dark:data-[state=active]:bg-white dark:data-[state=active]:text-black">
-              Revenue Streams
+            <TabsTrigger value="achievements" className="data-[state=active]:bg-purple-600 data-[state=active]:text-white">
+              <Trophy className="h-4 w-4 mr-2" />
+              Achievements
+            </TabsTrigger>
+            <TabsTrigger value="leaderboard" className="data-[state=active]:bg-purple-600 data-[state=active]:text-white">
+              <Crown className="h-4 w-4 mr-2" />
+              Leaderboard
+            </TabsTrigger>
+            <TabsTrigger value="payouts" className="data-[state=active]:bg-purple-600 data-[state=active]:text-white">
+              <CreditCard className="h-4 w-4 mr-2" />
+              Payouts
+            </TabsTrigger>
+            <TabsTrigger value="analytics" className="data-[state=active]:bg-purple-600 data-[state=active]:text-white">
+              <Activity className="h-4 w-4 mr-2" />
+              Analytics
             </TabsTrigger>
           </TabsList>
 
-          <TabsContent value="dashboard">
-            <CreatorDashboard />
-          </TabsContent>
-
-          <TabsContent value="calculator">
-            <CreatorPaymentCalculator />
-          </TabsContent>
-
-          <TabsContent value="funds">
-            <div className="space-y-6">
-              <div className="grid grid-cols-1 lg:grid-cols-4 gap-4">
-                {[
-                  {
-                    name: 'Platform Creator Fund',
-                    description: 'TikTok Creator Fund equivalent - viral content rewards',
-                    totalPool: 250000,
-                    activeCreators: 847,
-                    criteria: 'Viral content (>1M views)',
-                    payout: '$2.50 per 1K views'
-                  },
-                  {
-                    name: 'Quality Content Fund',
-                    description: 'Instagram Reels Play Bonus - high retention rewards',
-                    totalPool: 180000,
-                    activeCreators: 523,
-                    criteria: 'High retention (>80%)',
-                    payout: '$1.50-$5.00 per 1K views'
-                  },
-                  {
-                    name: 'Brand Partnership Fund',
-                    description: 'Brand-sponsored creator rewards for fashion content',
-                    totalPool: 320000,
-                    activeCreators: 342,
-                    criteria: 'Fashion/beauty content',
-                    payout: '$3.00-$8.00 per 1K views'
-                  },
-                  {
-                    name: 'Viral Spotlight Fund',
-                    description: 'Snapchat Spotlight style rewards for trending content',
-                    totalPool: 150000,
-                    activeCreators: 128,
-                    criteria: 'Trending fashion content',
-                    payout: 'Up to $25,000 for viral hits'
-                  }
-                ].map((fund, index) => (
-                  <Card key={index} className="border border-gray-200 dark:border-gray-800">
-                    <CardContent className="p-4">
-                      <div className="text-center">
-                        <h3 className="font-bold text-black dark:text-white text-sm mb-2">{fund.name}</h3>
-                        <p className="text-2xl font-bold text-green-600 dark:text-green-400">
-                          ${fund.totalPool.toLocaleString()}
-                        </p>
-                        <p className="text-xs text-gray-600 dark:text-gray-400">Total Pool</p>
-                        <p className="text-sm font-medium text-black dark:text-white mt-2">
-                          {fund.activeCreators} Active Creators
-                        </p>
-                        <p className="text-xs text-gray-600 dark:text-gray-400 mt-2">
-                          {fund.criteria}
-                        </p>
-                        <p className="text-xs font-medium text-blue-600 dark:text-blue-400 mt-1">
-                          {fund.payout}
-                        </p>
+          {/* Dashboard Tab */}
+          <TabsContent value="dashboard" className="space-y-8">
+            {/* Platform Overview Stats */}
+            <div className="grid grid-cols-1 md:grid-cols-4 gap-6">
+              <Card className="bg-gradient-to-r from-green-900/50 to-green-800/50 border-green-500/30">
+                <CardContent className="p-6">
+                  <div className="flex items-center justify-between">
+                    <div>
+                      <p className="text-green-300 text-sm font-medium">Total Paid Out</p>
+                      <p className="text-3xl font-bold text-white">${(platformStats.totalPaidOut / 1000000).toFixed(1)}M</p>
+                      <div className="flex items-center mt-2">
+                        <TrendingUp className="h-3 w-3 text-green-400 mr-1" />
+                        <span className="text-xs text-green-400">+24% this month</span>
                       </div>
-                    </CardContent>
-                  </Card>
-                ))}
-              </div>
-
-              <Card className="border border-gray-200 dark:border-gray-800">
-                <CardHeader>
-                  <CardTitle className="text-black dark:text-white">Creator Fund Application</CardTitle>
-                  <p className="text-gray-600 dark:text-gray-400">Apply to multiple creator funds simultaneously</p>
-                </CardHeader>
-                <CardContent className="space-y-6">
-                  <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
-                    <div>
-                      <Label className="text-black dark:text-white">Creator Handle</Label>
-                      <Input
-                        placeholder="@fashioninfluencer"
-                        className="mt-2 border-gray-300 dark:border-gray-600 bg-white dark:bg-black text-black dark:text-white"
-                      />
                     </div>
-                    <div>
-                      <Label className="text-black dark:text-white">Average Monthly Views</Label>
-                      <Input
-                        type="number"
-                        placeholder="2500000"
-                        className="mt-2 border-gray-300 dark:border-gray-600 bg-white dark:bg-black text-black dark:text-white"
-                      />
-                    </div>
+                    <DollarSign className="h-10 w-10 text-green-400" />
                   </div>
+                </CardContent>
+              </Card>
 
-                  <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
+              <Card className="bg-gradient-to-r from-blue-900/50 to-blue-800/50 border-blue-500/30">
+                <CardContent className="p-6">
+                  <div className="flex items-center justify-between">
                     <div>
-                      <Label className="text-black dark:text-white">Content Category</Label>
-                      <Select>
-                        <SelectTrigger className="mt-2 border-gray-300 dark:border-gray-600 bg-white dark:bg-black text-black dark:text-white">
-                          <SelectValue placeholder="Select category" />
-                        </SelectTrigger>
-                        <SelectContent className="bg-white dark:bg-black border border-gray-200 dark:border-gray-800">
-                          <SelectItem value="fashion">Fashion & Style</SelectItem>
-                          <SelectItem value="beauty">Beauty & Makeup</SelectItem>
-                          <SelectItem value="lifestyle">Lifestyle</SelectItem>
-                          <SelectItem value="luxury">Luxury Fashion</SelectItem>
-                        </SelectContent>
-                      </Select>
+                      <p className="text-blue-300 text-sm font-medium">Active Creators</p>
+                      <p className="text-3xl font-bold text-white">{(platformStats.totalCreators / 1000).toFixed(1)}K</p>
+                      <div className="flex items-center mt-2">
+                        <Users className="h-3 w-3 text-blue-400 mr-1" />
+                        <span className="text-xs text-blue-400">Growing daily</span>
+                      </div>
                     </div>
+                    <Users className="h-10 w-10 text-blue-400" />
+                  </div>
+                </CardContent>
+              </Card>
+
+              <Card className="bg-gradient-to-r from-purple-900/50 to-purple-800/50 border-purple-500/30">
+                <CardContent className="p-6">
+                  <div className="flex items-center justify-between">
                     <div>
-                      <Label className="text-black dark:text-white">Engagement Rate</Label>
-                      <Input
-                        type="number"
-                        placeholder="8.5"
-                        className="mt-2 border-gray-300 dark:border-gray-600 bg-white dark:bg-black text-black dark:text-white"
-                      />
+                      <p className="text-purple-300 text-sm font-medium">Avg Earnings</p>
+                      <p className="text-3xl font-bold text-white">${platformStats.averageEarnings.toLocaleString()}</p>
+                      <div className="flex items-center mt-2">
+                        <ArrowUp className="h-3 w-3 text-purple-400 mr-1" />
+                        <span className="text-xs text-purple-400">Per creator/month</span>
+                      </div>
                     </div>
+                    <BarChart3 className="h-10 w-10 text-purple-400" />
                   </div>
+                </CardContent>
+              </Card>
 
-                  <div className="bg-green-50 dark:bg-green-900/20 p-4 rounded-lg">
-                    <h4 className="font-medium text-green-600 dark:text-green-400 mb-3">Potential Monthly Earnings</h4>
-                    <div className="grid grid-cols-2 gap-4 text-sm">
-                      <div>
-                        <span className="text-gray-600 dark:text-gray-400">Platform Fund:</span>
-                        <span className="font-bold text-black dark:text-white ml-2">$6,250</span>
-                      </div>
-                      <div>
-                        <span className="text-gray-600 dark:text-gray-400">Quality Fund:</span>
-                        <span className="font-bold text-black dark:text-white ml-2">$12,500</span>
-                      </div>
-                      <div>
-                        <span className="text-gray-600 dark:text-gray-400">Brand Fund:</span>
-                        <span className="font-bold text-black dark:text-white ml-2">$20,000</span>
-                      </div>
-                      <div>
-                        <span className="text-gray-600 dark:text-gray-400">Spotlight Fund:</span>
-                        <span className="font-bold text-black dark:text-white ml-2">$25,000</span>
+              <Card className="bg-gradient-to-r from-pink-900/50 to-pink-800/50 border-pink-500/30">
+                <CardContent className="p-6">
+                  <div className="flex items-center justify-between">
+                    <div>
+                      <p className="text-pink-300 text-sm font-medium">Rewards Given</p>
+                      <p className="text-3xl font-bold text-white">{(platformStats.rewardsDistributed / 1000).toFixed(0)}K</p>
+                      <div className="flex items-center mt-2">
+                        <Gift className="h-3 w-3 text-pink-400 mr-1" />
+                        <span className="text-xs text-pink-400">This month</span>
                       </div>
                     </div>
-                    <div className="mt-3 pt-3 border-t border-green-200 dark:border-green-800">
-                      <div className="flex justify-between">
-                        <span className="font-medium text-green-600 dark:text-green-400">Total Potential:</span>
-                        <span className="text-xl font-bold text-green-600 dark:text-green-400">$63,750/month</span>
-                      </div>
-                    </div>
+                    <Gift className="h-10 w-10 text-pink-400" />
                   </div>
-
-                  <Button className="w-full bg-black text-white dark:bg-white dark:text-black hover:bg-gray-800 dark:hover:bg-gray-200">
-                    Apply to All Eligible Funds
-                  </Button>
                 </CardContent>
               </Card>
             </div>
-          </TabsContent>
 
-          <TabsContent value="tiers">
-            <PaymentTierDisplay />
-          </TabsContent>
-
-          <TabsContent value="revenue">
-            <RevenueStreamDisplay />
-          </TabsContent>
-
-          <TabsContent value="apply" className="space-y-6">
-            <Card className="max-w-2xl mx-auto border border-gray-200 dark:border-gray-800">
+            {/* Reward Tiers Overview */}
+            <Card className="bg-gray-900/50 border-gray-800">
               <CardHeader>
-                <CardTitle className="text-black dark:text-white">Apply to Creator Rewards Program</CardTitle>
+                <CardTitle className="text-white flex items-center">
+                  <Crown className="h-6 w-6 mr-2 text-yellow-400" />
+                  Creator Reward Tiers
+                </CardTitle>
+                <CardDescription className="text-gray-400">
+                  Unlock higher earnings and exclusive perks as you grow your following
+                </CardDescription>
               </CardHeader>
               <CardContent className="space-y-6">
-                <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
-                  <div>
-                    <Label className="text-black dark:text-white">Instagram Handle</Label>
-                    <Input
-                      placeholder="@yourusername"
-                      className="mt-2 border-gray-300 dark:border-gray-600 bg-white dark:bg-black text-black dark:text-white"
-                    />
+                <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+                  {rewardTiers.slice(0, 3).map((tier) => (
+                    <Card key={tier.name} className={`bg-gradient-to-r ${tier.color} border-0 text-white`}>
+                      <CardContent className="p-6">
+                        <div className="flex items-center justify-between mb-4">
+                          <div>
+                            <h3 className="text-xl font-bold">{tier.name}</h3>
+                            <p className="text-white/80 text-sm">
+                              {tier.minFollowers.toLocaleString()} - {tier.maxFollowers.toLocaleString()} followers
+                            </p>
+                          </div>
+                          <div className="text-3xl">{tier.icon}</div>
+                        </div>
+                        
+                        <div className="space-y-3">
+                          <div className="flex justify-between">
+                            <span className="text-white/80">Base Rate</span>
+                            <span className="font-bold">${tier.baseRate}/1K views</span>
+                          </div>
+                          <div className="flex justify-between">
+                            <span className="text-white/80">Bonus Multiplier</span>
+                            <span className="font-bold">{tier.bonusMultiplier}x</span>
+                          </div>
+                        </div>
+
+                        <div className="mt-4">
+                          <h4 className="font-semibold mb-2">Perks:</h4>
+                          <ul className="space-y-1 text-sm text-white/90">
+                            {tier.perks.slice(0, 2).map((perk, index) => (
+                              <li key={index} className="flex items-center">
+                                <CheckCircle className="h-3 w-3 mr-2 flex-shrink-0" />
+                                {perk}
+                              </li>
+                            ))}
+                          </ul>
+                        </div>
+                      </CardContent>
+                    </Card>
+                  ))}
+                </div>
+              </CardContent>
+            </Card>
+
+            {/* Top Performers */}
+            <Card className="bg-gray-900/50 border-gray-800">
+              <CardHeader>
+                <CardTitle className="text-white flex items-center">
+                  <Trophy className="h-6 w-6 mr-2 text-yellow-400" />
+                  Top Performing Creators
+                </CardTitle>
+              </CardHeader>
+              <CardContent>
+                <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
+                  {creators.slice(0, 3).map((creator, index) => (
+                    <Card key={creator.id} className="bg-gray-800/50 border-gray-700 hover:border-purple-500/50 transition-all duration-300">
+                      <CardContent className="p-6">
+                        <div className="flex items-center gap-4 mb-4">
+                          <div className="relative">
+                            <img 
+                              src={creator.profileImage} 
+                              alt={creator.name}
+                              className="w-16 h-16 rounded-full object-cover"
+                            />
+                            <div className={`absolute -top-2 -right-2 w-8 h-8 rounded-full flex items-center justify-center text-white font-bold ${
+                              index === 0 ? 'bg-yellow-500' :
+                              index === 1 ? 'bg-gray-400' : 'bg-amber-600'
+                            }`}>
+                              {index + 1}
+                            </div>
+                          </div>
+                          <div>
+                            <h3 className="text-white font-semibold">{creator.name}</h3>
+                            <p className="text-purple-400 text-sm">{creator.username}</p>
+                            <Badge className={`text-xs ${
+                              creator.tier === 'mega' ? 'bg-yellow-500/20 text-yellow-400' :
+                              creator.tier === 'macro' ? 'bg-purple-500/20 text-purple-400' :
+                              'bg-blue-500/20 text-blue-400'
+                            }`}>
+                              {creator.tier.charAt(0).toUpperCase() + creator.tier.slice(1)}
+                            </Badge>
+                          </div>
+                        </div>
+
+                        <div className="space-y-2 text-sm">
+                          <div className="flex justify-between">
+                            <span className="text-gray-400">Monthly Earnings</span>
+                            <span className="text-green-400 font-semibold">${creator.monthlyEarnings.toLocaleString()}</span>
+                          </div>
+                          <div className="flex justify-between">
+                            <span className="text-gray-400">Performance Score</span>
+                            <span className="text-white font-semibold">{creator.performanceScore}%</span>
+                          </div>
+                          <div className="flex justify-between">
+                            <span className="text-gray-400">Streak</span>
+                            <span className="text-orange-400 font-semibold">{creator.streakDays} days</span>
+                          </div>
+                        </div>
+
+                        <div className="mt-4">
+                          <div className="flex items-center justify-between text-sm mb-2">
+                            <span className="text-gray-400">Level {creator.level}</span>
+                            <span className="text-gray-400">{creator.xp}/{creator.nextLevelXp} XP</span>
+                          </div>
+                          <Progress value={(creator.xp / creator.nextLevelXp) * 100} className="h-2" />
+                        </div>
+                      </CardContent>
+                    </Card>
+                  ))}
+                </div>
+              </CardContent>
+            </Card>
+          </TabsContent>
+
+          {/* Earnings Tab */}
+          <TabsContent value="earnings" className="space-y-6">
+            <Card className="bg-gradient-to-r from-green-900/50 to-emerald-900/50 border-green-500/30">
+              <CardHeader>
+                <CardTitle className="text-white flex items-center text-2xl">
+                  <DollarSign className="h-8 w-8 mr-3 text-green-400" />
+                  Earnings Overview
+                </CardTitle>
+                <CardDescription className="text-green-200 text-lg">
+                  Track your revenue streams and performance metrics
+                </CardDescription>
+              </CardHeader>
+              <CardContent className="space-y-6">
+                <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
+                  <div className="bg-black/30 rounded-lg p-6 text-center">
+                    <div className="text-4xl font-bold text-green-400 mb-2">
+                      ${creators.reduce((sum, creator) => sum + creator.totalEarnings, 0).toLocaleString()}
+                    </div>
+                    <div className="text-green-300 text-sm">Total Lifetime Earnings</div>
                   </div>
-                  <div>
-                    <Label className="text-black dark:text-white">Follower Count</Label>
-                    <Input
-                      type="number"
-                      placeholder="50000"
-                      className="mt-2 border-gray-300 dark:border-gray-600 bg-white dark:bg-black text-black dark:text-white"
-                    />
+                  <div className="bg-black/30 rounded-lg p-6 text-center">
+                    <div className="text-4xl font-bold text-blue-400 mb-2">
+                      ${creators.reduce((sum, creator) => sum + creator.monthlyEarnings, 0).toLocaleString()}
+                    </div>
+                    <div className="text-green-300 text-sm">This Month</div>
+                  </div>
+                  <div className="bg-black/30 rounded-lg p-6 text-center">
+                    <div className="text-4xl font-bold text-purple-400 mb-2">
+                      ${Math.floor(creators.reduce((sum, creator) => sum + creator.monthlyEarnings, 0) / 30).toLocaleString()}
+                    </div>
+                    <div className="text-green-300 text-sm">Daily Average</div>
                   </div>
                 </div>
 
-                <div>
-                  <Label className="text-black dark:text-white">Content Category</Label>
-                  <Select>
-                    <SelectTrigger className="mt-2 border-gray-300 dark:border-gray-600 bg-white dark:bg-black text-black dark:text-white">
-                      <SelectValue placeholder="Select your niche" />
-                    </SelectTrigger>
-                    <SelectContent className="bg-white dark:bg-black border border-gray-200 dark:border-gray-800">
-                      <SelectItem value="beauty">Beauty & Makeup</SelectItem>
-                      <SelectItem value="fashion">Fashion & Style</SelectItem>
-                      <SelectItem value="lifestyle">Lifestyle</SelectItem>
-                      <SelectItem value="fitness">Fitness & Wellness</SelectItem>
-                    </SelectContent>
-                  </Select>
+                {/* Earnings Breakdown */}
+                <div className="grid grid-cols-1 lg:grid-cols-2 gap-6">
+                  <Card className="bg-gray-800/50 border-gray-700">
+                    <CardHeader>
+                      <CardTitle className="text-white">Revenue Streams</CardTitle>
+                    </CardHeader>
+                    <CardContent className="space-y-4">
+                      {[
+                        { name: 'Content Views', percentage: 45, amount: 18500, color: 'bg-blue-500' },
+                        { name: 'Engagement Bonus', percentage: 25, amount: 10200, color: 'bg-purple-500' },
+                        { name: 'Challenge Rewards', percentage: 15, amount: 6150, color: 'bg-green-500' },
+                        { name: 'Achievement Bonuses', percentage: 10, amount: 4100, color: 'bg-yellow-500' },
+                        { name: 'Special Rewards', percentage: 5, amount: 2050, color: 'bg-pink-500' }
+                      ].map((stream) => (
+                        <div key={stream.name} className="space-y-2">
+                          <div className="flex justify-between text-sm">
+                            <span className="text-gray-300">{stream.name}</span>
+                            <span className="text-white font-semibold">${stream.amount.toLocaleString()}</span>
+                          </div>
+                          <div className="w-full bg-gray-700 rounded-full h-2">
+                            <div 
+                              className={`${stream.color} h-2 rounded-full transition-all duration-500`}
+                              style={{ width: `${stream.percentage}%` }}
+                            />
+                          </div>
+                        </div>
+                      ))}
+                    </CardContent>
+                  </Card>
+
+                  <Card className="bg-gray-800/50 border-gray-700">
+                    <CardHeader>
+                      <CardTitle className="text-white">Recent Earnings</CardTitle>
+                    </CardHeader>
+                    <CardContent className="space-y-4">
+                      {creators[0].recentActivity.map((activity) => (
+                        <div key={activity.id} className="flex items-center justify-between p-3 bg-gray-700/50 rounded-lg">
+                          <div className="flex items-center gap-3">
+                            <div className={`w-10 h-10 rounded-full flex items-center justify-center ${
+                              activity.type === 'post' ? 'bg-blue-500/20 text-blue-400' :
+                              activity.type === 'milestone' ? 'bg-yellow-500/20 text-yellow-400' :
+                              'bg-green-500/20 text-green-400'
+                            }`}>
+                              {activity.type === 'post' ? <Eye className="h-5 w-5" /> :
+                               activity.type === 'milestone' ? <Trophy className="h-5 w-5" /> :
+                               <Gift className="h-5 w-5" />}
+                            </div>
+                            <div>
+                              <p className="text-white font-medium">{activity.description}</p>
+                              <p className="text-gray-400 text-sm">
+                                {new Date(activity.timestamp).toLocaleDateString()}
+                              </p>
+                            </div>
+                          </div>
+                          <div className="text-green-400 font-bold">
+                            +${activity.earnings.toLocaleString()}
+                          </div>
+                        </div>
+                      ))}
+                    </CardContent>
+                  </Card>
+                </div>
+              </CardContent>
+            </Card>
+          </TabsContent>
+
+          {/* Rewards Tab */}
+          <TabsContent value="rewards" className="space-y-6">
+            <Card className="bg-gradient-to-r from-amber-900/50 to-orange-900/50 border-amber-500/30">
+              <CardHeader>
+                <CardTitle className="text-white flex items-center text-2xl">
+                  <Gift className="h-8 w-8 mr-3 text-amber-400" />
+                  Available Rewards
+                </CardTitle>
+                <CardDescription className="text-amber-200 text-lg">
+                  Claim your earned rewards and unlock exclusive benefits
+                </CardDescription>
+              </CardHeader>
+              <CardContent className="space-y-6">
+                <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+                  {creators.flatMap(creator => creator.rewards).map((reward) => (
+                    <Card key={reward.id} className={`border-gray-700 transition-all duration-300 hover:scale-105 ${
+                      reward.status === 'available' ? 'bg-gray-800/50 hover:border-amber-500/50' :
+                      reward.status === 'claimed' ? 'bg-green-900/30 border-green-500/30' :
+                      'bg-gray-900/80 border-gray-600/30'
+                    }`}>
+                      <CardContent className="p-6">
+                        <div className="flex items-start justify-between mb-4">
+                          <div className="flex items-center gap-3">
+                            <div className={`w-12 h-12 rounded-xl flex items-center justify-center ${
+                              reward.type === 'cash' ? 'bg-green-500/20 text-green-400' :
+                              reward.type === 'experience' ? 'bg-purple-500/20 text-purple-400' :
+                              reward.type === 'gift' ? 'bg-pink-500/20 text-pink-400' :
+                              'bg-blue-500/20 text-blue-400'
+                            }`}>
+                              {reward.type === 'cash' ? <DollarSign className="h-6 w-6" /> :
+                               reward.type === 'experience' ? <Zap className="h-6 w-6" /> :
+                               reward.type === 'gift' ? <Gift className="h-6 w-6" /> :
+                               <Star className="h-6 w-6" />}
+                            </div>
+                            <div>
+                              <h3 className="text-white font-semibold">{reward.title}</h3>
+                              <Badge className={`text-xs ${
+                                reward.category === 'performance' ? 'bg-blue-500/20 text-blue-400' :
+                                reward.category === 'special' ? 'bg-purple-500/20 text-purple-400' :
+                                'bg-green-500/20 text-green-400'
+                              }`}>
+                                {reward.category}
+                              </Badge>
+                            </div>
+                          </div>
+                          {reward.value > 0 && (
+                            <div className="text-green-400 font-bold text-lg">
+                              ${reward.value}
+                            </div>
+                          )}
+                        </div>
+
+                        <p className="text-gray-300 text-sm mb-4 leading-relaxed">
+                          {reward.description}
+                        </p>
+
+                        {reward.expiresAt && (
+                          <div className="flex items-center gap-2 mb-4 text-orange-400 text-sm">
+                            <Clock className="h-4 w-4" />
+                            Expires: {new Date(reward.expiresAt).toLocaleDateString()}
+                          </div>
+                        )}
+
+                        <Button
+                          onClick={() => handleClaimReward(reward)}
+                          disabled={reward.status !== 'available'}
+                          className={`w-full ${
+                            reward.status === 'available' 
+                              ? 'bg-gradient-to-r from-amber-600 to-orange-600 hover:from-amber-700 hover:to-orange-700'
+                              : reward.status === 'claimed'
+                              ? 'bg-green-600 cursor-not-allowed'
+                              : 'bg-gray-600 cursor-not-allowed'
+                          }`}
+                        >
+                          {reward.status === 'available' ? (
+                            <>
+                              <Gift className="h-4 w-4 mr-2" />
+                              Claim Reward
+                            </>
+                          ) : reward.status === 'claimed' ? (
+                            <>
+                              <CheckCircle className="h-4 w-4 mr-2" />
+                              Claimed
+                            </>
+                          ) : (
+                            <>
+                              <AlertCircle className="h-4 w-4 mr-2" />
+                              Locked
+                            </>
+                          )}
+                        </Button>
+                      </CardContent>
+                    </Card>
+                  ))}
+                </div>
+              </CardContent>
+            </Card>
+          </TabsContent>
+
+          {/* Challenges Tab */}
+          <TabsContent value="challenges" className="space-y-6">
+            <Card className="bg-gradient-to-r from-red-900/50 to-pink-900/50 border-red-500/30">
+              <CardHeader>
+                <CardTitle className="text-white flex items-center text-2xl">
+                  <Target className="h-8 w-8 mr-3 text-red-400" />
+                  Active Challenges
+                </CardTitle>
+                <CardDescription className="text-red-200 text-lg">
+                  Complete challenges to earn rewards and level up your creator status
+                </CardDescription>
+              </CardHeader>
+              <CardContent className="space-y-6">
+                <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
+                  {creators.flatMap(creator => creator.currentChallenges).map((challenge) => (
+                    <Card key={challenge.id} className={`bg-gray-800/50 border-gray-700 hover:border-red-500/50 transition-all duration-300 ${
+                      challenge.featured ? 'ring-2 ring-red-500/30' : ''
+                    }`}>
+                      <CardContent className="p-6">
+                        <div className="flex items-start justify-between mb-4">
+                          <div>
+                            <h3 className="text-white font-semibold text-lg">{challenge.title}</h3>
+                            <div className="flex items-center gap-2 mt-1">
+                              <Badge className={`text-xs ${
+                                challenge.type === 'daily' ? 'bg-green-500/20 text-green-400' :
+                                challenge.type === 'weekly' ? 'bg-blue-500/20 text-blue-400' :
+                                challenge.type === 'monthly' ? 'bg-purple-500/20 text-purple-400' :
+                                'bg-pink-500/20 text-pink-400'
+                              }`}>
+                                {challenge.type}
+                              </Badge>
+                              <Badge className={`text-xs ${
+                                challenge.difficulty === 'easy' ? 'bg-green-500/20 text-green-400' :
+                                challenge.difficulty === 'medium' ? 'bg-yellow-500/20 text-yellow-400' :
+                                challenge.difficulty === 'hard' ? 'bg-orange-500/20 text-orange-400' :
+                                'bg-red-500/20 text-red-400'
+                              }`}>
+                                {challenge.difficulty}
+                              </Badge>
+                              {challenge.featured && (
+                                <Badge className="bg-gradient-to-r from-red-600 to-pink-600 text-white">
+                                  <Crown className="h-3 w-3 mr-1" />
+                                  Featured
+                                </Badge>
+                              )}
+                            </div>
+                          </div>
+                          <div className="text-right">
+                            <div className="text-green-400 font-bold text-lg">${challenge.reward}</div>
+                            {challenge.bonusReward && (
+                              <div className="text-yellow-400 text-sm">+${challenge.bonusReward} bonus</div>
+                            )}
+                          </div>
+                        </div>
+
+                        <p className="text-gray-300 text-sm mb-4 leading-relaxed">
+                          {challenge.description}
+                        </p>
+
+                        <div className="space-y-3 mb-4">
+                          <div className="flex items-center justify-between text-sm">
+                            <span className="text-gray-400">Progress</span>
+                            <span className="text-white font-medium">
+                              {challenge.current.toLocaleString()} / {challenge.target.toLocaleString()}
+                            </span>
+                          </div>
+                          <Progress value={(challenge.current / challenge.target) * 100} className="h-3" />
+                        </div>
+
+                        <div className="flex items-center justify-between text-sm text-gray-500 mb-4">
+                          <span className="flex items-center gap-1">
+                            <Users className="h-3 w-3" />
+                            {challenge.participants.toLocaleString()} participating
+                          </span>
+                          <span className="flex items-center gap-1">
+                            <Clock className="h-3 w-3" />
+                            Ends {new Date(challenge.deadline).toLocaleDateString()}
+                          </span>
+                        </div>
+
+                        <Button 
+                          className="w-full bg-gradient-to-r from-red-600 to-pink-600 hover:from-red-700 hover:to-pink-700"
+                          disabled={challenge.current >= challenge.target}
+                        >
+                          {challenge.current >= challenge.target ? (
+                            <>
+                              <CheckCircle className="h-4 w-4 mr-2" />
+                              Completed
+                            </>
+                          ) : (
+                            <>
+                              <Target className="h-4 w-4 mr-2" />
+                              Join Challenge
+                            </>
+                          )}
+                        </Button>
+                      </CardContent>
+                    </Card>
+                  ))}
+                </div>
+              </CardContent>
+            </Card>
+          </TabsContent>
+
+          {/* Achievements Tab */}
+          <TabsContent value="achievements" className="space-y-6">
+            <Card className="bg-gradient-to-r from-yellow-900/50 to-amber-900/50 border-yellow-500/30">
+              <CardHeader>
+                <CardTitle className="text-white flex items-center text-2xl">
+                  <Trophy className="h-8 w-8 mr-3 text-yellow-400" />
+                  Achievement Gallery
+                </CardTitle>
+                <CardDescription className="text-yellow-200 text-lg">
+                  Unlock achievements to showcase your creator journey and earn rewards
+                </CardDescription>
+              </CardHeader>
+              <CardContent className="space-y-6">
+                <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+                  {creators.flatMap(creator => creator.achievements).map((achievement) => (
+                    <Card key={achievement.id} className={`border-gray-700 transition-all duration-300 hover:scale-105 ${
+                      achievement.unlockedAt ? 'bg-yellow-900/30 border-yellow-500/30' : 'bg-gray-800/50 hover:border-yellow-500/50'
+                    }`}>
+                      <CardContent className="p-6">
+                        <div className="flex items-start justify-between mb-4">
+                          <div className="flex items-center gap-3">
+                            <div className={`text-4xl ${achievement.unlockedAt ? 'grayscale-0' : 'grayscale'}`}>
+                              {achievement.icon}
+                            </div>
+                            <div>
+                              <h3 className="text-white font-semibold">{achievement.title}</h3>
+                              <Badge className={`text-xs ${
+                                achievement.rarity === 'legendary' ? 'bg-purple-500/20 text-purple-400' :
+                                achievement.rarity === 'epic' ? 'bg-pink-500/20 text-pink-400' :
+                                achievement.rarity === 'rare' ? 'bg-blue-500/20 text-blue-400' :
+                                'bg-green-500/20 text-green-400'
+                              }`}>
+                                {achievement.rarity}
+                              </Badge>
+                            </div>
+                          </div>
+                          <div className="text-green-400 font-bold">
+                            ${achievement.reward}
+                          </div>
+                        </div>
+
+                        <p className="text-gray-300 text-sm mb-4 leading-relaxed">
+                          {achievement.description}
+                        </p>
+
+                        {!achievement.unlockedAt && (
+                          <div className="space-y-2">
+                            <div className="flex items-center justify-between text-sm">
+                              <span className="text-gray-400">Progress</span>
+                              <span className="text-white font-medium">
+                                {achievement.progress.toLocaleString()} / {achievement.maxProgress.toLocaleString()}
+                              </span>
+                            </div>
+                            <Progress value={(achievement.progress / achievement.maxProgress) * 100} className="h-2" />
+                          </div>
+                        )}
+
+                        {achievement.unlockedAt && (
+                          <div className="flex items-center gap-2 text-yellow-400 text-sm">
+                            <CheckCircle className="h-4 w-4" />
+                            Unlocked {new Date(achievement.unlockedAt).toLocaleDateString()}
+                          </div>
+                        )}
+                      </CardContent>
+                    </Card>
+                  ))}
+                </div>
+              </CardContent>
+            </Card>
+          </TabsContent>
+
+          {/* Leaderboard Tab */}
+          <TabsContent value="leaderboard" className="space-y-6">
+            <Card className="bg-gradient-to-r from-indigo-900/50 to-purple-900/50 border-indigo-500/30">
+              <CardHeader>
+                <CardTitle className="text-white flex items-center text-2xl">
+                  <Crown className="h-8 w-8 mr-3 text-indigo-400" />
+                  Creator Leaderboard
+                </CardTitle>
+                <CardDescription className="text-indigo-200 text-lg">
+                  See how you rank against other creators in the community
+                </CardDescription>
+              </CardHeader>
+              <CardContent className="space-y-6">
+                <div className="space-y-4">
+                  {creators.map((creator, index) => (
+                    <Card key={creator.id} className="bg-gray-800/50 border-gray-700 hover:border-indigo-500/50 transition-all duration-300">
+                      <CardContent className="p-6">
+                        <div className="flex items-center gap-6">
+                          <div className={`w-12 h-12 rounded-full flex items-center justify-center text-white font-bold text-lg ${
+                            index === 0 ? 'bg-yellow-500' :
+                            index === 1 ? 'bg-gray-400' :
+                            index === 2 ? 'bg-amber-600' : 'bg-indigo-500'
+                          }`}>
+                            {index + 1}
+                          </div>
+                          
+                          <img 
+                            src={creator.profileImage} 
+                            alt={creator.name}
+                            className="w-16 h-16 rounded-full object-cover"
+                          />
+                          
+                          <div className="flex-1">
+                            <div className="flex items-center gap-3 mb-2">
+                              <h3 className="text-white font-semibold text-lg">{creator.name}</h3>
+                              <p className="text-indigo-400">{creator.username}</p>
+                              {creator.verified && (
+                                <CheckCircle className="h-5 w-5 text-blue-400" />
+                              )}
+                            </div>
+                            <div className="flex items-center gap-6 text-sm">
+                              <span className="text-gray-400">
+                                Level {creator.level}
+                              </span>
+                              <span className="text-gray-400">
+                                {creator.followers >= 1000000 ? `${(creator.followers / 1000000).toFixed(1)}M` : `${Math.floor(creator.followers / 1000)}K`} followers
+                              </span>
+                              <Badge className={`${
+                                creator.tier === 'mega' ? 'bg-yellow-500/20 text-yellow-400' :
+                                creator.tier === 'macro' ? 'bg-purple-500/20 text-purple-400' :
+                                'bg-blue-500/20 text-blue-400'
+                              }`}>
+                                {creator.tier.charAt(0).toUpperCase() + creator.tier.slice(1)}
+                              </Badge>
+                            </div>
+                          </div>
+                          
+                          <div className="text-right">
+                            <div className="text-green-400 font-bold text-xl">
+                              ${creator.monthlyEarnings.toLocaleString()}
+                            </div>
+                            <div className="text-gray-400 text-sm">this month</div>
+                            <div className="flex items-center gap-1 mt-1">
+                              <Flame className="h-4 w-4 text-orange-400" />
+                              <span className="text-orange-400 text-sm">{creator.streakDays} day streak</span>
+                            </div>
+                          </div>
+                        </div>
+                      </CardContent>
+                    </Card>
+                  ))}
+                </div>
+              </CardContent>
+            </Card>
+          </TabsContent>
+
+          {/* Payouts Tab */}
+          <TabsContent value="payouts" className="space-y-6">
+            <Card className="bg-gradient-to-r from-emerald-900/50 to-teal-900/50 border-emerald-500/30">
+              <CardHeader>
+                <CardTitle className="text-white flex items-center text-2xl">
+                  <CreditCard className="h-8 w-8 mr-3 text-emerald-400" />
+                  Payout Management
+                </CardTitle>
+                <CardDescription className="text-emerald-200 text-lg">
+                  Manage your payment methods and view payout history
+                </CardDescription>
+              </CardHeader>
+              <CardContent className="space-y-6">
+                <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
+                  <div className="bg-black/30 rounded-lg p-6 text-center">
+                    <div className="text-3xl font-bold text-emerald-400 mb-2">$12,500</div>
+                    <div className="text-emerald-300 text-sm">Available Balance</div>
+                    <Button size="sm" className="mt-3 bg-emerald-600 hover:bg-emerald-700">
+                      Request Payout
+                    </Button>
+                  </div>
+                  <div className="bg-black/30 rounded-lg p-6 text-center">
+                    <div className="text-3xl font-bold text-blue-400 mb-2">$8,750</div>
+                    <div className="text-emerald-300 text-sm">Pending Payments</div>
+                  </div>
+                  <div className="bg-black/30 rounded-lg p-6 text-center">
+                    <div className="text-3xl font-bold text-purple-400 mb-2">$125,000</div>
+                    <div className="text-emerald-300 text-sm">Total Paid Out</div>
+                  </div>
                 </div>
 
-                <div>
-                  <Label className="text-black dark:text-white">Bio/Description</Label>
-                  <Textarea
-                    placeholder="Tell us about your content and audience..."
-                    className="mt-2 border-gray-300 dark:border-gray-600 bg-white dark:bg-black text-black dark:text-white"
-                  />
-                </div>
+                <Card className="bg-gray-800/50 border-gray-700">
+                  <CardHeader>
+                    <CardTitle className="text-white">Recent Payouts</CardTitle>
+                  </CardHeader>
+                  <CardContent className="space-y-4">
+                    {creators[0].payoutHistory.map((payout) => (
+                      <div key={payout.id} className="flex items-center justify-between p-4 bg-gray-700/50 rounded-lg">
+                        <div className="flex items-center gap-4">
+                          <div className={`w-10 h-10 rounded-full flex items-center justify-center ${
+                            payout.status === 'completed' ? 'bg-green-500/20 text-green-400' :
+                            payout.status === 'pending' ? 'bg-yellow-500/20 text-yellow-400' :
+                            payout.status === 'processing' ? 'bg-blue-500/20 text-blue-400' :
+                            'bg-red-500/20 text-red-400'
+                          }`}>
+                            <CreditCard className="h-5 w-5" />
+                          </div>
+                          <div>
+                            <p className="text-white font-medium">${payout.amount.toLocaleString()}</p>
+                            <p className="text-gray-400 text-sm">
+                              {payout.method.charAt(0).toUpperCase() + payout.method.slice(1)} • {payout.date}
+                            </p>
+                          </div>
+                        </div>
+                        <Badge className={`${
+                          payout.status === 'completed' ? 'bg-green-500/20 text-green-400' :
+                          payout.status === 'pending' ? 'bg-yellow-500/20 text-yellow-400' :
+                          payout.status === 'processing' ? 'bg-blue-500/20 text-blue-400' :
+                          'bg-red-500/20 text-red-400'
+                        }`}>
+                          {payout.status.charAt(0).toUpperCase() + payout.status.slice(1)}
+                        </Badge>
+                      </div>
+                    ))}
+                  </CardContent>
+                </Card>
+              </CardContent>
+            </Card>
+          </TabsContent>
 
-                <Button className="w-full bg-black text-white hover:bg-gray-800 dark:bg-white dark:text-black dark:hover:bg-gray-200">
-                  Submit Application
-                </Button>
+          {/* Analytics Tab */}
+          <TabsContent value="analytics" className="space-y-6">
+            <Card className="bg-gradient-to-r from-slate-900/50 to-gray-900/50 border-slate-500/30">
+              <CardHeader>
+                <CardTitle className="text-white flex items-center text-2xl">
+                  <Activity className="h-8 w-8 mr-3 text-slate-400" />
+                  Performance Analytics
+                </CardTitle>
+                <CardDescription className="text-slate-200 text-lg">
+                  Deep insights into your creator performance and earning patterns
+                </CardDescription>
+              </CardHeader>
+              <CardContent className="space-y-6">
+                <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
+                  {[
+                    { label: 'Avg Engagement Rate', value: '8.4%', trend: 'up', color: 'text-green-400' },
+                    { label: 'Content Performance', value: '94%', trend: 'stable', color: 'text-blue-400' },
+                    { label: 'Earning Growth', value: '+34%', trend: 'up', color: 'text-purple-400' },
+                    { label: 'Audience Retention', value: '92%', trend: 'up', color: 'text-yellow-400' }
+                  ].map((metric) => (
+                    <Card key={metric.label} className="bg-gray-800/50 border-gray-700">
+                      <CardContent className="p-4">
+                        <div className="text-center">
+                          <div className={`text-2xl font-bold ${metric.color}`}>{metric.value}</div>
+                          <div className="text-gray-400 text-sm">{metric.label}</div>
+                          <div className="flex items-center justify-center mt-2">
+                            <TrendingUp className={`h-3 w-3 ${metric.color}`} />
+                          </div>
+                        </div>
+                      </CardContent>
+                    </Card>
+                  ))}
+                </div>
               </CardContent>
             </Card>
           </TabsContent>
         </Tabs>
       </div>
+
+      {/* Reward Claim Modal */}
+      {showRewardModal && selectedReward && (
+        <Dialog open={showRewardModal} onOpenChange={setShowRewardModal}>
+          <DialogContent className="bg-gray-900 border-gray-800 text-white max-w-md">
+            <DialogHeader>
+              <DialogTitle className="flex items-center gap-3">
+                <Gift className="h-6 w-6 text-amber-400" />
+                Claim Reward
+              </DialogTitle>
+              <DialogDescription className="text-gray-400">
+                You're about to claim this reward
+              </DialogDescription>
+            </DialogHeader>
+            
+            <div className="space-y-4">
+              <div className="text-center">
+                <h3 className="text-xl font-bold text-white mb-2">{selectedReward.title}</h3>
+                <p className="text-gray-300 text-sm mb-4">{selectedReward.description}</p>
+                {selectedReward.value > 0 && (
+                  <div className="text-3xl font-bold text-green-400">
+                    ${selectedReward.value}
+                  </div>
+                )}
+              </div>
+
+              <div className="flex gap-3 pt-4">
+                <Button
+                  variant="outline"
+                  onClick={() => setShowRewardModal(false)}
+                  className="flex-1 border-gray-600 text-gray-300 hover:bg-gray-800"
+                >
+                  Cancel
+                </Button>
+                <Button
+                  onClick={confirmClaimReward}
+                  className="flex-1 bg-gradient-to-r from-amber-600 to-orange-600 hover:from-amber-700 hover:to-orange-700"
+                >
+                  <Gift className="h-4 w-4 mr-2" />
+                  Claim Now
+                </Button>
+              </div>
+            </div>
+          </DialogContent>
+        </Dialog>
+      )}
     </div>
   );
 }
