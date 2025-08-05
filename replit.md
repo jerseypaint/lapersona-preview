@@ -6,6 +6,8 @@ FashionSense is a sophisticated full-stack fashion marketplace application that 
 ## User Preferences
 Preferred communication style: Simple, everyday language.
 Development mode: Auto-login enabled for faster development (bypasses authentication in non-production environments).
+Design approach: User absolutely requires clean, static designs without ANY animations or hover effects whatsoever.
+Color scheme: Black backgrounds with white text and white accents consistently applied across all platform components.
 
 ## System Architecture
 
@@ -34,6 +36,12 @@ Core entities include brands, products, categories, retailers, and users. Commer
 - **Product Aggregation**: Multi-source product data collection.
 - **Visual Search**: Image-based product discovery.
 - **Sophia AI Style Consultant**: Advanced AI styling assistant providing personalized recommendations, style DNA analysis, fit scoring, and comprehensive wardrobe management across virtual try-on experiences.
+
+## Recent Changes
+- Fixed critical visibility issues in header.tsx Badge component (line 134) - changed from white text on white background to black background with white text
+- Updated search input field styling to use black text with gray placeholders instead of invisible white text
+- Systematically removing ALL hover effects and animations from social-fashion-challenges.tsx and other pages per user's strong preference
+- Applied consistent black/white theme across multiple pages including DesignerShowcase.tsx
 
 ### Key Features and Functionality
 - **Affiliate Marketing**: Commission-based revenue from partner retailers.

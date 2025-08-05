@@ -131,7 +131,7 @@ export default function Header({ onSearch }: HeaderProps) {
                   PERSONA
                 </h1>
               </div>
-              <Badge className="bg-white text-white font-medium text-xs px-3 py-1 border border-gray-300">
+              <Badge className="bg-black text-white font-medium text-xs px-3 py-1 border border-black">
                 PREMIUM
               </Badge>
             </Link>
@@ -140,13 +140,13 @@ export default function Header({ onSearch }: HeaderProps) {
             <div className="hidden md:flex flex-1 max-w-lg mx-8">
               <form onSubmit={handleSearch} className="w-full">
                 <div className="relative">
-                  <Search className="absolute left-4 top-1/2 transform -translate-y-1/2 text-white h-5 w-5" />
+                  <Search className="absolute left-4 top-1/2 transform -translate-y-1/2 text-gray-500 h-5 w-5" />
                   <Input
                     type="text"
                     placeholder="Search luxury products, designer brands..."
                     value={searchQuery}
                     onChange={(e) => setSearchQuery(e.target.value)}
-                    className="pl-12 pr-4 py-3 w-full border border-gray-300 focus:border-white focus:ring-1 focus:ring-white transition-all duration-200 bg-white text-white placeholder-white"
+                    className="pl-12 pr-4 py-3 w-full border border-gray-300 focus:border-black focus:ring-1 focus:ring-black bg-white text-black placeholder-gray-500"
                   />
                 </div>
               </form>
@@ -218,7 +218,7 @@ export default function Header({ onSearch }: HeaderProps) {
                   <Button variant="ghost" size="sm" className="text-white hover:text-gray-300" asChild>
                     <a href="/api/login">Sign In</a>
                   </Button>
-                  <Button size="sm" className="bg-white text-white border border-gray-300 hover:bg-gray-100" asChild>
+                  <Button size="sm" className="bg-white text-black border border-gray-300" asChild>
                     <a href="/api/login">Sign Up</a>
                   </Button>
                 </div>
