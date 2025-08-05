@@ -317,6 +317,8 @@ export default function WholesaleOrdering() {
   const [showAddTrackingModal, setShowAddTrackingModal] = useState(false);
   const [showViewDetailsModal, setShowViewDetailsModal] = useState(false);
   const [selectedShipmentDetails, setSelectedShipmentDetails] = useState<any>(null);
+  const [showBulkShipModal, setShowBulkShipModal] = useState(false);
+  const [selectedOrdersForBulkShip, setSelectedOrdersForBulkShip] = useState<string[]>([]);
   
   // Trading marketplace states
   const [selectedTradeOffer, setSelectedTradeOffer] = useState<TradeOffer | null>(null);
@@ -2365,7 +2367,7 @@ export default function WholesaleOrdering() {
                     <div className="space-y-2">
                       <Button 
                         className="w-full bg-black text-white justify-start"
-                        onClick={() => {}}
+                        onClick={() => setShowBulkShipModal(true)}
                       >
                         <Plus className="h-4 w-4 mr-2" />
                         Bulk Ship Orders
@@ -8800,6 +8802,476 @@ United States"
               >
                 <Bell className="h-4 w-4 mr-2" />
                 Send Update & Close
+              </Button>
+            </div>
+          </DialogContent>
+        </Dialog>
+      )}
+
+      {/* Bulk Ship Orders Modal */}
+      {showBulkShipModal && (
+        <Dialog open={showBulkShipModal} onOpenChange={setShowBulkShipModal}>
+          <DialogContent className="bg-white border-black text-black max-w-7xl max-h-[90vh] overflow-y-auto">
+            <DialogHeader>
+              <DialogTitle className="flex items-center gap-3 text-black text-2xl">
+                <Package className="h-8 w-8 text-black" />
+                Bulk Ship Orders
+              </DialogTitle>
+              <DialogDescription className="text-gray-600 text-lg">
+                Process multiple orders simultaneously with optimized carrier selection and automated tracking
+              </DialogDescription>
+            </DialogHeader>
+            
+            <div className="grid grid-cols-1 lg:grid-cols-3 gap-6">
+              {/* Left Column - Order Selection */}
+              <div className="lg:col-span-2 space-y-6">
+                {/* Selection Overview */}
+                <Card className="bg-blue-50 border-blue-300">
+                  <CardHeader>
+                    <CardTitle className="text-black flex items-center gap-2">
+                      <CheckSquare className="h-5 w-5" />
+                      Order Selection Overview
+                    </CardTitle>
+                  </CardHeader>
+                  <CardContent>
+                    <div className="grid grid-cols-4 gap-4 text-center">
+                      <div className="p-3 bg-white rounded-lg">
+                        <p className="text-2xl font-bold text-black">{selectedOrdersForBulkShip.length}</p>
+                        <p className="text-gray-600 text-sm">Selected</p>
+                      </div>
+                      <div className="p-3 bg-white rounded-lg">
+                        <p className="text-2xl font-bold text-green-600">
+                          ${selectedOrdersForBulkShip.reduce((sum, id) => {
+                            const order = orders.find(o => o.id === id);
+                            return sum + (order?.value || 0);
+                          }, 0).toLocaleString()}
+                        </p>
+                        <p className="text-gray-600 text-sm">Total Value</p>
+                      </div>
+                      <div className="p-3 bg-white rounded-lg">
+                        <p className="text-2xl font-bold text-blue-600">
+                          {selectedOrdersForBulkShip.reduce((sum, id) => {
+                            const order = orders.find(o => o.id === id);
+                            return sum + (parseInt(order?.weight?.replace(' lbs', '') || '0'));
+                          }, 0)} lbs
+                        </p>
+                        <p className="text-gray-600 text-sm">Total Weight</p>
+                      </div>
+                      <div className="p-3 bg-white rounded-lg">
+                        <p className="text-2xl font-bold text-orange-600">$485</p>
+                        <p className="text-gray-600 text-sm">Est. Shipping</p>
+                      </div>
+                    </div>
+                  </CardContent>
+                </Card>
+
+                {/* Orders List with Selection */}
+                <Card className="bg-white border-gray-300">
+                  <CardHeader>
+                    <div className="flex items-center justify-between">
+                      <CardTitle className="text-black flex items-center gap-2">
+                        <FileText className="h-5 w-5" />
+                        Available Orders for Shipping
+                      </CardTitle>
+                      <div className="flex gap-2">
+                        <Button
+                          size="sm"
+                          variant="outline"
+                          className="border-black text-black bg-white"
+                          onClick={() => {
+                            const readyOrders = orders.filter(o => o.status === 'ready-to-ship').map(o => o.id);
+                            setSelectedOrdersForBulkShip(readyOrders);
+                          }}
+                        >
+                          Select All Ready
+                        </Button>
+                        <Button
+                          size="sm"
+                          variant="outline"
+                          className="border-black text-black bg-white"
+                          onClick={() => setSelectedOrdersForBulkShip([])}
+                        >
+                          Clear All
+                        </Button>
+                      </div>
+                    </div>
+                  </CardHeader>
+                  <CardContent>
+                    <div className="space-y-3 max-h-96 overflow-y-auto">
+                      {orders.filter(order => order.status === 'ready-to-ship' || order.status === 'processing').map((order) => (
+                        <div 
+                          key={order.id} 
+                          className={`p-4 border rounded-lg cursor-pointer transition-colors ${
+                            selectedOrdersForBulkShip.includes(order.id) 
+                              ? 'border-blue-500 bg-blue-50' 
+                              : 'border-gray-300 bg-white'
+                          }`}
+                          onClick={() => {
+                            if (selectedOrdersForBulkShip.includes(order.id)) {
+                              setSelectedOrdersForBulkShip(prev => prev.filter(id => id !== order.id));
+                            } else {
+                              setSelectedOrdersForBulkShip(prev => [...prev, order.id]);
+                            }
+                          }}
+                        >
+                          <div className="flex items-center gap-4">
+                            <input
+                              type="checkbox"
+                              checked={selectedOrdersForBulkShip.includes(order.id)}
+                              onChange={() => {}}
+                              className="rounded border-gray-300"
+                            />
+                            <div className="flex-1">
+                              <div className="flex items-center justify-between mb-2">
+                                <div className="flex items-center gap-3">
+                                  <h4 className="text-black font-semibold">{order.id}</h4>
+                                  <Badge className={`text-xs ${
+                                    order.status === 'ready-to-ship' ? 'bg-green-100 text-green-700' :
+                                    order.status === 'processing' ? 'bg-yellow-100 text-yellow-700' :
+                                    'bg-gray-100 text-gray-700'
+                                  }`}>
+                                    {order.status.replace('-', ' ').toUpperCase()}
+                                  </Badge>
+                                </div>
+                                <div className="text-right">
+                                  <p className="text-green-600 font-bold">${order.value.toLocaleString()}</p>
+                                  <p className="text-gray-600 text-sm">{order.weight}</p>
+                                </div>
+                              </div>
+                              <div className="grid grid-cols-3 gap-4 text-sm">
+                                <div>
+                                  <p className="text-gray-600">Customer:</p>
+                                  <p className="text-black font-medium">{order.brand}</p>
+                                </div>
+                                <div>
+                                  <p className="text-gray-600">Destination:</p>
+                                  <p className="text-black font-medium">{order.destination.split(',')[0]}</p>
+                                </div>
+                                <div>
+                                  <p className="text-gray-600">Priority:</p>
+                                  <p className={`font-medium ${
+                                    order.priority === 'high' ? 'text-red-600' :
+                                    order.priority === 'medium' ? 'text-orange-600' :
+                                    'text-gray-600'
+                                  }`}>
+                                    {order.priority.toUpperCase()}
+                                  </p>
+                                </div>
+                              </div>
+                            </div>
+                          </div>
+                        </div>
+                      ))}
+                    </div>
+                  </CardContent>
+                </Card>
+
+                {/* Carrier Optimization */}
+                <Card className="bg-white border-gray-300">
+                  <CardHeader>
+                    <CardTitle className="text-black flex items-center gap-2">
+                      <Truck className="h-5 w-5" />
+                      Carrier Optimization & Settings
+                    </CardTitle>
+                  </CardHeader>
+                  <CardContent className="space-y-4">
+                    <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
+                      <div>
+                        <Label className="text-black font-semibold">Optimization Strategy</Label>
+                        <Select>
+                          <SelectTrigger className="bg-white border-black mt-1">
+                            <SelectValue placeholder="Select strategy" />
+                          </SelectTrigger>
+                          <SelectContent className="bg-white border-black">
+                            <SelectItem value="cost">Lowest Cost</SelectItem>
+                            <SelectItem value="speed">Fastest Delivery</SelectItem>
+                            <SelectItem value="reliability">Most Reliable</SelectItem>
+                            <SelectItem value="balanced">Balanced (Recommended)</SelectItem>
+                            <SelectItem value="green">Eco-Friendly</SelectItem>
+                          </SelectContent>
+                        </Select>
+                      </div>
+                      <div>
+                        <Label className="text-black font-semibold">Service Level</Label>
+                        <Select>
+                          <SelectTrigger className="bg-white border-black mt-1">
+                            <SelectValue placeholder="Select service" />
+                          </SelectTrigger>
+                          <SelectContent className="bg-white border-black">
+                            <SelectItem value="ground">Ground (3-5 days)</SelectItem>
+                            <SelectItem value="express">Express (2-3 days)</SelectItem>
+                            <SelectItem value="overnight">Overnight (1 day)</SelectItem>
+                            <SelectItem value="same-day">Same Day</SelectItem>
+                          </SelectContent>
+                        </Select>
+                      </div>
+                    </div>
+
+                    {/* Carrier Recommendations */}
+                    <div className="mt-6">
+                      <h4 className="text-black font-semibold mb-3">Recommended Carrier Assignments</h4>
+                      <div className="space-y-3">
+                        {[
+                          { orders: 8, carrier: 'FedEx Express', rate: '$285', delivery: '2-3 days', savings: '$45' },
+                          { orders: 5, carrier: 'UPS Ground', rate: '$156', delivery: '3-4 days', savings: '$23' },
+                          { orders: 3, carrier: 'DHL Express', rate: '$98', delivery: '2 days', savings: '$12' }
+                        ].map((rec, index) => (
+                          <div key={index} className="p-3 bg-gray-50 rounded-lg border border-gray-200">
+                            <div className="flex items-center justify-between">
+                              <div className="flex items-center gap-3">
+                                <div className="p-2 bg-black rounded">
+                                  <Truck className="h-4 w-4 text-white" />
+                                </div>
+                                <div>
+                                  <h5 className="text-black font-semibold">{rec.carrier}</h5>
+                                  <p className="text-gray-600 text-sm">{rec.orders} orders • {rec.delivery}</p>
+                                </div>
+                              </div>
+                              <div className="text-right">
+                                <p className="text-green-600 font-bold">{rec.rate}</p>
+                                <p className="text-blue-600 text-sm">Save {rec.savings}</p>
+                              </div>
+                            </div>
+                          </div>
+                        ))}
+                      </div>
+                    </div>
+
+                    {/* Bulk Settings */}
+                    <div className="grid grid-cols-1 md:grid-cols-2 gap-4 mt-6">
+                      <div>
+                        <Label className="text-black font-semibold">Insurance Coverage</Label>
+                        <Select>
+                          <SelectTrigger className="bg-white border-black mt-1">
+                            <SelectValue placeholder="Select coverage" />
+                          </SelectTrigger>
+                          <SelectContent className="bg-white border-black">
+                            <SelectItem value="full">Full Value Coverage</SelectItem>
+                            <SelectItem value="standard">Standard Coverage</SelectItem>
+                            <SelectItem value="basic">Basic Coverage</SelectItem>
+                            <SelectItem value="none">No Insurance</SelectItem>
+                          </SelectContent>
+                        </Select>
+                      </div>
+                      <div>
+                        <Label className="text-black font-semibold">Signature Requirement</Label>
+                        <Select>
+                          <SelectTrigger className="bg-white border-black mt-1">
+                            <SelectValue placeholder="Select requirement" />
+                          </SelectTrigger>
+                          <SelectContent className="bg-white border-black">
+                            <SelectItem value="none">No Signature Required</SelectItem>
+                            <SelectItem value="standard">Signature Required</SelectItem>
+                            <SelectItem value="adult">Adult Signature Required</SelectItem>
+                            <SelectItem value="direct">Direct Signature Only</SelectItem>
+                          </SelectContent>
+                        </Select>
+                      </div>
+                    </div>
+
+                    <div className="space-y-3">
+                      <div className="flex items-center space-x-2">
+                        <input
+                          type="checkbox"
+                          id="bulkNotifications"
+                          className="rounded border-gray-300"
+                          defaultChecked={true}
+                        />
+                        <Label htmlFor="bulkNotifications" className="text-black">
+                          Send automated notifications to all customers
+                        </Label>
+                      </div>
+                      <div className="flex items-center space-x-2">
+                        <input
+                          type="checkbox"
+                          id="generateLabels"
+                          className="rounded border-gray-300"
+                          defaultChecked={true}
+                        />
+                        <Label htmlFor="generateLabels" className="text-black">
+                          Generate all shipping labels automatically
+                        </Label>
+                      </div>
+                      <div className="flex items-center space-x-2">
+                        <input
+                          type="checkbox"
+                          id="consolidatePackages"
+                          className="rounded border-gray-300"
+                        />
+                        <Label htmlFor="consolidatePackages" className="text-black">
+                          Consolidate packages when possible (same destination)
+                        </Label>
+                      </div>
+                    </div>
+                  </CardContent>
+                </Card>
+              </div>
+
+              {/* Right Column - Processing Summary */}
+              <div className="space-y-6">
+                {/* Processing Summary */}
+                <Card className="bg-green-50 border-green-300">
+                  <CardHeader>
+                    <CardTitle className="text-black flex items-center gap-2">
+                      <BarChart3 className="h-5 w-5" />
+                      Processing Summary
+                    </CardTitle>
+                  </CardHeader>
+                  <CardContent className="space-y-4">
+                    <div className="space-y-3">
+                      <div className="flex justify-between">
+                        <span className="text-gray-600">Orders Selected:</span>
+                        <span className="text-black font-semibold">{selectedOrdersForBulkShip.length}</span>
+                      </div>
+                      <div className="flex justify-between">
+                        <span className="text-gray-600">Total Value:</span>
+                        <span className="text-green-600 font-semibold">
+                          ${selectedOrdersForBulkShip.reduce((sum, id) => {
+                            const order = orders.find(o => o.id === id);
+                            return sum + (order?.value || 0);
+                          }, 0).toLocaleString()}
+                        </span>
+                      </div>
+                      <div className="flex justify-between">
+                        <span className="text-gray-600">Shipping Cost:</span>
+                        <span className="text-blue-600 font-semibold">$485</span>
+                      </div>
+                      <div className="flex justify-between">
+                        <span className="text-gray-600">Insurance:</span>
+                        <span className="text-purple-600 font-semibold">$1,250</span>
+                      </div>
+                      <div className="border-t border-gray-300 pt-2">
+                        <div className="flex justify-between">
+                          <span className="text-black font-semibold">Total Cost:</span>
+                          <span className="text-black font-bold">$1,735</span>
+                        </div>
+                      </div>
+                    </div>
+                  </CardContent>
+                </Card>
+
+                {/* Processing Status */}
+                <Card className="bg-white border-gray-300">
+                  <CardHeader>
+                    <CardTitle className="text-black flex items-center gap-2">
+                      <Clock className="h-5 w-5" />
+                      Processing Timeline
+                    </CardTitle>
+                  </CardHeader>
+                  <CardContent>
+                    <div className="space-y-3 text-sm">
+                      <div className="flex items-center gap-3">
+                        <div className="w-2 h-2 bg-green-600 rounded-full"></div>
+                        <span className="text-black">Order validation (2-3 min)</span>
+                      </div>
+                      <div className="flex items-center gap-3">
+                        <div className="w-2 h-2 bg-green-600 rounded-full"></div>
+                        <span className="text-black">Carrier optimization (1-2 min)</span>
+                      </div>
+                      <div className="flex items-center gap-3">
+                        <div className="w-2 h-2 bg-yellow-500 rounded-full"></div>
+                        <span className="text-black">Label generation (3-5 min)</span>
+                      </div>
+                      <div className="flex items-center gap-3">
+                        <div className="w-2 h-2 bg-gray-300 rounded-full"></div>
+                        <span className="text-gray-500">Customer notifications (1 min)</span>
+                      </div>
+                      <div className="flex items-center gap-3">
+                        <div className="w-2 h-2 bg-gray-300 rounded-full"></div>
+                        <span className="text-gray-500">Tracking activation (2-3 min)</span>
+                      </div>
+                    </div>
+                  </CardContent>
+                </Card>
+
+                {/* Quick Stats */}
+                <Card className="bg-gray-50 border-gray-300">
+                  <CardHeader>
+                    <CardTitle className="text-black flex items-center gap-2 text-sm">
+                      <TrendingUp className="h-4 w-4" />
+                      Efficiency Metrics
+                    </CardTitle>
+                  </CardHeader>
+                  <CardContent>
+                    <div className="space-y-2 text-sm">
+                      <div className="flex justify-between">
+                        <span className="text-gray-600">Cost Savings:</span>
+                        <span className="text-green-600 font-semibold">$80 (14%)</span>
+                      </div>
+                      <div className="flex justify-between">
+                        <span className="text-gray-600">Processing Time:</span>
+                        <span className="text-blue-600 font-semibold">8-12 min</span>
+                      </div>
+                      <div className="flex justify-between">
+                        <span className="text-gray-600">Avg Delivery:</span>
+                        <span className="text-black font-semibold">2.3 days</span>
+                      </div>
+                      <div className="flex justify-between">
+                        <span className="text-gray-600">Success Rate:</span>
+                        <span className="text-green-600 font-semibold">98.5%</span>
+                      </div>
+                    </div>
+                  </CardContent>
+                </Card>
+
+                {/* Action Buttons */}
+                <div className="space-y-3">
+                  <Button 
+                    className="w-full bg-black text-white"
+                    disabled={selectedOrdersForBulkShip.length === 0}
+                  >
+                    <RefreshCw className="h-4 w-4 mr-2" />
+                    Preview Shipping Plan
+                  </Button>
+                  <Button 
+                    variant="outline" 
+                    className="w-full border-black text-black bg-white"
+                    disabled={selectedOrdersForBulkShip.length === 0}
+                  >
+                    <Calculator className="h-4 w-4 mr-2" />
+                    Recalculate Rates
+                  </Button>
+                  <Button 
+                    variant="outline" 
+                    className="w-full border-black text-black bg-white"
+                  >
+                    <FileText className="h-4 w-4 mr-2" />
+                    Export Summary
+                  </Button>
+                </div>
+              </div>
+            </div>
+
+            {/* Bottom Action Bar */}
+            <div className="flex gap-4 pt-6 border-t border-gray-300">
+              <Button
+                variant="outline"
+                onClick={() => setShowBulkShipModal(false)}
+                className="border-black text-black bg-white"
+              >
+                Cancel
+              </Button>
+              <Button
+                variant="outline"
+                className="border-black text-black bg-white"
+                disabled={selectedOrdersForBulkShip.length === 0}
+              >
+                <Eye className="h-4 w-4 mr-2" />
+                Preview Labels
+              </Button>
+              <Button
+                className="bg-black text-white flex-1"
+                disabled={selectedOrdersForBulkShip.length === 0}
+                onClick={() => {
+                  setShowBulkShipModal(false);
+                  toast({
+                    title: "Bulk Shipping Initiated",
+                    description: `Processing ${selectedOrdersForBulkShip.length} orders for shipment. You'll receive updates as each stage completes.`,
+                  });
+                }}
+              >
+                <Package className="h-4 w-4 mr-2" />
+                Process {selectedOrdersForBulkShip.length} Orders
               </Button>
             </div>
           </DialogContent>
