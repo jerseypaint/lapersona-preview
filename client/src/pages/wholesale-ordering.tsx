@@ -2375,79 +2375,87 @@ export default function WholesaleOrdering() {
           {/* Analytics Tab */}
           <TabsContent value="analytics" className="space-y-6">
             <div className="grid grid-cols-1 md:grid-cols-4 gap-6">
-              <Card className="bg-gradient-to-r from-green-900/50 to-green-800/50 border-green-500/30">
+              <Card className="bg-white border-gray-200 shadow-sm">
                 <CardContent className="p-6">
                   <div className="flex items-center justify-between">
                     <div>
-                      <p className="text-green-300 text-sm font-medium">Total Orders</p>
-                      <p className="text-3xl font-bold text-white">{analytics.totalOrders}</p>
+                      <p className="text-gray-600 text-sm font-medium">Total Orders</p>
+                      <p className="text-3xl font-bold text-black">{analytics.totalOrders}</p>
                       <div className="flex items-center mt-2">
-                        <TrendingUp className="h-3 w-3 text-green-400 mr-1" />
-                        <span className="text-xs text-green-400">+12% this month</span>
+                        <TrendingUp className="h-3 w-3 text-green-600 mr-1" />
+                        <span className="text-xs text-green-600">+12% this month</span>
                       </div>
                     </div>
-                    <FileText className="h-10 w-10 text-green-400" />
+                    <div className="p-3 bg-black rounded-lg">
+                      <FileText className="h-8 w-8 text-white" />
+                    </div>
                   </div>
                 </CardContent>
               </Card>
 
-              <Card className="bg-gradient-to-r from-blue-900/50 to-blue-800/50 border-blue-500/30">
+              <Card className="bg-white border-gray-200 shadow-sm">
                 <CardContent className="p-6">
                   <div className="flex items-center justify-between">
                     <div>
-                      <p className="text-blue-300 text-sm font-medium">Total Value</p>
-                      <p className="text-3xl font-bold text-white">${(analytics.totalValue / 1000).toFixed(0)}K</p>
+                      <p className="text-gray-600 text-sm font-medium">Total Value</p>
+                      <p className="text-3xl font-bold text-black">${(analytics.totalValue / 1000).toFixed(0)}K</p>
                       <div className="flex items-center mt-2">
-                        <DollarSign className="h-3 w-3 text-blue-400 mr-1" />
-                        <span className="text-xs text-blue-400">Revenue generated</span>
+                        <DollarSign className="h-3 w-3 text-green-600 mr-1" />
+                        <span className="text-xs text-green-600">Revenue generated</span>
                       </div>
                     </div>
-                    <DollarSign className="h-10 w-10 text-blue-400" />
+                    <div className="p-3 bg-black rounded-lg">
+                      <DollarSign className="h-8 w-8 text-white" />
+                    </div>
                   </div>
                 </CardContent>
               </Card>
 
-              <Card className="bg-gradient-to-r from-purple-900/50 to-purple-800/50 border-purple-500/30">
+              <Card className="bg-white border-gray-200 shadow-sm">
                 <CardContent className="p-6">
                   <div className="flex items-center justify-between">
                     <div>
-                      <p className="text-purple-300 text-sm font-medium">Avg Order Value</p>
-                      <p className="text-3xl font-bold text-white">${(analytics.avgOrderValue / 1000).toFixed(1)}K</p>
+                      <p className="text-gray-600 text-sm font-medium">Avg Order Value</p>
+                      <p className="text-3xl font-bold text-black">${(analytics.avgOrderValue / 1000).toFixed(1)}K</p>
                       <div className="flex items-center mt-2">
-                        <Calculator className="h-3 w-3 text-purple-400 mr-1" />
-                        <span className="text-xs text-purple-400">Per order</span>
+                        <Calculator className="h-3 w-3 text-gray-600 mr-1" />
+                        <span className="text-xs text-gray-600">Per order</span>
                       </div>
                     </div>
-                    <Calculator className="h-10 w-10 text-purple-400" />
+                    <div className="p-3 bg-black rounded-lg">
+                      <Calculator className="h-8 w-8 text-white" />
+                    </div>
                   </div>
                 </CardContent>
               </Card>
 
-              <Card className="bg-gradient-to-r from-yellow-900/50 to-yellow-800/50 border-yellow-500/30">
+              <Card className="bg-white border-gray-200 shadow-sm">
                 <CardContent className="p-6">
                   <div className="flex items-center justify-between">
                     <div>
-                      <p className="text-yellow-300 text-sm font-medium">Savings Generated</p>
-                      <p className="text-3xl font-bold text-white">${(analytics.savingsGenerated / 1000).toFixed(0)}K</p>
+                      <p className="text-gray-600 text-sm font-medium">Savings Generated</p>
+                      <p className="text-3xl font-bold text-black">${(analytics.savingsGenerated / 1000).toFixed(0)}K</p>
                       <div className="flex items-center mt-2">
-                        <Percent className="h-3 w-3 text-yellow-400 mr-1" />
-                        <span className="text-xs text-yellow-400">Wholesale discounts</span>
+                        <Percent className="h-3 w-3 text-green-600 mr-1" />
+                        <span className="text-xs text-green-600">Wholesale discounts</span>
                       </div>
                     </div>
-                    <Percent className="h-10 w-10 text-yellow-400" />
+                    <div className="p-3 bg-black rounded-lg">
+                      <Percent className="h-8 w-8 text-white" />
+                    </div>
                   </div>
                 </CardContent>
               </Card>
             </div>
 
             <div className="grid grid-cols-1 lg:grid-cols-2 gap-6">
-              <Card className="bg-gray-900/50 border-gray-800">
+              <Card className="bg-white border-gray-200 shadow-sm">
                 <CardHeader>
-                  <CardTitle className="text-white">Top Performing Brands</CardTitle>
+                  <CardTitle className="text-black">Top Performing Brands</CardTitle>
                 </CardHeader>
                 <CardContent className="space-y-4">
                   {analytics.topBrands.map((brand, index) => (
-                    <div key={brand.name} className="flex items-center justify-between p-3 bg-gray-800/50 rounded-lg">
+                    <div key={brand.name} className="flex items-center justify-between p-3 bg-gray-50 rounded-lg">
                       <div className="flex items-center gap-3">
                         <div className={`w-8 h-8 rounded-full flex items-center justify-center text-white font-bold text-sm ${
                           index === 0 ? 'bg-yellow-500' :
@@ -2456,11 +2464,11 @@ export default function WholesaleOrdering() {
                           {index + 1}
                         </div>
                         <div>
-                          <p className="text-white font-semibold">{brand.name}</p>
-                          <p className="text-gray-400 text-sm">{brand.orders} orders</p>
+                          <p className="text-black font-semibold">{brand.name}</p>
+                          <p className="text-gray-600 text-sm">{brand.orders} orders</p>
                         </div>
                       </div>
-                      <div className="text-green-400 font-bold">
+                      <div className="text-green-600 font-bold">
                         ${brand.value.toLocaleString()}
                       </div>
                     </div>
@@ -2468,25 +2476,25 @@ export default function WholesaleOrdering() {
                 </CardContent>
               </Card>
 
-              <Card className="bg-gray-900/50 border-gray-800">
+              <Card className="bg-white border-gray-200 shadow-sm">
                 <CardHeader>
-                  <CardTitle className="text-white">Category Breakdown</CardTitle>
+                  <CardTitle className="text-black">Category Breakdown</CardTitle>
                 </CardHeader>
                 <CardContent className="space-y-4">
                   {analytics.categoryBreakdown.map((category) => (
                     <div key={category.category} className="space-y-2">
                       <div className="flex justify-between text-sm">
-                        <span className="text-white">{category.category}</span>
-                        <span className="text-gray-400">{category.percentage}%</span>
+                        <span className="text-black">{category.category}</span>
+                        <span className="text-gray-600">{category.percentage}%</span>
                       </div>
-                      <div className="w-full bg-gray-700 rounded-full h-2">
+                      <div className="w-full bg-gray-200 rounded-full h-2">
                         <div 
-                          className="bg-blue-500 h-2 rounded-full transition-all duration-500"
+                          className="bg-black h-2 rounded-full transition-all duration-500"
                           style={{ width: `${category.percentage}%` }}
                         />
                       </div>
                       <div className="text-right">
-                        <span className="text-green-400 font-semibold text-sm">
+                        <span className="text-green-600 font-semibold text-sm">
                           ${category.value.toLocaleString()}
                         </span>
                       </div>
