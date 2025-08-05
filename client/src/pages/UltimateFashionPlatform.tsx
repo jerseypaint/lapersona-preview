@@ -58,6 +58,8 @@ export default function UltimateFashionPlatform() {
   const [influencerMode, setInfluencerMode] = useState(true);
   const [shoppableMode, setShoppableMode] = useState(true);
   const [showCreatorModal, setShowCreatorModal] = useState(false);
+  const [showEarningsModal, setShowEarningsModal] = useState(false);
+  const [selectedOutfit, setSelectedOutfit] = useState<CelebrityOutfit | null>(null);
   const [creatorForm, setCreatorForm] = useState({
     fullName: "",
     email: "",
@@ -381,7 +383,13 @@ export default function UltimateFashionPlatform() {
                   
                   {/* Earnings Indicator */}
                   <div className="absolute top-2 right-2">
-                    <Badge className="bg-white border border-black text-black px-2 py-1 text-xs rounded font-bold">
+                    <Badge 
+                      className="bg-white border border-black text-black px-2 py-1 text-xs rounded font-bold cursor-pointer"
+                      onClick={() => {
+                        setSelectedOutfit(outfit);
+                        setShowEarningsModal(true);
+                      }}
+                    >
                       ${Math.floor(outfit.totalValue * 0.12)}
                     </Badge>
                   </div>
@@ -991,6 +999,210 @@ export default function UltimateFashionPlatform() {
               </div>
             </div>
           </div>
+        </DialogContent>
+      </Dialog>
+
+      {/* Comprehensive Earnings Details Modal */}
+      <Dialog open={showEarningsModal} onOpenChange={setShowEarningsModal}>
+        <DialogContent className="bg-white border-black max-w-5xl max-h-[90vh] overflow-y-auto">
+          <DialogHeader>
+            <DialogTitle className="text-black flex items-center text-xl">
+              <DollarSign className="h-6 w-6 mr-3 text-black" />
+              Earnings Breakdown - {selectedOutfit?.celebrityName}
+            </DialogTitle>
+            <p className="text-gray-600 text-sm">
+              Detailed commission analytics and revenue projections for this content
+            </p>
+          </DialogHeader>
+
+          {selectedOutfit && (
+            <div className="space-y-6 py-4">
+              {/* Revenue Overview Cards */}
+              <div className="grid grid-cols-4 gap-4">
+                <div className="bg-white p-4 rounded-lg border border-black text-center">
+                  <div className="text-2xl font-bold text-black">${Math.floor(selectedOutfit.totalValue * 0.12)}</div>
+                  <div className="text-sm text-gray-600">Current Earnings</div>
+                  <div className="text-xs text-gray-500 mt-1">12% commission</div>
+                </div>
+                <div className="bg-white p-4 rounded-lg border border-black text-center">
+                  <div className="text-2xl font-bold text-black">${Math.floor(selectedOutfit.totalValue * 0.20)}</div>
+                  <div className="text-sm text-gray-600">Potential Max</div>
+                  <div className="text-xs text-gray-500 mt-1">20% premium tier</div>
+                </div>
+                <div className="bg-white p-4 rounded-lg border border-black text-center">
+                  <div className="text-2xl font-bold text-black">${Math.floor(selectedOutfit.totalValue)}</div>
+                  <div className="text-sm text-gray-600">Total Product Value</div>
+                  <div className="text-xs text-gray-500 mt-1">Outfit worth</div>
+                </div>
+                <div className="bg-white p-4 rounded-lg border border-black text-center">
+                  <div className="text-2xl font-bold text-black">{Math.floor(selectedOutfit.engagement.likes / 1000)}K</div>
+                  <div className="text-sm text-gray-600">Total Engagement</div>
+                  <div className="text-xs text-gray-500 mt-1">Across platforms</div>
+                </div>
+              </div>
+
+              <div className="grid grid-cols-1 lg:grid-cols-2 gap-6">
+                {/* Commission Breakdown */}
+                <div className="space-y-4">
+                  <h3 className="text-lg font-bold text-black">Commission Breakdown</h3>
+                  
+                  <div className="space-y-3">
+                    {selectedOutfit.items.slice(0, 5).map((item, index) => (
+                      <div key={index} className="flex justify-between items-center p-3 bg-white border border-gray-200 rounded-lg">
+                        <div className="flex-1">
+                          <div className="font-medium text-black text-sm">{item.description}</div>
+                          <div className="text-xs text-gray-500">{item.brand}</div>
+                        </div>
+                        <div className="text-right">
+                          <div className="font-bold text-black">${Math.floor(item.price * 0.12)}</div>
+                          <div className="text-xs text-gray-500">12% of ${item.price}</div>
+                        </div>
+                      </div>
+                    ))}
+                  </div>
+
+                  <div className="p-4 bg-white border border-black rounded-lg">
+                    <div className="flex justify-between items-center font-bold text-black">
+                      <span>Total Commission</span>
+                      <span>${Math.floor(selectedOutfit.totalValue * 0.12)}</span>
+                    </div>
+                    <div className="text-xs text-gray-500 mt-1">Based on current tier (12%)</div>
+                  </div>
+                </div>
+
+                {/* Performance Analytics */}
+                <div className="space-y-4">
+                  <h3 className="text-lg font-bold text-black">Performance Analytics</h3>
+                  
+                  <div className="space-y-3">
+                    <div className="p-3 bg-white border border-gray-200 rounded-lg">
+                      <div className="flex justify-between items-center">
+                        <div className="flex items-center gap-2">
+                          <Eye className="w-4 h-4 text-black" />
+                          <span className="text-sm text-black">Views</span>
+                        </div>
+                        <span className="font-bold text-black">{(selectedOutfit.engagement.likes / 1000).toFixed(1)}K</span>
+                      </div>
+                    </div>
+                    
+                    <div className="p-3 bg-white border border-gray-200 rounded-lg">
+                      <div className="flex justify-between items-center">
+                        <div className="flex items-center gap-2">
+                          <Heart className="w-4 h-4 text-black" />
+                          <span className="text-sm text-black">Engagement</span>
+                        </div>
+                        <span className="font-bold text-black">{Math.floor(selectedOutfit.engagement.likes / 100)}</span>
+                      </div>
+                    </div>
+                    
+                    <div className="p-3 bg-white border border-gray-200 rounded-lg">
+                      <div className="flex justify-between items-center">
+                        <div className="flex items-center gap-2">
+                          <BarChart3 className="w-4 h-4 text-black" />
+                          <span className="text-sm text-black">Click-through Rate</span>
+                        </div>
+                        <span className="font-bold text-black">{(Math.random() * 5 + 2).toFixed(1)}%</span>
+                      </div>
+                    </div>
+                    
+                    <div className="p-3 bg-white border border-gray-200 rounded-lg">
+                      <div className="flex justify-between items-center">
+                        <div className="flex items-center gap-2">
+                          <TrendingUp className="w-4 h-4 text-black" />
+                          <span className="text-sm text-black">Conversion Rate</span>
+                        </div>
+                        <span className="font-bold text-black">{(Math.random() * 3 + 1).toFixed(1)}%</span>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+              </div>
+
+              {/* Revenue Projections */}
+              <div>
+                <h3 className="text-lg font-bold text-black mb-4">Revenue Projections</h3>
+                <div className="grid grid-cols-3 gap-4">
+                  <div className="p-4 bg-white border border-black rounded-lg text-center">
+                    <div className="text-xl font-bold text-black">${Math.floor(selectedOutfit.totalValue * 0.12 * 7)}</div>
+                    <div className="text-sm text-gray-600">7-Day Projection</div>
+                    <div className="text-xs text-gray-500 mt-1">Based on current trend</div>
+                  </div>
+                  <div className="p-4 bg-white border border-black rounded-lg text-center">
+                    <div className="text-xl font-bold text-black">${Math.floor(selectedOutfit.totalValue * 0.12 * 30)}</div>
+                    <div className="text-sm text-gray-600">30-Day Projection</div>
+                    <div className="text-xs text-gray-500 mt-1">Estimated monthly</div>
+                  </div>
+                  <div className="p-4 bg-white border border-black rounded-lg text-center">
+                    <div className="text-xl font-bold text-black">${Math.floor(selectedOutfit.totalValue * 0.12 * 365)}</div>
+                    <div className="text-sm text-gray-600">Annual Projection</div>
+                    <div className="text-xs text-gray-500 mt-1">If trend continues</div>
+                  </div>
+                </div>
+              </div>
+
+              {/* Commission Tier Upgrade Options */}
+              <div>
+                <h3 className="text-lg font-bold text-black mb-4">Upgrade Your Commission Tier</h3>
+                <div className="grid grid-cols-4 gap-4">
+                  <div className="p-4 bg-gray-50 border border-gray-200 rounded-lg text-center">
+                    <div className="text-lg font-bold text-gray-500">7-12%</div>
+                    <div className="text-sm text-gray-600">Standard</div>
+                    <div className="text-xs text-gray-500 mt-1">Current tier</div>
+                  </div>
+                  <div className="p-4 bg-white border border-black rounded-lg text-center">
+                    <div className="text-lg font-bold text-black">13-16%</div>
+                    <div className="text-sm text-black">Premium</div>
+                    <div className="text-xs text-gray-500 mt-1">+${Math.floor(selectedOutfit.totalValue * 0.04)}</div>
+                  </div>
+                  <div className="p-4 bg-white border border-black rounded-lg text-center">
+                    <div className="text-lg font-bold text-black">17-20%</div>
+                    <div className="text-sm text-black">Luxury</div>
+                    <div className="text-xs text-gray-500 mt-1">+${Math.floor(selectedOutfit.totalValue * 0.08)}</div>
+                  </div>
+                  <div className="p-4 bg-white border border-black rounded-lg text-center">
+                    <div className="text-lg font-bold text-black">Custom</div>
+                    <div className="text-sm text-black">Enterprise</div>
+                    <div className="text-xs text-gray-500 mt-1">Negotiable</div>
+                  </div>
+                </div>
+              </div>
+
+              {/* Action Buttons */}
+              <div className="flex gap-4 pt-4">
+                <Button className="bg-black text-white px-6 py-2 rounded-lg flex-1">
+                  <BarChart3 className="w-4 h-4 mr-2" />
+                  View Full Analytics
+                </Button>
+                <Button className="bg-black text-white px-6 py-2 rounded-lg flex-1">
+                  <TrendingUp className="w-4 h-4 mr-2" />
+                  Upgrade Commission Tier
+                </Button>
+                <Button className="bg-black text-white px-6 py-2 rounded-lg flex-1">
+                  <DollarSign className="w-4 h-4 mr-2" />
+                  Request Payout
+                </Button>
+              </div>
+
+              {/* Payout Information */}
+              <div className="p-4 bg-white border border-black rounded-lg">
+                <h4 className="font-bold text-black mb-2">Payout Information</h4>
+                <div className="grid grid-cols-3 gap-4 text-sm">
+                  <div>
+                    <div className="text-gray-600">Next Payout</div>
+                    <div className="font-medium text-black">March 15, 2024</div>
+                  </div>
+                  <div>
+                    <div className="text-gray-600">Pending Amount</div>
+                    <div className="font-medium text-black">${Math.floor(selectedOutfit.totalValue * 0.12 * 8.5)}</div>
+                  </div>
+                  <div>
+                    <div className="text-gray-600">Payment Method</div>
+                    <div className="font-medium text-black">Bank Transfer</div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          )}
         </DialogContent>
       </Dialog>
     </div>
