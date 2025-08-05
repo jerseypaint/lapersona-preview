@@ -119,14 +119,15 @@ export default function Header({ onSearch }: HeaderProps) {
   return (
     <>
       {/* Main Header */}
-      <header className="sticky top-0 z-50 bg-white border-b border-gray-200">
+      <header className="sticky top-0 z-50 bg-black text-white border-b border-gray-800">
         <div className="container mx-auto px-4 sm:px-6 lg:px-8">
           <div className="flex items-center justify-between h-20">
             {/* Logo */}
             <Link href="/entry" className="flex items-center group space-x-3">
               <div className="relative">
                 <h1 className="text-3xl font-bold text-white tracking-[0.3em]" style={{ 
-                  fontFamily: '"Bodoni Moda", "Bodoni MT", "Didot", "Times New Roman", serif'
+                  fontFamily: '"Bodoni Moda", "Bodoni MT", "Didot", "Times New Roman", serif',
+                  textShadow: '0 0 10px rgba(255,255,255,0.5)'
                 }}>
                   PERSONA
                 </h1>
