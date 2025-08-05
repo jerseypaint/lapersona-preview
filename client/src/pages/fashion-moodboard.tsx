@@ -1261,25 +1261,25 @@ export default function FashionMoodboard() {
                   </Card>
 
                   {/* Trending Themes */}
-                  <Card className="border-2 border-purple-200 bg-gradient-to-br from-purple-50 to-pink-50">
+                  <Card className="border-2 border-gray-200 bg-white">
                     <CardHeader>
                       <CardTitle className="flex items-center text-black">
-                        <TrendingUp className="h-5 w-5 mr-2 text-purple-500" />
+                        <TrendingUp className="h-5 w-5 mr-2 text-black" />
                         Trending Themes
                       </CardTitle>
                     </CardHeader>
                     <CardContent className="space-y-3">
                       {trendingThemes.slice(0, 3).map((theme) => (
-                        <div key={theme.id} className="p-3 bg-white rounded-lg border border-purple-200">
+                        <div key={theme.id} className="p-3 bg-white rounded-lg border border-gray-200">
                           <div className="flex items-center justify-between mb-2">
                             <h4 className="font-medium text-black text-sm">{theme.name}</h4>
-                            <Badge variant="outline" className="text-xs border-purple-500 text-purple-700">
+                            <Badge variant="outline" className="text-xs border-black text-black">
                               +{theme.growthRate}%
                             </Badge>
                           </div>
                           <p className="text-xs text-gray-600 mb-2">{theme.description}</p>
                           <div className="flex items-center justify-between">
-                            <span className="text-xs text-purple-600">{theme.hashtag}</span>
+                            <span className="text-xs text-black">{theme.hashtag}</span>
                             <span className="text-xs text-gray-500">{theme.pinCount.toLocaleString()} pins</span>
                           </div>
                         </div>
