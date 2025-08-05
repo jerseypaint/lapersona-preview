@@ -1177,7 +1177,7 @@ export default function FashionVideos() {
             </div>
 
             {/* Real-time Stats Bar */}
-            <Card className="mb-6 bg-gradient-to-r from-red-100 to-purple-100 border-2 border-red-200">
+            <Card className="mb-6 bg-white border-2 border-black">
               <CardContent className="p-4">
                 <div className="flex items-center justify-between">
                   <div className="flex items-center space-x-8">
