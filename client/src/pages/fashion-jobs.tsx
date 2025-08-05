@@ -1309,210 +1309,326 @@ export default function FashionJobs() {
       {/* Job Details Modal */}
       {showJobDetailsModal && selectedJob && (
         <Dialog open={showJobDetailsModal} onOpenChange={setShowJobDetailsModal}>
-          <DialogContent className="bg-white border-gray-300 text-black max-w-4xl max-h-[90vh] overflow-y-auto">
+          <DialogContent className="bg-white border-black max-w-6xl max-h-[90vh] overflow-y-auto">
             <DialogHeader>
-              <DialogTitle className="flex items-center gap-3">
-                <div className="w-12 h-12 rounded-xl bg-black flex items-center justify-center text-white font-bold text-xl">
-                  {selectedJob.logo}
-                </div>
-                <div>
-                  <h2 className="text-xl font-bold">{selectedJob.title}</h2>
-                  <p className="text-gray-600">{selectedJob.company} • {selectedJob.location}</p>
-                </div>
+              <DialogTitle className="text-black flex items-center text-2xl">
+                <Briefcase className="h-7 w-7 mr-3 text-black" />
+                {selectedJob.title}
               </DialogTitle>
+              <DialogDescription className="text-gray-600 text-lg">
+                <div className="flex items-center gap-4 mt-2">
+                  <div className="flex items-center gap-2">
+                    <Building className="h-4 w-4" />
+                    {selectedJob.company}
+                  </div>
+                  <div className="flex items-center gap-2">
+                    <MapPin className="h-4 w-4" />
+                    {selectedJob.location}
+                  </div>
+                  <div className="flex items-center gap-2">
+                    <Clock className="h-4 w-4" />
+                    Posted {selectedJob.postedTime}
+                  </div>
+                  {selectedJob.urgent && (
+                    <Badge className="bg-red-500 text-white px-2 py-1 text-xs">
+                      URGENT
+                    </Badge>
+                  )}
+                  {selectedJob.verified && (
+                    <Badge className="bg-black text-white px-2 py-1 text-xs flex items-center gap-1">
+                      <Verified className="h-3 w-3" />
+                      VERIFIED
+                    </Badge>
+                  )}
+                </div>
+              </DialogDescription>
             </DialogHeader>
-            
-            <div className="space-y-8">
-              {/* Job Overview */}
-              <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
-                <div className="bg-gray-50 border border-gray-200 rounded-lg p-4">
-                  <div className="flex items-center gap-2 mb-2">
-                    <DollarSign className="h-4 w-4 text-black" />
-                    <span className="font-medium text-black">Salary</span>
-                  </div>
-                  <p className="text-black font-semibold">{selectedJob.salary}</p>
+            <div className="space-y-8 py-6">
+              {/* Job Overview Cards */}
+              <div className="grid grid-cols-2 md:grid-cols-4 gap-4">
+                <div className="bg-white p-4 rounded-lg border border-black text-center">
+                  <DollarSign className="h-6 w-6 text-black mx-auto mb-2" />
+                  <div className="text-xl font-bold text-black">{selectedJob.salary}</div>
+                  <div className="text-sm text-gray-600">Annual Salary</div>
+                  <div className="text-xs text-gray-500 mt-1">${selectedJob.salaryRange?.min || 80}K - ${selectedJob.salaryRange?.max || 120}K</div>
                 </div>
-                <div className="bg-gray-50 border border-gray-200 rounded-lg p-4">
-                  <div className="flex items-center gap-2 mb-2">
-                    <MapPin className="h-4 w-4 text-black" />
-                    <span className="font-medium text-black">Location</span>
-                  </div>
-                  <p className="text-black font-semibold">{selectedJob.location}</p>
+                <div className="bg-white p-4 rounded-lg border border-black text-center">
+                  <Clock className="h-6 w-6 text-black mx-auto mb-2" />
+                  <div className="text-xl font-bold text-black capitalize">{selectedJob.type}</div>
+                  <div className="text-sm text-gray-600">Employment</div>
+                  <div className="text-xs text-gray-500 mt-1">{selectedJob.remote ? 'Remote OK' : 'On-site'}</div>
                 </div>
-                <div className="bg-gray-50 border border-gray-200 rounded-lg p-4">
-                  <div className="flex items-center gap-2 mb-2">
-                    <Calendar className="h-4 w-4 text-black" />
-                    <span className="font-medium text-black">Posted</span>
-                  </div>
-                  <p className="text-black font-semibold">{selectedJob.posted}</p>
+                <div className="bg-white p-4 rounded-lg border border-black text-center">
+                  <Eye className="h-6 w-6 text-black mx-auto mb-2" />
+                  <div className="text-xl font-bold text-black">{selectedJob.views?.toLocaleString() || '2,847'}</div>
+                  <div className="text-sm text-gray-600">Views</div>
+                  <div className="text-xs text-gray-500 mt-1">This week</div>
                 </div>
-              </div>
-
-              {/* Job Description */}
-              <div className="space-y-4">
-                <h3 className="text-lg font-semibold text-black">Job Description</h3>
-                <div className="bg-gray-50 border border-gray-200 rounded-lg p-6">
-                  <p className="text-gray-700 leading-relaxed">
-                    We are seeking a talented {selectedJob.title} to join our innovative team at {selectedJob.company}. 
-                    This role offers an exciting opportunity to work at the intersection of fashion and technology, 
-                    creating cutting-edge solutions that shape the future of the industry.
-                  </p>
-                  <div className="mt-4 space-y-2">
-                    <p className="text-gray-700">
-                      • Lead strategic initiatives in fashion technology and digital transformation
-                    </p>
-                    <p className="text-gray-700">
-                      • Collaborate with cross-functional teams to deliver innovative solutions
-                    </p>
-                    <p className="text-gray-700">
-                      • Drive product development from concept to market launch
-                    </p>
-                    <p className="text-gray-700">
-                      • Mentor junior team members and contribute to our company culture
-                    </p>
-                  </div>
+                <div className="bg-white p-4 rounded-lg border border-black text-center">
+                  <Users className="h-6 w-6 text-black mx-auto mb-2" />
+                  <div className="text-xl font-bold text-black">{selectedJob.applicants}</div>
+                  <div className="text-sm text-gray-600">Applicants</div>
+                  <div className="text-xs text-gray-500 mt-1">So far</div>
                 </div>
               </div>
 
-              {/* Requirements */}
-              <div className="space-y-4">
-                <h3 className="text-lg font-semibold text-black">Requirements</h3>
-                <div className="bg-gray-50 border border-gray-200 rounded-lg p-6">
-                  <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
-                    {selectedJob.requirements.map((req, index) => (
-                      <div key={index} className="flex items-start gap-3">
-                        <CheckCircle className="h-4 w-4 text-black flex-shrink-0 mt-0.5" />
-                        <span className="text-gray-700">{req}</span>
+              {/* Main Content Grid */}
+              <div className="grid grid-cols-1 lg:grid-cols-3 gap-8">
+                {/* Left Column - Job Details */}
+                <div className="lg:col-span-2 space-y-6">
+                  {/* Job Description */}
+                  <div className="bg-white p-6 rounded-lg border border-black">
+                    <h3 className="text-xl font-bold text-black mb-4 flex items-center">
+                      <FileText className="h-5 w-5 mr-2" />
+                      Job Description
+                    </h3>
+                    <p className="text-gray-700 leading-relaxed mb-6">
+                      {selectedJob.description || `We are seeking a talented ${selectedJob.title} to join our innovative team at ${selectedJob.company}. This role offers an exciting opportunity to work at the intersection of fashion and technology, creating cutting-edge solutions that shape the future of the industry.`}
+                    </p>
+                    
+                    <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
+                      <div>
+                        <h4 className="font-bold text-black mb-3 flex items-center">
+                          <CheckCircle className="h-4 w-4 mr-2" />
+                          Key Responsibilities
+                        </h4>
+                        <ul className="space-y-2">
+                          {[
+                            "Lead fashion design projects from concept to production",
+                            "Collaborate with cross-functional teams on product development",
+                            "Analyze market trends and consumer behavior",
+                            "Create technical specifications and design documentation",
+                            "Present design concepts to stakeholders"
+                          ].map((responsibility, index) => (
+                            <li key={index} className="flex items-start gap-2 text-sm text-gray-700">
+                              <ArrowRight className="w-3 h-3 text-black mt-1 flex-shrink-0" />
+                              {responsibility}
+                            </li>
+                          ))}
+                        </ul>
                       </div>
-                    ))}
-                  </div>
-                </div>
-              </div>
 
-              {/* Benefits & Perks */}
-              <div className="space-y-4">
-                <h3 className="text-lg font-semibold text-black">Benefits & Perks</h3>
-                <div className="bg-gray-50 border border-gray-200 rounded-lg p-6">
-                  <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
-                    {[
-                      "Comprehensive health, dental, and vision insurance",
-                      "Flexible working arrangements and remote options",
-                      "Professional development budget ($5,000 annually)",
-                      "Stock options and equity participation",
-                      "Unlimited PTO and sabbatical opportunities",
-                      "Fashion industry discounts and perks",
-                      "State-of-the-art technology and equipment",
-                      "Wellness programs and mental health support"
-                    ].map((benefit, index) => (
-                      <div key={index} className="flex items-start gap-3">
-                        <Gift className="h-4 w-4 text-black flex-shrink-0 mt-0.5" />
-                        <span className="text-gray-700">{benefit}</span>
+                      <div>
+                        <h4 className="font-bold text-black mb-3 flex items-center">
+                          <Star className="h-4 w-4 mr-2" />
+                          Requirements
+                        </h4>
+                        <ul className="space-y-2">
+                          {selectedJob.requirements.map((req, index) => (
+                            <li key={index} className="flex items-start gap-2 text-sm text-gray-700">
+                              <CheckCircle className="w-3 h-3 text-black mt-1 flex-shrink-0" />
+                              {req}
+                            </li>
+                          ))}
+                        </ul>
                       </div>
-                    ))}
-                  </div>
-                </div>
-              </div>
-
-              {/* Company Culture */}
-              <div className="space-y-4">
-                <h3 className="text-lg font-semibold text-black">Company Culture</h3>
-                <div className="bg-gray-50 border border-gray-200 rounded-lg p-6">
-                  <p className="text-gray-700 leading-relaxed mb-4">
-                    At {selectedJob.company}, we believe in fostering creativity, innovation, and inclusivity. 
-                    Our team is passionate about pushing boundaries and creating meaningful impact in the fashion industry.
-                  </p>
-                  <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
-                    <div className="text-center">
-                      <div className="w-12 h-12 bg-black rounded-full flex items-center justify-center mx-auto mb-2">
-                        <Users className="h-6 w-6 text-white" />
-                      </div>
-                      <h4 className="font-medium text-black">Collaborative</h4>
-                      <p className="text-sm text-gray-600">Cross-functional teamwork</p>
-                    </div>
-                    <div className="text-center">
-                      <div className="w-12 h-12 bg-black rounded-full flex items-center justify-center mx-auto mb-2">
-                        <Lightbulb className="h-6 w-6 text-white" />
-                      </div>
-                      <h4 className="font-medium text-black">Innovative</h4>
-                      <p className="text-sm text-gray-600">Cutting-edge solutions</p>
-                    </div>
-                    <div className="text-center">
-                      <div className="w-12 h-12 bg-black rounded-full flex items-center justify-center mx-auto mb-2">
-                        <Globe className="h-6 w-6 text-white" />
-                      </div>
-                      <h4 className="font-medium text-black">Inclusive</h4>
-                      <p className="text-sm text-gray-600">Diverse perspectives</p>
                     </div>
                   </div>
-                </div>
-              </div>
 
-              {/* Application Process */}
-              <div className="space-y-4">
-                <h3 className="text-lg font-semibold text-black">Application Process</h3>
-                <div className="bg-gray-50 border border-gray-200 rounded-lg p-6">
-                  <div className="grid grid-cols-1 md:grid-cols-4 gap-4">
-                    {[
-                      { step: 1, title: "Application Review", duration: "1-2 days", icon: FileText },
-                      { step: 2, title: "Phone Screening", duration: "30 minutes", icon: Phone },
-                      { step: 3, title: "Technical Interview", duration: "1-2 hours", icon: Monitor },
-                      { step: 4, title: "Final Interview", duration: "45 minutes", icon: Users }
-                    ].map((process) => (
-                      <div key={process.step} className="text-center">
-                        <div className="w-10 h-10 bg-black rounded-full flex items-center justify-center mx-auto mb-2">
-                          <process.icon className="h-5 w-5 text-white" />
+                  {/* Benefits & Perks */}
+                  <div className="bg-white p-6 rounded-lg border border-black">
+                    <h3 className="text-xl font-bold text-black mb-4 flex items-center">
+                      <Gift className="h-5 w-5 mr-2" />
+                      Benefits & Perks
+                    </h3>
+                    <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
+                      {(selectedJob.benefits || [
+                        "Comprehensive health, dental, and vision insurance",
+                        "Flexible working arrangements and remote options",
+                        "Professional development budget ($5,000 annually)",
+                        "Stock options and equity participation",
+                        "Unlimited PTO and sabbatical opportunities",
+                        "Fashion industry discounts and perks"
+                      ]).map((benefit, index) => (
+                        <div key={index} className="flex items-center gap-3 p-3 bg-gray-50 rounded-lg border border-gray-200">
+                          <Sparkles className="w-4 h-4 text-black flex-shrink-0" />
+                          <span className="text-sm text-black">{benefit}</span>
                         </div>
-                        <h4 className="font-medium text-black">{process.title}</h4>
-                        <p className="text-sm text-gray-600">{process.duration}</p>
-                      </div>
-                    ))}
-                  </div>
-                </div>
-              </div>
-
-              {/* Match Analysis */}
-              <div className="space-y-4">
-                <h3 className="text-lg font-semibold text-black">Your Match Analysis</h3>
-                <div className="bg-gray-50 border border-gray-200 rounded-lg p-6">
-                  <div className="flex items-center justify-between mb-4">
-                    <span className="text-lg font-medium text-black">Overall Match Score</span>
-                    <div className="flex items-center gap-2">
-                      <Target className="h-5 w-5 text-black" />
-                      <span className="text-2xl font-bold text-black">{selectedJob.matchScore}%</span>
+                      ))}
                     </div>
                   </div>
-                  <div className="space-y-3">
-                    {[
-                      { skill: "Technical Skills", match: 92, color: "bg-black" },
-                      { skill: "Experience Level", match: 78, color: "bg-gray-600" },
-                      { skill: "Industry Knowledge", match: 88, color: "bg-gray-400" },
-                      { skill: "Cultural Fit", match: 95, color: "bg-black" }
-                    ].map((item) => (
-                      <div key={item.skill}>
-                        <div className="flex justify-between text-sm mb-1">
-                          <span className="text-gray-700">{item.skill}</span>
-                          <span className="text-black font-medium">{item.match}%</span>
-                        </div>
-                        <div className="w-full bg-gray-200 rounded-full h-2">
-                          <div 
-                            className={`h-2 rounded-full ${item.color}`}
-                            style={{ width: `${item.match}%` }}
-                          />
+
+                  {/* Application Process */}
+                  <div className="bg-white p-6 rounded-lg border border-black">
+                    <h3 className="text-xl font-bold text-black mb-4 flex items-center">
+                      <Target className="h-5 w-5 mr-2" />
+                      Application Process
+                    </h3>
+                    <div className="space-y-4">
+                      <div className="flex items-center gap-4">
+                        <div className="w-8 h-8 bg-black text-white rounded-full flex items-center justify-center font-bold text-sm">1</div>
+                        <div>
+                          <div className="font-semibold text-black">Submit Application</div>
+                          <div className="text-sm text-gray-600">Portfolio and resume required</div>
                         </div>
                       </div>
-                    ))}
+                      <div className="flex items-center gap-4">
+                        <div className="w-8 h-8 bg-black text-white rounded-full flex items-center justify-center font-bold text-sm">2</div>
+                        <div>
+                          <div className="font-semibold text-black">Phone Screening</div>
+                          <div className="text-sm text-gray-600">30-minute call with HR team</div>
+                        </div>
+                      </div>
+                      <div className="flex items-center gap-4">
+                        <div className="w-8 h-8 bg-black text-white rounded-full flex items-center justify-center font-bold text-sm">3</div>
+                        <div>
+                          <div className="font-semibold text-black">Design Challenge</div>
+                          <div className="text-sm text-gray-600">Creative project presentation</div>
+                        </div>
+                      </div>
+                      <div className="flex items-center gap-4">
+                        <div className="w-8 h-8 bg-black text-white rounded-full flex items-center justify-center font-bold text-sm">4</div>
+                        <div>
+                          <div className="font-semibold text-black">Final Interview</div>
+                          <div className="text-sm text-gray-600">Meet with team and leadership</div>
+                        </div>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+
+                {/* Right Column - Company & Additional Info */}
+                <div className="space-y-6">
+                  {/* Company Information */}
+                  <div className="bg-white p-6 rounded-lg border border-black">
+                    <div className="flex items-center gap-3 mb-4">
+                      <div className="w-12 h-12 bg-black rounded-lg flex items-center justify-center text-white font-bold">
+                        {selectedJob.company.charAt(0)}
+                      </div>
+                      <div>
+                        <h3 className="text-lg font-bold text-black">{selectedJob.company}</h3>
+                        <p className="text-sm text-gray-600">{selectedJob.industry || 'Fashion Technology'}</p>
+                      </div>
+                    </div>
+                    
+                    <div className="space-y-3">
+                      <div className="flex justify-between">
+                        <span className="text-gray-600">Company Size</span>
+                        <span className="text-black font-medium">{selectedJob.companySize || '500-1000 employees'}</span>
+                      </div>
+                      <div className="flex justify-between">
+                        <span className="text-gray-600">Work Environment</span>
+                        <span className="text-black font-medium">{selectedJob.workEnvironment || 'Hybrid'}</span>
+                      </div>
+                      <div className="flex justify-between">
+                        <span className="text-gray-600">Career Growth</span>
+                        <span className="text-black font-medium">{selectedJob.careerGrowth || 'Excellent'}</span>
+                      </div>
+                    </div>
+
+                    <div className="mt-4 pt-4 border-t border-gray-200">
+                      <div className="flex gap-2">
+                        <Button size="sm" variant="outline" className="border-gray-300 text-gray-600">
+                          <Globe className="h-3 w-3 mr-1" />
+                          Website
+                        </Button>
+                        <Button size="sm" variant="outline" className="border-gray-300 text-gray-600">
+                          <Linkedin className="h-3 w-3 mr-1" />
+                          LinkedIn
+                        </Button>
+                      </div>
+                    </div>
+                  </div>
+
+                  {/* Skills Match Analysis */}
+                  <div className="bg-white p-6 rounded-lg border border-black">
+                    <h3 className="text-lg font-bold text-black mb-4 flex items-center">
+                      <Target className="h-5 w-5 mr-2" />
+                      Skills Match Analysis
+                    </h3>
+                    <div className="space-y-4">
+                      {[
+                        { skill: "Fashion Design", match: 92, level: "Expert", color: "bg-black" },
+                        { skill: "Adobe Creative Suite", match: 88, level: "Advanced", color: "bg-gray-700" },
+                        { skill: "Trend Forecasting", match: 75, level: "Intermediate", color: "bg-gray-600" },
+                        { skill: "Digital Marketing", match: 83, level: "Advanced", color: "bg-gray-500" },
+                        { skill: "Project Management", match: 69, level: "Intermediate", color: "bg-gray-400" }
+                      ].map((item) => (
+                        <div key={item.skill}>
+                          <div className="flex items-center justify-between mb-1">
+                            <span className="text-black font-medium text-sm">{item.skill}</span>
+                            <div className="flex items-center gap-2">
+                              <Badge className="bg-gray-100 text-black border border-gray-300 text-xs">
+                                {item.level}
+                              </Badge>
+                              <span className="text-sm text-gray-600">{item.match}%</span>
+                            </div>
+                          </div>
+                          <div className="w-full bg-gray-200 rounded-full h-2">
+                            <div 
+                              className={`h-2 rounded-full ${item.color}`}
+                              style={{ width: `${item.match}%` }}
+                            />
+                          </div>
+                        </div>
+                      ))}
+                    </div>
+                    <div className="mt-4 p-3 bg-gray-50 rounded-lg border border-gray-200">
+                      <div className="flex items-center gap-2 mb-1">
+                        <CheckCircle className="h-4 w-4 text-black" />
+                        <span className="font-semibold text-black text-sm">Strong Match</span>
+                      </div>
+                      <p className="text-xs text-gray-600">Your skills align well with this position. Consider highlighting your fashion design and Adobe experience.</p>
+                    </div>
+                  </div>
+
+                  {/* Job Tags */}
+                  <div className="bg-white p-6 rounded-lg border border-black">
+                    <h3 className="text-lg font-bold text-black mb-4">Job Tags</h3>
+                    <div className="flex flex-wrap gap-2">
+                      {(selectedJob.tags || ['Fashion Design', 'Creative Direction', 'Adobe Suite', 'Trend Analysis', 'Team Leadership']).map((tag, index) => (
+                        <Badge key={index} className="bg-gray-100 text-black border border-gray-300 text-xs">
+                          {tag}
+                        </Badge>
+                      ))}
+                    </div>
+                  </div>
+
+                  {/* Similar Jobs */}
+                  <div className="bg-white p-6 rounded-lg border border-black">
+                    <h3 className="text-lg font-bold text-black mb-4">Similar Jobs</h3>
+                    <div className="space-y-3">
+                      {[
+                        { title: "Senior Fashion Designer", company: "Zara", salary: "$95K" },
+                        { title: "Creative Director", company: "H&M", salary: "$120K" },
+                        { title: "Fashion Product Manager", company: "ASOS", salary: "$85K" }
+                      ].map((job, index) => (
+                        <div key={index} className="p-3 bg-gray-50 rounded-lg border border-gray-200">
+                          <div className="font-medium text-black text-sm">{job.title}</div>
+                          <div className="flex justify-between items-center mt-1">
+                            <span className="text-xs text-gray-600">{job.company}</span>
+                            <span className="text-xs font-medium text-black">{job.salary}</span>
+                          </div>
+                        </div>
+                      ))}
+                    </div>
                   </div>
                 </div>
               </div>
 
               {/* Action Buttons */}
-              <div className="flex gap-3 pt-4 border-t border-gray-300">
+              <div className="flex gap-4 pt-6 border-t border-gray-300">
                 <Button
                   variant="outline"
                   onClick={() => setShowJobDetailsModal(false)}
                   className="flex-1 border-black text-black bg-white"
                 >
-                  Close
+                  <ArrowRight className="h-4 w-4 mr-2 rotate-180" />
+                  Back to Jobs
+                </Button>
+                <Button
+                  variant="outline"
+                  className="border-black text-black bg-white px-6"
+                  onClick={() => {
+                    // Handle save job functionality
+                    toast({
+                      title: "Job Saved",
+                      description: "This job has been added to your saved jobs list.",
+                    });
+                  }}
+                >
+                  <Bookmark className="h-4 w-4 mr-2" />
+                  Save Job
                 </Button>
                 <Button
                   onClick={() => {
@@ -1522,7 +1638,7 @@ export default function FashionJobs() {
                   className="flex-1 bg-black text-white"
                 >
                   <Send className="h-4 w-4 mr-2" />
-                  Apply for this Position
+                  Apply Now
                 </Button>
               </div>
             </div>
