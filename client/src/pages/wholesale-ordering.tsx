@@ -23,7 +23,7 @@ import {
   Archive, Bookmark, ExternalLink, ChevronRight, RefreshCw, Brain, Cpu,
   Palette, Wand2, Store, Layers, Activity, LineChart, DollarSign,
   Wallet, Coins, Tag, Percent, Volume2, Megaphone, Handshake, Scale,
-  Factory, Boxes, Gauge, Network, Workflow, Command, Database, Server
+  Factory, Boxes, Gauge, Network, Workflow, Command, Database, Server, Send
 } from 'lucide-react';
 import { SiInstagram, SiTiktok, SiYoutube, SiTwitter, SiLinkedin } from "react-icons/si";
 
@@ -1417,6 +1417,390 @@ export default function WholesaleOrdering() {
                     </div>
                   </div>
                 )}
+              </CardContent>
+            </Card>
+          </TabsContent>
+
+          {/* Quotes Tab */}
+          <TabsContent value="quotes" className="space-y-6">
+            {/* Quote Management Header */}
+            <Card className="bg-white border-gray-200 shadow-sm">
+              <CardHeader>
+                <CardTitle className="text-black flex items-center justify-between">
+                  <div className="flex items-center">
+                    <Calculator className="h-6 w-6 mr-2 text-black" />
+                    Wholesale Quote Management
+                  </div>
+                  <div className="flex gap-3">
+                    <Button
+                      className="bg-black hover:bg-gray-800"
+                      onClick={() => {}}
+                    >
+                      <Plus className="h-4 w-4 mr-2" />
+                      New Quote Request
+                    </Button>
+                    <Button variant="outline" className="border-gray-300 text-black hover:bg-gray-50">
+                      <Download className="h-4 w-4 mr-2" />
+                      Export Quotes
+                    </Button>
+                  </div>
+                </CardTitle>
+                <CardDescription className="text-gray-600">
+                  Generate, manage, and track wholesale pricing quotes for bulk orders
+                </CardDescription>
+              </CardHeader>
+            </Card>
+
+            {/* Quote Stats */}
+            <div className="grid grid-cols-1 md:grid-cols-4 gap-6">
+              <Card className="bg-white border-gray-200 shadow-sm">
+                <CardContent className="p-6">
+                  <div className="flex items-center gap-3">
+                    <div className="p-3 bg-black rounded-lg">
+                      <Calculator className="h-6 w-6 text-white" />
+                    </div>
+                    <div>
+                      <p className="text-2xl font-bold text-black">24</p>
+                      <p className="text-gray-600 text-sm">Active Quotes</p>
+                    </div>
+                  </div>
+                </CardContent>
+              </Card>
+              
+              <Card className="bg-white border-gray-200 shadow-sm">
+                <CardContent className="p-6">
+                  <div className="flex items-center gap-3">
+                    <div className="p-3 bg-black rounded-lg">
+                      <DollarSign className="h-6 w-6 text-white" />
+                    </div>
+                    <div>
+                      <p className="text-2xl font-bold text-black">$1.2M</p>
+                      <p className="text-gray-600 text-sm">Quote Value</p>
+                    </div>
+                  </div>
+                </CardContent>
+              </Card>
+              
+              <Card className="bg-white border-gray-200 shadow-sm">
+                <CardContent className="p-6">
+                  <div className="flex items-center gap-3">
+                    <div className="p-3 bg-black rounded-lg">
+                      <TrendingUp className="h-6 w-6 text-white" />
+                    </div>
+                    <div>
+                      <p className="text-2xl font-bold text-black">68%</p>
+                      <p className="text-gray-600 text-sm">Conversion Rate</p>
+                    </div>
+                  </div>
+                </CardContent>
+              </Card>
+              
+              <Card className="bg-white border-gray-200 shadow-sm">
+                <CardContent className="p-6">
+                  <div className="flex items-center gap-3">
+                    <div className="p-3 bg-black rounded-lg">
+                      <Clock className="h-6 w-6 text-white" />
+                    </div>
+                    <div>
+                      <p className="text-2xl font-bold text-black">2.4h</p>
+                      <p className="text-gray-600 text-sm">Avg Response</p>
+                    </div>
+                  </div>
+                </CardContent>
+              </Card>
+            </div>
+
+            {/* Search and Filters */}
+            <Card className="bg-white border-gray-200 shadow-sm">
+              <CardContent className="p-6">
+                <div className="flex items-center gap-4 mb-4">
+                  <div className="relative flex-1">
+                    <Search className="absolute left-3 top-1/2 transform -translate-y-1/2 text-gray-400 h-4 w-4" />
+                    <Input
+                      placeholder="Search quotes by company, product, or quote ID..."
+                      className="pl-10 bg-white border-gray-300 text-black"
+                    />
+                  </div>
+                  <Select>
+                    <SelectTrigger className="w-48 bg-white border-gray-300">
+                      <SelectValue placeholder="Quote Status" />
+                    </SelectTrigger>
+                    <SelectContent className="bg-white border-gray-300">
+                      <SelectItem value="all">All Statuses</SelectItem>
+                      <SelectItem value="pending">Pending</SelectItem>
+                      <SelectItem value="approved">Approved</SelectItem>
+                      <SelectItem value="rejected">Rejected</SelectItem>
+                      <SelectItem value="expired">Expired</SelectItem>
+                      <SelectItem value="converted">Converted</SelectItem>
+                    </SelectContent>
+                  </Select>
+                  <Select>
+                    <SelectTrigger className="w-48 bg-white border-gray-300">
+                      <SelectValue placeholder="Date Range" />
+                    </SelectTrigger>
+                    <SelectContent className="bg-white border-gray-300">
+                      <SelectItem value="today">Today</SelectItem>
+                      <SelectItem value="week">This Week</SelectItem>
+                      <SelectItem value="month">This Month</SelectItem>
+                      <SelectItem value="quarter">This Quarter</SelectItem>
+                      <SelectItem value="custom">Custom Range</SelectItem>
+                    </SelectContent>
+                  </Select>
+                </div>
+              </CardContent>
+            </Card>
+
+            {/* Quotes List */}
+            <div className="space-y-4">
+              {[
+                {
+                  id: 'QT-2024-001',
+                  company: 'Fashion Forward Boutique',
+                  contactName: 'Sarah Chen',
+                  email: 'sarah@fashionforward.com',
+                  requestDate: '2024-03-15',
+                  validUntil: '2024-04-15',
+                  status: 'pending',
+                  totalValue: 45000,
+                  discount: 25,
+                  items: 8,
+                  products: ['Designer Dresses', 'Luxury Handbags', 'Premium Footwear'],
+                  priority: 'high',
+                  lastActivity: '2 hours ago'
+                },
+                {
+                  id: 'QT-2024-002',
+                  company: 'Metro Style Collective',
+                  contactName: 'James Rodriguez',
+                  email: 'james@metrostyle.com',
+                  requestDate: '2024-03-14',
+                  validUntil: '2024-04-14',
+                  status: 'approved',
+                  totalValue: 78000,
+                  discount: 30,
+                  items: 12,
+                  products: ['Winter Collection', 'Accessories', 'Seasonal Items'],
+                  priority: 'medium',
+                  lastActivity: '5 hours ago'
+                },
+                {
+                  id: 'QT-2024-003',
+                  company: 'Luxury Retail Partners',
+                  contactName: 'Emma Thompson',
+                  email: 'emma@luxuryretail.com',
+                  requestDate: '2024-03-13',
+                  validUntil: '2024-04-13',
+                  status: 'converted',
+                  totalValue: 125000,
+                  discount: 35,
+                  items: 20,
+                  products: ['High-End Fashion', 'Designer Accessories', 'Luxury Footwear'],
+                  priority: 'high',
+                  lastActivity: '1 day ago'
+                },
+                {
+                  id: 'QT-2024-004',
+                  company: 'Urban Trends Store',
+                  contactName: 'Michael Park',
+                  email: 'michael@urbantrends.com',
+                  requestDate: '2024-03-12',
+                  validUntil: '2024-04-12',
+                  status: 'rejected',
+                  totalValue: 32000,
+                  discount: 20,
+                  items: 6,
+                  products: ['Casual Wear', 'Street Fashion', 'Accessories'],
+                  priority: 'low',
+                  lastActivity: '2 days ago'
+                }
+              ].map((quote) => (
+                <Card key={quote.id} className="bg-white border-gray-200 hover:border-black/50 transition-all duration-300 shadow-sm">
+                  <CardContent className="p-6">
+                    <div className="flex items-start justify-between mb-4">
+                      <div className="flex-1">
+                        <div className="flex items-center gap-3 mb-2">
+                          <h3 className="text-black font-semibold text-lg">{quote.id}</h3>
+                          <Badge className={`text-xs ${
+                            quote.status === 'pending' ? 'bg-yellow-100 text-yellow-700' :
+                            quote.status === 'approved' ? 'bg-green-100 text-green-700' :
+                            quote.status === 'converted' ? 'bg-blue-100 text-blue-700' :
+                            quote.status === 'rejected' ? 'bg-red-100 text-red-700' :
+                            'bg-gray-100 text-gray-700'
+                          }`}>
+                            {quote.status.toUpperCase()}
+                          </Badge>
+                          <Badge className={`text-xs ${
+                            quote.priority === 'high' ? 'bg-red-100 text-red-700' :
+                            quote.priority === 'medium' ? 'bg-orange-100 text-orange-700' :
+                            'bg-gray-100 text-gray-700'
+                          }`}>
+                            {quote.priority.toUpperCase()} PRIORITY
+                          </Badge>
+                        </div>
+                        <h4 className="text-black font-medium">{quote.company}</h4>
+                        <p className="text-gray-600 text-sm">Contact: {quote.contactName} • {quote.email}</p>
+                      </div>
+                      <div className="text-right">
+                        <div className="text-2xl font-bold text-green-600">${quote.totalValue.toLocaleString()}</div>
+                        <p className="text-gray-600 text-sm">{quote.discount}% wholesale discount</p>
+                      </div>
+                    </div>
+
+                    <div className="grid grid-cols-2 md:grid-cols-4 gap-4 mb-4">
+                      <div>
+                        <p className="text-gray-600 text-sm">Request Date</p>
+                        <p className="text-black font-semibold">{new Date(quote.requestDate).toLocaleDateString()}</p>
+                      </div>
+                      <div>
+                        <p className="text-gray-600 text-sm">Valid Until</p>
+                        <p className="text-black font-semibold">{new Date(quote.validUntil).toLocaleDateString()}</p>
+                      </div>
+                      <div>
+                        <p className="text-gray-600 text-sm">Total Items</p>
+                        <p className="text-black font-semibold">{quote.items} products</p>
+                      </div>
+                      <div>
+                        <p className="text-gray-600 text-sm">Last Activity</p>
+                        <p className="text-gray-600">{quote.lastActivity}</p>
+                      </div>
+                    </div>
+
+                    <div className="mb-4">
+                      <p className="text-gray-600 text-sm mb-2">Requested Products</p>
+                      <div className="flex flex-wrap gap-2">
+                        {quote.products.map((product, index) => (
+                          <Badge key={index} variant="secondary" className="bg-gray-100 text-gray-700">
+                            {product}
+                          </Badge>
+                        ))}
+                      </div>
+                    </div>
+
+                    <div className="flex gap-3">
+                      <Button 
+                        className="bg-black hover:bg-gray-800 text-white"
+                        onClick={() => {}}
+                      >
+                        <Eye className="h-4 w-4 mr-2" />
+                        View Details
+                      </Button>
+                      {quote.status === 'pending' && (
+                        <>
+                          <Button 
+                            className="bg-green-600 hover:bg-green-700 text-white"
+                            onClick={() => {}}
+                          >
+                            <CheckCircle className="h-4 w-4 mr-2" />
+                            Approve Quote
+                          </Button>
+                          <Button 
+                            variant="outline"
+                            className="border-gray-300 text-black hover:bg-gray-50"
+                            onClick={() => {}}
+                          >
+                            <Edit className="h-4 w-4 mr-2" />
+                            Modify Quote
+                          </Button>
+                        </>
+                      )}
+                      <Button 
+                        variant="outline"
+                        className="border-gray-300 text-black hover:bg-gray-50"
+                        onClick={() => {}}
+                      >
+                        <Mail className="h-4 w-4 mr-2" />
+                        Contact
+                      </Button>
+                      <Button 
+                        variant="outline"
+                        className="border-gray-300 text-black hover:bg-gray-50"
+                        onClick={() => {}}
+                      >
+                        <Download className="h-4 w-4 mr-2" />
+                        Export
+                      </Button>
+                    </div>
+                  </CardContent>
+                </Card>
+              ))}
+            </div>
+
+            {/* Quick Quote Calculator */}
+            <Card className="bg-white border-gray-200 shadow-sm">
+              <CardHeader>
+                <CardTitle className="text-black flex items-center">
+                  <Calculator className="h-5 w-5 mr-2 text-black" />
+                  Quick Quote Calculator
+                </CardTitle>
+                <CardDescription className="text-gray-600">
+                  Generate instant wholesale pricing estimates for clients
+                </CardDescription>
+              </CardHeader>
+              <CardContent className="space-y-6">
+                <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
+                  <div>
+                    <Label className="text-black">Order Value</Label>
+                    <Input 
+                      placeholder="$50,000"
+                      className="bg-white border-gray-300"
+                    />
+                  </div>
+                  <div>
+                    <Label className="text-black">Quantity</Label>
+                    <Input 
+                      placeholder="100 units"
+                      className="bg-white border-gray-300"
+                    />
+                  </div>
+                  <div>
+                    <Label className="text-black">Product Category</Label>
+                    <Select>
+                      <SelectTrigger className="bg-white border-gray-300">
+                        <SelectValue placeholder="Select category" />
+                      </SelectTrigger>
+                      <SelectContent className="bg-white border-gray-300">
+                        <SelectItem value="luxury">Luxury Items</SelectItem>
+                        <SelectItem value="premium">Premium Fashion</SelectItem>
+                        <SelectItem value="accessories">Accessories</SelectItem>
+                        <SelectItem value="footwear">Footwear</SelectItem>
+                        <SelectItem value="seasonal">Seasonal Items</SelectItem>
+                      </SelectContent>
+                    </Select>
+                  </div>
+                </div>
+
+                <div className="bg-gray-50 rounded-lg p-6">
+                  <h4 className="text-black font-semibold mb-4">Estimated Wholesale Pricing</h4>
+                  <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
+                    <div>
+                      <p className="text-gray-600 text-sm">Base Discount</p>
+                      <p className="text-2xl font-bold text-black">25%</p>
+                    </div>
+                    <div>
+                      <p className="text-gray-600 text-sm">Volume Bonus</p>
+                      <p className="text-2xl font-bold text-green-600">+5%</p>
+                    </div>
+                    <div>
+                      <p className="text-gray-600 text-sm">Final Price</p>
+                      <p className="text-2xl font-bold text-green-600">$35,000</p>
+                    </div>
+                  </div>
+                </div>
+
+                <div className="flex gap-3">
+                  <Button className="bg-black hover:bg-gray-800">
+                    <Calculator className="h-4 w-4 mr-2" />
+                    Calculate Quote
+                  </Button>
+                  <Button variant="outline" className="border-gray-300 text-black hover:bg-gray-50">
+                    <Send className="h-4 w-4 mr-2" />
+                    Send to Client
+                  </Button>
+                  <Button variant="outline" className="border-gray-300 text-black hover:bg-gray-50">
+                    <Copy className="h-4 w-4 mr-2" />
+                    Copy Pricing
+                  </Button>
+                </div>
               </CardContent>
             </Card>
           </TabsContent>
