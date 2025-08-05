@@ -344,25 +344,25 @@ export default function FashionJobs() {
   });
 
   return (
-    <div className="min-h-screen bg-black text-white">
+    <div className="min-h-screen bg-white text-black">
       {/* LAPERSONA Header */}
-      <div className="border-b border-gray-800 bg-gradient-to-r from-purple-900/30 to-pink-900/30">
+      <div className="border-b border-gray-300 bg-white">
         <div className="max-w-7xl mx-auto px-4 py-8">
           <div className="flex items-center justify-between">
             <div>
-              <h1 className="text-4xl font-bold bg-gradient-to-r from-purple-400 to-pink-400 bg-clip-text text-transparent">
+              <h1 className="text-4xl font-bold text-black">
                 LAPERSONA Career Hub
               </h1>
-              <p className="text-gray-400 text-lg mt-2">
+              <p className="text-gray-600 text-lg mt-2">
                 Discover revolutionary fashion careers and shape the future of style
               </p>
             </div>
             <div className="flex items-center gap-4">
-              <Badge className="bg-purple-500/20 text-purple-400 px-4 py-2">
+              <Badge className="bg-black text-white px-4 py-2">
                 <Sparkles className="h-4 w-4 mr-2" />
                 {fashionJobs.filter(job => job.featured).length} Featured Jobs
               </Badge>
-              <Badge className="bg-green-500/20 text-green-400 px-4 py-2">
+              <Badge className="bg-black text-white px-4 py-2">
                 <TrendingUp className="h-4 w-4 mr-2" />
                 {fashionJobs.filter(job => job.urgent).length} Urgent Hiring
               </Badge>
@@ -374,36 +374,36 @@ export default function FashionJobs() {
       <div className="max-w-7xl mx-auto px-4 py-8">
         <Tabs defaultValue="discover" className="space-y-8">
           {/* Enhanced Navigation */}
-          <TabsList className="grid w-full grid-cols-8 bg-gray-900/50 border border-gray-800 rounded-xl p-2">
-            <TabsTrigger value="discover" className="data-[state=active]:bg-purple-600 data-[state=active]:text-white">
+          <TabsList className="grid w-full grid-cols-8 bg-gray-100 border border-gray-300 rounded-xl p-2">
+            <TabsTrigger value="discover" className="data-[state=active]:bg-black data-[state=active]:text-white text-black">
               <Search className="h-4 w-4 mr-2" />
               Discover
             </TabsTrigger>
-            <TabsTrigger value="analytics" className="data-[state=active]:bg-purple-600 data-[state=active]:text-white">
+            <TabsTrigger value="analytics" className="data-[state=active]:bg-black data-[state=active]:text-white text-black">
               <BarChart3 className="h-4 w-4 mr-2" />
               Analytics
             </TabsTrigger>
-            <TabsTrigger value="companies" className="data-[state=active]:bg-purple-600 data-[state=active]:text-white">
+            <TabsTrigger value="companies" className="data-[state=active]:bg-black data-[state=active]:text-white text-black">
               <Building className="h-4 w-4 mr-2" />
               Companies
             </TabsTrigger>
-            <TabsTrigger value="salary" className="data-[state=active]:bg-purple-600 data-[state=active]:text-white">
+            <TabsTrigger value="salary" className="data-[state=active]:bg-black data-[state=active]:text-white text-black">
               <DollarSign className="h-4 w-4 mr-2" />
               Salary
             </TabsTrigger>
-            <TabsTrigger value="skills" className="data-[state=active]:bg-purple-600 data-[state=active]:text-white">
+            <TabsTrigger value="skills" className="data-[state=active]:bg-black data-[state=active]:text-white text-black">
               <Brain className="h-4 w-4 mr-2" />
               Skills
             </TabsTrigger>
-            <TabsTrigger value="networking" className="data-[state=active]:bg-purple-600 data-[state=active]:text-white">
+            <TabsTrigger value="networking" className="data-[state=active]:bg-black data-[state=active]:text-white text-black">
               <Users className="h-4 w-4 mr-2" />
               Network
             </TabsTrigger>
-            <TabsTrigger value="applications" className="data-[state=active]:bg-purple-600 data-[state=active]:text-white">
+            <TabsTrigger value="applications" className="data-[state=active]:bg-black data-[state=active]:text-white text-black">
               <Archive className="h-4 w-4 mr-2" />
               My Applications
             </TabsTrigger>
-            <TabsTrigger value="career-guide" className="data-[state=active]:bg-purple-600 data-[state=active]:text-white">
+            <TabsTrigger value="career-guide" className="data-[state=active]:bg-black data-[state=active]:text-white text-black">
               <Lightbulb className="h-4 w-4 mr-2" />
               Career Guide
             </TabsTrigger>
@@ -412,35 +412,35 @@ export default function FashionJobs() {
           {/* Discover Jobs Tab */}
           <TabsContent value="discover" className="space-y-8">
             {/* Advanced Search & Filters */}
-            <Card className="bg-gray-900/50 border-gray-800">
+            <Card className="bg-white border-gray-300">
               <CardHeader>
-                <CardTitle className="text-white flex items-center">
-                  <Search className="h-5 w-5 mr-2 text-purple-400" />
+                <CardTitle className="text-black flex items-center">
+                  <Search className="h-5 w-5 mr-2 text-black" />
                   Advanced Job Search
                 </CardTitle>
               </CardHeader>
               <CardContent className="space-y-6">
                 <div className="grid grid-cols-1 md:grid-cols-4 gap-4">
                   <div className="space-y-2">
-                    <Label className="text-gray-300">Search Jobs</Label>
+                    <Label className="text-black">Search Jobs</Label>
                     <div className="relative">
                       <Search className="absolute left-3 top-3 h-4 w-4 text-gray-400" />
                       <Input
                         placeholder="Job title, company, skills..."
                         value={searchTerm}
                         onChange={(e) => setSearchTerm(e.target.value)}
-                        className="pl-10 bg-gray-800 border-gray-700 text-white"
+                        className="pl-10 bg-white border-black text-black"
                       />
                     </div>
                   </div>
                   
                   <div className="space-y-2">
-                    <Label className="text-gray-300">Category</Label>
+                    <Label className="text-black">Category</Label>
                     <Select value={filterCategory} onValueChange={setFilterCategory}>
-                      <SelectTrigger className="bg-gray-800 border-gray-700">
+                      <SelectTrigger className="bg-white border-black">
                         <SelectValue placeholder="All Categories" />
                       </SelectTrigger>
-                      <SelectContent>
+                      <SelectContent className="bg-white border-black">
                         <SelectItem value="all">All Categories</SelectItem>
                         <SelectItem value="design">Design</SelectItem>
                         <SelectItem value="marketing">Marketing</SelectItem>
@@ -453,12 +453,12 @@ export default function FashionJobs() {
                   </div>
 
                   <div className="space-y-2">
-                    <Label className="text-gray-300">Location</Label>
+                    <Label className="text-black">Location</Label>
                     <Select value={filterLocation} onValueChange={setFilterLocation}>
-                      <SelectTrigger className="bg-gray-800 border-gray-700">
+                      <SelectTrigger className="bg-white border-black">
                         <SelectValue placeholder="All Locations" />
                       </SelectTrigger>
-                      <SelectContent>
+                      <SelectContent className="bg-white border-black">
                         <SelectItem value="all">All Locations</SelectItem>
                         <SelectItem value="Remote">Remote</SelectItem>
                         <SelectItem value="San Francisco">San Francisco</SelectItem>
@@ -475,14 +475,14 @@ export default function FashionJobs() {
                       variant="outline"
                       size="sm"
                       onClick={() => setViewMode(viewMode === 'grid' ? 'list' : 'grid')}
-                      className="border-gray-600 text-gray-300 hover:bg-gray-800"
+                      className="border-black text-black bg-white"
                     >
                       {viewMode === 'grid' ? <List className="h-4 w-4" /> : <Grid className="h-4 w-4" />}
                     </Button>
                     <Button
                       variant="outline"
                       size="sm"
-                      className="border-gray-600 text-gray-300 hover:bg-gray-800"
+                      className="border-black text-black bg-white"
                     >
                       <Filter className="h-4 w-4 mr-2" />
                       Filters
@@ -491,7 +491,7 @@ export default function FashionJobs() {
                 </div>
 
                 <div className="space-y-2">
-                  <Label className="text-gray-300">Salary Range: ${filterSalary[0].toLocaleString()} - ${filterSalary[1].toLocaleString()}</Label>
+                  <Label className="text-black">Salary Range: ${filterSalary[0].toLocaleString()} - ${filterSalary[1].toLocaleString()}</Label>
                   <Slider
                     value={filterSalary}
                     onValueChange={setFilterSalary}
@@ -506,52 +506,52 @@ export default function FashionJobs() {
 
             {/* Job Stats */}
             <div className="grid grid-cols-1 md:grid-cols-4 gap-6">
-              <Card className="bg-gradient-to-r from-blue-900/50 to-blue-800/50 border-blue-500/30">
+              <Card className="bg-white border-gray-300">
                 <CardContent className="p-6">
                   <div className="flex items-center justify-between">
                     <div>
-                      <p className="text-blue-300 text-sm font-medium">Total Jobs</p>
-                      <p className="text-3xl font-bold text-white">{filteredJobs.length}</p>
+                      <p className="text-gray-600 text-sm font-medium">Total Jobs</p>
+                      <p className="text-3xl font-bold text-black">{filteredJobs.length}</p>
                     </div>
-                    <Briefcase className="h-10 w-10 text-blue-400" />
+                    <Briefcase className="h-10 w-10 text-black" />
                   </div>
                 </CardContent>
               </Card>
 
-              <Card className="bg-gradient-to-r from-green-900/50 to-green-800/50 border-green-500/30">
+              <Card className="bg-white border-gray-300">
                 <CardContent className="p-6">
                   <div className="flex items-center justify-between">
                     <div>
-                      <p className="text-green-300 text-sm font-medium">Remote Jobs</p>
-                      <p className="text-3xl font-bold text-white">{filteredJobs.filter(job => job.remote).length}</p>
+                      <p className="text-gray-600 text-sm font-medium">Remote Jobs</p>
+                      <p className="text-3xl font-bold text-black">{filteredJobs.filter(job => job.remote).length}</p>
                     </div>
-                    <Home className="h-10 w-10 text-green-400" />
+                    <Home className="h-10 w-10 text-black" />
                   </div>
                 </CardContent>
               </Card>
 
-              <Card className="bg-gradient-to-r from-purple-900/50 to-purple-800/50 border-purple-500/30">
+              <Card className="bg-white border-gray-300">
                 <CardContent className="p-6">
                   <div className="flex items-center justify-between">
                     <div>
-                      <p className="text-purple-300 text-sm font-medium">Avg Salary</p>
-                      <p className="text-3xl font-bold text-white">
+                      <p className="text-gray-600 text-sm font-medium">Avg Salary</p>
+                      <p className="text-3xl font-bold text-black">
                         ${Math.round(filteredJobs.reduce((sum, job) => sum + (job.salaryRange.min + job.salaryRange.max) / 2, 0) / filteredJobs.length / 1000)}K
                       </p>
                     </div>
-                    <DollarSign className="h-10 w-10 text-purple-400" />
+                    <DollarSign className="h-10 w-10 text-black" />
                   </div>
                 </CardContent>
               </Card>
 
-              <Card className="bg-gradient-to-r from-pink-900/50 to-pink-800/50 border-pink-500/30">
+              <Card className="bg-white border-gray-300">
                 <CardContent className="p-6">
                   <div className="flex items-center justify-between">
                     <div>
-                      <p className="text-pink-300 text-sm font-medium">Featured</p>
-                      <p className="text-3xl font-bold text-white">{filteredJobs.filter(job => job.featured).length}</p>
+                      <p className="text-gray-600 text-sm font-medium">Featured</p>
+                      <p className="text-3xl font-bold text-black">{filteredJobs.filter(job => job.featured).length}</p>
                     </div>
-                    <Star className="h-10 w-10 text-pink-400" />
+                    <Star className="h-10 w-10 text-black" />
                   </div>
                 </CardContent>
               </Card>
@@ -562,14 +562,14 @@ export default function FashionJobs() {
               {filteredJobs.map((job) => (
                 <Card 
                   key={job.id} 
-                  className={`group bg-gray-900/50 border-gray-800 hover:border-purple-500/50 transition-all duration-500 hover:shadow-2xl hover:shadow-purple-500/20 ${
-                    job.featured ? 'ring-2 ring-purple-500/30' : ''
+                  className={`group bg-white border-gray-300 ${
+                    job.featured ? 'ring-2 ring-black' : ''
                   } ${viewMode === 'list' ? 'flex' : ''}`}
                 >
                   <div className={`${viewMode === 'list' ? 'flex-shrink-0' : ''} relative`}>
                     {job.featured && (
                       <div className="absolute -top-2 -right-2 z-10">
-                        <Badge className="bg-gradient-to-r from-purple-600 to-pink-600 text-white">
+                        <Badge className="bg-black text-white">
                           <Crown className="h-3 w-3 mr-1" />
                           Featured
                         </Badge>
@@ -577,7 +577,7 @@ export default function FashionJobs() {
                     )}
                     {job.urgent && (
                       <div className="absolute -top-2 -left-2 z-10">
-                        <Badge className="bg-red-500 text-white animate-pulse">
+                        <Badge className="bg-black text-white">
                           <Zap className="h-3 w-3 mr-1" />
                           Urgent
                         </Badge>
@@ -587,17 +587,17 @@ export default function FashionJobs() {
                     <CardHeader className="pb-4">
                       <div className="flex items-start justify-between">
                         <div className="flex items-center gap-4">
-                          <div className="w-16 h-16 rounded-xl bg-gradient-to-r from-purple-600 to-pink-600 flex items-center justify-center text-white font-bold text-2xl shadow-lg">
+                          <div className="w-16 h-16 rounded-xl bg-black flex items-center justify-center text-white font-bold text-2xl shadow-lg">
                             {job.logo}
                           </div>
                           <div>
-                            <CardTitle className="text-white group-hover:text-purple-400 transition-colors text-xl">
+                            <CardTitle className="text-black text-xl">
                               {job.title}
                             </CardTitle>
                             <div className="flex items-center gap-2 mt-1">
-                              <p className="text-gray-400 font-medium">{job.company}</p>
+                              <p className="text-gray-600 font-medium">{job.company}</p>
                               {job.verified && (
-                                <CheckCircle className="h-4 w-4 text-blue-400" />
+                                <CheckCircle className="h-4 w-4 text-black" />
                               )}
                             </div>
                             <div className="flex items-center gap-4 mt-2 text-sm text-gray-500">
@@ -617,12 +617,12 @@ export default function FashionJobs() {
                             variant="ghost"
                             size="sm"
                             onClick={() => handleSaveJob(job.id)}
-                            className="p-2 h-8 w-8 text-gray-400 hover:text-pink-400"
+                            className="p-2 h-8 w-8 text-gray-600"
                           >
-                            <Bookmark className={`h-4 w-4 ${savedJobs.includes(job.id) ? 'fill-current text-pink-400' : ''}`} />
+                            <Bookmark className={`h-4 w-4 ${savedJobs.includes(job.id) ? 'fill-current text-black' : ''}`} />
                           </Button>
                           <div className="mt-2">
-                            <div className="text-green-400 font-bold text-lg">{job.salary}</div>
+                            <div className="text-black font-bold text-lg">{job.salary}</div>
                             <div className="text-xs text-gray-500">Match: {job.matchScore}%</div>
                           </div>
                         </div>
@@ -632,35 +632,35 @@ export default function FashionJobs() {
 
                   <div className="flex-1">
                     <CardContent className="space-y-6">
-                      <p className="text-gray-300 leading-relaxed line-clamp-3">
+                      <p className="text-gray-600 leading-relaxed line-clamp-3">
                         {job.description}
                       </p>
 
                       <div className="flex flex-wrap gap-2">
                         {job.tags.slice(0, 4).map((tag) => (
-                          <Badge key={tag} className="bg-purple-500/20 text-purple-400 hover:bg-purple-500/30">
+                          <Badge key={tag} className="bg-gray-100 text-black border border-gray-300">
                             {tag}
                           </Badge>
                         ))}
                         {job.tags.length > 4 && (
-                          <Badge className="bg-gray-500/20 text-gray-400">
+                          <Badge className="bg-gray-100 text-gray-600 border border-gray-300">
                             +{job.tags.length - 4} more
                           </Badge>
                         )}
                       </div>
 
-                      <div className="grid grid-cols-3 gap-4 p-4 bg-gray-800/50 rounded-lg">
+                      <div className="grid grid-cols-3 gap-4 p-4 bg-gray-50 rounded-lg border border-gray-200">
                         <div className="text-center">
                           <div className="text-gray-500 text-xs mb-1">Type</div>
-                          <div className="text-white text-sm font-medium capitalize">{job.type}</div>
+                          <div className="text-black text-sm font-medium capitalize">{job.type}</div>
                         </div>
                         <div className="text-center">
                           <div className="text-gray-500 text-xs mb-1">Level</div>
-                          <div className="text-white text-sm font-medium capitalize">{job.level}</div>
+                          <div className="text-black text-sm font-medium capitalize">{job.level}</div>
                         </div>
                         <div className="text-center">
                           <div className="text-gray-500 text-xs mb-1">Remote</div>
-                          <div className="text-white text-sm font-medium">{job.remote ? 'Yes' : 'No'}</div>
+                          <div className="text-black text-sm font-medium">{job.remote ? 'Yes' : 'No'}</div>
                         </div>
                       </div>
 
@@ -681,11 +681,11 @@ export default function FashionJobs() {
                         </div>
                       </div>
 
-                      <div className="flex items-center gap-3 pt-4 border-t border-gray-800">
+                      <div className="flex items-center gap-3 pt-4 border-t border-gray-300">
                         <Button 
                           variant="outline"
                           size="sm"
-                          className="flex-1 border-gray-600 text-gray-300 hover:border-purple-500 hover:text-purple-400"
+                          className="flex-1 border-black text-black bg-white"
                           onClick={() => setSelectedJob(job)}
                         >
                           <Eye className="h-4 w-4 mr-2" />
@@ -694,7 +694,7 @@ export default function FashionJobs() {
                         <Button 
                           size="sm" 
                           onClick={() => handleApply(job)}
-                          className="flex-1 bg-gradient-to-r from-purple-600 to-pink-600 hover:from-purple-700 hover:to-pink-700 text-white border-0"
+                          className="flex-1 bg-black text-white"
                         >
                           <Send className="h-4 w-4 mr-2" />
                           Apply Now
@@ -710,110 +710,110 @@ export default function FashionJobs() {
           {/* Career Analytics Tab */}
           <TabsContent value="analytics" className="space-y-6">
             <div className="grid grid-cols-1 md:grid-cols-4 gap-6">
-              <Card className="bg-gradient-to-r from-blue-900/50 to-blue-800/50 border-blue-500/30">
+              <Card className="bg-white border-gray-300">
                 <CardContent className="p-6">
                   <div className="flex items-center justify-between">
                     <div>
-                      <p className="text-blue-300 text-sm font-medium">Applications Sent</p>
-                      <p className="text-3xl font-bold text-white">{careerAnalytics.totalApplications}</p>
+                      <p className="text-gray-600 text-sm font-medium">Applications Sent</p>
+                      <p className="text-3xl font-bold text-black">{careerAnalytics.totalApplications}</p>
                       <div className="flex items-center mt-2">
-                        <TrendingUp className="h-3 w-3 text-green-400 mr-1" />
-                        <span className="text-xs text-green-400">+15% this month</span>
+                        <TrendingUp className="h-3 w-3 text-black mr-1" />
+                        <span className="text-xs text-gray-600">+15% this month</span>
                       </div>
                     </div>
-                    <Send className="h-10 w-10 text-blue-400" />
+                    <Send className="h-10 w-10 text-black" />
                   </div>
                 </CardContent>
               </Card>
 
-              <Card className="bg-gradient-to-r from-green-900/50 to-green-800/50 border-green-500/30">
+              <Card className="bg-white border-gray-300">
                 <CardContent className="p-6">
                   <div className="flex items-center justify-between">
                     <div>
-                      <p className="text-green-300 text-sm font-medium">Response Rate</p>
-                      <p className="text-3xl font-bold text-white">{careerAnalytics.responseRate}%</p>
+                      <p className="text-gray-600 text-sm font-medium">Response Rate</p>
+                      <p className="text-3xl font-bold text-black">{careerAnalytics.responseRate}%</p>
                       <div className="flex items-center mt-2">
-                        <CheckCircle className="h-3 w-3 text-green-400 mr-1" />
-                        <span className="text-xs text-green-400">Above average</span>
+                        <CheckCircle className="h-3 w-3 text-black mr-1" />
+                        <span className="text-xs text-gray-600">Above average</span>
                       </div>
                     </div>
-                    <CheckCircle className="h-10 w-10 text-green-400" />
+                    <CheckCircle className="h-10 w-10 text-black" />
                   </div>
                 </CardContent>
               </Card>
 
-              <Card className="bg-gradient-to-r from-purple-900/50 to-purple-800/50 border-purple-500/30">
+              <Card className="bg-white border-gray-300">
                 <CardContent className="p-6">
                   <div className="flex items-center justify-between">
                     <div>
-                      <p className="text-purple-300 text-sm font-medium">Market Value</p>
-                      <p className="text-3xl font-bold text-white">${careerAnalytics.marketValue.toLocaleString()}</p>
+                      <p className="text-gray-600 text-sm font-medium">Market Value</p>
+                      <p className="text-3xl font-bold text-black">${careerAnalytics.marketValue.toLocaleString()}</p>
                       <div className="flex items-center mt-2">
-                        <DollarSign className="h-3 w-3 text-yellow-400 mr-1" />
-                        <span className="text-xs text-yellow-400">+8% vs last year</span>
+                        <DollarSign className="h-3 w-3 text-black mr-1" />
+                        <span className="text-xs text-gray-600">+8% vs last year</span>
                       </div>
                     </div>
-                    <TrendingUp className="h-10 w-10 text-purple-400" />
+                    <TrendingUp className="h-10 w-10 text-black" />
                   </div>
                 </CardContent>
               </Card>
 
-              <Card className="bg-gradient-to-r from-pink-900/50 to-pink-800/50 border-pink-500/30">
+              <Card className="bg-white border-gray-300">
                 <CardContent className="p-6">
                   <div className="flex items-center justify-between">
                     <div>
-                      <p className="text-pink-300 text-sm font-medium">Skills Progress</p>
-                      <p className="text-3xl font-bold text-white">{careerAnalytics.skillsProgress}%</p>
+                      <p className="text-gray-600 text-sm font-medium">Skills Progress</p>
+                      <p className="text-3xl font-bold text-black">{careerAnalytics.skillsProgress}%</p>
                       <div className="flex items-center mt-2">
-                        <Brain className="h-3 w-3 text-pink-400 mr-1" />
-                        <span className="text-xs text-pink-400">Career level: {careerAnalytics.careerLevel}</span>
+                        <Brain className="h-3 w-3 text-black mr-1" />
+                        <span className="text-xs text-gray-600">Career level: {careerAnalytics.careerLevel}</span>
                       </div>
                     </div>
-                    <Brain className="h-10 w-10 text-pink-400" />
+                    <Brain className="h-10 w-10 text-black" />
                   </div>
                 </CardContent>
               </Card>
             </div>
 
             <div className="grid grid-cols-1 lg:grid-cols-2 gap-6">
-              <Card className="bg-gray-900/50 border-gray-800">
+              <Card className="bg-white border-gray-300">
                 <CardHeader>
-                  <CardTitle className="text-white flex items-center">
-                    <BarChart3 className="h-5 w-5 mr-2 text-purple-400" />
+                  <CardTitle className="text-black flex items-center">
+                    <BarChart3 className="h-5 w-5 mr-2 text-black" />
                     Career Performance
                   </CardTitle>
                 </CardHeader>
                 <CardContent className="space-y-4">
                   <div className="space-y-3">
                     <div className="flex items-center justify-between">
-                      <span className="text-gray-300">Application Success Rate</span>
-                      <span className="text-white font-semibold">{careerAnalytics.responseRate}%</span>
+                      <span className="text-gray-600">Application Success Rate</span>
+                      <span className="text-black font-semibold">{careerAnalytics.responseRate}%</span>
                     </div>
                     <Progress value={careerAnalytics.responseRate} className="h-2" />
                   </div>
                   
                   <div className="space-y-3">
                     <div className="flex items-center justify-between">
-                      <span className="text-gray-300">Profile Completeness</span>
-                      <span className="text-white font-semibold">92%</span>
+                      <span className="text-gray-600">Profile Completeness</span>
+                      <span className="text-black font-semibold">92%</span>
                     </div>
                     <Progress value={92} className="h-2" />
                   </div>
 
                   <div className="space-y-3">
                     <div className="flex items-center justify-between">
-                      <span className="text-gray-300">Skills Match Score</span>
-                      <span className="text-white font-semibold">{careerAnalytics.skillsProgress}%</span>
+                      <span className="text-gray-600">Skills Match Score</span>
+                      <span className="text-black font-semibold">{careerAnalytics.skillsProgress}%</span>
                     </div>
                     <Progress value={careerAnalytics.skillsProgress} className="h-2" />
                   </div>
                 </CardContent>
               </Card>
 
-              <Card className="bg-gray-900/50 border-gray-800">
+              <Card className="bg-white border-gray-300">
                 <CardHeader>
-                  <CardTitle className="text-white flex items-center">
-                    <Target className="h-5 w-5 mr-2 text-pink-400" />
+                  <CardTitle className="text-black flex items-center">
+                    <Target className="h-5 w-5 mr-2 text-black" />
                     Skills to Improve
                   </CardTitle>
                 </CardHeader>
@@ -823,12 +823,12 @@ export default function FashionJobs() {
                       <div key={skill} className="flex items-center justify-between">
                         <div className="flex items-center gap-3">
                           <div className={`w-3 h-3 rounded-full ${
-                            index === 0 ? 'bg-red-400' :
-                            index === 1 ? 'bg-yellow-400' : 'bg-blue-400'
+                            index === 0 ? 'bg-black' :
+                            index === 1 ? 'bg-gray-500' : 'bg-gray-300'
                           }`} />
-                          <span className="text-gray-300">{skill}</span>
+                          <span className="text-black">{skill}</span>
                         </div>
-                        <Button size="sm" variant="outline" className="border-gray-600 text-gray-300 hover:bg-gray-800">
+                        <Button size="sm" variant="outline" className="border-black text-black bg-white">
                           Learn
                         </Button>
                       </div>
@@ -850,51 +850,45 @@ export default function FashionJobs() {
                 { name: "Patagonia", logo: "P", jobs: 4, tier: "Impact", rating: 4.8, industry: "Sustainable", color: "from-emerald-600 to-emerald-800" },
                 { name: "Revolve", logo: "R", jobs: 9, tier: "Growth", rating: 4.5, industry: "E-commerce", color: "from-pink-600 to-pink-800" }
               ].map((company) => (
-                <Card key={company.name} className="bg-gray-900/50 border-gray-800 hover:border-purple-500/50 transition-all duration-300">
+                <Card key={company.name} className="bg-white border-gray-300">
                   <CardContent className="p-6">
                     <div className="flex items-center justify-between mb-4">
                       <div className="flex items-center gap-3">
-                        <div className={`w-14 h-14 rounded-xl bg-gradient-to-r ${company.color} flex items-center justify-center text-white font-bold text-xl`}>
+                        <div className="w-14 h-14 rounded-xl bg-black flex items-center justify-center text-white font-bold text-xl">
                           {company.logo}
                         </div>
                         <div>
-                          <h3 className="text-white font-semibold text-lg">{company.name}</h3>
-                          <p className="text-gray-400">{company.industry}</p>
+                          <h3 className="text-black font-semibold text-lg">{company.name}</h3>
+                          <p className="text-gray-600">{company.industry}</p>
                         </div>
                       </div>
                       <div className="text-right">
-                        <Badge className={`${
-                          company.tier === 'Platinum' ? 'bg-purple-500/20 text-purple-400' :
-                          company.tier === 'Gold' ? 'bg-yellow-500/20 text-yellow-400' :
-                          company.tier === 'Luxury' ? 'bg-amber-500/20 text-amber-400' :
-                          company.tier === 'Impact' ? 'bg-green-500/20 text-green-400' :
-                          'bg-pink-500/20 text-pink-400'
-                        }`}>
+                        <Badge className="bg-gray-100 text-black border border-gray-300">
                           {company.tier}
                         </Badge>
                         <div className="flex items-center gap-1 mt-2">
-                          <Star className="h-3 w-3 text-yellow-400 fill-current" />
-                          <span className="text-white text-sm">{company.rating}</span>
+                          <Star className="h-3 w-3 text-black fill-current" />
+                          <span className="text-black text-sm">{company.rating}</span>
                         </div>
                       </div>
                     </div>
                     
                     <div className="space-y-3">
                       <div className="flex justify-between text-sm">
-                        <span className="text-gray-400">Open Positions</span>
-                        <span className="text-white font-medium">{company.jobs}</span>
+                        <span className="text-gray-600">Open Positions</span>
+                        <span className="text-black font-medium">{company.jobs}</span>
                       </div>
                       <div className="flex justify-between text-sm">
-                        <span className="text-gray-400">Response Rate</span>
-                        <span className="text-green-400 font-medium">{Math.floor(Math.random() * 30) + 60}%</span>
+                        <span className="text-gray-600">Response Rate</span>
+                        <span className="text-black font-medium">{Math.floor(Math.random() * 30) + 60}%</span>
                       </div>
                     </div>
 
                     <div className="flex gap-3 mt-4">
-                      <Button size="sm" className="flex-1 bg-gradient-to-r from-purple-600 to-pink-600 hover:from-purple-700 hover:to-pink-700 text-white">
+                      <Button size="sm" className="flex-1 bg-black text-white">
                         View Jobs
                       </Button>
-                      <Button size="sm" variant="outline" className="border-gray-600 text-gray-300 hover:bg-gray-800">
+                      <Button size="sm" variant="outline" className="border-black text-black bg-white">
                         <Heart className="h-4 w-4" />
                       </Button>
                     </div>
@@ -906,29 +900,29 @@ export default function FashionJobs() {
 
           {/* Salary Intelligence Tab */}
           <TabsContent value="salary" className="space-y-6">
-            <Card className="bg-gradient-to-r from-green-900/50 to-emerald-900/50 border-green-500/30">
+            <Card className="bg-white border-gray-300">
               <CardHeader>
-                <CardTitle className="text-white flex items-center text-2xl">
-                  <DollarSign className="h-8 w-8 mr-3 text-green-400" />
+                <CardTitle className="text-black flex items-center text-2xl">
+                  <DollarSign className="h-8 w-8 mr-3 text-black" />
                   Fashion Industry Salary Intelligence
                 </CardTitle>
-                <CardDescription className="text-green-200 text-lg">
+                <CardDescription className="text-gray-600 text-lg">
                   Comprehensive salary data and negotiation insights for fashion careers
                 </CardDescription>
               </CardHeader>
               <CardContent className="space-y-6">
                 <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
-                  <div className="bg-black/30 rounded-lg p-4 text-center">
-                    <div className="text-3xl font-bold text-green-400">$127K</div>
-                    <div className="text-green-300 text-sm">Average Salary</div>
+                  <div className="bg-gray-50 border border-gray-200 rounded-lg p-4 text-center">
+                    <div className="text-3xl font-bold text-black">$127K</div>
+                    <div className="text-gray-600 text-sm">Average Salary</div>
                   </div>
-                  <div className="bg-black/30 rounded-lg p-4 text-center">
-                    <div className="text-3xl font-bold text-blue-400">$89K</div>
-                    <div className="text-green-300 text-sm">Your Level</div>
+                  <div className="bg-gray-50 border border-gray-200 rounded-lg p-4 text-center">
+                    <div className="text-3xl font-bold text-black">$89K</div>
+                    <div className="text-gray-600 text-sm">Your Level</div>
                   </div>
-                  <div className="bg-black/30 rounded-lg p-4 text-center">
-                    <div className="text-3xl font-bold text-purple-400">15%</div>
-                    <div className="text-green-300 text-sm">YoY Growth</div>
+                  <div className="bg-gray-50 border border-gray-200 rounded-lg p-4 text-center">
+                    <div className="text-3xl font-bold text-black">15%</div>
+                    <div className="text-gray-600 text-sm">YoY Growth</div>
                   </div>
                 </div>
 
@@ -939,26 +933,22 @@ export default function FashionJobs() {
                     { role: "Digital Fashion Creator", salary: "$90K - $130K", growth: "+25%", demand: "Very High" },
                     { role: "Sustainability Consultant", salary: "$85K - $120K", growth: "+20%", demand: "Growing" }
                   ].map((role) => (
-                    <Card key={role.role} className="border border-gray-700 bg-gray-900/30">
+                    <Card key={role.role} className="border border-gray-300 bg-white">
                       <CardContent className="p-4">
                         <div className="flex items-start justify-between mb-3">
-                          <h4 className="text-white font-medium">{role.role}</h4>
-                          <Badge className={`${
-                            role.demand === 'Very High' ? 'bg-red-500/20 text-red-400' :
-                            role.demand === 'High' ? 'bg-orange-500/20 text-orange-400' :
-                            'bg-green-500/20 text-green-400'
-                          }`}>
+                          <h4 className="text-black font-medium">{role.role}</h4>
+                          <Badge className="bg-gray-100 text-black border border-gray-300">
                             {role.demand}
                           </Badge>
                         </div>
                         <div className="space-y-2">
                           <div className="flex justify-between text-sm">
-                            <span className="text-gray-400">Salary Range</span>
-                            <span className="text-white font-medium">{role.salary}</span>
+                            <span className="text-gray-600">Salary Range</span>
+                            <span className="text-black font-medium">{role.salary}</span>
                           </div>
                           <div className="flex justify-between text-sm">
-                            <span className="text-gray-400">YoY Growth</span>
-                            <span className="text-green-400 font-medium">{role.growth}</span>
+                            <span className="text-gray-600">YoY Growth</span>
+                            <span className="text-black font-medium">{role.growth}</span>
                           </div>
                         </div>
                       </CardContent>
@@ -971,38 +961,38 @@ export default function FashionJobs() {
 
           {/* Skills Development Tab */}
           <TabsContent value="skills" className="space-y-6">
-            <Card className="bg-gradient-to-r from-blue-900/50 to-purple-900/50 border-blue-500/30">
+            <Card className="bg-white border-gray-300">
               <CardHeader>
-                <CardTitle className="text-white flex items-center text-2xl">
-                  <Brain className="h-8 w-8 mr-3 text-blue-400" />
+                <CardTitle className="text-black flex items-center text-2xl">
+                  <Brain className="h-8 w-8 mr-3 text-black" />
                   Fashion Skills Academy
                 </CardTitle>
-                <CardDescription className="text-blue-200 text-lg">
+                <CardDescription className="text-gray-600 text-lg">
                   Master the skills driving the future of fashion
                 </CardDescription>
               </CardHeader>
               <CardContent className="space-y-6">
                 <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
                   {[
-                    { skill: "AI/ML in Fashion", progress: 45, icon: Brain, color: "text-purple-400" },
-                    { skill: "3D Design", progress: 78, icon: Monitor, color: "text-blue-400" },
-                    { skill: "Sustainability", progress: 89, icon: Globe, color: "text-green-400" },
-                    { skill: "Data Analytics", progress: 62, icon: BarChart3, color: "text-pink-400" }
+                    { skill: "AI/ML in Fashion", progress: 45, icon: Brain, color: "text-black" },
+                    { skill: "3D Design", progress: 78, icon: Monitor, color: "text-black" },
+                    { skill: "Sustainability", progress: 89, icon: Globe, color: "text-black" },
+                    { skill: "Data Analytics", progress: 62, icon: BarChart3, color: "text-black" }
                   ].map((skill) => (
-                    <Card key={skill.skill} className="bg-gray-800/50 border-gray-700">
+                    <Card key={skill.skill} className="bg-gray-50 border-gray-300">
                       <CardContent className="p-4">
                         <div className="flex items-center gap-3 mb-4">
                           <skill.icon className={`h-6 w-6 ${skill.color}`} />
-                          <h4 className="text-white font-medium">{skill.skill}</h4>
+                          <h4 className="text-black font-medium">{skill.skill}</h4>
                         </div>
                         <div className="space-y-2">
                           <div className="flex justify-between text-sm">
-                            <span className="text-gray-400">Progress</span>
-                            <span className="text-white">{skill.progress}%</span>
+                            <span className="text-gray-600">Progress</span>
+                            <span className="text-black">{skill.progress}%</span>
                           </div>
                           <Progress value={skill.progress} className="h-2" />
                         </div>
-                        <Button size="sm" className="w-full mt-4 bg-gradient-to-r from-blue-600 to-purple-600">
+                        <Button size="sm" className="w-full mt-4 bg-black text-white">
                           Continue Learning
                         </Button>
                       </CardContent>
@@ -1015,13 +1005,13 @@ export default function FashionJobs() {
 
           {/* Networking Tab */}
           <TabsContent value="networking" className="space-y-6">
-            <Card className="bg-gradient-to-r from-pink-900/50 to-purple-900/50 border-pink-500/30">
+            <Card className="bg-white border-gray-300">
               <CardHeader>
-                <CardTitle className="text-white flex items-center text-2xl">
-                  <Users className="h-8 w-8 mr-3 text-pink-400" />
+                <CardTitle className="text-black flex items-center text-2xl">
+                  <Users className="h-8 w-8 mr-3 text-black" />
                   Fashion Professional Network
                 </CardTitle>
-                <CardDescription className="text-pink-200 text-lg">
+                <CardDescription className="text-gray-600 text-lg">
                   Connect with industry leaders and build meaningful relationships
                 </CardDescription>
               </CardHeader>
@@ -1035,28 +1025,28 @@ export default function FashionJobs() {
                     { name: "Aria Thompson", role: "Digital Fashion Pioneer", connections: "4.3K", mutual: 28 },
                     { name: "James Wilson", role: "Luxury Brand Strategist", connections: "2.9K", mutual: 19 }
                   ].map((person) => (
-                    <Card key={person.name} className="bg-gray-900/50 border-gray-800 hover:border-pink-500/50 transition-all duration-300">
+                    <Card key={person.name} className="bg-white border-gray-300">
                       <CardContent className="p-6">
                         <div className="flex items-center gap-3 mb-4">
-                          <div className="w-12 h-12 rounded-full bg-gradient-to-r from-pink-600 to-purple-600 flex items-center justify-center text-white font-bold">
+                          <div className="w-12 h-12 rounded-full bg-black flex items-center justify-center text-white font-bold">
                             {person.name.split(' ').map(n => n[0]).join('')}
                           </div>
                           <div>
-                            <h4 className="text-white font-semibold">{person.name}</h4>
-                            <p className="text-gray-400 text-sm">{person.role}</p>
+                            <h4 className="text-black font-semibold">{person.name}</h4>
+                            <p className="text-gray-600 text-sm">{person.role}</p>
                           </div>
                         </div>
                         <div className="space-y-2 text-sm">
                           <div className="flex justify-between">
-                            <span className="text-gray-400">Connections</span>
-                            <span className="text-white">{person.connections}</span>
+                            <span className="text-gray-600">Connections</span>
+                            <span className="text-black">{person.connections}</span>
                           </div>
                           <div className="flex justify-between">
-                            <span className="text-gray-400">Mutual</span>
-                            <span className="text-pink-400">{person.mutual} shared</span>
+                            <span className="text-gray-600">Mutual</span>
+                            <span className="text-black">{person.mutual} shared</span>
                           </div>
                         </div>
-                        <Button size="sm" className="w-full mt-4 bg-gradient-to-r from-pink-600 to-purple-600">
+                        <Button size="sm" className="w-full mt-4 bg-black text-white">
                           Connect
                         </Button>
                       </CardContent>
@@ -1070,56 +1060,56 @@ export default function FashionJobs() {
           {/* My Applications Tab */}
           <TabsContent value="applications" className="space-y-6">
             <div className="grid grid-cols-1 md:grid-cols-4 gap-6">
-              <Card className="bg-gradient-to-r from-blue-900/50 to-blue-800/50 border-blue-500/30">
+              <Card className="bg-white border-gray-300">
                 <CardContent className="p-6">
                   <div className="flex items-center justify-between">
                     <div>
-                      <p className="text-blue-300 text-sm font-medium">Total Applied</p>
-                      <p className="text-3xl font-bold text-white">{careerAnalytics.totalApplications}</p>
+                      <p className="text-gray-600 text-sm font-medium">Total Applied</p>
+                      <p className="text-3xl font-bold text-black">{careerAnalytics.totalApplications}</p>
                     </div>
-                    <Send className="h-10 w-10 text-blue-400" />
+                    <Send className="h-10 w-10 text-black" />
                   </div>
                 </CardContent>
               </Card>
-              <Card className="bg-gradient-to-r from-green-900/50 to-green-800/50 border-green-500/30">
+              <Card className="bg-white border-gray-300">
                 <CardContent className="p-6">
                   <div className="flex items-center justify-between">
                     <div>
-                      <p className="text-green-300 text-sm font-medium">Interviews</p>
-                      <p className="text-3xl font-bold text-white">{careerAnalytics.interviewsScheduled}</p>
+                      <p className="text-gray-600 text-sm font-medium">Interviews</p>
+                      <p className="text-3xl font-bold text-black">{careerAnalytics.interviewsScheduled}</p>
                     </div>
-                    <Calendar className="h-10 w-10 text-green-400" />
+                    <Calendar className="h-10 w-10 text-black" />
                   </div>
                 </CardContent>
               </Card>
-              <Card className="bg-gradient-to-r from-purple-900/50 to-purple-800/50 border-purple-500/30">
+              <Card className="bg-white border-gray-300">
                 <CardContent className="p-6">
                   <div className="flex items-center justify-between">
                     <div>
-                      <p className="text-purple-300 text-sm font-medium">Offers</p>
-                      <p className="text-3xl font-bold text-white">{careerAnalytics.offerReceived}</p>
+                      <p className="text-gray-600 text-sm font-medium">Offers</p>
+                      <p className="text-3xl font-bold text-black">{careerAnalytics.offerReceived}</p>
                     </div>
-                    <Gift className="h-10 w-10 text-purple-400" />
+                    <Gift className="h-10 w-10 text-black" />
                   </div>
                 </CardContent>
               </Card>
-              <Card className="bg-gradient-to-r from-pink-900/50 to-pink-800/50 border-pink-500/30">
+              <Card className="bg-white border-gray-300">
                 <CardContent className="p-6">
                   <div className="flex items-center justify-between">
                     <div>
-                      <p className="text-pink-300 text-sm font-medium">Success Rate</p>
-                      <p className="text-3xl font-bold text-white">{careerAnalytics.responseRate}%</p>
+                      <p className="text-gray-600 text-sm font-medium">Success Rate</p>
+                      <p className="text-3xl font-bold text-black">{careerAnalytics.responseRate}%</p>
                     </div>
-                    <TrendingUp className="h-10 w-10 text-pink-400" />
+                    <TrendingUp className="h-10 w-10 text-black" />
                   </div>
                 </CardContent>
               </Card>
             </div>
 
-            <Card className="bg-gray-900/50 border-gray-800">
+            <Card className="bg-white border-gray-300">
               <CardHeader>
-                <CardTitle className="text-white flex items-center">
-                  <Archive className="h-5 w-5 mr-2 text-purple-400" />
+                <CardTitle className="text-black flex items-center">
+                  <Archive className="h-5 w-5 mr-2 text-black" />
                   Application Timeline
                 </CardTitle>
               </CardHeader>
@@ -1130,19 +1120,17 @@ export default function FashionJobs() {
                   { company: "Nike", role: "Fashion Tech PM", status: "Application Sent", date: "1 week ago", type: "pending" },
                   { company: "Patagonia", role: "Data Scientist", status: "Offer Received", date: "3 days ago", type: "success" }
                 ].map((app, index) => (
-                  <div key={index} className="flex items-center justify-between p-4 bg-gray-800/50 rounded-lg">
+                  <div key={index} className="flex items-center justify-between p-4 bg-gray-50 border border-gray-200 rounded-lg">
                     <div className="flex items-center gap-4">
                       <div className={`w-3 h-3 rounded-full ${
-                        app.type === 'success' ? 'bg-green-400' : 'bg-yellow-400'
+                        app.type === 'success' ? 'bg-black' : 'bg-gray-400'
                       }`} />
                       <div>
-                        <h4 className="text-white font-medium">{app.role}</h4>
-                        <p className="text-gray-400 text-sm">{app.company} • {app.date}</p>
+                        <h4 className="text-black font-medium">{app.role}</h4>
+                        <p className="text-gray-600 text-sm">{app.company} • {app.date}</p>
                       </div>
                     </div>
-                    <Badge className={`${
-                      app.type === 'success' ? 'bg-green-500/20 text-green-400' : 'bg-yellow-500/20 text-yellow-400'
-                    }`}>
+                    <Badge className="bg-gray-100 text-black border border-gray-300">
                       {app.status}
                     </Badge>
                   </div>
@@ -1153,22 +1141,22 @@ export default function FashionJobs() {
 
           {/* Career Guide Tab */}
           <TabsContent value="career-guide" className="space-y-6">
-            <Card className="bg-gradient-to-r from-yellow-900/50 to-orange-900/50 border-yellow-500/30">
+            <Card className="bg-white border-gray-300">
               <CardHeader>
-                <CardTitle className="text-white flex items-center text-2xl">
-                  <Lightbulb className="h-8 w-8 mr-3 text-yellow-400" />
+                <CardTitle className="text-black flex items-center text-2xl">
+                  <Lightbulb className="h-8 w-8 mr-3 text-black" />
                   Fashion Career Mastery Guide
                 </CardTitle>
-                <CardDescription className="text-yellow-200 text-lg">
+                <CardDescription className="text-gray-600 text-lg">
                   Your complete roadmap to fashion industry success
                 </CardDescription>
               </CardHeader>
               <CardContent className="space-y-8">
                 <div className="grid grid-cols-1 lg:grid-cols-2 gap-8">
-                  <Card className="bg-gray-900/50 border-gray-800">
+                  <Card className="bg-gray-50 border-gray-300">
                     <CardHeader>
-                      <CardTitle className="text-white flex items-center">
-                        <Rocket className="h-5 w-5 mr-2 text-blue-400" />
+                      <CardTitle className="text-black flex items-center">
+                        <Rocket className="h-5 w-5 mr-2 text-black" />
                         Career Path Navigator
                       </CardTitle>
                     </CardHeader>
@@ -1179,31 +1167,27 @@ export default function FashionJobs() {
                         { stage: "Senior Level", duration: "5-8 years", focus: "Strategic thinking & team leadership", salary: "$95K-140K" },
                         { stage: "Executive", duration: "8+ years", focus: "Vision setting & industry influence", salary: "$140K+" }
                       ].map((stage, index) => (
-                        <div key={stage.stage} className="p-4 bg-gray-800/50 rounded-lg">
+                        <div key={stage.stage} className="p-4 bg-white border border-gray-200 rounded-lg">
                           <div className="flex items-center gap-3 mb-2">
-                            <div className={`w-8 h-8 rounded-full flex items-center justify-center text-white font-bold ${
-                              index === 0 ? 'bg-green-600' :
-                              index === 1 ? 'bg-blue-600' :
-                              index === 2 ? 'bg-purple-600' : 'bg-yellow-600'
-                            }`}>
+                            <div className="w-8 h-8 rounded-full flex items-center justify-center text-white font-bold bg-black">
                               {index + 1}
                             </div>
                             <div>
-                              <h4 className="text-white font-semibold">{stage.stage}</h4>
-                              <p className="text-gray-400 text-sm">{stage.duration}</p>
+                              <h4 className="text-black font-semibold">{stage.stage}</h4>
+                              <p className="text-gray-600 text-sm">{stage.duration}</p>
                             </div>
                           </div>
-                          <p className="text-gray-300 text-sm mb-2">{stage.focus}</p>
-                          <div className="text-green-400 font-medium text-sm">{stage.salary}</div>
+                          <p className="text-gray-600 text-sm mb-2">{stage.focus}</p>
+                          <div className="text-black font-medium text-sm">{stage.salary}</div>
                         </div>
                       ))}
                     </CardContent>
                   </Card>
 
-                  <Card className="bg-gray-900/50 border-gray-800">
+                  <Card className="bg-gray-50 border-gray-300">
                     <CardHeader>
-                      <CardTitle className="text-white flex items-center">
-                        <Target className="h-5 w-5 mr-2 text-green-400" />
+                      <CardTitle className="text-black flex items-center">
+                        <Target className="h-5 w-5 mr-2 text-black" />
                         Success Strategies
                       </CardTitle>
                     </CardHeader>
@@ -1214,18 +1198,14 @@ export default function FashionJobs() {
                         { title: "Stay Tech-Savvy", description: "Embrace AI, 3D design, and emerging technologies", priority: "Critical" },
                         { title: "Focus on Sustainability", description: "Understand eco-friendly practices and materials", priority: "Growing" }
                       ].map((strategy) => (
-                        <div key={strategy.title} className="p-4 bg-gray-800/50 rounded-lg">
+                        <div key={strategy.title} className="p-4 bg-white border border-gray-200 rounded-lg">
                           <div className="flex items-start justify-between mb-2">
-                            <h4 className="text-white font-medium">{strategy.title}</h4>
-                            <Badge className={`text-xs ${
-                              strategy.priority === 'Critical' ? 'bg-red-500/20 text-red-400' :
-                              strategy.priority === 'High' ? 'bg-orange-500/20 text-orange-400' :
-                              'bg-green-500/20 text-green-400'
-                            }`}>
+                            <h4 className="text-black font-medium">{strategy.title}</h4>
+                            <Badge className="bg-gray-100 text-black border border-gray-300 text-xs">
                               {strategy.priority}
                             </Badge>
                           </div>
-                          <p className="text-gray-300 text-sm">{strategy.description}</p>
+                          <p className="text-gray-600 text-sm">{strategy.description}</p>
                         </div>
                       ))}
                     </CardContent>
@@ -1240,26 +1220,26 @@ export default function FashionJobs() {
       {/* Application Modal */}
       {showApplicationModal && selectedJob && (
         <Dialog open={showApplicationModal} onOpenChange={setShowApplicationModal}>
-          <DialogContent className="bg-gray-900 border-gray-800 text-white max-w-2xl">
+          <DialogContent className="bg-white border-gray-300 text-black max-w-2xl">
             <DialogHeader>
               <DialogTitle className="flex items-center gap-3">
-                <div className="w-10 h-10 rounded-xl bg-gradient-to-r from-purple-600 to-pink-600 flex items-center justify-center text-white font-bold">
+                <div className="w-10 h-10 rounded-xl bg-black flex items-center justify-center text-white font-bold">
                   {selectedJob.logo}
                 </div>
                 Apply to {selectedJob.company}
               </DialogTitle>
-              <DialogDescription className="text-gray-400">
+              <DialogDescription className="text-gray-600">
                 {selectedJob.title} - {selectedJob.salary}
               </DialogDescription>
             </DialogHeader>
             
             <div className="space-y-6">
-              <div className="p-4 bg-gray-800/50 rounded-lg">
-                <h4 className="text-white font-medium mb-2">Job Requirements</h4>
-                <div className="space-y-2 text-sm text-gray-300">
+              <div className="p-4 bg-gray-50 border border-gray-200 rounded-lg">
+                <h4 className="text-black font-medium mb-2">Job Requirements</h4>
+                <div className="space-y-2 text-sm text-gray-600">
                   {selectedJob.requirements.slice(0, 3).map((req, index) => (
                     <div key={index} className="flex items-center gap-2">
-                      <CheckCircle className="h-3 w-3 text-green-400 flex-shrink-0" />
+                      <CheckCircle className="h-3 w-3 text-black flex-shrink-0" />
                       <span>{req}</span>
                     </div>
                   ))}
@@ -1268,30 +1248,30 @@ export default function FashionJobs() {
 
               <div className="grid grid-cols-2 gap-4">
                 <div>
-                  <Label className="text-gray-300 text-sm">Application Type</Label>
-                  <div className="mt-2 p-3 bg-gray-800/50 rounded-lg">
+                  <Label className="text-black text-sm">Application Type</Label>
+                  <div className="mt-2 p-3 bg-gray-50 border border-gray-200 rounded-lg">
                     <div className="flex items-center gap-2">
-                      <Palette className="h-4 w-4 text-purple-400" />
-                      <span className="text-white text-sm">Portfolio Required</span>
+                      <Palette className="h-4 w-4 text-black" />
+                      <span className="text-black text-sm">Portfolio Required</span>
                     </div>
                   </div>
                 </div>
                 <div>
-                  <Label className="text-gray-300 text-sm">Match Score</Label>
-                  <div className="mt-2 p-3 bg-gray-800/50 rounded-lg">
+                  <Label className="text-black text-sm">Match Score</Label>
+                  <div className="mt-2 p-3 bg-gray-50 border border-gray-200 rounded-lg">
                     <div className="flex items-center gap-2">
-                      <Target className="h-4 w-4 text-green-400" />
-                      <span className="text-white text-sm">{selectedJob.matchScore}% Match</span>
+                      <Target className="h-4 w-4 text-black" />
+                      <span className="text-black text-sm">{selectedJob.matchScore}% Match</span>
                     </div>
                   </div>
                 </div>
               </div>
 
               <div>
-                <Label className="text-gray-300 text-sm">Cover Message</Label>
+                <Label className="text-black text-sm">Cover Message</Label>
                 <Textarea
                   placeholder="Tell the employer why you're perfect for this role..."
-                  className="mt-2 bg-gray-800 border-gray-700 min-h-[100px]"
+                  className="mt-2 bg-white border-black text-black min-h-[100px]"
                 />
               </div>
 
@@ -1299,7 +1279,7 @@ export default function FashionJobs() {
                 <Button
                   variant="outline"
                   onClick={() => setShowApplicationModal(false)}
-                  className="flex-1 border-gray-600 text-gray-300 hover:bg-gray-800"
+                  className="flex-1 border-black text-black bg-white"
                 >
                   Cancel
                 </Button>
@@ -1311,7 +1291,7 @@ export default function FashionJobs() {
                       description: `Your application to ${selectedJob.company} has been sent successfully.`,
                     });
                   }}
-                  className="flex-1 bg-gradient-to-r from-purple-600 to-pink-600 hover:from-purple-700 hover:to-pink-700"
+                  className="flex-1 bg-black text-white"
                 >
                   <Send className="h-4 w-4 mr-2" />
                   Submit Application
