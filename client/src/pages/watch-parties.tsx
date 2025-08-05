@@ -1037,7 +1037,7 @@ export default function WatchParties() {
                     {/* Results summary */}
                     <div className="flex items-center justify-between">
                       <p className="text-sm text-gray-600">
-                        {enhancedWatchParties.length.toLocaleString()} watch parties found
+                        {enhancedWatchParties.filter(p => p.status === 'live').length.toLocaleString()} live parties found
                         {activeFilters.length > 0 && ` • ${activeFilters.length} filters applied`}
                       </p>
                     </div>
@@ -1051,20 +1051,679 @@ export default function WatchParties() {
                       ? 'space-y-4'
                       : 'grid grid-cols-1 lg:grid-cols-2 gap-8'
                   }`}>
-                    {enhancedWatchParties.map((party, index) => (
+                    {enhancedWatchParties.filter(p => p.status === 'live').map((party, index) => (
                       <EnhancedWatchPartyCard key={party.id} party={party} index={index} />
                     ))}
                   </div>
 
                   {/* Load more */}
-                  {enhancedWatchParties.length > 0 && (
+                  {enhancedWatchParties.filter(p => p.status === 'live').length > 0 && (
                     <div className="text-center mt-8">
                       <Button variant="outline" className="border-black text-black bg-white">
                         <RefreshCw className="h-4 w-4 mr-2" />
-                        Load More Parties
+                        Load More Live Parties
                       </Button>
                     </div>
                   )}
+                </div>
+              </div>
+            </TabsContent>
+
+            {/* Upcoming Tab */}
+            <TabsContent value="upcoming" className="space-y-6">
+              <div className="grid lg:grid-cols-5 gap-6">
+                <div className="lg:col-span-1 space-y-6">
+                  {/* Upcoming Schedule */}
+                  <Card className="border-2 border-black bg-white">
+                    <CardHeader>
+                      <CardTitle className="text-black flex items-center">
+                        <Calendar className="h-5 w-5 mr-2" />
+                        Today's Schedule
+                      </CardTitle>
+                    </CardHeader>
+                    <CardContent className="space-y-3">
+                      <div className="p-3 bg-white rounded-lg border border-black">
+                        <div className="flex items-center justify-between mb-2">
+                          <span className="text-sm font-medium text-black">8:00 PM EST</span>
+                          <Badge className="bg-black text-white">Starting Soon</Badge>
+                        </div>
+                        <h4 className="text-sm font-medium text-black">Fashion Week Preview</h4>
+                        <p className="text-xs text-gray-600">Exclusive behind-the-scenes</p>
+                      </div>
+                      <div className="p-3 bg-white rounded-lg border border-black">
+                        <div className="flex items-center justify-between mb-2">
+                          <span className="text-sm font-medium text-black">9:30 PM EST</span>
+                          <Badge variant="outline" className="border-black text-black">Upcoming</Badge>
+                        </div>
+                        <h4 className="text-sm font-medium text-black">Luxury Brand Showcase</h4>
+                        <p className="text-xs text-gray-600">Premium designers collection</p>
+                      </div>
+                    </CardContent>
+                  </Card>
+
+                  {/* Popular Hosts */}
+                  <Card className="border-2 border-black bg-white">
+                    <CardHeader>
+                      <CardTitle className="text-black flex items-center">
+                        <Star className="h-5 w-5 mr-2" />
+                        Popular Hosts
+                      </CardTitle>
+                    </CardHeader>
+                    <CardContent className="space-y-3">
+                      {['StyleExpert_Maya', 'FashionGuru_Alex', 'TrendSetter_Kim'].map((host, index) => (
+                        <div key={host} className="flex items-center space-x-3 p-2 rounded-lg bg-white border border-gray-200">
+                          <Avatar className="w-10 h-10">
+                            <AvatarFallback>{host[0]}</AvatarFallback>
+                          </Avatar>
+                          <div className="flex-1">
+                            <p className="text-sm font-medium text-black">{host}</p>
+                            <p className="text-xs text-gray-600">{(index + 1) * 25}K followers</p>
+                          </div>
+                        </div>
+                      ))}
+                    </CardContent>
+                  </Card>
+                </div>
+
+                <div className="lg:col-span-4">
+                  <div className="mb-6">
+                    <h3 className="text-xl font-bold text-black mb-4">Upcoming Fashion Events</h3>
+                    <p className="text-gray-600">Don't miss these scheduled watch parties and fashion shows</p>
+                  </div>
+
+                  <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+                    {enhancedWatchParties.filter(p => p.status === 'upcoming').map((party, index) => (
+                      <Card key={party.id} className="border-2 border-black bg-white cursor-pointer"
+                            onClick={() => handlePartyAction(party.id, 'watch')}>
+                        <div className="relative">
+                          <img src={party.coverImage} alt={party.title} className="w-full h-48 object-cover rounded-t-lg" />
+                          <div className="absolute top-3 left-3">
+                            <Badge className="bg-black text-white">
+                              <Clock className="w-3 h-3 mr-1" />
+                              {new Date(party.scheduledDate).toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' })}
+                            </Badge>
+                          </div>
+                          <div className="absolute top-3 right-3">
+                            <Badge className="bg-black text-white">
+                              {Math.floor(Math.random() * 24)}h {Math.floor(Math.random() * 60)}m
+                            </Badge>
+                          </div>
+                        </div>
+                        <CardContent className="p-4">
+                          <h3 className="font-semibold text-black mb-2">{party.title}</h3>
+                          <p className="text-sm text-gray-600 mb-3 line-clamp-2">{party.description}</p>
+                          <div className="flex items-center justify-between">
+                            <div className="flex items-center space-x-2">
+                              <Avatar className="w-6 h-6">
+                                <AvatarImage src={party.hostAvatar} />
+                                <AvatarFallback>{party.host[0]}</AvatarFallback>
+                              </Avatar>
+                              <span className="text-sm text-black">{party.host}</span>
+                            </div>
+                            <Button size="sm" variant="outline" className="border-black text-black bg-white">
+                              <Bell className="w-3 h-3 mr-1" />
+                              Remind Me
+                            </Button>
+                          </div>
+                        </CardContent>
+                      </Card>
+                    ))}
+                  </div>
+                </div>
+              </div>
+            </TabsContent>
+
+            {/* Trending Tab */}
+            <TabsContent value="trending" className="space-y-6">
+              <div className="grid lg:grid-cols-5 gap-6">
+                <div className="lg:col-span-1 space-y-6">
+                  {/* Trending Stats */}
+                  <Card className="border-2 border-black bg-white">
+                    <CardHeader>
+                      <CardTitle className="text-black flex items-center">
+                        <TrendingUp className="h-5 w-5 mr-2" />
+                        Trending Now
+                      </CardTitle>
+                    </CardHeader>
+                    <CardContent className="space-y-4">
+                      <div className="text-center">
+                        <p className="text-2xl font-bold text-black">142%</p>
+                        <p className="text-xs text-gray-600">Growth today</p>
+                      </div>
+                      <div className="text-center">
+                        <p className="text-2xl font-bold text-black">2.1M</p>
+                        <p className="text-xs text-gray-600">Total views</p>
+                      </div>
+                      <div className="text-center">
+                        <p className="text-2xl font-bold text-black">847</p>
+                        <p className="text-xs text-gray-600">Active parties</p>
+                      </div>
+                    </CardContent>
+                  </Card>
+
+                  {/* Viral Tags */}
+                  <Card className="border-2 border-black bg-white">
+                    <CardHeader>
+                      <CardTitle className="text-black flex items-center">
+                        <Hash className="h-5 w-5 mr-2" />
+                        Viral Tags
+                      </CardTitle>
+                    </CardHeader>
+                    <CardContent className="space-y-2">
+                      {['#FashionWeek2024', '#StreetStyle', '#LuxuryFashion', '#SustainableFashion', '#VintageVibes'].map((tag) => (
+                        <div key={tag} className="flex items-center justify-between p-2 rounded bg-white border border-gray-200">
+                          <span className="text-sm text-black">{tag}</span>
+                          <Badge variant="outline" className="border-black text-black text-xs">
+                            {Math.floor(Math.random() * 50) + 10}K
+                          </Badge>
+                        </div>
+                      ))}
+                    </CardContent>
+                  </Card>
+                </div>
+
+                <div className="lg:col-span-4">
+                  <div className="mb-6">
+                    <h3 className="text-xl font-bold text-black mb-4">Trending Watch Parties</h3>
+                    <p className="text-gray-600">Most popular and fastest-growing fashion content right now</p>
+                  </div>
+
+                  <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+                    {enhancedWatchParties.sort((a, b) => b.participants - a.participants).slice(0, 9).map((party, index) => (
+                      <Card key={party.id} className="border-2 border-black bg-white cursor-pointer"
+                            onClick={() => handlePartyAction(party.id, 'watch')}>
+                        <div className="relative">
+                          <img src={party.coverImage} alt={party.title} className="w-full h-48 object-cover rounded-t-lg" />
+                          <div className="absolute top-3 left-3">
+                            <Badge className="bg-black text-white">
+                              #{index + 1} Trending
+                            </Badge>
+                          </div>
+                          {party.status === 'live' && (
+                            <div className="absolute top-3 right-3">
+                              <Badge className="bg-black text-white">
+                                <Radio className="w-3 h-3 mr-1" />
+                                Live
+                              </Badge>
+                            </div>
+                          )}
+                          <div className="absolute bottom-3 left-3">
+                            <Badge className="bg-black text-white">
+                              <Eye className="w-3 h-3 mr-1" />
+                              {party.participants.toLocaleString()}
+                            </Badge>
+                          </div>
+                        </div>
+                        <CardContent className="p-4">
+                          <h3 className="font-semibold text-black mb-2">{party.title}</h3>
+                          <div className="flex items-center justify-between mb-3">
+                            <div className="flex items-center space-x-2">
+                              <Avatar className="w-6 h-6">
+                                <AvatarImage src={party.hostAvatar} />
+                                <AvatarFallback>{party.host[0]}</AvatarFallback>
+                              </Avatar>
+                              <span className="text-sm text-black">{party.host}</span>
+                            </div>
+                            <div className="flex items-center text-green-600">
+                              <TrendingUp className="w-3 h-3 mr-1" />
+                              <span className="text-xs">+{Math.floor(Math.random() * 100) + 20}%</span>
+                            </div>
+                          </div>
+                          <div className="flex flex-wrap gap-1">
+                            {party.tags.slice(0, 2).map(tag => (
+                              <Badge key={tag} variant="outline" className="text-xs border-black text-black">
+                                #{tag}
+                              </Badge>
+                            ))}
+                          </div>
+                        </CardContent>
+                      </Card>
+                    ))}
+                  </div>
+                </div>
+              </div>
+            </TabsContent>
+
+            {/* Premium Tab */}
+            <TabsContent value="premium" className="space-y-6">
+              <div className="grid lg:grid-cols-5 gap-6">
+                <div className="lg:col-span-1 space-y-6">
+                  {/* Premium Benefits */}
+                  <Card className="border-2 border-black bg-white">
+                    <CardHeader>
+                      <CardTitle className="text-black flex items-center">
+                        <Crown className="h-5 w-5 mr-2" />
+                        Premium Benefits
+                      </CardTitle>
+                    </CardHeader>
+                    <CardContent className="space-y-3">
+                      <div className="flex items-center space-x-2">
+                        <Check className="w-4 h-4 text-green-600" />
+                        <span className="text-sm text-black">4K Quality</span>
+                      </div>
+                      <div className="flex items-center space-x-2">
+                        <Check className="w-4 h-4 text-green-600" />
+                        <span className="text-sm text-black">Ad-Free</span>
+                      </div>
+                      <div className="flex items-center space-x-2">
+                        <Check className="w-4 h-4 text-green-600" />
+                        <span className="text-sm text-black">Exclusive Content</span>
+                      </div>
+                      <div className="flex items-center space-x-2">
+                        <Check className="w-4 h-4 text-green-600" />
+                        <span className="text-sm text-black">Early Access</span>
+                      </div>
+                      <Button className="w-full bg-black text-white border border-black">
+                        <Crown className="w-4 h-4 mr-2" />
+                        Upgrade to Premium
+                      </Button>
+                    </CardContent>
+                  </Card>
+
+                  {/* Premium Stats */}
+                  <Card className="border-2 border-black bg-white">
+                    <CardHeader>
+                      <CardTitle className="text-black flex items-center">
+                        <BarChart3 className="h-5 w-5 mr-2" />
+                        Premium Stats
+                      </CardTitle>
+                    </CardHeader>
+                    <CardContent className="space-y-4">
+                      <div className="text-center">
+                        <p className="text-xl font-bold text-black">156</p>
+                        <p className="text-xs text-gray-600">Exclusive events</p>
+                      </div>
+                      <div className="text-center">
+                        <p className="text-xl font-bold text-black">89K</p>
+                        <p className="text-xs text-gray-600">Premium members</p>
+                      </div>
+                    </CardContent>
+                  </Card>
+                </div>
+
+                <div className="lg:col-span-4">
+                  <div className="mb-6">
+                    <h3 className="text-xl font-bold text-black mb-4">Premium Exclusive Content</h3>
+                    <p className="text-gray-600">High-quality fashion events and exclusive designer showcases</p>
+                  </div>
+
+                  <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+                    {enhancedWatchParties.filter(p => p.isPremium).map((party, index) => (
+                      <Card key={party.id} className="border-2 border-black bg-white cursor-pointer"
+                            onClick={() => handlePartyAction(party.id, 'watch')}>
+                        <div className="relative">
+                          <img src={party.coverImage} alt={party.title} className="w-full h-48 object-cover rounded-t-lg" />
+                          <div className="absolute top-3 left-3">
+                            <Badge className="bg-black text-white">
+                              <Crown className="w-3 h-3 mr-1" />
+                              Premium
+                            </Badge>
+                          </div>
+                          <div className="absolute top-3 right-3">
+                            <Badge className="bg-black text-white">4K</Badge>
+                          </div>
+                          {party.status === 'live' && (
+                            <div className="absolute bottom-3 left-3">
+                              <Badge className="bg-black text-white">
+                                <Radio className="w-3 h-3 mr-1" />
+                                Live
+                              </Badge>
+                            </div>
+                          )}
+                          <div className="absolute bottom-3 right-3">
+                            <Badge className="bg-black text-white">
+                              <Eye className="w-3 h-3 mr-1" />
+                              {party.participants.toLocaleString()}
+                            </Badge>
+                          </div>
+                        </div>
+                        <CardContent className="p-4">
+                          <h3 className="font-semibold text-black mb-2">{party.title}</h3>
+                          <p className="text-sm text-gray-600 mb-3 line-clamp-2">{party.description}</p>
+                          <div className="flex items-center justify-between">
+                            <div className="flex items-center space-x-2">
+                              <Avatar className="w-6 h-6">
+                                <AvatarImage src={party.hostAvatar} />
+                                <AvatarFallback>{party.host[0]}</AvatarFallback>
+                              </Avatar>
+                              <span className="text-sm text-black">{party.host}</span>
+                            </div>
+                            <Button size="sm" className="bg-black text-white border border-black">
+                              <Play className="w-3 h-3 mr-1" />
+                              Watch
+                            </Button>
+                          </div>
+                        </CardContent>
+                      </Card>
+                    ))}
+                  </div>
+                </div>
+              </div>
+            </TabsContent>
+
+            {/* Following Tab */}
+            <TabsContent value="following" className="space-y-6">
+              <div className="grid lg:grid-cols-5 gap-6">
+                <div className="lg:col-span-1 space-y-6">
+                  {/* Following Stats */}
+                  <Card className="border-2 border-black bg-white">
+                    <CardHeader>
+                      <CardTitle className="text-black flex items-center">
+                        <Heart className="h-5 w-5 mr-2" />
+                        Your Network
+                      </CardTitle>
+                    </CardHeader>
+                    <CardContent className="space-y-4">
+                      <div className="text-center">
+                        <p className="text-xl font-bold text-black">24</p>
+                        <p className="text-xs text-gray-600">Following</p>
+                      </div>
+                      <div className="text-center">
+                        <p className="text-xl font-bold text-black">18</p>
+                        <p className="text-xs text-gray-600">Active now</p>
+                      </div>
+                      <div className="text-center">
+                        <p className="text-xl font-bold text-black">7</p>
+                        <p className="text-xs text-gray-600">Live parties</p>
+                      </div>
+                    </CardContent>
+                  </Card>
+
+                  {/* Recent Activity */}
+                  <Card className="border-2 border-black bg-white">
+                    <CardHeader>
+                      <CardTitle className="text-black flex items-center">
+                        <Clock className="h-5 w-5 mr-2" />
+                        Recent Activity
+                      </CardTitle>
+                    </CardHeader>
+                    <CardContent className="space-y-3">
+                      <div className="p-2 rounded bg-white border border-gray-200">
+                        <p className="text-sm text-black font-medium">StyleGuru_Maya</p>
+                        <p className="text-xs text-gray-600">Started a new party • 2h ago</p>
+                      </div>
+                      <div className="p-2 rounded bg-white border border-gray-200">
+                        <p className="text-sm text-black font-medium">FashionExpert_Alex</p>
+                        <p className="text-xs text-gray-600">Going live in 30 minutes</p>
+                      </div>
+                    </CardContent>
+                  </Card>
+                </div>
+
+                <div className="lg:col-span-4">
+                  <div className="mb-6">
+                    <h3 className="text-xl font-bold text-black mb-4">Content from People You Follow</h3>
+                    <p className="text-gray-600">Stay updated with your favorite fashion creators and hosts</p>
+                  </div>
+
+                  <div className="space-y-6">
+                    {enhancedWatchParties.slice(0, 6).map((party, index) => (
+                      <Card key={party.id} className="border-2 border-black bg-white">
+                        <CardContent className="p-6">
+                          <div className="flex items-start space-x-4">
+                            <Avatar className="w-12 h-12">
+                              <AvatarImage src={party.hostAvatar} />
+                              <AvatarFallback>{party.host[0]}</AvatarFallback>
+                            </Avatar>
+                            <div className="flex-1">
+                              <div className="flex items-center space-x-2 mb-2">
+                                <h4 className="font-semibold text-black">{party.host}</h4>
+                                <Badge variant="outline" className="border-black text-black text-xs">Following</Badge>
+                                <span className="text-sm text-gray-500">• {Math.floor(Math.random() * 24)}h ago</span>
+                              </div>
+                              <h3 className="text-lg font-semibold text-black mb-2">{party.title}</h3>
+                              <p className="text-gray-600 mb-4">{party.description}</p>
+                              
+                              {party.status === 'live' && (
+                                <div className="mb-4">
+                                  <div className="relative">
+                                    <img src={party.coverImage} alt={party.title} className="w-full h-64 object-cover rounded-lg" />
+                                    <div className="absolute top-3 left-3">
+                                      <Badge className="bg-black text-white">
+                                        <Radio className="w-3 h-3 mr-1" />
+                                        Live Now
+                                      </Badge>
+                                    </div>
+                                    <div className="absolute bottom-3 right-3">
+                                      <Badge className="bg-black text-white">
+                                        <Eye className="w-3 h-3 mr-1" />
+                                        {party.participants.toLocaleString()} watching
+                                      </Badge>
+                                    </div>
+                                  </div>
+                                </div>
+                              )}
+
+                              <div className="flex items-center justify-between">
+                                <div className="flex items-center space-x-4 text-sm text-gray-500">
+                                  <span className="flex items-center">
+                                    <Heart className="w-4 h-4 mr-1" />
+                                    {party.likes.toLocaleString()}
+                                  </span>
+                                  <span className="flex items-center">
+                                    <MessageCircle className="w-4 h-4 mr-1" />
+                                    {party.comments.toLocaleString()}
+                                  </span>
+                                  <span className="flex items-center">
+                                    <Share2 className="w-4 h-4 mr-1" />
+                                    Share
+                                  </span>
+                                </div>
+                                <Button 
+                                  className="bg-black text-white border border-black"
+                                  onClick={() => handlePartyAction(party.id, 'watch')}
+                                >
+                                  <Play className="w-4 h-4 mr-2" />
+                                  Watch
+                                </Button>
+                              </div>
+                            </div>
+                          </div>
+                        </CardContent>
+                      </Card>
+                    ))}
+                  </div>
+                </div>
+              </div>
+            </TabsContent>
+
+            {/* Library Tab */}
+            <TabsContent value="library" className="space-y-6">
+              <div className="grid lg:grid-cols-5 gap-6">
+                <div className="lg:col-span-1 space-y-6">
+                  {/* Library Stats */}
+                  <Card className="border-2 border-black bg-white">
+                    <CardHeader>
+                      <CardTitle className="text-black flex items-center">
+                        <Library className="h-5 w-5 mr-2" />
+                        Your Library
+                      </CardTitle>
+                    </CardHeader>
+                    <CardContent className="space-y-4">
+                      <div className="text-center">
+                        <p className="text-xl font-bold text-black">47</p>
+                        <p className="text-xs text-gray-600">Saved parties</p>
+                      </div>
+                      <div className="text-center">
+                        <p className="text-xl font-bold text-black">12</p>
+                        <p className="text-xs text-gray-600">Watch later</p>
+                      </div>
+                      <div className="text-center">
+                        <p className="text-xl font-bold text-black">156h</p>
+                        <p className="text-xs text-gray-600">Total watch time</p>
+                      </div>
+                    </CardContent>
+                  </Card>
+
+                  {/* Quick Actions */}
+                  <Card className="border-2 border-black bg-white">
+                    <CardHeader>
+                      <CardTitle className="text-black flex items-center">
+                        <Settings className="h-5 w-5 mr-2" />
+                        Quick Actions
+                      </CardTitle>
+                    </CardHeader>
+                    <CardContent className="space-y-2">
+                      <Button variant="outline" className="w-full border-black text-black bg-white">
+                        <Download className="w-4 h-4 mr-2" />
+                        Download All
+                      </Button>
+                      <Button variant="outline" className="w-full border-black text-black bg-white">
+                        <Share2 className="w-4 h-4 mr-2" />
+                        Share Library
+                      </Button>
+                      <Button variant="outline" className="w-full border-black text-black bg-white">
+                        <Trash2 className="w-4 h-4 mr-2" />
+                        Clear History
+                      </Button>
+                    </CardContent>
+                  </Card>
+                </div>
+
+                <div className="lg:col-span-4">
+                  <div className="mb-6">
+                    <h3 className="text-xl font-bold text-black mb-4">Your Watch Library</h3>
+                    <p className="text-gray-600">Manage your saved parties, watch history, and favorites</p>
+                  </div>
+
+                  {/* Library Sections */}
+                  <Tabs defaultValue="saved" className="space-y-6">
+                    <TabsList className="grid w-full max-w-md grid-cols-4 bg-white border-2 border-black">
+                      <TabsTrigger value="saved" className="text-black data-[state=active]:bg-black data-[state=active]:text-white">
+                        <Bookmark className="h-4 w-4 mr-2" />
+                        Saved
+                      </TabsTrigger>
+                      <TabsTrigger value="history" className="text-black data-[state=active]:bg-black data-[state=active]:text-white">
+                        <Clock className="h-4 w-4 mr-2" />
+                        History
+                      </TabsTrigger>
+                      <TabsTrigger value="likes" className="text-black data-[state=active]:bg-black data-[state=active]:text-white">
+                        <Heart className="h-4 w-4 mr-2" />
+                        Liked
+                      </TabsTrigger>
+                      <TabsTrigger value="downloads" className="text-black data-[state=active]:bg-black data-[state=active]:text-white">
+                        <Download className="h-4 w-4 mr-2" />
+                        Downloads
+                      </TabsTrigger>
+                    </TabsList>
+
+                    <TabsContent value="saved" className="space-y-4">
+                      <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4">
+                        {enhancedWatchParties.slice(0, 6).map((party, index) => (
+                          <Card key={party.id} className="border-2 border-black bg-white cursor-pointer"
+                                onClick={() => handlePartyAction(party.id, 'watch')}>
+                            <div className="relative">
+                              <img src={party.coverImage} alt={party.title} className="w-full h-32 object-cover rounded-t-lg" />
+                              <div className="absolute top-2 right-2">
+                                <Button size="sm" variant="outline" className="border-black bg-white text-black p-1">
+                                  <Bookmark className="w-3 h-3 fill-current" />
+                                </Button>
+                              </div>
+                            </div>
+                            <CardContent className="p-3">
+                              <h4 className="font-semibold text-black text-sm mb-1 line-clamp-1">{party.title}</h4>
+                              <p className="text-xs text-gray-600 mb-2">{party.host}</p>
+                              <div className="flex items-center justify-between text-xs">
+                                <span className="text-gray-500">Saved {Math.floor(Math.random() * 30) + 1} days ago</span>
+                                <Badge variant="outline" className="border-black text-black">
+                                  {party.category}
+                                </Badge>
+                              </div>
+                            </CardContent>
+                          </Card>
+                        ))}
+                      </div>
+                    </TabsContent>
+
+                    <TabsContent value="history" className="space-y-4">
+                      <div className="space-y-4">
+                        {enhancedWatchParties.slice(0, 8).map((party, index) => (
+                          <Card key={party.id} className="border-2 border-black bg-white">
+                            <CardContent className="p-4">
+                              <div className="flex items-center space-x-4">
+                                <img src={party.coverImage} alt={party.title} className="w-20 h-20 object-cover rounded-lg" />
+                                <div className="flex-1">
+                                  <h4 className="font-semibold text-black mb-1">{party.title}</h4>
+                                  <p className="text-sm text-gray-600 mb-1">{party.host}</p>
+                                  <p className="text-xs text-gray-500">Watched {Math.floor(Math.random() * 7) + 1} days ago</p>
+                                </div>
+                                <div className="flex items-center space-x-2">
+                                  <Button size="sm" variant="outline" className="border-black text-black bg-white">
+                                    <Play className="w-3 h-3 mr-1" />
+                                    Watch Again
+                                  </Button>
+                                  <Button size="sm" variant="outline" className="border-black text-black bg-white p-2">
+                                    <MoreHorizontal className="w-3 h-3" />
+                                  </Button>
+                                </div>
+                              </div>
+                            </CardContent>
+                          </Card>
+                        ))}
+                      </div>
+                    </TabsContent>
+
+                    <TabsContent value="likes" className="space-y-4">
+                      <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4">
+                        {enhancedWatchParties.slice(2, 8).map((party, index) => (
+                          <Card key={party.id} className="border-2 border-black bg-white cursor-pointer"
+                                onClick={() => handlePartyAction(party.id, 'watch')}>
+                            <div className="relative">
+                              <img src={party.coverImage} alt={party.title} className="w-full h-32 object-cover rounded-t-lg" />
+                              <div className="absolute top-2 right-2">
+                                <Button size="sm" variant="outline" className="border-black bg-white text-black p-1">
+                                  <Heart className="w-3 h-3 fill-current text-red-500" />
+                                </Button>
+                              </div>
+                            </div>
+                            <CardContent className="p-3">
+                              <h4 className="font-semibold text-black text-sm mb-1 line-clamp-1">{party.title}</h4>
+                              <p className="text-xs text-gray-600 mb-2">{party.host}</p>
+                              <div className="flex items-center justify-between text-xs">
+                                <span className="text-gray-500">Liked {Math.floor(Math.random() * 14) + 1} days ago</span>
+                                <div className="flex items-center text-red-500">
+                                  <Heart className="w-3 h-3 mr-1" />
+                                  <span>{party.likes.toLocaleString()}</span>
+                                </div>
+                              </div>
+                            </CardContent>
+                          </Card>
+                        ))}
+                      </div>
+                    </TabsContent>
+
+                    <TabsContent value="downloads" className="space-y-4">
+                      <div className="space-y-4">
+                        {enhancedWatchParties.slice(4, 8).map((party, index) => (
+                          <Card key={party.id} className="border-2 border-black bg-white">
+                            <CardContent className="p-4">
+                              <div className="flex items-center space-x-4">
+                                <img src={party.coverImage} alt={party.title} className="w-16 h-16 object-cover rounded-lg" />
+                                <div className="flex-1">
+                                  <h4 className="font-semibold text-black mb-1">{party.title}</h4>
+                                  <p className="text-sm text-gray-600 mb-1">{party.host}</p>
+                                  <div className="flex items-center space-x-4 text-xs text-gray-500">
+                                    <span>Downloaded {Math.floor(Math.random() * 5) + 1} days ago</span>
+                                    <span>{(Math.random() * 2 + 0.5).toFixed(1)} GB</span>
+                                    <Badge className="bg-green-100 text-green-800 text-xs">HD Quality</Badge>
+                                  </div>
+                                </div>
+                                <div className="flex items-center space-x-2">
+                                  <Button size="sm" variant="outline" className="border-black text-black bg-white">
+                                    <Play className="w-3 h-3 mr-1" />
+                                    Play
+                                  </Button>
+                                  <Button size="sm" variant="outline" className="border-black text-black bg-white p-2">
+                                    <Trash2 className="w-3 h-3" />
+                                  </Button>
+                                </div>
+                              </div>
+                            </CardContent>
+                          </Card>
+                        ))}
+                      </div>
+                    </TabsContent>
+                  </Tabs>
                 </div>
               </div>
             </TabsContent>
