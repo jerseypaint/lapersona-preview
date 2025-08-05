@@ -204,6 +204,83 @@ interface Analytics {
   processingTime: string;
 }
 
+interface TradeOffer {
+  id: string;
+  originalOrderId: string;
+  offererId: string;
+  offererName: string;
+  offererType: 'retail_store' | 'verified_user';
+  offererRating: number;
+  offererVerified: boolean;
+  brandName: string;
+  productName: string;
+  productImage: string;
+  sku: string;
+  quantity: number;
+  originalPrice: number;
+  offerPrice: number;
+  discount: number;
+  condition: 'new' | 'like_new' | 'good';
+  reason: 'sold_out' | 'backordered' | 'excess_inventory' | 'size_mismatch' | 'color_change';
+  description: string;
+  location: string;
+  shippingOptions: string[];
+  paymentTerms: string[];
+  expiresAt: string;
+  createdAt: string;
+  status: 'active' | 'pending' | 'accepted' | 'expired' | 'cancelled';
+  verificationDocuments: string[];
+  tradeScore: number;
+  rushDelivery: boolean;
+  tags: string[];
+}
+
+interface TradeRequest {
+  id: string;
+  requesterId: string;
+  requesterName: string;
+  requesterType: 'retail_store' | 'verified_user';
+  requesterRating: number;
+  brandName: string;
+  productName: string;
+  sku: string;
+  sizeRequested: string;
+  colorRequested: string;
+  quantityNeeded: number;
+  maxPrice: number;
+  urgency: 'low' | 'medium' | 'high' | 'critical';
+  deadline: string;
+  location: string;
+  paymentMethod: string;
+  description: string;
+  createdAt: string;
+  status: 'open' | 'matched' | 'fulfilled' | 'expired';
+  matchingOffers: string[];
+}
+
+interface VerifiedTrader {
+  id: string;
+  name: string;
+  type: 'retail_store' | 'verified_user';
+  avatar: string;
+  rating: number;
+  completedTrades: number;
+  verificationLevel: 'basic' | 'premium' | 'elite';
+  badges: string[];
+  location: string;
+  specialties: string[];
+  responseTime: string;
+  trustScore: number;
+  memberSince: string;
+  activeOffers: number;
+  successRate: number;
+  verificationDocuments: Array<{
+    type: string;
+    verified: boolean;
+    date: string;
+  }>;
+}
+
 export default function WholesaleOrdering() {
   const [activeTab, setActiveTab] = useState('brands');
   const [selectedBrand, setSelectedBrand] = useState<Brand | null>(null);
@@ -218,6 +295,15 @@ export default function WholesaleOrdering() {
   const [showQuoteModal, setShowQuoteModal] = useState(false);
   const [showOrderModal, setShowOrderModal] = useState(false);
   const [showBrandModal, setShowBrandModal] = useState(false);
+  
+  // Trading marketplace states
+  const [selectedTradeOffer, setSelectedTradeOffer] = useState<TradeOffer | null>(null);
+  const [showCreateTradeModal, setShowCreateTradeModal] = useState(false);
+  const [showTradeDetailModal, setShowTradeDetailModal] = useState(false);
+  const [tradeSearchTerm, setTradeSearchTerm] = useState('');
+  const [tradeFilter, setTradeFilter] = useState('all');
+  const [tradeSortBy, setTradeSortBy] = useState('newest');
+  
   const { toast } = useToast();
 
   // Mock brands data
@@ -593,6 +679,168 @@ export default function WholesaleOrdering() {
     processingTime: '2.3 days'
   };
 
+  // Mock trade offers data
+  const tradeOffers: TradeOffer[] = [
+    {
+      id: 'trade-001',
+      originalOrderId: 'WO-2024-001',
+      offererId: 'trader-001',
+      offererName: 'Luxury Boutique NYC',
+      offererType: 'retail_store',
+      offererRating: 4.8,
+      offererVerified: true,
+      brandName: 'LUXE ATELIER',
+      productName: 'Premium Cashmere Blazer',
+      productImage: 'https://images.unsplash.com/photo-1594633312681-425c7b97ccd1?w=300&h=300&fit=crop',
+      sku: 'LUX-BLZ-001',
+      quantity: 12,
+      originalPrice: 564,
+      offerPrice: 485,
+      discount: 14,
+      condition: 'new',
+      reason: 'sold_out',
+      description: 'Our fall collection sold out faster than expected. Looking to trade excess inventory from different size run.',
+      location: 'New York, NY',
+      shippingOptions: ['Standard (5-7 days)', 'Express (2-3 days)', 'Rush (24-48 hours)'],
+      paymentTerms: ['Net 15', 'Net 30', 'COD'],
+      expiresAt: '2024-08-20',
+      createdAt: '2024-08-05',
+      status: 'active',
+      verificationDocuments: ['business_license', 'tax_certificate', 'brand_authorization'],
+      tradeScore: 95,
+      rushDelivery: true,
+      tags: ['luxury', 'blazer', 'cashmere', 'fall-collection']
+    },
+    {
+      id: 'trade-002',
+      originalOrderId: 'WO-2024-002',
+      offererId: 'trader-002',
+      offererName: 'Fashion Forward Store',
+      offererType: 'retail_store',
+      offererRating: 4.6,
+      offererVerified: true,
+      brandName: 'URBAN COLLECTIVE',
+      productName: 'Organic Cotton Hoodie',
+      productImage: 'https://images.unsplash.com/photo-1556821840-3a63f95609a7?w=300&h=300&fit=crop',
+      sku: 'URB-HOD-002',
+      quantity: 25,
+      originalPrice: 89,
+      offerPrice: 75,
+      discount: 16,
+      condition: 'new',
+      reason: 'backordered',
+      description: 'Supplier delayed shipment by 6 weeks. Need to fulfill customer pre-orders urgently.',
+      location: 'Los Angeles, CA',
+      shippingOptions: ['Standard (3-5 days)', 'Express (1-2 days)'],
+      paymentTerms: ['Net 15', 'Credit Card'],
+      expiresAt: '2024-08-15',
+      createdAt: '2024-08-03',
+      status: 'active',
+      verificationDocuments: ['business_license', 'supplier_agreement'],
+      tradeScore: 88,
+      rushDelivery: true,
+      tags: ['streetwear', 'hoodie', 'organic', 'urban']
+    },
+    {
+      id: 'trade-003',
+      originalOrderId: 'WO-2024-003',
+      offererId: 'trader-003',
+      offererName: 'Elite Fashion Buyer',
+      offererType: 'verified_user',
+      offererRating: 4.9,
+      offererVerified: true,
+      brandName: 'ARTISAN WORKS',
+      productName: 'Handcrafted Leather Tote',
+      productImage: 'https://images.unsplash.com/photo-1553062407-98eeb64c6a62?w=300&h=300&fit=crop',
+      sku: 'ART-TOT-003',
+      quantity: 8,
+      originalPrice: 245,
+      offerPrice: 220,
+      discount: 10,
+      condition: 'new',
+      reason: 'excess_inventory',
+      description: 'Ordered extra pieces for exclusive client but they reduced their order. Genuine leather, handcrafted quality.',
+      location: 'Miami, FL',
+      shippingOptions: ['Standard (4-6 days)', 'Express (2-3 days)'],
+      paymentTerms: ['PayPal', 'Wire Transfer'],
+      expiresAt: '2024-08-25',
+      createdAt: '2024-08-04',
+      status: 'active',
+      verificationDocuments: ['identity_verification', 'purchase_history'],
+      tradeScore: 92,
+      rushDelivery: false,
+      tags: ['luxury', 'leather', 'handcrafted', 'tote']
+    }
+  ];
+
+  // Mock verified traders data
+  const verifiedTraders: VerifiedTrader[] = [
+    {
+      id: 'trader-001',
+      name: 'Luxury Boutique NYC',
+      type: 'retail_store',
+      avatar: 'https://images.unsplash.com/photo-1560472354-b33ff0c44a43?w=60&h=60&fit=crop',
+      rating: 4.8,
+      completedTrades: 147,
+      verificationLevel: 'elite',
+      badges: ['Top Trader', 'Luxury Specialist', 'Fast Shipping', 'Premium Member'],
+      location: 'New York, NY',
+      specialties: ['Luxury Fashion', 'Designer Brands', 'Premium Accessories'],
+      responseTime: '< 2 hours',
+      trustScore: 95,
+      memberSince: '2022-03-15',
+      activeOffers: 8,
+      successRate: 98.5,
+      verificationDocuments: [
+        { type: 'Business License', verified: true, date: '2024-01-15' },
+        { type: 'Tax Certificate', verified: true, date: '2024-01-15' },
+        { type: 'Brand Authorization', verified: true, date: '2024-02-01' }
+      ]
+    },
+    {
+      id: 'trader-002',
+      name: 'Fashion Forward Store',
+      type: 'retail_store',
+      avatar: 'https://images.unsplash.com/photo-1441986300917-64674bd600d8?w=60&h=60&fit=crop',
+      rating: 4.6,
+      completedTrades: 89,
+      verificationLevel: 'premium',
+      badges: ['Reliable Trader', 'Fast Response', 'Quality Assured'],
+      location: 'Los Angeles, CA',
+      specialties: ['Streetwear', 'Contemporary Fashion', 'Sustainable Brands'],
+      responseTime: '< 4 hours',
+      trustScore: 88,
+      memberSince: '2022-07-20',
+      activeOffers: 5,
+      successRate: 94.2,
+      verificationDocuments: [
+        { type: 'Business License', verified: true, date: '2024-01-10' },
+        { type: 'Supplier Agreement', verified: true, date: '2024-01-20' }
+      ]
+    },
+    {
+      id: 'trader-003',
+      name: 'Elite Fashion Buyer',
+      type: 'verified_user',
+      avatar: 'https://images.unsplash.com/photo-1494790108755-2616c26ef89e?w=60&h=60&fit=crop',
+      rating: 4.9,
+      completedTrades: 73,
+      verificationLevel: 'premium',
+      badges: ['Trusted Buyer', 'Luxury Expert', 'Quick Payment'],
+      location: 'Miami, FL',
+      specialties: ['Luxury Goods', 'Designer Accessories', 'Vintage Pieces'],
+      responseTime: '< 1 hour',
+      trustScore: 92,
+      memberSince: '2023-01-05',
+      activeOffers: 3,
+      successRate: 96.8,
+      verificationDocuments: [
+        { type: 'Identity Verification', verified: true, date: '2024-01-05' },
+        { type: 'Purchase History', verified: true, date: '2024-01-05' }
+      ]
+    }
+  ];
+
   const addToCart = (product: Product, quantity: number, size?: string, color?: string) => {
     const tierPrice = product.pricing.tierPricing.find(tier => 
       quantity >= tier.quantity
@@ -635,6 +883,38 @@ export default function WholesaleOrdering() {
 
   const removeFromCart = (index: number) => {
     setCart(prev => prev.filter((_, i) => i !== index));
+  };
+
+  // Trading marketplace functions
+  const handleCreateTradeOffer = () => {
+    setShowCreateTradeModal(true);
+  };
+
+  const handleViewTradeOffer = (offer: TradeOffer) => {
+    setSelectedTradeOffer(offer);
+    setShowTradeDetailModal(true);
+  };
+
+  const handleAcceptTradeOffer = (offerId: string) => {
+    toast({
+      title: "Trade Offer Accepted",
+      description: "Initiating secure transaction process. You'll receive payment details shortly.",
+    });
+  };
+
+  const handleRejectTradeOffer = (offerId: string) => {
+    toast({
+      title: "Trade Offer Declined",
+      description: "The offer has been declined. The trader will be notified.",
+      variant: "destructive"
+    });
+  };
+
+  const handleMessageTrader = (traderId: string) => {
+    toast({
+      title: "Message Sent",
+      description: "Your message has been sent to the trader. They'll respond within their typical response time.",
+    });
   };
 
   const generateQuote = () => {
@@ -725,7 +1005,7 @@ export default function WholesaleOrdering() {
       <div className="max-w-7xl mx-auto px-4 py-8">
         <Tabs value={activeTab} onValueChange={setActiveTab} className="space-y-8">
           {/* Enhanced Navigation */}
-          <TabsList className="grid w-full grid-cols-8 bg-gray-900/50 border border-gray-800 rounded-xl p-2">
+          <TabsList className="grid w-full grid-cols-9 bg-gray-900/50 border border-gray-800 rounded-xl p-2">
             <TabsTrigger value="brands" className="data-[state=active]:bg-blue-600 data-[state=active]:text-white">
               <Building className="h-4 w-4 mr-2" />
               Brands
@@ -737,6 +1017,10 @@ export default function WholesaleOrdering() {
             <TabsTrigger value="cart" className="data-[state=active]:bg-blue-600 data-[state=active]:text-white">
               <ShoppingCart className="h-4 w-4 mr-2" />
               Cart
+            </TabsTrigger>
+            <TabsTrigger value="trading" className="data-[state=active]:bg-purple-600 data-[state=active]:text-white">
+              <Handshake className="h-4 w-4 mr-2" />
+              Trading
             </TabsTrigger>
             <TabsTrigger value="quotes" className="data-[state=active]:bg-blue-600 data-[state=active]:text-white">
               <Calculator className="h-4 w-4 mr-2" />
@@ -1479,6 +1763,351 @@ export default function WholesaleOrdering() {
               </CardContent>
             </Card>
           </TabsContent>
+
+          {/* Trading Marketplace Tab */}
+          <TabsContent value="trading" className="space-y-6">
+            {/* Trading Header with Stats */}
+            <Card className="bg-gradient-to-r from-purple-900/30 to-pink-900/30 border-purple-500/30">
+              <CardHeader>
+                <CardTitle className="text-white flex items-center">
+                  <Handshake className="h-6 w-6 mr-3 text-purple-400" />
+                  Verified Wholesale Trading Marketplace
+                  <Badge className="ml-3 bg-purple-500/20 text-purple-400">
+                    <Shield className="h-3 w-3 mr-1" />
+                    Verified Only
+                  </Badge>
+                </CardTitle>
+                <CardDescription className="text-gray-300">
+                  Trade sold out and backordered wholesale orders with verified retail stores and premium users
+                </CardDescription>
+              </CardHeader>
+              <CardContent>
+                <div className="grid grid-cols-1 md:grid-cols-4 gap-4 mb-6">
+                  <div className="bg-gray-800/50 rounded-lg p-4">
+                    <div className="flex items-center gap-3">
+                      <div className="p-2 bg-green-600 rounded-lg">
+                        <TrendingUp className="h-5 w-5 text-white" />
+                      </div>
+                      <div>
+                        <p className="text-2xl font-bold text-green-400">{tradeOffers.length}</p>
+                        <p className="text-gray-400 text-sm">Active Offers</p>
+                      </div>
+                    </div>
+                  </div>
+                  <div className="bg-gray-800/50 rounded-lg p-4">
+                    <div className="flex items-center gap-3">
+                      <div className="p-2 bg-blue-600 rounded-lg">
+                        <Users className="h-5 w-5 text-white" />
+                      </div>
+                      <div>
+                        <p className="text-2xl font-bold text-blue-400">{verifiedTraders.length}</p>
+                        <p className="text-gray-400 text-sm">Verified Traders</p>
+                      </div>
+                    </div>
+                  </div>
+                  <div className="bg-gray-800/50 rounded-lg p-4">
+                    <div className="flex items-center gap-3">
+                      <div className="p-2 bg-purple-600 rounded-lg">
+                        <DollarSign className="h-5 w-5 text-white" />
+                      </div>
+                      <div>
+                        <p className="text-2xl font-bold text-purple-400">$2.4M</p>
+                        <p className="text-gray-400 text-sm">Total Trade Volume</p>
+                      </div>
+                    </div>
+                  </div>
+                  <div className="bg-gray-800/50 rounded-lg p-4">
+                    <div className="flex items-center gap-3">
+                      <div className="p-2 bg-yellow-600 rounded-lg">
+                        <Clock className="h-5 w-5 text-white" />
+                      </div>
+                      <div>
+                        <p className="text-2xl font-bold text-yellow-400">4.2h</p>
+                        <p className="text-gray-400 text-sm">Avg Response Time</p>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+
+                {/* Quick Actions */}
+                <div className="flex gap-4">
+                  <Button 
+                    className="bg-purple-600 hover:bg-purple-700"
+                    onClick={handleCreateTradeOffer}
+                  >
+                    <Plus className="h-4 w-4 mr-2" />
+                    Create Trade Offer
+                  </Button>
+                  <Button variant="outline" className="border-gray-600">
+                    <Search className="h-4 w-4 mr-2" />
+                    Browse Requests
+                  </Button>
+                  <Button variant="outline" className="border-gray-600">
+                    <Bell className="h-4 w-4 mr-2" />
+                    Trade Alerts
+                  </Button>
+                </div>
+              </CardContent>
+            </Card>
+
+            {/* Search and Filters */}
+            <Card className="bg-gray-900/50 border-gray-800">
+              <CardContent className="p-6">
+                <div className="flex items-center gap-4 mb-4">
+                  <div className="relative flex-1">
+                    <Search className="absolute left-3 top-1/2 transform -translate-y-1/2 text-gray-400 h-4 w-4" />
+                    <Input
+                      placeholder="Search by brand, product, or trader..."
+                      value={tradeSearchTerm}
+                      onChange={(e) => setTradeSearchTerm(e.target.value)}
+                      className="pl-10 bg-gray-800 border-gray-700 text-white"
+                    />
+                  </div>
+                  <Select value={tradeFilter} onValueChange={setTradeFilter}>
+                    <SelectTrigger className="w-48 bg-gray-800 border-gray-700">
+                      <SelectValue placeholder="Filter offers" />
+                    </SelectTrigger>
+                    <SelectContent className="bg-gray-800 border-gray-700">
+                      <SelectItem value="all">All Offers</SelectItem>
+                      <SelectItem value="sold_out">Sold Out</SelectItem>
+                      <SelectItem value="backordered">Backordered</SelectItem>
+                      <SelectItem value="excess_inventory">Excess Inventory</SelectItem>
+                      <SelectItem value="luxury">Luxury Items</SelectItem>
+                      <SelectItem value="rush_delivery">Rush Delivery</SelectItem>
+                    </SelectContent>
+                  </Select>
+                  <Select value={tradeSortBy} onValueChange={setTradeSortBy}>
+                    <SelectTrigger className="w-48 bg-gray-800 border-gray-700">
+                      <SelectValue placeholder="Sort by" />
+                    </SelectTrigger>
+                    <SelectContent className="bg-gray-800 border-gray-700">
+                      <SelectItem value="newest">Newest First</SelectItem>
+                      <SelectItem value="price_low">Price: Low to High</SelectItem>
+                      <SelectItem value="price_high">Price: High to Low</SelectItem>
+                      <SelectItem value="discount">Best Discount</SelectItem>
+                      <SelectItem value="rating">Top Rated Traders</SelectItem>
+                      <SelectItem value="expiring">Expiring Soon</SelectItem>
+                    </SelectContent>
+                  </Select>
+                </div>
+              </CardContent>
+            </Card>
+
+            {/* Trade Offers Grid */}
+            <div className="grid grid-cols-1 lg:grid-cols-2 xl:grid-cols-3 gap-6">
+              {tradeOffers.map((offer) => (
+                <Card key={offer.id} className="bg-gray-800/50 border-gray-700 hover:border-purple-500/50 transition-all duration-300 cursor-pointer group">
+                  <CardContent className="p-6">
+                    {/* Offer Header */}
+                    <div className="flex items-start justify-between mb-4">
+                      <div className="flex items-center gap-3">
+                        <Avatar className="h-10 w-10">
+                          <AvatarImage src={verifiedTraders.find(t => t.id === offer.offererId)?.avatar} />
+                          <AvatarFallback>{offer.offererName.slice(0, 2)}</AvatarFallback>
+                        </Avatar>
+                        <div>
+                          <div className="flex items-center gap-2">
+                            <h4 className="text-white font-semibold text-sm">{offer.offererName}</h4>
+                            {offer.offererVerified && (
+                              <Shield className="h-3 w-3 text-green-400" />
+                            )}
+                          </div>
+                          <p className="text-gray-400 text-xs">{offer.offererType === 'retail_store' ? 'Retail Store' : 'Verified User'}</p>
+                        </div>
+                      </div>
+                      <div className="flex flex-col items-end gap-1">
+                        <Badge className={`text-xs ${
+                          offer.reason === 'sold_out' ? 'bg-red-500/20 text-red-400' :
+                          offer.reason === 'backordered' ? 'bg-orange-500/20 text-orange-400' :
+                          offer.reason === 'excess_inventory' ? 'bg-green-500/20 text-green-400' :
+                          'bg-blue-500/20 text-blue-400'
+                        }`}>
+                          {offer.reason.replace('_', ' ').toUpperCase()}
+                        </Badge>
+                        {offer.rushDelivery && (
+                          <Badge className="bg-yellow-500/20 text-yellow-400 text-xs">
+                            <Zap className="h-2 w-2 mr-1" />
+                            RUSH
+                          </Badge>
+                        )}
+                      </div>
+                    </div>
+
+                    {/* Product Info */}
+                    <div className="flex gap-3 mb-4">
+                      <img 
+                        src={offer.productImage} 
+                        alt={offer.productName}
+                        className="w-16 h-16 rounded-lg object-cover"
+                      />
+                      <div className="flex-1">
+                        <h3 className="text-white font-semibold text-sm group-hover:text-purple-400 transition-colors">
+                          {offer.productName}
+                        </h3>
+                        <p className="text-gray-400 text-xs">{offer.brandName}</p>
+                        <p className="text-gray-500 text-xs">SKU: {offer.sku}</p>
+                      </div>
+                    </div>
+
+                    {/* Pricing */}
+                    <div className="flex items-center justify-between mb-4">
+                      <div>
+                        <div className="flex items-center gap-2">
+                          <span className="text-2xl font-bold text-green-400">${offer.offerPrice}</span>
+                          <span className="text-gray-400 line-through text-sm">${offer.originalPrice}</span>
+                        </div>
+                        <p className="text-green-400 text-xs font-semibold">{offer.discount}% OFF</p>
+                      </div>
+                      <div className="text-right">
+                        <p className="text-white font-semibold">{offer.quantity} units</p>
+                        <p className="text-gray-400 text-xs">Available</p>
+                      </div>
+                    </div>
+
+                    {/* Trade Score & Rating */}
+                    <div className="flex items-center justify-between mb-4">
+                      <div className="flex items-center gap-2">
+                        <div className="flex items-center gap-1">
+                          {[...Array(5)].map((_, i) => (
+                            <Star 
+                              key={i} 
+                              className={`h-3 w-3 ${i < Math.floor(offer.offererRating) ? 'text-yellow-400 fill-current' : 'text-gray-600'}`} 
+                            />
+                          ))}
+                        </div>
+                        <span className="text-gray-400 text-xs">{offer.offererRating}</span>
+                      </div>
+                      <div className="flex items-center gap-1">
+                        <Gauge className="h-3 w-3 text-blue-400" />
+                        <span className="text-blue-400 text-xs font-semibold">{offer.tradeScore}</span>
+                      </div>
+                    </div>
+
+                    {/* Description */}
+                    <p className="text-gray-300 text-xs mb-4 line-clamp-2">{offer.description}</p>
+
+                    {/* Location & Expiry */}
+                    <div className="space-y-2 mb-4">
+                      <div className="flex items-center justify-between text-xs">
+                        <div className="flex items-center gap-1">
+                          <MapPin className="h-3 w-3 text-gray-400" />
+                          <span className="text-gray-400">{offer.location}</span>
+                        </div>
+                        <div className="flex items-center gap-1">
+                          <Clock className="h-3 w-3 text-gray-400" />
+                          <span className="text-gray-400">Expires {new Date(offer.expiresAt).toLocaleDateString()}</span>
+                        </div>
+                      </div>
+                    </div>
+
+                    {/* Action Buttons */}
+                    <div className="flex gap-2">
+                      <Button 
+                        className="flex-1 bg-purple-600 hover:bg-purple-700 text-xs"
+                        onClick={() => handleViewTradeOffer(offer)}
+                      >
+                        <Eye className="h-3 w-3 mr-1" />
+                        View Details
+                      </Button>
+                      <Button 
+                        size="sm" 
+                        variant="outline" 
+                        className="border-gray-600 text-xs"
+                        onClick={() => handleMessageTrader(offer.offererId)}
+                      >
+                        <Mail className="h-3 w-3" />
+                      </Button>
+                      <Button 
+                        size="sm" 
+                        variant="outline" 
+                        className="border-gray-600 text-xs"
+                      >
+                        <Heart className="h-3 w-3" />
+                      </Button>
+                    </div>
+                  </CardContent>
+                </Card>
+              ))}
+            </div>
+
+            {/* Verified Traders Section */}
+            <Card className="bg-gray-900/50 border-gray-800">
+              <CardHeader>
+                <CardTitle className="text-white flex items-center">
+                  <Users className="h-5 w-5 mr-2 text-blue-400" />
+                  Top Verified Traders
+                </CardTitle>
+              </CardHeader>
+              <CardContent>
+                <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
+                  {verifiedTraders.map((trader) => (
+                    <Card key={trader.id} className="bg-gray-800/50 border-gray-700 hover:border-blue-500/50 transition-all duration-300">
+                      <CardContent className="p-4">
+                        <div className="flex items-center gap-3 mb-3">
+                          <Avatar className="h-12 w-12">
+                            <AvatarImage src={trader.avatar} />
+                            <AvatarFallback>{trader.name.slice(0, 2)}</AvatarFallback>
+                          </Avatar>
+                          <div className="flex-1">
+                            <div className="flex items-center gap-2">
+                              <h4 className="text-white font-semibold text-sm">{trader.name}</h4>
+                              <Badge className={`text-xs ${
+                                trader.verificationLevel === 'elite' ? 'bg-purple-500/20 text-purple-400' :
+                                trader.verificationLevel === 'premium' ? 'bg-blue-500/20 text-blue-400' :
+                                'bg-green-500/20 text-green-400'
+                              }`}>
+                                {trader.verificationLevel.toUpperCase()}
+                              </Badge>
+                            </div>
+                            <p className="text-gray-400 text-xs">{trader.type === 'retail_store' ? 'Retail Store' : 'Verified User'}</p>
+                          </div>
+                        </div>
+
+                        <div className="space-y-2 text-xs">
+                          <div className="flex justify-between">
+                            <span className="text-gray-400">Rating</span>
+                            <div className="flex items-center gap-1">
+                              <Star className="h-3 w-3 text-yellow-400 fill-current" />
+                              <span className="text-white">{trader.rating}</span>
+                            </div>
+                          </div>
+                          <div className="flex justify-between">
+                            <span className="text-gray-400">Completed Trades</span>
+                            <span className="text-white">{trader.completedTrades}</span>
+                          </div>
+                          <div className="flex justify-between">
+                            <span className="text-gray-400">Success Rate</span>
+                            <span className="text-green-400">{trader.successRate}%</span>
+                          </div>
+                          <div className="flex justify-between">
+                            <span className="text-gray-400">Response Time</span>
+                            <span className="text-blue-400">{trader.responseTime}</span>
+                          </div>
+                        </div>
+
+                        <div className="mt-3">
+                          <div className="flex flex-wrap gap-1 mb-3">
+                            {trader.badges.slice(0, 2).map((badge, index) => (
+                              <Badge key={index} className="bg-yellow-500/20 text-yellow-400 text-xs">
+                                {badge}
+                              </Badge>
+                            ))}
+                          </div>
+                          <Button 
+                            size="sm" 
+                            variant="outline" 
+                            className="w-full border-gray-600 text-xs"
+                          >
+                            View Profile
+                          </Button>
+                        </div>
+                      </CardContent>
+                    </Card>
+                  ))}
+                </div>
+              </CardContent>
+            </Card>
+          </TabsContent>
         </Tabs>
       </div>
 
@@ -1578,6 +2207,199 @@ export default function WholesaleOrdering() {
                 >
                   <ShoppingCart className="h-4 w-4 mr-2" />
                   Place Order
+                </Button>
+              </div>
+            </div>
+          </DialogContent>
+        </Dialog>
+      )}
+
+      {/* Trade Detail Modal */}
+      {showTradeDetailModal && selectedTradeOffer && (
+        <Dialog open={showTradeDetailModal} onOpenChange={setShowTradeDetailModal}>
+          <DialogContent className="bg-gray-900 border-gray-800 text-white max-w-4xl max-h-[80vh] overflow-y-auto">
+            <DialogHeader>
+              <DialogTitle className="text-2xl font-bold flex items-center gap-3">
+                <Handshake className="h-6 w-6 text-purple-400" />
+                Trade Offer Details
+              </DialogTitle>
+              <DialogDescription className="text-gray-400">
+                Review complete trade offer information and trader verification
+              </DialogDescription>
+            </DialogHeader>
+            
+            <div className="space-y-6">
+              {/* Trader Info */}
+              <Card className="bg-gray-800/50 border-gray-700">
+                <CardContent className="p-6">
+                  <div className="flex items-start gap-4">
+                    <Avatar className="h-16 w-16">
+                      <AvatarImage src={verifiedTraders.find(t => t.id === selectedTradeOffer.offererId)?.avatar} />
+                      <AvatarFallback>{selectedTradeOffer.offererName.slice(0, 2)}</AvatarFallback>
+                    </Avatar>
+                    <div className="flex-1">
+                      <div className="flex items-center gap-3 mb-2">
+                        <h3 className="text-white font-bold text-lg">{selectedTradeOffer.offererName}</h3>
+                        {selectedTradeOffer.offererVerified && (
+                          <Badge className="bg-green-500/20 text-green-400">
+                            <Shield className="h-3 w-3 mr-1" />
+                            Verified Trader
+                          </Badge>
+                        )}
+                        <Badge className="bg-blue-500/20 text-blue-400">
+                          {selectedTradeOffer.offererType === 'retail_store' ? 'Retail Store' : 'Verified User'}
+                        </Badge>
+                      </div>
+                      <div className="grid grid-cols-2 md:grid-cols-4 gap-4 text-sm">
+                        <div>
+                          <p className="text-gray-400">Rating</p>
+                          <div className="flex items-center gap-1">
+                            <Star className="h-4 w-4 text-yellow-400 fill-current" />
+                            <span className="text-white font-semibold">{selectedTradeOffer.offererRating}</span>
+                          </div>
+                        </div>
+                        <div>
+                          <p className="text-gray-400">Trade Score</p>
+                          <p className="text-blue-400 font-semibold">{selectedTradeOffer.tradeScore}/100</p>
+                        </div>
+                        <div>
+                          <p className="text-gray-400">Location</p>
+                          <p className="text-white">{selectedTradeOffer.location}</p>
+                        </div>
+                        <div>
+                          <p className="text-gray-400">Response Time</p>
+                          <p className="text-green-400">{verifiedTraders.find(t => t.id === selectedTradeOffer.offererId)?.responseTime}</p>
+                        </div>
+                      </div>
+                    </div>
+                  </div>
+                </CardContent>
+              </Card>
+
+              {/* Product Details */}
+              <Card className="bg-gray-800/50 border-gray-700">
+                <CardHeader>
+                  <CardTitle className="text-white">Product Information</CardTitle>
+                </CardHeader>
+                <CardContent className="space-y-4">
+                  <div className="flex gap-6">
+                    <img 
+                      src={selectedTradeOffer.productImage} 
+                      alt={selectedTradeOffer.productName}
+                      className="w-32 h-32 rounded-lg object-cover"
+                    />
+                    <div className="flex-1 space-y-3">
+                      <div>
+                        <h3 className="text-white font-bold text-xl">{selectedTradeOffer.productName}</h3>
+                        <p className="text-gray-400">{selectedTradeOffer.brandName}</p>
+                        <p className="text-gray-500 text-sm">SKU: {selectedTradeOffer.sku}</p>
+                      </div>
+                      <div className="grid grid-cols-2 gap-4">
+                        <div>
+                          <p className="text-gray-400 text-sm">Condition</p>
+                          <Badge className="bg-green-500/20 text-green-400 text-sm">
+                            {selectedTradeOffer.condition.toUpperCase()}
+                          </Badge>
+                        </div>
+                        <div>
+                          <p className="text-gray-400 text-sm">Quantity Available</p>
+                          <p className="text-white font-semibold">{selectedTradeOffer.quantity} units</p>
+                        </div>
+                      </div>
+                    </div>
+                  </div>
+                  
+                  <div className="bg-gray-700/30 rounded-lg p-4">
+                    <h4 className="text-white font-semibold mb-2">Trade Reason</h4>
+                    <p className="text-gray-300 text-sm">{selectedTradeOffer.description}</p>
+                  </div>
+                </CardContent>
+              </Card>
+
+              {/* Pricing & Terms */}
+              <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
+                <Card className="bg-gray-800/50 border-gray-700">
+                  <CardHeader>
+                    <CardTitle className="text-white">Pricing</CardTitle>
+                  </CardHeader>
+                  <CardContent className="space-y-4">
+                    <div className="flex items-center justify-between">
+                      <span className="text-gray-400">Original Price</span>
+                      <span className="text-gray-400 line-through">${selectedTradeOffer.originalPrice}</span>
+                    </div>
+                    <div className="flex items-center justify-between">
+                      <span className="text-gray-400">Offer Price</span>
+                      <span className="text-3xl font-bold text-green-400">${selectedTradeOffer.offerPrice}</span>
+                    </div>
+                    <div className="flex items-center justify-between">
+                      <span className="text-gray-400">Discount</span>
+                      <span className="text-green-400 font-semibold">{selectedTradeOffer.discount}% OFF</span>
+                    </div>
+                    <div className="flex items-center justify-between">
+                      <span className="text-gray-400">Total Value</span>
+                      <span className="text-white font-bold">${(selectedTradeOffer.offerPrice * selectedTradeOffer.quantity).toLocaleString()}</span>
+                    </div>
+                  </CardContent>
+                </Card>
+
+                <Card className="bg-gray-800/50 border-gray-700">
+                  <CardHeader>
+                    <CardTitle className="text-white">Terms & Delivery</CardTitle>
+                  </CardHeader>
+                  <CardContent className="space-y-4">
+                    <div>
+                      <p className="text-gray-400 text-sm mb-2">Payment Terms</p>
+                      <div className="space-y-1">
+                        {selectedTradeOffer.paymentTerms.map((term, index) => (
+                          <Badge key={index} className="bg-blue-500/20 text-blue-400 mr-2">
+                            {term}
+                          </Badge>
+                        ))}
+                      </div>
+                    </div>
+                    <div>
+                      <p className="text-gray-400 text-sm mb-2">Shipping Options</p>
+                      <div className="space-y-1">
+                        {selectedTradeOffer.shippingOptions.map((option, index) => (
+                          <div key={index} className="text-gray-300 text-sm flex items-center gap-2">
+                            <Truck className="h-3 w-3" />
+                            {option}
+                          </div>
+                        ))}
+                      </div>
+                    </div>
+                    <div>
+                      <p className="text-gray-400 text-sm">Expires</p>
+                      <p className="text-white">{new Date(selectedTradeOffer.expiresAt).toLocaleDateString()}</p>
+                    </div>
+                  </CardContent>
+                </Card>
+              </div>
+
+              {/* Action Buttons */}
+              <div className="flex gap-4">
+                <Button 
+                  className="flex-1 bg-green-600 hover:bg-green-700"
+                  onClick={() => handleAcceptTradeOffer(selectedTradeOffer.id)}
+                >
+                  <CheckCircle className="h-4 w-4 mr-2" />
+                  Accept Trade Offer
+                </Button>
+                <Button 
+                  variant="outline" 
+                  className="border-gray-600"
+                  onClick={() => handleMessageTrader(selectedTradeOffer.offererId)}
+                >
+                  <Mail className="h-4 w-4 mr-2" />
+                  Message Trader
+                </Button>
+                <Button 
+                  variant="outline" 
+                  className="border-red-600 text-red-400 hover:bg-red-600 hover:text-white"
+                  onClick={() => handleRejectTradeOffer(selectedTradeOffer.id)}
+                >
+                  <AlertCircle className="h-4 w-4 mr-2" />
+                  Decline
                 </Button>
               </div>
             </div>
