@@ -21,7 +21,7 @@ import {
   CheckCircle, AlertCircle, User, Settings, BarChart3, PieChart, Activity,
   Layers, Shield, Verified, Archive, FileText, Calculator, Truck, Package,
   Gem, Wallet, Grid, List, Download, BookmarkPlus, Mail, Phone, Home,
-  Lightbulb, Rocket, Code, Brain, Cpu, Database, Monitor, Smartphone
+  Lightbulb, Rocket, Code, Brain, Cpu, Database, Monitor, Smartphone, Trophy
 } from 'lucide-react';
 import { SiInstagram, SiLinkedin, SiYoutube, SiTiktok } from "react-icons/si";
 
@@ -81,6 +81,8 @@ export default function FashionJobs() {
   const [showJobDetailsModal, setShowJobDetailsModal] = useState(false);
   const [showCompanyJobsModal, setShowCompanyJobsModal] = useState(false);
   const [selectedCompany, setSelectedCompany] = useState<any>(null);
+  const [showSkillsLearningModal, setShowSkillsLearningModal] = useState(false);
+  const [selectedSkill, setSelectedSkill] = useState<any>(null);
   const [applicationMethod, setApplicationMethod] = useState('portfolio');
   const [searchTerm, setSearchTerm] = useState('');
   const [filterCategory, setFilterCategory] = useState('all');
@@ -339,6 +341,11 @@ export default function FashionJobs() {
   const handleViewCompanyJobs = (company: any) => {
     setSelectedCompany(company);
     setShowCompanyJobsModal(true);
+  };
+
+  const handleContinueLearning = (skill: any) => {
+    setSelectedSkill(skill);
+    setShowSkillsLearningModal(true);
   };
 
   const filteredJobs = fashionJobs.filter(job => {
@@ -1007,7 +1014,11 @@ export default function FashionJobs() {
                           </div>
                           <Progress value={skill.progress} className="h-2" />
                         </div>
-                        <Button size="sm" className="w-full mt-4 bg-black text-white">
+                        <Button 
+                          size="sm" 
+                          className="w-full mt-4 bg-black text-white"
+                          onClick={() => handleContinueLearning(skill)}
+                        >
                           Continue Learning
                         </Button>
                       </CardContent>
@@ -2032,6 +2043,354 @@ export default function FashionJobs() {
                 >
                   <Plus className="h-4 w-4 mr-2" />
                   Create Job Alert
+                </Button>
+              </div>
+            </div>
+          </DialogContent>
+        </Dialog>
+      )}
+
+      {/* Skills Learning Modal */}
+      {showSkillsLearningModal && selectedSkill && (
+        <Dialog open={showSkillsLearningModal} onOpenChange={setShowSkillsLearningModal}>
+          <DialogContent className="bg-white border-black max-w-6xl max-h-[90vh] overflow-y-auto">
+            <DialogHeader>
+              <DialogTitle className="text-black flex items-center text-3xl">
+                <selectedSkill.icon className="h-8 w-8 mr-3 text-black" />
+                {selectedSkill.skill} Mastery Program
+              </DialogTitle>
+              <DialogDescription className="text-gray-600 text-lg">
+                <div className="flex items-center gap-6 mt-3">
+                  <div className="flex items-center gap-2">
+                    <BarChart3 className="h-4 w-4" />
+                    Current Progress: {selectedSkill.progress}%
+                  </div>
+                  <div className="flex items-center gap-2">
+                    <Clock className="h-4 w-4" />
+                    Estimated Time: {Math.floor((100 - selectedSkill.progress) / 10)} weeks
+                  </div>
+                  <div className="flex items-center gap-2">
+                    <Target className="h-4 w-4" />
+                    {selectedSkill.progress < 50 ? 'Beginner' : selectedSkill.progress < 80 ? 'Intermediate' : 'Advanced'} Level
+                  </div>
+                  <Badge className="bg-gray-100 text-black border border-gray-300">
+                    {selectedSkill.progress >= 90 ? 'Expert Track' : 'Active Learning'}
+                  </Badge>
+                </div>
+              </DialogDescription>
+            </DialogHeader>
+            
+            <div className="space-y-8 py-6">
+              {/* Progress Overview Cards */}
+              <div className="grid grid-cols-2 md:grid-cols-4 gap-4">
+                <div className="bg-gray-50 p-4 rounded-lg border border-gray-300 text-center">
+                  <Trophy className="h-6 w-6 text-black mx-auto mb-2" />
+                  <div className="text-2xl font-bold text-black">{Math.floor(selectedSkill.progress / 10)}</div>
+                  <div className="text-sm text-gray-600">Modules Completed</div>
+                  <div className="text-xs text-gray-500 mt-1">Out of 10 total modules</div>
+                </div>
+                <div className="bg-gray-50 p-4 rounded-lg border border-gray-300 text-center">
+                  <Clock className="h-6 w-6 text-black mx-auto mb-2" />
+                  <div className="text-2xl font-bold text-black">{Math.floor(selectedSkill.progress * 2.5)}h</div>
+                  <div className="text-sm text-gray-600">Time Invested</div>
+                  <div className="text-xs text-gray-500 mt-1">Learning hours logged</div>
+                </div>
+                <div className="bg-gray-50 p-4 rounded-lg border border-gray-300 text-center">
+                  <Award className="h-6 w-6 text-black mx-auto mb-2" />
+                  <div className="text-2xl font-bold text-black">{Math.floor(selectedSkill.progress / 20)}</div>
+                  <div className="text-sm text-gray-600">Certificates</div>
+                  <div className="text-xs text-gray-500 mt-1">Industry recognized</div>
+                </div>
+                <div className="bg-gray-50 p-4 rounded-lg border border-gray-300 text-center">
+                  <Users className="h-6 w-6 text-black mx-auto mb-2" />
+                  <div className="text-2xl font-bold text-black">{Math.floor(Math.random() * 500) + 200}</div>
+                  <div className="text-sm text-gray-600">Peers Learning</div>
+                  <div className="text-xs text-gray-500 mt-1">In this program</div>
+                </div>
+              </div>
+
+              {/* Main Learning Content */}
+              <div className="grid grid-cols-1 lg:grid-cols-3 gap-8">
+                {/* Learning Path */}
+                <div className="lg:col-span-2 space-y-6">
+                  <div className="bg-white p-6 rounded-lg border border-black">
+                    <h3 className="text-xl font-bold text-black mb-4 flex items-center">
+                      <Rocket className="h-5 w-5 mr-2" />
+                      Learning Path & Curriculum
+                    </h3>
+                    
+                    <div className="space-y-4">
+                      {[
+                        { 
+                          module: "Fundamentals & Theory",
+                          progress: selectedSkill.progress > 10 ? 100 : (selectedSkill.progress * 10),
+                          status: selectedSkill.progress > 10 ? 'completed' : 'current',
+                          duration: "2 weeks",
+                          topics: ["Core concepts", "Industry standards", "Best practices"]
+                        },
+                        { 
+                          module: "Practical Applications",
+                          progress: selectedSkill.progress > 30 ? 100 : Math.max(0, (selectedSkill.progress - 10) * 5),
+                          status: selectedSkill.progress > 30 ? 'completed' : selectedSkill.progress > 10 ? 'current' : 'locked',
+                          duration: "3 weeks",
+                          topics: ["Hands-on projects", "Case studies", "Real-world scenarios"]
+                        },
+                        { 
+                          module: "Advanced Techniques",
+                          progress: selectedSkill.progress > 60 ? 100 : Math.max(0, (selectedSkill.progress - 30) * 3.33),
+                          status: selectedSkill.progress > 60 ? 'completed' : selectedSkill.progress > 30 ? 'current' : 'locked',
+                          duration: "4 weeks",
+                          topics: ["Expert methods", "Innovation techniques", "Industry secrets"]
+                        },
+                        { 
+                          module: "Specialization & Mastery",
+                          progress: Math.max(0, (selectedSkill.progress - 60) * 2.5),
+                          status: selectedSkill.progress > 60 ? 'current' : 'locked',
+                          duration: "3 weeks",
+                          topics: ["Specialization tracks", "Mastery projects", "Professional certification"]
+                        }
+                      ].map((module, index) => (
+                        <div key={index} className={`p-4 rounded-lg border ${
+                          module.status === 'completed' ? 'bg-green-50 border-green-300' :
+                          module.status === 'current' ? 'bg-blue-50 border-blue-300' :
+                          'bg-gray-50 border-gray-300'
+                        }`}>
+                          <div className="flex items-center justify-between mb-3">
+                            <div className="flex items-center gap-3">
+                              <div className={`w-8 h-8 rounded-full flex items-center justify-center font-bold text-sm ${
+                                module.status === 'completed' ? 'bg-green-500 text-white' :
+                                module.status === 'current' ? 'bg-blue-500 text-white' :
+                                'bg-gray-300 text-gray-600'
+                              }`}>
+                                {module.status === 'completed' ? '✓' : index + 1}
+                              </div>
+                              <div>
+                                <h4 className="text-black font-semibold">{module.module}</h4>
+                                <p className="text-gray-600 text-sm">{module.duration} • {module.topics.join(', ')}</p>
+                              </div>
+                            </div>
+                            <div className="text-right">
+                              <div className="text-sm font-medium text-black">{Math.round(module.progress)}%</div>
+                              <div className="text-xs text-gray-500 capitalize">{module.status}</div>
+                            </div>
+                          </div>
+                          <Progress value={module.progress} className="h-2" />
+                          <div className="mt-3 flex gap-2">
+                            {module.status !== 'locked' && (
+                              <Button size="sm" className="bg-black text-white">
+                                {module.status === 'completed' ? 'Review' : 'Continue'}
+                              </Button>
+                            )}
+                            {module.status === 'completed' && (
+                              <Button size="sm" variant="outline" className="border-black text-black bg-white">
+                                <Download className="h-4 w-4 mr-2" />
+                                Certificate
+                              </Button>
+                            )}
+                          </div>
+                        </div>
+                      ))}
+                    </div>
+                  </div>
+
+                  {/* Learning Resources */}
+                  <div className="bg-white p-6 rounded-lg border border-black">
+                    <h3 className="text-xl font-bold text-black mb-4 flex items-center">
+                      <BookmarkPlus className="h-5 w-5 mr-2" />
+                      Learning Resources & Tools
+                    </h3>
+                    <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
+                      {[
+                        { type: "Video Courses", count: 25, icon: Video, description: "Interactive video lessons" },
+                        { type: "Practice Projects", count: 12, icon: Code, description: "Hands-on coding exercises" },
+                        { type: "Industry Articles", count: 50, icon: FileText, description: "Latest industry insights" },
+                        { type: "Expert Interviews", count: 8, icon: Users, description: "Industry leader conversations" },
+                        { type: "Assessments", count: 15, icon: CheckCircle, description: "Knowledge check quizzes" },
+                        { type: "Community Forums", count: 1, icon: MessageCircle, description: "Peer discussion groups" }
+                      ].map((resource, index) => (
+                        <div key={index} className="bg-gray-50 border border-gray-300 rounded-lg p-4">
+                          <div className="flex items-center gap-3 mb-2">
+                            <resource.icon className="h-5 w-5 text-black" />
+                            <div>
+                              <h4 className="text-black font-medium">{resource.type}</h4>
+                              <p className="text-gray-600 text-sm">{resource.description}</p>
+                            </div>
+                          </div>
+                          <div className="flex items-center justify-between">
+                            <span className="text-black font-semibold">{resource.count} Available</span>
+                            <Button size="sm" variant="outline" className="border-black text-black bg-white text-xs">
+                              Access
+                            </Button>
+                          </div>
+                        </div>
+                      ))}
+                    </div>
+                  </div>
+                </div>
+
+                {/* Sidebar Content */}
+                <div className="lg:col-span-1 space-y-6">
+                  {/* Current Focus */}
+                  <div className="bg-white p-6 rounded-lg border border-black">
+                    <h3 className="text-xl font-bold text-black mb-4 flex items-center">
+                      <Target className="h-5 w-5 mr-2" />
+                      Current Focus
+                    </h3>
+                    <div className="space-y-4">
+                      <div className="bg-blue-50 border border-blue-300 rounded-lg p-4">
+                        <h4 className="font-semibold text-black mb-2">Next Milestone</h4>
+                        <p className="text-gray-700 text-sm mb-3">
+                          {selectedSkill.progress < 25 ? 'Complete fundamentals assessment' :
+                           selectedSkill.progress < 50 ? 'Build your first project' :
+                           selectedSkill.progress < 75 ? 'Master advanced techniques' :
+                           'Achieve professional certification'}
+                        </p>
+                        <div className="flex items-center gap-2 text-sm">
+                          <Clock className="h-4 w-4 text-blue-600" />
+                          <span className="text-blue-600">Due in {Math.floor(Math.random() * 7) + 1} days</span>
+                        </div>
+                      </div>
+                      
+                      <div className="space-y-3">
+                        <h4 className="font-semibold text-black">Weekly Goals</h4>
+                        {[
+                          `Complete ${Math.floor(Math.random() * 3) + 1} learning modules`,
+                          `Practice ${Math.floor(Math.random() * 5) + 3} hours`,
+                          'Join community discussion',
+                          'Submit practice project'
+                        ].map((goal, index) => (
+                          <div key={index} className="flex items-center gap-2">
+                            <CheckCircle className="h-4 w-4 text-black" />
+                            <span className="text-gray-600 text-sm">{goal}</span>
+                          </div>
+                        ))}
+                      </div>
+                    </div>
+                  </div>
+
+                  {/* Skills Network */}
+                  <div className="bg-white p-6 rounded-lg border border-black">
+                    <h3 className="text-xl font-bold text-black mb-4 flex items-center">
+                      <Users className="h-5 w-5 mr-2" />
+                      Learning Community
+                    </h3>
+                    <div className="space-y-4">
+                      {[
+                        { name: "Alex Chen", level: "Expert", status: "Mentor" },
+                        { name: "Maria Rodriguez", level: "Advanced", status: "Study Buddy" },
+                        { name: "James Kim", level: "Intermediate", status: "Peer" }
+                      ].map((person, index) => (
+                        <div key={index} className="flex items-center justify-between">
+                          <div className="flex items-center gap-3">
+                            <div className="w-8 h-8 rounded-full bg-black flex items-center justify-center text-white text-xs font-bold">
+                              {person.name.split(' ').map(n => n[0]).join('')}
+                            </div>
+                            <div>
+                              <h4 className="text-black font-medium text-sm">{person.name}</h4>
+                              <p className="text-gray-600 text-xs">{person.level} • {person.status}</p>
+                            </div>
+                          </div>
+                          <Button size="sm" variant="outline" className="border-black text-black bg-white text-xs">
+                            Connect
+                          </Button>
+                        </div>
+                      ))}
+                    </div>
+                  </div>
+
+                  {/* Achievement Badges */}
+                  <div className="bg-white p-6 rounded-lg border border-black">
+                    <h3 className="text-xl font-bold text-black mb-4 flex items-center">
+                      <Award className="h-5 w-5 mr-2" />
+                      Achievements
+                    </h3>
+                    <div className="grid grid-cols-2 gap-3">
+                      {[
+                        { name: "Quick Learner", icon: "🚀", earned: selectedSkill.progress > 20 },
+                        { name: "Consistent", icon: "📈", earned: selectedSkill.progress > 40 },
+                        { name: "Practitioner", icon: "🔧", earned: selectedSkill.progress > 60 },
+                        { name: "Expert", icon: "👑", earned: selectedSkill.progress > 80 }
+                      ].map((badge, index) => (
+                        <div key={index} className={`p-3 rounded-lg border text-center ${
+                          badge.earned ? 'bg-yellow-50 border-yellow-300' : 'bg-gray-50 border-gray-300'
+                        }`}>
+                          <div className="text-2xl mb-1">{badge.earned ? badge.icon : '🔒'}</div>
+                          <div className={`text-xs font-medium ${
+                            badge.earned ? 'text-black' : 'text-gray-500'
+                          }`}>{badge.name}</div>
+                        </div>
+                      ))}
+                    </div>
+                  </div>
+
+                  {/* Learning Stats */}
+                  <div className="bg-white p-6 rounded-lg border border-black">
+                    <h3 className="text-xl font-bold text-black mb-4 flex items-center">
+                      <BarChart3 className="h-5 w-5 mr-2" />
+                      Learning Analytics
+                    </h3>
+                    <div className="space-y-4">
+                      <div>
+                        <div className="flex justify-between text-sm mb-2">
+                          <span className="text-gray-600">Weekly Streak</span>
+                          <span className="text-black font-medium">{Math.floor(Math.random() * 12) + 3} days</span>
+                        </div>
+                        <Progress value={(Math.floor(Math.random() * 12) + 3) * 8.33} className="h-2" />
+                      </div>
+                      <div>
+                        <div className="flex justify-between text-sm mb-2">
+                          <span className="text-gray-600">Monthly Goal</span>
+                          <span className="text-black font-medium">{Math.floor(selectedSkill.progress * 0.8)}%</span>
+                        </div>
+                        <Progress value={selectedSkill.progress * 0.8} className="h-2" />
+                      </div>
+                      <div>
+                        <div className="flex justify-between text-sm mb-2">
+                          <span className="text-gray-600">Skill Mastery</span>
+                          <span className="text-black font-medium">{selectedSkill.progress}%</span>
+                        </div>
+                        <Progress value={selectedSkill.progress} className="h-2" />
+                      </div>
+                    </div>
+                  </div>
+                </div>
+              </div>
+
+              {/* Action Buttons */}
+              <div className="flex gap-4 pt-6 border-t border-gray-300">
+                <Button
+                  variant="outline"
+                  onClick={() => setShowSkillsLearningModal(false)}
+                  className="flex-1 border-black text-black bg-white"
+                >
+                  <ArrowRight className="h-4 w-4 mr-2 rotate-180" />
+                  Back to Skills
+                </Button>
+                <Button
+                  variant="outline"
+                  className="border-black text-black bg-white px-6"
+                  onClick={() => {
+                    toast({
+                      title: "Progress Saved",
+                      description: `Your learning progress in ${selectedSkill.skill} has been saved.`,
+                    });
+                  }}
+                >
+                  <Bookmark className="h-4 w-4 mr-2" />
+                  Save Progress
+                </Button>
+                <Button
+                  className="bg-black text-white px-6"
+                  onClick={() => {
+                    toast({
+                      title: "Learning Session Started",
+                      description: `Starting your next ${selectedSkill.skill} learning session.`,
+                    });
+                    setShowSkillsLearningModal(false);
+                  }}
+                >
+                  <Play className="h-4 w-4 mr-2" />
+                  Start Learning
                 </Button>
               </div>
             </div>
