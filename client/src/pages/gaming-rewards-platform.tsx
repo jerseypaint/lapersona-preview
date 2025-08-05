@@ -393,7 +393,7 @@ export default function GamingRewardsPlatform() {
 
             <div className="grid gap-4">
               {mockAchievements.map((achievement) => (
-                <Card key={achievement.id} className={`bg-gray-900 border-gray-800 ${achievement.unlocked ? 'border-emerald-500' : 'opacity-75'}`}>
+                <Card key={achievement.id} className={`bg-white border-gray-200 ${achievement.unlocked ? 'border-green-500' : 'opacity-75'} shadow-sm`}>
                   <CardContent className="p-6">
                     <div className="flex items-center justify-between">
                       <div className="flex items-center gap-4">
@@ -402,7 +402,7 @@ export default function GamingRewardsPlatform() {
                         </div>
                         <div>
                           <div className="flex items-center gap-2 mb-1">
-                            <h3 className="text-lg font-bold">{achievement.title}</h3>
+                            <h3 className="text-lg font-bold text-black">{achievement.title}</h3>
                             <Badge className={`${
                               achievement.rarity === 'legendary' ? 'bg-purple-600' :
                               achievement.rarity === 'epic' ? 'bg-orange-600' :
@@ -411,11 +411,11 @@ export default function GamingRewardsPlatform() {
                             }`}>
                               {achievement.rarity}
                             </Badge>
-                            {achievement.unlocked && <Crown className="w-4 h-4 text-yellow-400" />}
+                            {achievement.unlocked && <Crown className="w-4 h-4 text-yellow-500" />}
                           </div>
-                          <p className="text-gray-400">{achievement.description}</p>
+                          <p className="text-gray-600">{achievement.description}</p>
                           <div className="mt-2">
-                            <div className="flex justify-between text-sm mb-1">
+                            <div className="flex justify-between text-sm mb-1 text-black">
                               <span>Progress: {achievement.progress}/{achievement.total}</span>
                               <span>{Math.round((achievement.progress / achievement.total) * 100)}%</span>
                             </div>
@@ -424,7 +424,7 @@ export default function GamingRewardsPlatform() {
                         </div>
                       </div>
                       <div className="text-right">
-                        <div className="text-lg font-bold text-yellow-400">
+                        <div className="text-lg font-bold text-black">
                           {achievement.reward} points
                         </div>
                         {achievement.unlocked ? (
@@ -433,7 +433,7 @@ export default function GamingRewardsPlatform() {
                             Unlocked
                           </Badge>
                         ) : (
-                          <Badge variant="outline" className="border-gray-600">
+                          <Badge variant="outline" className="border-gray-300 text-gray-700">
                             <Lock className="w-3 h-3 mr-1" />
                             Locked
                           </Badge>
