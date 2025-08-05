@@ -1153,13 +1153,13 @@ export default function ModelAgency() {
 
           {/* Portfolio Showcase Tab */}
           <TabsContent value="portfolio" className="space-y-6">
-            <Card className="bg-gradient-to-r from-pink-900/50 to-rose-900/50 border-pink-500/30">
+            <Card className="bg-white border-black">
               <CardHeader>
-                <CardTitle className="text-white flex items-center text-2xl">
-                  <ImageIcon className="h-8 w-8 mr-3 text-pink-400" />
+                <CardTitle className="text-black flex items-center text-2xl">
+                  <ImageIcon className="h-8 w-8 mr-3 text-black" />
                   Elite Portfolio Showcase
                 </CardTitle>
-                <CardDescription className="text-pink-200 text-lg">
+                <CardDescription className="text-gray-600 text-lg">
                   Award-winning work from our top-tier talent
                 </CardDescription>
               </CardHeader>
@@ -1167,32 +1167,25 @@ export default function ModelAgency() {
                 <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-6">
                   {modelProfiles.flatMap(model => 
                     model.portfolio.filter(item => item.featured).map(item => (
-                      <Card key={item.id} className="bg-gray-900/50 border-gray-800 overflow-hidden group hover:border-pink-500/50 transition-all duration-300">
+                      <Card key={item.id} className="bg-white border-black overflow-hidden">
                         <div className="relative">
                           <img 
                             src={item.url} 
                             alt={item.title}
-                            className="w-full h-64 object-cover group-hover:scale-105 transition-transform duration-500"
+                            className="w-full h-64 object-cover"
                           />
-                          <div className="absolute inset-0 bg-gradient-to-t from-black/80 via-transparent to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-300" />
-                          <div className="absolute bottom-0 left-0 right-0 p-4 opacity-0 group-hover:opacity-100 transition-opacity duration-300">
-                            <h4 className="text-white font-semibold">{item.title}</h4>
-                            <p className="text-gray-300 text-sm">{model.name}</p>
+                          <div className="absolute bottom-0 left-0 right-0 p-4 bg-white border-t border-black">
+                            <h4 className="text-black font-semibold">{item.title}</h4>
+                            <p className="text-gray-600 text-sm">{model.name}</p>
                             {item.brand && (
-                              <p className="text-pink-400 text-sm font-medium">{item.brand}</p>
+                              <p className="text-black text-sm font-medium">{item.brand}</p>
                             )}
                           </div>
-                          <Badge className={`absolute top-2 right-2 ${
-                            item.category === 'editorial' ? 'bg-purple-500/80' :
-                            item.category === 'fashion' ? 'bg-pink-500/80' :
-                            item.category === 'commercial' ? 'bg-blue-500/80' :
-                            item.category === 'beauty' ? 'bg-rose-500/80' :
-                            'bg-green-500/80'
-                          } text-white`}>
+                          <Badge className="absolute top-2 right-2 bg-black text-white">
                             {item.category}
                           </Badge>
                           {item.awards && item.awards.length > 0 && (
-                            <Badge className="absolute top-2 left-2 bg-yellow-500/80 text-black">
+                            <Badge className="absolute top-2 left-2 bg-black text-white">
                               <Award className="h-3 w-3 mr-1" />
                               Award Winner
                             </Badge>
