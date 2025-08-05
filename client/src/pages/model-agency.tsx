@@ -109,6 +109,7 @@ interface CastingCall {
 export default function ModelAgency() {
   const [selectedModel, setSelectedModel] = useState<ModelProfile | null>(null);
   const [showBookingModal, setShowBookingModal] = useState(false);
+  const [showProfileModal, setShowProfileModal] = useState(false);
   const [searchTerm, setSearchTerm] = useState('');
   const [filterCategory, setFilterCategory] = useState('all');
   const [filterLocation, setFilterLocation] = useState('all');
@@ -787,7 +788,10 @@ export default function ModelAgency() {
                           variant="outline"
                           size="sm"
                           className="flex-1 border-black text-black bg-white"
-                          onClick={() => setSelectedModel(model)}
+                          onClick={() => {
+                            setSelectedModel(model);
+                            setShowProfileModal(true);
+                          }}
                         >
                           <Eye className="h-4 w-4 mr-2" />
                           View Profile
@@ -1411,6 +1415,253 @@ export default function ModelAgency() {
                 >
                   <Send className="h-4 w-4 mr-2" />
                   Send Booking Request
+                </Button>
+              </div>
+            </div>
+          </DialogContent>
+        </Dialog>
+      )}
+
+      {/* Model Profile Modal */}
+      {showProfileModal && selectedModel && (
+        <Dialog open={showProfileModal} onOpenChange={setShowProfileModal}>
+          <DialogContent className="bg-white border-black max-w-4xl max-h-[90vh] overflow-y-auto">
+            <DialogHeader>
+              <DialogTitle className="text-black text-2xl">
+                {selectedModel.name} - Model Profile
+              </DialogTitle>
+              <DialogDescription className="text-gray-600">
+                Complete professional profile and portfolio
+              </DialogDescription>
+            </DialogHeader>
+            
+            <div className="space-y-6">
+              {/* Profile Header */}
+              <div className="flex items-start gap-6">
+                <div className="relative">
+                  <img 
+                    src={selectedModel.profileImage} 
+                    alt={selectedModel.name}
+                    className="w-32 h-32 object-cover rounded-lg border border-black"
+                  />
+                  {selectedModel.verified && (
+                    <Badge className="absolute -top-2 -right-2 bg-black text-white">
+                      <CheckCircle className="h-3 w-3 mr-1" />
+                      Verified
+                    </Badge>
+                  )}
+                  {selectedModel.featured && (
+                    <Badge className="absolute -bottom-2 -right-2 bg-black text-white">
+                      <Crown className="h-3 w-3 mr-1" />
+                      Featured
+                    </Badge>
+                  )}
+                </div>
+                
+                <div className="flex-1 space-y-4">
+                  <div className="grid grid-cols-2 gap-6">
+                    <div>
+                      <h3 className="text-lg font-semibold text-black mb-2">Basic Information</h3>
+                      <div className="space-y-2 text-sm">
+                        <div className="flex items-center gap-2">
+                          <MapPin className="h-4 w-4 text-gray-600" />
+                          <span className="text-black">{selectedModel.location}</span>
+                        </div>
+                        <div className="flex items-center gap-2">
+                          <User className="h-4 w-4 text-gray-600" />
+                          <span className="text-black">Age: {selectedModel.age}</span>
+                        </div>
+                        <div className="flex items-center gap-2">
+                          <Activity className="h-4 w-4 text-gray-600" />
+                          <span className="text-black">Height: {selectedModel.height}</span>
+                        </div>
+                        <div className="flex items-center gap-2">
+                          <Briefcase className="h-4 w-4 text-gray-600" />
+                          <span className="text-black">Experience: {selectedModel.experience}</span>
+                        </div>
+                      </div>
+                    </div>
+                    
+                    <div>
+                      <h3 className="text-lg font-semibold text-black mb-2">Professional Stats</h3>
+                      <div className="space-y-2 text-sm">
+                        <div className="flex items-center gap-2">
+                          <Star className="h-4 w-4 text-black" />
+                          <span className="text-black">Rating: {selectedModel.rating}/5.0 ({selectedModel.totalJobs} jobs)</span>
+                        </div>
+                        <div className="flex items-center gap-2">
+                          <DollarSign className="h-4 w-4 text-black" />
+                          <span className="text-black">Rate: ${selectedModel.hourlyRate}/hour</span>
+                        </div>
+                        <div className="flex items-center gap-2">
+                          <Calendar className="h-4 w-4 text-black" />
+                          <span className="text-black">Bookings: {selectedModel.bookingCount}</span>
+                        </div>
+                        <div className="flex items-center gap-2">
+                          <CheckCircle className="h-4 w-4 text-black" />
+                          <span className="text-black">Response Rate: {selectedModel.responseRate}%</span>
+                        </div>
+                      </div>
+                    </div>
+                  </div>
+                  
+                  <div className="flex items-center gap-2">
+                    <Badge className={`${
+                      selectedModel.availability === 'available' ? 'bg-black text-white' :
+                      selectedModel.availability === 'busy' ? 'bg-gray-600 text-white' :
+                      'bg-gray-400 text-black'
+                    }`}>
+                      {selectedModel.availability.charAt(0).toUpperCase() + selectedModel.availability.slice(1)}
+                    </Badge>
+                    <Badge className="bg-black text-white">
+                      {selectedModel.tier.charAt(0).toUpperCase() + selectedModel.tier.slice(1)} Tier
+                    </Badge>
+                  </div>
+                </div>
+              </div>
+
+              {/* Specialties */}
+              <div>
+                <h3 className="text-lg font-semibold text-black mb-3">Specialties</h3>
+                <div className="flex flex-wrap gap-2">
+                  {selectedModel.specialties.map((specialty) => (
+                    <Badge key={specialty} className="bg-white text-black border border-black">
+                      {specialty}
+                    </Badge>
+                  ))}
+                </div>
+              </div>
+
+              {/* Skills & Languages */}
+              <div className="grid grid-cols-2 gap-6">
+                <div>
+                  <h3 className="text-lg font-semibold text-black mb-3">Skills</h3>
+                  <div className="flex flex-wrap gap-2">
+                    {selectedModel.skills.map((skill) => (
+                      <Badge key={skill} className="bg-gray-100 text-black border border-gray-300">
+                        {skill}
+                      </Badge>
+                    ))}
+                  </div>
+                </div>
+                <div>
+                  <h3 className="text-lg font-semibold text-black mb-3">Languages</h3>
+                  <div className="flex flex-wrap gap-2">
+                    {selectedModel.languages.map((language) => (
+                      <Badge key={language} className="bg-gray-100 text-black border border-gray-300">
+                        {language}
+                      </Badge>
+                    ))}
+                  </div>
+                </div>
+              </div>
+
+              {/* Performance Metrics */}
+              <div>
+                <h3 className="text-lg font-semibold text-black mb-3">Performance Metrics</h3>
+                <div className="grid grid-cols-3 gap-4 p-4 bg-gray-100 border border-gray-300 rounded-lg">
+                  <div className="text-center">
+                    <div className="text-gray-600 text-xs mb-1">Completion Rate</div>
+                    <div className="text-black text-lg font-bold">{selectedModel.completionRate}%</div>
+                  </div>
+                  <div className="text-center">
+                    <div className="text-gray-600 text-xs mb-1">Collaboration Score</div>
+                    <div className="text-black text-lg font-bold">{selectedModel.collaborationScore}/10</div>
+                  </div>
+                  <div className="text-center">
+                    <div className="text-gray-600 text-xs mb-1">Market Value</div>
+                    <div className="text-black text-lg font-bold">${selectedModel.marketValue}K</div>
+                  </div>
+                </div>
+              </div>
+
+              {/* Recent Work */}
+              <div>
+                <h3 className="text-lg font-semibold text-black mb-3">Recent Work</h3>
+                <div className="grid grid-cols-3 gap-3">
+                  {selectedModel.recentWork.slice(0, 6).map((work, index) => (
+                    <div key={index} className="bg-gray-100 border border-gray-300 rounded-lg p-3 text-center">
+                      <span className="text-black text-sm font-medium">{work}</span>
+                    </div>
+                  ))}
+                </div>
+              </div>
+
+              {/* Portfolio Preview */}
+              <div>
+                <h3 className="text-lg font-semibold text-black mb-3">Portfolio Preview</h3>
+                <div className="grid grid-cols-4 gap-3">
+                  {selectedModel.portfolio.slice(0, 8).map((item) => (
+                    <div key={item.id} className="relative">
+                      <img 
+                        src={item.url} 
+                        alt={item.title}
+                        className="w-full h-24 object-cover rounded-lg border border-black"
+                      />
+                      <Badge className="absolute top-1 right-1 bg-black text-white text-xs">
+                        {item.category}
+                      </Badge>
+                    </div>
+                  ))}
+                </div>
+              </div>
+
+              {/* Social Media */}
+              <div>
+                <h3 className="text-lg font-semibold text-black mb-3">Social Media</h3>
+                <div className="flex items-center gap-4">
+                  {selectedModel.social.instagram && (
+                    <div className="flex items-center gap-2">
+                      <SiInstagram className="h-5 w-5 text-black" />
+                      <span className="text-black">@{selectedModel.social.instagram}</span>
+                    </div>
+                  )}
+                  {selectedModel.social.tiktok && (
+                    <div className="flex items-center gap-2">
+                      <SiTiktok className="h-5 w-5 text-black" />
+                      <span className="text-black">@{selectedModel.social.tiktok}</span>
+                    </div>
+                  )}
+                  {selectedModel.social.portfolio && (
+                    <div className="flex items-center gap-2">
+                      <Globe className="h-5 w-5 text-black" />
+                      <span className="text-black">Portfolio Website</span>
+                    </div>
+                  )}
+                </div>
+              </div>
+
+              {/* Action Buttons */}
+              <div className="flex items-center gap-3 pt-4 border-t border-black">
+                <Button 
+                  variant="outline"
+                  size="sm"
+                  onClick={() => handleSaveModel(selectedModel.id)}
+                  className="border-black text-black bg-white"
+                >
+                  <Bookmark className={`h-4 w-4 mr-2 ${savedModels.includes(selectedModel.id) ? 'fill-current' : ''}`} />
+                  {savedModels.includes(selectedModel.id) ? 'Saved' : 'Save Model'}
+                </Button>
+                <Button 
+                  size="sm" 
+                  onClick={() => {
+                    setShowProfileModal(false);
+                    handleBookModel(selectedModel);
+                  }}
+                  className="bg-black text-white border-0"
+                  disabled={selectedModel.availability === 'unavailable'}
+                >
+                  <Calendar className="h-4 w-4 mr-2" />
+                  Book Now
+                </Button>
+                <Button 
+                  variant="outline"
+                  size="sm"
+                  onClick={() => setShowProfileModal(false)}
+                  className="border-black text-black bg-white ml-auto"
+                >
+                  <X className="h-4 w-4 mr-2" />
+                  Close
                 </Button>
               </div>
             </div>
