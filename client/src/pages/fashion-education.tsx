@@ -19,7 +19,8 @@ import {
   Settings, Search, Filter, ChevronRight, ArrowRight, PlayCircle, Download,
   Share, Bookmark, MessageCircle, ThumbsUp, Calendar, Timer, Activity,
   Coffee, Headphones, Monitor, Smartphone, Tablet, Mouse, Keyboard, Mic,
-  Volume2, Bell, AlertCircle, Info, HelpCircle, Plus, Minus, Edit, Copy
+  Volume2, Bell, AlertCircle, Info, HelpCircle, Plus, Minus, Edit, Copy,
+  Trash2
 } from 'lucide-react';
 import { SiInstagram, SiTiktok, SiYoutube, SiLinkedin, SiFacebook } from "react-icons/si";
 
@@ -169,12 +170,19 @@ interface Achievement {
 }
 
 export default function FashionEducation() {
-  const [activeTab, setActiveTab] = useState('academy');
-  const [selectedCategory, setSelectedCategory] = useState('all');
+  // Parse URL parameters to set initial category and tab
+  const urlParams = new URLSearchParams(window.location.search);
+  const initialCategory = urlParams.get('category') || 'all';
+  const initialTab = urlParams.get('tab') || 'academy';
+
+  const [activeTab, setActiveTab] = useState(initialTab);
+  const [selectedCategory, setSelectedCategory] = useState(initialCategory);
   const [selectedLevel, setSelectedLevel] = useState('all');
   const [searchQuery, setSearchQuery] = useState('');
   const [showCourseModal, setShowCourseModal] = useState(false);
   const [selectedCourse, setSelectedCourse] = useState<Course | null>(null);
+  const [showBrandCreationModule, setShowBrandCreationModule] = useState(false);
+  const [activeModule, setActiveModule] = useState<string | null>(null);
   const [userProgress, setUserProgress] = useState({
     totalCourses: 24,
     completedCourses: 8,
@@ -186,6 +194,280 @@ export default function FashionEducation() {
     rank: 'Fashion Expert'
   });
   const { toast } = useToast();
+
+  // Enhanced Brand Creation Modules
+  const brandCreationModules = [
+    {
+      id: '1',
+      title: 'Brand Identity & Vision Laboratory',
+      description: 'Advanced brand DNA creation with AI-powered personality analysis and competitor benchmarking',
+      type: 'interactive',
+      duration: 65,
+      difficulty: 'Intermediate',
+      completed: true,
+      locked: false,
+      icon: Eye,
+      features: [
+        'AI Brand Personality Analyzer',
+        'Competitor DNA Mapping',
+        'Vision Statement Generator',
+        'Brand Archetype Assessment',
+        'Target Audience Simulator'
+      ],
+      tools: ['Brand DNA Canvas', 'Personality Quiz Engine', 'Competitor Research Tool'],
+      outcomes: ['Define unique brand personality', 'Create compelling vision statement', 'Identify market positioning'],
+      xpReward: 250,
+      certificate: false
+    },
+    {
+      id: '2',
+      title: 'Market Research & Intelligence Hub',
+      description: 'Deep market analysis with real-time trend detection and consumer behavior insights',
+      type: 'analytical',
+      duration: 85,
+      difficulty: 'Advanced',
+      completed: true,
+      locked: false,
+      icon: Target,
+      features: [
+        'Real-time Trend Scanner',
+        'Consumer Behavior Analytics',
+        'Market Gap Detector',
+        'Competitive Intelligence Dashboard',
+        'Price Point Optimizer'
+      ],
+      tools: ['Trend Analysis Engine', 'Survey Builder', 'Market Sizing Calculator'],
+      outcomes: ['Identify market opportunities', 'Understand consumer preferences', 'Develop pricing strategy'],
+      xpReward: 300,
+      certificate: false
+    },
+    {
+      id: '3',
+      title: 'Brand Naming & Trademark Workshop',
+      description: 'Creative naming techniques with legal validation and domain availability checking',
+      type: 'creative',
+      duration: 75,
+      difficulty: 'Intermediate',
+      completed: false,
+      locked: false,
+      icon: PenTool,
+      features: [
+        'AI Name Generator',
+        'Linguistic Analysis Tool',
+        'Trademark Search Engine',
+        'Domain Availability Checker',
+        'International Name Validation'
+      ],
+      tools: ['Name Generation Studio', 'Legal Check Dashboard', 'Brand Story Builder'],
+      outcomes: ['Generate unique brand names', 'Ensure legal compliance', 'Create brand story'],
+      xpReward: 275,
+      certificate: false
+    },
+    {
+      id: '4',
+      title: 'Visual Identity Design Studio',
+      description: 'Professional logo and brand asset creation with advanced design tools and templates',
+      type: 'design',
+      duration: 120,
+      difficulty: 'Advanced',
+      completed: false,
+      locked: false,
+      icon: Sparkles,
+      features: [
+        'AI Logo Designer',
+        'Color Psychology Analyzer',
+        'Typography Matcher',
+        'Brand Guidelines Generator',
+        'Asset Library Creator'
+      ],
+      tools: ['Logo Design Studio', 'Color Palette Generator', 'Brand Asset Manager'],
+      outcomes: ['Create professional logo', 'Design brand guidelines', 'Build asset library'],
+      xpReward: 400,
+      certificate: true
+    },
+    {
+      id: '5',
+      title: 'Business Model & Strategy Accelerator',
+      description: 'Comprehensive business planning with financial modeling and growth strategies',
+      type: 'strategic',
+      duration: 150,
+      difficulty: 'Expert',
+      completed: false,
+      locked: false,
+      icon: Briefcase,
+      features: [
+        'Business Model Canvas',
+        'Financial Projection Engine',
+        'Growth Strategy Planner',
+        'Risk Assessment Tool',
+        'Funding Roadmap Creator'
+      ],
+      tools: ['Business Plan Builder', 'Financial Calculator', 'Strategy Canvas'],
+      outcomes: ['Complete business plan', 'Financial projections', 'Growth roadmap'],
+      xpReward: 500,
+      certificate: true
+    },
+    {
+      id: '6',
+      title: 'Legal Framework & Compliance Center',
+      description: 'Navigate fashion industry regulations, intellectual property, and business formation',
+      type: 'legal',
+      duration: 90,
+      difficulty: 'Advanced',
+      completed: false,
+      locked: true,
+      icon: CheckCircle,
+      features: [
+        'Legal Structure Advisor',
+        'IP Protection Guide',
+        'Contract Template Library',
+        'Compliance Checker',
+        'Industry Regulation Database'
+      ],
+      tools: ['Legal Document Generator', 'Compliance Dashboard', 'Contract Builder'],
+      outcomes: ['Understand legal requirements', 'Protect intellectual property', 'Create contracts'],
+      xpReward: 350,
+      certificate: true
+    }
+  ];
+
+  // Interactive Learning Games
+  const interactiveLearningGames = [
+    {
+      id: 'brand-personality',
+      title: 'Brand Personality Architect',
+      description: 'Build your brand\'s personality through interactive scenarios and decision-making',
+      category: 'Brand Development',
+      difficulty: 'Beginner',
+      duration: '25 min',
+      players: '1-4',
+      xpReward: 150,
+      icon: Brain,
+      features: ['Personality Scenarios', 'Decision Trees', 'Real-time Feedback', 'Personality Report']
+    },
+    {
+      id: 'market-detective',
+      title: 'Market Detective Challenge',
+      description: 'Solve market mysteries by analyzing data, trends, and consumer behavior patterns',
+      category: 'Market Research',
+      difficulty: 'Intermediate',
+      duration: '40 min',
+      players: '1-6',
+      xpReward: 200,
+      icon: Target,
+      features: ['Data Analysis Puzzles', 'Trend Prediction', 'Consumer Interviews', 'Market Report']
+    },
+    {
+      id: 'name-generator',
+      title: 'Brand Name Championship',
+      description: 'Compete in creative naming challenges with real-time scoring and peer voting',
+      category: 'Creative Naming',
+      difficulty: 'Intermediate',
+      duration: '30 min',
+      players: '2-8',
+      xpReward: 175,
+      icon: PenTool,
+      features: ['Naming Challenges', 'Peer Voting', 'Creative Prompts', 'Winner Recognition']
+    },
+    {
+      id: 'logo-battle',
+      title: 'Logo Design Battle Arena',
+      description: 'Fast-paced logo creation challenges with time limits and style requirements',
+      category: 'Visual Design',
+      difficulty: 'Advanced',
+      duration: '45 min',
+      players: '2-12',
+      xpReward: 250,
+      icon: Sparkles,
+      features: ['Timed Challenges', 'Style Requirements', 'Instant Feedback', 'Portfolio Building']
+    },
+    {
+      id: 'business-simulator',
+      title: 'Fashion Empire Simulator',
+      description: 'Build and manage a virtual fashion brand through realistic business scenarios',
+      category: 'Business Strategy',
+      difficulty: 'Expert',
+      duration: '60 min',
+      players: '1-4',
+      xpReward: 300,
+      icon: Crown,
+      features: ['Business Simulation', 'Decision Consequences', 'Performance Metrics', 'Strategy Analysis']
+    }
+  ];
+
+  // Achievement tracking
+  const brandCreationAchievements = [
+    {
+      id: 'vision-master',
+      title: 'Vision Master',
+      description: 'Complete Brand Identity & Vision Laboratory with perfect score',
+      icon: Eye,
+      rarity: 'rare',
+      progress: 100,
+      earned: true,
+      xpReward: 300
+    },
+    {
+      id: 'market-genius',
+      title: 'Market Intelligence Genius',
+      description: 'Discover 5 unique market opportunities in research module',
+      icon: Target,
+      rarity: 'epic',
+      progress: 80,
+      earned: false,
+      xpReward: 500
+    },
+    {
+      id: 'naming-virtuoso',
+      title: 'Naming Virtuoso',
+      description: 'Generate 20 unique brand names with high creativity scores',
+      icon: PenTool,
+      rarity: 'rare',
+      progress: 65,
+      earned: false,
+      xpReward: 400
+    },
+    {
+      id: 'design-prodigy',
+      title: 'Visual Design Prodigy',
+      description: 'Create a complete brand identity system in under 2 hours',
+      icon: Sparkles,
+      rarity: 'legendary',
+      progress: 0,
+      earned: false,
+      xpReward: 750
+    }
+  ];
+
+  // Check if URL has brand-creation category
+  useEffect(() => {
+    if (initialCategory === 'brand-creation') {
+      setActiveTab('courses');
+      setSelectedCategory('business');
+      setShowBrandCreationModule(true);
+    }
+  }, [initialCategory]);
+
+  const handleStartModule = (moduleId: string) => {
+    setActiveModule(moduleId);
+    const module = brandCreationModules.find(m => m.id === moduleId);
+    if (module) {
+      toast({
+        title: "Module Started",
+        description: `Starting ${module.title}. Estimated time: ${module.duration} minutes`,
+      });
+    }
+  };
+
+  const handleCompleteModule = (moduleId: string) => {
+    const module = brandCreationModules.find(m => m.id === moduleId);
+    if (module) {
+      toast({
+        title: "Module Completed!",
+        description: `Congratulations! You earned ${module.xpReward} XP`,
+      });
+    }
+  };
 
   // Mock learning categories
   const categories = [
@@ -877,6 +1159,275 @@ export default function FashionEducation() {
 
           {/* Courses Tab */}
           <TabsContent value="courses" className="space-y-6">
+            {/* Special Brand Creation Module Section */}
+            {(selectedCategory === 'business' || showBrandCreationModule) && (
+              <Card className="bg-gradient-to-r from-purple-900/30 to-pink-900/30 border-purple-500/30">
+                <CardHeader>
+                  <CardTitle className="text-white flex items-center">
+                    <Crown className="h-6 w-6 mr-2 text-yellow-400" />
+                    Brand Creation Masterclass
+                    <Badge className="ml-3 bg-yellow-500/20 text-yellow-400">
+                      Specialized Track
+                    </Badge>
+                  </CardTitle>
+                  <CardDescription className="text-gray-300">
+                    Comprehensive brand building journey from concept to launch with interactive modules and real-world applications
+                  </CardDescription>
+                </CardHeader>
+                <CardContent>
+                  <div className="grid grid-cols-1 lg:grid-cols-2 xl:grid-cols-3 gap-6">
+                    {brandCreationModules.map((module) => (
+                      <Card key={module.id} className={`border-gray-700 transition-all duration-300 cursor-pointer group ${
+                        module.completed ? 'bg-green-900/20 border-green-500/30' : 
+                        module.locked ? 'bg-gray-800/20 opacity-50' : 'bg-gray-800/50 hover:border-purple-500/50'
+                      }`}>
+                        <CardContent className="p-6">
+                          <div className="flex items-start justify-between mb-4">
+                            <div className={`p-3 rounded-lg ${
+                              module.completed ? 'bg-green-600' :
+                              module.locked ? 'bg-gray-600' : 'bg-purple-600'
+                            }`}>
+                              <module.icon className="h-6 w-6 text-white" />
+                            </div>
+                            <div className="flex flex-col gap-1">
+                              {module.completed && (
+                                <Badge className="bg-green-500/20 text-green-400 text-xs">
+                                  <CheckCircle className="h-3 w-3 mr-1" />
+                                  Completed
+                                </Badge>
+                              )}
+                              {module.locked && (
+                                <Badge className="bg-gray-500/20 text-gray-400 text-xs">
+                                  <Lock className="h-3 w-3 mr-1" />
+                                  Locked
+                                </Badge>
+                              )}
+                              {module.certificate && (
+                                <Badge className="bg-yellow-500/20 text-yellow-400 text-xs">
+                                  <Award className="h-3 w-3 mr-1" />
+                                  Certificate
+                                </Badge>
+                              )}
+                            </div>
+                          </div>
+
+                          <h3 className="text-white font-bold text-lg mb-2 group-hover:text-purple-400 transition-colors">
+                            {module.title}
+                          </h3>
+                          <p className="text-gray-400 text-sm mb-4 line-clamp-2">{module.description}</p>
+
+                          <div className="flex items-center gap-4 text-sm text-gray-400 mb-4">
+                            <div className="flex items-center gap-1">
+                              <Clock className="h-3 w-3" />
+                              <span>{module.duration} min</span>
+                            </div>
+                            <div className="flex items-center gap-1">
+                              <BarChart3 className="h-3 w-3" />
+                              <span>{module.difficulty}</span>
+                            </div>
+                            <div className="flex items-center gap-1">
+                              <Star className="h-3 w-3 text-yellow-400" />
+                              <span className="text-yellow-400">{module.xpReward} XP</span>
+                            </div>
+                          </div>
+
+                          <div className="space-y-3 mb-4">
+                            <div>
+                              <p className="text-gray-400 text-xs mb-1">Key Features</p>
+                              <div className="space-y-1">
+                                {module.features.slice(0, 3).map((feature, index) => (
+                                  <div key={index} className="flex items-center gap-2">
+                                    <div className="w-1 h-1 bg-purple-400 rounded-full" />
+                                    <span className="text-gray-300 text-xs">{feature}</span>
+                                  </div>
+                                ))}
+                                {module.features.length > 3 && (
+                                  <div className="text-gray-500 text-xs">+{module.features.length - 3} more features</div>
+                                )}
+                              </div>
+                            </div>
+
+                            <div>
+                              <p className="text-gray-400 text-xs mb-1">Learning Outcomes</p>
+                              <div className="flex flex-wrap gap-1">
+                                {module.outcomes.slice(0, 2).map((outcome, index) => (
+                                  <Badge key={index} className="bg-blue-500/20 text-blue-400 text-xs">
+                                    {outcome}
+                                  </Badge>
+                                ))}
+                                {module.outcomes.length > 2 && (
+                                  <Badge className="bg-gray-500/20 text-gray-400 text-xs">
+                                    +{module.outcomes.length - 2}
+                                  </Badge>
+                                )}
+                              </div>
+                            </div>
+                          </div>
+
+                          <div className="flex gap-2">
+                            {module.completed ? (
+                              <Button 
+                                className="flex-1 bg-green-600 hover:bg-green-700"
+                                onClick={() => handleCompleteModule(module.id)}
+                              >
+                                <CheckCircle className="h-4 w-4 mr-2" />
+                                Review
+                              </Button>
+                            ) : module.locked ? (
+                              <Button 
+                                className="flex-1 bg-gray-600 cursor-not-allowed" 
+                                disabled
+                              >
+                                <Lock className="h-4 w-4 mr-2" />
+                                Locked
+                              </Button>
+                            ) : (
+                              <Button 
+                                className="flex-1 bg-purple-600 hover:bg-purple-700"
+                                onClick={() => handleStartModule(module.id)}
+                              >
+                                <Play className="h-4 w-4 mr-2" />
+                                Start Module
+                              </Button>
+                            )}
+                            <Button 
+                              size="sm" 
+                              variant="outline" 
+                              className="border-gray-600"
+                            >
+                              <Info className="h-4 w-4" />
+                            </Button>
+                          </div>
+                        </CardContent>
+                      </Card>
+                    ))}
+                  </div>
+
+                  {/* Interactive Learning Games Section */}
+                  <div className="mt-8">
+                    <div className="flex items-center gap-3 mb-6">
+                      <Gamepad2 className="h-6 w-6 text-pink-400" />
+                      <h3 className="text-xl font-bold text-white">Interactive Learning Games</h3>
+                      <Badge className="bg-pink-500/20 text-pink-400">
+                        Gamified Learning
+                      </Badge>
+                    </div>
+                    
+                    <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4">
+                      {interactiveLearningGames.map((game) => (
+                        <Card key={game.id} className="bg-gray-800/50 border-gray-700 hover:border-pink-500/50 transition-all duration-300 cursor-pointer group">
+                          <CardContent className="p-4">
+                            <div className="flex items-start gap-3 mb-3">
+                              <div className="p-2 bg-pink-600 rounded-lg">
+                                <game.icon className="h-5 w-5 text-white" />
+                              </div>
+                              <div className="flex-1">
+                                <h4 className="text-white font-semibold text-sm group-hover:text-pink-400 transition-colors">
+                                  {game.title}
+                                </h4>
+                                <p className="text-gray-400 text-xs">{game.category}</p>
+                              </div>
+                            </div>
+
+                            <p className="text-gray-300 text-xs mb-3 line-clamp-2">{game.description}</p>
+
+                            <div className="flex items-center gap-3 text-xs text-gray-400 mb-3">
+                              <div className="flex items-center gap-1">
+                                <Clock className="h-3 w-3" />
+                                <span>{game.duration}</span>
+                              </div>
+                              <div className="flex items-center gap-1">
+                                <Users className="h-3 w-3" />
+                                <span>{game.players}</span>
+                              </div>
+                              <div className="flex items-center gap-1">
+                                <Star className="h-3 w-3 text-yellow-400" />
+                                <span className="text-yellow-400">{game.xpReward} XP</span>
+                              </div>
+                            </div>
+
+                            <div className="flex items-center justify-between">
+                              <Badge className={`text-xs ${
+                                game.difficulty === 'Beginner' ? 'bg-green-500/20 text-green-400' :
+                                game.difficulty === 'Intermediate' ? 'bg-blue-500/20 text-blue-400' :
+                                game.difficulty === 'Advanced' ? 'bg-orange-500/20 text-orange-400' :
+                                'bg-red-500/20 text-red-400'
+                              }`}>
+                                {game.difficulty}
+                              </Badge>
+                              <Button size="sm" className="bg-pink-600 hover:bg-pink-700 text-xs h-6">
+                                <Play className="h-3 w-3 mr-1" />
+                                Play
+                              </Button>
+                            </div>
+                          </CardContent>
+                        </Card>
+                      ))}
+                    </div>
+                  </div>
+
+                  {/* Brand Creation Achievements */}
+                  <div className="mt-8">
+                    <div className="flex items-center gap-3 mb-6">
+                      <Trophy className="h-6 w-6 text-yellow-400" />
+                      <h3 className="text-xl font-bold text-white">Brand Creation Achievements</h3>
+                    </div>
+                    
+                    <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-4">
+                      {brandCreationAchievements.map((achievement) => (
+                        <Card key={achievement.id} className={`border-gray-700 ${
+                          achievement.earned ? 'bg-yellow-900/20 border-yellow-500/30' : 'bg-gray-800/30'
+                        }`}>
+                          <CardContent className="p-4">
+                            <div className="text-center mb-3">
+                              <div className={`w-12 h-12 rounded-full flex items-center justify-center mx-auto mb-2 ${
+                                achievement.earned ? 'bg-yellow-600' : 'bg-gray-600'
+                              }`}>
+                                <achievement.icon className="h-6 w-6 text-white" />
+                              </div>
+                              <h4 className="text-white font-semibold text-sm">{achievement.title}</h4>
+                              <p className="text-gray-400 text-xs">{achievement.description}</p>
+                            </div>
+
+                            <div className="space-y-2">
+                              <div className="flex items-center justify-between text-xs">
+                                <Badge className={`${
+                                  achievement.rarity === 'common' ? 'bg-gray-500/20 text-gray-400' :
+                                  achievement.rarity === 'rare' ? 'bg-blue-500/20 text-blue-400' :
+                                  achievement.rarity === 'epic' ? 'bg-purple-500/20 text-purple-400' :
+                                  'bg-yellow-500/20 text-yellow-400'
+                                }`}>
+                                  {achievement.rarity.toUpperCase()}
+                                </Badge>
+                                <span className="text-yellow-400 font-semibold">{achievement.xpReward} XP</span>
+                              </div>
+
+                              {achievement.earned ? (
+                                <div className="text-center">
+                                  <Badge className="bg-green-500/20 text-green-400 text-xs">
+                                    <CheckCircle className="h-3 w-3 mr-1" />
+                                    Unlocked!
+                                  </Badge>
+                                </div>
+                              ) : (
+                                <div className="space-y-1">
+                                  <div className="flex items-center justify-between text-xs">
+                                    <span className="text-gray-400">Progress</span>
+                                    <span className="text-white">{achievement.progress}%</span>
+                                  </div>
+                                  <Progress value={achievement.progress} className="h-1" />
+                                </div>
+                              )}
+                            </div>
+                          </CardContent>
+                        </Card>
+                      ))}
+                    </div>
+                  </div>
+                </CardContent>
+              </Card>
+            )}
+
             {/* Search and Filters */}
             <div className="flex flex-col md:flex-row gap-4">
               <div className="flex-1 relative">
@@ -917,7 +1468,7 @@ export default function FashionEducation() {
               </Select>
             </div>
 
-            {/* Courses Grid */}
+            {/* Regular Courses Grid */}
             <div className="grid grid-cols-1 lg:grid-cols-2 xl:grid-cols-3 gap-6">
               {filteredCourses.map((course) => (
                 <Card key={course.id} className="bg-gray-800/50 border-gray-700 hover:border-purple-500/50 transition-all duration-300 cursor-pointer group">
@@ -1219,6 +1770,435 @@ export default function FashionEducation() {
                 </div>
               </CardContent>
             </Card>
+          </TabsContent>
+
+          {/* Progress Tab */}
+          <TabsContent value="progress" className="space-y-6">
+            <div className="grid grid-cols-1 lg:grid-cols-3 gap-6">
+              <div className="lg:col-span-2 space-y-6">
+                <Card className="bg-gray-900/50 border-gray-800">
+                  <CardHeader>
+                    <CardTitle className="text-white flex items-center">
+                      <BarChart3 className="h-6 w-6 mr-2 text-blue-400" />
+                      Learning Analytics
+                    </CardTitle>
+                  </CardHeader>
+                  <CardContent>
+                    <div className="space-y-6">
+                      <div className="grid grid-cols-2 gap-6">
+                        <div className="space-y-4">
+                          <div>
+                            <div className="flex items-center justify-between mb-2">
+                              <span className="text-gray-400 text-sm">Overall Progress</span>
+                              <span className="text-white font-semibold">
+                                {Math.round((userProgress.completedCourses / userProgress.totalCourses) * 100)}%
+                              </span>
+                            </div>
+                            <Progress 
+                              value={(userProgress.completedCourses / userProgress.totalCourses) * 100} 
+                              className="h-3"
+                            />
+                          </div>
+
+                          <div>
+                            <div className="flex items-center justify-between mb-2">
+                              <span className="text-gray-400 text-sm">Weekly Goal</span>
+                              <span className="text-white font-semibold">85%</span>
+                            </div>
+                            <Progress value={85} className="h-3" />
+                          </div>
+
+                          <div>
+                            <div className="flex items-center justify-between mb-2">
+                              <span className="text-gray-400 text-sm">Skill Mastery</span>
+                              <span className="text-white font-semibold">72%</span>
+                            </div>
+                            <Progress value={72} className="h-3" />
+                          </div>
+                        </div>
+
+                        <div className="space-y-4">
+                          <div className="bg-gray-800/50 rounded-lg p-4">
+                            <div className="flex items-center gap-2 mb-2">
+                              <Trophy className="h-4 w-4 text-yellow-400" />
+                              <span className="text-white font-semibold">Current Streak</span>
+                            </div>
+                            <p className="text-2xl font-bold text-yellow-400">{userProgress.studyStreak} days</p>
+                            <p className="text-gray-400 text-xs">Keep it up!</p>
+                          </div>
+
+                          <div className="bg-gray-800/50 rounded-lg p-4">
+                            <div className="flex items-center gap-2 mb-2">
+                              <Clock className="h-4 w-4 text-green-400" />
+                              <span className="text-white font-semibold">This Week</span>
+                            </div>
+                            <p className="text-2xl font-bold text-green-400">12.5h</p>
+                            <p className="text-gray-400 text-xs">+2.5h vs last week</p>
+                          </div>
+                        </div>
+                      </div>
+
+                      <div className="h-64 bg-gray-800/30 rounded-lg flex items-center justify-center">
+                        <div className="text-center">
+                          <Activity className="h-12 w-12 text-gray-500 mx-auto mb-2" />
+                          <p className="text-gray-400">Learning activity chart would be displayed here</p>
+                        </div>
+                      </div>
+                    </div>
+                  </CardContent>
+                </Card>
+
+                <Card className="bg-gray-900/50 border-gray-800">
+                  <CardHeader>
+                    <CardTitle className="text-white">Recent Activity</CardTitle>
+                  </CardHeader>
+                  <CardContent>
+                    <div className="space-y-4">
+                      {[
+                        { type: 'completed', course: 'Fashion Design Fundamentals', time: '2 hours ago', xp: 150 },
+                        { type: 'achievement', name: 'Design Master', time: '1 day ago', xp: 500 },
+                        { type: 'started', course: 'Brand Building Bootcamp', time: '2 days ago', xp: 0 },
+                        { type: 'certificate', course: 'Color Theory Mastery', time: '3 days ago', xp: 250 },
+                      ].map((activity, index) => (
+                        <div key={index} className="flex items-center gap-4 p-3 bg-gray-800/30 rounded-lg">
+                          <div className={`p-2 rounded-full ${
+                            activity.type === 'completed' ? 'bg-green-500/20' :
+                            activity.type === 'achievement' ? 'bg-yellow-500/20' :
+                            activity.type === 'started' ? 'bg-blue-500/20' : 'bg-purple-500/20'
+                          }`}>
+                            {activity.type === 'completed' && <CheckCircle className="h-4 w-4 text-green-400" />}
+                            {activity.type === 'achievement' && <Trophy className="h-4 w-4 text-yellow-400" />}
+                            {activity.type === 'started' && <Play className="h-4 w-4 text-blue-400" />}
+                            {activity.type === 'certificate' && <Award className="h-4 w-4 text-purple-400" />}
+                          </div>
+                          <div className="flex-1">
+                            <p className="text-white font-medium">
+                              {activity.type === 'completed' && `Completed: ${activity.course}`}
+                              {activity.type === 'achievement' && `Achievement unlocked: ${activity.name}`}
+                              {activity.type === 'started' && `Started: ${activity.course}`}
+                              {activity.type === 'certificate' && `Certificate earned: ${activity.course}`}
+                            </p>
+                            <p className="text-gray-400 text-sm">{activity.time}</p>
+                          </div>
+                          {activity.xp > 0 && (
+                            <Badge className="bg-purple-500/20 text-purple-400">
+                              +{activity.xp} XP
+                            </Badge>
+                          )}
+                        </div>
+                      ))}
+                    </div>
+                  </CardContent>
+                </Card>
+              </div>
+
+              <div className="space-y-6">
+                <Card className="bg-gray-900/50 border-gray-800">
+                  <CardHeader>
+                    <CardTitle className="text-white text-lg">Skill Progress</CardTitle>
+                  </CardHeader>
+                  <CardContent className="space-y-4">
+                    {[
+                      { skill: 'Fashion Design', level: 8, progress: 85, color: 'blue' },
+                      { skill: 'Brand Strategy', level: 6, progress: 72, color: 'green' },
+                      { skill: 'Digital Marketing', level: 5, progress: 64, color: 'purple' },
+                      { skill: 'Pattern Making', level: 4, progress: 45, color: 'orange' },
+                      { skill: 'Business Planning', level: 7, progress: 78, color: 'pink' },
+                    ].map((skill, index) => (
+                      <div key={index} className="space-y-2">
+                        <div className="flex items-center justify-between">
+                          <span className="text-white font-medium text-sm">{skill.skill}</span>
+                          <div className="flex items-center gap-2">
+                            <Badge className={`text-xs bg-${skill.color}-500/20 text-${skill.color}-400`}>
+                              Level {skill.level}
+                            </Badge>
+                            <span className="text-gray-400 text-xs">{skill.progress}%</span>
+                          </div>
+                        </div>
+                        <Progress value={skill.progress} className="h-2" />
+                      </div>
+                    ))}
+                  </CardContent>
+                </Card>
+
+                <Card className="bg-gray-900/50 border-gray-800">
+                  <CardHeader>
+                    <CardTitle className="text-white text-lg">Study Recommendations</CardTitle>
+                  </CardHeader>
+                  <CardContent className="space-y-3">
+                    {[
+                      {
+                        title: 'Complete Pattern Making Module',
+                        description: 'Unlock advanced design techniques',
+                        priority: 'high',
+                        timeEstimate: '2.5 hours'
+                      },
+                      {
+                        title: 'Take Fashion Business Quiz',
+                        description: 'Test your entrepreneurship knowledge',
+                        priority: 'medium',
+                        timeEstimate: '30 minutes'
+                      },
+                      {
+                        title: 'Review Color Theory Basics',
+                        description: 'Strengthen foundational skills',
+                        priority: 'low',
+                        timeEstimate: '1 hour'
+                      }
+                    ].map((rec, index) => (
+                      <div key={index} className="p-3 bg-gray-800/30 rounded-lg">
+                        <div className="flex items-start justify-between mb-2">
+                          <h4 className="text-white font-medium text-sm">{rec.title}</h4>
+                          <Badge className={`text-xs ${
+                            rec.priority === 'high' ? 'bg-red-500/20 text-red-400' :
+                            rec.priority === 'medium' ? 'bg-yellow-500/20 text-yellow-400' :
+                            'bg-gray-500/20 text-gray-400'
+                          }`}>
+                            {rec.priority}
+                          </Badge>
+                        </div>
+                        <p className="text-gray-400 text-xs mb-2">{rec.description}</p>
+                        <div className="flex items-center justify-between">
+                          <span className="text-gray-500 text-xs">{rec.timeEstimate}</span>
+                          <Button size="sm" variant="outline" className="h-6 px-2 text-xs border-gray-600">
+                            Start
+                          </Button>
+                        </div>
+                      </div>
+                    ))}
+                  </CardContent>
+                </Card>
+              </div>
+            </div>
+          </TabsContent>
+
+          {/* Certificates Tab */}
+          <TabsContent value="certificates" className="space-y-6">
+            <Card className="bg-gray-900/50 border-gray-800">
+              <CardHeader>
+                <CardTitle className="text-white flex items-center">
+                  <Award className="h-6 w-6 mr-2 text-green-400" />
+                  Your Certificates
+                </CardTitle>
+              </CardHeader>
+              <CardContent>
+                <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+                  {[
+                    {
+                      id: '1',
+                      title: 'Fashion Design Fundamentals',
+                      instructor: 'Isabella Moreau',
+                      completedDate: '2024-07-15',
+                      grade: 'A+',
+                      credentialId: 'LPFD-2024-001',
+                      skills: ['Fashion Sketching', 'Color Theory', 'Pattern Basics'],
+                      verified: true
+                    },
+                    {
+                      id: '2',
+                      title: 'Brand Strategy Mastery',
+                      instructor: 'Marcus Rodriguez',
+                      completedDate: '2024-07-22',
+                      grade: 'A',
+                      credentialId: 'LPBS-2024-002',
+                      skills: ['Brand Identity', 'Market Research', 'Strategy Development'],
+                      verified: true
+                    },
+                    {
+                      id: '3',
+                      title: 'Digital Fashion Marketing',
+                      instructor: 'Luna Kim',
+                      completedDate: '2024-07-28',
+                      grade: 'A-',
+                      credentialId: 'LPFM-2024-003',
+                      skills: ['Social Media', 'Content Creation', 'Campaign Management'],
+                      verified: true
+                    },
+                  ].map((certificate) => (
+                    <Card key={certificate.id} className="bg-gray-800/50 border-gray-700 hover:border-green-500/50 transition-all duration-300">
+                      <CardContent className="p-6">
+                        <div className="text-center mb-4">
+                          <div className="w-16 h-16 bg-gradient-to-r from-green-500 to-emerald-500 rounded-full flex items-center justify-center mx-auto mb-3">
+                            <Award className="h-8 w-8 text-white" />
+                          </div>
+                          <h3 className="text-white font-bold text-lg">{certificate.title}</h3>
+                          <p className="text-gray-400 text-sm">Instructor: {certificate.instructor}</p>
+                        </div>
+
+                        <div className="space-y-3 mb-4">
+                          <div className="flex items-center justify-between text-sm">
+                            <span className="text-gray-400">Completed</span>
+                            <span className="text-white">{certificate.completedDate}</span>
+                          </div>
+                          <div className="flex items-center justify-between text-sm">
+                            <span className="text-gray-400">Grade</span>
+                            <Badge className="bg-green-500/20 text-green-400">{certificate.grade}</Badge>
+                          </div>
+                          <div className="flex items-center justify-between text-sm">
+                            <span className="text-gray-400">Credential ID</span>
+                            <span className="text-white font-mono text-xs">{certificate.credentialId}</span>
+                          </div>
+                        </div>
+
+                        <div className="space-y-2 mb-4">
+                          <p className="text-gray-400 text-xs">Skills Mastered</p>
+                          <div className="flex flex-wrap gap-1">
+                            {certificate.skills.map((skill, index) => (
+                              <Badge key={index} className="bg-blue-500/20 text-blue-400 text-xs">
+                                {skill}
+                              </Badge>
+                            ))}
+                          </div>
+                        </div>
+
+                        <div className="flex items-center justify-between">
+                          <div className="flex items-center gap-1">
+                            {certificate.verified && (
+                              <>
+                                <CheckCircle className="h-3 w-3 text-green-400" />
+                                <span className="text-green-400 text-xs">Verified</span>
+                              </>
+                            )}
+                          </div>
+                          <div className="flex gap-2">
+                            <Button 
+                              size="sm" 
+                              variant="outline" 
+                              className="border-gray-600 text-xs"
+                              onClick={() => handleCertificateDownload(certificate.id)}
+                            >
+                              <Download className="h-3 w-3 mr-1" />
+                              Download
+                            </Button>
+                            <Button size="sm" variant="outline" className="border-gray-600 text-xs">
+                              <Share className="h-3 w-3 mr-1" />
+                              Share
+                            </Button>
+                          </div>
+                        </div>
+                      </CardContent>
+                    </Card>
+                  ))}
+                </div>
+              </CardContent>
+            </Card>
+          </TabsContent>
+
+          {/* Settings Tab */}
+          <TabsContent value="settings" className="space-y-6">
+            <div className="grid grid-cols-1 lg:grid-cols-2 gap-6">
+              <Card className="bg-gray-900/50 border-gray-800">
+                <CardHeader>
+                  <CardTitle className="text-white">Learning Preferences</CardTitle>
+                </CardHeader>
+                <CardContent className="space-y-6">
+                  <div className="space-y-4">
+                    <div className="flex items-center justify-between">
+                      <div>
+                        <h4 className="text-white font-semibold">Email Notifications</h4>
+                        <p className="text-gray-400 text-sm">Receive updates about new courses and achievements</p>
+                      </div>
+                      <Switch defaultChecked />
+                    </div>
+
+                    <div className="flex items-center justify-between">
+                      <div>
+                        <h4 className="text-white font-semibold">Study Reminders</h4>
+                        <p className="text-gray-400 text-sm">Daily reminders to maintain your learning streak</p>
+                      </div>
+                      <Switch defaultChecked />
+                    </div>
+
+                    <div className="flex items-center justify-between">
+                      <div>
+                        <h4 className="text-white font-semibold">Auto-play Next Lesson</h4>
+                        <p className="text-gray-400 text-sm">Automatically start the next lesson when one finishes</p>
+                      </div>
+                      <Switch />
+                    </div>
+
+                    <div className="space-y-3">
+                      <h4 className="text-white font-semibold">Preferred Learning Pace</h4>
+                      <Select defaultValue="moderate">
+                        <SelectTrigger className="bg-gray-800 border-gray-700">
+                          <SelectValue />
+                        </SelectTrigger>
+                        <SelectContent className="bg-gray-800 border-gray-700">
+                          <SelectItem value="relaxed">Relaxed (2-3 hours/week)</SelectItem>
+                          <SelectItem value="moderate">Moderate (4-6 hours/week)</SelectItem>
+                          <SelectItem value="intensive">Intensive (7+ hours/week)</SelectItem>
+                        </SelectContent>
+                      </Select>
+                    </div>
+
+                    <div className="space-y-3">
+                      <h4 className="text-white font-semibold">Video Quality</h4>
+                      <Select defaultValue="auto">
+                        <SelectTrigger className="bg-gray-800 border-gray-700">
+                          <SelectValue />
+                        </SelectTrigger>
+                        <SelectContent className="bg-gray-800 border-gray-700">
+                          <SelectItem value="auto">Auto (Recommended)</SelectItem>
+                          <SelectItem value="720p">720p HD</SelectItem>
+                          <SelectItem value="1080p">1080p Full HD</SelectItem>
+                          <SelectItem value="4k">4K Ultra HD</SelectItem>
+                        </SelectContent>
+                      </Select>
+                    </div>
+                  </div>
+                </CardContent>
+              </Card>
+
+              <Card className="bg-gray-900/50 border-gray-800">
+                <CardHeader>
+                  <CardTitle className="text-white">Account & Privacy</CardTitle>
+                </CardHeader>
+                <CardContent className="space-y-6">
+                  <div className="space-y-4">
+                    <div className="flex items-center justify-between">
+                      <div>
+                        <h4 className="text-white font-semibold">Public Profile</h4>
+                        <p className="text-gray-400 text-sm">Make your learning progress visible to others</p>
+                      </div>
+                      <Switch />
+                    </div>
+
+                    <div className="flex items-center justify-between">
+                      <div>
+                        <h4 className="text-white font-semibold">Show Achievements</h4>
+                        <p className="text-gray-400 text-sm">Display your badges and certifications publicly</p>
+                      </div>
+                      <Switch defaultChecked />
+                    </div>
+
+                    <div className="flex items-center justify-between">
+                      <div>
+                        <h4 className="text-white font-semibold">Data Analytics</h4>
+                        <p className="text-gray-400 text-sm">Help improve the platform with anonymous usage data</p>
+                      </div>
+                      <Switch defaultChecked />
+                    </div>
+
+                    <Separator className="border-gray-700" />
+
+                    <div className="space-y-3">
+                      <Button variant="outline" className="w-full border-gray-600">
+                        <Download className="h-4 w-4 mr-2" />
+                        Export Learning Data
+                      </Button>
+                      <Button variant="outline" className="w-full border-gray-600">
+                        <Trash2 className="h-4 w-4 mr-2" />
+                        Reset Progress
+                      </Button>
+                      <Button variant="destructive" className="w-full">
+                        <AlertTriangle className="h-4 w-4 mr-2" />
+                        Delete Account
+                      </Button>
+                    </div>
+                  </div>
+                </CardContent>
+              </Card>
+            </div>
           </TabsContent>
         </Tabs>
       </div>
