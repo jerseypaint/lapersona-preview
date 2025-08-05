@@ -1905,6 +1905,473 @@ export default function WholesaleOrdering() {
             </Card>
           </TabsContent>
 
+          {/* Tracking Tab */}
+          <TabsContent value="tracking" className="space-y-6">
+            {/* Tracking Management Header */}
+            <Card className="bg-white border-gray-200 shadow-sm">
+              <CardHeader>
+                <CardTitle className="text-black flex items-center justify-between">
+                  <div className="flex items-center">
+                    <Truck className="h-6 w-6 mr-2 text-black" />
+                    Order Tracking & Logistics
+                  </div>
+                  <div className="flex gap-3">
+                    <Button
+                      className="bg-black hover:bg-gray-800"
+                      onClick={() => {}}
+                    >
+                      <Plus className="h-4 w-4 mr-2" />
+                      Add Tracking Info
+                    </Button>
+                    <Button variant="outline" className="border-gray-300 text-black hover:bg-gray-50">
+                      <Download className="h-4 w-4 mr-2" />
+                      Export Report
+                    </Button>
+                  </div>
+                </CardTitle>
+                <CardDescription className="text-gray-600">
+                  Monitor shipments, track deliveries, and manage logistics for wholesale orders
+                </CardDescription>
+              </CardHeader>
+            </Card>
+
+            {/* Tracking Stats */}
+            <div className="grid grid-cols-1 md:grid-cols-4 gap-6">
+              <Card className="bg-white border-gray-200 shadow-sm">
+                <CardContent className="p-6">
+                  <div className="flex items-center gap-3">
+                    <div className="p-3 bg-black rounded-lg">
+                      <Truck className="h-6 w-6 text-white" />
+                    </div>
+                    <div>
+                      <p className="text-2xl font-bold text-black">18</p>
+                      <p className="text-gray-600 text-sm">Active Shipments</p>
+                    </div>
+                  </div>
+                </CardContent>
+              </Card>
+              
+              <Card className="bg-white border-gray-200 shadow-sm">
+                <CardContent className="p-6">
+                  <div className="flex items-center gap-3">
+                    <div className="p-3 bg-black rounded-lg">
+                      <Clock className="h-6 w-6 text-white" />
+                    </div>
+                    <div>
+                      <p className="text-2xl font-bold text-black">3.2</p>
+                      <p className="text-gray-600 text-sm">Avg Transit Days</p>
+                    </div>
+                  </div>
+                </CardContent>
+              </Card>
+              
+              <Card className="bg-white border-gray-200 shadow-sm">
+                <CardContent className="p-6">
+                  <div className="flex items-center gap-3">
+                    <div className="p-3 bg-black rounded-lg">
+                      <CheckCircle className="h-6 w-6 text-white" />
+                    </div>
+                    <div>
+                      <p className="text-2xl font-bold text-black">96%</p>
+                      <p className="text-gray-600 text-sm">On-Time Delivery</p>
+                    </div>
+                  </div>
+                </CardContent>
+              </Card>
+              
+              <Card className="bg-white border-gray-200 shadow-sm">
+                <CardContent className="p-6">
+                  <div className="flex items-center gap-3">
+                    <div className="p-3 bg-black rounded-lg">
+                      <AlertCircle className="h-6 w-6 text-white" />
+                    </div>
+                    <div>
+                      <p className="text-2xl font-bold text-black">2</p>
+                      <p className="text-gray-600 text-sm">Delayed Orders</p>
+                    </div>
+                  </div>
+                </CardContent>
+              </Card>
+            </div>
+
+            {/* Search and Filters */}
+            <Card className="bg-white border-gray-200 shadow-sm">
+              <CardContent className="p-6">
+                <div className="flex items-center gap-4 mb-4">
+                  <div className="relative flex-1">
+                    <Search className="absolute left-3 top-1/2 transform -translate-y-1/2 text-gray-400 h-4 w-4" />
+                    <Input
+                      placeholder="Search by order number, tracking number, or carrier..."
+                      className="pl-10 bg-white border-gray-300 text-black"
+                    />
+                  </div>
+                  <Select>
+                    <SelectTrigger className="w-48 bg-white border-gray-300">
+                      <SelectValue placeholder="Shipment Status" />
+                    </SelectTrigger>
+                    <SelectContent className="bg-white border-gray-300">
+                      <SelectItem value="all">All Statuses</SelectItem>
+                      <SelectItem value="preparing">Preparing</SelectItem>
+                      <SelectItem value="shipped">Shipped</SelectItem>
+                      <SelectItem value="in-transit">In Transit</SelectItem>
+                      <SelectItem value="out-for-delivery">Out for Delivery</SelectItem>
+                      <SelectItem value="delivered">Delivered</SelectItem>
+                      <SelectItem value="delayed">Delayed</SelectItem>
+                    </SelectContent>
+                  </Select>
+                  <Select>
+                    <SelectTrigger className="w-48 bg-white border-gray-300">
+                      <SelectValue placeholder="Carrier" />
+                    </SelectTrigger>
+                    <SelectContent className="bg-white border-gray-300">
+                      <SelectItem value="all">All Carriers</SelectItem>
+                      <SelectItem value="fedex">FedEx</SelectItem>
+                      <SelectItem value="ups">UPS</SelectItem>
+                      <SelectItem value="dhl">DHL</SelectItem>
+                      <SelectItem value="usps">USPS</SelectItem>
+                      <SelectItem value="freight">Freight</SelectItem>
+                    </SelectContent>
+                  </Select>
+                </div>
+              </CardContent>
+            </Card>
+
+            {/* Tracking List */}
+            <div className="space-y-4">
+              {[
+                {
+                  orderNumber: 'WO-2024-1247',
+                  trackingNumber: 'FDX7839265847',
+                  carrier: 'FedEx Express',
+                  status: 'in-transit',
+                  origin: 'New York, NY',
+                  destination: 'Los Angeles, CA',
+                  shipDate: '2024-03-15',
+                  estimatedDelivery: '2024-03-17',
+                  currentLocation: 'Phoenix, AZ',
+                  lastUpdate: '2 hours ago',
+                  value: 45000,
+                  weight: '125 lbs',
+                  packages: 3,
+                  priority: 'high',
+                  brand: 'Luxury Fashion Co.',
+                  timeline: [
+                    { status: 'Order Confirmed', location: 'New York, NY', time: '2024-03-14 09:00 AM', completed: true },
+                    { status: 'Package Prepared', location: 'New York, NY', time: '2024-03-15 08:30 AM', completed: true },
+                    { status: 'Picked Up', location: 'New York, NY', time: '2024-03-15 02:00 PM', completed: true },
+                    { status: 'In Transit', location: 'Phoenix, AZ', time: '2024-03-16 11:45 AM', completed: true },
+                    { status: 'Out for Delivery', location: 'Los Angeles, CA', time: '2024-03-17 08:00 AM', completed: false },
+                    { status: 'Delivered', location: 'Los Angeles, CA', time: '2024-03-17 05:00 PM', completed: false }
+                  ]
+                },
+                {
+                  orderNumber: 'WO-2024-1248',
+                  trackingNumber: 'UPS8392847563',
+                  carrier: 'UPS Ground',
+                  status: 'out-for-delivery',
+                  origin: 'Chicago, IL',
+                  destination: 'Miami, FL',
+                  shipDate: '2024-03-14',
+                  estimatedDelivery: '2024-03-16',
+                  currentLocation: 'Miami, FL',
+                  lastUpdate: '45 minutes ago',
+                  value: 78000,
+                  weight: '200 lbs',
+                  packages: 5,
+                  priority: 'medium',
+                  brand: 'Urban Style Brands',
+                  timeline: [
+                    { status: 'Order Confirmed', location: 'Chicago, IL', time: '2024-03-13 10:30 AM', completed: true },
+                    { status: 'Package Prepared', location: 'Chicago, IL', time: '2024-03-14 07:45 AM', completed: true },
+                    { status: 'Picked Up', location: 'Chicago, IL', time: '2024-03-14 01:30 PM', completed: true },
+                    { status: 'In Transit', location: 'Atlanta, GA', time: '2024-03-15 06:20 PM', completed: true },
+                    { status: 'Out for Delivery', location: 'Miami, FL', time: '2024-03-16 08:30 AM', completed: true },
+                    { status: 'Delivered', location: 'Miami, FL', time: '2024-03-16 04:00 PM', completed: false }
+                  ]
+                },
+                {
+                  orderNumber: 'WO-2024-1249',
+                  trackingNumber: 'DHL9847562013',
+                  carrier: 'DHL Express',
+                  status: 'delivered',
+                  origin: 'San Francisco, CA',
+                  destination: 'Seattle, WA',
+                  shipDate: '2024-03-13',
+                  estimatedDelivery: '2024-03-15',
+                  currentLocation: 'Seattle, WA',
+                  lastUpdate: '1 day ago',
+                  value: 32000,
+                  weight: '85 lbs',
+                  packages: 2,
+                  priority: 'low',
+                  brand: 'Contemporary Fashion',
+                  timeline: [
+                    { status: 'Order Confirmed', location: 'San Francisco, CA', time: '2024-03-12 11:15 AM', completed: true },
+                    { status: 'Package Prepared', location: 'San Francisco, CA', time: '2024-03-13 09:00 AM', completed: true },
+                    { status: 'Picked Up', location: 'San Francisco, CA', time: '2024-03-13 03:45 PM', completed: true },
+                    { status: 'In Transit', location: 'Portland, OR', time: '2024-03-14 08:30 AM', completed: true },
+                    { status: 'Out for Delivery', location: 'Seattle, WA', time: '2024-03-15 09:15 AM', completed: true },
+                    { status: 'Delivered', location: 'Seattle, WA', time: '2024-03-15 02:30 PM', completed: true }
+                  ]
+                },
+                {
+                  orderNumber: 'WO-2024-1250',
+                  trackingNumber: 'FRT4728936512',
+                  carrier: 'Freight Express',
+                  status: 'delayed',
+                  origin: 'Dallas, TX',
+                  destination: 'Denver, CO',
+                  shipDate: '2024-03-14',
+                  estimatedDelivery: '2024-03-18',
+                  currentLocation: 'Dallas, TX',
+                  lastUpdate: '6 hours ago',
+                  value: 125000,
+                  weight: '850 lbs',
+                  packages: 12,
+                  priority: 'high',
+                  brand: 'Premium Wholesale Group',
+                  timeline: [
+                    { status: 'Order Confirmed', location: 'Dallas, TX', time: '2024-03-13 02:00 PM', completed: true },
+                    { status: 'Package Prepared', location: 'Dallas, TX', time: '2024-03-14 10:30 AM', completed: true },
+                    { status: 'Pickup Scheduled', location: 'Dallas, TX', time: '2024-03-14 04:00 PM', completed: false },
+                    { status: 'In Transit', location: 'Dallas, TX', time: 'Pending', completed: false },
+                    { status: 'Out for Delivery', location: 'Denver, CO', time: 'Pending', completed: false },
+                    { status: 'Delivered', location: 'Denver, CO', time: 'Pending', completed: false }
+                  ]
+                }
+              ].map((shipment) => (
+                <Card key={shipment.orderNumber} className="bg-white border-gray-200 hover:border-black/50 transition-all duration-300 shadow-sm">
+                  <CardContent className="p-6">
+                    <div className="flex items-start justify-between mb-4">
+                      <div className="flex-1">
+                        <div className="flex items-center gap-3 mb-2">
+                          <h3 className="text-black font-semibold text-lg">{shipment.orderNumber}</h3>
+                          <Badge className={`text-xs ${
+                            shipment.status === 'delivered' ? 'bg-green-100 text-green-700' :
+                            shipment.status === 'out-for-delivery' ? 'bg-blue-100 text-blue-700' :
+                            shipment.status === 'in-transit' ? 'bg-yellow-100 text-yellow-700' :
+                            shipment.status === 'delayed' ? 'bg-red-100 text-red-700' :
+                            'bg-gray-100 text-gray-700'
+                          }`}>
+                            {shipment.status.replace('-', ' ').toUpperCase()}
+                          </Badge>
+                          <Badge className={`text-xs ${
+                            shipment.priority === 'high' ? 'bg-red-100 text-red-700' :
+                            shipment.priority === 'medium' ? 'bg-orange-100 text-orange-700' :
+                            'bg-gray-100 text-gray-700'
+                          }`}>
+                            {shipment.priority.toUpperCase()} PRIORITY
+                          </Badge>
+                        </div>
+                        <h4 className="text-black font-medium">{shipment.brand}</h4>
+                        <p className="text-gray-600 text-sm">Tracking: {shipment.trackingNumber} • {shipment.carrier}</p>
+                      </div>
+                      <div className="text-right">
+                        <div className="text-2xl font-bold text-green-600">${shipment.value.toLocaleString()}</div>
+                        <p className="text-gray-600 text-sm">{shipment.packages} packages • {shipment.weight}</p>
+                      </div>
+                    </div>
+
+                    <div className="grid grid-cols-2 md:grid-cols-4 gap-4 mb-4">
+                      <div>
+                        <p className="text-gray-600 text-sm">Origin</p>
+                        <p className="text-black font-semibold">{shipment.origin}</p>
+                      </div>
+                      <div>
+                        <p className="text-gray-600 text-sm">Destination</p>
+                        <p className="text-black font-semibold">{shipment.destination}</p>
+                      </div>
+                      <div>
+                        <p className="text-gray-600 text-sm">Ship Date</p>
+                        <p className="text-black font-semibold">{new Date(shipment.shipDate).toLocaleDateString()}</p>
+                      </div>
+                      <div>
+                        <p className="text-gray-600 text-sm">Est. Delivery</p>
+                        <p className="text-black font-semibold">{new Date(shipment.estimatedDelivery).toLocaleDateString()}</p>
+                      </div>
+                    </div>
+
+                    <div className="mb-4">
+                      <p className="text-gray-600 text-sm mb-2">Current Location</p>
+                      <div className="flex items-center gap-2">
+                        <MapPin className="h-4 w-4 text-blue-600" />
+                        <span className="text-black font-medium">{shipment.currentLocation}</span>
+                        <span className="text-gray-600 text-sm">• Updated {shipment.lastUpdate}</span>
+                      </div>
+                    </div>
+
+                    {/* Tracking Timeline */}
+                    <div className="mb-4">
+                      <p className="text-gray-600 text-sm mb-3">Tracking Timeline</p>
+                      <div className="space-y-3">
+                        {shipment.timeline.map((event, index) => (
+                          <div key={index} className="flex items-start gap-3">
+                            <div className={`w-3 h-3 rounded-full mt-1 ${
+                              event.completed ? 'bg-green-600' : 'bg-gray-300'
+                            }`} />
+                            <div className="flex-1">
+                              <div className="flex items-center gap-2">
+                                <p className={`font-medium ${event.completed ? 'text-black' : 'text-gray-400'}`}>
+                                  {event.status}
+                                </p>
+                                {event.completed && (
+                                  <CheckCircle className="h-4 w-4 text-green-600" />
+                                )}
+                              </div>
+                              <p className={`text-sm ${event.completed ? 'text-gray-600' : 'text-gray-400'}`}>
+                                {event.location} • {event.time}
+                              </p>
+                            </div>
+                          </div>
+                        ))}
+                      </div>
+                    </div>
+
+                    <div className="flex gap-3">
+                      <Button 
+                        className="bg-black hover:bg-gray-800 text-white"
+                        onClick={() => {}}
+                      >
+                        <Eye className="h-4 w-4 mr-2" />
+                        View Details
+                      </Button>
+                      <Button 
+                        variant="outline"
+                        className="border-gray-300 text-black hover:bg-gray-50"
+                        onClick={() => {}}
+                      >
+                        <RefreshCw className="h-4 w-4 mr-2" />
+                        Update Status
+                      </Button>
+                      <Button 
+                        variant="outline"
+                        className="border-gray-300 text-black hover:bg-gray-50"
+                        onClick={() => {}}
+                      >
+                        <Mail className="h-4 w-4 mr-2" />
+                        Notify Customer
+                      </Button>
+                      <Button 
+                        variant="outline"
+                        className="border-gray-300 text-black hover:bg-gray-50"
+                        onClick={() => {}}
+                      >
+                        <ExternalLink className="h-4 w-4 mr-2" />
+                        Track on Carrier
+                      </Button>
+                    </div>
+                  </CardContent>
+                </Card>
+              ))}
+            </div>
+
+            {/* Logistics Management Tools */}
+            <Card className="bg-white border-gray-200 shadow-sm">
+              <CardHeader>
+                <CardTitle className="text-black flex items-center">
+                  <Network className="h-5 w-5 mr-2 text-black" />
+                  Logistics Management
+                </CardTitle>
+                <CardDescription className="text-gray-600">
+                  Tools for managing carriers, shipping rates, and delivery optimization
+                </CardDescription>
+              </CardHeader>
+              <CardContent className="space-y-6">
+                <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
+                  {/* Carrier Performance */}
+                  <div className="bg-gray-50 rounded-lg p-4">
+                    <h4 className="text-black font-semibold mb-3">Carrier Performance</h4>
+                    <div className="space-y-2">
+                      {[
+                        { carrier: 'FedEx Express', rating: 98, orders: 45, avgTime: '2.1 days' },
+                        { carrier: 'UPS Ground', rating: 95, orders: 32, avgTime: '3.2 days' },
+                        { carrier: 'DHL Express', rating: 94, orders: 28, avgTime: '2.8 days' },
+                        { carrier: 'USPS Priority', rating: 89, orders: 15, avgTime: '4.1 days' }
+                      ].map((carrier, index) => (
+                        <div key={index} className="flex items-center justify-between p-2 bg-white rounded">
+                          <div>
+                            <p className="text-black font-medium text-sm">{carrier.carrier}</p>
+                            <p className="text-gray-600 text-xs">{carrier.orders} orders • {carrier.avgTime}</p>
+                          </div>
+                          <div className="text-right">
+                            <p className="text-green-600 font-semibold text-sm">{carrier.rating}%</p>
+                            <div className="w-8 h-1 bg-gray-200 rounded">
+                              <div 
+                                className="h-full bg-green-600 rounded" 
+                                style={{ width: `${carrier.rating}%` }}
+                              />
+                            </div>
+                          </div>
+                        </div>
+                      ))}
+                    </div>
+                  </div>
+
+                  {/* Shipping Zones */}
+                  <div className="bg-gray-50 rounded-lg p-4">
+                    <h4 className="text-black font-semibold mb-3">Shipping Zones</h4>
+                    <div className="space-y-2">
+                      {[
+                        { zone: 'Zone 1 (Local)', rate: '$12.50', time: '1-2 days', volume: 45 },
+                        { zone: 'Zone 2 (Regional)', rate: '$18.75', time: '2-3 days', volume: 32 },
+                        { zone: 'Zone 3 (National)', rate: '$24.99', time: '3-5 days', volume: 28 },
+                        { zone: 'Zone 4 (Express)', rate: '$45.00', time: '1 day', volume: 8 }
+                      ].map((zone, index) => (
+                        <div key={index} className="p-2 bg-white rounded">
+                          <div className="flex justify-between items-start">
+                            <div>
+                              <p className="text-black font-medium text-sm">{zone.zone}</p>
+                              <p className="text-gray-600 text-xs">{zone.time} • {zone.volume} orders</p>
+                            </div>
+                            <p className="text-black font-semibold text-sm">{zone.rate}</p>
+                          </div>
+                        </div>
+                      ))}
+                    </div>
+                  </div>
+
+                  {/* Quick Actions */}
+                  <div className="bg-gray-50 rounded-lg p-4">
+                    <h4 className="text-black font-semibold mb-3">Quick Actions</h4>
+                    <div className="space-y-2">
+                      <Button 
+                        className="w-full bg-black hover:bg-gray-800 text-white justify-start"
+                        onClick={() => {}}
+                      >
+                        <Plus className="h-4 w-4 mr-2" />
+                        Bulk Ship Orders
+                      </Button>
+                      <Button 
+                        variant="outline"
+                        className="w-full border-gray-300 text-black hover:bg-gray-50 justify-start"
+                        onClick={() => {}}
+                      >
+                        <Calculator className="h-4 w-4 mr-2" />
+                        Rate Calculator
+                      </Button>
+                      <Button 
+                        variant="outline"
+                        className="w-full border-gray-300 text-black hover:bg-gray-50 justify-start"
+                        onClick={() => {}}
+                      >
+                        <Calendar className="h-4 w-4 mr-2" />
+                        Schedule Pickup
+                      </Button>
+                      <Button 
+                        variant="outline"
+                        className="w-full border-gray-300 text-black hover:bg-gray-50 justify-start"
+                        onClick={() => {}}
+                      >
+                        <FileText className="h-4 w-4 mr-2" />
+                        Print Labels
+                      </Button>
+                    </div>
+                  </div>
+                </div>
+              </CardContent>
+            </Card>
+          </TabsContent>
+
           {/* Analytics Tab */}
           <TabsContent value="analytics" className="space-y-6">
             <div className="grid grid-cols-1 md:grid-cols-4 gap-6">
