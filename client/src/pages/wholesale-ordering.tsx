@@ -301,6 +301,7 @@ export default function WholesaleOrdering() {
   const [selectedQuoteDetails, setSelectedQuoteDetails] = useState<any>(null);
   const [showGenerateQuoteModal, setShowGenerateQuoteModal] = useState(false);
   const [showBrowseRequestsModal, setShowBrowseRequestsModal] = useState(false);
+  const [showTradeAlertsModal, setShowTradeAlertsModal] = useState(false);
   
   // Trading marketplace states
   const [selectedTradeOffer, setSelectedTradeOffer] = useState<TradeOffer | null>(null);
@@ -2697,7 +2698,11 @@ export default function WholesaleOrdering() {
                     <Search className="h-4 w-4 mr-2" />
                     Browse Requests
                   </Button>
-                  <Button variant="outline" className="border-gray-300 text-black hover:bg-gray-50">
+                  <Button 
+                    variant="outline" 
+                    className="border-gray-300 text-black bg-white"
+                    onClick={() => setShowTradeAlertsModal(true)}
+                  >
                     <Bell className="h-4 w-4 mr-2" />
                     Trade Alerts
                   </Button>
@@ -4781,6 +4786,487 @@ export default function WholesaleOrdering() {
                 >
                   <Bell className="h-4 w-4 mr-2" />
                   Set Alert
+                </Button>
+              </div>
+            </div>
+          </DialogContent>
+        </Dialog>
+      )}
+
+      {/* Trade Alerts Modal */}
+      {showTradeAlertsModal && (
+        <Dialog open={showTradeAlertsModal} onOpenChange={setShowTradeAlertsModal}>
+          <DialogContent className="bg-white border-black text-black max-w-6xl max-h-[90vh] overflow-y-auto">
+            <DialogHeader>
+              <DialogTitle className="flex items-center gap-3 text-black text-2xl">
+                <Bell className="h-8 w-8 text-black" />
+                Trade Alert Management
+              </DialogTitle>
+              <DialogDescription className="text-gray-600 text-lg">
+                Configure and manage your wholesale trade alerts for opportunities, price changes, and market updates
+              </DialogDescription>
+            </DialogHeader>
+            
+            <div className="space-y-6">
+              {/* Alert Overview Stats */}
+              <div className="grid grid-cols-1 md:grid-cols-4 gap-4">
+                <Card className="bg-white border-gray-300">
+                  <CardContent className="p-4">
+                    <div className="flex items-center gap-3">
+                      <div className="p-2 bg-black rounded-lg">
+                        <Bell className="h-4 w-4 text-white" />
+                      </div>
+                      <div>
+                        <p className="text-xl font-bold text-black">12</p>
+                        <p className="text-gray-600 text-sm">Active Alerts</p>
+                      </div>
+                    </div>
+                  </CardContent>
+                </Card>
+                <Card className="bg-white border-gray-300">
+                  <CardContent className="p-4">
+                    <div className="flex items-center gap-3">
+                      <div className="p-2 bg-black rounded-lg">
+                        <TrendingUp className="h-4 w-4 text-white" />
+                      </div>
+                      <div>
+                        <p className="text-xl font-bold text-black">47</p>
+                        <p className="text-gray-600 text-sm">Recent Triggers</p>
+                      </div>
+                    </div>
+                  </CardContent>
+                </Card>
+                <Card className="bg-white border-gray-300">
+                  <CardContent className="p-4">
+                    <div className="flex items-center gap-3">
+                      <div className="p-2 bg-black rounded-lg">
+                        <Target className="h-4 w-4 text-white" />
+                      </div>
+                      <div>
+                        <p className="text-xl font-bold text-black">89%</p>
+                        <p className="text-gray-600 text-sm">Success Rate</p>
+                      </div>
+                    </div>
+                  </CardContent>
+                </Card>
+                <Card className="bg-white border-gray-300">
+                  <CardContent className="p-4">
+                    <div className="flex items-center gap-3">
+                      <div className="p-2 bg-black rounded-lg">
+                        <DollarSign className="h-4 w-4 text-white" />
+                      </div>
+                      <div>
+                        <p className="text-xl font-bold text-black">$2.4M</p>
+                        <p className="text-gray-600 text-sm">Alert Value</p>
+                      </div>
+                    </div>
+                  </CardContent>
+                </Card>
+              </div>
+
+              {/* Create New Alert */}
+              <Card className="bg-gray-50 border-gray-300">
+                <CardHeader>
+                  <CardTitle className="text-black flex items-center gap-2">
+                    <Plus className="h-5 w-5" />
+                    Create New Trade Alert
+                  </CardTitle>
+                </CardHeader>
+                <CardContent>
+                  <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
+                    <div>
+                      <Label className="text-black font-semibold">Alert Type</Label>
+                      <Select>
+                        <SelectTrigger className="bg-white border-black mt-1">
+                          <SelectValue placeholder="Select alert type" />
+                        </SelectTrigger>
+                        <SelectContent className="bg-white border-black">
+                          <SelectItem value="price_drop">Price Drop Alert</SelectItem>
+                          <SelectItem value="new_listing">New Listing Alert</SelectItem>
+                          <SelectItem value="brand_alert">Brand Alert</SelectItem>
+                          <SelectItem value="category_alert">Category Alert</SelectItem>
+                          <SelectItem value="trader_alert">Trader Alert</SelectItem>
+                          <SelectItem value="inventory_alert">Inventory Alert</SelectItem>
+                        </SelectContent>
+                      </Select>
+                    </div>
+                    <div>
+                      <Label className="text-black font-semibold">Product/Brand</Label>
+                      <Input
+                        placeholder="e.g., Chanel, Luxury Handbags"
+                        className="bg-white border-black mt-1"
+                      />
+                    </div>
+                    <div>
+                      <Label className="text-black font-semibold">Price Threshold</Label>
+                      <Input
+                        placeholder="$1,000"
+                        className="bg-white border-black mt-1"
+                      />
+                    </div>
+                  </div>
+                  <div className="grid grid-cols-1 md:grid-cols-2 gap-4 mt-4">
+                    <div>
+                      <Label className="text-black font-semibold">Notification Method</Label>
+                      <div className="flex gap-4 mt-2">
+                        <label className="flex items-center gap-2">
+                          <input type="checkbox" defaultChecked className="rounded" />
+                          <span className="text-gray-600 text-sm">Email</span>
+                        </label>
+                        <label className="flex items-center gap-2">
+                          <input type="checkbox" defaultChecked className="rounded" />
+                          <span className="text-gray-600 text-sm">SMS</span>
+                        </label>
+                        <label className="flex items-center gap-2">
+                          <input type="checkbox" className="rounded" />
+                          <span className="text-gray-600 text-sm">Push</span>
+                        </label>
+                      </div>
+                    </div>
+                    <div className="flex items-end">
+                      <Button className="bg-green-600 text-white">
+                        <Plus className="h-4 w-4 mr-2" />
+                        Create Alert
+                      </Button>
+                    </div>
+                  </div>
+                </CardContent>
+              </Card>
+
+              {/* Active Alerts */}
+              <Card className="bg-white border-gray-300">
+                <CardHeader>
+                  <CardTitle className="text-black flex items-center justify-between">
+                    <div className="flex items-center gap-2">
+                      <Bell className="h-5 w-5" />
+                      Active Alerts (12)
+                    </div>
+                    <div className="flex gap-2">
+                      <Button variant="outline" className="border-black text-black bg-white">
+                        <Filter className="h-4 w-4 mr-2" />
+                        Filter
+                      </Button>
+                      <Button variant="outline" className="border-black text-black bg-white">
+                        <Settings className="h-4 w-4 mr-2" />
+                        Manage All
+                      </Button>
+                    </div>
+                  </CardTitle>
+                </CardHeader>
+                <CardContent>
+                  <div className="space-y-4">
+                    {[
+                      {
+                        id: 'TA-001',
+                        type: 'price_drop',
+                        title: 'Chanel Classic Flap Bag Price Drop',
+                        description: 'Alert when Chanel Classic Flap Bag drops below $4,500',
+                        currentPrice: '$5,200',
+                        targetPrice: '$4,500',
+                        status: 'active',
+                        created: '2024-03-15',
+                        lastTriggered: null,
+                        triggers: 0,
+                        category: 'Luxury Handbags',
+                        brand: 'Chanel'
+                      },
+                      {
+                        id: 'TA-002',
+                        type: 'new_listing',
+                        title: 'New Hermès Birkin Listings',
+                        description: 'Notify when new Hermès Birkin bags are listed',
+                        currentPrice: 'N/A',
+                        targetPrice: 'Any',
+                        status: 'active',
+                        created: '2024-03-14',
+                        lastTriggered: '2024-03-16',
+                        triggers: 3,
+                        category: 'Luxury Handbags',
+                        brand: 'Hermès'
+                      },
+                      {
+                        id: 'TA-003',
+                        type: 'trader_alert',
+                        title: 'Elite Luxury Trader New Offers',
+                        description: 'Alert when Elite Luxury posts new wholesale offers',
+                        currentPrice: 'N/A',
+                        targetPrice: 'N/A',
+                        status: 'active',
+                        created: '2024-03-13',
+                        lastTriggered: '2024-03-15',
+                        triggers: 5,
+                        category: 'All Categories',
+                        brand: 'Multiple'
+                      },
+                      {
+                        id: 'TA-004',
+                        type: 'inventory_alert',
+                        title: 'High-End Shoes Back in Stock',
+                        description: 'Alert when Christian Louboutin or Jimmy Choo shoes are restocked',
+                        currentPrice: 'Variable',
+                        targetPrice: 'N/A',
+                        status: 'paused',
+                        created: '2024-03-12',
+                        lastTriggered: '2024-03-14',
+                        triggers: 2,
+                        category: 'Designer Footwear',
+                        brand: 'Multiple'
+                      },
+                      {
+                        id: 'TA-005',
+                        type: 'brand_alert',
+                        title: 'Bottega Veneta Wholesale Opportunities',
+                        description: 'Monitor all Bottega Veneta wholesale trade opportunities',
+                        currentPrice: 'Variable',
+                        targetPrice: 'Under $2,000',
+                        status: 'active',
+                        created: '2024-03-11',
+                        lastTriggered: '2024-03-16',
+                        triggers: 7,
+                        category: 'All Categories',
+                        brand: 'Bottega Veneta'
+                      }
+                    ].map((alert) => (
+                      <Card key={alert.id} className="bg-gray-50 border-gray-300">
+                        <CardContent className="p-4">
+                          <div className="flex items-start justify-between mb-3">
+                            <div className="flex-1">
+                              <div className="flex items-center gap-3 mb-2">
+                                <h4 className="text-black font-semibold">{alert.title}</h4>
+                                <Badge className={`text-xs ${
+                                  alert.type === 'price_drop' ? 'bg-green-100 text-green-700' :
+                                  alert.type === 'new_listing' ? 'bg-blue-100 text-blue-700' :
+                                  alert.type === 'trader_alert' ? 'bg-purple-100 text-purple-700' :
+                                  alert.type === 'inventory_alert' ? 'bg-orange-100 text-orange-700' :
+                                  'bg-gray-100 text-gray-700'
+                                }`}>
+                                  {alert.type.replace('_', ' ').toUpperCase()}
+                                </Badge>
+                                <Badge className={`text-xs ${
+                                  alert.status === 'active' ? 'bg-green-100 text-green-700' :
+                                  'bg-gray-100 text-gray-700'
+                                }`}>
+                                  {alert.status.toUpperCase()}
+                                </Badge>
+                              </div>
+                              <p className="text-gray-600 text-sm mb-2">{alert.description}</p>
+                              <div className="grid grid-cols-2 md:grid-cols-4 gap-4 text-xs">
+                                <div>
+                                  <span className="text-gray-500">Brand:</span>
+                                  <span className="text-black ml-1">{alert.brand}</span>
+                                </div>
+                                <div>
+                                  <span className="text-gray-500">Category:</span>
+                                  <span className="text-black ml-1">{alert.category}</span>
+                                </div>
+                                <div>
+                                  <span className="text-gray-500">Target Price:</span>
+                                  <span className="text-black ml-1">{alert.targetPrice}</span>
+                                </div>
+                                <div>
+                                  <span className="text-gray-500">Triggers:</span>
+                                  <span className="text-green-600 font-semibold ml-1">{alert.triggers}</span>
+                                </div>
+                              </div>
+                            </div>
+                            <div className="text-right">
+                              <p className="text-gray-600 text-xs">Created</p>
+                              <p className="text-black text-sm font-semibold">{new Date(alert.created).toLocaleDateString()}</p>
+                              {alert.lastTriggered && (
+                                <>
+                                  <p className="text-gray-600 text-xs mt-1">Last Triggered</p>
+                                  <p className="text-green-600 text-sm">{new Date(alert.lastTriggered).toLocaleDateString()}</p>
+                                </>
+                              )}
+                            </div>
+                          </div>
+                          
+                          <div className="flex gap-2">
+                            <Button 
+                              size="sm"
+                              variant="outline"
+                              className="border-black text-black bg-white"
+                              onClick={() => {
+                                toast({
+                                  title: "Alert Details",
+                                  description: `Viewing detailed settings for ${alert.title}`,
+                                });
+                              }}
+                            >
+                              <Eye className="h-4 w-4 mr-1" />
+                              View
+                            </Button>
+                            <Button 
+                              size="sm"
+                              variant="outline"
+                              className="border-gray-300 text-black bg-white"
+                              onClick={() => {
+                                toast({
+                                  title: "Alert Settings",
+                                  description: `Opening settings for ${alert.title}`,
+                                });
+                              }}
+                            >
+                              <Settings className="h-4 w-4 mr-1" />
+                              Edit
+                            </Button>
+                            <Button 
+                              size="sm"
+                              variant="outline"
+                              className={`${
+                                alert.status === 'active' 
+                                  ? 'border-orange-300 text-orange-600 bg-white' 
+                                  : 'border-green-300 text-green-600 bg-white'
+                              }`}
+                              onClick={() => {
+                                toast({
+                                  title: alert.status === 'active' ? "Alert Paused" : "Alert Activated",
+                                  description: `${alert.title} has been ${alert.status === 'active' ? 'paused' : 'activated'}.`,
+                                });
+                              }}
+                            >
+                              {alert.status === 'active' ? (
+                                <>
+                                  <Pause className="h-4 w-4 mr-1" />
+                                  Pause
+                                </>
+                              ) : (
+                                <>
+                                  <Play className="h-4 w-4 mr-1" />
+                                  Activate
+                                </>
+                              )}
+                            </Button>
+                            <Button 
+                              size="sm"
+                              variant="outline"
+                              className="border-red-300 text-red-600 bg-white"
+                              onClick={() => {
+                                toast({
+                                  title: "Alert Deleted",
+                                  description: `${alert.title} has been permanently deleted.`,
+                                  variant: "destructive"
+                                });
+                              }}
+                            >
+                              <Trash className="h-4 w-4" />
+                            </Button>
+                          </div>
+                        </CardContent>
+                      </Card>
+                    ))}
+                  </div>
+                </CardContent>
+              </Card>
+
+              {/* Recent Alert Activity */}
+              <Card className="bg-white border-gray-300">
+                <CardHeader>
+                  <CardTitle className="text-black flex items-center gap-2">
+                    <Activity className="h-5 w-5" />
+                    Recent Alert Activity
+                  </CardTitle>
+                </CardHeader>
+                <CardContent>
+                  <div className="space-y-3">
+                    {[
+                      {
+                        time: '2 hours ago',
+                        type: 'triggered',
+                        message: 'New Hermès Birkin Listings alert triggered - 3 new listings found',
+                        alertId: 'TA-002',
+                        value: '$12,500 - $18,900'
+                      },
+                      {
+                        time: '5 hours ago',
+                        type: 'triggered',
+                        message: 'Bottega Veneta Wholesale Opportunities - New trader offer available',
+                        alertId: 'TA-005',
+                        value: '$1,850'
+                      },
+                      {
+                        time: '1 day ago',
+                        type: 'created',
+                        message: 'New alert created: High-End Shoes Back in Stock',
+                        alertId: 'TA-004',
+                        value: 'N/A'
+                      },
+                      {
+                        time: '2 days ago',
+                        type: 'triggered',
+                        message: 'Elite Luxury Trader New Offers - 2 new wholesale offers posted',
+                        alertId: 'TA-003',
+                        value: '$8,400'
+                      },
+                      {
+                        time: '3 days ago',
+                        type: 'paused',
+                        message: 'Alert paused: High-End Shoes Back in Stock (user action)',
+                        alertId: 'TA-004',
+                        value: 'N/A'
+                      }
+                    ].map((activity, index) => (
+                      <div key={index} className="flex items-center gap-4 p-3 bg-gray-50 rounded-lg">
+                        <div className={`p-2 rounded-full ${
+                          activity.type === 'triggered' ? 'bg-green-100' :
+                          activity.type === 'created' ? 'bg-blue-100' :
+                          'bg-gray-100'
+                        }`}>
+                          {activity.type === 'triggered' ? (
+                            <Bell className="h-4 w-4 text-green-600" />
+                          ) : activity.type === 'created' ? (
+                            <Plus className="h-4 w-4 text-blue-600" />
+                          ) : (
+                            <Pause className="h-4 w-4 text-gray-600" />
+                          )}
+                        </div>
+                        <div className="flex-1">
+                          <p className="text-black text-sm font-medium">{activity.message}</p>
+                          <div className="flex items-center gap-4 text-xs text-gray-600 mt-1">
+                            <span>Alert ID: {activity.alertId}</span>
+                            <span>{activity.time}</span>
+                            {activity.value !== 'N/A' && <span>Value: {activity.value}</span>}
+                          </div>
+                        </div>
+                      </div>
+                    ))}
+                  </div>
+                </CardContent>
+              </Card>
+
+              {/* Action Buttons */}
+              <div className="flex gap-3 pt-6 border-t border-gray-300">
+                <Button
+                  variant="outline"
+                  onClick={() => setShowTradeAlertsModal(false)}
+                  className="flex-1 border-black text-black bg-white"
+                >
+                  Close
+                </Button>
+                <Button
+                  variant="outline"
+                  className="border-black text-black bg-white"
+                  onClick={() => {
+                    toast({
+                      title: "Alert Settings Exported",
+                      description: "Your alert configuration has been exported to CSV.",
+                    });
+                  }}
+                >
+                  <Download className="h-4 w-4 mr-2" />
+                  Export Settings
+                </Button>
+                <Button
+                  className="bg-black text-white"
+                  onClick={() => {
+                    toast({
+                      title: "Global Alert Settings",
+                      description: "Opening advanced alert configuration panel.",
+                    });
+                  }}
+                >
+                  <Settings className="h-4 w-4 mr-2" />
+                  Advanced Settings
                 </Button>
               </div>
             </div>
