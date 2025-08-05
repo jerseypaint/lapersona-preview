@@ -300,6 +300,7 @@ export default function WholesaleOrdering() {
   const [showQuoteDetailsModal, setShowQuoteDetailsModal] = useState(false);
   const [selectedQuoteDetails, setSelectedQuoteDetails] = useState<any>(null);
   const [showGenerateQuoteModal, setShowGenerateQuoteModal] = useState(false);
+  const [showBrowseRequestsModal, setShowBrowseRequestsModal] = useState(false);
   
   // Trading marketplace states
   const [selectedTradeOffer, setSelectedTradeOffer] = useState<TradeOffer | null>(null);
@@ -2688,7 +2689,11 @@ export default function WholesaleOrdering() {
                     <Plus className="h-4 w-4 mr-2" />
                     Create Trade Offer
                   </Button>
-                  <Button variant="outline" className="border-gray-300 text-black hover:bg-gray-50">
+                  <Button 
+                    variant="outline" 
+                    className="border-gray-300 text-black bg-white"
+                    onClick={() => setShowBrowseRequestsModal(true)}
+                  >
                     <Search className="h-4 w-4 mr-2" />
                     Browse Requests
                   </Button>
@@ -4321,6 +4326,461 @@ export default function WholesaleOrdering() {
                 >
                   <CheckCircle className="h-4 w-4 mr-2" />
                   Generate & Send Quote
+                </Button>
+              </div>
+            </div>
+          </DialogContent>
+        </Dialog>
+      )}
+
+      {/* Browse Requests Modal */}
+      {showBrowseRequestsModal && (
+        <Dialog open={showBrowseRequestsModal} onOpenChange={setShowBrowseRequestsModal}>
+          <DialogContent className="bg-white border-black text-black max-w-7xl max-h-[90vh] overflow-y-auto">
+            <DialogHeader>
+              <DialogTitle className="flex items-center gap-3 text-black text-2xl">
+                <Search className="h-8 w-8 text-black" />
+                Browse Trade Requests
+              </DialogTitle>
+              <DialogDescription className="text-gray-600 text-lg">
+                Discover wholesale trade requests from verified buyers looking for specific products
+              </DialogDescription>
+            </DialogHeader>
+            
+            <div className="space-y-6">
+              {/* Search and Filters */}
+              <Card className="bg-gray-50 border-gray-300">
+                <CardContent className="p-6">
+                  <div className="grid grid-cols-1 md:grid-cols-4 gap-4">
+                    <div className="md:col-span-2">
+                      <Label className="text-black font-semibold">Search Requests</Label>
+                      <div className="relative mt-1">
+                        <Search className="absolute left-3 top-1/2 transform -translate-y-1/2 text-gray-400 h-4 w-4" />
+                        <Input
+                          placeholder="Search by product, brand, or request type..."
+                          className="pl-10 bg-white border-black"
+                        />
+                      </div>
+                    </div>
+                    <div>
+                      <Label className="text-black font-semibold">Request Type</Label>
+                      <Select>
+                        <SelectTrigger className="bg-white border-black mt-1">
+                          <SelectValue placeholder="All Types" />
+                        </SelectTrigger>
+                        <SelectContent className="bg-white border-black">
+                          <SelectItem value="all">All Requests</SelectItem>
+                          <SelectItem value="urgent">Urgent Requests</SelectItem>
+                          <SelectItem value="bulk">Bulk Orders</SelectItem>
+                          <SelectItem value="seasonal">Seasonal Items</SelectItem>
+                          <SelectItem value="luxury">Luxury Products</SelectItem>
+                          <SelectItem value="discontinued">Discontinued Items</SelectItem>
+                        </SelectContent>
+                      </Select>
+                    </div>
+                    <div>
+                      <Label className="text-black font-semibold">Budget Range</Label>
+                      <Select>
+                        <SelectTrigger className="bg-white border-black mt-1">
+                          <SelectValue placeholder="Any Budget" />
+                        </SelectTrigger>
+                        <SelectContent className="bg-white border-black">
+                          <SelectItem value="all">Any Budget</SelectItem>
+                          <SelectItem value="under_5k">Under $5,000</SelectItem>
+                          <SelectItem value="5k_25k">$5,000 - $25,000</SelectItem>
+                          <SelectItem value="25k_100k">$25,000 - $100,000</SelectItem>
+                          <SelectItem value="over_100k">Over $100,000</SelectItem>
+                        </SelectContent>
+                      </Select>
+                    </div>
+                  </div>
+                  <div className="grid grid-cols-1 md:grid-cols-3 gap-4 mt-4">
+                    <div>
+                      <Label className="text-black font-semibold">Location</Label>
+                      <Select>
+                        <SelectTrigger className="bg-white border-black mt-1">
+                          <SelectValue placeholder="All Locations" />
+                        </SelectTrigger>
+                        <SelectContent className="bg-white border-black">
+                          <SelectItem value="all">All Locations</SelectItem>
+                          <SelectItem value="us">United States</SelectItem>
+                          <SelectItem value="ca">Canada</SelectItem>
+                          <SelectItem value="eu">Europe</SelectItem>
+                          <SelectItem value="asia">Asia Pacific</SelectItem>
+                        </SelectContent>
+                      </Select>
+                    </div>
+                    <div>
+                      <Label className="text-black font-semibold">Urgency</Label>
+                      <Select>
+                        <SelectTrigger className="bg-white border-black mt-1">
+                          <SelectValue placeholder="Any Urgency" />
+                        </SelectTrigger>
+                        <SelectContent className="bg-white border-black">
+                          <SelectItem value="all">Any Urgency</SelectItem>
+                          <SelectItem value="asap">ASAP (1-3 days)</SelectItem>
+                          <SelectItem value="urgent">Urgent (1 week)</SelectItem>
+                          <SelectItem value="normal">Normal (2-4 weeks)</SelectItem>
+                          <SelectItem value="flexible">Flexible Timeline</SelectItem>
+                        </SelectContent>
+                      </Select>
+                    </div>
+                    <div>
+                      <Label className="text-black font-semibold">Sort By</Label>
+                      <Select>
+                        <SelectTrigger className="bg-white border-black mt-1">
+                          <SelectValue placeholder="Latest First" />
+                        </SelectTrigger>
+                        <SelectContent className="bg-white border-black">
+                          <SelectItem value="latest">Latest First</SelectItem>
+                          <SelectItem value="budget_high">Highest Budget</SelectItem>
+                          <SelectItem value="urgent">Most Urgent</SelectItem>
+                          <SelectItem value="rating">Best Buyer Rating</SelectItem>
+                        </SelectContent>
+                      </Select>
+                    </div>
+                  </div>
+                </CardContent>
+              </Card>
+
+              {/* Request Stats */}
+              <div className="grid grid-cols-1 md:grid-cols-4 gap-4">
+                <Card className="bg-white border-gray-300">
+                  <CardContent className="p-4">
+                    <div className="flex items-center gap-3">
+                      <div className="p-2 bg-black rounded-lg">
+                        <Search className="h-4 w-4 text-white" />
+                      </div>
+                      <div>
+                        <p className="text-xl font-bold text-black">247</p>
+                        <p className="text-gray-600 text-sm">Active Requests</p>
+                      </div>
+                    </div>
+                  </CardContent>
+                </Card>
+                <Card className="bg-white border-gray-300">
+                  <CardContent className="p-4">
+                    <div className="flex items-center gap-3">
+                      <div className="p-2 bg-black rounded-lg">
+                        <DollarSign className="h-4 w-4 text-white" />
+                      </div>
+                      <div>
+                        <p className="text-xl font-bold text-black">$2.8M</p>
+                        <p className="text-gray-600 text-sm">Total Value</p>
+                      </div>
+                    </div>
+                  </CardContent>
+                </Card>
+                <Card className="bg-white border-gray-300">
+                  <CardContent className="p-4">
+                    <div className="flex items-center gap-3">
+                      <div className="p-2 bg-black rounded-lg">
+                        <Clock className="h-4 w-4 text-white" />
+                      </div>
+                      <div>
+                        <p className="text-xl font-bold text-black">32</p>
+                        <p className="text-gray-600 text-sm">Urgent Requests</p>
+                      </div>
+                    </div>
+                  </CardContent>
+                </Card>
+                <Card className="bg-white border-gray-300">
+                  <CardContent className="p-4">
+                    <div className="flex items-center gap-3">
+                      <div className="p-2 bg-black rounded-lg">
+                        <TrendingUp className="h-4 w-4 text-white" />
+                      </div>
+                      <div>
+                        <p className="text-xl font-bold text-black">89%</p>
+                        <p className="text-gray-600 text-sm">Match Rate</p>
+                      </div>
+                    </div>
+                  </CardContent>
+                </Card>
+              </div>
+
+              {/* Trade Requests Grid */}
+              <div className="grid grid-cols-1 lg:grid-cols-2 gap-6">
+                {[
+                  {
+                    id: 'TR-2024-001',
+                    buyerName: 'Metro Fashion Collective',
+                    buyerType: 'retail_chain',
+                    buyerRating: 4.8,
+                    buyerVerified: true,
+                    requestTitle: 'Urgent: Designer Evening Dresses for Spring Collection',
+                    description: 'Looking for 200+ high-end evening dresses from premium designers for our spring collection launch. Need variety in sizes 2-16, prefer European designers.',
+                    productCategory: 'Dresses',
+                    brandPreferences: ['Valentino', 'Dior', 'Chanel', 'Giorgio Armani'],
+                    budget: 125000,
+                    quantity: 200,
+                    urgency: 'urgent',
+                    timeline: '7 days',
+                    location: 'New York, NY',
+                    specifications: {
+                      sizes: '2-16',
+                      colors: 'Black, Navy, Burgundy, Emerald',
+                      occasion: 'Evening/Formal',
+                      season: 'Spring 2024'
+                    },
+                    requirements: [
+                      'Authentic designer pieces only',
+                      'Original tags and packaging',
+                      'Certificates of authenticity',
+                      'Wholesale pricing required'
+                    ],
+                    postedDate: '2024-03-15',
+                    responses: 12,
+                    status: 'active'
+                  },
+                  {
+                    id: 'TR-2024-002',
+                    buyerName: 'Luxury Boutique Partners',
+                    buyerType: 'boutique_network',
+                    buyerRating: 4.9,
+                    buyerVerified: true,
+                    requestTitle: 'Premium Handbag Collection for Multiple Locations',
+                    description: 'Seeking luxury handbags for our 15 boutique locations. Focus on Italian leather goods and contemporary designers. Flexible on brands but quality is paramount.',
+                    productCategory: 'Handbags',
+                    brandPreferences: ['Bottega Veneta', 'Celine', 'Loewe', 'Jacquemus'],
+                    budget: 85000,
+                    quantity: 150,
+                    urgency: 'normal',
+                    timeline: '3 weeks',
+                    location: 'Los Angeles, CA',
+                    specifications: {
+                      materials: 'Genuine leather preferred',
+                      styles: 'Totes, crossbody, clutches',
+                      colors: 'Neutral tones, black, brown',
+                      price_range: '$300-$800 retail'
+                    },
+                    requirements: [
+                      'Bulk discount expected',
+                      'Flexible payment terms',
+                      'Drop shipping available',
+                      'Returns policy required'
+                    ],
+                    postedDate: '2024-03-14',
+                    responses: 8,
+                    status: 'active'
+                  },
+                  {
+                    id: 'TR-2024-003',
+                    buyerName: 'Fashion Forward Inc',
+                    buyerType: 'department_store',
+                    buyerRating: 4.7,
+                    buyerVerified: true,
+                    requestTitle: 'Seasonal Footwear Collection - High Volume Order',
+                    description: 'Department store chain seeking diverse footwear collection for upcoming season. Need 500+ pairs across multiple categories and price points.',
+                    productCategory: 'Footwear',
+                    brandPreferences: ['Jimmy Choo', 'Manolo Blahnik', 'Christian Louboutin', 'Stuart Weitzman'],
+                    budget: 200000,
+                    quantity: 500,
+                    urgency: 'normal',
+                    timeline: '4 weeks',
+                    location: 'Chicago, IL',
+                    specifications: {
+                      types: 'Heels, flats, boots, sneakers',
+                      sizes: '5-11 full size range',
+                      seasons: 'Spring/Summer transition',
+                      demographics: 'Women 25-55'
+                    },
+                    requirements: [
+                      'Volume pricing essential',
+                      'Staged delivery acceptable',
+                      'Marketing support preferred',
+                      'Exclusive territory rights'
+                    ],
+                    postedDate: '2024-03-13',
+                    responses: 15,
+                    status: 'active'
+                  },
+                  {
+                    id: 'TR-2024-004',
+                    buyerName: 'Elite Fashion Group',
+                    buyerType: 'luxury_retailer',
+                    buyerRating: 5.0,
+                    buyerVerified: true,
+                    requestTitle: 'Exclusive Designer Accessories Package',
+                    description: 'High-end retailer seeking exclusive designer accessories for VIP clientele. Looking for limited edition and rare pieces with authentication.',
+                    productCategory: 'Accessories',
+                    brandPreferences: ['Hermès', 'Cartier', 'Van Cleef & Arpels', 'Bulgari'],
+                    budget: 350000,
+                    quantity: 75,
+                    urgency: 'flexible',
+                    timeline: '6 weeks',
+                    location: 'Miami, FL',
+                    specifications: {
+                      types: 'Jewelry, watches, scarves, belts',
+                      authenticity: 'Certificates required',
+                      condition: 'New or like-new only',
+                      exclusivity: 'Limited or special editions preferred'
+                    },
+                    requirements: [
+                      'Authentication guarantees',
+                      'Insurance coverage',
+                      'White glove delivery',
+                      'Consignment options available'
+                    ],
+                    postedDate: '2024-03-12',
+                    responses: 6,
+                    status: 'active'
+                  }
+                ].map((request) => (
+                  <Card key={request.id} className="bg-white border-gray-300 shadow-sm">
+                    <CardContent className="p-6">
+                      {/* Request Header */}
+                      <div className="flex items-start justify-between mb-4">
+                        <div className="flex items-center gap-3">
+                          <Avatar className="h-12 w-12">
+                            <AvatarFallback className="bg-black text-white">
+                              {request.buyerName.slice(0, 2)}
+                            </AvatarFallback>
+                          </Avatar>
+                          <div>
+                            <div className="flex items-center gap-2">
+                              <h4 className="text-black font-semibold">{request.buyerName}</h4>
+                              {request.buyerVerified && (
+                                <Shield className="h-4 w-4 text-green-600" />
+                              )}
+                            </div>
+                            <div className="flex items-center gap-2">
+                              <p className="text-gray-600 text-sm capitalize">
+                                {request.buyerType.replace('_', ' ')}
+                              </p>
+                              <div className="flex items-center gap-1">
+                                <Star className="h-3 w-3 text-yellow-500 fill-current" />
+                                <span className="text-gray-600 text-sm">{request.buyerRating}</span>
+                              </div>
+                            </div>
+                          </div>
+                        </div>
+                        <div className="flex flex-col items-end gap-1">
+                          <Badge className={`text-xs ${
+                            request.urgency === 'urgent' ? 'bg-red-100 text-red-700' :
+                            request.urgency === 'asap' ? 'bg-orange-100 text-orange-700' :
+                            'bg-gray-100 text-gray-700'
+                          }`}>
+                            {request.urgency.toUpperCase()}
+                          </Badge>
+                          <span className="text-gray-500 text-xs">{request.timeline}</span>
+                        </div>
+                      </div>
+
+                      {/* Request Title and Description */}
+                      <div className="mb-4">
+                        <h3 className="text-black font-semibold text-lg mb-2">{request.requestTitle}</h3>
+                        <p className="text-gray-600 text-sm line-clamp-3">{request.description}</p>
+                      </div>
+
+                      {/* Budget and Quantity */}
+                      <div className="grid grid-cols-2 gap-4 mb-4">
+                        <div className="bg-gray-50 rounded-lg p-3">
+                          <p className="text-gray-600 text-sm">Total Budget</p>
+                          <p className="text-green-600 font-bold text-xl">${request.budget.toLocaleString()}</p>
+                        </div>
+                        <div className="bg-gray-50 rounded-lg p-3">
+                          <p className="text-gray-600 text-sm">Quantity Needed</p>
+                          <p className="text-black font-bold text-xl">{request.quantity} items</p>
+                        </div>
+                      </div>
+
+                      {/* Brand Preferences */}
+                      <div className="mb-4">
+                        <p className="text-gray-600 text-sm mb-2">Preferred Brands</p>
+                        <div className="flex flex-wrap gap-2">
+                          {request.brandPreferences.slice(0, 3).map((brand, index) => (
+                            <Badge key={index} variant="secondary" className="bg-gray-100 text-gray-700 text-xs">
+                              {brand}
+                            </Badge>
+                          ))}
+                          {request.brandPreferences.length > 3 && (
+                            <Badge variant="secondary" className="bg-gray-100 text-gray-700 text-xs">
+                              +{request.brandPreferences.length - 3} more
+                            </Badge>
+                          )}
+                        </div>
+                      </div>
+
+                      {/* Location and Responses */}
+                      <div className="flex items-center justify-between mb-4 text-sm">
+                        <div className="flex items-center gap-1">
+                          <MapPin className="h-4 w-4 text-gray-400" />
+                          <span className="text-gray-600">{request.location}</span>
+                        </div>
+                        <div className="flex items-center gap-1">
+                          <Mail className="h-4 w-4 text-gray-400" />
+                          <span className="text-gray-600">{request.responses} responses</span>
+                        </div>
+                      </div>
+
+                      {/* Action Buttons */}
+                      <div className="flex gap-2">
+                        <Button 
+                          className="flex-1 bg-green-600 text-white"
+                          onClick={() => {
+                            toast({
+                              title: "Response Submitted",
+                              description: `Your response to ${request.buyerName} has been sent. They'll review and contact you if interested.`,
+                            });
+                          }}
+                        >
+                          <Send className="h-4 w-4 mr-2" />
+                          Submit Response
+                        </Button>
+                        <Button 
+                          variant="outline"
+                          className="border-black text-black bg-white"
+                          onClick={() => {
+                            toast({
+                              title: "Request Details",
+                              description: "Opening detailed request information...",
+                            });
+                          }}
+                        >
+                          <Eye className="h-4 w-4 mr-2" />
+                          View Details
+                        </Button>
+                        <Button 
+                          size="sm"
+                          variant="outline"
+                          className="border-gray-300 text-black bg-white"
+                        >
+                          <Heart className="h-4 w-4" />
+                        </Button>
+                      </div>
+                    </CardContent>
+                  </Card>
+                ))}
+              </div>
+
+              {/* Action Buttons */}
+              <div className="flex gap-3 pt-6 border-t border-gray-300">
+                <Button
+                  variant="outline"
+                  onClick={() => setShowBrowseRequestsModal(false)}
+                  className="flex-1 border-black text-black bg-white"
+                >
+                  Close
+                </Button>
+                <Button
+                  variant="outline"
+                  className="border-black text-black bg-white"
+                >
+                  <Filter className="h-4 w-4 mr-2" />
+                  Advanced Filters
+                </Button>
+                <Button
+                  className="bg-black text-white"
+                  onClick={() => {
+                    toast({
+                      title: "Alert Set",
+                      description: "You'll be notified when new requests match your criteria.",
+                    });
+                  }}
+                >
+                  <Bell className="h-4 w-4 mr-2" />
+                  Set Alert
                 </Button>
               </div>
             </div>
