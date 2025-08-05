@@ -1273,25 +1273,13 @@ export default function LiveStreams() {
 
   // Enhanced Stream Card Component
   const EnhancedStreamCard = ({ stream, index }: { stream: EnhancedLiveStream; index: number }) => {
-    const [isHovered, setIsHovered] = useState(false);
-    const [showPreview, setShowPreview] = useState(false);
     const isFavorited = favoriteStreams.includes(stream.id);
     const isSubscribed = subscribedStreams.includes(stream.id);
     const isFollowing = userProfile.following.includes(stream.streamer.id);
 
     return (
       <Card 
-        className={`group overflow-hidden cursor-pointer transition-all duration-500 transform ${
-          isHovered ? 'scale-105 shadow-2xl border-black' : 'hover:shadow-lg border-gray-200'
-        } bg-white border-2`}
-        onMouseEnter={() => {
-          setIsHovered(true);
-          setTimeout(() => setShowPreview(true), 500);
-        }}
-        onMouseLeave={() => {
-          setIsHovered(false);
-          setShowPreview(false);
-        }}
+        className="group overflow-hidden cursor-pointer bg-white border-2 border-gray-200"
         onClick={() => handleJoinStream(stream)}
       >
         {/* Thumbnail with overlay */}
@@ -1335,22 +1323,10 @@ export default function LiveStreams() {
 
           {/* Play button overlay */}
           <div className="absolute inset-0 flex items-center justify-center">
-            <div className={`bg-black rounded-full p-4 transform transition-all duration-300 ${
-              isHovered ? 'scale-110' : 'scale-100'
-            }`}>
+            <div className="bg-black rounded-full p-4">
               <Play className="w-8 h-8 text-white fill-current" />
             </div>
           </div>
-
-          {/* Preview overlay */}
-          {showPreview && stream.status === 'live' && (
-            <div className="absolute inset-0 bg-black/50 flex items-center justify-center">
-              <div className="text-white text-center">
-                <div className="text-lg font-bold mb-2">Live Preview</div>
-                <div className="text-sm">Click to join stream</div>
-              </div>
-            </div>
-          )}
         </div>
 
         {/* Content */}
@@ -1524,21 +1500,7 @@ export default function LiveStreams() {
           </div>
         </div>
 
-        {/* Hover overlay with bonus info */}
-        {isHovered && (
-          <div className="absolute inset-0 bg-gradient-to-t from-black/80 via-transparent to-transparent flex items-end p-4 transition-opacity duration-300 pointer-events-none">
-            <div className="w-full text-white">
-              <div className="flex items-center justify-between mb-2">
-                <Badge className="bg-red-600 text-white font-bold">
-                  <Radio className="w-3 h-3 mr-1" />
-                  LIVE NOW
-                </Badge>
-                <div className="text-sm">{stream.viewers.current.toLocaleString()} viewers</div>
-              </div>
-              <p className="text-sm line-clamp-2">{stream.extendedDescription}</p>
-            </div>
-          </div>
-        )}
+
       </Card>
     );
   };
