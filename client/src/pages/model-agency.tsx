@@ -1251,29 +1251,29 @@ export default function ModelAgency() {
 
           {/* Marketplace Tab */}
           <TabsContent value="marketplace" className="space-y-6">
-            <Card className="bg-gradient-to-r from-emerald-900/50 to-teal-900/50 border-emerald-500/30">
+            <Card className="bg-white border-black">
               <CardHeader>
-                <CardTitle className="text-white flex items-center text-2xl">
-                  <DollarSign className="h-8 w-8 mr-3 text-emerald-400" />
+                <CardTitle className="text-black flex items-center text-2xl">
+                  <DollarSign className="h-8 w-8 mr-3 text-black" />
                   Talent Marketplace
                 </CardTitle>
-                <CardDescription className="text-emerald-200 text-lg">
+                <CardDescription className="text-gray-600 text-lg">
                   Advanced booking and revenue optimization platform
                 </CardDescription>
               </CardHeader>
               <CardContent className="space-y-6">
                 <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
-                  <div className="bg-black/30 rounded-lg p-4 text-center">
-                    <div className="text-3xl font-bold text-emerald-400">$847K</div>
-                    <div className="text-emerald-300 text-sm">Avg Monthly Revenue</div>
+                  <div className="bg-white border border-black rounded-lg p-4 text-center">
+                    <div className="text-3xl font-bold text-black">$847K</div>
+                    <div className="text-gray-600 text-sm">Avg Monthly Revenue</div>
                   </div>
-                  <div className="bg-black/30 rounded-lg p-4 text-center">
-                    <div className="text-3xl font-bold text-blue-400">92%</div>
-                    <div className="text-emerald-300 text-sm">Booking Success Rate</div>
+                  <div className="bg-white border border-black rounded-lg p-4 text-center">
+                    <div className="text-3xl font-bold text-black">92%</div>
+                    <div className="text-gray-600 text-sm">Booking Success Rate</div>
                   </div>
-                  <div className="bg-black/30 rounded-lg p-4 text-center">
-                    <div className="text-3xl font-bold text-purple-400">4.8</div>
-                    <div className="text-emerald-300 text-sm">Average Rating</div>
+                  <div className="bg-white border border-black rounded-lg p-4 text-center">
+                    <div className="text-3xl font-bold text-black">4.8</div>
+                    <div className="text-gray-600 text-sm">Average Rating</div>
                   </div>
                 </div>
               </CardContent>
