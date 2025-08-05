@@ -780,23 +780,155 @@ export default function FashionEducation() {
 
   const handleStartModule = (moduleId: string) => {
     setActiveModule(moduleId);
-    const module = brandCreationModules.find(m => m.id === moduleId);
+    const brandModule = brandCreationModules.find(m => m.id === moduleId);
+    const designModule = designFundamentalsModules.find(m => m.id === moduleId);
+    const module = brandModule || designModule;
+    
     if (module) {
       toast({
         title: "Module Started",
         description: `Starting ${module.title}. Estimated time: ${module.duration} minutes`,
       });
+      
+      // Simulate module start with progress tracking
+      setTimeout(() => {
+        toast({
+          title: "Module In Progress",
+          description: `You're making great progress! Continue with the interactive exercises.`,
+        });
+      }, 3000);
     }
   };
 
   const handleCompleteModule = (moduleId: string) => {
-    const module = brandCreationModules.find(m => m.id === moduleId);
+    const brandModule = brandCreationModules.find(m => m.id === moduleId);
+    const designModule = designFundamentalsModules.find(m => m.id === moduleId);
+    const module = brandModule || designModule;
+    
     if (module) {
       toast({
         title: "Module Completed!",
         description: `Congratulations! You earned ${module.xpReward} XP`,
       });
     }
+  };
+
+  const handleLaunchTool = (toolId: string) => {
+    const tool = designToolsSimulations.find(t => t.id === toolId);
+    if (tool) {
+      toast({
+        title: `Launching ${tool.title}`,
+        description: `Opening virtual ${tool.category.toLowerCase()} environment...`,
+      });
+      
+      // Simulate tool loading
+      setTimeout(() => {
+        toast({
+          title: "Tool Ready",
+          description: `${tool.title} is now ready for your creative session!`,
+        });
+      }, 2000);
+    }
+  };
+
+  const handleJoinChallenge = (challengeId: string) => {
+    const challenge = designMasteryChallenges.find(c => c.id === challengeId);
+    if (challenge) {
+      if (challenge.status === 'active') {
+        toast({
+          title: "Challenge Joined!",
+          description: `You're now participating in ${challenge.title}. Time limit: ${challenge.timeLimit}`,
+        });
+        
+        setTimeout(() => {
+          toast({
+            title: "Challenge Started",
+            description: `Timer started! Show us your creativity and skills.`,
+          });
+        }, 1500);
+      } else if (challenge.status === 'starting-soon') {
+        toast({
+          title: "Registered Successfully",
+          description: `You're registered for ${challenge.title}. We'll notify you when it starts!`,
+        });
+      }
+    }
+  };
+
+  const handlePlayGame = (gameId: string) => {
+    const brandGame = interactiveLearningGames.find(g => g.id === gameId);
+    if (brandGame) {
+      toast({
+        title: `Starting ${brandGame.title}`,
+        description: `Loading ${brandGame.category} game environment...`,
+      });
+      
+      setTimeout(() => {
+        toast({
+          title: "Game Ready!",
+          description: `Time to show your skills! Estimated playtime: ${brandGame.duration}`,
+        });
+      }, 1500);
+    }
+  };
+
+  const handleEnrollCourse = (courseId: string) => {
+    const course = courses.find(c => c.id === courseId);
+    if (course) {
+      toast({
+        title: "Course Enrolled!",
+        description: `You're now enrolled in ${course.title}. Start learning immediately!`,
+      });
+    }
+  };
+
+  const handleCertificateDownload = (certificateId: string) => {
+    toast({
+      title: "Certificate Downloaded",
+      description: "Your professional certificate has been saved to your downloads folder.",
+    });
+  };
+
+  const handleCertificateShare = (certificateId: string) => {
+    toast({
+      title: "Certificate Shared",
+      description: "Certificate link copied to clipboard! Share your achievement with the world.",
+    });
+  };
+
+  const handleViewDetails = (itemId: string, type: 'course' | 'module' | 'tool' | 'challenge') => {
+    let title = '';
+    let description = '';
+    
+    switch (type) {
+      case 'course':
+        const course = courses.find(c => c.id === itemId);
+        title = course ? `${course.title} Details` : 'Course Details';
+        description = 'Opening detailed course information with curriculum and reviews...';
+        break;
+      case 'module':
+        const brandModule = brandCreationModules.find(m => m.id === itemId);
+        const designModule = designFundamentalsModules.find(m => m.id === itemId);
+        const module = brandModule || designModule;
+        title = module ? `${module.title} Details` : 'Module Details';
+        description = 'Viewing comprehensive module information, prerequisites, and learning outcomes...';
+        break;
+      case 'tool':
+        const tool = designToolsSimulations.find(t => t.id === itemId);
+        title = tool ? `${tool.title} Info` : 'Tool Information';
+        description = 'Loading tool specifications, requirements, and usage guidelines...';
+        break;
+      case 'challenge':
+        const challenge = designMasteryChallenges.find(c => c.id === itemId);
+        title = challenge ? `${challenge.title} Rules` : 'Challenge Rules';
+        description = 'Displaying challenge rules, judging criteria, and prize details...';
+        break;
+    }
+    
+    toast({
+      title,
+      description,
+    });
   };
 
   // Mock learning categories
@@ -1623,6 +1755,7 @@ export default function FashionEducation() {
                               size="sm" 
                               variant="outline" 
                               className="border-gray-600"
+                              onClick={() => handleViewDetails(module.id, 'module')}
                             >
                               <Info className="h-4 w-4" />
                             </Button>
@@ -1699,7 +1832,11 @@ export default function FashionEducation() {
                               }`}>
                                 {tool.difficulty}
                               </Badge>
-                              <Button size="sm" className="bg-blue-600 hover:bg-blue-700 text-xs h-6">
+                              <Button 
+                                size="sm" 
+                                className="bg-blue-600 hover:bg-blue-700 text-xs h-6"
+                                onClick={() => handleLaunchTool(tool.id)}
+                              >
                                 <Play className="h-3 w-3 mr-1" />
                                 Launch
                               </Button>
@@ -1788,6 +1925,7 @@ export default function FashionEducation() {
                                   'bg-gray-600 hover:bg-gray-700'
                                 }`}
                                 disabled={challenge.status === 'upcoming'}
+                                onClick={() => handleJoinChallenge(challenge.id)}
                               >
                                 {challenge.status === 'active' ? 'Join Now' :
                                  challenge.status === 'starting-soon' ? 'Register' : 'Coming Soon'}
@@ -2662,7 +2800,15 @@ export default function FashionEducation() {
                         <p className="text-gray-400 text-xs mb-2">{rec.description}</p>
                         <div className="flex items-center justify-between">
                           <span className="text-gray-500 text-xs">{rec.timeEstimate}</span>
-                          <Button size="sm" variant="outline" className="h-6 px-2 text-xs border-gray-600">
+                          <Button 
+                            size="sm" 
+                            variant="outline" 
+                            className="h-6 px-2 text-xs border-gray-600"
+                            onClick={() => toast({
+                              title: "Recommendation Started",
+                              description: `Starting: ${rec.title}`,
+                            })}
+                          >
                             Start
                           </Button>
                         </div>
@@ -2772,7 +2918,12 @@ export default function FashionEducation() {
                               <Download className="h-3 w-3 mr-1" />
                               Download
                             </Button>
-                            <Button size="sm" variant="outline" className="border-gray-600 text-xs">
+                            <Button 
+                              size="sm" 
+                              variant="outline" 
+                              className="border-gray-600 text-xs"
+                              onClick={() => handleCertificateShare(certificate.id)}
+                            >
                               <Share className="h-3 w-3 mr-1" />
                               Share
                             </Button>
@@ -2884,15 +3035,38 @@ export default function FashionEducation() {
                     <Separator className="border-gray-700" />
 
                     <div className="space-y-3">
-                      <Button variant="outline" className="w-full border-gray-600">
+                      <Button 
+                        variant="outline" 
+                        className="w-full border-gray-600"
+                        onClick={() => toast({
+                          title: "Data Export Started",
+                          description: "Your learning data export will be sent to your email within 24 hours.",
+                        })}
+                      >
                         <Download className="h-4 w-4 mr-2" />
                         Export Learning Data
                       </Button>
-                      <Button variant="outline" className="w-full border-gray-600">
+                      <Button 
+                        variant="outline" 
+                        className="w-full border-gray-600"
+                        onClick={() => toast({
+                          title: "Progress Reset Confirmation",
+                          description: "This action cannot be undone. Are you sure you want to reset all progress?",
+                          variant: "destructive"
+                        })}
+                      >
                         <Trash2 className="h-4 w-4 mr-2" />
                         Reset Progress
                       </Button>
-                      <Button variant="destructive" className="w-full">
+                      <Button 
+                        variant="destructive" 
+                        className="w-full"
+                        onClick={() => toast({
+                          title: "Account Deletion Warning",
+                          description: "Please contact support to delete your account. This action is irreversible.",
+                          variant: "destructive"
+                        })}
+                      >
                         <AlertTriangle className="h-4 w-4 mr-2" />
                         Delete Account
                       </Button>
