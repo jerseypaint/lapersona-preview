@@ -20,7 +20,7 @@ import {
   Share, Bookmark, MessageCircle, ThumbsUp, Calendar, Timer, Activity,
   Coffee, Headphones, Monitor, Smartphone, Tablet, Mouse, Keyboard, Mic,
   Volume2, Bell, AlertCircle, Info, HelpCircle, Plus, Minus, Edit, Copy,
-  Trash2
+  Trash2, AlertTriangle
 } from 'lucide-react';
 import { SiInstagram, SiTiktok, SiYoutube, SiLinkedin, SiFacebook } from "react-icons/si";
 
@@ -439,12 +439,342 @@ export default function FashionEducation() {
     }
   ];
 
-  // Check if URL has brand-creation category
+  // Design Fundamentals Advanced Modules
+  const designFundamentalsModules = [
+    {
+      id: '1',
+      title: 'Fashion Sketching & Illustration Mastery',
+      description: 'Advanced fashion figure drawing with digital tools and traditional techniques',
+      type: 'creative',
+      duration: 95,
+      difficulty: 'Intermediate',
+      completed: true,
+      locked: false,
+      icon: PenTool,
+      features: [
+        'Fashion Croquis Techniques',
+        'Digital Illustration Tools',
+        'Fabric Rendering Methods',
+        'Technical Flat Drawing',
+        'Fashion Poses & Proportions'
+      ],
+      tools: ['Procreate', 'Adobe Illustrator', 'Fashion Design Templates', 'Drawing Tablets'],
+      outcomes: ['Create professional fashion sketches', 'Master digital illustration', 'Develop personal style'],
+      xpReward: 350,
+      certificate: true,
+      projects: [
+        'Design a complete seasonal collection sketch portfolio',
+        'Create technical flats for manufacturing',
+        'Develop signature illustration style'
+      ]
+    },
+    {
+      id: '2',
+      title: 'Color Theory & Psychology Studio',
+      description: 'Master color relationships, seasonal palettes, and psychological impact in fashion',
+      type: 'analytical',
+      duration: 110,
+      difficulty: 'Advanced',
+      completed: true,
+      locked: false,
+      icon: Palette,
+      features: [
+        'Color Wheel Advanced Theory',
+        'Seasonal Color Analysis',
+        'Psychological Color Impact',
+        'Brand Color Strategy',
+        'Cultural Color Meanings'
+      ],
+      tools: ['Color Palette Generators', 'Pantone Color Tools', 'Adobe Color', 'Mood Board Creators'],
+      outcomes: ['Develop sophisticated color palettes', 'Understand color psychology', 'Create brand-aligned schemes'],
+      xpReward: 400,
+      certificate: true,
+      projects: [
+        'Create seasonal trend color forecast',
+        'Design brand color identity system',
+        'Analyze psychological color impact study'
+      ]
+    },
+    {
+      id: '3',
+      title: 'Fabric Science & Material Innovation',
+      description: 'Comprehensive textile knowledge, sustainable materials, and future innovations',
+      type: 'technical',
+      duration: 125,
+      difficulty: 'Expert',
+      completed: false,
+      locked: false,
+      icon: Shirt,
+      features: [
+        'Textile Fiber Analysis',
+        'Sustainable Material Research',
+        'Smart Fabric Technologies',
+        'Fabric Draping Properties',
+        'Care & Maintenance Science'
+      ],
+      tools: ['Fabric Libraries', 'Material Testing Kits', 'Draping Forms', 'Sustainability Calculators'],
+      outcomes: ['Master fabric selection', 'Understand textile science', 'Implement sustainable practices'],
+      xpReward: 450,
+      certificate: true,
+      projects: [
+        'Create comprehensive fabric swatch library',
+        'Design sustainable material collection',
+        'Develop smart textile concept'
+      ]
+    },
+    {
+      id: '4',
+      title: 'Pattern Making & Grading Laboratory',
+      description: 'Professional pattern creation, grading techniques, and fit optimization',
+      type: 'technical',
+      duration: 140,
+      difficulty: 'Expert',
+      completed: false,
+      locked: false,
+      icon: Ruler,
+      features: [
+        'Basic to Advanced Pattern Drafting',
+        'Computer-Aided Pattern Design',
+        'Size Grading Techniques',
+        'Fit Analysis & Adjustment',
+        'Pattern Efficiency Optimization'
+      ],
+      tools: ['Gerber AccuMark', 'Pattern Paper', 'French Curves', 'Grading Rules'],
+      outcomes: ['Create precise patterns', 'Master grading systems', 'Optimize fit and efficiency'],
+      xpReward: 500,
+      certificate: true,
+      projects: [
+        'Draft complete garment pattern set',
+        'Create graded size range',
+        'Develop fit optimization system'
+      ]
+    },
+    {
+      id: '5',
+      title: 'Construction Techniques & Couture Methods',
+      description: 'Advanced sewing techniques, couture finishing, and quality craftsmanship',
+      type: 'hands-on',
+      duration: 160,
+      difficulty: 'Expert',
+      completed: false,
+      locked: true,
+      icon: Scissors,
+      features: [
+        'Couture Construction Methods',
+        'French Seaming Techniques',
+        'Hand-Stitching Mastery',
+        'Quality Control Standards',
+        'Finishing Techniques'
+      ],
+      tools: ['Professional Sewing Machines', 'Hand Sewing Tools', 'Pressing Equipment', 'Quality Guides'],
+      outcomes: ['Master couture techniques', 'Achieve professional quality', 'Develop craftsmanship skills'],
+      xpReward: 550,
+      certificate: true,
+      projects: [
+        'Create couture-quality garment',
+        'Master French seaming portfolio',
+        'Develop quality standard guide'
+      ]
+    },
+    {
+      id: '6',
+      title: 'Collection Development & Cohesion Workshop',
+      description: 'Create cohesive collections with strong design narrative and commercial viability',
+      type: 'strategic',
+      duration: 130,
+      difficulty: 'Advanced',
+      completed: false,
+      locked: true,
+      icon: Package,
+      features: [
+        'Collection Concept Development',
+        'Design Narrative Creation',
+        'Commercial Viability Analysis',
+        'Styling & Presentation',
+        'Market Positioning Strategy'
+      ],
+      tools: ['Mood Board Tools', 'Collection Planning Software', 'Market Analysis Tools', 'Presentation Platforms'],
+      outcomes: ['Develop cohesive collections', 'Create compelling narratives', 'Ensure commercial success'],
+      xpReward: 600,
+      certificate: true,
+      projects: [
+        'Design complete seasonal collection',
+        'Create collection presentation',
+        'Develop market strategy plan'
+      ]
+    }
+  ];
+
+  // Advanced Design Tools & Simulations
+  const designToolsSimulations = [
+    {
+      id: 'sketch-studio',
+      title: 'Virtual Sketch Studio',
+      description: 'Interactive digital sketching environment with AI-powered suggestions and real-time feedback',
+      category: 'Digital Design',
+      difficulty: 'Intermediate',
+      duration: '45 min',
+      participants: '1-∞',
+      xpReward: 200,
+      icon: PenTool,
+      features: ['AI Sketch Assistant', 'Style Suggestions', 'Proportion Guides', 'Digital Tools'],
+      tools: ['Drawing Tablet', 'Stylus', 'Digital Canvas', 'Brush Library']
+    },
+    {
+      id: 'color-lab',
+      title: 'Color Psychology Laboratory',
+      description: 'Experiment with color combinations and study their psychological and cultural impacts',
+      category: 'Color Theory',
+      difficulty: 'Beginner',
+      duration: '35 min',
+      participants: '1-6',
+      xpReward: 175,
+      icon: Palette,
+      features: ['Color Wheel Simulator', 'Psychology Analysis', 'Cultural Context', 'Trend Forecasting'],
+      tools: ['Color Picker', 'Palette Generator', 'Psychology Charts', 'Trend Database']
+    },
+    {
+      id: 'fabric-explorer',
+      title: 'Fabric Properties Explorer',
+      description: 'Interactive textile science simulator with material testing and sustainability analysis',
+      category: 'Textile Science',
+      difficulty: 'Advanced',
+      duration: '50 min',
+      participants: '1-4',
+      xpReward: 225,
+      icon: Shirt,
+      features: ['Material Testing', 'Sustainability Calculator', 'Drape Simulation', 'Fiber Analysis'],
+      tools: ['Virtual Microscope', 'Drape Simulator', 'Testing Equipment', 'Database Access']
+    },
+    {
+      id: 'pattern-maker',
+      title: 'AI Pattern Making Assistant',
+      description: 'Create patterns with AI guidance, automated grading, and fit prediction technology',
+      category: 'Pattern Making',
+      difficulty: 'Expert',
+      duration: '60 min',
+      participants: '1-2',
+      xpReward: 300,
+      icon: Ruler,
+      features: ['AI Pattern Generation', 'Auto Grading', 'Fit Prediction', 'Efficiency Analysis'],
+      tools: ['CAD Software', 'Measurement Tools', 'Grading Rules', 'Fit Calculator']
+    },
+    {
+      id: 'construction-sim',
+      title: 'Virtual Construction Simulator',
+      description: 'Practice advanced sewing techniques in a risk-free virtual environment',
+      category: 'Construction',
+      difficulty: 'Expert',
+      duration: '55 min',
+      participants: '1-3',
+      xpReward: 275,
+      icon: Scissors,
+      features: ['3D Construction', 'Technique Library', 'Quality Assessment', 'Progress Tracking'],
+      tools: ['3D Simulator', 'Technique Guides', 'Quality Meters', 'Progress Charts']
+    }
+  ];
+
+  // Design Mastery Challenges
+  const designMasteryChallenges = [
+    {
+      id: 'sketch-speed',
+      title: 'Fashion Sketch Speed Challenge',
+      description: 'Create stunning fashion sketches under time pressure with style requirements',
+      difficulty: 'Intermediate',
+      timeLimit: '15 min',
+      maxParticipants: 50,
+      xpReward: 300,
+      prize: 'Digital Portfolio Feature',
+      status: 'active',
+      participants: 127,
+      icon: Timer
+    },
+    {
+      id: 'color-harmony',
+      title: 'Color Harmony Master Challenge',
+      description: 'Design perfect color palettes that tell compelling brand stories',
+      difficulty: 'Advanced',
+      timeLimit: '25 min',
+      maxParticipants: 30,
+      xpReward: 400,
+      prize: 'Professional Color Certificate',
+      status: 'starting-soon',
+      participants: 89,
+      icon: Palette
+    },
+    {
+      id: 'sustainable-design',
+      title: 'Sustainable Innovation Challenge',
+      description: 'Create eco-friendly designs using only sustainable materials and methods',
+      difficulty: 'Expert',
+      timeLimit: '40 min',
+      maxParticipants: 20,
+      xpReward: 500,
+      prize: 'Sustainability Award & Mentorship',
+      status: 'upcoming',
+      participants: 45,
+      icon: Globe
+    }
+  ];
+
+  // Design Fundamentals Achievements
+  const designFundamentalsAchievements = [
+    {
+      id: 'sketch-master',
+      title: 'Sketch Virtuoso',
+      description: 'Complete 100 professional fashion sketches with high ratings',
+      icon: PenTool,
+      rarity: 'epic',
+      progress: 85,
+      earned: false,
+      xpReward: 750,
+      requirement: '100 sketches with 4.5+ rating'
+    },
+    {
+      id: 'color-guru',
+      title: 'Color Theory Guru',
+      description: 'Master all color psychology modules and create 50 unique palettes',
+      icon: Palette,
+      rarity: 'rare',
+      progress: 100,
+      earned: true,
+      xpReward: 600,
+      requirement: 'Complete all color modules + 50 palettes'
+    },
+    {
+      id: 'fabric-scientist',
+      title: 'Fabric Science Expert',
+      description: 'Analyze 200+ different fabrics and master sustainability metrics',
+      icon: Shirt,
+      rarity: 'legendary',
+      progress: 45,
+      earned: false,
+      xpReward: 1000,
+      requirement: '200 fabric analyses + sustainability certification'
+    },
+    {
+      id: 'pattern-perfectionist',
+      title: 'Pattern Perfection Master',
+      description: 'Create 25 perfect-fit patterns with zero adjustments needed',
+      icon: Ruler,
+      rarity: 'legendary',
+      progress: 20,
+      earned: false,
+      xpReward: 1200,
+      requirement: '25 perfect patterns + zero fit issues'
+    }
+  ];
+
+  // Check if URL has specific category
   useEffect(() => {
     if (initialCategory === 'brand-creation') {
       setActiveTab('courses');
       setSelectedCategory('business');
       setShowBrandCreationModule(true);
+    } else if (initialCategory === 'design-fundamentals') {
+      setActiveTab('courses');
+      setSelectedCategory('design');
+      setShowBrandCreationModule(false);
     }
   }, [initialCategory]);
 
@@ -1159,6 +1489,378 @@ export default function FashionEducation() {
 
           {/* Courses Tab */}
           <TabsContent value="courses" className="space-y-6">
+            {/* Special Design Fundamentals Module Section */}
+            {(selectedCategory === 'design' && initialCategory === 'design-fundamentals') && (
+              <Card className="bg-gradient-to-r from-blue-900/30 to-cyan-900/30 border-blue-500/30">
+                <CardHeader>
+                  <CardTitle className="text-white flex items-center">
+                    <PenTool className="h-6 w-6 mr-2 text-cyan-400" />
+                    Design Fundamentals Masterclass
+                    <Badge className="ml-3 bg-cyan-500/20 text-cyan-400">
+                      Professional Track
+                    </Badge>
+                  </CardTitle>
+                  <CardDescription className="text-gray-300">
+                    Master the core principles of fashion design through hands-on practice, advanced techniques, and industry-standard tools
+                  </CardDescription>
+                </CardHeader>
+                <CardContent>
+                  <div className="grid grid-cols-1 lg:grid-cols-2 xl:grid-cols-3 gap-6">
+                    {designFundamentalsModules.map((module) => (
+                      <Card key={module.id} className={`border-gray-700 transition-all duration-300 cursor-pointer group ${
+                        module.completed ? 'bg-green-900/20 border-green-500/30' : 
+                        module.locked ? 'bg-gray-800/20 opacity-50' : 'bg-gray-800/50 hover:border-cyan-500/50'
+                      }`}>
+                        <CardContent className="p-6">
+                          <div className="flex items-start justify-between mb-4">
+                            <div className={`p-3 rounded-lg ${
+                              module.completed ? 'bg-green-600' :
+                              module.locked ? 'bg-gray-600' : 'bg-cyan-600'
+                            }`}>
+                              <module.icon className="h-6 w-6 text-white" />
+                            </div>
+                            <div className="flex flex-col gap-1">
+                              {module.completed && (
+                                <Badge className="bg-green-500/20 text-green-400 text-xs">
+                                  <CheckCircle className="h-3 w-3 mr-1" />
+                                  Completed
+                                </Badge>
+                              )}
+                              {module.locked && (
+                                <Badge className="bg-gray-500/20 text-gray-400 text-xs">
+                                  <Lock className="h-3 w-3 mr-1" />
+                                  Locked
+                                </Badge>
+                              )}
+                              {module.certificate && (
+                                <Badge className="bg-yellow-500/20 text-yellow-400 text-xs">
+                                  <Award className="h-3 w-3 mr-1" />
+                                  Certificate
+                                </Badge>
+                              )}
+                            </div>
+                          </div>
+
+                          <h3 className="text-white font-bold text-lg mb-2 group-hover:text-cyan-400 transition-colors">
+                            {module.title}
+                          </h3>
+                          <p className="text-gray-400 text-sm mb-4 line-clamp-2">{module.description}</p>
+
+                          <div className="flex items-center gap-4 text-sm text-gray-400 mb-4">
+                            <div className="flex items-center gap-1">
+                              <Clock className="h-3 w-3" />
+                              <span>{module.duration} min</span>
+                            </div>
+                            <div className="flex items-center gap-1">
+                              <BarChart3 className="h-3 w-3" />
+                              <span>{module.difficulty}</span>
+                            </div>
+                            <div className="flex items-center gap-1">
+                              <Star className="h-3 w-3 text-yellow-400" />
+                              <span className="text-yellow-400">{module.xpReward} XP</span>
+                            </div>
+                          </div>
+
+                          <div className="space-y-3 mb-4">
+                            <div>
+                              <p className="text-gray-400 text-xs mb-1">Key Features</p>
+                              <div className="space-y-1">
+                                {module.features.slice(0, 3).map((feature, index) => (
+                                  <div key={index} className="flex items-center gap-2">
+                                    <div className="w-1 h-1 bg-cyan-400 rounded-full" />
+                                    <span className="text-gray-300 text-xs">{feature}</span>
+                                  </div>
+                                ))}
+                                {module.features.length > 3 && (
+                                  <div className="text-gray-500 text-xs">+{module.features.length - 3} more features</div>
+                                )}
+                              </div>
+                            </div>
+
+                            <div>
+                              <p className="text-gray-400 text-xs mb-1">Projects</p>
+                              <div className="space-y-1">
+                                {module.projects?.slice(0, 2).map((project, index) => (
+                                  <div key={index} className="flex items-center gap-2">
+                                    <Lightbulb className="h-3 w-3 text-yellow-400" />
+                                    <span className="text-gray-300 text-xs">{project}</span>
+                                  </div>
+                                ))}
+                                {module.projects && module.projects.length > 2 && (
+                                  <div className="text-gray-500 text-xs">+{module.projects.length - 2} more projects</div>
+                                )}
+                              </div>
+                            </div>
+                          </div>
+
+                          <div className="flex gap-2">
+                            {module.completed ? (
+                              <Button 
+                                className="flex-1 bg-green-600 hover:bg-green-700"
+                                onClick={() => handleCompleteModule(module.id)}
+                              >
+                                <CheckCircle className="h-4 w-4 mr-2" />
+                                Review
+                              </Button>
+                            ) : module.locked ? (
+                              <Button 
+                                className="flex-1 bg-gray-600 cursor-not-allowed" 
+                                disabled
+                              >
+                                <Lock className="h-4 w-4 mr-2" />
+                                Locked
+                              </Button>
+                            ) : (
+                              <Button 
+                                className="flex-1 bg-cyan-600 hover:bg-cyan-700"
+                                onClick={() => handleStartModule(module.id)}
+                              >
+                                <Play className="h-4 w-4 mr-2" />
+                                Start Module
+                              </Button>
+                            )}
+                            <Button 
+                              size="sm" 
+                              variant="outline" 
+                              className="border-gray-600"
+                            >
+                              <Info className="h-4 w-4" />
+                            </Button>
+                          </div>
+                        </CardContent>
+                      </Card>
+                    ))}
+                  </div>
+
+                  {/* Interactive Design Tools Section */}
+                  <div className="mt-8">
+                    <div className="flex items-center gap-3 mb-6">
+                      <Monitor className="h-6 w-6 text-blue-400" />
+                      <h3 className="text-xl font-bold text-white">Interactive Design Tools & Simulations</h3>
+                      <Badge className="bg-blue-500/20 text-blue-400">
+                        Virtual Studio
+                      </Badge>
+                    </div>
+                    
+                    <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4">
+                      {designToolsSimulations.map((tool) => (
+                        <Card key={tool.id} className="bg-gray-800/50 border-gray-700 hover:border-blue-500/50 transition-all duration-300 cursor-pointer group">
+                          <CardContent className="p-4">
+                            <div className="flex items-start gap-3 mb-3">
+                              <div className="p-2 bg-blue-600 rounded-lg">
+                                <tool.icon className="h-5 w-5 text-white" />
+                              </div>
+                              <div className="flex-1">
+                                <h4 className="text-white font-semibold text-sm group-hover:text-blue-400 transition-colors">
+                                  {tool.title}
+                                </h4>
+                                <p className="text-gray-400 text-xs">{tool.category}</p>
+                              </div>
+                            </div>
+
+                            <p className="text-gray-300 text-xs mb-3 line-clamp-2">{tool.description}</p>
+
+                            <div className="flex items-center gap-3 text-xs text-gray-400 mb-3">
+                              <div className="flex items-center gap-1">
+                                <Clock className="h-3 w-3" />
+                                <span>{tool.duration}</span>
+                              </div>
+                              <div className="flex items-center gap-1">
+                                <Users className="h-3 w-3" />
+                                <span>{tool.participants}</span>
+                              </div>
+                              <div className="flex items-center gap-1">
+                                <Star className="h-3 w-3 text-yellow-400" />
+                                <span className="text-yellow-400">{tool.xpReward} XP</span>
+                              </div>
+                            </div>
+
+                            <div className="space-y-2 mb-3">
+                              <div className="flex flex-wrap gap-1">
+                                {tool.features.slice(0, 2).map((feature, index) => (
+                                  <Badge key={index} className="bg-cyan-500/20 text-cyan-400 text-xs">
+                                    {feature}
+                                  </Badge>
+                                ))}
+                                {tool.features.length > 2 && (
+                                  <Badge className="bg-gray-500/20 text-gray-400 text-xs">
+                                    +{tool.features.length - 2}
+                                  </Badge>
+                                )}
+                              </div>
+                            </div>
+
+                            <div className="flex items-center justify-between">
+                              <Badge className={`text-xs ${
+                                tool.difficulty === 'Beginner' ? 'bg-green-500/20 text-green-400' :
+                                tool.difficulty === 'Intermediate' ? 'bg-blue-500/20 text-blue-400' :
+                                tool.difficulty === 'Advanced' ? 'bg-orange-500/20 text-orange-400' :
+                                'bg-red-500/20 text-red-400'
+                              }`}>
+                                {tool.difficulty}
+                              </Badge>
+                              <Button size="sm" className="bg-blue-600 hover:bg-blue-700 text-xs h-6">
+                                <Play className="h-3 w-3 mr-1" />
+                                Launch
+                              </Button>
+                            </div>
+                          </CardContent>
+                        </Card>
+                      ))}
+                    </div>
+                  </div>
+
+                  {/* Design Mastery Challenges */}
+                  <div className="mt-8">
+                    <div className="flex items-center gap-3 mb-6">
+                      <Zap className="h-6 w-6 text-orange-400" />
+                      <h3 className="text-xl font-bold text-white">Design Mastery Challenges</h3>
+                      <Badge className="bg-orange-500/20 text-orange-400">
+                        Live Competitions
+                      </Badge>
+                    </div>
+                    
+                    <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4">
+                      {designMasteryChallenges.map((challenge) => (
+                        <Card key={challenge.id} className={`border-gray-700 transition-all duration-300 cursor-pointer group ${
+                          challenge.status === 'active' ? 'bg-green-900/20 border-green-500/30' :
+                          challenge.status === 'starting-soon' ? 'bg-orange-900/20 border-orange-500/30' :
+                          'bg-gray-800/50 hover:border-orange-500/50'
+                        }`}>
+                          <CardContent className="p-4">
+                            <div className="flex items-start justify-between mb-3">
+                              <div className="flex items-center gap-3">
+                                <div className={`p-2 rounded-lg ${
+                                  challenge.status === 'active' ? 'bg-green-600' :
+                                  challenge.status === 'starting-soon' ? 'bg-orange-600' : 'bg-gray-600'
+                                }`}>
+                                  <challenge.icon className="h-5 w-5 text-white" />
+                                </div>
+                                <div>
+                                  <h4 className="text-white font-semibold text-sm group-hover:text-orange-400 transition-colors">
+                                    {challenge.title}
+                                  </h4>
+                                  <Badge className={`text-xs mt-1 ${
+                                    challenge.status === 'active' ? 'bg-green-500/20 text-green-400' :
+                                    challenge.status === 'starting-soon' ? 'bg-orange-500/20 text-orange-400' :
+                                    'bg-gray-500/20 text-gray-400'
+                                  }`}>
+                                    {challenge.status.replace('-', ' ').toUpperCase()}
+                                  </Badge>
+                                </div>
+                              </div>
+                            </div>
+
+                            <p className="text-gray-300 text-xs mb-3 line-clamp-2">{challenge.description}</p>
+
+                            <div className="space-y-2 mb-3">
+                              <div className="flex items-center justify-between text-xs">
+                                <span className="text-gray-400">Time Limit</span>
+                                <span className="text-white font-semibold">{challenge.timeLimit}</span>
+                              </div>
+                              <div className="flex items-center justify-between text-xs">
+                                <span className="text-gray-400">Participants</span>
+                                <span className="text-white">{challenge.participants}/{challenge.maxParticipants}</span>
+                              </div>
+                              <div className="flex items-center justify-between text-xs">
+                                <span className="text-gray-400">Reward</span>
+                                <span className="text-yellow-400 font-semibold">{challenge.xpReward} XP</span>
+                              </div>
+                              <div className="flex items-center justify-between text-xs">
+                                <span className="text-gray-400">Prize</span>
+                                <span className="text-purple-400 font-semibold">{challenge.prize}</span>
+                              </div>
+                            </div>
+
+                            <div className="flex items-center justify-between">
+                              <Badge className={`text-xs ${
+                                challenge.difficulty === 'Intermediate' ? 'bg-blue-500/20 text-blue-400' :
+                                challenge.difficulty === 'Advanced' ? 'bg-orange-500/20 text-orange-400' :
+                                'bg-red-500/20 text-red-400'
+                              }`}>
+                                {challenge.difficulty}
+                              </Badge>
+                              <Button 
+                                size="sm" 
+                                className={`text-xs h-6 ${
+                                  challenge.status === 'active' ? 'bg-green-600 hover:bg-green-700' :
+                                  challenge.status === 'starting-soon' ? 'bg-orange-600 hover:bg-orange-700' :
+                                  'bg-gray-600 hover:bg-gray-700'
+                                }`}
+                                disabled={challenge.status === 'upcoming'}
+                              >
+                                {challenge.status === 'active' ? 'Join Now' :
+                                 challenge.status === 'starting-soon' ? 'Register' : 'Coming Soon'}
+                              </Button>
+                            </div>
+                          </CardContent>
+                        </Card>
+                      ))}
+                    </div>
+                  </div>
+
+                  {/* Design Fundamentals Achievements */}
+                  <div className="mt-8">
+                    <div className="flex items-center gap-3 mb-6">
+                      <Trophy className="h-6 w-6 text-yellow-400" />
+                      <h3 className="text-xl font-bold text-white">Design Mastery Achievements</h3>
+                    </div>
+                    
+                    <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-4">
+                      {designFundamentalsAchievements.map((achievement) => (
+                        <Card key={achievement.id} className={`border-gray-700 ${
+                          achievement.earned ? 'bg-yellow-900/20 border-yellow-500/30' : 'bg-gray-800/30'
+                        }`}>
+                          <CardContent className="p-4">
+                            <div className="text-center mb-3">
+                              <div className={`w-12 h-12 rounded-full flex items-center justify-center mx-auto mb-2 ${
+                                achievement.earned ? 'bg-yellow-600' : 'bg-gray-600'
+                              }`}>
+                                <achievement.icon className="h-6 w-6 text-white" />
+                              </div>
+                              <h4 className="text-white font-semibold text-sm">{achievement.title}</h4>
+                              <p className="text-gray-400 text-xs line-clamp-2">{achievement.description}</p>
+                            </div>
+
+                            <div className="space-y-2">
+                              <div className="flex items-center justify-between text-xs">
+                                <Badge className={`${
+                                  achievement.rarity === 'rare' ? 'bg-blue-500/20 text-blue-400' :
+                                  achievement.rarity === 'epic' ? 'bg-purple-500/20 text-purple-400' :
+                                  'bg-yellow-500/20 text-yellow-400'
+                                }`}>
+                                  {achievement.rarity.toUpperCase()}
+                                </Badge>
+                                <span className="text-yellow-400 font-semibold">{achievement.xpReward} XP</span>
+                              </div>
+
+                              {achievement.earned ? (
+                                <div className="text-center">
+                                  <Badge className="bg-green-500/20 text-green-400 text-xs">
+                                    <CheckCircle className="h-3 w-3 mr-1" />
+                                    Mastered!
+                                  </Badge>
+                                </div>
+                              ) : (
+                                <div className="space-y-1">
+                                  <div className="flex items-center justify-between text-xs">
+                                    <span className="text-gray-400">Progress</span>
+                                    <span className="text-white">{achievement.progress}%</span>
+                                  </div>
+                                  <Progress value={achievement.progress} className="h-1" />
+                                  <p className="text-gray-500 text-xs">{achievement.requirement}</p>
+                                </div>
+                              )}
+                            </div>
+                          </CardContent>
+                        </Card>
+                      ))}
+                    </div>
+                  </div>
+                </CardContent>
+              </Card>
+            )}
+
             {/* Special Brand Creation Module Section */}
             {(selectedCategory === 'business' || showBrandCreationModule) && (
               <Card className="bg-gradient-to-r from-purple-900/30 to-pink-900/30 border-purple-500/30">
