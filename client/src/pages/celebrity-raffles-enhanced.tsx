@@ -411,42 +411,35 @@ export default function CelebrityRafflesEnhanced() {
   return (
     <div className="min-h-screen bg-white">
       {/* Enhanced Hero Section */}
-      <div className="relative bg-black text-white py-24 overflow-hidden">
-        {/* Animated Background Elements */}
-        <div className="absolute inset-0">
-          <div className="absolute top-20 left-10 w-32 h-32 bg-black/20 rounded-full animate-pulse"></div>
-          <div className="absolute bottom-20 right-10 w-24 h-24 bg-pink-500/20 rounded-full animate-bounce"></div>
-          <div className="absolute top-1/2 left-1/2 w-16 h-16 bg-yellow-500/20 rounded-full animate-ping"></div>
-        </div>
-
-        <div className="container mx-auto px-4 text-center relative z-10">
+      <div className="relative bg-white border-b border-black py-24">
+        <div className="container mx-auto px-4 text-center">
           <div className="flex items-center justify-center gap-3 mb-6">
-            <Crown className="h-12 w-12 text-yellow-500 animate-pulse" />
-            <h1 className="text-6xl font-bold text-white">
+            <Crown className="h-12 w-12 text-black" />
+            <h1 className="text-6xl font-bold text-black">
               Celebrity Fashion Raffles
             </h1>
-            <Sparkles className="h-12 w-12 text-pink-500 animate-bounce" />
+            <Sparkles className="h-12 w-12 text-black" />
           </div>
           
-          <p className="text-2xl text-gray-300 mb-8 max-w-4xl mx-auto">
+          <p className="text-2xl text-gray-600 mb-8 max-w-4xl mx-auto">
             Win authentic fashion pieces from your favorite celebrities through our transparent, 
             blockchain-verified raffle system. Every draw is live-streamed for complete fairness.
           </p>
 
           <div className="flex items-center justify-center gap-6 mb-8 flex-wrap">
             <div className="flex items-center gap-2">
-              <div className="w-3 h-3 bg-green-500 rounded-full animate-pulse"></div>
-              <span className="text-sm font-medium text-white">LIVE DRAWS</span>
+              <div className="w-3 h-3 bg-green-600 rounded-full"></div>
+              <span className="text-sm font-medium text-black">LIVE DRAWS</span>
             </div>
-            <Badge className="bg-gradient-to-r from-purple-600 to-pink-600 text-white border-0 px-4 py-2">
+            <Badge className="bg-black text-white border border-black px-4 py-2">
               <Shield className="h-4 w-4 mr-2" />
               100% Verified Authentic
             </Badge>
-            <div className="flex items-center gap-2 text-white">
+            <div className="flex items-center gap-2 text-black">
               <Users className="h-4 w-4" />
               <span className="text-sm">{liveViewerCount.toLocaleString()} watching live</span>
             </div>
-            <div className="flex items-center gap-2 text-white">
+            <div className="flex items-center gap-2 text-black">
               <Activity className="h-4 w-4" />
               <span className="text-sm">Real-time updates</span>
             </div>
@@ -454,23 +447,23 @@ export default function CelebrityRafflesEnhanced() {
 
           {/* Advanced Search & Filter Bar */}
           <div className="max-w-6xl mx-auto mb-8">
-            <div className="bg-white/10 backdrop-blur-md rounded-2xl p-6 border border-white/20">
+            <div className="bg-white rounded-2xl p-6 border border-black shadow-lg">
               <div className="flex flex-col lg:flex-row gap-4">
                 {/* Search */}
                 <div className="flex-1 relative">
-                  <Search className="absolute left-3 top-1/2 transform -translate-y-1/2 h-5 w-5 text-gray-400" />
+                  <Search className="absolute left-3 top-1/2 transform -translate-y-1/2 h-5 w-5 text-gray-500" />
                   <Input
                     placeholder="Search celebrities, items, or brands..."
                     value={searchQuery}
                     onChange={(e) => setSearchQuery(e.target.value)}
-                    className="pl-10 bg-white/90 border-white/30 text-black placeholder:text-gray-500"
+                    className="pl-10 bg-white border-black text-black placeholder:text-gray-500"
                   />
                 </div>
 
                 {/* Quick Filters */}
                 <div className="flex gap-2 flex-wrap">
                   <Select value={sortBy} onValueChange={setSortBy}>
-                    <SelectTrigger className="w-44 bg-white/90 border-white/30 text-black">
+                    <SelectTrigger className="w-44 bg-white border-black text-black">
                       <SelectValue placeholder="Sort by" />
                     </SelectTrigger>
                     <SelectContent>
@@ -483,7 +476,7 @@ export default function CelebrityRafflesEnhanced() {
                   </Select>
 
                   <Select value={filterCategory} onValueChange={setFilterCategory}>
-                    <SelectTrigger className="w-44 bg-white/90 border-white/30 text-black">
+                    <SelectTrigger className="w-44 bg-white border-black text-black">
                       <SelectValue placeholder="Category" />
                     </SelectTrigger>
                     <SelectContent>
@@ -495,7 +488,7 @@ export default function CelebrityRafflesEnhanced() {
                   </Select>
 
                   <Select value={priceFilter} onValueChange={setPriceFilter}>
-                    <SelectTrigger className="w-44 bg-white/90 border-white/30 text-black">
+                    <SelectTrigger className="w-44 bg-white border-black text-black">
                       <SelectValue placeholder="Price Range" />
                     </SelectTrigger>
                     <SelectContent>
@@ -511,7 +504,7 @@ export default function CelebrityRafflesEnhanced() {
                     variant="outline"
                     size="sm"
                     onClick={() => setShowFilters(!showFilters)}
-                    className="bg-white/90 border-white/30 text-black hover:bg-white"
+                    className="bg-white border-black text-black"
                   >
                     <Filter className="h-4 w-4 mr-2" />
                     Advanced
@@ -521,11 +514,11 @@ export default function CelebrityRafflesEnhanced() {
 
               {/* Enhanced Advanced Filters Panel */}
               {showFilters && (
-                <div className="mt-4 pt-4 border-t border-white/20">
+                <div className="mt-4 pt-4 border-t border-black">
                   <div className="space-y-6">
                     {/* Filter Header */}
                     <div className="flex items-center justify-between">
-                      <h3 className="text-lg font-bold text-white flex items-center gap-2">
+                      <h3 className="text-lg font-bold text-black flex items-center gap-2">
                         <Settings className="h-5 w-5" />
                         Advanced Filtering & Controls
                       </h3>
@@ -549,7 +542,7 @@ export default function CelebrityRafflesEnhanced() {
                             description: "All advanced filters have been cleared",
                           });
                         }}
-                        className="bg-white/90 border-white/30 text-black hover:bg-white"
+                        className="bg-white border-black text-black"
                       >
                         <RefreshCw className="h-4 w-4 mr-2" />
                         Reset All
@@ -559,12 +552,12 @@ export default function CelebrityRafflesEnhanced() {
                     {/* Primary Filters Row */}
                     <div className="grid grid-cols-1 md:grid-cols-4 gap-4">
                       <div>
-                        <Label className="text-white text-sm font-medium mb-2 block flex items-center gap-2">
+                        <Label className="text-black text-sm font-medium mb-2 block flex items-center gap-2">
                           <Hash className="h-4 w-4" />
                           Social Platform
                         </Label>
                         <Select value={selectedPlatform} onValueChange={setSelectedPlatform}>
-                          <SelectTrigger className="bg-white/90 border-white/30 text-black">
+                          <SelectTrigger className="bg-white border-black text-black">
                             <SelectValue />
                           </SelectTrigger>
                           <SelectContent>
@@ -579,12 +572,12 @@ export default function CelebrityRafflesEnhanced() {
                       </div>
 
                       <div>
-                        <Label className="text-white text-sm font-medium mb-2 block flex items-center gap-2">
+                        <Label className="text-black text-sm font-medium mb-2 block flex items-center gap-2">
                           <Star className="h-4 w-4" />
                           Celebrity
                         </Label>
                         <Select value={celebrityFilter} onValueChange={setCelebrityFilter}>
-                          <SelectTrigger className="bg-white/90 border-white/30 text-black">
+                          <SelectTrigger className="bg-white border-black text-black">
                             <SelectValue placeholder="All Celebrities" />
                           </SelectTrigger>
                           <SelectContent>
@@ -600,12 +593,12 @@ export default function CelebrityRafflesEnhanced() {
                       </div>
 
                       <div>
-                        <Label className="text-white text-sm font-medium mb-2 block flex items-center gap-2">
+                        <Label className="text-black text-sm font-medium mb-2 block flex items-center gap-2">
                           <Trophy className="h-4 w-4" />
                           Winners Count
                         </Label>
                         <Select value={winnerCountFilter} onValueChange={setWinnerCountFilter}>
-                          <SelectTrigger className="bg-white/90 border-white/30 text-black">
+                          <SelectTrigger className="bg-white border-black text-black">
                             <SelectValue placeholder="Any Winners" />
                           </SelectTrigger>
                           <SelectContent>
@@ -619,12 +612,12 @@ export default function CelebrityRafflesEnhanced() {
                       </div>
 
                       <div>
-                        <Label className="text-white text-sm font-medium mb-2 block flex items-center gap-2">
+                        <Label className="text-black text-sm font-medium mb-2 block flex items-center gap-2">
                           <Clock className="h-4 w-4" />
                           Time Remaining
                         </Label>
                         <Select value={timeRemainingFilter} onValueChange={setTimeRemainingFilter}>
-                          <SelectTrigger className="bg-white/90 border-white/30 text-black">
+                          <SelectTrigger className="bg-white border-black text-black">
                             <SelectValue placeholder="Any Time" />
                           </SelectTrigger>
                           <SelectContent>
@@ -641,12 +634,12 @@ export default function CelebrityRafflesEnhanced() {
                     {/* Secondary Filters Row */}
                     <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
                       <div>
-                        <Label className="text-white text-sm font-medium mb-2 block flex items-center gap-2">
+                        <Label className="text-black text-sm font-medium mb-2 block flex items-center gap-2">
                           <Shield className="h-4 w-4" />
                           Draw Method
                         </Label>
                         <Select value={drawMethodFilter} onValueChange={setDrawMethodFilter}>
-                          <SelectTrigger className="bg-white/90 border-white/30 text-black">
+                          <SelectTrigger className="bg-white border-black text-black">
                             <SelectValue placeholder="Any Method" />
                           </SelectTrigger>
                           <SelectContent>
@@ -660,12 +653,12 @@ export default function CelebrityRafflesEnhanced() {
                       </div>
 
                       <div>
-                        <Label className="text-white text-sm font-medium mb-2 block flex items-center gap-2">
+                        <Label className="text-black text-sm font-medium mb-2 block flex items-center gap-2">
                           <CheckCircle className="h-4 w-4" />
                           Verification Status
                         </Label>
                         <Select value={verificationFilter} onValueChange={setVerificationFilter}>
-                          <SelectTrigger className="bg-white/90 border-white/30 text-black">
+                          <SelectTrigger className="bg-white border-black text-black">
                             <SelectValue placeholder="Any Status" />
                           </SelectTrigger>
                           <SelectContent>
@@ -678,7 +671,7 @@ export default function CelebrityRafflesEnhanced() {
                       </div>
 
                       <div className="space-y-2">
-                        <Label className="text-white text-sm font-medium block flex items-center gap-2">
+                        <Label className="text-black text-sm font-medium block flex items-center gap-2">
                           <Users className="h-4 w-4" />
                           Entry Range
                         </Label>
@@ -687,13 +680,13 @@ export default function CelebrityRafflesEnhanced() {
                             placeholder="Min entries"
                             value={minEntries}
                             onChange={(e) => setMinEntries(e.target.value)}
-                            className="bg-white/90 border-white/30 text-black text-sm"
+                            className="bg-white border-black text-black text-sm"
                           />
                           <Input
                             placeholder="Max entries"
                             value={maxEntries}
                             onChange={(e) => setMaxEntries(e.target.value)}
-                            className="bg-white/90 border-white/30 text-black text-sm"
+                            className="bg-white border-black text-black text-sm"
                           />
                         </div>
                       </div>
@@ -702,7 +695,7 @@ export default function CelebrityRafflesEnhanced() {
                     {/* Toggle Filters */}
                     <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
                       <div className="space-y-3">
-                        <Label className="text-white text-sm font-medium block flex items-center gap-2">
+                        <Label className="text-black text-sm font-medium block flex items-center gap-2">
                           <Flame className="h-4 w-4" />
                           Special Filters
                         </Label>
@@ -712,8 +705,8 @@ export default function CelebrityRafflesEnhanced() {
                             size="sm"
                             onClick={() => setTrendingOnly(!trendingOnly)}
                             className={`${trendingOnly 
-                              ? 'bg-red-600 text-white hover:bg-red-700' 
-                              : 'bg-white/90 border-white/30 text-black hover:bg-white'
+                              ? 'bg-black text-white' 
+                              : 'bg-white border-black text-black'
                             }`}
                           >
                             <Flame className="h-4 w-4 mr-2" />
@@ -725,8 +718,8 @@ export default function CelebrityRafflesEnhanced() {
                             size="sm"
                             onClick={() => setMyEntriesOnly(!myEntriesOnly)}
                             className={`${myEntriesOnly 
-                              ? 'bg-purple-600 text-white hover:bg-purple-700' 
-                              : 'bg-white/90 border-white/30 text-black hover:bg-white'
+                              ? 'bg-black text-white' 
+                              : 'bg-white border-black text-black'
                             }`}
                           >
                             <Heart className="h-4 w-4 mr-2" />
@@ -736,7 +729,7 @@ export default function CelebrityRafflesEnhanced() {
                       </div>
 
                       <div className="space-y-3">
-                        <Label className="text-white text-sm font-medium block flex items-center gap-2">
+                        <Label className="text-black text-sm font-medium block flex items-center gap-2">
                           <Settings className="h-4 w-4" />
                           System Controls
                         </Label>
@@ -746,8 +739,8 @@ export default function CelebrityRafflesEnhanced() {
                             size="sm"
                             onClick={() => setNotifications(!notifications)}
                             className={`${notifications 
-                              ? 'bg-blue-600 text-white hover:bg-blue-700 border-blue-600' 
-                              : 'bg-white/90 border-white/30 text-black hover:bg-white'
+                              ? 'bg-black text-white border-black' 
+                              : 'bg-white border-black text-black'
                             }`}
                           >
                             <Bell className="h-4 w-4 mr-2" />
@@ -759,11 +752,11 @@ export default function CelebrityRafflesEnhanced() {
                             size="sm"
                             onClick={() => setAutoRefresh(!autoRefresh)}
                             className={`${autoRefresh 
-                              ? 'bg-green-600 text-white hover:bg-green-700 border-green-600' 
-                              : 'bg-white/90 border-white/30 text-black hover:bg-white'
+                              ? 'bg-black text-white border-black' 
+                              : 'bg-white border-black text-black'
                             }`}
                           >
-                            <RefreshCw className={`h-4 w-4 mr-2 ${autoRefresh ? 'animate-spin' : ''}`} />
+                            <RefreshCw className={`h-4 w-4 mr-2`} />
                             Auto Refresh {autoRefresh ? 'On' : 'Off'}
                           </Button>
                         </div>
@@ -771,13 +764,13 @@ export default function CelebrityRafflesEnhanced() {
                     </div>
 
                     {/* Active Filters Summary */}
-                    <div className="bg-black/40 rounded-lg p-4 border border-white/20">
+                    <div className="bg-white rounded-lg p-4 border border-black">
                       <div className="flex items-center justify-between mb-3">
-                        <h4 className="text-white font-medium flex items-center gap-2">
+                        <h4 className="text-black font-medium flex items-center gap-2">
                           <Target className="h-4 w-4" />
                           Active Filters Summary
                         </h4>
-                        <Badge className="bg-blue-600 text-white">
+                        <Badge className="bg-black text-white">
                           {[
                             selectedPlatform !== "all" ? 1 : 0,
                             celebrityFilter !== "all" ? 1 : 0,
@@ -795,47 +788,47 @@ export default function CelebrityRafflesEnhanced() {
                       
                       <div className="flex flex-wrap gap-2 text-sm">
                         {selectedPlatform !== "all" && (
-                          <Badge variant="outline" className="bg-white/90 text-black border-white/30">
+                          <Badge variant="outline" className="bg-white text-black border-black">
                             Platform: {selectedPlatform}
                           </Badge>
                         )}
                         {celebrityFilter !== "all" && (
-                          <Badge variant="outline" className="bg-white/90 text-black border-white/30">
+                          <Badge variant="outline" className="bg-white text-black border-black">
                             Celebrity: {celebrityFilter}
                           </Badge>
                         )}
                         {winnerCountFilter !== "all" && (
-                          <Badge variant="outline" className="bg-white/90 text-black border-white/30">
+                          <Badge variant="outline" className="bg-white text-black border-black">
                             Winners: {winnerCountFilter}
                           </Badge>
                         )}
                         {timeRemainingFilter !== "all" && (
-                          <Badge variant="outline" className="bg-white/90 text-black border-white/30">
+                          <Badge variant="outline" className="bg-white text-black border-black">
                             Time: {timeRemainingFilter}
                           </Badge>
                         )}
                         {drawMethodFilter !== "all" && (
-                          <Badge variant="outline" className="bg-white/90 text-black border-white/30">
+                          <Badge variant="outline" className="bg-white text-black border-black">
                             Method: {drawMethodFilter}
                           </Badge>
                         )}
                         {verificationFilter !== "all" && (
-                          <Badge variant="outline" className="bg-white/90 text-black border-white/30">
+                          <Badge variant="outline" className="bg-white text-black border-black">
                             Verification: {verificationFilter}
                           </Badge>
                         )}
                         {(minEntries || maxEntries) && (
-                          <Badge variant="outline" className="bg-white/90 text-black border-white/30">
+                          <Badge variant="outline" className="bg-white text-black border-black">
                             Entries: {minEntries || '0'} - {maxEntries || '∞'}
                           </Badge>
                         )}
                         {trendingOnly && (
-                          <Badge variant="outline" className="bg-red-100 text-red-700 border-red-200">
+                          <Badge variant="outline" className="bg-white text-black border-black">
                             🔥 Trending Only
                           </Badge>
                         )}
                         {myEntriesOnly && (
-                          <Badge variant="outline" className="bg-purple-100 text-purple-700 border-purple-200">
+                          <Badge variant="outline" className="bg-white text-black border-black">
                             💜 My Entries Only
                           </Badge>
                         )}
@@ -851,18 +844,18 @@ export default function CelebrityRafflesEnhanced() {
           <div className="flex justify-center gap-4 items-center">
             <Button
               onClick={() => setShowLiveStream(true)}
-              className="bg-red-600 hover:bg-red-700 text-white px-8 py-3 text-lg"
+              className="bg-black text-white px-8 py-3 text-lg border border-black"
             >
               <Camera className="h-5 w-5 mr-2" />
               Watch Live Draw
             </Button>
-            <div className="flex items-center gap-4 text-sm text-gray-200">
+            <div className="flex items-center gap-4 text-sm text-black">
               <div className="flex items-center gap-1">
-                <Zap className="h-4 w-4 text-yellow-500" />
+                <Zap className="h-4 w-4 text-black" />
                 <span>Next draw in 2h 45m</span>
               </div>
               <div className="flex items-center gap-1">
-                <TrendingUp className="h-4 w-4 text-green-500" />
+                <TrendingUp className="h-4 w-4 text-black" />
                 <span>$2.8M+ total value</span>
               </div>
             </div>
@@ -872,47 +865,47 @@ export default function CelebrityRafflesEnhanced() {
         {/* Enhanced Stats Cards */}
         <div className="container mx-auto px-4 relative z-10 mt-12">
           <div className="grid grid-cols-1 md:grid-cols-4 gap-4">
-            <Card className="bg-black/70 border-gray-700 hover:shadow-lg transition-shadow backdrop-blur-sm">
+            <Card className="bg-white border-black shadow-lg">
               <CardContent className="p-6 text-center">
-                <Trophy className="h-8 w-8 mx-auto mb-2 text-yellow-500" />
-                <div className="text-3xl font-bold text-white">$2.8M</div>
-                <p className="text-sm text-gray-300">Total Value Raffled</p>
+                <Trophy className="h-8 w-8 mx-auto mb-2 text-black" />
+                <div className="text-3xl font-bold text-black">$2.8M</div>
+                <p className="text-sm text-gray-600">Total Value Raffled</p>
                 <div className="flex items-center justify-center gap-1 mt-2">
-                  <ArrowUp className="h-3 w-3 text-green-500" />
-                  <span className="text-xs text-green-400">+12% this week</span>
+                  <ArrowUp className="h-3 w-3 text-black" />
+                  <span className="text-xs text-gray-600">+12% this week</span>
                 </div>
               </CardContent>
             </Card>
-            <Card className="bg-black/70 border-gray-700 hover:shadow-lg transition-shadow backdrop-blur-sm">
+            <Card className="bg-white border-black shadow-lg">
               <CardContent className="p-6 text-center">
-                <Users className="h-8 w-8 mx-auto mb-2 text-blue-500" />
-                <div className="text-3xl font-bold text-white">487K</div>
-                <p className="text-sm text-gray-300">Happy Winners</p>
+                <Users className="h-8 w-8 mx-auto mb-2 text-black" />
+                <div className="text-3xl font-bold text-black">487K</div>
+                <p className="text-sm text-gray-600">Happy Winners</p>
                 <div className="flex items-center justify-center gap-1 mt-2">
-                  <ArrowUp className="h-3 w-3 text-green-500" />
-                  <span className="text-xs text-green-400">+2.3K today</span>
+                  <ArrowUp className="h-3 w-3 text-black" />
+                  <span className="text-xs text-gray-600">+2.3K today</span>
                 </div>
               </CardContent>
             </Card>
-            <Card className="bg-black/70 border-gray-700 hover:shadow-lg transition-shadow backdrop-blur-sm">
+            <Card className="bg-white border-black shadow-lg">
               <CardContent className="p-6 text-center">
-                <Star className="h-8 w-8 mx-auto mb-2 text-purple-500" />
-                <div className="text-3xl font-bold text-white">234</div>
-                <p className="text-sm text-gray-300">Celebrity Partners</p>
+                <Star className="h-8 w-8 mx-auto mb-2 text-black" />
+                <div className="text-3xl font-bold text-black">234</div>
+                <p className="text-sm text-gray-600">Celebrity Partners</p>
                 <div className="flex items-center justify-center gap-1 mt-2">
-                  <ArrowUp className="h-3 w-3 text-green-500" />
-                  <span className="text-xs text-green-400">+5 this month</span>
+                  <ArrowUp className="h-3 w-3 text-black" />
+                  <span className="text-xs text-gray-600">+5 this month</span>
                 </div>
               </CardContent>
             </Card>
-            <Card className="bg-black/70 border-gray-700 hover:shadow-lg transition-shadow backdrop-blur-sm">
+            <Card className="bg-white border-black shadow-lg">
               <CardContent className="p-6 text-center">
-                <Shield className="h-8 w-8 mx-auto mb-2 text-green-500" />
-                <div className="text-3xl font-bold text-white">100%</div>
-                <p className="text-sm text-gray-300">Verified Authentic</p>
+                <Shield className="h-8 w-8 mx-auto mb-2 text-black" />
+                <div className="text-3xl font-bold text-black">100%</div>
+                <p className="text-sm text-gray-600">Verified Authentic</p>
                 <div className="flex items-center justify-center gap-1 mt-2">
-                  <CheckCircle className="h-3 w-3 text-green-500" />
-                  <span className="text-xs text-green-400">100% success rate</span>
+                  <CheckCircle className="h-3 w-3 text-black" />
+                  <span className="text-xs text-gray-600">100% success rate</span>
                 </div>
               </CardContent>
             </Card>
@@ -923,27 +916,26 @@ export default function CelebrityRafflesEnhanced() {
       {/* Main Content */}
       <div className="container mx-auto px-4 py-8">
         {/* Enhanced My Tickets Banner */}
-        <Card className="mb-8 bg-black text-white relative overflow-hidden">
-          <div className="absolute inset-0 bg-gradient-to-r from-purple-600/20 to-pink-600/20"></div>
-          <CardContent className="p-6 relative z-10">
+        <Card className="mb-8 bg-white text-black border border-black shadow-lg">
+          <CardContent className="p-6">
             <div className="flex items-center justify-between">
               <div className="flex items-center gap-4">
                 <div className="relative">
                   <Ticket className="h-8 w-8" />
-                  <div className="absolute -top-1 -right-1 w-3 h-3 bg-yellow-500 rounded-full animate-pulse"></div>
+                  <div className="absolute -top-1 -right-1 w-3 h-3 bg-black rounded-full"></div>
                 </div>
                 <div>
-                  <p className="text-sm opacity-90">Your Available Entries</p>
+                  <p className="text-sm text-gray-600">Your Available Entries</p>
                   <p className="text-3xl font-bold">{myTickets.toLocaleString()}</p>
-                  <p className="text-xs text-gray-300">+15% win rate improvement</p>
+                  <p className="text-xs text-gray-500">+15% win rate improvement</p>
                 </div>
               </div>
               <div className="text-right">
-                <Button variant="secondary" className="bg-white text-black hover:bg-gray-100 mb-2">
+                <Button variant="secondary" className="bg-black text-white border border-black mb-2">
                   <Zap className="h-4 w-4 mr-2" />
                   Get More Entries
                 </Button>
-                <div className="flex items-center gap-2 text-xs text-gray-300">
+                <div className="flex items-center gap-2 text-xs text-gray-600">
                   <Target className="h-3 w-3" />
                   <span>67% chance to win something</span>
                 </div>
@@ -955,20 +947,20 @@ export default function CelebrityRafflesEnhanced() {
         {/* Enhanced Tabs */}
         <Tabs value={selectedTab} onValueChange={setSelectedTab} className="mb-8">
           <div className="flex items-center justify-between mb-6">
-            <TabsList className="bg-white shadow-sm border border-gray-200">
-              <TabsTrigger value="active" className="flex items-center gap-2">
+            <TabsList className="bg-white shadow-sm border border-black">
+              <TabsTrigger value="active" className="flex items-center gap-2 text-black">
                 <Flame className="h-4 w-4" />
                 Active Raffles
               </TabsTrigger>
-              <TabsTrigger value="upcoming" className="flex items-center gap-2">
+              <TabsTrigger value="upcoming" className="flex items-center gap-2 text-black">
                 <Calendar className="h-4 w-4" />
                 Upcoming
               </TabsTrigger>
-              <TabsTrigger value="ended" className="flex items-center gap-2">
+              <TabsTrigger value="ended" className="flex items-center gap-2 text-black">
                 <Trophy className="h-4 w-4" />
                 Past Winners
               </TabsTrigger>
-              <TabsTrigger value="my-entries" className="flex items-center gap-2">
+              <TabsTrigger value="my-entries" className="flex items-center gap-2 text-black">
                 <Heart className="h-4 w-4" />
                 My Entries
               </TabsTrigger>
@@ -979,6 +971,7 @@ export default function CelebrityRafflesEnhanced() {
                 variant={viewMode === "grid" ? "default" : "outline"}
                 size="sm"
                 onClick={() => setViewMode("grid")}
+                className={viewMode === "grid" ? "bg-black text-white" : "bg-white border-black text-black"}
               >
                 <BarChart3 className="h-4 w-4" />
               </Button>
@@ -986,6 +979,7 @@ export default function CelebrityRafflesEnhanced() {
                 variant={viewMode === "list" ? "default" : "outline"}
                 size="sm"
                 onClick={() => setViewMode("list")}
+                className={viewMode === "list" ? "bg-black text-white" : "bg-white border-black text-black"}
               >
                 <Activity className="h-4 w-4" />
               </Button>
@@ -997,16 +991,16 @@ export default function CelebrityRafflesEnhanced() {
             {/* Results Header */}
             <div className="flex items-center justify-between mb-6">
               <div className="flex items-center gap-4">
-                <h2 className="text-2xl font-bold text-white">
+                <h2 className="text-2xl font-bold text-black">
                   {getFilteredRaffles(activeRaffles).length} Active Raffles
                 </h2>
-                <Badge className="bg-green-100 text-green-700">
+                <Badge className="bg-black text-white">
                   <Zap className="h-3 w-3 mr-1" />
                   Live
                 </Badge>
               </div>
               
-              <div className="flex items-center gap-4 text-sm text-gray-300">
+              <div className="flex items-center gap-4 text-sm text-black">
                 <div className="flex items-center gap-1">
                   <DollarSign className="h-4 w-4" />
                   Total Value: ${getFilteredRaffles(activeRaffles).reduce((sum, r) => sum + parseInt(r.retailValue.replace(/[$,]/g, "")), 0).toLocaleString()}
@@ -1020,11 +1014,11 @@ export default function CelebrityRafflesEnhanced() {
 
             <div className={`grid gap-6 ${viewMode === "grid" ? "grid-cols-1 md:grid-cols-2 lg:grid-cols-3" : "grid-cols-1"}`}>
               {getFilteredRaffles(activeRaffles).map((raffle) => (
-                <Card key={raffle.id} className="bg-white hover:shadow-xl transition-all duration-300 relative group overflow-hidden border border-gray-200 shadow-md">
+                <Card key={raffle.id} className="bg-white border border-black shadow-lg">
                   {/* Enhanced Visual Indicators */}
                   {raffle.totalEntries > 500000 && (
                     <div className="absolute top-3 left-3 z-10">
-                      <Badge className="bg-red-500 text-white animate-pulse border-0">
+                      <Badge className="bg-black text-white border-0">
                         <Flame className="h-3 w-3 mr-1" />
                         TRENDING
                       </Badge>
@@ -1036,15 +1030,15 @@ export default function CelebrityRafflesEnhanced() {
                     variant="ghost"
                     size="sm"
                     onClick={() => toggleFavorite(raffle.id)}
-                    className="absolute top-3 right-3 z-10 h-8 w-8 p-0 opacity-0 group-hover:opacity-100 transition-all bg-white/90 hover:bg-white"
+                    className="absolute top-3 right-3 z-10 h-8 w-8 p-0 bg-white border border-black"
                   >
-                    <Heart className={`h-4 w-4 ${favorites.includes(raffle.id) ? 'fill-red-500 text-red-500' : 'text-gray-400'}`} />
+                    <Heart className={`h-4 w-4 ${favorites.includes(raffle.id) ? 'fill-black text-black' : 'text-gray-600'}`} />
                   </Button>
 
                   {/* Win Probability Indicator */}
                   {raffle.userEntries && (
-                    <div className="absolute top-3 right-14 z-10 opacity-0 group-hover:opacity-100 transition-opacity">
-                      <Badge className="bg-blue-100 text-blue-700 text-xs border-0">
+                    <div className="absolute top-3 right-14 z-10">
+                      <Badge className="bg-white text-black text-xs border border-black">
                         <Target className="h-3 w-3 mr-1" />
                         {((raffle.userEntries / raffle.totalEntries) * 100).toFixed(2)}% chance
                       </Badge>
@@ -1057,21 +1051,21 @@ export default function CelebrityRafflesEnhanced() {
                         <div className="text-4xl relative">
                           {raffle.celebrityImage}
                           {raffle.isVerified && (
-                            <CheckCircle className="h-4 w-4 text-blue-600 absolute -top-1 -right-1" />
+                            <CheckCircle className="h-4 w-4 text-black absolute -top-1 -right-1" />
                           )}
                         </div>
                         <div>
                           <div className="flex items-center gap-2">
-                            <h3 className="font-bold text-lg">{raffle.celebrityName}</h3>
+                            <h3 className="font-bold text-lg text-black">{raffle.celebrityName}</h3>
                           </div>
                           <div className="flex items-center gap-2 mt-1">
-                            <Badge variant="outline" className="text-xs border-blue-200 text-blue-700">
+                            <Badge variant="outline" className="text-xs border-black text-black">
                               <Users className="h-3 w-3 mr-1" />
                               {raffle.celebrityFollowers}
                             </Badge>
-                            <Badge className="bg-green-100 text-green-700 text-xs border-0">LIVE</Badge>
+                            <Badge className="bg-black text-white text-xs border-0">LIVE</Badge>
                           </div>
-                          <div className="flex items-center text-xs text-gray-500 mt-1">
+                          <div className="flex items-center text-xs text-black mt-1">
                             <Activity className="h-3 w-3 mr-1" />
                             {Math.floor(Math.random() * 1000) + 500} watching now
                           </div>
@@ -1082,41 +1076,41 @@ export default function CelebrityRafflesEnhanced() {
 
                   <CardContent className="pt-0">
                     <div className="mb-4">
-                      <div className="flex justify-center mb-4 bg-gradient-to-br from-purple-50 to-pink-50 rounded-lg p-4">
+                      <div className="flex justify-center mb-4 bg-white rounded-lg p-4 border border-black">
                         <img 
                           src={raffle.itemImages[0]} 
                           alt={raffle.itemName}
                           className="w-full h-48 object-cover rounded-lg shadow-md"
                         />
                       </div>
-                      <h4 className="font-bold text-lg mb-2">{raffle.itemName}</h4>
+                      <h4 className="font-bold text-lg mb-2 text-black">{raffle.itemName}</h4>
                       <p className="text-sm text-gray-600 mb-4 line-clamp-2">{raffle.itemDescription}</p>
                     </div>
 
                     <div className="space-y-3 mb-4">
                       <div className="flex items-center justify-between">
-                        <span className="text-sm text-gray-500">Retail Value</span>
+                        <span className="text-sm text-gray-600">Retail Value</span>
                         <div className="text-right">
-                          <span className="font-bold text-xl text-green-600">{raffle.retailValue}</span>
-                          <div className="text-xs text-gray-400">Verified authentic</div>
+                          <span className="font-bold text-xl text-black">{raffle.retailValue}</span>
+                          <div className="text-xs text-gray-600">Verified authentic</div>
                         </div>
                       </div>
                       
                       <div className="flex items-center justify-between">
-                        <span className="text-sm text-gray-500">Time Remaining</span>
+                        <span className="text-sm text-gray-600">Time Remaining</span>
                         <div className="text-right">
-                          <span className="font-medium flex items-center gap-1 text-orange-600">
+                          <span className="font-medium flex items-center gap-1 text-black">
                             <Clock className="h-4 w-4" />
                             {getTimeRemaining(raffle.endTime)}
                           </span>
-                          <div className="text-xs text-gray-400">Ending soon</div>
+                          <div className="text-xs text-gray-600">Ending soon</div>
                         </div>
                       </div>
                       
                       <div>
                         <div className="flex items-center justify-between text-sm mb-2">
-                          <span className="text-gray-500">Entry Progress</span>
-                          <span className="font-medium">
+                          <span className="text-gray-600">Entry Progress</span>
+                          <span className="font-medium text-black">
                             {raffle.totalEntries.toLocaleString()} / {raffle.maxEntries.toLocaleString()}
                           </span>
                         </div>
@@ -1124,35 +1118,35 @@ export default function CelebrityRafflesEnhanced() {
                           value={(raffle.totalEntries / raffle.maxEntries) * 100} 
                           className="h-3 bg-gray-100" 
                         />
-                        <div className="text-xs text-gray-400 mt-1">
+                        <div className="text-xs text-gray-600 mt-1">
                           {Math.round((raffle.totalEntries / raffle.maxEntries) * 100)}% filled
                         </div>
                       </div>
                     </div>
 
                     <div className="flex items-center gap-2 mb-4 flex-wrap">
-                      <Badge variant="outline" className="text-xs border-yellow-200 text-yellow-700">
+                      <Badge variant="outline" className="text-xs border-black text-black">
                         <Trophy className="h-3 w-3 mr-1" />
                         {raffle.winners} Winner{raffle.winners > 1 ? 's' : ''}
                       </Badge>
-                      <Badge variant="outline" className="text-xs border-green-200 text-green-700">
+                      <Badge variant="outline" className="text-xs border-black text-black">
                         <Shield className="h-3 w-3 mr-1" />
                         {raffle.drawMethod}
                       </Badge>
-                      <Badge variant="outline" className="text-xs border-purple-200 text-purple-700">
+                      <Badge variant="outline" className="text-xs border-black text-black">
                         <Gem className="h-3 w-3 mr-1" />
                         Premium
                       </Badge>
                     </div>
 
                     {raffle.userEntries && (
-                      <div className="p-3 bg-gradient-to-r from-purple-50 to-pink-50 rounded-lg mb-4 border border-purple-100">
+                      <div className="p-3 bg-white rounded-lg mb-4 border border-black">
                         <div className="flex items-center justify-between">
                           <div>
-                            <p className="text-sm font-medium text-purple-700">
+                            <p className="text-sm font-medium text-black">
                               Your Entries: {raffle.userEntries}
                             </p>
-                            <p className="text-xs text-purple-600">
+                            <p className="text-xs text-gray-600">
                               {((raffle.userEntries / raffle.totalEntries) * 100).toFixed(3)}% win probability
                             </p>
                           </div>
@@ -1162,7 +1156,7 @@ export default function CelebrityRafflesEnhanced() {
                     )}
 
                     <Button 
-                      className="w-full bg-black hover:bg-gray-800 text-white border-0 shadow-lg"
+                      className="w-full bg-black text-white border border-black shadow-lg"
                       onClick={() => handleEnterRaffle(raffle)}
                     >
                       <Zap className="h-4 w-4 mr-2" />
@@ -1175,24 +1169,27 @@ export default function CelebrityRafflesEnhanced() {
 
             {getFilteredRaffles(activeRaffles).length === 0 && (
               <div className="text-center py-12">
-                <Search className="h-12 w-12 mx-auto text-gray-400 mb-4" />
-                <h3 className="text-xl font-semibold mb-2 text-white">No raffles found</h3>
-                <p className="text-gray-500 mb-4">Try adjusting your search or filters</p>
-                <Button onClick={() => {
-                  setSearchQuery("");
-                  setFilterCategory("all");
-                  setPriceFilter("all");
-                  setSelectedPlatform("all");
-                  setCelebrityFilter("all");
-                  setMinEntries("");
-                  setMaxEntries("");
-                  setWinnerCountFilter("all");
-                  setDrawMethodFilter("all");
-                  setTimeRemainingFilter("all");
-                  setVerificationFilter("all");
-                  setTrendingOnly(false);
-                  setMyEntriesOnly(false);
-                }}>
+                <Search className="h-12 w-12 mx-auto text-black mb-4" />
+                <h3 className="text-xl font-semibold mb-2 text-black">No raffles found</h3>
+                <p className="text-gray-600 mb-4">Try adjusting your search or filters</p>
+                <Button 
+                  className="bg-black text-white border border-black"
+                  onClick={() => {
+                    setSearchQuery("");
+                    setFilterCategory("all");
+                    setPriceFilter("all");
+                    setSelectedPlatform("all");
+                    setCelebrityFilter("all");
+                    setMinEntries("");
+                    setMaxEntries("");
+                    setWinnerCountFilter("all");
+                    setDrawMethodFilter("all");
+                    setTimeRemainingFilter("all");
+                    setVerificationFilter("all");
+                    setTrendingOnly(false);
+                    setMyEntriesOnly(false);
+                  }}
+                >
                   Clear all filters
                 </Button>
               </div>
@@ -1684,15 +1681,15 @@ export default function CelebrityRafflesEnhanced() {
                 <Button 
                   onClick={() => setShowLiveStream(false)}
                   variant="outline" 
-                  className="border-gray-600 text-gray-300 hover:bg-gray-800"
+                  className="border-black text-black bg-white"
                 >
                   Close Stream
                 </Button>
-                <Button className="bg-red-600 hover:bg-red-700 text-white">
+                <Button className="bg-black text-white border border-black">
                   <Bell className="h-4 w-4 mr-2" />
                   Notify Me of Next Draw
                 </Button>
-                <Button className="bg-purple-600 hover:bg-purple-700 text-white">
+                <Button className="bg-black text-white border border-black">
                   <Share2 className="h-4 w-4 mr-2" />
                   Share Stream
                 </Button>
@@ -1704,20 +1701,20 @@ export default function CelebrityRafflesEnhanced() {
 
       {/* Enhanced How It Works Modal */}
       <Dialog open={showHowItWorks} onOpenChange={setShowHowItWorks}>
-        <DialogContent className="max-w-3xl max-h-[90vh] overflow-y-auto">
+        <DialogContent className="max-w-3xl max-h-[90vh] overflow-y-auto bg-white text-black border border-black">
           <DialogHeader>
-            <DialogTitle className="flex items-center gap-2">
-              <Crown className="h-6 w-6 text-yellow-500" />
+            <DialogTitle className="flex items-center gap-2 text-black">
+              <Crown className="h-6 w-6 text-black" />
               How Celebrity Fashion Raffles Work
             </DialogTitle>
-            <DialogDescription>
+            <DialogDescription className="text-gray-600">
               The most transparent and fair raffle system in fashion
             </DialogDescription>
           </DialogHeader>
 
           <div className="space-y-6 mt-6">
-            <div className="bg-purple-50 dark:bg-purple-900/20 rounded-lg p-4">
-              <p className="text-sm text-purple-700 dark:text-purple-300">
+            <div className="bg-white border border-black rounded-lg p-4">
+              <p className="text-sm text-black">
                 <strong>Revolutionary Approach:</strong> PERSONA takes 0% commission on raffles. 100% of proceeds go to the celebrity's chosen charity or directly to them, making this the most ethical raffle platform in fashion.
               </p>
             </div>
