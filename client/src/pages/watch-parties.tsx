@@ -774,6 +774,601 @@ export default function WatchParties() {
                       Analytics
                     </Button>
                   </DialogTrigger>
+                  <DialogContent className="max-w-6xl max-h-[90vh] overflow-y-auto bg-white border-2 border-black">
+                    <DialogHeader>
+                      <DialogTitle className="text-xl font-bold text-black flex items-center">
+                        <BarChart3 className="h-5 w-5 mr-2" />
+                        Watch Party Analytics Dashboard
+                      </DialogTitle>
+                    </DialogHeader>
+                    
+                    <div className="p-6">
+                      {/* Analytics Navigation */}
+                      <Tabs defaultValue="overview" className="space-y-6">
+                        <TabsList className="grid w-full grid-cols-6 bg-white border-2 border-black">
+                          <TabsTrigger value="overview" className="text-black data-[state=active]:bg-black data-[state=active]:text-white">
+                            <BarChart3 className="h-4 w-4 mr-2" />
+                            Overview
+                          </TabsTrigger>
+                          <TabsTrigger value="performance" className="text-black data-[state=active]:bg-black data-[state=active]:text-white">
+                            <TrendingUp className="h-4 w-4 mr-2" />
+                            Performance
+                          </TabsTrigger>
+                          <TabsTrigger value="audience" className="text-black data-[state=active]:bg-black data-[state=active]:text-white">
+                            <Users className="h-4 w-4 mr-2" />
+                            Audience
+                          </TabsTrigger>
+                          <TabsTrigger value="engagement" className="text-black data-[state=active]:bg-black data-[state=active]:text-white">
+                            <Heart className="h-4 w-4 mr-2" />
+                            Engagement
+                          </TabsTrigger>
+                          <TabsTrigger value="revenue" className="text-black data-[state=active]:bg-black data-[state=active]:text-white">
+                            <DollarSign className="h-4 w-4 mr-2" />
+                            Revenue
+                          </TabsTrigger>
+                          <TabsTrigger value="reports" className="text-black data-[state=active]:bg-black data-[state=active]:text-white">
+                            <Archive className="h-4 w-4 mr-2" />
+                            Reports
+                          </TabsTrigger>
+                        </TabsList>
+
+                        {/* Overview Tab */}
+                        <TabsContent value="overview" className="space-y-6">
+                          {/* Key Metrics Cards */}
+                          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
+                            <Card className="border-2 border-black bg-white">
+                              <CardContent className="p-4">
+                                <div className="flex items-center justify-between">
+                                  <div>
+                                    <p className="text-sm text-gray-600">Total Watch Time</p>
+                                    <p className="text-2xl font-bold text-black">1,247h</p>
+                                    <p className="text-xs text-green-600">+12.3% vs last week</p>
+                                  </div>
+                                  <Clock className="h-8 w-8 text-black" />
+                                </div>
+                              </CardContent>
+                            </Card>
+                            
+                            <Card className="border-2 border-black bg-white">
+                              <CardContent className="p-4">
+                                <div className="flex items-center justify-between">
+                                  <div>
+                                    <p className="text-sm text-gray-600">Total Viewers</p>
+                                    <p className="text-2xl font-bold text-black">45.2K</p>
+                                    <p className="text-xs text-green-600">+8.7% vs last week</p>
+                                  </div>
+                                  <Eye className="h-8 w-8 text-black" />
+                                </div>
+                              </CardContent>
+                            </Card>
+                            
+                            <Card className="border-2 border-black bg-white">
+                              <CardContent className="p-4">
+                                <div className="flex items-center justify-between">
+                                  <div>
+                                    <p className="text-sm text-gray-600">Live Parties</p>
+                                    <p className="text-2xl font-bold text-black">142</p>
+                                    <p className="text-xs text-green-600">+5.2% vs last week</p>
+                                  </div>
+                                  <Radio className="h-8 w-8 text-black" />
+                                </div>
+                              </CardContent>
+                            </Card>
+                            
+                            <Card className="border-2 border-black bg-white">
+                              <CardContent className="p-4">
+                                <div className="flex items-center justify-between">
+                                  <div>
+                                    <p className="text-sm text-gray-600">Avg. Engagement</p>
+                                    <p className="text-2xl font-bold text-black">78.5%</p>
+                                    <p className="text-xs text-green-600">+3.1% vs last week</p>
+                                  </div>
+                                  <TrendingUp className="h-8 w-8 text-black" />
+                                </div>
+                              </CardContent>
+                            </Card>
+                          </div>
+
+                          {/* Charts Section */}
+                          <div className="grid grid-cols-1 lg:grid-cols-2 gap-6">
+                            {/* Viewership Trends */}
+                            <Card className="border-2 border-black bg-white">
+                              <CardHeader>
+                                <CardTitle className="text-black flex items-center">
+                                  <LineChart className="h-5 w-5 mr-2" />
+                                  Viewership Trends (Last 30 Days)
+                                </CardTitle>
+                              </CardHeader>
+                              <CardContent className="p-4">
+                                <div className="h-64 bg-gray-50 rounded-lg flex items-center justify-center">
+                                  <div className="text-center">
+                                    <BarChart3 className="w-12 h-12 mx-auto mb-4 text-gray-400" />
+                                    <p className="text-gray-600">Interactive Chart</p>
+                                    <p className="text-sm text-gray-500">Daily viewer analytics</p>
+                                  </div>
+                                </div>
+                                <div className="mt-4 flex items-center justify-between text-sm">
+                                  <div className="flex items-center space-x-4">
+                                    <div className="flex items-center">
+                                      <div className="w-3 h-3 bg-black rounded-full mr-2"></div>
+                                      <span className="text-black">Live Viewers</span>
+                                    </div>
+                                    <div className="flex items-center">
+                                      <div className="w-3 h-3 bg-gray-400 rounded-full mr-2"></div>
+                                      <span className="text-black">Total Views</span>
+                                    </div>
+                                  </div>
+                                  <span className="text-gray-600">Peak: 3.2K viewers</span>
+                                </div>
+                              </CardContent>
+                            </Card>
+
+                            {/* Top Performing Content */}
+                            <Card className="border-2 border-black bg-white">
+                              <CardHeader>
+                                <CardTitle className="text-black flex items-center">
+                                  <Award className="h-5 w-5 mr-2" />
+                                  Top Performing Parties
+                                </CardTitle>
+                              </CardHeader>
+                              <CardContent className="p-4">
+                                <div className="space-y-4">
+                                  {[
+                                    { title: "Fashion Week Runway Show", views: "12.5K", duration: "2h 15m" },
+                                    { title: "Designer Interview Series", views: "8.7K", duration: "1h 45m" },
+                                    { title: "Luxury Brand Showcase", views: "6.2K", duration: "1h 30m" },
+                                    { title: "Street Style Analysis", views: "5.1K", duration: "55m" },
+                                    { title: "Behind the Scenes", views: "4.8K", duration: "40m" }
+                                  ].map((party, index) => (
+                                    <div key={index} className="flex items-center justify-between p-3 bg-gray-50 rounded-lg">
+                                      <div className="flex items-center space-x-3">
+                                        <div className="w-8 h-8 bg-black text-white rounded-full flex items-center justify-center text-sm font-bold">
+                                          {index + 1}
+                                        </div>
+                                        <div>
+                                          <p className="font-medium text-black text-sm">{party.title}</p>
+                                          <p className="text-xs text-gray-600">{party.duration}</p>
+                                        </div>
+                                      </div>
+                                      <div className="text-right">
+                                        <p className="font-bold text-black">{party.views}</p>
+                                        <p className="text-xs text-gray-600">views</p>
+                                      </div>
+                                    </div>
+                                  ))}
+                                </div>
+                              </CardContent>
+                            </Card>
+                          </div>
+                        </TabsContent>
+
+                        {/* Performance Tab */}
+                        <TabsContent value="performance" className="space-y-6">
+                          <div className="grid grid-cols-1 lg:grid-cols-3 gap-6">
+                            {/* Performance Metrics */}
+                            <div className="lg:col-span-2 space-y-6">
+                              <Card className="border-2 border-black bg-white">
+                                <CardHeader>
+                                  <CardTitle className="text-black">Stream Quality Metrics</CardTitle>
+                                </CardHeader>
+                                <CardContent className="p-4">
+                                  <div className="grid grid-cols-2 gap-6">
+                                    <div>
+                                      <p className="text-sm text-gray-600 mb-2">Average Bitrate</p>
+                                      <div className="flex items-center space-x-3">
+                                        <Progress value={85} className="flex-1" />
+                                        <span className="text-sm font-medium text-black">6.2 Mbps</span>
+                                      </div>
+                                    </div>
+                                    <div>
+                                      <p className="text-sm text-gray-600 mb-2">Frame Drop Rate</p>
+                                      <div className="flex items-center space-x-3">
+                                        <Progress value={5} className="flex-1" />
+                                        <span className="text-sm font-medium text-green-600">0.3%</span>
+                                      </div>
+                                    </div>
+                                    <div>
+                                      <p className="text-sm text-gray-600 mb-2">Connection Stability</p>
+                                      <div className="flex items-center space-x-3">
+                                        <Progress value={92} className="flex-1" />
+                                        <span className="text-sm font-medium text-green-600">98.7%</span>
+                                      </div>
+                                    </div>
+                                    <div>
+                                      <p className="text-sm text-gray-600 mb-2">Audio Quality</p>
+                                      <div className="flex items-center space-x-3">
+                                        <Progress value={88} className="flex-1" />
+                                        <span className="text-sm font-medium text-black">320 kbps</span>
+                                      </div>
+                                    </div>
+                                  </div>
+                                </CardContent>
+                              </Card>
+
+                              <Card className="border-2 border-black bg-white">
+                                <CardHeader>
+                                  <CardTitle className="text-black">Device & Browser Analytics</CardTitle>
+                                </CardHeader>
+                                <CardContent className="p-4">
+                                  <div className="grid grid-cols-3 gap-4">
+                                    <div className="text-center">
+                                      <Smartphone className="w-8 h-8 mx-auto mb-2 text-black" />
+                                      <p className="font-bold text-black">62%</p>
+                                      <p className="text-xs text-gray-600">Mobile</p>
+                                    </div>
+                                    <div className="text-center">
+                                      <Monitor className="w-8 h-8 mx-auto mb-2 text-black" />
+                                      <p className="font-bold text-black">28%</p>
+                                      <p className="text-xs text-gray-600">Desktop</p>
+                                    </div>
+                                    <div className="text-center">
+                                      <Tablet className="w-8 h-8 mx-auto mb-2 text-black" />
+                                      <p className="font-bold text-black">10%</p>
+                                      <p className="text-xs text-gray-600">Tablet</p>
+                                    </div>
+                                  </div>
+                                </CardContent>
+                              </Card>
+                            </div>
+
+                            {/* Key Performance Indicators */}
+                            <div className="space-y-6">
+                              <Card className="border-2 border-black bg-white">
+                                <CardHeader>
+                                  <CardTitle className="text-black">KPIs</CardTitle>
+                                </CardHeader>
+                                <CardContent className="p-4 space-y-4">
+                                  <div className="flex items-center justify-between">
+                                    <span className="text-sm text-black">Completion Rate</span>
+                                    <span className="font-bold text-green-600">87.2%</span>
+                                  </div>
+                                  <div className="flex items-center justify-between">
+                                    <span className="text-sm text-black">Replay Rate</span>
+                                    <span className="font-bold text-black">34.1%</span>
+                                  </div>
+                                  <div className="flex items-center justify-between">
+                                    <span className="text-sm text-black">Share Rate</span>
+                                    <span className="font-bold text-black">12.8%</span>
+                                  </div>
+                                  <div className="flex items-center justify-between">
+                                    <span className="text-sm text-black">Chat Activity</span>
+                                    <span className="font-bold text-black">156 msg/hr</span>
+                                  </div>
+                                  <div className="flex items-center justify-between">
+                                    <span className="text-sm text-black">Avg. Session</span>
+                                    <span className="font-bold text-black">42.5 min</span>
+                                  </div>
+                                </CardContent>
+                              </Card>
+
+                              <Card className="border-2 border-black bg-white">
+                                <CardHeader>
+                                  <CardTitle className="text-black">Growth Metrics</CardTitle>
+                                </CardHeader>
+                                <CardContent className="p-4 space-y-4">
+                                  <div className="flex items-center justify-between">
+                                    <span className="text-sm text-black">Follower Growth</span>
+                                    <span className="font-bold text-green-600">+15.3%</span>
+                                  </div>
+                                  <div className="flex items-center justify-between">
+                                    <span className="text-sm text-black">New Subscribers</span>
+                                    <span className="font-bold text-green-600">+892</span>
+                                  </div>
+                                  <div className="flex items-center justify-between">
+                                    <span className="text-sm text-black">Return Viewers</span>
+                                    <span className="font-bold text-black">68.7%</span>
+                                  </div>
+                                  <div className="flex items-center justify-between">
+                                    <span className="text-sm text-black">Viral Coefficient</span>
+                                    <span className="font-bold text-black">1.24</span>
+                                  </div>
+                                </CardContent>
+                              </Card>
+                            </div>
+                          </div>
+                        </TabsContent>
+
+                        {/* Audience Tab */}
+                        <TabsContent value="audience" className="space-y-6">
+                          <div className="grid grid-cols-1 lg:grid-cols-2 gap-6">
+                            <Card className="border-2 border-black bg-white">
+                              <CardHeader>
+                                <CardTitle className="text-black">Demographics</CardTitle>
+                              </CardHeader>
+                              <CardContent className="p-4">
+                                <div className="space-y-4">
+                                  <div>
+                                    <p className="text-sm text-gray-600 mb-2">Age Groups</p>
+                                    <div className="space-y-2">
+                                      <div className="flex items-center justify-between">
+                                        <span className="text-sm text-black">18-24</span>
+                                        <div className="flex items-center space-x-2">
+                                          <Progress value={35} className="w-24" />
+                                          <span className="text-sm font-medium text-black">35%</span>
+                                        </div>
+                                      </div>
+                                      <div className="flex items-center justify-between">
+                                        <span className="text-sm text-black">25-34</span>
+                                        <div className="flex items-center space-x-2">
+                                          <Progress value={42} className="w-24" />
+                                          <span className="text-sm font-medium text-black">42%</span>
+                                        </div>
+                                      </div>
+                                      <div className="flex items-center justify-between">
+                                        <span className="text-sm text-black">35-44</span>
+                                        <div className="flex items-center space-x-2">
+                                          <Progress value={18} className="w-24" />
+                                          <span className="text-sm font-medium text-black">18%</span>
+                                        </div>
+                                      </div>
+                                      <div className="flex items-center justify-between">
+                                        <span className="text-sm text-black">45+</span>
+                                        <div className="flex items-center space-x-2">
+                                          <Progress value={5} className="w-24" />
+                                          <span className="text-sm font-medium text-black">5%</span>
+                                        </div>
+                                      </div>
+                                    </div>
+                                  </div>
+                                </div>
+                              </CardContent>
+                            </Card>
+
+                            <Card className="border-2 border-black bg-white">
+                              <CardHeader>
+                                <CardTitle className="text-black">Geographic Distribution</CardTitle>
+                              </CardHeader>
+                              <CardContent className="p-4">
+                                <div className="space-y-3">
+                                  {[
+                                    { country: "United States", percentage: 38 },
+                                    { country: "United Kingdom", percentage: 15 },
+                                    { country: "France", percentage: 12 },
+                                    { country: "Italy", percentage: 10 },
+                                    { country: "Germany", percentage: 8 },
+                                    { country: "Canada", percentage: 7 },
+                                    { country: "Australia", percentage: 5 },
+                                    { country: "Others", percentage: 5 }
+                                  ].map((item, index) => (
+                                    <div key={index} className="flex items-center justify-between">
+                                      <span className="text-sm text-black">{item.country}</span>
+                                      <div className="flex items-center space-x-2">
+                                        <Progress value={item.percentage} className="w-20" />
+                                        <span className="text-sm font-medium text-black w-8">{item.percentage}%</span>
+                                      </div>
+                                    </div>
+                                  ))}
+                                </div>
+                              </CardContent>
+                            </Card>
+                          </div>
+                        </TabsContent>
+
+                        {/* Engagement Tab */}
+                        <TabsContent value="engagement" className="space-y-6">
+                          <div className="grid grid-cols-1 lg:grid-cols-3 gap-6">
+                            <Card className="border-2 border-black bg-white">
+                              <CardHeader>
+                                <CardTitle className="text-black">Engagement Metrics</CardTitle>
+                              </CardHeader>
+                              <CardContent className="p-4 space-y-4">
+                                <div className="flex items-center justify-between">
+                                  <div className="flex items-center space-x-2">
+                                    <Heart className="w-4 h-4 text-black" />
+                                    <span className="text-sm text-black">Likes</span>
+                                  </div>
+                                  <span className="font-bold text-black">24.7K</span>
+                                </div>
+                                <div className="flex items-center justify-between">
+                                  <div className="flex items-center space-x-2">
+                                    <MessageCircle className="w-4 h-4 text-black" />
+                                    <span className="text-sm text-black">Comments</span>
+                                  </div>
+                                  <span className="font-bold text-black">12.1K</span>
+                                </div>
+                                <div className="flex items-center justify-between">
+                                  <div className="flex items-center space-x-2">
+                                    <Share2 className="w-4 h-4 text-black" />
+                                    <span className="text-sm text-black">Shares</span>
+                                  </div>
+                                  <span className="font-bold text-black">3.2K</span>
+                                </div>
+                                <div className="flex items-center justify-between">
+                                  <div className="flex items-center space-x-2">
+                                    <Bookmark className="w-4 h-4 text-black" />
+                                    <span className="text-sm text-black">Saves</span>
+                                  </div>
+                                  <span className="font-bold text-black">5.8K</span>
+                                </div>
+                              </CardContent>
+                            </Card>
+
+                            <Card className="border-2 border-black bg-white">
+                              <CardHeader>
+                                <CardTitle className="text-black">Chat Analytics</CardTitle>
+                              </CardHeader>
+                              <CardContent className="p-4 space-y-4">
+                                <div className="flex items-center justify-between">
+                                  <span className="text-sm text-black">Total Messages</span>
+                                  <span className="font-bold text-black">89.2K</span>
+                                </div>
+                                <div className="flex items-center justify-between">
+                                  <span className="text-sm text-black">Active Chatters</span>
+                                  <span className="font-bold text-black">12.7K</span>
+                                </div>
+                                <div className="flex items-center justify-between">
+                                  <span className="text-sm text-black">Avg. Messages/User</span>
+                                  <span className="font-bold text-black">7.2</span>
+                                </div>
+                                <div className="flex items-center justify-between">
+                                  <span className="text-sm text-black">Peak Chat Activity</span>
+                                  <span className="font-bold text-black">247 msg/min</span>
+                                </div>
+                              </CardContent>
+                            </Card>
+
+                            <Card className="border-2 border-black bg-white">
+                              <CardHeader>
+                                <CardTitle className="text-black">Social Sharing</CardTitle>
+                              </CardHeader>
+                              <CardContent className="p-4 space-y-4">
+                                <div className="flex items-center justify-between">
+                                  <div className="flex items-center space-x-2">
+                                    <Instagram className="w-4 h-4 text-black" />
+                                    <span className="text-sm text-black">Instagram</span>
+                                  </div>
+                                  <span className="font-bold text-black">45%</span>
+                                </div>
+                                <div className="flex items-center justify-between">
+                                  <div className="flex items-center space-x-2">
+                                    <Twitter className="w-4 h-4 text-black" />
+                                    <span className="text-sm text-black">Twitter</span>
+                                  </div>
+                                  <span className="font-bold text-black">28%</span>
+                                </div>
+                                <div className="flex items-center justify-between">
+                                  <div className="flex items-center space-x-2">
+                                    <Facebook className="w-4 h-4 text-black" />
+                                    <span className="text-sm text-black">Facebook</span>
+                                  </div>
+                                  <span className="font-bold text-black">18%</span>
+                                </div>
+                                <div className="flex items-center justify-between">
+                                  <div className="flex items-center space-x-2">
+                                    <Link className="w-4 h-4 text-black" />
+                                    <span className="text-sm text-black">Direct Link</span>
+                                  </div>
+                                  <span className="font-bold text-black">9%</span>
+                                </div>
+                              </CardContent>
+                            </Card>
+                          </div>
+                        </TabsContent>
+
+                        {/* Revenue Tab */}
+                        <TabsContent value="revenue" className="space-y-6">
+                          <div className="grid grid-cols-1 lg:grid-cols-2 gap-6">
+                            <Card className="border-2 border-black bg-white">
+                              <CardHeader>
+                                <CardTitle className="text-black">Revenue Overview</CardTitle>
+                              </CardHeader>
+                              <CardContent className="p-4">
+                                <div className="space-y-4">
+                                  <div className="flex items-center justify-between">
+                                    <span className="text-sm text-black">Premium Subscriptions</span>
+                                    <span className="font-bold text-black">$12,450</span>
+                                  </div>
+                                  <div className="flex items-center justify-between">
+                                    <span className="text-sm text-black">Brand Partnerships</span>
+                                    <span className="font-bold text-black">$8,730</span>
+                                  </div>
+                                  <div className="flex items-center justify-between">
+                                    <span className="text-sm text-black">Affiliate Commissions</span>
+                                    <span className="font-bold text-black">$5,920</span>
+                                  </div>
+                                  <div className="flex items-center justify-between">
+                                    <span className="text-sm text-black">Virtual Gifts</span>
+                                    <span className="font-bold text-black">$3,180</span>
+                                  </div>
+                                  <div className="border-t border-black pt-4">
+                                    <div className="flex items-center justify-between">
+                                      <span className="font-semibold text-black">Total Revenue</span>
+                                      <span className="text-xl font-bold text-black">$30,280</span>
+                                    </div>
+                                  </div>
+                                </div>
+                              </CardContent>
+                            </Card>
+
+                            <Card className="border-2 border-black bg-white">
+                              <CardHeader>
+                                <CardTitle className="text-black">Revenue Growth</CardTitle>
+                              </CardHeader>
+                              <CardContent className="p-4">
+                                <div className="h-48 bg-gray-50 rounded-lg flex items-center justify-center">
+                                  <div className="text-center">
+                                    <DollarSign className="w-12 h-12 mx-auto mb-4 text-gray-400" />
+                                    <p className="text-gray-600">Revenue Chart</p>
+                                    <p className="text-sm text-gray-500">Monthly growth trends</p>
+                                  </div>
+                                </div>
+                                <div className="mt-4 text-center">
+                                  <p className="text-sm text-gray-600">Monthly Growth Rate</p>
+                                  <p className="text-2xl font-bold text-green-600">+24.7%</p>
+                                </div>
+                              </CardContent>
+                            </Card>
+                          </div>
+                        </TabsContent>
+
+                        {/* Reports Tab */}
+                        <TabsContent value="reports" className="space-y-6">
+                          <div className="space-y-4">
+                            <Card className="border-2 border-black bg-white">
+                              <CardHeader>
+                                <CardTitle className="text-black">Generate Reports</CardTitle>
+                              </CardHeader>
+                              <CardContent className="p-4">
+                                <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
+                                  <Button variant="outline" className="border-black text-black bg-white h-auto p-4">
+                                    <div className="text-center">
+                                      <BarChart3 className="w-8 h-8 mx-auto mb-2" />
+                                      <p className="font-medium">Performance Report</p>
+                                      <p className="text-xs text-gray-600">Last 30 days analytics</p>
+                                    </div>
+                                  </Button>
+                                  <Button variant="outline" className="border-black text-black bg-white h-auto p-4">
+                                    <div className="text-center">
+                                      <Users className="w-8 h-8 mx-auto mb-2" />
+                                      <p className="font-medium">Audience Report</p>
+                                      <p className="text-xs text-gray-600">Demographics & behavior</p>
+                                    </div>
+                                  </Button>
+                                  <Button variant="outline" className="border-black text-black bg-white h-auto p-4">
+                                    <div className="text-center">
+                                      <DollarSign className="w-8 h-8 mx-auto mb-2" />
+                                      <p className="font-medium">Revenue Report</p>
+                                      <p className="text-xs text-gray-600">Financial summary</p>
+                                    </div>
+                                  </Button>
+                                </div>
+                              </CardContent>
+                            </Card>
+
+                            <Card className="border-2 border-black bg-white">
+                              <CardHeader>
+                                <CardTitle className="text-black">Recent Reports</CardTitle>
+                              </CardHeader>
+                              <CardContent className="p-4">
+                                <div className="space-y-3">
+                                  {[
+                                    { name: "Weekly Performance Summary", date: "Dec 1, 2024", type: "Performance", size: "2.4 MB" },
+                                    { name: "November Revenue Report", date: "Nov 30, 2024", type: "Financial", size: "1.8 MB" },
+                                    { name: "Q4 Audience Analytics", date: "Nov 25, 2024", type: "Audience", size: "3.1 MB" },
+                                    { name: "Fashion Week Campaign Analysis", date: "Nov 20, 2024", type: "Campaign", size: "4.2 MB" }
+                                  ].map((report, index) => (
+                                    <div key={index} className="flex items-center justify-between p-3 bg-gray-50 rounded-lg">
+                                      <div className="flex items-center space-x-3">
+                                        <Archive className="w-5 h-5 text-black" />
+                                        <div>
+                                          <p className="font-medium text-black text-sm">{report.name}</p>
+                                          <p className="text-xs text-gray-600">{report.date} • {report.type} • {report.size}</p>
+                                        </div>
+                                      </div>
+                                      <Button size="sm" variant="outline" className="border-black text-black bg-white">
+                                        <Download className="w-3 h-3 mr-1" />
+                                        Download
+                                      </Button>
+                                    </div>
+                                  ))}
+                                </div>
+                              </CardContent>
+                            </Card>
+                          </div>
+                        </TabsContent>
+                      </Tabs>
+                    </div>
+                  </DialogContent>
                 </Dialog>
 
                 <Button 
