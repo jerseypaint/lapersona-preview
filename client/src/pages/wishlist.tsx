@@ -18,7 +18,8 @@ import {
   TrendingUp, Calendar, Star, ShoppingBag, Users, 
   BarChart3, Eye, Clock, Target, Gift, Settings,
   Download, Bookmark, Tag, ArrowUpDown, Grid, List,
-  PieChart, Activity, Zap, Crown, Sparkles, Bell
+  PieChart, Activity, Zap, Crown, Sparkles, Bell,
+  Shield, Truck
 } from "lucide-react";
 
 import { Link } from "wouter";
@@ -50,6 +51,12 @@ export default function Wishlist() {
     groupByCategory: false,
     sortByPrice: false
   });
+  const [showQuickBuyModal, setShowQuickBuyModal] = useState(false);
+  const [selectedProduct, setSelectedProduct] = useState<any>(null);
+  const [selectedRetailer, setSelectedRetailer] = useState<any>(null);
+  const [selectedSize, setSelectedSize] = useState("");
+  const [selectedColor, setSelectedColor] = useState("");
+  const [quantity, setQuantity] = useState(1);
 
   const { data: wishlist, isLoading } = useQuery({
     queryKey: ["/api/wishlist"],
@@ -369,6 +376,45 @@ export default function Wishlist() {
     a.download = `wishlist_lookbook_${new Date().toISOString().split('T')[0]}.html`;
     a.click();
     URL.revokeObjectURL(url);
+  };
+
+  const handleQuickBuy = () => {
+    if (!selectedProduct || !selectedRetailer) {
+      toast({
+        title: "Selection Required",
+        description: "Please select a retailer to continue",
+        variant: "destructive"
+      });
+      return;
+    }
+
+    // Simulate purchase process
+    const purchaseData = {
+      product: selectedProduct.name,
+      brand: selectedProduct.brand.name,
+      retailer: selectedRetailer.name,
+      price: selectedRetailer.price,
+      size: selectedSize,
+      color: selectedColor,
+      quantity: quantity,
+      total: (parseFloat(selectedRetailer.price.replace('$', '')) * quantity).toFixed(2)
+    };
+
+    // Simulate processing time
+    setTimeout(() => {
+      toast({
+        title: "Added to Cart!",
+        description: `${selectedProduct.name} from ${selectedRetailer.name} added to your cart`
+      });
+      
+      // Reset modal state
+      setShowQuickBuyModal(false);
+      setSelectedProduct(null);
+      setSelectedRetailer(null);
+      setSelectedSize("");
+      setSelectedColor("");
+      setQuantity(1);
+    }, 1000);
   };
 
   if (isLoading) {
@@ -738,6 +784,10 @@ export default function Wishlist() {
                                 variant="outline"
                                 size="sm"
                                 className="px-3 border-black text-black bg-white"
+                                onClick={() => {
+                                  setSelectedProduct(product);
+                                  setShowQuickBuyModal(true);
+                                }}
                               >
                                 <ShoppingBag className="h-4 w-4" />
                               </Button>
@@ -978,6 +1028,279 @@ export default function Wishlist() {
                   </Button>
                 </div>
               </div>
+            </DialogContent>
+          </Dialog>
+
+          {/* Comprehensive Quick Buy Modal */}
+          <Dialog open={showQuickBuyModal} onOpenChange={setShowQuickBuyModal}>
+            <DialogContent className="bg-white border-black max-w-5xl max-h-[90vh] overflow-y-auto">
+              <DialogHeader>
+                <DialogTitle className="text-black flex items-center text-xl">
+                  <ShoppingBag className="h-6 w-6 mr-3 text-black" />
+                  Quick Buy: {selectedProduct?.name}
+                </DialogTitle>
+                <p className="text-gray-600 text-sm">
+                  Compare retailers and complete your purchase quickly
+                </p>
+              </DialogHeader>
+
+              {selectedProduct && (
+                <div className="space-y-6 py-4">
+                  {/* Product Overview */}
+                  <div className="grid grid-cols-1 lg:grid-cols-3 gap-6">
+                    <div className="lg:col-span-1">
+                      <div className="aspect-square bg-gray-100 border border-gray-200 rounded-lg overflow-hidden">
+                        <img 
+                          src={selectedProduct.images?.[0] || "/api/placeholder/400/400"} 
+                          alt={selectedProduct.name}
+                          className="w-full h-full object-cover"
+                        />
+                      </div>
+                      <div className="mt-4 space-y-2">
+                        <h3 className="font-bold text-black text-lg">{selectedProduct.name}</h3>
+                        <p className="text-gray-600">{selectedProduct.brand.name}</p>
+                        <div className="flex items-center space-x-1">
+                          <Star className="h-4 w-4 text-yellow-400 fill-current" />
+                          <span className="text-sm text-gray-600">4.8 (2,341 reviews)</span>
+                        </div>
+                      </div>
+                    </div>
+
+                    <div className="lg:col-span-2 space-y-6">
+                      {/* Retailer Comparison */}
+                      <div>
+                        <h3 className="text-lg font-bold text-black mb-4">Available Retailers</h3>
+                        <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
+                          {[
+                            { name: 'Nordstrom', price: selectedProduct.minPrice, originalPrice: selectedProduct.maxPrice, inStock: true, shipping: 'Free shipping', rating: 4.9, delivery: '2-3 days' },
+                            { name: 'Saks Fifth Avenue', price: (parseFloat(selectedProduct.minPrice) + 50).toFixed(0), originalPrice: selectedProduct.maxPrice, inStock: true, shipping: '$15 shipping', rating: 4.7, delivery: '1-2 days' },
+                            { name: 'Net-A-Porter', price: (parseFloat(selectedProduct.minPrice) + 25).toFixed(0), originalPrice: selectedProduct.maxPrice, inStock: false, shipping: 'Free shipping', rating: 4.8, delivery: 'Out of stock' },
+                            { name: 'Matches Fashion', price: (parseFloat(selectedProduct.minPrice) - 20).toFixed(0), originalPrice: selectedProduct.maxPrice, inStock: true, shipping: 'Free shipping', rating: 4.6, delivery: '3-5 days' }
+                          ].map((retailer, index) => (
+                            <div 
+                              key={index}
+                              className={`p-4 border-2 rounded-lg cursor-pointer ${
+                                selectedRetailer?.name === retailer.name 
+                                  ? 'border-black bg-gray-50' 
+                                  : retailer.inStock 
+                                    ? 'border-gray-200 bg-white' 
+                                    : 'border-gray-200 bg-gray-50 opacity-60'
+                              }`}
+                              onClick={() => retailer.inStock && setSelectedRetailer(retailer)}
+                            >
+                              <div className="flex items-center justify-between mb-2">
+                                <div className="font-bold text-black">{retailer.name}</div>
+                                <div className={`w-4 h-4 rounded-full border-2 ${
+                                  selectedRetailer?.name === retailer.name 
+                                    ? 'border-black bg-black' 
+                                    : 'border-gray-300'
+                                }`} />
+                              </div>
+                              <div className="space-y-1">
+                                <div className="flex items-center space-x-2">
+                                  <span className="text-lg font-bold text-black">${retailer.price}</span>
+                                  <span className="text-sm text-gray-500 line-through">${retailer.originalPrice}</span>
+                                </div>
+                                <div className="text-sm text-gray-600">{retailer.shipping}</div>
+                                <div className="flex items-center justify-between">
+                                  <div className="flex items-center space-x-1">
+                                    <Star className="h-3 w-3 text-yellow-400 fill-current" />
+                                    <span className="text-xs text-gray-600">{retailer.rating}</span>
+                                  </div>
+                                  <span className={`text-xs px-2 py-1 rounded-full ${
+                                    retailer.inStock 
+                                      ? 'bg-green-100 text-green-800' 
+                                      : 'bg-red-100 text-red-800'
+                                  }`}>
+                                    {retailer.delivery}
+                                  </span>
+                                </div>
+                              </div>
+                            </div>
+                          ))}
+                        </div>
+                      </div>
+
+                      {/* Product Options */}
+                      <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
+                        <div>
+                          <Label className="text-black font-medium mb-2 block">Size</Label>
+                          <Select value={selectedSize} onValueChange={setSelectedSize}>
+                            <SelectTrigger className="border-black">
+                              <SelectValue placeholder="Select size" />
+                            </SelectTrigger>
+                            <SelectContent className="bg-white border-black">
+                              <SelectItem value="XS">XS</SelectItem>
+                              <SelectItem value="S">S</SelectItem>
+                              <SelectItem value="M">M</SelectItem>
+                              <SelectItem value="L">L</SelectItem>
+                              <SelectItem value="XL">XL</SelectItem>
+                            </SelectContent>
+                          </Select>
+                        </div>
+
+                        <div>
+                          <Label className="text-black font-medium mb-2 block">Color</Label>
+                          <Select value={selectedColor} onValueChange={setSelectedColor}>
+                            <SelectTrigger className="border-black">
+                              <SelectValue placeholder="Select color" />
+                            </SelectTrigger>
+                            <SelectContent className="bg-white border-black">
+                              <SelectItem value="Black">Black</SelectItem>
+                              <SelectItem value="White">White</SelectItem>
+                              <SelectItem value="Navy">Navy</SelectItem>
+                              <SelectItem value="Brown">Brown</SelectItem>
+                            </SelectContent>
+                          </Select>
+                        </div>
+
+                        <div>
+                          <Label className="text-black font-medium mb-2 block">Quantity</Label>
+                          <div className="flex items-center space-x-2">
+                            <Button 
+                              variant="outline" 
+                              size="sm" 
+                              className="border-black text-black"
+                              onClick={() => setQuantity(Math.max(1, quantity - 1))}
+                            >
+                              -
+                            </Button>
+                            <span className="px-4 py-2 border border-black rounded text-center min-w-[50px]">
+                              {quantity}
+                            </span>
+                            <Button 
+                              variant="outline" 
+                              size="sm" 
+                              className="border-black text-black"
+                              onClick={() => setQuantity(quantity + 1)}
+                            >
+                              +
+                            </Button>
+                          </div>
+                        </div>
+                      </div>
+                    </div>
+                  </div>
+
+                  {/* Purchase Summary */}
+                  {selectedRetailer && (
+                    <div className="bg-gray-50 border border-gray-200 rounded-lg p-4">
+                      <h4 className="font-bold text-black mb-3">Purchase Summary</h4>
+                      <div className="space-y-2">
+                        <div className="flex justify-between">
+                          <span className="text-gray-600">Item Price</span>
+                          <span className="text-black">${selectedRetailer.price}</span>
+                        </div>
+                        <div className="flex justify-between">
+                          <span className="text-gray-600">Quantity</span>
+                          <span className="text-black">{quantity}</span>
+                        </div>
+                        <div className="flex justify-between">
+                          <span className="text-gray-600">Shipping</span>
+                          <span className="text-black">{selectedRetailer.shipping}</span>
+                        </div>
+                        <div className="flex justify-between">
+                          <span className="text-gray-600">Tax (estimated)</span>
+                          <span className="text-black">${(parseFloat(selectedRetailer.price) * quantity * 0.08).toFixed(2)}</span>
+                        </div>
+                        <Separator className="my-2" />
+                        <div className="flex justify-between text-lg font-bold">
+                          <span className="text-black">Total</span>
+                          <span className="text-black">
+                            ${(parseFloat(selectedRetailer.price) * quantity * 1.08 + (selectedRetailer.shipping.includes('Free') ? 0 : 15)).toFixed(2)}
+                          </span>
+                        </div>
+                      </div>
+                    </div>
+                  )}
+
+                  {/* Additional Services */}
+                  <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
+                    <div className="text-center p-4 bg-gray-50 border border-gray-200 rounded-lg">
+                      <Gift className="h-8 w-8 mx-auto mb-2 text-black" />
+                      <p className="font-medium text-black">Gift Wrapping</p>
+                      <p className="text-sm text-gray-600">Available for +$5</p>
+                    </div>
+                    <div className="text-center p-4 bg-gray-50 border border-gray-200 rounded-lg">
+                      <Shield className="h-8 w-8 mx-auto mb-2 text-black" />
+                      <p className="font-medium text-black">Protection Plan</p>
+                      <p className="text-sm text-gray-600">2-year warranty +$25</p>
+                    </div>
+                    <div className="text-center p-4 bg-gray-50 border border-gray-200 rounded-lg">
+                      <Truck className="h-8 w-8 mx-auto mb-2 text-black" />
+                      <p className="font-medium text-black">Express Delivery</p>
+                      <p className="text-sm text-gray-600">Next day +$20</p>
+                    </div>
+                  </div>
+
+                  {/* Size Guide and Care Instructions */}
+                  <div className="grid grid-cols-1 lg:grid-cols-2 gap-6">
+                    <div>
+                      <h4 className="font-bold text-black mb-3">Size Guide</h4>
+                      <div className="space-y-2 text-sm">
+                        <div className="flex justify-between border-b border-gray-200 pb-1">
+                          <span className="text-gray-600">Size</span>
+                          <span className="text-gray-600">Measurements</span>
+                        </div>
+                        <div className="flex justify-between">
+                          <span className="text-black">XS</span>
+                          <span className="text-black">32-34"</span>
+                        </div>
+                        <div className="flex justify-between">
+                          <span className="text-black">S</span>
+                          <span className="text-black">34-36"</span>
+                        </div>
+                        <div className="flex justify-between">
+                          <span className="text-black">M</span>
+                          <span className="text-black">36-38"</span>
+                        </div>
+                      </div>
+                    </div>
+
+                    <div>
+                      <h4 className="font-bold text-black mb-3">Care Instructions</h4>
+                      <div className="space-y-2 text-sm text-gray-600">
+                        <div className="flex items-center space-x-2">
+                          <div className="w-2 h-2 bg-black rounded-full"></div>
+                          <span>Dry clean only</span>
+                        </div>
+                        <div className="flex items-center space-x-2">
+                          <div className="w-2 h-2 bg-black rounded-full"></div>
+                          <span>Store in dust bag</span>
+                        </div>
+                        <div className="flex items-center space-x-2">
+                          <div className="w-2 h-2 bg-black rounded-full"></div>
+                          <span>Avoid direct sunlight</span>
+                        </div>
+                      </div>
+                    </div>
+                  </div>
+
+                  {/* Action Buttons */}
+                  <div className="flex items-center justify-between pt-4 border-t border-gray-200">
+                    <div className="text-sm text-gray-600">
+                      {selectedRetailer ? `Buying from ${selectedRetailer.name}` : 'Select a retailer to continue'}
+                    </div>
+                    <div className="flex space-x-3">
+                      <Button 
+                        variant="outline" 
+                        className="border-black text-black"
+                        onClick={() => setShowQuickBuyModal(false)}
+                      >
+                        Cancel
+                      </Button>
+                      <Button 
+                        className="bg-black text-white"
+                        onClick={handleQuickBuy}
+                        disabled={!selectedRetailer}
+                      >
+                        <ShoppingBag className="h-4 w-4 mr-2" />
+                        Add to Cart
+                      </Button>
+                    </div>
+                  </div>
+                </div>
+              )}
             </DialogContent>
           </Dialog>
 
