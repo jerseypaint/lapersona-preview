@@ -83,6 +83,8 @@ export default function FashionJobs() {
   const [selectedCompany, setSelectedCompany] = useState<any>(null);
   const [showSkillsLearningModal, setShowSkillsLearningModal] = useState(false);
   const [selectedSkill, setSelectedSkill] = useState<any>(null);
+  const [showProfessionalProfileModal, setShowProfessionalProfileModal] = useState(false);
+  const [selectedProfessional, setSelectedProfessional] = useState<any>(null);
   const [applicationMethod, setApplicationMethod] = useState('portfolio');
   const [searchTerm, setSearchTerm] = useState('');
   const [filterCategory, setFilterCategory] = useState('all');
@@ -346,6 +348,11 @@ export default function FashionJobs() {
   const handleContinueLearning = (skill: any) => {
     setSelectedSkill(skill);
     setShowSkillsLearningModal(true);
+  };
+
+  const handleConnectToProfessional = (professional: any) => {
+    setSelectedProfessional(professional);
+    setShowProfessionalProfileModal(true);
   };
 
   const filteredJobs = fashionJobs.filter(job => {
@@ -1072,7 +1079,11 @@ export default function FashionJobs() {
                             <span className="text-black">{person.mutual} shared</span>
                           </div>
                         </div>
-                        <Button size="sm" className="w-full mt-4 bg-black text-white">
+                        <Button 
+                          size="sm" 
+                          className="w-full mt-4 bg-black text-white"
+                          onClick={() => handleConnectToProfessional(person)}
+                        >
                           Connect
                         </Button>
                       </CardContent>
@@ -2391,6 +2402,521 @@ export default function FashionJobs() {
                 >
                   <Play className="h-4 w-4 mr-2" />
                   Start Learning
+                </Button>
+              </div>
+            </div>
+          </DialogContent>
+        </Dialog>
+      )}
+
+      {/* Professional Profile Modal */}
+      {showProfessionalProfileModal && selectedProfessional && (
+        <Dialog open={showProfessionalProfileModal} onOpenChange={setShowProfessionalProfileModal}>
+          <DialogContent className="bg-white border-black max-w-6xl max-h-[90vh] overflow-y-auto">
+            <DialogHeader>
+              <DialogTitle className="text-black flex items-center text-3xl">
+                <Users className="h-8 w-8 mr-3 text-black" />
+                {selectedProfessional.name} - Professional Profile
+              </DialogTitle>
+              <DialogDescription className="text-gray-600 text-lg">
+                <div className="flex items-center gap-6 mt-3">
+                  <div className="flex items-center gap-2">
+                    <Briefcase className="h-4 w-4" />
+                    {selectedProfessional.role}
+                  </div>
+                  <div className="flex items-center gap-2">
+                    <Users className="h-4 w-4" />
+                    {selectedProfessional.connections} Connections
+                  </div>
+                  <div className="flex items-center gap-2">
+                    <Heart className="h-4 w-4" />
+                    {selectedProfessional.mutual} Mutual Connections
+                  </div>
+                  <Badge className="bg-gray-100 text-black border border-gray-300">
+                    {selectedProfessional.name.includes('Sarah') ? 'Industry Leader' :
+                     selectedProfessional.name.includes('Marcus') ? 'Innovation Expert' :
+                     selectedProfessional.name.includes('Elena') ? 'Sustainability Pioneer' :
+                     selectedProfessional.name.includes('David') ? 'Tech Investor' :
+                     selectedProfessional.name.includes('Aria') ? 'Digital Visionary' : 'Brand Strategist'}
+                  </Badge>
+                </div>
+              </DialogDescription>
+            </DialogHeader>
+            
+            <div className="space-y-8 py-6">
+              {/* Profile Overview Cards */}
+              <div className="grid grid-cols-2 md:grid-cols-4 gap-4">
+                <div className="bg-gray-50 p-4 rounded-lg border border-gray-300 text-center">
+                  <Award className="h-6 w-6 text-black mx-auto mb-2" />
+                  <div className="text-2xl font-bold text-black">{Math.floor(Math.random() * 15) + 8}</div>
+                  <div className="text-sm text-gray-600">Years Experience</div>
+                  <div className="text-xs text-gray-500 mt-1">In fashion industry</div>
+                </div>
+                <div className="bg-gray-50 p-4 rounded-lg border border-gray-300 text-center">
+                  <TrendingUp className="h-6 w-6 text-black mx-auto mb-2" />
+                  <div className="text-2xl font-bold text-black">{Math.floor(Math.random() * 50) + 20}</div>
+                  <div className="text-sm text-gray-600">Projects Led</div>
+                  <div className="text-xs text-gray-500 mt-1">Successful campaigns</div>
+                </div>
+                <div className="bg-gray-50 p-4 rounded-lg border border-gray-300 text-center">
+                  <MessageCircle className="h-6 w-6 text-black mx-auto mb-2" />
+                  <div className="text-2xl font-bold text-black">{Math.floor(Math.random() * 100) + 50}%</div>
+                  <div className="text-sm text-gray-600">Response Rate</div>
+                  <div className="text-xs text-gray-500 mt-1">To messages</div>
+                </div>
+                <div className="bg-gray-50 p-4 rounded-lg border border-gray-300 text-center">
+                  <Globe className="h-6 w-6 text-black mx-auto mb-2" />
+                  <div className="text-2xl font-bold text-black">{Math.floor(Math.random() * 20) + 5}</div>
+                  <div className="text-sm text-gray-600">Countries</div>
+                  <div className="text-xs text-gray-500 mt-1">Global reach</div>
+                </div>
+              </div>
+
+              {/* Main Profile Content */}
+              <div className="grid grid-cols-1 lg:grid-cols-3 gap-8">
+                {/* Professional Information */}
+                <div className="lg:col-span-2 space-y-6">
+                  {/* About Section */}
+                  <div className="bg-white p-6 rounded-lg border border-black">
+                    <h3 className="text-xl font-bold text-black mb-4 flex items-center">
+                      <User className="h-5 w-5 mr-2" />
+                      Professional Summary
+                    </h3>
+                    <div className="flex items-start gap-4 mb-6">
+                      <div className="w-20 h-20 rounded-full bg-black flex items-center justify-center text-white font-bold text-2xl">
+                        {selectedProfessional.name.split(' ').map((n: string) => n[0]).join('')}
+                      </div>
+                      <div className="flex-1">
+                        <h4 className="text-black font-semibold text-xl mb-2">{selectedProfessional.name}</h4>
+                        <p className="text-gray-600 text-lg mb-3">{selectedProfessional.role}</p>
+                        <p className="text-gray-700 leading-relaxed">
+                          {selectedProfessional.name.includes('Sarah') ? 
+                            "Visionary creative director with over 12 years of experience transforming fashion brands through innovative AI-driven design solutions. Led the creative vision for LAPERSONA's breakthrough virtual styling platform, resulting in 300% user engagement growth. Passionate about merging technology with sustainable fashion practices." :
+                           selectedProfessional.name.includes('Marcus') ?
+                            "Technology leader pioneering the intersection of artificial intelligence and fashion innovation at Nike. Spearheaded the development of AI-powered athletic wear customization platforms, generating $50M+ in new revenue streams. Expert in machine learning applications for fashion trend prediction and consumer behavior analysis." :
+                           selectedProfessional.name.includes('Elena') ?
+                            "Sustainability advocate driving environmental innovation across Patagonia's global operations. Developed award-winning circular fashion initiatives that reduced waste by 40% while maintaining premium quality standards. Leading voice in sustainable materials research and ethical manufacturing practices." :
+                           selectedProfessional.name.includes('David') ?
+                            "Strategic investor specializing in fashion technology startups and emerging market trends. Portfolio includes 25+ successful fashion tech companies with combined valuation exceeding $2B. Recognized thought leader in fashion commerce innovation and digital transformation strategies." :
+                           selectedProfessional.name.includes('Aria') ?
+                            "Digital fashion pioneer creating immersive virtual experiences that bridge physical and digital fashion worlds. Founded three successful fashion tech startups, including a virtual try-on platform acquired for $120M. Expert in AR/VR applications, NFT fashion, and metaverse commerce strategies." :
+                            "Luxury brand strategist with expertise in premium market positioning and high-end consumer engagement. Developed multi-million dollar campaigns for top-tier fashion houses, consistently delivering 200%+ ROI. Specializes in brand storytelling, influencer partnerships, and exclusive market development."}
+                        </p>
+                      </div>
+                    </div>
+                    
+                    <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
+                      <div>
+                        <h4 className="font-bold text-black mb-3 flex items-center">
+                          <Rocket className="h-4 w-4 mr-2" />
+                          Key Achievements
+                        </h4>
+                        <ul className="space-y-2">
+                          {[
+                            selectedProfessional.name.includes('Sarah') ? 
+                              "Led $50M AI fashion platform development" :
+                              selectedProfessional.name.includes('Marcus') ?
+                              "Pioneered Nike's AI customization technology" :
+                              selectedProfessional.name.includes('Elena') ?
+                              "Reduced Patagonia's carbon footprint by 40%" :
+                              selectedProfessional.name.includes('David') ?
+                              "Invested in 25+ successful fashion startups" :
+                              selectedProfessional.name.includes('Aria') ?
+                              "Founded virtual fashion platform (acquired $120M)" :
+                              "Generated $200M+ luxury brand revenue",
+                            
+                            selectedProfessional.name.includes('Sarah') ? 
+                              "300% increase in user engagement rates" :
+                              selectedProfessional.name.includes('Marcus') ?
+                              "Generated $50M+ in new revenue streams" :
+                              selectedProfessional.name.includes('Elena') ?
+                              "Launched award-winning sustainability initiatives" :
+                              selectedProfessional.name.includes('David') ?
+                              "Portfolio valuation exceeding $2B" :
+                              selectedProfessional.name.includes('Aria') ?
+                              "Created immersive AR/VR fashion experiences" :
+                              "Delivered 200%+ ROI on luxury campaigns",
+                            
+                            selectedProfessional.name.includes('Sarah') ? 
+                              "Featured in Vogue's Tech Innovators list" :
+                              selectedProfessional.name.includes('Marcus') ?
+                              "Patent holder for AI fashion algorithms" :
+                              selectedProfessional.name.includes('Elena') ?
+                              "Keynote speaker at 50+ sustainability events" :
+                              selectedProfessional.name.includes('David') ?
+                              "Named Top Fashion Tech Investor 2023" :
+                              selectedProfessional.name.includes('Aria') ?
+                              "Pioneer in NFT fashion marketplace development" :
+                              "Strategy advisor to Fortune 500 brands"
+                          ].map((achievement, index) => (
+                            <li key={index} className="flex items-start gap-2 text-sm text-gray-700">
+                              <Star className="w-3 h-3 text-black mt-1 flex-shrink-0" />
+                              {achievement}
+                            </li>
+                          ))}
+                        </ul>
+                      </div>
+
+                      <div>
+                        <h4 className="font-bold text-black mb-3 flex items-center">
+                          <Target className="h-4 w-4 mr-2" />
+                          Core Expertise
+                        </h4>
+                        <ul className="space-y-2">
+                          {[
+                            selectedProfessional.name.includes('Sarah') ? 
+                              ["AI-Driven Design", "Creative Direction", "Fashion Technology", "Team Leadership"] :
+                              selectedProfessional.name.includes('Marcus') ?
+                              ["Machine Learning", "Fashion AI", "Product Innovation", "Technology Strategy"] :
+                              selectedProfessional.name.includes('Elena') ?
+                              ["Sustainable Fashion", "Circular Economy", "Environmental Strategy", "Supply Chain"] :
+                              selectedProfessional.name.includes('David') ?
+                              ["Venture Capital", "Fashion Tech", "Market Analysis", "Strategic Investment"] :
+                              selectedProfessional.name.includes('Aria') ?
+                              ["Digital Fashion", "AR/VR Technology", "NFT Development", "Virtual Commerce"] :
+                              ["Luxury Branding", "Market Strategy", "Consumer Psychology", "Brand Positioning"]
+                          ][0].map((skill, index) => (
+                            <li key={index} className="flex items-start gap-2 text-sm text-gray-700">
+                              <CheckCircle className="w-3 h-3 text-black mt-1 flex-shrink-0" />
+                              {skill}
+                            </li>
+                          ))}
+                        </ul>
+                      </div>
+                    </div>
+                  </div>
+
+                  {/* Experience Timeline */}
+                  <div className="bg-white p-6 rounded-lg border border-black">
+                    <h3 className="text-xl font-bold text-black mb-4 flex items-center">
+                      <Briefcase className="h-5 w-5 mr-2" />
+                      Professional Experience
+                    </h3>
+                    <div className="space-y-6">
+                      {[
+                        {
+                          title: selectedProfessional.role,
+                          company: selectedProfessional.name.includes('Sarah') ? 'LAPERSONA' :
+                                  selectedProfessional.name.includes('Marcus') ? 'Nike' :
+                                  selectedProfessional.name.includes('Elena') ? 'Patagonia' :
+                                  selectedProfessional.name.includes('David') ? 'Fashion Tech Ventures' :
+                                  selectedProfessional.name.includes('Aria') ? 'Digital Fashion Labs' : 'Luxury Brand Consulting',
+                          duration: "2021 - Present",
+                          description: "Leading innovative projects in fashion technology and sustainability"
+                        },
+                        {
+                          title: selectedProfessional.name.includes('Sarah') ? 'Senior Design Director' :
+                                selectedProfessional.name.includes('Marcus') ? 'AI Research Lead' :
+                                selectedProfessional.name.includes('Elena') ? 'Sustainability Manager' :
+                                selectedProfessional.name.includes('David') ? 'Investment Principal' :
+                                selectedProfessional.name.includes('Aria') ? 'VR Product Manager' : 'Brand Strategy Director',
+                          company: selectedProfessional.name.includes('Sarah') ? 'Future Fashion Co.' :
+                                  selectedProfessional.name.includes('Marcus') ? 'Adidas Innovation Lab' :
+                                  selectedProfessional.name.includes('Elena') ? 'Stella McCartney' :
+                                  selectedProfessional.name.includes('David') ? 'Sequoia Capital' :
+                                  selectedProfessional.name.includes('Aria') ? 'Meta Reality Labs' : 'LVMH Group',
+                          duration: "2018 - 2021",
+                          description: "Drove strategic initiatives and cross-functional collaboration"
+                        },
+                        {
+                          title: selectedProfessional.name.includes('Sarah') ? 'Creative Lead' :
+                                selectedProfessional.name.includes('Marcus') ? 'Machine Learning Engineer' :
+                                selectedProfessional.name.includes('Elena') ? 'Environmental Analyst' :
+                                selectedProfessional.name.includes('David') ? 'Strategy Consultant' :
+                                selectedProfessional.name.includes('Aria') ? 'Product Designer' : 'Marketing Manager',
+                          company: selectedProfessional.name.includes('Sarah') ? 'Zara Tech' :
+                                  selectedProfessional.name.includes('Marcus') ? 'Google AI' :
+                                  selectedProfessional.name.includes('Elena') ? 'H&M Conscious' :
+                                  selectedProfessional.name.includes('David') ? 'McKinsey & Company' :
+                                  selectedProfessional.name.includes('Aria') ? 'Apple Design' : 'Chanel',
+                          duration: "2015 - 2018",
+                          description: "Built foundational expertise in industry best practices"
+                        }
+                      ].map((role, index) => (
+                        <div key={index} className="flex gap-4">
+                          <div className="flex flex-col items-center">
+                            <div className="w-3 h-3 bg-black rounded-full"></div>
+                            {index < 2 && <div className="w-px h-16 bg-gray-300 mt-2"></div>}
+                          </div>
+                          <div className="flex-1 pb-4">
+                            <h4 className="text-black font-semibold">{role.title}</h4>
+                            <p className="text-gray-600 text-sm mb-1">{role.company} • {role.duration}</p>
+                            <p className="text-gray-700 text-sm">{role.description}</p>
+                          </div>
+                        </div>
+                      ))}
+                    </div>
+                  </div>
+
+                  {/* Publications & Speaking */}
+                  <div className="bg-white p-6 rounded-lg border border-black">
+                    <h3 className="text-xl font-bold text-black mb-4 flex items-center">
+                      <BookmarkPlus className="h-5 w-5 mr-2" />
+                      Publications & Speaking
+                    </h3>
+                    <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
+                      {[
+                        {
+                          type: "Conference Keynote",
+                          title: selectedProfessional.name.includes('Sarah') ? 
+                            "AI in Fashion: The Creative Revolution" :
+                            selectedProfessional.name.includes('Marcus') ?
+                            "Machine Learning for Fashion Innovation" :
+                            selectedProfessional.name.includes('Elena') ?
+                            "Sustainable Fashion: A Global Imperative" :
+                            selectedProfessional.name.includes('David') ?
+                            "Investment Trends in Fashion Technology" :
+                            selectedProfessional.name.includes('Aria') ?
+                            "The Future of Digital Fashion" :
+                            "Luxury Brand Strategy in Digital Age",
+                          venue: "Fashion Tech Summit 2023"
+                        },
+                        {
+                          type: "Research Paper",
+                          title: selectedProfessional.name.includes('Sarah') ? 
+                            "Computational Creativity in Fashion Design" :
+                            selectedProfessional.name.includes('Marcus') ?
+                            "AI Algorithms for Trend Prediction" :
+                            selectedProfessional.name.includes('Elena') ?
+                            "Circular Economy Models in Fashion" :
+                            selectedProfessional.name.includes('David') ?
+                            "Fashion Tech Investment Landscape" :
+                            selectedProfessional.name.includes('Aria') ?
+                            "Virtual Fashion Consumer Behavior" :
+                            "Premium Brand Positioning Strategies",
+                          venue: "Journal of Fashion Technology"
+                        },
+                        {
+                          type: "Panel Discussion",
+                          title: "The Future of Fashion Innovation",
+                          venue: "Vogue Business Summit"
+                        },
+                        {
+                          type: "Whitepaper",
+                          title: selectedProfessional.name.includes('Sarah') ? 
+                            "Design Automation in Fashion" :
+                            selectedProfessional.name.includes('Marcus') ?
+                            "AI-Powered Fashion Recommendations" :
+                            selectedProfessional.name.includes('Elena') ?
+                            "Sustainable Materials Innovation" :
+                            selectedProfessional.name.includes('David') ?
+                            "Fashion Startup Success Metrics" :
+                            selectedProfessional.name.includes('Aria') ?
+                            "NFT Fashion Market Analysis" :
+                            "Luxury Consumer Psychology",
+                          venue: "Fashion Innovation Institute"
+                        }
+                      ].map((publication, index) => (
+                        <div key={index} className="bg-gray-50 border border-gray-300 rounded-lg p-4">
+                          <div className="flex items-start gap-3">
+                            <FileText className="h-5 w-5 text-black mt-1" />
+                            <div>
+                              <h4 className="text-black font-medium text-sm">{publication.title}</h4>
+                              <p className="text-gray-600 text-xs mb-1">{publication.type}</p>
+                              <p className="text-gray-500 text-xs">{publication.venue}</p>
+                            </div>
+                          </div>
+                        </div>
+                      ))}
+                    </div>
+                  </div>
+                </div>
+
+                {/* Sidebar Content */}
+                <div className="lg:col-span-1 space-y-6">
+                  {/* Contact Information */}
+                  <div className="bg-white p-6 rounded-lg border border-black">
+                    <h3 className="text-xl font-bold text-black mb-4 flex items-center">
+                      <Mail className="h-5 w-5 mr-2" />
+                      Contact & Social
+                    </h3>
+                    <div className="space-y-4">
+                      <div className="flex items-center gap-3">
+                        <Mail className="h-4 w-4 text-black" />
+                        <div>
+                          <p className="text-black text-sm">{selectedProfessional.name.toLowerCase().replace(' ', '.') + '@company.com'}</p>
+                          <p className="text-gray-600 text-xs">Professional Email</p>
+                        </div>
+                      </div>
+                      <div className="flex items-center gap-3">
+                        <Linkedin className="h-4 w-4 text-black" />
+                        <div>
+                          <p className="text-black text-sm">linkedin.com/in/{selectedProfessional.name.toLowerCase().replace(' ', '')}</p>
+                          <p className="text-gray-600 text-xs">LinkedIn Profile</p>
+                        </div>
+                      </div>
+                      <div className="flex items-center gap-3">
+                        <Twitter className="h-4 w-4 text-black" />
+                        <div>
+                          <p className="text-black text-sm">@{selectedProfessional.name.split(' ')[0].toLowerCase()}fashion</p>
+                          <p className="text-gray-600 text-xs">Twitter Handle</p>
+                        </div>
+                      </div>
+                      <div className="flex items-center gap-3">
+                        <Globe className="h-4 w-4 text-black" />
+                        <div>
+                          <p className="text-black text-sm">{selectedProfessional.name.toLowerCase().replace(' ', '') + '.com'}</p>
+                          <p className="text-gray-600 text-xs">Personal Website</p>
+                        </div>
+                      </div>
+                    </div>
+                  </div>
+
+                  {/* Connection Insights */}
+                  <div className="bg-white p-6 rounded-lg border border-black">
+                    <h3 className="text-xl font-bold text-black mb-4 flex items-center">
+                      <Users className="h-5 w-5 mr-2" />
+                      Connection Insights
+                    </h3>
+                    <div className="space-y-4">
+                      <div className="bg-blue-50 border border-blue-300 rounded-lg p-4">
+                        <h4 className="font-semibold text-black mb-2">Why Connect?</h4>
+                        <p className="text-gray-700 text-sm">
+                          {selectedProfessional.name.includes('Sarah') ? 
+                            "Sarah's expertise in AI-driven fashion design could provide valuable insights for your creative projects and technology integration strategies." :
+                           selectedProfessional.name.includes('Marcus') ?
+                            "Marcus's deep knowledge of fashion AI and machine learning could accelerate your technology innovation initiatives and product development." :
+                           selectedProfessional.name.includes('Elena') ?
+                            "Elena's sustainability leadership could help advance your environmental initiatives and sustainable fashion practices." :
+                           selectedProfessional.name.includes('David') ?
+                            "David's investment expertise and startup network could provide funding opportunities and strategic business connections." :
+                           selectedProfessional.name.includes('Aria') ?
+                            "Aria's digital fashion pioneering could help you navigate virtual commerce and emerging metaverse opportunities." :
+                            "James's luxury brand strategy expertise could elevate your premium market positioning and high-end consumer engagement."}
+                        </p>
+                      </div>
+                      
+                      <div className="space-y-3">
+                        <h4 className="font-semibold text-black">Mutual Connections</h4>
+                        {[
+                          'Alexandra Kim - Fashion Tech Advisor',
+                          'Michael Chen - Creative Director at LAPERSONA',
+                          'Sofia Rodriguez - Sustainability Consultant'
+                        ].slice(0, selectedProfessional.mutual > 20 ? 3 : 2).map((connection, index) => (
+                          <div key={index} className="flex items-center gap-2">
+                            <div className="w-6 h-6 rounded-full bg-gray-300 flex items-center justify-center text-xs">
+                              {connection.split(' ')[0][0]}{connection.split(' ')[1][0]}
+                            </div>
+                            <span className="text-gray-600 text-sm">{connection}</span>
+                          </div>
+                        ))}
+                      </div>
+                    </div>
+                  </div>
+
+                  {/* Activity & Engagement */}
+                  <div className="bg-white p-6 rounded-lg border border-black">
+                    <h3 className="text-xl font-bold text-black mb-4 flex items-center">
+                      <Activity className="h-5 w-5 mr-2" />
+                      Recent Activity
+                    </h3>
+                    <div className="space-y-4">
+                      {[
+                        {
+                          type: "Post",
+                          content: selectedProfessional.name.includes('Sarah') ? 
+                            "Excited to share our latest AI fashion design breakthrough..." :
+                            selectedProfessional.name.includes('Marcus') ?
+                            "Nike's new ML algorithms are revolutionizing personalization..." :
+                            selectedProfessional.name.includes('Elena') ?
+                            "Patagonia's latest sustainability milestone achieved..." :
+                            selectedProfessional.name.includes('David') ?
+                            "Investment trends in fashion tech looking promising..." :
+                            selectedProfessional.name.includes('Aria') ?
+                            "The virtual fashion landscape is evolving rapidly..." :
+                            "Luxury brand strategies in the digital age...",
+                          time: "2 days ago"
+                        },
+                        {
+                          type: "Article Share",
+                          content: "The Future of Sustainable Fashion Technology",
+                          time: "1 week ago"
+                        },
+                        {
+                          type: "Event",
+                          content: "Speaking at Fashion Innovation Conference 2024",
+                          time: "2 weeks ago"
+                        }
+                      ].map((activity, index) => (
+                        <div key={index} className="border-l-2 border-gray-200 pl-4">
+                          <div className="flex justify-between items-start mb-1">
+                            <span className="text-black font-medium text-sm">{activity.type}</span>
+                            <span className="text-gray-500 text-xs">{activity.time}</span>
+                          </div>
+                          <p className="text-gray-600 text-sm">{activity.content}</p>
+                        </div>
+                      ))}
+                    </div>
+                  </div>
+
+                  {/* Collaboration Opportunities */}
+                  <div className="bg-white p-6 rounded-lg border border-black">
+                    <h3 className="text-xl font-bold text-black mb-4 flex items-center">
+                      <Rocket className="h-5 w-5 mr-2" />
+                      Collaboration Ideas
+                    </h3>
+                    <div className="space-y-3">
+                      {[
+                        selectedProfessional.name.includes('Sarah') ? 
+                          "AI Design Workshop" :
+                          selectedProfessional.name.includes('Marcus') ?
+                          "ML Fashion Project" :
+                          selectedProfessional.name.includes('Elena') ?
+                          "Sustainability Initiative" :
+                          selectedProfessional.name.includes('David') ?
+                          "Investment Strategy Session" :
+                          selectedProfessional.name.includes('Aria') ?
+                          "Virtual Fashion Platform" :
+                          "Luxury Brand Campaign",
+                        "Industry Research Partnership",
+                        "Conference Co-Speaking",
+                        "Mentorship Exchange"
+                      ].map((opportunity, index) => (
+                        <div key={index} className="flex items-center gap-2">
+                          <Target className="h-4 w-4 text-black" />
+                          <span className="text-gray-600 text-sm">{opportunity}</span>
+                        </div>
+                      ))}
+                    </div>
+                  </div>
+                </div>
+              </div>
+
+              {/* Action Buttons */}
+              <div className="flex gap-4 pt-6 border-t border-gray-300">
+                <Button
+                  variant="outline"
+                  onClick={() => setShowProfessionalProfileModal(false)}
+                  className="flex-1 border-black text-black bg-white"
+                >
+                  <ArrowRight className="h-4 w-4 mr-2 rotate-180" />
+                  Back to Network
+                </Button>
+                <Button
+                  variant="outline"
+                  className="border-black text-black bg-white px-6"
+                  onClick={() => {
+                    toast({
+                      title: "Profile Saved",
+                      description: `${selectedProfessional.name}'s profile has been saved to your contacts.`,
+                    });
+                  }}
+                >
+                  <Bookmark className="h-4 w-4 mr-2" />
+                  Save Profile
+                </Button>
+                <Button
+                  className="bg-black text-white px-6"
+                  onClick={() => {
+                    toast({
+                      title: "Connection Request Sent",
+                      description: `Your connection request has been sent to ${selectedProfessional.name}.`,
+                    });
+                    setShowProfessionalProfileModal(false);
+                  }}
+                >
+                  <Send className="h-4 w-4 mr-2" />
+                  Send Connection Request
                 </Button>
               </div>
             </div>
