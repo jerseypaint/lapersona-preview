@@ -1200,10 +1200,10 @@ export default function FashionVideos() {
                                   <div>
                                     <p className="text-sm font-medium text-gray-600">Total Views</p>
                                     <p className="text-3xl font-bold text-black">24.8M</p>
-                                    <p className="text-sm text-green-600">+12.5% from last period</p>
+                                    <p className="text-sm text-gray-600">+12.5% from last period</p>
                                   </div>
-                                  <div className="p-3 bg-blue-100 rounded-full">
-                                    <Eye className="h-6 w-6 text-blue-600" />
+                                  <div className="p-3 bg-gray-100 rounded-full">
+                                    <Eye className="h-6 w-6 text-black" />
                                   </div>
                                 </div>
                               </CardContent>
@@ -1215,10 +1215,10 @@ export default function FashionVideos() {
                                   <div>
                                     <p className="text-sm font-medium text-gray-600">Watch Time</p>
                                     <p className="text-3xl font-bold text-black">4.2K hrs</p>
-                                    <p className="text-sm text-green-600">+8.3% from last period</p>
+                                    <p className="text-sm text-gray-600">+8.3% from last period</p>
                                   </div>
-                                  <div className="p-3 bg-purple-100 rounded-full">
-                                    <Clock className="h-6 w-6 text-purple-600" />
+                                  <div className="p-3 bg-gray-100 rounded-full">
+                                    <Clock className="h-6 w-6 text-black" />
                                   </div>
                                 </div>
                               </CardContent>
@@ -1230,10 +1230,10 @@ export default function FashionVideos() {
                                   <div>
                                     <p className="text-sm font-medium text-gray-600">Engagement Rate</p>
                                     <p className="text-3xl font-bold text-black">7.8%</p>
-                                    <p className="text-sm text-green-600">+2.1% from last period</p>
+                                    <p className="text-sm text-gray-600">+2.1% from last period</p>
                                   </div>
-                                  <div className="p-3 bg-green-100 rounded-full">
-                                    <Heart className="h-6 w-6 text-green-600" />
+                                  <div className="p-3 bg-gray-100 rounded-full">
+                                    <Heart className="h-6 w-6 text-black" />
                                   </div>
                                 </div>
                               </CardContent>
@@ -1245,10 +1245,10 @@ export default function FashionVideos() {
                                   <div>
                                     <p className="text-sm font-medium text-gray-600">Revenue</p>
                                     <p className="text-3xl font-bold text-black">$186K</p>
-                                    <p className="text-sm text-green-600">+15.7% from last period</p>
+                                    <p className="text-sm text-gray-600">+15.7% from last period</p>
                                   </div>
-                                  <div className="p-3 bg-yellow-100 rounded-full">
-                                    <DollarSign className="h-6 w-6 text-yellow-600" />
+                                  <div className="p-3 bg-gray-100 rounded-full">
+                                    <DollarSign className="h-6 w-6 text-black" />
                                   </div>
                                 </div>
                               </CardContent>
@@ -1341,7 +1341,7 @@ export default function FashionVideos() {
                                           <div className="flex items-center gap-4 text-xs text-gray-600 mt-1">
                                             <span>{video.views} views</span>
                                             <span>{video.engagement} engagement</span>
-                                            <span className="text-green-600 font-medium">{video.revenue}</span>
+                                            <span className="text-black font-medium">{video.revenue}</span>
                                           </div>
                                         </div>
                                         <Badge variant="outline" className="border-gray-300 text-gray-600">
@@ -1514,7 +1514,7 @@ export default function FashionVideos() {
                                         <span className="text-sm font-medium text-black">{interest.interest}</span>
                                         <div className="flex items-center gap-2">
                                           <span className="text-sm text-gray-600">{interest.score}/100</span>
-                                          <span className="text-xs text-green-600">{interest.trend}</span>
+                                          <span className="text-xs text-gray-600">{interest.trend}</span>
                                         </div>
                                       </div>
                                     ))}
@@ -1616,7 +1616,7 @@ export default function FashionVideos() {
                                           <div className="font-medium text-black text-sm">{item.metric}</div>
                                           <div className="text-2xl font-bold text-black">{item.value}</div>
                                         </div>
-                                        <div className={`text-sm font-medium ${item.trend === 'up' ? 'text-green-600' : 'text-red-600'}`}>
+                                        <div className="text-sm font-medium text-gray-600">
                                           {item.change}
                                         </div>
                                       </div>
@@ -1665,7 +1665,7 @@ export default function FashionVideos() {
                                     <div className="text-center p-4 bg-gray-50 border border-gray-300 rounded-lg">
                                       <div className="text-3xl font-bold text-black">142</div>
                                       <div className="text-sm text-gray-600">Videos This Month</div>
-                                      <div className="text-xs text-green-600 mt-1">+23% vs last month</div>
+                                      <div className="text-xs text-gray-600 mt-1">+23% vs last month</div>
                                     </div>
                                     <div className="space-y-2">
                                       <div className="flex justify-between text-sm">
@@ -1682,7 +1682,7 @@ export default function FashionVideos() {
                                       </div>
                                       <div className="flex justify-between text-sm">
                                         <span className="text-black">Success Rate</span>
-                                        <span className="text-green-600">98.7%</span>
+                                        <span className="text-black">98.7%</span>
                                       </div>
                                     </div>
                                   </CardContent>
@@ -1816,7 +1816,7 @@ export default function FashionVideos() {
                                           <span className="text-sm font-medium text-black">{stream.source}</span>
                                           <div className="text-right">
                                             <div className="text-sm font-bold text-black">{stream.amount}</div>
-                                            <div className="text-xs text-green-600">{stream.growth}</div>
+                                            <div className="text-xs text-gray-600">{stream.growth}</div>
                                           </div>
                                         </div>
                                         <div className="w-full bg-gray-200 rounded-full h-2">
@@ -1933,7 +1933,7 @@ export default function FashionVideos() {
                                           <div className="font-medium text-black text-sm">{trend.topic}</div>
                                           <div className="text-xs text-gray-600">{trend.searches} searches</div>
                                         </div>
-                                        <div className="text-sm font-bold text-green-600">{trend.growth}</div>
+                                        <div className="text-sm font-bold text-black">{trend.growth}</div>
                                       </div>
                                     ))}
                                   </CardContent>
@@ -1987,7 +1987,7 @@ export default function FashionVideos() {
                                       </div>
                                       <div className="flex justify-between text-sm">
                                         <span className="text-black">Thumbnail CTR</span>
-                                        <span className="text-green-600">12.3%</span>
+                                        <span className="text-black">12.3%</span>
                                       </div>
                                     </div>
                                   </CardContent>
@@ -2066,14 +2066,14 @@ export default function FashionVideos() {
                                 <Card className="bg-white border-2 border-gray-300">
                                   <CardHeader>
                                     <CardTitle className="text-black flex items-center">
-                                      <LiveTv className="h-5 w-5 mr-2 text-red-500" />
+                                      <LiveTv className="h-5 w-5 mr-2 text-black" />
                                       Live Metrics
                                     </CardTitle>
                                   </CardHeader>
                                   <CardContent className="space-y-4">
                                     <div className="text-center">
                                       <div className="flex items-center justify-center mb-2">
-                                        <div className="w-3 h-3 bg-red-500 rounded-full animate-pulse mr-2"></div>
+                                        <div className="w-3 h-3 bg-black rounded-full mr-2"></div>
                                         <span className="text-sm text-black">LIVE NOW</span>
                                       </div>
                                       <div className="text-2xl font-bold text-black">14,523</div>
@@ -2113,7 +2113,7 @@ export default function FashionVideos() {
                                           <h4 className="font-medium text-black text-sm line-clamp-1">{trending.title}</h4>
                                           <div className="text-xs text-gray-600">{trending.viewers} current viewers</div>
                                         </div>
-                                        <div className="text-sm font-bold text-green-600">{trending.growth}</div>
+                                        <div className="text-sm font-bold text-black">{trending.growth}</div>
                                       </div>
                                     ))}
                                   </CardContent>
@@ -2130,7 +2130,7 @@ export default function FashionVideos() {
                                       <div className="text-xs text-gray-600">Comments/min</div>
                                     </div>
                                     <div className="space-y-2">
-                                      <div class="flex justify-between text-sm">
+                                      <div className="flex justify-between text-sm">
                                         <span className="text-black">Likes/min</span>
                                         <span className="text-gray-600">234</span>
                                       </div>
@@ -2200,14 +2200,14 @@ export default function FashionVideos() {
 
                 <Dialog open={showCreatorModal} onOpenChange={setShowCreatorModal}>
                   <DialogTrigger asChild>
-                    <Button variant="outline" className="border-black text-black hover:bg-black hover:text-white">
+                    <Button variant="outline" className="border-black text-black">
                       <Users className="h-4 w-4 mr-2" />
                       Creators
                     </Button>
                   </DialogTrigger>
                 </Dialog>
 
-                <Button className="bg-black text-white hover:bg-gray-800">
+                <Button className="bg-black text-white">
                   <Upload className="h-4 w-4 mr-2" />
                   Upload Video
                 </Button>
@@ -2220,7 +2220,7 @@ export default function FashionVideos() {
                 <div className="flex items-center justify-between">
                   <div className="flex items-center space-x-8">
                     <div className="flex items-center">
-                      <div className="w-3 h-3 bg-red-500 rounded-full mr-2 animate-pulse"></div>
+                      <div className="w-3 h-3 bg-black rounded-full mr-2"></div>
                       <span className="text-sm font-medium text-black">{liveStats.totalVideos.toLocaleString()} Total Videos</span>
                     </div>
                     <div className="flex items-center">
@@ -2313,10 +2313,10 @@ export default function FashionVideos() {
                           <button
                             key={category.id}
                             onClick={() => setSelectedType(category.id)}
-                            className={`w-full flex items-center justify-between p-3 rounded-lg transition-colors ${
+                            className={`w-full flex items-center justify-between p-3 rounded-lg ${
                               selectedType === category.id
                                 ? 'bg-black text-white'
-                                : 'hover:bg-gray-100 text-black'
+                                : 'bg-gray-100 text-black'
                             }`}
                           >
                             <div className="flex items-center">
@@ -2330,7 +2330,7 @@ export default function FashionVideos() {
                                 {category.count.toLocaleString()}
                               </Badge>
                               <span className={`text-xs ${
-                                selectedType === category.id ? 'text-green-300' : 'text-green-600'
+                                selectedType === category.id ? 'text-gray-300' : 'text-gray-600'
                               }`}>
                                 {category.trend}
                               </span>
@@ -2342,26 +2342,26 @@ export default function FashionVideos() {
                   </Card>
 
                   {/* Live Streams */}
-                  <Card className="border-2 border-red-200 bg-gradient-to-br from-red-50 to-pink-50">
+                  <Card className="border-2 border-gray-200 bg-white">
                     <CardHeader>
                       <CardTitle className="flex items-center text-black">
-                        <LiveTv className="h-5 w-5 mr-2 text-red-500" />
+                        <LiveTv className="h-5 w-5 mr-2 text-black" />
                         Live Now
                       </CardTitle>
                     </CardHeader>
                     <CardContent className="space-y-3">
                       {liveStreams.slice(0, 2).map((stream) => (
-                        <div key={stream.id} className="p-3 bg-white rounded-lg border border-red-200">
+                        <div key={stream.id} className="p-3 bg-white rounded-lg border border-gray-200">
                           <div className="flex items-center justify-between mb-2">
                             <h4 className="font-medium text-black text-sm line-clamp-1">{stream.title}</h4>
-                            <Badge className="bg-red-500 text-white animate-pulse">
+                            <Badge className="bg-black text-white">
                               <LiveTv className="w-3 h-3 mr-1" />
                               Live
                             </Badge>
                           </div>
                           <p className="text-xs text-gray-600 mb-2 line-clamp-2">{stream.description}</p>
                           <div className="flex items-center justify-between">
-                            <span className="text-xs text-red-600">{stream.creator}</span>
+                            <span className="text-xs text-black">{stream.creator}</span>
                             <span className="text-xs text-gray-500">{stream.viewers.toLocaleString()} viewers</span>
                           </div>
                         </div>
