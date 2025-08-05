@@ -897,12 +897,12 @@ export default function SocialFashionChallenges() {
           {/* Challenge tags */}
           <div className="flex flex-wrap gap-1 mb-3">
             {challenge.tags.slice(0, 3).map((tag, idx) => (
-              <Badge key={idx} variant="outline" className="text-xs border-purple-300 text-purple-600">
+              <Badge key={idx} variant="outline" className="text-xs border-black text-black bg-white">
                 #{tag}
               </Badge>
             ))}
             {challenge.tags.length > 3 && (
-              <Badge variant="outline" className="text-xs border-gray-300 text-gray-600">
+              <Badge variant="outline" className="text-xs border-black text-black bg-white">
                 +{challenge.tags.length - 3}
               </Badge>
             )}
@@ -914,22 +914,22 @@ export default function SocialFashionChallenges() {
           {/* Key metrics */}
           <div className="grid grid-cols-3 gap-3 mb-4 text-center">
             <div>
-              <div className="text-lg font-bold text-purple-500">{challenge.participants.toLocaleString()}</div>
-              <div className="text-xs text-gray-500">Participants</div>
+              <div className="text-lg font-bold text-black">{challenge.participants.toLocaleString()}</div>
+              <div className="text-xs text-gray-600">Participants</div>
             </div>
             <div>
-              <div className="text-lg font-bold text-green-500">{challenge.submissions.toLocaleString()}</div>
-              <div className="text-xs text-gray-500">Submissions</div>
+              <div className="text-lg font-bold text-black">{challenge.submissions.toLocaleString()}</div>
+              <div className="text-xs text-gray-600">Submissions</div>
             </div>
             <div>
-              <div className="text-lg font-bold text-blue-500">{challenge.engagement.toFixed(1)}%</div>
-              <div className="text-xs text-gray-500">Engagement</div>
+              <div className="text-lg font-bold text-black">{challenge.engagement.toFixed(1)}%</div>
+              <div className="text-xs text-gray-600">Engagement</div>
             </div>
           </div>
 
           {/* Progress indicators */}
           <div className="mb-4">
-            <div className="text-xs font-medium text-gray-700 mb-2">Challenge Progress</div>
+            <div className="text-xs font-medium text-black mb-2">Challenge Progress</div>
             <div className="space-y-2">
               <div className="flex justify-between items-center text-xs">
                 <span>Participants Goal</span>
@@ -944,7 +944,7 @@ export default function SocialFashionChallenges() {
 
           {/* Judges preview */}
           <div className="mb-4">
-            <div className="text-xs font-medium text-gray-700 mb-2">Expert Judges</div>
+            <div className="text-xs font-medium text-black mb-2">Expert Judges</div>
             <div className="flex space-x-2">
               {challenge.judges.slice(0, 3).map((judge, idx) => (
                 <div key={idx} className="text-center">
@@ -978,13 +978,13 @@ export default function SocialFashionChallenges() {
         </div>
 
         {/* Action buttons */}
-        <div className="border-t bg-gray-50 p-4">
+        <div className="border-t bg-white border-black p-4">
           <div className="flex space-x-2">
             <Button 
               className={`flex-1 ${
                 isJoined 
-                  ? 'bg-green-600 hover:bg-green-700 text-white' 
-                  : 'bg-gradient-to-r from-purple-600 to-pink-600 hover:from-purple-700 hover:to-pink-700 text-white'
+                  ? 'bg-white text-black border border-black' 
+                  : 'bg-black text-white'
               }`}
               onClick={(e) => {
                 e.stopPropagation();
@@ -1011,7 +1011,7 @@ export default function SocialFashionChallenges() {
                 setSelectedChallenge(challenge);
                 setShowChallengeModal(true);
               }}
-              className="border-purple-600 text-purple-600"
+              className="border-black text-black bg-white"
             >
               <Eye className="w-4 h-4" />
             </Button>
@@ -1022,28 +1022,14 @@ export default function SocialFashionChallenges() {
                 e.stopPropagation();
                 window.open(`/challenge/${challenge.id}/submit`, '_blank');
               }}
-              className="border-green-600 text-green-600"
+              className="border-black text-black bg-white"
             >
               <Upload className="w-4 h-4" />
             </Button>
           </div>
         </div>
 
-        {/* Hover overlay with additional info */}
-        {isHovered && (
-          <div className="absolute inset-0 bg-gradient-to-t from-purple-900/80 via-transparent to-transparent flex items-end p-4 transition-opacity duration-300 pointer-events-none">
-            <div className="w-full text-white">
-              <div className="flex items-center justify-between mb-2">
-                <Badge className="bg-purple-600 text-white font-bold">
-                  <Trophy className="w-3 h-3 mr-1" />
-                  ${challenge.prize.cash.toLocaleString()}
-                </Badge>
-                <div className="text-sm">{challenge.views.toLocaleString()} views</div>
-              </div>
-              <p className="text-sm line-clamp-2">{challenge.longDescription}</p>
-            </div>
-          </div>
-        )}
+
       </Card>
     );
   };
@@ -1056,11 +1042,11 @@ export default function SocialFashionChallenges() {
           {/* Enhanced Header */}
           <div className="text-center mb-8">
             <div className="flex items-center justify-center gap-4 mb-6">
-              <Trophy className="h-16 w-16 text-black animate-pulse" />
+              <Trophy className="h-16 w-16 text-black" />
               <h1 className="text-6xl font-bold text-black">
                 Fashion Challenges
               </h1>
-              <Award className="h-16 w-16 text-black animate-bounce" />
+              <Award className="h-16 w-16 text-black" />
             </div>
             
             <p className="text-xl text-gray-600 max-w-4xl mx-auto mb-8 leading-relaxed">
@@ -1069,7 +1055,7 @@ export default function SocialFashionChallenges() {
             </p>
 
             {/* Real-time analytics */}
-            <Card className="bg-white border-gray-200 shadow-sm mb-8">
+            <Card className="bg-white border-2 border-black mb-8">
               <CardContent className="p-4">
                 <div className="grid grid-cols-2 md:grid-cols-4 lg:grid-cols-6 gap-4 text-center">
                   <div>
@@ -1085,7 +1071,7 @@ export default function SocialFashionChallenges() {
                     <div className="text-xs text-gray-600">Submissions</div>
                   </div>
                   <div>
-                    <div className="text-2xl font-bold text-green-600">${(realTimeAnalytics.totalPrizePool / 1000).toFixed(0)}K</div>
+                    <div className="text-2xl font-bold text-black">${(realTimeAnalytics.totalPrizePool / 1000).toFixed(0)}K</div>
                     <div className="text-xs text-gray-600">Prize Pool</div>
                   </div>
                   <div>
@@ -1101,7 +1087,7 @@ export default function SocialFashionChallenges() {
             </Card>
 
             {/* User progress card */}
-            <Card className="bg-white border-gray-200 shadow-sm mb-8">
+            <Card className="bg-white border-2 border-black mb-8">
               <CardContent className="p-4">
                 <div className="flex items-center justify-between">
                   <div className="flex items-center space-x-4">
@@ -1126,7 +1112,7 @@ export default function SocialFashionChallenges() {
           {/* Enhanced Navigation */}
           <Tabs value={activeTab} onValueChange={setActiveTab} className="space-y-6">
             <div className="flex items-center justify-between">
-              <TabsList className="grid w-full max-w-4xl grid-cols-6 bg-white border border-gray-200">
+              <TabsList className="grid w-full max-w-4xl grid-cols-6 bg-white border-2 border-black">
                 <TabsTrigger value="trending" className="text-black data-[state=active]:bg-black data-[state=active]:text-white">
                   <Flame className="h-4 w-4 mr-2" />
                   Trending
@@ -1168,7 +1154,7 @@ export default function SocialFashionChallenges() {
                 <Button 
                   variant="outline" 
                   size="sm" 
-                  className="border-gray-300 text-black hover:bg-gray-50"
+                  className="border-black text-black bg-white"
                   onClick={() => setShowFilters(!showFilters)}
                 >
                   <Filter className="h-4 w-4" />
@@ -1177,7 +1163,7 @@ export default function SocialFashionChallenges() {
                 <Button 
                   variant="outline" 
                   size="sm" 
-                  className="border-gray-300 text-black hover:bg-gray-50"
+                  className="border-black text-black bg-white"
                   onClick={() => setShowAnalyticsModal(true)}
                 >
                   <BarChart3 className="h-4 w-4" />
@@ -1187,7 +1173,7 @@ export default function SocialFashionChallenges() {
 
             {/* Enhanced Filters */}
             {showFilters && (
-              <Card className="bg-white border-gray-200 shadow-sm">
+              <Card className="bg-white border-2 border-black">
                 <CardContent className="p-6">
                   <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
                     {/* Search */}
@@ -1337,7 +1323,7 @@ export default function SocialFashionChallenges() {
             {/* Other tab contents would be similar */}
             <TabsContent value="new" className="space-y-6">
               <div className="text-center py-12">
-                <Sparkles className="h-16 w-16 mx-auto mb-4 text-black animate-spin" />
+                <Sparkles className="h-16 w-16 mx-auto mb-4 text-black" />
                 <h3 className="text-2xl font-bold mb-4 text-black">Fresh Challenges Coming Soon</h3>
                 <p className="text-gray-600 max-w-2xl mx-auto">
                   New exciting challenges are added every Monday. Get ready for innovative themes, bigger prizes, 
@@ -1348,7 +1334,7 @@ export default function SocialFashionChallenges() {
 
             <TabsContent value="ending" className="space-y-6">
               <div className="text-center py-12">
-                <Timer className="h-16 w-16 mx-auto mb-4 text-red-500 animate-pulse" />
+                <Timer className="h-16 w-16 mx-auto mb-4 text-black" />
                 <h3 className="text-2xl font-bold mb-4 text-black">Hurry! Last Chance to Win</h3>
                 <p className="text-gray-600 max-w-2xl mx-auto">
                   These challenges are ending soon! Don't miss your final opportunity to showcase your style 
@@ -1359,7 +1345,7 @@ export default function SocialFashionChallenges() {
 
             <TabsContent value="winners" className="space-y-6">
               <div className="text-center py-12">
-                <Trophy className="h-16 w-16 mx-auto mb-4 text-yellow-500 animate-bounce" />
+                <Trophy className="h-16 w-16 mx-auto mb-4 text-black" />
                 <h3 className="text-2xl font-bold mb-4 text-black">Hall of Fame</h3>
                 <p className="text-gray-600 max-w-2xl mx-auto">
                   Celebrating our most creative and inspiring challenge winners! Learn from the best, 
