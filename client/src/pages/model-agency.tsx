@@ -816,76 +816,76 @@ export default function ModelAgency() {
           {/* Analytics Tab */}
           <TabsContent value="analytics" className="space-y-6">
             <div className="grid grid-cols-1 md:grid-cols-4 gap-6">
-              <Card className="bg-gradient-to-r from-blue-900/50 to-blue-800/50 border-blue-500/30">
+              <Card className="bg-white border-black">
                 <CardContent className="p-6">
                   <div className="flex items-center justify-between">
                     <div>
-                      <p className="text-blue-300 text-sm font-medium">Total Models</p>
-                      <p className="text-3xl font-bold text-white">{agencyAnalytics.totalModels}</p>
+                      <p className="text-gray-600 text-sm font-medium">Total Models</p>
+                      <p className="text-3xl font-bold text-black">{agencyAnalytics.totalModels}</p>
                       <div className="flex items-center mt-2">
-                        <TrendingUp className="h-3 w-3 text-green-400 mr-1" />
-                        <span className="text-xs text-green-400">+{agencyAnalytics.growthRate}% this month</span>
+                        <TrendingUp className="h-3 w-3 text-black mr-1" />
+                        <span className="text-xs text-black">+{agencyAnalytics.growthRate}% this month</span>
                       </div>
                     </div>
-                    <Users className="h-10 w-10 text-blue-400" />
+                    <Users className="h-10 w-10 text-black" />
                   </div>
                 </CardContent>
               </Card>
 
-              <Card className="bg-gradient-to-r from-green-900/50 to-green-800/50 border-green-500/30">
+              <Card className="bg-white border-black">
                 <CardContent className="p-6">
                   <div className="flex items-center justify-between">
                     <div>
-                      <p className="text-green-300 text-sm font-medium">Active Bookings</p>
-                      <p className="text-3xl font-bold text-white">{agencyAnalytics.activeBookings}</p>
+                      <p className="text-gray-600 text-sm font-medium">Active Bookings</p>
+                      <p className="text-3xl font-bold text-black">{agencyAnalytics.activeBookings}</p>
                       <div className="flex items-center mt-2">
-                        <Calendar className="h-3 w-3 text-green-400 mr-1" />
-                        <span className="text-xs text-green-400">Peak season</span>
+                        <Calendar className="h-3 w-3 text-black mr-1" />
+                        <span className="text-xs text-black">Peak season</span>
                       </div>
                     </div>
-                    <Calendar className="h-10 w-10 text-green-400" />
+                    <Calendar className="h-10 w-10 text-black" />
                   </div>
                 </CardContent>
               </Card>
 
-              <Card className="bg-gradient-to-r from-purple-900/50 to-purple-800/50 border-purple-500/30">
+              <Card className="bg-white border-black">
                 <CardContent className="p-6">
                   <div className="flex items-center justify-between">
                     <div>
-                      <p className="text-purple-300 text-sm font-medium">Monthly Revenue</p>
-                      <p className="text-3xl font-bold text-white">${(agencyAnalytics.monthlyRevenue / 1000000).toFixed(1)}M</p>
+                      <p className="text-gray-600 text-sm font-medium">Monthly Revenue</p>
+                      <p className="text-3xl font-bold text-black">${(agencyAnalytics.monthlyRevenue / 1000000).toFixed(1)}M</p>
                       <div className="flex items-center mt-2">
-                        <DollarSign className="h-3 w-3 text-yellow-400 mr-1" />
-                        <span className="text-xs text-yellow-400">+18% vs last month</span>
+                        <DollarSign className="h-3 w-3 text-black mr-1" />
+                        <span className="text-xs text-black">+18% vs last month</span>
                       </div>
                     </div>
-                    <DollarSign className="h-10 w-10 text-purple-400" />
+                    <DollarSign className="h-10 w-10 text-black" />
                   </div>
                 </CardContent>
               </Card>
 
-              <Card className="bg-gradient-to-r from-pink-900/50 to-pink-800/50 border-pink-500/30">
+              <Card className="bg-white border-black">
                 <CardContent className="p-6">
                   <div className="flex items-center justify-between">
                     <div>
-                      <p className="text-pink-300 text-sm font-medium">Client Satisfaction</p>
-                      <p className="text-3xl font-bold text-white">{agencyAnalytics.satisfactionRate}%</p>
+                      <p className="text-gray-600 text-sm font-medium">Client Satisfaction</p>
+                      <p className="text-3xl font-bold text-black">{agencyAnalytics.satisfactionRate}%</p>
                       <div className="flex items-center mt-2">
-                        <Star className="h-3 w-3 text-yellow-400 mr-1" />
-                        <span className="text-xs text-yellow-400">Industry leading</span>
+                        <Star className="h-3 w-3 text-black mr-1" />
+                        <span className="text-xs text-black">Industry leading</span>
                       </div>
                     </div>
-                    <Star className="h-10 w-10 text-pink-400" />
+                    <Star className="h-10 w-10 text-black" />
                   </div>
                 </CardContent>
               </Card>
             </div>
 
             <div className="grid grid-cols-1 lg:grid-cols-2 gap-6">
-              <Card className="bg-gray-900/50 border-gray-800">
+              <Card className="bg-white border-black">
                 <CardHeader>
-                  <CardTitle className="text-white flex items-center">
-                    <TrendingUp className="h-5 w-5 mr-2 text-purple-400" />
+                  <CardTitle className="text-black flex items-center">
+                    <TrendingUp className="h-5 w-5 mr-2 text-black" />
                     Top Performing Models
                   </CardTitle>
                 </CardHeader>
@@ -894,17 +894,17 @@ export default function ModelAgency() {
                     <div key={performer} className="flex items-center justify-between">
                       <div className="flex items-center gap-3">
                         <div className={`w-8 h-8 rounded-full flex items-center justify-center text-white font-bold ${
-                          index === 0 ? 'bg-yellow-500' :
-                          index === 1 ? 'bg-gray-400' : 'bg-amber-600'
+                          index === 0 ? 'bg-black' :
+                          index === 1 ? 'bg-gray-600' : 'bg-gray-800'
                         }`}>
                           {index + 1}
                         </div>
                         <div>
-                          <p className="text-white font-medium">{performer}</p>
-                          <p className="text-gray-400 text-sm">{Math.floor(Math.random() * 50) + 50} bookings this month</p>
+                          <p className="text-black font-medium">{performer}</p>
+                          <p className="text-gray-600 text-sm">{Math.floor(Math.random() * 50) + 50} bookings this month</p>
                         </div>
                       </div>
-                      <div className="text-green-400 font-semibold">
+                      <div className="text-black font-semibold">
                         ${Math.floor(Math.random() * 100000) + 50000}
                       </div>
                     </div>
@@ -912,34 +912,34 @@ export default function ModelAgency() {
                 </CardContent>
               </Card>
 
-              <Card className="bg-gray-900/50 border-gray-800">
+              <Card className="bg-white border-black">
                 <CardHeader>
-                  <CardTitle className="text-white flex items-center">
-                    <BarChart3 className="h-5 w-5 mr-2 text-pink-400" />
+                  <CardTitle className="text-black flex items-center">
+                    <BarChart3 className="h-5 w-5 mr-2 text-black" />
                     Performance Metrics
                   </CardTitle>
                 </CardHeader>
                 <CardContent className="space-y-4">
                   <div className="space-y-3">
                     <div className="flex items-center justify-between">
-                      <span className="text-gray-300">Market Share</span>
-                      <span className="text-white font-semibold">{agencyAnalytics.marketShare}%</span>
+                      <span className="text-gray-600">Market Share</span>
+                      <span className="text-black font-semibold">{agencyAnalytics.marketShare}%</span>
                     </div>
                     <Progress value={agencyAnalytics.marketShare} className="h-2" />
                   </div>
                   
                   <div className="space-y-3">
                     <div className="flex items-center justify-between">
-                      <span className="text-gray-300">Client Retention</span>
-                      <span className="text-white font-semibold">{agencyAnalytics.clientRetention}%</span>
+                      <span className="text-gray-600">Client Retention</span>
+                      <span className="text-black font-semibold">{agencyAnalytics.clientRetention}%</span>
                     </div>
                     <Progress value={agencyAnalytics.clientRetention} className="h-2" />
                   </div>
 
                   <div className="space-y-3">
                     <div className="flex items-center justify-between">
-                      <span className="text-gray-300">Booking Success Rate</span>
-                      <span className="text-white font-semibold">87%</span>
+                      <span className="text-gray-600">Booking Success Rate</span>
+                      <span className="text-black font-semibold">87%</span>
                     </div>
                     <Progress value={87} className="h-2" />
                   </div>
