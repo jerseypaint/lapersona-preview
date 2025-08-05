@@ -18,7 +18,7 @@ import {
   MoreHorizontal, MessageCircle, Heart, Send, UserPlus, Bell,
   Grid, List, Layers, Tag, Globe, Lock, Unlock, Award, Medal,
   Zap, Target, Lightbulb, Camera, Mic, Monitor, Smartphone,
-  Headphones, Radio, Music, Palette, Wand2, RefreshCw, Save,
+  Headphones, Radio, Music, Palette, Wand2, RefreshCw, Save, Gift,
   Copy, Link, Facebook, Twitter, Instagram, Youtube, Plus, Check,
   X, ChevronDown, ChevronUp, ChevronLeft, ChevronRight, ArrowUp,
   ArrowDown, ArrowLeft, ArrowRight, Hash, AtSign, DollarSign,
@@ -1505,6 +1505,397 @@ export default function FashionVideos() {
                   )}
                 </div>
               </div>
+            </TabsContent>
+
+            {/* Live Tab */}
+            <TabsContent value="live" className="space-y-6">
+              <div className="grid lg:grid-cols-4 gap-6">
+                {/* Live Streams Sidebar */}
+                <div className="lg:col-span-1 space-y-6">
+                  {/* Live Stats */}
+                  <Card className="bg-white border-2 border-black">
+                    <CardHeader>
+                      <CardTitle className="text-black flex items-center">
+                        <LiveTv className="h-5 w-5 mr-2 text-red-500" />
+                        Live Statistics
+                      </CardTitle>
+                    </CardHeader>
+                    <CardContent className="space-y-4">
+                      <div className="text-center">
+                        <div className="text-3xl font-bold text-black">{liveStats.liveStreams}</div>
+                        <div className="text-sm text-gray-600">Active Streams</div>
+                        <div className="w-3 h-3 bg-red-500 rounded-full mx-auto mt-2 animate-pulse"></div>
+                      </div>
+                      <div className="grid grid-cols-2 gap-4 text-center">
+                        <div>
+                          <div className="text-xl font-bold text-black">{Math.floor(Math.random() * 50) + 100}K</div>
+                          <div className="text-xs text-gray-600">Total Viewers</div>
+                        </div>
+                        <div>
+                          <div className="text-xl font-bold text-black">{Math.floor(Math.random() * 20) + 15}</div>
+                          <div className="text-xs text-gray-600">Categories</div>
+                        </div>
+                      </div>
+                    </CardContent>
+                  </Card>
+
+                  {/* Live Categories */}
+                  <Card className="bg-white border-2 border-black">
+                    <CardHeader>
+                      <CardTitle className="text-black flex items-center">
+                        <Grid className="h-5 w-5 mr-2" />
+                        Live Categories
+                      </CardTitle>
+                    </CardHeader>
+                    <CardContent className="space-y-2">
+                      {[
+                        { name: 'Fashion Shows', count: 8, viewers: '45K' },
+                        { name: 'Designer Talks', count: 12, viewers: '32K' },
+                        { name: 'Style Tutorials', count: 15, viewers: '28K' },
+                        { name: 'Behind Scenes', count: 6, viewers: '19K' },
+                        { name: 'Shopping Live', count: 20, viewers: '67K' },
+                        { name: 'Trend Analysis', count: 4, viewers: '15K' }
+                      ].map((category, index) => (
+                        <div key={index} className="flex items-center justify-between p-3 rounded-lg bg-gray-50 border border-gray-300">
+                          <div>
+                            <div className="font-medium text-black text-sm">{category.name}</div>
+                            <div className="text-xs text-gray-600">{category.count} streams</div>
+                          </div>
+                          <div className="text-right">
+                            <div className="text-sm font-bold text-black">{category.viewers}</div>
+                            <div className="text-xs text-gray-500">viewers</div>
+                          </div>
+                        </div>
+                      ))}
+                    </CardContent>
+                  </Card>
+
+                  {/* Upcoming Lives */}
+                  <Card className="bg-white border-2 border-black">
+                    <CardHeader>
+                      <CardTitle className="text-black flex items-center">
+                        <Clock className="h-5 w-5 mr-2" />
+                        Starting Soon
+                      </CardTitle>
+                    </CardHeader>
+                    <CardContent className="space-y-3">
+                      {[
+                        {
+                          title: 'Paris Fashion Week Finale',
+                          creator: 'Vogue Live',
+                          time: '2 mins',
+                          subscribers: '2.3M'
+                        },
+                        {
+                          title: 'Sustainable Fashion Deep Dive',
+                          creator: 'EcoFashion TV',
+                          time: '15 mins',
+                          subscribers: '890K'
+                        },
+                        {
+                          title: 'Luxury Handbag Collection Tour',
+                          creator: 'LuxuryLife',
+                          time: '28 mins',
+                          subscribers: '1.5M'
+                        }
+                      ].map((upcoming, index) => (
+                        <div key={index} className="p-3 bg-gray-50 border border-gray-300 rounded-lg">
+                          <h4 className="font-medium text-black text-sm mb-1">{upcoming.title}</h4>
+                          <div className="flex items-center justify-between">
+                            <span className="text-xs text-gray-600">{upcoming.creator}</span>
+                            <Badge className="bg-blue-100 text-blue-800 border border-blue-300">
+                              <Clock className="w-3 h-3 mr-1" />
+                              {upcoming.time}
+                            </Badge>
+                          </div>
+                          <div className="text-xs text-gray-500 mt-1">{upcoming.subscribers} subscribers</div>
+                        </div>
+                      ))}
+                    </CardContent>
+                  </Card>
+                </div>
+
+                {/* Main Live Content */}
+                <div className="lg:col-span-3 space-y-6">
+                  {/* Featured Live Stream */}
+                  <Card className="bg-white border-2 border-black">
+                    <CardHeader>
+                      <CardTitle className="text-black flex items-center justify-between">
+                        <div className="flex items-center">
+                          <Star className="h-5 w-5 mr-2 text-yellow-500" />
+                          Featured Live Stream
+                        </div>
+                        <Badge className="bg-red-500 text-white animate-pulse">
+                          <LiveTv className="w-3 h-3 mr-1" />
+                          LIVE
+                        </Badge>
+                      </CardTitle>
+                    </CardHeader>
+                    <CardContent>
+                      <div className="relative aspect-video bg-black rounded-lg overflow-hidden mb-4">
+                        <img 
+                          src="https://images.unsplash.com/photo-1558769132-cb1aea458c5e?w=800&h=450&fit=crop" 
+                          alt="Featured Live Stream" 
+                          className="w-full h-full object-cover"
+                        />
+                        <div className="absolute inset-0 bg-black bg-opacity-40 flex items-center justify-center">
+                          <Button size="lg" className="bg-white text-black">
+                            <Play className="h-6 w-6 mr-2" />
+                            Join Live Stream
+                          </Button>
+                        </div>
+                        <div className="absolute top-4 left-4">
+                          <Badge className="bg-red-500 text-white">
+                            <LiveTv className="w-3 h-3 mr-1" />
+                            LIVE • 47,832 viewers
+                          </Badge>
+                        </div>
+                        <div className="absolute bottom-4 left-4 right-4">
+                          <h3 className="text-white font-bold text-xl mb-2">Milan Fashion Week 2024 - Designer Showcase</h3>
+                          <p className="text-white text-sm opacity-90">Exclusive behind-the-scenes access to the world's most prestigious fashion event</p>
+                        </div>
+                      </div>
+
+                      <div className="flex items-center justify-between">
+                        <div className="flex items-center gap-3">
+                          <img 
+                            src="https://images.unsplash.com/photo-1472099645785-5658abf4ff4e?w=40&h=40&fit=crop&crop=face" 
+                            alt="Creator" 
+                            className="w-10 h-10 rounded-full"
+                          />
+                          <div>
+                            <div className="flex items-center gap-2">
+                              <span className="font-medium text-black">Fashion Week Official</span>
+                              <Star className="w-4 h-4 text-blue-500 fill-current" />
+                            </div>
+                            <span className="text-sm text-gray-600">3.2M subscribers</span>
+                          </div>
+                        </div>
+                        <div className="flex gap-2">
+                          <Button variant="outline" size="sm" className="border-black text-black">
+                            <Heart className="w-4 h-4 mr-1" />
+                            Like
+                          </Button>
+                          <Button variant="outline" size="sm" className="border-black text-black">
+                            <Share2 className="w-4 w-4 mr-1" />
+                            Share
+                          </Button>
+                          <Button size="sm" className="bg-black text-white">
+                            <UserPlus className="w-4 h-4 mr-1" />
+                            Follow
+                          </Button>
+                        </div>
+                      </div>
+                    </CardContent>
+                  </Card>
+
+                  {/* Live Streams Grid */}
+                  <div className="space-y-4">
+                    <div className="flex items-center justify-between">
+                      <h3 className="text-xl font-bold text-black">All Live Streams</h3>
+                      <div className="flex gap-2">
+                        <Select defaultValue="viewers">
+                          <SelectTrigger className="w-40 border-black">
+                            <SelectValue />
+                          </SelectTrigger>
+                          <SelectContent>
+                            <SelectItem value="viewers">Most Viewers</SelectItem>
+                            <SelectItem value="recent">Recently Started</SelectItem>
+                            <SelectItem value="trending">Trending</SelectItem>
+                            <SelectItem value="category">By Category</SelectItem>
+                          </SelectContent>
+                        </Select>
+                        <Button variant="outline" size="sm" className="border-black text-black">
+                          <Filter className="h-4 w-4" />
+                        </Button>
+                      </div>
+                    </div>
+
+                    <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
+                      {liveStreams.map((stream, index) => (
+                        <Card key={stream.id} className="bg-white border-2 border-gray-300">
+                          <CardContent className="p-4">
+                            <div className="relative aspect-video bg-black rounded-lg overflow-hidden mb-3">
+                              <img 
+                                src={`https://images.unsplash.com/photo-${
+                                  index % 2 === 0 ? '1558769132-cb1aea458c5e' : '1441986300917-64674bd600d8'
+                                }?w=400&h=225&fit=crop`}
+                                alt={stream.title}
+                                className="w-full h-full object-cover"
+                              />
+                              <div className="absolute inset-0 bg-black bg-opacity-30 flex items-center justify-center opacity-0 transition-opacity">
+                                <Button size="sm" className="bg-white text-black">
+                                  <Play className="h-4 w-4 mr-1" />
+                                  Watch
+                                </Button>
+                              </div>
+                              <div className="absolute top-2 left-2">
+                                <Badge className="bg-red-500 text-white text-xs animate-pulse">
+                                  <LiveTv className="w-2 h-2 mr-1" />
+                                  LIVE
+                                </Badge>
+                              </div>
+                              <div className="absolute top-2 right-2">
+                                <Badge className="bg-black bg-opacity-70 text-white text-xs">
+                                  {stream.viewers.toLocaleString()}
+                                </Badge>
+                              </div>
+                              <div className="absolute bottom-2 left-2 right-2">
+                                <div className="bg-black bg-opacity-70 rounded px-2 py-1">
+                                  <div className="text-white text-sm font-medium line-clamp-1">{stream.title}</div>
+                                </div>
+                              </div>
+                            </div>
+
+                            <div className="space-y-3">
+                              <div className="flex items-start justify-between">
+                                <div className="min-w-0 flex-1">
+                                  <h4 className="font-medium text-black text-sm line-clamp-2 mb-1">{stream.title}</h4>
+                                  <p className="text-xs text-gray-600 line-clamp-2 mb-2">{stream.description}</p>
+                                </div>
+                              </div>
+
+                              <div className="flex items-center justify-between">
+                                <div className="flex items-center gap-2">
+                                  <div className="w-6 h-6 rounded-full bg-black flex items-center justify-center text-white text-xs font-bold">
+                                    {stream.creator[0]}
+                                  </div>
+                                  <div>
+                                    <div className="text-xs font-medium text-black">{stream.creator}</div>
+                                    <div className="text-xs text-gray-500">{stream.viewers.toLocaleString()} viewers</div>
+                                  </div>
+                                </div>
+                                <div className="flex gap-1">
+                                  <Button variant="outline" size="sm" className="border-gray-300 text-black text-xs px-2 py-1">
+                                    <Heart className="w-3 h-3" />
+                                  </Button>
+                                  <Button variant="outline" size="sm" className="border-gray-300 text-black text-xs px-2 py-1">
+                                    <Share2 className="w-3 h-3" />
+                                  </Button>
+                                </div>
+                              </div>
+
+                              <div className="flex flex-wrap gap-1">
+                                {['Fashion', 'Live', 'Trending'].map((tag, tagIndex) => (
+                                  <Badge key={tagIndex} variant="outline" className="text-xs border-gray-300 text-gray-600">
+                                    #{tag}
+                                  </Badge>
+                                ))}
+                              </div>
+                            </div>
+                          </CardContent>
+                        </Card>
+                      ))}
+                    </div>
+
+                    {/* Load More Live Streams */}
+                    <div className="text-center pt-6">
+                      <Button variant="outline" className="border-black text-black">
+                        <RefreshCw className="h-4 w-4 mr-2" />
+                        Load More Live Streams
+                      </Button>
+                    </div>
+                  </div>
+                </div>
+              </div>
+
+              {/* Live Chat & Interaction Panel */}
+              <Card className="bg-white border-2 border-black">
+                <CardHeader>
+                  <CardTitle className="text-black flex items-center justify-between">
+                    <div className="flex items-center">
+                      <MessageCircle className="h-5 w-5 mr-2" />
+                      Live Community & Chat
+                    </div>
+                    <Badge className="bg-green-100 text-green-800 border border-green-300">
+                      12,847 Active Users
+                    </Badge>
+                  </CardTitle>
+                </CardHeader>
+                <CardContent>
+                  <div className="grid grid-cols-1 lg:grid-cols-3 gap-6">
+                    {/* Live Chat Simulation */}
+                    <div className="lg:col-span-2">
+                      <div className="bg-gray-50 border border-gray-300 rounded-lg p-4 h-64 overflow-y-auto space-y-2">
+                        {[
+                          { user: 'FashionLover23', message: 'This collection is absolutely stunning! 😍', time: 'now' },
+                          { user: 'StyleGuru', message: 'The attention to detail in these pieces is incredible', time: '30s' },
+                          { user: 'TrendWatcher', message: 'When will this be available for purchase?', time: '1m' },
+                          { user: 'DesignStudent', message: 'Love the sustainable materials being used here', time: '1m' },
+                          { user: 'VintageQueen', message: 'Reminds me of 90s haute couture but modern', time: '2m' },
+                          { user: 'FashionCritic', message: 'The color palette is perfect for spring', time: '2m' },
+                          { user: 'StyleInfluencer', message: 'Already planning my outfits with these pieces!', time: '3m' }
+                        ].map((chat, index) => (
+                          <div key={index} className="flex items-start gap-2">
+                            <div className="w-6 h-6 rounded-full bg-black flex items-center justify-center text-white text-xs font-bold flex-shrink-0">
+                              {chat.user[0]}
+                            </div>
+                            <div className="min-w-0 flex-1">
+                              <div className="flex items-center gap-2 mb-1">
+                                <span className="font-medium text-black text-sm">{chat.user}</span>
+                                <span className="text-xs text-gray-500">{chat.time}</span>
+                              </div>
+                              <p className="text-sm text-gray-700">{chat.message}</p>
+                            </div>
+                          </div>
+                        ))}
+                      </div>
+                      <div className="mt-3 flex gap-2">
+                        <Input 
+                          placeholder="Join the conversation..." 
+                          className="flex-1 border-black"
+                        />
+                        <Button className="bg-black text-white">
+                          <Send className="h-4 w-4" />
+                        </Button>
+                      </div>
+                    </div>
+
+                    {/* Live Engagement Stats */}
+                    <div className="space-y-4">
+                      <div className="bg-gray-50 border border-gray-300 rounded-lg p-4">
+                        <h4 className="font-bold text-black mb-3">Live Engagement</h4>
+                        <div className="space-y-3">
+                          <div className="flex justify-between items-center">
+                            <span className="text-sm text-gray-600">Total Likes</span>
+                            <span className="font-bold text-black">47.2K</span>
+                          </div>
+                          <div className="flex justify-between items-center">
+                            <span className="text-sm text-gray-600">Comments</span>
+                            <span className="font-bold text-black">12.8K</span>
+                          </div>
+                          <div className="flex justify-between items-center">
+                            <span className="text-sm text-gray-600">Shares</span>
+                            <span className="font-bold text-black">3.4K</span>
+                          </div>
+                          <div className="flex justify-between items-center">
+                            <span className="text-sm text-gray-600">New Followers</span>
+                            <span className="font-bold text-black">892</span>
+                          </div>
+                        </div>
+                      </div>
+
+                      <div className="bg-gray-50 border border-gray-300 rounded-lg p-4">
+                        <h4 className="font-bold text-black mb-3">Quick Actions</h4>
+                        <div className="space-y-2">
+                          <Button variant="outline" className="w-full border-black text-black text-sm">
+                            <Bell className="h-4 w-4 mr-2" />
+                            Enable Notifications
+                          </Button>
+                          <Button variant="outline" className="w-full border-black text-black text-sm">
+                            <Gift className="h-4 w-4 mr-2" />
+                            Send Gift
+                          </Button>
+                          <Button variant="outline" className="w-full border-black text-black text-sm">
+                            <Users className="h-4 w-4 mr-2" />
+                            Invite Friends
+                          </Button>
+                        </div>
+                      </div>
+                    </div>
+                  </div>
+                </CardContent>
+              </Card>
             </TabsContent>
           </Tabs>
 
