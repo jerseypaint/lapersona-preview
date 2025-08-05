@@ -216,7 +216,7 @@ export default function Header({ onSearch }: HeaderProps) {
                 </>
               ) : (
                 <div className="flex items-center space-x-2">
-                  <Button variant="ghost" size="sm" className="text-white bg-transparent border border-white" asChild>
+                  <Button variant="outline" size="sm" className="text-white bg-black border-2 border-white font-medium" asChild>
                     <a href="/api/login">Sign In</a>
                   </Button>
                   <Button size="sm" className="bg-white text-black border border-gray-300" asChild>
