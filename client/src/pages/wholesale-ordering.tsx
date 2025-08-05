@@ -314,6 +314,7 @@ export default function WholesaleOrdering() {
   const [showApproveQuoteModal, setShowApproveQuoteModal] = useState(false);
   const [selectedQuoteForApproval, setSelectedQuoteForApproval] = useState<any>(null);
   const [showCalculateQuoteModal, setShowCalculateQuoteModal] = useState(false);
+  const [showAddTrackingModal, setShowAddTrackingModal] = useState(false);
   
   // Trading marketplace states
   const [selectedTradeOffer, setSelectedTradeOffer] = useState<TradeOffer | null>(null);
@@ -1941,7 +1942,7 @@ export default function WholesaleOrdering() {
                   <div className="flex gap-3">
                     <Button
                       className="bg-black text-white"
-                      onClick={() => {}}
+                      onClick={() => setShowAddTrackingModal(true)}
                     >
                       <Plus className="h-4 w-4 mr-2" />
                       Add Tracking Info
@@ -2358,7 +2359,7 @@ export default function WholesaleOrdering() {
                     <h4 className="text-black font-semibold mb-3">Quick Actions</h4>
                     <div className="space-y-2">
                       <Button 
-                        className="w-full bg-black hover:bg-gray-800 text-white justify-start"
+                        className="w-full bg-black text-white justify-start"
                         onClick={() => {}}
                       >
                         <Plus className="h-4 w-4 mr-2" />
@@ -2366,7 +2367,7 @@ export default function WholesaleOrdering() {
                       </Button>
                       <Button 
                         variant="outline"
-                        className="w-full border-gray-300 text-black hover:bg-gray-50 justify-start"
+                        className="w-full border-gray-300 text-black bg-white justify-start"
                         onClick={() => {}}
                       >
                         <Calculator className="h-4 w-4 mr-2" />
@@ -2374,7 +2375,7 @@ export default function WholesaleOrdering() {
                       </Button>
                       <Button 
                         variant="outline"
-                        className="w-full border-gray-300 text-black hover:bg-gray-50 justify-start"
+                        className="w-full border-gray-300 text-black bg-white justify-start"
                         onClick={() => {}}
                       >
                         <Calendar className="h-4 w-4 mr-2" />
@@ -2382,7 +2383,7 @@ export default function WholesaleOrdering() {
                       </Button>
                       <Button 
                         variant="outline"
-                        className="w-full border-gray-300 text-black hover:bg-gray-50 justify-start"
+                        className="w-full border-gray-300 text-black bg-white justify-start"
                         onClick={() => {}}
                       >
                         <FileText className="h-4 w-4 mr-2" />
@@ -7937,6 +7938,474 @@ export default function WholesaleOrdering() {
               >
                 <Calculator className="h-4 w-4 mr-2" />
                 Generate Final Quote
+              </Button>
+            </div>
+          </DialogContent>
+        </Dialog>
+      )}
+
+      {/* Add Tracking Info Modal */}
+      {showAddTrackingModal && (
+        <Dialog open={showAddTrackingModal} onOpenChange={setShowAddTrackingModal}>
+          <DialogContent className="bg-white border-black text-black max-w-4xl max-h-[90vh] overflow-y-auto">
+            <DialogHeader>
+              <DialogTitle className="flex items-center gap-3 text-black text-2xl">
+                <Truck className="h-8 w-8 text-black" />
+                Add Tracking Information
+              </DialogTitle>
+              <DialogDescription className="text-gray-600 text-lg">
+                Add comprehensive tracking details for shipments with carrier integration and automated notifications
+              </DialogDescription>
+            </DialogHeader>
+            
+            <div className="grid grid-cols-1 lg:grid-cols-2 gap-6">
+              {/* Left Column - Shipment Information */}
+              <div className="space-y-6">
+                {/* Order Selection */}
+                <Card className="bg-white border-gray-300">
+                  <CardHeader>
+                    <CardTitle className="text-black flex items-center gap-2">
+                      <Package className="h-5 w-5" />
+                      Order Information
+                    </CardTitle>
+                  </CardHeader>
+                  <CardContent className="space-y-4">
+                    <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
+                      <div>
+                        <Label className="text-black font-semibold">Order Number</Label>
+                        <Select>
+                          <SelectTrigger className="bg-white border-black mt-1">
+                            <SelectValue placeholder="Select order" />
+                          </SelectTrigger>
+                          <SelectContent className="bg-white border-black">
+                            <SelectItem value="WO-2024-1251">WO-2024-1251 - $45,000</SelectItem>
+                            <SelectItem value="WO-2024-1252">WO-2024-1252 - $78,000</SelectItem>
+                            <SelectItem value="WO-2024-1253">WO-2024-1253 - $32,000</SelectItem>
+                            <SelectItem value="WO-2024-1254">WO-2024-1254 - $125,000</SelectItem>
+                          </SelectContent>
+                        </Select>
+                      </div>
+                      <div>
+                        <Label className="text-black font-semibold">Customer</Label>
+                        <Input
+                          value="Luxury Fashion Boutique"
+                          readOnly
+                          className="bg-gray-50 border-gray-300 mt-1"
+                        />
+                      </div>
+                    </div>
+                    
+                    <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
+                      <div>
+                        <Label className="text-black font-semibold">Ship To Address</Label>
+                        <textarea
+                          value="123 Fashion Ave, Suite 400
+Beverly Hills, CA 90210
+United States"
+                          readOnly
+                          className="w-full p-3 border border-gray-300 rounded-lg bg-gray-50 text-black mt-1 min-h-[80px]"
+                        />
+                      </div>
+                      <div>
+                        <Label className="text-black font-semibold">Order Summary</Label>
+                        <div className="mt-1 p-3 border border-gray-300 rounded-lg bg-gray-50">
+                          <div className="space-y-1 text-sm">
+                            <div className="flex justify-between">
+                              <span className="text-gray-600">Items:</span>
+                              <span className="text-black">15 products</span>
+                            </div>
+                            <div className="flex justify-between">
+                              <span className="text-gray-600">Weight:</span>
+                              <span className="text-black">125 lbs</span>
+                            </div>
+                            <div className="flex justify-between">
+                              <span className="text-gray-600">Value:</span>
+                              <span className="text-green-600 font-semibold">$45,000</span>
+                            </div>
+                          </div>
+                        </div>
+                      </div>
+                    </div>
+                  </CardContent>
+                </Card>
+
+                {/* Carrier & Shipment Details */}
+                <Card className="bg-white border-gray-300">
+                  <CardHeader>
+                    <CardTitle className="text-black flex items-center gap-2">
+                      <Truck className="h-5 w-5" />
+                      Carrier & Shipment Details
+                    </CardTitle>
+                  </CardHeader>
+                  <CardContent className="space-y-4">
+                    <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
+                      <div>
+                        <Label className="text-black font-semibold">Carrier Service</Label>
+                        <Select>
+                          <SelectTrigger className="bg-white border-black mt-1">
+                            <SelectValue placeholder="Select carrier" />
+                          </SelectTrigger>
+                          <SelectContent className="bg-white border-black">
+                            <SelectItem value="fedex-express">FedEx Express Overnight</SelectItem>
+                            <SelectItem value="fedex-ground">FedEx Ground</SelectItem>
+                            <SelectItem value="ups-next-day">UPS Next Day Air</SelectItem>
+                            <SelectItem value="ups-ground">UPS Ground</SelectItem>
+                            <SelectItem value="dhl-express">DHL Express Worldwide</SelectItem>
+                            <SelectItem value="usps-priority">USPS Priority Mail</SelectItem>
+                            <SelectItem value="freight-ltl">Freight LTL</SelectItem>
+                            <SelectItem value="white-glove">White Glove Delivery</SelectItem>
+                          </SelectContent>
+                        </Select>
+                      </div>
+                      <div>
+                        <Label className="text-black font-semibold">Tracking Number</Label>
+                        <Input
+                          placeholder="Enter tracking number"
+                          className="bg-white border-black mt-1"
+                        />
+                      </div>
+                    </div>
+
+                    <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
+                      <div>
+                        <Label className="text-black font-semibold">Ship Date</Label>
+                        <Input
+                          type="date"
+                          defaultValue={new Date().toISOString().split('T')[0]}
+                          className="bg-white border-black mt-1"
+                        />
+                      </div>
+                      <div>
+                        <Label className="text-black font-semibold">Estimated Delivery</Label>
+                        <Input
+                          type="date"
+                          defaultValue={new Date(Date.now() + 3*24*60*60*1000).toISOString().split('T')[0]}
+                          className="bg-white border-black mt-1"
+                        />
+                      </div>
+                      <div>
+                        <Label className="text-black font-semibold">Service Level</Label>
+                        <Select>
+                          <SelectTrigger className="bg-white border-black mt-1">
+                            <SelectValue placeholder="Service" />
+                          </SelectTrigger>
+                          <SelectContent className="bg-white border-black">
+                            <SelectItem value="standard">Standard</SelectItem>
+                            <SelectItem value="expedited">Expedited</SelectItem>
+                            <SelectItem value="overnight">Overnight</SelectItem>
+                            <SelectItem value="same-day">Same Day</SelectItem>
+                          </SelectContent>
+                        </Select>
+                      </div>
+                    </div>
+
+                    <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
+                      <div>
+                        <Label className="text-black font-semibold">Number of Packages</Label>
+                        <Input
+                          type="number"
+                          defaultValue="3"
+                          min="1"
+                          className="bg-white border-black mt-1"
+                        />
+                      </div>
+                      <div>
+                        <Label className="text-black font-semibold">Total Weight (lbs)</Label>
+                        <Input
+                          type="number"
+                          defaultValue="125"
+                          min="0"
+                          step="0.1"
+                          className="bg-white border-black mt-1"
+                        />
+                      </div>
+                    </div>
+
+                    <div>
+                      <Label className="text-black font-semibold">Special Instructions</Label>
+                      <textarea
+                        placeholder="Add any special handling instructions, delivery requirements, or notes..."
+                        className="w-full p-3 border border-black rounded-lg bg-white text-black mt-1 min-h-[80px]"
+                      />
+                    </div>
+                  </CardContent>
+                </Card>
+
+                {/* Insurance & Security */}
+                <Card className="bg-white border-gray-300">
+                  <CardHeader>
+                    <CardTitle className="text-black flex items-center gap-2">
+                      <Shield className="h-5 w-5" />
+                      Insurance & Security
+                    </CardTitle>
+                  </CardHeader>
+                  <CardContent className="space-y-4">
+                    <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
+                      <div>
+                        <Label className="text-black font-semibold">Insurance Value</Label>
+                        <Input
+                          type="number"
+                          defaultValue="45000"
+                          min="0"
+                          className="bg-white border-black mt-1"
+                        />
+                      </div>
+                      <div>
+                        <Label className="text-black font-semibold">Signature Required</Label>
+                        <Select>
+                          <SelectTrigger className="bg-white border-black mt-1">
+                            <SelectValue placeholder="Select option" />
+                          </SelectTrigger>
+                          <SelectContent className="bg-white border-black">
+                            <SelectItem value="none">No Signature Required</SelectItem>
+                            <SelectItem value="standard">Signature Required</SelectItem>
+                            <SelectItem value="adult">Adult Signature Required</SelectItem>
+                            <SelectItem value="direct">Direct Signature Only</SelectItem>
+                          </SelectContent>
+                        </Select>
+                      </div>
+                    </div>
+
+                    <div className="flex items-center space-x-2">
+                      <input
+                        type="checkbox"
+                        id="highValue"
+                        className="rounded border-gray-300"
+                        defaultChecked={true}
+                      />
+                      <Label htmlFor="highValue" className="text-black">
+                        High-value shipment (requires special handling)
+                      </Label>
+                    </div>
+
+                    <div className="flex items-center space-x-2">
+                      <input
+                        type="checkbox"
+                        id="fragile"
+                        className="rounded border-gray-300"
+                      />
+                      <Label htmlFor="fragile" className="text-black">
+                        Fragile items (handle with care)
+                      </Label>
+                    </div>
+                  </CardContent>
+                </Card>
+              </div>
+
+              {/* Right Column - Tracking & Notifications */}
+              <div className="space-y-6">
+                {/* Current Status */}
+                <Card className="bg-green-50 border-green-300">
+                  <CardHeader>
+                    <CardTitle className="text-black flex items-center gap-2">
+                      <MapPin className="h-5 w-5" />
+                      Current Status
+                    </CardTitle>
+                  </CardHeader>
+                  <CardContent className="space-y-4">
+                    <div>
+                      <Label className="text-black font-semibold">Shipment Status</Label>
+                      <Select>
+                        <SelectTrigger className="bg-white border-black mt-1">
+                          <SelectValue placeholder="Select status" />
+                        </SelectTrigger>
+                        <SelectContent className="bg-white border-black">
+                          <SelectItem value="preparing">Preparing for Shipment</SelectItem>
+                          <SelectItem value="picked-up">Picked Up by Carrier</SelectItem>
+                          <SelectItem value="in-transit">In Transit</SelectItem>
+                          <SelectItem value="out-for-delivery">Out for Delivery</SelectItem>
+                          <SelectItem value="delivered">Delivered</SelectItem>
+                          <SelectItem value="exception">Delivery Exception</SelectItem>
+                          <SelectItem value="returned">Returned to Sender</SelectItem>
+                        </SelectContent>
+                      </Select>
+                    </div>
+
+                    <div>
+                      <Label className="text-black font-semibold">Current Location</Label>
+                      <Input
+                        placeholder="e.g., Phoenix, AZ Distribution Center"
+                        className="bg-white border-black mt-1"
+                      />
+                    </div>
+
+                    <div>
+                      <Label className="text-black font-semibold">Last Update</Label>
+                      <Input
+                        type="datetime-local"
+                        defaultValue={new Date().toISOString().slice(0, 16)}
+                        className="bg-white border-black mt-1"
+                      />
+                    </div>
+
+                    <div>
+                      <Label className="text-black font-semibold">Status Notes</Label>
+                      <textarea
+                        placeholder="Add any status updates, delays, or important information..."
+                        className="w-full p-3 border border-black rounded-lg bg-white text-black mt-1 min-h-[60px]"
+                      />
+                    </div>
+                  </CardContent>
+                </Card>
+
+                {/* Notification Settings */}
+                <Card className="bg-white border-gray-300">
+                  <CardHeader>
+                    <CardTitle className="text-black flex items-center gap-2">
+                      <Bell className="h-5 w-5" />
+                      Notification Settings
+                    </CardTitle>
+                  </CardHeader>
+                  <CardContent className="space-y-4">
+                    <div className="space-y-3">
+                      <div className="flex items-center space-x-2">
+                        <input
+                          type="checkbox"
+                          id="notifyCustomer"
+                          className="rounded border-gray-300"
+                          defaultChecked={true}
+                        />
+                        <Label htmlFor="notifyCustomer" className="text-black">
+                          Notify customer via email
+                        </Label>
+                      </div>
+
+                      <div className="flex items-center space-x-2">
+                        <input
+                          type="checkbox"
+                          id="notifySMS"
+                          className="rounded border-gray-300"
+                          defaultChecked={true}
+                        />
+                        <Label htmlFor="notifySMS" className="text-black">
+                          Send SMS notifications
+                        </Label>
+                      </div>
+
+                      <div className="flex items-center space-x-2">
+                        <input
+                          type="checkbox"
+                          id="trackingUpdates"
+                          className="rounded border-gray-300"
+                          defaultChecked={true}
+                        />
+                        <Label htmlFor="trackingUpdates" className="text-black">
+                          Automatic tracking updates
+                        </Label>
+                      </div>
+
+                      <div className="flex items-center space-x-2">
+                        <input
+                          type="checkbox"
+                          id="deliveryConfirmation"
+                          className="rounded border-gray-300"
+                          defaultChecked={true}
+                        />
+                        <Label htmlFor="deliveryConfirmation" className="text-black">
+                          Delivery confirmation required
+                        </Label>
+                      </div>
+                    </div>
+
+                    <div>
+                      <Label className="text-black font-semibold">Additional Recipients</Label>
+                      <Input
+                        placeholder="Enter additional email addresses (comma separated)"
+                        className="bg-white border-black mt-1"
+                      />
+                    </div>
+                  </CardContent>
+                </Card>
+
+                {/* Integration Tools */}
+                <Card className="bg-gray-50 border-gray-300">
+                  <CardHeader>
+                    <CardTitle className="text-black flex items-center gap-2 text-sm">
+                      <ExternalLink className="h-4 w-4" />
+                      Integration Tools
+                    </CardTitle>
+                  </CardHeader>
+                  <CardContent className="space-y-3">
+                    <Button className="w-full bg-black text-white justify-start">
+                      <RefreshCw className="h-4 w-4 mr-2" />
+                      Sync with Carrier API
+                    </Button>
+                    <Button variant="outline" className="w-full border-black text-black bg-white justify-start">
+                      <Calendar className="h-4 w-4 mr-2" />
+                      Schedule Delivery Appointment
+                    </Button>
+                    <Button variant="outline" className="w-full border-black text-black bg-white justify-start">
+                      <FileText className="h-4 w-4 mr-2" />
+                      Generate Shipping Labels
+                    </Button>
+                    <Button variant="outline" className="w-full border-black text-black bg-white justify-start">
+                      <Download className="h-4 w-4 mr-2" />
+                      Export Tracking Data
+                    </Button>
+                  </CardContent>
+                </Card>
+
+                {/* Quick Stats */}
+                <Card className="bg-blue-50 border-blue-300">
+                  <CardHeader>
+                    <CardTitle className="text-black flex items-center gap-2 text-sm">
+                      <BarChart3 className="h-4 w-4" />
+                      Shipment Stats
+                    </CardTitle>
+                  </CardHeader>
+                  <CardContent>
+                    <div className="grid grid-cols-2 gap-3 text-sm">
+                      <div className="text-center p-2 bg-white rounded border">
+                        <p className="text-gray-600">Est. Transit</p>
+                        <p className="text-black font-bold">2-3 Days</p>
+                      </div>
+                      <div className="text-center p-2 bg-white rounded border">
+                        <p className="text-gray-600">Distance</p>
+                        <p className="text-black font-bold">1,247 mi</p>
+                      </div>
+                      <div className="text-center p-2 bg-white rounded border">
+                        <p className="text-gray-600">Shipping Cost</p>
+                        <p className="text-green-600 font-bold">$285</p>
+                      </div>
+                      <div className="text-center p-2 bg-white rounded border">
+                        <p className="text-gray-600">Insurance</p>
+                        <p className="text-blue-600 font-bold">$450</p>
+                      </div>
+                    </div>
+                  </CardContent>
+                </Card>
+              </div>
+            </div>
+
+            {/* Bottom Action Bar */}
+            <div className="flex gap-4 pt-6 border-t border-gray-300">
+              <Button
+                variant="outline"
+                onClick={() => setShowAddTrackingModal(false)}
+                className="border-black text-black bg-white"
+              >
+                Cancel
+              </Button>
+              <Button
+                variant="outline"
+                className="border-black text-black bg-white"
+                onClick={() => {}}
+              >
+                <Eye className="h-4 w-4 mr-2" />
+                Preview Tracking Info
+              </Button>
+              <Button
+                className="bg-black text-white flex-1"
+                onClick={() => {
+                  setShowAddTrackingModal(false);
+                  toast({
+                    title: "Tracking Information Added",
+                    description: "Shipment tracking has been added successfully. Customer notifications sent.",
+                  });
+                }}
+              >
+                <Truck className="h-4 w-4 mr-2" />
+                Add Tracking & Notify Customer
               </Button>
             </div>
           </DialogContent>
