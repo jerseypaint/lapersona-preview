@@ -448,29 +448,29 @@ export default function GamingRewardsPlatform() {
 
           {/* Leaderboard Tab */}
           <TabsContent value="leaderboard" className="space-y-6">
-            <Card className="bg-gray-900 border-gray-800">
+            <Card className="bg-white border-gray-200 shadow-sm">
               <CardHeader>
-                <CardTitle className="flex items-center gap-2">
-                  <Trophy className="w-5 h-5 text-yellow-400" />
+                <CardTitle className="flex items-center gap-2 text-black">
+                  <Trophy className="w-5 h-5 text-black" />
                   Global Leaderboard
                 </CardTitle>
               </CardHeader>
               <CardContent>
                 <div className="space-y-4">
                   {mockLeaderboard.map((player) => (
-                    <div key={player.rank} className="flex items-center justify-between p-4 bg-gray-800 rounded-lg">
+                    <div key={player.rank} className="flex items-center justify-between p-4 bg-gray-50 rounded-lg border border-gray-200">
                       <div className="flex items-center gap-4">
                         <div className={`w-8 h-8 rounded-full flex items-center justify-center font-bold ${
                           player.rank === 1 ? 'bg-yellow-400 text-black' :
                           player.rank === 2 ? 'bg-gray-400 text-black' :
                           player.rank === 3 ? 'bg-orange-400 text-black' :
-                          'bg-gray-600'
+                          'bg-gray-600 text-white'
                         }`}>
                           {player.rank}
                         </div>
                         <div>
                           <div className="flex items-center gap-2">
-                            <span className="font-semibold">{player.username}</span>
+                            <span className="font-semibold text-black">{player.username}</span>
                             <Badge className={
                               player.badge === 'Diamond' ? 'bg-cyan-600' :
                               player.badge === 'Platinum' ? 'bg-gray-400' :
@@ -480,11 +480,11 @@ export default function GamingRewardsPlatform() {
                               {player.badge}
                             </Badge>
                           </div>
-                          <div className="text-sm text-gray-400">Level {player.level}</div>
+                          <div className="text-sm text-gray-600">Level {player.level}</div>
                         </div>
                       </div>
                       <div className="text-right">
-                        <div className="text-lg font-bold text-emerald-400">
+                        <div className="text-lg font-bold text-black">
                           {player.points.toLocaleString()} pts
                         </div>
                       </div>
@@ -498,21 +498,21 @@ export default function GamingRewardsPlatform() {
           {/* Rewards Tab */}
           <TabsContent value="rewards" className="space-y-6">
             <div className="flex justify-between items-center">
-              <h2 className="text-2xl font-bold">Reward Store</h2>
-              <div className="text-lg font-semibold text-yellow-400">
+              <h2 className="text-2xl font-bold text-black">Reward Store</h2>
+              <div className="text-lg font-semibold text-black">
                 Your Points: {userPoints.toLocaleString()}
               </div>
             </div>
 
             <div className="grid gap-6">
               {mockRewards.map((reward) => (
-                <Card key={reward.id} className={`bg-gray-900 border-gray-800 ${!reward.available ? 'opacity-50' : 'hover:border-emerald-500'}`}>
+                <Card key={reward.id} className={`bg-white border-gray-200 ${!reward.available ? 'opacity-50' : 'hover:border-black'} shadow-sm`}>
                   <CardContent className="p-6">
                     <div className="flex justify-between items-start">
                       <div className="flex-1">
                         <div className="flex items-center gap-3 mb-2">
-                          <h3 className="text-xl font-bold">{reward.name}</h3>
-                          <Badge variant="secondary" className="bg-emerald-600/20 text-emerald-400">
+                          <h3 className="text-xl font-bold text-black">{reward.name}</h3>
+                          <Badge variant="secondary" className="bg-black text-white">
                             {reward.category}
                           </Badge>
                           {!reward.available && (
@@ -522,15 +522,15 @@ export default function GamingRewardsPlatform() {
                             </Badge>
                           )}
                         </div>
-                        <p className="text-gray-400 mb-4">{reward.description}</p>
+                        <p className="text-gray-600 mb-4">{reward.description}</p>
                       </div>
                       
                       <div className="text-right">
-                        <div className="text-2xl font-bold text-yellow-400 mb-2">
+                        <div className="text-2xl font-bold text-black mb-2">
                           {reward.cost.toLocaleString()} pts
                         </div>
                         <Button 
-                          className="bg-emerald-600 hover:bg-emerald-700"
+                          className="bg-black hover:bg-gray-800"
                           disabled={!reward.available || userPoints < reward.cost}
                         >
                           {userPoints < reward.cost ? 'Insufficient Points' : 'Redeem'}
@@ -595,46 +595,46 @@ export default function GamingRewardsPlatform() {
           {/* Profile Tab */}
           <TabsContent value="profile" className="space-y-6">
             <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
-              <Card className="bg-gray-900 border-gray-800">
+              <Card className="bg-white border-gray-200 shadow-sm">
                 <CardHeader>
-                  <CardTitle>Gaming Stats</CardTitle>
+                  <CardTitle className="text-black">Gaming Stats</CardTitle>
                 </CardHeader>
                 <CardContent className="space-y-4">
                   <div className="flex justify-between">
-                    <span>Total Points Earned</span>
-                    <span className="font-bold text-yellow-400">24,750</span>
+                    <span className="text-black">Total Points Earned</span>
+                    <span className="font-bold text-black">24,750</span>
                   </div>
                   <div className="flex justify-between">
-                    <span>Challenges Completed</span>
-                    <span className="font-bold">47</span>
+                    <span className="text-black">Challenges Completed</span>
+                    <span className="font-bold text-black">47</span>
                   </div>
                   <div className="flex justify-between">
-                    <span>Current Streak</span>
-                    <span className="font-bold text-orange-400">12 days</span>
+                    <span className="text-black">Current Streak</span>
+                    <span className="font-bold text-black">12 days</span>
                   </div>
                   <div className="flex justify-between">
-                    <span>Achievements Unlocked</span>
-                    <span className="font-bold text-purple-400">8/15</span>
+                    <span className="text-black">Achievements Unlocked</span>
+                    <span className="font-bold text-black">8/15</span>
                   </div>
                 </CardContent>
               </Card>
 
-              <Card className="bg-gray-900 border-gray-800">
+              <Card className="bg-white border-gray-200 shadow-sm">
                 <CardHeader>
-                  <CardTitle>Recent Activity</CardTitle>
+                  <CardTitle className="text-black">Recent Activity</CardTitle>
                 </CardHeader>
                 <CardContent className="space-y-3">
                   <div className="text-sm">
-                    <div className="font-semibold">Completed "Eco Fashion Champion"</div>
-                    <div className="text-gray-400">+800 points • 2 hours ago</div>
+                    <div className="font-semibold text-black">Completed "Eco Fashion Champion"</div>
+                    <div className="text-gray-600">+800 points • 2 hours ago</div>
                   </div>
                   <div className="text-sm">
-                    <div className="font-semibold">Unlocked "Trend Oracle" achievement</div>
-                    <div className="text-gray-400">+1500 points • 1 day ago</div>
+                    <div className="font-semibold text-black">Unlocked "Trend Oracle" achievement</div>
+                    <div className="text-gray-600">+1500 points • 1 day ago</div>
                   </div>
                   <div className="text-sm">
-                    <div className="font-semibold">Joined "Style Master Challenge"</div>
-                    <div className="text-gray-400">3 days ago</div>
+                    <div className="font-semibold text-black">Joined "Style Master Challenge"</div>
+                    <div className="text-gray-600">3 days ago</div>
                   </div>
                 </CardContent>
               </Card>
