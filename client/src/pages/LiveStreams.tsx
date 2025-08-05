@@ -375,7 +375,51 @@ export default function LiveStreams() {
     return () => clearInterval(interval);
   }, []);
 
-  // Enhanced sample data
+  // Helper functions for enhanced functionality
+  const getViewerCount = (count: number) => {
+    if (count >= 1000000) return `${(count / 1000000).toFixed(1)}M`;
+    if (count >= 1000) return `${(count / 1000).toFixed(1)}K`;
+    return count.toString();
+  };
+
+  const handleJoinStream = (stream: EnhancedLiveStream) => {
+    setSelectedStream(stream);
+    setShowStreamModal(true);
+    toast({
+      title: "Joining Stream",
+      description: `Now watching ${stream.title}`
+    });
+  };
+
+  const handleFavoriteStream = (streamId: string) => {
+    setFavoriteStreams(prev => 
+      prev.includes(streamId) 
+        ? prev.filter(id => id !== streamId)
+        : [...prev, streamId]
+    );
+    toast({
+      title: favoriteStreams.includes(streamId) ? "Removed from favorites" : "Added to favorites",
+      description: "Your favorites have been updated"
+    });
+  };
+
+  const shareStream = (stream: EnhancedLiveStream) => {
+    navigator.clipboard.writeText(`Check out this live stream: ${stream.title}`);
+    toast({
+      title: "Stream Shared",
+      description: "Link copied to clipboard"
+    });
+  };
+
+  const getStatusColor = (status: string) => {
+    switch (status) {
+      case 'live': return 'bg-red-600 text-white';
+      case 'scheduled': return 'bg-blue-600 text-white';
+      case 'ended': return 'bg-gray-600 text-white';
+      default: return 'bg-gray-600 text-white';
+    }
+  };
+
   const enhancedLiveStreams: EnhancedLiveStream[] = [
     {
       id: "stream-1",
@@ -982,14 +1026,6 @@ export default function LiveStreams() {
   ];
 
   // Enhanced functions
-  const handleJoinStream = (stream: EnhancedLiveStream) => {
-    setSelectedStream(stream);
-    setShowStreamModal(true);
-    toast({
-      title: "Joining Stream! 🔴",
-      description: `Connecting to ${stream.title}`,
-    });
-  };
 
   const handleFollowStreamer = (streamerId: string) => {
     const updatedFollowing = userProfile.following.includes(streamerId)
@@ -1024,39 +1060,9 @@ export default function LiveStreams() {
     });
   };
 
-  const handleFavoriteStream = (streamId: string) => {
-    const updatedFavorites = favoriteStreams.includes(streamId)
-      ? favoriteStreams.filter(id => id !== streamId)
-      : [...favoriteStreams, streamId];
-    
-    setFavoriteStreams(updatedFavorites);
-  };
 
-  const shareStream = (stream: EnhancedLiveStream) => {
-    navigator.clipboard.writeText(`${window.location.origin}/stream/${stream.id}`);
-    toast({
-      title: "Link copied!",
-      description: "Stream link copied to clipboard"
-    });
-  };
 
-  const getStatusColor = (status: string) => {
-    switch (status) {
-      case 'live': return 'bg-red-500 text-white animate-pulse';
-      case 'starting-soon': return 'bg-yellow-500 text-black';
-      case 'ended': return 'bg-gray-500 text-white';
-      case 'scheduled': return 'bg-blue-500 text-white';
-      case 'replaying': return 'bg-green-500 text-white';
-      case 'premium-only': return 'bg-purple-500 text-white';
-      default: return 'bg-gray-500 text-white';
-    }
-  };
 
-  const getViewerCount = (count: number) => {
-    if (count >= 1000000) return `${(count / 1000000).toFixed(1)}M`;
-    if (count >= 1000) return `${(count / 1000).toFixed(1)}K`;
-    return count.toString();
-  };
 
   // Enhanced Stream Card Component
   const EnhancedStreamCard = ({ stream, index }: { stream: EnhancedLiveStream; index: number }) => {
@@ -1981,6 +1987,313 @@ export default function LiveStreams() {
               </div>
             </TabsContent>
           </Tabs>
+
+          {/* Analytics Modal */}
+          <Dialog open={showAnalyticsModal} onOpenChange={setShowAnalyticsModal}>
+            <DialogContent className="max-w-6xl max-h-[90vh] bg-white text-black border-gray-200">
+              <DialogHeader>
+                <DialogTitle className="text-black flex items-center">
+                  <BarChart3 className="h-5 w-5 mr-2" />
+                  Live Streaming Analytics Dashboard
+                </DialogTitle>
+              </DialogHeader>
+              <div className="space-y-6 p-6">
+                {/* Real-time Metrics */}
+                <div className="grid grid-cols-1 md:grid-cols-4 gap-4">
+                  <Card className="bg-white border-gray-200">
+                    <CardContent className="p-4 text-center">
+                      <div className="text-3xl font-bold text-black">{realTimeAnalytics.totalViewers.toLocaleString()}</div>
+                      <div className="text-sm text-gray-600">Total Viewers</div>
+                      <div className="flex items-center justify-center mt-2">
+                        <ArrowUp className="h-3 w-3 text-green-600 mr-1" />
+                        <span className="text-xs text-green-600">+{realTimeAnalytics.dailyGrowth}%</span>
+                      </div>
+                    </CardContent>
+                  </Card>
+                  <Card className="bg-white border-gray-200">
+                    <CardContent className="p-4 text-center">
+                      <div className="text-3xl font-bold text-black">{realTimeAnalytics.liveStreams}</div>
+                      <div className="text-sm text-gray-600">Live Streams</div>
+                      <div className="flex items-center justify-center mt-2">
+                        <Radio className="h-3 w-3 text-red-600 mr-1" />
+                        <span className="text-xs text-red-600">Broadcasting</span>
+                      </div>
+                    </CardContent>
+                  </Card>
+                  <Card className="bg-white border-gray-200">
+                    <CardContent className="p-4 text-center">
+                      <div className="text-3xl font-bold text-black">${realTimeAnalytics.totalRevenue.toLocaleString()}</div>
+                      <div className="text-sm text-gray-600">Revenue Today</div>
+                      <div className="flex items-center justify-center mt-2">
+                        <DollarSign className="h-3 w-3 text-green-600 mr-1" />
+                        <span className="text-xs text-green-600">+23.4%</span>
+                      </div>
+                    </CardContent>
+                  </Card>
+                  <Card className="bg-white border-gray-200">
+                    <CardContent className="p-4 text-center">
+                      <div className="text-3xl font-bold text-black">{realTimeAnalytics.avgEngagement}%</div>
+                      <div className="text-sm text-gray-600">Avg Engagement</div>
+                      <div className="flex items-center justify-center mt-2">
+                        <TrendingUp className="h-3 w-3 text-blue-600 mr-1" />
+                        <span className="text-xs text-blue-600">Excellent</span>
+                      </div>
+                    </CardContent>
+                  </Card>
+                </div>
+
+                {/* Global Viewership */}
+                <Card className="bg-white border-gray-200">
+                  <CardHeader>
+                    <CardTitle className="text-black">Global Viewership Distribution</CardTitle>
+                  </CardHeader>
+                  <CardContent>
+                    <div className="space-y-3">
+                      {realTimeAnalytics.globalViewers.map((country, index) => (
+                        <div key={index} className="flex items-center justify-between">
+                          <div className="flex items-center space-x-3">
+                            <div className="w-4 h-4 bg-black rounded-full" />
+                            <span className="text-black">{country.country}</span>
+                          </div>
+                          <div className="flex items-center space-x-2">
+                            <div className="w-32 bg-gray-200 rounded-full h-2">
+                              <div 
+                                className="bg-black h-2 rounded-full" 
+                                style={{ width: `${(country.count / realTimeAnalytics.globalViewers[0].count) * 100}%` }}
+                              />
+                            </div>
+                            <span className="text-sm text-gray-600 w-16">{country.count.toLocaleString()}</span>
+                          </div>
+                        </div>
+                      ))}
+                    </div>
+                  </CardContent>
+                </Card>
+
+                {/* Top Categories Performance */}
+                <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
+                  <Card className="bg-white border-gray-200">
+                    <CardHeader>
+                      <CardTitle className="text-black">Top Performing Categories</CardTitle>
+                    </CardHeader>
+                    <CardContent>
+                      <div className="space-y-3">
+                        {realTimeAnalytics.topCategories.map((category, index) => (
+                          <div key={index} className="flex items-center justify-between p-3 border border-gray-200 rounded">
+                            <div className="flex items-center space-x-3">
+                              <Badge className="bg-gray-100 text-black">#{index + 1}</Badge>
+                              <span className="text-black font-medium">{category.replace('-', ' ')}</span>
+                            </div>
+                            <div className="flex items-center space-x-2">
+                              <TrendingUp className="h-4 w-4 text-green-600" />
+                              <span className="text-sm font-bold text-black">
+                                {Math.floor(Math.random() * 500 + 100)}K views
+                              </span>
+                            </div>
+                          </div>
+                        ))}
+                      </div>
+                    </CardContent>
+                  </Card>
+
+                  <Card className="bg-white border-gray-200">
+                    <CardHeader>
+                      <CardTitle className="text-black">Trending Streams</CardTitle>
+                    </CardHeader>
+                    <CardContent>
+                      <div className="space-y-3">
+                        {realTimeAnalytics.trendingStreams.map((stream, index) => (
+                          <div key={index} className="flex items-center justify-between p-3 border border-gray-200 rounded">
+                            <div className="flex items-center space-x-3">
+                              <div className="w-8 h-8 bg-gray-200 rounded-full flex items-center justify-center">
+                                <Crown className="h-4 w-4 text-black" />
+                              </div>
+                              <div>
+                                <div className="text-black font-medium">{stream}</div>
+                                <div className="text-xs text-gray-600">
+                                  {Math.floor(Math.random() * 50 + 10)}K watching
+                                </div>
+                              </div>
+                            </div>
+                            <Badge className="bg-black text-white">LIVE</Badge>
+                          </div>
+                        ))}
+                      </div>
+                    </CardContent>
+                  </Card>
+                </div>
+              </div>
+            </DialogContent>
+          </Dialog>
+
+          {/* Create Stream Modal */}
+          <Dialog open={showCreateStreamModal} onOpenChange={setShowCreateStreamModal}>
+            <DialogContent className="max-w-4xl bg-white text-black border-gray-200">
+              <DialogHeader>
+                <DialogTitle className="text-black flex items-center">
+                  <Radio className="h-5 w-5 mr-2" />
+                  Start Your Fashion Live Stream
+                </DialogTitle>
+              </DialogHeader>
+              <div className="space-y-6 p-6">
+                <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
+                  {/* Stream Setup */}
+                  <div className="space-y-4">
+                    <div>
+                      <Label className="text-black">Stream Title</Label>
+                      <Input 
+                        placeholder="Fashion Week Behind the Scenes..."
+                        className="bg-white border-gray-200 text-black"
+                      />
+                    </div>
+                    <div>
+                      <Label className="text-black">Description</Label>
+                      <textarea 
+                        className="w-full p-3 border border-gray-200 rounded-md bg-white text-black"
+                        rows={3}
+                        placeholder="Describe what you'll be streaming..."
+                      />
+                    </div>
+                    <div>
+                      <Label className="text-black">Category</Label>
+                      <Select>
+                        <SelectTrigger className="border-gray-200 text-black bg-white">
+                          <SelectValue placeholder="Select category" />
+                        </SelectTrigger>
+                        <SelectContent className="bg-white border-gray-200">
+                          <SelectItem value="fashion-shows">Fashion Shows</SelectItem>
+                          <SelectItem value="styling-sessions">Styling Sessions</SelectItem>
+                          <SelectItem value="brand-reveals">Brand Reveals</SelectItem>
+                          <SelectItem value="tutorials">Tutorials</SelectItem>
+                          <SelectItem value="shopping-live">Shopping Live</SelectItem>
+                        </SelectContent>
+                      </Select>
+                    </div>
+                    <div>
+                      <Label className="text-black">Stream Quality</Label>
+                      <Select>
+                        <SelectTrigger className="border-gray-200 text-black bg-white">
+                          <SelectValue placeholder="Select quality" />
+                        </SelectTrigger>
+                        <SelectContent className="bg-white border-gray-200">
+                          <SelectItem value="4k">4K Ultra HD</SelectItem>
+                          <SelectItem value="1080p">1080p Full HD</SelectItem>
+                          <SelectItem value="720p">720p HD</SelectItem>
+                        </SelectContent>
+                      </Select>
+                    </div>
+                  </div>
+
+                  {/* Stream Features */}
+                  <div className="space-y-4">
+                    <div>
+                      <Label className="text-black mb-3 block">Stream Features</Label>
+                      <div className="space-y-3">
+                        <div className="flex items-center justify-between">
+                          <span className="text-black">Enable Chat</span>
+                          <Switch className="data-[state=checked]:bg-black" />
+                        </div>
+                        <div className="flex items-center justify-between">
+                          <span className="text-black">Shopping Integration</span>
+                          <Switch className="data-[state=checked]:bg-black" />
+                        </div>
+                        <div className="flex items-center justify-between">
+                          <span className="text-black">Live Polls</span>
+                          <Switch className="data-[state=checked]:bg-black" />
+                        </div>
+                        <div className="flex items-center justify-between">
+                          <span className="text-black">Donations</span>
+                          <Switch className="data-[state=checked]:bg-black" />
+                        </div>
+                        <div className="flex items-center justify-between">
+                          <span className="text-black">Recording</span>
+                          <Switch className="data-[state=checked]:bg-black" />
+                        </div>
+                        <div className="flex items-center justify-between">
+                          <span className="text-black">Multi-Camera</span>
+                          <Switch className="data-[state=checked]:bg-black" />
+                        </div>
+                      </div>
+                    </div>
+
+                    <div>
+                      <Label className="text-black">Monetization</Label>
+                      <div className="grid grid-cols-2 gap-2 mt-2">
+                        <div className="p-3 border border-gray-200 rounded text-center">
+                          <DollarSign className="h-6 w-6 mx-auto mb-1 text-black" />
+                          <div className="text-xs text-black">Donations</div>
+                        </div>
+                        <div className="p-3 border border-gray-200 rounded text-center">
+                          <Crown className="h-6 w-6 mx-auto mb-1 text-black" />
+                          <div className="text-xs text-black">Premium</div>
+                        </div>
+                        <div className="p-3 border border-gray-200 rounded text-center">
+                          <Gift className="h-6 w-6 mx-auto mb-1 text-black" />
+                          <div className="text-xs text-black">Gifts</div>
+                        </div>
+                        <div className="p-3 border border-gray-200 rounded text-center">
+                          <Target className="h-6 w-6 mx-auto mb-1 text-black" />
+                          <div className="text-xs text-black">Goals</div>
+                        </div>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+
+                {/* Stream Preview */}
+                <Card className="bg-white border-gray-200">
+                  <CardHeader>
+                    <CardTitle className="text-black">Stream Preview</CardTitle>
+                  </CardHeader>
+                  <CardContent>
+                    <div className="aspect-video bg-gray-200 rounded-lg flex items-center justify-center border-2 border-gray-300">
+                      <div className="text-center">
+                        <Camera className="w-16 h-16 text-gray-400 mx-auto mb-4" />
+                        <div className="text-lg font-bold text-gray-600">Camera Preview</div>
+                        <div className="text-sm text-gray-500">Your live stream will appear here</div>
+                      </div>
+                    </div>
+                  </CardContent>
+                </Card>
+
+                {/* Action Buttons */}
+                <div className="flex items-center justify-between">
+                  <div className="flex items-center space-x-2">
+                    <Button variant="outline" className="border-gray-200 text-black">
+                      <Settings className="w-4 h-4 mr-2" />
+                      Advanced Settings
+                    </Button>
+                    <Button variant="outline" className="border-gray-200 text-black">
+                      <Eye className="w-4 h-4 mr-2" />
+                      Test Stream
+                    </Button>
+                  </div>
+                  <div className="flex space-x-2">
+                    <Button 
+                      variant="outline" 
+                      className="border-black text-black"
+                      onClick={() => setShowCreateStreamModal(false)}
+                    >
+                      Cancel
+                    </Button>
+                    <Button 
+                      className="bg-black hover:bg-gray-800 text-white"
+                      onClick={() => {
+                        toast({
+                          title: "Stream Started!",
+                          description: "Your fashion live stream is now broadcasting"
+                        });
+                        setShowCreateStreamModal(false);
+                      }}
+                    >
+                      <Radio className="w-4 h-4 mr-2" />
+                      Go Live Now
+                    </Button>
+                  </div>
+                </div>
+              </div>
+            </DialogContent>
+          </Dialog>
 
           {/* Enhanced Stream Modal */}
           <Dialog open={showStreamModal} onOpenChange={setShowStreamModal}>
