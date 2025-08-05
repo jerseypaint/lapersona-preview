@@ -24,7 +24,7 @@ import {
   Palette, Wand2, Store, Layers, Activity, LineChart, DollarSign,
   Wallet, Coins, Tag, Percent, Volume2, Megaphone, Handshake, Scale,
   Factory, Boxes, Gauge, Network, Workflow, Command, Database, Server, Send,
-  Paperclip, Image, Smile
+  Paperclip, Image, Smile, Share
 } from 'lucide-react';
 import { SiInstagram, SiTiktok, SiYoutube, SiTwitter, SiLinkedin } from "react-icons/si";
 
@@ -305,6 +305,8 @@ export default function WholesaleOrdering() {
   const [showTradeAlertsModal, setShowTradeAlertsModal] = useState(false);
   const [showMessageTraderModal, setShowMessageTraderModal] = useState(false);
   const [selectedTraderId, setSelectedTraderId] = useState<string | null>(null);
+  const [showFavoritesModal, setShowFavoritesModal] = useState(false);
+  const [selectedOfferForFavorites, setSelectedOfferForFavorites] = useState<any>(null);
   
   // Trading marketplace states
   const [selectedTradeOffer, setSelectedTradeOffer] = useState<TradeOffer | null>(null);
@@ -923,6 +925,11 @@ export default function WholesaleOrdering() {
   const handleMessageTrader = (traderId: string) => {
     setSelectedTraderId(traderId);
     setShowMessageTraderModal(true);
+  };
+
+  const handleAddToFavorites = (offer: any) => {
+    setSelectedOfferForFavorites(offer);
+    setShowFavoritesModal(true);
   };
 
   const generateQuote = () => {
@@ -2882,6 +2889,7 @@ export default function WholesaleOrdering() {
                         size="sm" 
                         variant="outline" 
                         className="border-gray-300 text-black bg-white text-xs"
+                        onClick={() => handleAddToFavorites(offer)}
                       >
                         <Heart className="h-3 w-3" />
                       </Button>
@@ -5569,6 +5577,305 @@ export default function WholesaleOrdering() {
                 >
                   <Archive className="h-4 w-4 mr-2" />
                   Archive
+                </Button>
+              </div>
+            </div>
+          </DialogContent>
+        </Dialog>
+      )}
+
+      {/* Favorites/Wishlist Modal */}
+      {showFavoritesModal && selectedOfferForFavorites && (
+        <Dialog open={showFavoritesModal} onOpenChange={setShowFavoritesModal}>
+          <DialogContent className="bg-white border-black text-black max-w-5xl max-h-[85vh] overflow-y-auto">
+            <DialogHeader>
+              <DialogTitle className="flex items-center gap-3 text-black text-xl">
+                <Heart className="h-6 w-6 text-red-500 fill-current" />
+                Add to Favorites & Wishlist
+              </DialogTitle>
+              <DialogDescription className="text-gray-600">
+                Save this offer to your wishlist, set price alerts, and manage your favorite wholesale opportunities
+              </DialogDescription>
+            </DialogHeader>
+            
+            <div className="grid grid-cols-1 lg:grid-cols-3 gap-6">
+              {/* Selected Offer Details */}
+              <div className="lg:col-span-2 space-y-6">
+                {/* Offer Summary */}
+                <Card className="bg-gray-50 border-gray-300">
+                  <CardContent className="p-4">
+                    <div className="flex gap-4">
+                      <img 
+                        src={selectedOfferForFavorites.productImage} 
+                        alt={selectedOfferForFavorites.productName}
+                        className="w-20 h-20 rounded-lg object-cover"
+                      />
+                      <div className="flex-1">
+                        <div className="flex items-start justify-between">
+                          <div>
+                            <h3 className="text-black font-bold text-lg">{selectedOfferForFavorites.productName}</h3>
+                            <p className="text-gray-600">{selectedOfferForFavorites.brandName}</p>
+                            <p className="text-gray-500 text-sm">SKU: {selectedOfferForFavorites.sku}</p>
+                          </div>
+                          <div className="text-right">
+                            <p className="text-2xl font-bold text-green-600">${selectedOfferForFavorites.offerPrice}</p>
+                            <p className="text-gray-400 line-through text-sm">${selectedOfferForFavorites.originalPrice}</p>
+                            <Badge className="bg-green-100 text-green-700">
+                              {selectedOfferForFavorites.discount}% OFF
+                            </Badge>
+                          </div>
+                        </div>
+                        
+                        <div className="mt-3 flex items-center gap-4 text-sm">
+                          <div className="flex items-center gap-1">
+                            <Users className="h-3 w-3 text-gray-500" />
+                            <span className="text-gray-600">{selectedOfferForFavorites.offererName}</span>
+                          </div>
+                          <div className="flex items-center gap-1">
+                            <Package className="h-3 w-3 text-gray-500" />
+                            <span className="text-gray-600">{selectedOfferForFavorites.quantity} units</span>
+                          </div>
+                          <div className="flex items-center gap-1">
+                            <Clock className="h-3 w-3 text-gray-500" />
+                            <span className="text-gray-600">Expires {new Date(selectedOfferForFavorites.expiresAt).toLocaleDateString()}</span>
+                          </div>
+                        </div>
+                      </div>
+                    </div>
+                  </CardContent>
+                </Card>
+
+                {/* Wishlist Collections */}
+                <Card className="bg-white border-gray-300">
+                  <CardHeader>
+                    <CardTitle className="text-black flex items-center gap-2">
+                      <Bookmark className="h-5 w-5" />
+                      Save to Collection
+                    </CardTitle>
+                  </CardHeader>
+                  <CardContent className="space-y-4">
+                    <div className="grid grid-cols-2 gap-3">
+                      {[
+                        { name: 'High Priority Deals', count: 23, color: 'bg-red-100 text-red-700' },
+                        { name: 'Luxury Handbags', count: 45, color: 'bg-purple-100 text-purple-700' },
+                        { name: 'Price Watch', count: 18, color: 'bg-yellow-100 text-yellow-700' },
+                        { name: 'Summer Collection', count: 32, color: 'bg-blue-100 text-blue-700' },
+                        { name: 'Resale Opportunities', count: 67, color: 'bg-green-100 text-green-700' },
+                        { name: 'Investment Pieces', count: 12, color: 'bg-orange-100 text-orange-700' }
+                      ].map((collection, index) => (
+                        <div key={index} className="flex items-center p-3 border border-gray-300 rounded-lg cursor-pointer bg-gray-50">
+                          <div className="flex-1">
+                            <p className="text-black font-medium text-sm">{collection.name}</p>
+                            <p className="text-gray-600 text-xs">{collection.count} items</p>
+                          </div>
+                          <Badge className={`${collection.color} text-xs`}>
+                            {collection.count}
+                          </Badge>
+                        </div>
+                      ))}
+                    </div>
+                    
+                    <div className="flex gap-2 pt-2 border-t border-gray-300">
+                      <Input 
+                        placeholder="Create new collection..." 
+                        className="flex-1 text-black placeholder-gray-500"
+                      />
+                      <Button size="sm" className="bg-black text-white">
+                        <Plus className="h-3 w-3 mr-1" />
+                        Create
+                      </Button>
+                    </div>
+                  </CardContent>
+                </Card>
+
+                {/* Price Alert Settings */}
+                <Card className="bg-white border-gray-300">
+                  <CardHeader>
+                    <CardTitle className="text-black flex items-center gap-2">
+                      <Bell className="h-5 w-5" />
+                      Price Alert Settings
+                    </CardTitle>
+                  </CardHeader>
+                  <CardContent className="space-y-4">
+                    <div className="grid grid-cols-2 gap-4">
+                      <div>
+                        <Label className="text-black text-sm">Alert when price drops below</Label>
+                        <div className="flex items-center gap-2 mt-1">
+                          <Input 
+                            type="number" 
+                            defaultValue={selectedOfferForFavorites.offerPrice * 0.9}
+                            className="text-black"
+                          />
+                          <span className="text-gray-600">USD</span>
+                        </div>
+                      </div>
+                      <div>
+                        <Label className="text-black text-sm">Alert frequency</Label>
+                        <Select defaultValue="instant">
+                          <SelectTrigger className="mt-1 text-black">
+                            <SelectValue />
+                          </SelectTrigger>
+                          <SelectContent>
+                            <SelectItem value="instant">Instant</SelectItem>
+                            <SelectItem value="daily">Daily digest</SelectItem>
+                            <SelectItem value="weekly">Weekly summary</SelectItem>
+                          </SelectContent>
+                        </Select>
+                      </div>
+                    </div>
+
+                    <div className="space-y-3">
+                      <div className="flex items-center justify-between">
+                        <Label className="text-black text-sm">Email notifications</Label>
+                        <Switch defaultChecked />
+                      </div>
+                      <div className="flex items-center justify-between">
+                        <Label className="text-black text-sm">SMS alerts</Label>
+                        <Switch />
+                      </div>
+                      <div className="flex items-center justify-between">
+                        <Label className="text-black text-sm">Push notifications</Label>
+                        <Switch defaultChecked />
+                      </div>
+                    </div>
+
+                    <div className="bg-gray-50 p-3 rounded-lg">
+                      <p className="text-black font-medium text-sm mb-2">Smart Alert Features</p>
+                      <div className="space-y-2">
+                        <div className="flex items-center justify-between text-sm">
+                          <span className="text-gray-600">Track similar offers</span>
+                          <Switch defaultChecked />
+                        </div>
+                        <div className="flex items-center justify-between text-sm">
+                          <span className="text-gray-600">Competition monitoring</span>
+                          <Switch />
+                        </div>
+                        <div className="flex items-center justify-between text-sm">
+                          <span className="text-gray-600">Expiry reminders</span>
+                          <Switch defaultChecked />
+                        </div>
+                      </div>
+                    </div>
+                  </CardContent>
+                </Card>
+              </div>
+
+              {/* Wishlist Analytics Sidebar */}
+              <div className="space-y-6">
+                {/* Wishlist Stats */}
+                <Card className="bg-gray-50 border-gray-300">
+                  <CardHeader>
+                    <CardTitle className="text-black text-lg">Your Wishlist</CardTitle>
+                  </CardHeader>
+                  <CardContent className="space-y-4">
+                    <div className="grid grid-cols-2 gap-3">
+                      <div className="text-center p-3 bg-white rounded-lg">
+                        <p className="text-2xl font-bold text-black">247</p>
+                        <p className="text-gray-600 text-xs">Total Items</p>
+                      </div>
+                      <div className="text-center p-3 bg-white rounded-lg">
+                        <p className="text-2xl font-bold text-green-600">$45K</p>
+                        <p className="text-gray-600 text-xs">Total Value</p>
+                      </div>
+                    </div>
+                    
+                    <div className="space-y-2">
+                      <div className="flex justify-between items-center">
+                        <span className="text-gray-600 text-sm">Active Alerts</span>
+                        <span className="text-black font-semibold">23</span>
+                      </div>
+                      <div className="flex justify-between items-center">
+                        <span className="text-gray-600 text-sm">Price Drops</span>
+                        <span className="text-green-600 font-semibold">7</span>
+                      </div>
+                      <div className="flex justify-between items-center">
+                        <span className="text-gray-600 text-sm">Expiring Soon</span>
+                        <span className="text-orange-600 font-semibold">12</span>
+                      </div>
+                    </div>
+                  </CardContent>
+                </Card>
+
+                {/* Similar Offers */}
+                <Card className="bg-white border-gray-300">
+                  <CardHeader>
+                    <CardTitle className="text-black text-sm">Similar Offers</CardTitle>
+                  </CardHeader>
+                  <CardContent className="space-y-3">
+                    {[
+                      { name: 'Hermès Kelly 28cm Black', price: 8900, discount: 15 },
+                      { name: 'Chanel Classic Flap Medium', price: 4200, discount: 12 },
+                      { name: 'Louis Vuitton Neverfull MM', price: 1850, discount: 20 }
+                    ].map((item, index) => (
+                      <div key={index} className="flex items-center gap-3 p-2 bg-gray-50 rounded-lg">
+                        <div className="w-10 h-10 bg-gray-200 rounded"></div>
+                        <div className="flex-1">
+                          <p className="text-black font-medium text-xs">{item.name}</p>
+                          <div className="flex items-center gap-2">
+                            <span className="text-green-600 font-bold text-sm">${item.price}</span>
+                            <Badge className="bg-green-100 text-green-700 text-xs">
+                              {item.discount}% OFF
+                            </Badge>
+                          </div>
+                        </div>
+                      </div>
+                    ))}
+                    
+                    <Button variant="outline" size="sm" className="w-full border-black text-black bg-white text-xs">
+                      View All Similar
+                    </Button>
+                  </CardContent>
+                </Card>
+
+                {/* Quick Actions */}
+                <Card className="bg-white border-gray-300">
+                  <CardHeader>
+                    <CardTitle className="text-black text-sm">Quick Actions</CardTitle>
+                  </CardHeader>
+                  <CardContent className="space-y-2">
+                    <Button size="sm" className="w-full bg-black text-white text-xs">
+                      <Eye className="h-3 w-3 mr-2" />
+                      View All Favorites
+                    </Button>
+                    <Button variant="outline" size="sm" className="w-full border-black text-black bg-white text-xs">
+                      <BarChart3 className="h-3 w-3 mr-2" />
+                      Price History
+                    </Button>
+                    <Button variant="outline" size="sm" className="w-full border-black text-black bg-white text-xs">
+                      <Share className="h-3 w-3 mr-2" />
+                      Share Collection
+                    </Button>
+                  </CardContent>
+                </Card>
+              </div>
+            </div>
+
+            {/* Modal Footer */}
+            <div className="flex justify-between items-center pt-6 border-t border-gray-300">
+              <div className="flex items-center gap-2 text-sm text-gray-600">
+                <Heart className="h-4 w-4 text-red-500" />
+                <span>This offer will be saved to your favorites and watchlist</span>
+              </div>
+              <div className="flex gap-3">
+                <Button
+                  variant="outline"
+                  onClick={() => setShowFavoritesModal(false)}
+                  className="border-black text-black bg-white"
+                >
+                  Cancel
+                </Button>
+                <Button
+                  className="bg-black text-white"
+                  onClick={() => {
+                    toast({
+                      title: "Added to Favorites",
+                      description: `${selectedOfferForFavorites.productName} has been added to your wishlist with price alerts enabled.`,
+                    });
+                    setShowFavoritesModal(false);
+                  }}
+                >
+                  <Heart className="h-4 w-4 mr-2 fill-current" />
+                  Add to Favorites
                 </Button>
               </div>
             </div>
