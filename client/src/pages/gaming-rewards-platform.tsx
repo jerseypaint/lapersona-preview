@@ -139,64 +139,64 @@ export default function GamingRewardsPlatform() {
   const [selectedChallenge, setSelectedChallenge] = useState<any>(null);
 
   return (
-    <div className="min-h-screen bg-black text-white p-6">
+    <div className="min-h-screen bg-white text-black p-6">
       <div className="max-w-7xl mx-auto">
         {/* Header */}
         <div className="mb-8">
           <div className="flex items-center gap-3 mb-4">
-            <div className="bg-gradient-to-r from-emerald-500 to-cyan-500 p-3 rounded-xl">
-              <Gamepad2 className="w-8 h-8" />
+            <div className="bg-gradient-to-r from-black to-gray-800 p-3 rounded-xl">
+              <Gamepad2 className="w-8 h-8 text-white" />
             </div>
             <div>
-              <h1 className="text-4xl font-bold bg-gradient-to-r from-emerald-400 to-cyan-400 bg-clip-text text-transparent">
+              <h1 className="text-4xl font-bold bg-gradient-to-r from-black to-gray-800 bg-clip-text text-transparent">
                 Gaming & Rewards
               </h1>
-              <p className="text-gray-400 text-lg">Earn points, complete challenges, and unlock exclusive fashion rewards</p>
+              <p className="text-gray-600 text-lg">Earn points, complete challenges, and unlock exclusive fashion rewards</p>
             </div>
           </div>
 
           {/* User Stats */}
           <div className="grid grid-cols-2 md:grid-cols-4 gap-4 mb-6">
-            <Card className="bg-gray-900 border-gray-800">
+            <Card className="bg-white border-gray-200 shadow-sm">
               <CardContent className="p-4">
                 <div className="flex items-center gap-2">
-                  <Coins className="w-5 h-5 text-yellow-400" />
+                  <Coins className="w-5 h-5 text-black" />
                   <div>
-                    <p className="text-sm text-gray-400">Points</p>
-                    <p className="text-xl font-bold">{userPoints.toLocaleString()}</p>
+                    <p className="text-sm text-gray-600">Points</p>
+                    <p className="text-xl font-bold text-black">{userPoints.toLocaleString()}</p>
                   </div>
                 </div>
               </CardContent>
             </Card>
-            <Card className="bg-gray-900 border-gray-800">
+            <Card className="bg-white border-gray-200 shadow-sm">
               <CardContent className="p-4">
                 <div className="flex items-center gap-2">
-                  <Star className="w-5 h-5 text-purple-400" />
+                  <Star className="w-5 h-5 text-black" />
                   <div>
-                    <p className="text-sm text-gray-400">Level</p>
-                    <p className="text-xl font-bold">{userLevel}</p>
+                    <p className="text-sm text-gray-600">Level</p>
+                    <p className="text-xl font-bold text-black">{userLevel}</p>
                   </div>
                 </div>
               </CardContent>
             </Card>
-            <Card className="bg-gray-900 border-gray-800">
+            <Card className="bg-white border-gray-200 shadow-sm">
               <CardContent className="p-4">
                 <div className="flex items-center gap-2">
-                  <Trophy className="w-5 h-5 text-emerald-400" />
+                  <Trophy className="w-5 h-5 text-black" />
                   <div>
-                    <p className="text-sm text-gray-400">Rank</p>
-                    <p className="text-xl font-bold">#247</p>
+                    <p className="text-sm text-gray-600">Rank</p>
+                    <p className="text-xl font-bold text-black">#247</p>
                   </div>
                 </div>
               </CardContent>
             </Card>
-            <Card className="bg-gray-900 border-gray-800">
+            <Card className="bg-white border-gray-200 shadow-sm">
               <CardContent className="p-4">
                 <div className="flex items-center gap-2">
-                  <Flame className="w-5 h-5 text-orange-400" />
+                  <Flame className="w-5 h-5 text-black" />
                   <div>
-                    <p className="text-sm text-gray-400">Streak</p>
-                    <p className="text-xl font-bold">12 days</p>
+                    <p className="text-sm text-gray-600">Streak</p>
+                    <p className="text-xl font-bold text-black">12 days</p>
                   </div>
                 </div>
               </CardContent>
@@ -205,28 +205,28 @@ export default function GamingRewardsPlatform() {
         </div>
 
         <Tabs value={activeTab} onValueChange={setActiveTab} className="space-y-6">
-          <TabsList className="bg-gray-900 p-1 rounded-xl grid grid-cols-6 w-full">
-            <TabsTrigger value="challenges" className="data-[state=active]:bg-emerald-600">
+          <TabsList className="bg-gray-100 p-1 rounded-xl grid grid-cols-6 w-full">
+            <TabsTrigger value="challenges" className="data-[state=active]:bg-black data-[state=active]:text-white">
               <Target className="w-4 h-4 mr-2" />
               Challenges
             </TabsTrigger>
-            <TabsTrigger value="achievements" className="data-[state=active]:bg-emerald-600">
+            <TabsTrigger value="achievements" className="data-[state=active]:bg-black data-[state=active]:text-white">
               <Award className="w-4 h-4 mr-2" />
               Achievements
             </TabsTrigger>
-            <TabsTrigger value="leaderboard" className="data-[state=active]:bg-emerald-600">
+            <TabsTrigger value="leaderboard" className="data-[state=active]:bg-black data-[state=active]:text-white">
               <Crown className="w-4 h-4 mr-2" />
               Leaderboard
             </TabsTrigger>
-            <TabsTrigger value="rewards" className="data-[state=active]:bg-emerald-600">
+            <TabsTrigger value="rewards" className="data-[state=active]:bg-black data-[state=active]:text-white">
               <Gift className="w-4 h-4 mr-2" />
               Rewards
             </TabsTrigger>
-            <TabsTrigger value="missions" className="data-[state=active]:bg-emerald-600">
+            <TabsTrigger value="missions" className="data-[state=active]:bg-black data-[state=active]:text-white">
               <Zap className="w-4 h-4 mr-2" />
               Daily Missions
             </TabsTrigger>
-            <TabsTrigger value="profile" className="data-[state=active]:bg-emerald-600">
+            <TabsTrigger value="profile" className="data-[state=active]:bg-black data-[state=active]:text-white">
               <Users className="w-4 h-4 mr-2" />
               Profile
             </TabsTrigger>

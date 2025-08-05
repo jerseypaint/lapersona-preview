@@ -96,64 +96,64 @@ export default function FashionPredictionMarket() {
   const [activeTab, setActiveTab] = useState('market');
 
   return (
-    <div className="min-h-screen bg-black text-white p-6">
+    <div className="min-h-screen bg-white text-black p-6">
       <div className="max-w-7xl mx-auto">
         {/* Header */}
         <div className="mb-8">
           <div className="flex items-center gap-3 mb-4">
-            <div className="bg-gradient-to-r from-purple-500 to-pink-500 p-3 rounded-xl">
-              <Brain className="w-8 h-8" />
+            <div className="bg-gradient-to-r from-black to-gray-800 p-3 rounded-xl">
+              <Brain className="w-8 h-8 text-white" />
             </div>
             <div>
-              <h1 className="text-4xl font-bold bg-gradient-to-r from-purple-400 to-pink-400 bg-clip-text text-transparent">
+              <h1 className="text-4xl font-bold bg-gradient-to-r from-black to-gray-800 bg-clip-text text-transparent">
                 Fashion Prediction Market
               </h1>
-              <p className="text-gray-400 text-lg">Real-money betting on fashion trends with AI-powered insights</p>
+              <p className="text-gray-600 text-lg">Real-money betting on fashion trends with AI-powered insights</p>
             </div>
           </div>
 
           {/* Market Stats */}
           <div className="grid grid-cols-2 md:grid-cols-4 gap-4 mb-6">
-            <Card className="bg-gray-900 border-gray-800">
+            <Card className="bg-white border-gray-200 shadow-sm">
               <CardContent className="p-4">
                 <div className="flex items-center gap-2">
-                  <DollarSign className="w-5 h-5 text-green-400" />
+                  <DollarSign className="w-5 h-5 text-black" />
                   <div>
-                    <p className="text-sm text-gray-400">Total Volume</p>
-                    <p className="text-xl font-bold">$2.4M</p>
+                    <p className="text-sm text-gray-600">Total Volume</p>
+                    <p className="text-xl font-bold text-black">$2.4M</p>
                   </div>
                 </div>
               </CardContent>
             </Card>
-            <Card className="bg-gray-900 border-gray-800">
+            <Card className="bg-white border-gray-200 shadow-sm">
               <CardContent className="p-4">
                 <div className="flex items-center gap-2">
-                  <Users className="w-5 h-5 text-blue-400" />
+                  <Users className="w-5 h-5 text-black" />
                   <div>
-                    <p className="text-sm text-gray-400">Active Traders</p>
-                    <p className="text-xl font-bold">8,450</p>
+                    <p className="text-sm text-gray-600">Active Traders</p>
+                    <p className="text-xl font-bold text-black">8,450</p>
                   </div>
                 </div>
               </CardContent>
             </Card>
-            <Card className="bg-gray-900 border-gray-800">
+            <Card className="bg-white border-gray-200 shadow-sm">
               <CardContent className="p-4">
                 <div className="flex items-center gap-2">
-                  <Activity className="w-5 h-5 text-purple-400" />
+                  <Activity className="w-5 h-5 text-black" />
                   <div>
-                    <p className="text-sm text-gray-400">24h Volume</p>
-                    <p className="text-xl font-bold">$189K</p>
+                    <p className="text-sm text-gray-600">24h Volume</p>
+                    <p className="text-xl font-bold text-black">$189K</p>
                   </div>
                 </div>
               </CardContent>
             </Card>
-            <Card className="bg-gray-900 border-gray-800">
+            <Card className="bg-white border-gray-200 shadow-sm">
               <CardContent className="p-4">
                 <div className="flex items-center gap-2">
-                  <Trophy className="w-5 h-5 text-yellow-400" />
+                  <Trophy className="w-5 h-5 text-black" />
                   <div>
-                    <p className="text-sm text-gray-400">Top Accuracy</p>
-                    <p className="text-xl font-bold">89%</p>
+                    <p className="text-sm text-gray-600">Top Accuracy</p>
+                    <p className="text-xl font-bold text-black">89%</p>
                   </div>
                 </div>
               </CardContent>
@@ -162,28 +162,28 @@ export default function FashionPredictionMarket() {
         </div>
 
         <Tabs value={activeTab} onValueChange={setActiveTab} className="space-y-6">
-          <TabsList className="bg-gray-900 p-1 rounded-xl grid grid-cols-6 w-full">
-            <TabsTrigger value="market" className="data-[state=active]:bg-purple-600">
+          <TabsList className="bg-gray-100 p-1 rounded-xl grid grid-cols-6 w-full">
+            <TabsTrigger value="market" className="data-[state=active]:bg-black data-[state=active]:text-white">
               <BarChart3 className="w-4 h-4 mr-2" />
               Market
             </TabsTrigger>
-            <TabsTrigger value="portfolio" className="data-[state=active]:bg-purple-600">
+            <TabsTrigger value="portfolio" className="data-[state=active]:bg-black data-[state=active]:text-white">
               <Wallet className="w-4 h-4 mr-2" />
               Portfolio
             </TabsTrigger>
-            <TabsTrigger value="leaderboard" className="data-[state=active]:bg-purple-600">
+            <TabsTrigger value="leaderboard" className="data-[state=active]:bg-black data-[state=active]:text-white">
               <Crown className="w-4 h-4 mr-2" />
               Leaderboard
             </TabsTrigger>
-            <TabsTrigger value="analytics" className="data-[state=active]:bg-purple-600">
+            <TabsTrigger value="analytics" className="data-[state=active]:bg-black data-[state=active]:text-white">
               <LineChart className="w-4 h-4 mr-2" />
               Analytics
             </TabsTrigger>
-            <TabsTrigger value="ai-insights" className="data-[state=active]:bg-purple-600">
+            <TabsTrigger value="ai-insights" className="data-[state=active]:bg-black data-[state=active]:text-white">
               <Brain className="w-4 h-4 mr-2" />
               AI Insights
             </TabsTrigger>
-            <TabsTrigger value="create" className="data-[state=active]:bg-purple-600">
+            <TabsTrigger value="create" className="data-[state=active]:bg-black data-[state=active]:text-white">
               <Sparkles className="w-4 h-4 mr-2" />
               Create
             </TabsTrigger>
