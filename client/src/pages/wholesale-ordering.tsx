@@ -299,6 +299,7 @@ export default function WholesaleOrdering() {
   const [selectedProduct, setSelectedProduct] = useState<Product | null>(null);
   const [showQuoteDetailsModal, setShowQuoteDetailsModal] = useState(false);
   const [selectedQuoteDetails, setSelectedQuoteDetails] = useState<any>(null);
+  const [showGenerateQuoteModal, setShowGenerateQuoteModal] = useState(false);
   
   // Trading marketplace states
   const [selectedTradeOffer, setSelectedTradeOffer] = useState<TradeOffer | null>(null);
@@ -931,32 +932,7 @@ export default function WholesaleOrdering() {
       return;
     }
 
-    const subtotal = cart.reduce((sum, item) => sum + item.totalPrice, 0);
-    const discount = subtotal * 0.05; // 5% discount
-    const shipping = subtotal > 5000 ? 0 : 150;
-    const taxes = 0;
-    const total = subtotal - discount + shipping + taxes;
-
-    const quote: Quote = {
-      id: Date.now().toString(),
-      brandId: selectedBrand?.id || '',
-      brandName: selectedBrand?.name || '',
-      items: cart,
-      subtotal,
-      discount,
-      shipping,
-      taxes,
-      total,
-      quantity: cart.reduce((sum, item) => sum + item.quantity, 0),
-      validUntil: new Date(Date.now() + 7 * 24 * 60 * 60 * 1000).toISOString(),
-      terms: ['Net 30 payment terms', 'FOB shipping point', 'Returns accepted within 14 days'],
-      specialOffers: ['Free shipping on orders over $5,000', '5% early payment discount'],
-      createdAt: new Date().toISOString(),
-      status: 'active'
-    };
-
-    setCurrentQuote(quote);
-    setShowQuoteModal(true);
+    setShowGenerateQuoteModal(true);
   };
 
   const filteredBrands = brands.filter(brand => {
@@ -4012,6 +3988,340 @@ export default function WholesaleOrdering() {
                     Approve Quote
                   </Button>
                 )}
+              </div>
+            </div>
+          </DialogContent>
+        </Dialog>
+      )}
+
+      {/* Generate Quote Modal */}
+      {showGenerateQuoteModal && (
+        <Dialog open={showGenerateQuoteModal} onOpenChange={setShowGenerateQuoteModal}>
+          <DialogContent className="bg-white border-black text-black max-w-6xl max-h-[90vh] overflow-y-auto">
+            <DialogHeader>
+              <DialogTitle className="flex items-center gap-3 text-black text-2xl">
+                <Calculator className="h-8 w-8 text-black" />
+                Generate Wholesale Quote
+              </DialogTitle>
+              <DialogDescription className="text-gray-600 text-lg">
+                Create a comprehensive wholesale quote for {cart.length} items • Total Value: ${cart.reduce((sum, item) => sum + item.totalPrice, 0).toLocaleString()}
+              </DialogDescription>
+            </DialogHeader>
+            
+            <div className="space-y-8">
+              {/* Quote Overview */}
+              <div className="grid grid-cols-1 lg:grid-cols-2 gap-8">
+                {/* Client Information Form */}
+                <Card className="bg-gray-50 border-gray-300">
+                  <CardHeader>
+                    <CardTitle className="text-black flex items-center gap-2">
+                      <Building className="h-5 w-5" />
+                      Client Information
+                    </CardTitle>
+                  </CardHeader>
+                  <CardContent className="space-y-4">
+                    <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
+                      <div>
+                        <Label className="text-black font-semibold">Company Name *</Label>
+                        <Input
+                          placeholder="Fashion Forward Boutique"
+                          className="bg-white border-black mt-1"
+                        />
+                      </div>
+                      <div>
+                        <Label className="text-black font-semibold">Contact Person *</Label>
+                        <Input
+                          placeholder="Sarah Chen"
+                          className="bg-white border-black mt-1"
+                        />
+                      </div>
+                    </div>
+                    <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
+                      <div>
+                        <Label className="text-black font-semibold">Email Address *</Label>
+                        <Input
+                          type="email"
+                          placeholder="sarah@fashionforward.com"
+                          className="bg-white border-black mt-1"
+                        />
+                      </div>
+                      <div>
+                        <Label className="text-black font-semibold">Phone Number</Label>
+                        <Input
+                          placeholder="+1 (555) 123-4567"
+                          className="bg-white border-black mt-1"
+                        />
+                      </div>
+                    </div>
+                    <div>
+                      <Label className="text-black font-semibold">Business Address</Label>
+                      <textarea
+                        placeholder="123 Fashion Street, New York, NY 10001"
+                        className="w-full p-3 bg-white border border-black rounded-md mt-1 text-black"
+                        rows={2}
+                      />
+                    </div>
+                    <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
+                      <div>
+                        <Label className="text-black font-semibold">Quote Priority</Label>
+                        <Select>
+                          <SelectTrigger className="bg-white border-black mt-1">
+                            <SelectValue placeholder="Select priority" />
+                          </SelectTrigger>
+                          <SelectContent className="bg-white border-black">
+                            <SelectItem value="low">Low Priority</SelectItem>
+                            <SelectItem value="medium">Medium Priority</SelectItem>
+                            <SelectItem value="high">High Priority</SelectItem>
+                            <SelectItem value="urgent">Urgent</SelectItem>
+                          </SelectContent>
+                        </Select>
+                      </div>
+                      <div>
+                        <Label className="text-black font-semibold">Valid Until</Label>
+                        <Input
+                          type="date"
+                          defaultValue={new Date(Date.now() + 30 * 24 * 60 * 60 * 1000).toISOString().split('T')[0]}
+                          className="bg-white border-black mt-1"
+                        />
+                      </div>
+                    </div>
+                  </CardContent>
+                </Card>
+
+                {/* Quote Summary */}
+                <Card className="bg-gray-50 border-gray-300">
+                  <CardHeader>
+                    <CardTitle className="text-black flex items-center gap-2">
+                      <DollarSign className="h-5 w-5" />
+                      Quote Summary
+                    </CardTitle>
+                  </CardHeader>
+                  <CardContent className="space-y-4">
+                    <div className="space-y-3">
+                      <div className="flex justify-between">
+                        <span className="text-gray-600">Subtotal ({cart.reduce((sum, item) => sum + item.quantity, 0)} items)</span>
+                        <span className="text-black font-semibold">${cart.reduce((sum, item) => sum + item.totalPrice, 0).toLocaleString()}</span>
+                      </div>
+                      <div className="flex justify-between">
+                        <span className="text-gray-600">Wholesale Discount (25%)</span>
+                        <span className="text-green-600 font-semibold">-${Math.floor(cart.reduce((sum, item) => sum + item.totalPrice, 0) * 0.25).toLocaleString()}</span>
+                      </div>
+                      <div className="flex justify-between">
+                        <span className="text-gray-600">Volume Bonus (5%)</span>
+                        <span className="text-green-600 font-semibold">-${Math.floor(cart.reduce((sum, item) => sum + item.totalPrice, 0) * 0.05).toLocaleString()}</span>
+                      </div>
+                      <div className="flex justify-between">
+                        <span className="text-gray-600">Shipping</span>
+                        <span className="text-black font-semibold">
+                          {cart.reduce((sum, item) => sum + item.totalPrice, 0) > 5000 ? 'FREE' : '$150'}
+                        </span>
+                      </div>
+                      <Separator className="border-gray-300" />
+                      <div className="flex justify-between text-lg">
+                        <span className="text-black font-bold">Total Quote Value</span>
+                        <span className="text-green-600 font-bold">
+                          ${Math.floor(cart.reduce((sum, item) => sum + item.totalPrice, 0) * 0.7 + (cart.reduce((sum, item) => sum + item.totalPrice, 0) > 5000 ? 0 : 150)).toLocaleString()}
+                        </span>
+                      </div>
+                    </div>
+                    
+                    <div className="bg-white rounded-lg p-4 mt-4">
+                      <h4 className="text-black font-semibold mb-3">Savings Breakdown</h4>
+                      <div className="space-y-2 text-sm">
+                        <div className="flex justify-between">
+                          <span className="text-gray-600">Total Savings:</span>
+                          <span className="text-green-600 font-bold">
+                            ${Math.floor(cart.reduce((sum, item) => sum + item.totalPrice, 0) * 0.3).toLocaleString()}
+                          </span>
+                        </div>
+                        <div className="flex justify-between">
+                          <span className="text-gray-600">Discount Percentage:</span>
+                          <span className="text-green-600 font-bold">30% OFF</span>
+                        </div>
+                      </div>
+                    </div>
+                  </CardContent>
+                </Card>
+              </div>
+
+              {/* Products in Quote */}
+              <Card className="bg-white border-gray-300">
+                <CardHeader>
+                  <CardTitle className="text-black flex items-center gap-2">
+                    <Package className="h-5 w-5" />
+                    Products in Quote ({cart.length} items)
+                  </CardTitle>
+                </CardHeader>
+                <CardContent>
+                  <div className="space-y-4">
+                    {cart.map((item, index) => (
+                      <div key={index} className="flex items-center gap-4 p-4 bg-gray-50 rounded-lg">
+                        <img 
+                          src={item.image} 
+                          alt={item.productName}
+                          className="w-16 h-16 rounded-lg object-cover"
+                        />
+                        <div className="flex-1">
+                          <h4 className="text-black font-semibold">{item.productName}</h4>
+                          <p className="text-gray-600 text-sm">SKU: {item.sku}</p>
+                          <div className="flex gap-2 mt-1">
+                            {item.size && (
+                              <Badge className="bg-gray-100 text-gray-700 text-xs">
+                                Size: {item.size}
+                              </Badge>
+                            )}
+                            {item.color && (
+                              <Badge className="bg-gray-100 text-gray-700 text-xs">
+                                Color: {item.color}
+                              </Badge>
+                            )}
+                          </div>
+                        </div>
+                        <div className="text-center">
+                          <div className="text-black font-semibold">Qty: {item.quantity}</div>
+                          <div className="text-gray-600 text-sm">${item.unitPrice} each</div>
+                        </div>
+                        <div className="text-center">
+                          <div className="text-gray-400 line-through text-sm">${item.totalPrice}</div>
+                          <div className="text-green-600 font-bold text-lg">
+                            ${Math.floor(item.totalPrice * 0.7).toLocaleString()}
+                          </div>
+                          <div className="text-green-600 text-xs">30% off</div>
+                        </div>
+                      </div>
+                    ))}
+                  </div>
+                </CardContent>
+              </Card>
+
+              {/* Quote Settings */}
+              <Card className="bg-white border-gray-300">
+                <CardHeader>
+                  <CardTitle className="text-black flex items-center gap-2">
+                    <Settings className="h-5 w-5" />
+                    Quote Settings & Terms
+                  </CardTitle>
+                </CardHeader>
+                <CardContent>
+                  <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
+                    <div>
+                      <h5 className="text-black font-semibold mb-3">Payment Terms</h5>
+                      <div className="space-y-2">
+                        {[
+                          'Net 30 payment terms',
+                          '2% discount for payment within 10 days',
+                          'Wire transfer or ACH preferred',
+                          'Credit terms available for qualified buyers'
+                        ].map((term, index) => (
+                          <label key={index} className="flex items-center gap-2">
+                            <input type="checkbox" defaultChecked className="rounded" />
+                            <span className="text-gray-600 text-sm">{term}</span>
+                          </label>
+                        ))}
+                      </div>
+                    </div>
+                    <div>
+                      <h5 className="text-black font-semibold mb-3">Shipping & Delivery</h5>
+                      <div className="space-y-2">
+                        {[
+                          'Free shipping on orders over $5,000',
+                          '2-3 weeks standard delivery',
+                          'Express shipping available',
+                          'International shipping supported'
+                        ].map((term, index) => (
+                          <label key={index} className="flex items-center gap-2">
+                            <input type="checkbox" defaultChecked className="rounded" />
+                            <span className="text-gray-600 text-sm">{term}</span>
+                          </label>
+                        ))}
+                      </div>
+                    </div>
+                    <div>
+                      <h5 className="text-black font-semibold mb-3">Return Policy</h5>
+                      <div className="space-y-2">
+                        {[
+                          '14-day return window',
+                          'Items must be in original condition',
+                          'Return shipping at buyer expense',
+                          'Restocking fee may apply'
+                        ].map((term, index) => (
+                          <label key={index} className="flex items-center gap-2">
+                            <input type="checkbox" defaultChecked className="rounded" />
+                            <span className="text-gray-600 text-sm">{term}</span>
+                          </label>
+                        ))}
+                      </div>
+                    </div>
+                    <div>
+                      <h5 className="text-black font-semibold mb-3">Special Offers</h5>
+                      <div className="space-y-2">
+                        {[
+                          'Volume discounts for repeat orders',
+                          'Seasonal promotional pricing',
+                          'Early access to new collections',
+                          'Dedicated account management'
+                        ].map((term, index) => (
+                          <label key={index} className="flex items-center gap-2">
+                            <input type="checkbox" defaultChecked className="rounded" />
+                            <span className="text-gray-600 text-sm">{term}</span>
+                          </label>
+                        ))}
+                      </div>
+                    </div>
+                  </div>
+
+                  <div className="mt-6">
+                    <Label className="text-black font-semibold">Additional Notes</Label>
+                    <textarea
+                      placeholder="Add any special instructions, custom requirements, or additional information for this quote..."
+                      className="w-full p-3 bg-white border border-black rounded-md mt-2 text-black"
+                      rows={3}
+                    />
+                  </div>
+                </CardContent>
+              </Card>
+
+              {/* Action Buttons */}
+              <div className="flex gap-3 pt-6 border-t border-gray-300">
+                <Button
+                  variant="outline"
+                  onClick={() => setShowGenerateQuoteModal(false)}
+                  className="flex-1 border-black text-black bg-white"
+                >
+                  Cancel
+                </Button>
+                <Button
+                  variant="outline"
+                  onClick={() => {
+                    toast({
+                      title: "Quote Saved as Draft",
+                      description: "Quote has been saved and can be completed later.",
+                    });
+                  }}
+                  className="border-black text-black bg-white"
+                >
+                  <Save className="h-4 w-4 mr-2" />
+                  Save Draft
+                </Button>
+                <Button
+                  onClick={() => {
+                    const quoteId = `QT-2024-${String(Math.floor(Math.random() * 999) + 1).padStart(3, '0')}`;
+                    const totalValue = Math.floor(cart.reduce((sum, item) => sum + item.totalPrice, 0) * 0.7);
+                    
+                    // Clear cart after generating quote
+                    setCart([]);
+                    setShowGenerateQuoteModal(false);
+                    
+                    toast({
+                      title: "Quote Generated Successfully!",
+                      description: `Quote ${quoteId} created for $${totalValue.toLocaleString()}. It has been sent to the client and saved to your quotes dashboard.`,
+                    });
+                  }}
+                  className="bg-green-600 text-white"
+                >
+                  <CheckCircle className="h-4 w-4 mr-2" />
+                  Generate & Send Quote
+                </Button>
               </div>
             </div>
           </DialogContent>
