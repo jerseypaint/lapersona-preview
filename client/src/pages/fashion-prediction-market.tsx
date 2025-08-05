@@ -409,71 +409,71 @@ export default function FashionPredictionMarket() {
           {/* Portfolio Tab */}
           <TabsContent value="portfolio" className="space-y-6">
             <div className="grid grid-cols-1 md:grid-cols-3 gap-6 mb-6">
-              <Card className="bg-gray-900 border-gray-800">
+              <Card className="bg-white border-gray-200 shadow-sm">
                 <CardContent className="p-6">
                   <div className="flex items-center gap-3">
-                    <Wallet className="w-8 h-8 text-green-400" />
+                    <Wallet className="w-8 h-8 text-black" />
                     <div>
-                      <p className="text-sm text-gray-400">Portfolio Value</p>
-                      <p className="text-2xl font-bold">$34,750</p>
-                      <p className="text-sm text-green-400">+12.5% (24h)</p>
+                      <p className="text-sm text-gray-600">Portfolio Value</p>
+                      <p className="text-2xl font-bold text-black">$34,750</p>
+                      <p className="text-sm text-green-600">+12.5% (24h)</p>
                     </div>
                   </div>
                 </CardContent>
               </Card>
               
-              <Card className="bg-gray-900 border-gray-800">
+              <Card className="bg-white border-gray-200 shadow-sm">
                 <CardContent className="p-6">
                   <div className="flex items-center gap-3">
-                    <TrendingUp className="w-8 h-8 text-purple-400" />
+                    <TrendingUp className="w-8 h-8 text-black" />
                     <div>
-                      <p className="text-sm text-gray-400">Total P&L</p>
-                      <p className="text-2xl font-bold text-green-400">+$4,450</p>
-                      <p className="text-sm text-gray-400">All time</p>
+                      <p className="text-sm text-gray-600">Total P&L</p>
+                      <p className="text-2xl font-bold text-green-600">+$4,450</p>
+                      <p className="text-sm text-gray-600">All time</p>
                     </div>
                   </div>
                 </CardContent>
               </Card>
               
-              <Card className="bg-gray-900 border-gray-800">
+              <Card className="bg-white border-gray-200 shadow-sm">
                 <CardContent className="p-6">
                   <div className="flex items-center gap-3">
-                    <Target className="w-8 h-8 text-yellow-400" />
+                    <Target className="w-8 h-8 text-black" />
                     <div>
-                      <p className="text-sm text-gray-400">Win Rate</p>
-                      <p className="text-2xl font-bold">73%</p>
-                      <p className="text-sm text-gray-400">45 trades</p>
+                      <p className="text-sm text-gray-600">Win Rate</p>
+                      <p className="text-2xl font-bold text-black">73%</p>
+                      <p className="text-sm text-gray-600">45 trades</p>
                     </div>
                   </div>
                 </CardContent>
               </Card>
             </div>
 
-            <Card className="bg-gray-900 border-gray-800">
+            <Card className="bg-white border-gray-200 shadow-sm">
               <CardHeader>
-                <CardTitle className="flex items-center gap-2">
-                  <Coins className="w-5 h-5" />
+                <CardTitle className="flex items-center gap-2 text-black">
+                  <Coins className="w-5 h-5 text-black" />
                   Active Positions
                 </CardTitle>
               </CardHeader>
               <CardContent>
                 <div className="space-y-4">
                   {mockPortfolio.map((position, index) => (
-                    <div key={index} className="flex items-center justify-between p-4 bg-gray-800 rounded-lg">
+                    <div key={index} className="flex items-center justify-between p-4 bg-gray-50 rounded-lg border border-gray-200">
                       <div className="flex-1">
-                        <h4 className="font-semibold">{position.prediction}</h4>
+                        <h4 className="font-semibold text-black">{position.prediction}</h4>
                         <div className="flex items-center gap-4 mt-2">
-                          <Badge variant={position.position === 'Long' ? 'default' : 'destructive'}>
+                          <Badge variant={position.position === 'Long' ? 'default' : 'destructive'} className={position.position === 'Long' ? 'bg-black text-white' : 'bg-red-600 text-white'}>
                             {position.position}
                           </Badge>
-                          <span className="text-sm text-gray-400">Value: ${position.value.toLocaleString()}</span>
+                          <span className="text-sm text-gray-600">Value: ${position.value.toLocaleString()}</span>
                         </div>
                       </div>
                       <div className="text-right">
-                        <div className={`text-lg font-bold ${position.status === 'winning' ? 'text-green-400' : 'text-red-400'}`}>
+                        <div className={`text-lg font-bold ${position.status === 'winning' ? 'text-green-600' : 'text-red-600'}`}>
                           {position.pnl > 0 ? '+' : ''}${position.pnl}
                         </div>
-                        <div className="text-sm text-gray-400">
+                        <div className="text-sm text-gray-600">
                           {((position.pnl / position.value) * 100).toFixed(1)}%
                         </div>
                       </div>
@@ -486,51 +486,51 @@ export default function FashionPredictionMarket() {
 
           {/* Leaderboard Tab */}
           <TabsContent value="leaderboard" className="space-y-6">
-            <Card className="bg-gray-900 border-gray-800">
+            <Card className="bg-white border-gray-200 shadow-sm">
               <CardHeader>
-                <CardTitle className="flex items-center gap-2">
-                  <Trophy className="w-5 h-5 text-yellow-400" />
+                <CardTitle className="flex items-center gap-2 text-black">
+                  <Trophy className="w-5 h-5 text-black" />
                   Top Traders
                 </CardTitle>
               </CardHeader>
               <CardContent>
                 <div className="space-y-4">
                   {mockLeaderboard.map((trader) => (
-                    <div key={trader.rank} className="flex items-center justify-between p-4 bg-gray-800 rounded-lg">
+                    <div key={trader.rank} className="flex items-center justify-between p-4 bg-gray-50 rounded-lg border border-gray-200">
                       <div className="flex items-center gap-4">
                         <div className={`w-8 h-8 rounded-full flex items-center justify-center font-bold ${
-                          trader.rank === 1 ? 'bg-yellow-400 text-black' :
+                          trader.rank === 1 ? 'bg-yellow-500 text-black' :
                           trader.rank === 2 ? 'bg-gray-400 text-black' :
-                          trader.rank === 3 ? 'bg-orange-400 text-black' :
-                          'bg-gray-600'
+                          trader.rank === 3 ? 'bg-orange-500 text-black' :
+                          'bg-gray-600 text-white'
                         }`}>
                           {trader.rank}
                         </div>
                         <div>
                           <div className="flex items-center gap-2">
-                            <span className="font-semibold">{trader.username}</span>
+                            <span className="font-semibold text-black">{trader.username}</span>
                             <Badge variant={
                               trader.badge === 'elite' ? 'default' :
                               trader.badge === 'pro' ? 'secondary' :
                               'outline'
                             } className={
-                              trader.badge === 'elite' ? 'bg-yellow-600' :
-                              trader.badge === 'pro' ? 'bg-purple-600' :
-                              'border-blue-500 text-blue-400'
+                              trader.badge === 'elite' ? 'bg-black text-white' :
+                              trader.badge === 'pro' ? 'bg-black text-white' :
+                              'border-blue-500 text-blue-600'
                             }>
                               {trader.badge}
                             </Badge>
                           </div>
-                          <div className="text-sm text-gray-400">
+                          <div className="text-sm text-gray-600">
                             {trader.trades} trades • {trader.accuracy}% accuracy
                           </div>
                         </div>
                       </div>
                       <div className="text-right">
-                        <div className="text-lg font-bold text-green-400">
+                        <div className="text-lg font-bold text-green-600">
                           +${trader.profit.toLocaleString()}
                         </div>
-                        <div className="text-sm text-gray-400">Total Profit</div>
+                        <div className="text-sm text-gray-600">Total Profit</div>
                       </div>
                     </div>
                   ))}
