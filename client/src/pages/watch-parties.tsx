@@ -793,7 +793,7 @@ export default function WatchParties() {
           <div className="mb-8">
             <div className="flex items-center justify-between mb-6">
               <div>
-                <h1 className="text-4xl font-bold bg-gradient-to-r from-purple-600 via-pink-600 to-red-600 bg-clip-text text-transparent mb-2">
+                <h1 className="text-4xl font-bold text-black mb-2">
                   Fashion Watch Parties
                 </h1>
                 <p className="text-lg text-black">Join live fashion events, premieres, and exclusive watch parties with fashion enthusiasts worldwide</p>
