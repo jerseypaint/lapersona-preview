@@ -127,10 +127,10 @@ function Router() {
             <>
               <Route path="/" component={Home} />
               <Route path="/profile" component={Profile} />
-              <Route path="/wishlist" component={Wishlist} />
 
             </>
           )}
+          <Route path="/wishlist" component={Wishlist} />
           <Route path="/shop" component={Shop} />
           <Route path="/luxury-marketplace" component={LuxuryMarketplace} />
           <Route path="/products" component={Products} />

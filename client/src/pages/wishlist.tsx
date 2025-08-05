@@ -46,6 +46,49 @@ export default function Wishlist() {
     enabled: isAuthenticated,
   });
 
+  // Mock wishlist data for now since backend isn't fully implemented
+  const mockWishlist = [
+    {
+      id: 1,
+      name: "Hermès Birkin 35",
+      brand: "Hermès",
+      price: 12000,
+      originalPrice: 15000,
+      imageUrl: "https://via.placeholder.com/300x300",
+      category: "Bags",
+      inStock: true,
+      priceDropAlert: true,
+      addedDate: "2024-01-15"
+    },
+    {
+      id: 2,
+      name: "Chanel Classic Flap Bag",
+      brand: "Chanel",
+      price: 8500,
+      originalPrice: 8500,
+      imageUrl: "https://via.placeholder.com/300x300",
+      category: "Bags",
+      inStock: false,
+      priceDropAlert: false,
+      addedDate: "2024-02-20"
+    },
+    {
+      id: 3,
+      name: "Louboutin So Kate Pumps",
+      brand: "Christian Louboutin",
+      price: 795,
+      originalPrice: 895,
+      imageUrl: "https://via.placeholder.com/300x300",
+      category: "Shoes",
+      inStock: true,
+      priceDropAlert: true,
+      addedDate: "2024-03-10"
+    }
+  ];
+
+  // Use mock data when wishlist is empty or undefined
+  const displayWishlist = wishlist && Array.isArray(wishlist) && wishlist.length > 0 ? wishlist : mockWishlist;
+
   // Mock analytics data
   const analyticsData = {
     totalValue: 4580,
@@ -69,9 +112,7 @@ export default function Wishlist() {
 
   const removeFromWishlistMutation = useMutation({
     mutationFn: async (productId: number) => {
-      await apiRequest(`/api/wishlist/${productId}`, {
-        method: "DELETE",
-      });
+      await apiRequest("DELETE", `/api/wishlist/${productId}`);
     },
     onSuccess: () => {
       queryClient.invalidateQueries({ queryKey: ["/api/wishlist"] });
@@ -103,9 +144,9 @@ export default function Wishlist() {
 
   // Filter and sort wishlist
   const filteredWishlist = useMemo(() => {
-    if (!wishlist) return [];
+    if (!displayWishlist) return [];
     
-    let filtered = [...wishlist];
+    let filtered = [...displayWishlist];
     
     if (searchQuery) {
       filtered = filtered.filter(item => 
