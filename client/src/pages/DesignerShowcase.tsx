@@ -961,12 +961,12 @@ export default function DesignerShowcase() {
           {/* Specializations */}
           <div className="flex flex-wrap gap-1 mb-3">
             {designer.specializations.slice(0, 3).map((spec, idx) => (
-              <Badge key={idx} variant="outline" className="text-xs border-purple-300 text-purple-600">
+              <Badge key={idx} variant="outline" className="text-xs border-black text-black bg-white">
                 {spec}
               </Badge>
             ))}
             {designer.specializations.length > 3 && (
-              <Badge variant="outline" className="text-xs border-gray-300 text-gray-600">
+              <Badge variant="outline" className="text-xs border-black text-black bg-white">
                 +{designer.specializations.length - 3}
               </Badge>
             )}
@@ -978,26 +978,26 @@ export default function DesignerShowcase() {
           {/* Key metrics */}
           <div className="grid grid-cols-3 gap-3 mb-4 text-center">
             <div>
-              <div className="text-lg font-bold text-purple-500">{designer.collections.length}</div>
-              <div className="text-xs text-gray-500">Collections</div>
+              <div className="text-lg font-bold text-black">{designer.collections.length}</div>
+              <div className="text-xs text-gray-600">Collections</div>
             </div>
             <div>
-              <div className="text-lg font-bold text-green-500">{designer.business.sustainability.rating}</div>
-              <div className="text-xs text-gray-500">Eco Score</div>
+              <div className="text-lg font-bold text-black">{designer.business.sustainability.rating}</div>
+              <div className="text-xs text-gray-600">Eco Score</div>
             </div>
             <div>
-              <div className="text-lg font-bold text-blue-500">{designer.metrics.influenceScore}</div>
-              <div className="text-xs text-gray-500">Influence</div>
+              <div className="text-lg font-bold text-black">{designer.metrics.influenceScore}</div>
+              <div className="text-xs text-gray-600">Influence</div>
             </div>
           </div>
 
           {/* Recent achievements */}
           <div className="mb-4">
-            <div className="text-xs font-medium text-gray-700 mb-2">Recent Achievements</div>
+            <div className="text-xs font-medium text-black mb-2">Recent Achievements</div>
             <div className="space-y-1">
               {designer.biography.achievements.slice(0, 2).map((achievement, idx) => (
-                <div key={idx} className="flex items-center text-xs text-gray-600">
-                  <Award className="w-3 h-3 mr-1 text-yellow-500" />
+                <div key={idx} className="flex items-center text-xs text-gray-700">
+                  <Award className="w-3 h-3 mr-1 text-black" />
                   {achievement}
                 </div>
               ))}
@@ -1005,11 +1005,11 @@ export default function DesignerShowcase() {
           </div>
 
           {/* Social media preview */}
-          <div className="flex justify-between items-center text-xs text-gray-500 mb-4">
+          <div className="flex justify-between items-center text-xs text-gray-600 mb-4">
             <div className="flex space-x-3">
               {designer.socialMedia.instagram && (
                 <div className="flex items-center space-x-1">
-                  <FaInstagram className="w-3 h-3 text-pink-500" />
+                  <FaInstagram className="w-3 h-3 text-black" />
                   <span>{getMetricDisplay(designer.socialMedia.instagram.followers, 'followers')}</span>
                 </div>
               )}
@@ -1021,20 +1021,20 @@ export default function DesignerShowcase() {
               )}
             </div>
             <div className="text-right">
-              <div className="font-medium">{designer.career.yearsActive} years</div>
-              <div>Experience</div>
+              <div className="font-medium text-black">{designer.career.yearsActive} years</div>
+              <div className="text-gray-600">Experience</div>
             </div>
           </div>
 
           {/* Featured collection preview */}
           {designer.collections.find(c => c.featured) && (
-            <div className="bg-gray-50 rounded-lg p-3 mb-4">
-              <div className="text-xs font-medium text-gray-700 mb-1">Featured Collection</div>
-              <div className="text-sm font-bold text-black">{designer.collections.find(c => c.featured)?.name}</div>
-              <div className="text-xs text-gray-600">{designer.collections.find(c => c.featured)?.theme}</div>
+            <div className="bg-black text-white rounded-lg p-3 mb-4 border border-white">
+              <div className="text-xs font-medium text-white/90 mb-1">Featured Collection</div>
+              <div className="text-sm font-bold text-white">{designer.collections.find(c => c.featured)?.name}</div>
+              <div className="text-xs text-white/70">{designer.collections.find(c => c.featured)?.theme}</div>
               <div className="flex justify-between items-center mt-2">
-                <div className="text-xs text-gray-500">{designer.collections.find(c => c.featured)?.pieces} pieces</div>
-                <div className="text-sm font-bold text-purple-600">
+                <div className="text-xs text-white/60">{designer.collections.find(c => c.featured)?.pieces} pieces</div>
+                <div className="text-sm font-bold text-white">
                   ${designer.collections.find(c => c.featured)?.priceRange.min} - ${designer.collections.find(c => c.featured)?.priceRange.max}
                 </div>
               </div>
@@ -1043,10 +1043,10 @@ export default function DesignerShowcase() {
         </div>
 
         {/* Action buttons */}
-        <div className="border-t bg-gray-50 p-4">
+        <div className="border-t bg-white border-black p-4">
           <div className="flex space-x-2">
             <Button 
-              className="flex-1 bg-gradient-to-r from-purple-600 to-pink-600 hover:from-purple-700 hover:to-pink-700 text-white"
+              className="flex-1 bg-black text-white"
               onClick={(e) => {
                 e.stopPropagation();
                 handleViewDesigner(designer);
@@ -1062,7 +1062,7 @@ export default function DesignerShowcase() {
                 e.stopPropagation();
                 handleFollowDesigner(designer.id);
               }}
-              className={isFollowing ? "bg-blue-600 text-white" : "border-blue-600 text-blue-600"}
+              className={isFollowing ? "bg-black text-white" : "border-black text-black bg-white"}
             >
               <Users className="w-4 h-4 mr-1" />
               {isFollowing ? 'Following' : 'Follow'}
@@ -1074,28 +1074,14 @@ export default function DesignerShowcase() {
                 e.stopPropagation();
                 window.open(designer.business.partnerships[0] || '#', '_blank');
               }}
-              className="border-green-600 text-green-600"
+              className="border-black text-black bg-white"
             >
               <ShoppingBag className="w-4 h-4" />
             </Button>
           </div>
         </div>
 
-        {/* Hover overlay with additional info */}
-        {isHovered && (
-          <div className="absolute inset-0 bg-gradient-to-t from-purple-900/80 via-transparent to-transparent flex items-end p-4 transition-opacity duration-300 pointer-events-none">
-            <div className="w-full text-white">
-              <div className="flex items-center justify-between mb-2">
-                <Badge className="bg-purple-600 text-white font-bold">
-                  <Sparkles className="w-3 h-3 mr-1" />
-                  TRENDING
-                </Badge>
-                <div className="text-sm">{designer.metrics.trendingScore}/100</div>
-              </div>
-              <p className="text-sm line-clamp-2">{designer.biography.story}</p>
-            </div>
-          </div>
-        )}
+
       </Card>
     );
   };
@@ -1108,11 +1094,11 @@ export default function DesignerShowcase() {
           {/* Enhanced Header */}
           <div className="text-center mb-8">
             <div className="flex items-center justify-center gap-4 mb-6">
-              <Palette className="h-16 w-16 text-black animate-pulse" />
+              <Palette className="h-16 w-16 text-black" />
               <h1 className="text-6xl font-bold text-black">
                 Designer Showcase
               </h1>
-              <Brush className="h-16 w-16 text-black animate-bounce" />
+              <Brush className="h-16 w-16 text-black" />
             </div>
             
             <p className="text-xl text-gray-600 max-w-4xl mx-auto mb-8 leading-relaxed">
@@ -1157,7 +1143,7 @@ export default function DesignerShowcase() {
               <CardContent className="p-4">
                 <div className="flex items-center justify-center space-x-8">
                   <div className="flex items-center text-black">
-                    <TrendingUp className="w-5 h-5 mr-2 animate-pulse" />
+                    <TrendingUp className="w-5 h-5 mr-2" />
                     <span className="font-bold">TRENDING NOW</span>
                   </div>
                   <div className="flex space-x-6 text-sm text-gray-600">
@@ -1221,7 +1207,7 @@ export default function DesignerShowcase() {
                 <Button 
                   variant="outline" 
                   size="sm" 
-                  className="border-black text-black hover:bg-black hover:text-white"
+                  className="border-black text-black bg-white"
                   onClick={() => setShowFilters(!showFilters)}
                 >
                   <Filter className="h-4 w-4" />
@@ -1230,7 +1216,7 @@ export default function DesignerShowcase() {
                 <Button 
                   variant="outline" 
                   size="sm" 
-                  className="border-black text-black hover:bg-black hover:text-white"
+                  className="border-black text-black bg-white"
                   onClick={() => setShowAnalyticsModal(true)}
                 >
                   <BarChart3 className="h-4 w-4" />
