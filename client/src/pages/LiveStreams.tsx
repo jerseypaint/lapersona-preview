@@ -376,49 +376,10 @@ export default function LiveStreams() {
   }, []);
 
   // Helper functions for enhanced functionality
-  const getViewerCount = (count: number) => {
-    if (count >= 1000000) return `${(count / 1000000).toFixed(1)}M`;
-    if (count >= 1000) return `${(count / 1000).toFixed(1)}K`;
-    return count.toString();
-  };
 
-  const handleJoinStream = (stream: EnhancedLiveStream) => {
-    setSelectedStream(stream);
-    setShowStreamModal(true);
-    toast({
-      title: "Joining Stream",
-      description: `Now watching ${stream.title}`
-    });
-  };
 
-  const handleFavoriteStream = (streamId: string) => {
-    setFavoriteStreams(prev => 
-      prev.includes(streamId) 
-        ? prev.filter(id => id !== streamId)
-        : [...prev, streamId]
-    );
-    toast({
-      title: favoriteStreams.includes(streamId) ? "Removed from favorites" : "Added to favorites",
-      description: "Your favorites have been updated"
-    });
-  };
 
-  const shareStream = (stream: EnhancedLiveStream) => {
-    navigator.clipboard.writeText(`Check out this live stream: ${stream.title}`);
-    toast({
-      title: "Stream Shared",
-      description: "Link copied to clipboard"
-    });
-  };
 
-  const getStatusColor = (status: string) => {
-    switch (status) {
-      case 'live': return 'bg-red-600 text-white';
-      case 'scheduled': return 'bg-blue-600 text-white';
-      case 'ended': return 'bg-gray-600 text-white';
-      default: return 'bg-gray-600 text-white';
-    }
-  };
 
   const enhancedLiveStreams: EnhancedLiveStream[] = [
     {
@@ -1058,6 +1019,252 @@ export default function LiveStreams() {
         ? "Premium features unlocked for this stream"
         : "Subscription cancelled"
     });
+  };
+
+  const handleStartLiveStream = () => {
+    // Create comprehensive new live stream
+    const newStreamId = `live-${Date.now()}`;
+    const newStream = {
+      id: newStreamId,
+      title: "My Fashion Live Stream",
+      description: "Join me for real-time fashion tips and styling advice!",
+      extendedDescription: "Welcome to my live fashion stream where I'll be sharing the latest trends, styling tips, and answering your fashion questions in real-time.",
+      category: "styling-sessions" as const,
+      subcategory: "Personal Styling",
+      streamer: {
+        id: "user-1",
+        name: userProfile.username,
+        username: userProfile.username,
+        avatar: userProfile.avatar,
+        verified: false,
+        tier: userProfile.tier as "bronze" | "silver" | "gold" | "platinum" | "diamond",
+        followers: 1247,
+        reputation: userProfile.reputation,
+        badges: ["New Streamer", "Fashion Enthusiast"],
+        socialMedia: {},
+        specializations: ["Personal Styling", "Fashion Tips"],
+        location: "Fashion City, USA",
+        languages: ["English"]
+      },
+      viewers: {
+        current: 5,
+        peak: 5,
+        total: 5,
+        engagement: 100,
+        demographics: {
+          ageGroups: [{ range: "25-34", percentage: 100 }],
+          genders: [{ type: "Female", percentage: 100 }],
+          locations: [{ country: "United States", percentage: 100 }]
+        }
+      },
+      status: "live" as const,
+      startTime: new Date(),
+      duration: 0,
+      estimatedEndTime: new Date(Date.now() + 2 * 60 * 60 * 1000),
+      thumbnail: "",
+      quality: "1080p",
+      features: {
+        chat: true,
+        donations: true,
+        shopping: true,
+        polls: true,
+        qa: true,
+        multiCamera: false,
+        screenShare: false,
+        guestMode: false,
+        recording: true,
+        highlights: true
+      },
+      monetization: {
+        subscriptions: false,
+        donations: true,
+        shopping: false,
+        sponsorship: false,
+        exclusiveContent: false,
+        virtualGifts: true,
+        tipGoals: [
+          { goal: 100, current: 0, description: "First Stream Goal!" }
+        ]
+      },
+      engagement: {
+        likes: 8,
+        comments: 3,
+        shares: 1,
+        saves: 2,
+        reactions: [
+          { type: "love", count: 5, emoji: "❤️" },
+          { type: "star", count: 3, emoji: "⭐" }
+        ],
+        polls: [],
+        trending: false,
+        featured: false
+      },
+      content: {
+        products: [],
+        brands: [],
+        collections: [],
+        trends: ["Personal Style", "Fashion Tips"],
+        hashtags: ["#MyFirstStream", "#FashionTips"],
+        mentions: []
+      },
+      technical: {
+        streamUrl: `https://live.fashionstream.com/${newStreamId}`,
+        chatUrl: `https://chat.fashionstream.com/${newStreamId}`,
+        quality: ["1080p", "720p", "480p"],
+        languages: ["English"],
+        subtitles: false,
+        accessibility: [],
+        latency: "medium",
+        buffering: 0.02,
+        connectionQuality: 95
+      },
+      moderation: {
+        moderators: [userProfile.username],
+        rules: ["Be respectful", "Fashion-focused discussion"],
+        bannedWords: [],
+        slowMode: false,
+        subscribersOnly: false,
+        verified: false,
+        aiModeration: true
+      },
+      analytics: {
+        impressions: 47,
+        clickThrough: 15.2,
+        conversionRate: 0,
+        revenue: 0,
+        avgWatchTime: 45,
+        retentionRate: 100,
+        peakMoments: [],
+        socialMentions: 1,
+        viralityScore: 12
+      },
+      collaboration: {
+        guests: [],
+        brands: [],
+        sponsors: [],
+        partnerships: [],
+        crossPromotion: []
+      },
+      premium: {
+        exclusive: false,
+        membershipRequired: false,
+        tierAccess: [],
+        specialPerks: [],
+        price: 0
+      },
+      recording: {
+        available: true,
+        highlights: [],
+        timestamps: [],
+        downloadable: false,
+        socialClips: []
+      },
+      interactivity: {
+        shoppableProducts: false,
+        livePolls: true,
+        qaSessions: true,
+        giveaways: false,
+        challenges: false,
+        virtualTryOn: false,
+        ar3dModels: false
+      }
+    };
+
+    // Add stream and update analytics
+    setEnhancedLiveStreams(prev => [newStream, ...prev]);
+    setRealTimeAnalytics(prev => ({
+      ...prev,
+      liveStreams: prev.liveStreams + 1,
+      totalViewers: prev.totalViewers + 5,
+      newStreamers: prev.newStreamers + 1
+    }));
+
+    toast({
+      title: "Stream Started Successfully!",
+      description: `Your fashion live stream "${newStream.title}" is now broadcasting. Stream ID: ${newStreamId}`
+    });
+
+    setShowCreateStreamModal(false);
+    setActiveTab("live-now");
+
+    // Simulate engagement growth
+    setTimeout(() => {
+      setEnhancedLiveStreams(prev => 
+        prev.map(stream => 
+          stream.id === newStreamId 
+            ? {
+                ...stream,
+                viewers: {
+                  ...stream.viewers,
+                  current: Math.floor(Math.random() * 15) + 10,
+                  total: Math.floor(Math.random() * 25) + 15
+                },
+                engagement: {
+                  ...stream.engagement,
+                  likes: Math.floor(Math.random() * 50) + 15,
+                  comments: Math.floor(Math.random() * 30) + 8
+                }
+              }
+            : stream
+        )
+      );
+    }, 5000);
+  };
+
+  const handleJoinStream = (stream: EnhancedLiveStream) => {
+    setSelectedStream(stream);
+    setShowStreamModal(true);
+    toast({
+      title: "Joining Stream",
+      description: `Connecting to ${stream.title} by ${stream.streamer.name}`
+    });
+  };
+
+  const handleFavoriteStream = (streamId: string) => {
+    const updatedFavorites = favoriteStreams.includes(streamId)
+      ? favoriteStreams.filter(id => id !== streamId)
+      : [...favoriteStreams, streamId];
+    
+    setFavoriteStreams(updatedFavorites);
+    toast({
+      title: updatedFavorites.includes(streamId) ? "Added to Favorites" : "Removed from Favorites",
+      description: updatedFavorites.includes(streamId) 
+        ? "Stream saved to your favorites list" 
+        : "Stream removed from favorites"
+    });
+  };
+
+  const shareStream = (stream: EnhancedLiveStream) => {
+    const shareText = `Check out this amazing fashion live stream: "${stream.title}" by ${stream.streamer.name}!`;
+    
+    if (navigator.share) {
+      navigator.share({
+        title: stream.title,
+        text: shareText,
+        url: stream.technical.streamUrl,
+      });
+    } else {
+      navigator.clipboard.writeText(`${shareText} ${stream.technical.streamUrl}`);
+      toast({
+        title: "Link Copied",
+        description: "Stream link copied to clipboard for sharing"
+      });
+    }
+  };
+
+  const getViewerCount = (count: number): string => {
+    if (count >= 1000000) return `${(count / 1000000).toFixed(1)}M`;
+    if (count >= 1000) return `${(count / 1000).toFixed(1)}K`;
+    return count.toString();
+  };
+
+  const getStatusColor = (status: string): string => {
+    switch (status) {
+      case 'live': return 'bg-red-600 text-white animate-pulse';
+      case 'scheduled': return 'bg-blue-600 text-white';
+      case 'ended': return 'bg-gray-600 text-white';
+      default: return 'bg-gray-600 text-white';
+    }
   };
 
 
@@ -2698,13 +2905,7 @@ export default function LiveStreams() {
                     </Button>
                     <Button 
                       className="bg-black hover:bg-gray-800 text-white"
-                      onClick={() => {
-                        toast({
-                          title: "Stream Started!",
-                          description: "Your fashion live stream is now broadcasting"
-                        });
-                        setShowCreateStreamModal(false);
-                      }}
+                      onClick={() => handleStartLiveStream()}
                     >
                       <Radio className="w-4 h-4 mr-2" />
                       Go Live Now
