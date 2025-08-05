@@ -2881,6 +2881,526 @@ export default function FashionVideos() {
                 </DialogContent>
               </Dialog>
             </TabsContent>
+
+            {/* Library Tab */}
+            <TabsContent value="library" className="space-y-6">
+              <div className="grid lg:grid-cols-4 gap-6">
+                {/* Library Sidebar */}
+                <div className="lg:col-span-1 space-y-6">
+                  {/* Library Stats */}
+                  <Card className="bg-white border-2 border-black">
+                    <CardHeader>
+                      <CardTitle className="text-black flex items-center">
+                        <Library className="h-5 w-5 mr-2" />
+                        Library Statistics
+                      </CardTitle>
+                    </CardHeader>
+                    <CardContent className="space-y-4">
+                      <div className="text-center">
+                        <div className="text-3xl font-bold text-black">1,247</div>
+                        <div className="text-sm text-gray-600">Total Videos</div>
+                      </div>
+                      <div className="grid grid-cols-2 gap-4 text-center">
+                        <div>
+                          <div className="text-xl font-bold text-black">34h</div>
+                          <div className="text-xs text-gray-600">Watch Time</div>
+                        </div>
+                        <div>
+                          <div className="text-xl font-bold text-black">89</div>
+                          <div className="text-xs text-gray-600">Collections</div>
+                        </div>
+                      </div>
+                    </CardContent>
+                  </Card>
+
+                  {/* Quick Access */}
+                  <Card className="bg-white border-2 border-black">
+                    <CardHeader>
+                      <CardTitle className="text-black flex items-center">
+                        <Zap className="h-5 w-5 mr-2" />
+                        Quick Access
+                      </CardTitle>
+                    </CardHeader>
+                    <CardContent className="space-y-2">
+                      {[
+                        { name: 'Watch Later', icon: Clock, count: 43, color: 'text-blue-500' },
+                        { name: 'Liked Videos', icon: Heart, count: 128, color: 'text-red-500' },
+                        { name: 'Downloaded', icon: Download, count: 12, color: 'text-green-500' },
+                        { name: 'Recently Watched', icon: Eye, count: 25, color: 'text-purple-500' },
+                        { name: 'Favorites', icon: Star, count: 67, color: 'text-yellow-500' },
+                        { name: 'Shared by Me', icon: Share2, count: 19, color: 'text-indigo-500' }
+                      ].map((item, index) => (
+                        <button
+                          key={index}
+                          className="w-full flex items-center justify-between p-3 rounded-lg bg-gray-50 border border-gray-300 text-left"
+                        >
+                          <div className="flex items-center gap-3">
+                            <item.icon className={`w-4 h-4 ${item.color}`} />
+                            <span className="text-sm font-medium text-black">{item.name}</span>
+                          </div>
+                          <Badge variant="outline" className="border-gray-300 text-gray-600 text-xs">
+                            {item.count}
+                          </Badge>
+                        </button>
+                      ))}
+                    </CardContent>
+                  </Card>
+
+                  {/* Storage Usage */}
+                  <Card className="bg-white border-2 border-black">
+                    <CardHeader>
+                      <CardTitle className="text-black flex items-center">
+                        <HardDrive className="h-5 w-5 mr-2" />
+                        Storage Usage
+                      </CardTitle>
+                    </CardHeader>
+                    <CardContent className="space-y-4">
+                      <div className="space-y-2">
+                        <div className="flex justify-between text-sm">
+                          <span className="text-gray-600">Downloaded Videos</span>
+                          <span className="text-black font-medium">2.4 GB</span>
+                        </div>
+                        <div className="w-full bg-gray-200 rounded-full h-2">
+                          <div className="bg-black h-2 rounded-full" style={{ width: '24%' }}></div>
+                        </div>
+                        <div className="text-xs text-gray-500">2.4 GB of 10 GB used</div>
+                      </div>
+                      <div className="grid grid-cols-2 gap-2 text-center">
+                        <div className="p-2 bg-gray-50 border border-gray-300 rounded">
+                          <div className="text-sm font-bold text-black">12</div>
+                          <div className="text-xs text-gray-600">Downloaded</div>
+                        </div>
+                        <div className="p-2 bg-gray-50 border border-gray-300 rounded">
+                          <div className="text-sm font-bold text-black">7.6 GB</div>
+                          <div className="text-xs text-gray-600">Available</div>
+                        </div>
+                      </div>
+                    </CardContent>
+                  </Card>
+
+                  {/* Recent Activity */}
+                  <Card className="bg-white border-2 border-black">
+                    <CardHeader>
+                      <CardTitle className="text-black flex items-center">
+                        <Activity className="h-5 w-5 mr-2" />
+                        Recent Activity
+                      </CardTitle>
+                    </CardHeader>
+                    <CardContent className="space-y-3">
+                      {[
+                        {
+                          action: 'Watched',
+                          title: 'Paris Fashion Week 2024',
+                          time: '2 hours ago',
+                          type: 'video'
+                        },
+                        {
+                          action: 'Saved to',
+                          title: 'Inspiration Collection',
+                          time: '5 hours ago',
+                          type: 'playlist'
+                        },
+                        {
+                          action: 'Downloaded',
+                          title: 'Sustainable Fashion Guide',
+                          time: '1 day ago',
+                          type: 'download'
+                        }
+                      ].map((activity, index) => (
+                        <div key={index} className="flex items-center gap-3 p-2 rounded-lg bg-gray-50 border border-gray-300">
+                          <div className="w-2 h-2 bg-black rounded-full"></div>
+                          <div className="flex-1 min-w-0">
+                            <p className="text-sm text-black">
+                              <span className="font-medium">{activity.action}</span> {activity.title}
+                            </p>
+                            <p className="text-xs text-gray-500">{activity.time}</p>
+                          </div>
+                        </div>
+                      ))}
+                    </CardContent>
+                  </Card>
+                </div>
+
+                {/* Main Library Content */}
+                <div className="lg:col-span-3 space-y-6">
+                  {/* Library Navigation */}
+                  <Card className="bg-white border-2 border-black">
+                    <CardContent className="p-4">
+                      <div className="flex items-center justify-between mb-4">
+                        <h2 className="text-2xl font-bold text-black">My Library</h2>
+                        <div className="flex gap-2">
+                          <Button variant="outline" size="sm" className="border-black text-black">
+                            <Settings className="w-4 h-4 mr-2" />
+                            Manage
+                          </Button>
+                          <Button size="sm" className="bg-black text-white">
+                            <Plus className="w-4 h-4 mr-2" />
+                            New Collection
+                          </Button>
+                        </div>
+                      </div>
+
+                      {/* Library Tabs */}
+                      <div className="flex flex-wrap gap-2">
+                        {[
+                          'All', 'Watch Later', 'Liked', 'Downloaded', 'History', 'Collections', 'Shared'
+                        ].map((tab) => (
+                          <Button
+                            key={tab}
+                            variant="outline"
+                            size="sm"
+                            className="border-black text-black"
+                          >
+                            {tab}
+                          </Button>
+                        ))}
+                      </div>
+                    </CardContent>
+                  </Card>
+
+                  {/* Watch Later Section */}
+                  <Card className="bg-white border-2 border-black">
+                    <CardHeader>
+                      <CardTitle className="text-black flex items-center justify-between">
+                        <div className="flex items-center">
+                          <Clock className="h-5 w-5 mr-2 text-blue-500" />
+                          Watch Later
+                        </div>
+                        <div className="flex items-center gap-2">
+                          <Badge variant="outline" className="border-gray-300 text-gray-600">
+                            43 videos
+                          </Badge>
+                          <Button variant="outline" size="sm" className="border-black text-black">
+                            <Play className="w-4 h-4 mr-1" />
+                            Play All
+                          </Button>
+                        </div>
+                      </CardTitle>
+                    </CardHeader>
+                    <CardContent>
+                      <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4">
+                        {[
+                          {
+                            title: 'Sustainable Fashion: Future Trends',
+                            creator: 'EcoFashion TV',
+                            duration: '12:45',
+                            addedTime: '2 days ago',
+                            thumbnail: 'https://images.unsplash.com/photo-1558769132-cb1aea458c5e?w=300&h=170&fit=crop'
+                          },
+                          {
+                            title: 'Milan Fashion Week Behind Scenes',
+                            creator: 'Fashion Insider',
+                            duration: '18:32',
+                            addedTime: '3 days ago',
+                            thumbnail: 'https://images.unsplash.com/photo-1441986300917-64674bd600d8?w=300&h=170&fit=crop'
+                          },
+                          {
+                            title: 'Luxury Brand Marketing Strategies',
+                            creator: 'Business Fashion',
+                            duration: '25:18',
+                            addedTime: '1 week ago',
+                            thumbnail: 'https://images.unsplash.com/photo-1558769132-cb1aea458c5e?w=300&h=170&fit=crop'
+                          }
+                        ].map((video, index) => (
+                          <div key={index} className="bg-gray-50 border border-gray-300 rounded-lg p-3">
+                            <div className="relative aspect-video bg-black rounded-lg overflow-hidden mb-3">
+                              <img 
+                                src={video.thumbnail}
+                                alt={video.title}
+                                className="w-full h-full object-cover"
+                              />
+                              <div className="absolute inset-0 bg-black bg-opacity-30 flex items-center justify-center opacity-0">
+                                <Button size="sm" className="bg-white text-black">
+                                  <Play className="h-4 w-4" />
+                                </Button>
+                              </div>
+                              <div className="absolute bottom-2 right-2">
+                                <Badge className="bg-black bg-opacity-70 text-white text-xs">
+                                  {video.duration}
+                                </Badge>
+                              </div>
+                            </div>
+                            <h4 className="font-medium text-black text-sm line-clamp-2 mb-2">{video.title}</h4>
+                            <p className="text-xs text-gray-600 mb-2">{video.creator}</p>
+                            <div className="flex items-center justify-between">
+                              <span className="text-xs text-gray-500">Added {video.addedTime}</span>
+                              <Button size="sm" variant="outline" className="border-gray-300 text-black text-xs px-2 py-1">
+                                <X className="w-3 h-3" />
+                              </Button>
+                            </div>
+                          </div>
+                        ))}
+                      </div>
+                      <div className="text-center mt-4">
+                        <Button variant="outline" className="border-black text-black">
+                          View All 43 Videos
+                        </Button>
+                      </div>
+                    </CardContent>
+                  </Card>
+
+                  {/* Recently Watched */}
+                  <Card className="bg-white border-2 border-black">
+                    <CardHeader>
+                      <CardTitle className="text-black flex items-center justify-between">
+                        <div className="flex items-center">
+                          <Eye className="h-5 w-5 mr-2 text-purple-500" />
+                          Recently Watched
+                        </div>
+                        <Button variant="outline" size="sm" className="border-black text-black">
+                          <Trash2 className="w-4 h-4 mr-1" />
+                          Clear History
+                        </Button>
+                      </CardTitle>
+                    </CardHeader>
+                    <CardContent>
+                      <div className="space-y-3">
+                        {[
+                          {
+                            title: 'Paris Fashion Week 2024 - Day 3 Highlights',
+                            creator: 'Fashion Week Official',
+                            duration: '15:42',
+                            watchedTime: '2 hours ago',
+                            progress: 85,
+                            thumbnail: 'https://images.unsplash.com/photo-1558769132-cb1aea458c5e?w=120&h=68&fit=crop'
+                          },
+                          {
+                            title: 'Sustainable Fashion Innovation Lab',
+                            creator: 'EcoFashion TV',
+                            duration: '22:15',
+                            watchedTime: '5 hours ago',
+                            progress: 100,
+                            thumbnail: 'https://images.unsplash.com/photo-1441986300917-64674bd600d8?w=120&h=68&fit=crop'
+                          },
+                          {
+                            title: 'Luxury Brand Design Process Documentary',
+                            creator: 'Luxury Insider',
+                            duration: '28:30',
+                            watchedTime: 'Yesterday',
+                            progress: 45,
+                            thumbnail: 'https://images.unsplash.com/photo-1558769132-cb1aea458c5e?w=120&h=68&fit=crop'
+                          },
+                          {
+                            title: 'Street Style Photography Masterclass',
+                            creator: 'Photo Fashion Hub',
+                            duration: '35:12',
+                            watchedTime: '2 days ago',
+                            progress: 100,
+                            thumbnail: 'https://images.unsplash.com/photo-1441986300917-64674bd600d8?w=120&h=68&fit=crop'
+                          }
+                        ].map((video, index) => (
+                          <div key={index} className="flex items-center gap-4 p-3 rounded-lg bg-gray-50 border border-gray-300">
+                            <div className="relative">
+                              <img 
+                                src={video.thumbnail}
+                                alt={video.title}
+                                className="w-24 h-14 rounded object-cover"
+                              />
+                              <div className="absolute bottom-1 right-1">
+                                <Badge className="bg-black bg-opacity-70 text-white text-xs">
+                                  {video.duration}
+                                </Badge>
+                              </div>
+                            </div>
+                            <div className="flex-1 min-w-0">
+                              <h4 className="font-medium text-black text-sm line-clamp-2 mb-1">{video.title}</h4>
+                              <p className="text-xs text-gray-600 mb-2">{video.creator}</p>
+                              <div className="flex items-center gap-2 mb-2">
+                                <div className="flex-1 bg-gray-200 h-1 rounded-full">
+                                  <div 
+                                    className="bg-black h-1 rounded-full" 
+                                    style={{ width: `${video.progress}%` }}
+                                  ></div>
+                                </div>
+                                <span className="text-xs text-gray-500">{video.progress}%</span>
+                              </div>
+                              <p className="text-xs text-gray-500">Watched {video.watchedTime}</p>
+                            </div>
+                            <div className="flex flex-col gap-1">
+                              <Button size="sm" variant="outline" className="border-gray-300 text-black">
+                                <Play className="w-3 h-3" />
+                              </Button>
+                              <Button size="sm" variant="outline" className="border-gray-300 text-black">
+                                <MoreHorizontal className="w-3 h-3" />
+                              </Button>
+                            </div>
+                          </div>
+                        ))}
+                      </div>
+                    </CardContent>
+                  </Card>
+
+                  {/* My Collections */}
+                  <Card className="bg-white border-2 border-black">
+                    <CardHeader>
+                      <CardTitle className="text-black flex items-center justify-between">
+                        <div className="flex items-center">
+                          <Folder className="h-5 w-5 mr-2 text-amber-500" />
+                          My Collections
+                        </div>
+                        <Button size="sm" className="bg-black text-white">
+                          <Plus className="w-4 h-4 mr-1" />
+                          Create Collection
+                        </Button>
+                      </CardTitle>
+                    </CardHeader>
+                    <CardContent>
+                      <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4">
+                        {[
+                          {
+                            name: 'Fashion Inspiration',
+                            videos: 28,
+                            updated: '2 days ago',
+                            thumbnail: 'https://images.unsplash.com/photo-1558769132-cb1aea458c5e?w=300&h=170&fit=crop',
+                            private: false
+                          },
+                          {
+                            name: 'Design Process Studies',
+                            videos: 15,
+                            updated: '1 week ago',
+                            thumbnail: 'https://images.unsplash.com/photo-1441986300917-64674bd600d8?w=300&h=170&fit=crop',
+                            private: true
+                          },
+                          {
+                            name: 'Sustainable Fashion',
+                            videos: 34,
+                            updated: '3 days ago',
+                            thumbnail: 'https://images.unsplash.com/photo-1558769132-cb1aea458c5e?w=300&h=170&fit=crop',
+                            private: false
+                          },
+                          {
+                            name: 'Brand Marketing Case Studies',
+                            videos: 12,
+                            updated: '5 days ago',
+                            thumbnail: 'https://images.unsplash.com/photo-1441986300917-64674bd600d8?w=300&h=170&fit=crop',
+                            private: true
+                          }
+                        ].map((collection, index) => (
+                          <div key={index} className="bg-gray-50 border border-gray-300 rounded-lg p-4">
+                            <div className="relative aspect-video bg-black rounded-lg overflow-hidden mb-3">
+                              <img 
+                                src={collection.thumbnail}
+                                alt={collection.name}
+                                className="w-full h-full object-cover"
+                              />
+                              <div className="absolute top-2 left-2">
+                                <Badge className="bg-black bg-opacity-70 text-white text-xs">
+                                  <Folder className="w-2 h-2 mr-1" />
+                                  Collection
+                                </Badge>
+                              </div>
+                              <div className="absolute top-2 right-2">
+                                {collection.private ? (
+                                  <Badge className="bg-red-500 text-white text-xs">
+                                    <Lock className="w-2 h-2 mr-1" />
+                                    Private
+                                  </Badge>
+                                ) : (
+                                  <Badge className="bg-green-500 text-white text-xs">
+                                    <Globe className="w-2 h-2 mr-1" />
+                                    Public
+                                  </Badge>
+                                )}
+                              </div>
+                            </div>
+                            <h4 className="font-medium text-black text-sm line-clamp-1 mb-2">{collection.name}</h4>
+                            <div className="flex items-center justify-between mb-3">
+                              <span className="text-xs text-gray-600">{collection.videos} videos</span>
+                              <span className="text-xs text-gray-500">Updated {collection.updated}</span>
+                            </div>
+                            <div className="flex gap-2">
+                              <Button size="sm" variant="outline" className="border-gray-300 text-black text-xs flex-1">
+                                <Play className="w-3 h-3 mr-1" />
+                                Play
+                              </Button>
+                              <Button size="sm" variant="outline" className="border-gray-300 text-black text-xs px-2">
+                                <MoreHorizontal className="w-3 h-3" />
+                              </Button>
+                            </div>
+                          </div>
+                        ))}
+                      </div>
+                    </CardContent>
+                  </Card>
+
+                  {/* Downloads */}
+                  <Card className="bg-white border-2 border-black">
+                    <CardHeader>
+                      <CardTitle className="text-black flex items-center justify-between">
+                        <div className="flex items-center">
+                          <Download className="h-5 w-5 mr-2 text-green-500" />
+                          Downloaded Videos
+                        </div>
+                        <div className="flex items-center gap-2">
+                          <Badge variant="outline" className="border-gray-300 text-gray-600">
+                            12 videos • 2.4 GB
+                          </Badge>
+                          <Button variant="outline" size="sm" className="border-black text-black">
+                            <Settings className="w-4 h-4 mr-1" />
+                            Manage
+                          </Button>
+                        </div>
+                      </CardTitle>
+                    </CardHeader>
+                    <CardContent>
+                      <div className="space-y-3">
+                        {[
+                          {
+                            title: 'Fashion Photography Complete Course',
+                            creator: 'Photo Fashion Academy',
+                            size: '485 MB',
+                            quality: '1080p',
+                            downloadDate: '2 days ago',
+                            thumbnail: 'https://images.unsplash.com/photo-1558769132-cb1aea458c5e?w=120&h=68&fit=crop'
+                          },
+                          {
+                            title: 'Sustainable Materials in Fashion Design',
+                            creator: 'EcoFashion Institute',
+                            size: '320 MB',
+                            quality: '720p',
+                            downloadDate: '1 week ago',
+                            thumbnail: 'https://images.unsplash.com/photo-1441986300917-64674bd600d8?w=120&h=68&fit=crop'
+                          },
+                          {
+                            title: 'Brand Identity Creation Masterclass',
+                            creator: 'Design Studios Pro',
+                            size: '892 MB',
+                            quality: '1080p',
+                            downloadDate: '3 days ago',
+                            thumbnail: 'https://images.unsplash.com/photo-1558769132-cb1aea458c5e?w=120&h=68&fit=crop'
+                          }
+                        ].map((download, index) => (
+                          <div key={index} className="flex items-center gap-4 p-3 rounded-lg bg-gray-50 border border-gray-300">
+                            <img 
+                              src={download.thumbnail}
+                              alt={download.title}
+                              className="w-24 h-14 rounded object-cover"
+                            />
+                            <div className="flex-1 min-w-0">
+                              <h4 className="font-medium text-black text-sm line-clamp-2 mb-1">{download.title}</h4>
+                              <p className="text-xs text-gray-600 mb-1">{download.creator}</p>
+                              <div className="flex items-center gap-3 text-xs text-gray-500">
+                                <span>{download.size}</span>
+                                <span>{download.quality}</span>
+                                <span>Downloaded {download.downloadDate}</span>
+                              </div>
+                            </div>
+                            <div className="flex flex-col gap-1">
+                              <Button size="sm" variant="outline" className="border-gray-300 text-black">
+                                <Play className="w-3 h-3" />
+                              </Button>
+                              <Button size="sm" variant="outline" className="border-red-300 text-red-600">
+                                <Trash2 className="w-3 h-3" />
+                              </Button>
+                            </div>
+                          </div>
+                        ))}
+                      </div>
+                    </CardContent>
+                  </Card>
+                </div>
+              </div>
+            </TabsContent>
           </Tabs>
 
           {/* Video Player Modal */}
