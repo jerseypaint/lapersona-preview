@@ -159,6 +159,7 @@ export default function WatchParties() {
   const [showLiveOnly, setShowLiveOnly] = useState(false);
   const [activeFilters, setActiveFilters] = useState<string[]>([]);
   const [showCreateModal, setShowCreateModal] = useState(false);
+  const [showGoLiveModal, setShowGoLiveModal] = useState(false);
   const [showPartyModal, setShowPartyModal] = useState(false);
   const [showAnalyticsModal, setShowAnalyticsModal] = useState(false);
   const [selectedParty, setSelectedParty] = useState<WatchParty | null>(null);
@@ -784,7 +785,10 @@ export default function WatchParties() {
                   Create Party
                 </Button>
 
-                <Button className="bg-black text-white border border-black">
+                <Button 
+                  className="bg-black text-white border border-black"
+                  onClick={() => setShowGoLiveModal(true)}
+                >
                   <Radio className="h-4 w-4 mr-2" />
                   Go Live
                 </Button>
@@ -1728,6 +1732,361 @@ export default function WatchParties() {
               </div>
             </TabsContent>
           </Tabs>
+
+          {/* Go Live Modal */}
+          <Dialog open={showGoLiveModal} onOpenChange={setShowGoLiveModal}>
+            <DialogContent className="max-w-5xl max-h-[90vh] overflow-y-auto bg-white border-2 border-black">
+              <DialogHeader>
+                <DialogTitle className="text-xl font-bold text-black flex items-center">
+                  <Radio className="h-5 w-5 mr-2" />
+                  Go Live - Fashion Watch Party
+                </DialogTitle>
+              </DialogHeader>
+              
+              <div className="grid grid-cols-1 lg:grid-cols-3 gap-6 p-6">
+                {/* Live Preview & Controls */}
+                <div className="lg:col-span-2 space-y-6">
+                  {/* Camera Preview */}
+                  <div>
+                    <h3 className="text-lg font-semibold text-black mb-4">Live Preview</h3>
+                    <div className="relative bg-black rounded-lg aspect-video flex items-center justify-center">
+                      <div className="absolute inset-4 border-2 border-white rounded-lg flex items-center justify-center">
+                        <div className="text-center text-white">
+                          <Camera className="w-16 h-16 mx-auto mb-4" />
+                          <p className="text-lg font-medium">Camera Preview</p>
+                          <p className="text-sm opacity-75">1920x1080 • 60fps</p>
+                        </div>
+                      </div>
+                      
+                      {/* Live Indicators */}
+                      <div className="absolute top-4 left-4 flex items-center space-x-2">
+                        <div className="bg-red-600 text-white px-2 py-1 rounded text-sm font-bold flex items-center">
+                          <Radio className="w-3 h-3 mr-1" />
+                          LIVE
+                        </div>
+                        <div className="bg-black bg-opacity-75 text-white px-2 py-1 rounded text-sm">
+                          00:42:15
+                        </div>
+                      </div>
+                      
+                      <div className="absolute top-4 right-4 flex items-center space-x-2">
+                        <div className="bg-black bg-opacity-75 text-white px-2 py-1 rounded text-sm">
+                          <Eye className="w-3 h-3 mr-1 inline" />
+                          1,247
+                        </div>
+                        <div className="bg-black bg-opacity-75 text-white px-2 py-1 rounded text-sm">
+                          4K
+                        </div>
+                      </div>
+                      
+                      {/* Stream Health */}
+                      <div className="absolute bottom-4 left-4">
+                        <div className="bg-green-600 text-white px-2 py-1 rounded text-sm flex items-center">
+                          <Wifi className="w-3 h-3 mr-1" />
+                          Excellent
+                        </div>
+                      </div>
+                    </div>
+                  </div>
+
+                  {/* Streaming Controls */}
+                  <div>
+                    <h3 className="text-lg font-semibold text-black mb-4">Streaming Controls</h3>
+                    <div className="grid grid-cols-2 gap-4">
+                      {/* Audio/Video Controls */}
+                      <Card className="border-2 border-black bg-white">
+                        <CardContent className="p-4">
+                          <h4 className="font-semibold text-black mb-3">Audio & Video</h4>
+                          <div className="space-y-3">
+                            <div className="flex items-center justify-between">
+                              <span className="text-sm text-black">Camera</span>
+                              <Button size="sm" variant="outline" className="border-black text-black bg-white">
+                                <Camera className="w-3 h-3 mr-1" />
+                                On
+                              </Button>
+                            </div>
+                            <div className="flex items-center justify-between">
+                              <span className="text-sm text-black">Microphone</span>
+                              <Button size="sm" variant="outline" className="border-black text-black bg-white">
+                                <Mic className="w-3 h-3 mr-1" />
+                                On
+                              </Button>
+                            </div>
+                            <div className="flex items-center justify-between">
+                              <span className="text-sm text-black">Screen Share</span>
+                              <Button size="sm" variant="outline" className="border-black text-black bg-white">
+                                <Monitor className="w-3 h-3 mr-1" />
+                                Off
+                              </Button>
+                            </div>
+                          </div>
+                        </CardContent>
+                      </Card>
+
+                      {/* Stream Quality */}
+                      <Card className="border-2 border-black bg-white">
+                        <CardContent className="p-4">
+                          <h4 className="font-semibold text-black mb-3">Stream Quality</h4>
+                          <div className="space-y-3">
+                            <div>
+                              <Label className="text-sm text-black">Resolution</Label>
+                              <Select>
+                                <SelectTrigger className="border-black">
+                                  <SelectValue placeholder="4K (2160p)" />
+                                </SelectTrigger>
+                                <SelectContent>
+                                  <SelectItem value="4k">4K (2160p)</SelectItem>
+                                  <SelectItem value="1080p">HD (1080p)</SelectItem>
+                                  <SelectItem value="720p">HD (720p)</SelectItem>
+                                </SelectContent>
+                              </Select>
+                            </div>
+                            <div>
+                              <Label className="text-sm text-black">Frame Rate</Label>
+                              <Select>
+                                <SelectTrigger className="border-black">
+                                  <SelectValue placeholder="60 FPS" />
+                                </SelectTrigger>
+                                <SelectContent>
+                                  <SelectItem value="60">60 FPS</SelectItem>
+                                  <SelectItem value="30">30 FPS</SelectItem>
+                                  <SelectItem value="24">24 FPS</SelectItem>
+                                </SelectContent>
+                              </Select>
+                            </div>
+                          </div>
+                        </CardContent>
+                      </Card>
+                    </div>
+                  </div>
+
+                  {/* Scene Management */}
+                  <div>
+                    <h3 className="text-lg font-semibold text-black mb-4">Scenes & Sources</h3>
+                    <Card className="border-2 border-black bg-white">
+                      <CardContent className="p-4">
+                        <div className="space-y-3">
+                          <div className="flex items-center justify-between p-3 bg-gray-50 rounded-lg">
+                            <div className="flex items-center space-x-3">
+                              <Camera className="w-4 h-4 text-black" />
+                              <span className="text-sm font-medium text-black">Fashion Studio Camera</span>
+                              <Badge className="bg-green-100 text-green-800 text-xs">Active</Badge>
+                            </div>
+                            <div className="flex items-center space-x-2">
+                              <Button size="sm" variant="outline" className="border-black text-black bg-white p-1">
+                                <Settings className="w-3 h-3" />
+                              </Button>
+                              <Button size="sm" variant="outline" className="border-black text-black bg-white p-1">
+                                <Eye className="w-3 h-3" />
+                              </Button>
+                            </div>
+                          </div>
+                          <div className="flex items-center justify-between p-3 bg-white rounded-lg border border-gray-200">
+                            <div className="flex items-center space-x-3">
+                              <Monitor className="w-4 h-4 text-black" />
+                              <span className="text-sm font-medium text-black">Product Display Screen</span>
+                              <Badge variant="outline" className="border-black text-black text-xs">Standby</Badge>
+                            </div>
+                            <div className="flex items-center space-x-2">
+                              <Button size="sm" variant="outline" className="border-black text-black bg-white p-1">
+                                <Settings className="w-3 h-3" />
+                              </Button>
+                              <Button size="sm" variant="outline" className="border-black text-black bg-white p-1">
+                                <Eye className="w-3 h-3" />
+                              </Button>
+                            </div>
+                          </div>
+                          <div className="flex items-center justify-between p-3 bg-white rounded-lg border border-gray-200">
+                            <div className="flex items-center space-x-3">
+                              <Mic className="w-4 h-4 text-black" />
+                              <span className="text-sm font-medium text-black">Studio Microphone</span>
+                              <Badge variant="outline" className="border-black text-black text-xs">Ready</Badge>
+                            </div>
+                            <div className="flex items-center space-x-2">
+                              <Button size="sm" variant="outline" className="border-black text-black bg-white p-1">
+                                <Settings className="w-3 h-3" />
+                              </Button>
+                              <Button size="sm" variant="outline" className="border-black text-black bg-white p-1">
+                                <Eye className="w-3 h-3" />
+                              </Button>
+                            </div>
+                          </div>
+                        </div>
+                      </CardContent>
+                    </Card>
+                  </div>
+                </div>
+
+                {/* Stream Settings & Information */}
+                <div className="space-y-6">
+                  {/* Stream Information */}
+                  <div>
+                    <h3 className="text-lg font-semibold text-black mb-4">Stream Information</h3>
+                    <Card className="border-2 border-black bg-white">
+                      <CardContent className="p-4 space-y-4">
+                        <div>
+                          <Label htmlFor="stream-title" className="text-black">Stream Title *</Label>
+                          <Input 
+                            id="stream-title"
+                            placeholder="Fashion Week Behind the Scenes"
+                            className="border-black"
+                          />
+                        </div>
+                        <div>
+                          <Label htmlFor="stream-description" className="text-black">Description</Label>
+                          <Textarea 
+                            id="stream-description"
+                            placeholder="Describe what viewers can expect..."
+                            className="border-black h-20"
+                          />
+                        </div>
+                        <div>
+                          <Label htmlFor="stream-category" className="text-black">Category</Label>
+                          <Select>
+                            <SelectTrigger className="border-black">
+                              <SelectValue placeholder="Select category" />
+                            </SelectTrigger>
+                            <SelectContent>
+                              <SelectItem value="fashion-show">Fashion Show</SelectItem>
+                              <SelectItem value="behind-scenes">Behind the Scenes</SelectItem>
+                              <SelectItem value="designer-talk">Designer Interview</SelectItem>
+                              <SelectItem value="styling-session">Styling Session</SelectItem>
+                              <SelectItem value="product-review">Product Review</SelectItem>
+                            </SelectContent>
+                          </Select>
+                        </div>
+                        <div>
+                          <Label htmlFor="stream-tags" className="text-black">Tags</Label>
+                          <Input 
+                            id="stream-tags"
+                            placeholder="fashion, style, luxury (comma separated)"
+                            className="border-black"
+                          />
+                        </div>
+                      </CardContent>
+                    </Card>
+                  </div>
+
+                  {/* Live Stats */}
+                  <div>
+                    <h3 className="text-lg font-semibold text-black mb-4">Live Statistics</h3>
+                    <Card className="border-2 border-black bg-white">
+                      <CardContent className="p-4 space-y-4">
+                        <div className="flex items-center justify-between">
+                          <span className="text-sm text-black">Current Viewers</span>
+                          <span className="text-lg font-bold text-black">1,247</span>
+                        </div>
+                        <div className="flex items-center justify-between">
+                          <span className="text-sm text-black">Peak Viewers</span>
+                          <span className="text-lg font-bold text-black">1,893</span>
+                        </div>
+                        <div className="flex items-center justify-between">
+                          <span className="text-sm text-black">Chat Messages</span>
+                          <span className="text-lg font-bold text-black">4,521</span>
+                        </div>
+                        <div className="flex items-center justify-between">
+                          <span className="text-sm text-black">Stream Duration</span>
+                          <span className="text-lg font-bold text-black">42:15</span>
+                        </div>
+                        <div className="flex items-center justify-between">
+                          <span className="text-sm text-black">Likes</span>
+                          <span className="text-lg font-bold text-black">2,156</span>
+                        </div>
+                      </CardContent>
+                    </Card>
+                  </div>
+
+                  {/* Stream Health */}
+                  <div>
+                    <h3 className="text-lg font-semibold text-black mb-4">Stream Health</h3>
+                    <Card className="border-2 border-black bg-white">
+                      <CardContent className="p-4 space-y-4">
+                        <div className="flex items-center justify-between">
+                          <span className="text-sm text-black">Connection</span>
+                          <div className="flex items-center space-x-2">
+                            <div className="w-2 h-2 bg-green-500 rounded-full"></div>
+                            <span className="text-sm font-medium text-green-600">Excellent</span>
+                          </div>
+                        </div>
+                        <div className="flex items-center justify-between">
+                          <span className="text-sm text-black">Bitrate</span>
+                          <span className="text-sm font-medium text-black">6000 kbps</span>
+                        </div>
+                        <div className="flex items-center justify-between">
+                          <span className="text-sm text-black">Frame Drops</span>
+                          <span className="text-sm font-medium text-green-600">0 (0%)</span>
+                        </div>
+                        <div className="flex items-center justify-between">
+                          <span className="text-sm text-black">CPU Usage</span>
+                          <span className="text-sm font-medium text-black">45%</span>
+                        </div>
+                        <div className="flex items-center justify-between">
+                          <span className="text-sm text-black">Memory Usage</span>
+                          <span className="text-sm font-medium text-black">2.1 GB</span>
+                        </div>
+                      </CardContent>
+                    </Card>
+                  </div>
+
+                  {/* Quick Actions */}
+                  <div>
+                    <h3 className="text-lg font-semibold text-black mb-4">Quick Actions</h3>
+                    <div className="space-y-3">
+                      <Button variant="outline" className="w-full border-black text-black bg-white">
+                        <Share2 className="w-4 h-4 mr-2" />
+                        Share Stream Link
+                      </Button>
+                      <Button variant="outline" className="w-full border-black text-black bg-white">
+                        <Users className="w-4 h-4 mr-2" />
+                        Invite Guests
+                      </Button>
+                      <Button variant="outline" className="w-full border-black text-black bg-white">
+                        <Settings className="w-4 h-4 mr-2" />
+                        Stream Settings
+                      </Button>
+                      <Button variant="outline" className="w-full border-black text-black bg-white">
+                        <Archive className="w-4 h-4 mr-2" />
+                        Save Recording
+                      </Button>
+                    </div>
+                  </div>
+                </div>
+              </div>
+
+              {/* Control Panel */}
+              <div className="border-t border-black p-6">
+                <div className="flex items-center justify-between">
+                  <div className="flex items-center space-x-4">
+                    <Button variant="outline" className="border-black text-black bg-white">
+                      <Pause className="w-4 h-4 mr-2" />
+                      Pause Stream
+                    </Button>
+                    <Button variant="outline" className="border-black text-black bg-white">
+                      <Camera className="w-4 h-4 mr-2" />
+                      Switch Scene
+                    </Button>
+                    <Button variant="outline" className="border-black text-black bg-white">
+                      <MessageCircle className="w-4 h-4 mr-2" />
+                      Moderate Chat
+                    </Button>
+                  </div>
+                  <div className="flex items-center space-x-4">
+                    <Button 
+                      variant="outline" 
+                      className="border-black text-black bg-white"
+                      onClick={() => setShowGoLiveModal(false)}
+                    >
+                      Minimize
+                    </Button>
+                    <Button className="bg-red-600 text-white border border-red-600">
+                      <Radio className="w-4 h-4 mr-2" />
+                      End Stream
+                    </Button>
+                  </div>
+                </div>
+              </div>
+            </DialogContent>
+          </Dialog>
 
           {/* Create Party Modal */}
           <Dialog open={showCreateModal} onOpenChange={setShowCreateModal}>
