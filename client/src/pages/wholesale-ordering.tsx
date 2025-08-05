@@ -23,7 +23,8 @@ import {
   Archive, Bookmark, ExternalLink, ChevronRight, RefreshCw, Brain, Cpu,
   Palette, Wand2, Store, Layers, Activity, LineChart, DollarSign,
   Wallet, Coins, Tag, Percent, Volume2, Megaphone, Handshake, Scale,
-  Factory, Boxes, Gauge, Network, Workflow, Command, Database, Server, Send
+  Factory, Boxes, Gauge, Network, Workflow, Command, Database, Server, Send,
+  Paperclip, Image, Smile
 } from 'lucide-react';
 import { SiInstagram, SiTiktok, SiYoutube, SiTwitter, SiLinkedin } from "react-icons/si";
 
@@ -302,6 +303,8 @@ export default function WholesaleOrdering() {
   const [showGenerateQuoteModal, setShowGenerateQuoteModal] = useState(false);
   const [showBrowseRequestsModal, setShowBrowseRequestsModal] = useState(false);
   const [showTradeAlertsModal, setShowTradeAlertsModal] = useState(false);
+  const [showMessageTraderModal, setShowMessageTraderModal] = useState(false);
+  const [selectedTraderId, setSelectedTraderId] = useState<string | null>(null);
   
   // Trading marketplace states
   const [selectedTradeOffer, setSelectedTradeOffer] = useState<TradeOffer | null>(null);
@@ -918,10 +921,8 @@ export default function WholesaleOrdering() {
   };
 
   const handleMessageTrader = (traderId: string) => {
-    toast({
-      title: "Message Sent",
-      description: "Your message has been sent to the trader. They'll respond within their typical response time.",
-    });
+    setSelectedTraderId(traderId);
+    setShowMessageTraderModal(true);
   };
 
   const generateQuote = () => {
@@ -5267,6 +5268,307 @@ export default function WholesaleOrdering() {
                 >
                   <Settings className="h-4 w-4 mr-2" />
                   Advanced Settings
+                </Button>
+              </div>
+            </div>
+          </DialogContent>
+        </Dialog>
+      )}
+
+      {/* Message Trader Modal */}
+      {showMessageTraderModal && selectedTraderId && (
+        <Dialog open={showMessageTraderModal} onOpenChange={setShowMessageTraderModal}>
+          <DialogContent className="bg-white border-black text-black max-w-4xl max-h-[85vh] overflow-hidden">
+            <DialogHeader>
+              <DialogTitle className="flex items-center gap-3 text-black text-xl">
+                <Mail className="h-6 w-6 text-black" />
+                Message Trader
+              </DialogTitle>
+              <DialogDescription className="text-gray-600">
+                Communicate with verified wholesale traders about product inquiries and trade opportunities
+              </DialogDescription>
+            </DialogHeader>
+            
+            <div className="grid grid-cols-1 lg:grid-cols-3 gap-6 h-[70vh]">
+              {/* Trader Profile Sidebar */}
+              <div className="lg:col-span-1 border-r border-gray-300 pr-6">
+                <Card className="bg-gray-50 border-gray-300">
+                  <CardContent className="p-4">
+                    {(() => {
+                      const trader = verifiedTraders.find(t => t.id === selectedTraderId);
+                      return trader ? (
+                        <div className="space-y-4">
+                          <div className="flex items-center gap-3">
+                            <Avatar className="h-16 w-16">
+                              <AvatarImage src={trader.avatar} />
+                              <AvatarFallback>{trader.name.slice(0, 2)}</AvatarFallback>
+                            </Avatar>
+                            <div>
+                              <h3 className="text-black font-bold">{trader.name}</h3>
+                              <p className="text-gray-600 text-sm">{trader.type === 'retail_store' ? 'Retail Store' : 'Verified User'}</p>
+                              <div className="flex items-center gap-1 mt-1">
+                                <Star className="h-3 w-3 text-yellow-500 fill-current" />
+                                <span className="text-black text-sm font-semibold">{trader.rating}</span>
+                              </div>
+                            </div>
+                          </div>
+
+                          <div className="space-y-2 text-sm">
+                            <div className="flex justify-between">
+                              <span className="text-gray-600">Verification Level</span>
+                              <Badge className={`text-xs ${
+                                trader.verificationLevel === 'elite' ? 'bg-purple-100 text-purple-700' :
+                                trader.verificationLevel === 'premium' ? 'bg-blue-100 text-blue-700' :
+                                'bg-green-100 text-green-700'
+                              }`}>
+                                {trader.verificationLevel.toUpperCase()}
+                              </Badge>
+                            </div>
+                            <div className="flex justify-between">
+                              <span className="text-gray-600">Response Time</span>
+                              <span className="text-green-600 font-semibold">{trader.responseTime}</span>
+                            </div>
+                            <div className="flex justify-between">
+                              <span className="text-gray-600">Success Rate</span>
+                              <span className="text-black">{trader.successRate}%</span>
+                            </div>
+                            <div className="flex justify-between">
+                              <span className="text-gray-600">Completed Trades</span>
+                              <span className="text-black">{trader.completedTrades}</span>
+                            </div>
+                          </div>
+
+                          <div className="pt-3 border-t border-gray-300">
+                            <p className="text-gray-600 text-xs mb-2">Specializations</p>
+                            <div className="flex flex-wrap gap-1">
+                              {trader.badges.slice(0, 3).map((badge, index) => (
+                                <Badge key={index} className="bg-yellow-100 text-yellow-700 text-xs">
+                                  {badge}
+                                </Badge>
+                              ))}
+                            </div>
+                          </div>
+
+                          <div className="pt-3 border-t border-gray-300">
+                            <div className="flex items-center gap-2 text-sm">
+                              <div className={`w-2 h-2 rounded-full ${Math.random() > 0.5 ? 'bg-green-500' : 'bg-gray-400'}`}></div>
+                              <span className="text-gray-600">
+                                {Math.random() > 0.5 ? 'Online now' : 'Last seen 2 hours ago'}
+                              </span>
+                            </div>
+                          </div>
+                        </div>
+                      ) : (
+                        <div className="text-gray-600">Trader not found</div>
+                      );
+                    })()}
+                  </CardContent>
+                </Card>
+
+                {/* Quick Actions */}
+                <div className="mt-4 space-y-2">
+                  <Button className="w-full bg-black text-white text-sm" size="sm">
+                    <Phone className="h-3 w-3 mr-2" />
+                    Request Call
+                  </Button>
+                  <Button variant="outline" className="w-full border-black text-black bg-white text-sm" size="sm">
+                    <Eye className="h-3 w-3 mr-2" />
+                    View Full Profile
+                  </Button>
+                  <Button variant="outline" className="w-full border-black text-black bg-white text-sm" size="sm">
+                    <AlertTriangle className="h-3 w-3 mr-2" />
+                    Report Trader
+                  </Button>
+                </div>
+              </div>
+
+              {/* Message Area */}
+              <div className="lg:col-span-2 flex flex-col">
+                {/* Chat History */}
+                <div className="flex-1 overflow-y-auto border border-gray-300 rounded-lg p-4 bg-gray-50 mb-4">
+                  <div className="space-y-4">
+                    {/* Previous Messages */}
+                    <div className="flex items-start gap-3">
+                      <Avatar className="h-8 w-8">
+                        <AvatarImage src={verifiedTraders.find(t => t.id === selectedTraderId)?.avatar} />
+                        <AvatarFallback>TR</AvatarFallback>
+                      </Avatar>
+                      <div className="flex-1">
+                        <div className="bg-white border border-gray-300 rounded-lg p-3 max-w-md">
+                          <p className="text-black text-sm">
+                            Hi! I saw your inquiry about wholesale Hermès bags. We have several models available with excellent wholesale pricing. What specific pieces are you looking for?
+                          </p>
+                        </div>
+                        <p className="text-gray-500 text-xs mt-1">Yesterday, 2:30 PM</p>
+                      </div>
+                    </div>
+
+                    <div className="flex items-start gap-3 justify-end">
+                      <div className="flex-1 flex justify-end">
+                        <div className="bg-black text-white rounded-lg p-3 max-w-md">
+                          <p className="text-white text-sm">
+                            I'm interested in Birkin and Kelly bags, preferably in Togo leather. Can you share your current inventory and pricing tiers?
+                          </p>
+                        </div>
+                      </div>
+                      <Avatar className="h-8 w-8">
+                        <AvatarFallback>You</AvatarFallback>
+                      </Avatar>
+                    </div>
+
+                    <div className="flex items-start gap-3">
+                      <Avatar className="h-8 w-8">
+                        <AvatarImage src={verifiedTraders.find(t => t.id === selectedTraderId)?.avatar} />
+                        <AvatarFallback>TR</AvatarFallback>
+                      </Avatar>
+                      <div className="flex-1">
+                        <div className="bg-white border border-gray-300 rounded-lg p-3 max-w-md">
+                          <p className="text-black text-sm">
+                            Great! I have 3 Birkin 30cm in Togo leather and 2 Kelly 28cm available. Wholesale pricing starts at $8,500 for verified buyers. I can send you detailed photos and authenticity certificates.
+                          </p>
+                          <div className="mt-2 pt-2 border-t border-gray-200">
+                            <div className="flex items-center gap-2">
+                              <Paperclip className="h-3 w-3 text-gray-500" />
+                              <span className="text-gray-600 text-xs">inventory_list.pdf (2.1 MB)</span>
+                            </div>
+                          </div>
+                        </div>
+                        <p className="text-gray-500 text-xs mt-1">Yesterday, 3:45 PM</p>
+                      </div>
+                    </div>
+
+                    <div className="flex items-start gap-3 justify-end">
+                      <div className="flex-1 flex justify-end">
+                        <div className="bg-black text-white rounded-lg p-3 max-w-md">
+                          <p className="text-white text-sm">
+                            Perfect! Please send the photos and certificates. Also, what are your payment terms and minimum order requirements?
+                          </p>
+                        </div>
+                      </div>
+                      <Avatar className="h-8 w-8">
+                        <AvatarFallback>You</AvatarFallback>
+                      </Avatar>
+                    </div>
+
+                    <div className="flex items-center justify-center">
+                      <div className="bg-gray-200 rounded-full px-3 py-1">
+                        <p className="text-gray-600 text-xs">Today</p>
+                      </div>
+                    </div>
+
+                    <div className="flex items-start gap-3">
+                      <Avatar className="h-8 w-8">
+                        <AvatarImage src={verifiedTraders.find(t => t.id === selectedTraderId)?.avatar} />
+                        <AvatarFallback>TR</AvatarFallback>
+                      </Avatar>
+                      <div className="flex-1">
+                        <div className="bg-white border border-gray-300 rounded-lg p-3 max-w-md">
+                          <p className="text-black text-sm">
+                            <span className="flex items-center gap-1">
+                              <div className="flex space-x-1">
+                                <div className="w-2 h-2 bg-gray-400 rounded-full animate-pulse"></div>
+                                <div className="w-2 h-2 bg-gray-400 rounded-full animate-pulse" style={{animationDelay: '0.1s'}}></div>
+                                <div className="w-2 h-2 bg-gray-400 rounded-full animate-pulse" style={{animationDelay: '0.2s'}}></div>
+                              </div>
+                              <span className="text-gray-500 text-xs ml-2">Typing...</span>
+                            </span>
+                          </p>
+                        </div>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+
+                {/* Message Composition */}
+                <div className="space-y-3">
+                  <div className="flex items-center gap-2 text-sm text-gray-600">
+                    <div className="w-2 h-2 bg-green-500 rounded-full"></div>
+                    <span>Trader is online and typically responds within {verifiedTraders.find(t => t.id === selectedTraderId)?.responseTime}</span>
+                  </div>
+                  
+                  <div className="border border-gray-300 rounded-lg p-3 bg-white">
+                    <textarea
+                      placeholder="Type your message..."
+                      className="w-full h-20 resize-none border-none outline-none text-black placeholder-gray-500 text-sm"
+                    />
+                    
+                    <div className="flex items-center justify-between pt-3 border-t border-gray-200 mt-2">
+                      <div className="flex items-center gap-2">
+                        <Button variant="ghost" size="sm" className="text-gray-600 p-1">
+                          <Paperclip className="h-4 w-4" />
+                        </Button>
+                        <Button variant="ghost" size="sm" className="text-gray-600 p-1">
+                          <Image className="h-4 w-4" />
+                        </Button>
+                        <Button variant="ghost" size="sm" className="text-gray-600 p-1">
+                          <Smile className="h-4 w-4" />
+                        </Button>
+                      </div>
+                      
+                      <div className="flex items-center gap-2">
+                        <span className="text-xs text-gray-500">Press Enter to send</span>
+                        <Button 
+                          size="sm" 
+                          className="bg-black text-white"
+                          onClick={() => {
+                            toast({
+                              title: "Message Sent",
+                              description: "Your message has been sent to the trader successfully.",
+                            });
+                          }}
+                        >
+                          <Send className="h-3 w-3 mr-1" />
+                          Send
+                        </Button>
+                      </div>
+                    </div>
+                  </div>
+
+                  {/* Quick Message Templates */}
+                  <div className="flex flex-wrap gap-2">
+                    <Button variant="outline" size="sm" className="text-xs border-gray-300 text-black bg-white">
+                      Request Pricing
+                    </Button>
+                    <Button variant="outline" size="sm" className="text-xs border-gray-300 text-black bg-white">
+                      Ask About Authenticity
+                    </Button>
+                    <Button variant="outline" size="sm" className="text-xs border-gray-300 text-black bg-white">
+                      Schedule Call
+                    </Button>
+                    <Button variant="outline" size="sm" className="text-xs border-gray-300 text-black bg-white">
+                      Request Samples
+                    </Button>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            {/* Modal Footer */}
+            <div className="flex justify-between items-center pt-4 border-t border-gray-300">
+              <div className="flex items-center gap-2 text-sm text-gray-600">
+                <Shield className="h-4 w-4" />
+                <span>All conversations are encrypted and monitored for quality assurance</span>
+              </div>
+              <div className="flex gap-3">
+                <Button
+                  variant="outline"
+                  onClick={() => setShowMessageTraderModal(false)}
+                  className="border-black text-black bg-white"
+                >
+                  Close Chat
+                </Button>
+                <Button
+                  className="bg-red-600 text-white"
+                  onClick={() => {
+                    toast({
+                      title: "Conversation Archived",
+                      description: "This conversation has been moved to your archived messages.",
+                    });
+                    setShowMessageTraderModal(false);
+                  }}
+                >
+                  <Archive className="h-4 w-4 mr-2" />
+                  Archive
                 </Button>
               </div>
             </div>
