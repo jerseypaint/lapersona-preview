@@ -315,6 +315,8 @@ export default function WholesaleOrdering() {
   const [selectedQuoteForApproval, setSelectedQuoteForApproval] = useState<any>(null);
   const [showCalculateQuoteModal, setShowCalculateQuoteModal] = useState(false);
   const [showAddTrackingModal, setShowAddTrackingModal] = useState(false);
+  const [showViewDetailsModal, setShowViewDetailsModal] = useState(false);
+  const [selectedShipmentDetails, setSelectedShipmentDetails] = useState<any>(null);
   
   // Trading marketplace states
   const [selectedTradeOffer, setSelectedTradeOffer] = useState<TradeOffer | null>(null);
@@ -2254,7 +2256,10 @@ export default function WholesaleOrdering() {
                     <div className="flex gap-3">
                       <Button 
                         className="bg-black text-white"
-                        onClick={() => {}}
+                        onClick={() => {
+                          setSelectedShipmentDetails(shipment);
+                          setShowViewDetailsModal(true);
+                        }}
                       >
                         <Eye className="h-4 w-4 mr-2" />
                         View Details
@@ -8406,6 +8411,395 @@ United States"
               >
                 <Truck className="h-4 w-4 mr-2" />
                 Add Tracking & Notify Customer
+              </Button>
+            </div>
+          </DialogContent>
+        </Dialog>
+      )}
+
+      {/* View Details Modal */}
+      {showViewDetailsModal && selectedShipmentDetails && (
+        <Dialog open={showViewDetailsModal} onOpenChange={setShowViewDetailsModal}>
+          <DialogContent className="bg-white border-black text-black max-w-6xl max-h-[90vh] overflow-y-auto">
+            <DialogHeader>
+              <DialogTitle className="flex items-center gap-3 text-black text-2xl">
+                <Package className="h-8 w-8 text-black" />
+                Shipment Details - {selectedShipmentDetails.orderNumber}
+              </DialogTitle>
+              <DialogDescription className="text-gray-600 text-lg">
+                Complete tracking information and shipment analysis for order {selectedShipmentDetails.orderNumber}
+              </DialogDescription>
+            </DialogHeader>
+            
+            <div className="grid grid-cols-1 lg:grid-cols-3 gap-6">
+              {/* Left Column - Shipment Overview */}
+              <div className="lg:col-span-2 space-y-6">
+                {/* Status & Timeline */}
+                <Card className="bg-white border-gray-300">
+                  <CardHeader>
+                    <div className="flex items-center justify-between">
+                      <CardTitle className="text-black flex items-center gap-2">
+                        <MapPin className="h-5 w-5" />
+                        Shipment Status & Timeline
+                      </CardTitle>
+                      <Badge className={`text-sm ${
+                        selectedShipmentDetails.status === 'delivered' ? 'bg-green-100 text-green-700' :
+                        selectedShipmentDetails.status === 'out-for-delivery' ? 'bg-blue-100 text-blue-700' :
+                        selectedShipmentDetails.status === 'in-transit' ? 'bg-yellow-100 text-yellow-700' :
+                        selectedShipmentDetails.status === 'delayed' ? 'bg-red-100 text-red-700' :
+                        'bg-gray-100 text-gray-700'
+                      }`}>
+                        {selectedShipmentDetails.status.replace('-', ' ').toUpperCase()}
+                      </Badge>
+                    </div>
+                  </CardHeader>
+                  <CardContent className="space-y-6">
+                    {/* Current Location */}
+                    <div className="p-4 bg-blue-50 rounded-lg border border-blue-200">
+                      <div className="flex items-center gap-3 mb-2">
+                        <div className="p-2 bg-blue-600 rounded-full">
+                          <MapPin className="h-4 w-4 text-white" />
+                        </div>
+                        <div>
+                          <h4 className="text-black font-semibold">Current Location</h4>
+                          <p className="text-blue-700 font-medium">{selectedShipmentDetails.currentLocation}</p>
+                        </div>
+                      </div>
+                      <p className="text-gray-600 text-sm ml-11">Last updated: {selectedShipmentDetails.lastUpdate}</p>
+                    </div>
+
+                    {/* Detailed Timeline */}
+                    <div>
+                      <h4 className="text-black font-semibold mb-4">Tracking Timeline</h4>
+                      <div className="space-y-4">
+                        {selectedShipmentDetails.timeline.map((event, index) => (
+                          <div key={index} className="flex items-start gap-4">
+                            <div className="flex flex-col items-center">
+                              <div className={`w-4 h-4 rounded-full ${
+                                event.completed ? 'bg-green-600' : 'bg-gray-300'
+                              }`} />
+                              {index < selectedShipmentDetails.timeline.length - 1 && (
+                                <div className={`w-0.5 h-12 ${
+                                  event.completed ? 'bg-green-600' : 'bg-gray-300'
+                                }`} />
+                              )}
+                            </div>
+                            <div className="flex-1 pb-4">
+                              <div className="flex items-center gap-2 mb-1">
+                                <p className={`font-semibold ${event.completed ? 'text-black' : 'text-gray-400'}`}>
+                                  {event.status}
+                                </p>
+                                {event.completed && (
+                                  <CheckCircle className="h-4 w-4 text-green-600" />
+                                )}
+                              </div>
+                              <p className={`text-sm ${event.completed ? 'text-gray-600' : 'text-gray-400'}`}>
+                                {event.location}
+                              </p>
+                              <p className={`text-xs ${event.completed ? 'text-gray-500' : 'text-gray-400'}`}>
+                                {event.time}
+                              </p>
+                            </div>
+                          </div>
+                        ))}
+                      </div>
+                    </div>
+                  </CardContent>
+                </Card>
+
+                {/* Package Information */}
+                <Card className="bg-white border-gray-300">
+                  <CardHeader>
+                    <CardTitle className="text-black flex items-center gap-2">
+                      <Package className="h-5 w-5" />
+                      Package Information
+                    </CardTitle>
+                  </CardHeader>
+                  <CardContent className="space-y-4">
+                    <div className="grid grid-cols-2 md:grid-cols-4 gap-4">
+                      <div className="p-3 bg-gray-50 rounded-lg text-center">
+                        <p className="text-gray-600 text-sm">Packages</p>
+                        <p className="text-black font-bold text-xl">{selectedShipmentDetails.packages}</p>
+                      </div>
+                      <div className="p-3 bg-gray-50 rounded-lg text-center">
+                        <p className="text-gray-600 text-sm">Weight</p>
+                        <p className="text-black font-bold text-xl">{selectedShipmentDetails.weight}</p>
+                      </div>
+                      <div className="p-3 bg-gray-50 rounded-lg text-center">
+                        <p className="text-gray-600 text-sm">Value</p>
+                        <p className="text-green-600 font-bold text-xl">${selectedShipmentDetails.value.toLocaleString()}</p>
+                      </div>
+                      <div className="p-3 bg-gray-50 rounded-lg text-center">
+                        <p className="text-gray-600 text-sm">Priority</p>
+                        <p className={`font-bold text-xl ${
+                          selectedShipmentDetails.priority === 'high' ? 'text-red-600' :
+                          selectedShipmentDetails.priority === 'medium' ? 'text-orange-600' :
+                          'text-gray-600'
+                        }`}>
+                          {selectedShipmentDetails.priority.toUpperCase()}
+                        </p>
+                      </div>
+                    </div>
+
+                    {/* Package Contents */}
+                    <div className="mt-6">
+                      <h4 className="text-black font-semibold mb-3">Package Contents</h4>
+                      <div className="border border-gray-300 rounded-lg overflow-hidden">
+                        <table className="w-full">
+                          <thead className="bg-gray-50">
+                            <tr>
+                              <th className="text-left p-3 text-black font-semibold">Item</th>
+                              <th className="text-left p-3 text-black font-semibold">SKU</th>
+                              <th className="text-left p-3 text-black font-semibold">Quantity</th>
+                              <th className="text-left p-3 text-black font-semibold">Value</th>
+                            </tr>
+                          </thead>
+                          <tbody>
+                            {[
+                              { item: "Chanel Classic Flap Bag Medium", sku: "CF-2024-BLK-M", qty: 2, value: 17600 },
+                              { item: "Gucci GG Marmont Shoulder Bag", sku: "GG-MAR-2024", qty: 3, value: 8940 },
+                              { item: "Louis Vuitton Neverfull MM", sku: "LV-NF-MM-2024", qty: 4, value: 8120 },
+                              { item: "Hermès Kelly 32 Epsom", sku: "HK-32-EP-2024", qty: 1, value: 10340 }
+                            ].map((item, index) => (
+                              <tr key={index} className="border-t border-gray-200">
+                                <td className="p-3 text-black">{item.item}</td>
+                                <td className="p-3 text-gray-600 text-sm">{item.sku}</td>
+                                <td className="p-3 text-black">{item.qty}</td>
+                                <td className="p-3 text-green-600 font-semibold">${item.value.toLocaleString()}</td>
+                              </tr>
+                            ))}
+                          </tbody>
+                        </table>
+                      </div>
+                    </div>
+                  </CardContent>
+                </Card>
+
+                {/* Carrier Information */}
+                <Card className="bg-white border-gray-300">
+                  <CardHeader>
+                    <CardTitle className="text-black flex items-center gap-2">
+                      <Truck className="h-5 w-5" />
+                      Carrier & Service Details
+                    </CardTitle>
+                  </CardHeader>
+                  <CardContent className="space-y-4">
+                    <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
+                      <div>
+                        <h4 className="text-black font-semibold mb-3">Carrier Information</h4>
+                        <div className="space-y-2">
+                          <div className="flex justify-between">
+                            <span className="text-gray-600">Carrier:</span>
+                            <span className="text-black font-semibold">{selectedShipmentDetails.carrier}</span>
+                          </div>
+                          <div className="flex justify-between">
+                            <span className="text-gray-600">Tracking Number:</span>
+                            <span className="text-black font-semibold">{selectedShipmentDetails.trackingNumber}</span>
+                          </div>
+                          <div className="flex justify-between">
+                            <span className="text-gray-600">Service Type:</span>
+                            <span className="text-black font-semibold">Express Delivery</span>
+                          </div>
+                          <div className="flex justify-between">
+                            <span className="text-gray-600">Insurance:</span>
+                            <span className="text-green-600 font-semibold">$450 Coverage</span>
+                          </div>
+                        </div>
+                      </div>
+                      <div>
+                        <h4 className="text-black font-semibold mb-3">Delivery Information</h4>
+                        <div className="space-y-2">
+                          <div className="flex justify-between">
+                            <span className="text-gray-600">Ship Date:</span>
+                            <span className="text-black font-semibold">{new Date(selectedShipmentDetails.shipDate).toLocaleDateString()}</span>
+                          </div>
+                          <div className="flex justify-between">
+                            <span className="text-gray-600">Est. Delivery:</span>
+                            <span className="text-black font-semibold">{new Date(selectedShipmentDetails.estimatedDelivery).toLocaleDateString()}</span>
+                          </div>
+                          <div className="flex justify-between">
+                            <span className="text-gray-600">Signature Required:</span>
+                            <span className="text-blue-600 font-semibold">Yes</span>
+                          </div>
+                          <div className="flex justify-between">
+                            <span className="text-gray-600">Delivery Window:</span>
+                            <span className="text-black font-semibold">9:00 AM - 5:00 PM</span>
+                          </div>
+                        </div>
+                      </div>
+                    </div>
+                  </CardContent>
+                </Card>
+              </div>
+
+              {/* Right Column - Quick Actions & Information */}
+              <div className="space-y-6">
+                {/* Quick Actions */}
+                <Card className="bg-green-50 border-green-300">
+                  <CardHeader>
+                    <CardTitle className="text-black flex items-center gap-2">
+                      <Zap className="h-5 w-5" />
+                      Quick Actions
+                    </CardTitle>
+                  </CardHeader>
+                  <CardContent className="space-y-3">
+                    <Button className="w-full bg-black text-white justify-start">
+                      <RefreshCw className="h-4 w-4 mr-2" />
+                      Update Status
+                    </Button>
+                    <Button variant="outline" className="w-full border-black text-black bg-white justify-start">
+                      <Mail className="h-4 w-4 mr-2" />
+                      Notify Customer
+                    </Button>
+                    <Button variant="outline" className="w-full border-black text-black bg-white justify-start">
+                      <ExternalLink className="h-4 w-4 mr-2" />
+                      Track on Carrier Site
+                    </Button>
+                    <Button variant="outline" className="w-full border-black text-black bg-white justify-start">
+                      <FileText className="h-4 w-4 mr-2" />
+                      Generate Report
+                    </Button>
+                    <Button variant="outline" className="w-full border-black text-black bg-white justify-start">
+                      <Download className="h-4 w-4 mr-2" />
+                      Download Labels
+                    </Button>
+                  </CardContent>
+                </Card>
+
+                {/* Customer Information */}
+                <Card className="bg-white border-gray-300">
+                  <CardHeader>
+                    <CardTitle className="text-black flex items-center gap-2">
+                      <User className="h-5 w-5" />
+                      Customer Details
+                    </CardTitle>
+                  </CardHeader>
+                  <CardContent className="space-y-3">
+                    <div>
+                      <Label className="text-gray-600 text-sm">Company</Label>
+                      <p className="text-black font-semibold">{selectedShipmentDetails.brand}</p>
+                    </div>
+                    <div>
+                      <Label className="text-gray-600 text-sm">Ship To</Label>
+                      <div className="text-black text-sm leading-relaxed">
+                        <p>{selectedShipmentDetails.destination}</p>
+                      </div>
+                    </div>
+                    <div>
+                      <Label className="text-gray-600 text-sm">Contact</Label>
+                      <div className="text-black text-sm">
+                        <p>orders@luxuryfashion.com</p>
+                        <p>+1 (555) 123-4567</p>
+                      </div>
+                    </div>
+                  </CardContent>
+                </Card>
+
+                {/* Shipment Analytics */}
+                <Card className="bg-blue-50 border-blue-300">
+                  <CardHeader>
+                    <CardTitle className="text-black flex items-center gap-2 text-sm">
+                      <BarChart3 className="h-4 w-4" />
+                      Shipment Analytics
+                    </CardTitle>
+                  </CardHeader>
+                  <CardContent>
+                    <div className="space-y-3 text-sm">
+                      <div className="flex justify-between">
+                        <span className="text-gray-600">Transit Time:</span>
+                        <span className="text-black font-semibold">
+                          {Math.ceil((new Date(selectedShipmentDetails.estimatedDelivery).getTime() - new Date(selectedShipmentDetails.shipDate).getTime()) / (1000 * 60 * 60 * 24))} days
+                        </span>
+                      </div>
+                      <div className="flex justify-between">
+                        <span className="text-gray-600">Distance:</span>
+                        <span className="text-black font-semibold">1,247 miles</span>
+                      </div>
+                      <div className="flex justify-between">
+                        <span className="text-gray-600">Shipping Cost:</span>
+                        <span className="text-green-600 font-semibold">$285</span>
+                      </div>
+                      <div className="flex justify-between">
+                        <span className="text-gray-600">On-Time Performance:</span>
+                        <span className="text-green-600 font-semibold">96%</span>
+                      </div>
+                      <div className="flex justify-between">
+                        <span className="text-gray-600">Delivery Score:</span>
+                        <span className="text-blue-600 font-semibold">4.8/5.0</span>
+                      </div>
+                    </div>
+                  </CardContent>
+                </Card>
+
+                {/* Special Instructions */}
+                <Card className="bg-gray-50 border-gray-300">
+                  <CardHeader>
+                    <CardTitle className="text-black flex items-center gap-2 text-sm">
+                      <AlertCircle className="h-4 w-4" />
+                      Special Instructions
+                    </CardTitle>
+                  </CardHeader>
+                  <CardContent>
+                    <div className="space-y-2 text-sm">
+                      <div className="flex items-center gap-2">
+                        <Shield className="h-3 w-3 text-blue-600" />
+                        <span className="text-black">High-value shipment</span>
+                      </div>
+                      <div className="flex items-center gap-2">
+                        <Clock className="h-3 w-3 text-orange-600" />
+                        <span className="text-black">Signature required</span>
+                      </div>
+                      <div className="flex items-center gap-2">
+                        <CheckCircle className="h-3 w-3 text-green-600" />
+                        <span className="text-black">Insured for full value</span>
+                      </div>
+                      <div className="flex items-center gap-2">
+                        <MapPin className="h-3 w-3 text-purple-600" />
+                        <span className="text-black">GPS tracking enabled</span>
+                      </div>
+                    </div>
+                  </CardContent>
+                </Card>
+              </div>
+            </div>
+
+            {/* Bottom Action Bar */}
+            <div className="flex gap-4 pt-6 border-t border-gray-300">
+              <Button
+                variant="outline"
+                onClick={() => setShowViewDetailsModal(false)}
+                className="border-black text-black bg-white"
+              >
+                Close
+              </Button>
+              <Button
+                variant="outline"
+                className="border-black text-black bg-white"
+                onClick={() => {}}
+              >
+                <Download className="h-4 w-4 mr-2" />
+                Export Details
+              </Button>
+              <Button
+                variant="outline"
+                className="border-black text-black bg-white"
+                onClick={() => {}}
+              >
+                <Mail className="h-4 w-4 mr-2" />
+                Email to Customer
+              </Button>
+              <Button
+                className="bg-black text-white flex-1"
+                onClick={() => {
+                  setShowViewDetailsModal(false);
+                  toast({
+                    title: "Customer Notified",
+                    description: "Detailed shipment information has been sent to the customer.",
+                  });
+                }}
+              >
+                <Bell className="h-4 w-4 mr-2" />
+                Send Update & Close
               </Button>
             </div>
           </DialogContent>
