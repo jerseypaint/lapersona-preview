@@ -368,12 +368,12 @@ export default function UltimateFashionPlatform() {
                   {/* Status Badge */}
                   <div className="absolute top-2 left-2">
                     {Math.random() > 0.7 ? (
-                      <Badge className="bg-red-500 text-white px-2 py-1 text-xs rounded flex items-center gap-1">
-                        <div className="w-2 h-2 bg-white rounded-full animate-pulse"></div>
+                      <Badge className="bg-white border border-black text-black px-2 py-1 text-xs rounded flex items-center gap-1">
+                        <div className="w-2 h-2 bg-black rounded-full"></div>
                         LIVE
                       </Badge>
                     ) : Math.random() > 0.5 ? (
-                      <Badge className="bg-orange-500 text-white px-2 py-1 text-xs rounded">
+                      <Badge className="bg-white border border-black text-black px-2 py-1 text-xs rounded">
                         TRENDING
                       </Badge>
                     ) : null}
@@ -381,7 +381,7 @@ export default function UltimateFashionPlatform() {
                   
                   {/* Earnings Indicator */}
                   <div className="absolute top-2 right-2">
-                    <Badge className="bg-green-500 text-white px-2 py-1 text-xs rounded font-bold">
+                    <Badge className="bg-white border border-black text-black px-2 py-1 text-xs rounded font-bold">
                       ${Math.floor(outfit.totalValue * 0.12)}
                     </Badge>
                   </div>
@@ -413,16 +413,16 @@ export default function UltimateFashionPlatform() {
                       {/* Earnings Display */}
                       <div className="flex items-center gap-3 mt-2">
                         <div className="flex items-center gap-1">
-                          <DollarSign className="w-3 h-3 text-green-500" />
-                          <span className="text-green-600 font-medium">${Math.floor(outfit.totalValue * 0.12)}</span>
+                          <DollarSign className="w-3 h-3 text-black" />
+                          <span className="text-black font-medium">${Math.floor(outfit.totalValue * 0.12)}</span>
                         </div>
                         <div className="flex items-center gap-1">
-                          <Eye className="w-3 h-3 text-blue-500" />
-                          <span className="text-blue-600">{(outfit.engagement.likes / 1000).toFixed(1)}K</span>
+                          <Eye className="w-3 h-3 text-black" />
+                          <span className="text-black">{(outfit.engagement.likes / 1000).toFixed(1)}K</span>
                         </div>
                         <div className="flex items-center gap-1">
-                          <Heart className="w-3 h-3 text-red-500" />
-                          <span className="text-red-600">{Math.floor(outfit.engagement.likes / 100)}</span>
+                          <Heart className="w-3 h-3 text-black" />
+                          <span className="text-black">{Math.floor(outfit.engagement.likes / 100)}</span>
                         </div>
                       </div>
                     </div>
@@ -495,7 +495,7 @@ export default function UltimateFashionPlatform() {
       </div>
 
       {/* Brand Partnership Dashboard */}
-      <div className="bg-white py-12 border-t border-gray-200">
+      <div className="bg-white py-12 border-t border-black">
         <div className="max-w-7xl mx-auto px-6">
           <div className="flex items-center justify-between mb-8">
             <div>
@@ -503,11 +503,11 @@ export default function UltimateFashionPlatform() {
               <p className="text-gray-600">Connect with 8,000+ brands • Average 16% commission</p>
             </div>
             <div className="flex items-center space-x-4">
-              <Button className="bg-black text-white hover:bg-gray-800 rounded-full px-6 py-2">
+              <Button className="bg-black text-white rounded-full px-6 py-2">
                 <Network className="w-4 h-4 mr-2" />
                 Connect
               </Button>
-              <Button className="bg-black text-white hover:bg-gray-800 rounded-full px-6 py-2">
+              <Button className="bg-black text-white rounded-full px-6 py-2">
                 <BarChart3 className="w-4 h-4 mr-2" />
                 Retail Media Network
               </Button>
