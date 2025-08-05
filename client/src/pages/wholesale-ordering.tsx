@@ -2991,13 +2991,13 @@ export default function WholesaleOrdering() {
       {/* Quote Modal */}
       {showQuoteModal && currentQuote && (
         <Dialog open={showQuoteModal} onOpenChange={setShowQuoteModal}>
-          <DialogContent className="bg-gray-900 border-gray-800 text-white max-w-2xl">
+          <DialogContent className="bg-white border-black text-black max-w-2xl">
             <DialogHeader>
-              <DialogTitle className="flex items-center gap-3">
-                <Calculator className="h-6 w-6 text-blue-400" />
+              <DialogTitle className="flex items-center gap-3 text-black">
+                <Calculator className="h-6 w-6 text-black" />
                 Wholesale Quote
               </DialogTitle>
-              <DialogDescription className="text-gray-400">
+              <DialogDescription className="text-gray-600">
                 Review your wholesale quote details before placing the order
               </DialogDescription>
             </DialogHeader>
@@ -3005,62 +3005,62 @@ export default function WholesaleOrdering() {
             <div className="space-y-6">
               <div className="grid grid-cols-2 gap-4">
                 <div>
-                  <p className="text-gray-400 text-sm">Quote ID</p>
-                  <p className="text-white font-semibold">{currentQuote.id}</p>
+                  <p className="text-gray-600 text-sm">Quote ID</p>
+                  <p className="text-black font-semibold">{currentQuote.id}</p>
                 </div>
                 <div>
-                  <p className="text-gray-400 text-sm">Valid Until</p>
-                  <p className="text-white font-semibold">
+                  <p className="text-gray-600 text-sm">Valid Until</p>
+                  <p className="text-black font-semibold">
                     {new Date(currentQuote.validUntil).toLocaleDateString()}
                   </p>
                 </div>
               </div>
 
               <div className="space-y-3">
-                <h4 className="text-white font-semibold">Items</h4>
+                <h4 className="text-black font-semibold">Items</h4>
                 {currentQuote.items.map((item, index) => (
-                  <div key={index} className="flex items-center justify-between p-3 bg-gray-800/50 rounded-lg">
+                  <div key={index} className="flex items-center justify-between p-3 bg-gray-50 rounded-lg">
                     <div>
-                      <p className="text-white font-medium">{item.productName}</p>
-                      <p className="text-gray-400 text-sm">Qty: {item.quantity}</p>
+                      <p className="text-black font-medium">{item.productName}</p>
+                      <p className="text-gray-600 text-sm">Qty: {item.quantity}</p>
                     </div>
-                    <div className="text-green-400 font-bold">
+                    <div className="text-green-600 font-bold">
                       ${item.totalPrice.toLocaleString()}
                     </div>
                   </div>
                 ))}
               </div>
 
-              <Separator className="border-gray-700" />
+              <Separator className="border-gray-300" />
 
               <div className="space-y-2">
                 <div className="flex justify-between">
-                  <span className="text-gray-400">Subtotal</span>
-                  <span className="text-white">${currentQuote.subtotal.toLocaleString()}</span>
+                  <span className="text-gray-600">Subtotal</span>
+                  <span className="text-black">${currentQuote.subtotal.toLocaleString()}</span>
                 </div>
                 <div className="flex justify-between">
-                  <span className="text-gray-400">Discount</span>
-                  <span className="text-green-400">-${currentQuote.discount.toLocaleString()}</span>
+                  <span className="text-gray-600">Discount</span>
+                  <span className="text-green-600">-${currentQuote.discount.toLocaleString()}</span>
                 </div>
                 <div className="flex justify-between">
-                  <span className="text-gray-400">Shipping</span>
-                  <span className="text-white">
+                  <span className="text-gray-600">Shipping</span>
+                  <span className="text-black">
                     {currentQuote.shipping === 0 ? 'FREE' : `$${currentQuote.shipping}`}
                   </span>
                 </div>
-                <Separator className="border-gray-700" />
+                <Separator className="border-gray-300" />
                 <div className="flex justify-between text-lg">
-                  <span className="text-white font-semibold">Total</span>
-                  <span className="text-green-400 font-bold">${currentQuote.total.toLocaleString()}</span>
+                  <span className="text-black font-semibold">Total</span>
+                  <span className="text-green-600 font-bold">${currentQuote.total.toLocaleString()}</span>
                 </div>
               </div>
 
               <div className="space-y-2">
-                <h4 className="text-white font-semibold">Terms & Conditions</h4>
-                <ul className="space-y-1 text-sm text-gray-400">
+                <h4 className="text-black font-semibold">Terms & Conditions</h4>
+                <ul className="space-y-1 text-sm text-gray-600">
                   {currentQuote.terms.map((term, index) => (
                     <li key={index} className="flex items-center">
-                      <CheckCircle className="h-3 w-3 mr-2 text-green-400 flex-shrink-0" />
+                      <CheckCircle className="h-3 w-3 mr-2 text-green-600 flex-shrink-0" />
                       {term}
                     </li>
                   ))}
@@ -3071,12 +3071,12 @@ export default function WholesaleOrdering() {
                 <Button
                   variant="outline"
                   onClick={() => setShowQuoteModal(false)}
-                  className="flex-1 border-gray-600 text-gray-300 bg-white"
+                  className="flex-1 border-black text-black bg-white"
                 >
                   Close
                 </Button>
                 <Button
-                  className="flex-1 bg-green-600 text-white"
+                  className="flex-1 bg-black text-white"
                   onClick={() => {
                     setShowQuoteModal(false);
                     setShowOrderModal(true);
@@ -3094,20 +3094,20 @@ export default function WholesaleOrdering() {
       {/* Trade Detail Modal */}
       {showTradeDetailModal && selectedTradeOffer && (
         <Dialog open={showTradeDetailModal} onOpenChange={setShowTradeDetailModal}>
-          <DialogContent className="bg-gray-900 border-gray-800 text-white max-w-4xl max-h-[80vh] overflow-y-auto">
+          <DialogContent className="bg-white border-black text-black max-w-4xl max-h-[80vh] overflow-y-auto">
             <DialogHeader>
-              <DialogTitle className="text-2xl font-bold flex items-center gap-3">
-                <Handshake className="h-6 w-6 text-purple-400" />
+              <DialogTitle className="text-2xl font-bold flex items-center gap-3 text-black">
+                <Handshake className="h-6 w-6 text-black" />
                 Trade Offer Details
               </DialogTitle>
-              <DialogDescription className="text-gray-400">
+              <DialogDescription className="text-gray-600">
                 Review complete trade offer information and trader verification
               </DialogDescription>
             </DialogHeader>
             
             <div className="space-y-6">
               {/* Trader Info */}
-              <Card className="bg-gray-800/50 border-gray-700">
+              <Card className="bg-gray-50 border-gray-300">
                 <CardContent className="p-6">
                   <div className="flex items-start gap-4">
                     <Avatar className="h-16 w-16">
@@ -3116,36 +3116,36 @@ export default function WholesaleOrdering() {
                     </Avatar>
                     <div className="flex-1">
                       <div className="flex items-center gap-3 mb-2">
-                        <h3 className="text-white font-bold text-lg">{selectedTradeOffer.offererName}</h3>
+                        <h3 className="text-black font-bold text-lg">{selectedTradeOffer.offererName}</h3>
                         {selectedTradeOffer.offererVerified && (
-                          <Badge className="bg-green-500/20 text-green-400">
+                          <Badge className="bg-green-100 text-green-700">
                             <Shield className="h-3 w-3 mr-1" />
                             Verified Trader
                           </Badge>
                         )}
-                        <Badge className="bg-blue-500/20 text-blue-400">
+                        <Badge className="bg-blue-100 text-blue-700">
                           {selectedTradeOffer.offererType === 'retail_store' ? 'Retail Store' : 'Verified User'}
                         </Badge>
                       </div>
                       <div className="grid grid-cols-2 md:grid-cols-4 gap-4 text-sm">
                         <div>
-                          <p className="text-gray-400">Rating</p>
+                          <p className="text-gray-600">Rating</p>
                           <div className="flex items-center gap-1">
-                            <Star className="h-4 w-4 text-yellow-400 fill-current" />
-                            <span className="text-white font-semibold">{selectedTradeOffer.offererRating}</span>
+                            <Star className="h-4 w-4 text-yellow-500 fill-current" />
+                            <span className="text-black font-semibold">{selectedTradeOffer.offererRating}</span>
                           </div>
                         </div>
                         <div>
-                          <p className="text-gray-400">Trade Score</p>
-                          <p className="text-blue-400 font-semibold">{selectedTradeOffer.tradeScore}/100</p>
+                          <p className="text-gray-600">Trade Score</p>
+                          <p className="text-blue-600 font-semibold">{selectedTradeOffer.tradeScore}/100</p>
                         </div>
                         <div>
-                          <p className="text-gray-400">Location</p>
-                          <p className="text-white">{selectedTradeOffer.location}</p>
+                          <p className="text-gray-600">Location</p>
+                          <p className="text-black">{selectedTradeOffer.location}</p>
                         </div>
                         <div>
-                          <p className="text-gray-400">Response Time</p>
-                          <p className="text-green-400">{verifiedTraders.find(t => t.id === selectedTradeOffer.offererId)?.responseTime}</p>
+                          <p className="text-gray-600">Response Time</p>
+                          <p className="text-green-600">{verifiedTraders.find(t => t.id === selectedTradeOffer.offererId)?.responseTime}</p>
                         </div>
                       </div>
                     </div>
@@ -3154,9 +3154,9 @@ export default function WholesaleOrdering() {
               </Card>
 
               {/* Product Details */}
-              <Card className="bg-gray-800/50 border-gray-700">
+              <Card className="bg-white border-gray-300">
                 <CardHeader>
-                  <CardTitle className="text-white">Product Information</CardTitle>
+                  <CardTitle className="text-black">Product Information</CardTitle>
                 </CardHeader>
                 <CardContent className="space-y-4">
                   <div className="flex gap-6">
@@ -3167,78 +3167,78 @@ export default function WholesaleOrdering() {
                     />
                     <div className="flex-1 space-y-3">
                       <div>
-                        <h3 className="text-white font-bold text-xl">{selectedTradeOffer.productName}</h3>
-                        <p className="text-gray-400">{selectedTradeOffer.brandName}</p>
+                        <h3 className="text-black font-bold text-xl">{selectedTradeOffer.productName}</h3>
+                        <p className="text-gray-600">{selectedTradeOffer.brandName}</p>
                         <p className="text-gray-500 text-sm">SKU: {selectedTradeOffer.sku}</p>
                       </div>
                       <div className="grid grid-cols-2 gap-4">
                         <div>
-                          <p className="text-gray-400 text-sm">Condition</p>
-                          <Badge className="bg-green-500/20 text-green-400 text-sm">
+                          <p className="text-gray-600 text-sm">Condition</p>
+                          <Badge className="bg-green-100 text-green-700 text-sm">
                             {selectedTradeOffer.condition.toUpperCase()}
                           </Badge>
                         </div>
                         <div>
-                          <p className="text-gray-400 text-sm">Quantity Available</p>
-                          <p className="text-white font-semibold">{selectedTradeOffer.quantity} units</p>
+                          <p className="text-gray-600 text-sm">Quantity Available</p>
+                          <p className="text-black font-semibold">{selectedTradeOffer.quantity} units</p>
                         </div>
                       </div>
                     </div>
                   </div>
                   
-                  <div className="bg-gray-700/30 rounded-lg p-4">
-                    <h4 className="text-white font-semibold mb-2">Trade Reason</h4>
-                    <p className="text-gray-300 text-sm">{selectedTradeOffer.description}</p>
+                  <div className="bg-gray-50 rounded-lg p-4">
+                    <h4 className="text-black font-semibold mb-2">Trade Reason</h4>
+                    <p className="text-gray-600 text-sm">{selectedTradeOffer.description}</p>
                   </div>
                 </CardContent>
               </Card>
 
               {/* Pricing & Terms */}
               <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
-                <Card className="bg-gray-800/50 border-gray-700">
+                <Card className="bg-gray-50 border-gray-300">
                   <CardHeader>
-                    <CardTitle className="text-white">Pricing</CardTitle>
+                    <CardTitle className="text-black">Pricing</CardTitle>
                   </CardHeader>
                   <CardContent className="space-y-4">
                     <div className="flex items-center justify-between">
-                      <span className="text-gray-400">Original Price</span>
-                      <span className="text-gray-400 line-through">${selectedTradeOffer.originalPrice}</span>
+                      <span className="text-gray-600">Original Price</span>
+                      <span className="text-gray-600 line-through">${selectedTradeOffer.originalPrice}</span>
                     </div>
                     <div className="flex items-center justify-between">
-                      <span className="text-gray-400">Offer Price</span>
-                      <span className="text-3xl font-bold text-green-400">${selectedTradeOffer.offerPrice}</span>
+                      <span className="text-gray-600">Offer Price</span>
+                      <span className="text-3xl font-bold text-green-600">${selectedTradeOffer.offerPrice}</span>
                     </div>
                     <div className="flex items-center justify-between">
-                      <span className="text-gray-400">Discount</span>
-                      <span className="text-green-400 font-semibold">{selectedTradeOffer.discount}% OFF</span>
+                      <span className="text-gray-600">Discount</span>
+                      <span className="text-green-600 font-semibold">{selectedTradeOffer.discount}% OFF</span>
                     </div>
                     <div className="flex items-center justify-between">
-                      <span className="text-gray-400">Total Value</span>
-                      <span className="text-white font-bold">${(selectedTradeOffer.offerPrice * selectedTradeOffer.quantity).toLocaleString()}</span>
+                      <span className="text-gray-600">Total Value</span>
+                      <span className="text-black font-bold">${(selectedTradeOffer.offerPrice * selectedTradeOffer.quantity).toLocaleString()}</span>
                     </div>
                   </CardContent>
                 </Card>
 
-                <Card className="bg-gray-800/50 border-gray-700">
+                <Card className="bg-gray-50 border-gray-300">
                   <CardHeader>
-                    <CardTitle className="text-white">Terms & Delivery</CardTitle>
+                    <CardTitle className="text-black">Terms & Delivery</CardTitle>
                   </CardHeader>
                   <CardContent className="space-y-4">
                     <div>
-                      <p className="text-gray-400 text-sm mb-2">Payment Terms</p>
+                      <p className="text-gray-600 text-sm mb-2">Payment Terms</p>
                       <div className="space-y-1">
                         {selectedTradeOffer.paymentTerms.map((term, index) => (
-                          <Badge key={index} className="bg-blue-500/20 text-blue-400 mr-2">
+                          <Badge key={index} className="bg-blue-100 text-blue-700 mr-2">
                             {term}
                           </Badge>
                         ))}
                       </div>
                     </div>
                     <div>
-                      <p className="text-gray-400 text-sm mb-2">Shipping Options</p>
+                      <p className="text-gray-600 text-sm mb-2">Shipping Options</p>
                       <div className="space-y-1">
                         {selectedTradeOffer.shippingOptions.map((option, index) => (
-                          <div key={index} className="text-gray-300 text-sm flex items-center gap-2">
+                          <div key={index} className="text-gray-600 text-sm flex items-center gap-2">
                             <Truck className="h-3 w-3" />
                             {option}
                           </div>
@@ -3246,8 +3246,8 @@ export default function WholesaleOrdering() {
                       </div>
                     </div>
                     <div>
-                      <p className="text-gray-400 text-sm">Expires</p>
-                      <p className="text-white">{new Date(selectedTradeOffer.expiresAt).toLocaleDateString()}</p>
+                      <p className="text-gray-600 text-sm">Expires</p>
+                      <p className="text-black">{new Date(selectedTradeOffer.expiresAt).toLocaleDateString()}</p>
                     </div>
                   </CardContent>
                 </Card>
@@ -3256,7 +3256,7 @@ export default function WholesaleOrdering() {
               {/* Action Buttons */}
               <div className="flex gap-4">
                 <Button 
-                  className="flex-1 bg-green-600 hover:bg-green-700"
+                  className="flex-1 bg-black text-white"
                   onClick={() => handleAcceptTradeOffer(selectedTradeOffer.id)}
                 >
                   <CheckCircle className="h-4 w-4 mr-2" />
@@ -3264,7 +3264,7 @@ export default function WholesaleOrdering() {
                 </Button>
                 <Button 
                   variant="outline" 
-                  className="border-gray-600"
+                  className="border-black text-black bg-white"
                   onClick={() => handleMessageTrader(selectedTradeOffer.offererId)}
                 >
                   <Mail className="h-4 w-4 mr-2" />
@@ -3272,7 +3272,7 @@ export default function WholesaleOrdering() {
                 </Button>
                 <Button 
                   variant="outline" 
-                  className="border-red-600 text-red-400 hover:bg-red-600 hover:text-white"
+                  className="border-red-600 text-red-600 bg-white"
                   onClick={() => handleRejectTradeOffer(selectedTradeOffer.id)}
                 >
                   <AlertCircle className="h-4 w-4 mr-2" />
