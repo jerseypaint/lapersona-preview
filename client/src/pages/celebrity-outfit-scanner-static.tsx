@@ -684,7 +684,7 @@ export default function INeedIt() {
         )}
 
         {/* LTK-Style Creator Revenue Dashboard */}
-        <div className="bg-gradient-to-r from-green-500 to-blue-600 text-white py-6">
+        <div className="bg-black text-white py-6">
           <div className="max-w-7xl mx-auto px-6">
             <div className="flex items-center justify-between">
               <div className="flex items-center space-x-6">
