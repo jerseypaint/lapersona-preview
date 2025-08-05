@@ -313,6 +313,7 @@ export default function WholesaleOrdering() {
   const [showExportQuotesModal, setShowExportQuotesModal] = useState(false);
   const [showApproveQuoteModal, setShowApproveQuoteModal] = useState(false);
   const [selectedQuoteForApproval, setSelectedQuoteForApproval] = useState<any>(null);
+  const [showCalculateQuoteModal, setShowCalculateQuoteModal] = useState(false);
   
   // Trading marketplace states
   const [selectedTradeOffer, setSelectedTradeOffer] = useState<TradeOffer | null>(null);
@@ -1807,7 +1808,10 @@ export default function WholesaleOrdering() {
                 </div>
 
                 <div className="flex gap-3">
-                  <Button className="bg-black text-white">
+                  <Button 
+                    className="bg-black text-white"
+                    onClick={() => setShowCalculateQuoteModal(true)}
+                  >
                     <Calculator className="h-4 w-4 mr-2" />
                     Calculate Quote
                   </Button>
@@ -2248,7 +2252,7 @@ export default function WholesaleOrdering() {
 
                     <div className="flex gap-3">
                       <Button 
-                        className="bg-black hover:bg-gray-800 text-white"
+                        className="bg-black text-white"
                         onClick={() => {}}
                       >
                         <Eye className="h-4 w-4 mr-2" />
@@ -2256,7 +2260,7 @@ export default function WholesaleOrdering() {
                       </Button>
                       <Button 
                         variant="outline"
-                        className="border-gray-300 text-black hover:bg-gray-50"
+                        className="border-gray-300 text-black bg-white"
                         onClick={() => {}}
                       >
                         <RefreshCw className="h-4 w-4 mr-2" />
@@ -2264,7 +2268,7 @@ export default function WholesaleOrdering() {
                       </Button>
                       <Button 
                         variant="outline"
-                        className="border-gray-300 text-black hover:bg-gray-50"
+                        className="border-gray-300 text-black bg-white"
                         onClick={() => {}}
                       >
                         <Mail className="h-4 w-4 mr-2" />
@@ -2272,7 +2276,7 @@ export default function WholesaleOrdering() {
                       </Button>
                       <Button 
                         variant="outline"
-                        className="border-gray-300 text-black hover:bg-gray-50"
+                        className="border-gray-300 text-black bg-white"
                         onClick={() => {}}
                       >
                         <ExternalLink className="h-4 w-4 mr-2" />
@@ -7482,6 +7486,458 @@ export default function WholesaleOrdering() {
                   Approve Quote & Notify Client
                 </Button>
               </div>
+            </div>
+          </DialogContent>
+        </Dialog>
+      )}
+
+      {/* Calculate Quote Modal */}
+      {showCalculateQuoteModal && (
+        <Dialog open={showCalculateQuoteModal} onOpenChange={setShowCalculateQuoteModal}>
+          <DialogContent className="bg-white border-black text-black max-w-6xl max-h-[90vh] overflow-y-auto">
+            <DialogHeader>
+              <DialogTitle className="flex items-center gap-3 text-black text-2xl">
+                <Calculator className="h-8 w-8 text-black" />
+                Advanced Quote Calculator
+              </DialogTitle>
+              <DialogDescription className="text-gray-600 text-lg">
+                Generate comprehensive wholesale quotes with real-time pricing, product selection, and professional documentation
+              </DialogDescription>
+            </DialogHeader>
+            
+            <div className="grid grid-cols-1 lg:grid-cols-3 gap-6">
+              {/* Left Column - Product Selection & Configuration */}
+              <div className="lg:col-span-2 space-y-6">
+                {/* Client Information */}
+                <Card className="bg-white border-gray-300">
+                  <CardHeader>
+                    <CardTitle className="text-black flex items-center gap-2">
+                      <User className="h-5 w-5" />
+                      Client Information
+                    </CardTitle>
+                  </CardHeader>
+                  <CardContent className="space-y-4">
+                    <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
+                      <div>
+                        <Label className="text-black font-semibold">Company Name</Label>
+                        <Input
+                          placeholder="Enter company name"
+                          className="bg-white border-black mt-1"
+                        />
+                      </div>
+                      <div>
+                        <Label className="text-black font-semibold">Contact Person</Label>
+                        <Input
+                          placeholder="Contact person name"
+                          className="bg-white border-black mt-1"
+                        />
+                      </div>
+                      <div>
+                        <Label className="text-black font-semibold">Email</Label>
+                        <Input
+                          type="email"
+                          placeholder="contact@company.com"
+                          className="bg-white border-black mt-1"
+                        />
+                      </div>
+                      <div>
+                        <Label className="text-black font-semibold">Phone</Label>
+                        <Input
+                          placeholder="+1 (555) 123-4567"
+                          className="bg-white border-black mt-1"
+                        />
+                      </div>
+                    </div>
+                  </CardContent>
+                </Card>
+
+                {/* Product Selection */}
+                <Card className="bg-white border-gray-300">
+                  <CardHeader>
+                    <CardTitle className="text-black flex items-center gap-2">
+                      <Package className="h-5 w-5" />
+                      Product Selection
+                    </CardTitle>
+                  </CardHeader>
+                  <CardContent className="space-y-4">
+                    <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
+                      <div>
+                        <Label className="text-black font-semibold">Product Category</Label>
+                        <Select>
+                          <SelectTrigger className="bg-white border-black mt-1">
+                            <SelectValue placeholder="Select category" />
+                          </SelectTrigger>
+                          <SelectContent className="bg-white border-black">
+                            <SelectItem value="luxury-handbags">Luxury Handbags</SelectItem>
+                            <SelectItem value="designer-clothing">Designer Clothing</SelectItem>
+                            <SelectItem value="luxury-shoes">Luxury Shoes</SelectItem>
+                            <SelectItem value="jewelry">Fine Jewelry</SelectItem>
+                            <SelectItem value="accessories">Fashion Accessories</SelectItem>
+                            <SelectItem value="watches">Luxury Watches</SelectItem>
+                            <SelectItem value="sunglasses">Designer Sunglasses</SelectItem>
+                            <SelectItem value="seasonal">Seasonal Collections</SelectItem>
+                          </SelectContent>
+                        </Select>
+                      </div>
+                      <div>
+                        <Label className="text-black font-semibold">Brand Tier</Label>
+                        <Select>
+                          <SelectTrigger className="bg-white border-black mt-1">
+                            <SelectValue placeholder="Select brand tier" />
+                          </SelectTrigger>
+                          <SelectContent className="bg-white border-black">
+                            <SelectItem value="ultra-luxury">Ultra Luxury (Hermès, Chanel)</SelectItem>
+                            <SelectItem value="luxury">Luxury (Gucci, Louis Vuitton)</SelectItem>
+                            <SelectItem value="premium">Premium (Coach, Kate Spade)</SelectItem>
+                            <SelectItem value="contemporary">Contemporary (Marc Jacobs)</SelectItem>
+                          </SelectContent>
+                        </Select>
+                      </div>
+                      <div>
+                        <Label className="text-black font-semibold">Season</Label>
+                        <Select>
+                          <SelectTrigger className="bg-white border-black mt-1">
+                            <SelectValue placeholder="Select season" />
+                          </SelectTrigger>
+                          <SelectContent className="bg-white border-black">
+                            <SelectItem value="spring-2024">Spring 2024</SelectItem>
+                            <SelectItem value="summer-2024">Summer 2024</SelectItem>
+                            <SelectItem value="fall-2024">Fall 2024</SelectItem>
+                            <SelectItem value="winter-2024">Winter 2024</SelectItem>
+                            <SelectItem value="pre-fall-2024">Pre-Fall 2024</SelectItem>
+                            <SelectItem value="resort-2025">Resort 2025</SelectItem>
+                          </SelectContent>
+                        </Select>
+                      </div>
+                    </div>
+
+                    {/* Selected Products Table */}
+                    <div className="mt-6">
+                      <div className="flex items-center justify-between mb-4">
+                        <h4 className="text-black font-semibold">Selected Products</h4>
+                        <Button className="bg-black text-white">
+                          <Plus className="h-4 w-4 mr-2" />
+                          Add Product
+                        </Button>
+                      </div>
+                      
+                      <div className="border border-gray-300 rounded-lg overflow-hidden">
+                        <table className="w-full">
+                          <thead className="bg-gray-50">
+                            <tr>
+                              <th className="text-left p-3 text-black font-semibold">Product</th>
+                              <th className="text-left p-3 text-black font-semibold">SKU</th>
+                              <th className="text-left p-3 text-black font-semibold">Retail Price</th>
+                              <th className="text-left p-3 text-black font-semibold">Qty</th>
+                              <th className="text-left p-3 text-black font-semibold">Wholesale Price</th>
+                              <th className="text-left p-3 text-black font-semibold">Total</th>
+                              <th className="text-left p-3 text-black font-semibold">Action</th>
+                            </tr>
+                          </thead>
+                          <tbody>
+                            {[
+                              {
+                                product: "Chanel Classic Flap Bag Medium",
+                                sku: "CF-2024-BLK-M",
+                                retailPrice: 8800,
+                                quantity: 5,
+                                wholesalePrice: 6160,
+                                total: 30800
+                              },
+                              {
+                                product: "Gucci GG Marmont Shoulder Bag",
+                                sku: "GG-MAR-2024",
+                                retailPrice: 2980,
+                                quantity: 8,
+                                wholesalePrice: 2086,
+                                total: 16688
+                              },
+                              {
+                                product: "Louis Vuitton Neverfull MM",
+                                sku: "LV-NF-MM-2024",
+                                retailPrice: 2030,
+                                quantity: 10,
+                                wholesalePrice: 1421,
+                                total: 14210
+                              }
+                            ].map((item, index) => (
+                              <tr key={index} className="border-t border-gray-200">
+                                <td className="p-3 text-black">{item.product}</td>
+                                <td className="p-3 text-gray-600 text-sm">{item.sku}</td>
+                                <td className="p-3 text-black">${item.retailPrice.toLocaleString()}</td>
+                                <td className="p-3">
+                                  <Input
+                                    type="number"
+                                    defaultValue={item.quantity}
+                                    className="w-20 bg-white border-gray-300"
+                                    min="1"
+                                  />
+                                </td>
+                                <td className="p-3 text-green-600 font-semibold">${item.wholesalePrice.toLocaleString()}</td>
+                                <td className="p-3 text-green-600 font-bold">${item.total.toLocaleString()}</td>
+                                <td className="p-3">
+                                  <Button variant="outline" size="sm" className="border-red-300 text-red-600 bg-white">
+                                    <X className="h-4 w-4" />
+                                  </Button>
+                                </td>
+                              </tr>
+                            ))}
+                          </tbody>
+                        </table>
+                      </div>
+                    </div>
+                  </CardContent>
+                </Card>
+
+                {/* Pricing Configuration */}
+                <Card className="bg-white border-gray-300">
+                  <CardHeader>
+                    <CardTitle className="text-black flex items-center gap-2">
+                      <DollarSign className="h-5 w-5" />
+                      Pricing Configuration
+                    </CardTitle>
+                  </CardHeader>
+                  <CardContent className="space-y-4">
+                    <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
+                      <div>
+                        <Label className="text-black font-semibold">Base Discount %</Label>
+                        <Input
+                          type="number"
+                          defaultValue="30"
+                          className="bg-white border-black mt-1"
+                          min="0"
+                          max="50"
+                        />
+                      </div>
+                      <div>
+                        <Label className="text-black font-semibold">Volume Discount %</Label>
+                        <Input
+                          type="number"
+                          defaultValue="5"
+                          className="bg-white border-black mt-1"
+                          min="0"
+                          max="15"
+                        />
+                      </div>
+                      <div>
+                        <Label className="text-black font-semibold">Loyalty Bonus %</Label>
+                        <Input
+                          type="number"
+                          defaultValue="2"
+                          className="bg-white border-black mt-1"
+                          min="0"
+                          max="10"
+                        />
+                      </div>
+                    </div>
+
+                    <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
+                      <div>
+                        <Label className="text-black font-semibold">Payment Terms</Label>
+                        <Select>
+                          <SelectTrigger className="bg-white border-black mt-1">
+                            <SelectValue placeholder="Select payment terms" />
+                          </SelectTrigger>
+                          <SelectContent className="bg-white border-black">
+                            <SelectItem value="net15">Net 15 Days</SelectItem>
+                            <SelectItem value="net30">Net 30 Days</SelectItem>
+                            <SelectItem value="net45">Net 45 Days</SelectItem>
+                            <SelectItem value="cod">Cash on Delivery</SelectItem>
+                            <SelectItem value="prepaid">50% Prepaid</SelectItem>
+                          </SelectContent>
+                        </Select>
+                      </div>
+                      <div>
+                        <Label className="text-black font-semibold">Shipping Method</Label>
+                        <Select>
+                          <SelectTrigger className="bg-white border-black mt-1">
+                            <SelectValue placeholder="Select shipping" />
+                          </SelectTrigger>
+                          <SelectContent className="bg-white border-black">
+                            <SelectItem value="standard">Standard Shipping</SelectItem>
+                            <SelectItem value="expedited">Expedited Shipping</SelectItem>
+                            <SelectItem value="overnight">Overnight Delivery</SelectItem>
+                            <SelectItem value="freight">Freight Shipping</SelectItem>
+                            <SelectItem value="white-glove">White Glove Service</SelectItem>
+                          </SelectContent>
+                        </Select>
+                      </div>
+                    </div>
+
+                    <div>
+                      <Label className="text-black font-semibold">Special Terms & Conditions</Label>
+                      <textarea
+                        placeholder="Add any special terms, conditions, or notes for this quote..."
+                        className="w-full p-3 border border-black rounded-lg bg-white text-black mt-1 min-h-[80px]"
+                      />
+                    </div>
+                  </CardContent>
+                </Card>
+              </div>
+
+              {/* Right Column - Live Quote Summary */}
+              <div className="space-y-6">
+                {/* Quote Summary */}
+                <Card className="bg-green-50 border-green-300 sticky top-0">
+                  <CardHeader>
+                    <CardTitle className="text-black flex items-center gap-2">
+                      <FileText className="h-5 w-5" />
+                      Quote Summary
+                    </CardTitle>
+                  </CardHeader>
+                  <CardContent className="space-y-4">
+                    <div className="space-y-3">
+                      <div className="flex justify-between">
+                        <span className="text-gray-600">Subtotal (23 items)</span>
+                        <span className="text-black font-semibold">$61,698</span>
+                      </div>
+                      <div className="flex justify-between">
+                        <span className="text-gray-600">Base Discount (30%)</span>
+                        <span className="text-green-600">-$18,509</span>
+                      </div>
+                      <div className="flex justify-between">
+                        <span className="text-gray-600">Volume Discount (5%)</span>
+                        <span className="text-green-600">-$3,085</span>
+                      </div>
+                      <div className="flex justify-between">
+                        <span className="text-gray-600">Loyalty Bonus (2%)</span>
+                        <span className="text-green-600">-$1,234</span>
+                      </div>
+                      <Separator className="border-gray-300" />
+                      <div className="flex justify-between">
+                        <span className="text-gray-600">Shipping & Handling</span>
+                        <span className="text-black">$850</span>
+                      </div>
+                      <div className="flex justify-between">
+                        <span className="text-gray-600">Processing Fee</span>
+                        <span className="text-black">$500</span>
+                      </div>
+                      <div className="flex justify-between">
+                        <span className="text-gray-600">Insurance</span>
+                        <span className="text-black">$395</span>
+                      </div>
+                      <Separator className="border-gray-300" />
+                      <div className="flex justify-between text-xl">
+                        <span className="text-black font-bold">Total Quote</span>
+                        <span className="text-green-600 font-bold">$40,615</span>
+                      </div>
+                      <div className="text-center">
+                        <Badge className="bg-green-100 text-green-700 text-sm">
+                          You Save: $21,083 (34.2%)
+                        </Badge>
+                      </div>
+                    </div>
+
+                    <div className="pt-4 space-y-3">
+                      <div className="text-center">
+                        <p className="text-sm text-gray-600">Quote Valid Until</p>
+                        <p className="text-black font-semibold">{new Date(Date.now() + 30*24*60*60*1000).toLocaleDateString()}</p>
+                      </div>
+                      
+                      <div className="space-y-2">
+                        <h4 className="text-black font-semibold text-sm">Quick Stats:</h4>
+                        <div className="grid grid-cols-2 gap-2 text-sm">
+                          <div className="text-center p-2 bg-white rounded border">
+                            <p className="text-gray-600">Avg. Discount</p>
+                            <p className="text-black font-bold">32.1%</p>
+                          </div>
+                          <div className="text-center p-2 bg-white rounded border">
+                            <p className="text-gray-600">Est. Margin</p>
+                            <p className="text-green-600 font-bold">18.5%</p>
+                          </div>
+                        </div>
+                      </div>
+                    </div>
+                  </CardContent>
+                </Card>
+
+                {/* Quote Actions */}
+                <Card className="bg-white border-gray-300">
+                  <CardHeader>
+                    <CardTitle className="text-black flex items-center gap-2">
+                      <Zap className="h-5 w-5" />
+                      Quote Actions
+                    </CardTitle>
+                  </CardHeader>
+                  <CardContent className="space-y-3">
+                    <Button className="w-full bg-green-600 text-white">
+                      <CheckCircle className="h-4 w-4 mr-2" />
+                      Generate Professional Quote
+                    </Button>
+                    <Button variant="outline" className="w-full border-black text-black bg-white">
+                      <Mail className="h-4 w-4 mr-2" />
+                      Email Quote to Client
+                    </Button>
+                    <Button variant="outline" className="w-full border-black text-black bg-white">
+                      <Download className="h-4 w-4 mr-2" />
+                      Export as PDF
+                    </Button>
+                    <Button variant="outline" className="w-full border-black text-black bg-white">
+                      <Save className="h-4 w-4 mr-2" />
+                      Save as Template
+                    </Button>
+                  </CardContent>
+                </Card>
+
+                {/* Recent Templates */}
+                <Card className="bg-gray-50 border-gray-300">
+                  <CardHeader>
+                    <CardTitle className="text-black flex items-center gap-2 text-sm">
+                      <Clock className="h-4 w-4" />
+                      Recent Templates
+                    </CardTitle>
+                  </CardHeader>
+                  <CardContent className="space-y-2">
+                    {[
+                      "Luxury Handbag Collection",
+                      "Designer Shoes Bundle",
+                      "Premium Accessories Set"
+                    ].map((template, index) => (
+                      <Button
+                        key={index}
+                        variant="ghost"
+                        className="w-full justify-start text-left text-black p-2 h-auto"
+                        onClick={() => {}}
+                      >
+                        <FileText className="h-4 w-4 mr-2 flex-shrink-0" />
+                        <span className="text-sm">{template}</span>
+                      </Button>
+                    ))}
+                  </CardContent>
+                </Card>
+              </div>
+            </div>
+
+            {/* Bottom Action Bar */}
+            <div className="flex gap-4 pt-6 border-t border-gray-300">
+              <Button
+                variant="outline"
+                onClick={() => setShowCalculateQuoteModal(false)}
+                className="border-black text-black bg-white"
+              >
+                Cancel
+              </Button>
+              <Button
+                variant="outline"
+                className="border-black text-black bg-white"
+                onClick={() => {}}
+              >
+                <Eye className="h-4 w-4 mr-2" />
+                Preview Quote
+              </Button>
+              <Button
+                className="bg-black text-white flex-1"
+                onClick={() => {
+                  setShowCalculateQuoteModal(false);
+                  toast({
+                    title: "Quote Generated Successfully",
+                    description: "Professional wholesale quote has been generated and is ready to send.",
+                  });
+                }}
+              >
+                <Calculator className="h-4 w-4 mr-2" />
+                Generate Final Quote
+              </Button>
             </div>
           </DialogContent>
         </Dialog>
