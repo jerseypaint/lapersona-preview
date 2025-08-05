@@ -1038,8 +1038,8 @@ export default function LiveStreams() {
     return (
       <Card 
         className={`group overflow-hidden cursor-pointer transition-all duration-500 transform ${
-          isHovered ? 'scale-105 shadow-2xl border-red-500' : 'hover:shadow-lg border-gray-200'
-        } bg-gradient-to-br from-white to-gray-50 border-2`}
+          isHovered ? 'scale-105 shadow-2xl border-black' : 'hover:shadow-lg border-gray-200'
+        } bg-white border-2`}
         onMouseEnter={() => {
           setIsHovered(true);
           setTimeout(() => setShowPreview(true), 500);
@@ -1051,8 +1051,8 @@ export default function LiveStreams() {
         onClick={() => handleJoinStream(stream)}
       >
         {/* Thumbnail with overlay */}
-        <div className="relative aspect-video bg-gradient-to-br from-black via-red-900 to-purple-900">
-          <div className="absolute inset-0 bg-gradient-to-t from-black/80 via-transparent to-transparent" />
+        <div className="relative aspect-video bg-gray-200">
+          <div className="absolute inset-0 bg-gradient-to-t from-gray-500/50 via-transparent to-transparent" />
           
           {/* Status badges */}
           <div className="absolute top-3 left-3 flex gap-2">
@@ -1091,7 +1091,7 @@ export default function LiveStreams() {
 
           {/* Play button overlay */}
           <div className="absolute inset-0 flex items-center justify-center">
-            <div className={`bg-red-600 rounded-full p-4 transform transition-all duration-300 ${
+            <div className={`bg-black rounded-full p-4 transform transition-all duration-300 ${
               isHovered ? 'scale-110' : 'scale-100'
             }`}>
               <Play className="w-8 h-8 text-white fill-current" />
@@ -1172,16 +1172,16 @@ export default function LiveStreams() {
           {/* Metrics */}
           <div className="grid grid-cols-3 gap-3 mb-4 text-center">
             <div>
-              <div className="text-lg font-bold text-red-500">{getViewerCount(stream.viewers.current)}</div>
-              <div className="text-xs text-gray-500">Watching</div>
+              <div className="text-lg font-bold text-black">{getViewerCount(stream.viewers.current)}</div>
+              <div className="text-xs text-gray-600">Watching</div>
             </div>
             <div>
-              <div className="text-lg font-bold text-green-500">{stream.viewers.engagement.toFixed(1)}%</div>
-              <div className="text-xs text-gray-500">Engagement</div>
+              <div className="text-lg font-bold text-black">{stream.viewers.engagement.toFixed(1)}%</div>
+              <div className="text-xs text-gray-600">Engagement</div>
             </div>
             <div>
-              <div className="text-lg font-bold text-blue-500">{getViewerCount(stream.streamer.followers)}</div>
-              <div className="text-xs text-gray-500">Followers</div>
+              <div className="text-lg font-bold text-black">{getViewerCount(stream.streamer.followers)}</div>
+              <div className="text-xs text-gray-600">Followers</div>
             </div>
           </div>
 
@@ -1300,60 +1300,60 @@ export default function LiveStreams() {
   };
 
   return (
-    <div className="min-h-screen bg-black text-white">
+    <div className="min-h-screen bg-white text-black">
       <div className="container mx-auto px-4 py-8">
         <div className="max-w-7xl mx-auto">
           
           {/* Enhanced Header */}
           <div className="text-center mb-8">
             <div className="flex items-center justify-center gap-4 mb-6">
-              <Radio className="h-16 w-16 text-red-500 animate-pulse" />
-              <h1 className="text-6xl font-bold bg-gradient-to-r from-red-400 via-pink-400 to-purple-400 bg-clip-text text-transparent">
+              <Radio className="h-16 w-16 text-black animate-pulse" />
+              <h1 className="text-6xl font-bold text-black">
                 Live Fashion Streams
               </h1>
-              <Camera className="h-16 w-16 text-pink-500 animate-bounce" />
+              <Camera className="h-16 w-16 text-black animate-bounce" />
             </div>
             
-            <p className="text-xl text-gray-300 max-w-4xl mx-auto mb-8 leading-relaxed">
+            <p className="text-xl text-gray-600 max-w-4xl mx-auto mb-8 leading-relaxed">
               Experience fashion like never before with live streaming from top designers, celebrities, and style experts. 
               Join exclusive shows, shop in real-time, and connect with the global fashion community.
             </p>
 
             {/* Real-time analytics */}
-            <Card className="bg-gradient-to-r from-red-900/50 to-purple-900/50 border-2 border-red-400 mb-8">
+            <Card className="bg-white border-2 border-gray-200 mb-8">
               <CardContent className="p-4">
                 <div className="grid grid-cols-2 md:grid-cols-4 lg:grid-cols-8 gap-4 text-center">
                   <div>
-                    <div className="text-2xl font-bold text-red-400">{getViewerCount(realTimeAnalytics.totalViewers)}</div>
-                    <div className="text-xs text-gray-300">Total Viewers</div>
+                    <div className="text-2xl font-bold text-black">{getViewerCount(realTimeAnalytics.totalViewers)}</div>
+                    <div className="text-xs text-gray-600">Total Viewers</div>
                   </div>
                   <div>
-                    <div className="text-2xl font-bold text-green-400">{realTimeAnalytics.liveStreams.toLocaleString()}</div>
-                    <div className="text-xs text-gray-300">Live Now</div>
+                    <div className="text-2xl font-bold text-black">{realTimeAnalytics.liveStreams.toLocaleString()}</div>
+                    <div className="text-xs text-gray-600">Live Now</div>
                   </div>
                   <div>
-                    <div className="text-2xl font-bold text-purple-400">${(realTimeAnalytics.totalRevenue / 1000).toFixed(0)}K</div>
-                    <div className="text-xs text-gray-300">Revenue Today</div>
+                    <div className="text-2xl font-bold text-black">${(realTimeAnalytics.totalRevenue / 1000).toFixed(0)}K</div>
+                    <div className="text-xs text-gray-600">Revenue Today</div>
                   </div>
                   <div>
-                    <div className="text-2xl font-bold text-blue-400">{realTimeAnalytics.avgEngagement.toFixed(1)}%</div>
-                    <div className="text-xs text-gray-300">Avg Engagement</div>
+                    <div className="text-2xl font-bold text-black">{realTimeAnalytics.avgEngagement.toFixed(1)}%</div>
+                    <div className="text-xs text-gray-600">Avg Engagement</div>
                   </div>
                   <div>
-                    <div className="text-2xl font-bold text-yellow-400">{realTimeAnalytics.newStreamers}</div>
-                    <div className="text-xs text-gray-300">New Streamers</div>
+                    <div className="text-2xl font-bold text-black">{realTimeAnalytics.newStreamers}</div>
+                    <div className="text-xs text-gray-600">New Streamers</div>
                   </div>
                   <div>
-                    <div className="text-2xl font-bold text-orange-400">{(realTimeAnalytics.premiumSubscribers / 1000).toFixed(0)}K</div>
-                    <div className="text-xs text-gray-300">Premium Subs</div>
+                    <div className="text-2xl font-bold text-black">{(realTimeAnalytics.premiumSubscribers / 1000).toFixed(0)}K</div>
+                    <div className="text-xs text-gray-600">Premium Subs</div>
                   </div>
                   <div>
-                    <div className="text-2xl font-bold text-pink-400">{realTimeAnalytics.dailyGrowth.toFixed(1)}%</div>
-                    <div className="text-xs text-gray-300">Daily Growth</div>
+                    <div className="text-2xl font-bold text-black">{realTimeAnalytics.dailyGrowth.toFixed(1)}%</div>
+                    <div className="text-xs text-gray-600">Daily Growth</div>
                   </div>
                   <div>
-                    <div className="text-2xl font-bold text-cyan-400">🔴 LIVE</div>
-                    <div className="text-xs text-gray-300">Status</div>
+                    <div className="text-2xl font-bold text-black">🔴 LIVE</div>
+                    <div className="text-xs text-gray-600">Status</div>
                   </div>
                 </div>
               </CardContent>
@@ -1361,20 +1361,20 @@ export default function LiveStreams() {
 
             {/* Featured live event */}
             {liveEvents.length > 0 && (
-              <Card className="bg-gradient-to-r from-purple-900/50 to-pink-900/50 border-2 border-purple-400 mb-8">
+              <Card className="bg-white border-2 border-gray-200 mb-8">
                 <CardContent className="p-4">
                   <div className="flex items-center justify-center space-x-6">
-                    <div className="flex items-center text-purple-400">
+                    <div className="flex items-center text-black">
                       <Crown className="w-5 h-5 mr-2 animate-pulse" />
                       <span className="font-bold">FEATURED EVENT</span>
                     </div>
                     <div className="text-center">
-                      <div className="font-bold text-white">{liveEvents[0].title}</div>
-                      <div className="text-sm text-gray-300">{liveEvents[0].participants.toLocaleString()} participants • Starting soon</div>
+                      <div className="font-bold text-black">{liveEvents[0].title}</div>
+                      <div className="text-sm text-gray-600">{liveEvents[0].participants.toLocaleString()} participants • Starting soon</div>
                     </div>
                     <div className="flex space-x-2">
                       <Button 
-                        className="bg-purple-600 hover:bg-purple-700"
+                        className="bg-black hover:bg-gray-800 text-white"
                         onClick={() => window.open(liveEvents[0].streamUrl, '_blank')}
                       >
                         <Star className="w-4 h-4 mr-2" />
@@ -1382,7 +1382,7 @@ export default function LiveStreams() {
                       </Button>
                       <Button 
                         variant="outline"
-                        className="border-purple-400 text-purple-400"
+                        className="border-black text-black hover:bg-gray-50"
                         onClick={() => toast({ title: "Notification set!", description: "You'll be notified when the event starts" })}
                       >
                         <Bell className="w-4 h-4 mr-2" />
@@ -1395,36 +1395,36 @@ export default function LiveStreams() {
             )}
 
             {/* User status */}
-            <Card className="bg-gray-800/50 border-2 border-green-400 mb-8">
+            <Card className="bg-white border-2 border-gray-200 mb-8">
               <CardContent className="p-4">
                 <div className="flex items-center justify-between">
                   <div className="flex items-center space-x-4">
                     <div className="text-3xl">{userProfile.avatar}</div>
                     <div className="text-left">
-                      <div className="font-bold text-white">{userProfile.username}</div>
-                      <div className="text-sm text-gray-300">{userProfile.tier.charAt(0).toUpperCase() + userProfile.tier.slice(1)} Member • {userProfile.totalWatchTime}h watched</div>
+                      <div className="font-bold text-black">{userProfile.username}</div>
+                      <div className="text-sm text-gray-600">{userProfile.tier.charAt(0).toUpperCase() + userProfile.tier.slice(1)} Member • {userProfile.totalWatchTime}h watched</div>
                     </div>
                   </div>
                   <div className="grid grid-cols-4 gap-4 text-center">
                     <div>
-                      <div className="text-lg font-bold text-blue-400">{userProfile.following.length}</div>
-                      <div className="text-xs text-gray-300">Following</div>
+                      <div className="text-lg font-bold text-black">{userProfile.following.length}</div>
+                      <div className="text-xs text-gray-600">Following</div>
                     </div>
                     <div>
-                      <div className="text-lg font-bold text-purple-400">{userProfile.subscriptions.length}</div>
-                      <div className="text-xs text-gray-300">Subscriptions</div>
+                      <div className="text-lg font-bold text-black">{userProfile.subscriptions.length}</div>
+                      <div className="text-xs text-gray-600">Subscriptions</div>
                     </div>
                     <div>
-                      <div className="text-lg font-bold text-green-400">${userProfile.donationsGiven}</div>
-                      <div className="text-xs text-gray-300">Donated</div>
+                      <div className="text-lg font-bold text-black">${userProfile.donationsGiven}</div>
+                      <div className="text-xs text-gray-600">Donated</div>
                     </div>
                     <div>
-                      <div className="text-lg font-bold text-yellow-400">{userProfile.reputation}</div>
-                      <div className="text-xs text-gray-300">Reputation</div>
+                      <div className="text-lg font-bold text-black">{userProfile.reputation}</div>
+                      <div className="text-xs text-gray-600">Reputation</div>
                     </div>
                   </div>
                   <Button 
-                    className="bg-red-600 hover:bg-red-700"
+                    className="bg-black hover:bg-gray-800 text-white"
                     onClick={() => setShowCreateStreamModal(true)}
                   >
                     <Radio className="w-4 h-4 mr-2" />
@@ -1438,28 +1438,28 @@ export default function LiveStreams() {
           {/* Enhanced Navigation */}
           <Tabs value={activeTab} onValueChange={setActiveTab} className="space-y-6">
             <div className="flex items-center justify-between">
-              <TabsList className="grid w-full max-w-4xl grid-cols-6 bg-gray-800 border-2 border-red-400">
-                <TabsTrigger value="live-now" className="text-white data-[state=active]:bg-red-600 data-[state=active]:text-white">
+              <TabsList className="grid w-full max-w-4xl grid-cols-6 bg-white border-2 border-gray-200">
+                <TabsTrigger value="live-now" className="text-gray-600 data-[state=active]:bg-black data-[state=active]:text-white">
                   <Radio className="h-4 w-4 mr-2" />
                   Live Now
                 </TabsTrigger>
-                <TabsTrigger value="trending" className="text-white data-[state=active]:bg-red-600 data-[state=active]:text-white">
+                <TabsTrigger value="trending" className="text-gray-600 data-[state=active]:bg-black data-[state=active]:text-white">
                   <TrendingUp className="h-4 w-4 mr-2" />
                   Trending
                 </TabsTrigger>
-                <TabsTrigger value="following" className="text-white data-[state=active]:bg-red-600 data-[state=active]:text-white">
+                <TabsTrigger value="following" className="text-gray-600 data-[state=active]:bg-black data-[state=active]:text-white">
                   <Users className="h-4 w-4 mr-2" />
                   Following
                 </TabsTrigger>
-                <TabsTrigger value="premium" className="text-white data-[state=active]:bg-red-600 data-[state=active]:text-white">
+                <TabsTrigger value="premium" className="text-gray-600 data-[state=active]:bg-black data-[state=active]:text-white">
                   <Crown className="h-4 w-4 mr-2" />
                   Premium
                 </TabsTrigger>
-                <TabsTrigger value="categories" className="text-white data-[state=active]:bg-red-600 data-[state=active]:text-white">
+                <TabsTrigger value="categories" className="text-gray-600 data-[state=active]:bg-black data-[state=active]:text-white">
                   <Grid className="h-4 w-4 mr-2" />
                   Categories
                 </TabsTrigger>
-                <TabsTrigger value="events" className="text-white data-[state=active]:bg-red-600 data-[state=active]:text-white">
+                <TabsTrigger value="events" className="text-gray-600 data-[state=active]:bg-black data-[state=active]:text-white">
                   <Calendar className="h-4 w-4 mr-2" />
                   Events
                 </TabsTrigger>
@@ -1467,10 +1467,10 @@ export default function LiveStreams() {
               
               <div className="flex items-center space-x-3">
                 <Select value={viewMode} onValueChange={(value: any) => setViewMode(value)}>
-                  <SelectTrigger className="w-32 border-red-400 text-white bg-gray-800">
+                  <SelectTrigger className="w-32 border-gray-200 text-black bg-white">
                     <SelectValue />
                   </SelectTrigger>
-                  <SelectContent className="bg-gray-800 border-red-400">
+                  <SelectContent className="bg-white border-gray-200">
                     <SelectItem value="grid">Grid View</SelectItem>
                     <SelectItem value="list">List View</SelectItem>
                     <SelectItem value="featured">Featured</SelectItem>
@@ -1480,7 +1480,7 @@ export default function LiveStreams() {
                 <Button 
                   variant="outline" 
                   size="sm" 
-                  className="border-red-400 text-red-400"
+                  className="border-black text-black hover:bg-gray-50"
                   onClick={() => setShowFilters(!showFilters)}
                 >
                   <Filter className="h-4 w-4" />
@@ -1489,7 +1489,7 @@ export default function LiveStreams() {
                 <Button 
                   variant="outline" 
                   size="sm" 
-                  className="border-purple-400 text-purple-400"
+                  className="border-black text-black hover:bg-gray-50"
                   onClick={() => setShowAnalyticsModal(true)}
                 >
                   <BarChart3 className="h-4 w-4" />
@@ -1499,31 +1499,31 @@ export default function LiveStreams() {
 
             {/* Enhanced Filters */}
             {showFilters && (
-              <Card className="border-2 border-red-400 bg-gray-800/50">
+              <Card className="border-2 border-gray-200 bg-white">
                 <CardContent className="p-6">
                   <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
                     {/* Search */}
                     <div className="lg:col-span-2">
-                      <Label className="text-white mb-2 block">Search Streams</Label>
+                      <Label className="text-black mb-2 block">Search Streams</Label>
                       <div className="relative">
                         <Search className="absolute left-3 top-1/2 transform -translate-y-1/2 h-4 w-4 text-gray-400" />
                         <Input
                           placeholder="Search streamers, topics, brands..."
                           value={searchTerm}
                           onChange={(e) => setSearchTerm(e.target.value)}
-                          className="pl-10 bg-gray-700 border-gray-600 text-white"
+                          className="pl-10 bg-white border-gray-200 text-black"
                         />
                       </div>
                     </div>
 
                     {/* Category */}
                     <div>
-                      <Label className="text-white mb-2 block">Category</Label>
+                      <Label className="text-black mb-2 block">Category</Label>
                       <Select value={selectedCategory} onValueChange={setSelectedCategory}>
-                        <SelectTrigger className="border-gray-600 text-white bg-gray-700">
+                        <SelectTrigger className="border-gray-200 text-black bg-white">
                           <SelectValue />
                         </SelectTrigger>
-                        <SelectContent className="bg-gray-700 border-gray-600">
+                        <SelectContent className="bg-white border-gray-200">
                           {categories.map(category => (
                             <SelectItem key={category.id} value={category.id}>
                               {category.name} ({category.count})
@@ -1535,12 +1535,12 @@ export default function LiveStreams() {
 
                     {/* Sort */}
                     <div>
-                      <Label className="text-white mb-2 block">Sort By</Label>
+                      <Label className="text-black mb-2 block">Sort By</Label>
                       <Select value={sortBy} onValueChange={setSortBy}>
-                        <SelectTrigger className="border-gray-600 text-white bg-gray-700">
+                        <SelectTrigger className="border-gray-200 text-black bg-white">
                           <SelectValue />
                         </SelectTrigger>
-                        <SelectContent className="bg-gray-700 border-gray-600">
+                        <SelectContent className="bg-white border-gray-200">
                           <SelectItem value="viewers">Most Viewers</SelectItem>
                           <SelectItem value="engagement">Highest Engagement</SelectItem>
                           <SelectItem value="newest">Recently Started</SelectItem>
@@ -1553,12 +1553,12 @@ export default function LiveStreams() {
 
                     {/* Quality */}
                     <div>
-                      <Label className="text-white mb-2 block">Quality</Label>
+                      <Label className="text-black mb-2 block">Quality</Label>
                       <Select value={selectedQuality} onValueChange={setSelectedQuality}>
-                        <SelectTrigger className="border-gray-600 text-white bg-gray-700">
+                        <SelectTrigger className="border-gray-200 text-black bg-white">
                           <SelectValue />
                         </SelectTrigger>
-                        <SelectContent className="bg-gray-700 border-gray-600">
+                        <SelectContent className="bg-white border-gray-200">
                           {qualityOptions.map(option => (
                             <SelectItem key={option.id} value={option.id}>
                               <span style={{ color: option.color }}>{option.name}</span>
@@ -1570,12 +1570,12 @@ export default function LiveStreams() {
 
                     {/* Language */}
                     <div>
-                      <Label className="text-white mb-2 block">Language</Label>
+                      <Label className="text-black mb-2 block">Language</Label>
                       <Select value={selectedLanguage} onValueChange={setSelectedLanguage}>
-                        <SelectTrigger className="border-gray-600 text-white bg-gray-700">
+                        <SelectTrigger className="border-gray-200 text-black bg-white">
                           <SelectValue />
                         </SelectTrigger>
-                        <SelectContent className="bg-gray-700 border-gray-600">
+                        <SelectContent className="bg-white border-gray-200">
                           {languageOptions.map(option => (
                             <SelectItem key={option.id} value={option.id}>
                               {option.name}
@@ -1587,39 +1587,39 @@ export default function LiveStreams() {
 
                     {/* Quick toggles */}
                     <div className="lg:col-span-4 space-y-3">
-                      <Label className="text-white block">Filters</Label>
+                      <Label className="text-black block">Filters</Label>
                       <div className="grid grid-cols-2 md:grid-cols-4 gap-4">
                         <div className="flex items-center space-x-2">
                           <Switch 
                             checked={followingOnly} 
                             onCheckedChange={setFollowingOnly}
-                            className="data-[state=checked]:bg-blue-600"
+                            className="data-[state=checked]:bg-black"
                           />
-                          <Label className="text-sm text-white">Following Only</Label>
+                          <Label className="text-sm text-black">Following Only</Label>
                         </div>
                         <div className="flex items-center space-x-2">
                           <Switch 
                             checked={premiumOnly} 
                             onCheckedChange={setPremiumOnly}
-                            className="data-[state=checked]:bg-purple-600"
+                            className="data-[state=checked]:bg-black"
                           />
-                          <Label className="text-sm text-white">Premium Only</Label>
+                          <Label className="text-sm text-black">Premium Only</Label>
                         </div>
                         <div className="flex items-center space-x-2">
                           <Switch 
                             checked={chatEnabled} 
                             onCheckedChange={setChatEnabled}
-                            className="data-[state=checked]:bg-green-600"
+                            className="data-[state=checked]:bg-black"
                           />
-                          <Label className="text-sm text-white">Chat Enabled</Label>
+                          <Label className="text-sm text-black">Chat Enabled</Label>
                         </div>
                         <div className="flex items-center space-x-2">
                           <Switch 
                             checked={autoPlay} 
                             onCheckedChange={setAutoPlay}
-                            className="data-[state=checked]:bg-red-600"
+                            className="data-[state=checked]:bg-black"
                           />
-                          <Label className="text-sm text-white">Auto Play</Label>
+                          <Label className="text-sm text-black">Auto Play</Label>
                         </div>
                       </div>
                     </div>
@@ -1661,7 +1661,7 @@ export default function LiveStreams() {
 
           {/* Enhanced Stream Modal */}
           <Dialog open={showStreamModal} onOpenChange={setShowStreamModal}>
-            <DialogContent className="max-w-6xl max-h-[90vh] p-0 bg-gray-900 text-white border-red-400">
+            <DialogContent className="max-w-6xl max-h-[90vh] p-0 bg-white text-black border-gray-200">
               {selectedStream && (
                 <div className="space-y-6 p-6">
                   {/* Header */}
@@ -1670,48 +1670,48 @@ export default function LiveStreams() {
                       <div className="flex items-center gap-4 mb-4">
                         <div className="text-4xl">{selectedStream.streamer.avatar}</div>
                         <div>
-                          <h2 className="text-2xl font-bold">{selectedStream.title}</h2>
-                          <p className="text-gray-300">{selectedStream.extendedDescription}</p>
+                          <h2 className="text-2xl font-bold text-black">{selectedStream.title}</h2>
+                          <p className="text-gray-600">{selectedStream.extendedDescription}</p>
                         </div>
                       </div>
                     </div>
                     <div className="text-right">
-                      <div className="text-3xl font-bold text-red-400">{getViewerCount(selectedStream.viewers.current)}</div>
-                      <div className="text-sm text-gray-400">Watching Now</div>
+                      <div className="text-3xl font-bold text-black">{getViewerCount(selectedStream.viewers.current)}</div>
+                      <div className="text-sm text-gray-600">Watching Now</div>
                     </div>
                   </div>
 
                   {/* Stream player placeholder */}
-                  <div className="aspect-video bg-black rounded-lg flex items-center justify-center border-2 border-red-500">
+                  <div className="aspect-video bg-gray-100 rounded-lg flex items-center justify-center border-2 border-gray-200">
                     <div className="text-center">
-                      <Play className="w-16 h-16 text-red-500 mx-auto mb-4" />
-                      <div className="text-xl font-bold">Live Stream Player</div>
-                      <div className="text-gray-400">Click to start watching</div>
+                      <Play className="w-16 h-16 text-black mx-auto mb-4" />
+                      <div className="text-xl font-bold text-black">Live Stream Player</div>
+                      <div className="text-gray-600">Click to start watching</div>
                     </div>
                   </div>
 
                   {/* Stream info grid */}
                   <div className="grid grid-cols-1 lg:grid-cols-3 gap-6">
                     {/* Streamer info */}
-                    <Card className="bg-gray-800 border-gray-700">
+                    <Card className="bg-white border-gray-200">
                       <CardContent className="p-4">
-                        <h3 className="text-lg font-bold mb-3">Streamer</h3>
+                        <h3 className="text-lg font-bold mb-3 text-black">Streamer</h3>
                         <div className="space-y-3">
                           <div className="flex items-center space-x-3">
                             <div className="text-2xl">{selectedStream.streamer.avatar}</div>
                             <div>
-                              <div className="font-medium">{selectedStream.streamer.name}</div>
-                              <div className="text-sm text-gray-400">{selectedStream.streamer.username}</div>
+                              <div className="font-medium text-black">{selectedStream.streamer.name}</div>
+                              <div className="text-sm text-gray-600">{selectedStream.streamer.username}</div>
                             </div>
                           </div>
-                          <div className="text-sm">
+                          <div className="text-sm text-black">
                             <div><strong>Followers:</strong> {getViewerCount(selectedStream.streamer.followers)}</div>
                             <div><strong>Location:</strong> {selectedStream.streamer.location}</div>
                             <div><strong>Languages:</strong> {selectedStream.streamer.languages.join(', ')}</div>
                           </div>
                           <div className="flex flex-wrap gap-1">
                             {selectedStream.streamer.badges.map((badge, idx) => (
-                              <Badge key={idx} className="text-xs">{badge}</Badge>
+                              <Badge key={idx} className="text-xs bg-gray-100 text-black border-gray-200">{badge}</Badge>
                             ))}
                           </div>
                         </div>
@@ -1719,10 +1719,10 @@ export default function LiveStreams() {
                     </Card>
 
                     {/* Stream details */}
-                    <Card className="bg-gray-800 border-gray-700">
+                    <Card className="bg-white border-gray-200">
                       <CardContent className="p-4">
-                        <h3 className="text-lg font-bold mb-3">Stream Details</h3>
-                        <div className="space-y-2 text-sm">
+                        <h3 className="text-lg font-bold mb-3 text-black">Stream Details</h3>
+                        <div className="space-y-2 text-sm text-black">
                           <div><strong>Quality:</strong> {selectedStream.quality}</div>
                           <div><strong>Duration:</strong> {Math.floor(selectedStream.duration / 60)}h {selectedStream.duration % 60}m</div>
                           <div><strong>Peak Viewers:</strong> {getViewerCount(selectedStream.viewers.peak)}</div>
@@ -1733,18 +1733,18 @@ export default function LiveStreams() {
                     </Card>
 
                     {/* Features */}
-                    <Card className="bg-gray-800 border-gray-700">
+                    <Card className="bg-white border-gray-200">
                       <CardContent className="p-4">
-                        <h3 className="text-lg font-bold mb-3">Features</h3>
+                        <h3 className="text-lg font-bold mb-3 text-black">Features</h3>
                         <div className="grid grid-cols-2 gap-2 text-sm">
                           {Object.entries(selectedStream.features).map(([feature, enabled]) => (
                             <div key={feature} className="flex items-center space-x-2">
                               {enabled ? (
-                                <CheckCircle className="w-4 h-4 text-green-500" />
+                                <CheckCircle className="w-4 h-4 text-green-600" />
                               ) : (
-                                <XCircle className="w-4 h-4 text-gray-500" />
+                                <XCircle className="w-4 h-4 text-gray-400" />
                               )}
-                              <span className={enabled ? 'text-white' : 'text-gray-500'}>
+                              <span className={enabled ? 'text-black' : 'text-gray-400'}>
                                 {feature.charAt(0).toUpperCase() + feature.slice(1)}
                               </span>
                             </div>
