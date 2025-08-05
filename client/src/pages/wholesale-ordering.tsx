@@ -1807,29 +1807,29 @@ export default function WholesaleOrdering() {
 
           {/* Orders Tab */}
           <TabsContent value="orders" className="space-y-6">
-            <Card className="bg-gray-900/50 border-gray-800">
+            <Card className="bg-white border-gray-200 shadow-sm">
               <CardHeader>
-                <CardTitle className="text-white flex items-center">
-                  <FileText className="h-6 w-6 mr-2 text-blue-400" />
+                <CardTitle className="text-black flex items-center">
+                  <FileText className="h-6 w-6 mr-2 text-black" />
                   Wholesale Orders
                 </CardTitle>
               </CardHeader>
               <CardContent className="space-y-6">
                 <div className="grid grid-cols-1 gap-6">
                   {orders.map((order) => (
-                    <Card key={order.id} className="bg-gray-800/50 border-gray-700">
+                    <Card key={order.id} className="bg-white border-gray-200 shadow-sm">
                       <CardContent className="p-6">
                         <div className="flex items-center justify-between mb-4">
                           <div>
-                            <h3 className="text-white font-semibold text-lg">{order.orderNumber}</h3>
-                            <p className="text-gray-400">{order.brandName}</p>
+                            <h3 className="text-black font-semibold text-lg">{order.orderNumber}</h3>
+                            <p className="text-gray-600">{order.brandName}</p>
                           </div>
                           <Badge className={`${
-                            order.status === 'confirmed' ? 'bg-green-500/20 text-green-400' :
-                            order.status === 'production' ? 'bg-blue-500/20 text-blue-400' :
-                            order.status === 'shipping' ? 'bg-yellow-500/20 text-yellow-400' :
-                            order.status === 'delivered' ? 'bg-green-500/20 text-green-400' :
-                            'bg-gray-500/20 text-gray-400'
+                            order.status === 'confirmed' ? 'bg-green-100 text-green-700' :
+                            order.status === 'production' ? 'bg-blue-100 text-blue-700' :
+                            order.status === 'shipping' ? 'bg-yellow-100 text-yellow-700' :
+                            order.status === 'delivered' ? 'bg-green-100 text-green-700' :
+                            'bg-gray-100 text-gray-700'
                           }`}>
                             {order.status.charAt(0).toUpperCase() + order.status.slice(1)}
                           </Badge>
@@ -1837,41 +1837,41 @@ export default function WholesaleOrdering() {
 
                         <div className="grid grid-cols-1 md:grid-cols-4 gap-4 mb-4">
                           <div>
-                            <p className="text-gray-400 text-sm">Order Date</p>
-                            <p className="text-white font-semibold">{order.orderDate}</p>
+                            <p className="text-gray-600 text-sm">Order Date</p>
+                            <p className="text-black font-semibold">{order.orderDate}</p>
                           </div>
                           <div>
-                            <p className="text-gray-400 text-sm">Expected Delivery</p>
-                            <p className="text-white font-semibold">{order.expectedDelivery}</p>
+                            <p className="text-gray-600 text-sm">Expected Delivery</p>
+                            <p className="text-black font-semibold">{order.expectedDelivery}</p>
                           </div>
                           <div>
-                            <p className="text-gray-400 text-sm">Total Value</p>
-                            <p className="text-green-400 font-bold">${order.total.toLocaleString()}</p>
+                            <p className="text-gray-600 text-sm">Total Value</p>
+                            <p className="text-green-600 font-bold">${order.total.toLocaleString()}</p>
                           </div>
                           <div>
-                            <p className="text-gray-400 text-sm">Quantity</p>
-                            <p className="text-white font-semibold">{order.quantity} units</p>
+                            <p className="text-gray-600 text-sm">Quantity</p>
+                            <p className="text-black font-semibold">{order.quantity} units</p>
                           </div>
                         </div>
 
                         <div className="space-y-3">
-                          <h4 className="text-white font-semibold">Order Items</h4>
+                          <h4 className="text-black font-semibold">Order Items</h4>
                           {order.items.map((item, index) => (
-                            <div key={index} className="flex items-center gap-4 p-3 bg-gray-700/50 rounded-lg">
+                            <div key={index} className="flex items-center gap-4 p-3 bg-gray-50 rounded-lg">
                               <img 
                                 src={item.image} 
                                 alt={item.productName}
                                 className="w-12 h-12 rounded object-cover"
                               />
                               <div className="flex-1">
-                                <p className="text-white font-medium">{item.productName}</p>
-                                <p className="text-gray-400 text-sm">{item.sku}</p>
+                                <p className="text-black font-medium">{item.productName}</p>
+                                <p className="text-gray-600 text-sm">{item.sku}</p>
                               </div>
                               <div className="text-center">
-                                <p className="text-white">Qty: {item.quantity}</p>
-                                <p className="text-gray-400 text-sm">${item.unitPrice} each</p>
+                                <p className="text-black">Qty: {item.quantity}</p>
+                                <p className="text-gray-600 text-sm">${item.unitPrice} each</p>
                               </div>
-                              <div className="text-green-400 font-bold">
+                              <div className="text-green-600 font-bold">
                                 ${item.totalPrice.toLocaleString()}
                               </div>
                             </div>
@@ -1879,20 +1879,20 @@ export default function WholesaleOrdering() {
                         </div>
 
                         {order.tracking && (
-                          <div className="mt-4 p-4 bg-blue-900/20 rounded-lg border border-blue-500/30">
-                            <h5 className="text-blue-400 font-semibold mb-2">Tracking Information</h5>
+                          <div className="mt-4 p-4 bg-blue-50 rounded-lg border border-blue-200">
+                            <h5 className="text-black font-semibold mb-2">Tracking Information</h5>
                             <div className="grid grid-cols-1 md:grid-cols-3 gap-4 text-sm">
                               <div>
-                                <p className="text-gray-400">Carrier</p>
-                                <p className="text-white">{order.tracking.carrier}</p>
+                                <p className="text-gray-600">Carrier</p>
+                                <p className="text-black">{order.tracking.carrier}</p>
                               </div>
                               <div>
-                                <p className="text-gray-400">Tracking Number</p>
-                                <p className="text-white font-mono">{order.tracking.trackingNumber}</p>
+                                <p className="text-gray-600">Tracking Number</p>
+                                <p className="text-black font-mono">{order.tracking.trackingNumber}</p>
                               </div>
                               <div>
-                                <p className="text-gray-400">Est. Delivery</p>
-                                <p className="text-white">{order.tracking.estimatedDelivery}</p>
+                                <p className="text-gray-600">Est. Delivery</p>
+                                <p className="text-black">{order.tracking.estimatedDelivery}</p>
                               </div>
                             </div>
                           </div>
