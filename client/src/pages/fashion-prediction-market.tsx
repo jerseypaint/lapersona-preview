@@ -224,47 +224,47 @@ export default function FashionPredictionMarket() {
             {/* Prediction Cards */}
             <div className="grid gap-6">
               {mockPredictions.map((prediction) => (
-                <Card key={prediction.id} className="bg-gray-900 border-gray-800 hover:border-purple-500 transition-colors">
+                <Card key={prediction.id} className="bg-white border-gray-200 hover:border-black transition-colors shadow-sm">
                   <CardContent className="p-6">
                     <div className="flex justify-between items-start mb-4">
                       <div className="flex-1">
                         <div className="flex items-center gap-3 mb-2">
-                          <h3 className="text-xl font-bold">{prediction.title}</h3>
-                          <Badge variant="secondary" className="bg-purple-600/20 text-purple-400">
+                          <h3 className="text-xl font-bold text-black">{prediction.title}</h3>
+                          <Badge variant="secondary" className="bg-black text-white">
                             {prediction.category}
                           </Badge>
                           <Badge variant="outline" className={`${
-                            prediction.aiPrediction === 'Bullish' ? 'border-green-500 text-green-400' :
-                            prediction.aiPrediction === 'Bearish' ? 'border-red-500 text-red-400' :
-                            'border-yellow-500 text-yellow-400'
+                            prediction.aiPrediction === 'Bullish' ? 'border-green-500 text-green-600' :
+                            prediction.aiPrediction === 'Bearish' ? 'border-red-500 text-red-600' :
+                            'border-yellow-500 text-yellow-600'
                           }`}>
                             AI: {prediction.aiPrediction}
                           </Badge>
                         </div>
-                        <p className="text-gray-400 mb-4">{prediction.description}</p>
+                        <p className="text-gray-600 mb-4">{prediction.description}</p>
                         
                         <div className="flex gap-6 mb-4">
                           <div className="flex items-center gap-2">
-                            <DollarSign className="w-4 h-4 text-green-400" />
-                            <span className="text-sm text-gray-400">Pool: ${prediction.totalPool.toLocaleString()}</span>
+                            <DollarSign className="w-4 h-4 text-black" />
+                            <span className="text-sm text-gray-600">Pool: ${prediction.totalPool.toLocaleString()}</span>
                           </div>
                           <div className="flex items-center gap-2">
-                            <Users className="w-4 h-4 text-blue-400" />
-                            <span className="text-sm text-gray-400">{prediction.participants} traders</span>
+                            <Users className="w-4 h-4 text-black" />
+                            <span className="text-sm text-gray-600">{prediction.participants} traders</span>
                           </div>
                           <div className="flex items-center gap-2">
-                            <Calendar className="w-4 h-4 text-purple-400" />
-                            <span className="text-sm text-gray-400">{prediction.timeLeft} left</span>
+                            <Calendar className="w-4 h-4 text-black" />
+                            <span className="text-sm text-gray-600">{prediction.timeLeft} left</span>
                           </div>
                           <div className="flex items-center gap-2">
-                            <Star className="w-4 h-4 text-yellow-400" />
-                            <span className="text-sm text-gray-400">{prediction.expertRating}/5 expert rating</span>
+                            <Star className="w-4 h-4 text-black" />
+                            <span className="text-sm text-gray-600">{prediction.expertRating}/5 expert rating</span>
                           </div>
                         </div>
 
                         <div className="flex gap-2 mb-4">
                           {prediction.tags.map((tag) => (
-                            <Badge key={tag} variant="outline" className="text-xs border-gray-600">
+                            <Badge key={tag} variant="outline" className="text-xs border-gray-300 text-gray-700">
                               {tag}
                             </Badge>
                           ))}
@@ -275,12 +275,12 @@ export default function FashionPredictionMarket() {
                         <div className="mb-4">
                           <div className="flex gap-4">
                             <div className="text-center">
-                              <p className="text-sm text-gray-400">YES</p>
-                              <p className="text-2xl font-bold text-green-400">{prediction.currentOdds.yes}x</p>
+                              <p className="text-sm text-gray-600">YES</p>
+                              <p className="text-2xl font-bold text-green-600">{prediction.currentOdds.yes}x</p>
                             </div>
                             <div className="text-center">
-                              <p className="text-sm text-gray-400">NO</p>
-                              <p className="text-2xl font-bold text-red-400">{prediction.currentOdds.no}x</p>
+                              <p className="text-sm text-gray-600">NO</p>
+                              <p className="text-2xl font-bold text-red-600">{prediction.currentOdds.no}x</p>
                             </div>
                           </div>
                         </div>
@@ -288,7 +288,7 @@ export default function FashionPredictionMarket() {
                         <Dialog>
                           <DialogTrigger asChild>
                             <Button 
-                              className="bg-purple-600 hover:bg-purple-700"
+                              className="bg-black hover:bg-gray-800"
                               onClick={() => setSelectedPrediction(prediction)}
                             >
                               Place Bet
@@ -385,7 +385,7 @@ export default function FashionPredictionMarket() {
 
                     {/* Progress Bar for Confidence */}
                     <div className="mb-3">
-                      <div className="flex justify-between text-sm text-gray-400 mb-1">
+                      <div className="flex justify-between text-sm text-gray-600 mb-1">
                         <span>Market Confidence</span>
                         <span>{prediction.confidence}%</span>
                       </div>
@@ -393,11 +393,11 @@ export default function FashionPredictionMarket() {
                     </div>
 
                     {/* Quick Stats */}
-                    <div className="flex justify-between text-sm text-gray-400">
+                    <div className="flex justify-between text-sm text-gray-600">
                       <span>24h Volume: ${prediction.volume24h.toLocaleString()}</span>
                       <span>Created by: {prediction.creator}</span>
                       {prediction.myPosition > 0 && (
-                        <span className="text-purple-400">Your position: ${prediction.myPosition.toLocaleString()}</span>
+                        <span className="text-black font-medium">Your position: ${prediction.myPosition.toLocaleString()}</span>
                       )}
                     </div>
                   </CardContent>
