@@ -542,49 +542,49 @@ export default function FashionPredictionMarket() {
           {/* AI Insights Tab */}
           <TabsContent value="ai-insights" className="space-y-6">
             <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
-              <Card className="bg-gradient-to-br from-purple-900 to-pink-900 border-purple-500">
+              <Card className="bg-white border-gray-200 shadow-sm">
                 <CardHeader>
-                  <CardTitle className="flex items-center gap-2">
-                    <Brain className="w-5 h-5" />
+                  <CardTitle className="flex items-center gap-2 text-black">
+                    <Brain className="w-5 h-5 text-black" />
                     AI Market Analysis
                   </CardTitle>
                 </CardHeader>
                 <CardContent className="space-y-4">
-                  <div className="p-4 bg-black/20 rounded-lg">
-                    <h4 className="font-semibold mb-2">Trending Predictions</h4>
-                    <p className="text-sm text-gray-300">
+                  <div className="p-4 bg-gray-50 rounded-lg border border-gray-200">
+                    <h4 className="font-semibold mb-2 text-black">Trending Predictions</h4>
+                    <p className="text-sm text-gray-600">
                       AI identifies 73% probability of cottagecore aesthetic decline based on social sentiment analysis and search trends.
                     </p>
                   </div>
-                  <div className="p-4 bg-black/20 rounded-lg">
-                    <h4 className="font-semibold mb-2">Market Opportunity</h4>
-                    <p className="text-sm text-gray-300">
+                  <div className="p-4 bg-gray-50 rounded-lg border border-gray-200">
+                    <h4 className="font-semibold mb-2 text-black">Market Opportunity</h4>
+                    <p className="text-sm text-gray-600">
                       Undervalued markets detected in sustainable luxury segment. 15% arbitrage opportunity identified.
                     </p>
                   </div>
                 </CardContent>
               </Card>
 
-              <Card className="bg-gray-900 border-gray-800">
+              <Card className="bg-white border-gray-200 shadow-sm">
                 <CardHeader>
-                  <CardTitle className="flex items-center gap-2">
-                    <Zap className="w-5 h-5 text-yellow-400" />
+                  <CardTitle className="flex items-center gap-2 text-black">
+                    <Zap className="w-5 h-5 text-black" />
                     Smart Alerts
                   </CardTitle>
                 </CardHeader>
                 <CardContent className="space-y-3">
-                  <div className="flex items-center gap-3 p-3 bg-yellow-600/10 border border-yellow-600/20 rounded-lg">
-                    <Shield className="w-5 h-5 text-yellow-400" />
+                  <div className="flex items-center gap-3 p-3 bg-yellow-50 border border-yellow-200 rounded-lg">
+                    <Shield className="w-5 h-5 text-black" />
                     <div className="text-sm">
-                      <div className="font-semibold">Risk Alert</div>
-                      <div className="text-gray-400">High volatility detected in Y2K revival market</div>
+                      <div className="font-semibold text-black">Risk Alert</div>
+                      <div className="text-gray-600">High volatility detected in Y2K revival market</div>
                     </div>
                   </div>
-                  <div className="flex items-center gap-3 p-3 bg-green-600/10 border border-green-600/20 rounded-lg">
-                    <Bolt className="w-5 h-5 text-green-400" />
+                  <div className="flex items-center gap-3 p-3 bg-green-50 border border-green-200 rounded-lg">
+                    <Bolt className="w-5 h-5 text-black" />
                     <div className="text-sm">
-                      <div className="font-semibold">Opportunity</div>
-                      <div className="text-gray-400">New arbitrage opportunity in sustainable luxury</div>
+                      <div className="font-semibold text-black">Opportunity</div>
+                      <div className="text-gray-600">New arbitrage opportunity in sustainable luxury</div>
                     </div>
                   </div>
                 </CardContent>
@@ -594,10 +594,10 @@ export default function FashionPredictionMarket() {
 
           {/* Create Prediction Tab */}
           <TabsContent value="create" className="space-y-6">
-            <Card className="bg-gray-900 border-gray-800">
+            <Card className="bg-white border-gray-200 shadow-sm">
               <CardHeader>
-                <CardTitle className="flex items-center gap-2">
-                  <Sparkles className="w-5 h-5" />
+                <CardTitle className="flex items-center gap-2 text-black">
+                  <Sparkles className="w-5 h-5 text-black" />
                   Create New Prediction Market
                 </CardTitle>
               </CardHeader>
@@ -605,16 +605,16 @@ export default function FashionPredictionMarket() {
                 <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
                   <div className="space-y-4">
                     <div>
-                      <label className="text-sm font-medium mb-2 block">Prediction Title</label>
-                      <Input placeholder="Enter prediction title..." className="bg-gray-800 border-gray-700" />
+                      <label className="text-sm font-medium mb-2 block text-black">Prediction Title</label>
+                      <Input placeholder="Enter prediction title..." className="bg-white border-gray-300 text-black" />
                     </div>
                     <div>
-                      <label className="text-sm font-medium mb-2 block">Category</label>
+                      <label className="text-sm font-medium mb-2 block text-black">Category</label>
                       <Select>
-                        <SelectTrigger className="bg-gray-800 border-gray-700">
+                        <SelectTrigger className="bg-white border-gray-300 text-black">
                           <SelectValue placeholder="Select category" />
                         </SelectTrigger>
-                        <SelectContent className="bg-gray-800 border-gray-700">
+                        <SelectContent className="bg-white border-gray-300">
                           <SelectItem value="aesthetic">Aesthetic Trends</SelectItem>
                           <SelectItem value="market">Market Dynamics</SelectItem>
                           <SelectItem value="social">Social Trends</SelectItem>
@@ -623,27 +623,27 @@ export default function FashionPredictionMarket() {
                       </Select>
                     </div>
                     <div>
-                      <label className="text-sm font-medium mb-2 block">End Date</label>
-                      <Input type="date" className="bg-gray-800 border-gray-700" />
+                      <label className="text-sm font-medium mb-2 block text-black">End Date</label>
+                      <Input type="date" className="bg-white border-gray-300 text-black" />
                     </div>
                   </div>
                   
                   <div className="space-y-4">
                     <div>
-                      <label className="text-sm font-medium mb-2 block">Description</label>
+                      <label className="text-sm font-medium mb-2 block text-black">Description</label>
                       <textarea 
-                        className="w-full h-32 p-3 bg-gray-800 border border-gray-700 rounded-lg resize-none"
+                        className="w-full h-32 p-3 bg-white border border-gray-300 rounded-lg resize-none text-black placeholder-gray-500"
                         placeholder="Describe your prediction in detail..."
                       />
                     </div>
                     <div>
-                      <label className="text-sm font-medium mb-2 block">Initial Pool (USDC)</label>
-                      <Input placeholder="1000" className="bg-gray-800 border-gray-700" />
+                      <label className="text-sm font-medium mb-2 block text-black">Initial Pool (USDC)</label>
+                      <Input placeholder="1000" className="bg-white border-gray-300 text-black" />
                     </div>
                   </div>
                 </div>
                 
-                <Button className="w-full bg-gradient-to-r from-purple-600 to-pink-600 hover:from-purple-700 hover:to-pink-700">
+                <Button className="w-full bg-black hover:bg-gray-800 text-white">
                   Create Prediction Market
                 </Button>
               </CardContent>
