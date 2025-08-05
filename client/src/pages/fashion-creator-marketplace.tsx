@@ -1,4 +1,4 @@
-import { useState } from "react";
+import { useState, useMemo } from "react";
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
@@ -6,7 +6,14 @@ import { Badge } from "@/components/ui/badge";
 import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
 import { Progress } from "@/components/ui/progress";
 import { Slider } from "@/components/ui/slider";
+import { Dialog, DialogContent, DialogHeader, DialogTitle, DialogTrigger, DialogFooter } from "@/components/ui/dialog";
+import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select";
+import { Switch } from "@/components/ui/switch";
+import { Label } from "@/components/ui/label";
+import { Textarea } from "@/components/ui/textarea";
+import { Separator } from "@/components/ui/separator";
 import { useToast } from "@/hooks/use-toast";
+import Header from "@/components/header";
 import { 
   Star, 
   TrendingUp, 
@@ -49,9 +56,133 @@ import {
   AlertCircle,
   Hash,
   Percent,
-  Store
+  Store,
+  Play,
+  Download,
+  Upload,
+  Share2,
+  Bell,
+  Settings,
+  MapPin,
+  TrendingDown,
+  Activity,
+  PieChart,
+  LineChart,
+  BarChart3,
+  Coins,
+  Wallet,
+  FileText,
+  Image,
+  Layers,
+  Grid,
+  List,
+  Bookmark,
+  Archive,
+  RefreshCw,
+  ExternalLink,
+  Plus,
+  Minus,
+  Edit,
+  Trash2,
+  Copy,
+  Check,
+  X,
+  ChevronDown,
+  ChevronUp,
+  ArrowUp,
+  ArrowDown,
+  Filter as FilterIcon,
+  SortAsc,
+  SortDesc,
+  Flame,
+  Lightning,
+  Diamond,
+  Gem,
+  Cpu,
+  Palette,
+  Scissors,
+  Shirt,
+  ShoppingCart,
+  CameraIcon,
+  Mic,
+  Mouse,
+  Keyboard,
+  Monitor,
+  Smartphone,
+  Tablet,
+  Headphones,
+  Speaker,
+  Music,
+  Film,
+  Clapperboard,
+  Tv,
+  Radio,
+  Signal,
+  Wifi,
+  Bluetooth,
+  Usb,
+  Battery,
+  Plug,
+  Power,
+  Sun,
+  Moon,
+  CloudRain,
+  CloudSnow,
+  Wind,
+  Thermometer,
+  Umbrella,
+  Glasses,
+  Watch,
+  Necklace,
+  Ring,
+  Briefcase as BriefcaseIcon,
+  Handbag,
+  ShoppingBag as ShoppingBagIcon,
+  Backpack,
+  Suitcase,
+  PiggyBank,
+  CreditCard as CreditCardIcon,
+  Banknote,
+  Receipt,
+  Calculator,
+  Scale,
+  Ruler,
+  Scissors as ScissorsIcon,
+  Paintbrush,
+  Brush,
+  Pen,
+  PenTool,
+  Type,
+  AlignLeft,
+  AlignCenter,
+  AlignRight,
+  Bold,
+  Italic,
+  Underline,
+  Strikethrough,
+  Highlight,
+  Quote,
+  Code,
+  Terminal,
+  Command,
+  Option,
+  Shift,
+  Control,
+  Alt,
+  Space,
+  Enter,
+  Tab,
+  Escape,
+  Delete,
+  Backspace,
+  Home,
+  End,
+  PageUp,
+  PageDown,
+  ArrowLeft,
+  Filter as FilterIcon
 } from "lucide-react";
-import { SiTiktok, SiPinterest, SiLinkedin, SiX } from "react-icons/si";
+import { SiTiktok, SiPinterest, SiLinkedin, SiX, SiInstagram, SiYoutube, SiTwitter, SiFacebook, SiDiscord, SiTwitch, SiSnapchat, SiReddit } from "react-icons/si";
 
 interface Campaign {
   id: string;
@@ -104,11 +235,53 @@ interface CreatorProfile {
 
 export default function FashionCreatorMarketplace() {
   const { toast } = useToast();
+  
+  // Enhanced state management
   const [selectedTab, setSelectedTab] = useState("discover");
   const [filterPlatform, setFilterPlatform] = useState("all");
   const [budgetRange, setBudgetRange] = useState([0, 50000]);
   const [selectedCampaign, setSelectedCampaign] = useState<Campaign | null>(null);
   const [searchQuery, setSearchQuery] = useState("");
+  const [viewMode, setViewMode] = useState("grid");
+  const [sortBy, setSortBy] = useState("newest");
+  const [filterCategory, setFilterCategory] = useState("all");
+  const [filterStatus, setFilterStatus] = useState("all");
+  const [showApplicationModal, setShowApplicationModal] = useState(false);
+  const [showCreatorModal, setShowCreatorModal] = useState(false);
+  const [selectedCreator, setSelectedCreator] = useState<CreatorProfile | null>(null);
+  const [showAnalyticsModal, setShowAnalyticsModal] = useState(false);
+  const [showNotificationSettings, setShowNotificationSettings] = useState(false);
+  const [favoriteCreators, setFavoriteCreators] = useState<string[]>([]);
+  const [savedCampaigns, setSavedCampaigns] = useState<string[]>([]);
+  
+  // Enhanced analytics data
+  const analyticsData = {
+    totalEarnings: 125600,
+    monthlyGrowth: 18.5,
+    activeCampaigns: 12,
+    completionRate: 96,
+    averageRating: 4.8,
+    totalReach: 3200000,
+    engagementRate: 8.7,
+    conversionRate: 4.2,
+    topPlatforms: {
+      instagram: 45,
+      tiktok: 35,
+      youtube: 15,
+      pinterest: 5
+    },
+    monthlyStats: [
+      { month: "Oct", earnings: 18500, campaigns: 8 },
+      { month: "Nov", earnings: 22800, campaigns: 10 },
+      { month: "Dec", earnings: 31200, campaigns: 14 },
+      { month: "Jan", earnings: 28900, campaigns: 12 }
+    ],
+    recentPayments: [
+      { brand: "Balenciaga", amount: 12500, date: "Feb 1, 2025", status: "completed" },
+      { brand: "Reformation", amount: 8200, date: "Jan 28, 2025", status: "completed" },
+      { brand: "Off-White", amount: 15800, date: "Jan 25, 2025", status: "pending" }
+    ]
+  };
 
   // Mock data for campaigns
   const campaigns: Campaign[] = [
@@ -250,106 +423,361 @@ export default function FashionCreatorMarketplace() {
   };
 
   return (
-    <div className="min-h-screen bg-gray-50 dark:bg-gray-900">
-      {/* Header */}
-      <div className="bg-black text-white p-8">
-        <div className="max-w-7xl mx-auto">
-          <div className="flex items-center justify-between mb-6">
-            <div>
-              <h1 className="text-4xl font-bold mb-2">Fashion Creator Marketplace</h1>
-              <p className="text-xl text-gray-300">
-                Connect with luxury brands, earn premium rates, and grow your fashion influence
-              </p>
+    <div className="min-h-screen bg-black text-white">
+      <Header />
+      
+      {/* Enhanced Hero Section */}
+      <div className="relative bg-gradient-to-r from-purple-900/50 via-black to-pink-900/50 border-b border-gray-800">
+        <div className="absolute inset-0 bg-gradient-to-r from-purple-600/10 to-pink-600/10"></div>
+        <div className="relative max-w-7xl mx-auto px-4 py-12">
+          <div className="flex items-center justify-between mb-8">
+            <div className="flex items-center space-x-6">
+              <div className="relative">
+                <Crown className="h-16 w-16 text-purple-400" />
+                <Sparkles className="h-6 w-6 absolute -top-1 -right-1 text-pink-400 animate-pulse" />
+              </div>
+              <div>
+                <h1 className="text-5xl font-bold bg-gradient-to-r from-purple-400 to-pink-500 bg-clip-text text-transparent mb-3">
+                  LAPERSONA Creator Hub
+                </h1>
+                <p className="text-xl text-gray-300 mb-2">
+                  Premium Fashion Creator Marketplace & Campaign Management
+                </p>
+                <p className="text-gray-400">
+                  Connect with luxury brands, earn premium rates, and grow your fashion influence
+                </p>
+              </div>
             </div>
+            
             <div className="text-right">
-              <div className="text-3xl font-bold">$2.5M+</div>
-              <div className="text-gray-300">Paid to Creators</div>
+              <div className="bg-gradient-to-r from-purple-600 to-pink-600 p-6 rounded-xl">
+                <div className="text-4xl font-bold text-white">${analyticsData.totalEarnings.toLocaleString()}</div>
+                <div className="text-purple-200">Your Total Earnings</div>
+                <div className="flex items-center justify-center mt-2">
+                  <TrendingUp className="h-4 w-4 text-green-400 mr-1" />
+                  <span className="text-green-400 text-sm">+{analyticsData.monthlyGrowth}% this month</span>
+                </div>
+              </div>
             </div>
           </div>
           
-          {/* Quick Stats */}
-          <div className="grid grid-cols-1 md:grid-cols-4 gap-4 mt-8">
-            <Card className="bg-white/10 border-white/20 backdrop-blur">
+          {/* Enhanced Quick Stats */}
+          <div className="grid grid-cols-2 md:grid-cols-6 gap-4">
+            <Card className="bg-gradient-to-r from-purple-900/50 to-purple-800/50 border-purple-500/30">
               <CardContent className="p-4">
                 <div className="flex items-center justify-between">
                   <div>
-                    <p className="text-gray-300 text-sm">Active Campaigns</p>
-                    <p className="text-2xl font-bold text-white">847</p>
+                    <p className="text-sm text-gray-400">Active Campaigns</p>
+                    <p className="text-2xl font-bold text-white">{analyticsData.activeCampaigns}</p>
                   </div>
-                  <Briefcase className="h-8 w-8 text-white/80" />
+                  <Briefcase className="h-8 w-8 text-purple-400" />
                 </div>
               </CardContent>
             </Card>
             
-            <Card className="bg-white/10 border-white/20 backdrop-blur">
+            <Card className="bg-gradient-to-r from-blue-900/50 to-blue-800/50 border-blue-500/30">
               <CardContent className="p-4">
                 <div className="flex items-center justify-between">
                   <div>
-                    <p className="text-gray-300 text-sm">Verified Brands</p>
-                    <p className="text-2xl font-bold text-white">350+</p>
+                    <p className="text-sm text-gray-400">Total Reach</p>
+                    <p className="text-2xl font-bold text-white">{(analyticsData.totalReach / 1000000).toFixed(1)}M</p>
                   </div>
-                  <Verified className="h-8 w-8 text-white/80" />
+                  <Eye className="h-8 w-8 text-blue-400" />
                 </div>
               </CardContent>
             </Card>
             
-            <Card className="bg-white/10 border-white/20 backdrop-blur">
+            <Card className="bg-gradient-to-r from-green-900/50 to-green-800/50 border-green-500/30">
               <CardContent className="p-4">
                 <div className="flex items-center justify-between">
                   <div>
-                    <p className="text-gray-300 text-sm">Avg Commission</p>
-                    <p className="text-2xl font-bold text-white">22%</p>
+                    <p className="text-sm text-gray-400">Success Rate</p>
+                    <p className="text-2xl font-bold text-white">{analyticsData.completionRate}%</p>
                   </div>
-                  <Percent className="h-8 w-8 text-white/80" />
+                  <Trophy className="h-8 w-8 text-green-400" />
                 </div>
               </CardContent>
             </Card>
             
-            <Card className="bg-white/10 border-white/20 backdrop-blur">
+            <Card className="bg-gradient-to-r from-pink-900/50 to-pink-800/50 border-pink-500/30">
               <CardContent className="p-4">
                 <div className="flex items-center justify-between">
                   <div>
-                    <p className="text-gray-300 text-sm">Success Rate</p>
-                    <p className="text-2xl font-bold text-white">94%</p>
+                    <p className="text-sm text-gray-400">Avg Rating</p>
+                    <p className="text-2xl font-bold text-white">{analyticsData.averageRating}</p>
                   </div>
-                  <Trophy className="h-8 w-8 text-white/80" />
+                  <Star className="h-8 w-8 text-pink-400" />
                 </div>
               </CardContent>
             </Card>
+            
+            <Card className="bg-gradient-to-r from-yellow-900/50 to-yellow-800/50 border-yellow-500/30">
+              <CardContent className="p-4">
+                <div className="flex items-center justify-between">
+                  <div>
+                    <p className="text-sm text-gray-400">Engagement</p>
+                    <p className="text-2xl font-bold text-white">{analyticsData.engagementRate}%</p>
+                  </div>
+                  <Heart className="h-8 w-8 text-yellow-400" />
+                </div>
+              </CardContent>
+            </Card>
+            
+            <Card className="bg-gradient-to-r from-red-900/50 to-red-800/50 border-red-500/30">
+              <CardContent className="p-4">
+                <div className="flex items-center justify-between">
+                  <div>
+                    <p className="text-sm text-gray-400">Conversion</p>
+                    <p className="text-2xl font-bold text-white">{analyticsData.conversionRate}%</p>
+                  </div>
+                  <Target className="h-8 w-8 text-red-400" />
+                </div>
+              </CardContent>
+            </Card>
+          </div>
+          
+          {/* Quick Action Buttons */}
+          <div className="flex items-center justify-center space-x-4 mt-8">
+            <Button className="bg-gradient-to-r from-purple-600 to-pink-600 hover:from-purple-700 hover:to-pink-700 text-white">
+              <Plus className="h-4 w-4 mr-2" />
+              Create Campaign Brief
+            </Button>
+            <Button variant="outline" className="border-purple-500 text-purple-400 hover:bg-purple-500/10">
+              <Upload className="h-4 w-4 mr-2" />
+              Upload Portfolio
+            </Button>
+            <Button variant="outline" className="border-pink-500 text-pink-400 hover:bg-pink-500/10">
+              <BarChart3 className="h-4 w-4 mr-2" />
+              View Analytics
+            </Button>
+            <Button variant="outline" className="border-blue-500 text-blue-400 hover:bg-blue-500/10">
+              <Users className="h-4 w-4 mr-2" />
+              Creator Network
+            </Button>
           </div>
         </div>
       </div>
 
-      <div className="max-w-7xl mx-auto p-6">
-        <Tabs value={selectedTab} onValueChange={setSelectedTab} className="space-y-6">
-          <TabsList className="grid grid-cols-5 w-full max-w-2xl mx-auto">
-            <TabsTrigger value="discover">Discover</TabsTrigger>
-            <TabsTrigger value="my-campaigns">My Campaigns</TabsTrigger>
-            <TabsTrigger value="analytics">Analytics</TabsTrigger>
-            <TabsTrigger value="payments">Payments</TabsTrigger>
-            <TabsTrigger value="community">Community</TabsTrigger>
+      <div className="max-w-7xl mx-auto px-4 py-8">
+        <Tabs value={selectedTab} onValueChange={setSelectedTab} className="space-y-8">
+          <TabsList className="grid grid-cols-8 w-full bg-gray-900/50 border border-gray-800">
+            <TabsTrigger value="discover" className="data-[state=active]:bg-purple-600">
+              <Search className="h-4 w-4 mr-2" />
+              Discover
+            </TabsTrigger>
+            <TabsTrigger value="my-campaigns" className="data-[state=active]:bg-purple-600">
+              <Briefcase className="h-4 w-4 mr-2" />
+              My Campaigns
+            </TabsTrigger>
+            <TabsTrigger value="analytics" className="data-[state=active]:bg-purple-600">
+              <BarChart3 className="h-4 w-4 mr-2" />
+              Analytics
+            </TabsTrigger>
+            <TabsTrigger value="payments" className="data-[state=active]:bg-purple-600">
+              <Wallet className="h-4 w-4 mr-2" />
+              Payments
+            </TabsTrigger>
+            <TabsTrigger value="community" className="data-[state=active]:bg-purple-600">
+              <Users className="h-4 w-4 mr-2" />
+              Community
+            </TabsTrigger>
+            <TabsTrigger value="creator-tools" className="data-[state=active]:bg-purple-600">
+              <Palette className="h-4 w-4 mr-2" />
+              Creator Tools
+            </TabsTrigger>
+            <TabsTrigger value="brand-network" className="data-[state=active]:bg-purple-600">
+              <Crown className="h-4 w-4 mr-2" />
+              Brand Network
+            </TabsTrigger>
+            <TabsTrigger value="marketplace" className="data-[state=active]:bg-purple-600">
+              <Store className="h-4 w-4 mr-2" />
+              Marketplace
+            </TabsTrigger>
           </TabsList>
 
-          {/* Discover Tab */}
+          {/* Enhanced Discover Tab */}
           <TabsContent value="discover" className="space-y-6">
-            {/* Search and Filters */}
-            <Card>
-              <CardContent className="p-6">
-                <div className="flex gap-4 mb-6">
+            {/* Advanced Search and Filters */}
+            <Card className="bg-gray-900/50 border-gray-800">
+              <CardHeader>
+                <CardTitle className="text-white flex items-center">
+                  <Search className="h-5 w-5 mr-2 text-purple-400" />
+                  Discover Premium Campaigns
+                </CardTitle>
+                <CardDescription className="text-gray-400">
+                  Find exclusive brand partnerships and high-paying opportunities
+                </CardDescription>
+              </CardHeader>
+              <CardContent className="space-y-6">
+                <div className="flex gap-4">
                   <div className="flex-1 relative">
                     <Search className="absolute left-3 top-1/2 transform -translate-y-1/2 h-4 w-4 text-gray-400" />
                     <Input 
-                      placeholder="Search brands, campaigns, or keywords..."
-                      className="pl-10"
+                      placeholder="Search luxury brands, campaigns, or keywords..."
+                      className="pl-10 bg-black border-gray-700 text-white"
                       value={searchQuery}
                       onChange={(e) => setSearchQuery(e.target.value)}
                     />
                   </div>
-                  <Button variant="outline">
-                    <Filter className="h-4 w-4 mr-2" />
+                  <Button 
+                    variant="outline" 
+                    className="border-purple-500 text-purple-400 hover:bg-purple-500/10"
+                    onClick={() => setViewMode(viewMode === "grid" ? "list" : "grid")}
+                  >
+                    {viewMode === "grid" ? <List className="h-4 w-4 mr-2" /> : <Grid className="h-4 w-4 mr-2" />}
+                    {viewMode === "grid" ? "List View" : "Grid View"}
+                  </Button>
+                  <Button variant="outline" className="border-pink-500 text-pink-400 hover:bg-pink-500/10">
+                    <FilterIcon className="h-4 w-4 mr-2" />
                     Advanced Filters
                   </Button>
                 </div>
+
+                <div className="grid grid-cols-1 md:grid-cols-6 gap-4">
+                  <Select value={filterPlatform} onValueChange={setFilterPlatform}>
+                    <SelectTrigger className="bg-black border-gray-700 text-white">
+                      <SelectValue placeholder="Platform" />
+                    </SelectTrigger>
+                    <SelectContent className="bg-black border-gray-700">
+                      <SelectItem value="all">All Platforms</SelectItem>
+                      <SelectItem value="instagram">Instagram</SelectItem>
+                      <SelectItem value="tiktok">TikTok</SelectItem>
+                      <SelectItem value="youtube">YouTube</SelectItem>
+                      <SelectItem value="pinterest">Pinterest</SelectItem>
+                    </SelectContent>
+                  </Select>
+
+                  <Select value={filterCategory} onValueChange={setFilterCategory}>
+                    <SelectTrigger className="bg-black border-gray-700 text-white">
+                      <SelectValue placeholder="Category" />
+                    </SelectTrigger>
+                    <SelectContent className="bg-black border-gray-700">
+                      <SelectItem value="all">All Categories</SelectItem>
+                      <SelectItem value="luxury">Luxury Fashion</SelectItem>
+                      <SelectItem value="streetwear">Streetwear</SelectItem>
+                      <SelectItem value="beauty">Beauty & Lifestyle</SelectItem>
+                      <SelectItem value="accessories">Accessories</SelectItem>
+                    </SelectContent>
+                  </Select>
+
+                  <Select value={filterStatus} onValueChange={setFilterStatus}>
+                    <SelectTrigger className="bg-black border-gray-700 text-white">
+                      <SelectValue placeholder="Status" />
+                    </SelectTrigger>
+                    <SelectContent className="bg-black border-gray-700">
+                      <SelectItem value="all">All Status</SelectItem>
+                      <SelectItem value="open">Open</SelectItem>
+                      <SelectItem value="urgent">Urgent</SelectItem>
+                      <SelectItem value="exclusive">Exclusive</SelectItem>
+                      <SelectItem value="featured">Featured</SelectItem>
+                    </SelectContent>
+                  </Select>
+
+                  <Select value={sortBy} onValueChange={setSortBy}>
+                    <SelectTrigger className="bg-black border-gray-700 text-white">
+                      <SelectValue placeholder="Sort By" />
+                    </SelectTrigger>
+                    <SelectContent className="bg-black border-gray-700">
+                      <SelectItem value="newest">Newest First</SelectItem>
+                      <SelectItem value="budget-high">Highest Budget</SelectItem>
+                      <SelectItem value="budget-low">Lowest Budget</SelectItem>
+                      <SelectItem value="deadline">Deadline Soon</SelectItem>
+                      <SelectItem value="popular">Most Popular</SelectItem>
+                    </SelectContent>
+                  </Select>
+
+                  <div className="col-span-2">
+                    <Label className="text-gray-400 text-sm mb-2 block">Budget Range: ${budgetRange[0]} - ${budgetRange[1]}+</Label>
+                    <Slider 
+                      value={budgetRange}
+                      onValueChange={setBudgetRange}
+                      max={50000}
+                      step={1000}
+                      className="w-full"
+                    />
+                  </div>
+                </div>
+
+                {/* Quick Filter Badges */}
+                <div className="flex flex-wrap gap-2">
+                  <Badge className="bg-purple-500/20 text-purple-400 border-purple-500/30 cursor-pointer hover:bg-purple-500/30">
+                    <Lightning className="h-3 w-3 mr-1" />
+                    High Commission
+                  </Badge>
+                  <Badge className="bg-pink-500/20 text-pink-400 border-pink-500/30 cursor-pointer hover:bg-pink-500/30">
+                    <Crown className="h-3 w-3 mr-1" />
+                    Luxury Brands
+                  </Badge>
+                  <Badge className="bg-blue-500/20 text-blue-400 border-blue-500/30 cursor-pointer hover:bg-blue-500/30">
+                    <Zap className="h-3 w-3 mr-1" />
+                    Quick Approval
+                  </Badge>
+                  <Badge className="bg-green-500/20 text-green-400 border-green-500/30 cursor-pointer hover:bg-green-500/30">
+                    <Gift className="h-3 w-3 mr-1" />
+                    Bonus Perks
+                  </Badge>
+                  <Badge className="bg-yellow-500/20 text-yellow-400 border-yellow-500/30 cursor-pointer hover:bg-yellow-500/30">
+                    <Flame className="h-3 w-3 mr-1" />
+                    Trending
+                  </Badge>
+                </div>
+              </CardContent>
+            </Card>
+
+            {/* Campaign Statistics */}
+            <div className="grid grid-cols-1 md:grid-cols-4 gap-4">
+              <Card className="bg-gradient-to-r from-purple-900/30 to-purple-800/30 border-purple-500/30">
+                <CardContent className="p-4">
+                  <div className="flex items-center justify-between">
+                    <div>
+                      <p className="text-sm text-gray-400">Active Campaigns</p>
+                      <p className="text-2xl font-bold text-white">847</p>
+                      <p className="text-xs text-green-400">+23 today</p>
+                    </div>
+                    <Briefcase className="h-8 w-8 text-purple-400" />
+                  </div>
+                </CardContent>
+              </Card>
+              
+              <Card className="bg-gradient-to-r from-blue-900/30 to-blue-800/30 border-blue-500/30">
+                <CardContent className="p-4">
+                  <div className="flex items-center justify-between">
+                    <div>
+                      <p className="text-sm text-gray-400">Avg Budget</p>
+                      <p className="text-2xl font-bold text-white">$12.5K</p>
+                      <p className="text-xs text-green-400">+8% this week</p>
+                    </div>
+                    <DollarSign className="h-8 w-8 text-blue-400" />
+                  </div>
+                </CardContent>
+              </Card>
+              
+              <Card className="bg-gradient-to-r from-pink-900/30 to-pink-800/30 border-pink-500/30">
+                <CardContent className="p-4">
+                  <div className="flex items-center justify-between">
+                    <div>
+                      <p className="text-sm text-gray-400">Success Rate</p>
+                      <p className="text-2xl font-bold text-white">94%</p>
+                      <p className="text-xs text-green-400">Industry leading</p>
+                    </div>
+                    <Trophy className="h-8 w-8 text-pink-400" />
+                  </div>
+                </CardContent>
+              </Card>
+              
+              <Card className="bg-gradient-to-r from-green-900/30 to-green-800/30 border-green-500/30">
+                <CardContent className="p-4">
+                  <div className="flex items-center justify-between">
+                    <div>
+                      <p className="text-sm text-gray-400">Exclusive Access</p>
+                      <p className="text-2xl font-bold text-white">126</p>
+                      <p className="text-xs text-purple-400">VIP campaigns</p>
+                    </div>
+                    <Crown className="h-8 w-8 text-green-400" />
+                  </div>
+                </CardContent>
+              </Card>
+            </div>
 
                 <div className="grid grid-cols-1 md:grid-cols-4 gap-4">
                   <div>
@@ -406,82 +834,133 @@ export default function FashionCreatorMarketplace() {
               </CardContent>
             </Card>
 
-            {/* Featured Campaigns */}
-            <div>
-              <div className="flex items-center justify-between mb-4">
-                <h2 className="text-2xl font-bold">Featured Campaigns</h2>
-                <Button variant="outline">
-                  View All
-                  <ArrowRight className="h-4 w-4 ml-2" />
-                </Button>
+            {/* Enhanced Featured Campaigns */}
+            <div className="space-y-6">
+              <div className="flex items-center justify-between">
+                <div>
+                  <h2 className="text-3xl font-bold text-white">Premium Campaign Collection</h2>
+                  <p className="text-gray-400 mt-1">Handpicked exclusive opportunities from luxury brands</p>
+                </div>
+                <div className="flex gap-3">
+                  <Button 
+                    variant="outline" 
+                    className="border-purple-500 text-purple-400 hover:bg-purple-500/10"
+                    onClick={() => setSavedCampaigns([])}
+                  >
+                    <Bookmark className="h-4 w-4 mr-2" />
+                    Saved ({savedCampaigns.length})
+                  </Button>
+                  <Button 
+                    className="bg-gradient-to-r from-purple-600 to-pink-600 hover:from-purple-700 hover:to-pink-700 text-white"
+                  >
+                    <ArrowRight className="h-4 w-4 mr-2" />
+                    View All Campaigns
+                  </Button>
+                </div>
               </div>
 
-              <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+              <div className={viewMode === "grid" ? "grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6" : "space-y-4"}>
                 {campaigns.map((campaign) => (
-                  <Card key={campaign.id} className="hover:shadow-xl transition-all duration-300">
-                    <CardHeader>
+                  <Card 
+                    key={campaign.id} 
+                    className={`group bg-gray-900/50 border-gray-800 hover:border-purple-500/50 transition-all duration-300 hover:shadow-2xl hover:shadow-purple-500/10 ${
+                      viewMode === "list" ? "flex" : ""
+                    }`}
+                  >
+                    <CardHeader className={viewMode === "list" ? "flex-shrink-0" : ""}>
                       <div className="flex items-start justify-between">
-                        <div className="flex items-center gap-3">
-                          <div className="w-12 h-12 rounded-full bg-black flex items-center justify-center text-white font-bold">
-                            {campaign.brandLogo}
+                        <div className="flex items-center gap-4">
+                          <div className="relative">
+                            <div className="w-14 h-14 rounded-full bg-gradient-to-r from-purple-600 to-pink-600 flex items-center justify-center text-white font-bold text-lg">
+                              {campaign.brandLogo}
+                            </div>
+                            {campaign.verified && (
+                              <div className="absolute -top-1 -right-1 w-5 h-5 bg-blue-500 rounded-full flex items-center justify-center">
+                                <Check className="h-3 w-3 text-white" />
+                              </div>
+                            )}
                           </div>
                           <div>
-                            <CardTitle className="flex items-center gap-2">
+                            <CardTitle className="flex items-center gap-2 text-white">
                               {campaign.brandName}
-                              {campaign.verified && (
-                                <Verified className="h-4 w-4 text-blue-600" />
+                              {campaign.exclusivity && (
+                                <Badge className="bg-gradient-to-r from-purple-500 to-pink-500 text-white">
+                                  <Crown className="h-3 w-3 mr-1" />
+                                  VIP
+                                </Badge>
                               )}
                             </CardTitle>
-                            <CardDescription>{campaign.title}</CardDescription>
+                            <CardDescription className="text-gray-400 mt-1">
+                              {campaign.title}
+                            </CardDescription>
                           </div>
                         </div>
-                        {campaign.exclusivity && (
-                          <Badge className="bg-purple-100 text-purple-700">Exclusive</Badge>
-                        )}
+                        <div className="flex items-center gap-2">
+                          <Button 
+                            size="sm" 
+                            variant="ghost" 
+                            className="text-gray-400 hover:text-purple-400"
+                            onClick={() => {
+                              const newSaved = savedCampaigns.includes(campaign.id) 
+                                ? savedCampaigns.filter(id => id !== campaign.id)
+                                : [...savedCampaigns, campaign.id];
+                              setSavedCampaigns(newSaved);
+                            }}
+                          >
+                            <Bookmark className={`h-4 w-4 ${savedCampaigns.includes(campaign.id) ? 'fill-purple-400 text-purple-400' : ''}`} />
+                          </Button>
+                          <Button size="sm" variant="ghost" className="text-gray-400 hover:text-blue-400">
+                            <Share2 className="h-4 w-4" />
+                          </Button>
+                        </div>
                       </div>
                     </CardHeader>
-                    <CardContent className="space-y-4">
-                      <p className="text-sm text-gray-600 dark:text-gray-400">
+                    
+                    <CardContent className={`space-y-4 ${viewMode === "list" ? "flex-1" : ""}`}>
+                      <p className="text-sm text-gray-400 leading-relaxed">
                         {campaign.description}
                       </p>
 
                       <div className="flex flex-wrap gap-2">
                         {campaign.platforms.map((platform) => (
-                          <Badge key={platform} variant="outline">
-                            {platform === "Instagram" && <Instagram className="h-3 w-3 mr-1" />}
-                            {platform === "TikTok" && <SiTiktok className="h-3 w-3 mr-1" />}
-                            {platform === "YouTube" && <Youtube className="h-3 w-3 mr-1" />}
+                          <Badge key={platform} className="bg-gray-800 text-gray-300 border-gray-700">
+                            {platform === "Instagram" && <SiInstagram className="h-3 w-3 mr-1 text-pink-400" />}
+                            {platform === "TikTok" && <SiTiktok className="h-3 w-3 mr-1 text-white" />}
+                            {platform === "YouTube" && <SiYoutube className="h-3 w-3 mr-1 text-red-400" />}
+                            {platform === "Pinterest" && <SiPinterest className="h-3 w-3 mr-1 text-red-500" />}
                             {platform}
                           </Badge>
                         ))}
                       </div>
 
-                      <div className="grid grid-cols-2 gap-4 text-sm">
-                        <div>
-                          <p className="text-gray-500">Budget</p>
-                          <p className="font-semibold">{campaign.budget}</p>
+                      <div className="grid grid-cols-2 gap-4">
+                        <div className="bg-gray-800/50 p-3 rounded-lg">
+                          <p className="text-xs text-gray-500 uppercase tracking-wide">Budget Range</p>
+                          <p className="font-bold text-white text-lg">{campaign.budget}</p>
                         </div>
-                        <div>
-                          <p className="text-gray-500">Duration</p>
-                          <p className="font-semibold">{campaign.duration}</p>
+                        <div className="bg-gray-800/50 p-3 rounded-lg">
+                          <p className="text-xs text-gray-500 uppercase tracking-wide">Commission</p>
+                          <p className="font-bold text-green-400 text-lg">{campaign.commissionRate || "Fixed Rate"}</p>
                         </div>
-                        <div>
-                          <p className="text-gray-500">Commission</p>
-                          <p className="font-semibold text-green-600">{campaign.commissionRate || "Fixed"}</p>
+                        <div className="bg-gray-800/50 p-3 rounded-lg">
+                          <p className="text-xs text-gray-500 uppercase tracking-wide">Duration</p>
+                          <p className="font-bold text-blue-400 text-lg">{campaign.duration}</p>
                         </div>
-                        <div>
-                          <p className="text-gray-500">Deadline</p>
-                          <p className="font-semibold">{campaign.deadline}</p>
+                        <div className="bg-gray-800/50 p-3 rounded-lg">
+                          <p className="text-xs text-gray-500 uppercase tracking-wide">Deadline</p>
+                          <p className="font-bold text-yellow-400 text-lg">{campaign.deadline}</p>
                         </div>
                       </div>
 
                       {campaign.bonuses && (
-                        <div className="border-t pt-3">
-                          <p className="text-sm font-medium mb-2">Bonus Perks:</p>
+                        <div className="bg-gradient-to-r from-purple-900/30 to-pink-900/30 p-4 rounded-lg border border-purple-500/30">
+                          <p className="text-sm font-medium text-purple-300 mb-3 flex items-center">
+                            <Gift className="h-4 w-4 mr-2" />
+                            Exclusive Perks & Bonuses
+                          </p>
                           <div className="flex flex-wrap gap-2">
                             {campaign.bonuses.map((bonus) => (
-                              <Badge key={bonus} className="bg-gradient-to-r from-purple-100 to-pink-100 text-purple-700">
-                                <Gift className="h-3 w-3 mr-1" />
+                              <Badge key={bonus} className="bg-gradient-to-r from-purple-600 to-pink-600 text-white">
                                 {bonus}
                               </Badge>
                             ))}
@@ -489,24 +968,39 @@ export default function FashionCreatorMarketplace() {
                         </div>
                       )}
 
-                      <div className="flex items-center justify-between pt-3 border-t">
-                        <div className="flex items-center gap-4 text-sm text-gray-500">
-                          <span className="flex items-center gap-1">
+                      <div className="flex items-center justify-between pt-4 border-t border-gray-800">
+                        <div className="flex items-center gap-6 text-sm text-gray-400">
+                          <div className="flex items-center gap-2">
                             <Users className="h-4 w-4" />
-                            {campaign.applicants} applied
-                          </span>
-                          <span className="flex items-center gap-1">
+                            <span>{campaign.applicants} Applied</span>
+                          </div>
+                          <div className="flex items-center gap-2">
                             <Target className="h-4 w-4" />
-                            {campaign.spotsAvailable} spots
-                          </span>
+                            <span>{campaign.spotsAvailable} Spots Left</span>
+                          </div>
+                          <div className="flex items-center gap-2">
+                            <Clock className="h-4 w-4" />
+                            <span>3 days left</span>
+                          </div>
                         </div>
-                        <Button 
-                          size="sm" 
-                          onClick={() => handleApplyCampaign(campaign)}
-                          className="bg-black hover:bg-gray-800 text-white"
-                        >
-                          Apply Now
-                        </Button>
+                        <div className="flex gap-2">
+                          <Button 
+                            size="sm" 
+                            variant="outline"
+                            className="border-gray-600 text-gray-300 hover:bg-gray-800"
+                          >
+                            <Eye className="h-4 w-4 mr-2" />
+                            Preview
+                          </Button>
+                          <Button 
+                            size="sm" 
+                            onClick={() => handleApplyCampaign(campaign)}
+                            className="bg-gradient-to-r from-purple-600 to-pink-600 hover:from-purple-700 hover:to-pink-700 text-white"
+                          >
+                            <Send className="h-4 w-4 mr-2" />
+                            Apply Now
+                          </Button>
+                        </div>
                       </div>
                     </CardContent>
                   </Card>
@@ -561,39 +1055,77 @@ export default function FashionCreatorMarketplace() {
             </Card>
           </TabsContent>
 
-          {/* My Campaigns Tab */}
+          {/* Enhanced My Campaigns Tab */}
           <TabsContent value="my-campaigns" className="space-y-6">
-            <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
-              <Card>
+            <div className="flex items-center justify-between mb-6">
+              <div>
+                <h2 className="text-3xl font-bold text-white">Campaign Dashboard</h2>
+                <p className="text-gray-400">Manage your active partnerships and track performance</p>
+              </div>
+              <Button className="bg-gradient-to-r from-purple-600 to-pink-600 hover:from-purple-700 hover:to-pink-700 text-white">
+                <Plus className="h-4 w-4 mr-2" />
+                New Campaign Brief
+              </Button>
+            </div>
+
+            <div className="grid grid-cols-1 md:grid-cols-4 gap-6">
+              <Card className="bg-gradient-to-r from-purple-900/50 to-purple-800/50 border-purple-500/30">
                 <CardHeader className="flex flex-row items-center justify-between space-y-0 pb-2">
-                  <CardTitle className="text-sm font-medium">Active Campaigns</CardTitle>
-                  <Briefcase className="h-4 w-4 text-muted-foreground" />
+                  <CardTitle className="text-sm font-medium text-white">Active Campaigns</CardTitle>
+                  <Briefcase className="h-4 w-4 text-purple-400" />
                 </CardHeader>
                 <CardContent>
-                  <div className="text-2xl font-bold">8</div>
-                  <p className="text-xs text-muted-foreground">2 ending this week</p>
+                  <div className="text-3xl font-bold text-white">{analyticsData.activeCampaigns}</div>
+                  <p className="text-xs text-purple-300">2 ending this week</p>
+                  <div className="flex items-center mt-2">
+                    <TrendingUp className="h-3 w-3 text-green-400 mr-1" />
+                    <span className="text-xs text-green-400">+25% vs last month</span>
+                  </div>
                 </CardContent>
               </Card>
 
-              <Card>
+              <Card className="bg-gradient-to-r from-blue-900/50 to-blue-800/50 border-blue-500/30">
                 <CardHeader className="flex flex-row items-center justify-between space-y-0 pb-2">
-                  <CardTitle className="text-sm font-medium">Pending Applications</CardTitle>
-                  <Clock className="h-4 w-4 text-muted-foreground" />
+                  <CardTitle className="text-sm font-medium text-white">Pending Applications</CardTitle>
+                  <Clock className="h-4 w-4 text-blue-400" />
                 </CardHeader>
                 <CardContent>
-                  <div className="text-2xl font-bold">3</div>
-                  <p className="text-xs text-muted-foreground">Awaiting brand response</p>
+                  <div className="text-3xl font-bold text-white">7</div>
+                  <p className="text-xs text-blue-300">Awaiting brand response</p>
+                  <div className="flex items-center mt-2">
+                    <Activity className="h-3 w-3 text-yellow-400 mr-1" />
+                    <span className="text-xs text-yellow-400">3 urgent responses</span>
+                  </div>
                 </CardContent>
               </Card>
 
-              <Card>
+              <Card className="bg-gradient-to-r from-green-900/50 to-green-800/50 border-green-500/30">
                 <CardHeader className="flex flex-row items-center justify-between space-y-0 pb-2">
-                  <CardTitle className="text-sm font-medium">Content Due</CardTitle>
-                  <AlertCircle className="h-4 w-4 text-muted-foreground" />
+                  <CardTitle className="text-sm font-medium text-white">Content Due</CardTitle>
+                  <AlertCircle className="h-4 w-4 text-green-400" />
                 </CardHeader>
                 <CardContent>
-                  <div className="text-2xl font-bold">5</div>
-                  <p className="text-xs text-muted-foreground">Upload by Feb 12</p>
+                  <div className="text-3xl font-bold text-white">5</div>
+                  <p className="text-xs text-green-300">Upload by Feb 12</p>
+                  <div className="flex items-center mt-2">
+                    <Calendar className="h-3 w-3 text-orange-400 mr-1" />
+                    <span className="text-xs text-orange-400">2 overdue</span>
+                  </div>
+                </CardContent>
+              </Card>
+
+              <Card className="bg-gradient-to-r from-pink-900/50 to-pink-800/50 border-pink-500/30">
+                <CardHeader className="flex flex-row items-center justify-between space-y-0 pb-2">
+                  <CardTitle className="text-sm font-medium text-white">Monthly Earnings</CardTitle>
+                  <DollarSign className="h-4 w-4 text-pink-400" />
+                </CardHeader>
+                <CardContent>
+                  <div className="text-3xl font-bold text-white">${(analyticsData.totalEarnings / 4).toLocaleString()}</div>
+                  <p className="text-xs text-pink-300">This month</p>
+                  <div className="flex items-center mt-2">
+                    <TrendingUp className="h-3 w-3 text-green-400 mr-1" />
+                    <span className="text-xs text-green-400">+{analyticsData.monthlyGrowth}% growth</span>
+                  </div>
                 </CardContent>
               </Card>
             </div>
@@ -653,17 +1185,37 @@ export default function FashionCreatorMarketplace() {
             </Card>
           </TabsContent>
 
-          {/* Analytics Tab */}
+          {/* Enhanced Analytics Tab */}
           <TabsContent value="analytics" className="space-y-6">
+            <div className="flex items-center justify-between mb-6">
+              <div>
+                <h2 className="text-3xl font-bold text-white">Performance Analytics</h2>
+                <p className="text-gray-400">Deep insights into your creator performance and earnings</p>
+              </div>
+              <div className="flex gap-3">
+                <Button variant="outline" className="border-purple-500 text-purple-400 hover:bg-purple-500/10">
+                  <Download className="h-4 w-4 mr-2" />
+                  Export Report
+                </Button>
+                <Button className="bg-gradient-to-r from-purple-600 to-pink-600 hover:from-purple-700 hover:to-pink-700 text-white">
+                  <BarChart3 className="h-4 w-4 mr-2" />
+                  Advanced Analytics
+                </Button>
+              </div>
+            </div>
+
             <div className="grid grid-cols-1 md:grid-cols-4 gap-6">
-              <Card>
+              <Card className="bg-gradient-to-r from-blue-900/50 to-blue-800/50 border-blue-500/30">
                 <CardHeader className="flex flex-row items-center justify-between space-y-0 pb-2">
-                  <CardTitle className="text-sm font-medium">Total Reach</CardTitle>
-                  <Eye className="h-4 w-4 text-muted-foreground" />
+                  <CardTitle className="text-sm font-medium text-white">Total Reach</CardTitle>
+                  <Eye className="h-4 w-4 text-blue-400" />
                 </CardHeader>
                 <CardContent>
-                  <div className="text-2xl font-bold">2.5M</div>
-                  <p className="text-xs text-green-600">+12% from last month</p>
+                  <div className="text-3xl font-bold text-white">{(analyticsData.totalReach / 1000000).toFixed(1)}M</div>
+                  <p className="text-xs text-green-400">+12% from last month</p>
+                  <div className="mt-2">
+                    <Progress value={75} className="h-2" />
+                  </div>
                 </CardContent>
               </Card>
 
@@ -882,6 +1434,422 @@ export default function FashionCreatorMarketplace() {
                       <Hash className="h-3 w-3 mr-1" />
                       FashionWeekAccess
                     </Badge>
+                  </div>
+                </div>
+              </CardContent>
+            </Card>
+          </TabsContent>
+
+          {/* Creator Tools Tab */}
+          <TabsContent value="creator-tools" className="space-y-6">
+            <div className="flex items-center justify-between mb-6">
+              <div>
+                <h2 className="text-3xl font-bold text-white">Creator Tools & Resources</h2>
+                <p className="text-gray-400">Professional tools to elevate your content and streamline workflows</p>
+              </div>
+              <Button className="bg-gradient-to-r from-purple-600 to-pink-600 hover:from-purple-700 hover:to-pink-700 text-white">
+                <Plus className="h-4 w-4 mr-2" />
+                Request Custom Tool
+              </Button>
+            </div>
+
+            <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
+              <Card className="bg-gradient-to-r from-purple-900/50 to-purple-800/50 border-purple-500/30">
+                <CardHeader>
+                  <CardTitle className="text-white flex items-center">
+                    <Palette className="h-5 w-5 mr-2 text-purple-400" />
+                    Content Creation Suite
+                  </CardTitle>
+                  <CardDescription className="text-gray-400">AI-powered creative tools</CardDescription>
+                </CardHeader>
+                <CardContent className="space-y-3">
+                  <Button className="w-full justify-start bg-gray-800 hover:bg-gray-700 text-white">
+                    <Image className="h-4 w-4 mr-2 text-purple-400" />
+                    AI Photo Editor Pro
+                  </Button>
+                  <Button className="w-full justify-start bg-gray-800 hover:bg-gray-700 text-white">
+                    <Video className="h-4 w-4 mr-2 text-pink-400" />
+                    Video Template Library
+                  </Button>
+                  <Button className="w-full justify-start bg-gray-800 hover:bg-gray-700 text-white">
+                    <Type className="h-4 w-4 mr-2 text-blue-400" />
+                    Smart Caption Generator
+                  </Button>
+                  <Button className="w-full justify-start bg-gray-800 hover:bg-gray-700 text-white">
+                    <Hash className="h-4 w-4 mr-2 text-green-400" />
+                    Trending Hashtag Research
+                  </Button>
+                  <Button className="w-full justify-start bg-gray-800 hover:bg-gray-700 text-white">
+                    <Scissors className="h-4 w-4 mr-2 text-yellow-400" />
+                    Advanced Video Editor
+                  </Button>
+                </CardContent>
+              </Card>
+
+              <Card className="bg-gradient-to-r from-blue-900/50 to-blue-800/50 border-blue-500/30">
+                <CardHeader>
+                  <CardTitle className="text-white flex items-center">
+                    <BarChart3 className="h-5 w-5 mr-2 text-blue-400" />
+                    Analytics & Performance
+                  </CardTitle>
+                  <CardDescription className="text-gray-400">Data-driven insights</CardDescription>
+                </CardHeader>
+                <CardContent className="space-y-3">
+                  <Button className="w-full justify-start bg-gray-800 hover:bg-gray-700 text-white">
+                    <TrendingUp className="h-4 w-4 mr-2 text-blue-400" />
+                    Real-time Performance
+                  </Button>
+                  <Button className="w-full justify-start bg-gray-800 hover:bg-gray-700 text-white">
+                    <Users className="h-4 w-4 mr-2 text-purple-400" />
+                    Audience Deep Dive
+                  </Button>
+                  <Button className="w-full justify-start bg-gray-800 hover:bg-gray-700 text-white">
+                    <Target className="h-4 w-4 mr-2 text-pink-400" />
+                    Competitor Intelligence
+                  </Button>
+                  <Button className="w-full justify-start bg-gray-800 hover:bg-gray-700 text-white">
+                    <Calendar className="h-4 w-4 mr-2 text-green-400" />
+                    Smart Content Planner
+                  </Button>
+                  <Button className="w-full justify-start bg-gray-800 hover:bg-gray-700 text-white">
+                    <PieChart className="h-4 w-4 mr-2 text-yellow-400" />
+                    ROI Calculator
+                  </Button>
+                </CardContent>
+              </Card>
+
+              <Card className="bg-gradient-to-r from-green-900/50 to-green-800/50 border-green-500/30">
+                <CardHeader>
+                  <CardTitle className="text-white flex items-center">
+                    <Briefcase className="h-5 w-5 mr-2 text-green-400" />
+                    Business Management
+                  </CardTitle>
+                  <CardDescription className="text-gray-400">Professional workflow tools</CardDescription>
+                </CardHeader>
+                <CardContent className="space-y-3">
+                  <Button className="w-full justify-start bg-gray-800 hover:bg-gray-700 text-white">
+                    <FileText className="h-4 w-4 mr-2 text-green-400" />
+                    Contract Generator
+                  </Button>
+                  <Button className="w-full justify-start bg-gray-800 hover:bg-gray-700 text-white">
+                    <Calculator className="h-4 w-4 mr-2 text-blue-400" />
+                    Rate Calculator Pro
+                  </Button>
+                  <Button className="w-full justify-start bg-gray-800 hover:bg-gray-700 text-white">
+                    <Receipt className="h-4 w-4 mr-2 text-purple-400" />
+                    Invoice Automation
+                  </Button>
+                  <Button className="w-full justify-start bg-gray-800 hover:bg-gray-700 text-white">
+                    <Shield className="h-4 w-4 mr-2 text-pink-400" />
+                    Brand Safety Scanner
+                  </Button>
+                  <Button className="w-full justify-start bg-gray-800 hover:bg-gray-700 text-white">
+                    <Archive className="h-4 w-4 mr-2 text-yellow-400" />
+                    Media Kit Builder
+                  </Button>
+                </CardContent>
+              </Card>
+            </div>
+
+            {/* Tool Usage Statistics */}
+            <Card className="bg-gray-900/50 border-gray-800">
+              <CardHeader>
+                <CardTitle className="text-white">Your Tool Usage This Month</CardTitle>
+              </CardHeader>
+              <CardContent>
+                <div className="grid grid-cols-2 md:grid-cols-4 gap-4">
+                  <div className="text-center">
+                    <div className="text-2xl font-bold text-purple-400">1,247</div>
+                    <div className="text-sm text-gray-400">Photos edited</div>
+                  </div>
+                  <div className="text-center">
+                    <div className="text-2xl font-bold text-blue-400">89</div>
+                    <div className="text-sm text-gray-400">Videos created</div>
+                  </div>
+                  <div className="text-center">
+                    <div className="text-2xl font-bold text-green-400">342</div>
+                    <div className="text-sm text-gray-400">Captions generated</div>
+                  </div>
+                  <div className="text-center">
+                    <div className="text-2xl font-bold text-pink-400">156</div>
+                    <div className="text-sm text-gray-400">Analytics reports</div>
+                  </div>
+                </div>
+              </CardContent>
+            </Card>
+          </TabsContent>
+
+          {/* Brand Network Tab */}
+          <TabsContent value="brand-network" className="space-y-6">
+            <div className="flex items-center justify-between mb-6">
+              <div>
+                <h2 className="text-3xl font-bold text-white">Luxury Brand Network</h2>
+                <p className="text-gray-400">Explore exclusive partnerships with premium fashion houses</p>
+              </div>
+              <Button className="bg-gradient-to-r from-purple-600 to-pink-600 hover:from-purple-700 hover:to-pink-700 text-white">
+                <Crown className="h-4 w-4 mr-2" />
+                Request VIP Access
+              </Button>
+            </div>
+
+            {/* Premium Brand Showcase */}
+            <div className="grid grid-cols-1 md:grid-cols-4 gap-6 mb-8">
+              {[
+                { name: "Hermès", tier: "Ultra Luxury", campaigns: 15, commission: "25%" },
+                { name: "Chanel", tier: "Haute Couture", campaigns: 23, commission: "22%" },
+                { name: "Louis Vuitton", tier: "Luxury", campaigns: 31, commission: "20%" },
+                { name: "Gucci", tier: "Contemporary", campaigns: 42, commission: "18%" },
+                { name: "Prada", tier: "Luxury", campaigns: 18, commission: "24%" },
+                { name: "Balenciaga", tier: "Designer", campaigns: 27, commission: "21%" },
+                { name: "Saint Laurent", tier: "Luxury", campaigns: 19, commission: "23%" },
+                { name: "Bottega Veneta", tier: "Ultra Luxury", campaigns: 12, commission: "26%" }
+              ].map((brand, index) => (
+                <Card key={brand.name} className="bg-gray-900/50 border-gray-800 hover:border-purple-500/50 transition-all duration-300 group">
+                  <CardContent className="p-6 text-center">
+                    <div className="relative mb-4">
+                      <div className="w-16 h-16 bg-gradient-to-r from-purple-600 to-pink-600 rounded-full flex items-center justify-center text-white font-bold text-xl mx-auto">
+                        {brand.name.charAt(0)}
+                      </div>
+                      {index < 3 && (
+                        <div className="absolute -top-2 -right-2 w-6 h-6 bg-yellow-500 rounded-full flex items-center justify-center">
+                          <Crown className="h-3 w-3 text-white" />
+                        </div>
+                      )}
+                    </div>
+                    <h3 className="text-white font-bold mb-1">{brand.name}</h3>
+                    <Badge className="bg-purple-500/20 text-purple-400 mb-3">{brand.tier}</Badge>
+                    <div className="space-y-2 text-sm">
+                      <div className="flex justify-between text-gray-400">
+                        <span>Active Campaigns:</span>
+                        <span className="text-white">{brand.campaigns}</span>
+                      </div>
+                      <div className="flex justify-between text-gray-400">
+                        <span>Avg Commission:</span>
+                        <span className="text-green-400">{brand.commission}</span>
+                      </div>
+                    </div>
+                    <Button size="sm" className="w-full mt-4 bg-gray-800 hover:bg-gray-700 text-white">
+                      <Eye className="h-4 w-4 mr-2" />
+                      View Campaigns
+                    </Button>
+                  </CardContent>
+                </Card>
+              ))}
+            </div>
+
+            {/* Partnership Tiers */}
+            <Card className="bg-gray-900/50 border-gray-800">
+              <CardHeader>
+                <CardTitle className="text-white flex items-center">
+                  <Award className="h-5 w-5 mr-2 text-yellow-400" />
+                  Partnership Tiers & Benefits
+                </CardTitle>
+              </CardHeader>
+              <CardContent>
+                <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
+                  <div className="bg-gradient-to-r from-gray-800 to-gray-700 p-6 rounded-lg border border-gray-600">
+                    <h3 className="text-white font-bold mb-3 flex items-center">
+                      <Badge className="bg-gray-600 text-gray-300 mr-2">SILVER</Badge>
+                      Emerging Creator
+                    </h3>
+                    <ul className="space-y-2 text-sm text-gray-400">
+                      <li>• Access to 50+ premium brands</li>
+                      <li>• 15-18% commission rates</li>
+                      <li>• Basic campaign matching</li>
+                      <li>• Monthly payment cycles</li>
+                    </ul>
+                  </div>
+                  <div className="bg-gradient-to-r from-yellow-900/50 to-yellow-800/50 p-6 rounded-lg border border-yellow-500/30">
+                    <h3 className="text-white font-bold mb-3 flex items-center">
+                      <Badge className="bg-yellow-600 text-white mr-2">GOLD</Badge>
+                      Established Creator
+                    </h3>
+                    <ul className="space-y-2 text-sm text-gray-300">
+                      <li>• Access to 100+ luxury brands</li>
+                      <li>• 20-23% commission rates</li>
+                      <li>• Priority campaign access</li>
+                      <li>• Weekly payment options</li>
+                      <li>• Dedicated account manager</li>
+                    </ul>
+                  </div>
+                  <div className="bg-gradient-to-r from-purple-900/50 to-pink-900/50 p-6 rounded-lg border border-purple-500/30">
+                    <h3 className="text-white font-bold mb-3 flex items-center">
+                      <Badge className="bg-gradient-to-r from-purple-600 to-pink-600 text-white mr-2">PLATINUM</Badge>
+                      Elite Creator
+                    </h3>
+                    <ul className="space-y-2 text-sm text-gray-300">
+                      <li>• Exclusive ultra-luxury access</li>
+                      <li>• 25-30% commission rates</li>
+                      <li>• Custom campaign creation</li>
+                      <li>• Instant payments available</li>
+                      <li>• VIP brand relationships</li>
+                      <li>• Fashion Week invitations</li>
+                    </ul>
+                  </div>
+                </div>
+              </CardContent>
+            </Card>
+          </TabsContent>
+
+          {/* Marketplace Tab */}
+          <TabsContent value="marketplace" className="space-y-6">
+            <div className="flex items-center justify-between mb-6">
+              <div>
+                <h2 className="text-3xl font-bold text-white">Creator Marketplace</h2>
+                <p className="text-gray-400">Buy, sell, and trade creator services and digital assets</p>
+              </div>
+              <div className="flex gap-3">
+                <Button variant="outline" className="border-purple-500 text-purple-400 hover:bg-purple-500/10">
+                  <Wallet className="h-4 w-4 mr-2" />
+                  My Earnings: $2,847
+                </Button>
+                <Button className="bg-gradient-to-r from-purple-600 to-pink-600 hover:from-purple-700 hover:to-pink-700 text-white">
+                  <Store className="h-4 w-4 mr-2" />
+                  List Your Services
+                </Button>
+              </div>
+            </div>
+
+            <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
+              {/* Creator Services */}
+              <Card className="bg-gradient-to-r from-purple-900/50 to-purple-800/50 border-purple-500/30">
+                <CardHeader>
+                  <CardTitle className="text-white flex items-center">
+                    <ShoppingBag className="h-5 w-5 mr-2 text-purple-400" />
+                    Creator Services
+                  </CardTitle>
+                  <CardDescription className="text-gray-400">Professional content creation</CardDescription>
+                </CardHeader>
+                <CardContent className="space-y-4">
+                  {[
+                    { service: "Instagram Post Package", price: "$500-800", creator: "Emma Chen", rating: "4.9", sold: "156 sold" },
+                    { service: "TikTok Video Series", price: "$1,200", creator: "Marcus Williams", rating: "4.8", sold: "89 sold" },
+                    { service: "Brand Strategy Consultation", price: "$300/hr", creator: "Sofia Rodriguez", rating: "5.0", sold: "234 sold" },
+                    { service: "Fashion Photography", price: "$1,500", creator: "Alex Kim", rating: "4.9", sold: "67 sold" }
+                  ].map((item, index) => (
+                    <div key={index} className="p-4 bg-gray-800/50 rounded-lg hover:bg-gray-700/50 transition-colors">
+                      <div className="flex justify-between items-start mb-2">
+                        <h4 className="text-white font-medium text-sm">{item.service}</h4>
+                        <Badge className="bg-green-500/20 text-green-400">{item.price}</Badge>
+                      </div>
+                      <p className="text-gray-400 text-xs mb-2">by {item.creator}</p>
+                      <div className="flex items-center justify-between">
+                        <div className="flex items-center gap-3">
+                          <div className="flex items-center gap-1">
+                            <Star className="h-3 w-3 text-yellow-400 fill-current" />
+                            <span className="text-yellow-400 text-xs">{item.rating}</span>
+                          </div>
+                          <span className="text-gray-500 text-xs">{item.sold}</span>
+                        </div>
+                        <Button size="sm" variant="outline" className="border-purple-500 text-purple-400 text-xs">
+                          Order
+                        </Button>
+                      </div>
+                    </div>
+                  ))}
+                </CardContent>
+              </Card>
+
+              {/* Digital Assets */}
+              <Card className="bg-gradient-to-r from-blue-900/50 to-blue-800/50 border-blue-500/30">
+                <CardHeader>
+                  <CardTitle className="text-white flex items-center">
+                    <Download className="h-5 w-5 mr-2 text-blue-400" />
+                    Digital Assets
+                  </CardTitle>
+                  <CardDescription className="text-gray-400">Templates, presets & guides</CardDescription>
+                </CardHeader>
+                <CardContent className="space-y-4">
+                  {[
+                    { asset: "Luxury Brand Preset Pack", price: "$99", downloads: "2.3K", type: "Presets" },
+                    { asset: "Fashion Photography Course", price: "$299", downloads: "856", type: "Course" },
+                    { asset: "Instagram Growth Guide", price: "$49", downloads: "4.1K", type: "Guide" },
+                    { asset: "TikTok Template Bundle", price: "$79", downloads: "1.8K", type: "Templates" }
+                  ].map((item, index) => (
+                    <div key={index} className="p-4 bg-gray-800/50 rounded-lg hover:bg-gray-700/50 transition-colors">
+                      <div className="flex justify-between items-start mb-2">
+                        <h4 className="text-white font-medium text-sm">{item.asset}</h4>
+                        <Badge className="bg-blue-500/20 text-blue-400">{item.price}</Badge>
+                      </div>
+                      <div className="flex justify-between items-center mb-3">
+                        <Badge variant="outline" className="border-blue-500 text-blue-400 text-xs">{item.type}</Badge>
+                        <span className="text-gray-400 text-xs">{item.downloads} downloads</span>
+                      </div>
+                      <Button size="sm" className="w-full bg-gray-800 hover:bg-gray-700 text-white text-xs">
+                        <Download className="h-3 w-3 mr-1" />
+                        Purchase & Download
+                      </Button>
+                    </div>
+                  ))}
+                </CardContent>
+              </Card>
+
+              {/* Collaboration Hub */}
+              <Card className="bg-gradient-to-r from-green-900/50 to-green-800/50 border-green-500/30">
+                <CardHeader>
+                  <CardTitle className="text-white flex items-center">
+                    <Users className="h-5 w-5 mr-2 text-green-400" />
+                    Collaboration Hub
+                  </CardTitle>
+                  <CardDescription className="text-gray-400">Team up with other creators</CardDescription>
+                </CardHeader>
+                <CardContent className="space-y-4">
+                  {[
+                    { collab: "Fashion Week Coverage Team", members: "5/8", budget: "$15K", deadline: "3 days" },
+                    { collab: "Sustainable Fashion Campaign", members: "3/6", budget: "$8K", deadline: "1 week" },
+                    { collab: "Luxury Unboxing Series", members: "2/4", budget: "$12K", deadline: "5 days" },
+                    { collab: "NYC Style Documentary", members: "6/10", budget: "$25K", deadline: "2 weeks" }
+                  ].map((item, index) => (
+                    <div key={index} className="p-4 bg-gray-800/50 rounded-lg hover:bg-gray-700/50 transition-colors">
+                      <h4 className="text-white font-medium text-sm mb-2">{item.collab}</h4>
+                      <div className="space-y-2 text-xs">
+                        <div className="flex justify-between text-gray-400">
+                          <span>Team: {item.members}</span>
+                          <Badge className="bg-green-500/20 text-green-400">{item.budget}</Badge>
+                        </div>
+                        <div className="flex justify-between items-center">
+                          <span className="text-gray-500">Deadline: {item.deadline}</span>
+                          <Button size="sm" className="bg-gray-800 hover:bg-gray-700 text-white text-xs">
+                            Join Project
+                          </Button>
+                        </div>
+                      </div>
+                    </div>
+                  ))}
+                </CardContent>
+              </Card>
+            </div>
+
+            {/* Marketplace Stats */}
+            <Card className="bg-gray-900/50 border-gray-800">
+              <CardHeader>
+                <CardTitle className="text-white">Marketplace Activity</CardTitle>
+              </CardHeader>
+              <CardContent>
+                <div className="grid grid-cols-2 md:grid-cols-6 gap-4">
+                  <div className="text-center">
+                    <div className="text-2xl font-bold text-purple-400">$847K</div>
+                    <div className="text-sm text-gray-400">Total Volume</div>
+                  </div>
+                  <div className="text-center">
+                    <div className="text-2xl font-bold text-blue-400">3,247</div>
+                    <div className="text-sm text-gray-400">Active Listings</div>
+                  </div>
+                  <div className="text-center">
+                    <div className="text-2xl font-bold text-green-400">1,892</div>
+                    <div className="text-sm text-gray-400">Creators</div>
+                  </div>
+                  <div className="text-center">
+                    <div className="text-2xl font-bold text-pink-400">856</div>
+                    <div className="text-sm text-gray-400">Collaborations</div>
+                  </div>
+                  <div className="text-center">
+                    <div className="text-2xl font-bold text-yellow-400">4.8</div>
+                    <div className="text-sm text-gray-400">Avg Rating</div>
+                  </div>
+                  <div className="text-center">
+                    <div className="text-2xl font-bold text-red-400">24h</div>
+                    <div className="text-sm text-gray-400">Avg Delivery</div>
                   </div>
                 </div>
               </CardContent>
