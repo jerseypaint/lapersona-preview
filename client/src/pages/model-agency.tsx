@@ -1045,13 +1045,13 @@ export default function ModelAgency() {
 
           {/* Talent Tiers Tab */}
           <TabsContent value="talent-tiers" className="space-y-6">
-            <Card className="bg-gradient-to-r from-yellow-900/50 to-amber-900/50 border-yellow-500/30">
+            <Card className="bg-white border-black">
               <CardHeader>
-                <CardTitle className="text-white flex items-center text-2xl">
-                  <Crown className="h-8 w-8 mr-3 text-yellow-400" />
+                <CardTitle className="text-black flex items-center text-2xl">
+                  <Crown className="h-8 w-8 mr-3 text-black" />
                   LAPERSONA Talent Hierarchy
                 </CardTitle>
-                <CardDescription className="text-yellow-200 text-lg">
+                <CardDescription className="text-gray-600 text-lg">
                   Elite classification system for premium talent management
                 </CardDescription>
               </CardHeader>
@@ -1061,9 +1061,6 @@ export default function ModelAgency() {
                     {
                       tier: 'Supermodel',
                       icon: <Crown className="h-8 w-8" />,
-                      color: 'from-yellow-600 to-yellow-800',
-                      borderColor: 'border-yellow-500/50',
-                      textColor: 'text-yellow-400',
                       count: 3,
                       rate: '$750-1500/hr',
                       requirements: ['10+ years experience', 'International recognition', 'Major campaigns', 'Runway exclusivity'],
@@ -1073,9 +1070,6 @@ export default function ModelAgency() {
                     {
                       tier: 'Elite',
                       icon: <Star className="h-8 w-8" />,
-                      color: 'from-purple-600 to-purple-800',
-                      borderColor: 'border-purple-500/50',
-                      textColor: 'text-purple-400',
                       count: 12,
                       rate: '$500-750/hr',
                       requirements: ['5+ years experience', 'National recognition', 'Editorial work', 'High booking rate'],
@@ -1085,9 +1079,6 @@ export default function ModelAgency() {
                     {
                       tier: 'Professional',
                       icon: <Award className="h-8 w-8" />,
-                      color: 'from-blue-600 to-blue-800',
-                      borderColor: 'border-blue-500/50',
-                      textColor: 'text-blue-400',
                       count: 45,
                       rate: '$300-500/hr',
                       requirements: ['3+ years experience', 'Portfolio quality', 'Client satisfaction', 'Reliability'],
@@ -1097,9 +1088,6 @@ export default function ModelAgency() {
                     {
                       tier: 'Rising',
                       icon: <TrendingUp className="h-8 w-8" />,
-                      color: 'from-green-600 to-green-800',
-                      borderColor: 'border-green-500/50',
-                      textColor: 'text-green-400',
                       count: 78,
                       rate: '$200-400/hr',
                       requirements: ['1+ years experience', 'Growth potential', 'Professional attitude', 'Training completion'],
@@ -1107,48 +1095,48 @@ export default function ModelAgency() {
                       examples: ['Aria Kim']
                     }
                   ].map((tier) => (
-                    <Card key={tier.tier} className={`bg-gray-900/50 ${tier.borderColor} border-2`}>
+                    <Card key={tier.tier} className="bg-white border-black border-2">
                       <CardContent className="p-6">
                         <div className="flex items-center gap-4 mb-6">
-                          <div className={`w-16 h-16 rounded-xl bg-gradient-to-r ${tier.color} flex items-center justify-center text-white`}>
+                          <div className="w-16 h-16 rounded-xl bg-black flex items-center justify-center text-white">
                             {tier.icon}
                           </div>
                           <div>
-                            <h3 className={`text-2xl font-bold ${tier.textColor}`}>{tier.tier}</h3>
-                            <p className="text-gray-400">{tier.count} models • {tier.rate}</p>
+                            <h3 className="text-2xl font-bold text-black">{tier.tier}</h3>
+                            <p className="text-gray-600">{tier.count} models • {tier.rate}</p>
                           </div>
                         </div>
 
                         <div className="space-y-4">
                           <div>
-                            <h4 className="text-white font-semibold mb-2">Requirements:</h4>
+                            <h4 className="text-black font-semibold mb-2">Requirements:</h4>
                             <div className="space-y-1">
                               {tier.requirements.map((req, index) => (
                                 <div key={index} className="flex items-center gap-2">
-                                  <CheckCircle className="h-3 w-3 text-green-400 flex-shrink-0" />
-                                  <span className="text-gray-300 text-sm">{req}</span>
+                                  <CheckCircle className="h-3 w-3 text-black flex-shrink-0" />
+                                  <span className="text-black text-sm">{req}</span>
                                 </div>
                               ))}
                             </div>
                           </div>
 
                           <div>
-                            <h4 className="text-white font-semibold mb-2">Exclusive Perks:</h4>
+                            <h4 className="text-black font-semibold mb-2">Exclusive Perks:</h4>
                             <div className="space-y-1">
                               {tier.perks.map((perk, index) => (
                                 <div key={index} className="flex items-center gap-2">
-                                  <Star className={`h-3 w-3 ${tier.textColor} flex-shrink-0`} />
-                                  <span className="text-gray-300 text-sm">{perk}</span>
+                                  <Star className="h-3 w-3 text-black flex-shrink-0" />
+                                  <span className="text-black text-sm">{perk}</span>
                                 </div>
                               ))}
                             </div>
                           </div>
 
                           <div>
-                            <h4 className="text-white font-semibold mb-2">Featured Models:</h4>
+                            <h4 className="text-black font-semibold mb-2">Featured Models:</h4>
                             <div className="flex flex-wrap gap-2">
                               {tier.examples.map((example) => (
-                                <Badge key={example} className={`bg-gray-700/50 ${tier.textColor}`}>
+                                <Badge key={example} className="bg-white text-black border border-black">
                                   {example}
                                 </Badge>
                               ))}
