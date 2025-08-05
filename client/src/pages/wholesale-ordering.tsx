@@ -2756,7 +2756,7 @@ export default function WholesaleOrdering() {
             {/* Trade Offers Grid */}
             <div className="grid grid-cols-1 lg:grid-cols-2 xl:grid-cols-3 gap-6">
               {tradeOffers.map((offer) => (
-                <Card key={offer.id} className="bg-white border-gray-200 hover:border-black/50 transition-all duration-300 cursor-pointer group shadow-sm">
+                <Card key={offer.id} className="bg-white border-gray-200 border-black cursor-pointer shadow-sm">
                   <CardContent className="p-6">
                     {/* Offer Header */}
                     <div className="flex items-start justify-between mb-4">
@@ -2801,7 +2801,7 @@ export default function WholesaleOrdering() {
                         className="w-16 h-16 rounded-lg object-cover"
                       />
                       <div className="flex-1">
-                        <h3 className="text-black font-semibold text-sm group-hover:text-gray-700 transition-colors">
+                        <h3 className="text-black font-semibold text-sm">
                           {offer.productName}
                         </h3>
                         <p className="text-gray-600 text-xs">{offer.brandName}</p>
@@ -2863,7 +2863,7 @@ export default function WholesaleOrdering() {
                     {/* Action Buttons */}
                     <div className="flex gap-2">
                       <Button 
-                        className="flex-1 bg-black hover:bg-gray-800 text-white text-xs"
+                        className="flex-1 bg-black text-white text-xs"
                         onClick={() => handleViewTradeOffer(offer)}
                       >
                         <Eye className="h-3 w-3 mr-1" />
@@ -2872,7 +2872,7 @@ export default function WholesaleOrdering() {
                       <Button 
                         size="sm" 
                         variant="outline" 
-                        className="border-gray-300 text-black hover:bg-gray-50 text-xs"
+                        className="border-gray-300 text-black bg-white text-xs"
                         onClick={() => handleMessageTrader(offer.offererId)}
                       >
                         <Mail className="h-3 w-3" />
@@ -2880,7 +2880,7 @@ export default function WholesaleOrdering() {
                       <Button 
                         size="sm" 
                         variant="outline" 
-                        className="border-gray-300 text-black hover:bg-gray-50 text-xs"
+                        className="border-gray-300 text-black bg-white text-xs"
                       >
                         <Heart className="h-3 w-3" />
                       </Button>
@@ -2901,7 +2901,7 @@ export default function WholesaleOrdering() {
               <CardContent>
                 <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
                   {verifiedTraders.map((trader) => (
-                    <Card key={trader.id} className="bg-gray-50 border-gray-200 hover:border-black/50 transition-all duration-300">
+                    <Card key={trader.id} className="bg-gray-50 border-gray-300">
                       <CardContent className="p-4">
                         <div className="flex items-center gap-3 mb-3">
                           <Avatar className="h-12 w-12">
@@ -2956,7 +2956,7 @@ export default function WholesaleOrdering() {
                           <Button 
                             size="sm" 
                             variant="outline" 
-                            className="w-full border-gray-300 text-black hover:bg-gray-50 text-xs"
+                            className="w-full border-gray-300 text-black bg-white text-xs"
                           >
                             View Profile
                           </Button>
@@ -3054,12 +3054,12 @@ export default function WholesaleOrdering() {
                 <Button
                   variant="outline"
                   onClick={() => setShowQuoteModal(false)}
-                  className="flex-1 border-gray-600 text-gray-300 hover:bg-gray-800"
+                  className="flex-1 border-gray-600 text-gray-300 bg-white"
                 >
                   Close
                 </Button>
                 <Button
-                  className="flex-1 bg-green-600 hover:bg-green-700"
+                  className="flex-1 bg-green-600 text-white"
                   onClick={() => {
                     setShowQuoteModal(false);
                     setShowOrderModal(true);
