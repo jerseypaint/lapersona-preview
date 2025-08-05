@@ -252,22 +252,22 @@ export default function GamingRewardsPlatform() {
 
             <div className="grid gap-6">
               {mockChallenges.map((challenge) => (
-                <Card key={challenge.id} className={`bg-gray-900 border-gray-800 hover:border-emerald-500 transition-colors ${challenge.completed ? 'border-green-500' : ''}`}>
+                <Card key={challenge.id} className={`bg-white border-gray-200 hover:border-black transition-colors ${challenge.completed ? 'border-green-500' : ''} shadow-sm`}>
                   <CardContent className="p-6">
                     <div className="flex justify-between items-start mb-4">
                       <div className="flex-1">
                         <div className="flex items-center gap-3 mb-2">
                           <span className="text-2xl">{challenge.icon}</span>
                           <div>
-                            <h3 className="text-xl font-bold">{challenge.title}</h3>
+                            <h3 className="text-xl font-bold text-black">{challenge.title}</h3>
                             <div className="flex items-center gap-2">
-                              <Badge variant="secondary" className="bg-emerald-600/20 text-emerald-400">
+                              <Badge variant="secondary" className="bg-black text-white">
                                 {challenge.category}
                               </Badge>
                               <Badge variant="outline" className={`${
-                                challenge.difficulty === 'easy' ? 'border-green-500 text-green-400' :
-                                challenge.difficulty === 'medium' ? 'border-yellow-500 text-yellow-400' :
-                                'border-red-500 text-red-400'
+                                challenge.difficulty === 'easy' ? 'border-green-500 text-green-600' :
+                                challenge.difficulty === 'medium' ? 'border-yellow-500 text-yellow-600' :
+                                'border-red-500 text-red-600'
                               }`}>
                                 {challenge.difficulty}
                               </Badge>
@@ -280,25 +280,25 @@ export default function GamingRewardsPlatform() {
                             </div>
                           </div>
                         </div>
-                        <p className="text-gray-400 mb-4">{challenge.description}</p>
+                        <p className="text-gray-600 mb-4">{challenge.description}</p>
                         
                         <div className="grid grid-cols-3 gap-4 mb-4">
                           <div className="flex items-center gap-2">
-                            <Coins className="w-4 h-4 text-yellow-400" />
-                            <span className="text-sm text-gray-400">Reward: {challenge.reward} points</span>
+                            <Coins className="w-4 h-4 text-black" />
+                            <span className="text-sm text-gray-600">Reward: {challenge.reward} points</span>
                           </div>
                           <div className="flex items-center gap-2">
-                            <Users className="w-4 h-4 text-blue-400" />
-                            <span className="text-sm text-gray-400">{challenge.participants} participating</span>
+                            <Users className="w-4 h-4 text-black" />
+                            <span className="text-sm text-gray-600">{challenge.participants} participating</span>
                           </div>
                           <div className="flex items-center gap-2">
-                            <Timer className="w-4 h-4 text-purple-400" />
-                            <span className="text-sm text-gray-400">{challenge.timeLeft} left</span>
+                            <Timer className="w-4 h-4 text-black" />
+                            <span className="text-sm text-gray-600">{challenge.timeLeft} left</span>
                           </div>
                         </div>
 
                         <div className="mb-4">
-                          <div className="flex justify-between text-sm text-gray-400 mb-1">
+                          <div className="flex justify-between text-sm text-gray-600 mb-1">
                             <span>Progress</span>
                             <span>{challenge.progress}%</span>
                           </div>
@@ -306,10 +306,10 @@ export default function GamingRewardsPlatform() {
                         </div>
 
                         <div className="mb-4">
-                          <h4 className="text-sm font-semibold mb-2">Requirements:</h4>
+                          <h4 className="text-sm font-semibold text-black mb-2">Requirements:</h4>
                           <div className="flex gap-2">
                             {challenge.requirements.map((req, index) => (
-                              <Badge key={index} variant="outline" className="text-xs border-gray-600">
+                              <Badge key={index} variant="outline" className="text-xs border-gray-300 text-gray-700">
                                 {req}
                               </Badge>
                             ))}
@@ -321,7 +321,7 @@ export default function GamingRewardsPlatform() {
                         <Dialog>
                           <DialogTrigger asChild>
                             <Button 
-                              className={`${challenge.completed ? 'bg-green-600 hover:bg-green-700' : 'bg-emerald-600 hover:bg-emerald-700'}`}
+                              className={`${challenge.completed ? 'bg-green-600 hover:bg-green-700' : 'bg-black hover:bg-gray-800'}`}
                               disabled={challenge.completed}
                               onClick={() => setSelectedChallenge(challenge)}
                             >
