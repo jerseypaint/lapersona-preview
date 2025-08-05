@@ -970,10 +970,10 @@ export default function RevenueOptimization() {
 
           {/* Settings Tab */}
           <TabsContent value="settings" className="space-y-6">
-            <Card className="bg-gray-900/50 border-gray-800">
+            <Card className="bg-white border-gray-200 shadow-sm">
               <CardHeader>
-                <CardTitle className="text-white flex items-center">
-                  <Settings className="h-6 w-6 mr-2 text-blue-400" />
+                <CardTitle className="text-black flex items-center">
+                  <Settings className="h-6 w-6 mr-2 text-black" />
                   Optimization Settings
                 </CardTitle>
               </CardHeader>
@@ -981,21 +981,21 @@ export default function RevenueOptimization() {
                 <div className="space-y-4">
                   <div className="flex items-center justify-between">
                     <div>
-                      <h4 className="text-white font-semibold">Auto-Optimization</h4>
-                      <p className="text-gray-400 text-sm">Automatically optimize revenue streams using AI</p>
+                      <h4 className="text-black font-semibold">Auto-Optimization</h4>
+                      <p className="text-gray-600 text-sm">Automatically optimize revenue streams using AI</p>
                     </div>
-                    <Switch checked={autoOptimize} onCheckedChange={setAutoOptimize} />
+                    <Switch checked={autoOptimize} onCheckedChange={setAutoOptimize} className="data-[state=checked]:bg-black" />
                   </div>
 
-                  <Separator className="border-gray-700" />
+                  <Separator className="border-gray-200" />
 
                   <div className="space-y-3">
-                    <h4 className="text-white font-semibold">Optimization Frequency</h4>
+                    <h4 className="text-black font-semibold">Optimization Frequency</h4>
                     <Select defaultValue="daily">
-                      <SelectTrigger className="bg-gray-800 border-gray-700">
+                      <SelectTrigger className="bg-white border-gray-200">
                         <SelectValue />
                       </SelectTrigger>
-                      <SelectContent className="bg-gray-800 border-gray-700">
+                      <SelectContent className="bg-white border-gray-200">
                         <SelectItem value="hourly">Every Hour</SelectItem>
                         <SelectItem value="daily">Daily</SelectItem>
                         <SelectItem value="weekly">Weekly</SelectItem>
@@ -1005,9 +1005,9 @@ export default function RevenueOptimization() {
                   </div>
 
                   <div className="space-y-3">
-                    <h4 className="text-white font-semibold">Risk Tolerance</h4>
+                    <h4 className="text-black font-semibold">Risk Tolerance</h4>
                     <Slider defaultValue={[75]} max={100} step={1} className="w-full" />
-                    <p className="text-gray-400 text-sm">Higher values allow more aggressive optimization strategies</p>
+                    <p className="text-gray-600 text-sm">Higher values allow more aggressive optimization strategies</p>
                   </div>
                 </div>
               </CardContent>
@@ -1019,13 +1019,13 @@ export default function RevenueOptimization() {
       {/* Insight Modal */}
       {showInsightModal && selectedInsight && (
         <Dialog open={showInsightModal} onOpenChange={setShowInsightModal}>
-          <DialogContent className="bg-gray-900 border-gray-800 text-white max-w-2xl">
+          <DialogContent className="bg-white border-gray-200 text-black max-w-2xl">
             <DialogHeader>
               <DialogTitle className="flex items-center gap-3">
-                <Brain className="h-6 w-6 text-blue-400" />
+                <Brain className="h-6 w-6 text-black" />
                 AI Insight Details
               </DialogTitle>
-              <DialogDescription className="text-gray-400">
+              <DialogDescription className="text-gray-600">
                 Detailed analysis and recommended actions for revenue optimization
               </DialogDescription>
             </DialogHeader>
@@ -1033,47 +1033,47 @@ export default function RevenueOptimization() {
             <div className="space-y-6">
               <div className="flex items-center justify-between">
                 <Badge className={`${
-                  selectedInsight.type === 'opportunity' ? 'bg-green-500/20 text-green-400' :
-                  selectedInsight.type === 'warning' ? 'bg-red-500/20 text-red-400' :
-                  selectedInsight.type === 'trend' ? 'bg-blue-500/20 text-blue-400' :
-                  'bg-yellow-500/20 text-yellow-400'
+                  selectedInsight.type === 'opportunity' ? 'bg-green-50 text-green-700 border border-green-200' :
+                  selectedInsight.type === 'warning' ? 'bg-red-50 text-red-700 border border-red-200' :
+                  selectedInsight.type === 'trend' ? 'bg-blue-50 text-blue-700 border border-blue-200' :
+                  'bg-yellow-50 text-yellow-700 border border-yellow-200'
                 }`}>
                   {selectedInsight.type.toUpperCase()}
                 </Badge>
                 <Badge className={`${
-                  selectedInsight.impact === 'high' ? 'bg-red-500/20 text-red-400' :
-                  selectedInsight.impact === 'medium' ? 'bg-yellow-500/20 text-yellow-400' :
-                  'bg-green-500/20 text-green-400'
+                  selectedInsight.impact === 'high' ? 'bg-red-50 text-red-700 border border-red-200' :
+                  selectedInsight.impact === 'medium' ? 'bg-yellow-50 text-yellow-700 border border-yellow-200' :
+                  'bg-green-50 text-green-700 border border-green-200'
                 }`}>
                   {selectedInsight.impact.toUpperCase()} IMPACT
                 </Badge>
               </div>
 
               <div>
-                <h3 className="text-white font-bold text-xl mb-3">{selectedInsight.title}</h3>
-                <p className="text-gray-300 leading-relaxed">{selectedInsight.description}</p>
+                <h3 className="text-black font-bold text-xl mb-3">{selectedInsight.title}</h3>
+                <p className="text-gray-700 leading-relaxed">{selectedInsight.description}</p>
               </div>
 
               <div className="grid grid-cols-2 gap-4">
-                <div className="bg-gray-800/50 rounded-lg p-4">
-                  <p className="text-gray-400 text-sm">Estimated Revenue Impact</p>
-                  <p className="text-green-400 font-bold text-2xl">
+                <div className="bg-gray-50 rounded-lg p-4 border border-gray-200">
+                  <p className="text-gray-600 text-sm">Estimated Revenue Impact</p>
+                  <p className="text-green-600 font-bold text-2xl">
                     {selectedInsight.estimatedRevenue >= 0 ? '+' : ''}${selectedInsight.estimatedRevenue.toLocaleString()}
                   </p>
                 </div>
-                <div className="bg-gray-800/50 rounded-lg p-4">
-                  <p className="text-gray-400 text-sm">Implementation Timeframe</p>
-                  <p className="text-white font-bold text-2xl">{selectedInsight.timeframe}</p>
+                <div className="bg-gray-50 rounded-lg p-4 border border-gray-200">
+                  <p className="text-gray-600 text-sm">Implementation Timeframe</p>
+                  <p className="text-black font-bold text-2xl">{selectedInsight.timeframe}</p>
                 </div>
               </div>
 
-              <div className="flex items-center justify-between bg-blue-900/20 rounded-lg p-4">
+              <div className="flex items-center justify-between bg-blue-50 rounded-lg p-4 border border-blue-200">
                 <div>
-                  <p className="text-blue-400 font-semibold">AI Confidence Score</p>
-                  <p className="text-white text-sm">Based on historical data and market analysis</p>
+                  <p className="text-blue-700 font-semibold">AI Confidence Score</p>
+                  <p className="text-black text-sm">Based on historical data and market analysis</p>
                 </div>
                 <div className="text-right">
-                  <p className="text-blue-400 font-bold text-2xl">{selectedInsight.confidence}%</p>
+                  <p className="text-blue-700 font-bold text-2xl">{selectedInsight.confidence}%</p>
                   <Progress value={selectedInsight.confidence} className="w-24 mt-2" />
                 </div>
               </div>
@@ -1082,12 +1082,12 @@ export default function RevenueOptimization() {
                 <Button
                   variant="outline"
                   onClick={() => setShowInsightModal(false)}
-                  className="flex-1 border-gray-600 text-gray-300 hover:bg-gray-800"
+                  className="flex-1 border-gray-300 text-black hover:bg-gray-50"
                 >
                   Close
                 </Button>
                 {selectedInsight.actionable && (
-                  <Button className="flex-1 bg-green-600 hover:bg-green-700">
+                  <Button className="flex-1 bg-black hover:bg-gray-800 text-white">
                     <CheckCircle className="h-4 w-4 mr-2" />
                     Implement Strategy
                   </Button>
