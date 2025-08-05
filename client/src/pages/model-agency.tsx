@@ -1202,47 +1202,47 @@ export default function ModelAgency() {
           {/* Bookings Management Tab */}
           <TabsContent value="bookings" className="space-y-6">
             <div className="grid grid-cols-1 md:grid-cols-4 gap-6">
-              <Card className="bg-gradient-to-r from-blue-900/50 to-blue-800/50 border-blue-500/30">
+              <Card className="bg-white border-black">
                 <CardContent className="p-6">
                   <div className="flex items-center justify-between">
                     <div>
-                      <p className="text-blue-300 text-sm font-medium">Active Bookings</p>
-                      <p className="text-3xl font-bold text-white">234</p>
+                      <p className="text-gray-600 text-sm font-medium">Active Bookings</p>
+                      <p className="text-3xl font-bold text-black">234</p>
                     </div>
-                    <Calendar className="h-10 w-10 text-blue-400" />
+                    <Calendar className="h-10 w-10 text-black" />
                   </div>
                 </CardContent>
               </Card>
-              <Card className="bg-gradient-to-r from-green-900/50 to-green-800/50 border-green-500/30">
+              <Card className="bg-white border-black">
                 <CardContent className="p-6">
                   <div className="flex items-center justify-between">
                     <div>
-                      <p className="text-green-300 text-sm font-medium">Completed</p>
-                      <p className="text-3xl font-bold text-white">1,567</p>
+                      <p className="text-gray-600 text-sm font-medium">Completed</p>
+                      <p className="text-3xl font-bold text-black">1,567</p>
                     </div>
-                    <CheckCircle className="h-10 w-10 text-green-400" />
+                    <CheckCircle className="h-10 w-10 text-black" />
                   </div>
                 </CardContent>
               </Card>
-              <Card className="bg-gradient-to-r from-purple-900/50 to-purple-800/50 border-purple-500/30">
+              <Card className="bg-white border-black">
                 <CardContent className="p-6">
                   <div className="flex items-center justify-between">
                     <div>
-                      <p className="text-purple-300 text-sm font-medium">Pending</p>
-                      <p className="text-3xl font-bold text-white">89</p>
+                      <p className="text-gray-600 text-sm font-medium">Pending</p>
+                      <p className="text-3xl font-bold text-black">89</p>
                     </div>
-                    <Clock className="h-10 w-10 text-purple-400" />
+                    <Clock className="h-10 w-10 text-black" />
                   </div>
                 </CardContent>
               </Card>
-              <Card className="bg-gradient-to-r from-pink-900/50 to-pink-800/50 border-pink-500/30">
+              <Card className="bg-white border-black">
                 <CardContent className="p-6">
                   <div className="flex items-center justify-between">
                     <div>
-                      <p className="text-pink-300 text-sm font-medium">Revenue</p>
-                      <p className="text-3xl font-bold text-white">$2.8M</p>
+                      <p className="text-gray-600 text-sm font-medium">Revenue</p>
+                      <p className="text-3xl font-bold text-black">$2.8M</p>
                     </div>
-                    <DollarSign className="h-10 w-10 text-pink-400" />
+                    <DollarSign className="h-10 w-10 text-black" />
                   </div>
                 </CardContent>
               </Card>
