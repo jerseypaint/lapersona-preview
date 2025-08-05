@@ -660,7 +660,7 @@ export default function UltimateFashionPlatform() {
 
           <div className="space-y-6 py-4">
             {/* Creator Statistics Preview */}
-            <div className="grid grid-cols-4 gap-4 p-4 bg-gray-50 border border-gray-200 rounded-lg">
+            <div className="grid grid-cols-4 gap-4 p-4 bg-white border border-black rounded-lg">
               <div className="text-center">
                 <div className="text-2xl font-bold text-black">$4.1B</div>
                 <div className="text-sm text-gray-600">Annual Sales</div>
@@ -892,7 +892,7 @@ export default function UltimateFashionPlatform() {
             <div>
               <h3 className="text-lg font-bold text-black mb-4">Creator Program Options</h3>
               <div className="space-y-4">
-                <div className="flex items-center justify-between p-3 bg-gray-50 border border-gray-200 rounded-lg">
+                <div className="flex items-center justify-between p-3 bg-white border border-black rounded-lg">
                   <div>
                     <Label className="text-black font-medium">Brand Partnership Priority</Label>
                     <p className="text-sm text-gray-600">Get first access to premium brand collaborations</p>
@@ -903,7 +903,7 @@ export default function UltimateFashionPlatform() {
                   />
                 </div>
 
-                <div className="flex items-center justify-between p-3 bg-gray-50 border border-gray-200 rounded-lg">
+                <div className="flex items-center justify-between p-3 bg-white border border-black rounded-lg">
                   <div>
                     <Label className="text-black font-medium">Exclusive Deals Access</Label>
                     <p className="text-sm text-gray-600">Early access to sales and exclusive creator discounts</p>
@@ -914,7 +914,7 @@ export default function UltimateFashionPlatform() {
                   />
                 </div>
 
-                <div className="flex items-center justify-between p-3 bg-gray-50 border border-gray-200 rounded-lg">
+                <div className="flex items-center justify-between p-3 bg-white border border-black rounded-lg">
                   <div>
                     <Label className="text-black font-medium">Emerging Creator Program</Label>
                     <p className="text-sm text-gray-600">Special support and mentorship for growing creators</p>
@@ -928,7 +928,7 @@ export default function UltimateFashionPlatform() {
             </div>
 
             {/* Expected Commission Rate Display */}
-            <div className="bg-blue-50 border border-blue-200 rounded-lg p-4">
+            <div className="bg-white border border-black rounded-lg p-4">
               <h4 className="font-bold text-black mb-3 flex items-center">
                 <DollarSign className="h-5 w-5 mr-2 text-black" />
                 Expected Commission Rate
@@ -947,7 +947,7 @@ export default function UltimateFashionPlatform() {
             </div>
 
             {/* Application Process */}
-            <div className="bg-green-50 border border-green-200 rounded-lg p-4">
+            <div className="bg-white border border-black rounded-lg p-4">
               <h4 className="font-bold text-black mb-3">Application Process</h4>
               <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
                 <div className="text-center">
@@ -969,14 +969,14 @@ export default function UltimateFashionPlatform() {
             </div>
 
             {/* Action Buttons */}
-            <div className="flex items-center justify-between pt-4 border-t border-gray-200">
+            <div className="flex items-center justify-between pt-4 border-t border-black">
               <div className="text-sm text-gray-600">
                 Join 1,100+ creators earning from fashion content
               </div>
               <div className="flex space-x-3">
                 <Button 
                   variant="outline" 
-                  className="border-black text-black"
+                  className="border-black text-black bg-white"
                   onClick={() => setShowCreatorModal(false)}
                 >
                   Cancel
