@@ -24,7 +24,7 @@ import {
   UserPlus, UserMinus, Upload, Download, Save, Edit, Trash2, Users, Calendar,
   MoreHorizontal, Settings2, Sliders, PlusCircle, MinusCircle, Rss, Mic, MicOff,
   Volume2, VolumeX, Play, Pause, SkipBack, SkipForward, Radio, Cast, Wifi,
-  Bell, Lightbulb, AlertTriangle, Info, HelpCircle, ThumbsUp, ThumbsDown
+  Bell, Lightbulb, AlertTriangle, Info, HelpCircle, ThumbsUp, ThumbsDown, BookOpen
 } from "lucide-react";
 
 // Enhanced interfaces for sophisticated confession platform
@@ -163,6 +163,23 @@ export default function FashionConfessions() {
     shareProgress: true,
     joinSupportGroups: true
   });
+  
+  // New enhanced features state
+  const [showAIInsights, setShowAIInsights] = useState(false);
+  const [showVirtualSupportGroup, setShowVirtualSupportGroup] = useState(false);
+  const [showConfessionCreator, setShowConfessionCreator] = useState(false);
+  const [showEmotionalJourney, setShowEmotionalJourney] = useState(false);
+  const [showStyleTherapy, setShowStyleTherapy] = useState(false);
+  const [userJourneyStep, setUserJourneyStep] = useState(1);
+  const [emotionalState, setEmotionalState] = useState('neutral');
+  const [personalityType, setPersonalityType] = useState('');
+  const [styleConfidenceLevel, setStyleConfidenceLevel] = useState(50);
+  const [showLiveChat, setShowLiveChat] = useState(false);
+  const [selectedTherapyMode, setSelectedTherapyMode] = useState('supportive');
+  const [dailyAffirmation, setDailyAffirmation] = useState('');
+  const [moodTracking, setMoodTracking] = useState<Array<{date: string, mood: string, confidence: number}>>([]);
+  const [styleGoals, setStyleGoals] = useState<string[]>([]);
+  const [challengeParticipation, setChallengeParticipation] = useState<string[]>([]);
   const [realTimeStats, setRealTimeStats] = useState({
     totalConfessions: 45678,
     todayConfessions: 234,
@@ -582,9 +599,7 @@ export default function FashionConfessions() {
 
     return (
       <Card 
-        className={`group overflow-hidden cursor-pointer transition-all duration-300 border-2 ${
-          isHovered ? 'shadow-2xl scale-[1.02] border-purple-500' : 'border-gray-200 hover:border-purple-300'
-        } ${viewMode === 'compact' ? 'p-4' : 'p-6'}`}
+        className={`group overflow-hidden cursor-pointer bg-black border-2 border-white ${viewMode === 'compact' ? 'p-4' : 'p-6'}`}
         onMouseEnter={() => setIsHovered(true)}
         onMouseLeave={() => setIsHovered(false)}
         onClick={() => {
@@ -605,25 +620,25 @@ export default function FashionConfessions() {
               </Badge>
               <div className="flex items-center gap-1">
                 <span className="text-2xl">{getMoodEmoji(confession.mood)}</span>
-                <Badge variant="outline" className="text-xs">
+                <Badge variant="outline" className="text-xs border-white text-white">
                   {confession.mood}
                 </Badge>
               </div>
               <div className="flex items-center gap-1">
                 <div className={`w-2 h-2 rounded-full ${getIntensityColor(confession.intensity)}`}></div>
-                <Badge variant="outline" className="text-xs">
+                <Badge variant="outline" className="text-xs border-white text-white">
                   Intensity {confession.intensity}/10
                 </Badge>
               </div>
             </div>
 
             {/* Title */}
-            <h3 className="font-bold text-lg text-black mb-2 line-clamp-2">
+            <h3 className="font-bold text-lg text-white mb-2 line-clamp-2">
               {confession.title}
             </h3>
 
             {/* Metadata */}
-            <div className="flex items-center gap-3 text-xs text-gray-500 mb-3">
+            <div className="flex items-center gap-3 text-xs text-white/70 mb-3">
               <div className="flex items-center gap-1">
                 <Clock className="w-3 h-3" />
                 <span>{formatTimestamp(confession.timestamp)}</span>
@@ -645,11 +660,11 @@ export default function FashionConfessions() {
             {/* Trigger warnings */}
             {showTriggerWarnings && confession.triggerWarnings && confession.triggerWarnings.length > 0 && (
               <div className="mb-3">
-                <div className="flex items-center gap-2 text-xs text-amber-600">
+                <div className="flex items-center gap-2 text-xs text-white">
                   <AlertTriangle className="w-3 h-3" />
                   <span>Content Warning:</span>
                   {confession.triggerWarnings.map(warning => (
-                    <Badge key={warning} variant="outline" className="text-xs border-amber-400 text-amber-600">
+                    <Badge key={warning} variant="outline" className="text-xs border-white text-white">
                       {warning}
                     </Badge>
                   ))}
@@ -661,13 +676,13 @@ export default function FashionConfessions() {
           {/* Anonymous indicator */}
           <div className="flex items-center gap-2">
             {confession.isAnonymous && (
-              <Badge variant="outline" className="text-xs border-purple-400 text-purple-600">
+              <Badge variant="outline" className="text-xs border-white text-white">
                 <Shield className="w-3 h-3 mr-1" />
                 Anonymous
               </Badge>
             )}
             {confession.isVerified && (
-              <Badge className="bg-blue-500 text-white text-xs">
+              <Badge className="bg-white text-black text-xs">
                 <Check className="w-3 h-3 mr-1" />
                 Verified
               </Badge>
@@ -677,7 +692,7 @@ export default function FashionConfessions() {
 
         {/* Confession content */}
         <div className="mb-4">
-          <p className="text-gray-700 leading-relaxed">
+          <p className="text-white/90 leading-relaxed">
             {isExpanded ? confession.confession : truncateText(confession.confession, viewMode === 'compact' ? 150 : 300)}
             {confession.confession.length > (viewMode === 'compact' ? 150 : 300) && (
               <button
@@ -685,7 +700,7 @@ export default function FashionConfessions() {
                   e.stopPropagation();
                   setIsExpanded(!isExpanded);
                 }}
-                className="text-purple-600 hover:text-purple-800 ml-2 font-medium"
+                className="text-white ml-2 font-medium underline"
               >
                 {isExpanded ? 'Show less' : 'Read more'}
               </button>
@@ -696,37 +711,37 @@ export default function FashionConfessions() {
         {/* Tags */}
         <div className="flex flex-wrap gap-1 mb-4">
           {confession.tags.slice(0, viewMode === 'compact' ? 3 : 6).map(tag => (
-            <Badge key={tag} variant="outline" className="text-xs">
+            <Badge key={tag} variant="outline" className="text-xs border-white text-white">
               #{tag.toLowerCase().replace(/\s+/g, '')}
             </Badge>
           ))}
           {confession.tags.length > (viewMode === 'compact' ? 3 : 6) && (
-            <Badge variant="outline" className="text-xs">
+            <Badge variant="outline" className="text-xs border-white text-white">
               +{confession.tags.length - (viewMode === 'compact' ? 3 : 6)} more
             </Badge>
           )}
         </div>
 
         {/* Engagement metrics */}
-        <div className="grid grid-cols-5 gap-2 mb-4 text-xs text-gray-500">
+        <div className="grid grid-cols-5 gap-2 mb-4 text-xs text-white/70">
           <div className="text-center">
-            <div className="font-bold text-black">{confession.engagement.empathyScore.toFixed(1)}</div>
+            <div className="font-bold text-white">{confession.engagement.empathyScore.toFixed(1)}</div>
             <div>Empathy</div>
           </div>
           <div className="text-center">
-            <div className="font-bold text-black">{confession.metadata.authenticity.toFixed(1)}</div>
+            <div className="font-bold text-white">{confession.metadata.authenticity.toFixed(1)}</div>
             <div>Authentic</div>
           </div>
           <div className="text-center">
-            <div className="font-bold text-black">{confession.interactions.helpfulVotes}</div>
+            <div className="font-bold text-white">{confession.interactions.helpfulVotes}</div>
             <div>Helpful</div>
           </div>
           <div className="text-center">
-            <div className="font-bold text-black">{confession.rewards.couragePoints}</div>
+            <div className="font-bold text-white">{confession.rewards.couragePoints}</div>
             <div>Courage</div>
           </div>
           <div className="text-center">
-            <div className="font-bold text-black">{confession.metadata.readingTime}s</div>
+            <div className="font-bold text-white">{confession.metadata.readingTime}s</div>
             <div>Read Time</div>
           </div>
         </div>
@@ -737,7 +752,7 @@ export default function FashionConfessions() {
             <Button 
               size="sm" 
               variant="ghost" 
-              className={`text-xs ${userReactions[confession.id] === 'like' ? 'text-red-500' : 'text-gray-600'} hover:text-red-500`}
+              className={`text-xs ${userReactions[confession.id] === 'like' ? 'text-white' : 'text-white/70'}`}
               onClick={(e) => {
                 e.stopPropagation();
                 handleConfessionAction(confession.id, 'like');
@@ -749,7 +764,7 @@ export default function FashionConfessions() {
             <Button 
               size="sm" 
               variant="ghost" 
-              className="text-xs text-gray-600 hover:text-blue-500"
+              className="text-xs text-white/70"
               onClick={(e) => {
                 e.stopPropagation();
                 setShowComments(!showComments);
@@ -761,7 +776,7 @@ export default function FashionConfessions() {
             <Button 
               size="sm" 
               variant="ghost" 
-              className="text-xs text-gray-600 hover:text-green-500"
+              className="text-xs text-white/70"
               onClick={(e) => {
                 e.stopPropagation();
                 handleConfessionAction(confession.id, 'share');
@@ -773,7 +788,7 @@ export default function FashionConfessions() {
             <Button 
               size="sm" 
               variant="ghost" 
-              className="text-xs text-gray-600 hover:text-purple-500"
+              className="text-xs text-white/70"
               onClick={(e) => {
                 e.stopPropagation();
                 handleConfessionAction(confession.id, 'support');
@@ -787,7 +802,7 @@ export default function FashionConfessions() {
             <Button 
               size="sm" 
               variant="ghost" 
-              className={`text-xs ${bookmarkedConfessions.includes(confession.id) ? 'text-yellow-500' : 'text-gray-400'} hover:text-yellow-500`}
+              className={`text-xs ${bookmarkedConfessions.includes(confession.id) ? 'text-white' : 'text-white/70'}`}
               onClick={(e) => {
                 e.stopPropagation();
                 handleConfessionAction(confession.id, 'bookmark');
@@ -798,7 +813,7 @@ export default function FashionConfessions() {
             <Button 
               size="sm" 
               variant="ghost" 
-              className="text-xs text-gray-400 hover:text-red-500"
+              className="text-xs text-white/70"
               onClick={(e) => {
                 e.stopPropagation();
                 handleConfessionAction(confession.id, 'report');
@@ -868,27 +883,45 @@ export default function FashionConfessions() {
                 </p>
               </div>
               
-              <div className="flex items-center space-x-4">
+              <div className="flex items-center space-x-3">
+                <Dialog open={showAIInsights} onOpenChange={setShowAIInsights}>
+                  <DialogTrigger asChild>
+                    <Button variant="outline" className="border-white text-white bg-black">
+                      <Lightbulb className="h-4 w-4 mr-2" />
+                      AI Insights
+                    </Button>
+                  </DialogTrigger>
+                </Dialog>
+
+                <Dialog open={showStyleTherapy} onOpenChange={setShowStyleTherapy}>
+                  <DialogTrigger asChild>
+                    <Button variant="outline" className="border-white text-white bg-black">
+                      <Heart className="h-4 w-4 mr-2" />
+                      Style Therapy
+                    </Button>
+                  </DialogTrigger>
+                </Dialog>
+
+                <Dialog open={showVirtualSupportGroup} onOpenChange={setShowVirtualSupportGroup}>
+                  <DialogTrigger asChild>
+                    <Button variant="outline" className="border-white text-white bg-black">
+                      <Users className="h-4 w-4 mr-2" />
+                      Support Groups
+                    </Button>
+                  </DialogTrigger>
+                </Dialog>
+
                 <Dialog open={showStatsModal} onOpenChange={setShowStatsModal}>
                   <DialogTrigger asChild>
-                    <Button variant="outline" className="border-purple-400 text-purple-400 hover:bg-purple-400 hover:text-black">
+                    <Button variant="outline" className="border-white text-white bg-black">
                       <BarChart3 className="h-4 w-4 mr-2" />
                       Analytics
                     </Button>
                   </DialogTrigger>
                 </Dialog>
 
-                <Dialog open={showTrendsModal} onOpenChange={setShowTrendsModal}>
-                  <DialogTrigger asChild>
-                    <Button variant="outline" className="border-pink-400 text-pink-400 hover:bg-pink-400 hover:text-black">
-                      <TrendingUp className="h-4 w-4 mr-2" />
-                      Trends
-                    </Button>
-                  </DialogTrigger>
-                </Dialog>
-
                 <Button 
-                  className="bg-purple-600 text-white hover:bg-purple-700"
+                  className="bg-white text-black border-white"
                   onClick={() => setShowCreateModal(true)}
                 >
                   <Plus className="h-4 w-4 mr-2" />
@@ -897,34 +930,72 @@ export default function FashionConfessions() {
               </div>
             </div>
 
+            {/* Daily Wellness Check-in */}
+            <Card className="mb-4 bg-black border-2 border-white">
+              <CardContent className="p-4">
+                <div className="flex items-center justify-between mb-3">
+                  <div className="flex items-center space-x-3">
+                    <div className="w-3 h-3 bg-white rounded-full animate-pulse"></div>
+                    <h3 className="text-lg font-semibold text-white">Daily Style Wellness Check-in</h3>
+                  </div>
+                  <Button variant="outline" className="border-white text-white bg-black text-xs px-2 py-1">
+                    <Calendar className="h-3 w-3 mr-1" />
+                    Track Progress
+                  </Button>
+                </div>
+                <div className="grid grid-cols-4 gap-4">
+                  <div className="text-center">
+                    <div className="text-2xl mb-1">😊</div>
+                    <div className="text-xs text-white">Mood Today</div>
+                    <div className="text-white font-medium">Confident</div>
+                  </div>
+                  <div className="text-center">
+                    <div className="text-2xl mb-1">✨</div>
+                    <div className="text-xs text-white">Style Confidence</div>
+                    <div className="text-white font-medium">{styleConfidenceLevel}%</div>
+                  </div>
+                  <div className="text-center">
+                    <div className="text-2xl mb-1">🎯</div>
+                    <div className="text-xs text-white">Daily Goal</div>
+                    <div className="text-white font-medium">Self-Love</div>
+                  </div>
+                  <div className="text-center">
+                    <div className="text-2xl mb-1">🏆</div>
+                    <div className="text-xs text-white">Streak</div>
+                    <div className="text-white font-medium">7 days</div>
+                  </div>
+                </div>
+              </CardContent>
+            </Card>
+
             {/* Real-time Stats Bar */}
-            <Card className="mb-6 bg-gradient-to-r from-purple-900/50 to-pink-900/50 border-2 border-purple-400">
+            <Card className="mb-6 bg-black border-2 border-white">
               <CardContent className="p-4">
                 <div className="flex items-center justify-between">
                   <div className="flex items-center space-x-8">
                     <div className="flex items-center">
-                      <div className="w-3 h-3 bg-green-500 rounded-full mr-2 animate-pulse"></div>
-                      <span className="text-sm font-medium">{realTimeStats.activeUsers.toLocaleString()} Active Supporters</span>
+                      <div className="w-3 h-3 bg-white rounded-full mr-2 animate-pulse"></div>
+                      <span className="text-sm font-medium text-white">{realTimeStats.activeUsers.toLocaleString()} Active Supporters</span>
                     </div>
                     <div className="flex items-center">
-                      <Heart className="h-4 w-4 mr-1 text-red-400" />
-                      <span className="text-sm">{realTimeStats.supportGiven.toLocaleString()} Support Given Today</span>
+                      <Heart className="h-4 w-4 mr-1 text-white" />
+                      <span className="text-sm text-white">{realTimeStats.supportGiven.toLocaleString()} Support Given Today</span>
                     </div>
                     <div className="flex items-center">
-                      <Shield className="h-4 w-4 mr-1 text-green-400" />
-                      <span className="text-sm">{realTimeStats.safetyScore.toFixed(1)}% Safety Score</span>
+                      <Shield className="h-4 w-4 mr-1 text-white" />
+                      <span className="text-sm text-white">{realTimeStats.safetyScore.toFixed(1)}% Safety Score</span>
                     </div>
                     <div className="flex items-center">
-                      <Star className="h-4 w-4 mr-1 text-yellow-400" />
-                      <span className="text-sm">{realTimeStats.averageHelpfulness.toFixed(1)}/10 Helpfulness</span>
+                      <Star className="h-4 w-4 mr-1 text-white" />
+                      <span className="text-sm text-white">{realTimeStats.averageHelpfulness.toFixed(1)}/10 Helpfulness</span>
                     </div>
                     <div className="flex items-center">
-                      <TrendingUp className="h-4 w-4 mr-1 text-blue-400" />
-                      <span className="text-sm">{realTimeStats.todayConfessions} New Today</span>
+                      <TrendingUp className="h-4 w-4 mr-1 text-white" />
+                      <span className="text-sm text-white">{realTimeStats.todayConfessions} New Today</span>
                     </div>
                     <div className="flex items-center">
-                      <Award className="h-4 w-4 mr-1 text-purple-400" />
-                      <span className="text-sm">{realTimeStats.couragePoints.toLocaleString()} Courage Points</span>
+                      <Award className="h-4 w-4 mr-1 text-white" />
+                      <span className="text-sm text-white">{realTimeStats.couragePoints.toLocaleString()} Courage Points</span>
                     </div>
                   </div>
                 </div>
@@ -935,32 +1006,36 @@ export default function FashionConfessions() {
           {/* Enhanced Navigation */}
           <Tabs value={activeTab} onValueChange={setActiveTab} className="space-y-6">
             <div className="flex items-center justify-between">
-              <TabsList className="grid w-full max-w-5xl grid-cols-7 bg-gray-800 border-2 border-purple-400">
-                <TabsTrigger value="latest" className="text-white data-[state=active]:bg-purple-600 data-[state=active]:text-white">
+              <TabsList className="grid w-full max-w-6xl grid-cols-8 bg-black border-2 border-white">
+                <TabsTrigger value="latest" className="text-white data-[state=active]:bg-white data-[state=active]:text-black">
                   <Clock className="h-4 w-4 mr-2" />
                   Latest
                 </TabsTrigger>
-                <TabsTrigger value="trending" className="text-white data-[state=active]:bg-purple-600 data-[state=active]:text-white">
+                <TabsTrigger value="trending" className="text-white data-[state=active]:bg-white data-[state=active]:text-black">
                   <TrendingUp className="h-4 w-4 mr-2" />
                   Trending
                 </TabsTrigger>
-                <TabsTrigger value="support" className="text-white data-[state=active]:bg-purple-600 data-[state=active]:text-white">
+                <TabsTrigger value="support" className="text-white data-[state=active]:bg-white data-[state=active]:text-black">
                   <Heart className="h-4 w-4 mr-2" />
                   Need Support
                 </TabsTrigger>
-                <TabsTrigger value="inspiring" className="text-white data-[state=active]:bg-purple-600 data-[state=active]:text-white">
+                <TabsTrigger value="inspiring" className="text-white data-[state=active]:bg-white data-[state=active]:text-black">
                   <Sparkles className="h-4 w-4 mr-2" />
                   Inspiring
                 </TabsTrigger>
-                <TabsTrigger value="expert" className="text-white data-[state=active]:bg-purple-600 data-[state=active]:text-white">
+                <TabsTrigger value="expert" className="text-white data-[state=active]:bg-white data-[state=active]:text-black">
                   <Star className="h-4 w-4 mr-2" />
                   Expert Advice
                 </TabsTrigger>
-                <TabsTrigger value="bookmarked" className="text-white data-[state=active]:bg-purple-600 data-[state=active]:text-white">
+                <TabsTrigger value="wellness" className="text-white data-[state=active]:bg-white data-[state=active]:text-black">
+                  <Lightbulb className="h-4 w-4 mr-2" />
+                  Wellness
+                </TabsTrigger>
+                <TabsTrigger value="bookmarked" className="text-white data-[state=active]:bg-white data-[state=active]:text-black">
                   <Bookmark className="h-4 w-4 mr-2" />
                   Saved
                 </TabsTrigger>
-                <TabsTrigger value="analytics" className="text-white data-[state=active]:bg-purple-600 data-[state=active]:text-white">
+                <TabsTrigger value="analytics" className="text-white data-[state=active]:bg-white data-[state=active]:text-black">
                   <BarChart3 className="h-4 w-4 mr-2" />
                   Insights
                 </TabsTrigger>
@@ -968,18 +1043,27 @@ export default function FashionConfessions() {
               
               <div className="flex items-center space-x-3">
                 <Select value={viewMode} onValueChange={(value: any) => setViewMode(value)}>
-                  <SelectTrigger className="w-32 border-purple-400 text-white bg-gray-800">
+                  <SelectTrigger className="w-32 border-white text-white bg-black">
                     <SelectValue />
                   </SelectTrigger>
-                  <SelectContent className="bg-gray-800 border-purple-400">
+                  <SelectContent className="bg-black border-white">
                     <SelectItem value="detailed">Detailed</SelectItem>
                     <SelectItem value="compact">Compact</SelectItem>
                     <SelectItem value="grid">Grid</SelectItem>
                   </SelectContent>
                 </Select>
 
-                <Button variant="outline" size="sm" className="border-purple-400 text-purple-400">
+                <Button variant="outline" size="sm" className="border-white text-white bg-black">
                   <Filter className="h-4 w-4" />
+                </Button>
+                
+                <Button variant="outline" size="sm" className="border-white text-white bg-black">
+                  <Mic className="h-4 w-4 mr-1" />
+                  Voice
+                </Button>
+                
+                <Button variant="outline" size="sm" className="border-white text-white bg-black">
+                  <Settings className="h-4 w-4" />
                 </Button>
               </div>
             </div>
@@ -990,7 +1074,7 @@ export default function FashionConfessions() {
                 {/* Enhanced Sidebar */}
                 <div className="lg:col-span-1 space-y-6">
                   {/* Categories */}
-                  <Card className="border-2 border-purple-400 bg-gray-800/50">
+                  <Card className="border-2 border-white bg-black">
                     <CardHeader>
                       <CardTitle className="text-white flex items-center">
                         <Grid className="h-5 w-5 mr-2" />
@@ -1004,10 +1088,10 @@ export default function FashionConfessions() {
                           <button
                             key={category.id}
                             onClick={() => setSelectedCategory(category.id)}
-                            className={`w-full flex items-center justify-between p-3 rounded-lg transition-colors ${
+                            className={`w-full flex items-center justify-between p-3 rounded-lg ${
                               selectedCategory === category.id
-                                ? 'bg-purple-600 text-white'
-                                : 'hover:bg-purple-800/30 text-gray-300'
+                                ? 'bg-white text-black'
+                                : 'text-white border border-white/20'
                             }`}
                           >
                             <div className="flex items-center">
@@ -1017,7 +1101,7 @@ export default function FashionConfessions() {
                             </div>
                             <div className="flex flex-col items-end">
                               <Badge variant="outline" className={`text-xs mb-1 ${
-                                selectedCategory === category.id ? 'border-white text-white' : 'border-purple-400 text-purple-400'
+                                selectedCategory === category.id ? 'border-black text-black' : 'border-white text-white'
                               }`}>
                                 {category.count.toLocaleString()}
                               </Badge>
@@ -1029,7 +1113,7 @@ export default function FashionConfessions() {
                   </Card>
 
                   {/* Mood Filters */}
-                  <Card className="border-2 border-pink-400 bg-gray-800/50">
+                  <Card className="border-2 border-white bg-black">
                     <CardHeader>
                       <CardTitle className="text-white flex items-center">
                         <Heart className="h-5 w-5 mr-2" />
@@ -1041,17 +1125,19 @@ export default function FashionConfessions() {
                         <button
                           key={mood.id}
                           onClick={() => setSelectedMood(mood.id)}
-                          className={`w-full flex items-center justify-between p-2 rounded-lg transition-colors ${
+                          className={`w-full flex items-center justify-between p-2 rounded-lg ${
                             selectedMood === mood.id
-                              ? 'bg-pink-600 text-white'
-                              : 'hover:bg-pink-800/30 text-gray-300'
+                              ? 'bg-white text-black'
+                              : 'text-white border border-white/20'
                           }`}
                         >
                           <div className="flex items-center">
                             <span className="text-lg mr-2">{mood.emoji}</span>
                             <span className="text-sm">{mood.label}</span>
                           </div>
-                          <Badge variant="outline" className="text-xs">
+                          <Badge variant="outline" className={`text-xs ${
+                            selectedMood === mood.id ? 'border-black text-black' : 'border-white text-white'
+                          }`}>
                             {mood.count.toLocaleString()}
                           </Badge>
                         </button>
@@ -1059,59 +1145,89 @@ export default function FashionConfessions() {
                     </CardContent>
                   </Card>
 
-                  {/* Trending Now */}
-                  <Card className="border-2 border-red-400 bg-gradient-to-br from-red-900/20 to-orange-900/20">
+                  {/* AI Style Insights */}
+                  <Card className="border-2 border-white bg-black">
                     <CardHeader>
                       <CardTitle className="flex items-center text-white">
-                        <Flame className="h-5 w-5 mr-2 text-red-400 animate-pulse" />
-                        Trending Now
+                        <Lightbulb className="h-5 w-5 mr-2 text-white animate-pulse" />
+                        AI Style Insights
                       </CardTitle>
                     </CardHeader>
                     <CardContent className="space-y-3">
-                      {trendingTopics.slice(0, 3).map((topic) => (
-                        <div key={topic.id} className="p-3 bg-gray-800 rounded-lg border border-red-400/30 cursor-pointer hover:shadow-md transition-shadow">
-                          <div className="flex items-center justify-between mb-2">
-                            <h4 className="font-medium text-white text-sm">#{topic.topic}</h4>
-                            <Badge className={`text-xs ${
-                              topic.sentiment === 'positive' ? 'bg-green-500' : 
-                              topic.sentiment === 'negative' ? 'bg-red-500' : 'bg-gray-500'
-                            }`}>
-                              {topic.growth > 0 ? '+' : ''}{topic.growth}%
-                            </Badge>
-                          </div>
-                          <div className="flex items-center justify-between">
-                            <span className="text-xs text-gray-400">{topic.count.toLocaleString()} posts</span>
-                            <div className="flex items-center text-xs text-green-400">
-                              <TrendingUp className="w-3 h-3 mr-1" />
-                              Trending
-                            </div>
-                          </div>
+                      <div className="p-3 border border-white/30 rounded-lg">
+                        <div className="flex items-center justify-between mb-2">
+                          <h4 className="font-medium text-white text-sm">Your Style DNA</h4>
+                          <Badge className="bg-white text-black text-xs">87% Match</Badge>
                         </div>
-                      ))}
+                        <p className="text-xs text-white/80">Minimalist with bold accents</p>
+                      </div>
+                      <div className="p-3 border border-white/30 rounded-lg">
+                        <div className="flex items-center justify-between mb-2">
+                          <h4 className="font-medium text-white text-sm">Confidence Booster</h4>
+                          <Badge className="bg-white text-black text-xs">Recommended</Badge>
+                        </div>
+                        <p className="text-xs text-white/80">Try structured blazers this week</p>
+                      </div>
+                      <div className="p-3 border border-white/30 rounded-lg">
+                        <div className="flex items-center justify-between mb-2">
+                          <h4 className="font-medium text-white text-sm">Trend Alert</h4>
+                          <Badge className="bg-white text-black text-xs">Hot</Badge>
+                        </div>
+                        <p className="text-xs text-white/80">Vintage denim making comeback</p>
+                      </div>
                     </CardContent>
                   </Card>
 
-                  {/* Community Support */}
-                  <Card className="border-2 border-green-400 bg-gradient-to-br from-green-900/20 to-emerald-900/20">
+                  {/* Virtual Style Therapy */}
+                  <Card className="border-2 border-white bg-black">
                     <CardHeader>
                       <CardTitle className="flex items-center text-white">
-                        <Users className="h-5 w-5 mr-2 text-green-400" />
-                        Support Groups
+                        <Users className="h-5 w-5 mr-2 text-white" />
+                        Virtual Style Therapy
                       </CardTitle>
                     </CardHeader>
                     <CardContent className="space-y-3">
-                      <div className="p-3 bg-gray-800 rounded-lg border border-green-400/30">
-                        <h4 className="font-medium text-green-400 text-sm mb-1">Shopping Addiction Support</h4>
-                        <p className="text-xs text-gray-400 mb-2">1,234 members • 45 online</p>
-                        <Button size="sm" className="bg-green-600 hover:bg-green-700 text-white w-full">
-                          Join Group
+                      <div className="p-3 border border-white/30 rounded-lg">
+                        <h4 className="font-medium text-white text-sm mb-1">Live Support Circle</h4>
+                        <p className="text-xs text-white/70 mb-2">12 members • Starting in 15min</p>
+                        <Button size="sm" className="bg-white text-black w-full">
+                          Join Session
                         </Button>
                       </div>
-                      <div className="p-3 bg-gray-800 rounded-lg border border-green-400/30">
-                        <h4 className="font-medium text-green-400 text-sm mb-1">Style Confidence Building</h4>
-                        <p className="text-xs text-gray-400 mb-2">2,567 members • 89 online</p>
-                        <Button size="sm" className="bg-green-600 hover:bg-green-700 text-white w-full">
-                          Join Group
+                      <div className="p-3 border border-white/30 rounded-lg">
+                        <h4 className="font-medium text-white text-sm mb-1">1-on-1 Style Coaching</h4>
+                        <p className="text-xs text-white/70 mb-2">Expert stylists available</p>
+                        <Button size="sm" className="bg-white text-black w-full">
+                          Book Session
+                        </Button>
+                      </div>
+                      <div className="p-3 border border-white/30 rounded-lg">
+                        <h4 className="font-medium text-white text-sm mb-1">Anonymous Chat</h4>
+                        <p className="text-xs text-white/70 mb-2">Safe space discussions</p>
+                        <Button size="sm" className="bg-white text-black w-full">
+                          Join Chat
+                        </Button>
+                      </div>
+                    </CardContent>
+                  </Card>
+
+                  {/* Daily Affirmations */}
+                  <Card className="border-2 border-white bg-black">
+                    <CardHeader>
+                      <CardTitle className="flex items-center text-white">
+                        <Sparkles className="h-5 w-5 mr-2 text-white" />
+                        Daily Affirmation
+                      </CardTitle>
+                    </CardHeader>
+                    <CardContent className="text-center">
+                      <div className="p-4 border border-white/30 rounded-lg">
+                        <div className="text-2xl mb-2">✨</div>
+                        <p className="text-sm text-white italic">
+                          "Your unique style is a reflection of your beautiful soul. Embrace what makes you feel confident and authentic."
+                        </p>
+                        <Button variant="outline" size="sm" className="mt-3 border-white text-white bg-black">
+                          <RefreshCw className="h-3 w-3 mr-1" />
+                          New Affirmation
                         </Button>
                       </div>
                     </CardContent>
@@ -1129,22 +1245,29 @@ export default function FashionConfessions() {
                           placeholder="Search confessions, feelings, or situations..."
                           value={searchQuery}
                           onChange={(e) => setSearchQuery(e.target.value)}
-                          className="pl-10 bg-gray-800 border-purple-400 text-white placeholder-gray-400"
+                          className="pl-10 bg-black border-white text-white placeholder-white/50"
                         />
                       </div>
                       <Select value={sortBy} onValueChange={setSortBy}>
-                        <SelectTrigger className="w-48 border-purple-400 text-white bg-gray-800">
+                        <SelectTrigger className="w-48 border-white text-white bg-black">
                           <SelectValue />
                         </SelectTrigger>
-                        <SelectContent className="bg-gray-800 border-purple-400">
+                        <SelectContent className="bg-black border-white">
                           <SelectItem value="newest">Newest First</SelectItem>
                           <SelectItem value="trending">Most Trending</SelectItem>
                           <SelectItem value="helpful">Most Helpful</SelectItem>
                           <SelectItem value="supported">Most Supported</SelectItem>
                           <SelectItem value="courage">Highest Courage</SelectItem>
                           <SelectItem value="empathy">Most Empathy</SelectItem>
+                          <SelectItem value="ai-recommended">AI Recommended</SelectItem>
+                          <SelectItem value="similar-journey">Similar Journey</SelectItem>
                         </SelectContent>
                       </Select>
+                      
+                      <Button variant="outline" className="border-white text-white bg-black">
+                        <Mic className="h-4 w-4 mr-2" />
+                        Voice Search
+                      </Button>
                     </div>
 
                     {/* Quick Filters */}
@@ -1155,10 +1278,10 @@ export default function FashionConfessions() {
                           variant="outline"
                           size="sm"
                           onClick={() => handleQuickFilter(filter.id)}
-                          className={`transition-all ${
+                          className={`${
                             activeFilters.includes(filter.id)
-                              ? 'bg-purple-600 text-white border-purple-600 hover:bg-purple-700'
-                              : 'border-gray-600 text-gray-300 hover:border-purple-400'
+                              ? 'bg-white text-black border-white'
+                              : 'border-white text-white bg-black'
                           }`}
                         >
                           <filter.icon className="w-3 h-3 mr-1" style={{ color: filter.color }} />
@@ -1177,23 +1300,51 @@ export default function FashionConfessions() {
                           <Switch 
                             checked={showTriggerWarnings} 
                             onCheckedChange={setShowTriggerWarnings}
-                            className="data-[state=checked]:bg-purple-600"
+                            className="data-[state=checked]:bg-white"
                           />
-                          <Label className="text-sm text-gray-300">Show Trigger Warnings</Label>
+                          <Label className="text-sm text-white">Show Trigger Warnings</Label>
                         </div>
                         <div className="flex items-center space-x-2">
                           <Switch 
                             checked={safeMode} 
                             onCheckedChange={setSafeMode}
-                            className="data-[state=checked]:bg-green-600"
+                            className="data-[state=checked]:bg-white"
                           />
-                          <Label className="text-sm text-gray-300">Safe Mode</Label>
+                          <Label className="text-sm text-white">Safe Mode</Label>
+                        </div>
+                        <div className="flex items-center space-x-2">
+                          <Switch 
+                            checked={showAIInsights} 
+                            onCheckedChange={setShowAIInsights}
+                            className="data-[state=checked]:bg-white"
+                          />
+                          <Label className="text-sm text-white">AI Recommendations</Label>
+                        </div>
+                        <div className="flex items-center space-x-2">
+                          <Switch 
+                            checked={showEmotionalJourney} 
+                            onCheckedChange={setShowEmotionalJourney}
+                            className="data-[state=checked]:bg-white"
+                          />
+                          <Label className="text-sm text-white">Emotional Journey</Label>
                         </div>
                       </div>
-                      <p className="text-sm text-gray-400">
-                        {enhancedConfessions.length.toLocaleString()} confessions found
-                        {activeFilters.length > 0 && ` • ${activeFilters.length} filters applied`}
-                      </p>
+                      <div className="flex items-center justify-between">
+                        <p className="text-sm text-white/70">
+                          {enhancedConfessions.length.toLocaleString()} confessions found
+                          {activeFilters.length > 0 && ` • ${activeFilters.length} filters applied`}
+                        </p>
+                        <div className="flex items-center space-x-2">
+                          <Button variant="outline" size="sm" className="border-white text-white bg-black">
+                            <Save className="h-3 w-3 mr-1" />
+                            Save Search
+                          </Button>
+                          <Button variant="outline" size="sm" className="border-white text-white bg-black">
+                            <Bell className="h-3 w-3 mr-1" />
+                            Notify
+                          </Button>
+                        </div>
+                      </div>
                     </div>
                   </div>
 
@@ -1211,7 +1362,7 @@ export default function FashionConfessions() {
                   {/* Load more */}
                   {enhancedConfessions.length > 0 && (
                     <div className="text-center mt-8">
-                      <Button variant="outline" className="border-purple-400 text-purple-400">
+                      <Button variant="outline" className="border-white text-white bg-black">
                         <RefreshCw className="h-4 w-4 mr-2" />
                         Load More Confessions
                       </Button>
@@ -1220,11 +1371,165 @@ export default function FashionConfessions() {
                 </div>
               </div>
             </TabsContent>
+
+            {/* New Wellness Tab */}
+            <TabsContent value="wellness" className="space-y-6">
+              <div className="grid lg:grid-cols-3 gap-6">
+                {/* Emotional Journey Tracker */}
+                <Card className="bg-black border-2 border-white">
+                  <CardHeader>
+                    <CardTitle className="text-white flex items-center">
+                      <Heart className="h-5 w-5 mr-2" />
+                      Emotional Journey
+                    </CardTitle>
+                  </CardHeader>
+                  <CardContent className="space-y-4">
+                    <div className="text-center">
+                      <div className="text-4xl mb-2">📈</div>
+                      <h3 className="font-semibold text-white mb-2">Style Confidence Growth</h3>
+                      <div className="w-full bg-white/20 rounded-full h-2 mb-2">
+                        <div className="bg-white h-2 rounded-full" style={{ width: `${styleConfidenceLevel}%` }}></div>
+                      </div>
+                      <p className="text-sm text-white/70">{styleConfidenceLevel}% confidence level</p>
+                    </div>
+                    <div className="space-y-2">
+                      <Button className="w-full bg-white text-black">
+                        <Calendar className="h-4 w-4 mr-2" />
+                        Track Daily Mood
+                      </Button>
+                      <Button variant="outline" className="w-full border-white text-white bg-black">
+                        <BarChart3 className="h-4 w-4 mr-2" />
+                        View Progress
+                      </Button>
+                    </div>
+                  </CardContent>
+                </Card>
+
+                {/* AI Style Therapist */}
+                <Card className="bg-black border-2 border-white">
+                  <CardHeader>
+                    <CardTitle className="text-white flex items-center">
+                      <Lightbulb className="h-5 w-5 mr-2" />
+                      AI Style Therapist
+                    </CardTitle>
+                  </CardHeader>
+                  <CardContent className="space-y-4">
+                    <div className="p-3 border border-white/30 rounded-lg">
+                      <div className="flex items-center mb-2">
+                        <div className="w-8 h-8 bg-white rounded-full flex items-center justify-center mr-3">
+                          <span className="text-black text-sm">AI</span>
+                        </div>
+                        <span className="text-white text-sm font-medium">Sophia</span>
+                      </div>
+                      <p className="text-xs text-white/80">
+                        "I notice you've been exploring vintage styles. This shows excellent taste for timeless elegance. How are you feeling about expressing this side of yourself?"
+                      </p>
+                    </div>
+                    <div className="space-y-2">
+                      <Button className="w-full bg-white text-black">
+                        <MessageCircle className="h-4 w-4 mr-2" />
+                        Chat with Sophia
+                      </Button>
+                      <Button variant="outline" className="w-full border-white text-white bg-black">
+                        <Star className="h-4 w-4 mr-2" />
+                        Style Analysis
+                      </Button>
+                    </div>
+                  </CardContent>
+                </Card>
+
+                {/* Community Challenges */}
+                <Card className="bg-black border-2 border-white">
+                  <CardHeader>
+                    <CardTitle className="text-white flex items-center">
+                      <Target className="h-5 w-5 mr-2" />
+                      Wellness Challenges
+                    </CardTitle>
+                  </CardHeader>
+                  <CardContent className="space-y-3">
+                    <div className="p-3 border border-white/30 rounded-lg">
+                      <h4 className="font-medium text-white text-sm">30-Day Self-Love Challenge</h4>
+                      <p className="text-xs text-white/70 mb-2">Daily affirmations & outfit appreciation</p>
+                      <div className="flex items-center justify-between">
+                        <span className="text-xs text-white">Day 7/30</span>
+                        <Badge className="bg-white text-black text-xs">Active</Badge>
+                      </div>
+                    </div>
+                    <div className="p-3 border border-white/30 rounded-lg">
+                      <h4 className="font-medium text-white text-sm">Confidence Building</h4>
+                      <p className="text-xs text-white/70 mb-2">Step out of comfort zone daily</p>
+                      <Button size="sm" className="bg-white text-black w-full">
+                        Join Challenge
+                      </Button>
+                    </div>
+                  </CardContent>
+                </Card>
+              </div>
+
+              {/* Wellness Resources */}
+              <div className="grid md:grid-cols-2 gap-6">
+                <Card className="bg-black border-2 border-white">
+                  <CardHeader>
+                    <CardTitle className="text-white">Mindfulness & Style</CardTitle>
+                  </CardHeader>
+                  <CardContent className="space-y-4">
+                    <div className="space-y-3">
+                      <div className="flex items-center justify-between p-3 border border-white/30 rounded-lg">
+                        <div>
+                          <h4 className="font-medium text-white text-sm">Morning Style Meditation</h4>
+                          <p className="text-xs text-white/70">5-minute guided practice</p>
+                        </div>
+                        <Button size="sm" className="bg-white text-black">
+                          <Play className="h-3 w-3 mr-1" />
+                          Start
+                        </Button>
+                      </div>
+                      <div className="flex items-center justify-between p-3 border border-white/30 rounded-lg">
+                        <div>
+                          <h4 className="font-medium text-white text-sm">Body Positivity Affirmations</h4>
+                          <p className="text-xs text-white/70">Audio affirmations</p>
+                        </div>
+                        <Button size="sm" className="bg-white text-black">
+                          <Headphones className="h-3 w-3 mr-1" />
+                          Listen
+                        </Button>
+                      </div>
+                    </div>
+                  </CardContent>
+                </Card>
+
+                <Card className="bg-black border-2 border-white">
+                  <CardHeader>
+                    <CardTitle className="text-white">Expert Resources</CardTitle>
+                  </CardHeader>
+                  <CardContent className="space-y-4">
+                    <div className="space-y-3">
+                      <div className="p-3 border border-white/30 rounded-lg">
+                        <h4 className="font-medium text-white text-sm">Style Psychology Articles</h4>
+                        <p className="text-xs text-white/70 mb-2">Expert insights on fashion & mental health</p>
+                        <Button size="sm" variant="outline" className="border-white text-white bg-black">
+                          <BookOpen className="h-3 w-3 mr-1" />
+                          Read More
+                        </Button>
+                      </div>
+                      <div className="p-3 border border-white/30 rounded-lg">
+                        <h4 className="font-medium text-white text-sm">Professional Support</h4>
+                        <p className="text-xs text-white/70 mb-2">Connect with qualified therapists</p>
+                        <Button size="sm" variant="outline" className="border-white text-white bg-black">
+                          <Users className="h-3 w-3 mr-1" />
+                          Find Help
+                        </Button>
+                      </div>
+                    </div>
+                  </CardContent>
+                </Card>
+              </div>
+            </TabsContent>
           </Tabs>
 
           {/* Confession Detail Modal */}
           <Dialog open={showConfessionModal} onOpenChange={setShowConfessionModal}>
-            <DialogContent className="max-w-4xl max-h-[90vh] p-0 bg-gray-900 text-white border-purple-400">
+            <DialogContent className="max-w-4xl max-h-[90vh] p-0 bg-black text-white border-white">
               {selectedConfession && (
                 <div className="space-y-6 p-6">
                   {/* Header */}
@@ -1238,7 +1543,7 @@ export default function FashionConfessions() {
                           {selectedConfession.category.replace('-', ' ').toUpperCase()}
                         </Badge>
                         <span className="text-2xl">{moodFilters.find(m => m.id === selectedConfession.mood)?.emoji}</span>
-                        <Badge variant="outline" className="border-purple-400 text-purple-400">
+                        <Badge variant="outline" className="border-white text-white">
                           Intensity {selectedConfession.intensity}/10
                         </Badge>
                       </div>
@@ -1246,7 +1551,7 @@ export default function FashionConfessions() {
                     </div>
                     <div className="flex items-center gap-2">
                       {selectedConfession.isAnonymous && (
-                        <Badge variant="outline" className="border-purple-400 text-purple-400">
+                        <Badge variant="outline" className="border-white text-white">
                           <Shield className="w-3 h-3 mr-1" />
                           Anonymous
                         </Badge>
@@ -1256,35 +1561,35 @@ export default function FashionConfessions() {
 
                   {/* Content */}
                   <div className="prose prose-invert max-w-none">
-                    <p className="text-gray-300 leading-relaxed text-lg">
+                    <p className="text-white/90 leading-relaxed text-lg">
                       {selectedConfession.confession}
                     </p>
                   </div>
 
                   {/* Metadata */}
-                  <div className="grid grid-cols-2 md:grid-cols-4 gap-4 py-4 border-t border-b border-gray-700">
+                  <div className="grid grid-cols-2 md:grid-cols-4 gap-4 py-4 border-t border-b border-white/30">
                     <div className="text-center">
-                      <div className="text-2xl font-bold text-purple-400">{selectedConfession.engagement.empathyScore.toFixed(1)}</div>
-                      <div className="text-sm text-gray-400">Empathy Score</div>
+                      <div className="text-2xl font-bold text-white">{selectedConfession.engagement.empathyScore.toFixed(1)}</div>
+                      <div className="text-sm text-white/70">Empathy Score</div>
                     </div>
                     <div className="text-center">
-                      <div className="text-2xl font-bold text-green-400">{selectedConfession.interactions.helpfulVotes.toLocaleString()}</div>
-                      <div className="text-sm text-gray-400">Helpful Votes</div>
+                      <div className="text-2xl font-bold text-white">{selectedConfession.interactions.helpfulVotes.toLocaleString()}</div>
+                      <div className="text-sm text-white/70">Helpful Votes</div>
                     </div>
                     <div className="text-center">
-                      <div className="text-2xl font-bold text-yellow-400">{selectedConfession.rewards.couragePoints}</div>
-                      <div className="text-sm text-gray-400">Courage Points</div>
+                      <div className="text-2xl font-bold text-white">{selectedConfession.rewards.couragePoints}</div>
+                      <div className="text-sm text-white/70">Courage Points</div>
                     </div>
                     <div className="text-center">
-                      <div className="text-2xl font-bold text-blue-400">{selectedConfession.engagement.viewCount.toLocaleString()}</div>
-                      <div className="text-sm text-gray-400">Views</div>
+                      <div className="text-2xl font-bold text-white">{selectedConfession.engagement.viewCount.toLocaleString()}</div>
+                      <div className="text-sm text-white/70">Views</div>
                     </div>
                   </div>
 
                   {/* Tags */}
                   <div className="flex flex-wrap gap-2">
                     {selectedConfession.tags.map(tag => (
-                      <Badge key={tag} variant="outline" className="border-purple-400 text-purple-400">
+                      <Badge key={tag} variant="outline" className="border-white text-white">
                         #{tag.toLowerCase().replace(/\s+/g, '')}
                       </Badge>
                     ))}
@@ -1294,7 +1599,7 @@ export default function FashionConfessions() {
                   <div className="flex items-center justify-between">
                     <div className="flex items-center gap-4">
                       <Button 
-                        className={`${userReactions[selectedConfession.id] === 'like' ? 'bg-red-600 hover:bg-red-700' : 'bg-gray-700 hover:bg-gray-600'}`}
+                        className={`${userReactions[selectedConfession.id] === 'like' ? 'bg-white text-black' : 'bg-black border border-white text-white'}`}
                         onClick={() => handleConfessionAction(selectedConfession.id, 'like')}
                       >
                         <Heart className={`w-4 h-4 mr-2 ${userReactions[selectedConfession.id] === 'like' ? 'fill-current' : ''}`} />
@@ -1302,7 +1607,7 @@ export default function FashionConfessions() {
                       </Button>
                       <Button 
                         variant="outline" 
-                        className="border-purple-400 text-purple-400"
+                        className="border-white text-white bg-black"
                         onClick={() => handleConfessionAction(selectedConfession.id, 'support')}
                       >
                         <Users className="w-4 h-4 mr-2" />
@@ -1310,6 +1615,7 @@ export default function FashionConfessions() {
                       </Button>
                       <Button 
                         variant="outline"
+                        className="border-white text-white bg-black"
                         onClick={() => handleConfessionAction(selectedConfession.id, 'share')}
                       >
                         <Share2 className="w-4 h-4 mr-2" />
