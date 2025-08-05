@@ -533,25 +533,25 @@ export default function CreatorRewardsPlatform() {
   });
 
   return (
-    <div className="min-h-screen bg-black text-white">
+    <div className="min-h-screen bg-white text-black">
       {/* LAPERSONA Header */}
-      <div className="border-b border-gray-800 bg-gradient-to-r from-purple-900/30 to-pink-900/30">
+      <div className="border-b border-black bg-white">
         <div className="max-w-7xl mx-auto px-4 py-8">
           <div className="flex items-center justify-between">
             <div>
-              <h1 className="text-4xl font-bold bg-gradient-to-r from-purple-400 to-pink-400 bg-clip-text text-transparent">
+              <h1 className="text-4xl font-bold text-black">
                 LAPERSONA Creator Rewards
               </h1>
-              <p className="text-gray-400 text-lg mt-2">
+              <p className="text-gray-600 text-lg mt-2">
                 Earn, level up, and unlock exclusive rewards for your creative content
               </p>
             </div>
             <div className="flex items-center gap-4">
-              <Badge className="bg-green-500/20 text-green-400 px-4 py-2">
+              <Badge className="bg-white text-black border border-black px-4 py-2">
                 <DollarSign className="h-4 w-4 mr-2" />
                 ${platformStats.totalPaidOut.toLocaleString()} Paid Out
               </Badge>
-              <Badge className="bg-purple-500/20 text-purple-400 px-4 py-2">
+              <Badge className="bg-white text-black border border-black px-4 py-2">
                 <Users className="h-4 w-4 mr-2" />
                 {platformStats.totalCreators.toLocaleString()} Creators
               </Badge>
@@ -563,36 +563,36 @@ export default function CreatorRewardsPlatform() {
       <div className="max-w-7xl mx-auto px-4 py-8">
         <Tabs defaultValue="dashboard" className="space-y-8">
           {/* Enhanced Navigation */}
-          <TabsList className="grid w-full grid-cols-8 bg-gray-900/50 border border-gray-800 rounded-xl p-2">
-            <TabsTrigger value="dashboard" className="data-[state=active]:bg-purple-600 data-[state=active]:text-white">
+          <TabsList className="grid w-full grid-cols-8 bg-white border border-black rounded-xl p-2">
+            <TabsTrigger value="dashboard" className="data-[state=active]:bg-black data-[state=active]:text-white">
               <BarChart3 className="h-4 w-4 mr-2" />
               Dashboard
             </TabsTrigger>
-            <TabsTrigger value="earnings" className="data-[state=active]:bg-purple-600 data-[state=active]:text-white">
+            <TabsTrigger value="earnings" className="data-[state=active]:bg-black data-[state=active]:text-white">
               <DollarSign className="h-4 w-4 mr-2" />
               Earnings
             </TabsTrigger>
-            <TabsTrigger value="rewards" className="data-[state=active]:bg-purple-600 data-[state=active]:text-white">
+            <TabsTrigger value="rewards" className="data-[state=active]:bg-black data-[state=active]:text-white">
               <Gift className="h-4 w-4 mr-2" />
               Rewards
             </TabsTrigger>
-            <TabsTrigger value="challenges" className="data-[state=active]:bg-purple-600 data-[state=active]:text-white">
+            <TabsTrigger value="challenges" className="data-[state=active]:bg-black data-[state=active]:text-white">
               <Target className="h-4 w-4 mr-2" />
               Challenges
             </TabsTrigger>
-            <TabsTrigger value="achievements" className="data-[state=active]:bg-purple-600 data-[state=active]:text-white">
+            <TabsTrigger value="achievements" className="data-[state=active]:bg-black data-[state=active]:text-white">
               <Trophy className="h-4 w-4 mr-2" />
               Achievements
             </TabsTrigger>
-            <TabsTrigger value="leaderboard" className="data-[state=active]:bg-purple-600 data-[state=active]:text-white">
+            <TabsTrigger value="leaderboard" className="data-[state=active]:bg-black data-[state=active]:text-white">
               <Crown className="h-4 w-4 mr-2" />
               Leaderboard
             </TabsTrigger>
-            <TabsTrigger value="payouts" className="data-[state=active]:bg-purple-600 data-[state=active]:text-white">
+            <TabsTrigger value="payouts" className="data-[state=active]:bg-black data-[state=active]:text-white">
               <CreditCard className="h-4 w-4 mr-2" />
               Payouts
             </TabsTrigger>
-            <TabsTrigger value="analytics" className="data-[state=active]:bg-purple-600 data-[state=active]:text-white">
+            <TabsTrigger value="analytics" className="data-[state=active]:bg-black data-[state=active]:text-white">
               <Activity className="h-4 w-4 mr-2" />
               Analytics
             </TabsTrigger>
@@ -602,91 +602,91 @@ export default function CreatorRewardsPlatform() {
           <TabsContent value="dashboard" className="space-y-8">
             {/* Platform Overview Stats */}
             <div className="grid grid-cols-1 md:grid-cols-4 gap-6">
-              <Card className="bg-gradient-to-r from-green-900/50 to-green-800/50 border-green-500/30">
+              <Card className="bg-white border-black">
                 <CardContent className="p-6">
                   <div className="flex items-center justify-between">
                     <div>
-                      <p className="text-green-300 text-sm font-medium">Total Paid Out</p>
-                      <p className="text-3xl font-bold text-white">${(platformStats.totalPaidOut / 1000000).toFixed(1)}M</p>
+                      <p className="text-gray-600 text-sm font-medium">Total Paid Out</p>
+                      <p className="text-3xl font-bold text-black">${(platformStats.totalPaidOut / 1000000).toFixed(1)}M</p>
                       <div className="flex items-center mt-2">
-                        <TrendingUp className="h-3 w-3 text-green-400 mr-1" />
-                        <span className="text-xs text-green-400">+24% this month</span>
+                        <TrendingUp className="h-3 w-3 text-black mr-1" />
+                        <span className="text-xs text-gray-600">+24% this month</span>
                       </div>
                     </div>
-                    <DollarSign className="h-10 w-10 text-green-400" />
+                    <DollarSign className="h-10 w-10 text-black" />
                   </div>
                 </CardContent>
               </Card>
 
-              <Card className="bg-gradient-to-r from-blue-900/50 to-blue-800/50 border-blue-500/30">
+              <Card className="bg-white border-black">
                 <CardContent className="p-6">
                   <div className="flex items-center justify-between">
                     <div>
-                      <p className="text-blue-300 text-sm font-medium">Active Creators</p>
-                      <p className="text-3xl font-bold text-white">{(platformStats.totalCreators / 1000).toFixed(1)}K</p>
+                      <p className="text-gray-600 text-sm font-medium">Active Creators</p>
+                      <p className="text-3xl font-bold text-black">{(platformStats.totalCreators / 1000).toFixed(1)}K</p>
                       <div className="flex items-center mt-2">
-                        <Users className="h-3 w-3 text-blue-400 mr-1" />
-                        <span className="text-xs text-blue-400">Growing daily</span>
+                        <Users className="h-3 w-3 text-black mr-1" />
+                        <span className="text-xs text-gray-600">Growing daily</span>
                       </div>
                     </div>
-                    <Users className="h-10 w-10 text-blue-400" />
+                    <Users className="h-10 w-10 text-black" />
                   </div>
                 </CardContent>
               </Card>
 
-              <Card className="bg-gradient-to-r from-purple-900/50 to-purple-800/50 border-purple-500/30">
+              <Card className="bg-white border-black">
                 <CardContent className="p-6">
                   <div className="flex items-center justify-between">
                     <div>
-                      <p className="text-purple-300 text-sm font-medium">Avg Earnings</p>
-                      <p className="text-3xl font-bold text-white">${platformStats.averageEarnings.toLocaleString()}</p>
+                      <p className="text-gray-600 text-sm font-medium">Avg Earnings</p>
+                      <p className="text-3xl font-bold text-black">${platformStats.averageEarnings.toLocaleString()}</p>
                       <div className="flex items-center mt-2">
-                        <ArrowUp className="h-3 w-3 text-purple-400 mr-1" />
-                        <span className="text-xs text-purple-400">Per creator/month</span>
+                        <ArrowUp className="h-3 w-3 text-black mr-1" />
+                        <span className="text-xs text-gray-600">Per creator/month</span>
                       </div>
                     </div>
-                    <BarChart3 className="h-10 w-10 text-purple-400" />
+                    <BarChart3 className="h-10 w-10 text-black" />
                   </div>
                 </CardContent>
               </Card>
 
-              <Card className="bg-gradient-to-r from-pink-900/50 to-pink-800/50 border-pink-500/30">
+              <Card className="bg-white border-black">
                 <CardContent className="p-6">
                   <div className="flex items-center justify-between">
                     <div>
-                      <p className="text-pink-300 text-sm font-medium">Rewards Given</p>
-                      <p className="text-3xl font-bold text-white">{(platformStats.rewardsDistributed / 1000).toFixed(0)}K</p>
+                      <p className="text-gray-600 text-sm font-medium">Rewards Given</p>
+                      <p className="text-3xl font-bold text-black">{(platformStats.rewardsDistributed / 1000).toFixed(0)}K</p>
                       <div className="flex items-center mt-2">
-                        <Gift className="h-3 w-3 text-pink-400 mr-1" />
-                        <span className="text-xs text-pink-400">This month</span>
+                        <Gift className="h-3 w-3 text-black mr-1" />
+                        <span className="text-xs text-gray-600">This month</span>
                       </div>
                     </div>
-                    <Gift className="h-10 w-10 text-pink-400" />
+                    <Gift className="h-10 w-10 text-black" />
                   </div>
                 </CardContent>
               </Card>
             </div>
 
             {/* Reward Tiers Overview */}
-            <Card className="bg-gray-900/50 border-gray-800">
+            <Card className="bg-white border-black">
               <CardHeader>
-                <CardTitle className="text-white flex items-center">
-                  <Crown className="h-6 w-6 mr-2 text-yellow-400" />
+                <CardTitle className="text-black flex items-center">
+                  <Crown className="h-6 w-6 mr-2 text-black" />
                   Creator Reward Tiers
                 </CardTitle>
-                <CardDescription className="text-gray-400">
+                <CardDescription className="text-gray-600">
                   Unlock higher earnings and exclusive perks as you grow your following
                 </CardDescription>
               </CardHeader>
               <CardContent className="space-y-6">
                 <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
                   {rewardTiers.slice(0, 3).map((tier) => (
-                    <Card key={tier.name} className={`bg-gradient-to-r ${tier.color} border-0 text-white`}>
+                    <Card key={tier.name} className="bg-white border-black text-black">
                       <CardContent className="p-6">
                         <div className="flex items-center justify-between mb-4">
                           <div>
                             <h3 className="text-xl font-bold">{tier.name}</h3>
-                            <p className="text-white/80 text-sm">
+                            <p className="text-gray-600 text-sm">
                               {tier.minFollowers.toLocaleString()} - {tier.maxFollowers.toLocaleString()} followers
                             </p>
                           </div>
@@ -695,21 +695,21 @@ export default function CreatorRewardsPlatform() {
                         
                         <div className="space-y-3">
                           <div className="flex justify-between">
-                            <span className="text-white/80">Base Rate</span>
+                            <span className="text-gray-600">Base Rate</span>
                             <span className="font-bold">${tier.baseRate}/1K views</span>
                           </div>
                           <div className="flex justify-between">
-                            <span className="text-white/80">Bonus Multiplier</span>
+                            <span className="text-gray-600">Bonus Multiplier</span>
                             <span className="font-bold">{tier.bonusMultiplier}x</span>
                           </div>
                         </div>
 
                         <div className="mt-4">
                           <h4 className="font-semibold mb-2">Perks:</h4>
-                          <ul className="space-y-1 text-sm text-white/90">
+                          <ul className="space-y-1 text-sm text-gray-600">
                             {tier.perks.slice(0, 2).map((perk, index) => (
                               <li key={index} className="flex items-center">
-                                <CheckCircle className="h-3 w-3 mr-2 flex-shrink-0" />
+                                <CheckCircle className="h-3 w-3 mr-2 flex-shrink-0 text-black" />
                                 {perk}
                               </li>
                             ))}
@@ -723,17 +723,17 @@ export default function CreatorRewardsPlatform() {
             </Card>
 
             {/* Top Performers */}
-            <Card className="bg-gray-900/50 border-gray-800">
+            <Card className="bg-white border-black">
               <CardHeader>
-                <CardTitle className="text-white flex items-center">
-                  <Trophy className="h-6 w-6 mr-2 text-yellow-400" />
+                <CardTitle className="text-black flex items-center">
+                  <Trophy className="h-6 w-6 mr-2 text-black" />
                   Top Performing Creators
                 </CardTitle>
               </CardHeader>
               <CardContent>
                 <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
                   {creators.slice(0, 3).map((creator, index) => (
-                    <Card key={creator.id} className="bg-gray-800/50 border-gray-700 hover:border-purple-500/50 transition-all duration-300">
+                    <Card key={creator.id} className="bg-white border-black">
                       <CardContent className="p-6">
                         <div className="flex items-center gap-4 mb-4">
                           <div className="relative">
@@ -742,21 +742,14 @@ export default function CreatorRewardsPlatform() {
                               alt={creator.name}
                               className="w-16 h-16 rounded-full object-cover"
                             />
-                            <div className={`absolute -top-2 -right-2 w-8 h-8 rounded-full flex items-center justify-center text-white font-bold ${
-                              index === 0 ? 'bg-yellow-500' :
-                              index === 1 ? 'bg-gray-400' : 'bg-amber-600'
-                            }`}>
+                            <div className="absolute -top-2 -right-2 w-8 h-8 rounded-full flex items-center justify-center text-white font-bold bg-black">
                               {index + 1}
                             </div>
                           </div>
                           <div>
-                            <h3 className="text-white font-semibold">{creator.name}</h3>
-                            <p className="text-purple-400 text-sm">{creator.username}</p>
-                            <Badge className={`text-xs ${
-                              creator.tier === 'mega' ? 'bg-yellow-500/20 text-yellow-400' :
-                              creator.tier === 'macro' ? 'bg-purple-500/20 text-purple-400' :
-                              'bg-blue-500/20 text-blue-400'
-                            }`}>
+                            <h3 className="text-black font-semibold">{creator.name}</h3>
+                            <p className="text-gray-600 text-sm">{creator.username}</p>
+                            <Badge className="text-xs bg-white text-black border border-black">
                               {creator.tier.charAt(0).toUpperCase() + creator.tier.slice(1)}
                             </Badge>
                           </div>
@@ -764,23 +757,23 @@ export default function CreatorRewardsPlatform() {
 
                         <div className="space-y-2 text-sm">
                           <div className="flex justify-between">
-                            <span className="text-gray-400">Monthly Earnings</span>
-                            <span className="text-green-400 font-semibold">${creator.monthlyEarnings.toLocaleString()}</span>
+                            <span className="text-gray-600">Monthly Earnings</span>
+                            <span className="text-black font-semibold">${creator.monthlyEarnings.toLocaleString()}</span>
                           </div>
                           <div className="flex justify-between">
-                            <span className="text-gray-400">Performance Score</span>
-                            <span className="text-white font-semibold">{creator.performanceScore}%</span>
+                            <span className="text-gray-600">Performance Score</span>
+                            <span className="text-black font-semibold">{creator.performanceScore}%</span>
                           </div>
                           <div className="flex justify-between">
-                            <span className="text-gray-400">Streak</span>
-                            <span className="text-orange-400 font-semibold">{creator.streakDays} days</span>
+                            <span className="text-gray-600">Streak</span>
+                            <span className="text-black font-semibold">{creator.streakDays} days</span>
                           </div>
                         </div>
 
                         <div className="mt-4">
                           <div className="flex items-center justify-between text-sm mb-2">
-                            <span className="text-gray-400">Level {creator.level}</span>
-                            <span className="text-gray-400">{creator.xp}/{creator.nextLevelXp} XP</span>
+                            <span className="text-gray-600">Level {creator.level}</span>
+                            <span className="text-gray-600">{creator.xp}/{creator.nextLevelXp} XP</span>
                           </div>
                           <Progress value={(creator.xp / creator.nextLevelXp) * 100} className="h-2" />
                         </div>
@@ -794,60 +787,60 @@ export default function CreatorRewardsPlatform() {
 
           {/* Earnings Tab */}
           <TabsContent value="earnings" className="space-y-6">
-            <Card className="bg-gradient-to-r from-green-900/50 to-emerald-900/50 border-green-500/30">
+            <Card className="bg-white border-black">
               <CardHeader>
-                <CardTitle className="text-white flex items-center text-2xl">
-                  <DollarSign className="h-8 w-8 mr-3 text-green-400" />
+                <CardTitle className="text-black flex items-center text-2xl">
+                  <DollarSign className="h-8 w-8 mr-3 text-black" />
                   Earnings Overview
                 </CardTitle>
-                <CardDescription className="text-green-200 text-lg">
+                <CardDescription className="text-gray-600 text-lg">
                   Track your revenue streams and performance metrics
                 </CardDescription>
               </CardHeader>
               <CardContent className="space-y-6">
                 <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
-                  <div className="bg-black/30 rounded-lg p-6 text-center">
-                    <div className="text-4xl font-bold text-green-400 mb-2">
+                  <div className="bg-gray-100 border border-gray-300 rounded-lg p-6 text-center">
+                    <div className="text-4xl font-bold text-black mb-2">
                       ${creators.reduce((sum, creator) => sum + creator.totalEarnings, 0).toLocaleString()}
                     </div>
-                    <div className="text-green-300 text-sm">Total Lifetime Earnings</div>
+                    <div className="text-gray-600 text-sm">Total Lifetime Earnings</div>
                   </div>
-                  <div className="bg-black/30 rounded-lg p-6 text-center">
-                    <div className="text-4xl font-bold text-blue-400 mb-2">
+                  <div className="bg-gray-100 border border-gray-300 rounded-lg p-6 text-center">
+                    <div className="text-4xl font-bold text-black mb-2">
                       ${creators.reduce((sum, creator) => sum + creator.monthlyEarnings, 0).toLocaleString()}
                     </div>
-                    <div className="text-green-300 text-sm">This Month</div>
+                    <div className="text-gray-600 text-sm">This Month</div>
                   </div>
-                  <div className="bg-black/30 rounded-lg p-6 text-center">
-                    <div className="text-4xl font-bold text-purple-400 mb-2">
+                  <div className="bg-gray-100 border border-gray-300 rounded-lg p-6 text-center">
+                    <div className="text-4xl font-bold text-black mb-2">
                       ${Math.floor(creators.reduce((sum, creator) => sum + creator.monthlyEarnings, 0) / 30).toLocaleString()}
                     </div>
-                    <div className="text-green-300 text-sm">Daily Average</div>
+                    <div className="text-gray-600 text-sm">Daily Average</div>
                   </div>
                 </div>
 
                 {/* Earnings Breakdown */}
                 <div className="grid grid-cols-1 lg:grid-cols-2 gap-6">
-                  <Card className="bg-gray-800/50 border-gray-700">
+                  <Card className="bg-white border-black">
                     <CardHeader>
-                      <CardTitle className="text-white">Revenue Streams</CardTitle>
+                      <CardTitle className="text-black">Revenue Streams</CardTitle>
                     </CardHeader>
                     <CardContent className="space-y-4">
                       {[
-                        { name: 'Content Views', percentage: 45, amount: 18500, color: 'bg-blue-500' },
-                        { name: 'Engagement Bonus', percentage: 25, amount: 10200, color: 'bg-purple-500' },
-                        { name: 'Challenge Rewards', percentage: 15, amount: 6150, color: 'bg-green-500' },
-                        { name: 'Achievement Bonuses', percentage: 10, amount: 4100, color: 'bg-yellow-500' },
-                        { name: 'Special Rewards', percentage: 5, amount: 2050, color: 'bg-pink-500' }
+                        { name: 'Content Views', percentage: 45, amount: 18500, color: 'bg-black' },
+                        { name: 'Engagement Bonus', percentage: 25, amount: 10200, color: 'bg-black' },
+                        { name: 'Challenge Rewards', percentage: 15, amount: 6150, color: 'bg-black' },
+                        { name: 'Achievement Bonuses', percentage: 10, amount: 4100, color: 'bg-black' },
+                        { name: 'Special Rewards', percentage: 5, amount: 2050, color: 'bg-black' }
                       ].map((stream) => (
                         <div key={stream.name} className="space-y-2">
                           <div className="flex justify-between text-sm">
-                            <span className="text-gray-300">{stream.name}</span>
-                            <span className="text-white font-semibold">${stream.amount.toLocaleString()}</span>
+                            <span className="text-gray-600">{stream.name}</span>
+                            <span className="text-black font-semibold">${stream.amount.toLocaleString()}</span>
                           </div>
-                          <div className="w-full bg-gray-700 rounded-full h-2">
+                          <div className="w-full bg-gray-300 rounded-full h-2">
                             <div 
-                              className={`${stream.color} h-2 rounded-full transition-all duration-500`}
+                              className={`${stream.color} h-2 rounded-full`}
                               style={{ width: `${stream.percentage}%` }}
                             />
                           </div>
@@ -856,31 +849,27 @@ export default function CreatorRewardsPlatform() {
                     </CardContent>
                   </Card>
 
-                  <Card className="bg-gray-800/50 border-gray-700">
+                  <Card className="bg-white border-black">
                     <CardHeader>
-                      <CardTitle className="text-white">Recent Earnings</CardTitle>
+                      <CardTitle className="text-black">Recent Earnings</CardTitle>
                     </CardHeader>
                     <CardContent className="space-y-4">
                       {creators[0].recentActivity.map((activity) => (
-                        <div key={activity.id} className="flex items-center justify-between p-3 bg-gray-700/50 rounded-lg">
+                        <div key={activity.id} className="flex items-center justify-between p-3 bg-gray-100 border border-gray-300 rounded-lg">
                           <div className="flex items-center gap-3">
-                            <div className={`w-10 h-10 rounded-full flex items-center justify-center ${
-                              activity.type === 'post' ? 'bg-blue-500/20 text-blue-400' :
-                              activity.type === 'milestone' ? 'bg-yellow-500/20 text-yellow-400' :
-                              'bg-green-500/20 text-green-400'
-                            }`}>
-                              {activity.type === 'post' ? <Eye className="h-5 w-5" /> :
-                               activity.type === 'milestone' ? <Trophy className="h-5 w-5" /> :
-                               <Gift className="h-5 w-5" />}
+                            <div className="w-10 h-10 rounded-full flex items-center justify-center bg-white border border-black">
+                              {activity.type === 'post' ? <Eye className="h-5 w-5 text-black" /> :
+                               activity.type === 'milestone' ? <Trophy className="h-5 w-5 text-black" /> :
+                               <Gift className="h-5 w-5 text-black" />}
                             </div>
                             <div>
-                              <p className="text-white font-medium">{activity.description}</p>
-                              <p className="text-gray-400 text-sm">
+                              <p className="text-black font-medium">{activity.description}</p>
+                              <p className="text-gray-600 text-sm">
                                 {new Date(activity.timestamp).toLocaleDateString()}
                               </p>
                             </div>
                           </div>
-                          <div className="text-green-400 font-bold">
+                          <div className="text-black font-bold">
                             +${activity.earnings.toLocaleString()}
                           </div>
                         </div>
@@ -894,62 +883,49 @@ export default function CreatorRewardsPlatform() {
 
           {/* Rewards Tab */}
           <TabsContent value="rewards" className="space-y-6">
-            <Card className="bg-gradient-to-r from-amber-900/50 to-orange-900/50 border-amber-500/30">
+            <Card className="bg-white border-black">
               <CardHeader>
-                <CardTitle className="text-white flex items-center text-2xl">
-                  <Gift className="h-8 w-8 mr-3 text-amber-400" />
+                <CardTitle className="text-black flex items-center text-2xl">
+                  <Gift className="h-8 w-8 mr-3 text-black" />
                   Available Rewards
                 </CardTitle>
-                <CardDescription className="text-amber-200 text-lg">
+                <CardDescription className="text-gray-600 text-lg">
                   Claim your earned rewards and unlock exclusive benefits
                 </CardDescription>
               </CardHeader>
               <CardContent className="space-y-6">
                 <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
                   {creators.flatMap(creator => creator.rewards).map((reward) => (
-                    <Card key={reward.id} className={`border-gray-700 transition-all duration-300 hover:scale-105 ${
-                      reward.status === 'available' ? 'bg-gray-800/50 hover:border-amber-500/50' :
-                      reward.status === 'claimed' ? 'bg-green-900/30 border-green-500/30' :
-                      'bg-gray-900/80 border-gray-600/30'
-                    }`}>
+                    <Card key={reward.id} className="bg-white border-black">
                       <CardContent className="p-6">
                         <div className="flex items-start justify-between mb-4">
                           <div className="flex items-center gap-3">
-                            <div className={`w-12 h-12 rounded-xl flex items-center justify-center ${
-                              reward.type === 'cash' ? 'bg-green-500/20 text-green-400' :
-                              reward.type === 'experience' ? 'bg-purple-500/20 text-purple-400' :
-                              reward.type === 'gift' ? 'bg-pink-500/20 text-pink-400' :
-                              'bg-blue-500/20 text-blue-400'
-                            }`}>
-                              {reward.type === 'cash' ? <DollarSign className="h-6 w-6" /> :
-                               reward.type === 'experience' ? <Zap className="h-6 w-6" /> :
-                               reward.type === 'gift' ? <Gift className="h-6 w-6" /> :
-                               <Star className="h-6 w-6" />}
+                            <div className="w-12 h-12 rounded-xl flex items-center justify-center bg-white border border-black">
+                              {reward.type === 'cash' ? <DollarSign className="h-6 w-6 text-black" /> :
+                               reward.type === 'experience' ? <Zap className="h-6 w-6 text-black" /> :
+                               reward.type === 'gift' ? <Gift className="h-6 w-6 text-black" /> :
+                               <Star className="h-6 w-6 text-black" />}
                             </div>
                             <div>
-                              <h3 className="text-white font-semibold">{reward.title}</h3>
-                              <Badge className={`text-xs ${
-                                reward.category === 'performance' ? 'bg-blue-500/20 text-blue-400' :
-                                reward.category === 'special' ? 'bg-purple-500/20 text-purple-400' :
-                                'bg-green-500/20 text-green-400'
-                              }`}>
+                              <h3 className="text-black font-semibold">{reward.title}</h3>
+                              <Badge className="text-xs bg-white text-black border border-black">
                                 {reward.category}
                               </Badge>
                             </div>
                           </div>
                           {reward.value > 0 && (
-                            <div className="text-green-400 font-bold text-lg">
+                            <div className="text-black font-bold text-lg">
                               ${reward.value}
                             </div>
                           )}
                         </div>
 
-                        <p className="text-gray-300 text-sm mb-4 leading-relaxed">
+                        <p className="text-gray-600 text-sm mb-4 leading-relaxed">
                           {reward.description}
                         </p>
 
                         {reward.expiresAt && (
-                          <div className="flex items-center gap-2 mb-4 text-orange-400 text-sm">
+                          <div className="flex items-center gap-2 mb-4 text-gray-600 text-sm">
                             <Clock className="h-4 w-4" />
                             Expires: {new Date(reward.expiresAt).toLocaleDateString()}
                           </div>
@@ -960,10 +936,10 @@ export default function CreatorRewardsPlatform() {
                           disabled={reward.status !== 'available'}
                           className={`w-full ${
                             reward.status === 'available' 
-                              ? 'bg-gradient-to-r from-amber-600 to-orange-600 hover:from-amber-700 hover:to-orange-700'
+                              ? 'bg-black text-white'
                               : reward.status === 'claimed'
-                              ? 'bg-green-600 cursor-not-allowed'
-                              : 'bg-gray-600 cursor-not-allowed'
+                              ? 'bg-gray-300 text-gray-600 cursor-not-allowed'
+                              : 'bg-gray-300 text-gray-600 cursor-not-allowed'
                           }`}
                         >
                           {reward.status === 'available' ? (
