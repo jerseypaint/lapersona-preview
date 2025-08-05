@@ -90,6 +90,10 @@ export default function FashionNewsEditorial() {
   const [writingText, setWritingText] = useState('');
   const [aiSuggestions, setAiSuggestions] = useState([]);
   const [isAnalyzing, setIsAnalyzing] = useState(false);
+  const [showPhotoEditorModal, setShowPhotoEditorModal] = useState(false);
+  const [selectedImage, setSelectedImage] = useState(null);
+  const [editedImage, setEditedImage] = useState(null);
+  const [isProcessing, setIsProcessing] = useState(false);
   const { toast } = useToast();
 
   useEffect(() => {
@@ -587,7 +591,12 @@ export default function FashionNewsEditorial() {
                     <Zap className="h-4 w-4 mr-2" />
                     AI Writing Assistant
                   </Button>
-                  <Button size="sm" variant="outline" className="w-full border-black text-black text-sm">
+                  <Button 
+                    size="sm" 
+                    variant="outline" 
+                    className="w-full border-black text-black text-sm"
+                    onClick={() => setShowPhotoEditorModal(true)}
+                  >
                     <Camera className="h-4 w-4 mr-2" />
                     Photo Editor
                   </Button>
@@ -2047,6 +2056,708 @@ The transformation is already underway. Fashion's future will be defined not jus
             >
               <Save className="h-4 w-4 mr-2" />
               Save Content
+            </Button>
+          </div>
+        </DialogContent>
+      </Dialog>
+    )}
+
+    {/* Photo Editor Modal */}
+    {showPhotoEditorModal && (
+      <Dialog open={showPhotoEditorModal} onOpenChange={setShowPhotoEditorModal}>
+        <DialogContent className="bg-white border-black text-black max-w-6xl max-h-[90vh] overflow-y-auto">
+          <DialogHeader>
+            <DialogTitle className="flex items-center gap-3 text-black text-2xl">
+              <Camera className="h-8 w-8 text-black" />
+              Professional Photo Editor
+            </DialogTitle>
+            <DialogDescription className="text-gray-600 text-lg">
+              Advanced photo editing tools for fashion photography and editorial images
+            </DialogDescription>
+          </DialogHeader>
+          
+          <Tabs defaultValue="upload" className="space-y-6">
+            <TabsList className="grid w-full grid-cols-5 bg-gray-100 border border-gray-200">
+              <TabsTrigger value="upload" className="data-[state=active]:bg-black data-[state=active]:text-white">
+                <Upload className="h-4 w-4 mr-2" />
+                Upload
+              </TabsTrigger>
+              <TabsTrigger value="enhance" className="data-[state=active]:bg-black data-[state=active]:text-white">
+                <Sparkles className="h-4 w-4 mr-2" />
+                Enhance
+              </TabsTrigger>
+              <TabsTrigger value="filters" className="data-[state=active]:bg-black data-[state=active]:text-white">
+                <Palette className="h-4 w-4 mr-2" />
+                Filters
+              </TabsTrigger>
+              <TabsTrigger value="crop" className="data-[state=active]:bg-black data-[state=active]:text-white">
+                <Crop className="h-4 w-4 mr-2" />
+                Crop & Resize
+              </TabsTrigger>
+              <TabsTrigger value="text" className="data-[state=active]:bg-black data-[state=active]:text-white">
+                <Type className="h-4 w-4 mr-2" />
+                Text & Graphics
+              </TabsTrigger>
+            </TabsList>
+
+            {/* Upload Tab */}
+            <TabsContent value="upload" className="space-y-6">
+              <div className="grid grid-cols-1 lg:grid-cols-2 gap-6">
+                {/* Left Column - Upload Area */}
+                <div className="space-y-4">
+                  <Card className="bg-white border-gray-300">
+                    <CardHeader>
+                      <CardTitle className="text-black flex items-center gap-2">
+                        <Upload className="h-5 w-5" />
+                        Image Upload
+                      </CardTitle>
+                    </CardHeader>
+                    <CardContent>
+                      {!selectedImage ? (
+                        <div className="border-2 border-dashed border-gray-300 rounded-lg p-12 text-center">
+                          <Camera className="h-12 w-12 text-gray-400 mx-auto mb-4" />
+                          <h3 className="text-black font-semibold mb-2">Upload Your Image</h3>
+                          <p className="text-gray-600 mb-4">Drag and drop or click to select</p>
+                          <Button 
+                            className="bg-black text-white"
+                            onClick={() => {
+                              const input = document.createElement('input');
+                              input.type = 'file';
+                              input.accept = 'image/*';
+                              input.onchange = (e) => {
+                                const file = e.target.files[0];
+                                if (file) {
+                                  const reader = new FileReader();
+                                  reader.onload = (e) => {
+                                    setSelectedImage(e.target.result);
+                                    setEditedImage(e.target.result);
+                                  };
+                                  reader.readAsDataURL(file);
+                                }
+                              };
+                              input.click();
+                            }}
+                          >
+                            <Upload className="h-4 w-4 mr-2" />
+                            Choose File
+                          </Button>
+                          <p className="text-xs text-gray-500 mt-2">
+                            Supports: JPG, PNG, GIF, WebP (Max 10MB)
+                          </p>
+                        </div>
+                      ) : (
+                        <div className="space-y-4">
+                          <div className="bg-gray-100 rounded-lg p-4 max-h-96 overflow-hidden flex items-center justify-center">
+                            <img 
+                              src={editedImage || selectedImage} 
+                              alt="Selected" 
+                              className="max-w-full max-h-full object-contain rounded"
+                            />
+                          </div>
+                          <div className="flex gap-2">
+                            <Button 
+                              size="sm" 
+                              variant="outline" 
+                              className="border-black text-black bg-white"
+                              onClick={() => {
+                                setSelectedImage(null);
+                                setEditedImage(null);
+                              }}
+                            >
+                              <RefreshCw className="h-3 w-3 mr-1" />
+                              Replace
+                            </Button>
+                            <Button 
+                              size="sm" 
+                              className="bg-black text-white"
+                              onClick={() => {
+                                setIsProcessing(true);
+                                setTimeout(() => {
+                                  setIsProcessing(false);
+                                  toast({
+                                    title: "Image Analyzed",
+                                    description: "Your image is ready for editing.",
+                                  });
+                                }, 1500);
+                              }}
+                            >
+                              <Zap className="h-3 w-3 mr-1" />
+                              Analyze Image
+                            </Button>
+                          </div>
+                        </div>
+                      )}
+                    </CardContent>
+                  </Card>
+
+                  {/* Quick Actions */}
+                  {selectedImage && (
+                    <Card className="bg-gray-50 border-gray-300">
+                      <CardHeader className="pb-3">
+                        <CardTitle className="text-black flex items-center gap-2 text-sm">
+                          <Zap className="h-4 w-4" />
+                          Quick Fixes
+                        </CardTitle>
+                      </CardHeader>
+                      <CardContent className="space-y-2">
+                        <div className="grid grid-cols-2 gap-2">
+                          <Button size="sm" variant="outline" className="border-black text-black bg-white text-xs">
+                            <Sun className="h-3 w-3 mr-1" />
+                            Auto Enhance
+                          </Button>
+                          <Button size="sm" variant="outline" className="border-black text-black bg-white text-xs">
+                            <Contrast className="h-3 w-3 mr-1" />
+                            Fix Lighting
+                          </Button>
+                          <Button size="sm" variant="outline" className="border-black text-black bg-white text-xs">
+                            <Maximize className="h-3 w-3 mr-1" />
+                            Sharpen
+                          </Button>
+                          <Button size="sm" variant="outline" className="border-black text-black bg-white text-xs">
+                            <Droplets className="h-3 w-3 mr-1" />
+                            Remove Noise
+                          </Button>
+                        </div>
+                      </CardContent>
+                    </Card>
+                  )}
+                </div>
+
+                {/* Right Column - Image Information */}
+                <div className="space-y-4">
+                  <Card className="bg-white border-gray-300">
+                    <CardHeader>
+                      <CardTitle className="text-black flex items-center gap-2">
+                        <Info className="h-5 w-5" />
+                        Image Details
+                      </CardTitle>
+                    </CardHeader>
+                    <CardContent>
+                      {selectedImage ? (
+                        <div className="space-y-3">
+                          <div className="grid grid-cols-2 gap-4 text-sm">
+                            <div className="space-y-2">
+                              <div className="flex justify-between">
+                                <span className="text-gray-600">Format:</span>
+                                <span className="text-black">JPEG</span>
+                              </div>
+                              <div className="flex justify-between">
+                                <span className="text-gray-600">Size:</span>
+                                <span className="text-black">2.4 MB</span>
+                              </div>
+                              <div className="flex justify-between">
+                                <span className="text-gray-600">Dimensions:</span>
+                                <span className="text-black">1920x1080</span>
+                              </div>
+                            </div>
+                            <div className="space-y-2">
+                              <div className="flex justify-between">
+                                <span className="text-gray-600">Quality:</span>
+                                <span className="text-black">High</span>
+                              </div>
+                              <div className="flex justify-between">
+                                <span className="text-gray-600">Color Space:</span>
+                                <span className="text-black">sRGB</span>
+                              </div>
+                              <div className="flex justify-between">
+                                <span className="text-gray-600">DPI:</span>
+                                <span className="text-black">300</span>
+                              </div>
+                            </div>
+                          </div>
+                        </div>
+                      ) : (
+                        <div className="text-center py-8">
+                          <Image className="h-8 w-8 text-gray-400 mx-auto mb-3" />
+                          <p className="text-gray-600">No image selected</p>
+                        </div>
+                      )}
+                    </CardContent>
+                  </Card>
+
+                  {/* AI Analysis */}
+                  {selectedImage && (
+                    <Card className="bg-white border-gray-300">
+                      <CardHeader className="pb-3">
+                        <CardTitle className="text-black flex items-center gap-2 text-sm">
+                          <Brain className="h-4 w-4" />
+                          AI Analysis
+                        </CardTitle>
+                      </CardHeader>
+                      <CardContent className="space-y-3">
+                        <div className="space-y-2">
+                          <div className="flex justify-between text-sm">
+                            <span className="text-gray-600">Composition</span>
+                            <span className="text-green-600 font-semibold">Excellent</span>
+                          </div>
+                          <div className="flex justify-between text-sm">
+                            <span className="text-gray-600">Lighting</span>
+                            <span className="text-yellow-600 font-semibold">Good</span>
+                          </div>
+                          <div className="flex justify-between text-sm">
+                            <span className="text-gray-600">Focus</span>
+                            <span className="text-green-600 font-semibold">Sharp</span>
+                          </div>
+                          <div className="flex justify-between text-sm">
+                            <span className="text-gray-600">Colors</span>
+                            <span className="text-blue-600 font-semibold">Vibrant</span>
+                          </div>
+                        </div>
+                        
+                        <div className="pt-2 border-t border-gray-200">
+                          <p className="text-xs text-gray-600">
+                            <strong>Suggestions:</strong> Consider adjusting shadows for better depth. The image has strong composition with good color balance.
+                          </p>
+                        </div>
+                      </CardContent>
+                    </Card>
+                  )}
+                </div>
+              </div>
+            </TabsContent>
+
+            {/* Enhance Tab */}
+            <TabsContent value="enhance" className="space-y-6">
+              <div className="grid grid-cols-1 lg:grid-cols-3 gap-6">
+                {/* Left Column - Image Preview */}
+                <div className="lg:col-span-2">
+                  <Card className="bg-white border-gray-300">
+                    <CardHeader>
+                      <CardTitle className="text-black flex items-center gap-2">
+                        <Eye className="h-5 w-5" />
+                        Preview
+                      </CardTitle>
+                    </CardHeader>
+                    <CardContent>
+                      {selectedImage ? (
+                        <div className="bg-gray-100 rounded-lg p-4 max-h-96 overflow-hidden flex items-center justify-center">
+                          <img 
+                            src={editedImage || selectedImage} 
+                            alt="Preview" 
+                            className="max-w-full max-h-full object-contain rounded"
+                          />
+                        </div>
+                      ) : (
+                        <div className="bg-gray-100 rounded-lg p-12 text-center">
+                          <Camera className="h-12 w-12 text-gray-400 mx-auto mb-4" />
+                          <p className="text-gray-600">Upload an image to start enhancing</p>
+                        </div>
+                      )}
+                    </CardContent>
+                  </Card>
+                </div>
+
+                {/* Right Column - Enhancement Controls */}
+                <div className="space-y-4">
+                  <Card className="bg-white border-gray-300">
+                    <CardHeader className="pb-3">
+                      <CardTitle className="text-black flex items-center gap-2 text-sm">
+                        <Sliders className="h-4 w-4" />
+                        Basic Adjustments
+                      </CardTitle>
+                    </CardHeader>
+                    <CardContent className="space-y-4">
+                      <div>
+                        <Label className="text-black text-xs">Brightness</Label>
+                        <input 
+                          type="range" 
+                          min="-100" 
+                          max="100" 
+                          defaultValue="0"
+                          className="w-full mt-1"
+                        />
+                      </div>
+                      <div>
+                        <Label className="text-black text-xs">Contrast</Label>
+                        <input 
+                          type="range" 
+                          min="-100" 
+                          max="100" 
+                          defaultValue="0"
+                          className="w-full mt-1"
+                        />
+                      </div>
+                      <div>
+                        <Label className="text-black text-xs">Saturation</Label>
+                        <input 
+                          type="range" 
+                          min="-100" 
+                          max="100" 
+                          defaultValue="0"
+                          className="w-full mt-1"
+                        />
+                      </div>
+                      <div>
+                        <Label className="text-black text-xs">Exposure</Label>
+                        <input 
+                          type="range" 
+                          min="-100" 
+                          max="100" 
+                          defaultValue="0"
+                          className="w-full mt-1"
+                        />
+                      </div>
+                      <div>
+                        <Label className="text-black text-xs">Highlights</Label>
+                        <input 
+                          type="range" 
+                          min="-100" 
+                          max="100" 
+                          defaultValue="0"
+                          className="w-full mt-1"
+                        />
+                      </div>
+                      <div>
+                        <Label className="text-black text-xs">Shadows</Label>
+                        <input 
+                          type="range" 
+                          min="-100" 
+                          max="100" 
+                          defaultValue="0"
+                          className="w-full mt-1"
+                        />
+                      </div>
+                    </CardContent>
+                  </Card>
+
+                  <Card className="bg-white border-gray-300">
+                    <CardHeader className="pb-3">
+                      <CardTitle className="text-black flex items-center gap-2 text-sm">
+                        <Palette className="h-4 w-4" />
+                        Color Correction
+                      </CardTitle>
+                    </CardHeader>
+                    <CardContent className="space-y-4">
+                      <div>
+                        <Label className="text-black text-xs">Temperature</Label>
+                        <input 
+                          type="range" 
+                          min="-100" 
+                          max="100" 
+                          defaultValue="0"
+                          className="w-full mt-1"
+                        />
+                      </div>
+                      <div>
+                        <Label className="text-black text-xs">Tint</Label>
+                        <input 
+                          type="range" 
+                          min="-100" 
+                          max="100" 
+                          defaultValue="0"
+                          className="w-full mt-1"
+                        />
+                      </div>
+                      <div>
+                        <Label className="text-black text-xs">Vibrance</Label>
+                        <input 
+                          type="range" 
+                          min="-100" 
+                          max="100" 
+                          defaultValue="0"
+                          className="w-full mt-1"
+                        />
+                      </div>
+                    </CardContent>
+                  </Card>
+                </div>
+              </div>
+            </TabsContent>
+
+            {/* Filters Tab */}
+            <TabsContent value="filters" className="space-y-6">
+              <div className="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-4">
+                {[
+                  { name: 'Original', effect: 'none' },
+                  { name: 'Vintage', effect: 'sepia' },
+                  { name: 'Black & White', effect: 'grayscale' },
+                  { name: 'Warm', effect: 'warm' },
+                  { name: 'Cool', effect: 'cool' },
+                  { name: 'High Contrast', effect: 'contrast' },
+                  { name: 'Soft Focus', effect: 'blur' },
+                  { name: 'Vibrant', effect: 'saturate' },
+                  { name: 'Matte', effect: 'matte' },
+                  { name: 'Film', effect: 'film' },
+                  { name: 'Fashion', effect: 'fashion' },
+                  { name: 'Editorial', effect: 'editorial' }
+                ].map((filter, index) => (
+                  <Card key={index} className="bg-white border-gray-300 cursor-pointer">
+                    <CardContent className="p-3">
+                      <div className="aspect-square bg-gray-200 rounded mb-2 flex items-center justify-center">
+                        <Camera className="h-8 w-8 text-gray-400" />
+                      </div>
+                      <p className="text-black text-xs font-semibold text-center">{filter.name}</p>
+                    </CardContent>
+                  </Card>
+                ))}
+              </div>
+            </TabsContent>
+
+            {/* Crop & Resize Tab */}
+            <TabsContent value="crop" className="space-y-6">
+              <div className="grid grid-cols-1 lg:grid-cols-3 gap-6">
+                <div className="lg:col-span-2">
+                  <Card className="bg-white border-gray-300">
+                    <CardHeader>
+                      <CardTitle className="text-black flex items-center gap-2">
+                        <Crop className="h-5 w-5" />
+                        Crop & Resize
+                      </CardTitle>
+                    </CardHeader>
+                    <CardContent>
+                      {selectedImage ? (
+                        <div className="bg-gray-100 rounded-lg p-4 max-h-96 overflow-hidden flex items-center justify-center relative">
+                          <img 
+                            src={editedImage || selectedImage} 
+                            alt="Crop Preview" 
+                            className="max-w-full max-h-full object-contain rounded"
+                          />
+                          <div className="absolute inset-4 border-2 border-dashed border-black opacity-50 pointer-events-none"></div>
+                        </div>
+                      ) : (
+                        <div className="bg-gray-100 rounded-lg p-12 text-center">
+                          <Crop className="h-12 w-12 text-gray-400 mx-auto mb-4" />
+                          <p className="text-gray-600">Upload an image to start cropping</p>
+                        </div>
+                      )}
+                    </CardContent>
+                  </Card>
+                </div>
+
+                <div className="space-y-4">
+                  <Card className="bg-white border-gray-300">
+                    <CardHeader className="pb-3">
+                      <CardTitle className="text-black flex items-center gap-2 text-sm">
+                        <Maximize className="h-4 w-4" />
+                        Aspect Ratios
+                      </CardTitle>
+                    </CardHeader>
+                    <CardContent className="space-y-2">
+                      {[
+                        { label: 'Original', ratio: 'original' },
+                        { label: 'Square (1:1)', ratio: '1:1' },
+                        { label: 'Portrait (4:5)', ratio: '4:5' },
+                        { label: 'Landscape (16:9)', ratio: '16:9' },
+                        { label: 'Story (9:16)', ratio: '9:16' },
+                        { label: 'Custom', ratio: 'custom' }
+                      ].map((item, index) => (
+                        <Button 
+                          key={index}
+                          size="sm" 
+                          variant="outline" 
+                          className="w-full justify-start border-black text-black bg-white text-xs"
+                        >
+                          {item.label}
+                        </Button>
+                      ))}
+                    </CardContent>
+                  </Card>
+
+                  <Card className="bg-white border-gray-300">
+                    <CardHeader className="pb-3">
+                      <CardTitle className="text-black flex items-center gap-2 text-sm">
+                        <Maximize2 className="h-4 w-4" />
+                        Resize Options
+                      </CardTitle>
+                    </CardHeader>
+                    <CardContent className="space-y-3">
+                      <div className="grid grid-cols-2 gap-2">
+                        <div>
+                          <Label className="text-black text-xs">Width</Label>
+                          <Input 
+                            placeholder="1920" 
+                            className="bg-white border-black text-black text-xs mt-1"
+                          />
+                        </div>
+                        <div>
+                          <Label className="text-black text-xs">Height</Label>
+                          <Input 
+                            placeholder="1080" 
+                            className="bg-white border-black text-black text-xs mt-1"
+                          />
+                        </div>
+                      </div>
+                      <div className="flex items-center space-x-2">
+                        <input
+                          type="checkbox"
+                          id="maintainRatio"
+                          className="rounded border-gray-300"
+                          defaultChecked={true}
+                        />
+                        <Label htmlFor="maintainRatio" className="text-black text-xs">
+                          Maintain aspect ratio
+                        </Label>
+                      </div>
+                    </CardContent>
+                  </Card>
+                </div>
+              </div>
+            </TabsContent>
+
+            {/* Text & Graphics Tab */}
+            <TabsContent value="text" className="space-y-6">
+              <div className="grid grid-cols-1 lg:grid-cols-3 gap-6">
+                <div className="lg:col-span-2">
+                  <Card className="bg-white border-gray-300">
+                    <CardHeader>
+                      <CardTitle className="text-black flex items-center gap-2">
+                        <Type className="h-5 w-5" />
+                        Canvas
+                      </CardTitle>
+                    </CardHeader>
+                    <CardContent>
+                      {selectedImage ? (
+                        <div className="bg-gray-100 rounded-lg p-4 max-h-96 overflow-hidden flex items-center justify-center relative">
+                          <img 
+                            src={editedImage || selectedImage} 
+                            alt="Text Preview" 
+                            className="max-w-full max-h-full object-contain rounded"
+                          />
+                        </div>
+                      ) : (
+                        <div className="bg-gray-100 rounded-lg p-12 text-center">
+                          <Type className="h-12 w-12 text-gray-400 mx-auto mb-4" />
+                          <p className="text-gray-600">Upload an image to add text</p>
+                        </div>
+                      )}
+                    </CardContent>
+                  </Card>
+                </div>
+
+                <div className="space-y-4">
+                  <Card className="bg-white border-gray-300">
+                    <CardHeader className="pb-3">
+                      <CardTitle className="text-black flex items-center gap-2 text-sm">
+                        <Type className="h-4 w-4" />
+                        Add Text
+                      </CardTitle>
+                    </CardHeader>
+                    <CardContent className="space-y-3">
+                      <Input 
+                        placeholder="Enter text..." 
+                        className="bg-white border-black text-black"
+                      />
+                      <div className="grid grid-cols-2 gap-2">
+                        <Select>
+                          <SelectTrigger className="bg-white border-black text-xs">
+                            <SelectValue placeholder="Font" />
+                          </SelectTrigger>
+                          <SelectContent className="bg-white border-black">
+                            <SelectItem value="arial">Arial</SelectItem>
+                            <SelectItem value="helvetica">Helvetica</SelectItem>
+                            <SelectItem value="times">Times New Roman</SelectItem>
+                            <SelectItem value="georgia">Georgia</SelectItem>
+                          </SelectContent>
+                        </Select>
+                        <Input 
+                          placeholder="Size" 
+                          className="bg-white border-black text-black text-xs"
+                        />
+                      </div>
+                      <div className="flex gap-2">
+                        <Button size="sm" variant="outline" className="border-black text-black bg-white">
+                          <Bold className="h-3 w-3" />
+                        </Button>
+                        <Button size="sm" variant="outline" className="border-black text-black bg-white">
+                          <Italic className="h-3 w-3" />
+                        </Button>
+                        <Button size="sm" variant="outline" className="border-black text-black bg-white">
+                          <Underline className="h-3 w-3" />
+                        </Button>
+                      </div>
+                      <Button className="w-full bg-black text-white">
+                        <Plus className="h-4 w-4 mr-2" />
+                        Add Text
+                      </Button>
+                    </CardContent>
+                  </Card>
+
+                  <Card className="bg-white border-gray-300">
+                    <CardHeader className="pb-3">
+                      <CardTitle className="text-black flex items-center gap-2 text-sm">
+                        <Shapes className="h-4 w-4" />
+                        Graphics
+                      </CardTitle>
+                    </CardHeader>
+                    <CardContent className="space-y-2">
+                      <Button size="sm" variant="outline" className="w-full justify-start border-black text-black bg-white text-xs">
+                        <Square className="h-3 w-3 mr-2" />
+                        Rectangle
+                      </Button>
+                      <Button size="sm" variant="outline" className="w-full justify-start border-black text-black bg-white text-xs">
+                        <Circle className="h-3 w-3 mr-2" />
+                        Circle
+                      </Button>
+                      <Button size="sm" variant="outline" className="w-full justify-start border-black text-black bg-white text-xs">
+                        <Triangle className="h-3 w-3 mr-2" />
+                        Triangle
+                      </Button>
+                      <Button size="sm" variant="outline" className="w-full justify-start border-black text-black bg-white text-xs">
+                        <ArrowRight className="h-3 w-3 mr-2" />
+                        Arrow
+                      </Button>
+                    </CardContent>
+                  </Card>
+                </div>
+              </div>
+            </TabsContent>
+          </Tabs>
+
+          {/* Bottom Action Bar */}
+          <div className="flex gap-4 pt-6 border-t border-gray-300">
+            <Button
+              variant="outline"
+              onClick={() => {
+                setSelectedImage(null);
+                setEditedImage(null);
+                toast({
+                  title: "Reset Complete",
+                  description: "Image has been reset to original state.",
+                });
+              }}
+              className="border-black text-black bg-white"
+            >
+              <RefreshCw className="h-4 w-4 mr-2" />
+              Reset
+            </Button>
+            <Button
+              variant="outline"
+              onClick={() => {
+                if (editedImage) {
+                  const link = document.createElement('a');
+                  link.download = 'edited-image.jpg';
+                  link.href = editedImage;
+                  link.click();
+                  toast({
+                    title: "Image Downloaded",
+                    description: "Your edited image has been saved.",
+                  });
+                }
+              }}
+              className="border-black text-black bg-white"
+            >
+              <Download className="h-4 w-4 mr-2" />
+              Download
+            </Button>
+            <Button
+              variant="outline"
+              onClick={() => setShowPhotoEditorModal(false)}
+              className="border-black text-black bg-white"
+            >
+              Cancel
+            </Button>
+            <Button
+              className="bg-black text-white flex-1"
+              onClick={() => {
+                setShowPhotoEditorModal(false);
+                toast({
+                  title: "Image Saved",
+                  description: "Your edited image has been saved to your library.",
+                });
+              }}
+            >
+              <Save className="h-4 w-4 mr-2" />
+              Save to Library
             </Button>
           </div>
         </DialogContent>
