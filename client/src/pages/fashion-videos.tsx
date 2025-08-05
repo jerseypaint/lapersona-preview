@@ -1144,7 +1144,7 @@ export default function FashionVideos() {
           <div className="mb-8">
             <div className="flex items-center justify-between mb-6">
               <div>
-                <h1 className="text-4xl font-bold bg-gradient-to-r from-red-600 via-purple-600 to-pink-600 bg-clip-text text-transparent mb-2">
+                <h1 className="text-4xl font-bold text-black mb-2">
                   Fashion Video Studio
                 </h1>
                 <p className="text-lg text-black">Discover exclusive fashion content, documentaries, and live streams from the world's top creators</p>
