@@ -19,7 +19,10 @@ import {
   Smartphone, Target, Clock, Shuffle, Copy, Lock, Crown, Gift, Cpu, 
   Wand2, Scan, Bot, Atom, Dna, Waves, Rocket, Diamond, Infinity,
   Gauge, Database, Network, Flashlight, Orbit, Fingerprint, Monitor,
-  Headphones, Mic2, Video, Cast, Wifi, Bluetooth
+  Headphones, Mic2, Video, Cast, Wifi, Bluetooth, PlayCircle, Share2,
+  Trophy, Flame, Shield, CheckCircle, Award, Briefcase, BookOpen,
+  TrendingDown, PieChart, Activity, Layers3, Code, Hash, Coins,
+  Megaphone, Lightbulb, Compass, Mountain, Gamepad2, Webhook
 } from "lucide-react";
 
 interface CelebrityOutfit {
@@ -588,6 +591,418 @@ export default function UltimateFashionPlatform() {
                 <h4 className="font-semibold text-black text-sm">{category.name}</h4>
                 <p className="text-black font-bold text-xs">{category.commission} avg</p>
                 <p className="text-gray-500 text-xs mt-1">{category.brands} brands</p>
+              </div>
+            ))}
+          </div>
+        </div>
+      </div>
+
+      {/* AI Fashion Intelligence Hub */}
+      <div className="bg-white py-16 border-t border-black">
+        <div className="max-w-7xl mx-auto px-6">
+          <div className="text-center mb-12">
+            <h3 className="text-3xl font-bold text-black mb-4 flex items-center justify-center gap-3">
+              <Brain className="h-8 w-8 text-black" />
+              AI Fashion Intelligence Hub
+            </h3>
+            <p className="text-gray-600 text-lg">Powered by advanced machine learning and trend prediction algorithms</p>
+          </div>
+
+          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6 mb-12">
+            <div className="bg-white p-6 rounded-lg border border-black text-center">
+              <div className="w-16 h-16 bg-black rounded-full mx-auto mb-4 flex items-center justify-center">
+                <Wand2 className="h-8 w-8 text-white" />
+              </div>
+              <h4 className="text-lg font-bold text-black mb-2">Style DNA Analysis</h4>
+              <p className="text-gray-600 text-sm mb-4">AI analyzes your style preferences and creates a unique fashion DNA profile</p>
+              <Badge className="bg-black text-white px-3 py-1 text-xs">99.7% Accuracy</Badge>
+            </div>
+
+            <div className="bg-white p-6 rounded-lg border border-black text-center">
+              <div className="w-16 h-16 bg-black rounded-full mx-auto mb-4 flex items-center justify-center">
+                <Radar className="h-8 w-8 text-white" />
+              </div>
+              <h4 className="text-lg font-bold text-black mb-2">Trend Prediction</h4>
+              <p className="text-gray-600 text-sm mb-4">Predict fashion trends 18 months in advance with 94.7% accuracy</p>
+              <Badge className="bg-black text-white px-3 py-1 text-xs">18 Months Ahead</Badge>
+            </div>
+
+            <div className="bg-white p-6 rounded-lg border border-black text-center">
+              <div className="w-16 h-16 bg-black rounded-full mx-auto mb-4 flex items-center justify-center">
+                <Scan className="h-8 w-8 text-white" />
+              </div>
+              <h4 className="text-lg font-bold text-black mb-2">Visual Search AI</h4>
+              <p className="text-gray-600 text-sm mb-4">Upload any fashion image and find identical or similar items instantly</p>
+              <Badge className="bg-black text-white px-3 py-1 text-xs">2.4B Products</Badge>
+            </div>
+
+            <div className="bg-white p-6 rounded-lg border border-black text-center">
+              <div className="w-16 h-16 bg-black rounded-full mx-auto mb-4 flex items-center justify-center">
+                <Bot className="h-8 w-8 text-white" />
+              </div>
+              <h4 className="text-lg font-bold text-black mb-2">Sophia AI Stylist</h4>
+              <p className="text-gray-600 text-sm mb-4">Personal AI stylist with access to global fashion data and trends</p>
+              <Badge className="bg-black text-white px-3 py-1 text-xs">24/7 Available</Badge>
+            </div>
+          </div>
+
+          <div className="text-center">
+            <Button className="bg-black text-white px-8 py-3 rounded-lg font-semibold">
+              <Sparkles className="w-5 h-5 mr-2" />
+              Experience AI Fashion Intelligence
+            </Button>
+          </div>
+        </div>
+      </div>
+
+      {/* Live Fashion Events & Runway Shows */}
+      <div className="bg-white py-16 border-t border-black">
+        <div className="max-w-7xl mx-auto px-6">
+          <div className="flex items-center justify-between mb-8">
+            <div>
+              <h3 className="text-3xl font-bold text-black flex items-center gap-3">
+                <PlayCircle className="h-8 w-8 text-black" />
+                Live Fashion Events
+              </h3>
+              <p className="text-gray-600">Exclusive runway shows, designer talks, and fashion weeks</p>
+            </div>
+            <Button className="bg-black text-white px-6 py-2 rounded-lg">
+              <Video className="w-4 h-4 mr-2" />
+              View All Events
+            </Button>
+          </div>
+
+          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 mb-8">
+            {[
+              { 
+                title: "Paris Fashion Week 2024", 
+                designer: "Chanel Haute Couture", 
+                time: "Live Now", 
+                viewers: "847K",
+                status: "live"
+              },
+              { 
+                title: "Milan Designer Showcase", 
+                designer: "Versace Spring Collection", 
+                time: "2 hours", 
+                viewers: "234K",
+                status: "upcoming" 
+              },
+              { 
+                title: "New York Fashion Talk", 
+                designer: "Marc Jacobs Interview", 
+                time: "30 mins", 
+                viewers: "156K",
+                status: "upcoming" 
+              }
+            ].map((event, index) => (
+              <div key={index} className="bg-white rounded-lg border border-black overflow-hidden">
+                <div className="relative h-48 bg-gray-200">
+                  <img 
+                    src={`https://picsum.photos/400/200?random=${index + 100}`}
+                    alt={event.title}
+                    className="w-full h-full object-cover"
+                  />
+                  {event.status === 'live' && (
+                    <div className="absolute top-3 left-3">
+                      <Badge className="bg-white border border-black text-black px-2 py-1 text-xs flex items-center gap-1">
+                        <div className="w-2 h-2 bg-red-500 rounded-full"></div>
+                        LIVE
+                      </Badge>
+                    </div>
+                  )}
+                  <div className="absolute bottom-3 right-3">
+                    <Badge className="bg-black/80 text-white px-2 py-1 text-xs">
+                      {event.viewers} watching
+                    </Badge>
+                  </div>
+                </div>
+                <div className="p-4">
+                  <h4 className="font-bold text-black mb-1">{event.title}</h4>
+                  <p className="text-gray-600 text-sm mb-2">{event.designer}</p>
+                  <div className="flex items-center justify-between">
+                    <div className="flex items-center gap-2 text-sm text-gray-600">
+                      <Clock className="w-4 h-4" />
+                      {event.time}
+                    </div>
+                    <Button className="bg-black text-white px-4 py-1 text-xs rounded">
+                      {event.status === 'live' ? 'Join Live' : 'Set Reminder'}
+                    </Button>
+                  </div>
+                </div>
+              </div>
+            ))}
+          </div>
+        </div>
+      </div>
+
+      {/* Creator Rewards & Challenges */}
+      <div className="bg-white py-16 border-t border-black">
+        <div className="max-w-7xl mx-auto px-6">
+          <div className="text-center mb-12">
+            <h3 className="text-3xl font-bold text-black mb-4 flex items-center justify-center gap-3">
+              <Trophy className="h-8 w-8 text-black" />
+              Creator Rewards & Challenges
+            </h3>
+            <p className="text-gray-600 text-lg">Compete with other creators and earn exclusive rewards</p>
+          </div>
+
+          <div className="grid grid-cols-1 lg:grid-cols-2 gap-8 mb-12">
+            {/* Active Challenges */}
+            <div>
+              <h4 className="text-xl font-bold text-black mb-6">Active Challenges</h4>
+              <div className="space-y-4">
+                {[
+                  {
+                    title: "Summer Vibes Challenge",
+                    prize: "$50,000",
+                    participants: "2,847",
+                    deadline: "7 days left",
+                    difficulty: "Medium"
+                  },
+                  {
+                    title: "Luxury Brand Spotlight",
+                    prize: "$25,000",
+                    participants: "1,234",
+                    deadline: "14 days left",
+                    difficulty: "Expert"
+                  },
+                  {
+                    title: "Sustainable Fashion Week",
+                    prize: "$15,000",
+                    participants: "3,456",
+                    deadline: "21 days left",
+                    difficulty: "Beginner"
+                  }
+                ].map((challenge, index) => (
+                  <div key={index} className="bg-white p-4 rounded-lg border border-black">
+                    <div className="flex justify-between items-start mb-3">
+                      <div>
+                        <h5 className="font-bold text-black">{challenge.title}</h5>
+                        <p className="text-sm text-gray-600">{challenge.participants} participants</p>
+                      </div>
+                      <Badge className="bg-black text-white px-2 py-1 text-xs">
+                        {challenge.prize}
+                      </Badge>
+                    </div>
+                    <div className="flex justify-between items-center">
+                      <div className="flex items-center gap-4 text-sm text-gray-600">
+                        <span className="flex items-center gap-1">
+                          <Clock className="w-3 h-3" />
+                          {challenge.deadline}
+                        </span>
+                        <Badge className="bg-white border border-gray-300 text-gray-600 px-2 py-1 text-xs">
+                          {challenge.difficulty}
+                        </Badge>
+                      </div>
+                      <Button className="bg-black text-white px-4 py-1 text-xs rounded">
+                        Join Challenge
+                      </Button>
+                    </div>
+                  </div>
+                ))}
+              </div>
+            </div>
+
+            {/* Reward Tiers */}
+            <div>
+              <h4 className="text-xl font-bold text-black mb-6">Creator Reward Tiers</h4>
+              <div className="space-y-4">
+                {[
+                  { tier: "Bronze", threshold: "1K followers", benefits: "5% bonus commission", color: "bg-orange-100" },
+                  { tier: "Silver", threshold: "10K followers", benefits: "8% bonus + exclusive events", color: "bg-gray-100" },
+                  { tier: "Gold", threshold: "100K followers", benefits: "12% bonus + personal manager", color: "bg-yellow-100" },
+                  { tier: "Diamond", threshold: "1M+ followers", benefits: "20% bonus + custom deals", color: "bg-blue-100" }
+                ].map((tier, index) => (
+                  <div key={index} className="bg-white p-4 rounded-lg border border-black">
+                    <div className="flex items-center justify-between">
+                      <div className="flex items-center gap-3">
+                        <div className="w-10 h-10 bg-black rounded-full flex items-center justify-center">
+                          <Award className="w-5 h-5 text-white" />
+                        </div>
+                        <div>
+                          <h5 className="font-bold text-black">{tier.tier} Tier</h5>
+                          <p className="text-xs text-gray-600">{tier.threshold}</p>
+                        </div>
+                      </div>
+                      <div className="text-right">
+                        <p className="text-sm font-medium text-black">{tier.benefits}</p>
+                      </div>
+                    </div>
+                  </div>
+                ))}
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      {/* Global Fashion Analytics Dashboard */}
+      <div className="bg-white py-16 border-t border-black">
+        <div className="max-w-7xl mx-auto px-6">
+          <div className="text-center mb-12">
+            <h3 className="text-3xl font-bold text-black mb-4 flex items-center justify-center gap-3">
+              <PieChart className="h-8 w-8 text-black" />
+              Global Fashion Analytics
+            </h3>
+            <p className="text-gray-600 text-lg">Real-time fashion market insights and trend analytics</p>
+          </div>
+
+          <div className="grid grid-cols-2 md:grid-cols-4 gap-6 mb-12">
+            {[
+              { label: "Global Market Cap", value: "$2.4 Trillion", change: "+12.3%" },
+              { label: "Active Brands", value: "847,293", change: "+5.7%" },
+              { label: "Daily Transactions", value: "12.4M", change: "+8.9%" },
+              { label: "Creator Earnings", value: "$847M", change: "+23.1%" }
+            ].map((stat, index) => (
+              <div key={index} className="bg-white p-6 rounded-lg border border-black text-center">
+                <div className="text-2xl font-bold text-black mb-2">{stat.value}</div>
+                <div className="text-sm text-gray-600 mb-1">{stat.label}</div>
+                <Badge className="bg-black text-white px-2 py-1 text-xs">
+                  {stat.change}
+                </Badge>
+              </div>
+            ))}
+          </div>
+
+          <div className="grid grid-cols-1 lg:grid-cols-3 gap-8">
+            <div className="lg:col-span-2">
+              <h4 className="text-xl font-bold text-black mb-6">Trending Categories</h4>
+              <div className="space-y-4">
+                {[
+                  { category: "Sustainable Fashion", growth: "+45%", value: "$234M", trending: "up" },
+                  { category: "Luxury Streetwear", growth: "+38%", value: "$189M", trending: "up" },
+                  { category: "Vintage Designer", growth: "+29%", value: "$156M", trending: "up" },
+                  { category: "Tech Wearables", growth: "+67%", value: "$98M", trending: "up" },
+                  { category: "Minimalist Luxury", growth: "+52%", value: "$87M", trending: "up" }
+                ].map((trend, index) => (
+                  <div key={index} className="flex items-center justify-between p-4 bg-white border border-gray-200 rounded-lg">
+                    <div className="flex items-center gap-3">
+                      <div className="w-10 h-10 bg-black rounded-full flex items-center justify-center">
+                        <TrendingUp className="w-5 h-5 text-white" />
+                      </div>
+                      <div>
+                        <h5 className="font-bold text-black">{trend.category}</h5>
+                        <p className="text-sm text-gray-600">{trend.value} market value</p>
+                      </div>
+                    </div>
+                    <Badge className="bg-black text-white px-3 py-1 text-sm">
+                      {trend.growth}
+                    </Badge>
+                  </div>
+                ))}
+              </div>
+            </div>
+
+            <div>
+              <h4 className="text-xl font-bold text-black mb-6">Regional Insights</h4>
+              <div className="space-y-4">
+                {[
+                  { region: "North America", share: "34%", growth: "+8.2%" },
+                  { region: "Europe", share: "28%", growth: "+12.1%" },
+                  { region: "Asia Pacific", share: "31%", growth: "+18.7%" },
+                  { region: "Others", share: "7%", growth: "+15.3%" }
+                ].map((region, index) => (
+                  <div key={index} className="p-4 bg-white border border-gray-200 rounded-lg">
+                    <div className="flex justify-between items-center mb-2">
+                      <h5 className="font-bold text-black">{region.region}</h5>
+                      <Badge className="bg-black text-white px-2 py-1 text-xs">
+                        {region.growth}
+                      </Badge>
+                    </div>
+                    <div className="flex items-center gap-2">
+                      <div className="flex-1 bg-gray-200 rounded-full h-2">
+                        <div 
+                          className="bg-black h-2 rounded-full" 
+                          style={{ width: region.share }}
+                        ></div>
+                      </div>
+                      <span className="text-sm text-gray-600">{region.share}</span>
+                    </div>
+                  </div>
+                ))}
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      {/* Premium Creator Tools */}
+      <div className="bg-white py-16 border-t border-black">
+        <div className="max-w-7xl mx-auto px-6">
+          <div className="text-center mb-12">
+            <h3 className="text-3xl font-bold text-black mb-4 flex items-center justify-center gap-3">
+              <Briefcase className="h-8 w-8 text-black" />
+              Premium Creator Tools
+            </h3>
+            <p className="text-gray-600 text-lg">Professional tools to maximize your content monetization</p>
+          </div>
+
+          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+            {[
+              {
+                icon: <BarChart3 className="h-6 w-6" />,
+                title: "Advanced Analytics",
+                description: "Deep insights into audience behavior, conversion rates, and revenue optimization",
+                features: ["Real-time metrics", "Audience demographics", "Revenue forecasting"],
+                price: "$29/month"
+              },
+              {
+                icon: <Megaphone className="h-6 w-6" />,
+                title: "Brand Outreach Suite",
+                description: "Automated brand partnership discovery and negotiation tools",
+                features: ["Brand matching AI", "Contract templates", "Rate calculators"],
+                price: "$49/month"
+              },
+              {
+                icon: <Layers3 className="h-6 w-6" />,
+                title: "Content Optimization",
+                description: "AI-powered content suggestions and posting schedule optimization",
+                features: ["Best time posting", "Hashtag optimization", "Trend alerts"],
+                price: "$39/month"
+              },
+              {
+                icon: <Target className="h-6 w-6" />,
+                title: "Audience Builder",
+                description: "Tools to grow and engage your fashion-interested audience",
+                features: ["Follower insights", "Engagement strategies", "Growth analytics"],
+                price: "$19/month"
+              },
+              {
+                icon: <Coins className="h-6 w-6" />,
+                title: "Revenue Maximizer",
+                description: "Optimize commission rates and discover new monetization channels",
+                features: ["Commission optimizer", "New revenue streams", "Tax reporting"],
+                price: "$59/month"
+              },
+              {
+                icon: <Shield className="h-6 w-6" />,
+                title: "Creator Protection",
+                description: "Legal and brand safety tools for professional creators",
+                features: ["Contract review", "Copyright protection", "Brand safety"],
+                price: "$79/month"
+              }
+            ].map((tool, index) => (
+              <div key={index} className="bg-white p-6 rounded-lg border border-black">
+                <div className="w-12 h-12 bg-black rounded-lg flex items-center justify-center text-white mb-4">
+                  {tool.icon}
+                </div>
+                <h4 className="text-lg font-bold text-black mb-2">{tool.title}</h4>
+                <p className="text-gray-600 text-sm mb-4">{tool.description}</p>
+                <ul className="space-y-1 mb-4">
+                  {tool.features.map((feature, idx) => (
+                    <li key={idx} className="flex items-center gap-2 text-sm text-gray-600">
+                      <CheckCircle className="w-4 h-4 text-black" />
+                      {feature}
+                    </li>
+                  ))}
+                </ul>
+                <div className="flex items-center justify-between">
+                  <div className="text-xl font-bold text-black">{tool.price}</div>
+                  <Button className="bg-black text-white px-4 py-2 text-sm rounded">
+                    Get Started
+                  </Button>
+                </div>
               </div>
             ))}
           </div>
