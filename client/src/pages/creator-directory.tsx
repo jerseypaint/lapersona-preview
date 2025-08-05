@@ -1,19 +1,29 @@
 import { useState } from "react";
-import { useQuery } from "@tanstack/react-query";
 import { Link } from "wouter";
 import { Button } from "@/components/ui/button";
 import { Card, CardContent } from "@/components/ui/card";
 import { Badge } from "@/components/ui/badge";
 import { Input } from "@/components/ui/input";
-import { 
-  Search, Filter, Users, Verified, TrendingUp, 
-  Star, Crown, Sparkles, Heart, MessageCircle, MapPin, Calendar, X
-} from "lucide-react";
 import { Dialog, DialogContent, DialogHeader, DialogTitle, DialogTrigger } from "@/components/ui/dialog";
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select";
 import { Slider } from "@/components/ui/slider";
 import { Checkbox } from "@/components/ui/checkbox";
 import { Label } from "@/components/ui/label";
+import { 
+  Search, 
+  Filter, 
+  Users, 
+  Verified, 
+  TrendingUp, 
+  Star, 
+  Crown, 
+  Sparkles, 
+  Heart, 
+  MessageCircle, 
+  MapPin, 
+  Calendar, 
+  X
+} from "lucide-react";
 
 interface Creator {
   username: string;
