@@ -1949,42 +1949,121 @@ export default function LiveStreams() {
               <div className="grid grid-cols-1 md:grid-cols-4 gap-4 mb-6">
                 <Card className="bg-white border-gray-200">
                   <CardContent className="p-4 text-center">
-                    <div className="text-2xl font-bold text-black">24</div>
-                    <div className="text-sm text-gray-600">Events Today</div>
+                    <div className="flex items-center justify-center mb-2">
+                      <Calendar className="h-5 w-5 text-black mr-2" />
+                      <span className="text-2xl font-bold text-black">247</span>
+                    </div>
+                    <div className="text-sm text-gray-600">Scheduled Events</div>
                   </CardContent>
                 </Card>
                 <Card className="bg-white border-gray-200">
                   <CardContent className="p-4 text-center">
-                    <div className="text-2xl font-bold text-black">156</div>
-                    <div className="text-sm text-gray-600">This Week</div>
-                  </CardContent>
-                </Card>
-                <Card className="bg-white border-gray-200">
-                  <CardContent className="p-4 text-center">
-                    <div className="text-2xl font-bold text-black">1.2M</div>
+                    <div className="flex items-center justify-center mb-2">
+                      <Users className="h-5 w-5 text-black mr-2" />
+                      <span className="text-2xl font-bold text-black">892K</span>
+                    </div>
                     <div className="text-sm text-gray-600">Total Attendees</div>
                   </CardContent>
                 </Card>
                 <Card className="bg-white border-gray-200">
                   <CardContent className="p-4 text-center">
-                    <div className="text-2xl font-bold text-black">89</div>
-                    <div className="text-sm text-gray-600">Designer Partners</div>
+                    <div className="flex items-center justify-center mb-2">
+                      <Star className="h-5 w-5 text-black mr-2" />
+                      <span className="text-2xl font-bold text-black">4.8</span>
+                    </div>
+                    <div className="text-sm text-gray-600">Avg Rating</div>
+                  </CardContent>
+                </Card>
+                <Card className="bg-white border-gray-200">
+                  <CardContent className="p-4 text-center">
+                    <div className="flex items-center justify-center mb-2">
+                      <TrendingUp className="h-5 w-5 text-black mr-2" />
+                      <span className="text-2xl font-bold text-black">67%</span>
+                    </div>
+                    <div className="text-sm text-gray-600">Engagement Growth</div>
                   </CardContent>
                 </Card>
               </div>
 
-              {/* Live Events */}
-              <div className={`${
-                viewMode === 'grid' 
-                  ? 'grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6'
-                  : viewMode === 'list'
-                  ? 'space-y-4'
-                  : 'grid grid-cols-1 lg:grid-cols-2 xl:grid-cols-3 gap-8'
-              }`}>
-                {enhancedLiveStreams.filter(stream => stream.status === 'live' && stream.engagement.featured).map((stream, index) => (
-                  <EnhancedStreamCard key={stream.id} stream={stream} index={index} />
-                ))}
-              </div>
+              {/* Featured Fashion Weeks */}
+              <Card className="bg-white border-gray-200 mb-6">
+                <CardHeader>
+                  <CardTitle className="text-black flex items-center">
+                    <Sparkles className="h-5 w-5 mr-2" />
+                    Fashion Week Coverage
+                  </CardTitle>
+                </CardHeader>
+                <CardContent>
+                  <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-4">
+                    {[
+                      { name: "Paris Fashion Week", date: "Feb 26 - Mar 5", shows: "127 Shows", status: "Live", color: "bg-red-500" },
+                      { name: "Milan Fashion Week", date: "Mar 19 - Mar 25", shows: "89 Shows", status: "Upcoming", color: "bg-blue-500" },
+                      { name: "New York Fashion Week", date: "Apr 8 - Apr 15", shows: "156 Shows", status: "Upcoming", color: "bg-green-500" },
+                      { name: "London Fashion Week", date: "May 12 - May 18", shows: "94 Shows", status: "Planned", color: "bg-purple-500" }
+                    ].map((week, index) => (
+                      <Card key={index} className="border-gray-200 hover:border-black transition-colors cursor-pointer">
+                        <CardContent className="p-4">
+                          <div className="flex items-center justify-between mb-3">
+                            <Badge className={`${week.color} text-white`}>{week.status}</Badge>
+                            <Heart className="h-4 w-4 text-gray-400 hover:text-red-500 cursor-pointer" />
+                          </div>
+                          <h4 className="font-bold text-black mb-2">{week.name}</h4>
+                          <p className="text-sm text-gray-600 mb-1">{week.date}</p>
+                          <p className="text-xs text-gray-500">{week.shows}</p>
+                        </CardContent>
+                      </Card>
+                    ))}
+                  </div>
+                </CardContent>
+              </Card>
+
+              {/* Event Categories */}
+              <Card className="bg-white border-gray-200 mb-6">
+                <CardHeader>
+                  <CardTitle className="text-black">Event Categories</CardTitle>
+                </CardHeader>
+                <CardContent>
+                  <div className="grid grid-cols-2 md:grid-cols-4 lg:grid-cols-6 gap-4">
+                    {[
+                      { name: "Fashion Shows", count: 89, icon: "👗", color: "text-pink-600" },
+                      { name: "Designer Talks", count: 156, icon: "🎤", color: "text-blue-600" },
+                      { name: "Shopping Events", count: 234, icon: "🛍️", color: "text-green-600" },
+                      { name: "Style Workshops", count: 67, icon: "✂️", color: "text-purple-600" },
+                      { name: "Brand Launches", count: 123, icon: "🚀", color: "text-orange-600" },
+                      { name: "Celebrity Events", count: 45, icon: "⭐", color: "text-yellow-600" }
+                    ].map((category, index) => (
+                      <div key={index} className="text-center p-3 border border-gray-200 rounded-lg hover:border-black transition-colors cursor-pointer">
+                        <div className="text-2xl mb-2">{category.icon}</div>
+                        <div className="font-semibold text-black text-sm">{category.name}</div>
+                        <div className={`text-xs ${category.color}`}>{category.count} events</div>
+                      </div>
+                    ))}
+                  </div>
+                </CardContent>
+              </Card>
+
+              {/* Live Event Streams */}
+              <Card className="bg-white border-gray-200">
+                <CardHeader>
+                  <CardTitle className="text-black flex items-center">
+                    <Radio className="h-5 w-5 mr-2 text-red-500 animate-pulse" />
+                    Live Event Streams
+                  </CardTitle>
+                </CardHeader>
+                <CardContent>
+                  <div className={`${
+                    viewMode === 'grid' 
+                      ? 'grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6'
+                      : viewMode === 'list'
+                      ? 'space-y-4'
+                      : 'grid grid-cols-1 lg:grid-cols-2 xl:grid-cols-3 gap-8'
+                  }`}>
+                    {enhancedLiveStreams.filter(stream => stream.category === 'fashion-week' || stream.category === 'designer-showcase').slice(0, 6).map((stream, index) => (
+                      <EnhancedStreamCard key={stream.id} stream={stream} index={index} />
+                    ))}
+                  </div>
+                </CardContent>
+              </Card>
             </TabsContent>
           </Tabs>
 
