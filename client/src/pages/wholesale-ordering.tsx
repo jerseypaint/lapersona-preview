@@ -295,6 +295,8 @@ export default function WholesaleOrdering() {
   const [showQuoteModal, setShowQuoteModal] = useState(false);
   const [showOrderModal, setShowOrderModal] = useState(false);
   const [showBrandModal, setShowBrandModal] = useState(false);
+  const [showProductDetailsModal, setShowProductDetailsModal] = useState(false);
+  const [selectedProduct, setSelectedProduct] = useState<Product | null>(null);
   
   // Trading marketplace states
   const [selectedTradeOffer, setSelectedTradeOffer] = useState<TradeOffer | null>(null);
@@ -1303,7 +1305,15 @@ export default function WholesaleOrdering() {
                               <Plus className="h-4 w-4 mr-2" />
                               Add to Cart
                             </Button>
-                            <Button size="sm" variant="outline" className="border-gray-300">
+                            <Button 
+                              size="sm" 
+                              variant="outline" 
+                              className="border-gray-300"
+                              onClick={() => {
+                                setSelectedProduct(product);
+                                setShowProductDetailsModal(true);
+                              }}
+                            >
                               <Eye className="h-4 w-4" />
                             </Button>
                           </div>
@@ -3261,6 +3271,367 @@ export default function WholesaleOrdering() {
                   Decline
                 </Button>
               </div>
+            </div>
+          </DialogContent>
+        </Dialog>
+      )}
+
+      {/* Product Details Modal */}
+      {showProductDetailsModal && selectedProduct && (
+        <Dialog open={showProductDetailsModal} onOpenChange={setShowProductDetailsModal}>
+          <DialogContent className="bg-white border-black text-black max-w-6xl max-h-[90vh] overflow-y-auto">
+            <DialogHeader>
+              <DialogTitle className="flex items-center gap-3 text-black text-2xl">
+                <Package className="h-8 w-8 text-black" />
+                {selectedProduct.name}
+              </DialogTitle>
+              <DialogDescription className="text-gray-600 text-lg">
+                SKU: {selectedProduct.sku} • {selectedProduct.category} • {selectedProduct.subcategory}
+              </DialogDescription>
+            </DialogHeader>
+            
+            <div className="grid grid-cols-1 lg:grid-cols-2 gap-8">
+              {/* Product Images */}
+              <div className="space-y-4">
+                <div className="aspect-square bg-gray-100 rounded-lg overflow-hidden">
+                  <img 
+                    src={selectedProduct.images[0]} 
+                    alt={selectedProduct.name}
+                    className="w-full h-full object-cover"
+                  />
+                </div>
+                {selectedProduct.images.length > 1 && (
+                  <div className="grid grid-cols-4 gap-2">
+                    {selectedProduct.images.slice(1, 5).map((image, index) => (
+                      <div key={index} className="aspect-square bg-gray-100 rounded-lg overflow-hidden">
+                        <img 
+                          src={image} 
+                          alt={`${selectedProduct.name} ${index + 2}`}
+                          className="w-full h-full object-cover cursor-pointer"
+                        />
+                      </div>
+                    ))}
+                  </div>
+                )}
+              </div>
+
+              {/* Product Information */}
+              <div className="space-y-6">
+                {/* Pricing Information */}
+                <Card className="bg-gray-50 border-gray-300">
+                  <CardContent className="p-4">
+                    <div className="grid grid-cols-2 gap-4">
+                      <div>
+                        <p className="text-gray-600 text-sm">Retail Price</p>
+                        <p className="text-2xl font-bold text-gray-400 line-through">${selectedProduct.pricing.retail}</p>
+                      </div>
+                      <div>
+                        <p className="text-gray-600 text-sm">Wholesale Price</p>
+                        <p className="text-2xl font-bold text-green-600">${selectedProduct.pricing.wholesale}</p>
+                      </div>
+                    </div>
+                    <div className="mt-3 pt-3 border-t border-gray-300">
+                      <div className="flex justify-between items-center">
+                        <span className="text-gray-600">Wholesale Discount</span>
+                        <span className="text-green-600 font-bold">{selectedProduct.pricing.discount}% OFF</span>
+                      </div>
+                      <div className="flex justify-between items-center mt-1">
+                        <span className="text-gray-600">Minimum Order</span>
+                        <span className="text-black font-semibold">{selectedProduct.pricing.minQuantity} units</span>
+                      </div>
+                    </div>
+                  </CardContent>
+                </Card>
+
+                {/* Tier Pricing */}
+                {selectedProduct.pricing.tierPricing.length > 0 && (
+                  <div>
+                    <h4 className="text-black font-semibold mb-3">Volume Pricing</h4>
+                    <div className="space-y-2">
+                      {selectedProduct.pricing.tierPricing.map((tier, index) => (
+                        <div key={index} className="flex justify-between items-center p-3 bg-gray-50 rounded-lg">
+                          <span className="text-black">{tier.quantity}+ units</span>
+                          <div className="text-right">
+                            <span className="text-green-600 font-bold">${tier.price}</span>
+                            <span className="text-gray-600 text-sm ml-2">({tier.discount}% off)</span>
+                          </div>
+                        </div>
+                      ))}
+                    </div>
+                  </div>
+                )}
+
+                {/* Availability */}
+                <Card className="bg-gray-50 border-gray-300">
+                  <CardContent className="p-4">
+                    <h4 className="text-black font-semibold mb-3">Availability</h4>
+                    <div className="grid grid-cols-2 gap-4 text-sm">
+                      <div>
+                        <span className="text-gray-600">In Stock:</span>
+                        <span className="text-black font-semibold ml-2">{selectedProduct.availability.inStock}</span>
+                      </div>
+                      <div>
+                        <span className="text-gray-600">Reserved:</span>
+                        <span className="text-black font-semibold ml-2">{selectedProduct.availability.reserved}</span>
+                      </div>
+                      <div>
+                        <span className="text-gray-600">Incoming:</span>
+                        <span className="text-black font-semibold ml-2">{selectedProduct.availability.incoming}</span>
+                      </div>
+                      <div>
+                        <span className="text-gray-600">Next Restock:</span>
+                        <span className="text-black font-semibold ml-2">{selectedProduct.availability.nextRestock}</span>
+                      </div>
+                    </div>
+                  </CardContent>
+                </Card>
+
+                {/* Add to Cart Section */}
+                <div className="space-y-4 p-4 bg-gray-50 rounded-lg">
+                  <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
+                    <div>
+                      <Label className="text-black font-semibold">Quantity</Label>
+                      <Input
+                        type="number"
+                        placeholder={`Min: ${selectedProduct.pricing.minQuantity}`}
+                        min={selectedProduct.pricing.minQuantity}
+                        className="bg-white border-black mt-1"
+                      />
+                    </div>
+                    {selectedProduct.sizes.length > 0 && (
+                      <div>
+                        <Label className="text-black font-semibold">Size</Label>
+                        <Select>
+                          <SelectTrigger className="bg-white border-black mt-1">
+                            <SelectValue placeholder="Select size" />
+                          </SelectTrigger>
+                          <SelectContent className="bg-white border-black">
+                            {selectedProduct.sizes.map((size) => (
+                              <SelectItem key={size} value={size}>{size}</SelectItem>
+                            ))}
+                          </SelectContent>
+                        </Select>
+                      </div>
+                    )}
+                    {selectedProduct.colors.length > 0 && (
+                      <div>
+                        <Label className="text-black font-semibold">Color</Label>
+                        <Select>
+                          <SelectTrigger className="bg-white border-black mt-1">
+                            <SelectValue placeholder="Select color" />
+                          </SelectTrigger>
+                          <SelectContent className="bg-white border-black">
+                            {selectedProduct.colors.map((color) => (
+                              <SelectItem key={color} value={color}>{color}</SelectItem>
+                            ))}
+                          </SelectContent>
+                        </Select>
+                      </div>
+                    )}
+                  </div>
+                  <Button 
+                    className="w-full bg-black text-white"
+                    onClick={() => {
+                      addToCart(selectedProduct, selectedProduct.pricing.minQuantity);
+                      setShowProductDetailsModal(false);
+                      toast({
+                        title: "Added to Cart",
+                        description: `${selectedProduct.name} has been added to your wholesale cart.`,
+                      });
+                    }}
+                  >
+                    <Plus className="h-4 w-4 mr-2" />
+                    Add to Wholesale Cart
+                  </Button>
+                </div>
+              </div>
+            </div>
+
+            {/* Detailed Information Tabs */}
+            <Tabs defaultValue="description" className="mt-8">
+              <TabsList className="grid w-full grid-cols-5 bg-gray-100">
+                <TabsTrigger value="description" className="data-[state=active]:bg-white data-[state=active]:text-black">Description</TabsTrigger>
+                <TabsTrigger value="specifications" className="data-[state=active]:bg-white data-[state=active]:text-black">Specifications</TabsTrigger>
+                <TabsTrigger value="materials" className="data-[state=active]:bg-white data-[state=active]:text-black">Materials</TabsTrigger>
+                <TabsTrigger value="sustainability" className="data-[state=active]:bg-white data-[state=active]:text-black">Sustainability</TabsTrigger>
+                <TabsTrigger value="performance" className="data-[state=active]:bg-white data-[state=active]:text-black">Performance</TabsTrigger>
+              </TabsList>
+
+              <TabsContent value="description" className="mt-6">
+                <div className="space-y-4">
+                  <p className="text-black leading-relaxed">{selectedProduct.description}</p>
+                  {selectedProduct.tags.length > 0 && (
+                    <div>
+                      <h5 className="text-black font-semibold mb-2">Tags</h5>
+                      <div className="flex flex-wrap gap-2">
+                        {selectedProduct.tags.map((tag, index) => (
+                          <Badge key={index} className="bg-gray-100 text-gray-700 border border-gray-300">
+                            {tag}
+                          </Badge>
+                        ))}
+                      </div>
+                    </div>
+                  )}
+                  {selectedProduct.seasonality.length > 0 && (
+                    <div>
+                      <h5 className="text-black font-semibold mb-2">Seasonality</h5>
+                      <div className="flex flex-wrap gap-2">
+                        {selectedProduct.seasonality.map((season, index) => (
+                          <Badge key={index} className="bg-blue-100 text-blue-700 border border-blue-300">
+                            {season}
+                          </Badge>
+                        ))}
+                      </div>
+                    </div>
+                  )}
+                </div>
+              </TabsContent>
+
+              <TabsContent value="specifications" className="mt-6">
+                <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
+                  <div>
+                    <h5 className="text-black font-semibold mb-3">Product Specifications</h5>
+                    <div className="space-y-3">
+                      <div className="flex justify-between">
+                        <span className="text-gray-600">Weight:</span>
+                        <span className="text-black font-medium">{selectedProduct.specifications.weight}</span>
+                      </div>
+                      <div className="flex justify-between">
+                        <span className="text-gray-600">Dimensions:</span>
+                        <span className="text-black font-medium">{selectedProduct.specifications.dimensions}</span>
+                      </div>
+                      <div className="flex justify-between">
+                        <span className="text-gray-600">Origin:</span>
+                        <span className="text-black font-medium">{selectedProduct.specifications.origin}</span>
+                      </div>
+                    </div>
+                  </div>
+                  <div>
+                    <h5 className="text-black font-semibold mb-3">Care Instructions</h5>
+                    <p className="text-black">{selectedProduct.specifications.careInstructions}</p>
+                  </div>
+                </div>
+              </TabsContent>
+
+              <TabsContent value="materials" className="mt-6">
+                <div>
+                  <h5 className="text-black font-semibold mb-3">Material Composition</h5>
+                  <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
+                    {selectedProduct.materials.map((material, index) => (
+                      <div key={index} className="p-3 bg-gray-50 rounded-lg">
+                        <span className="text-black font-medium">{material}</span>
+                      </div>
+                    ))}
+                  </div>
+                </div>
+              </TabsContent>
+
+              <TabsContent value="sustainability" className="mt-6">
+                <div className="space-y-4">
+                  <div className="flex items-center gap-3">
+                    <span className="text-black font-semibold">Eco-Friendly:</span>
+                    <Badge className={selectedProduct.sustainability.ecoFriendly ? 'bg-green-100 text-green-700' : 'bg-gray-100 text-gray-700'}>
+                      {selectedProduct.sustainability.ecoFriendly ? 'Yes' : 'No'}
+                    </Badge>
+                  </div>
+                  {selectedProduct.sustainability.certifications.length > 0 && (
+                    <div>
+                      <h6 className="text-black font-semibold mb-2">Certifications</h6>
+                      <div className="flex flex-wrap gap-2">
+                        {selectedProduct.sustainability.certifications.map((cert, index) => (
+                          <Badge key={index} className="bg-green-100 text-green-700 border border-green-300">
+                            {cert}
+                          </Badge>
+                        ))}
+                      </div>
+                    </div>
+                  )}
+                  <div>
+                    <span className="text-gray-600">Carbon Footprint: </span>
+                    <span className="text-black font-medium">{selectedProduct.sustainability.carbonFootprint}</span>
+                  </div>
+                </div>
+              </TabsContent>
+
+              <TabsContent value="performance" className="mt-6">
+                <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
+                  <div className="space-y-4">
+                    <div className="flex justify-between items-center">
+                      <span className="text-gray-600">Customer Rating:</span>
+                      <div className="flex items-center gap-2">
+                        <div className="flex">
+                          {[...Array(5)].map((_, i) => (
+                            <Star 
+                              key={i} 
+                              className={`h-4 w-4 ${i < selectedProduct.performance.rating ? 'fill-yellow-400 text-yellow-400' : 'text-gray-300'}`} 
+                            />
+                          ))}
+                        </div>
+                        <span className="text-black font-semibold">{selectedProduct.performance.rating}</span>
+                      </div>
+                    </div>
+                    <div className="flex justify-between">
+                      <span className="text-gray-600">Total Reviews:</span>
+                      <span className="text-black font-semibold">{selectedProduct.performance.reviews}</span>
+                    </div>
+                    <div className="flex justify-between">
+                      <span className="text-gray-600">Return Rate:</span>
+                      <span className="text-black font-semibold">{selectedProduct.performance.returnRate}%</span>
+                    </div>
+                  </div>
+                  <div className="space-y-4">
+                    <div className="flex justify-between">
+                      <span className="text-gray-600">Popularity Score:</span>
+                      <span className="text-black font-semibold">{selectedProduct.performance.popularityScore}/100</span>
+                    </div>
+                    <div>
+                      <div className="flex justify-between mb-2">
+                        <span className="text-gray-600">Popularity</span>
+                        <span className="text-black font-semibold">{selectedProduct.performance.popularityScore}%</span>
+                      </div>
+                      <Progress value={selectedProduct.performance.popularityScore} className="h-2" />
+                    </div>
+                    {selectedProduct.featured && (
+                      <Badge className="bg-yellow-100 text-yellow-700 border border-yellow-300">
+                        <Crown className="h-3 w-3 mr-1" />
+                        Featured Product
+                      </Badge>
+                    )}
+                    {selectedProduct.trending && (
+                      <Badge className="bg-red-100 text-red-700 border border-red-300">
+                        <TrendingUp className="h-3 w-3 mr-1" />
+                        Trending
+                      </Badge>
+                    )}
+                  </div>
+                </div>
+              </TabsContent>
+            </Tabs>
+
+            {/* Action Buttons */}
+            <div className="flex gap-3 pt-6 border-t border-gray-300">
+              <Button
+                variant="outline"
+                onClick={() => setShowProductDetailsModal(false)}
+                className="flex-1 border-black text-black bg-white"
+              >
+                Close
+              </Button>
+              <Button
+                onClick={() => {
+                  // Add to cart with minimum quantity
+                  addToCart(selectedProduct, selectedProduct.pricing.minQuantity);
+                  setShowProductDetailsModal(false);
+                  toast({
+                    title: "Added to Cart",
+                    description: `${selectedProduct.name} has been added to your wholesale cart.`,
+                  });
+                }}
+                className="flex-2 bg-black text-white"
+              >
+                <Plus className="h-4 w-4 mr-2" />
+                Add to Cart
+              </Button>
             </div>
           </DialogContent>
         </Dialog>
