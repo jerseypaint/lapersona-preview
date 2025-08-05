@@ -1431,41 +1431,141 @@ export default function LiveStreams() {
               </Card>
             )}
 
-            {/* User status */}
+            {/* Enhanced User Profile */}
             <Card className="bg-white border-2 border-gray-200 mb-8">
-              <CardContent className="p-4">
-                <div className="flex items-center justify-between">
+              <CardContent className="p-6">
+                {/* Profile Header */}
+                <div className="flex flex-col lg:flex-row items-start lg:items-center justify-between space-y-4 lg:space-y-0 mb-6">
                   <div className="flex items-center space-x-4">
-                    <div className="text-3xl">{userProfile.avatar}</div>
+                    <div className="relative">
+                      <div className="text-4xl">{userProfile.avatar}</div>
+                      <div className="absolute -bottom-1 -right-1 w-4 h-4 bg-green-500 border-2 border-white rounded-full"></div>
+                    </div>
                     <div className="text-left">
-                      <div className="font-bold text-black">{userProfile.username}</div>
-                      <div className="text-sm text-gray-600">{userProfile.tier.charAt(0).toUpperCase() + userProfile.tier.slice(1)} Member • {userProfile.totalWatchTime}h watched</div>
-                    </div>
-                  </div>
-                  <div className="grid grid-cols-4 gap-4 text-center">
-                    <div>
-                      <div className="text-lg font-bold text-black">{userProfile.following.length}</div>
-                      <div className="text-xs text-gray-600">Following</div>
-                    </div>
-                    <div>
-                      <div className="text-lg font-bold text-black">{userProfile.subscriptions.length}</div>
-                      <div className="text-xs text-gray-600">Subscriptions</div>
-                    </div>
-                    <div>
-                      <div className="text-lg font-bold text-black">${userProfile.donationsGiven}</div>
-                      <div className="text-xs text-gray-600">Donated</div>
-                    </div>
-                    <div>
-                      <div className="text-lg font-bold text-black">{userProfile.reputation}</div>
-                      <div className="text-xs text-gray-600">Reputation</div>
+                      <div className="flex items-center space-x-2">
+                        <div className="font-bold text-xl text-black">{userProfile.username}</div>
+                        <Badge className="bg-black text-white text-xs">
+                          {userProfile.tier.charAt(0).toUpperCase() + userProfile.tier.slice(1)}
+                        </Badge>
+                        {userProfile.tier === 'premium' && (
+                          <Crown className="w-4 h-4 text-yellow-500" />
+                        )}
+                      </div>
+                      <div className="text-sm text-gray-600 flex items-center space-x-4 mt-1">
+                        <span>Member since Jan 2024</span>
+                        <span>•</span>
+                        <span>{userProfile.totalWatchTime}h watched</span>
+                        <span>•</span>
+                        <span className="text-green-600">Online</span>
+                      </div>
                     </div>
                   </div>
                   <Button 
-                    className="bg-black hover:bg-gray-800 text-white"
+                    className="bg-black hover:bg-gray-800 text-white px-6 py-2"
                     onClick={() => setShowCreateStreamModal(true)}
                   >
                     <Radio className="w-4 h-4 mr-2" />
                     Go Live
+                  </Button>
+                </div>
+
+                {/* Main Stats */}
+                <div className="grid grid-cols-2 md:grid-cols-4 gap-4 mb-6">
+                  <div className="p-4 border border-gray-200 rounded-lg hover:border-black transition-colors text-center">
+                    <div className="text-2xl font-bold text-black">{userProfile.following.length.toLocaleString()}</div>
+                    <div className="text-xs text-gray-600">Following</div>
+                    <div className="text-xs text-green-600 mt-1">+12 this week</div>
+                  </div>
+                  <div className="p-4 border border-gray-200 rounded-lg hover:border-black transition-colors text-center">
+                    <div className="text-2xl font-bold text-black">{userProfile.subscriptions.length}</div>
+                    <div className="text-xs text-gray-600">Subscriptions</div>
+                    <div className="text-xs text-blue-600 mt-1">3 live now</div>
+                  </div>
+                  <div className="p-4 border border-gray-200 rounded-lg hover:border-black transition-colors text-center">
+                    <div className="text-2xl font-bold text-black">${userProfile.donationsGiven.toLocaleString()}</div>
+                    <div className="text-xs text-gray-600">Total Donated</div>
+                    <div className="text-xs text-purple-600 mt-1">47 streamers supported</div>
+                  </div>
+                  <div className="p-4 border border-gray-200 rounded-lg hover:border-black transition-colors text-center">
+                    <div className="text-2xl font-bold text-black">{userProfile.reputation}</div>
+                    <div className="text-xs text-gray-600">Reputation Score</div>
+                    <div className="text-xs text-yellow-600 mt-1">Top 5% contributor</div>
+                  </div>
+                </div>
+
+                {/* Activity Stats */}
+                <div className="grid grid-cols-3 md:grid-cols-6 gap-3 mb-6">
+                  <div className="p-3 bg-gray-50 rounded-lg text-center">
+                    <div className="text-lg font-bold text-black">2.4K</div>
+                    <div className="text-xs text-gray-600">Watch Hours</div>
+                  </div>
+                  <div className="p-3 bg-gray-50 rounded-lg text-center">
+                    <div className="text-lg font-bold text-black">89</div>
+                    <div className="text-xs text-gray-600">Streams Joined</div>
+                  </div>
+                  <div className="p-3 bg-gray-50 rounded-lg text-center">
+                    <div className="text-lg font-bold text-black">156</div>
+                    <div className="text-xs text-gray-600">Comments</div>
+                  </div>
+                  <div className="p-3 bg-gray-50 rounded-lg text-center">
+                    <div className="text-lg font-bold text-black">234</div>
+                    <div className="text-xs text-gray-600">Likes Given</div>
+                  </div>
+                  <div className="p-3 bg-gray-50 rounded-lg text-center">
+                    <div className="text-lg font-bold text-black">67</div>
+                    <div className="text-xs text-gray-600">Shares</div>
+                  </div>
+                  <div className="p-3 bg-gray-50 rounded-lg text-center">
+                    <div className="text-lg font-bold text-black">12</div>
+                    <div className="text-xs text-gray-600">Reviews</div>
+                  </div>
+                </div>
+
+                {/* Achievements */}
+                <div className="mb-6">
+                  <div className="flex items-center justify-between mb-3">
+                    <h4 className="text-sm font-bold text-black">Recent Achievements</h4>
+                    <Button variant="ghost" size="sm" className="text-gray-600 hover:text-black">
+                      View All
+                    </Button>
+                  </div>
+                  <div className="flex flex-wrap gap-2">
+                    {[
+                      { name: "Fashion Expert", icon: "👗", color: "bg-pink-100 text-pink-800 border-pink-200" },
+                      { name: "Trend Spotter", icon: "👁️", color: "bg-blue-100 text-blue-800 border-blue-200" },
+                      { name: "Community Star", icon: "⭐", color: "bg-yellow-100 text-yellow-800 border-yellow-200" },
+                      { name: "Super Supporter", icon: "💎", color: "bg-purple-100 text-purple-800 border-purple-200" },
+                      { name: "Style Guru", icon: "✨", color: "bg-green-100 text-green-800 border-green-200" }
+                    ].map((achievement, index) => (
+                      <div key={index} className={`${achievement.color} text-xs px-3 py-1 rounded-full border flex items-center`}>
+                        <span className="mr-1">{achievement.icon}</span>
+                        {achievement.name}
+                      </div>
+                    ))}
+                  </div>
+                </div>
+
+                {/* Quick Actions */}
+                <div className="flex flex-wrap gap-2">
+                  <Button size="sm" variant="outline" className="border-gray-200 text-black hover:bg-gray-50">
+                    <Settings className="w-3 h-3 mr-2" />
+                    Profile Settings
+                  </Button>
+                  <Button size="sm" variant="outline" className="border-gray-200 text-black hover:bg-gray-50">
+                    <Bell className="w-3 h-3 mr-2" />
+                    Notifications
+                  </Button>
+                  <Button size="sm" variant="outline" className="border-gray-200 text-black hover:bg-gray-50">
+                    <BarChart3 className="w-3 h-3 mr-2" />
+                    My Analytics
+                  </Button>
+                  <Button size="sm" variant="outline" className="border-gray-200 text-black hover:bg-gray-50">
+                    <Gift className="w-3 h-3 mr-2" />
+                    Rewards
+                  </Button>
+                  <Button size="sm" variant="outline" className="border-gray-200 text-black hover:bg-gray-50">
+                    <Users className="w-3 h-3 mr-2" />
+                    My Network
                   </Button>
                 </div>
               </CardContent>
