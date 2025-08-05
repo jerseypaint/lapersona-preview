@@ -858,7 +858,7 @@ export default function FashionConfessions() {
           <div className="mb-8">
             <div className="flex items-center justify-between mb-6">
               <div>
-                <h1 className="text-5xl font-bold bg-gradient-to-r from-purple-400 via-pink-400 to-red-400 bg-clip-text text-transparent mb-3 flex items-center gap-4">
+                <h1 className="text-5xl font-bold text-white mb-3 flex items-center gap-4">
                   <span className="text-4xl">🤫</span>
                   Anonymous Fashion Confessions
                 </h1>
