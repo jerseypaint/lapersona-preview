@@ -197,32 +197,32 @@ export default function Wishlist() {
 
   if (isLoading) {
     return (
-      <div className="min-h-screen bg-black text-white">
+      <div className="min-h-screen bg-white text-black">
         <div className="container mx-auto px-4 py-8 flex items-center justify-center">
-          <div className="animate-spin rounded-full h-12 w-12 border-4 border-white border-t-transparent"></div>
+          <div className="rounded-full h-12 w-12 border-4 border-black border-t-transparent"></div>
         </div>
       </div>
     );
   }
 
   return (
-    <div className="min-h-screen bg-black text-white">
+    <div className="min-h-screen bg-white text-black">
       <div className="container mx-auto px-4 py-8">
         <div className="max-w-7xl mx-auto">
           {/* Enhanced Header */}
           <div className="flex items-center justify-between mb-8">
             <div className="flex items-center space-x-4">
               <div className="relative">
-                <Heart className="h-12 w-12 text-white" />
-                <div className="absolute -top-2 -right-2 bg-black text-white text-xs rounded-full h-6 w-6 flex items-center justify-center font-bold border border-white">
+                <Heart className="h-12 w-12 text-black" />
+                <div className="absolute -top-2 -right-2 bg-white text-black text-xs rounded-full h-6 w-6 flex items-center justify-center font-bold border border-black">
                   {wishlist?.length || 0}
                 </div>
               </div>
               <div>
-                <h1 className="text-4xl font-bold text-white mb-2">
+                <h1 className="text-4xl font-bold text-black mb-2">
                   My Wishlist
                 </h1>
-                <p className="text-gray-400">
+                <p className="text-gray-600">
                   Total value: ${analyticsData.totalValue.toLocaleString()} • {wishlist?.length || 0} items
                 </p>
               </div>
@@ -231,21 +231,21 @@ export default function Wishlist() {
             <div className="flex items-center space-x-3">
               <Dialog open={showShareModal} onOpenChange={setShowShareModal}>
                 <DialogTrigger asChild>
-                  <Button variant="outline" className="border-white text-white bg-black">
+                  <Button variant="outline" className="border-black text-black bg-white">
                     <Share2 className="h-4 w-4 mr-2" />
                     Share
                   </Button>
                 </DialogTrigger>
               </Dialog>
               
-              <Button variant="outline" className="border-white text-white bg-black">
+              <Button variant="outline" className="border-black text-black bg-white">
                 <Download className="h-4 w-4 mr-2" />
                 Export
               </Button>
               
               <Button 
                 variant="outline" 
-                className="border-white text-white bg-black"
+                className="border-black text-black bg-white"
                 onClick={() => setShowNotificationSettings(true)}
               >
                 <Bell className="h-4 w-4 mr-2" />
@@ -256,50 +256,50 @@ export default function Wishlist() {
 
           {/* Analytics Overview Cards */}
           <div className="grid grid-cols-2 md:grid-cols-4 gap-4 mb-8">
-            <Card className="bg-gradient-to-r from-purple-900/50 to-purple-800/50 border-purple-500/30">
+            <Card className="bg-white border-black">
               <CardContent className="p-4">
                 <div className="flex items-center justify-between">
                   <div>
-                    <p className="text-sm text-gray-400">Total Value</p>
-                    <p className="text-2xl font-bold text-white">${analyticsData.totalValue.toLocaleString()}</p>
+                    <p className="text-sm text-gray-600">Total Value</p>
+                    <p className="text-2xl font-bold text-black">${analyticsData.totalValue.toLocaleString()}</p>
                   </div>
-                  <Target className="h-8 w-8 text-purple-400" />
+                  <Target className="h-8 w-8 text-black" />
                 </div>
               </CardContent>
             </Card>
             
-            <Card className="bg-gradient-to-r from-pink-900/50 to-pink-800/50 border-pink-500/30">
+            <Card className="bg-white border-black">
               <CardContent className="p-4">
                 <div className="flex items-center justify-between">
                   <div>
-                    <p className="text-sm text-gray-400">Price Drops</p>
-                    <p className="text-2xl font-bold text-white">{analyticsData.priceDrops}</p>
+                    <p className="text-sm text-gray-600">Price Drops</p>
+                    <p className="text-2xl font-bold text-black">{analyticsData.priceDrops}</p>
                   </div>
-                  <TrendingUp className="h-8 w-8 text-pink-400" />
+                  <TrendingUp className="h-8 w-8 text-black" />
                 </div>
               </CardContent>
             </Card>
             
-            <Card className="bg-gradient-to-r from-blue-900/50 to-blue-800/50 border-blue-500/30">
+            <Card className="bg-white border-black">
               <CardContent className="p-4">
                 <div className="flex items-center justify-between">
                   <div>
-                    <p className="text-sm text-gray-400">Avg Price</p>
-                    <p className="text-2xl font-bold text-white">${analyticsData.averagePrice}</p>
+                    <p className="text-sm text-gray-600">Avg Price</p>
+                    <p className="text-2xl font-bold text-black">${analyticsData.averagePrice}</p>
                   </div>
-                  <BarChart3 className="h-8 w-8 text-blue-400" />
+                  <BarChart3 className="h-8 w-8 text-black" />
                 </div>
               </CardContent>
             </Card>
             
-            <Card className="bg-gradient-to-r from-green-900/50 to-green-800/50 border-green-500/30">
+            <Card className="bg-white border-black">
               <CardContent className="p-4">
                 <div className="flex items-center justify-between">
                   <div>
-                    <p className="text-sm text-gray-400">New Arrivals</p>
-                    <p className="text-2xl font-bold text-white">{analyticsData.newArrivals}</p>
+                    <p className="text-sm text-gray-600">New Arrivals</p>
+                    <p className="text-2xl font-bold text-black">{analyticsData.newArrivals}</p>
                   </div>
-                  <Sparkles className="h-8 w-8 text-green-400" />
+                  <Sparkles className="h-8 w-8 text-black" />
                 </div>
               </CardContent>
             </Card>
@@ -307,28 +307,28 @@ export default function Wishlist() {
 
           {/* Enhanced Tabs Navigation */}
           <Tabs value={activeTab} onValueChange={setActiveTab} className="space-y-6">
-            <TabsList className="grid w-full grid-cols-6 bg-gray-900/50 border border-gray-800">
-              <TabsTrigger value="wishlist" className="data-[state=active]:bg-purple-600">
+            <TabsList className="grid w-full grid-cols-6 bg-white border border-black">
+              <TabsTrigger value="wishlist" className="data-[state=active]:bg-black data-[state=active]:text-white">
                 <Heart className="h-4 w-4 mr-2" />
                 Wishlist
               </TabsTrigger>
-              <TabsTrigger value="analytics" className="data-[state=active]:bg-purple-600">
+              <TabsTrigger value="analytics" className="data-[state=active]:bg-black data-[state=active]:text-white">
                 <BarChart3 className="h-4 w-4 mr-2" />
                 Analytics
               </TabsTrigger>
-              <TabsTrigger value="price-tracker" className="data-[state=active]:bg-purple-600">
+              <TabsTrigger value="price-tracker" className="data-[state=active]:bg-black data-[state=active]:text-white">
                 <TrendingUp className="h-4 w-4 mr-2" />
                 Price Tracker
               </TabsTrigger>
-              <TabsTrigger value="collections" className="data-[state=active]:bg-purple-600">
+              <TabsTrigger value="collections" className="data-[state=active]:bg-black data-[state=active]:text-white">
                 <Bookmark className="h-4 w-4 mr-2" />
                 Collections
               </TabsTrigger>
-              <TabsTrigger value="social" className="data-[state=active]:bg-purple-600">
+              <TabsTrigger value="social" className="data-[state=active]:bg-black data-[state=active]:text-white">
                 <Users className="h-4 w-4 mr-2" />
                 Social
               </TabsTrigger>
-              <TabsTrigger value="insights" className="data-[state=active]:bg-purple-600">
+              <TabsTrigger value="insights" className="data-[state=active]:bg-black data-[state=active]:text-white">
                 <Activity className="h-4 w-4 mr-2" />
                 Insights
               </TabsTrigger>
@@ -337,24 +337,24 @@ export default function Wishlist() {
             {/* Main Wishlist Tab */}
             <TabsContent value="wishlist" className="space-y-6">
               {/* Advanced Controls */}
-              <Card className="bg-gray-900/50 border-gray-800">
+              <Card className="bg-white border-black">
                 <CardContent className="p-6">
                   <div className="grid grid-cols-1 md:grid-cols-6 gap-4">
                     <div className="relative">
-                      <Search className="absolute left-3 top-1/2 transform -translate-y-1/2 h-4 w-4 text-gray-400" />
+                      <Search className="absolute left-3 top-1/2 transform -translate-y-1/2 h-4 w-4 text-gray-600" />
                       <Input
                         placeholder="Search items..."
                         value={searchQuery}
                         onChange={(e) => setSearchQuery(e.target.value)}
-                        className="pl-10 bg-black border-gray-700 text-white"
+                        className="pl-10 bg-white border-black text-black"
                       />
                     </div>
                     
                     <Select value={sortBy} onValueChange={setSortBy}>
-                      <SelectTrigger className="bg-black border-gray-700 text-white">
+                      <SelectTrigger className="bg-white border-black text-black">
                         <SelectValue placeholder="Sort by" />
                       </SelectTrigger>
-                      <SelectContent className="bg-black border-gray-700">
+                      <SelectContent className="bg-white border-black">
                         <SelectItem value="newest">Newest First</SelectItem>
                         <SelectItem value="price-low">Price: Low to High</SelectItem>
                         <SelectItem value="price-high">Price: High to Low</SelectItem>
@@ -363,10 +363,10 @@ export default function Wishlist() {
                     </Select>
                     
                     <Select value={filterBrand} onValueChange={setFilterBrand}>
-                      <SelectTrigger className="bg-black border-gray-700 text-white">
+                      <SelectTrigger className="bg-white border-black text-black">
                         <SelectValue placeholder="All Brands" />
                       </SelectTrigger>
-                      <SelectContent className="bg-black border-gray-700">
+                      <SelectContent className="bg-white border-black">
                         <SelectItem value="all">All Brands</SelectItem>
                         <SelectItem value="Hermès">Hermès</SelectItem>
                         <SelectItem value="Chanel">Chanel</SelectItem>
@@ -375,10 +375,10 @@ export default function Wishlist() {
                     </Select>
                     
                     <Select value={filterCategory} onValueChange={setFilterCategory}>
-                      <SelectTrigger className="bg-black border-gray-700 text-white">
+                      <SelectTrigger className="bg-white border-black text-black">
                         <SelectValue placeholder="All Categories" />
                       </SelectTrigger>
-                      <SelectContent className="bg-black border-gray-700">
+                      <SelectContent className="bg-white border-black">
                         <SelectItem value="all">All Categories</SelectItem>
                         <SelectItem value="Bags">Bags</SelectItem>
                         <SelectItem value="Shoes">Shoes</SelectItem>
@@ -387,10 +387,10 @@ export default function Wishlist() {
                     </Select>
                     
                     <Select value={filterPriceRange} onValueChange={setFilterPriceRange}>
-                      <SelectTrigger className="bg-black border-gray-700 text-white">
+                      <SelectTrigger className="bg-white border-black text-black">
                         <SelectValue placeholder="All Prices" />
                       </SelectTrigger>
-                      <SelectContent className="bg-black border-gray-700">
+                      <SelectContent className="bg-white border-black">
                         <SelectItem value="all">All Prices</SelectItem>
                         <SelectItem value="0-100">Under $100</SelectItem>
                         <SelectItem value="100-500">$100 - $500</SelectItem>
@@ -404,7 +404,7 @@ export default function Wishlist() {
                         variant="outline"
                         size="sm"
                         onClick={() => setViewMode(viewMode === "grid" ? "list" : "grid")}
-                        className="border-gray-700 text-gray-400"
+                        className="border-black text-black"
                       >
                         {viewMode === "grid" ? <List className="h-4 w-4" /> : <Grid className="h-4 w-4" />}
                       </Button>
@@ -425,25 +425,25 @@ export default function Wishlist() {
 
               {/* Wishlist Content */}
               {!wishlist || wishlist.length === 0 ? (
-                <Card className="bg-gray-900/30 border-gray-800 text-center py-16">
+                <Card className="bg-white border-black text-center py-16">
                   <CardContent>
                     <div className="relative mb-6">
-                      <Heart className="h-24 w-24 mx-auto text-gray-600" />
-                      <Sparkles className="h-8 w-8 absolute top-2 right-1/2 transform translate-x-8 text-purple-400 animate-pulse" />
+                      <Heart className="h-24 w-24 mx-auto text-gray-400" />
+                      <Sparkles className="h-8 w-8 absolute top-2 right-1/2 transform translate-x-8 text-black" />
                     </div>
-                    <h3 className="text-2xl font-bold mb-4 text-white">Your Wishlist is Empty</h3>
-                    <p className="text-gray-400 mb-8 max-w-md mx-auto">
+                    <h3 className="text-2xl font-bold mb-4 text-black">Your Wishlist is Empty</h3>
+                    <p className="text-gray-600 mb-8 max-w-md mx-auto">
                       Discover amazing luxury fashion items and save them to your wishlist for easy tracking and price monitoring.
                     </p>
                     <div className="flex justify-center space-x-4">
                       <Link href="/products">
-                        <Button className="bg-gradient-to-r from-purple-600 to-pink-600 hover:from-purple-700 hover:to-pink-700">
+                        <Button className="bg-black text-white">
                           <Crown className="h-4 w-4 mr-2" />
                           Explore Luxury Items
                         </Button>
                       </Link>
                       <Link href="/celebrity-outfit-scanner">
-                        <Button variant="outline" className="border-purple-500 text-purple-400 hover:bg-purple-500/10">
+                        <Button variant="outline" className="border-black text-black">
                           <Eye className="h-4 w-4 mr-2" />
                           Celebrity Inspiration
                         </Button>
@@ -454,7 +454,7 @@ export default function Wishlist() {
               ) : (
                 <div className={viewMode === "grid" ? "grid md:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-6" : "space-y-4"}>
                   {filteredWishlist.map((product: any) => (
-                    <Card key={product.id} className="group bg-gray-900/50 border-gray-800 hover:border-purple-500/50 transition-all duration-300 hover:shadow-xl hover:shadow-purple-500/10">
+                    <Card key={product.id} className="group bg-white border-black">
                       <CardContent className="p-6">
                         <div className="relative">
                           {/* Selection Checkbox */}
@@ -469,21 +469,21 @@ export default function Wishlist() {
                                   setSelectedItems(prev => prev.filter(id => id !== product.id));
                                 }
                               }}
-                              className="w-4 h-4 text-purple-600 bg-gray-800 border-gray-600 rounded focus:ring-purple-500"
+                              className="w-4 h-4 text-black bg-white border-black rounded focus:ring-black"
                             />
                           </div>
                           
                           {/* Product Image */}
-                          <div className="aspect-square bg-gray-800 rounded-lg mb-4 overflow-hidden relative">
+                          <div className="aspect-square bg-gray-100 rounded-lg mb-4 overflow-hidden relative">
                             {product.images && product.images[0] ? (
                               <img 
                                 src={product.images[0]} 
                                 alt={product.name}
-                                className="w-full h-full object-cover group-hover:scale-110 transition-transform duration-500"
+                                className="w-full h-full object-cover"
                               />
                             ) : (
                               <div className="w-full h-full flex items-center justify-center">
-                                <div className="w-16 h-16 bg-gray-700 rounded-lg flex items-center justify-center">
+                                <div className="w-16 h-16 bg-gray-200 rounded-lg flex items-center justify-center">
                                   <Crown className="h-8 w-8 text-gray-500" />
                                 </div>
                               </div>
@@ -509,10 +509,10 @@ export default function Wishlist() {
                           {/* Product Details */}
                           <div className="space-y-3">
                             <div>
-                              <h3 className="font-bold text-lg leading-tight mb-1 text-white group-hover:text-purple-400 transition-colors">
+                              <h3 className="font-bold text-lg leading-tight mb-1 text-black">
                                 {product.name}
                               </h3>
-                              <p className="text-sm text-gray-400 flex items-center">
+                              <p className="text-sm text-gray-600 flex items-center">
                                 <Crown className="h-3 w-3 mr-1" />
                                 {product.brand.name}
                               </p>
@@ -520,14 +520,14 @@ export default function Wishlist() {
 
                             <div className="flex items-center justify-between">
                               <div>
-                                <span className="text-xl font-bold text-white">${product.minPrice}</span>
+                                <span className="text-xl font-bold text-black">${product.minPrice}</span>
                                 {product.maxPrice !== product.minPrice && (
                                   <span className="text-gray-500 ml-2">- ${product.maxPrice}</span>
                                 )}
                               </div>
                               <div className="flex items-center space-x-1">
                                 <Star className="h-4 w-4 text-yellow-400 fill-current" />
-                                <span className="text-sm text-gray-400">4.8</span>
+                                <span className="text-sm text-gray-600">4.8</span>
                               </div>
                             </div>
 
@@ -536,7 +536,7 @@ export default function Wishlist() {
                               <Link href={`/products/${product.slug}`} className="flex-1">
                                 <Button 
                                   variant="outline" 
-                                  className="w-full border-purple-500 text-purple-400 hover:bg-purple-500 hover:text-white transition-colors" 
+                                  className="w-full border-black text-black bg-white" 
                                   size="sm"
                                 >
                                   <Eye className="h-4 w-4 mr-2" />
@@ -549,7 +549,7 @@ export default function Wishlist() {
                                 size="sm"
                                 onClick={() => removeFromWishlistMutation.mutate(product.id)}
                                 disabled={removeFromWishlistMutation.isPending}
-                                className="px-3 border-red-500 text-red-400 hover:bg-red-500 hover:text-white"
+                                className="px-3 border-black text-black bg-white"
                               >
                                 <Trash2 className="h-4 w-4" />
                               </Button>
@@ -557,7 +557,7 @@ export default function Wishlist() {
                               <Button
                                 variant="outline"
                                 size="sm"
-                                className="px-3 border-blue-500 text-blue-400 hover:bg-blue-500 hover:text-white"
+                                className="px-3 border-black text-black bg-white"
                               >
                                 <ShoppingBag className="h-4 w-4" />
                               </Button>
@@ -585,10 +585,10 @@ export default function Wishlist() {
             {/* Analytics Tab */}
             <TabsContent value="analytics" className="space-y-6">
               <div className="grid grid-cols-1 lg:grid-cols-2 gap-6">
-                <Card className="bg-gray-900/50 border-gray-800">
+                <Card className="bg-white border-black">
                   <CardHeader>
-                    <CardTitle className="text-white flex items-center">
-                      <PieChart className="h-5 w-5 mr-2 text-purple-400" />
+                    <CardTitle className="text-black flex items-center">
+                      <PieChart className="h-5 w-5 mr-2 text-black" />
                       Category Distribution
                     </CardTitle>
                   </CardHeader>
@@ -597,12 +597,12 @@ export default function Wishlist() {
                       {Object.entries(analyticsData.categoryDistribution).map(([category, percentage]) => (
                         <div key={category} className="space-y-2">
                           <div className="flex justify-between text-sm">
-                            <span className="text-gray-400">{category}</span>
-                            <span className="text-white">{percentage}%</span>
+                            <span className="text-gray-600">{category}</span>
+                            <span className="text-black">{percentage}%</span>
                           </div>
-                          <div className="w-full bg-gray-700 rounded-full h-2">
+                          <div className="w-full bg-gray-200 rounded-full h-2">
                             <div 
-                              className="bg-gradient-to-r from-purple-500 to-pink-500 h-2 rounded-full transition-all duration-500" 
+                              className="bg-black h-2 rounded-full" 
                               style={{ width: `${percentage}%` }}
                             />
                           </div>
@@ -612,10 +612,10 @@ export default function Wishlist() {
                   </CardContent>
                 </Card>
                 
-                <Card className="bg-gray-900/50 border-gray-800">
+                <Card className="bg-white border-black">
                   <CardHeader>
-                    <CardTitle className="text-white flex items-center">
-                      <BarChart3 className="h-5 w-5 mr-2 text-blue-400" />
+                    <CardTitle className="text-black flex items-center">
+                      <BarChart3 className="h-5 w-5 mr-2 text-black" />
                       Value Trends
                     </CardTitle>
                   </CardHeader>
@@ -623,8 +623,8 @@ export default function Wishlist() {
                     <div className="space-y-4">
                       {analyticsData.priceHistory.map((item, index) => (
                         <div key={item.month} className="flex items-center justify-between">
-                          <span className="text-gray-400">{item.month}</span>
-                          <span className="text-white font-bold">${item.total.toLocaleString()}</span>
+                          <span className="text-gray-600">{item.month}</span>
+                          <span className="text-black font-bold">${item.total.toLocaleString()}</span>
                         </div>
                       ))}
                     </div>
@@ -635,30 +635,30 @@ export default function Wishlist() {
 
             {/* Additional tabs with placeholder content */}
             <TabsContent value="price-tracker" className="space-y-6">
-              <Card className="bg-gray-900/50 border-gray-800">
+              <Card className="bg-white border-black">
                 <CardHeader>
-                  <CardTitle className="text-white flex items-center">
-                    <TrendingUp className="h-5 w-5 mr-2 text-green-400" />
+                  <CardTitle className="text-black flex items-center">
+                    <TrendingUp className="h-5 w-5 mr-2 text-black" />
                     Price Tracking Dashboard
                   </CardTitle>
                 </CardHeader>
                 <CardContent>
-                  <p className="text-gray-400 mb-4">Monitor price changes and get notified when items go on sale.</p>
+                  <p className="text-gray-600 mb-4">Monitor price changes and get notified when items go on sale.</p>
                   <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
-                    <div className="text-center p-4 bg-gray-800 rounded-lg">
-                      <TrendingUp className="h-8 w-8 mx-auto mb-2 text-green-400" />
-                      <p className="font-bold text-white">8 Price Drops</p>
-                      <p className="text-sm text-gray-400">This week</p>
+                    <div className="text-center p-4 bg-gray-100 rounded-lg">
+                      <TrendingUp className="h-8 w-8 mx-auto mb-2 text-black" />
+                      <p className="font-bold text-black">8 Price Drops</p>
+                      <p className="text-sm text-gray-600">This week</p>
                     </div>
-                    <div className="text-center p-4 bg-gray-800 rounded-lg">
-                      <Bell className="h-8 w-8 mx-auto mb-2 text-yellow-400" />
-                      <p className="font-bold text-white">12 Alerts Set</p>
-                      <p className="text-sm text-gray-400">Active monitoring</p>
+                    <div className="text-center p-4 bg-gray-100 rounded-lg">
+                      <Bell className="h-8 w-8 mx-auto mb-2 text-black" />
+                      <p className="font-bold text-black">12 Alerts Set</p>
+                      <p className="text-sm text-gray-600">Active monitoring</p>
                     </div>
-                    <div className="text-center p-4 bg-gray-800 rounded-lg">
-                      <Target className="h-8 w-8 mx-auto mb-2 text-purple-400" />
-                      <p className="font-bold text-white">$1,250 Saved</p>
-                      <p className="text-sm text-gray-400">Total savings</p>
+                    <div className="text-center p-4 bg-gray-100 rounded-lg">
+                      <Target className="h-8 w-8 mx-auto mb-2 text-black" />
+                      <p className="font-bold text-black">$1,250 Saved</p>
+                      <p className="text-sm text-gray-600">Total savings</p>
                     </div>
                   </div>
                 </CardContent>
@@ -666,24 +666,24 @@ export default function Wishlist() {
             </TabsContent>
 
             <TabsContent value="collections" className="space-y-6">
-              <Card className="bg-gray-900/50 border-gray-800">
+              <Card className="bg-white border-black">
                 <CardHeader>
-                  <CardTitle className="text-white flex items-center">
-                    <Bookmark className="h-5 w-5 mr-2 text-pink-400" />
+                  <CardTitle className="text-black flex items-center">
+                    <Bookmark className="h-5 w-5 mr-2 text-black" />
                     Curated Collections
                   </CardTitle>
                 </CardHeader>
                 <CardContent>
-                  <p className="text-gray-400 mb-6">Organize your wishlist into themed collections.</p>
+                  <p className="text-gray-600 mb-6">Organize your wishlist into themed collections.</p>
                   <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4">
                     {["Summer Essentials", "Evening Wear", "Work Wardrobe", "Weekend Casual"].map((collection) => (
-                      <Card key={collection} className="bg-gray-800 border-gray-700 hover:border-purple-500/50 transition-colors">
+                      <Card key={collection} className="bg-gray-100 border-black">
                         <CardContent className="p-4">
-                          <div className="aspect-video bg-gradient-to-r from-purple-600 to-pink-600 rounded-lg mb-3 flex items-center justify-center">
+                          <div className="aspect-video bg-black rounded-lg mb-3 flex items-center justify-center">
                             <Bookmark className="h-8 w-8 text-white" />
                           </div>
-                          <h3 className="font-bold text-white mb-1">{collection}</h3>
-                          <p className="text-sm text-gray-400">5 items</p>
+                          <h3 className="font-bold text-black mb-1">{collection}</h3>
+                          <p className="text-sm text-gray-600">5 items</p>
                         </CardContent>
                       </Card>
                     ))}
@@ -693,21 +693,21 @@ export default function Wishlist() {
             </TabsContent>
 
             <TabsContent value="social" className="space-y-6">
-              <Card className="bg-gray-900/50 border-gray-800">
+              <Card className="bg-white border-black">
                 <CardHeader>
-                  <CardTitle className="text-white flex items-center">
-                    <Users className="h-5 w-5 mr-2 text-blue-400" />
+                  <CardTitle className="text-black flex items-center">
+                    <Users className="h-5 w-5 mr-2 text-black" />
                     Social Features
                   </CardTitle>
                 </CardHeader>
                 <CardContent>
-                  <p className="text-gray-400 mb-6">Share your wishlist and discover what others are loving.</p>
+                  <p className="text-gray-600 mb-6">Share your wishlist and discover what others are loving.</p>
                   <div className="space-y-4">
-                    <Button className="w-full bg-gradient-to-r from-blue-600 to-purple-600 hover:from-blue-700 hover:to-purple-700">
+                    <Button className="w-full bg-black text-white">
                       <Share2 className="h-4 w-4 mr-2" />
                       Share My Wishlist
                     </Button>
-                    <Button variant="outline" className="w-full border-gray-700 text-gray-400">
+                    <Button variant="outline" className="w-full border-black text-black">
                       <Users className="h-4 w-4 mr-2" />
                       Browse Friends' Wishlists
                     </Button>
@@ -717,46 +717,46 @@ export default function Wishlist() {
             </TabsContent>
 
             <TabsContent value="insights" className="space-y-6">
-              <Card className="bg-gray-900/50 border-gray-800">
+              <Card className="bg-white border-black">
                 <CardHeader>
-                  <CardTitle className="text-white flex items-center">
-                    <Activity className="h-5 w-5 mr-2 text-green-400" />
+                  <CardTitle className="text-black flex items-center">
+                    <Activity className="h-5 w-5 mr-2 text-black" />
                     Personal Insights
                   </CardTitle>
                 </CardHeader>
                 <CardContent>
                   <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
                     <div>
-                      <h3 className="font-bold text-white mb-3">Style Profile</h3>
+                      <h3 className="font-bold text-black mb-3">Style Profile</h3>
                       <div className="space-y-2">
                         <div className="flex justify-between">
-                          <span className="text-gray-400">Most Loved Brand</span>
-                          <span className="text-white font-semibold">{analyticsData.mostWantedBrand}</span>
+                          <span className="text-gray-600">Most Loved Brand</span>
+                          <span className="text-black font-semibold">{analyticsData.mostWantedBrand}</span>
                         </div>
                         <div className="flex justify-between">
-                          <span className="text-gray-400">Favorite Category</span>
-                          <span className="text-white font-semibold">Bags</span>
+                          <span className="text-gray-600">Favorite Category</span>
+                          <span className="text-black font-semibold">Bags</span>
                         </div>
                         <div className="flex justify-between">
-                          <span className="text-gray-400">Style Score</span>
-                          <span className="text-white font-semibold">95/100</span>
+                          <span className="text-gray-600">Style Score</span>
+                          <span className="text-black font-semibold">95/100</span>
                         </div>
                       </div>
                     </div>
                     <div>
-                      <h3 className="font-bold text-white mb-3">Shopping Patterns</h3>
+                      <h3 className="font-bold text-black mb-3">Shopping Patterns</h3>
                       <div className="space-y-2">
                         <div className="flex justify-between">
-                          <span className="text-gray-400">Peak Season</span>
-                          <span className="text-white font-semibold">Spring</span>
+                          <span className="text-gray-600">Peak Season</span>
+                          <span className="text-black font-semibold">Spring</span>
                         </div>
                         <div className="flex justify-between">
-                          <span className="text-gray-400">Best Deals Found</span>
-                          <span className="text-white font-semibold">15</span>
+                          <span className="text-gray-600">Best Deals Found</span>
+                          <span className="text-black font-semibold">15</span>
                         </div>
                         <div className="flex justify-between">
-                          <span className="text-gray-400">Wishlist Growth</span>
-                          <span className="text-white font-semibold">+25% this month</span>
+                          <span className="text-gray-600">Wishlist Growth</span>
+                          <span className="text-black font-semibold">+25% this month</span>
                         </div>
                       </div>
                     </div>
@@ -768,32 +768,32 @@ export default function Wishlist() {
 
           {/* Share Modal */}
           <Dialog open={showShareModal} onOpenChange={setShowShareModal}>
-            <DialogContent className="bg-gray-900 border-gray-800 text-white">
+            <DialogContent className="bg-white border-black text-black">
               <DialogHeader>
                 <DialogTitle className="flex items-center">
-                  <Share2 className="h-5 w-5 mr-2 text-purple-400" />
+                  <Share2 className="h-5 w-5 mr-2 text-black" />
                   Share Your Wishlist
                 </DialogTitle>
               </DialogHeader>
               <div className="space-y-4">
                 <div>
-                  <Label className="text-gray-400">Wishlist URL</Label>
+                  <Label className="text-gray-600">Wishlist URL</Label>
                   <div className="flex mt-2">
                     <Input 
                       value={window.location.href} 
                       readOnly 
-                      className="bg-black border-gray-700 text-white"
+                      className="bg-white border-black text-black"
                     />
-                    <Button onClick={handleShareWishlist} className="ml-2">
+                    <Button onClick={handleShareWishlist} className="ml-2 bg-black text-white">
                       Copy
                     </Button>
                   </div>
                 </div>
                 <div className="grid grid-cols-2 gap-2">
-                  <Button variant="outline" className="border-blue-500 text-blue-400">
+                  <Button variant="outline" className="border-black text-black">
                     Share on Twitter
                   </Button>
-                  <Button variant="outline" className="border-pink-500 text-pink-400">
+                  <Button variant="outline" className="border-black text-black">
                     Share on Instagram
                   </Button>
                 </div>
