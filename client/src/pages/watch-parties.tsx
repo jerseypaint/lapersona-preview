@@ -25,7 +25,7 @@ import {
   UserPlus, UserMinus, Archive, Upload, Download, Save, Edit, Trash2,
   MoreHorizontal, Settings2, Sliders, PlusCircle, MinusCircle, Rss,
   Waves, SpeakerIcon as Speaker, Disc3, Info, ShoppingBag, HelpCircle,
-  User, Gift, Trophy, Brain, Shield
+  User, Gift, Trophy, Brain, Shield, BookOpen
 } from "lucide-react";
 
 // Enhanced interfaces for sophisticated watch party platform
@@ -166,7 +166,9 @@ export default function WatchParties() {
   const [showWatchModal, setShowWatchModal] = useState(false);
   const [showPartyModal, setShowPartyModal] = useState(false);
   const [showAnalyticsModal, setShowAnalyticsModal] = useState(false);
+  const [showLoadMoreModal, setShowLoadMoreModal] = useState(false);
   const [selectedParty, setSelectedParty] = useState<WatchParty | null>(null);
+  const [loadMoreCategory, setLoadMoreCategory] = useState<string>('');
   const [isFullscreen, setIsFullscreen] = useState(false);
   const [chatMessages, setChatMessages] = useState<ChatMessage[]>([]);
   const [newMessage, setNewMessage] = useState('');
@@ -1663,7 +1665,14 @@ export default function WatchParties() {
                   {/* Load more */}
                   {enhancedWatchParties.filter(p => p.status === 'live').length > 0 && (
                     <div className="text-center mt-8">
-                      <Button variant="outline" className="border-black text-black bg-white">
+                      <Button 
+                        variant="outline" 
+                        className="border-black text-black bg-white"
+                        onClick={() => {
+                          setLoadMoreCategory('live');
+                          setShowLoadMoreModal(true);
+                        }}
+                      >
                         <RefreshCw className="h-4 w-4 mr-2" />
                         Load More Live Parties
                       </Button>
@@ -4975,6 +4984,671 @@ export default function WatchParties() {
                       <Button className="bg-black text-white">
                         <Heart className="w-4 h-4 mr-2" />
                         Share Experience
+                      </Button>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </DialogContent>
+          </Dialog>
+
+          {/* Load More Parties Modal */}
+          <Dialog open={showLoadMoreModal} onOpenChange={setShowLoadMoreModal}>
+            <DialogContent className="max-w-6xl max-h-[95vh] overflow-y-auto bg-white border-2 border-black">
+              <DialogHeader>
+                <DialogTitle className="text-xl font-bold text-black flex items-center">
+                  <RefreshCw className="h-5 w-5 mr-2" />
+                  Load More {loadMoreCategory === 'live' ? 'Live' : loadMoreCategory.charAt(0).toUpperCase() + loadMoreCategory.slice(1)} Parties
+                </DialogTitle>
+              </DialogHeader>
+              
+              <div className="p-6">
+                {/* Load More Navigation */}
+                <Tabs defaultValue="discover" className="space-y-6">
+                  <TabsList className="grid w-full grid-cols-6 bg-white border-2 border-black">
+                    <TabsTrigger value="discover" className="text-black data-[state=active]:bg-black data-[state=active]:text-white">
+                      <Search className="h-4 w-4 mr-2" />
+                      Discover
+                    </TabsTrigger>
+                    <TabsTrigger value="filters" className="text-black data-[state=active]:bg-black data-[state=active]:text-white">
+                      <Filter className="h-4 w-4 mr-2" />
+                      Advanced Filters
+                    </TabsTrigger>
+                    <TabsTrigger value="recommendations" className="text-black data-[state=active]:bg-black data-[state=active]:text-white">
+                      <Brain className="h-4 w-4 mr-2" />
+                      AI Recommendations
+                    </TabsTrigger>
+                    <TabsTrigger value="categories" className="text-black data-[state=active]:bg-black data-[state=active]:text-white">
+                      <Grid className="h-4 w-4 mr-2" />
+                      Categories
+                    </TabsTrigger>
+                    <TabsTrigger value="global" className="text-black data-[state=active]:bg-black data-[state=active]:text-white">
+                      <Globe className="h-4 w-4 mr-2" />
+                      Global Feed
+                    </TabsTrigger>
+                    <TabsTrigger value="analytics" className="text-black data-[state=active]:bg-black data-[state=active]:text-white">
+                      <BarChart3 className="h-4 w-4 mr-2" />
+                      Browse Analytics
+                    </TabsTrigger>
+                  </TabsList>
+
+                  {/* Discover Tab */}
+                  <TabsContent value="discover" className="space-y-6">
+                    <div className="grid grid-cols-1 lg:grid-cols-4 gap-6">
+                      {/* Search and Discovery Tools */}
+                      <div className="lg:col-span-1 space-y-4">
+                        <Card className="border-2 border-black bg-white">
+                          <CardHeader>
+                            <CardTitle className="text-black">Smart Discovery</CardTitle>
+                          </CardHeader>
+                          <CardContent className="p-4 space-y-4">
+                            <div>
+                              <Label className="text-black">Search Query</Label>
+                              <Input 
+                                placeholder="Search parties, hosts, brands..."
+                                className="border-black mt-1"
+                              />
+                            </div>
+                            
+                            <div>
+                              <Label className="text-black">Load Amount</Label>
+                              <Select>
+                                <SelectTrigger className="border-black mt-1">
+                                  <SelectValue placeholder="Select amount" />
+                                </SelectTrigger>
+                                <SelectContent className="bg-white border-black">
+                                  <SelectItem value="12">12 more parties</SelectItem>
+                                  <SelectItem value="24">24 more parties</SelectItem>
+                                  <SelectItem value="48">48 more parties</SelectItem>
+                                  <SelectItem value="100">100 more parties</SelectItem>
+                                  <SelectItem value="all">All available</SelectItem>
+                                </SelectContent>
+                              </Select>
+                            </div>
+                            
+                            <div>
+                              <Label className="text-black">Sort Priority</Label>
+                              <Select>
+                                <SelectTrigger className="border-black mt-1">
+                                  <SelectValue placeholder="Sort by" />
+                                </SelectTrigger>
+                                <SelectContent className="bg-white border-black">
+                                  <SelectItem value="trending">Most Trending</SelectItem>
+                                  <SelectItem value="viewers">Most Viewers</SelectItem>
+                                  <SelectItem value="recent">Most Recent</SelectItem>
+                                  <SelectItem value="duration">Longest Duration</SelectItem>
+                                  <SelectItem value="engagement">Highest Engagement</SelectItem>
+                                  <SelectItem value="quality">Best Quality</SelectItem>
+                                </SelectContent>
+                              </Select>
+                            </div>
+                            
+                            <Button className="w-full bg-black text-white">
+                              <Search className="w-4 h-4 mr-2" />
+                              Smart Load
+                            </Button>
+                          </CardContent>
+                        </Card>
+                        
+                        {/* Loading Statistics */}
+                        <Card className="border-2 border-black bg-white">
+                          <CardHeader>
+                            <CardTitle className="text-black">Loading Stats</CardTitle>
+                          </CardHeader>
+                          <CardContent className="p-4 space-y-3">
+                            <div className="flex justify-between">
+                              <span className="text-sm text-black">Currently Loaded:</span>
+                              <span className="font-bold text-black">24 parties</span>
+                            </div>
+                            <div className="flex justify-between">
+                              <span className="text-sm text-black">Available Total:</span>
+                              <span className="font-bold text-black">1,247 parties</span>
+                            </div>
+                            <div className="flex justify-between">
+                              <span className="text-sm text-black">Load Progress:</span>
+                              <span className="font-bold text-black">1.9%</span>
+                            </div>
+                            <div className="flex justify-between">
+                              <span className="text-sm text-black">Estimated Time:</span>
+                              <span className="font-bold text-black">2.3s</span>
+                            </div>
+                          </CardContent>
+                        </Card>
+                      </div>
+                      
+                      {/* Preview Results */}
+                      <div className="lg:col-span-3">
+                        <Card className="border-2 border-black bg-white">
+                          <CardHeader>
+                            <CardTitle className="text-black">Preview: Next Parties to Load</CardTitle>
+                          </CardHeader>
+                          <CardContent className="p-4">
+                            <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4">
+                              {[
+                                {
+                                  title: "Milan Fashion Week Behind Scenes",
+                                  host: "FashionInsider_Italia",
+                                  viewers: 8947,
+                                  category: "Fashion Week",
+                                  status: "live",
+                                  premium: false
+                                },
+                                {
+                                  title: "Sustainable Fashion Documentary",
+                                  host: "EcoFashion_World",
+                                  viewers: 5632,
+                                  category: "Documentary",
+                                  status: "starting soon",
+                                  premium: true
+                                },
+                                {
+                                  title: "Street Style Tokyo Live",
+                                  host: "TokyoStreet_Official",
+                                  viewers: 12456,
+                                  category: "Street Style",
+                                  status: "live",
+                                  premium: false
+                                },
+                                {
+                                  title: "Luxury Brand Masterclass",
+                                  host: "LuxuryEducation",
+                                  viewers: 3247,
+                                  category: "Education",
+                                  status: "upcoming",
+                                  premium: true
+                                },
+                                {
+                                  title: "Vintage Fashion Auction",
+                                  host: "VintageCollector_NYC",
+                                  viewers: 7834,
+                                  category: "Auction",
+                                  status: "live",
+                                  premium: false
+                                },
+                                {
+                                  title: "Fashion Photography Workshop",
+                                  host: "PhotoFashion_Pro",
+                                  viewers: 4567,
+                                  category: "Workshop",
+                                  status: "upcoming",
+                                  premium: true
+                                }
+                              ].map((party, index) => (
+                                <Card key={index} className="border border-black bg-white">
+                                  <CardContent className="p-3">
+                                    <div className="aspect-video bg-gray-100 rounded mb-3 flex items-center justify-center">
+                                      <Play className="w-8 h-8 text-gray-400" />
+                                    </div>
+                                    
+                                    <div className="space-y-2">
+                                      <h4 className="font-medium text-black text-sm line-clamp-2">{party.title}</h4>
+                                      <p className="text-xs text-gray-600">{party.host}</p>
+                                      
+                                      <div className="flex items-center justify-between">
+                                        <Badge className={`text-xs ${
+                                          party.status === 'live' ? 'bg-red-100 text-red-800 border-red-300' :
+                                          party.status === 'starting soon' ? 'bg-yellow-100 text-yellow-800 border-yellow-300' :
+                                          'bg-blue-100 text-blue-800 border-blue-300'
+                                        }`}>
+                                          {party.status}
+                                        </Badge>
+                                        {party.premium && (
+                                          <Badge className="bg-black text-white text-xs">
+                                            <Crown className="w-2 h-2 mr-1" />
+                                            Premium
+                                          </Badge>
+                                        )}
+                                      </div>
+                                      
+                                      <div className="flex items-center justify-between text-xs">
+                                        <span className="text-black">{party.category}</span>
+                                        <div className="flex items-center text-gray-600">
+                                          <Users className="w-3 h-3 mr-1" />
+                                          {party.viewers.toLocaleString()}
+                                        </div>
+                                      </div>
+                                    </div>
+                                  </CardContent>
+                                </Card>
+                              ))}
+                            </div>
+                          </CardContent>
+                        </Card>
+                      </div>
+                    </div>
+                  </TabsContent>
+
+                  {/* Advanced Filters Tab */}
+                  <TabsContent value="filters" className="space-y-6">
+                    <div className="grid grid-cols-1 lg:grid-cols-2 gap-6">
+                      {/* Filter Controls */}
+                      <Card className="border-2 border-black bg-white">
+                        <CardHeader>
+                          <CardTitle className="text-black">Advanced Filter Options</CardTitle>
+                        </CardHeader>
+                        <CardContent className="p-4 space-y-6">
+                          {/* Status Filters */}
+                          <div>
+                            <Label className="text-black font-medium mb-3 block">Party Status</Label>
+                            <div className="grid grid-cols-2 gap-2">
+                              {[
+                                { id: 'live', label: 'Live Now', icon: Radio, count: 234 },
+                                { id: 'starting', label: 'Starting Soon', icon: Clock, count: 67 },
+                                { id: 'upcoming', label: 'Upcoming', icon: Calendar, count: 189 },
+                                { id: 'recorded', label: 'Recorded', icon: Archive, count: 1247 }
+                              ].map((status) => (
+                                <Button 
+                                  key={status.id}
+                                  variant="outline" 
+                                  className="border-black text-black bg-white h-auto p-3"
+                                >
+                                  <div className="text-center">
+                                    <status.icon className="w-4 h-4 mx-auto mb-1" />
+                                    <p className="text-xs font-medium">{status.label}</p>
+                                    <p className="text-xs text-gray-600">{status.count}</p>
+                                  </div>
+                                </Button>
+                              ))}
+                            </div>
+                          </div>
+                          
+                          {/* Quality Filters */}
+                          <div>
+                            <Label className="text-black font-medium mb-3 block">Video Quality</Label>
+                            <div className="grid grid-cols-4 gap-2">
+                              {['4K', 'HD', '720p', '480p'].map((quality) => (
+                                <Button 
+                                  key={quality}
+                                  variant="outline" 
+                                  size="sm"
+                                  className="border-black text-black bg-white"
+                                >
+                                  {quality}
+                                </Button>
+                              ))}
+                            </div>
+                          </div>
+                          
+                          {/* Viewer Range */}
+                          <div>
+                            <Label className="text-black font-medium mb-3 block">Viewer Range</Label>
+                            <div className="space-y-2">
+                              <div className="flex items-center justify-between">
+                                <span className="text-sm text-black">1K - 5K</span>
+                                <span className="text-xs text-gray-600">247 parties</span>
+                              </div>
+                              <div className="flex items-center justify-between">
+                                <span className="text-sm text-black">5K - 10K</span>
+                                <span className="text-xs text-gray-600">189 parties</span>
+                              </div>
+                              <div className="flex items-center justify-between">
+                                <span className="text-sm text-black">10K - 25K</span>
+                                <span className="text-xs text-gray-600">98 parties</span>
+                              </div>
+                              <div className="flex items-center justify-between">
+                                <span className="text-sm text-black">25K+</span>
+                                <span className="text-xs text-gray-600">45 parties</span>
+                              </div>
+                            </div>
+                          </div>
+                          
+                          {/* Duration Filter */}
+                          <div>
+                            <Label className="text-black font-medium mb-3 block">Duration</Label>
+                            <Select>
+                              <SelectTrigger className="border-black">
+                                <SelectValue placeholder="Select duration" />
+                              </SelectTrigger>
+                              <SelectContent className="bg-white border-black">
+                                <SelectItem value="short">Under 1 hour</SelectItem>
+                                <SelectItem value="medium">1-3 hours</SelectItem>
+                                <SelectItem value="long">3+ hours</SelectItem>
+                                <SelectItem value="all-day">All day events</SelectItem>
+                              </SelectContent>
+                            </Select>
+                          </div>
+                          
+                          {/* Language Filter */}
+                          <div>
+                            <Label className="text-black font-medium mb-3 block">Language</Label>
+                            <div className="grid grid-cols-3 gap-2">
+                              {['English', 'French', 'Italian', 'Spanish', 'German', 'Japanese'].map((lang) => (
+                                <Button 
+                                  key={lang}
+                                  variant="outline" 
+                                  size="sm"
+                                  className="border-black text-black bg-white text-xs"
+                                >
+                                  {lang}
+                                </Button>
+                              ))}
+                            </div>
+                          </div>
+                          
+                          <Button className="w-full bg-black text-white">
+                            <Filter className="w-4 h-4 mr-2" />
+                            Apply All Filters
+                          </Button>
+                        </CardContent>
+                      </Card>
+                      
+                      {/* Filter Results Preview */}
+                      <Card className="border-2 border-black bg-white">
+                        <CardHeader>
+                          <CardTitle className="text-black">Filter Results</CardTitle>
+                        </CardHeader>
+                        <CardContent className="p-4">
+                          <div className="space-y-4">
+                            <div className="text-center p-6 bg-gray-50 rounded-lg">
+                              <Filter className="w-12 h-12 mx-auto mb-4 text-gray-400" />
+                              <p className="text-gray-600">Apply filters to see results</p>
+                              <p className="text-sm text-gray-500">Currently showing all 1,247 parties</p>
+                            </div>
+                            
+                            {/* Active Filters */}
+                            <div>
+                              <Label className="text-black font-medium mb-2 block">Active Filters</Label>
+                              <div className="space-y-2">
+                                <Badge variant="outline" className="border-black text-black">
+                                  Status: Live
+                                  <MinusCircle className="w-3 h-3 ml-2" />
+                                </Badge>
+                              </div>
+                            </div>
+                            
+                            {/* Quick Stats */}
+                            <div className="grid grid-cols-2 gap-4 pt-4 border-t border-black">
+                              <div className="text-center">
+                                <p className="text-lg font-bold text-black">234</p>
+                                <p className="text-xs text-gray-600">Matching Results</p>
+                              </div>
+                              <div className="text-center">
+                                <p className="text-lg font-bold text-black">18.8%</p>
+                                <p className="text-xs text-gray-600">Of Total</p>
+                              </div>
+                            </div>
+                          </div>
+                        </CardContent>
+                      </Card>
+                    </div>
+                  </TabsContent>
+
+                  {/* AI Recommendations Tab */}
+                  <TabsContent value="recommendations" className="space-y-6">
+                    <div className="grid grid-cols-1 lg:grid-cols-3 gap-6">
+                      {/* AI Analysis */}
+                      <Card className="border-2 border-black bg-white">
+                        <CardHeader>
+                          <CardTitle className="text-black flex items-center">
+                            <Brain className="h-4 w-4 mr-2" />
+                            AI Analysis
+                          </CardTitle>
+                        </CardHeader>
+                        <CardContent className="p-4 space-y-4">
+                          <div className="p-3 bg-blue-50 border border-blue-200 rounded">
+                            <p className="text-sm font-medium text-blue-900">Your Viewing Pattern</p>
+                            <p className="text-xs text-blue-700 mt-1">You prefer fashion week content and luxury brands</p>
+                          </div>
+                          
+                          <div className="p-3 bg-green-50 border border-green-200 rounded">
+                            <p className="text-sm font-medium text-green-900">Trending Now</p>
+                            <p className="text-xs text-green-700 mt-1">Sustainable fashion content is 140% more popular</p>
+                          </div>
+                          
+                          <div className="p-3 bg-purple-50 border border-purple-200 rounded">
+                            <p className="text-sm font-medium text-purple-900">Peak Times</p>
+                            <p className="text-xs text-purple-700 mt-1">Best content typically starts at 3 PM EST</p>
+                          </div>
+                          
+                          <Button className="w-full bg-black text-white">
+                            <Brain className="w-4 h-4 mr-2" />
+                            Generate Smart List
+                          </Button>
+                        </CardContent>
+                      </Card>
+                      
+                      {/* Personalized Recommendations */}
+                      <div className="lg:col-span-2">
+                        <Card className="border-2 border-black bg-white">
+                          <CardHeader>
+                            <CardTitle className="text-black">AI-Powered Recommendations</CardTitle>
+                          </CardHeader>
+                          <CardContent className="p-4">
+                            <div className="space-y-4">
+                              {[
+                                {
+                                  title: "Chanel Haute Couture Behind the Scenes",
+                                  host: "Chanel_Official",
+                                  match: "98%",
+                                  reason: "Matches your luxury fashion interests",
+                                  viewers: 15647,
+                                  starting: "in 2 hours"
+                                },
+                                {
+                                  title: "Sustainable Fashion Innovation Summit",
+                                  host: "EcoFashion_Future",
+                                  match: "94%",
+                                  reason: "Trending in your network",
+                                  viewers: 8934,
+                                  starting: "live now"
+                                },
+                                {
+                                  title: "Tokyo Fashion Week Exclusive",
+                                  host: "Tokyo_Fashion_Official",
+                                  match: "91%",
+                                  reason: "Similar to your recent watches",
+                                  viewers: 12456,
+                                  starting: "in 45 minutes"
+                                }
+                              ].map((rec, index) => (
+                                <div key={index} className="flex items-center justify-between p-4 bg-gray-50 rounded-lg border border-gray-200">
+                                  <div className="flex-1">
+                                    <div className="flex items-center space-x-3 mb-2">
+                                      <h4 className="font-medium text-black text-sm">{rec.title}</h4>
+                                      <Badge className="bg-green-100 text-green-800 border-green-300">
+                                        {rec.match} match
+                                      </Badge>
+                                    </div>
+                                    <p className="text-xs text-gray-600 mb-1">{rec.host}</p>
+                                    <p className="text-xs text-blue-600">{rec.reason}</p>
+                                    <div className="flex items-center space-x-4 mt-2 text-xs text-gray-600">
+                                      <span>{rec.viewers.toLocaleString()} viewers</span>
+                                      <span>Starting {rec.starting}</span>
+                                    </div>
+                                  </div>
+                                  <Button size="sm" className="bg-black text-white">
+                                    <Plus className="w-3 h-3 mr-1" />
+                                    Add
+                                  </Button>
+                                </div>
+                              ))}
+                            </div>
+                          </CardContent>
+                        </Card>
+                      </div>
+                    </div>
+                  </TabsContent>
+
+                  {/* Categories Tab */}
+                  <TabsContent value="categories" className="space-y-6">
+                    <div className="grid grid-cols-1 lg:grid-cols-4 gap-6">
+                      {[
+                        { name: "Fashion Week", count: 234, icon: Calendar, trend: "+12%" },
+                        { name: "Street Style", count: 189, icon: User, trend: "+8%" },
+                        { name: "Luxury Brands", count: 156, icon: Crown, trend: "+15%" },
+                        { name: "Sustainable Fashion", count: 143, icon: Heart, trend: "+22%" },
+                        { name: "Vintage Fashion", count: 127, icon: Archive, trend: "+5%" },
+                        { name: "Fashion Education", count: 98, icon: BookOpen, trend: "+18%" },
+                        { name: "Fashion Photography", count: 87, icon: Camera, trend: "+9%" },
+                        { name: "Fashion Tech", count: 76, icon: Smartphone, trend: "+25%" }
+                      ].map((category, index) => (
+                        <Card key={index} className="border-2 border-black bg-white cursor-pointer">
+                          <CardContent className="p-4 text-center">
+                            <category.icon className="w-12 h-12 mx-auto mb-3 text-black" />
+                            <h3 className="font-medium text-black mb-2">{category.name}</h3>
+                            <p className="text-2xl font-bold text-black mb-1">{category.count}</p>
+                            <p className="text-xs text-gray-600 mb-2">parties available</p>
+                            <Badge className="bg-green-100 text-green-800 border-green-300">
+                              {category.trend} growth
+                            </Badge>
+                          </CardContent>
+                        </Card>
+                      ))}
+                    </div>
+                  </TabsContent>
+
+                  {/* Global Feed Tab */}
+                  <TabsContent value="global" className="space-y-6">
+                    <div className="grid grid-cols-1 lg:grid-cols-5 gap-6">
+                      {/* Regional Stats */}
+                      <div className="space-y-4">
+                        <Card className="border-2 border-black bg-white">
+                          <CardHeader>
+                            <CardTitle className="text-black">Global Activity</CardTitle>
+                          </CardHeader>
+                          <CardContent className="p-4 space-y-3">
+                            {[
+                              { region: "North America", parties: 456, growth: "+8%" },
+                              { region: "Europe", parties: 234, growth: "+12%" },
+                              { region: "Asia", parties: 189, growth: "+15%" },
+                              { region: "South America", parties: 98, growth: "+6%" },
+                              { region: "Africa", parties: 67, growth: "+18%" },
+                              { region: "Oceania", parties: 45, growth: "+10%" }
+                            ].map((region, index) => (
+                              <div key={index} className="flex items-center justify-between">
+                                <div>
+                                  <p className="font-medium text-black text-sm">{region.region}</p>
+                                  <p className="text-xs text-gray-600">{region.parties} parties</p>
+                                </div>
+                                <Badge className="bg-green-100 text-green-800 border-green-300 text-xs">
+                                  {region.growth}
+                                </Badge>
+                              </div>
+                            ))}
+                          </CardContent>
+                        </Card>
+                      </div>
+                      
+                      {/* Global Timeline */}
+                      <div className="lg:col-span-4">
+                        <Card className="border-2 border-black bg-white">
+                          <CardHeader>
+                            <CardTitle className="text-black">Global Fashion Events Timeline</CardTitle>
+                          </CardHeader>
+                          <CardContent className="p-4">
+                            <div className="space-y-4">
+                              {[
+                                { time: "Now", event: "Paris Fashion Week Live", location: "Paris, France", viewers: 25647, type: "live" },
+                                { time: "2h ago", event: "Milan Street Style Tour", location: "Milan, Italy", viewers: 18934, type: "recorded" },
+                                { time: "4h ago", event: "Tokyo Fashion Night", location: "Tokyo, Japan", viewers: 12456, type: "recorded" },
+                                { time: "6h ago", event: "NYC Sustainable Fashion Summit", location: "New York, USA", viewers: 15678, type: "recorded" },
+                                { time: "8h ago", event: "London Vintage Fashion Fair", location: "London, UK", viewers: 9834, type: "recorded" }
+                              ].map((event, index) => (
+                                <div key={index} className="flex items-center space-x-4 p-3 bg-gray-50 rounded-lg">
+                                  <div className="text-center min-w-16">
+                                    <p className="text-xs font-medium text-black">{event.time}</p>
+                                  </div>
+                                  <div className="flex-1">
+                                    <div className="flex items-center space-x-2 mb-1">
+                                      <h4 className="font-medium text-black text-sm">{event.event}</h4>
+                                      <Badge className={`text-xs ${
+                                        event.type === 'live' ? 'bg-red-100 text-red-800 border-red-300' : 'bg-gray-100 text-gray-800 border-gray-300'
+                                      }`}>
+                                        {event.type}
+                                      </Badge>
+                                    </div>
+                                    <p className="text-xs text-gray-600">{event.location}</p>
+                                  </div>
+                                  <div className="text-right">
+                                    <p className="text-sm font-medium text-black">{event.viewers.toLocaleString()}</p>
+                                    <p className="text-xs text-gray-600">viewers</p>
+                                  </div>
+                                </div>
+                              ))}
+                            </div>
+                          </CardContent>
+                        </Card>
+                      </div>
+                    </div>
+                  </TabsContent>
+
+                  {/* Browse Analytics Tab */}
+                  <TabsContent value="analytics" className="space-y-6">
+                    <div className="grid grid-cols-1 lg:grid-cols-2 gap-6">
+                      {/* Loading Performance */}
+                      <Card className="border-2 border-black bg-white">
+                        <CardHeader>
+                          <CardTitle className="text-black">Loading Performance</CardTitle>
+                        </CardHeader>
+                        <CardContent className="p-4 space-y-4">
+                          <div className="flex justify-between">
+                            <span className="text-sm text-black">Average Load Time:</span>
+                            <span className="font-bold text-black">1.2s</span>
+                          </div>
+                          <div className="flex justify-between">
+                            <span className="text-sm text-black">Success Rate:</span>
+                            <span className="font-bold text-green-600">99.7%</span>
+                          </div>
+                          <div className="flex justify-between">
+                            <span className="text-sm text-black">Cache Hit Rate:</span>
+                            <span className="font-bold text-black">94.3%</span>
+                          </div>
+                          <div className="flex justify-between">
+                            <span className="text-sm text-black">Total Requests:</span>
+                            <span className="font-bold text-black">847,293</span>
+                          </div>
+                        </CardContent>
+                      </Card>
+                      
+                      {/* User Behavior */}
+                      <Card className="border-2 border-black bg-white">
+                        <CardHeader>
+                          <CardTitle className="text-black">Browse Behavior</CardTitle>
+                        </CardHeader>
+                        <CardContent className="p-4 space-y-4">
+                          <div className="flex justify-between">
+                            <span className="text-sm text-black">Avg. Parties per Load:</span>
+                            <span className="font-bold text-black">24</span>
+                          </div>
+                          <div className="flex justify-between">
+                            <span className="text-sm text-black">Most Popular Filter:</span>
+                            <span className="font-bold text-black">Live Status</span>
+                          </div>
+                          <div className="flex justify-between">
+                            <span className="text-sm text-black">Peak Load Times:</span>
+                            <span className="font-bold text-black">3-5 PM EST</span>
+                          </div>
+                          <div className="flex justify-between">
+                            <span className="text-sm text-black">Engagement Rate:</span>
+                            <span className="font-bold text-green-600">87.2%</span>
+                          </div>
+                        </CardContent>
+                      </Card>
+                    </div>
+                  </TabsContent>
+                </Tabs>
+
+                {/* Load Action Bar */}
+                <div className="border-t border-black pt-6">
+                  <div className="flex items-center justify-between">
+                    <div className="flex items-center space-x-4">
+                      <div className="text-sm text-black">
+                        <span className="font-medium">Ready to load:</span>
+                        <span className="ml-2 text-gray-600">24 more {loadMoreCategory} parties</span>
+                      </div>
+                    </div>
+                    
+                    <div className="flex items-center space-x-3">
+                      <Button 
+                        variant="outline" 
+                        className="border-black text-black bg-white"
+                        onClick={() => setShowLoadMoreModal(false)}
+                      >
+                        Cancel
+                      </Button>
+                      <Button className="bg-black text-white">
+                        <RefreshCw className="w-4 h-4 mr-2" />
+                        Load More Parties
                       </Button>
                     </div>
                   </div>
