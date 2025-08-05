@@ -2507,35 +2507,35 @@ export default function WholesaleOrdering() {
 
           {/* Directory Tab */}
           <TabsContent value="directory" className="space-y-6">
-            <Card className="bg-gradient-to-r from-indigo-900/50 to-purple-900/50 border-indigo-500/30">
+            <Card className="bg-white border-gray-200 shadow-sm">
               <CardHeader>
-                <CardTitle className="text-white flex items-center text-2xl">
-                  <Network className="h-8 w-8 mr-3 text-indigo-400" />
+                <CardTitle className="text-black flex items-center text-2xl">
+                  <Network className="h-8 w-8 mr-3 text-black" />
                   Wholesale Brand Directory
                 </CardTitle>
-                <CardDescription className="text-indigo-200 text-lg">
+                <CardDescription className="text-gray-600 text-lg">
                   Comprehensive database of verified wholesale partners and suppliers
                 </CardDescription>
               </CardHeader>
               <CardContent className="space-y-6">
                 <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
-                  <div className="bg-black/30 rounded-lg p-6 text-center">
-                    <div className="text-3xl font-bold text-indigo-400 mb-2">{brands.length}</div>
-                    <div className="text-indigo-300 text-sm">Verified Brands</div>
+                  <div className="bg-gray-50 rounded-lg p-6 text-center border border-gray-200">
+                    <div className="text-3xl font-bold text-black mb-2">{brands.length}</div>
+                    <div className="text-gray-600 text-sm">Verified Brands</div>
                   </div>
-                  <div className="bg-black/30 rounded-lg p-6 text-center">
-                    <div className="text-3xl font-bold text-blue-400 mb-2">67</div>
-                    <div className="text-indigo-300 text-sm">Countries</div>
+                  <div className="bg-gray-50 rounded-lg p-6 text-center border border-gray-200">
+                    <div className="text-3xl font-bold text-black mb-2">67</div>
+                    <div className="text-gray-600 text-sm">Countries</div>
                   </div>
-                  <div className="bg-black/30 rounded-lg p-6 text-center">
-                    <div className="text-3xl font-bold text-purple-400 mb-2">15K+</div>
-                    <div className="text-indigo-300 text-sm">Products Available</div>
+                  <div className="bg-gray-50 rounded-lg p-6 text-center border border-gray-200">
+                    <div className="text-3xl font-bold text-black mb-2">15K+</div>
+                    <div className="text-gray-600 text-sm">Products Available</div>
                   </div>
                 </div>
 
                 <div className="space-y-4">
                   {brands.map((brand) => (
-                    <Card key={brand.id} className="bg-gray-800/50 border-gray-700 hover:border-indigo-500/50 transition-all duration-300">
+                    <Card key={brand.id} className="bg-white border-gray-200 hover:border-black/50 transition-all duration-300 shadow-sm">
                       <CardContent className="p-6">
                         <div className="flex items-start gap-6">
                           <img 
@@ -2545,54 +2545,54 @@ export default function WholesaleOrdering() {
                           />
                           <div className="flex-1">
                             <div className="flex items-center gap-3 mb-2">
-                              <h3 className="text-white font-bold text-xl">{brand.name}</h3>
+                              <h3 className="text-black font-bold text-xl">{brand.name}</h3>
                               <Badge className={`${
-                                brand.tier === 'ultra-luxury' ? 'bg-purple-500/20 text-purple-400' :
-                                brand.tier === 'luxury' ? 'bg-yellow-500/20 text-yellow-400' :
-                                brand.tier === 'premium' ? 'bg-blue-500/20 text-blue-400' :
-                                'bg-green-500/20 text-green-400'
+                                brand.tier === 'ultra-luxury' ? 'bg-purple-100 text-purple-700' :
+                                brand.tier === 'luxury' ? 'bg-yellow-100 text-yellow-700' :
+                                brand.tier === 'premium' ? 'bg-blue-100 text-blue-700' :
+                                'bg-green-100 text-green-700'
                               }`}>
                                 {brand.tier.charAt(0).toUpperCase() + brand.tier.slice(1)}
                               </Badge>
                               {brand.isLuxury && (
-                                <Crown className="h-5 w-5 text-yellow-400" />
+                                <Crown className="h-5 w-5 text-yellow-500" />
                               )}
                             </div>
 
-                            <p className="text-gray-300 mb-4 leading-relaxed">{brand.description}</p>
+                            <p className="text-gray-600 mb-4 leading-relaxed">{brand.description}</p>
 
                             <div className="grid grid-cols-2 md:grid-cols-4 gap-4 mb-4">
                               <div>
-                                <p className="text-gray-400 text-sm">Founded</p>
-                                <p className="text-white font-semibold">{brand.foundedYear}</p>
+                                <p className="text-gray-600 text-sm">Founded</p>
+                                <p className="text-black font-semibold">{brand.foundedYear}</p>
                               </div>
                               <div>
-                                <p className="text-gray-400 text-sm">Location</p>
-                                <p className="text-white font-semibold">{brand.country}</p>
+                                <p className="text-gray-600 text-sm">Location</p>
+                                <p className="text-black font-semibold">{brand.country}</p>
                               </div>
                               <div>
-                                <p className="text-gray-400 text-sm">Products</p>
-                                <p className="text-white font-semibold">{brand.activeProducts}</p>
+                                <p className="text-gray-600 text-sm">Products</p>
+                                <p className="text-black font-semibold">{brand.activeProducts}</p>
                               </div>
                               <div>
-                                <p className="text-gray-400 text-sm">Rating</p>
+                                <p className="text-gray-600 text-sm">Rating</p>
                                 <div className="flex items-center gap-1">
-                                  <Star className="h-4 w-4 text-yellow-400 fill-current" />
-                                  <span className="text-white font-semibold">{brand.rating}</span>
+                                  <Star className="h-4 w-4 text-yellow-500 fill-current" />
+                                  <span className="text-black font-semibold">{brand.rating}</span>
                                 </div>
                               </div>
                             </div>
 
                             <div className="flex flex-wrap gap-2 mb-4">
                               {brand.specialties.map((specialty) => (
-                                <Badge key={specialty} className="bg-indigo-500/20 text-indigo-400">
+                                <Badge key={specialty} className="bg-gray-100 text-gray-700">
                                   {specialty}
                                 </Badge>
                               ))}
                             </div>
 
                             <div className="flex items-center justify-between">
-                              <div className="flex items-center gap-4 text-sm text-gray-400">
+                              <div className="flex items-center gap-4 text-sm text-gray-600">
                                 <span>Min Order: {brand.minimumOrder} units</span>
                                 <span>•</span>
                                 <span>Lead Time: {brand.leadTime}</span>
@@ -2600,13 +2600,13 @@ export default function WholesaleOrdering() {
                                 <span>Trust Score: {brand.trustScore}%</span>
                               </div>
                               <div className="flex items-center gap-2">
-                                <Button size="sm" variant="outline" className="border-gray-600">
+                                <Button size="sm" variant="outline" className="border-gray-300 text-black hover:bg-gray-50">
                                   <Mail className="h-4 w-4 mr-2" />
                                   Contact
                                 </Button>
                                 <Button 
                                   size="sm" 
-                                  className="bg-indigo-600 hover:bg-indigo-700"
+                                  className="bg-black hover:bg-gray-800 text-white"
                                   onClick={() => setSelectedBrand(brand)}
                                 >
                                   View Products
