@@ -114,6 +114,15 @@ export default function CelebrityRafflesEnhanced() {
   const [liveViewerCount, setLiveViewerCount] = useState(12847);
   const [showLiveStream, setShowLiveStream] = useState(false);
   const [selectedPlatform, setSelectedPlatform] = useState<string>("all");
+  const [celebrityFilter, setCelebrityFilter] = useState<string>("all");
+  const [minEntries, setMinEntries] = useState<string>("");
+  const [maxEntries, setMaxEntries] = useState<string>("");
+  const [winnerCountFilter, setWinnerCountFilter] = useState<string>("all");
+  const [drawMethodFilter, setDrawMethodFilter] = useState<string>("all");
+  const [timeRemainingFilter, setTimeRemainingFilter] = useState<string>("all");
+  const [verificationFilter, setVerificationFilter] = useState<string>("all");
+  const [trendingOnly, setTrendingOnly] = useState(false);
+  const [myEntriesOnly, setMyEntriesOnly] = useState(false);
   const { toast } = useToast();
 
   // Real-time updates simulation
@@ -267,6 +276,88 @@ export default function CelebrityRafflesEnhanced() {
       filtered = filtered.filter(raffle => 
         raffle.entryMethods.follow.some(method => method.platform === selectedPlatform)
       );
+    }
+
+    // Advanced Filters
+    
+    // Celebrity filter
+    if (celebrityFilter !== "all") {
+      filtered = filtered.filter(raffle => {
+        const name = raffle.celebrityName.toLowerCase().replace(/\s+/g, '-').replace(/\$/g, '');
+        return name.includes(celebrityFilter.replace(/-/g, ''));
+      });
+    }
+
+    // Entry range filters
+    if (minEntries) {
+      const min = parseInt(minEntries);
+      if (!isNaN(min)) {
+        filtered = filtered.filter(raffle => raffle.totalEntries >= min);
+      }
+    }
+    if (maxEntries) {
+      const max = parseInt(maxEntries);
+      if (!isNaN(max)) {
+        filtered = filtered.filter(raffle => raffle.totalEntries <= max);
+      }
+    }
+
+    // Winner count filter
+    if (winnerCountFilter !== "all") {
+      filtered = filtered.filter(raffle => {
+        if (winnerCountFilter === "single") return raffle.winners === 1;
+        if (winnerCountFilter === "multiple") return raffle.winners > 1;
+        if (winnerCountFilter === "2-5") return raffle.winners >= 2 && raffle.winners <= 5;
+        if (winnerCountFilter === "5+") return raffle.winners > 5;
+        return true;
+      });
+    }
+
+    // Draw method filter
+    if (drawMethodFilter !== "all") {
+      filtered = filtered.filter(raffle => {
+        const method = raffle.drawMethod.toLowerCase();
+        if (drawMethodFilter === "blockchain") return method.includes("blockchain");
+        if (drawMethodFilter === "smart-contract") return method.includes("smart contract") || method.includes("lottery");
+        if (drawMethodFilter === "random-function") return method.includes("random");
+        if (drawMethodFilter === "live-draw") return method.includes("live") || method.includes("draw");
+        return true;
+      });
+    }
+
+    // Time remaining filter
+    if (timeRemainingFilter !== "all") {
+      const now = new Date();
+      filtered = filtered.filter(raffle => {
+        const diff = raffle.endTime.getTime() - now.getTime();
+        const hours = diff / (1000 * 60 * 60);
+        const days = hours / 24;
+        
+        if (timeRemainingFilter === "ending-soon") return hours <= 24;
+        if (timeRemainingFilter === "this-week") return days <= 7;
+        if (timeRemainingFilter === "next-week") return days > 7 && days <= 14;
+        if (timeRemainingFilter === "long-term") return days > 7;
+        return true;
+      });
+    }
+
+    // Verification filter
+    if (verificationFilter !== "all") {
+      filtered = filtered.filter(raffle => {
+        if (verificationFilter === "verified-only") return raffle.isVerified;
+        if (verificationFilter === "premium-verified") return raffle.isVerified && raffle.retailValue.includes("$") && parseInt(raffle.retailValue.replace(/[$,]/g, "")) > 10000;
+        if (verificationFilter === "celebrity-verified") return raffle.isVerified;
+        return true;
+      });
+    }
+
+    // Special filters
+    if (trendingOnly) {
+      filtered = filtered.filter(raffle => raffle.totalEntries > 500000);
+    }
+
+    if (myEntriesOnly) {
+      filtered = filtered.filter(raffle => raffle.userEntries && raffle.userEntries > 0);
     }
 
     // Sort
@@ -428,45 +519,327 @@ export default function CelebrityRafflesEnhanced() {
                 </div>
               </div>
 
-              {/* Advanced Filters Panel */}
+              {/* Enhanced Advanced Filters Panel */}
               {showFilters && (
                 <div className="mt-4 pt-4 border-t border-white/20">
-                  <div className="grid grid-cols-1 md:grid-cols-4 gap-4">
-                    <div>
-                      <Label className="text-white text-sm font-medium mb-2 block">Platform</Label>
-                      <Select value={selectedPlatform} onValueChange={setSelectedPlatform}>
-                        <SelectTrigger className="bg-white/90 border-white/30 text-black">
-                          <SelectValue />
-                        </SelectTrigger>
-                        <SelectContent>
-                          <SelectItem value="all">All Platforms</SelectItem>
-                          <SelectItem value="instagram">Instagram</SelectItem>
-                          <SelectItem value="tiktok">TikTok</SelectItem>
-                          <SelectItem value="youtube">YouTube</SelectItem>
-                        </SelectContent>
-                      </Select>
+                  <div className="space-y-6">
+                    {/* Filter Header */}
+                    <div className="flex items-center justify-between">
+                      <h3 className="text-lg font-bold text-white flex items-center gap-2">
+                        <Settings className="h-5 w-5" />
+                        Advanced Filtering & Controls
+                      </h3>
+                      <Button
+                        variant="outline"
+                        size="sm"
+                        onClick={() => {
+                          // Reset all advanced filters
+                          setSelectedPlatform("all");
+                          setCelebrityFilter("all");
+                          setMinEntries("");
+                          setMaxEntries("");
+                          setWinnerCountFilter("all");
+                          setDrawMethodFilter("all");
+                          setTimeRemainingFilter("all");
+                          setVerificationFilter("all");
+                          setTrendingOnly(false);
+                          setMyEntriesOnly(false);
+                          toast({
+                            title: "Filters Reset",
+                            description: "All advanced filters have been cleared",
+                          });
+                        }}
+                        className="bg-white/90 border-white/30 text-black hover:bg-white"
+                      >
+                        <RefreshCw className="h-4 w-4 mr-2" />
+                        Reset All
+                      </Button>
                     </div>
-                    
-                    <div className="flex items-end gap-2">
-                      <Button
-                        variant="outline"
-                        size="sm"
-                        onClick={() => setNotifications(!notifications)}
-                        className="bg-white/90 border-white/30 text-black hover:bg-white"
-                      >
-                        <Bell className={`h-4 w-4 mr-2 ${notifications ? 'text-blue-500' : ''}`} />
-                        {notifications ? 'Notifications On' : 'Notifications Off'}
-                      </Button>
+
+                    {/* Primary Filters Row */}
+                    <div className="grid grid-cols-1 md:grid-cols-4 gap-4">
+                      <div>
+                        <Label className="text-white text-sm font-medium mb-2 block flex items-center gap-2">
+                          <Hash className="h-4 w-4" />
+                          Social Platform
+                        </Label>
+                        <Select value={selectedPlatform} onValueChange={setSelectedPlatform}>
+                          <SelectTrigger className="bg-white/90 border-white/30 text-black">
+                            <SelectValue />
+                          </SelectTrigger>
+                          <SelectContent>
+                            <SelectItem value="all">All Platforms</SelectItem>
+                            <SelectItem value="instagram">📸 Instagram</SelectItem>
+                            <SelectItem value="tiktok">🎵 TikTok</SelectItem>
+                            <SelectItem value="youtube">📺 YouTube</SelectItem>
+                            <SelectItem value="twitter">🐦 Twitter</SelectItem>
+                            <SelectItem value="snapchat">👻 Snapchat</SelectItem>
+                          </SelectContent>
+                        </Select>
+                      </div>
+
+                      <div>
+                        <Label className="text-white text-sm font-medium mb-2 block flex items-center gap-2">
+                          <Star className="h-4 w-4" />
+                          Celebrity
+                        </Label>
+                        <Select value={celebrityFilter} onValueChange={setCelebrityFilter}>
+                          <SelectTrigger className="bg-white/90 border-white/30 text-black">
+                            <SelectValue placeholder="All Celebrities" />
+                          </SelectTrigger>
+                          <SelectContent>
+                            <SelectItem value="all">All Celebrities</SelectItem>
+                            <SelectItem value="bella-hadid">👩 Bella Hadid</SelectItem>
+                            <SelectItem value="asap-rocky">🧑 A$AP Rocky</SelectItem>
+                            <SelectItem value="zendaya">👩 Zendaya</SelectItem>
+                            <SelectItem value="travis-scott">🧑 Travis Scott</SelectItem>
+                            <SelectItem value="kylie-jenner">👩 Kylie Jenner</SelectItem>
+                            <SelectItem value="taylor-swift">👩 Taylor Swift</SelectItem>
+                          </SelectContent>
+                        </Select>
+                      </div>
+
+                      <div>
+                        <Label className="text-white text-sm font-medium mb-2 block flex items-center gap-2">
+                          <Trophy className="h-4 w-4" />
+                          Winners Count
+                        </Label>
+                        <Select value={winnerCountFilter} onValueChange={setWinnerCountFilter}>
+                          <SelectTrigger className="bg-white/90 border-white/30 text-black">
+                            <SelectValue placeholder="Any Winners" />
+                          </SelectTrigger>
+                          <SelectContent>
+                            <SelectItem value="all">Any Winners</SelectItem>
+                            <SelectItem value="single">🏆 Single Winner</SelectItem>
+                            <SelectItem value="multiple">🏆🏆 Multiple Winners</SelectItem>
+                            <SelectItem value="2-5">🏆 2-5 Winners</SelectItem>
+                            <SelectItem value="5+">🏆+ 5+ Winners</SelectItem>
+                          </SelectContent>
+                        </Select>
+                      </div>
+
+                      <div>
+                        <Label className="text-white text-sm font-medium mb-2 block flex items-center gap-2">
+                          <Clock className="h-4 w-4" />
+                          Time Remaining
+                        </Label>
+                        <Select value={timeRemainingFilter} onValueChange={setTimeRemainingFilter}>
+                          <SelectTrigger className="bg-white/90 border-white/30 text-black">
+                            <SelectValue placeholder="Any Time" />
+                          </SelectTrigger>
+                          <SelectContent>
+                            <SelectItem value="all">Any Time</SelectItem>
+                            <SelectItem value="ending-soon">⏰ Ending in 24h</SelectItem>
+                            <SelectItem value="this-week">📅 Ending This Week</SelectItem>
+                            <SelectItem value="next-week">📅 Ending Next Week</SelectItem>
+                            <SelectItem value="long-term">📅 More Than 1 Week</SelectItem>
+                          </SelectContent>
+                        </Select>
+                      </div>
+                    </div>
+
+                    {/* Secondary Filters Row */}
+                    <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
+                      <div>
+                        <Label className="text-white text-sm font-medium mb-2 block flex items-center gap-2">
+                          <Shield className="h-4 w-4" />
+                          Draw Method
+                        </Label>
+                        <Select value={drawMethodFilter} onValueChange={setDrawMethodFilter}>
+                          <SelectTrigger className="bg-white/90 border-white/30 text-black">
+                            <SelectValue placeholder="Any Method" />
+                          </SelectTrigger>
+                          <SelectContent>
+                            <SelectItem value="all">Any Method</SelectItem>
+                            <SelectItem value="blockchain">⛓️ Blockchain Verified</SelectItem>
+                            <SelectItem value="smart-contract">📜 Smart Contract</SelectItem>
+                            <SelectItem value="random-function">🎲 Verifiable Random</SelectItem>
+                            <SelectItem value="live-draw">📺 Live Draw Only</SelectItem>
+                          </SelectContent>
+                        </Select>
+                      </div>
+
+                      <div>
+                        <Label className="text-white text-sm font-medium mb-2 block flex items-center gap-2">
+                          <CheckCircle className="h-4 w-4" />
+                          Verification Status
+                        </Label>
+                        <Select value={verificationFilter} onValueChange={setVerificationFilter}>
+                          <SelectTrigger className="bg-white/90 border-white/30 text-black">
+                            <SelectValue placeholder="Any Status" />
+                          </SelectTrigger>
+                          <SelectContent>
+                            <SelectItem value="all">Any Status</SelectItem>
+                            <SelectItem value="verified-only">✅ Verified Only</SelectItem>
+                            <SelectItem value="premium-verified">👑 Premium Verified</SelectItem>
+                            <SelectItem value="celebrity-verified">⭐ Celebrity Verified</SelectItem>
+                          </SelectContent>
+                        </Select>
+                      </div>
+
+                      <div className="space-y-2">
+                        <Label className="text-white text-sm font-medium block flex items-center gap-2">
+                          <Users className="h-4 w-4" />
+                          Entry Range
+                        </Label>
+                        <div className="flex gap-2">
+                          <Input
+                            placeholder="Min entries"
+                            value={minEntries}
+                            onChange={(e) => setMinEntries(e.target.value)}
+                            className="bg-white/90 border-white/30 text-black text-sm"
+                          />
+                          <Input
+                            placeholder="Max entries"
+                            value={maxEntries}
+                            onChange={(e) => setMaxEntries(e.target.value)}
+                            className="bg-white/90 border-white/30 text-black text-sm"
+                          />
+                        </div>
+                      </div>
+                    </div>
+
+                    {/* Toggle Filters */}
+                    <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
+                      <div className="space-y-3">
+                        <Label className="text-white text-sm font-medium block flex items-center gap-2">
+                          <Flame className="h-4 w-4" />
+                          Special Filters
+                        </Label>
+                        <div className="flex flex-wrap gap-2">
+                          <Button
+                            variant={trendingOnly ? "default" : "outline"}
+                            size="sm"
+                            onClick={() => setTrendingOnly(!trendingOnly)}
+                            className={`${trendingOnly 
+                              ? 'bg-red-600 text-white hover:bg-red-700' 
+                              : 'bg-white/90 border-white/30 text-black hover:bg-white'
+                            }`}
+                          >
+                            <Flame className="h-4 w-4 mr-2" />
+                            {trendingOnly ? '🔥 Trending Only' : 'Show Trending'}
+                          </Button>
+                          
+                          <Button
+                            variant={myEntriesOnly ? "default" : "outline"}
+                            size="sm"
+                            onClick={() => setMyEntriesOnly(!myEntriesOnly)}
+                            className={`${myEntriesOnly 
+                              ? 'bg-purple-600 text-white hover:bg-purple-700' 
+                              : 'bg-white/90 border-white/30 text-black hover:bg-white'
+                            }`}
+                          >
+                            <Heart className="h-4 w-4 mr-2" />
+                            {myEntriesOnly ? '💜 My Entries Only' : 'Show My Entries'}
+                          </Button>
+                        </div>
+                      </div>
+
+                      <div className="space-y-3">
+                        <Label className="text-white text-sm font-medium block flex items-center gap-2">
+                          <Settings className="h-4 w-4" />
+                          System Controls
+                        </Label>
+                        <div className="flex gap-2">
+                          <Button
+                            variant="outline"
+                            size="sm"
+                            onClick={() => setNotifications(!notifications)}
+                            className={`${notifications 
+                              ? 'bg-blue-600 text-white hover:bg-blue-700 border-blue-600' 
+                              : 'bg-white/90 border-white/30 text-black hover:bg-white'
+                            }`}
+                          >
+                            <Bell className="h-4 w-4 mr-2" />
+                            {notifications ? 'Notifications On' : 'Notifications Off'}
+                          </Button>
+                          
+                          <Button
+                            variant="outline"
+                            size="sm"
+                            onClick={() => setAutoRefresh(!autoRefresh)}
+                            className={`${autoRefresh 
+                              ? 'bg-green-600 text-white hover:bg-green-700 border-green-600' 
+                              : 'bg-white/90 border-white/30 text-black hover:bg-white'
+                            }`}
+                          >
+                            <RefreshCw className={`h-4 w-4 mr-2 ${autoRefresh ? 'animate-spin' : ''}`} />
+                            Auto Refresh {autoRefresh ? 'On' : 'Off'}
+                          </Button>
+                        </div>
+                      </div>
+                    </div>
+
+                    {/* Active Filters Summary */}
+                    <div className="bg-black/40 rounded-lg p-4 border border-white/20">
+                      <div className="flex items-center justify-between mb-3">
+                        <h4 className="text-white font-medium flex items-center gap-2">
+                          <Target className="h-4 w-4" />
+                          Active Filters Summary
+                        </h4>
+                        <Badge className="bg-blue-600 text-white">
+                          {[
+                            selectedPlatform !== "all" ? 1 : 0,
+                            celebrityFilter !== "all" ? 1 : 0,
+                            winnerCountFilter !== "all" ? 1 : 0,
+                            timeRemainingFilter !== "all" ? 1 : 0,
+                            drawMethodFilter !== "all" ? 1 : 0,
+                            verificationFilter !== "all" ? 1 : 0,
+                            minEntries ? 1 : 0,
+                            maxEntries ? 1 : 0,
+                            trendingOnly ? 1 : 0,
+                            myEntriesOnly ? 1 : 0
+                          ].reduce((a, b) => a + b, 0)} filters active
+                        </Badge>
+                      </div>
                       
-                      <Button
-                        variant="outline"
-                        size="sm"
-                        onClick={() => setAutoRefresh(!autoRefresh)}
-                        className="bg-white/90 border-white/30 text-black hover:bg-white"
-                      >
-                        <RefreshCw className={`h-4 w-4 mr-2 ${autoRefresh ? 'animate-spin' : ''}`} />
-                        Auto Refresh
-                      </Button>
+                      <div className="flex flex-wrap gap-2 text-sm">
+                        {selectedPlatform !== "all" && (
+                          <Badge variant="outline" className="bg-white/90 text-black border-white/30">
+                            Platform: {selectedPlatform}
+                          </Badge>
+                        )}
+                        {celebrityFilter !== "all" && (
+                          <Badge variant="outline" className="bg-white/90 text-black border-white/30">
+                            Celebrity: {celebrityFilter}
+                          </Badge>
+                        )}
+                        {winnerCountFilter !== "all" && (
+                          <Badge variant="outline" className="bg-white/90 text-black border-white/30">
+                            Winners: {winnerCountFilter}
+                          </Badge>
+                        )}
+                        {timeRemainingFilter !== "all" && (
+                          <Badge variant="outline" className="bg-white/90 text-black border-white/30">
+                            Time: {timeRemainingFilter}
+                          </Badge>
+                        )}
+                        {drawMethodFilter !== "all" && (
+                          <Badge variant="outline" className="bg-white/90 text-black border-white/30">
+                            Method: {drawMethodFilter}
+                          </Badge>
+                        )}
+                        {verificationFilter !== "all" && (
+                          <Badge variant="outline" className="bg-white/90 text-black border-white/30">
+                            Verification: {verificationFilter}
+                          </Badge>
+                        )}
+                        {(minEntries || maxEntries) && (
+                          <Badge variant="outline" className="bg-white/90 text-black border-white/30">
+                            Entries: {minEntries || '0'} - {maxEntries || '∞'}
+                          </Badge>
+                        )}
+                        {trendingOnly && (
+                          <Badge variant="outline" className="bg-red-100 text-red-700 border-red-200">
+                            🔥 Trending Only
+                          </Badge>
+                        )}
+                        {myEntriesOnly && (
+                          <Badge variant="outline" className="bg-purple-100 text-purple-700 border-purple-200">
+                            💜 My Entries Only
+                          </Badge>
+                        )}
+                      </div>
                     </div>
                   </div>
                 </div>
@@ -810,6 +1183,15 @@ export default function CelebrityRafflesEnhanced() {
                   setFilterCategory("all");
                   setPriceFilter("all");
                   setSelectedPlatform("all");
+                  setCelebrityFilter("all");
+                  setMinEntries("");
+                  setMaxEntries("");
+                  setWinnerCountFilter("all");
+                  setDrawMethodFilter("all");
+                  setTimeRemainingFilter("all");
+                  setVerificationFilter("all");
+                  setTrendingOnly(false);
+                  setMyEntriesOnly(false);
                 }}>
                   Clear all filters
                 </Button>
