@@ -119,19 +119,19 @@ export default function Header({ onSearch }: HeaderProps) {
   return (
     <>
       {/* Main Header */}
-      <header className="sticky top-0 z-50 bg-white border-b border-black/10">
+      <header className="sticky top-0 z-50 bg-white border-b border-gray-200">
         <div className="container mx-auto px-4 sm:px-6 lg:px-8">
           <div className="flex items-center justify-between h-20">
             {/* Logo */}
             <Link href="/entry" className="flex items-center group space-x-3">
               <div className="relative">
-                <h1 className="text-3xl font-bold text-black tracking-[0.3em]" style={{ 
+                <h1 className="text-3xl font-bold text-white tracking-[0.3em]" style={{ 
                   fontFamily: '"Bodoni Moda", "Bodoni MT", "Didot", "Times New Roman", serif'
                 }}>
                   PERSONA
                 </h1>
               </div>
-              <Badge className="bg-black text-white font-medium text-xs px-3 py-1">
+              <Badge className="bg-white text-white font-medium text-xs px-3 py-1 border border-gray-300">
                 PREMIUM
               </Badge>
             </Link>
@@ -140,13 +140,13 @@ export default function Header({ onSearch }: HeaderProps) {
             <div className="hidden md:flex flex-1 max-w-lg mx-8">
               <form onSubmit={handleSearch} className="w-full">
                 <div className="relative">
-                  <Search className="absolute left-4 top-1/2 transform -translate-y-1/2 text-gray-400 h-5 w-5" />
+                  <Search className="absolute left-4 top-1/2 transform -translate-y-1/2 text-white h-5 w-5" />
                   <Input
                     type="text"
                     placeholder="Search luxury products, designer brands..."
                     value={searchQuery}
                     onChange={(e) => setSearchQuery(e.target.value)}
-                    className="pl-12 pr-4 py-3 w-full border border-black/15 focus:border-black focus:ring-1 focus:ring-black transition-all duration-200"
+                    className="pl-12 pr-4 py-3 w-full border border-gray-300 focus:border-white focus:ring-1 focus:ring-white transition-all duration-200 bg-white text-white placeholder-white"
                   />
                 </div>
               </form>
@@ -156,14 +156,14 @@ export default function Header({ onSearch }: HeaderProps) {
             <div className="flex items-center space-x-2">
               {isAuthenticated ? (
                 <>
-                  <Button variant="ghost" size="sm" className="relative">
+                  <Button variant="ghost" size="sm" className="relative text-white hover:text-gray-300">
                     <Bell className="h-5 w-5" />
                     <Badge className="absolute -top-1 -right-1 h-4 w-4 rounded-full bg-red-500 text-white text-xs flex items-center justify-center">
                       3
                     </Badge>
                   </Button>
 
-                  <Button variant="ghost" size="sm" className="relative" asChild>
+                  <Button variant="ghost" size="sm" className="relative text-white hover:text-gray-300" asChild>
                     <Link href="/wishlist">
                       <Heart className="h-5 w-5" />
                       <Badge className="absolute -top-1 -right-1 h-4 w-4 rounded-full bg-red-500 text-white text-xs flex items-center justify-center">
@@ -172,7 +172,7 @@ export default function Header({ onSearch }: HeaderProps) {
                     </Link>
                   </Button>
 
-                  <Button variant="ghost" size="sm" className="relative">
+                  <Button variant="ghost" size="sm" className="relative text-white hover:text-gray-300">
                     <ShoppingBag className="h-5 w-5" />
                     <Badge className="absolute -top-1 -right-1 h-4 w-4 rounded-full bg-purple-500 text-white text-xs flex items-center justify-center">
                       2
@@ -181,7 +181,7 @@ export default function Header({ onSearch }: HeaderProps) {
 
                   <DropdownMenu>
                     <DropdownMenuTrigger asChild>
-                      <Button variant="ghost" size="sm" className="flex items-center space-x-2">
+                      <Button variant="ghost" size="sm" className="flex items-center space-x-2 text-white hover:text-gray-300">
                         <User className="h-5 w-5" />
                         <span className="hidden lg:inline text-sm">
                           Account
@@ -215,10 +215,10 @@ export default function Header({ onSearch }: HeaderProps) {
                 </>
               ) : (
                 <div className="flex items-center space-x-2">
-                  <Button variant="ghost" size="sm" asChild>
+                  <Button variant="ghost" size="sm" className="text-white hover:text-gray-300" asChild>
                     <a href="/api/login">Sign In</a>
                   </Button>
-                  <Button size="sm" asChild>
+                  <Button size="sm" className="bg-white text-white border border-gray-300 hover:bg-gray-100" asChild>
                     <a href="/api/login">Sign Up</a>
                   </Button>
                 </div>
@@ -227,7 +227,7 @@ export default function Header({ onSearch }: HeaderProps) {
               <Button
                 variant="ghost"
                 size="sm"
-                className="lg:hidden"
+                className="lg:hidden text-white hover:text-gray-300"
                 onClick={() => setIsMenuOpen(!isMenuOpen)}
               >
                 <Menu className="h-5 w-5" />
