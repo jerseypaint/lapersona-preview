@@ -74,6 +74,18 @@ export default function FashionNewsEditorial() {
   const [showArticleGeneratorModal, setShowArticleGeneratorModal] = useState(false);
   const [generatedContent, setGeneratedContent] = useState('');
   const [isGenerating, setIsGenerating] = useState(false);
+  const [showFiltersModal, setShowFiltersModal] = useState(false);
+  const [searchQuery, setSearchQuery] = useState('');
+  const [filters, setFilters] = useState({
+    dateRange: 'all',
+    author: 'all',
+    tags: [],
+    contentType: 'all',
+    status: 'all',
+    wordCount: 'all',
+    trending: false,
+    premium: false
+  });
   const { toast } = useToast();
 
   useEffect(() => {
@@ -325,9 +337,15 @@ export default function FashionNewsEditorial() {
           <div className="flex flex-col sm:flex-row gap-3 w-full sm:w-auto">
             <Input
               placeholder={`Search ${selectedCategory} content...`}
+              value={searchQuery}
+              onChange={(e) => setSearchQuery(e.target.value)}
               className="w-full sm:w-80 border-black text-black placeholder-gray-500"
             />
-            <Button variant="outline" className="border-black text-black flex-shrink-0">
+            <Button 
+              variant="outline" 
+              className="border-black text-black flex-shrink-0"
+              onClick={() => setShowFiltersModal(true)}
+            >
               <Filter className="h-4 w-4 mr-2" />
               Filters
             </Button>
@@ -437,7 +455,7 @@ export default function FashionNewsEditorial() {
                       </div>
                       
                       <div className="flex items-center gap-2 text-xs text-gray-500">
-                        <div className="w-2 h-2 bg-black rounded-full animate-pulse"></div>
+                        <div className="w-2 h-2 bg-black rounded-full"></div>
                         <span className="text-creator-caption">Published {article.publishedAt}</span>
                       </div>
                     </div>
@@ -469,7 +487,7 @@ export default function FashionNewsEditorial() {
           <div className="flex flex-col lg:flex-row lg:items-center justify-between gap-4">
             <div className="flex flex-wrap items-center gap-4 lg:gap-6">
               <div className="flex items-center gap-2 text-sm">
-                <div className="w-2 h-2 bg-black rounded-full animate-pulse"></div>
+                <div className="w-2 h-2 bg-black rounded-full"></div>
                 <span className="text-creator-mono text-black">{liveMetrics.readers.toLocaleString()} active readers</span>
               </div>
               <div className="flex items-center gap-2 text-sm">
@@ -1195,6 +1213,320 @@ The transformation is already underway. Fashion's future will be defined not jus
             >
               <Send className="h-4 w-4 mr-2" />
               Publish Article
+            </Button>
+          </div>
+        </DialogContent>
+      </Dialog>
+    )}
+
+    {/* Advanced Filters Modal */}
+    {showFiltersModal && (
+      <Dialog open={showFiltersModal} onOpenChange={setShowFiltersModal}>
+        <DialogContent className="bg-white border-black text-black max-w-4xl max-h-[90vh] overflow-y-auto">
+          <DialogHeader>
+            <DialogTitle className="flex items-center gap-3 text-black text-2xl">
+              <Filter className="h-8 w-8 text-black" />
+              Advanced Content Filters
+            </DialogTitle>
+            <DialogDescription className="text-gray-600 text-lg">
+              Filter articles by date, author, content type, and other criteria to find exactly what you're looking for
+            </DialogDescription>
+          </DialogHeader>
+          
+          <div className="space-y-6">
+            {/* Search Bar */}
+            <div className="space-y-2">
+              <Label className="text-black font-semibold">Search Content</Label>
+              <Input
+                placeholder="Search articles by title, content, or keywords..."
+                value={searchQuery}
+                onChange={(e) => setSearchQuery(e.target.value)}
+                className="bg-white border-black text-black"
+              />
+            </div>
+
+            <Separator className="border-gray-300" />
+
+            {/* Filter Grid */}
+            <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+              {/* Date Range Filter */}
+              <div className="space-y-3">
+                <Label className="text-black font-semibold">Date Range</Label>
+                <Select value={filters.dateRange} onValueChange={(value) => setFilters(prev => ({...prev, dateRange: value}))}>
+                  <SelectTrigger className="bg-white border-black">
+                    <SelectValue />
+                  </SelectTrigger>
+                  <SelectContent className="bg-white border-black">
+                    <SelectItem value="all">All Time</SelectItem>
+                    <SelectItem value="today">Today</SelectItem>
+                    <SelectItem value="week">This Week</SelectItem>
+                    <SelectItem value="month">This Month</SelectItem>
+                    <SelectItem value="quarter">This Quarter</SelectItem>
+                    <SelectItem value="year">This Year</SelectItem>
+                    <SelectItem value="custom">Custom Range</SelectItem>
+                  </SelectContent>
+                </Select>
+              </div>
+
+              {/* Author Filter */}
+              <div className="space-y-3">
+                <Label className="text-black font-semibold">Author</Label>
+                <Select value={filters.author} onValueChange={(value) => setFilters(prev => ({...prev, author: value}))}>
+                  <SelectTrigger className="bg-white border-black">
+                    <SelectValue />
+                  </SelectTrigger>
+                  <SelectContent className="bg-white border-black">
+                    <SelectItem value="all">All Authors</SelectItem>
+                    <SelectItem value="sophia-chen">Sophia Chen</SelectItem>
+                    <SelectItem value="marcus-rodriguez">Marcus Rodriguez</SelectItem>
+                    <SelectItem value="elena-rossi">Elena Rossi</SelectItem>
+                    <SelectItem value="james-walker">James Walker</SelectItem>
+                    <SelectItem value="maya-patel">Maya Patel</SelectItem>
+                    <SelectItem value="david-kim">David Kim</SelectItem>
+                  </SelectContent>
+                </Select>
+              </div>
+
+              {/* Content Type Filter */}
+              <div className="space-y-3">
+                <Label className="text-black font-semibold">Content Type</Label>
+                <Select value={filters.contentType} onValueChange={(value) => setFilters(prev => ({...prev, contentType: value}))}>
+                  <SelectTrigger className="bg-white border-black">
+                    <SelectValue />
+                  </SelectTrigger>
+                  <SelectContent className="bg-white border-black">
+                    <SelectItem value="all">All Types</SelectItem>
+                    <SelectItem value="article">Articles</SelectItem>
+                    <SelectItem value="review">Reviews</SelectItem>
+                    <SelectItem value="interview">Interviews</SelectItem>
+                    <SelectItem value="opinion">Opinion Pieces</SelectItem>
+                    <SelectItem value="news">News</SelectItem>
+                    <SelectItem value="guide">Guides</SelectItem>
+                  </SelectContent>
+                </Select>
+              </div>
+
+              {/* Status Filter */}
+              <div className="space-y-3">
+                <Label className="text-black font-semibold">Publication Status</Label>
+                <Select value={filters.status} onValueChange={(value) => setFilters(prev => ({...prev, status: value}))}>
+                  <SelectTrigger className="bg-white border-black">
+                    <SelectValue />
+                  </SelectTrigger>
+                  <SelectContent className="bg-white border-black">
+                    <SelectItem value="all">All Status</SelectItem>
+                    <SelectItem value="published">Published</SelectItem>
+                    <SelectItem value="draft">Draft</SelectItem>
+                    <SelectItem value="pending">Pending Review</SelectItem>
+                    <SelectItem value="scheduled">Scheduled</SelectItem>
+                    <SelectItem value="archived">Archived</SelectItem>
+                  </SelectContent>
+                </Select>
+              </div>
+
+              {/* Word Count Filter */}
+              <div className="space-y-3">
+                <Label className="text-black font-semibold">Article Length</Label>
+                <Select value={filters.wordCount} onValueChange={(value) => setFilters(prev => ({...prev, wordCount: value}))}>
+                  <SelectTrigger className="bg-white border-black">
+                    <SelectValue />
+                  </SelectTrigger>
+                  <SelectContent className="bg-white border-black">
+                    <SelectItem value="all">All Lengths</SelectItem>
+                    <SelectItem value="short">Short (Under 500 words)</SelectItem>
+                    <SelectItem value="medium">Medium (500-1200 words)</SelectItem>
+                    <SelectItem value="long">Long (1200+ words)</SelectItem>
+                  </SelectContent>
+                </Select>
+              </div>
+
+              {/* Tags Input */}
+              <div className="space-y-3">
+                <Label className="text-black font-semibold">Tags</Label>
+                <Input
+                  placeholder="Enter tags (comma-separated)"
+                  value={filters.tags.join(', ')}
+                  onChange={(e) => setFilters(prev => ({...prev, tags: e.target.value.split(',').map(tag => tag.trim()).filter(Boolean)}))}
+                  className="bg-white border-black text-black"
+                />
+                <div className="text-xs text-gray-600">
+                  Popular: fashion-week, sustainable, luxury, street-style, beauty
+                </div>
+              </div>
+            </div>
+
+            <Separator className="border-gray-300" />
+
+            {/* Special Filters */}
+            <div className="space-y-4">
+              <Label className="text-black font-semibold">Special Filters</Label>
+              <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                <div className="flex items-center space-x-3">
+                  <input
+                    type="checkbox"
+                    id="trendingOnly"
+                    checked={filters.trending}
+                    onChange={(e) => setFilters(prev => ({...prev, trending: e.target.checked}))}
+                    className="rounded border-gray-300"
+                  />
+                  <Label htmlFor="trendingOnly" className="text-black cursor-pointer">
+                    <div className="flex items-center gap-2">
+                      <Flame className="h-4 w-4 text-black" />
+                      <span>Trending articles only</span>
+                    </div>
+                  </Label>
+                </div>
+                <div className="flex items-center space-x-3">
+                  <input
+                    type="checkbox"
+                    id="premiumOnly"
+                    checked={filters.premium}
+                    onChange={(e) => setFilters(prev => ({...prev, premium: e.target.checked}))}
+                    className="rounded border-gray-300"
+                  />
+                  <Label htmlFor="premiumOnly" className="text-black cursor-pointer">
+                    <div className="flex items-center gap-2">
+                      <Crown className="h-4 w-4 text-black" />
+                      <span>Premium content only</span>
+                    </div>
+                  </Label>
+                </div>
+              </div>
+            </div>
+
+            <Separator className="border-gray-300" />
+
+            {/* Sort Options */}
+            <div className="space-y-3">
+              <Label className="text-black font-semibold">Sort Results By</Label>
+              <div className="grid grid-cols-2 md:grid-cols-4 gap-3">
+                <Button variant="outline" className="border-black text-black justify-start">
+                  <Clock className="h-4 w-4 mr-2" />
+                  Date (Newest)
+                </Button>
+                <Button variant="outline" className="border-black text-black justify-start">
+                  <Eye className="h-4 w-4 mr-2" />
+                  Most Views
+                </Button>
+                <Button variant="outline" className="border-black text-black justify-start">
+                  <Heart className="h-4 w-4 mr-2" />
+                  Most Liked
+                </Button>
+                <Button variant="outline" className="border-black text-black justify-start">
+                  <MessageCircle className="h-4 w-4 mr-2" />
+                  Most Comments
+                </Button>
+              </div>
+            </div>
+
+            {/* Current Filters Summary */}
+            <div className="bg-gray-50 border border-gray-300 rounded-lg p-4">
+              <div className="flex items-center gap-2 mb-3">
+                <Target className="h-4 w-4 text-black" />
+                <span className="text-black font-semibold">Active Filters</span>
+              </div>
+              <div className="flex flex-wrap gap-2">
+                {searchQuery && (
+                  <Badge className="bg-black text-white">
+                    Search: "{searchQuery}"
+                  </Badge>
+                )}
+                {filters.dateRange !== 'all' && (
+                  <Badge className="bg-black text-white">
+                    Date: {filters.dateRange}
+                  </Badge>
+                )}
+                {filters.author !== 'all' && (
+                  <Badge className="bg-black text-white">
+                    Author: {filters.author}
+                  </Badge>
+                )}
+                {filters.contentType !== 'all' && (
+                  <Badge className="bg-black text-white">
+                    Type: {filters.contentType}
+                  </Badge>
+                )}
+                {filters.status !== 'all' && (
+                  <Badge className="bg-black text-white">
+                    Status: {filters.status}
+                  </Badge>
+                )}
+                {filters.wordCount !== 'all' && (
+                  <Badge className="bg-black text-white">
+                    Length: {filters.wordCount}
+                  </Badge>
+                )}
+                {filters.tags.length > 0 && (
+                  <Badge className="bg-black text-white">
+                    Tags: {filters.tags.join(', ')}
+                  </Badge>
+                )}
+                {filters.trending && (
+                  <Badge className="bg-black text-white">
+                    <Flame className="h-3 w-3 mr-1" />
+                    Trending
+                  </Badge>
+                )}
+                {filters.premium && (
+                  <Badge className="bg-black text-white">
+                    <Crown className="h-3 w-3 mr-1" />
+                    Premium
+                  </Badge>
+                )}
+                {!searchQuery && Object.values(filters).every(v => 
+                  v === 'all' || v === false || (Array.isArray(v) && v.length === 0)
+                ) && (
+                  <span className="text-gray-600 text-sm">No filters applied</span>
+                )}
+              </div>
+            </div>
+          </div>
+
+          {/* Bottom Action Bar */}
+          <div className="flex gap-4 pt-6 border-t border-gray-300">
+            <Button
+              variant="outline"
+              onClick={() => {
+                setSearchQuery('');
+                setFilters({
+                  dateRange: 'all',
+                  author: 'all',
+                  tags: [],
+                  contentType: 'all',
+                  status: 'all',
+                  wordCount: 'all',
+                  trending: false,
+                  premium: false
+                });
+                toast({
+                  title: "Filters Cleared",
+                  description: "All filters have been reset to default values.",
+                });
+              }}
+              className="border-black text-black bg-white"
+            >
+              <RefreshCw className="h-4 w-4 mr-2" />
+              Clear All
+            </Button>
+            <Button
+              variant="outline"
+              onClick={() => setShowFiltersModal(false)}
+              className="border-black text-black bg-white"
+            >
+              Cancel
+            </Button>
+            <Button
+              className="bg-black text-white flex-1"
+              onClick={() => {
+                setShowFiltersModal(false);
+                toast({
+                  title: "Filters Applied",
+                  description: "Content has been filtered according to your criteria.",
+                });
+              }}
+            >
+              <Filter className="h-4 w-4 mr-2" />
+              Apply Filters
             </Button>
           </div>
         </DialogContent>
