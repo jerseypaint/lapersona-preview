@@ -1767,63 +1767,63 @@ export default function WholesaleOrdering() {
           {/* Trading Marketplace Tab */}
           <TabsContent value="trading" className="space-y-6">
             {/* Trading Header with Stats */}
-            <Card className="bg-gradient-to-r from-purple-900/30 to-pink-900/30 border-purple-500/30">
+            <Card className="bg-white border-gray-200 shadow-sm">
               <CardHeader>
-                <CardTitle className="text-white flex items-center">
-                  <Handshake className="h-6 w-6 mr-3 text-purple-400" />
+                <CardTitle className="text-black flex items-center">
+                  <Handshake className="h-6 w-6 mr-3 text-black" />
                   Verified Wholesale Trading Marketplace
-                  <Badge className="ml-3 bg-purple-500/20 text-purple-400">
+                  <Badge className="ml-3 bg-gray-100 text-black border border-gray-200">
                     <Shield className="h-3 w-3 mr-1" />
                     Verified Only
                   </Badge>
                 </CardTitle>
-                <CardDescription className="text-gray-300">
+                <CardDescription className="text-gray-600">
                   Trade sold out and backordered wholesale orders with verified retail stores and premium users
                 </CardDescription>
               </CardHeader>
               <CardContent>
                 <div className="grid grid-cols-1 md:grid-cols-4 gap-4 mb-6">
-                  <div className="bg-gray-800/50 rounded-lg p-4">
+                  <div className="bg-gray-50 rounded-lg p-4 border border-gray-200">
                     <div className="flex items-center gap-3">
-                      <div className="p-2 bg-green-600 rounded-lg">
+                      <div className="p-2 bg-black rounded-lg">
                         <TrendingUp className="h-5 w-5 text-white" />
                       </div>
                       <div>
-                        <p className="text-2xl font-bold text-green-400">{tradeOffers.length}</p>
-                        <p className="text-gray-400 text-sm">Active Offers</p>
+                        <p className="text-2xl font-bold text-black">{tradeOffers.length}</p>
+                        <p className="text-gray-600 text-sm">Active Offers</p>
                       </div>
                     </div>
                   </div>
-                  <div className="bg-gray-800/50 rounded-lg p-4">
+                  <div className="bg-gray-50 rounded-lg p-4 border border-gray-200">
                     <div className="flex items-center gap-3">
-                      <div className="p-2 bg-blue-600 rounded-lg">
+                      <div className="p-2 bg-black rounded-lg">
                         <Users className="h-5 w-5 text-white" />
                       </div>
                       <div>
-                        <p className="text-2xl font-bold text-blue-400">{verifiedTraders.length}</p>
-                        <p className="text-gray-400 text-sm">Verified Traders</p>
+                        <p className="text-2xl font-bold text-black">{verifiedTraders.length}</p>
+                        <p className="text-gray-600 text-sm">Verified Traders</p>
                       </div>
                     </div>
                   </div>
-                  <div className="bg-gray-800/50 rounded-lg p-4">
+                  <div className="bg-gray-50 rounded-lg p-4 border border-gray-200">
                     <div className="flex items-center gap-3">
-                      <div className="p-2 bg-purple-600 rounded-lg">
+                      <div className="p-2 bg-black rounded-lg">
                         <DollarSign className="h-5 w-5 text-white" />
                       </div>
                       <div>
-                        <p className="text-2xl font-bold text-purple-400">$2.4M</p>
-                        <p className="text-gray-400 text-sm">Total Trade Volume</p>
+                        <p className="text-2xl font-bold text-black">$2.4M</p>
+                        <p className="text-gray-600 text-sm">Total Trade Volume</p>
                       </div>
                     </div>
                   </div>
-                  <div className="bg-gray-800/50 rounded-lg p-4">
+                  <div className="bg-gray-50 rounded-lg p-4 border border-gray-200">
                     <div className="flex items-center gap-3">
-                      <div className="p-2 bg-yellow-600 rounded-lg">
+                      <div className="p-2 bg-black rounded-lg">
                         <Clock className="h-5 w-5 text-white" />
                       </div>
                       <div>
-                        <p className="text-2xl font-bold text-yellow-400">4.2h</p>
-                        <p className="text-gray-400 text-sm">Avg Response Time</p>
+                        <p className="text-2xl font-bold text-black">4.2h</p>
+                        <p className="text-gray-600 text-sm">Avg Response Time</p>
                       </div>
                     </div>
                   </div>
@@ -1832,17 +1832,17 @@ export default function WholesaleOrdering() {
                 {/* Quick Actions */}
                 <div className="flex gap-4">
                   <Button 
-                    className="bg-purple-600 hover:bg-purple-700"
+                    className="bg-black hover:bg-gray-800 text-white"
                     onClick={handleCreateTradeOffer}
                   >
                     <Plus className="h-4 w-4 mr-2" />
                     Create Trade Offer
                   </Button>
-                  <Button variant="outline" className="border-gray-600">
+                  <Button variant="outline" className="border-gray-300 text-black hover:bg-gray-50">
                     <Search className="h-4 w-4 mr-2" />
                     Browse Requests
                   </Button>
-                  <Button variant="outline" className="border-gray-600">
+                  <Button variant="outline" className="border-gray-300 text-black hover:bg-gray-50">
                     <Bell className="h-4 w-4 mr-2" />
                     Trade Alerts
                   </Button>
@@ -1851,7 +1851,7 @@ export default function WholesaleOrdering() {
             </Card>
 
             {/* Search and Filters */}
-            <Card className="bg-gray-900/50 border-gray-800">
+            <Card className="bg-white border-gray-200 shadow-sm">
               <CardContent className="p-6">
                 <div className="flex items-center gap-4 mb-4">
                   <div className="relative flex-1">
@@ -1860,14 +1860,14 @@ export default function WholesaleOrdering() {
                       placeholder="Search by brand, product, or trader..."
                       value={tradeSearchTerm}
                       onChange={(e) => setTradeSearchTerm(e.target.value)}
-                      className="pl-10 bg-gray-800 border-gray-700 text-white"
+                      className="pl-10 bg-white border-gray-300 text-black"
                     />
                   </div>
                   <Select value={tradeFilter} onValueChange={setTradeFilter}>
-                    <SelectTrigger className="w-48 bg-gray-800 border-gray-700">
+                    <SelectTrigger className="w-48 bg-white border-gray-300">
                       <SelectValue placeholder="Filter offers" />
                     </SelectTrigger>
-                    <SelectContent className="bg-gray-800 border-gray-700">
+                    <SelectContent className="bg-white border-gray-300">
                       <SelectItem value="all">All Offers</SelectItem>
                       <SelectItem value="sold_out">Sold Out</SelectItem>
                       <SelectItem value="backordered">Backordered</SelectItem>
@@ -1877,10 +1877,10 @@ export default function WholesaleOrdering() {
                     </SelectContent>
                   </Select>
                   <Select value={tradeSortBy} onValueChange={setTradeSortBy}>
-                    <SelectTrigger className="w-48 bg-gray-800 border-gray-700">
+                    <SelectTrigger className="w-48 bg-white border-gray-300">
                       <SelectValue placeholder="Sort by" />
                     </SelectTrigger>
-                    <SelectContent className="bg-gray-800 border-gray-700">
+                    <SelectContent className="bg-white border-gray-300">
                       <SelectItem value="newest">Newest First</SelectItem>
                       <SelectItem value="price_low">Price: Low to High</SelectItem>
                       <SelectItem value="price_high">Price: High to Low</SelectItem>
@@ -1896,7 +1896,7 @@ export default function WholesaleOrdering() {
             {/* Trade Offers Grid */}
             <div className="grid grid-cols-1 lg:grid-cols-2 xl:grid-cols-3 gap-6">
               {tradeOffers.map((offer) => (
-                <Card key={offer.id} className="bg-gray-800/50 border-gray-700 hover:border-purple-500/50 transition-all duration-300 cursor-pointer group">
+                <Card key={offer.id} className="bg-white border-gray-200 hover:border-black/50 transition-all duration-300 cursor-pointer group shadow-sm">
                   <CardContent className="p-6">
                     {/* Offer Header */}
                     <div className="flex items-start justify-between mb-4">
@@ -1907,25 +1907,25 @@ export default function WholesaleOrdering() {
                         </Avatar>
                         <div>
                           <div className="flex items-center gap-2">
-                            <h4 className="text-white font-semibold text-sm">{offer.offererName}</h4>
+                            <h4 className="text-black font-semibold text-sm">{offer.offererName}</h4>
                             {offer.offererVerified && (
-                              <Shield className="h-3 w-3 text-green-400" />
+                              <Shield className="h-3 w-3 text-green-600" />
                             )}
                           </div>
-                          <p className="text-gray-400 text-xs">{offer.offererType === 'retail_store' ? 'Retail Store' : 'Verified User'}</p>
+                          <p className="text-gray-600 text-xs">{offer.offererType === 'retail_store' ? 'Retail Store' : 'Verified User'}</p>
                         </div>
                       </div>
                       <div className="flex flex-col items-end gap-1">
                         <Badge className={`text-xs ${
-                          offer.reason === 'sold_out' ? 'bg-red-500/20 text-red-400' :
-                          offer.reason === 'backordered' ? 'bg-orange-500/20 text-orange-400' :
-                          offer.reason === 'excess_inventory' ? 'bg-green-500/20 text-green-400' :
-                          'bg-blue-500/20 text-blue-400'
+                          offer.reason === 'sold_out' ? 'bg-red-100 text-red-700' :
+                          offer.reason === 'backordered' ? 'bg-orange-100 text-orange-700' :
+                          offer.reason === 'excess_inventory' ? 'bg-green-100 text-green-700' :
+                          'bg-blue-100 text-blue-700'
                         }`}>
                           {offer.reason.replace('_', ' ').toUpperCase()}
                         </Badge>
                         {offer.rushDelivery && (
-                          <Badge className="bg-yellow-500/20 text-yellow-400 text-xs">
+                          <Badge className="bg-yellow-100 text-yellow-700 text-xs">
                             <Zap className="h-2 w-2 mr-1" />
                             RUSH
                           </Badge>
@@ -1941,10 +1941,10 @@ export default function WholesaleOrdering() {
                         className="w-16 h-16 rounded-lg object-cover"
                       />
                       <div className="flex-1">
-                        <h3 className="text-white font-semibold text-sm group-hover:text-purple-400 transition-colors">
+                        <h3 className="text-black font-semibold text-sm group-hover:text-gray-700 transition-colors">
                           {offer.productName}
                         </h3>
-                        <p className="text-gray-400 text-xs">{offer.brandName}</p>
+                        <p className="text-gray-600 text-xs">{offer.brandName}</p>
                         <p className="text-gray-500 text-xs">SKU: {offer.sku}</p>
                       </div>
                     </div>
@@ -1953,14 +1953,14 @@ export default function WholesaleOrdering() {
                     <div className="flex items-center justify-between mb-4">
                       <div>
                         <div className="flex items-center gap-2">
-                          <span className="text-2xl font-bold text-green-400">${offer.offerPrice}</span>
+                          <span className="text-2xl font-bold text-green-600">${offer.offerPrice}</span>
                           <span className="text-gray-400 line-through text-sm">${offer.originalPrice}</span>
                         </div>
-                        <p className="text-green-400 text-xs font-semibold">{offer.discount}% OFF</p>
+                        <p className="text-green-600 text-xs font-semibold">{offer.discount}% OFF</p>
                       </div>
                       <div className="text-right">
-                        <p className="text-white font-semibold">{offer.quantity} units</p>
-                        <p className="text-gray-400 text-xs">Available</p>
+                        <p className="text-black font-semibold">{offer.quantity} units</p>
+                        <p className="text-gray-600 text-xs">Available</p>
                       </div>
                     </div>
 
@@ -1971,31 +1971,31 @@ export default function WholesaleOrdering() {
                           {[...Array(5)].map((_, i) => (
                             <Star 
                               key={i} 
-                              className={`h-3 w-3 ${i < Math.floor(offer.offererRating) ? 'text-yellow-400 fill-current' : 'text-gray-600'}`} 
+                              className={`h-3 w-3 ${i < Math.floor(offer.offererRating) ? 'text-yellow-500 fill-current' : 'text-gray-300'}`} 
                             />
                           ))}
                         </div>
-                        <span className="text-gray-400 text-xs">{offer.offererRating}</span>
+                        <span className="text-gray-600 text-xs">{offer.offererRating}</span>
                       </div>
                       <div className="flex items-center gap-1">
-                        <Gauge className="h-3 w-3 text-blue-400" />
-                        <span className="text-blue-400 text-xs font-semibold">{offer.tradeScore}</span>
+                        <Gauge className="h-3 w-3 text-black" />
+                        <span className="text-black text-xs font-semibold">{offer.tradeScore}</span>
                       </div>
                     </div>
 
                     {/* Description */}
-                    <p className="text-gray-300 text-xs mb-4 line-clamp-2">{offer.description}</p>
+                    <p className="text-gray-600 text-xs mb-4 line-clamp-2">{offer.description}</p>
 
                     {/* Location & Expiry */}
                     <div className="space-y-2 mb-4">
                       <div className="flex items-center justify-between text-xs">
                         <div className="flex items-center gap-1">
                           <MapPin className="h-3 w-3 text-gray-400" />
-                          <span className="text-gray-400">{offer.location}</span>
+                          <span className="text-gray-600">{offer.location}</span>
                         </div>
                         <div className="flex items-center gap-1">
                           <Clock className="h-3 w-3 text-gray-400" />
-                          <span className="text-gray-400">Expires {new Date(offer.expiresAt).toLocaleDateString()}</span>
+                          <span className="text-gray-600">Expires {new Date(offer.expiresAt).toLocaleDateString()}</span>
                         </div>
                       </div>
                     </div>
@@ -2003,7 +2003,7 @@ export default function WholesaleOrdering() {
                     {/* Action Buttons */}
                     <div className="flex gap-2">
                       <Button 
-                        className="flex-1 bg-purple-600 hover:bg-purple-700 text-xs"
+                        className="flex-1 bg-black hover:bg-gray-800 text-white text-xs"
                         onClick={() => handleViewTradeOffer(offer)}
                       >
                         <Eye className="h-3 w-3 mr-1" />
@@ -2012,7 +2012,7 @@ export default function WholesaleOrdering() {
                       <Button 
                         size="sm" 
                         variant="outline" 
-                        className="border-gray-600 text-xs"
+                        className="border-gray-300 text-black hover:bg-gray-50 text-xs"
                         onClick={() => handleMessageTrader(offer.offererId)}
                       >
                         <Mail className="h-3 w-3" />
@@ -2020,7 +2020,7 @@ export default function WholesaleOrdering() {
                       <Button 
                         size="sm" 
                         variant="outline" 
-                        className="border-gray-600 text-xs"
+                        className="border-gray-300 text-black hover:bg-gray-50 text-xs"
                       >
                         <Heart className="h-3 w-3" />
                       </Button>
@@ -2031,17 +2031,17 @@ export default function WholesaleOrdering() {
             </div>
 
             {/* Verified Traders Section */}
-            <Card className="bg-gray-900/50 border-gray-800">
+            <Card className="bg-white border-gray-200 shadow-sm">
               <CardHeader>
-                <CardTitle className="text-white flex items-center">
-                  <Users className="h-5 w-5 mr-2 text-blue-400" />
+                <CardTitle className="text-black flex items-center">
+                  <Users className="h-5 w-5 mr-2 text-black" />
                   Top Verified Traders
                 </CardTitle>
               </CardHeader>
               <CardContent>
                 <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
                   {verifiedTraders.map((trader) => (
-                    <Card key={trader.id} className="bg-gray-800/50 border-gray-700 hover:border-blue-500/50 transition-all duration-300">
+                    <Card key={trader.id} className="bg-gray-50 border-gray-200 hover:border-black/50 transition-all duration-300">
                       <CardContent className="p-4">
                         <div className="flex items-center gap-3 mb-3">
                           <Avatar className="h-12 w-12">
@@ -2050,45 +2050,45 @@ export default function WholesaleOrdering() {
                           </Avatar>
                           <div className="flex-1">
                             <div className="flex items-center gap-2">
-                              <h4 className="text-white font-semibold text-sm">{trader.name}</h4>
+                              <h4 className="text-black font-semibold text-sm">{trader.name}</h4>
                               <Badge className={`text-xs ${
-                                trader.verificationLevel === 'elite' ? 'bg-purple-500/20 text-purple-400' :
-                                trader.verificationLevel === 'premium' ? 'bg-blue-500/20 text-blue-400' :
-                                'bg-green-500/20 text-green-400'
+                                trader.verificationLevel === 'elite' ? 'bg-purple-100 text-purple-700' :
+                                trader.verificationLevel === 'premium' ? 'bg-blue-100 text-blue-700' :
+                                'bg-green-100 text-green-700'
                               }`}>
                                 {trader.verificationLevel.toUpperCase()}
                               </Badge>
                             </div>
-                            <p className="text-gray-400 text-xs">{trader.type === 'retail_store' ? 'Retail Store' : 'Verified User'}</p>
+                            <p className="text-gray-600 text-xs">{trader.type === 'retail_store' ? 'Retail Store' : 'Verified User'}</p>
                           </div>
                         </div>
 
                         <div className="space-y-2 text-xs">
                           <div className="flex justify-between">
-                            <span className="text-gray-400">Rating</span>
+                            <span className="text-gray-600">Rating</span>
                             <div className="flex items-center gap-1">
-                              <Star className="h-3 w-3 text-yellow-400 fill-current" />
-                              <span className="text-white">{trader.rating}</span>
+                              <Star className="h-3 w-3 text-yellow-500 fill-current" />
+                              <span className="text-black">{trader.rating}</span>
                             </div>
                           </div>
                           <div className="flex justify-between">
-                            <span className="text-gray-400">Completed Trades</span>
-                            <span className="text-white">{trader.completedTrades}</span>
+                            <span className="text-gray-600">Completed Trades</span>
+                            <span className="text-black">{trader.completedTrades}</span>
                           </div>
                           <div className="flex justify-between">
-                            <span className="text-gray-400">Success Rate</span>
-                            <span className="text-green-400">{trader.successRate}%</span>
+                            <span className="text-gray-600">Success Rate</span>
+                            <span className="text-green-600">{trader.successRate}%</span>
                           </div>
                           <div className="flex justify-between">
-                            <span className="text-gray-400">Response Time</span>
-                            <span className="text-blue-400">{trader.responseTime}</span>
+                            <span className="text-gray-600">Response Time</span>
+                            <span className="text-black">{trader.responseTime}</span>
                           </div>
                         </div>
 
                         <div className="mt-3">
                           <div className="flex flex-wrap gap-1 mb-3">
                             {trader.badges.slice(0, 2).map((badge, index) => (
-                              <Badge key={index} className="bg-yellow-500/20 text-yellow-400 text-xs">
+                              <Badge key={index} className="bg-yellow-100 text-yellow-700 text-xs">
                                 {badge}
                               </Badge>
                             ))}
@@ -2096,7 +2096,7 @@ export default function WholesaleOrdering() {
                           <Button 
                             size="sm" 
                             variant="outline" 
-                            className="w-full border-gray-600 text-xs"
+                            className="w-full border-gray-300 text-black hover:bg-gray-50 text-xs"
                           >
                             View Profile
                           </Button>
