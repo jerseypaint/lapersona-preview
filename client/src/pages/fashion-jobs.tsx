@@ -79,6 +79,8 @@ export default function FashionJobs() {
   const [selectedJob, setSelectedJob] = useState<FashionJob | null>(null);
   const [showApplicationModal, setShowApplicationModal] = useState(false);
   const [showJobDetailsModal, setShowJobDetailsModal] = useState(false);
+  const [showCompanyJobsModal, setShowCompanyJobsModal] = useState(false);
+  const [selectedCompany, setSelectedCompany] = useState<any>(null);
   const [applicationMethod, setApplicationMethod] = useState('portfolio');
   const [searchTerm, setSearchTerm] = useState('');
   const [filterCategory, setFilterCategory] = useState('all');
@@ -332,6 +334,11 @@ export default function FashionJobs() {
       title: savedJobs.includes(jobId) ? "Job Removed" : "Job Saved",
       description: savedJobs.includes(jobId) ? "Removed from saved jobs" : "Added to your saved jobs",
     });
+  };
+
+  const handleViewCompanyJobs = (company: any) => {
+    setSelectedCompany(company);
+    setShowCompanyJobsModal(true);
   };
 
   const filteredJobs = fashionJobs.filter(job => {
@@ -889,7 +896,11 @@ export default function FashionJobs() {
                     </div>
 
                     <div className="flex gap-3 mt-4">
-                      <Button size="sm" className="flex-1 bg-black text-white">
+                      <Button 
+                        size="sm" 
+                        className="flex-1 bg-black text-white"
+                        onClick={() => handleViewCompanyJobs(company)}
+                      >
                         View Jobs
                       </Button>
                       <Button size="sm" variant="outline" className="border-black text-black bg-white">
@@ -1639,6 +1650,388 @@ export default function FashionJobs() {
                 >
                   <Send className="h-4 w-4 mr-2" />
                   Apply Now
+                </Button>
+              </div>
+            </div>
+          </DialogContent>
+        </Dialog>
+      )}
+
+      {/* Company Jobs Modal */}
+      {showCompanyJobsModal && selectedCompany && (
+        <Dialog open={showCompanyJobsModal} onOpenChange={setShowCompanyJobsModal}>
+          <DialogContent className="bg-white border-black max-w-7xl max-h-[90vh] overflow-y-auto">
+            <DialogHeader>
+              <DialogTitle className="text-black flex items-center text-3xl">
+                <Building className="h-8 w-8 mr-3 text-black" />
+                {selectedCompany.name} - All Open Positions
+              </DialogTitle>
+              <DialogDescription className="text-gray-600 text-lg">
+                <div className="flex items-center gap-6 mt-3">
+                  <div className="flex items-center gap-2">
+                    <Building className="h-4 w-4" />
+                    {selectedCompany.industry} Industry
+                  </div>
+                  <div className="flex items-center gap-2">
+                    <Users className="h-4 w-4" />
+                    {selectedCompany.jobs} Open Positions
+                  </div>
+                  <div className="flex items-center gap-2">
+                    <Star className="h-4 w-4 text-black fill-current" />
+                    {selectedCompany.rating} Company Rating
+                  </div>
+                  <Badge className="bg-gray-100 text-black border border-gray-300">
+                    {selectedCompany.tier} Partner
+                  </Badge>
+                </div>
+              </DialogDescription>
+            </DialogHeader>
+            
+            <div className="space-y-8 py-6">
+              {/* Company Overview Cards */}
+              <div className="grid grid-cols-2 md:grid-cols-4 gap-4">
+                <div className="bg-gray-50 p-4 rounded-lg border border-gray-300 text-center">
+                  <Briefcase className="h-6 w-6 text-black mx-auto mb-2" />
+                  <div className="text-2xl font-bold text-black">{selectedCompany.jobs}</div>
+                  <div className="text-sm text-gray-600">Open Positions</div>
+                  <div className="text-xs text-gray-500 mt-1">Across all departments</div>
+                </div>
+                <div className="bg-gray-50 p-4 rounded-lg border border-gray-300 text-center">
+                  <Clock className="h-6 w-6 text-black mx-auto mb-2" />
+                  <div className="text-2xl font-bold text-black">{Math.floor(Math.random() * 30) + 60}%</div>
+                  <div className="text-sm text-gray-600">Response Rate</div>
+                  <div className="text-xs text-gray-500 mt-1">Average hiring time</div>
+                </div>
+                <div className="bg-gray-50 p-4 rounded-lg border border-gray-300 text-center">
+                  <TrendingUp className="h-6 w-6 text-black mx-auto mb-2" />
+                  <div className="text-2xl font-bold text-black">{Math.floor(Math.random() * 40) + 60}%</div>
+                  <div className="text-sm text-gray-600">Growth Rate</div>
+                  <div className="text-xs text-gray-500 mt-1">Year over year</div>
+                </div>
+                <div className="bg-gray-50 p-4 rounded-lg border border-gray-300 text-center">
+                  <Globe className="h-6 w-6 text-black mx-auto mb-2" />
+                  <div className="text-2xl font-bold text-black">{Math.floor(Math.random() * 20) + 15}</div>
+                  <div className="text-sm text-gray-600">Locations</div>
+                  <div className="text-xs text-gray-500 mt-1">Global presence</div>
+                </div>
+              </div>
+
+              {/* Company Information */}
+              <div className="grid grid-cols-1 lg:grid-cols-3 gap-8">
+                {/* Company Details */}
+                <div className="lg:col-span-1 space-y-6">
+                  <div className="bg-white p-6 rounded-lg border border-black">
+                    <h3 className="text-xl font-bold text-black mb-4 flex items-center">
+                      <Building className="h-5 w-5 mr-2" />
+                      Company Information
+                    </h3>
+                    <div className="space-y-4">
+                      <div className="flex items-center gap-3">
+                        <div className="w-16 h-16 rounded-xl bg-black flex items-center justify-center text-white font-bold text-2xl">
+                          {selectedCompany.logo}
+                        </div>
+                        <div>
+                          <h4 className="text-black font-semibold text-lg">{selectedCompany.name}</h4>
+                          <p className="text-gray-600">{selectedCompany.industry}</p>
+                        </div>
+                      </div>
+                      <div className="space-y-3 text-sm">
+                        <div className="flex justify-between">
+                          <span className="text-gray-600">Company Size</span>
+                          <span className="text-black font-medium">{Math.floor(Math.random() * 50) + 10}K+ employees</span>
+                        </div>
+                        <div className="flex justify-between">
+                          <span className="text-gray-600">Founded</span>
+                          <span className="text-black font-medium">{Math.floor(Math.random() * 50) + 1970}</span>
+                        </div>
+                        <div className="flex justify-between">
+                          <span className="text-gray-600">Headquarters</span>
+                          <span className="text-black font-medium">
+                            {selectedCompany.name === 'LAPERSONA' ? 'San Francisco, CA' :
+                             selectedCompany.name === 'Meta' ? 'Menlo Park, CA' :
+                             selectedCompany.name === 'Nike' ? 'Portland, OR' :
+                             selectedCompany.name === 'LVMH' ? 'Paris, France' :
+                             selectedCompany.name === 'Patagonia' ? 'Ventura, CA' : 'Los Angeles, CA'}
+                          </span>
+                        </div>
+                        <div className="flex justify-between">
+                          <span className="text-gray-600">Valuation</span>
+                          <span className="text-black font-medium">${Math.floor(Math.random() * 100) + 10}B</span>
+                        </div>
+                      </div>
+                    </div>
+                  </div>
+
+                  {/* Company Culture */}
+                  <div className="bg-white p-6 rounded-lg border border-black">
+                    <h3 className="text-xl font-bold text-black mb-4 flex items-center">
+                      <Heart className="h-5 w-5 mr-2" />
+                      Company Culture
+                    </h3>
+                    <div className="space-y-3">
+                      {[
+                        'Innovation-first mindset',
+                        'Collaborative team environment', 
+                        'Work-life balance priority',
+                        'Continuous learning culture',
+                        'Diversity & inclusion focus'
+                      ].map((value, index) => (
+                        <div key={index} className="flex items-center gap-2">
+                          <CheckCircle className="h-4 w-4 text-black flex-shrink-0" />
+                          <span className="text-gray-600 text-sm">{value}</span>
+                        </div>
+                      ))}
+                    </div>
+                  </div>
+
+                  {/* Benefits Overview */}
+                  <div className="bg-white p-6 rounded-lg border border-black">
+                    <h3 className="text-xl font-bold text-black mb-4 flex items-center">
+                      <Gift className="h-5 w-5 mr-2" />
+                      Employee Benefits
+                    </h3>
+                    <div className="grid grid-cols-2 gap-3">
+                      {[
+                        { icon: Shield, text: 'Health Insurance' },
+                        { icon: Calendar, text: 'Flexible PTO' },
+                        { icon: Wallet, text: 'Stock Options' },
+                        { icon: Brain, text: 'Learning Budget' },
+                        { icon: Home, text: 'Remote Work' },
+                        { icon: Gift, text: 'Product Perks' }
+                      ].map((benefit, index) => (
+                        <div key={index} className="flex items-center gap-2">
+                          <benefit.icon className="h-4 w-4 text-black" />
+                          <span className="text-gray-600 text-xs">{benefit.text}</span>
+                        </div>
+                      ))}
+                    </div>
+                  </div>
+                </div>
+
+                {/* Job Listings */}
+                <div className="lg:col-span-2 space-y-6">
+                  <div className="bg-white p-6 rounded-lg border border-black">
+                    <div className="flex items-center justify-between mb-6">
+                      <h3 className="text-xl font-bold text-black flex items-center">
+                        <Briefcase className="h-5 w-5 mr-2" />
+                        Open Positions ({selectedCompany.jobs})
+                      </h3>
+                      <div className="flex gap-2">
+                        <Button size="sm" variant="outline" className="border-black text-black bg-white">
+                          <Filter className="h-4 w-4 mr-2" />
+                          Filter
+                        </Button>
+                        <Button size="sm" variant="outline" className="border-black text-black bg-white">
+                          <Search className="h-4 w-4 mr-2" />
+                          Search
+                        </Button>
+                      </div>
+                    </div>
+                    
+                    <div className="space-y-4">
+                      {fashionJobs
+                        .filter(job => job.company.includes(selectedCompany.name.split(' ')[0]) || 
+                                      (selectedCompany.name === 'LAPERSONA' && job.company.includes('LAPERSONA')) ||
+                                      (selectedCompany.name === 'Meta' && job.company.includes('Meta')) ||
+                                      (selectedCompany.name === 'Nike' && job.company.includes('Nike')) ||
+                                      (selectedCompany.name === 'LVMH' && job.company.includes('LVMH')) ||
+                                      (selectedCompany.name === 'Patagonia' && job.company.includes('Patagonia')) ||
+                                      (selectedCompany.name === 'Revolve' && job.company.includes('Revolve'))
+                        ).concat(
+                          // Add some additional mock jobs for the selected company
+                          Array.from({ length: Math.max(0, selectedCompany.jobs - 2) }, (_, i) => ({
+                            id: `company-${selectedCompany.name}-${i + 10}`,
+                            title: [
+                              'Creative Director', 'Brand Manager', 'Product Designer', 
+                              'Marketing Specialist', 'Data Analyst', 'Operations Manager',
+                              'UX Designer', 'Content Creator', 'Social Media Manager',
+                              'Fashion Stylist', 'Supply Chain Analyst', 'Business Developer'
+                            ][i % 12],
+                            company: selectedCompany.name,
+                            location: ['Remote', 'New York, NY', 'Los Angeles, CA', 'San Francisco, CA'][i % 4],
+                            type: ['full-time', 'part-time', 'contract', 'freelance'][i % 4] as any,
+                            salary: `$${60 + (i * 10)},000 - $${90 + (i * 15)},000`,
+                            postedTime: ['1 hour ago', '3 hours ago', '1 day ago', '2 days ago'][i % 4],
+                            description: `Join our innovative team and contribute to groundbreaking projects in the fashion industry.`,
+                            requirements: ['Experience required', 'Portfolio needed', 'Team collaboration'],
+                            benefits: ['Health insurance', 'Flexible schedule', 'Stock options'],
+                            category: 'design',
+                            level: ['entry', 'mid', 'senior'][i % 3] as any,
+                            remote: i % 2 === 0,
+                            urgent: i % 5 === 0,
+                            verified: true,
+                            logo: selectedCompany.logo,
+                            applicationMethod: 'portfolio' as any,
+                            views: Math.floor(Math.random() * 3000) + 500,
+                            applicants: Math.floor(Math.random() * 100) + 10,
+                            tags: ['Fashion', 'Creative', 'Innovation'],
+                            featured: i % 3 === 0,
+                            salaryRange: { min: 60000 + (i * 10000), max: 90000 + (i * 15000) },
+                            companySize: '1,000+',
+                            industry: selectedCompany.industry,
+                            workEnvironment: 'Hybrid',
+                            careerGrowth: 'Good',
+                            experienceLevel: '2+ years',
+                            skills: ['Innovation', 'Collaboration', 'Communication'],
+                            perks: ['Flexible work', 'Learning budget', 'Health benefits'],
+                            companyRating: selectedCompany.rating,
+                            jobScore: 80 + i,
+                            matchScore: 70 + (i * 2)
+                          }))
+                        ).slice(0, selectedCompany.jobs).map((job, index) => (
+                          <div key={job.id || index} className="bg-gray-50 border border-gray-300 rounded-lg p-6">
+                            <div className="flex items-start justify-between mb-4">
+                              <div className="flex-1">
+                                <div className="flex items-center gap-3 mb-2">
+                                  <h4 className="text-black font-semibold text-lg">{job.title}</h4>
+                                  {job.urgent && (
+                                    <Badge className="bg-red-100 text-red-800 border border-red-300 text-xs">
+                                      URGENT
+                                    </Badge>
+                                  )}
+                                  {job.featured && (
+                                    <Badge className="bg-black text-white text-xs">
+                                      FEATURED
+                                    </Badge>
+                                  )}
+                                </div>
+                                <div className="flex items-center gap-4 text-sm text-gray-600 mb-3">
+                                  <div className="flex items-center gap-1">
+                                    <MapPin className="h-3 w-3" />
+                                    {job.location}
+                                  </div>
+                                  <div className="flex items-center gap-1">
+                                    <Clock className="h-3 w-3" />
+                                    {job.postedTime}
+                                  </div>
+                                  <div className="flex items-center gap-1">
+                                    <DollarSign className="h-3 w-3" />
+                                    {job.salary}
+                                  </div>
+                                  <div className="flex items-center gap-1">
+                                    <Eye className="h-3 w-3" />
+                                    {job.views?.toLocaleString() || '1,234'} views
+                                  </div>
+                                </div>
+                                <p className="text-gray-600 text-sm mb-4 line-clamp-2">
+                                  {job.description}
+                                </p>
+                                <div className="flex items-center gap-2 mb-4">
+                                  {job.tags?.slice(0, 3).map((tag, tagIndex) => (
+                                    <Badge key={tagIndex} className="bg-gray-100 text-black border border-gray-300 text-xs">
+                                      {tag}
+                                    </Badge>
+                                  ))}
+                                </div>
+                              </div>
+                              <div className="text-right">
+                                <div className="text-2xl font-bold text-black mb-1">{job.matchScore || Math.floor(Math.random() * 30) + 70}%</div>
+                                <div className="text-xs text-gray-600">Match Score</div>
+                              </div>
+                            </div>
+                            
+                            <div className="flex gap-3">
+                              <Button 
+                                size="sm" 
+                                variant="outline" 
+                                className="border-black text-black bg-white"
+                                onClick={() => {
+                                  setSelectedJob(job as FashionJob);
+                                  setShowJobDetailsModal(true);
+                                  setShowCompanyJobsModal(false);
+                                }}
+                              >
+                                <Eye className="h-4 w-4 mr-2" />
+                                View Details
+                              </Button>
+                              <Button 
+                                size="sm" 
+                                className="bg-black text-white"
+                                onClick={() => {
+                                  setSelectedJob(job as FashionJob);
+                                  setShowCompanyJobsModal(false);
+                                  handleApply(job as FashionJob);
+                                }}
+                              >
+                                <Send className="h-4 w-4 mr-2" />
+                                Apply Now
+                              </Button>
+                              <Button 
+                                size="sm" 
+                                variant="outline" 
+                                className="border-black text-black bg-white"
+                                onClick={() => handleSaveJob(job.id)}
+                              >
+                                <Bookmark className="h-4 w-4" />
+                              </Button>
+                            </div>
+                          </div>
+                        ))}
+                    </div>
+                  </div>
+
+                  {/* Company Statistics */}
+                  <div className="bg-white p-6 rounded-lg border border-black">
+                    <h3 className="text-xl font-bold text-black mb-4 flex items-center">
+                      <BarChart3 className="h-5 w-5 mr-2" />
+                      Hiring Statistics
+                    </h3>
+                    <div className="grid grid-cols-2 md:grid-cols-4 gap-4">
+                      <div className="text-center">
+                        <div className="text-2xl font-bold text-black">{Math.floor(Math.random() * 500) + 200}</div>
+                        <div className="text-sm text-gray-600">Applications This Month</div>
+                      </div>
+                      <div className="text-center">
+                        <div className="text-2xl font-bold text-black">{Math.floor(Math.random() * 50) + 30}</div>
+                        <div className="text-sm text-gray-600">Interviews Scheduled</div>
+                      </div>
+                      <div className="text-center">
+                        <div className="text-2xl font-bold text-black">{Math.floor(Math.random() * 20) + 10}</div>
+                        <div className="text-sm text-gray-600">Positions Filled</div>
+                      </div>
+                      <div className="text-center">
+                        <div className="text-2xl font-bold text-black">{Math.floor(Math.random() * 30) + 70}%</div>
+                        <div className="text-sm text-gray-600">Offer Acceptance Rate</div>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+              </div>
+
+              {/* Action Buttons */}
+              <div className="flex gap-4 pt-6 border-t border-gray-300">
+                <Button
+                  variant="outline"
+                  onClick={() => setShowCompanyJobsModal(false)}
+                  className="flex-1 border-black text-black bg-white"
+                >
+                  <ArrowRight className="h-4 w-4 mr-2 rotate-180" />
+                  Back to Companies
+                </Button>
+                <Button
+                  variant="outline"
+                  className="border-black text-black bg-white px-6"
+                  onClick={() => {
+                    toast({
+                      title: "Company Followed",
+                      description: `You will now receive updates about new jobs at ${selectedCompany.name}.`,
+                    });
+                  }}
+                >
+                  <Bell className="h-4 w-4 mr-2" />
+                  Follow Company
+                </Button>
+                <Button
+                  className="bg-black text-white px-6"
+                  onClick={() => {
+                    toast({
+                      title: "Job Alert Created",
+                      description: `We'll notify you about new opportunities at ${selectedCompany.name}.`,
+                    });
+                  }}
+                >
+                  <Plus className="h-4 w-4 mr-2" />
+                  Create Job Alert
                 </Button>
               </div>
             </div>
