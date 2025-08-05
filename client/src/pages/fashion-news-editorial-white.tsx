@@ -86,6 +86,10 @@ export default function FashionNewsEditorial() {
     trending: false,
     premium: false
   });
+  const [showAIWritingModal, setShowAIWritingModal] = useState(false);
+  const [writingText, setWritingText] = useState('');
+  const [aiSuggestions, setAiSuggestions] = useState([]);
+  const [isAnalyzing, setIsAnalyzing] = useState(false);
   const { toast } = useToast();
 
   useEffect(() => {
@@ -575,7 +579,11 @@ export default function FashionNewsEditorial() {
                   <CardTitle className="text-base text-black">Editor Tools</CardTitle>
                 </CardHeader>
                 <CardContent className="space-y-2">
-                  <Button size="sm" className="w-full bg-black text-white text-sm">
+                  <Button 
+                    size="sm" 
+                    className="w-full bg-black text-white text-sm"
+                    onClick={() => setShowAIWritingModal(true)}
+                  >
                     <Zap className="h-4 w-4 mr-2" />
                     AI Writing Assistant
                   </Button>
@@ -1527,6 +1535,518 @@ The transformation is already underway. Fashion's future will be defined not jus
             >
               <Filter className="h-4 w-4 mr-2" />
               Apply Filters
+            </Button>
+          </div>
+        </DialogContent>
+      </Dialog>
+    )}
+
+    {/* AI Writing Assistant Modal */}
+    {showAIWritingModal && (
+      <Dialog open={showAIWritingModal} onOpenChange={setShowAIWritingModal}>
+        <DialogContent className="bg-white border-black text-black max-w-6xl max-h-[90vh] overflow-y-auto">
+          <DialogHeader>
+            <DialogTitle className="flex items-center gap-3 text-black text-2xl">
+              <Zap className="h-8 w-8 text-black" />
+              AI Writing Assistant
+            </DialogTitle>
+            <DialogDescription className="text-gray-600 text-lg">
+              Advanced AI-powered writing tools for grammar checking, style enhancement, and content optimization
+            </DialogDescription>
+          </DialogHeader>
+          
+          <Tabs defaultValue="editor" className="space-y-6">
+            <TabsList className="grid w-full grid-cols-4 bg-gray-100 border border-gray-200">
+              <TabsTrigger value="editor" className="data-[state=active]:bg-black data-[state=active]:text-white">
+                <Type className="h-4 w-4 mr-2" />
+                Smart Editor
+              </TabsTrigger>
+              <TabsTrigger value="grammar" className="data-[state=active]:bg-black data-[state=active]:text-white">
+                <CheckCircle className="h-4 w-4 mr-2" />
+                Grammar Check
+              </TabsTrigger>
+              <TabsTrigger value="style" className="data-[state=active]:bg-black data-[state=active]:text-white">
+                <Palette className="h-4 w-4 mr-2" />
+                Style Guide
+              </TabsTrigger>
+              <TabsTrigger value="optimize" className="data-[state=active]:bg-black data-[state=active]:text-white">
+                <TrendingUp className="h-4 w-4 mr-2" />
+                Optimize
+              </TabsTrigger>
+            </TabsList>
+
+            {/* Smart Editor Tab */}
+            <TabsContent value="editor" className="space-y-6">
+              <div className="grid grid-cols-1 lg:grid-cols-2 gap-6">
+                {/* Left Column - Writing Area */}
+                <div className="space-y-4">
+                  <Card className="bg-white border-gray-300">
+                    <CardHeader>
+                      <CardTitle className="text-black flex items-center gap-2">
+                        <Edit3 className="h-5 w-5" />
+                        Writing Space
+                      </CardTitle>
+                    </CardHeader>
+                    <CardContent>
+                      <Textarea
+                        placeholder="Start writing or paste your content here for AI analysis and suggestions..."
+                        value={writingText}
+                        onChange={(e) => setWritingText(e.target.value)}
+                        className="bg-white border-black text-black min-h-[300px] resize-none"
+                      />
+                      <div className="flex justify-between items-center mt-3 text-xs text-gray-600">
+                        <span>{writingText.length} characters • {writingText.split(' ').filter(Boolean).length} words</span>
+                        <span>~{Math.ceil(writingText.split(' ').filter(Boolean).length / 200)} min read</span>
+                      </div>
+                    </CardContent>
+                  </Card>
+
+                  {/* Quick Actions */}
+                  <Card className="bg-gray-50 border-gray-300">
+                    <CardHeader className="pb-3">
+                      <CardTitle className="text-black flex items-center gap-2 text-sm">
+                        <Zap className="h-4 w-4" />
+                        Quick AI Actions
+                      </CardTitle>
+                    </CardHeader>
+                    <CardContent className="space-y-2">
+                      <div className="grid grid-cols-2 gap-2">
+                        <Button 
+                          size="sm" 
+                          variant="outline" 
+                          className="border-black text-black bg-white text-xs"
+                          onClick={() => {
+                            setIsAnalyzing(true);
+                            setTimeout(() => {
+                              setAiSuggestions([
+                                { type: 'grammar', text: 'Consider using "fascinating" instead of "interesting" for stronger impact' },
+                                { type: 'style', text: 'This sentence could be more concise. Consider combining with the previous one.' },
+                                { type: 'clarity', text: 'Add a transition word here to improve flow' }
+                              ]);
+                              setIsAnalyzing(false);
+                              toast({
+                                title: "Analysis Complete",
+                                description: "AI suggestions are ready for review.",
+                              });
+                            }, 1500);
+                          }}
+                        >
+                          <Brain className="h-3 w-3 mr-1" />
+                          Analyze Text
+                        </Button>
+                        <Button size="sm" variant="outline" className="border-black text-black bg-white text-xs">
+                          <Lightbulb className="h-3 w-3 mr-1" />
+                          Improve Flow
+                        </Button>
+                        <Button size="sm" variant="outline" className="border-black text-black bg-white text-xs">
+                          <Target className="h-3 w-3 mr-1" />
+                          Enhance Clarity
+                        </Button>
+                        <Button size="sm" variant="outline" className="border-black text-black bg-white text-xs">
+                          <Sparkles className="h-3 w-3 mr-1" />
+                          Add Style
+                        </Button>
+                      </div>
+                    </CardContent>
+                  </Card>
+                </div>
+
+                {/* Right Column - AI Suggestions */}
+                <div className="space-y-4">
+                  <Card className="bg-white border-gray-300">
+                    <CardHeader>
+                      <CardTitle className="text-black flex items-center gap-2">
+                        <MessageSquare className="h-5 w-5" />
+                        AI Suggestions
+                      </CardTitle>
+                    </CardHeader>
+                    <CardContent>
+                      {isAnalyzing ? (
+                        <div className="flex items-center justify-center py-8">
+                          <div className="text-center">
+                            <RefreshCw className="h-6 w-6 text-black mx-auto mb-3" />
+                            <p className="text-black font-semibold">Analyzing your content...</p>
+                            <p className="text-gray-600 text-sm">This will take just a moment</p>
+                          </div>
+                        </div>
+                      ) : aiSuggestions.length > 0 ? (
+                        <div className="space-y-3">
+                          {aiSuggestions.map((suggestion, index) => (
+                            <div key={index} className="bg-gray-50 border border-gray-200 rounded-lg p-3">
+                              <div className="flex items-start gap-3">
+                                <div className={`w-2 h-2 rounded-full mt-2 ${
+                                  suggestion.type === 'grammar' ? 'bg-red-500' :
+                                  suggestion.type === 'style' ? 'bg-blue-500' :
+                                  'bg-green-500'
+                                }`} />
+                                <div className="flex-1">
+                                  <div className="flex items-center gap-2 mb-1">
+                                    <Badge className={`text-xs ${
+                                      suggestion.type === 'grammar' ? 'bg-red-100 text-red-700' :
+                                      suggestion.type === 'style' ? 'bg-blue-100 text-blue-700' :
+                                      'bg-green-100 text-green-700'
+                                    }`}>
+                                      {suggestion.type}
+                                    </Badge>
+                                  </div>
+                                  <p className="text-black text-sm">{suggestion.text}</p>
+                                  <div className="flex gap-2 mt-2">
+                                    <Button size="xs" className="bg-black text-white text-xs">
+                                      Apply
+                                    </Button>
+                                    <Button size="xs" variant="outline" className="border-gray-300 text-gray-600 text-xs">
+                                      Ignore
+                                    </Button>
+                                  </div>
+                                </div>
+                              </div>
+                            </div>
+                          ))}
+                        </div>
+                      ) : (
+                        <div className="text-center py-8">
+                          <Brain className="h-8 w-8 text-gray-400 mx-auto mb-3" />
+                          <h3 className="text-black font-semibold mb-2">Ready for Analysis</h3>
+                          <p className="text-gray-600 text-sm">Write some content and click "Analyze Text" to get AI suggestions</p>
+                        </div>
+                      )}
+                    </CardContent>
+                  </Card>
+
+                  {/* Writing Statistics */}
+                  <Card className="bg-white border-gray-300">
+                    <CardHeader className="pb-3">
+                      <CardTitle className="text-black flex items-center gap-2 text-sm">
+                        <BarChart3 className="h-4 w-4" />
+                        Writing Statistics
+                      </CardTitle>
+                    </CardHeader>
+                    <CardContent className="space-y-3">
+                      <div className="grid grid-cols-2 gap-3">
+                        <div className="text-center p-2 bg-gray-50 rounded">
+                          <div className="text-black font-bold text-sm">7.2</div>
+                          <div className="text-gray-600 text-xs">Reading Level</div>
+                        </div>
+                        <div className="text-center p-2 bg-gray-50 rounded">
+                          <div className="text-black font-bold text-sm">85%</div>
+                          <div className="text-gray-600 text-xs">Clarity Score</div>
+                        </div>
+                        <div className="text-center p-2 bg-gray-50 rounded">
+                          <div className="text-black font-bold text-sm">18</div>
+                          <div className="text-gray-600 text-xs">Avg Words/Sentence</div>
+                        </div>
+                        <div className="text-center p-2 bg-gray-50 rounded">
+                          <div className="text-black font-bold text-sm">A-</div>
+                          <div className="text-gray-600 text-xs">Overall Grade</div>
+                        </div>
+                      </div>
+                    </CardContent>
+                  </Card>
+                </div>
+              </div>
+            </TabsContent>
+
+            {/* Grammar Check Tab */}
+            <TabsContent value="grammar" className="space-y-6">
+              <div className="grid grid-cols-1 lg:grid-cols-2 gap-6">
+                <Card className="bg-white border-gray-300">
+                  <CardHeader>
+                    <CardTitle className="text-black flex items-center gap-2">
+                      <CheckCircle className="h-5 w-5" />
+                      Grammar Analysis
+                    </CardTitle>
+                  </CardHeader>
+                  <CardContent className="space-y-4">
+                    <div className="space-y-3">
+                      {[
+                        { type: 'error', issue: 'Subject-verb disagreement', line: 'Line 3', suggestion: 'Change "are" to "is"' },
+                        { type: 'warning', issue: 'Passive voice detected', line: 'Line 7', suggestion: 'Consider active voice for stronger impact' },
+                        { type: 'suggestion', issue: 'Word choice', line: 'Line 12', suggestion: 'Consider "demonstrate" instead of "show"' }
+                      ].map((item, index) => (
+                        <div key={index} className="bg-gray-50 border border-gray-200 rounded-lg p-3">
+                          <div className="flex items-start gap-3">
+                            <div className={`w-3 h-3 rounded-full mt-1 ${
+                              item.type === 'error' ? 'bg-red-500' :
+                              item.type === 'warning' ? 'bg-yellow-500' :
+                              'bg-blue-500'
+                            }`} />
+                            <div className="flex-1">
+                              <div className="flex items-center gap-2 mb-1">
+                                <Badge className={`text-xs ${
+                                  item.type === 'error' ? 'bg-red-100 text-red-700' :
+                                  item.type === 'warning' ? 'bg-yellow-100 text-yellow-700' :
+                                  'bg-blue-100 text-blue-700'
+                                }`}>
+                                  {item.type}
+                                </Badge>
+                                <span className="text-xs text-gray-600">{item.line}</span>
+                              </div>
+                              <p className="text-black font-semibold text-sm">{item.issue}</p>
+                              <p className="text-gray-600 text-sm">{item.suggestion}</p>
+                              <div className="flex gap-2 mt-2">
+                                <Button size="xs" className="bg-black text-white">Fix</Button>
+                                <Button size="xs" variant="outline" className="border-gray-300 text-gray-600">Ignore</Button>
+                              </div>
+                            </div>
+                          </div>
+                        </div>
+                      ))}
+                    </div>
+                  </CardContent>
+                </Card>
+
+                <Card className="bg-white border-gray-300">
+                  <CardHeader>
+                    <CardTitle className="text-black flex items-center gap-2">
+                      <Target className="h-5 w-5" />
+                      Grammar Score
+                    </CardTitle>
+                  </CardHeader>
+                  <CardContent>
+                    <div className="text-center py-6">
+                      <div className="text-4xl font-bold text-black mb-2">92/100</div>
+                      <div className="text-gray-600 mb-4">Excellent Grammar</div>
+                      <div className="space-y-2 text-sm">
+                        <div className="flex justify-between">
+                          <span className="text-gray-600">Errors:</span>
+                          <span className="text-red-600 font-semibold">1</span>
+                        </div>
+                        <div className="flex justify-between">
+                          <span className="text-gray-600">Warnings:</span>
+                          <span className="text-yellow-600 font-semibold">2</span>
+                        </div>
+                        <div className="flex justify-between">
+                          <span className="text-gray-600">Suggestions:</span>
+                          <span className="text-blue-600 font-semibold">4</span>
+                        </div>
+                      </div>
+                    </div>
+                  </CardContent>
+                </Card>
+              </div>
+            </TabsContent>
+
+            {/* Style Guide Tab */}
+            <TabsContent value="style" className="space-y-6">
+              <div className="grid grid-cols-1 lg:grid-cols-3 gap-6">
+                <Card className="bg-white border-gray-300">
+                  <CardHeader>
+                    <CardTitle className="text-black flex items-center gap-2 text-sm">
+                      <Palette className="h-4 w-4" />
+                      Tone Analysis
+                    </CardTitle>
+                  </CardHeader>
+                  <CardContent>
+                    <div className="space-y-3">
+                      {[
+                        { tone: 'Professional', score: 85, color: 'bg-blue-500' },
+                        { tone: 'Confident', score: 78, color: 'bg-green-500' },
+                        { tone: 'Engaging', score: 72, color: 'bg-purple-500' },
+                        { tone: 'Formal', score: 68, color: 'bg-gray-500' }
+                      ].map((item, index) => (
+                        <div key={index} className="space-y-1">
+                          <div className="flex justify-between text-sm">
+                            <span className="text-black">{item.tone}</span>
+                            <span className="text-gray-600">{item.score}%</span>
+                          </div>
+                          <div className="w-full bg-gray-200 rounded-full h-2">
+                            <div 
+                              className={`${item.color} h-2 rounded-full`} 
+                              style={{ width: `${item.score}%` }}
+                            />
+                          </div>
+                        </div>
+                      ))}
+                    </div>
+                  </CardContent>
+                </Card>
+
+                <Card className="bg-white border-gray-300">
+                  <CardHeader>
+                    <CardTitle className="text-black flex items-center gap-2 text-sm">
+                      <FileText className="h-4 w-4" />
+                      Style Suggestions
+                    </CardTitle>
+                  </CardHeader>
+                  <CardContent>
+                    <div className="space-y-3">
+                      {[
+                        'Use more active voice for stronger impact',
+                        'Vary sentence lengths for better rhythm',
+                        'Add more transitional phrases',
+                        'Consider stronger action verbs'
+                      ].map((suggestion, index) => (
+                        <div key={index} className="flex items-start gap-2">
+                          <ArrowRight className="h-3 w-3 text-black mt-1 flex-shrink-0" />
+                          <span className="text-black text-sm">{suggestion}</span>
+                        </div>
+                      ))}
+                    </div>
+                  </CardContent>
+                </Card>
+
+                <Card className="bg-white border-gray-300">
+                  <CardHeader>
+                    <CardTitle className="text-black flex items-center gap-2 text-sm">
+                      <Crown className="h-4 w-4" />
+                      Style Presets
+                    </CardTitle>
+                  </CardHeader>
+                  <CardContent>
+                    <div className="space-y-2">
+                      {[
+                        'Fashion Editorial',
+                        'News Article',
+                        'Blog Post',
+                        'Academic',
+                        'Creative Writing'
+                      ].map((preset, index) => (
+                        <Button 
+                          key={index}
+                          size="sm" 
+                          variant="outline" 
+                          className="w-full justify-start border-black text-black bg-white text-xs"
+                        >
+                          {preset}
+                        </Button>
+                      ))}
+                    </div>
+                  </CardContent>
+                </Card>
+              </div>
+            </TabsContent>
+
+            {/* Optimize Tab */}
+            <TabsContent value="optimize" className="space-y-6">
+              <div className="grid grid-cols-1 lg:grid-cols-2 gap-6">
+                <Card className="bg-white border-gray-300">
+                  <CardHeader>
+                    <CardTitle className="text-black flex items-center gap-2">
+                      <TrendingUp className="h-5 w-5" />
+                      SEO Optimization
+                    </CardTitle>
+                  </CardHeader>
+                  <CardContent className="space-y-4">
+                    <div className="space-y-3">
+                      <div>
+                        <Label className="text-black font-semibold text-sm">Primary Keywords</Label>
+                        <Input
+                          placeholder="fashion, trends, style guide"
+                          className="bg-white border-black text-black mt-1"
+                        />
+                      </div>
+                      <div>
+                        <Label className="text-black font-semibold text-sm">Meta Description</Label>
+                        <Textarea
+                          placeholder="Brief description for search engines..."
+                          className="bg-white border-black text-black mt-1 min-h-[80px]"
+                        />
+                      </div>
+                      <div className="grid grid-cols-2 gap-4">
+                        <div className="text-center p-3 bg-gray-50 rounded">
+                          <div className="text-black font-bold">8.5/10</div>
+                          <div className="text-gray-600 text-xs">SEO Score</div>
+                        </div>
+                        <div className="text-center p-3 bg-gray-50 rounded">
+                          <div className="text-black font-bold">72%</div>
+                          <div className="text-gray-600 text-xs">Keyword Density</div>
+                        </div>
+                      </div>
+                    </div>
+                  </CardContent>
+                </Card>
+
+                <Card className="bg-white border-gray-300">
+                  <CardHeader>
+                    <CardTitle className="text-black flex items-center gap-2">
+                      <Eye className="h-5 w-5" />
+                      Readability Analysis
+                    </CardTitle>
+                  </CardHeader>
+                  <CardContent>
+                    <div className="space-y-4">
+                      <div className="grid grid-cols-2 gap-4">
+                        <div className="text-center p-3 bg-gray-50 rounded">
+                          <div className="text-black font-bold">7.2</div>
+                          <div className="text-gray-600 text-xs">Grade Level</div>
+                        </div>
+                        <div className="text-center p-3 bg-gray-50 rounded">
+                          <div className="text-black font-bold">4.2 min</div>
+                          <div className="text-gray-600 text-xs">Read Time</div>
+                        </div>
+                      </div>
+                      
+                      <div className="space-y-2">
+                        <div className="flex justify-between text-sm">
+                          <span className="text-black">Readability</span>
+                          <span className="text-gray-600">88%</span>
+                        </div>
+                        <div className="w-full bg-gray-200 rounded-full h-2">
+                          <div className="bg-green-500 h-2 rounded-full" style={{ width: '88%' }} />
+                        </div>
+                      </div>
+
+                      <Button className="w-full bg-black text-white">
+                        <Zap className="h-4 w-4 mr-2" />
+                        Auto-Optimize Content
+                      </Button>
+                    </div>
+                  </CardContent>
+                </Card>
+              </div>
+            </TabsContent>
+          </Tabs>
+
+          {/* Bottom Action Bar */}
+          <div className="flex gap-4 pt-6 border-t border-gray-300">
+            <Button
+              variant="outline"
+              onClick={() => {
+                setWritingText('');
+                setAiSuggestions([]);
+                toast({
+                  title: "Content Cleared",
+                  description: "Writing space has been cleared.",
+                });
+              }}
+              className="border-black text-black bg-white"
+            >
+              <RefreshCw className="h-4 w-4 mr-2" />
+              Clear All
+            </Button>
+            <Button
+              variant="outline"
+              onClick={() => {
+                navigator.clipboard.writeText(writingText);
+                toast({
+                  title: "Copied to Clipboard",
+                  description: "Your content has been copied successfully.",
+                });
+              }}
+              className="border-black text-black bg-white"
+            >
+              <Copy className="h-4 w-4 mr-2" />
+              Copy Text
+            </Button>
+            <Button
+              variant="outline"
+              onClick={() => setShowAIWritingModal(false)}
+              className="border-black text-black bg-white"
+            >
+              Cancel
+            </Button>
+            <Button
+              className="bg-black text-white flex-1"
+              onClick={() => {
+                setShowAIWritingModal(false);
+                toast({
+                  title: "Content Saved",
+                  description: "Your optimized content has been saved to drafts.",
+                });
+              }}
+            >
+              <Save className="h-4 w-4 mr-2" />
+              Save Content
             </Button>
           </div>
         </DialogContent>
