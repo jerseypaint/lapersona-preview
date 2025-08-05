@@ -23,7 +23,8 @@ import {
   X, ChevronDown, ChevronUp, ChevronLeft, ChevronRight, ArrowUp,
   ArrowDown, ArrowLeft, ArrowRight, Hash, AtSign, DollarSign,
   Home, Compass, Library, History, Clock as WatchLater, Users as Subscriptions,
-  Radio as LiveTv, Video as VideoLibrary, Podcast, Cast, MessageSquare as ClosedCaption, BarChart3
+  Radio as LiveTv, Video as VideoLibrary, Podcast, Cast, MessageSquare as ClosedCaption, BarChart3,
+  Tablet, Activity, HardDrive, Folder
 } from "lucide-react";
 
 // Enhanced interfaces for sophisticated video platform
@@ -1153,11 +1154,450 @@ export default function FashionVideos() {
               <div className="flex items-center space-x-4">
                 <Dialog open={showAnalyticsModal} onOpenChange={setShowAnalyticsModal}>
                   <DialogTrigger asChild>
-                    <Button variant="outline" className="border-black text-black hover:bg-black hover:text-white">
+                    <Button variant="outline" className="border-black text-black">
                       <BarChart3 className="h-4 w-4 mr-2" />
                       Analytics
                     </Button>
                   </DialogTrigger>
+                  <DialogContent className="max-w-7xl max-h-[90vh] p-0">
+                    <div className="bg-white border-2 border-black rounded-lg">
+                      {/* Analytics Header */}
+                      <div className="p-6 border-b border-gray-200">
+                        <div className="flex items-center justify-between">
+                          <div>
+                            <h2 className="text-3xl font-bold text-black mb-2">Fashion Video Studio Analytics</h2>
+                            <p className="text-gray-600">Comprehensive performance insights and data visualization</p>
+                          </div>
+                          <div className="flex items-center gap-3">
+                            <Select defaultValue="7days">
+                              <SelectTrigger className="w-36 border-black">
+                                <SelectValue />
+                              </SelectTrigger>
+                              <SelectContent>
+                                <SelectItem value="24hours">Last 24 Hours</SelectItem>
+                                <SelectItem value="7days">Last 7 Days</SelectItem>
+                                <SelectItem value="30days">Last 30 Days</SelectItem>
+                                <SelectItem value="90days">Last 90 Days</SelectItem>
+                                <SelectItem value="1year">Last Year</SelectItem>
+                              </SelectContent>
+                            </Select>
+                            <Button variant="outline" size="sm" className="border-black text-black">
+                              <Download className="w-4 h-4 mr-2" />
+                              Export
+                            </Button>
+                          </div>
+                        </div>
+                      </div>
+
+                      {/* Analytics Content */}
+                      <div className="p-6 max-h-[calc(90vh-140px)] overflow-y-auto">
+                        <div className="space-y-6">
+                          {/* Key Performance Metrics */}
+                          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
+                            <Card className="bg-white border-2 border-gray-300">
+                              <CardContent className="p-6">
+                                <div className="flex items-center justify-between">
+                                  <div>
+                                    <p className="text-sm font-medium text-gray-600">Total Views</p>
+                                    <p className="text-3xl font-bold text-black">24.8M</p>
+                                    <p className="text-sm text-green-600">+12.5% from last period</p>
+                                  </div>
+                                  <div className="p-3 bg-blue-100 rounded-full">
+                                    <Eye className="h-6 w-6 text-blue-600" />
+                                  </div>
+                                </div>
+                              </CardContent>
+                            </Card>
+
+                            <Card className="bg-white border-2 border-gray-300">
+                              <CardContent className="p-6">
+                                <div className="flex items-center justify-between">
+                                  <div>
+                                    <p className="text-sm font-medium text-gray-600">Watch Time</p>
+                                    <p className="text-3xl font-bold text-black">4.2K hrs</p>
+                                    <p className="text-sm text-green-600">+8.3% from last period</p>
+                                  </div>
+                                  <div className="p-3 bg-purple-100 rounded-full">
+                                    <Clock className="h-6 w-6 text-purple-600" />
+                                  </div>
+                                </div>
+                              </CardContent>
+                            </Card>
+
+                            <Card className="bg-white border-2 border-gray-300">
+                              <CardContent className="p-6">
+                                <div className="flex items-center justify-between">
+                                  <div>
+                                    <p className="text-sm font-medium text-gray-600">Engagement Rate</p>
+                                    <p className="text-3xl font-bold text-black">7.8%</p>
+                                    <p className="text-sm text-green-600">+2.1% from last period</p>
+                                  </div>
+                                  <div className="p-3 bg-green-100 rounded-full">
+                                    <Heart className="h-6 w-6 text-green-600" />
+                                  </div>
+                                </div>
+                              </CardContent>
+                            </Card>
+
+                            <Card className="bg-white border-2 border-gray-300">
+                              <CardContent className="p-6">
+                                <div className="flex items-center justify-between">
+                                  <div>
+                                    <p className="text-sm font-medium text-gray-600">Revenue</p>
+                                    <p className="text-3xl font-bold text-black">$186K</p>
+                                    <p className="text-sm text-green-600">+15.7% from last period</p>
+                                  </div>
+                                  <div className="p-3 bg-yellow-100 rounded-full">
+                                    <DollarSign className="h-6 w-6 text-yellow-600" />
+                                  </div>
+                                </div>
+                              </CardContent>
+                            </Card>
+                          </div>
+
+                          {/* Analytics Tabs */}
+                          <Tabs defaultValue="overview" className="space-y-6">
+                            <TabsList className="grid w-full max-w-5xl grid-cols-6 bg-white border-2 border-gray-200">
+                              <TabsTrigger value="overview" className="text-black data-[state=active]:bg-black data-[state=active]:text-white">
+                                Overview
+                              </TabsTrigger>
+                              <TabsTrigger value="audience" className="text-black data-[state=active]:bg-black data-[state=active]:text-white">
+                                Audience
+                              </TabsTrigger>
+                              <TabsTrigger value="content" className="text-black data-[state=active]:bg-black data-[state=active]:text-white">
+                                Content
+                              </TabsTrigger>
+                              <TabsTrigger value="revenue" className="text-black data-[state=active]:bg-black data-[state=active]:text-white">
+                                Revenue
+                              </TabsTrigger>
+                              <TabsTrigger value="trends" className="text-black data-[state=active]:bg-black data-[state=active]:text-white">
+                                Trends
+                              </TabsTrigger>
+                              <TabsTrigger value="realtime" className="text-black data-[state=active]:bg-black data-[state=active]:text-white">
+                                Real-time
+                              </TabsTrigger>
+                            </TabsList>
+
+                            {/* Overview Tab */}
+                            <TabsContent value="overview" className="space-y-6">
+                              <div className="grid lg:grid-cols-2 gap-6">
+                                {/* Views Chart */}
+                                <Card className="bg-white border-2 border-gray-300">
+                                  <CardHeader>
+                                    <CardTitle className="text-black flex items-center">
+                                      <TrendingUp className="h-5 w-5 mr-2" />
+                                      Views Over Time
+                                    </CardTitle>
+                                  </CardHeader>
+                                  <CardContent>
+                                    <div className="h-64 bg-gray-50 border border-gray-300 rounded-lg flex items-center justify-center">
+                                      <div className="text-center">
+                                        <BarChart3 className="h-12 w-12 text-gray-400 mx-auto mb-2" />
+                                        <p className="text-gray-600">Interactive chart showing daily views</p>
+                                        <p className="text-sm text-gray-500">Peak: 4.2M views on Fashion Week Day</p>
+                                      </div>
+                                    </div>
+                                  </CardContent>
+                                </Card>
+
+                                {/* Top Performing Videos */}
+                                <Card className="bg-white border-2 border-gray-300">
+                                  <CardHeader>
+                                    <CardTitle className="text-black flex items-center">
+                                      <Star className="h-5 w-5 mr-2" />
+                                      Top Performing Videos
+                                    </CardTitle>
+                                  </CardHeader>
+                                  <CardContent className="space-y-3">
+                                    {[
+                                      {
+                                        title: 'Paris Fashion Week 2024 Highlights',
+                                        views: '2.4M',
+                                        engagement: '12.3%',
+                                        revenue: '$28K'
+                                      },
+                                      {
+                                        title: 'Sustainable Fashion Revolution',
+                                        views: '1.8M',
+                                        engagement: '9.7%',
+                                        revenue: '$21K'
+                                      },
+                                      {
+                                        title: 'Celebrity Style Analysis',
+                                        views: '1.5M',
+                                        engagement: '8.2%',
+                                        revenue: '$18K'
+                                      },
+                                      {
+                                        title: 'Designer Interview Series',
+                                        views: '1.2M',
+                                        engagement: '11.5%',
+                                        revenue: '$15K'
+                                      }
+                                    ].map((video, index) => (
+                                      <div key={index} className="flex items-center justify-between p-3 bg-gray-50 border border-gray-300 rounded-lg">
+                                        <div className="flex-1 min-w-0">
+                                          <p className="font-medium text-black text-sm line-clamp-1">{video.title}</p>
+                                          <div className="flex items-center gap-4 text-xs text-gray-600 mt-1">
+                                            <span>{video.views} views</span>
+                                            <span>{video.engagement} engagement</span>
+                                            <span className="text-green-600 font-medium">{video.revenue}</span>
+                                          </div>
+                                        </div>
+                                        <Badge variant="outline" className="border-gray-300 text-gray-600">
+                                          #{index + 1}
+                                        </Badge>
+                                      </div>
+                                    ))}
+                                  </CardContent>
+                                </Card>
+                              </div>
+
+                              {/* Performance Breakdown */}
+                              <div className="grid lg:grid-cols-3 gap-6">
+                                <Card className="bg-white border-2 border-gray-300">
+                                  <CardHeader>
+                                    <CardTitle className="text-black text-lg">Content Categories</CardTitle>
+                                  </CardHeader>
+                                  <CardContent className="space-y-3">
+                                    {[
+                                      { name: 'Fashion Shows', percentage: 32, views: '7.9M' },
+                                      { name: 'Tutorials', percentage: 28, views: '6.9M' },
+                                      { name: 'Interviews', percentage: 20, views: '5.0M' },
+                                      { name: 'Behind Scenes', percentage: 12, views: '3.0M' },
+                                      { name: 'Reviews', percentage: 8, views: '2.0M' }
+                                    ].map((category, index) => (
+                                      <div key={index} className="space-y-2">
+                                        <div className="flex justify-between text-sm">
+                                          <span className="text-black font-medium">{category.name}</span>
+                                          <span className="text-gray-600">{category.views}</span>
+                                        </div>
+                                        <div className="w-full bg-gray-200 rounded-full h-2">
+                                          <div 
+                                            className="bg-black h-2 rounded-full" 
+                                            style={{ width: `${category.percentage}%` }}
+                                          ></div>
+                                        </div>
+                                      </div>
+                                    ))}
+                                  </CardContent>
+                                </Card>
+
+                                <Card className="bg-white border-2 border-gray-300">
+                                  <CardHeader>
+                                    <CardTitle className="text-black text-lg">Geographic Distribution</CardTitle>
+                                  </CardHeader>
+                                  <CardContent className="space-y-3">
+                                    {[
+                                      { country: 'United States', percentage: 35, flag: '🇺🇸' },
+                                      { country: 'United Kingdom', percentage: 18, flag: '🇬🇧' },
+                                      { country: 'France', percentage: 15, flag: '🇫🇷' },
+                                      { country: 'Italy', percentage: 12, flag: '🇮🇹' },
+                                      { country: 'Germany', percentage: 10, flag: '🇩🇪' },
+                                      { country: 'Others', percentage: 10, flag: '🌍' }
+                                    ].map((country, index) => (
+                                      <div key={index} className="flex items-center justify-between">
+                                        <div className="flex items-center gap-2">
+                                          <span className="text-lg">{country.flag}</span>
+                                          <span className="text-black text-sm font-medium">{country.country}</span>
+                                        </div>
+                                        <div className="flex items-center gap-2">
+                                          <div className="w-16 bg-gray-200 rounded-full h-2">
+                                            <div 
+                                              className="bg-black h-2 rounded-full" 
+                                              style={{ width: `${country.percentage * 2}%` }}
+                                            ></div>
+                                          </div>
+                                          <span className="text-sm text-gray-600 w-8">{country.percentage}%</span>
+                                        </div>
+                                      </div>
+                                    ))}
+                                  </CardContent>
+                                </Card>
+
+                                <Card className="bg-white border-2 border-gray-300">
+                                  <CardHeader>
+                                    <CardTitle className="text-black text-lg">Platform Performance</CardTitle>
+                                  </CardHeader>
+                                  <CardContent className="space-y-4">
+                                    {[
+                                      { platform: 'Desktop', users: '45%', engagement: '12.3%', icon: Monitor },
+                                      { platform: 'Mobile', users: '38%', engagement: '9.8%', icon: Smartphone },
+                                      { platform: 'Tablet', users: '17%', engagement: '8.5%', icon: Tablet }
+                                    ].map((platform, index) => (
+                                      <div key={index} className="p-3 bg-gray-50 border border-gray-300 rounded-lg">
+                                        <div className="flex items-center justify-between mb-2">
+                                          <div className="flex items-center gap-2">
+                                            <platform.icon className="h-4 w-4 text-black" />
+                                            <span className="font-medium text-black text-sm">{platform.platform}</span>
+                                          </div>
+                                          <span className="text-sm text-gray-600">{platform.users} users</span>
+                                        </div>
+                                        <div className="text-xs text-gray-600">
+                                          Engagement: {platform.engagement}
+                                        </div>
+                                      </div>
+                                    ))}
+                                  </CardContent>
+                                </Card>
+                              </div>
+                            </TabsContent>
+
+                            {/* Audience Tab */}
+                            <TabsContent value="audience" className="space-y-6">
+                              <div className="grid lg:grid-cols-2 gap-6">
+                                <Card className="bg-white border-2 border-gray-300">
+                                  <CardHeader>
+                                    <CardTitle className="text-black">Audience Demographics</CardTitle>
+                                  </CardHeader>
+                                  <CardContent className="space-y-4">
+                                    <div>
+                                      <h4 className="font-medium text-black mb-3">Age Groups</h4>
+                                      <div className="space-y-2">
+                                        {[
+                                          { age: '18-24', percentage: 28, count: '6.9M' },
+                                          { age: '25-34', percentage: 35, count: '8.7M' },
+                                          { age: '35-44', percentage: 22, count: '5.5M' },
+                                          { age: '45-54', percentage: 10, count: '2.5M' },
+                                          { age: '55+', percentage: 5, count: '1.2M' }
+                                        ].map((group, index) => (
+                                          <div key={index} className="flex items-center justify-between">
+                                            <span className="text-sm text-black">{group.age}</span>
+                                            <div className="flex items-center gap-2">
+                                              <div className="w-24 bg-gray-200 rounded-full h-2">
+                                                <div 
+                                                  className="bg-black h-2 rounded-full" 
+                                                  style={{ width: `${group.percentage * 2}%` }}
+                                                ></div>
+                                              </div>
+                                              <span className="text-sm text-gray-600 w-12">{group.percentage}%</span>
+                                            </div>
+                                          </div>
+                                        ))}
+                                      </div>
+                                    </div>
+
+                                    <div>
+                                      <h4 className="font-medium text-black mb-3">Gender Distribution</h4>
+                                      <div className="space-y-2">
+                                        <div className="flex items-center justify-between">
+                                          <span className="text-sm text-black">Female</span>
+                                          <span className="text-sm text-gray-600">68% (16.9M)</span>
+                                        </div>
+                                        <div className="flex items-center justify-between">
+                                          <span className="text-sm text-black">Male</span>
+                                          <span className="text-sm text-gray-600">30% (7.4M)</span>
+                                        </div>
+                                        <div className="flex items-center justify-between">
+                                          <span className="text-sm text-black">Other</span>
+                                          <span className="text-sm text-gray-600">2% (0.5M)</span>
+                                        </div>
+                                      </div>
+                                    </div>
+                                  </CardContent>
+                                </Card>
+
+                                <Card className="bg-white border-2 border-gray-300">
+                                  <CardHeader>
+                                    <CardTitle className="text-black">Audience Interests</CardTitle>
+                                  </CardHeader>
+                                  <CardContent className="space-y-3">
+                                    {[
+                                      { interest: 'Luxury Fashion', score: 92, trend: '+5%' },
+                                      { interest: 'Sustainable Fashion', score: 88, trend: '+12%' },
+                                      { interest: 'Street Style', score: 85, trend: '+3%' },
+                                      { interest: 'Fashion History', score: 78, trend: '+7%' },
+                                      { interest: 'Designer Brands', score: 82, trend: '+1%' },
+                                      { interest: 'Fashion Photography', score: 75, trend: '+9%' }
+                                    ].map((interest, index) => (
+                                      <div key={index} className="flex items-center justify-between p-3 bg-gray-50 border border-gray-300 rounded-lg">
+                                        <span className="text-sm font-medium text-black">{interest.interest}</span>
+                                        <div className="flex items-center gap-2">
+                                          <span className="text-sm text-gray-600">{interest.score}/100</span>
+                                          <span className="text-xs text-green-600">{interest.trend}</span>
+                                        </div>
+                                      </div>
+                                    ))}
+                                  </CardContent>
+                                </Card>
+                              </div>
+
+                              <Card className="bg-white border-2 border-gray-300">
+                                <CardHeader>
+                                  <CardTitle className="text-black">Audience Behavior Patterns</CardTitle>
+                                </CardHeader>
+                                <CardContent>
+                                  <div className="grid md:grid-cols-3 gap-6">
+                                    <div>
+                                      <h4 className="font-medium text-black mb-3">Peak Viewing Hours</h4>
+                                      <div className="space-y-2">
+                                        {[
+                                          { time: '6:00 - 9:00 AM', activity: 'Low', percentage: 15 },
+                                          { time: '12:00 - 2:00 PM', activity: 'Medium', percentage: 35 },
+                                          { time: '6:00 - 10:00 PM', activity: 'High', percentage: 65 },
+                                          { time: '10:00 PM - 12:00 AM', activity: 'Medium', percentage: 25 }
+                                        ].map((hour, index) => (
+                                          <div key={index} className="flex items-center justify-between text-sm">
+                                            <span className="text-black">{hour.time}</span>
+                                            <div className="flex items-center gap-2">
+                                              <div className="w-16 bg-gray-200 rounded-full h-1">
+                                                <div 
+                                                  className="bg-black h-1 rounded-full" 
+                                                  style={{ width: `${hour.percentage}%` }}
+                                                ></div>
+                                              </div>
+                                              <span className="text-gray-600 text-xs">{hour.activity}</span>
+                                            </div>
+                                          </div>
+                                        ))}
+                                      </div>
+                                    </div>
+
+                                    <div>
+                                      <h4 className="font-medium text-black mb-3">Session Duration</h4>
+                                      <div className="space-y-2">
+                                        <div className="text-center p-4 bg-gray-50 border border-gray-300 rounded-lg">
+                                          <div className="text-2xl font-bold text-black">18:42</div>
+                                          <div className="text-sm text-gray-600">Average Session</div>
+                                        </div>
+                                        <div className="text-xs text-gray-500 space-y-1">
+                                          <div>• 65% watch for 10+ minutes</div>
+                                          <div>• 32% complete full videos</div>
+                                          <div>• 18% watch multiple videos</div>
+                                        </div>
+                                      </div>
+                                    </div>
+
+                                    <div>
+                                      <h4 className="font-medium text-black mb-3">Engagement Actions</h4>
+                                      <div className="space-y-2">
+                                        {[
+                                          { action: 'Likes', count: '2.4M', rate: '9.7%' },
+                                          { action: 'Comments', count: '485K', rate: '2.0%' },
+                                          { action: 'Shares', count: '312K', rate: '1.3%' },
+                                          { action: 'Saves', count: '156K', rate: '0.6%' }
+                                        ].map((action, index) => (
+                                          <div key={index} className="flex items-center justify-between text-sm">
+                                            <span className="text-black">{action.action}</span>
+                                            <div className="text-right">
+                                              <div className="text-gray-600">{action.count}</div>
+                                              <div className="text-xs text-gray-500">{action.rate}</div>
+                                            </div>
+                                          </div>
+                                        ))}
+                                      </div>
+                                    </div>
+                                  </div>
+                                </CardContent>
+                              </Card>
+                            </TabsContent>
+
+                            {/* Revenue Analytics would continue with more tabs... */}
+                          </Tabs>
+                        </div>
+                      </div>
+                    </div>
+                  </DialogContent>
                 </Dialog>
 
                 <Dialog open={showCreatorModal} onOpenChange={setShowCreatorModal}>
