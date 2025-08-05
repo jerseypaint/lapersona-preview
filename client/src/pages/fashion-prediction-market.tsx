@@ -539,6 +539,266 @@ export default function FashionPredictionMarket() {
             </Card>
           </TabsContent>
 
+          {/* Analytics Tab */}
+          <TabsContent value="analytics" className="space-y-6">
+            {/* Overview Stats */}
+            <div className="grid grid-cols-1 md:grid-cols-4 gap-6 mb-6">
+              <Card className="bg-white border-gray-200 shadow-sm">
+                <CardContent className="p-6">
+                  <div className="flex items-center gap-3">
+                    <LineChart className="w-8 h-8 text-black" />
+                    <div>
+                      <p className="text-sm text-gray-600">Total Volume (24h)</p>
+                      <p className="text-2xl font-bold text-black">$2.4M</p>
+                      <p className="text-sm text-green-600">+18.2%</p>
+                    </div>
+                  </div>
+                </CardContent>
+              </Card>
+              
+              <Card className="bg-white border-gray-200 shadow-sm">
+                <CardContent className="p-6">
+                  <div className="flex items-center gap-3">
+                    <Users className="w-8 h-8 text-black" />
+                    <div>
+                      <p className="text-sm text-gray-600">Active Traders</p>
+                      <p className="text-2xl font-bold text-black">12,847</p>
+                      <p className="text-sm text-green-600">+5.7%</p>
+                    </div>
+                  </div>
+                </CardContent>
+              </Card>
+              
+              <Card className="bg-white border-gray-200 shadow-sm">
+                <CardContent className="p-6">
+                  <div className="flex items-center gap-3">
+                    <TrendingUp className="w-8 h-8 text-black" />
+                    <div>
+                      <p className="text-sm text-gray-600">Avg. Accuracy</p>
+                      <p className="text-2xl font-bold text-black">68.4%</p>
+                      <p className="text-sm text-red-600">-2.1%</p>
+                    </div>
+                  </div>
+                </CardContent>
+              </Card>
+              
+              <Card className="bg-white border-gray-200 shadow-sm">
+                <CardContent className="p-6">
+                  <div className="flex items-center gap-3">
+                    <DollarSign className="w-8 h-8 text-black" />
+                    <div>
+                      <p className="text-sm text-gray-600">Total Markets</p>
+                      <p className="text-2xl font-bold text-black">247</p>
+                      <p className="text-sm text-green-600">+12</p>
+                    </div>
+                  </div>
+                </CardContent>
+              </Card>
+            </div>
+
+            {/* Charts Section */}
+            <div className="grid grid-cols-1 lg:grid-cols-2 gap-6">
+              {/* Volume Chart */}
+              <Card className="bg-white border-gray-200 shadow-sm">
+                <CardHeader>
+                  <CardTitle className="flex items-center gap-2 text-black">
+                    <BarChart3 className="w-5 h-5 text-black" />
+                    Trading Volume (7 Days)
+                  </CardTitle>
+                </CardHeader>
+                <CardContent>
+                  <div className="h-64 flex items-end justify-between gap-2 p-4">
+                    {[1.8, 2.1, 1.9, 2.3, 2.7, 2.4, 2.8].map((value, index) => (
+                      <div key={index} className="flex flex-col items-center gap-2">
+                        <div 
+                          className="bg-black rounded-t w-8 transition-all duration-300 hover:bg-gray-700"
+                          style={{ height: `${(value / 3) * 100}%` }}
+                        />
+                        <span className="text-xs text-gray-600">
+                          {['Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat', 'Sun'][index]}
+                        </span>
+                        <span className="text-xs font-medium text-black">${value}M</span>
+                      </div>
+                    ))}
+                  </div>
+                </CardContent>
+              </Card>
+
+              {/* Market Performance */}
+              <Card className="bg-white border-gray-200 shadow-sm">
+                <CardHeader>
+                  <CardTitle className="flex items-center gap-2 text-black">
+                    <PieChart className="w-5 h-5 text-black" />
+                    Market Categories
+                  </CardTitle>
+                </CardHeader>
+                <CardContent>
+                  <div className="space-y-4">
+                    {[
+                      { category: 'Aesthetic Trends', percentage: 35, volume: '$840K', color: 'bg-black' },
+                      { category: 'Market Dynamics', percentage: 28, volume: '$672K', color: 'bg-gray-600' },
+                      { category: 'Social Trends', percentage: 22, volume: '$528K', color: 'bg-gray-400' },
+                      { category: 'Technology', percentage: 15, volume: '$360K', color: 'bg-gray-300' }
+                    ].map((item, index) => (
+                      <div key={index} className="space-y-2">
+                        <div className="flex justify-between items-center">
+                          <span className="text-sm font-medium text-black">{item.category}</span>
+                          <span className="text-sm text-gray-600">{item.volume}</span>
+                        </div>
+                        <div className="w-full bg-gray-100 rounded-full h-2">
+                          <div 
+                            className={`${item.color} h-2 rounded-full transition-all duration-300`}
+                            style={{ width: `${item.percentage}%` }}
+                          />
+                        </div>
+                        <div className="flex justify-between text-xs text-gray-600">
+                          <span>{item.percentage}%</span>
+                          <span>of total volume</span>
+                        </div>
+                      </div>
+                    ))}
+                  </div>
+                </CardContent>
+              </Card>
+            </div>
+
+            {/* Top Performing Markets */}
+            <Card className="bg-white border-gray-200 shadow-sm">
+              <CardHeader>
+                <CardTitle className="flex items-center gap-2 text-black">
+                  <Star className="w-5 h-5 text-black" />
+                  Top Performing Markets (24h)
+                </CardTitle>
+              </CardHeader>
+              <CardContent>
+                <div className="space-y-4">
+                  {[
+                    { 
+                      title: 'Y2K Fashion Revival Will Peak in Q2 2024',
+                      category: 'Aesthetic Trends',
+                      volume: '$124K',
+                      change: '+34.2%',
+                      accuracy: '89%',
+                      participants: 1247
+                    },
+                    {
+                      title: 'Sustainable Luxury Market Growth',
+                      category: 'Market Dynamics', 
+                      volume: '$98K',
+                      change: '+28.7%',
+                      accuracy: '76%',
+                      participants: 892
+                    },
+                    {
+                      title: 'TikTok Influence on Gen Z Fashion',
+                      category: 'Social Trends',
+                      volume: '$87K', 
+                      change: '+25.1%',
+                      accuracy: '72%',
+                      participants: 1156
+                    },
+                    {
+                      title: 'AI-Generated Fashion Designs Adoption',
+                      category: 'Technology',
+                      volume: '$76K',
+                      change: '+22.8%', 
+                      accuracy: '68%',
+                      participants: 743
+                    }
+                  ].map((market, index) => (
+                    <div key={index} className="flex items-center justify-between p-4 bg-gray-50 rounded-lg border border-gray-200">
+                      <div className="flex-1">
+                        <h4 className="font-semibold text-black mb-1">{market.title}</h4>
+                        <div className="flex items-center gap-4">
+                          <Badge variant="outline" className="text-xs border-gray-300 text-gray-700">
+                            {market.category}
+                          </Badge>
+                          <span className="text-sm text-gray-600">{market.participants} traders</span>
+                          <span className="text-sm text-gray-600">Accuracy: {market.accuracy}</span>
+                        </div>
+                      </div>
+                      <div className="text-right">
+                        <div className="text-lg font-bold text-black">{market.volume}</div>
+                        <div className="text-sm text-green-600">{market.change}</div>
+                      </div>
+                    </div>
+                  ))}
+                </div>
+              </CardContent>
+            </Card>
+
+            {/* Market Insights */}
+            <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
+              <Card className="bg-white border-gray-200 shadow-sm">
+                <CardHeader>
+                  <CardTitle className="flex items-center gap-2 text-black">
+                    <Calendar className="w-5 h-5 text-black" />
+                    Market Activity Timeline
+                  </CardTitle>
+                </CardHeader>
+                <CardContent className="space-y-4">
+                  {[
+                    { time: '2 hours ago', event: 'Major bet placed on Y2K revival', amount: '$15K', type: 'bet' },
+                    { time: '4 hours ago', event: 'New market created: "Luxury Resale Growth"', amount: '$5K', type: 'creation' },
+                    { time: '6 hours ago', event: 'Market resolved: "Fast Fashion Decline"', amount: '$89K', type: 'resolution' },
+                    { time: '8 hours ago', event: 'AI prediction updated for sustainable trends', amount: '+12%', type: 'ai' }
+                  ].map((activity, index) => (
+                    <div key={index} className="flex items-center gap-3 p-3 bg-gray-50 rounded-lg border border-gray-200">
+                      <div className={`w-3 h-3 rounded-full ${
+                        activity.type === 'bet' ? 'bg-green-500' :
+                        activity.type === 'creation' ? 'bg-blue-500' :
+                        activity.type === 'resolution' ? 'bg-purple-500' :
+                        'bg-orange-500'
+                      }`} />
+                      <div className="flex-1">
+                        <div className="text-sm font-medium text-black">{activity.event}</div>
+                        <div className="text-xs text-gray-600">{activity.time}</div>
+                      </div>
+                      <div className="text-sm font-bold text-black">{activity.amount}</div>
+                    </div>
+                  ))}
+                </CardContent>
+              </Card>
+
+              <Card className="bg-white border-gray-200 shadow-sm">
+                <CardHeader>
+                  <CardTitle className="flex items-center gap-2 text-black">
+                    <TrendingUp className="w-5 h-5 text-black" />
+                    Prediction Accuracy Trends
+                  </CardTitle>
+                </CardHeader>
+                <CardContent>
+                  <div className="space-y-4">
+                    {[
+                      { category: 'Aesthetic Trends', accuracy: 74, trend: '+3.2%', color: 'bg-green-500' },
+                      { category: 'Market Dynamics', accuracy: 68, trend: '-1.8%', color: 'bg-yellow-500' },
+                      { category: 'Social Trends', accuracy: 71, trend: '+5.1%', color: 'bg-green-500' },
+                      { category: 'Technology', accuracy: 62, trend: '-4.3%', color: 'bg-red-500' }
+                    ].map((item, index) => (
+                      <div key={index} className="space-y-2">
+                        <div className="flex justify-between items-center">
+                          <span className="text-sm font-medium text-black">{item.category}</span>
+                          <div className="flex items-center gap-2">
+                            <span className="text-sm font-bold text-black">{item.accuracy}%</span>
+                            <span className={`text-xs ${item.trend.includes('+') ? 'text-green-600' : 'text-red-600'}`}>
+                              {item.trend}
+                            </span>
+                          </div>
+                        </div>
+                        <div className="w-full bg-gray-100 rounded-full h-2">
+                          <div 
+                            className={`${item.color} h-2 rounded-full transition-all duration-300`}
+                            style={{ width: `${item.accuracy}%` }}
+                          />
+                        </div>
+                      </div>
+                    ))}
+                  </div>
+                </CardContent>
+              </Card>
+            </div>
+          </TabsContent>
+
           {/* AI Insights Tab */}
           <TabsContent value="ai-insights" className="space-y-6">
             <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
