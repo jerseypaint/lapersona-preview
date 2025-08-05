@@ -971,29 +971,29 @@ export default function WholesaleOrdering() {
   });
 
   return (
-    <div className="min-h-screen bg-black text-white">
+    <div className="min-h-screen bg-white text-black">
       {/* LAPERSONA Header */}
-      <div className="border-b border-gray-800 bg-gradient-to-r from-blue-900/30 to-purple-900/30">
+      <div className="border-b border-gray-200 bg-gradient-to-r from-blue-50 to-purple-50">
         <div className="max-w-7xl mx-auto px-4 py-8">
           <div className="flex items-center justify-between">
             <div>
-              <h1 className="text-4xl font-bold bg-gradient-to-r from-blue-400 to-purple-400 bg-clip-text text-transparent">
+              <h1 className="text-4xl font-bold bg-gradient-to-r from-blue-600 to-purple-600 bg-clip-text text-transparent">
                 LAPERSONA Wholesale Ordering
               </h1>
-              <p className="text-gray-400 text-lg mt-2">
+              <p className="text-gray-600 text-lg mt-2">
                 Connect with premium brands and place bulk orders with exclusive wholesale pricing
               </p>
             </div>
             <div className="flex items-center gap-4">
-              <Badge className="bg-green-500/20 text-green-400 px-4 py-2">
+              <Badge className="bg-green-100 text-green-700 px-4 py-2">
                 <DollarSign className="h-4 w-4 mr-2" />
                 ${analytics.savingsGenerated.toLocaleString()} Saved
               </Badge>
-              <Badge className="bg-blue-500/20 text-blue-400 px-4 py-2">
+              <Badge className="bg-blue-100 text-blue-700 px-4 py-2">
                 <Package className="h-4 w-4 mr-2" />
                 {analytics.totalOrders} Orders
               </Badge>
-              <Badge className="bg-purple-500/20 text-purple-400 px-4 py-2">
+              <Badge className="bg-purple-100 text-purple-700 px-4 py-2">
                 <ShoppingCart className="h-4 w-4 mr-2" />
                 {cart.length} Items in Cart
               </Badge>
@@ -1005,7 +1005,7 @@ export default function WholesaleOrdering() {
       <div className="max-w-7xl mx-auto px-4 py-8">
         <Tabs value={activeTab} onValueChange={setActiveTab} className="space-y-8">
           {/* Enhanced Navigation */}
-          <TabsList className="grid w-full grid-cols-9 bg-gray-900/50 border border-gray-800 rounded-xl p-2">
+          <TabsList className="grid w-full grid-cols-9 bg-gray-100 border border-gray-200 rounded-xl p-2">
             <TabsTrigger value="brands" className="data-[state=active]:bg-blue-600 data-[state=active]:text-white">
               <Building className="h-4 w-4 mr-2" />
               Brands
@@ -1047,7 +1047,7 @@ export default function WholesaleOrdering() {
           {/* Brands Tab */}
           <TabsContent value="brands" className="space-y-6">
             {/* Search and Filters */}
-            <Card className="bg-gray-900/50 border-gray-800">
+            <Card className="bg-white border-gray-200 shadow-sm">
               <CardContent className="p-6">
                 <div className="flex items-center gap-4 mb-6">
                   <div className="relative flex-1">
@@ -1056,14 +1056,14 @@ export default function WholesaleOrdering() {
                       placeholder="Search brands..."
                       value={searchTerm}
                       onChange={(e) => setSearchTerm(e.target.value)}
-                      className="pl-10 bg-gray-800 border-gray-700 text-white"
+                      className="pl-10 bg-white border-gray-300"
                     />
                   </div>
                   <Select value={filterTier} onValueChange={setFilterTier}>
-                    <SelectTrigger className="w-48 bg-gray-800 border-gray-700">
+                    <SelectTrigger className="w-48 bg-white border-gray-300">
                       <SelectValue placeholder="Filter by tier" />
                     </SelectTrigger>
-                    <SelectContent className="bg-gray-800 border-gray-700">
+                    <SelectContent className="bg-white border-gray-300">
                       <SelectItem value="all">All Tiers</SelectItem>
                       <SelectItem value="emerging">Emerging</SelectItem>
                       <SelectItem value="established">Established</SelectItem>
@@ -1092,7 +1092,7 @@ export default function WholesaleOrdering() {
 
                 <div className={`grid gap-6 ${viewMode === 'grid' ? 'grid-cols-1 md:grid-cols-2 lg:grid-cols-3' : 'grid-cols-1'}`}>
                   {filteredBrands.map((brand) => (
-                    <Card key={brand.id} className="bg-gray-800/50 border-gray-700 hover:border-blue-500/50 transition-all duration-300 cursor-pointer"
+                    <Card key={brand.id} className="bg-white border-gray-200 hover:border-blue-500/50 transition-all duration-300 cursor-pointer shadow-sm"
                           onClick={() => setSelectedBrand(brand)}>
                       <CardContent className="p-6">
                         <div className="flex items-start gap-4">
@@ -1103,7 +1103,7 @@ export default function WholesaleOrdering() {
                           />
                           <div className="flex-1">
                             <div className="flex items-center gap-2 mb-2">
-                              <h3 className="text-white font-semibold text-lg">{brand.name}</h3>
+                              <h3 className="text-black font-semibold text-lg">{brand.name}</h3>
                               {brand.isLuxury && (
                                 <Crown className="h-4 w-4 text-yellow-400" />
                               )}
@@ -1117,46 +1117,46 @@ export default function WholesaleOrdering() {
                               </Badge>
                             </div>
 
-                            <p className="text-gray-400 text-sm mb-3 line-clamp-2">
+                            <p className="text-gray-600 text-sm mb-3 line-clamp-2">
                               {brand.description}
                             </p>
 
                             <div className="space-y-2 text-sm">
                               <div className="flex justify-between">
-                                <span className="text-gray-400">Category</span>
-                                <span className="text-white">{brand.category}</span>
+                                <span className="text-gray-600">Category</span>
+                                <span className="text-black">{brand.category}</span>
                               </div>
                               <div className="flex justify-between">
-                                <span className="text-gray-400">Min Order</span>
-                                <span className="text-white">{brand.minimumOrder} units</span>
+                                <span className="text-gray-600">Min Order</span>
+                                <span className="text-black">{brand.minimumOrder} units</span>
                               </div>
                               <div className="flex justify-between">
-                                <span className="text-gray-400">Lead Time</span>
-                                <span className="text-white">{brand.leadTime}</span>
+                                <span className="text-gray-600">Lead Time</span>
+                                <span className="text-black">{brand.leadTime}</span>
                               </div>
                               <div className="flex justify-between">
-                                <span className="text-gray-400">Trust Score</span>
+                                <span className="text-gray-600">Trust Score</span>
                                 <div className="flex items-center gap-1">
-                                  <span className="text-green-400 font-semibold">{brand.trustScore}%</span>
-                                  <Shield className="h-3 w-3 text-green-400" />
+                                  <span className="text-green-600 font-semibold">{brand.trustScore}%</span>
+                                  <Shield className="h-3 w-3 text-green-600" />
                                 </div>
                               </div>
                             </div>
 
                             <div className="flex items-center gap-2 mt-4">
                               <div className="flex items-center gap-1">
-                                <Star className="h-3 w-3 text-yellow-400 fill-current" />
-                                <span className="text-white text-sm">{brand.rating}</span>
+                                <Star className="h-3 w-3 text-yellow-500 fill-current" />
+                                <span className="text-black text-sm">{brand.rating}</span>
                               </div>
-                              <span className="text-gray-400 text-sm">•</span>
-                              <span className="text-gray-400 text-sm">{brand.activeProducts} products</span>
-                              <span className="text-gray-400 text-sm">•</span>
-                              <span className="text-gray-400 text-sm">{brand.country}</span>
+                              <span className="text-gray-600 text-sm">•</span>
+                              <span className="text-gray-600 text-sm">{brand.activeProducts} products</span>
+                              <span className="text-gray-600 text-sm">•</span>
+                              <span className="text-gray-600 text-sm">{brand.country}</span>
                             </div>
 
                             <div className="flex flex-wrap gap-1 mt-3">
                               {brand.features.slice(0, 3).map((feature) => (
-                                <Badge key={feature} variant="secondary" className="text-xs bg-gray-700 text-gray-300">
+                                <Badge key={feature} variant="secondary" className="text-xs bg-gray-100 text-gray-700">
                                   {feature}
                                 </Badge>
                               ))}
@@ -1173,13 +1173,13 @@ export default function WholesaleOrdering() {
 
           {/* Products Tab */}
           <TabsContent value="products" className="space-y-6">
-            <Card className="bg-gray-900/50 border-gray-800">
+            <Card className="bg-white border-gray-200 shadow-sm">
               <CardHeader>
-                <CardTitle className="text-white flex items-center">
-                  <Package className="h-6 w-6 mr-2 text-blue-400" />
+                <CardTitle className="text-black flex items-center">
+                  <Package className="h-6 w-6 mr-2 text-blue-600" />
                   Wholesale Product Catalog
                   {selectedBrand && (
-                    <Badge className="ml-3 bg-blue-500/20 text-blue-400">
+                    <Badge className="ml-3 bg-blue-100 text-blue-700">
                       {selectedBrand.name}
                     </Badge>
                   )}
@@ -1193,14 +1193,14 @@ export default function WholesaleOrdering() {
                       placeholder="Search products..."
                       value={searchTerm}
                       onChange={(e) => setSearchTerm(e.target.value)}
-                      className="pl-10 bg-gray-800 border-gray-700 text-white"
+                      className="pl-10 bg-white border-gray-300"
                     />
                   </div>
                   <Select value={filterCategory} onValueChange={setFilterCategory}>
-                    <SelectTrigger className="w-48 bg-gray-800 border-gray-700">
+                    <SelectTrigger className="w-48 bg-white border-gray-300">
                       <SelectValue placeholder="Category" />
                     </SelectTrigger>
-                    <SelectContent className="bg-gray-800 border-gray-700">
+                    <SelectContent className="bg-white border-gray-300">
                       <SelectItem value="all">All Categories</SelectItem>
                       <SelectItem value="Apparel">Apparel</SelectItem>
                       <SelectItem value="Accessories">Accessories</SelectItem>
@@ -1212,7 +1212,7 @@ export default function WholesaleOrdering() {
 
                 <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
                   {filteredProducts.map((product) => (
-                    <Card key={product.id} className="bg-gray-800/50 border-gray-700 hover:border-blue-500/50 transition-all duration-300">
+                    <Card key={product.id} className="bg-white border-gray-200 hover:border-blue-500/50 transition-all duration-300 shadow-sm">
                       <CardContent className="p-6">
                         <div className="relative mb-4">
                           <img 
@@ -1221,13 +1221,13 @@ export default function WholesaleOrdering() {
                             className="w-full h-48 object-cover rounded-lg"
                           />
                           {product.featured && (
-                            <Badge className="absolute top-2 left-2 bg-yellow-500/20 text-yellow-400">
+                            <Badge className="absolute top-2 left-2 bg-yellow-100 text-yellow-700">
                               <Star className="h-3 w-3 mr-1" />
                               Featured
                             </Badge>
                           )}
                           {product.trending && (
-                            <Badge className="absolute top-2 right-2 bg-red-500/20 text-red-400">
+                            <Badge className="absolute top-2 right-2 bg-red-100 text-red-700">
                               <TrendingUp className="h-3 w-3 mr-1" />
                               Trending
                             </Badge>
@@ -1236,47 +1236,47 @@ export default function WholesaleOrdering() {
 
                         <div className="space-y-3">
                           <div>
-                            <h3 className="text-white font-semibold">{product.name}</h3>
-                            <p className="text-gray-400 text-sm">{product.sku}</p>
+                            <h3 className="text-black font-semibold">{product.name}</h3>
+                            <p className="text-gray-600 text-sm">{product.sku}</p>
                           </div>
 
                           <div className="flex items-center justify-between">
                             <div>
-                              <div className="text-green-400 font-bold text-lg">
+                              <div className="text-green-600 font-bold text-lg">
                                 ${product.pricing.wholesale}
                               </div>
-                              <div className="text-gray-400 text-sm line-through">
+                              <div className="text-gray-600 text-sm line-through">
                                 ${product.pricing.retail}
                               </div>
                             </div>
-                            <Badge className="bg-green-500/20 text-green-400">
+                            <Badge className="bg-green-100 text-green-700">
                               {product.pricing.discount}% OFF
                             </Badge>
                           </div>
 
                           <div className="space-y-2 text-sm">
                             <div className="flex justify-between">
-                              <span className="text-gray-400">Min Quantity</span>
-                              <span className="text-white">{product.pricing.minQuantity}</span>
+                              <span className="text-gray-600">Min Quantity</span>
+                              <span className="text-black">{product.pricing.minQuantity}</span>
                             </div>
                             <div className="flex justify-between">
-                              <span className="text-gray-400">In Stock</span>
-                              <span className="text-white">{product.availability.inStock}</span>
+                              <span className="text-gray-600">In Stock</span>
+                              <span className="text-black">{product.availability.inStock}</span>
                             </div>
                             <div className="flex justify-between">
-                              <span className="text-gray-400">Rating</span>
+                              <span className="text-gray-600">Rating</span>
                               <div className="flex items-center gap-1">
-                                <Star className="h-3 w-3 text-yellow-400 fill-current" />
-                                <span className="text-white">{product.performance.rating}</span>
+                                <Star className="h-3 w-3 text-yellow-500 fill-current" />
+                                <span className="text-black">{product.performance.rating}</span>
                               </div>
                             </div>
                           </div>
 
                           <div className="space-y-2">
-                            <Label className="text-gray-400">Colors</Label>
+                            <Label className="text-gray-600">Colors</Label>
                             <div className="flex flex-wrap gap-1">
                               {product.colors.slice(0, 4).map((color) => (
-                                <Badge key={color} variant="secondary" className="text-xs bg-gray-700 text-gray-300">
+                                <Badge key={color} variant="secondary" className="text-xs bg-gray-100 text-gray-700">
                                   {color}
                                 </Badge>
                               ))}
@@ -1284,10 +1284,10 @@ export default function WholesaleOrdering() {
                           </div>
 
                           <div className="space-y-2">
-                            <Label className="text-gray-400">Sizes</Label>
+                            <Label className="text-gray-600">Sizes</Label>
                             <div className="flex flex-wrap gap-1">
                               {product.sizes.slice(0, 6).map((size) => (
-                                <Badge key={size} variant="secondary" className="text-xs bg-gray-700 text-gray-300">
+                                <Badge key={size} variant="secondary" className="text-xs bg-gray-100 text-gray-700">
                                   {size}
                                 </Badge>
                               ))}
@@ -1303,7 +1303,7 @@ export default function WholesaleOrdering() {
                               <Plus className="h-4 w-4 mr-2" />
                               Add to Cart
                             </Button>
-                            <Button size="sm" variant="outline" className="border-gray-600">
+                            <Button size="sm" variant="outline" className="border-gray-300">
                               <Eye className="h-4 w-4" />
                             </Button>
                           </div>
@@ -1318,11 +1318,11 @@ export default function WholesaleOrdering() {
 
           {/* Cart Tab */}
           <TabsContent value="cart" className="space-y-6">
-            <Card className="bg-gray-900/50 border-gray-800">
+            <Card className="bg-white border-gray-200 shadow-sm">
               <CardHeader>
-                <CardTitle className="text-white flex items-center justify-between">
+                <CardTitle className="text-black flex items-center justify-between">
                   <div className="flex items-center">
-                    <ShoppingCart className="h-6 w-6 mr-2 text-blue-400" />
+                    <ShoppingCart className="h-6 w-6 mr-2 text-blue-600" />
                     Wholesale Cart ({cart.length} items)
                   </div>
                   {cart.length > 0 && (
@@ -1346,7 +1346,7 @@ export default function WholesaleOrdering() {
                 ) : (
                   <div className="space-y-4">
                     {cart.map((item, index) => (
-                      <Card key={index} className="bg-gray-800/50 border-gray-700">
+                      <Card key={index} className="bg-white border-gray-200 shadow-sm">
                         <CardContent className="p-4">
                           <div className="flex items-center gap-4">
                             <img 
@@ -1355,25 +1355,25 @@ export default function WholesaleOrdering() {
                               className="w-16 h-16 rounded-lg object-cover"
                             />
                             <div className="flex-1">
-                              <h4 className="text-white font-semibold">{item.productName}</h4>
-                              <p className="text-gray-400 text-sm">{item.sku}</p>
+                              <h4 className="text-black font-semibold">{item.productName}</h4>
+                              <p className="text-gray-600 text-sm">{item.sku}</p>
                               {item.size && (
-                                <Badge className="bg-gray-700 text-gray-300 text-xs mt-1">
+                                <Badge className="bg-gray-100 text-gray-700 text-xs mt-1">
                                   Size: {item.size}
                                 </Badge>
                               )}
                               {item.color && (
-                                <Badge className="bg-gray-700 text-gray-300 text-xs mt-1 ml-2">
+                                <Badge className="bg-gray-100 text-gray-700 text-xs mt-1 ml-2">
                                   Color: {item.color}
                                 </Badge>
                               )}
                             </div>
                             <div className="text-center">
-                              <div className="text-white font-semibold">Qty: {item.quantity}</div>
-                              <div className="text-gray-400 text-sm">${item.unitPrice} each</div>
+                              <div className="text-black font-semibold">Qty: {item.quantity}</div>
+                              <div className="text-gray-600 text-sm">${item.unitPrice} each</div>
                             </div>
                             <div className="text-center">
-                              <div className="text-green-400 font-bold text-lg">
+                              <div className="text-green-600 font-bold text-lg">
                                 ${item.totalPrice.toLocaleString()}
                               </div>
                             </div>
@@ -1381,7 +1381,7 @@ export default function WholesaleOrdering() {
                               size="sm"
                               variant="outline"
                               onClick={() => removeFromCart(index)}
-                              className="border-red-500 text-red-400 hover:bg-red-500/20"
+                              className="border-red-500 text-red-500 hover:bg-red-50"
                             >
                               <Minus className="h-4 w-4" />
                             </Button>
@@ -1390,26 +1390,26 @@ export default function WholesaleOrdering() {
                       </Card>
                     ))}
 
-                    <Separator className="border-gray-700" />
+                    <Separator className="border-gray-200" />
 
-                    <div className="bg-gray-800/50 rounded-lg p-6">
-                      <h3 className="text-white font-semibold mb-4">Order Summary</h3>
+                    <div className="bg-gray-50 rounded-lg p-6">
+                      <h3 className="text-black font-semibold mb-4">Order Summary</h3>
                       <div className="space-y-3">
                         <div className="flex justify-between">
-                          <span className="text-gray-400">Subtotal</span>
-                          <span className="text-white font-semibold">
+                          <span className="text-gray-600">Subtotal</span>
+                          <span className="text-black font-semibold">
                             ${cart.reduce((sum, item) => sum + item.totalPrice, 0).toLocaleString()}
                           </span>
                         </div>
                         <div className="flex justify-between">
-                          <span className="text-gray-400">Total Items</span>
-                          <span className="text-white font-semibold">
+                          <span className="text-gray-600">Total Items</span>
+                          <span className="text-black font-semibold">
                             {cart.reduce((sum, item) => sum + item.quantity, 0)} units
                           </span>
                         </div>
                         <div className="flex justify-between">
-                          <span className="text-gray-400">Estimated Shipping</span>
-                          <span className="text-white font-semibold">
+                          <span className="text-gray-600">Estimated Shipping</span>
+                          <span className="text-black font-semibold">
                             {cart.reduce((sum, item) => sum + item.totalPrice, 0) > 5000 ? 'FREE' : '$150'}
                           </span>
                         </div>
