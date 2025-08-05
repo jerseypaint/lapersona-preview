@@ -319,6 +319,8 @@ export default function WholesaleOrdering() {
   const [selectedShipmentDetails, setSelectedShipmentDetails] = useState<any>(null);
   const [showBulkShipModal, setShowBulkShipModal] = useState(false);
   const [selectedOrdersForBulkShip, setSelectedOrdersForBulkShip] = useState<string[]>([]);
+  const [showBrandProductsModal, setShowBrandProductsModal] = useState(false);
+  const [selectedBrandForProducts, setSelectedBrandForProducts] = useState<any>(null);
   
   // Trading marketplace states
   const [selectedTradeOffer, setSelectedTradeOffer] = useState<TradeOffer | null>(null);
@@ -2631,14 +2633,17 @@ export default function WholesaleOrdering() {
                                 <span>Trust Score: {brand.trustScore}%</span>
                               </div>
                               <div className="flex items-center gap-2">
-                                <Button size="sm" variant="outline" className="border-gray-300 text-black hover:bg-gray-50">
+                                <Button size="sm" variant="outline" className="border-gray-300 text-black bg-white">
                                   <Mail className="h-4 w-4 mr-2" />
                                   Contact
                                 </Button>
                                 <Button 
                                   size="sm" 
-                                  className="bg-black hover:bg-gray-800 text-white"
-                                  onClick={() => setSelectedBrand(brand)}
+                                  className="bg-black text-white"
+                                  onClick={() => {
+                                    setSelectedBrandForProducts(brand);
+                                    setShowBrandProductsModal(true);
+                                  }}
                                 >
                                   View Products
                                 </Button>
@@ -9272,6 +9277,541 @@ United States"
               >
                 <Package className="h-4 w-4 mr-2" />
                 Process {selectedOrdersForBulkShip.length} Orders
+              </Button>
+            </div>
+          </DialogContent>
+        </Dialog>
+      )}
+
+      {/* Brand Products Modal */}
+      {showBrandProductsModal && selectedBrandForProducts && (
+        <Dialog open={showBrandProductsModal} onOpenChange={setShowBrandProductsModal}>
+          <DialogContent className="bg-white border-black text-black max-w-[95vw] max-h-[90vh] overflow-y-auto">
+            <DialogHeader>
+              <DialogTitle className="flex items-center gap-3 text-black text-2xl">
+                <Package className="h-8 w-8 text-black" />
+                {selectedBrandForProducts.name} - Product Catalog
+              </DialogTitle>
+              <DialogDescription className="text-gray-600 text-lg">
+                Browse and order from {selectedBrandForProducts.name}'s complete wholesale product catalog
+              </DialogDescription>
+            </DialogHeader>
+            
+            <div className="grid grid-cols-1 lg:grid-cols-4 gap-6">
+              {/* Left Column - Brand Info & Filters */}
+              <div className="space-y-6">
+                {/* Brand Overview */}
+                <Card className="bg-gray-50 border-gray-300">
+                  <CardHeader>
+                    <CardTitle className="text-black flex items-center gap-2 text-lg">
+                      <Building className="h-5 w-5" />
+                      Brand Overview
+                    </CardTitle>
+                  </CardHeader>
+                  <CardContent className="space-y-3">
+                    <div className="flex items-center gap-3">
+                      <img 
+                        src={selectedBrandForProducts.logo} 
+                        alt={selectedBrandForProducts.name}
+                        className="w-12 h-12 rounded-lg object-cover"
+                      />
+                      <div>
+                        <h4 className="text-black font-semibold">{selectedBrandForProducts.name}</h4>
+                        <div className="flex items-center gap-1">
+                          <Star className="h-4 w-4 text-yellow-500 fill-current" />
+                          <span className="text-black text-sm">{selectedBrandForProducts.rating}</span>
+                        </div>
+                      </div>
+                    </div>
+                    <div className="space-y-2 text-sm">
+                      <div className="flex justify-between">
+                        <span className="text-gray-600">Founded:</span>
+                        <span className="text-black">{selectedBrandForProducts.foundedYear}</span>
+                      </div>
+                      <div className="flex justify-between">
+                        <span className="text-gray-600">Location:</span>
+                        <span className="text-black">{selectedBrandForProducts.country}</span>
+                      </div>
+                      <div className="flex justify-between">
+                        <span className="text-gray-600">Products:</span>
+                        <span className="text-black">{selectedBrandForProducts.activeProducts}</span>
+                      </div>
+                      <div className="flex justify-between">
+                        <span className="text-gray-600">Min Order:</span>
+                        <span className="text-black">{selectedBrandForProducts.minimumOrder} units</span>
+                      </div>
+                    </div>
+                  </CardContent>
+                </Card>
+
+                {/* Product Filters */}
+                <Card className="bg-white border-gray-300">
+                  <CardHeader>
+                    <CardTitle className="text-black flex items-center gap-2 text-lg">
+                      <Filter className="h-5 w-5" />
+                      Filters
+                    </CardTitle>
+                  </CardHeader>
+                  <CardContent className="space-y-4">
+                    <div>
+                      <Label className="text-black font-semibold text-sm">Category</Label>
+                      <Select>
+                        <SelectTrigger className="bg-white border-black mt-1">
+                          <SelectValue placeholder="All Categories" />
+                        </SelectTrigger>
+                        <SelectContent className="bg-white border-black">
+                          <SelectItem value="all">All Categories</SelectItem>
+                          <SelectItem value="apparel">Apparel</SelectItem>
+                          <SelectItem value="accessories">Accessories</SelectItem>
+                          <SelectItem value="footwear">Footwear</SelectItem>
+                          <SelectItem value="bags">Bags & Leather Goods</SelectItem>
+                          <SelectItem value="jewelry">Jewelry</SelectItem>
+                          <SelectItem value="beauty">Beauty & Fragrance</SelectItem>
+                        </SelectContent>
+                      </Select>
+                    </div>
+
+                    <div>
+                      <Label className="text-black font-semibold text-sm">Price Range</Label>
+                      <Select>
+                        <SelectTrigger className="bg-white border-black mt-1">
+                          <SelectValue placeholder="All Prices" />
+                        </SelectTrigger>
+                        <SelectContent className="bg-white border-black">
+                          <SelectItem value="all">All Prices</SelectItem>
+                          <SelectItem value="0-100">$0 - $100</SelectItem>
+                          <SelectItem value="100-500">$100 - $500</SelectItem>
+                          <SelectItem value="500-1000">$500 - $1,000</SelectItem>
+                          <SelectItem value="1000-5000">$1,000 - $5,000</SelectItem>
+                          <SelectItem value="5000+">$5,000+</SelectItem>
+                        </SelectContent>
+                      </Select>
+                    </div>
+
+                    <div>
+                      <Label className="text-black font-semibold text-sm">Availability</Label>
+                      <Select>
+                        <SelectTrigger className="bg-white border-black mt-1">
+                          <SelectValue placeholder="All Products" />
+                        </SelectTrigger>
+                        <SelectContent className="bg-white border-black">
+                          <SelectItem value="all">All Products</SelectItem>
+                          <SelectItem value="in-stock">In Stock</SelectItem>
+                          <SelectItem value="low-stock">Low Stock</SelectItem>
+                          <SelectItem value="pre-order">Pre-Order</SelectItem>
+                          <SelectItem value="made-to-order">Made to Order</SelectItem>
+                        </SelectContent>
+                      </Select>
+                    </div>
+
+                    <div>
+                      <Label className="text-black font-semibold text-sm">Collection</Label>
+                      <Select>
+                        <SelectTrigger className="bg-white border-black mt-1">
+                          <SelectValue placeholder="All Collections" />
+                        </SelectTrigger>
+                        <SelectContent className="bg-white border-black">
+                          <SelectItem value="all">All Collections</SelectItem>
+                          <SelectItem value="spring-2025">Spring 2025</SelectItem>
+                          <SelectItem value="fall-2024">Fall 2024</SelectItem>
+                          <SelectItem value="resort-2025">Resort 2025</SelectItem>
+                          <SelectItem value="cruise-2025">Cruise 2025</SelectItem>
+                        </SelectContent>
+                      </Select>
+                    </div>
+
+                    <div className="space-y-2">
+                      <div className="flex items-center space-x-2">
+                        <input
+                          type="checkbox"
+                          id="newArrivals"
+                          className="rounded border-gray-300"
+                        />
+                        <Label htmlFor="newArrivals" className="text-black text-sm">
+                          New Arrivals
+                        </Label>
+                      </div>
+                      <div className="flex items-center space-x-2">
+                        <input
+                          type="checkbox"
+                          id="bestSellers"
+                          className="rounded border-gray-300"
+                        />
+                        <Label htmlFor="bestSellers" className="text-black text-sm">
+                          Best Sellers
+                        </Label>
+                      </div>
+                      <div className="flex items-center space-x-2">
+                        <input
+                          type="checkbox"
+                          id="exclusiveItems"
+                          className="rounded border-gray-300"
+                        />
+                        <Label htmlFor="exclusiveItems" className="text-black text-sm">
+                          Exclusive Items
+                        </Label>
+                      </div>
+                    </div>
+
+                    <Button className="w-full bg-black text-white">
+                      Apply Filters
+                    </Button>
+                  </CardContent>
+                </Card>
+
+                {/* Quick Stats */}
+                <Card className="bg-blue-50 border-blue-300">
+                  <CardHeader>
+                    <CardTitle className="text-black flex items-center gap-2 text-lg">
+                      <BarChart3 className="h-5 w-5" />
+                      Quick Stats
+                    </CardTitle>
+                  </CardHeader>
+                  <CardContent className="space-y-2 text-sm">
+                    <div className="flex justify-between">
+                      <span className="text-gray-600">Total Products:</span>
+                      <span className="text-black font-semibold">2,847</span>
+                    </div>
+                    <div className="flex justify-between">
+                      <span className="text-gray-600">In Stock:</span>
+                      <span className="text-green-600 font-semibold">2,156</span>
+                    </div>
+                    <div className="flex justify-between">
+                      <span className="text-gray-600">New This Month:</span>
+                      <span className="text-blue-600 font-semibold">89</span>
+                    </div>
+                    <div className="flex justify-between">
+                      <span className="text-gray-600">Best Sellers:</span>
+                      <span className="text-purple-600 font-semibold">156</span>
+                    </div>
+                  </CardContent>
+                </Card>
+              </div>
+
+              {/* Right Column - Product Grid */}
+              <div className="lg:col-span-3 space-y-6">
+                {/* Search and Sort */}
+                <Card className="bg-white border-gray-300">
+                  <CardContent className="p-4">
+                    <div className="flex items-center gap-4">
+                      <div className="relative flex-1">
+                        <Search className="absolute left-3 top-1/2 transform -translate-y-1/2 text-gray-400 h-4 w-4" />
+                        <Input
+                          placeholder="Search products by name, SKU, or description..."
+                          className="pl-10 bg-white border-gray-300 text-black"
+                        />
+                      </div>
+                      <Select>
+                        <SelectTrigger className="w-48 bg-white border-gray-300">
+                          <SelectValue placeholder="Sort by" />
+                        </SelectTrigger>
+                        <SelectContent className="bg-white border-gray-300">
+                          <SelectItem value="name">Name A-Z</SelectItem>
+                          <SelectItem value="price-low">Price: Low to High</SelectItem>
+                          <SelectItem value="price-high">Price: High to Low</SelectItem>
+                          <SelectItem value="newest">Newest First</SelectItem>
+                          <SelectItem value="bestselling">Best Selling</SelectItem>
+                          <SelectItem value="stock">Stock Level</SelectItem>
+                        </SelectContent>
+                      </Select>
+                    </div>
+                  </CardContent>
+                </Card>
+
+                {/* Products Grid */}
+                <div className="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-3 gap-6">
+                  {[
+                    {
+                      id: 'P001',
+                      name: 'Signature Cashmere Coat',
+                      sku: 'CC-2025-001',
+                      image: 'https://images.unsplash.com/photo-1584917865442-de89df76afd3?w=400',
+                      wholesalePrice: 285,
+                      retailPrice: 850,
+                      category: 'Outerwear',
+                      collection: 'Spring 2025',
+                      stockLevel: 245,
+                      status: 'in-stock',
+                      minOrderQty: 12,
+                      colors: ['Beige', 'Navy', 'Black', 'Camel'],
+                      sizes: ['XS', 'S', 'M', 'L', 'XL'],
+                      leadTime: '3-5 weeks',
+                      isNewArrival: true,
+                      isBestSeller: false
+                    },
+                    {
+                      id: 'P002',
+                      name: 'Leather Crossbody Bag',
+                      sku: 'LB-2025-089',
+                      image: 'https://images.unsplash.com/photo-1553062407-98eeb64c6a62?w=400',
+                      wholesalePrice: 125,
+                      retailPrice: 345,
+                      category: 'Bags',
+                      collection: 'Resort 2025',
+                      stockLevel: 89,
+                      status: 'low-stock',
+                      minOrderQty: 24,
+                      colors: ['Black', 'Brown', 'Tan', 'Navy'],
+                      sizes: ['One Size'],
+                      leadTime: '2-3 weeks',
+                      isNewArrival: false,
+                      isBestSeller: true
+                    },
+                    {
+                      id: 'P003',
+                      name: 'Silk Print Midi Dress',
+                      sku: 'SD-2025-156',
+                      image: 'https://images.unsplash.com/photo-1595777457583-95e059d581b8?w=400',
+                      wholesalePrice: 165,
+                      retailPrice: 485,
+                      category: 'Dresses',
+                      collection: 'Spring 2025',
+                      stockLevel: 156,
+                      status: 'in-stock',
+                      minOrderQty: 18,
+                      colors: ['Floral Blue', 'Floral Pink', 'Solid Black'],
+                      sizes: ['XS', 'S', 'M', 'L'],
+                      leadTime: '1-2 weeks',
+                      isNewArrival: true,
+                      isBestSeller: true
+                    },
+                    {
+                      id: 'P004',
+                      name: 'Gold Chain Necklace',
+                      sku: 'GN-2025-234',
+                      image: 'https://images.unsplash.com/photo-1515562141207-7a88fb7ce338?w=400',
+                      wholesalePrice: 85,
+                      retailPrice: 245,
+                      category: 'Jewelry',
+                      collection: 'Core Collection',
+                      stockLevel: 0,
+                      status: 'pre-order',
+                      minOrderQty: 36,
+                      colors: ['Gold', 'Silver', 'Rose Gold'],
+                      sizes: ['16"', '18"', '20"'],
+                      leadTime: '6-8 weeks',
+                      isNewArrival: false,
+                      isBestSeller: false
+                    },
+                    {
+                      id: 'P005',
+                      name: 'Wool Blend Blazer',
+                      sku: 'WB-2025-078',
+                      image: 'https://images.unsplash.com/photo-1594633312681-425c7b97ccd1?w=400',
+                      wholesalePrice: 195,
+                      retailPrice: 565,
+                      category: 'Blazers',
+                      collection: 'Fall 2024',
+                      stockLevel: 78,
+                      status: 'low-stock',
+                      minOrderQty: 15,
+                      colors: ['Charcoal', 'Navy', 'Camel'],
+                      sizes: ['XS', 'S', 'M', 'L', 'XL'],
+                      leadTime: '2-4 weeks',
+                      isNewArrival: false,
+                      isBestSeller: true
+                    },
+                    {
+                      id: 'P006',
+                      name: 'Designer Sunglasses',
+                      sku: 'DS-2025-445',
+                      image: 'https://images.unsplash.com/photo-1572635196237-14b3f281503f?w=400',
+                      wholesalePrice: 65,
+                      retailPrice: 195,
+                      category: 'Accessories',
+                      collection: 'Resort 2025',
+                      stockLevel: 324,
+                      status: 'in-stock',
+                      minOrderQty: 48,
+                      colors: ['Black', 'Tortoise', 'Clear'],
+                      sizes: ['One Size'],
+                      leadTime: '1 week',
+                      isNewArrival: true,
+                      isBestSeller: false
+                    }
+                  ].map((product) => (
+                    <Card key={product.id} className="bg-white border-gray-300">
+                      <CardContent className="p-4">
+                        {/* Product Image */}
+                        <div className="relative mb-4">
+                          <img 
+                            src={product.image} 
+                            alt={product.name}
+                            className="w-full h-48 object-cover rounded-lg"
+                          />
+                          <div className="absolute top-2 right-2 flex flex-col gap-1">
+                            {product.isNewArrival && (
+                              <Badge className="bg-blue-100 text-blue-700 text-xs">NEW</Badge>
+                            )}
+                            {product.isBestSeller && (
+                              <Badge className="bg-yellow-100 text-yellow-700 text-xs">BESTSELLER</Badge>
+                            )}
+                          </div>
+                          <Badge className={`absolute top-2 left-2 text-xs ${
+                            product.status === 'in-stock' ? 'bg-green-100 text-green-700' :
+                            product.status === 'low-stock' ? 'bg-orange-100 text-orange-700' :
+                            product.status === 'pre-order' ? 'bg-purple-100 text-purple-700' :
+                            'bg-gray-100 text-gray-700'
+                          }`}>
+                            {product.status.replace('-', ' ').toUpperCase()}
+                          </Badge>
+                        </div>
+
+                        {/* Product Info */}
+                        <div className="space-y-3">
+                          <div>
+                            <h4 className="text-black font-semibold text-lg mb-1">{product.name}</h4>
+                            <p className="text-gray-600 text-sm">SKU: {product.sku}</p>
+                            <p className="text-gray-600 text-sm">{product.category} • {product.collection}</p>
+                          </div>
+
+                          {/* Pricing */}
+                          <div className="flex items-center justify-between">
+                            <div>
+                              <p className="text-2xl font-bold text-green-600">${product.wholesalePrice}</p>
+                              <p className="text-gray-400 line-through text-sm">Retail: ${product.retailPrice}</p>
+                            </div>
+                            <div className="text-right">
+                              <p className="text-green-600 font-semibold text-sm">
+                                {Math.round((1 - product.wholesalePrice / product.retailPrice) * 100)}% off
+                              </p>
+                              <p className="text-gray-600 text-xs">Min: {product.minOrderQty} units</p>
+                            </div>
+                          </div>
+
+                          {/* Stock & Lead Time */}
+                          <div className="flex items-center justify-between text-sm">
+                            <div>
+                              <p className="text-gray-600">Stock: 
+                                <span className={`ml-1 font-semibold ${
+                                  product.stockLevel > 100 ? 'text-green-600' :
+                                  product.stockLevel > 0 ? 'text-orange-600' :
+                                  'text-red-600'
+                                }`}>
+                                  {product.stockLevel > 0 ? `${product.stockLevel} units` : 'Pre-order'}
+                                </span>
+                              </p>
+                            </div>
+                            <div>
+                              <p className="text-gray-600">Lead: <span className="text-black font-semibold">{product.leadTime}</span></p>
+                            </div>
+                          </div>
+
+                          {/* Colors & Sizes */}
+                          <div className="space-y-2">
+                            <div>
+                              <p className="text-gray-600 text-sm mb-1">Colors:</p>
+                              <div className="flex flex-wrap gap-1">
+                                {product.colors.slice(0, 3).map((color, index) => (
+                                  <Badge key={index} className="bg-gray-100 text-gray-700 text-xs">
+                                    {color}
+                                  </Badge>
+                                ))}
+                                {product.colors.length > 3 && (
+                                  <Badge className="bg-gray-100 text-gray-700 text-xs">
+                                    +{product.colors.length - 3}
+                                  </Badge>
+                                )}
+                              </div>
+                            </div>
+                            <div>
+                              <p className="text-gray-600 text-sm mb-1">Sizes:</p>
+                              <div className="flex flex-wrap gap-1">
+                                {product.sizes.map((size, index) => (
+                                  <Badge key={index} className="bg-gray-100 text-gray-700 text-xs">
+                                    {size}
+                                  </Badge>
+                                ))}
+                              </div>
+                            </div>
+                          </div>
+
+                          {/* Action Buttons */}
+                          <div className="flex gap-2 pt-2">
+                            <Button 
+                              className="flex-1 bg-black text-white text-sm"
+                              disabled={product.status === 'out-of-stock'}
+                            >
+                              <Plus className="h-3 w-3 mr-1" />
+                              Add to Quote
+                            </Button>
+                            <Button 
+                              size="sm" 
+                              variant="outline" 
+                              className="border-gray-300 text-black bg-white"
+                            >
+                              <Eye className="h-3 w-3" />
+                            </Button>
+                            <Button 
+                              size="sm" 
+                              variant="outline" 
+                              className="border-gray-300 text-black bg-white"
+                            >
+                              <Heart className="h-3 w-3" />
+                            </Button>
+                          </div>
+                        </div>
+                      </CardContent>
+                    </Card>
+                  ))}
+                </div>
+
+                {/* Pagination */}
+                <div className="flex items-center justify-between pt-6">
+                  <p className="text-gray-600 text-sm">
+                    Showing 1-6 of 2,847 products
+                  </p>
+                  <div className="flex gap-2">
+                    <Button variant="outline" size="sm" className="border-gray-300 text-black bg-white" disabled>
+                      <ChevronLeft className="h-4 w-4" />
+                      Previous
+                    </Button>
+                    <Button variant="outline" size="sm" className="border-gray-300 text-black bg-white">
+                      1
+                    </Button>
+                    <Button variant="outline" size="sm" className="border-gray-300 text-black bg-white">
+                      2
+                    </Button>
+                    <Button variant="outline" size="sm" className="border-gray-300 text-black bg-white">
+                      3
+                    </Button>
+                    <Button variant="outline" size="sm" className="border-gray-300 text-black bg-white">
+                      <ChevronRight className="h-4 w-4" />
+                      Next
+                    </Button>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            {/* Bottom Action Bar */}
+            <div className="flex gap-4 pt-6 border-t border-gray-300">
+              <Button
+                variant="outline"
+                onClick={() => setShowBrandProductsModal(false)}
+                className="border-black text-black bg-white"
+              >
+                Close
+              </Button>
+              <Button
+                variant="outline"
+                className="border-black text-black bg-white"
+              >
+                <FileText className="h-4 w-4 mr-2" />
+                Download Catalog
+              </Button>
+              <Button
+                variant="outline"
+                className="border-black text-black bg-white"
+              >
+                <Mail className="h-4 w-4 mr-2" />
+                Contact Brand
+              </Button>
+              <Button
+                className="bg-black text-white flex-1"
+              >
+                <Calculator className="h-4 w-4 mr-2" />
+                Request Custom Quote
               </Button>
             </div>
           </DialogContent>
