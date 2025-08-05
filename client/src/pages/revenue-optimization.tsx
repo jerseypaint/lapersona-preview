@@ -2090,44 +2090,400 @@ export default function RevenueOptimization() {
 
           {/* Settings Tab */}
           <TabsContent value="settings" className="space-y-6">
+            {/* General Settings */}
             <Card className="bg-white border-gray-200 shadow-sm">
               <CardHeader>
                 <CardTitle className="text-black flex items-center">
                   <Settings className="h-6 w-6 mr-2 text-black" />
-                  Optimization Settings
+                  Revenue Optimization Settings
                 </CardTitle>
+                <CardDescription className="text-gray-600">
+                  Configure your revenue optimization preferences and automation rules
+                </CardDescription>
               </CardHeader>
               <CardContent className="space-y-6">
-                <div className="space-y-4">
-                  <div className="flex items-center justify-between">
-                    <div>
-                      <h4 className="text-black font-semibold">Auto-Optimization</h4>
-                      <p className="text-gray-600 text-sm">Automatically optimize revenue streams using AI</p>
+                {/* Automation Settings */}
+                <div className="space-y-6">
+                  <h3 className="text-black font-semibold text-lg border-b border-gray-200 pb-2">Automation Preferences</h3>
+                  
+                  <div className="grid grid-cols-1 lg:grid-cols-2 gap-6">
+                    <div className="space-y-4">
+                      <div className="flex items-center justify-between p-4 bg-gray-50 rounded-lg border border-gray-200">
+                        <div>
+                          <h4 className="text-black font-semibold">Auto-Optimization</h4>
+                          <p className="text-gray-600 text-sm">Automatically optimize revenue streams using AI</p>
+                        </div>
+                        <Switch checked={autoOptimize} onCheckedChange={setAutoOptimize} className="data-[state=checked]:bg-black" />
+                      </div>
+
+                      <div className="flex items-center justify-between p-4 bg-gray-50 rounded-lg border border-gray-200">
+                        <div>
+                          <h4 className="text-black font-semibold">Real-time Adjustments</h4>
+                          <p className="text-gray-600 text-sm">Enable real-time commission and pricing adjustments</p>
+                        </div>
+                        <Switch defaultChecked className="data-[state=checked]:bg-black" />
+                      </div>
+
+                      <div className="flex items-center justify-between p-4 bg-gray-50 rounded-lg border border-gray-200">
+                        <div>
+                          <h4 className="text-black font-semibold">Smart Notifications</h4>
+                          <p className="text-gray-600 text-sm">Get AI-powered alerts for optimization opportunities</p>
+                        </div>
+                        <Switch defaultChecked className="data-[state=checked]:bg-black" />
+                      </div>
+
+                      <div className="flex items-center justify-between p-4 bg-gray-50 rounded-lg border border-gray-200">
+                        <div>
+                          <h4 className="text-black font-semibold">A/B Testing</h4>
+                          <p className="text-gray-600 text-sm">Automatically run A/B tests on revenue strategies</p>
+                        </div>
+                        <Switch defaultChecked className="data-[state=checked]:bg-black" />
+                      </div>
                     </div>
-                    <Switch checked={autoOptimize} onCheckedChange={setAutoOptimize} className="data-[state=checked]:bg-black" />
+
+                    <div className="space-y-4">
+                      <div className="space-y-3">
+                        <h4 className="text-black font-semibold">Optimization Frequency</h4>
+                        <Select defaultValue="daily">
+                          <SelectTrigger className="bg-white border-gray-200">
+                            <SelectValue />
+                          </SelectTrigger>
+                          <SelectContent className="bg-white border-gray-200">
+                            <SelectItem value="hourly">Every Hour</SelectItem>
+                            <SelectItem value="daily">Daily</SelectItem>
+                            <SelectItem value="weekly">Weekly</SelectItem>
+                            <SelectItem value="monthly">Monthly</SelectItem>
+                          </SelectContent>
+                        </Select>
+                      </div>
+
+                      <div className="space-y-3">
+                        <h4 className="text-black font-semibold">Risk Tolerance</h4>
+                        <Select defaultValue="moderate">
+                          <SelectTrigger className="bg-white border-gray-200">
+                            <SelectValue />
+                          </SelectTrigger>
+                          <SelectContent className="bg-white border-gray-200">
+                            <SelectItem value="conservative">Conservative</SelectItem>
+                            <SelectItem value="moderate">Moderate</SelectItem>
+                            <SelectItem value="aggressive">Aggressive</SelectItem>
+                          </SelectContent>
+                        </Select>
+                      </div>
+
+                      <div className="space-y-3">
+                        <h4 className="text-black font-semibold">Optimization Focus</h4>
+                        <Select defaultValue="revenue">
+                          <SelectTrigger className="bg-white border-gray-200">
+                            <SelectValue />
+                          </SelectTrigger>
+                          <SelectContent className="bg-white border-gray-200">
+                            <SelectItem value="revenue">Maximize Revenue</SelectItem>
+                            <SelectItem value="conversion">Maximize Conversions</SelectItem>
+                            <SelectItem value="profit">Maximize Profit Margin</SelectItem>
+                            <SelectItem value="growth">Maximize Growth</SelectItem>
+                          </SelectContent>
+                        </Select>
+                      </div>
+
+                      <div className="space-y-3">
+                        <h4 className="text-black font-semibold">AI Confidence Threshold</h4>
+                        <div className="space-y-2">
+                          <div className="flex items-center justify-between">
+                            <span className="text-gray-600 text-sm">Minimum confidence for auto-implementation</span>
+                            <span className="text-black font-semibold">85%</span>
+                          </div>
+                          <Progress value={85} className="h-2" />
+                        </div>
+                      </div>
+                    </div>
                   </div>
+                </div>
 
-                  <Separator className="border-gray-200" />
+                <Separator className="border-gray-200" />
 
-                  <div className="space-y-3">
-                    <h4 className="text-black font-semibold">Optimization Frequency</h4>
-                    <Select defaultValue="daily">
-                      <SelectTrigger className="bg-white border-gray-200">
-                        <SelectValue />
-                      </SelectTrigger>
-                      <SelectContent className="bg-white border-gray-200">
-                        <SelectItem value="hourly">Every Hour</SelectItem>
-                        <SelectItem value="daily">Daily</SelectItem>
-                        <SelectItem value="weekly">Weekly</SelectItem>
-                        <SelectItem value="monthly">Monthly</SelectItem>
-                      </SelectContent>
-                    </Select>
+                {/* Commission Settings */}
+                <div className="space-y-6">
+                  <h3 className="text-black font-semibold text-lg border-b border-gray-200 pb-2">Commission & Affiliate Settings</h3>
+                  
+                  <div className="grid grid-cols-1 lg:grid-cols-2 gap-6">
+                    <div className="space-y-4">
+                      <div className="space-y-3">
+                        <h4 className="text-black font-semibold">Default Commission Rate</h4>
+                        <div className="flex items-center gap-2">
+                          <input 
+                            type="number" 
+                            defaultValue="5.5" 
+                            className="flex-1 px-3 py-2 border border-gray-200 rounded-lg bg-white text-black"
+                            step="0.1"
+                            min="0"
+                            max="20"
+                          />
+                          <span className="text-gray-600">%</span>
+                        </div>
+                      </div>
+
+                      <div className="space-y-3">
+                        <h4 className="text-black font-semibold">Minimum Payout Threshold</h4>
+                        <div className="flex items-center gap-2">
+                          <span className="text-gray-600">$</span>
+                          <input 
+                            type="number" 
+                            defaultValue="100" 
+                            className="flex-1 px-3 py-2 border border-gray-200 rounded-lg bg-white text-black"
+                            step="10"
+                            min="50"
+                            max="1000"
+                          />
+                        </div>
+                      </div>
+
+                      <div className="space-y-3">
+                        <h4 className="text-black font-semibold">Cookie Duration</h4>
+                        <Select defaultValue="30">
+                          <SelectTrigger className="bg-white border-gray-200">
+                            <SelectValue />
+                          </SelectTrigger>
+                          <SelectContent className="bg-white border-gray-200">
+                            <SelectItem value="7">7 days</SelectItem>
+                            <SelectItem value="14">14 days</SelectItem>
+                            <SelectItem value="30">30 days</SelectItem>
+                            <SelectItem value="60">60 days</SelectItem>
+                            <SelectItem value="90">90 days</SelectItem>
+                          </SelectContent>
+                        </Select>
+                      </div>
+                    </div>
+
+                    <div className="space-y-4">
+                      <div className="space-y-3">
+                        <h4 className="text-black font-semibold">Commission Tier Strategy</h4>
+                        <Select defaultValue="volume">
+                          <SelectTrigger className="bg-white border-gray-200">
+                            <SelectValue />
+                          </SelectTrigger>
+                          <SelectContent className="bg-white border-gray-200">
+                            <SelectItem value="volume">Volume-based Tiers</SelectItem>
+                            <SelectItem value="performance">Performance-based Tiers</SelectItem>
+                            <SelectItem value="flat">Flat Rate Commission</SelectItem>
+                            <SelectItem value="dynamic">Dynamic Commission</SelectItem>
+                          </SelectContent>
+                        </Select>
+                      </div>
+
+                      <div className="space-y-3">
+                        <h4 className="text-black font-semibold">Auto-approve Applications</h4>
+                        <Select defaultValue="verified">
+                          <SelectTrigger className="bg-white border-gray-200">
+                            <SelectValue />
+                          </SelectTrigger>
+                          <SelectContent className="bg-white border-gray-200">
+                            <SelectItem value="all">All Applications</SelectItem>
+                            <SelectItem value="verified">Verified Partners Only</SelectItem>
+                            <SelectItem value="manual">Manual Review Required</SelectItem>
+                          </SelectContent>
+                        </Select>
+                      </div>
+
+                      <div className="space-y-3">
+                        <h4 className="text-black font-semibold">Payment Schedule</h4>
+                        <Select defaultValue="monthly">
+                          <SelectTrigger className="bg-white border-gray-200">
+                            <SelectValue />
+                          </SelectTrigger>
+                          <SelectContent className="bg-white border-gray-200">
+                            <SelectItem value="weekly">Weekly</SelectItem>
+                            <SelectItem value="biweekly">Bi-weekly</SelectItem>
+                            <SelectItem value="monthly">Monthly</SelectItem>
+                            <SelectItem value="quarterly">Quarterly</SelectItem>
+                          </SelectContent>
+                        </Select>
+                      </div>
+                    </div>
                   </div>
+                </div>
 
-                  <div className="space-y-3">
-                    <h4 className="text-black font-semibold">Risk Tolerance</h4>
-                    <Slider defaultValue={[75]} max={100} step={1} className="w-full" />
-                    <p className="text-gray-600 text-sm">Higher values allow more aggressive optimization strategies</p>
+                <Separator className="border-gray-200" />
+
+                {/* Analytics & Reporting Settings */}
+                <div className="space-y-6">
+                  <h3 className="text-black font-semibold text-lg border-b border-gray-200 pb-2">Analytics & Reporting</h3>
+                  
+                  <div className="grid grid-cols-1 lg:grid-cols-2 gap-6">
+                    <div className="space-y-4">
+                      <div className="flex items-center justify-between p-4 bg-gray-50 rounded-lg border border-gray-200">
+                        <div>
+                          <h4 className="text-black font-semibold">Advanced Analytics</h4>
+                          <p className="text-gray-600 text-sm">Enable detailed revenue attribution tracking</p>
+                        </div>
+                        <Switch defaultChecked className="data-[state=checked]:bg-black" />
+                      </div>
+
+                      <div className="flex items-center justify-between p-4 bg-gray-50 rounded-lg border border-gray-200">
+                        <div>
+                          <h4 className="text-black font-semibold">Real-time Dashboard</h4>
+                          <p className="text-gray-600 text-sm">Live updates for revenue metrics</p>
+                        </div>
+                        <Switch defaultChecked className="data-[state=checked]:bg-black" />
+                      </div>
+
+                      <div className="flex items-center justify-between p-4 bg-gray-50 rounded-lg border border-gray-200">
+                        <div>
+                          <h4 className="text-black font-semibold">Export Data</h4>
+                          <p className="text-gray-600 text-sm">Allow CSV and API data exports</p>
+                        </div>
+                        <Switch defaultChecked className="data-[state=checked]:bg-black" />
+                      </div>
+                    </div>
+
+                    <div className="space-y-4">
+                      <div className="space-y-3">
+                        <h4 className="text-black font-semibold">Report Frequency</h4>
+                        <Select defaultValue="weekly">
+                          <SelectTrigger className="bg-white border-gray-200">
+                            <SelectValue />
+                          </SelectTrigger>
+                          <SelectContent className="bg-white border-gray-200">
+                            <SelectItem value="daily">Daily Reports</SelectItem>
+                            <SelectItem value="weekly">Weekly Reports</SelectItem>
+                            <SelectItem value="monthly">Monthly Reports</SelectItem>
+                            <SelectItem value="custom">Custom Schedule</SelectItem>
+                          </SelectContent>
+                        </Select>
+                      </div>
+
+                      <div className="space-y-3">
+                        <h4 className="text-black font-semibold">Data Retention</h4>
+                        <Select defaultValue="24">
+                          <SelectTrigger className="bg-white border-gray-200">
+                            <SelectValue />
+                          </SelectTrigger>
+                          <SelectContent className="bg-white border-gray-200">
+                            <SelectItem value="12">12 months</SelectItem>
+                            <SelectItem value="24">24 months</SelectItem>
+                            <SelectItem value="36">36 months</SelectItem>
+                            <SelectItem value="unlimited">Unlimited</SelectItem>
+                          </SelectContent>
+                        </Select>
+                      </div>
+
+                      <div className="space-y-3">
+                        <h4 className="text-black font-semibold">Alert Threshold</h4>
+                        <div className="space-y-2">
+                          <div className="flex items-center justify-between">
+                            <span className="text-gray-600 text-sm">Revenue drop alert at</span>
+                            <span className="text-black font-semibold">-15%</span>
+                          </div>
+                          <Progress value={15} className="h-2" />
+                        </div>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+
+                <Separator className="border-gray-200" />
+
+                {/* Security & Privacy Settings */}
+                <div className="space-y-6">
+                  <h3 className="text-black font-semibold text-lg border-b border-gray-200 pb-2">Security & Privacy</h3>
+                  
+                  <div className="grid grid-cols-1 lg:grid-cols-2 gap-6">
+                    <div className="space-y-4">
+                      <div className="flex items-center justify-between p-4 bg-gray-50 rounded-lg border border-gray-200">
+                        <div>
+                          <h4 className="text-black font-semibold">Two-Factor Authentication</h4>
+                          <p className="text-gray-600 text-sm">Secure your revenue optimization settings</p>
+                        </div>
+                        <Switch defaultChecked className="data-[state=checked]:bg-black" />
+                      </div>
+
+                      <div className="flex items-center justify-between p-4 bg-gray-50 rounded-lg border border-gray-200">
+                        <div>
+                          <h4 className="text-black font-semibold">Data Encryption</h4>
+                          <p className="text-gray-600 text-sm">Encrypt sensitive revenue data</p>
+                        </div>
+                        <Switch defaultChecked className="data-[state=checked]:bg-black" />
+                      </div>
+
+                      <div className="flex items-center justify-between p-4 bg-gray-50 rounded-lg border border-gray-200">
+                        <div>
+                          <h4 className="text-black font-semibold">Audit Logging</h4>
+                          <p className="text-gray-600 text-sm">Track all optimization changes</p>
+                        </div>
+                        <Switch defaultChecked className="data-[state=checked]:bg-black" />
+                      </div>
+                    </div>
+
+                    <div className="space-y-4">
+                      <div className="space-y-3">
+                        <h4 className="text-black font-semibold">Access Control</h4>
+                        <Select defaultValue="admin">
+                          <SelectTrigger className="bg-white border-gray-200">
+                            <SelectValue />
+                          </SelectTrigger>
+                          <SelectContent className="bg-white border-gray-200">
+                            <SelectItem value="admin">Admin Only</SelectItem>
+                            <SelectItem value="manager">Manager Level</SelectItem>
+                            <SelectItem value="team">Team Access</SelectItem>
+                            <SelectItem value="public">Public View</SelectItem>
+                          </SelectContent>
+                        </Select>
+                      </div>
+
+                      <div className="space-y-3">
+                        <h4 className="text-black font-semibold">Session Timeout</h4>
+                        <Select defaultValue="30">
+                          <SelectTrigger className="bg-white border-gray-200">
+                            <SelectValue />
+                          </SelectTrigger>
+                          <SelectContent className="bg-white border-gray-200">
+                            <SelectItem value="15">15 minutes</SelectItem>
+                            <SelectItem value="30">30 minutes</SelectItem>
+                            <SelectItem value="60">1 hour</SelectItem>
+                            <SelectItem value="240">4 hours</SelectItem>
+                            <SelectItem value="never">Never</SelectItem>
+                          </SelectContent>
+                        </Select>
+                      </div>
+
+                      <div className="space-y-3">
+                        <h4 className="text-black font-semibold">API Rate Limiting</h4>
+                        <Select defaultValue="1000">
+                          <SelectTrigger className="bg-white border-gray-200">
+                            <SelectValue />
+                          </SelectTrigger>
+                          <SelectContent className="bg-white border-gray-200">
+                            <SelectItem value="100">100 requests/hour</SelectItem>
+                            <SelectItem value="500">500 requests/hour</SelectItem>
+                            <SelectItem value="1000">1,000 requests/hour</SelectItem>
+                            <SelectItem value="unlimited">Unlimited</SelectItem>
+                          </SelectContent>
+                        </Select>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+
+                {/* Action Buttons */}
+                <div className="flex items-center justify-between pt-6 border-t border-gray-200">
+                  <div className="flex gap-3">
+                    <Button variant="outline" className="border-gray-300 text-black hover:bg-gray-50">
+                      <RefreshCw className="h-4 w-4 mr-2" />
+                      Reset to Defaults
+                    </Button>
+                    <Button variant="outline" className="border-gray-300 text-black hover:bg-gray-50">
+                      <Download className="h-4 w-4 mr-2" />
+                      Export Settings
+                    </Button>
+                  </div>
+                  <div className="flex gap-3">
+                    <Button variant="outline" className="border-gray-300 text-black hover:bg-gray-50">
+                      Cancel
+                    </Button>
+                    <Button className="bg-black hover:bg-gray-800 text-white">
+                      <CheckCircle className="h-4 w-4 mr-2" />
+                      Save Settings
+                    </Button>
                   </div>
                 </div>
               </CardContent>
