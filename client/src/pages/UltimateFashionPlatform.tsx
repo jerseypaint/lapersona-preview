@@ -319,7 +319,7 @@ export default function UltimateFashionPlatform() {
       </div>
 
       {/* Creator Earnings Dashboard */}
-      <div className="bg-gradient-to-r from-green-50 to-blue-50 py-12">
+      <div className="bg-white py-12 border-t border-black">
         <div className="max-w-7xl mx-auto px-6">
           <div className="text-center mb-8">
             <h3 className="text-2xl font-bold text-black mb-2">Creator Success Stories</h3>
@@ -327,19 +327,19 @@ export default function UltimateFashionPlatform() {
           </div>
           
           <div className="grid grid-cols-3 gap-8 mb-8">
-            <div className="bg-white rounded-lg p-6 text-center shadow-lg">
-              <div className="w-16 h-16 bg-green-500 text-white rounded-full mx-auto mb-4 flex items-center justify-center text-2xl font-bold">$</div>
-              <h4 className="text-3xl font-bold text-green-600 mb-2">$4.1B</h4>
+            <div className="bg-white rounded-lg p-6 text-center border border-black">
+              <div className="w-16 h-16 bg-black text-white rounded-full mx-auto mb-4 flex items-center justify-center text-2xl font-bold">$</div>
+              <h4 className="text-3xl font-bold text-black mb-2">$4.1B</h4>
               <p className="text-gray-600 text-sm">Total trackable sales annually</p>
             </div>
-            <div className="bg-white rounded-lg p-6 text-center shadow-lg">
-              <div className="w-16 h-16 bg-pink-500 text-white rounded-full mx-auto mb-4 flex items-center justify-center text-2xl font-bold">👑</div>
-              <h4 className="text-3xl font-bold text-pink-600 mb-2">1,100+</h4>
+            <div className="bg-white rounded-lg p-6 text-center border border-black">
+              <div className="w-16 h-16 bg-black text-white rounded-full mx-auto mb-4 flex items-center justify-center text-2xl font-bold">👑</div>
+              <h4 className="text-3xl font-bold text-black mb-2">1,100+</h4>
               <p className="text-gray-600 text-sm">Millionaires created</p>
             </div>
-            <div className="bg-white rounded-lg p-6 text-center shadow-lg">
-              <div className="w-16 h-16 bg-blue-500 text-white rounded-full mx-auto mb-4 flex items-center justify-center text-2xl font-bold">%</div>
-              <h4 className="text-3xl font-bold text-blue-600 mb-2">7-20%</h4>
+            <div className="bg-white rounded-lg p-6 text-center border border-black">
+              <div className="w-16 h-16 bg-black text-white rounded-full mx-auto mb-4 flex items-center justify-center text-2xl font-bold">%</div>
+              <h4 className="text-3xl font-bold text-black mb-2">7-20%</h4>
               <p className="text-gray-600 text-sm">Creator commission rates</p>
             </div>
           </div>
@@ -358,7 +358,7 @@ export default function UltimateFashionPlatform() {
                   <span className="text-white font-bold text-sm">{creator.name.charAt(1).toUpperCase()}{creator.name.charAt(2).toUpperCase()}</span>
                 </div>
                 <h4 className="font-semibold text-black text-sm">{creator.name}</h4>
-                <p className="text-green-600 font-bold text-xs">{creator.earnings}/year</p>
+                <p className="text-black font-bold text-xs">{creator.earnings}/year</p>
                 <Badge className="bg-black text-white px-2 py-1 text-xs rounded-full mt-1">
                   {creator.rate} commission
                 </Badge>
@@ -397,45 +397,45 @@ export default function UltimateFashionPlatform() {
           
           {/* Commission Rate Tiers */}
           <div className="grid grid-cols-4 gap-6 mb-8">
-            <div className="bg-gradient-to-br from-green-50 to-green-100 rounded-lg p-6 border-2 border-green-200">
+            <div className="bg-white rounded-lg p-6 border-2 border-black">
               <div className="text-center">
-                <div className="text-2xl font-bold text-green-600 mb-2">7-12%</div>
+                <div className="text-2xl font-bold text-black mb-2">7-12%</div>
                 <h4 className="font-semibold text-black mb-2">Standard Tier</h4>
                 <p className="text-gray-600 text-sm">Fashion & Accessories</p>
-                <Badge className="bg-green-500 text-white px-3 py-1 text-xs rounded-full mt-2">
+                <Badge className="bg-black text-white px-3 py-1 text-xs rounded-full mt-2">
                   $1,200/month avg
                 </Badge>
               </div>
             </div>
             
-            <div className="bg-gradient-to-br from-blue-50 to-blue-100 rounded-lg p-6 border-2 border-blue-200">
+            <div className="bg-white rounded-lg p-6 border-2 border-black">
               <div className="text-center">
-                <div className="text-2xl font-bold text-blue-600 mb-2">13-16%</div>
+                <div className="text-2xl font-bold text-black mb-2">13-16%</div>
                 <h4 className="font-semibold text-black mb-2">Premium Tier</h4>
                 <p className="text-gray-600 text-sm">Beauty & Lifestyle</p>
-                <Badge className="bg-blue-500 text-white px-3 py-1 text-xs rounded-full mt-2">
+                <Badge className="bg-black text-white px-3 py-1 text-xs rounded-full mt-2">
                   $3,400/month avg
                 </Badge>
               </div>
             </div>
             
-            <div className="bg-gradient-to-br from-purple-50 to-purple-100 rounded-lg p-6 border-2 border-purple-200">
+            <div className="bg-white rounded-lg p-6 border-2 border-black">
               <div className="text-center">
-                <div className="text-2xl font-bold text-purple-600 mb-2">17-20%</div>
+                <div className="text-2xl font-bold text-black mb-2">17-20%</div>
                 <h4 className="font-semibold text-black mb-2">Luxury Tier</h4>
                 <p className="text-gray-600 text-sm">High-End Brands</p>
-                <Badge className="bg-purple-500 text-white px-3 py-1 text-xs rounded-full mt-2">
+                <Badge className="bg-black text-white px-3 py-1 text-xs rounded-full mt-2">
                   $8,900/month avg
                 </Badge>
               </div>
             </div>
             
-            <div className="bg-gradient-to-br from-yellow-50 to-orange-100 rounded-lg p-6 border-2 border-yellow-200">
+            <div className="bg-white rounded-lg p-6 border-2 border-black">
               <div className="text-center">
-                <div className="text-2xl font-bold text-orange-600 mb-2">Custom</div>
+                <div className="text-2xl font-bold text-black mb-2">Custom</div>
                 <h4 className="font-semibold text-black mb-2">Enterprise</h4>
                 <p className="text-gray-600 text-sm">Managed Campaigns</p>
-                <Badge className="bg-orange-500 text-white px-3 py-1 text-xs rounded-full mt-2">
+                <Badge className="bg-black text-white px-3 py-1 text-xs rounded-full mt-2">
                   $50K+/month
                 </Badge>
               </div>
@@ -454,12 +454,12 @@ export default function UltimateFashionPlatform() {
               { name: 'Kids', commission: '13%', brands: '445' },
               { name: 'Luxury', commission: '18%', brands: '156' }
             ].map((category) => (
-              <div key={category.name} className="bg-gray-50 rounded-lg p-4 text-center hover:bg-gray-100 cursor-pointer transition-colors border hover:border-gray-300">
+              <div key={category.name} className="bg-white rounded-lg p-4 text-center border border-black">
                 <div className="w-12 h-12 bg-gray-200 rounded-full mx-auto mb-3 flex items-center justify-center">
                   <Tag className="w-6 h-6 text-gray-600" />
                 </div>
                 <h4 className="font-semibold text-black text-sm">{category.name}</h4>
-                <p className="text-green-600 font-bold text-xs">{category.commission} avg</p>
+                <p className="text-black font-bold text-xs">{category.commission} avg</p>
                 <p className="text-gray-500 text-xs mt-1">{category.brands} brands</p>
               </div>
             ))}
@@ -487,30 +487,30 @@ export default function UltimateFashionPlatform() {
             <div>
               <h5 className="font-semibold mb-4">Shop</h5>
               <div className="space-y-2 text-sm text-gray-400">
-                <p className="hover:text-white cursor-pointer">Fashion</p>
-                <p className="hover:text-white cursor-pointer">Beauty</p>
-                <p className="hover:text-white cursor-pointer">Home</p>
-                <p className="hover:text-white cursor-pointer">Travel</p>
+                <p>Fashion</p>
+                <p>Beauty</p>
+                <p>Home</p>
+                <p>Travel</p>
               </div>
             </div>
             
             <div>
               <h5 className="font-semibold mb-4">Influencers</h5>
               <div className="space-y-2 text-sm text-gray-400">
-                <p className="hover:text-white cursor-pointer">Top Creators</p>
-                <p className="hover:text-white cursor-pointer">Rising Stars</p>
-                <p className="hover:text-white cursor-pointer">Brand Partners</p>
-                <p className="hover:text-white cursor-pointer">Join Program</p>
+                <p>Top Creators</p>
+                <p>Rising Stars</p>
+                <p>Brand Partners</p>
+                <p>Join Program</p>
               </div>
             </div>
             
             <div>
               <h5 className="font-semibold mb-4">Technology</h5>
               <div className="space-y-2 text-sm text-gray-400">
-                <p className="hover:text-white cursor-pointer">AI Shopping</p>
-                <p className="hover:text-white cursor-pointer">Price Tracking</p>
-                <p className="hover:text-white cursor-pointer">Style Matching</p>
-                <p className="hover:text-white cursor-pointer">API Access</p>
+                <p>AI Shopping</p>
+                <p>Price Tracking</p>
+                <p>Style Matching</p>
+                <p>API Access</p>
               </div>
             </div>
           </div>
@@ -518,9 +518,9 @@ export default function UltimateFashionPlatform() {
           <div className="border-t border-gray-800 mt-8 pt-8 flex items-center justify-between">
             <p className="text-gray-400 text-sm">© 2024 Ultra. All rights reserved.</p>
             <div className="flex items-center space-x-6 text-sm text-gray-400">
-              <p className="hover:text-white cursor-pointer">Privacy</p>
-              <p className="hover:text-white cursor-pointer">Terms</p>
-              <p className="hover:text-white cursor-pointer">Support</p>
+              <p>Privacy</p>
+              <p>Terms</p>
+              <p>Support</p>
             </div>
           </div>
         </div>
