@@ -20,7 +20,7 @@ import {
   Download, Bookmark, Tag, ArrowUpDown, Grid, List,
   PieChart, Activity, Zap, Crown, Sparkles, Bell
 } from "lucide-react";
-import Header from "@/components/header";
+
 import { Link } from "wouter";
 import { isUnauthorizedError } from "@/lib/authUtils";
 import { useState, useMemo } from "react";
@@ -198,7 +198,6 @@ export default function Wishlist() {
   if (isLoading) {
     return (
       <div className="min-h-screen bg-black text-white">
-        <Header />
         <div className="container mx-auto px-4 py-8 flex items-center justify-center">
           <div className="animate-spin rounded-full h-12 w-12 border-4 border-white border-t-transparent"></div>
         </div>
@@ -208,8 +207,6 @@ export default function Wishlist() {
 
   return (
     <div className="min-h-screen bg-black text-white">
-      <Header />
-      
       <div className="container mx-auto px-4 py-8">
         <div className="max-w-7xl mx-auto">
           {/* Enhanced Header */}
