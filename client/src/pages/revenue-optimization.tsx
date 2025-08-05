@@ -25,7 +25,7 @@ import {
   Info, HelpCircle, Star, MapPin, Calendar, Phone, Mail, Globe,
   Facebook, Instagram, Twitter, Youtube, Linkedin, Camera,
   Video, Music, Mic, Headphones, Volume2, Megaphone, Radio, Tv,
-  Monitor, Smartphone, Tablet, Laptop, Watch, Gamepad2, Joystick
+  Monitor, Smartphone, Tablet, Laptop, Watch, Gamepad2, Joystick, FileText
 } from 'lucide-react';
 import { SiInstagram, SiTiktok, SiYoutube, SiLinkedin, SiFacebook } from "react-icons/si";
 
@@ -962,6 +962,398 @@ export default function RevenueOptimization() {
                   <div className="h-64 flex items-center justify-center text-gray-600">
                     <PieChart className="h-16 w-16 mr-4 text-black" />
                     <span>Performance distribution chart would be displayed here</span>
+                  </div>
+                </CardContent>
+              </Card>
+            </div>
+          </TabsContent>
+
+          {/* Automation Tab */}
+          <TabsContent value="automation" className="space-y-6">
+            {/* Automation Overview */}
+            <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
+              <Card className="bg-white border-gray-200 shadow-sm">
+                <CardContent className="p-6">
+                  <div className="flex items-center justify-between">
+                    <div>
+                      <p className="text-gray-600 text-sm font-medium">Active Automations</p>
+                      <p className="text-3xl font-bold text-black">12</p>
+                      <div className="flex items-center mt-2">
+                        <Zap className="h-3 w-3 text-green-600 mr-1" />
+                        <span className="text-xs text-green-600">Running optimally</span>
+                      </div>
+                    </div>
+                    <Zap className="h-10 w-10 text-black" />
+                  </div>
+                </CardContent>
+              </Card>
+
+              <Card className="bg-white border-gray-200 shadow-sm">
+                <CardContent className="p-6">
+                  <div className="flex items-center justify-between">
+                    <div>
+                      <p className="text-gray-600 text-sm font-medium">Revenue Generated</p>
+                      <p className="text-3xl font-bold text-black">$94.2K</p>
+                      <div className="flex items-center mt-2">
+                        <ArrowUpRight className="h-3 w-3 text-green-600 mr-1" />
+                        <span className="text-xs text-green-600">+18.5% this month</span>
+                      </div>
+                    </div>
+                    <DollarSign className="h-10 w-10 text-black" />
+                  </div>
+                </CardContent>
+              </Card>
+
+              <Card className="bg-white border-gray-200 shadow-sm">
+                <CardContent className="p-6">
+                  <div className="flex items-center justify-between">
+                    <div>
+                      <p className="text-gray-600 text-sm font-medium">Time Saved</p>
+                      <p className="text-3xl font-bold text-black">847h</p>
+                      <div className="flex items-center mt-2">
+                        <Clock className="h-3 w-3 text-black mr-1" />
+                        <span className="text-xs text-gray-600">This month</span>
+                      </div>
+                    </div>
+                    <Clock className="h-10 w-10 text-black" />
+                  </div>
+                </CardContent>
+              </Card>
+            </div>
+
+            {/* Active Automation Rules */}
+            <Card className="bg-white border-gray-200 shadow-sm">
+              <CardHeader>
+                <CardTitle className="text-black flex items-center">
+                  <Settings className="h-6 w-6 mr-2 text-black" />
+                  Active Automation Rules
+                </CardTitle>
+                <CardDescription className="text-gray-600">
+                  Manage your automated revenue optimization workflows
+                </CardDescription>
+              </CardHeader>
+              <CardContent className="space-y-4">
+                {[
+                  {
+                    id: 1,
+                    name: "Dynamic Commission Optimization",
+                    description: "Automatically adjusts commission rates based on performance metrics",
+                    status: "active",
+                    trigger: "Performance threshold reached",
+                    frequency: "Every 6 hours",
+                    lastRun: "2 hours ago",
+                    impact: "$12.4K revenue increase",
+                    category: "commission"
+                  },
+                  {
+                    id: 2,
+                    name: "Affiliate Link A/B Testing",
+                    description: "Tests different affiliate link placements and formats",
+                    status: "active",
+                    trigger: "Traffic volume changes",
+                    frequency: "Daily",
+                    lastRun: "4 hours ago",
+                    impact: "+23% click-through rate",
+                    category: "affiliate"
+                  },
+                  {
+                    id: 3,
+                    name: "Price Alert Optimization",
+                    description: "Optimizes price drop notifications for maximum conversions",
+                    status: "paused",
+                    trigger: "Price changes detected",
+                    frequency: "Real-time",
+                    lastRun: "1 day ago",
+                    impact: "+15% conversion rate",
+                    category: "pricing"
+                  },
+                  {
+                    id: 4,
+                    name: "Content Performance Boosting",
+                    description: "Promotes high-performing content across all channels",
+                    status: "active",
+                    trigger: "Engagement thresholds",
+                    frequency: "Every 2 hours",
+                    lastRun: "1 hour ago",
+                    impact: "+34% engagement",
+                    category: "content"
+                  },
+                  {
+                    id: 5,
+                    name: "Revenue Stream Rebalancing",
+                    description: "Automatically redistributes traffic to highest-performing streams",
+                    status: "active",
+                    trigger: "Revenue variance detected",
+                    frequency: "Every 4 hours",
+                    lastRun: "3 hours ago",
+                    impact: "$8.7K additional revenue",
+                    category: "optimization"
+                  }
+                ].map((rule) => (
+                  <Card key={rule.id} className="bg-gray-50 border-gray-200">
+                    <CardContent className="p-6">
+                      <div className="flex items-start justify-between mb-4">
+                        <div className="flex-1">
+                          <div className="flex items-center gap-3 mb-2">
+                            <h3 className="text-black font-semibold text-lg">{rule.name}</h3>
+                            <Badge className={`text-xs ${
+                              rule.status === 'active' ? 'bg-green-50 text-green-700 border border-green-200' :
+                              rule.status === 'paused' ? 'bg-yellow-50 text-yellow-700 border border-yellow-200' :
+                              'bg-gray-50 text-gray-700 border border-gray-200'
+                            }`}>
+                              {rule.status.toUpperCase()}
+                            </Badge>
+                            <Badge className={`text-xs ${
+                              rule.category === 'commission' ? 'bg-blue-50 text-blue-700 border border-blue-200' :
+                              rule.category === 'affiliate' ? 'bg-purple-50 text-purple-700 border border-purple-200' :
+                              rule.category === 'pricing' ? 'bg-orange-50 text-orange-700 border border-orange-200' :
+                              rule.category === 'content' ? 'bg-pink-50 text-pink-700 border border-pink-200' :
+                              'bg-cyan-50 text-cyan-700 border border-cyan-200'
+                            }`}>
+                              {rule.category.toUpperCase()}
+                            </Badge>
+                          </div>
+                          <p className="text-gray-600 text-sm mb-3">{rule.description}</p>
+                          
+                          <div className="grid grid-cols-1 md:grid-cols-4 gap-4 text-sm">
+                            <div>
+                              <p className="text-gray-600">Trigger</p>
+                              <p className="text-black font-medium">{rule.trigger}</p>
+                            </div>
+                            <div>
+                              <p className="text-gray-600">Frequency</p>
+                              <p className="text-black font-medium">{rule.frequency}</p>
+                            </div>
+                            <div>
+                              <p className="text-gray-600">Last Run</p>
+                              <p className="text-black font-medium">{rule.lastRun}</p>
+                            </div>
+                            <div>
+                              <p className="text-gray-600">Impact</p>
+                              <p className="text-green-600 font-bold">{rule.impact}</p>
+                            </div>
+                          </div>
+                        </div>
+                        
+                        <div className="flex flex-col gap-2 ml-4">
+                          <Button size="sm" variant="outline" className="border-gray-300 text-black">
+                            <Settings className="h-4 w-4 mr-2" />
+                            Configure
+                          </Button>
+                          <Button 
+                            size="sm" 
+                            variant="outline" 
+                            className={`border-gray-300 ${
+                              rule.status === 'active' ? 'text-red-600 hover:bg-red-50' : 'text-green-600 hover:bg-green-50'
+                            }`}
+                          >
+                            {rule.status === 'active' ? 'Pause' : 'Resume'}
+                          </Button>
+                        </div>
+                      </div>
+                    </CardContent>
+                  </Card>
+                ))}
+              </CardContent>
+            </Card>
+
+            {/* Automation Templates */}
+            <Card className="bg-white border-gray-200 shadow-sm">
+              <CardHeader>
+                <CardTitle className="text-black flex items-center">
+                  <Plus className="h-6 w-6 mr-2 text-black" />
+                  Automation Templates
+                </CardTitle>
+                <CardDescription className="text-gray-600">
+                  Pre-built automation workflows you can activate instantly
+                </CardDescription>
+              </CardHeader>
+              <CardContent>
+                <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4">
+                  {[
+                    {
+                      name: "Smart Bidding Optimizer",
+                      description: "Automatically adjusts bid amounts based on conversion probability",
+                      category: "Bidding",
+                      estimatedImpact: "+25% ROI",
+                      complexity: "Advanced",
+                      icon: Target
+                    },
+                    {
+                      name: "Seasonal Trend Adjuster",
+                      description: "Modifies strategies based on seasonal shopping patterns",
+                      category: "Seasonal",
+                      estimatedImpact: "+18% revenue",
+                      complexity: "Intermediate",
+                      icon: Calendar
+                    },
+                    {
+                      name: "Competitor Price Monitor",
+                      description: "Tracks competitor pricing and adjusts recommendations",
+                      category: "Competitive",
+                      estimatedImpact: "+12% conversions",
+                      complexity: "Basic",
+                      icon: Eye
+                    },
+                    {
+                      name: "Cross-Platform Sync",
+                      description: "Syncs performance data across all affiliate platforms",
+                      category: "Integration",
+                      estimatedImpact: "Better insights",
+                      complexity: "Basic",
+                      icon: RefreshCw
+                    },
+                    {
+                      name: "Audience Segmentation",
+                      description: "Automatically segments audiences for targeted campaigns",
+                      category: "Targeting",
+                      estimatedImpact: "+31% engagement",
+                      complexity: "Advanced",
+                      icon: Users
+                    },
+                    {
+                      name: "Content Performance Tracker",
+                      description: "Monitors content performance and suggests optimizations",
+                      category: "Content",
+                      estimatedImpact: "+28% views",
+                      complexity: "Intermediate",
+                      icon: FileText
+                    }
+                  ].map((template, index) => (
+                    <Card key={index} className="bg-gray-50 border-gray-200 hover:border-black transition-all duration-300 cursor-pointer">
+                      <CardContent className="p-6">
+                        <div className="flex items-center gap-3 mb-3">
+                          <div className="p-2 bg-white rounded-lg border border-gray-200">
+                            <template.icon className="h-5 w-5 text-black" />
+                          </div>
+                          <Badge className="bg-blue-50 text-blue-700 border border-blue-200 text-xs">
+                            {template.category}
+                          </Badge>
+                        </div>
+                        
+                        <h3 className="text-black font-semibold mb-2">{template.name}</h3>
+                        <p className="text-gray-600 text-sm mb-4">{template.description}</p>
+                        
+                        <div className="space-y-2 mb-4 text-sm">
+                          <div className="flex justify-between">
+                            <span className="text-gray-600">Est. Impact:</span>
+                            <span className="text-green-600 font-semibold">{template.estimatedImpact}</span>
+                          </div>
+                          <div className="flex justify-between">
+                            <span className="text-gray-600">Complexity:</span>
+                            <Badge className={`text-xs ${
+                              template.complexity === 'Basic' ? 'bg-green-50 text-green-700 border border-green-200' :
+                              template.complexity === 'Intermediate' ? 'bg-yellow-50 text-yellow-700 border border-yellow-200' :
+                              'bg-red-50 text-red-700 border border-red-200'
+                            }`}>
+                              {template.complexity}
+                            </Badge>
+                          </div>
+                        </div>
+                        
+                        <Button size="sm" className="w-full bg-black hover:bg-gray-800 text-white">
+                          <Plus className="h-4 w-4 mr-2" />
+                          Activate Template
+                        </Button>
+                      </CardContent>
+                    </Card>
+                  ))}
+                </div>
+              </CardContent>
+            </Card>
+
+            {/* Automation Performance */}
+            <div className="grid grid-cols-1 lg:grid-cols-2 gap-6">
+              <Card className="bg-white border-gray-200 shadow-sm">
+                <CardHeader>
+                  <CardTitle className="text-black flex items-center">
+                    <BarChart3 className="h-6 w-6 mr-2 text-black" />
+                    Automation Performance
+                  </CardTitle>
+                </CardHeader>
+                <CardContent>
+                  <div className="space-y-4">
+                    {[
+                      { name: "Revenue Automation", value: 94, change: "+12%" },
+                      { name: "Efficiency Gains", value: 87, change: "+8%" },
+                      { name: "Error Reduction", value: 96, change: "+5%" },
+                      { name: "Response Time", value: 78, change: "+15%" }
+                    ].map((metric, index) => (
+                      <div key={index} className="space-y-2">
+                        <div className="flex items-center justify-between">
+                          <span className="text-black font-medium">{metric.name}</span>
+                          <div className="flex items-center gap-2">
+                            <span className="text-black font-bold">{metric.value}%</span>
+                            <span className="text-green-600 text-sm">{metric.change}</span>
+                          </div>
+                        </div>
+                        <Progress value={metric.value} className="h-2" />
+                      </div>
+                    ))}
+                  </div>
+                </CardContent>
+              </Card>
+
+              <Card className="bg-white border-gray-200 shadow-sm">
+                <CardHeader>
+                  <CardTitle className="text-black flex items-center">
+                    <Bell className="h-6 w-6 mr-2 text-black" />
+                    Recent Automation Activity
+                  </CardTitle>
+                </CardHeader>
+                <CardContent>
+                  <div className="space-y-4">
+                    {[
+                      {
+                        action: "Commission rate optimized for Gucci partnership",
+                        time: "5 minutes ago",
+                        result: "+$2.4K revenue",
+                        type: "success"
+                      },
+                      {
+                        action: "A/B test completed for affiliate link placement",
+                        time: "1 hour ago",
+                        result: "+18% CTR winner",
+                        type: "success"
+                      },
+                      {
+                        action: "Price alert automation paused due to API error",
+                        time: "2 hours ago",
+                        result: "Requires attention",
+                        type: "warning"
+                      },
+                      {
+                        action: "Content boost applied to trending fashion post",
+                        time: "3 hours ago",
+                        result: "+245% engagement",
+                        type: "success"
+                      },
+                      {
+                        action: "Revenue stream rebalanced automatically",
+                        time: "4 hours ago",
+                        result: "+$1.8K projected",
+                        type: "success"
+                      }
+                    ].map((activity, index) => (
+                      <div key={index} className="flex items-start gap-3 p-3 bg-gray-50 rounded-lg border border-gray-200">
+                        <div className={`w-2 h-2 rounded-full mt-2 ${
+                          activity.type === 'success' ? 'bg-green-500' :
+                          activity.type === 'warning' ? 'bg-yellow-500' : 'bg-red-500'
+                        }`} />
+                        <div className="flex-1">
+                          <p className="text-black text-sm font-medium">{activity.action}</p>
+                          <div className="flex items-center justify-between mt-1">
+                            <span className="text-gray-600 text-xs">{activity.time}</span>
+                            <span className={`text-xs font-semibold ${
+                              activity.type === 'success' ? 'text-green-600' :
+                              activity.type === 'warning' ? 'text-yellow-600' : 'text-red-600'
+                            }`}>
+                              {activity.result}
+                            </span>
+                          </div>
+                        </div>
+                      </div>
+                    ))}
                   </div>
                 </CardContent>
               </Card>
