@@ -438,25 +438,25 @@ export default function ModelAgency() {
   });
 
   return (
-    <div className="min-h-screen bg-black text-white">
+    <div className="min-h-screen bg-white text-black">
       {/* LAPERSONA Header */}
-      <div className="border-b border-gray-800 bg-gradient-to-r from-purple-900/30 to-pink-900/30">
+      <div className="border-b border-black bg-white">
         <div className="max-w-7xl mx-auto px-4 py-8">
           <div className="flex items-center justify-between">
             <div>
-              <h1 className="text-4xl font-bold bg-gradient-to-r from-purple-400 to-pink-400 bg-clip-text text-transparent">
+              <h1 className="text-4xl font-bold text-black">
                 LAPERSONA Model Agency
               </h1>
-              <p className="text-gray-400 text-lg mt-2">
+              <p className="text-gray-600 text-lg mt-2">
                 Elite fashion talent marketplace connecting brands with top-tier models
               </p>
             </div>
             <div className="flex items-center gap-4">
-              <Badge className="bg-purple-500/20 text-purple-400 px-4 py-2">
+              <Badge className="bg-white text-black border border-black px-4 py-2">
                 <Crown className="h-4 w-4 mr-2" />
                 {modelProfiles.filter(model => model.featured).length} Featured Models
               </Badge>
-              <Badge className="bg-green-500/20 text-green-400 px-4 py-2">
+              <Badge className="bg-white text-black border border-black px-4 py-2">
                 <Users className="h-4 w-4 mr-2" />
                 {modelProfiles.filter(model => model.availability === 'available').length} Available Now
               </Badge>
@@ -468,36 +468,36 @@ export default function ModelAgency() {
       <div className="max-w-7xl mx-auto px-4 py-8">
         <Tabs defaultValue="discover" className="space-y-8">
           {/* Enhanced Navigation */}
-          <TabsList className="grid w-full grid-cols-8 bg-gray-900/50 border border-gray-800 rounded-xl p-2">
-            <TabsTrigger value="discover" className="data-[state=active]:bg-purple-600 data-[state=active]:text-white">
+          <TabsList className="grid w-full grid-cols-8 bg-white border border-black rounded-xl p-2">
+            <TabsTrigger value="discover" className="data-[state=active]:bg-black data-[state=active]:text-white">
               <Search className="h-4 w-4 mr-2" />
               Discover
             </TabsTrigger>
-            <TabsTrigger value="analytics" className="data-[state=active]:bg-purple-600 data-[state=active]:text-white">
+            <TabsTrigger value="analytics" className="data-[state=active]:bg-black data-[state=active]:text-white">
               <BarChart3 className="h-4 w-4 mr-2" />
               Analytics
             </TabsTrigger>
-            <TabsTrigger value="casting" className="data-[state=active]:bg-purple-600 data-[state=active]:text-white">
+            <TabsTrigger value="casting" className="data-[state=active]:bg-black data-[state=active]:text-white">
               <Camera className="h-4 w-4 mr-2" />
               Casting
             </TabsTrigger>
-            <TabsTrigger value="talent-tiers" className="data-[state=active]:bg-purple-600 data-[state=active]:text-white">
+            <TabsTrigger value="talent-tiers" className="data-[state=active]:bg-black data-[state=active]:text-white">
               <Crown className="h-4 w-4 mr-2" />
               Talent Tiers
             </TabsTrigger>
-            <TabsTrigger value="portfolio" className="data-[state=active]:bg-purple-600 data-[state=active]:text-white">
+            <TabsTrigger value="portfolio" className="data-[state=active]:bg-black data-[state=active]:text-white">
               <ImageIcon className="h-4 w-4 mr-2" />
               Portfolio
             </TabsTrigger>
-            <TabsTrigger value="bookings" className="data-[state=active]:bg-purple-600 data-[state=active]:text-white">
+            <TabsTrigger value="bookings" className="data-[state=active]:bg-black data-[state=active]:text-white">
               <Calendar className="h-4 w-4 mr-2" />
               Bookings
             </TabsTrigger>
-            <TabsTrigger value="marketplace" className="data-[state=active]:bg-purple-600 data-[state=active]:text-white">
+            <TabsTrigger value="marketplace" className="data-[state=active]:bg-black data-[state=active]:text-white">
               <DollarSign className="h-4 w-4 mr-2" />
               Marketplace
             </TabsTrigger>
-            <TabsTrigger value="agency-hub" className="data-[state=active]:bg-purple-600 data-[state=active]:text-white">
+            <TabsTrigger value="agency-hub" className="data-[state=active]:bg-black data-[state=active]:text-white">
               <Building className="h-4 w-4 mr-2" />
               Agency Hub
             </TabsTrigger>
@@ -506,32 +506,32 @@ export default function ModelAgency() {
           {/* Discover Models Tab */}
           <TabsContent value="discover" className="space-y-8">
             {/* Advanced Search & Filters */}
-            <Card className="bg-gray-900/50 border-gray-800">
+            <Card className="bg-white border-black">
               <CardHeader>
-                <CardTitle className="text-white flex items-center">
-                  <Search className="h-5 w-5 mr-2 text-purple-400" />
+                <CardTitle className="text-black flex items-center">
+                  <Search className="h-5 w-5 mr-2 text-black" />
                   Advanced Model Search
                 </CardTitle>
               </CardHeader>
               <CardContent className="space-y-6">
                 <div className="grid grid-cols-1 md:grid-cols-4 gap-4">
                   <div className="space-y-2">
-                    <Label className="text-gray-300">Search Models</Label>
+                    <Label className="text-black">Search Models</Label>
                     <div className="relative">
-                      <Search className="absolute left-3 top-3 h-4 w-4 text-gray-400" />
+                      <Search className="absolute left-3 top-3 h-4 w-4 text-gray-600" />
                       <Input
                         placeholder="Name, specialty, location..."
                         value={searchTerm}
                         onChange={(e) => setSearchTerm(e.target.value)}
-                        className="pl-10 bg-gray-800 border-gray-700 text-white"
+                        className="pl-10 bg-white border-black text-black"
                       />
                     </div>
                   </div>
                   
                   <div className="space-y-2">
-                    <Label className="text-gray-300">Specialty</Label>
+                    <Label className="text-black">Specialty</Label>
                     <Select value={filterCategory} onValueChange={setFilterCategory}>
-                      <SelectTrigger className="bg-gray-800 border-gray-700">
+                      <SelectTrigger className="bg-white border-black">
                         <SelectValue placeholder="All Specialties" />
                       </SelectTrigger>
                       <SelectContent>
@@ -547,9 +547,9 @@ export default function ModelAgency() {
                   </div>
 
                   <div className="space-y-2">
-                    <Label className="text-gray-300">Location</Label>
+                    <Label className="text-black">Location</Label>
                     <Select value={filterLocation} onValueChange={setFilterLocation}>
-                      <SelectTrigger className="bg-gray-800 border-gray-700">
+                      <SelectTrigger className="bg-white border-black">
                         <SelectValue placeholder="All Locations" />
                       </SelectTrigger>
                       <SelectContent>
@@ -568,14 +568,14 @@ export default function ModelAgency() {
                       variant="outline"
                       size="sm"
                       onClick={() => setViewMode(viewMode === 'grid' ? 'list' : 'grid')}
-                      className="border-gray-600 text-gray-300 hover:bg-gray-800"
+                      className="border-black text-black bg-white"
                     >
                       {viewMode === 'grid' ? <List className="h-4 w-4" /> : <Grid className="h-4 w-4" />}
                     </Button>
                     <Button
                       variant="outline"
                       size="sm"
-                      className="border-gray-600 text-gray-300 hover:bg-gray-800"
+                      className="border-black text-black bg-white"
                     >
                       <Filter className="h-4 w-4 mr-2" />
                       Filters
@@ -584,7 +584,7 @@ export default function ModelAgency() {
                 </div>
 
                 <div className="space-y-2">
-                  <Label className="text-gray-300">Hourly Rate: ${filterRate[0]} - ${filterRate[1]}</Label>
+                  <Label className="text-black">Hourly Rate: ${filterRate[0]} - ${filterRate[1]}</Label>
                   <Slider
                     value={filterRate}
                     onValueChange={setFilterRate}
@@ -599,52 +599,52 @@ export default function ModelAgency() {
 
             {/* Model Stats */}
             <div className="grid grid-cols-1 md:grid-cols-4 gap-6">
-              <Card className="bg-gradient-to-r from-blue-900/50 to-blue-800/50 border-blue-500/30">
+              <Card className="bg-white border-black">
                 <CardContent className="p-6">
                   <div className="flex items-center justify-between">
                     <div>
-                      <p className="text-blue-300 text-sm font-medium">Total Models</p>
-                      <p className="text-3xl font-bold text-white">{filteredModels.length}</p>
+                      <p className="text-gray-600 text-sm font-medium">Total Models</p>
+                      <p className="text-3xl font-bold text-black">{filteredModels.length}</p>
                     </div>
-                    <Users className="h-10 w-10 text-blue-400" />
+                    <Users className="h-10 w-10 text-black" />
                   </div>
                 </CardContent>
               </Card>
 
-              <Card className="bg-gradient-to-r from-green-900/50 to-green-800/50 border-green-500/30">
+              <Card className="bg-white border-black">
                 <CardContent className="p-6">
                   <div className="flex items-center justify-between">
                     <div>
-                      <p className="text-green-300 text-sm font-medium">Available Now</p>
-                      <p className="text-3xl font-bold text-white">{filteredModels.filter(model => model.availability === 'available').length}</p>
+                      <p className="text-gray-600 text-sm font-medium">Available Now</p>
+                      <p className="text-3xl font-bold text-black">{filteredModels.filter(model => model.availability === 'available').length}</p>
                     </div>
-                    <CheckCircle className="h-10 w-10 text-green-400" />
+                    <CheckCircle className="h-10 w-10 text-black" />
                   </div>
                 </CardContent>
               </Card>
 
-              <Card className="bg-gradient-to-r from-purple-900/50 to-purple-800/50 border-purple-500/30">
+              <Card className="bg-white border-black">
                 <CardContent className="p-6">
                   <div className="flex items-center justify-between">
                     <div>
-                      <p className="text-purple-300 text-sm font-medium">Avg Rate</p>
-                      <p className="text-3xl font-bold text-white">
+                      <p className="text-gray-600 text-sm font-medium">Avg Rate</p>
+                      <p className="text-3xl font-bold text-black">
                         ${Math.round(filteredModels.reduce((sum, model) => sum + model.hourlyRate, 0) / filteredModels.length)}
                       </p>
                     </div>
-                    <DollarSign className="h-10 w-10 text-purple-400" />
+                    <DollarSign className="h-10 w-10 text-black" />
                   </div>
                 </CardContent>
               </Card>
 
-              <Card className="bg-gradient-to-r from-pink-900/50 to-pink-800/50 border-pink-500/30">
+              <Card className="bg-white border-black">
                 <CardContent className="p-6">
                   <div className="flex items-center justify-between">
                     <div>
-                      <p className="text-pink-300 text-sm font-medium">Elite Models</p>
-                      <p className="text-3xl font-bold text-white">{filteredModels.filter(model => model.tier === 'elite' || model.tier === 'supermodel').length}</p>
+                      <p className="text-gray-600 text-sm font-medium">Elite Models</p>
+                      <p className="text-3xl font-bold text-black">{filteredModels.filter(model => model.tier === 'elite' || model.tier === 'supermodel').length}</p>
                     </div>
-                    <Crown className="h-10 w-10 text-pink-400" />
+                    <Crown className="h-10 w-10 text-black" />
                   </div>
                 </CardContent>
               </Card>
@@ -655,14 +655,14 @@ export default function ModelAgency() {
               {filteredModels.map((model) => (
                 <Card 
                   key={model.id} 
-                  className={`group bg-gray-900/50 border-gray-800 hover:border-purple-500/50 transition-all duration-500 hover:shadow-2xl hover:shadow-purple-500/20 ${
-                    model.featured ? 'ring-2 ring-purple-500/30' : ''
+                  className={`group bg-white border-black ${
+                    model.featured ? 'ring-2 ring-black' : ''
                   }`}
                 >
                   <div className="relative">
                     {model.featured && (
                       <div className="absolute -top-2 -right-2 z-10">
-                        <Badge className="bg-gradient-to-r from-purple-600 to-pink-600 text-white">
+                        <Badge className="bg-black text-white">
                           <Crown className="h-3 w-3 mr-1" />
                           Featured
                         </Badge>
@@ -670,7 +670,7 @@ export default function ModelAgency() {
                     )}
                     {model.tier === 'supermodel' && (
                       <div className="absolute -top-2 -left-2 z-10">
-                        <Badge className="bg-yellow-500 text-black animate-pulse">
+                        <Badge className="bg-black text-white">
                           <Star className="h-3 w-3 mr-1" />
                           Supermodel
                         </Badge>
@@ -681,25 +681,19 @@ export default function ModelAgency() {
                       <img 
                         src={model.profileImage} 
                         alt={model.name}
-                        className="w-full h-80 object-cover rounded-t-lg group-hover:scale-105 transition-transform duration-500"
+                        className="w-full h-80 object-cover rounded-t-lg"
                       />
-                      <div className="absolute inset-0 bg-gradient-to-t from-black/60 via-transparent to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-300" />
-                      <div className="absolute bottom-4 left-4 right-4 opacity-0 group-hover:opacity-100 transition-opacity duration-300">
+                      <div className="absolute bottom-4 left-4 right-4">
                         <div className="flex items-center justify-between">
                           <div className="flex items-center gap-2">
                             <Badge className={`${
-                              model.availability === 'available' ? 'bg-green-500/80 text-white' :
-                              model.availability === 'busy' ? 'bg-yellow-500/80 text-black' :
-                              'bg-red-500/80 text-white'
+                              model.availability === 'available' ? 'bg-black text-white' :
+                              model.availability === 'busy' ? 'bg-gray-600 text-white' :
+                              'bg-gray-400 text-black'
                             }`}>
                               {model.availability.charAt(0).toUpperCase() + model.availability.slice(1)}
                             </Badge>
-                            <Badge className={`${
-                              model.tier === 'supermodel' ? 'bg-yellow-500/80 text-black' :
-                              model.tier === 'elite' ? 'bg-purple-500/80 text-white' :
-                              model.tier === 'professional' ? 'bg-blue-500/80 text-white' :
-                              'bg-green-500/80 text-white'
-                            }`}>
+                            <Badge className="bg-black text-white">
                               {model.tier.charAt(0).toUpperCase() + model.tier.slice(1)}
                             </Badge>
                           </div>
@@ -707,67 +701,67 @@ export default function ModelAgency() {
                             variant="ghost"
                             size="sm"
                             onClick={() => handleSaveModel(model.id)}
-                            className="p-2 h-8 w-8 text-white hover:text-pink-400 bg-black/50 hover:bg-black/70"
+                            className="p-2 h-8 w-8 text-white bg-black"
                           >
-                            <Bookmark className={`h-4 w-4 ${savedModels.includes(model.id) ? 'fill-current text-pink-400' : ''}`} />
+                            <Bookmark className={`h-4 w-4 ${savedModels.includes(model.id) ? 'fill-current' : ''}`} />
                           </Button>
                         </div>
                       </div>
                     </div>
 
-                    <CardContent className="p-6 space-y-4">
+                    <CardContent className="p-6 space-y-4 bg-white">
                       <div className="flex items-start justify-between">
                         <div>
-                          <h3 className="text-xl font-semibold text-white group-hover:text-purple-400 transition-colors">
+                          <h3 className="text-xl font-semibold text-black">
                             {model.name}
                           </h3>
                           <div className="flex items-center gap-2 mt-1">
-                            <MapPin className="h-3 w-3 text-gray-400" />
-                            <span className="text-gray-400 text-sm">{model.location}</span>
+                            <MapPin className="h-3 w-3 text-gray-600" />
+                            <span className="text-gray-600 text-sm">{model.location}</span>
                             {model.verified && (
-                              <CheckCircle className="h-4 w-4 text-blue-400" />
+                              <CheckCircle className="h-4 w-4 text-black" />
                             )}
                           </div>
                         </div>
                         <div className="text-right">
-                          <div className="text-green-400 font-bold text-lg">${model.hourlyRate}/hr</div>
+                          <div className="text-black font-bold text-lg">${model.hourlyRate}/hr</div>
                           <div className="flex items-center gap-1 mt-1">
-                            <Star className="h-3 w-3 text-yellow-400 fill-current" />
-                            <span className="text-white text-sm">{model.rating}</span>
-                            <span className="text-gray-500 text-xs">({model.totalJobs})</span>
+                            <Star className="h-3 w-3 text-black fill-current" />
+                            <span className="text-black text-sm">{model.rating}</span>
+                            <span className="text-gray-600 text-xs">({model.totalJobs})</span>
                           </div>
                         </div>
                       </div>
 
                       <div className="flex flex-wrap gap-2">
                         {model.specialties.slice(0, 3).map((specialty) => (
-                          <Badge key={specialty} className="bg-purple-500/20 text-purple-400 hover:bg-purple-500/30">
+                          <Badge key={specialty} className="bg-white text-black border border-black">
                             {specialty}
                           </Badge>
                         ))}
                         {model.specialties.length > 3 && (
-                          <Badge className="bg-gray-500/20 text-gray-400">
+                          <Badge className="bg-white text-gray-600 border border-gray-600">
                             +{model.specialties.length - 3} more
                           </Badge>
                         )}
                       </div>
 
-                      <div className="grid grid-cols-3 gap-4 p-4 bg-gray-800/50 rounded-lg">
+                      <div className="grid grid-cols-3 gap-4 p-4 bg-gray-100 border border-gray-300 rounded-lg">
                         <div className="text-center">
-                          <div className="text-gray-500 text-xs mb-1">Experience</div>
-                          <div className="text-white text-sm font-medium">{model.experience}</div>
+                          <div className="text-gray-600 text-xs mb-1">Experience</div>
+                          <div className="text-black text-sm font-medium">{model.experience}</div>
                         </div>
                         <div className="text-center">
-                          <div className="text-gray-500 text-xs mb-1">Height</div>
-                          <div className="text-white text-sm font-medium">{model.height}</div>
+                          <div className="text-gray-600 text-xs mb-1">Height</div>
+                          <div className="text-black text-sm font-medium">{model.height}</div>
                         </div>
                         <div className="text-center">
-                          <div className="text-gray-500 text-xs mb-1">Response</div>
-                          <div className="text-white text-sm font-medium">{model.responseRate}%</div>
+                          <div className="text-gray-600 text-xs mb-1">Response</div>
+                          <div className="text-black text-sm font-medium">{model.responseRate}%</div>
                         </div>
                       </div>
 
-                      <div className="flex items-center justify-between text-sm text-gray-500">
+                      <div className="flex items-center justify-between text-sm text-gray-600">
                         <div className="flex items-center gap-4">
                           <span className="flex items-center gap-1">
                             <Eye className="h-3 w-3" />
@@ -780,19 +774,19 @@ export default function ModelAgency() {
                         </div>
                         <div className="flex items-center gap-2">
                           {model.social.instagram && (
-                            <SiInstagram className="h-4 w-4 text-pink-400" />
+                            <SiInstagram className="h-4 w-4 text-black" />
                           )}
                           {model.social.tiktok && (
-                            <SiTiktok className="h-4 w-4 text-purple-400" />
+                            <SiTiktok className="h-4 w-4 text-black" />
                           )}
                         </div>
                       </div>
 
-                      <div className="flex items-center gap-3 pt-4 border-t border-gray-800">
+                      <div className="flex items-center gap-3 pt-4 border-t border-black">
                         <Button 
                           variant="outline"
                           size="sm"
-                          className="flex-1 border-gray-600 text-gray-300 hover:border-purple-500 hover:text-purple-400"
+                          className="flex-1 border-black text-black bg-white"
                           onClick={() => setSelectedModel(model)}
                         >
                           <Eye className="h-4 w-4 mr-2" />
@@ -801,7 +795,7 @@ export default function ModelAgency() {
                         <Button 
                           size="sm" 
                           onClick={() => handleBookModel(model)}
-                          className="flex-1 bg-gradient-to-r from-purple-600 to-pink-600 hover:from-purple-700 hover:to-pink-700 text-white border-0"
+                          className="flex-1 bg-black text-white border-0"
                           disabled={model.availability === 'unavailable'}
                         >
                           <Calendar className="h-4 w-4 mr-2" />
