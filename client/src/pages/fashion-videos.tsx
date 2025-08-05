@@ -1897,6 +1897,441 @@ export default function FashionVideos() {
                 </CardContent>
               </Card>
             </TabsContent>
+
+            {/* Series Tab */}
+            <TabsContent value="series" className="space-y-6">
+              <div className="grid lg:grid-cols-4 gap-6">
+                {/* Series Sidebar */}
+                <div className="lg:col-span-1 space-y-6">
+                  {/* Series Stats */}
+                  <Card className="bg-white border-2 border-black">
+                    <CardHeader>
+                      <CardTitle className="text-black flex items-center">
+                        <VideoLibrary className="h-5 w-5 mr-2" />
+                        Series Statistics
+                      </CardTitle>
+                    </CardHeader>
+                    <CardContent className="space-y-4">
+                      <div className="text-center">
+                        <div className="text-3xl font-bold text-black">{videoSeries.length}</div>
+                        <div className="text-sm text-gray-600">Total Series</div>
+                      </div>
+                      <div className="grid grid-cols-2 gap-4 text-center">
+                        <div>
+                          <div className="text-xl font-bold text-black">847</div>
+                          <div className="text-xs text-gray-600">Episodes</div>
+                        </div>
+                        <div>
+                          <div className="text-xl font-bold text-black">23</div>
+                          <div className="text-xs text-gray-600">Categories</div>
+                        </div>
+                      </div>
+                    </CardContent>
+                  </Card>
+
+                  {/* Series Categories */}
+                  <Card className="bg-white border-2 border-black">
+                    <CardHeader>
+                      <CardTitle className="text-black flex items-center">
+                        <Grid className="h-5 w-5 mr-2" />
+                        Series Categories
+                      </CardTitle>
+                    </CardHeader>
+                    <CardContent className="space-y-2">
+                      {[
+                        { name: 'Fashion Documentaries', count: 12, episodes: 156 },
+                        { name: 'Designer Masterclasses', count: 18, episodes: 234 },
+                        { name: 'Runway Chronicles', count: 8, episodes: 89 },
+                        { name: 'Style Evolution', count: 15, episodes: 167 },
+                        { name: 'Brand Stories', count: 10, episodes: 123 },
+                        { name: 'Fashion History', count: 6, episodes: 78 }
+                      ].map((category, index) => (
+                        <div key={index} className="flex items-center justify-between p-3 rounded-lg bg-gray-50 border border-gray-300">
+                          <div>
+                            <div className="font-medium text-black text-sm">{category.name}</div>
+                            <div className="text-xs text-gray-600">{category.count} series</div>
+                          </div>
+                          <div className="text-right">
+                            <div className="text-sm font-bold text-black">{category.episodes}</div>
+                            <div className="text-xs text-gray-500">episodes</div>
+                          </div>
+                        </div>
+                      ))}
+                    </CardContent>
+                  </Card>
+
+                  {/* Recently Added Series */}
+                  <Card className="bg-white border-2 border-black">
+                    <CardHeader>
+                      <CardTitle className="text-black flex items-center">
+                        <Star className="h-5 w-5 mr-2" />
+                        Recently Added
+                      </CardTitle>
+                    </CardHeader>
+                    <CardContent className="space-y-3">
+                      {[
+                        {
+                          title: 'Sustainable Fashion Revolution',
+                          episodes: 8,
+                          rating: 4.9,
+                          thumbnail: 'https://images.unsplash.com/photo-1558769132-cb1aea458c5e?w=100&h=60&fit=crop'
+                        },
+                        {
+                          title: 'Paris Couture Secrets',
+                          episodes: 12,
+                          rating: 4.8,
+                          thumbnail: 'https://images.unsplash.com/photo-1441986300917-64674bd600d8?w=100&h=60&fit=crop'
+                        },
+                        {
+                          title: 'Digital Fashion Future',
+                          episodes: 6,
+                          rating: 4.7,
+                          thumbnail: 'https://images.unsplash.com/photo-1558769132-cb1aea458c5e?w=100&h=60&fit=crop'
+                        }
+                      ].map((series, index) => (
+                        <div key={index} className="flex items-center space-x-3 p-2 rounded-lg bg-gray-50 border border-gray-300">
+                          <img src={series.thumbnail} alt="" className="w-16 h-10 rounded object-cover" />
+                          <div className="flex-1 min-w-0">
+                            <p className="text-sm font-medium text-black line-clamp-1">{series.title}</p>
+                            <p className="text-xs text-gray-600">{series.episodes} episodes</p>
+                            <div className="flex items-center mt-1">
+                              <Star className="w-3 h-3 text-yellow-500 fill-current mr-1" />
+                              <span className="text-xs text-gray-500">{series.rating}</span>
+                            </div>
+                          </div>
+                        </div>
+                      ))}
+                    </CardContent>
+                  </Card>
+                </div>
+
+                {/* Main Series Content */}
+                <div className="lg:col-span-3 space-y-6">
+                  {/* Featured Series */}
+                  <Card className="bg-white border-2 border-black">
+                    <CardHeader>
+                      <CardTitle className="text-black flex items-center justify-between">
+                        <div className="flex items-center">
+                          <Crown className="h-5 w-5 mr-2 text-yellow-500" />
+                          Featured Series
+                        </div>
+                        <Badge className="bg-purple-100 text-purple-800 border border-purple-300">
+                          Premium
+                        </Badge>
+                      </CardTitle>
+                    </CardHeader>
+                    <CardContent>
+                      <div className="relative aspect-video bg-black rounded-lg overflow-hidden mb-4">
+                        <img 
+                          src="https://images.unsplash.com/photo-1558769132-cb1aea458c5e?w=800&h=450&fit=crop" 
+                          alt="Featured Series" 
+                          className="w-full h-full object-cover"
+                        />
+                        <div className="absolute inset-0 bg-black bg-opacity-40 flex items-center justify-center">
+                          <Button size="lg" className="bg-white text-black">
+                            <Play className="h-6 w-6 mr-2" />
+                            Watch Series
+                          </Button>
+                        </div>
+                        <div className="absolute top-4 left-4">
+                          <Badge className="bg-purple-600 text-white">
+                            <Crown className="w-3 h-3 mr-1" />
+                            Featured Series
+                          </Badge>
+                        </div>
+                        <div className="absolute bottom-4 left-4 right-4">
+                          <h3 className="text-white font-bold text-xl mb-2">The Future of Fashion: Technology Meets Design</h3>
+                          <p className="text-white text-sm opacity-90">An exclusive 12-part documentary series exploring how technology is revolutionizing the fashion industry</p>
+                        </div>
+                      </div>
+
+                      <div className="space-y-4">
+                        <div className="flex items-center justify-between">
+                          <div className="flex items-center gap-3">
+                            <img 
+                              src="https://images.unsplash.com/photo-1472099645785-5658abf4ff4e?w=40&h=40&fit=crop&crop=face" 
+                              alt="Creator" 
+                              className="w-10 h-10 rounded-full"
+                            />
+                            <div>
+                              <div className="flex items-center gap-2">
+                                <span className="font-medium text-black">Fashion Forward Studios</span>
+                                <Star className="w-4 h-4 text-blue-500 fill-current" />
+                              </div>
+                              <span className="text-sm text-gray-600">1.8M subscribers</span>
+                            </div>
+                          </div>
+                          <div className="flex gap-2">
+                            <Button variant="outline" size="sm" className="border-black text-black">
+                              <Heart className="w-4 h-4 mr-1" />
+                              Like
+                            </Button>
+                            <Button variant="outline" size="sm" className="border-black text-black">
+                              <Bookmark className="w-4 h-4 mr-1" />
+                              Save
+                            </Button>
+                            <Button size="sm" className="bg-black text-white">
+                              <UserPlus className="w-4 h-4 mr-1" />
+                              Subscribe
+                            </Button>
+                          </div>
+                        </div>
+
+                        {/* Series Info */}
+                        <div className="grid grid-cols-2 md:grid-cols-4 gap-4 p-4 bg-gray-50 border border-gray-300 rounded-lg">
+                          <div className="text-center">
+                            <div className="text-lg font-bold text-black">12</div>
+                            <div className="text-xs text-gray-600">Episodes</div>
+                          </div>
+                          <div className="text-center">
+                            <div className="text-lg font-bold text-black">4.9</div>
+                            <div className="text-xs text-gray-600">Rating</div>
+                          </div>
+                          <div className="text-center">
+                            <div className="text-lg font-bold text-black">2.4M</div>
+                            <div className="text-xs text-gray-600">Views</div>
+                          </div>
+                          <div className="text-center">
+                            <div className="text-lg font-bold text-black">2024</div>
+                            <div className="text-xs text-gray-600">Year</div>
+                          </div>
+                        </div>
+                      </div>
+                    </CardContent>
+                  </Card>
+
+                  {/* Series Search & Filters */}
+                  <div className="space-y-4">
+                    <div className="flex items-center justify-between">
+                      <h3 className="text-xl font-bold text-black">All Series</h3>
+                      <div className="flex gap-2">
+                        <Select defaultValue="rating">
+                          <SelectTrigger className="w-40 border-black">
+                            <SelectValue />
+                          </SelectTrigger>
+                          <SelectContent>
+                            <SelectItem value="rating">Highest Rated</SelectItem>
+                            <SelectItem value="newest">Newest</SelectItem>
+                            <SelectItem value="popular">Most Popular</SelectItem>
+                            <SelectItem value="episodes">Most Episodes</SelectItem>
+                          </SelectContent>
+                        </Select>
+                        <Button variant="outline" size="sm" className="border-black text-black">
+                          <Filter className="h-4 w-4" />
+                        </Button>
+                      </div>
+                    </div>
+
+                    <div className="flex gap-4">
+                      <div className="relative flex-1">
+                        <Search className="absolute left-3 top-1/2 transform -translate-y-1/2 h-4 w-4 text-gray-400" />
+                        <Input
+                          placeholder="Search series by name, genre, or creator..."
+                          className="pl-10 border-black"
+                        />
+                      </div>
+                      <Select defaultValue="all">
+                        <SelectTrigger className="w-40 border-black">
+                          <SelectValue placeholder="Genre" />
+                        </SelectTrigger>
+                        <SelectContent>
+                          <SelectItem value="all">All Genres</SelectItem>
+                          <SelectItem value="documentary">Documentary</SelectItem>
+                          <SelectItem value="masterclass">Masterclass</SelectItem>
+                          <SelectItem value="behind-scenes">Behind Scenes</SelectItem>
+                          <SelectItem value="history">History</SelectItem>
+                        </SelectContent>
+                      </Select>
+                    </div>
+                  </div>
+
+                  {/* Series Grid */}
+                  <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
+                    {videoSeries.map((series, index) => (
+                      <Card key={series.id} className="bg-white border-2 border-gray-300">
+                        <CardContent className="p-4">
+                          <div className="relative aspect-video bg-black rounded-lg overflow-hidden mb-3">
+                            <img 
+                              src={series.thumbnail}
+                              alt={series.title}
+                              className="w-full h-full object-cover"
+                            />
+                            <div className="absolute inset-0 bg-black bg-opacity-30 flex items-center justify-center opacity-0 transition-opacity">
+                              <Button size="sm" className="bg-white text-black">
+                                <Play className="h-4 w-4 mr-1" />
+                                Watch
+                              </Button>
+                            </div>
+                            <div className="absolute top-2 left-2">
+                              <Badge className="bg-purple-600 text-white text-xs">
+                                <VideoLibrary className="w-2 h-2 mr-1" />
+                                Series
+                              </Badge>
+                            </div>
+                            <div className="absolute top-2 right-2">
+                              <Badge className="bg-black bg-opacity-70 text-white text-xs">
+                                {series.totalEpisodes} episodes
+                              </Badge>
+                            </div>
+                            <div className="absolute bottom-2 left-2 right-2">
+                              <div className="bg-black bg-opacity-70 rounded px-2 py-1">
+                                <div className="text-white text-sm font-medium line-clamp-1">{series.title}</div>
+                              </div>
+                            </div>
+                          </div>
+
+                          <div className="space-y-3">
+                            <div className="flex items-start justify-between">
+                              <div className="min-w-0 flex-1">
+                                <h4 className="font-medium text-black text-sm line-clamp-2 mb-1">{series.title}</h4>
+                                <p className="text-xs text-gray-600 line-clamp-2 mb-2">{series.description}</p>
+                              </div>
+                            </div>
+
+                            <div className="flex items-center justify-between">
+                              <div className="flex items-center gap-2">
+                                <div className="w-6 h-6 rounded-full bg-black flex items-center justify-center text-white text-xs font-bold">
+                                  {series.creator[0]}
+                                </div>
+                                <div>
+                                  <div className="text-xs font-medium text-black">{series.creator}</div>
+                                  <div className="text-xs text-gray-500">S{series.seasons} • {series.totalEpisodes} episodes</div>
+                                </div>
+                              </div>
+                              <div className="flex items-center gap-1">
+                                <Star className="w-3 h-3 text-yellow-500 fill-current" />
+                                <span className="text-xs text-gray-600">{series.rating}</span>
+                              </div>
+                            </div>
+
+                            <div className="flex items-center justify-between pt-2 border-t border-gray-200">
+                              <div className="flex gap-1">
+                                <Button variant="outline" size="sm" className="border-gray-300 text-black text-xs px-2 py-1">
+                                  <Heart className="w-3 h-3" />
+                                </Button>
+                                <Button variant="outline" size="sm" className="border-gray-300 text-black text-xs px-2 py-1">
+                                  <Bookmark className="w-3 h-3" />
+                                </Button>
+                                <Button variant="outline" size="sm" className="border-gray-300 text-black text-xs px-2 py-1">
+                                  <Share2 className="w-3 h-3" />
+                                </Button>
+                              </div>
+                              <Badge variant="outline" className="text-xs border-gray-300 text-gray-600">
+                                {series.genre}
+                              </Badge>
+                            </div>
+                          </div>
+                        </CardContent>
+                      </Card>
+                    ))}
+                  </div>
+
+                  {/* Load More Series */}
+                  <div className="text-center pt-6">
+                    <Button variant="outline" className="border-black text-black">
+                      <RefreshCw className="h-4 w-4 mr-2" />
+                      Load More Series
+                    </Button>
+                  </div>
+                </div>
+              </div>
+
+              {/* Episode Viewer Modal */}
+              <Dialog>
+                <DialogContent className="max-w-6xl max-h-[90vh] p-0">
+                  <div className="space-y-4">
+                    {/* Episode Player */}
+                    <div className="relative bg-black rounded-t-lg overflow-hidden">
+                      <div className="aspect-video relative">
+                        <img 
+                          src="https://images.unsplash.com/photo-1558769132-cb1aea458c5e?w=800&h=450&fit=crop" 
+                          alt="Episode"
+                          className="w-full h-full object-cover"
+                        />
+                        <div className="absolute inset-0 bg-black bg-opacity-40 flex items-center justify-center">
+                          <Button size="lg" className="bg-white text-black">
+                            <Play className="h-6 w-6 mr-2" />
+                            Play Episode
+                          </Button>
+                        </div>
+                      </div>
+                    </div>
+
+                    {/* Episode Info */}
+                    <div className="p-6 space-y-4">
+                      <div>
+                        <div className="flex items-center gap-2 mb-2">
+                          <Badge className="bg-purple-100 text-purple-800 border border-purple-300">Episode 1</Badge>
+                          <Badge variant="outline" className="border-gray-300 text-gray-600">45 min</Badge>
+                        </div>
+                        <h2 className="text-2xl font-bold text-black mb-2">The Digital Revolution in Fashion</h2>
+                        <p className="text-lg text-gray-600">Exploring how AI and digital technology are transforming the fashion industry from design to retail.</p>
+                      </div>
+
+                      <div className="flex items-center justify-between">
+                        <div className="flex items-center space-x-6">
+                          <span className="flex items-center text-sm text-gray-600">
+                            <Eye className="w-4 h-4 mr-1" />
+                            1.2M views
+                          </span>
+                          <span className="text-sm text-gray-600">
+                            Released: Jan 15, 2024
+                          </span>
+                        </div>
+                        
+                        <div className="flex items-center space-x-2">
+                          <Button variant="outline" size="sm" className="border-black text-black">
+                            <ThumbsUp className="w-4 h-4 mr-1" />
+                            28K
+                          </Button>
+                          <Button variant="outline" size="sm" className="border-black text-black">
+                            <Bookmark className="w-4 h-4 mr-1" />
+                            Save
+                          </Button>
+                          <Button variant="outline" size="sm" className="border-black text-black">
+                            <Share2 className="w-4 h-4 mr-1" />
+                            Share
+                          </Button>
+                        </div>
+                      </div>
+
+                      {/* Episode List */}
+                      <div className="border-t pt-4">
+                        <h3 className="font-bold text-black mb-3">More Episodes</h3>
+                        <div className="space-y-2 max-h-48 overflow-y-auto">
+                          {[1, 2, 3, 4, 5].map((ep) => (
+                            <div key={ep} className="flex items-center gap-3 p-2 rounded-lg bg-gray-50 border border-gray-300">
+                              <img 
+                                src={`https://images.unsplash.com/photo-${ep % 2 === 0 ? '1558769132-cb1aea458c5e' : '1441986300917-64674bd600d8'}?w=120&h=68&fit=crop`}
+                                alt={`Episode ${ep}`}
+                                className="w-20 h-12 rounded object-cover"
+                              />
+                              <div className="flex-1 min-w-0">
+                                <div className="flex items-center gap-2 mb-1">
+                                  <Badge variant="outline" className="text-xs border-gray-300 text-gray-600">
+                                    EP {ep}
+                                  </Badge>
+                                  <span className="text-xs text-gray-500">42 min</span>
+                                </div>
+                                <p className="text-sm font-medium text-black line-clamp-1">
+                                  Episode {ep}: The Future of Sustainable Fashion
+                                </p>
+                                <p className="text-xs text-gray-600 line-clamp-1">
+                                  Exploring eco-friendly materials and sustainable production methods
+                                </p>
+                              </div>
+                              <Button size="sm" variant="outline" className="border-gray-300 text-black">
+                                <Play className="w-3 h-3" />
+                              </Button>
+                            </div>
+                          ))}
+                        </div>
+                      </div>
+                    </div>
+                  </div>
+                </DialogContent>
+              </Dialog>
+            </TabsContent>
           </Tabs>
 
           {/* Video Player Modal */}
