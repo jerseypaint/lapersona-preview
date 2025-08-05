@@ -1729,6 +1729,328 @@ export default function WatchParties() {
             </TabsContent>
           </Tabs>
 
+          {/* Create Party Modal */}
+          <Dialog open={showCreateModal} onOpenChange={setShowCreateModal}>
+            <DialogContent className="max-w-4xl max-h-[90vh] overflow-y-auto bg-white border-2 border-black">
+              <DialogHeader>
+                <DialogTitle className="text-xl font-bold text-black">Create New Watch Party</DialogTitle>
+              </DialogHeader>
+              <div className="grid grid-cols-1 lg:grid-cols-2 gap-6 p-6">
+                {/* Basic Information */}
+                <div className="space-y-6">
+                  <div>
+                    <h3 className="text-lg font-semibold text-black mb-4">Basic Information</h3>
+                    <div className="space-y-4">
+                      <div>
+                        <Label htmlFor="title" className="text-black">Event Title *</Label>
+                        <Input 
+                          id="title"
+                          placeholder="Enter your watch party title"
+                          className="border-black"
+                        />
+                      </div>
+                      <div>
+                        <Label htmlFor="description" className="text-black">Description *</Label>
+                        <Textarea 
+                          id="description"
+                          placeholder="Describe your watch party event"
+                          className="border-black h-24"
+                        />
+                      </div>
+                      <div className="grid grid-cols-2 gap-4">
+                        <div>
+                          <Label htmlFor="category" className="text-black">Category *</Label>
+                          <Select>
+                            <SelectTrigger className="border-black">
+                              <SelectValue placeholder="Select category" />
+                            </SelectTrigger>
+                            <SelectContent>
+                              <SelectItem value="fashion-week">Fashion Week</SelectItem>
+                              <SelectItem value="runway-show">Runway Show</SelectItem>
+                              <SelectItem value="documentary">Documentary</SelectItem>
+                              <SelectItem value="interview">Interview</SelectItem>
+                              <SelectItem value="awards-show">Awards Show</SelectItem>
+                              <SelectItem value="live-stream">Live Stream</SelectItem>
+                              <SelectItem value="premiere">Premiere</SelectItem>
+                              <SelectItem value="discussion">Discussion</SelectItem>
+                            </SelectContent>
+                          </Select>
+                        </div>
+                        <div>
+                          <Label htmlFor="language" className="text-black">Language</Label>
+                          <Select>
+                            <SelectTrigger className="border-black">
+                              <SelectValue placeholder="Select language" />
+                            </SelectTrigger>
+                            <SelectContent>
+                              <SelectItem value="english">English</SelectItem>
+                              <SelectItem value="french">French</SelectItem>
+                              <SelectItem value="italian">Italian</SelectItem>
+                              <SelectItem value="spanish">Spanish</SelectItem>
+                              <SelectItem value="german">German</SelectItem>
+                              <SelectItem value="japanese">Japanese</SelectItem>
+                              <SelectItem value="korean">Korean</SelectItem>
+                            </SelectContent>
+                          </Select>
+                        </div>
+                      </div>
+                    </div>
+                  </div>
+
+                  {/* Scheduling */}
+                  <div>
+                    <h3 className="text-lg font-semibold text-black mb-4">Schedule & Timing</h3>
+                    <div className="space-y-4">
+                      <div className="grid grid-cols-2 gap-4">
+                        <div>
+                          <Label htmlFor="date" className="text-black">Event Date *</Label>
+                          <Input 
+                            id="date"
+                            type="date"
+                            className="border-black"
+                          />
+                        </div>
+                        <div>
+                          <Label htmlFor="time" className="text-black">Start Time *</Label>
+                          <Input 
+                            id="time"
+                            type="time"
+                            className="border-black"
+                          />
+                        </div>
+                      </div>
+                      <div className="grid grid-cols-2 gap-4">
+                        <div>
+                          <Label htmlFor="duration" className="text-black">Duration (minutes)</Label>
+                          <Input 
+                            id="duration"
+                            type="number"
+                            placeholder="90"
+                            className="border-black"
+                          />
+                        </div>
+                        <div>
+                          <Label htmlFor="timezone" className="text-black">Timezone</Label>
+                          <Select>
+                            <SelectTrigger className="border-black">
+                              <SelectValue placeholder="Select timezone" />
+                            </SelectTrigger>
+                            <SelectContent>
+                              <SelectItem value="est">EST (UTC-5)</SelectItem>
+                              <SelectItem value="pst">PST (UTC-8)</SelectItem>
+                              <SelectItem value="gmt">GMT (UTC+0)</SelectItem>
+                              <SelectItem value="cet">CET (UTC+1)</SelectItem>
+                              <SelectItem value="jst">JST (UTC+9)</SelectItem>
+                            </SelectContent>
+                          </Select>
+                        </div>
+                      </div>
+                    </div>
+                  </div>
+
+                  {/* Content Settings */}
+                  <div>
+                    <h3 className="text-lg font-semibold text-black mb-4">Content & Media</h3>
+                    <div className="space-y-4">
+                      <div>
+                        <Label htmlFor="cover-image" className="text-black">Cover Image</Label>
+                        <Input 
+                          id="cover-image"
+                          type="file"
+                          accept="image/*"
+                          className="border-black"
+                        />
+                        <p className="text-xs text-gray-600 mt-1">Recommended: 1920x1080px, max 5MB</p>
+                      </div>
+                      <div>
+                        <Label htmlFor="video-url" className="text-black">Video/Stream URL</Label>
+                        <Input 
+                          id="video-url"
+                          placeholder="https://example.com/stream"
+                          className="border-black"
+                        />
+                      </div>
+                      <div>
+                        <Label htmlFor="quality" className="text-black">Stream Quality</Label>
+                        <Select>
+                          <SelectTrigger className="border-black">
+                            <SelectValue placeholder="Select quality" />
+                          </SelectTrigger>
+                          <SelectContent>
+                            <SelectItem value="hd">HD (1080p)</SelectItem>
+                            <SelectItem value="4k">4K (2160p)</SelectItem>
+                            <SelectItem value="8k">8K (4320p)</SelectItem>
+                          </SelectContent>
+                        </Select>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+
+                {/* Advanced Settings */}
+                <div className="space-y-6">
+                  {/* Access & Privacy */}
+                  <div>
+                    <h3 className="text-lg font-semibold text-black mb-4">Access & Privacy</h3>
+                    <div className="space-y-4">
+                      <div className="flex items-center space-x-3">
+                        <input type="checkbox" id="is-public" className="rounded border-black" />
+                        <Label htmlFor="is-public" className="text-black">Public Event</Label>
+                      </div>
+                      <div className="flex items-center space-x-3">
+                        <input type="checkbox" id="is-premium" className="rounded border-black" />
+                        <Label htmlFor="is-premium" className="text-black">Premium Only</Label>
+                      </div>
+                      <div className="flex items-center space-x-3">
+                        <input type="checkbox" id="is-exclusive" className="rounded border-black" />
+                        <Label htmlFor="is-exclusive" className="text-black">Exclusive Event</Label>
+                      </div>
+                      <div>
+                        <Label htmlFor="max-participants" className="text-black">Max Participants</Label>
+                        <Input 
+                          id="max-participants"
+                          type="number"
+                          placeholder="1000"
+                          className="border-black"
+                        />
+                      </div>
+                      <div>
+                        <Label htmlFor="age-rating" className="text-black">Age Rating</Label>
+                        <Select>
+                          <SelectTrigger className="border-black">
+                            <SelectValue placeholder="Select rating" />
+                          </SelectTrigger>
+                          <SelectContent>
+                            <SelectItem value="g">G - General Audiences</SelectItem>
+                            <SelectItem value="pg">PG - Parental Guidance</SelectItem>
+                            <SelectItem value="pg-13">PG-13 - Parents Strongly Cautioned</SelectItem>
+                            <SelectItem value="r">R - Restricted</SelectItem>
+                          </SelectContent>
+                        </Select>
+                      </div>
+                    </div>
+                  </div>
+
+                  {/* Features */}
+                  <div>
+                    <h3 className="text-lg font-semibold text-black mb-4">Features</h3>
+                    <div className="space-y-4">
+                      <div className="flex items-center space-x-3">
+                        <input type="checkbox" id="chat-enabled" className="rounded border-black" defaultChecked />
+                        <Label htmlFor="chat-enabled" className="text-black">Enable Live Chat</Label>
+                      </div>
+                      <div className="flex items-center space-x-3">
+                        <input type="checkbox" id="reactions-enabled" className="rounded border-black" defaultChecked />
+                        <Label htmlFor="reactions-enabled" className="text-black">Enable Reactions</Label>
+                      </div>
+                      <div className="flex items-center space-x-3">
+                        <input type="checkbox" id="recording" className="rounded border-black" />
+                        <Label htmlFor="recording" className="text-black">Record Event</Label>
+                      </div>
+                      <div className="flex items-center space-x-3">
+                        <input type="checkbox" id="subtitles" className="rounded border-black" />
+                        <Label htmlFor="subtitles" className="text-black">Enable Subtitles</Label>
+                      </div>
+                      <div className="flex items-center space-x-3">
+                        <input type="checkbox" id="replay" className="rounded border-black" />
+                        <Label htmlFor="replay" className="text-black">Allow Replay</Label>
+                      </div>
+                    </div>
+                  </div>
+
+                  {/* Fashion Details */}
+                  <div>
+                    <h3 className="text-lg font-semibold text-black mb-4">Fashion Details</h3>
+                    <div className="space-y-4">
+                      <div>
+                        <Label htmlFor="fashion-brands" className="text-black">Featured Brands</Label>
+                        <Input 
+                          id="fashion-brands"
+                          placeholder="Chanel, Dior, Versace (comma separated)"
+                          className="border-black"
+                        />
+                      </div>
+                      <div>
+                        <Label htmlFor="guests" className="text-black">Special Guests</Label>
+                        <Input 
+                          id="guests"
+                          placeholder="Celebrity names or fashion influencers"
+                          className="border-black"
+                        />
+                      </div>
+                      <div>
+                        <Label htmlFor="sponsors" className="text-black">Sponsors</Label>
+                        <Input 
+                          id="sponsors"
+                          placeholder="Sponsor companies (comma separated)"
+                          className="border-black"
+                        />
+                      </div>
+                      <div>
+                        <Label htmlFor="tags" className="text-black">Tags</Label>
+                        <Input 
+                          id="tags"
+                          placeholder="fashionweek, luxury, streetstyle (comma separated)"
+                          className="border-black"
+                        />
+                      </div>
+                    </div>
+                  </div>
+
+                  {/* Preview */}
+                  <div>
+                    <h3 className="text-lg font-semibold text-black mb-4">Event Preview</h3>
+                    <Card className="border-2 border-black bg-white">
+                      <CardContent className="p-4">
+                        <div className="aspect-video bg-gray-100 rounded-lg mb-4 flex items-center justify-center">
+                          <Camera className="w-12 h-12 text-gray-400" />
+                        </div>
+                        <h4 className="font-semibold text-black mb-2">Your Event Title</h4>
+                        <p className="text-sm text-gray-600 mb-3">Event description will appear here...</p>
+                        <div className="flex items-center justify-between">
+                          <div className="flex items-center space-x-2">
+                            <Avatar className="w-6 h-6">
+                              <AvatarFallback>YH</AvatarFallback>
+                            </Avatar>
+                            <span className="text-sm text-black">Your Host Name</span>
+                          </div>
+                          <Badge className="bg-black text-white">Upcoming</Badge>
+                        </div>
+                      </CardContent>
+                    </Card>
+                  </div>
+                </div>
+              </div>
+
+              {/* Action Buttons */}
+              <div className="flex items-center justify-between p-6 border-t border-black">
+                <div className="flex items-center space-x-4">
+                  <Button variant="outline" className="border-black text-black bg-white">
+                    <Save className="w-4 h-4 mr-2" />
+                    Save Draft
+                  </Button>
+                  <Button variant="outline" className="border-black text-black bg-white">
+                    <Eye className="w-4 h-4 mr-2" />
+                    Preview
+                  </Button>
+                </div>
+                <div className="flex items-center space-x-4">
+                  <Button 
+                    variant="outline" 
+                    className="border-black text-black bg-white"
+                    onClick={() => setShowCreateModal(false)}
+                  >
+                    Cancel
+                  </Button>
+                  <Button className="bg-black text-white border border-black">
+                    <Plus className="w-4 h-4 mr-2" />
+                    Create Party
+                  </Button>
+                </div>
+              </div>
+            </DialogContent>
+          </Dialog>
+
           {/* Watch Party Modal */}
           <Dialog open={showPartyModal} onOpenChange={setShowPartyModal}>
             <DialogContent className="max-w-6xl max-h-[90vh] p-0">
