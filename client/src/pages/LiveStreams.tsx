@@ -1667,6 +1667,224 @@ export default function LiveStreams() {
 
             {/* Main Content */}
             <TabsContent value="live-now" className="space-y-6">
+              {/* Live Now Analytics */}
+              <div className="grid grid-cols-1 md:grid-cols-5 gap-4 mb-6">
+                <Card className="bg-white border-gray-200">
+                  <CardContent className="p-4 text-center">
+                    <div className="flex items-center justify-center mb-2">
+                      <Radio className="h-5 w-5 text-red-500 mr-2 animate-pulse" />
+                      <span className="text-2xl font-bold text-black">{enhancedLiveStreams.filter(s => s.status === 'live').length}</span>
+                    </div>
+                    <div className="text-sm text-gray-600">Live Streams</div>
+                  </CardContent>
+                </Card>
+                <Card className="bg-white border-gray-200">
+                  <CardContent className="p-4 text-center">
+                    <div className="flex items-center justify-center mb-2">
+                      <Eye className="h-5 w-5 text-black mr-2" />
+                      <span className="text-2xl font-bold text-black">
+                        {enhancedLiveStreams.filter(s => s.status === 'live').reduce((total, stream) => total + stream.viewers, 0).toLocaleString()}
+                      </span>
+                    </div>
+                    <div className="text-sm text-gray-600">Total Viewers</div>
+                  </CardContent>
+                </Card>
+                <Card className="bg-white border-gray-200">
+                  <CardContent className="p-4 text-center">
+                    <div className="flex items-center justify-center mb-2">
+                      <MessageCircle className="h-5 w-5 text-black mr-2" />
+                      <span className="text-2xl font-bold text-black">847K</span>
+                    </div>
+                    <div className="text-sm text-gray-600">Live Chats</div>
+                  </CardContent>
+                </Card>
+                <Card className="bg-white border-gray-200">
+                  <CardContent className="p-4 text-center">
+                    <div className="flex items-center justify-center mb-2">
+                      <DollarSign className="h-5 w-5 text-black mr-2" />
+                      <span className="text-2xl font-bold text-black">$156K</span>
+                    </div>
+                    <div className="text-sm text-gray-600">Live Revenue</div>
+                  </CardContent>
+                </Card>
+                <Card className="bg-white border-gray-200">
+                  <CardContent className="p-4 text-center">
+                    <div className="flex items-center justify-center mb-2">
+                      <TrendingUp className="h-5 w-5 text-black mr-2" />
+                      <span className="text-2xl font-bold text-black">+23%</span>
+                    </div>
+                    <div className="text-sm text-gray-600">Growth Rate</div>
+                  </CardContent>
+                </Card>
+              </div>
+
+              {/* Featured Live Stream */}
+              <Card className="bg-white border-2 border-gray-200 mb-6">
+                <CardHeader>
+                  <CardTitle className="text-black flex items-center">
+                    <Crown className="h-5 w-5 mr-2 text-yellow-500" />
+                    Featured Live Stream
+                  </CardTitle>
+                </CardHeader>
+                <CardContent>
+                  {enhancedLiveStreams.filter(s => s.status === 'live' && s.engagement.featured).slice(0, 1).map((stream, index) => (
+                    <div key={stream.id} className="flex flex-col lg:flex-row gap-6">
+                      {/* Stream Preview */}
+                      <div className="lg:w-2/3">
+                        <div className="relative aspect-video bg-gray-200 rounded-lg overflow-hidden cursor-pointer group"
+                             onClick={() => handleJoinStream(stream)}>
+                          <div className="absolute inset-0 bg-gradient-to-t from-black/50 via-transparent to-transparent" />
+                          
+                          {/* Live Badge */}
+                          <div className="absolute top-4 left-4">
+                            <Badge className="bg-red-500 text-white animate-pulse">
+                              <Radio className="w-2 h-2 mr-1" />
+                              LIVE
+                            </Badge>
+                          </div>
+
+                          {/* Viewer Count */}
+                          <div className="absolute top-4 right-4 bg-black/70 text-white px-2 py-1 rounded text-sm flex items-center">
+                            <Eye className="w-3 h-3 mr-1" />
+                            {getViewerCount(stream.viewers)}
+                          </div>
+
+                          {/* Stream Info Overlay */}
+                          <div className="absolute bottom-4 left-4 right-4">
+                            <h3 className="text-white font-bold text-lg mb-1">{stream.title}</h3>
+                            <div className="flex items-center text-white/80 text-sm">
+                              <div className="flex items-center mr-4">
+                                <div className="w-6 h-6 rounded-full bg-gray-300 mr-2" />
+                                {stream.streamer.name}
+                              </div>
+                              <Badge variant="secondary" className="mr-2">{stream.category}</Badge>
+                              <div className="flex items-center">
+                                <Star className="w-3 h-3 mr-1" />
+                                {stream.engagement.rating}
+                              </div>
+                            </div>
+                          </div>
+
+                          {/* Play Button Overlay */}
+                          <div className="absolute inset-0 flex items-center justify-center opacity-0 group-hover:opacity-100 transition-opacity">
+                            <div className="bg-white/20 backdrop-blur-sm rounded-full p-4">
+                              <Play className="w-8 h-8 text-white" />
+                            </div>
+                          </div>
+                        </div>
+                      </div>
+
+                      {/* Stream Details */}
+                      <div className="lg:w-1/3 space-y-4">
+                        <div>
+                          <h4 className="font-bold text-black mb-2">Stream Details</h4>
+                          <div className="space-y-2 text-sm">
+                            <div className="flex justify-between">
+                              <span className="text-gray-600">Category:</span>
+                              <span className="text-black">{stream.category}</span>
+                            </div>
+                            <div className="flex justify-between">
+                              <span className="text-gray-600">Duration:</span>
+                              <span className="text-black">{stream.duration}</span>
+                            </div>
+                            <div className="flex justify-between">
+                              <span className="text-gray-600">Quality:</span>
+                              <span className="text-black">{stream.quality}</span>
+                            </div>
+                            <div className="flex justify-between">
+                              <span className="text-gray-600">Language:</span>
+                              <span className="text-black">{stream.language}</span>
+                            </div>
+                          </div>
+                        </div>
+
+                        <div>
+                          <h4 className="font-bold text-black mb-2">Engagement Metrics</h4>
+                          <div className="space-y-2">
+                            <div className="flex items-center justify-between text-sm">
+                              <span className="text-gray-600">Likes</span>
+                              <div className="flex items-center">
+                                <Heart className="w-3 h-3 mr-1 text-red-500" />
+                                <span className="text-black">{stream.engagement.likes.toLocaleString()}</span>
+                              </div>
+                            </div>
+                            <div className="flex items-center justify-between text-sm">
+                              <span className="text-gray-600">Comments</span>
+                              <div className="flex items-center">
+                                <MessageCircle className="w-3 h-3 mr-1 text-blue-500" />
+                                <span className="text-black">{stream.engagement.comments.toLocaleString()}</span>
+                              </div>
+                            </div>
+                            <div className="flex items-center justify-between text-sm">
+                              <span className="text-gray-600">Shares</span>
+                              <div className="flex items-center">
+                                <Share2 className="w-3 h-3 mr-1 text-green-500" />
+                                <span className="text-black">{stream.engagement.shares.toLocaleString()}</span>
+                              </div>
+                            </div>
+                          </div>
+                        </div>
+
+                        <div className="flex flex-col space-y-2">
+                          <Button 
+                            className="bg-black hover:bg-gray-800 text-white"
+                            onClick={() => handleJoinStream(stream)}
+                          >
+                            <Play className="w-4 h-4 mr-2" />
+                            Watch Live
+                          </Button>
+                          <div className="flex space-x-2">
+                            <Button 
+                              size="sm" 
+                              variant="outline"
+                              className="flex-1 border-black text-black hover:bg-gray-50"
+                              onClick={() => handleFavoriteStream(stream.id)}
+                            >
+                              <Heart className={`w-3 h-3 mr-1 ${favoriteStreams.includes(stream.id) ? 'fill-red-500 text-red-500' : ''}`} />
+                              {favoriteStreams.includes(stream.id) ? 'Saved' : 'Save'}
+                            </Button>
+                            <Button 
+                              size="sm" 
+                              variant="outline"
+                              className="flex-1 border-black text-black hover:bg-gray-50"
+                              onClick={() => shareStream(stream)}
+                            >
+                              <Share2 className="w-3 h-3 mr-1" />
+                              Share
+                            </Button>
+                          </div>
+                        </div>
+                      </div>
+                    </div>
+                  ))}
+                </CardContent>
+              </Card>
+
+              {/* Live Stream Categories */}
+              <div className="flex flex-wrap gap-2 mb-6">
+                {[
+                  { name: 'All', count: enhancedLiveStreams.filter(s => s.status === 'live').length, active: true },
+                  { name: 'Fashion Shows', count: 67, active: false },
+                  { name: 'Shopping', count: 134, active: false },
+                  { name: 'Styling', count: 89, active: false },
+                  { name: 'Tutorials', count: 156, active: false },
+                  { name: 'Reviews', count: 234, active: false }
+                ].map((category, index) => (
+                  <Button 
+                    key={index}
+                    variant={category.active ? "default" : "outline"}
+                    size="sm"
+                    className={category.active 
+                      ? "bg-black text-white hover:bg-gray-800" 
+                      : "border-black text-black hover:bg-gray-50"
+                    }
+                  >
+                    {category.name} ({category.count})
+                  </Button>
+                ))}
+              </div>
+
+              {/* Live Streams Grid */}
               <div className={`${
                 viewMode === 'grid' 
                   ? 'grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6'
@@ -1678,6 +1896,29 @@ export default function LiveStreams() {
                   <EnhancedStreamCard key={stream.id} stream={stream} index={index} />
                 ))}
               </div>
+
+              {/* Quick Stats Footer */}
+              <Card className="bg-white border-gray-200 mt-8">
+                <CardContent className="p-4">
+                  <div className="flex items-center justify-between text-sm">
+                    <div className="flex items-center space-x-4">
+                      <div className="flex items-center">
+                        <div className="w-2 h-2 bg-red-500 rounded-full animate-pulse mr-2" />
+                        <span className="text-gray-600">Live Now:</span>
+                        <span className="text-black font-semibold ml-1">{enhancedLiveStreams.filter(s => s.status === 'live').length} streams</span>
+                      </div>
+                      <div className="flex items-center">
+                        <Users className="w-3 h-3 mr-1 text-gray-400" />
+                        <span className="text-gray-600">Total Viewers:</span>
+                        <span className="text-black font-semibold ml-1">
+                          {enhancedLiveStreams.filter(s => s.status === 'live').reduce((total, stream) => total + stream.viewers, 0).toLocaleString()}
+                        </span>
+                      </div>
+                    </div>
+                    <div className="text-gray-500">Updated every 5 seconds</div>
+                  </div>
+                </CardContent>
+              </Card>
             </TabsContent>
 
             {/* Trending Content */}
