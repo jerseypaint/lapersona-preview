@@ -511,16 +511,15 @@ export default function WatchParties() {
 
   // Enhanced Watch Party Card Component
   const EnhancedWatchPartyCard = ({ party, index }: { party: WatchParty; index: number }) => {
-    const [isHovered, setIsHovered] = useState(false);
     const [imageLoaded, setImageLoaded] = useState(false);
 
     const getStatusColor = (status: string) => {
       switch(status) {
-        case 'live': return 'bg-red-500 animate-pulse';
-        case 'starting-soon': return 'bg-orange-500';
-        case 'upcoming': return 'bg-blue-500';
+        case 'live': return 'bg-black';
+        case 'starting-soon': return 'bg-black';
+        case 'upcoming': return 'bg-black';
         case 'ended': return 'bg-gray-500';
-        default: return 'bg-gray-500';
+        default: return 'bg-black';
       }
     };
 
@@ -542,11 +541,9 @@ export default function WatchParties() {
 
     return (
       <Card 
-        className={`group overflow-hidden cursor-pointer transition-all duration-300 hover:shadow-2xl ${
+        className={`overflow-hidden cursor-pointer border-2 border-black bg-white ${
           viewMode === 'list' ? 'flex' : ''
-        } ${isHovered ? 'scale-105' : ''}`}
-        onMouseEnter={() => setIsHovered(true)}
-        onMouseLeave={() => setIsHovered(false)}
+        }`}
         onClick={() => handlePartyAction(party.id, 'watch')}
       >
         <div className={`relative ${viewMode === 'list' ? 'w-80' : ''}`}>
@@ -555,28 +552,23 @@ export default function WatchParties() {
             <img 
               src={party.coverImage} 
               alt={party.title}
-              className={`w-full h-48 object-cover transition-all duration-500 ${
-                isHovered ? 'scale-110' : ''
-              } ${imageLoaded ? 'opacity-100' : 'opacity-0'}`}
+              className={`w-full h-48 object-cover ${imageLoaded ? 'opacity-100' : 'opacity-0'}`}
               onLoad={() => setImageLoaded(true)}
               loading="lazy"
             />
             
             {/* Loading placeholder */}
             {!imageLoaded && (
-              <div className="absolute inset-0 bg-gray-200 animate-pulse flex items-center justify-center">
+              <div className="absolute inset-0 bg-gray-200 flex items-center justify-center">
                 <Video className="w-12 h-12 text-gray-400" />
               </div>
             )}
 
-            {/* Video overlay */}
-            <div className="absolute inset-0 bg-black/40 opacity-0 group-hover:opacity-100 transition-opacity duration-300" />
-
             {/* Play button */}
-            <div className="absolute inset-0 flex items-center justify-center opacity-0 group-hover:opacity-100 transition-opacity duration-300">
+            <div className="absolute inset-0 flex items-center justify-center">
               <Button 
                 size="lg" 
-                className="bg-white/90 text-black hover:bg-white rounded-full w-16 h-16"
+                className="bg-white text-black border border-black rounded-full w-16 h-16"
                 onClick={(e) => {
                   e.stopPropagation();
                   handlePartyAction(party.id, 'watch');
@@ -597,16 +589,16 @@ export default function WatchParties() {
             {/* Quality and features */}
             <div className="absolute top-3 right-3 space-y-2">
               {party.quality === '4K' && (
-                <Badge className="bg-blue-500 text-white">4K</Badge>
+                <Badge className="bg-black text-white">4K</Badge>
               )}
               {party.isPremium && (
-                <Badge className="bg-yellow-500 text-black">
+                <Badge className="bg-black text-white">
                   <Crown className="w-3 h-3 mr-1" />
                   Premium
                 </Badge>
               )}
               {party.isExclusive && (
-                <Badge className="bg-purple-500 text-white">
+                <Badge className="bg-black text-white">
                   <Star className="w-3 h-3 mr-1" />
                   Exclusive
                 </Badge>
@@ -616,7 +608,7 @@ export default function WatchParties() {
             {/* Live viewer count */}
             {party.status === 'live' && (
               <div className="absolute bottom-3 left-3">
-                <Badge className="bg-black/80 text-white">
+                <Badge className="bg-black text-white">
                   <Eye className="w-3 h-3 mr-1" />
                   {formatViewers(party.streaming.viewers)} watching
                 </Badge>
@@ -625,36 +617,10 @@ export default function WatchParties() {
 
             {/* Duration */}
             <div className="absolute bottom-3 right-3">
-              <Badge className="bg-black/80 text-white">
+              <Badge className="bg-black text-white">
                 <Clock className="w-3 h-3 mr-1" />
                 {Math.floor(party.duration / 60)}h {party.duration % 60}m
               </Badge>
-            </div>
-
-            {/* Quick action buttons */}
-            <div className={`absolute top-3 left-1/2 transform -translate-x-1/2 flex space-x-2 opacity-0 group-hover:opacity-100 transition-opacity duration-300`}>
-              <Button 
-                size="sm" 
-                variant="secondary" 
-                className="bg-black/80 text-white hover:bg-black w-8 h-8 p-0"
-                onClick={(e) => {
-                  e.stopPropagation();
-                  handlePartyAction(party.id, 'bookmark');
-                }}
-              >
-                <Bookmark className={`w-3 h-3 ${bookmarkedParties.includes(party.id) ? 'fill-current' : ''}`} />
-              </Button>
-              <Button 
-                size="sm" 
-                variant="secondary" 
-                className="bg-black/80 text-white hover:bg-black w-8 h-8 p-0"
-                onClick={(e) => {
-                  e.stopPropagation();
-                  handlePartyAction(party.id, 'share');
-                }}
-              >
-                <Share2 className="w-3 h-3" />
-              </Button>
             </div>
           </div>
         </div>
@@ -744,7 +710,7 @@ export default function WatchParties() {
               <Button 
                 size="sm" 
                 variant="outline" 
-                className="text-xs"
+                className="text-xs border-black text-black bg-white"
                 onClick={(e) => {
                   e.stopPropagation();
                   handlePartyAction(party.id, 'join');
@@ -756,7 +722,7 @@ export default function WatchParties() {
               <Button 
                 size="sm" 
                 variant="outline" 
-                className="text-xs"
+                className="text-xs border-black text-black bg-white"
                 onClick={(e) => {
                   e.stopPropagation();
                   handlePartyAction(party.id, 'watch');
@@ -766,15 +732,15 @@ export default function WatchParties() {
                 Watch
               </Button>
             </div>
-            <Button size="sm" variant="ghost">
+            <Button size="sm" variant="outline" className="border-black text-black bg-white">
               <MoreHorizontal className="w-4 h-4" />
             </Button>
           </div>
 
           {/* Sponsored content indicator */}
           {party.sponsoredBy && party.sponsoredBy.length > 0 && (
-            <div className="mt-2 p-2 bg-gray-50 rounded">
-              <p className="text-xs text-gray-500">
+            <div className="mt-2 p-2 bg-white border border-black rounded">
+              <p className="text-xs text-black">
                 Sponsored by {party.sponsoredBy.join(', ')}
               </p>
             </div>
@@ -785,7 +751,7 @@ export default function WatchParties() {
   };
 
   return (
-    <div className="min-h-screen bg-gradient-to-br from-purple-50 via-white to-pink-50">
+    <div className="min-h-screen bg-white">
       <div className="container mx-auto px-4 py-8">
         <div className="max-w-7xl mx-auto">
           
@@ -802,7 +768,7 @@ export default function WatchParties() {
               <div className="flex items-center space-x-4">
                 <Dialog open={showAnalyticsModal} onOpenChange={setShowAnalyticsModal}>
                   <DialogTrigger asChild>
-                    <Button variant="outline" className="border-black text-black hover:bg-black hover:text-white">
+                    <Button variant="outline" className="border-black text-black bg-white">
                       <BarChart3 className="h-4 w-4 mr-2" />
                       Analytics
                     </Button>
@@ -811,14 +777,14 @@ export default function WatchParties() {
 
                 <Button 
                   variant="outline" 
-                  className="border-black text-black hover:bg-black hover:text-white"
+                  className="border-black text-black bg-white"
                   onClick={() => setShowCreateModal(true)}
                 >
                   <Plus className="h-4 w-4 mr-2" />
                   Create Party
                 </Button>
 
-                <Button className="bg-black text-white hover:bg-gray-800">
+                <Button className="bg-black text-white border border-black">
                   <Radio className="h-4 w-4 mr-2" />
                   Go Live
                 </Button>
@@ -826,12 +792,12 @@ export default function WatchParties() {
             </div>
 
             {/* Real-time Stats Bar */}
-            <Card className="mb-6 bg-white border-2 border-gray-200">
+            <Card className="mb-6 bg-white border-2 border-black">
               <CardContent className="p-4">
                 <div className="flex items-center justify-between">
                   <div className="flex items-center space-x-8">
                     <div className="flex items-center">
-                      <div className="w-3 h-3 bg-red-500 rounded-full mr-2 animate-pulse"></div>
+                      <div className="w-3 h-3 bg-black rounded-full mr-2"></div>
                       <span className="text-sm font-medium text-black">{liveStats.liveParties} Live Parties</span>
                     </div>
                     <div className="flex items-center">
@@ -863,7 +829,7 @@ export default function WatchParties() {
           {/* Enhanced Navigation */}
           <Tabs value={activeTab} onValueChange={setActiveTab} className="space-y-6">
             <div className="flex items-center justify-between">
-              <TabsList className="grid w-full max-w-4xl grid-cols-6 bg-white border-2 border-gray-200">
+              <TabsList className="grid w-full max-w-4xl grid-cols-6 bg-white border-2 border-black">
                 <TabsTrigger value="live" className="text-black data-[state=active]:bg-black data-[state=active]:text-white">
                   <Radio className="h-4 w-4 mr-2" />
                   Live Now
@@ -914,7 +880,7 @@ export default function WatchParties() {
                 {/* Enhanced Sidebar */}
                 <div className="lg:col-span-1 space-y-6">
                   {/* Categories */}
-                  <Card className="border-2 border-gray-200">
+                  <Card className="border-2 border-black bg-white">
                     <CardHeader>
                       <CardTitle className="text-black flex items-center">
                         <Grid className="h-5 w-5 mr-2" />
@@ -928,10 +894,10 @@ export default function WatchParties() {
                           <button
                             key={category.id}
                             onClick={() => setSelectedCategory(category.id)}
-                            className={`w-full flex items-center justify-between p-3 rounded-lg transition-colors ${
+                            className={`w-full flex items-center justify-between p-3 rounded-lg ${
                               selectedCategory === category.id
                                 ? 'bg-black text-white'
-                                : 'hover:bg-gray-100 text-black'
+                                : 'bg-white text-black border border-gray-200'
                             }`}
                           >
                             <div className="flex items-center">
@@ -957,20 +923,20 @@ export default function WatchParties() {
                   </Card>
 
                   {/* Live Parties */}
-                  <Card className="border-2 border-red-200 bg-gradient-to-br from-red-50 to-pink-50">
+                  <Card className="border-2 border-black bg-white">
                     <CardHeader>
                       <CardTitle className="flex items-center text-black">
-                        <Radio className="h-5 w-5 mr-2 text-red-500 animate-pulse" />
+                        <Radio className="h-5 w-5 mr-2 text-black" />
                         Live Now
                       </CardTitle>
                     </CardHeader>
                     <CardContent className="space-y-3">
                       {enhancedWatchParties.filter(p => p.status === 'live').slice(0, 2).map((party) => (
-                        <div key={party.id} className="p-3 bg-white rounded-lg border border-red-200 cursor-pointer hover:shadow-md transition-shadow"
+                        <div key={party.id} className="p-3 bg-white rounded-lg border border-black cursor-pointer"
                              onClick={() => handlePartyAction(party.id, 'watch')}>
                           <div className="flex items-center justify-between mb-2">
                             <h4 className="font-medium text-black text-sm line-clamp-1">{party.title}</h4>
-                            <Badge className="bg-red-500 text-white animate-pulse">
+                            <Badge className="bg-black text-white">
                               <Radio className="w-3 h-3 mr-1" />
                               Live
                             </Badge>
@@ -986,16 +952,16 @@ export default function WatchParties() {
                   </Card>
 
                   {/* Trending Hosts */}
-                  <Card className="border-2 border-gray-200">
+                  <Card className="border-2 border-black bg-white">
                     <CardHeader>
                       <CardTitle className="flex items-center text-black">
-                        <Users className="h-5 w-5 mr-2 text-purple-500" />
+                        <Users className="h-5 w-5 mr-2 text-black" />
                         Trending Hosts
                       </CardTitle>
                     </CardHeader>
                     <CardContent className="space-y-3">
                       {enhancedWatchParties.slice(0, 3).map((party) => (
-                        <div key={party.id} className="flex items-center space-x-3 p-2 rounded-lg hover:bg-gray-50 cursor-pointer">
+                        <div key={party.id} className="flex items-center space-x-3 p-2 rounded-lg bg-white border border-gray-200 cursor-pointer">
                           <Avatar className="w-12 h-12">
                             <AvatarImage src={party.hostAvatar} />
                             <AvatarFallback>{party.host[0]}</AvatarFallback>
@@ -1053,15 +1019,15 @@ export default function WatchParties() {
                           variant="outline"
                           size="sm"
                           onClick={() => handleQuickFilter(filter.id)}
-                          className={`transition-all ${
+                          className={`${
                             activeFilters.includes(filter.id)
-                              ? 'bg-black text-white border-black hover:bg-gray-800'
-                              : 'hover:border-gray-300'
+                              ? 'bg-black text-white border-black'
+                              : 'bg-white text-black border-black'
                           }`}
                         >
-                          <filter.icon className="w-3 h-3 mr-1" style={{ color: filter.color }} />
+                          <filter.icon className="w-3 h-3 mr-1 text-black" />
                           {filter.label}
-                          <Badge variant="secondary" className="ml-2 text-xs">
+                          <Badge variant="secondary" className="ml-2 text-xs bg-gray-200 text-black">
                             {filter.count?.toLocaleString() || '0'}
                           </Badge>
                         </Button>
@@ -1093,7 +1059,7 @@ export default function WatchParties() {
                   {/* Load more */}
                   {enhancedWatchParties.length > 0 && (
                     <div className="text-center mt-8">
-                      <Button variant="outline" className="border-black text-black">
+                      <Button variant="outline" className="border-black text-black bg-white">
                         <RefreshCw className="h-4 w-4 mr-2" />
                         Load More Parties
                       </Button>
@@ -1123,7 +1089,7 @@ export default function WatchParties() {
                     {/* Live indicator */}
                     {selectedParty.status === 'live' && (
                       <div className="absolute top-4 left-4">
-                        <Badge className="bg-red-500 text-white animate-pulse">
+                        <Badge className="bg-black text-white">
                           <Radio className="w-3 h-3 mr-1" />
                           LIVE • {selectedParty.streaming.viewers.toLocaleString()} watching
                         </Badge>
@@ -1180,7 +1146,7 @@ export default function WatchParties() {
                       {/* Action buttons */}
                       <div className="flex items-center space-x-4">
                         <Button 
-                          className="bg-black text-white hover:bg-gray-800"
+                          className="bg-black text-white border border-black"
                           onClick={() => handlePartyAction(selectedParty.id, 'join')}
                         >
                           <Users className="w-4 h-4 mr-2" />
@@ -1188,6 +1154,7 @@ export default function WatchParties() {
                         </Button>
                         <Button 
                           variant="outline"
+                          className="border-black text-black bg-white"
                           onClick={() => handlePartyAction(selectedParty.id, 'bookmark')}
                         >
                           <Bookmark className={`w-4 h-4 mr-2 ${bookmarkedParties.includes(selectedParty.id) ? 'fill-current' : ''}`} />
@@ -1195,6 +1162,7 @@ export default function WatchParties() {
                         </Button>
                         <Button 
                           variant="outline"
+                          className="border-black text-black bg-white"
                           onClick={() => handlePartyAction(selectedParty.id, 'share')}
                         >
                           <Share2 className="w-4 h-4 mr-2" />
@@ -1213,8 +1181,8 @@ export default function WatchParties() {
                     </div>
 
                     {/* Live Chat */}
-                    <div className="border-2 border-gray-200 rounded-lg">
-                      <div className="border-b p-4">
+                    <div className="border-2 border-black rounded-lg bg-white">
+                      <div className="border-b border-black p-4">
                         <h3 className="font-semibold text-black">Live Chat</h3>
                         <p className="text-sm text-gray-600">{selectedParty.engagement.chatMessages.toLocaleString()} messages</p>
                       </div>
@@ -1249,15 +1217,15 @@ export default function WatchParties() {
                         </div>
                       </div>
                       
-                      <div className="border-t p-4">
+                      <div className="border-t border-black p-4">
                         <div className="flex items-center space-x-2">
                           <Input 
                             placeholder="Type a message..."
                             value={newMessage}
                             onChange={(e) => setNewMessage(e.target.value)}
-                            className="flex-1"
+                            className="flex-1 border-black"
                           />
-                          <Button size="sm">
+                          <Button size="sm" className="bg-black text-white border border-black">
                             <Send className="w-4 h-4" />
                           </Button>
                         </div>
