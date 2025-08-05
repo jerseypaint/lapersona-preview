@@ -7,8 +7,13 @@ import { Badge } from "@/components/ui/badge";
 import { Input } from "@/components/ui/input";
 import { 
   Search, Filter, Users, Verified, TrendingUp, 
-  Star, Crown, Sparkles, Heart, MessageCircle
+  Star, Crown, Sparkles, Heart, MessageCircle, MapPin, Calendar, X
 } from "lucide-react";
+import { Dialog, DialogContent, DialogHeader, DialogTitle, DialogTrigger } from "@/components/ui/dialog";
+import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select";
+import { Slider } from "@/components/ui/slider";
+import { Checkbox } from "@/components/ui/checkbox";
+import { Label } from "@/components/ui/label";
 
 interface Creator {
   username: string;
@@ -25,6 +30,21 @@ interface Creator {
 export default function CreatorDirectory() {
   const [searchQuery, setSearchQuery] = useState("");
   const [selectedCategory, setSelectedCategory] = useState("all");
+  const [showFilters, setShowFilters] = useState(false);
+  
+  // Filter states
+  const [filters, setFilters] = useState({
+    followerRange: [0, 500], // in millions
+    engagementRange: [0, 20], // percentage
+    location: "",
+    verifiedOnly: false,
+    collaborationTypes: [] as string[],
+    priceRange: [0, 100000], // in dollars
+    languages: [] as string[],
+    contentTypes: [] as string[],
+    joinedDate: "",
+    minPosts: 0
+  });
 
   // Mock data for creators
   const creators: Creator[] = [
@@ -47,11 +67,45 @@ export default function CreatorDirectory() {
 
   const categories = ["all", "Luxury Fashion", "Model & Style", "Fashion Icon", "Beauty & Fashion", "Music & Style", "Fashion Blogger", "Fashion Influencer"];
 
+  // Filter options
+  const collaborationTypes = ["Brand Partnerships", "Product Reviews", "Sponsored Posts", "Event Appearances", "Ambassador Program", "Content Creation", "Photography", "Video Content"];
+  const languages = ["English", "Spanish", "French", "Italian", "German", "Portuguese", "Japanese", "Korean", "Mandarin", "Arabic"];
+  const contentTypes = ["Fashion", "Beauty", "Lifestyle", "Travel", "Fitness", "Food", "Tech", "Art", "Music", "Photography"];
+  const locations = ["New York", "Los Angeles", "London", "Paris", "Milan", "Tokyo", "São Paulo", "Sydney", "Toronto", "Dubai"];
+
+  // Reset filters function
+  const resetFilters = () => {
+    setFilters({
+      followerRange: [0, 500],
+      engagementRange: [0, 20],
+      location: "",
+      verifiedOnly: false,
+      collaborationTypes: [],
+      priceRange: [0, 100000],
+      languages: [],
+      contentTypes: [],
+      joinedDate: "",
+      minPosts: 0
+    });
+  };
+
   const filteredCreators = creators.filter(creator => {
     const matchesSearch = creator.name.toLowerCase().includes(searchQuery.toLowerCase()) ||
                          creator.username.toLowerCase().includes(searchQuery.toLowerCase());
     const matchesCategory = selectedCategory === "all" || creator.category === selectedCategory;
-    return matchesSearch && matchesCategory;
+    
+    // Convert follower string to number for comparison
+    const followerCount = parseFloat(creator.followers.replace(/[^\d.]/g, ''));
+    const matchesFollowers = followerCount >= filters.followerRange[0] && followerCount <= filters.followerRange[1];
+    
+    const matchesEngagement = !creator.engagement || 
+      (creator.engagement >= filters.engagementRange[0] && creator.engagement <= filters.engagementRange[1]);
+    
+    const matchesVerified = !filters.verifiedOnly || creator.verified;
+    
+    const matchesPosts = !creator.posts || creator.posts >= filters.minPosts;
+    
+    return matchesSearch && matchesCategory && matchesFollowers && matchesEngagement && matchesVerified && matchesPosts;
   });
 
   return (
@@ -124,13 +178,220 @@ export default function CreatorDirectory() {
               />
             </div>
             <div className="flex gap-2">
-              <Button
-                variant="outline"
-                className="flex items-center gap-2 border-black text-black"
-              >
-                <Filter className="h-4 w-4" />
-                Filters
-              </Button>
+              <Dialog open={showFilters} onOpenChange={setShowFilters}>
+                <DialogTrigger asChild>
+                  <Button
+                    variant="outline"
+                    className="flex items-center gap-2 border-black text-black"
+                  >
+                    <Filter className="h-4 w-4" />
+                    Filters
+                  </Button>
+                </DialogTrigger>
+                <DialogContent className="bg-white border-2 border-black max-w-4xl max-h-[90vh] overflow-y-auto">
+                  <DialogHeader>
+                    <DialogTitle className="text-black text-xl">Advanced Creator Filters</DialogTitle>
+                  </DialogHeader>
+                  
+                  <div className="grid grid-cols-1 md:grid-cols-2 gap-6 py-4">
+                    {/* Follower Range */}
+                    <div className="space-y-3">
+                      <Label className="text-black font-medium flex items-center gap-2">
+                        <Users className="h-4 w-4" />
+                        Follower Range (Millions)
+                      </Label>
+                      <Slider
+                        value={filters.followerRange}
+                        onValueChange={(value) => setFilters({...filters, followerRange: value})}
+                        max={500}
+                        min={0}
+                        step={5}
+                        className="w-full"
+                      />
+                      <div className="flex justify-between text-sm text-gray-600">
+                        <span>{filters.followerRange[0]}M</span>
+                        <span>{filters.followerRange[1]}M</span>
+                      </div>
+                    </div>
+
+                    {/* Engagement Range */}
+                    <div className="space-y-3">
+                      <Label className="text-black font-medium flex items-center gap-2">
+                        <TrendingUp className="h-4 w-4" />
+                        Engagement Rate (%)
+                      </Label>
+                      <Slider
+                        value={filters.engagementRange}
+                        onValueChange={(value) => setFilters({...filters, engagementRange: value})}
+                        max={20}
+                        min={0}
+                        step={0.5}
+                        className="w-full"
+                      />
+                      <div className="flex justify-between text-sm text-gray-600">
+                        <span>{filters.engagementRange[0]}%</span>
+                        <span>{filters.engagementRange[1]}%</span>
+                      </div>
+                    </div>
+
+                    {/* Location */}
+                    <div className="space-y-3">
+                      <Label className="text-black font-medium flex items-center gap-2">
+                        <MapPin className="h-4 w-4" />
+                        Location
+                      </Label>
+                      <Select value={filters.location} onValueChange={(value) => setFilters({...filters, location: value})}>
+                        <SelectTrigger className="border-black">
+                          <SelectValue placeholder="Select location" />
+                        </SelectTrigger>
+                        <SelectContent className="bg-white border-black">
+                          <SelectItem value="">All Locations</SelectItem>
+                          {locations.map((location) => (
+                            <SelectItem key={location} value={location}>{location}</SelectItem>
+                          ))}
+                        </SelectContent>
+                      </Select>
+                    </div>
+
+                    {/* Price Range */}
+                    <div className="space-y-3">
+                      <Label className="text-black font-medium flex items-center gap-2">
+                        <Star className="h-4 w-4" />
+                        Price Range (USD)
+                      </Label>
+                      <Slider
+                        value={filters.priceRange}
+                        onValueChange={(value) => setFilters({...filters, priceRange: value})}
+                        max={100000}
+                        min={0}
+                        step={1000}
+                        className="w-full"
+                      />
+                      <div className="flex justify-between text-sm text-gray-600">
+                        <span>${filters.priceRange[0].toLocaleString()}</span>
+                        <span>${filters.priceRange[1].toLocaleString()}</span>
+                      </div>
+                    </div>
+
+                    {/* Minimum Posts */}
+                    <div className="space-y-3">
+                      <Label className="text-black font-medium flex items-center gap-2">
+                        <MessageCircle className="h-4 w-4" />
+                        Minimum Posts
+                      </Label>
+                      <Input
+                        type="number"
+                        value={filters.minPosts}
+                        onChange={(e) => setFilters({...filters, minPosts: Number(e.target.value)})}
+                        className="border-black"
+                        min={0}
+                      />
+                    </div>
+
+                    {/* Verified Only */}
+                    <div className="space-y-3">
+                      <div className="flex items-center space-x-2">
+                        <Checkbox
+                          id="verified"
+                          checked={filters.verifiedOnly}
+                          onCheckedChange={(checked) => setFilters({...filters, verifiedOnly: !!checked})}
+                        />
+                        <Label htmlFor="verified" className="text-black font-medium flex items-center gap-2">
+                          <Verified className="h-4 w-4" />
+                          Verified Creators Only
+                        </Label>
+                      </div>
+                    </div>
+                  </div>
+
+                  {/* Collaboration Types */}
+                  <div className="space-y-3">
+                    <Label className="text-black font-medium">Collaboration Types</Label>
+                    <div className="grid grid-cols-2 md:grid-cols-4 gap-2">
+                      {collaborationTypes.map((type) => (
+                        <div key={type} className="flex items-center space-x-2">
+                          <Checkbox
+                            id={type}
+                            checked={filters.collaborationTypes.includes(type)}
+                            onCheckedChange={(checked) => {
+                              if (checked) {
+                                setFilters({...filters, collaborationTypes: [...filters.collaborationTypes, type]});
+                              } else {
+                                setFilters({...filters, collaborationTypes: filters.collaborationTypes.filter(t => t !== type)});
+                              }
+                            }}
+                          />
+                          <Label htmlFor={type} className="text-sm text-black">{type}</Label>
+                        </div>
+                      ))}
+                    </div>
+                  </div>
+
+                  {/* Languages */}
+                  <div className="space-y-3">
+                    <Label className="text-black font-medium">Languages</Label>
+                    <div className="grid grid-cols-2 md:grid-cols-5 gap-2">
+                      {languages.map((language) => (
+                        <div key={language} className="flex items-center space-x-2">
+                          <Checkbox
+                            id={language}
+                            checked={filters.languages.includes(language)}
+                            onCheckedChange={(checked) => {
+                              if (checked) {
+                                setFilters({...filters, languages: [...filters.languages, language]});
+                              } else {
+                                setFilters({...filters, languages: filters.languages.filter(l => l !== language)});
+                              }
+                            }}
+                          />
+                          <Label htmlFor={language} className="text-sm text-black">{language}</Label>
+                        </div>
+                      ))}
+                    </div>
+                  </div>
+
+                  {/* Content Types */}
+                  <div className="space-y-3">
+                    <Label className="text-black font-medium">Content Types</Label>
+                    <div className="grid grid-cols-2 md:grid-cols-5 gap-2">
+                      {contentTypes.map((type) => (
+                        <div key={type} className="flex items-center space-x-2">
+                          <Checkbox
+                            id={type}
+                            checked={filters.contentTypes.includes(type)}
+                            onCheckedChange={(checked) => {
+                              if (checked) {
+                                setFilters({...filters, contentTypes: [...filters.contentTypes, type]});
+                              } else {
+                                setFilters({...filters, contentTypes: filters.contentTypes.filter(t => t !== type)});
+                              }
+                            }}
+                          />
+                          <Label htmlFor={type} className="text-sm text-black">{type}</Label>
+                        </div>
+                      ))}
+                    </div>
+                  </div>
+
+                  {/* Action Buttons */}
+                  <div className="flex justify-between pt-4 border-t border-gray-200">
+                    <Button
+                      variant="outline"
+                      onClick={resetFilters}
+                      className="border-black text-black"
+                    >
+                      <X className="h-4 w-4 mr-2" />
+                      Reset Filters
+                    </Button>
+                    <Button
+                      onClick={() => setShowFilters(false)}
+                      className="bg-black text-white"
+                    >
+                      Apply Filters ({filteredCreators.length} results)
+                    </Button>
+                  </div>
+                </DialogContent>
+              </Dialog>
             </div>
           </div>
           
