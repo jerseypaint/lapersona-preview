@@ -3,6 +3,14 @@ import { useQuery } from "@tanstack/react-query";
 import { Button } from "@/components/ui/button";
 import { Card, CardContent } from "@/components/ui/card";
 import { Badge } from "@/components/ui/badge";
+import { Dialog, DialogContent, DialogHeader, DialogTitle, DialogTrigger } from "@/components/ui/dialog";
+import { Input } from "@/components/ui/input";
+import { Label } from "@/components/ui/label";
+import { Textarea } from "@/components/ui/textarea";
+import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select";
+import { Switch } from "@/components/ui/switch";
+import { Separator } from "@/components/ui/separator";
+import { useToast } from "@/hooks/use-toast";
 import { 
   Search, Camera, Heart, MessageCircle, Share, ShoppingBag, Eye, TrendingUp, 
   BarChart3, Tag, Filter, Radar, Brain, Layers, Mic, Bookmark, Download, 
@@ -49,6 +57,30 @@ export default function UltimateFashionPlatform() {
   const [priceRange, setPriceRange] = useState("all");
   const [influencerMode, setInfluencerMode] = useState(true);
   const [shoppableMode, setShoppableMode] = useState(true);
+  const [showCreatorModal, setShowCreatorModal] = useState(false);
+  const [creatorForm, setCreatorForm] = useState({
+    fullName: "",
+    email: "",
+    phone: "",
+    socialHandle: "",
+    platform: "",
+    followers: "",
+    niche: "",
+    bio: "",
+    website: "",
+    preferredBrands: "",
+    contentTypes: [] as string[],
+    commissionTier: "",
+    portfolioLinks: "",
+    collaborationInterests: [] as string[],
+    monthlyEngagement: "",
+    averageViews: "",
+    demographics: "",
+    brandPartnership: false,
+    exclusiveDeals: false,
+    emergingCreator: false
+  });
+  const { toast } = useToast();
   const [globalStats, setGlobalStats] = useState({
     totalScanned: 2847392,
     revenueTracked: 847392847,
@@ -86,6 +118,90 @@ export default function UltimateFashionPlatform() {
 
     return () => clearInterval(interval);
   }, []);
+
+  const handleCreatorRegistration = () => {
+    // Validate required fields
+    if (!creatorForm.fullName || !creatorForm.email || !creatorForm.socialHandle || !creatorForm.platform) {
+      toast({
+        title: "Missing Information",
+        description: "Please fill in all required fields to complete your creator registration.",
+        variant: "destructive"
+      });
+      return;
+    }
+
+    // Simulate creator registration process
+    const registrationData = {
+      ...creatorForm,
+      timestamp: new Date().toISOString(),
+      status: "pending_review",
+      expectedReviewTime: "24-48 hours",
+      creatorId: `creator_${Date.now()}`,
+      commissionRate: getCommissionRate(creatorForm.followers, creatorForm.niche)
+    };
+
+    // Simulate API call
+    setTimeout(() => {
+      toast({
+        title: "Creator Application Submitted!",
+        description: `Welcome ${creatorForm.fullName}! Your application is under review. Expected response in 24-48 hours.`
+      });
+      setShowCreatorModal(false);
+      
+      // Reset form
+      setCreatorForm({
+        fullName: "",
+        email: "",
+        phone: "",
+        socialHandle: "",
+        platform: "",
+        followers: "",
+        niche: "",
+        bio: "",
+        website: "",
+        preferredBrands: "",
+        contentTypes: [],
+        commissionTier: "",
+        portfolioLinks: "",
+        collaborationInterests: [],
+        monthlyEngagement: "",
+        averageViews: "",
+        demographics: "",
+        brandPartnership: false,
+        exclusiveDeals: false,
+        emergingCreator: false
+      });
+    }, 1000);
+  };
+
+  const getCommissionRate = (followers: string, niche: string): string => {
+    const followerCount = parseInt(followers.replace(/[^0-9]/g, '')) || 0;
+    const luxuryCategories = ['luxury', 'jewelry', 'watches', 'high-end'];
+    const isLuxury = luxuryCategories.some(cat => niche.toLowerCase().includes(cat));
+    
+    if (followerCount > 1000000) return isLuxury ? "18-22%" : "15-18%";
+    if (followerCount > 100000) return isLuxury ? "15-18%" : "12-15%";
+    if (followerCount > 10000) return isLuxury ? "12-15%" : "10-12%";
+    return "8-10%";
+  };
+
+  const handleContentTypeToggle = (contentType: string) => {
+    setCreatorForm(prev => ({
+      ...prev,
+      contentTypes: prev.contentTypes.includes(contentType)
+        ? prev.contentTypes.filter(type => type !== contentType)
+        : [...prev.contentTypes, contentType]
+    }));
+  };
+
+  const handleCollaborationToggle = (interest: string) => {
+    setCreatorForm(prev => ({
+      ...prev,
+      collaborationInterests: prev.collaborationInterests.includes(interest)
+        ? prev.collaborationInterests.filter(int => int !== interest)
+        : [...prev.collaborationInterests, interest]
+    }));
+  };
 
   const modes = [
     { id: 'quantum', name: 'Quantum Scanner', icon: Atom, color: 'from-cyan-500 to-blue-600', desc: 'Molecular-level precision' },
@@ -367,7 +483,10 @@ export default function UltimateFashionPlatform() {
           </div>
           
           <div className="text-center mt-8">
-            <Button className="bg-black text-white hover:bg-gray-800 rounded-full px-8 py-3 font-semibold">
+            <Button 
+              className="bg-black text-white rounded-full px-8 py-3 font-semibold"
+              onClick={() => setShowCreatorModal(true)}
+            >
               <DollarSign className="w-5 h-5 mr-2" />
               Become a Creator
             </Button>
@@ -525,6 +644,355 @@ export default function UltimateFashionPlatform() {
           </div>
         </div>
       </div>
+
+      {/* Comprehensive Creator Registration Modal */}
+      <Dialog open={showCreatorModal} onOpenChange={setShowCreatorModal}>
+        <DialogContent className="bg-white border-black max-w-4xl max-h-[90vh] overflow-y-auto">
+          <DialogHeader>
+            <DialogTitle className="text-black flex items-center text-xl">
+              <Crown className="h-6 w-6 mr-3 text-black" />
+              Become a Creator - Application Form
+            </DialogTitle>
+            <p className="text-gray-600 text-sm">
+              Join 1,100+ millionaires earning from content creation • Average commission: 16%
+            </p>
+          </DialogHeader>
+
+          <div className="space-y-6 py-4">
+            {/* Creator Statistics Preview */}
+            <div className="grid grid-cols-4 gap-4 p-4 bg-gray-50 border border-gray-200 rounded-lg">
+              <div className="text-center">
+                <div className="text-2xl font-bold text-black">$4.1B</div>
+                <div className="text-sm text-gray-600">Annual Sales</div>
+              </div>
+              <div className="text-center">
+                <div className="text-2xl font-bold text-black">1,100+</div>
+                <div className="text-sm text-gray-600">Millionaires</div>
+              </div>
+              <div className="text-center">
+                <div className="text-2xl font-bold text-black">7-22%</div>
+                <div className="text-sm text-gray-600">Commission</div>
+              </div>
+              <div className="text-center">
+                <div className="text-2xl font-bold text-black">24-48h</div>
+                <div className="text-sm text-gray-600">Review Time</div>
+              </div>
+            </div>
+
+            <div className="grid grid-cols-1 lg:grid-cols-2 gap-6">
+              {/* Personal Information */}
+              <div className="space-y-4">
+                <h3 className="text-lg font-bold text-black">Personal Information</h3>
+                
+                <div>
+                  <Label className="text-black font-medium">Full Name *</Label>
+                  <Input 
+                    value={creatorForm.fullName}
+                    onChange={(e) => setCreatorForm(prev => ({...prev, fullName: e.target.value}))}
+                    className="border-black text-black"
+                    placeholder="Enter your full name"
+                  />
+                </div>
+
+                <div>
+                  <Label className="text-black font-medium">Email Address *</Label>
+                  <Input 
+                    type="email"
+                    value={creatorForm.email}
+                    onChange={(e) => setCreatorForm(prev => ({...prev, email: e.target.value}))}
+                    className="border-black text-black"
+                    placeholder="your@email.com"
+                  />
+                </div>
+
+                <div>
+                  <Label className="text-black font-medium">Phone Number</Label>
+                  <Input 
+                    value={creatorForm.phone}
+                    onChange={(e) => setCreatorForm(prev => ({...prev, phone: e.target.value}))}
+                    className="border-black text-black"
+                    placeholder="+1 (555) 123-4567"
+                  />
+                </div>
+
+                <div>
+                  <Label className="text-black font-medium">Website/Portfolio</Label>
+                  <Input 
+                    value={creatorForm.website}
+                    onChange={(e) => setCreatorForm(prev => ({...prev, website: e.target.value}))}
+                    className="border-black text-black"
+                    placeholder="https://yourwebsite.com"
+                  />
+                </div>
+
+                <div>
+                  <Label className="text-black font-medium">Bio/Description</Label>
+                  <Textarea 
+                    value={creatorForm.bio}
+                    onChange={(e) => setCreatorForm(prev => ({...prev, bio: e.target.value}))}
+                    className="border-black text-black"
+                    placeholder="Tell us about yourself and your content style..."
+                    rows={3}
+                  />
+                </div>
+              </div>
+
+              {/* Social Media & Platform Information */}
+              <div className="space-y-4">
+                <h3 className="text-lg font-bold text-black">Social Media & Platform</h3>
+                
+                <div>
+                  <Label className="text-black font-medium">Primary Platform *</Label>
+                  <Select value={creatorForm.platform} onValueChange={(value) => setCreatorForm(prev => ({...prev, platform: value}))}>
+                    <SelectTrigger className="border-black">
+                      <SelectValue placeholder="Select your main platform" />
+                    </SelectTrigger>
+                    <SelectContent className="bg-white border-black">
+                      <SelectItem value="instagram">Instagram</SelectItem>
+                      <SelectItem value="tiktok">TikTok</SelectItem>
+                      <SelectItem value="youtube">YouTube</SelectItem>
+                      <SelectItem value="twitter">Twitter/X</SelectItem>
+                      <SelectItem value="pinterest">Pinterest</SelectItem>
+                      <SelectItem value="blog">Blog/Website</SelectItem>
+                      <SelectItem value="other">Other</SelectItem>
+                    </SelectContent>
+                  </Select>
+                </div>
+
+                <div>
+                  <Label className="text-black font-medium">Social Handle *</Label>
+                  <Input 
+                    value={creatorForm.socialHandle}
+                    onChange={(e) => setCreatorForm(prev => ({...prev, socialHandle: e.target.value}))}
+                    className="border-black text-black"
+                    placeholder="@yourusername"
+                  />
+                </div>
+
+                <div>
+                  <Label className="text-black font-medium">Follower Count</Label>
+                  <Select value={creatorForm.followers} onValueChange={(value) => setCreatorForm(prev => ({...prev, followers: value}))}>
+                    <SelectTrigger className="border-black">
+                      <SelectValue placeholder="Select follower range" />
+                    </SelectTrigger>
+                    <SelectContent className="bg-white border-black">
+                      <SelectItem value="1k-10k">1K - 10K</SelectItem>
+                      <SelectItem value="10k-50k">10K - 50K</SelectItem>
+                      <SelectItem value="50k-100k">50K - 100K</SelectItem>
+                      <SelectItem value="100k-500k">100K - 500K</SelectItem>
+                      <SelectItem value="500k-1m">500K - 1M</SelectItem>
+                      <SelectItem value="1m+">1M+</SelectItem>
+                    </SelectContent>
+                  </Select>
+                </div>
+
+                <div>
+                  <Label className="text-black font-medium">Content Niche</Label>
+                  <Select value={creatorForm.niche} onValueChange={(value) => setCreatorForm(prev => ({...prev, niche: value}))}>
+                    <SelectTrigger className="border-black">
+                      <SelectValue placeholder="Select your niche" />
+                    </SelectTrigger>
+                    <SelectContent className="bg-white border-black">
+                      <SelectItem value="fashion">Fashion</SelectItem>
+                      <SelectItem value="beauty">Beauty & Makeup</SelectItem>
+                      <SelectItem value="luxury">Luxury Lifestyle</SelectItem>
+                      <SelectItem value="fitness">Fitness & Wellness</SelectItem>
+                      <SelectItem value="home">Home & Decor</SelectItem>
+                      <SelectItem value="travel">Travel</SelectItem>
+                      <SelectItem value="tech">Technology</SelectItem>
+                      <SelectItem value="food">Food & Lifestyle</SelectItem>
+                      <SelectItem value="parenting">Parenting</SelectItem>
+                      <SelectItem value="other">Other</SelectItem>
+                    </SelectContent>
+                  </Select>
+                </div>
+
+                <div>
+                  <Label className="text-black font-medium">Monthly Engagement Rate</Label>
+                  <Input 
+                    value={creatorForm.monthlyEngagement}
+                    onChange={(e) => setCreatorForm(prev => ({...prev, monthlyEngagement: e.target.value}))}
+                    className="border-black text-black"
+                    placeholder="e.g., 5.2%"
+                  />
+                </div>
+              </div>
+            </div>
+
+            {/* Content Types */}
+            <div>
+              <h3 className="text-lg font-bold text-black mb-4">Content Types</h3>
+              <div className="grid grid-cols-2 md:grid-cols-4 gap-3">
+                {[
+                  'Posts/Photos', 'Stories', 'Reels/TikToks', 'YouTube Videos',
+                  'Blog Articles', 'Live Streams', 'Tutorials', 'Reviews'
+                ].map((contentType) => (
+                  <div key={contentType} className="flex items-center space-x-2">
+                    <input
+                      type="checkbox"
+                      id={contentType}
+                      checked={creatorForm.contentTypes.includes(contentType)}
+                      onChange={() => handleContentTypeToggle(contentType)}
+                      className="rounded border-black"
+                    />
+                    <Label htmlFor={contentType} className="text-black text-sm">{contentType}</Label>
+                  </div>
+                ))}
+              </div>
+            </div>
+
+            {/* Collaboration Interests */}
+            <div>
+              <h3 className="text-lg font-bold text-black mb-4">Collaboration Interests</h3>
+              <div className="grid grid-cols-2 md:grid-cols-3 gap-3">
+                {[
+                  'Brand Partnerships', 'Product Reviews', 'Affiliate Marketing',
+                  'Sponsored Posts', 'Event Coverage', 'Long-term Campaigns'
+                ].map((interest) => (
+                  <div key={interest} className="flex items-center space-x-2">
+                    <input
+                      type="checkbox"
+                      id={interest}
+                      checked={creatorForm.collaborationInterests.includes(interest)}
+                      onChange={() => handleCollaborationToggle(interest)}
+                      className="rounded border-black"
+                    />
+                    <Label htmlFor={interest} className="text-black text-sm">{interest}</Label>
+                  </div>
+                ))}
+              </div>
+            </div>
+
+            {/* Additional Information */}
+            <div className="grid grid-cols-1 lg:grid-cols-2 gap-6">
+              <div>
+                <Label className="text-black font-medium">Preferred Brands</Label>
+                <Textarea 
+                  value={creatorForm.preferredBrands}
+                  onChange={(e) => setCreatorForm(prev => ({...prev, preferredBrands: e.target.value}))}
+                  className="border-black text-black"
+                  placeholder="List brands you'd like to work with..."
+                  rows={3}
+                />
+              </div>
+
+              <div>
+                <Label className="text-black font-medium">Portfolio Links</Label>
+                <Textarea 
+                  value={creatorForm.portfolioLinks}
+                  onChange={(e) => setCreatorForm(prev => ({...prev, portfolioLinks: e.target.value}))}
+                  className="border-black text-black"
+                  placeholder="Share links to your best content..."
+                  rows={3}
+                />
+              </div>
+            </div>
+
+            {/* Creator Program Options */}
+            <div>
+              <h3 className="text-lg font-bold text-black mb-4">Creator Program Options</h3>
+              <div className="space-y-4">
+                <div className="flex items-center justify-between p-3 bg-gray-50 border border-gray-200 rounded-lg">
+                  <div>
+                    <Label className="text-black font-medium">Brand Partnership Priority</Label>
+                    <p className="text-sm text-gray-600">Get first access to premium brand collaborations</p>
+                  </div>
+                  <Switch 
+                    checked={creatorForm.brandPartnership}
+                    onCheckedChange={(checked) => setCreatorForm(prev => ({...prev, brandPartnership: checked}))}
+                  />
+                </div>
+
+                <div className="flex items-center justify-between p-3 bg-gray-50 border border-gray-200 rounded-lg">
+                  <div>
+                    <Label className="text-black font-medium">Exclusive Deals Access</Label>
+                    <p className="text-sm text-gray-600">Early access to sales and exclusive creator discounts</p>
+                  </div>
+                  <Switch 
+                    checked={creatorForm.exclusiveDeals}
+                    onCheckedChange={(checked) => setCreatorForm(prev => ({...prev, exclusiveDeals: checked}))}
+                  />
+                </div>
+
+                <div className="flex items-center justify-between p-3 bg-gray-50 border border-gray-200 rounded-lg">
+                  <div>
+                    <Label className="text-black font-medium">Emerging Creator Program</Label>
+                    <p className="text-sm text-gray-600">Special support and mentorship for growing creators</p>
+                  </div>
+                  <Switch 
+                    checked={creatorForm.emergingCreator}
+                    onCheckedChange={(checked) => setCreatorForm(prev => ({...prev, emergingCreator: checked}))}
+                  />
+                </div>
+              </div>
+            </div>
+
+            {/* Expected Commission Rate Display */}
+            <div className="bg-blue-50 border border-blue-200 rounded-lg p-4">
+              <h4 className="font-bold text-black mb-3 flex items-center">
+                <DollarSign className="h-5 w-5 mr-2 text-black" />
+                Expected Commission Rate
+              </h4>
+              <div className="text-center">
+                <div className="text-2xl font-bold text-black mb-2">
+                  {creatorForm.followers && creatorForm.niche 
+                    ? getCommissionRate(creatorForm.followers, creatorForm.niche)
+                    : "Complete form to see rate"
+                  }
+                </div>
+                <p className="text-sm text-gray-600">
+                  Based on your follower count and niche • Commission rates are personalized
+                </p>
+              </div>
+            </div>
+
+            {/* Application Process */}
+            <div className="bg-green-50 border border-green-200 rounded-lg p-4">
+              <h4 className="font-bold text-black mb-3">Application Process</h4>
+              <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
+                <div className="text-center">
+                  <div className="w-8 h-8 bg-black text-white rounded-full mx-auto mb-2 flex items-center justify-center text-sm font-bold">1</div>
+                  <div className="font-medium text-black text-sm">Submit Application</div>
+                  <div className="text-xs text-gray-600">Complete this form</div>
+                </div>
+                <div className="text-center">
+                  <div className="w-8 h-8 bg-black text-white rounded-full mx-auto mb-2 flex items-center justify-center text-sm font-bold">2</div>
+                  <div className="font-medium text-black text-sm">Review Process</div>
+                  <div className="text-xs text-gray-600">24-48 hour review</div>
+                </div>
+                <div className="text-center">
+                  <div className="w-8 h-8 bg-black text-white rounded-full mx-auto mb-2 flex items-center justify-center text-sm font-bold">3</div>
+                  <div className="font-medium text-black text-sm">Start Earning</div>
+                  <div className="text-xs text-gray-600">Access brand partnerships</div>
+                </div>
+              </div>
+            </div>
+
+            {/* Action Buttons */}
+            <div className="flex items-center justify-between pt-4 border-t border-gray-200">
+              <div className="text-sm text-gray-600">
+                Join 1,100+ creators earning from fashion content
+              </div>
+              <div className="flex space-x-3">
+                <Button 
+                  variant="outline" 
+                  className="border-black text-black"
+                  onClick={() => setShowCreatorModal(false)}
+                >
+                  Cancel
+                </Button>
+                <Button 
+                  className="bg-black text-white"
+                  onClick={handleCreatorRegistration}
+                >
+                  <Crown className="h-4 w-4 mr-2" />
+                  Submit Application
+                </Button>
+              </div>
+            </div>
+          </div>
+        </DialogContent>
+      </Dialog>
     </div>
   );
 }
