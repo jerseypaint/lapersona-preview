@@ -156,32 +156,32 @@ export default function Header({ onSearch }: HeaderProps) {
             <div className="flex items-center space-x-2">
               {isAuthenticated ? (
                 <>
-                  <Button variant="ghost" size="sm" className="relative text-white hover:text-gray-300">
+                  <Button variant="ghost" size="sm" className="relative text-white">
                     <Bell className="h-5 w-5" />
-                    <Badge className="absolute -top-1 -right-1 h-4 w-4 rounded-full bg-red-500 text-white text-xs flex items-center justify-center">
+                    <Badge className="absolute -top-1 -right-1 h-4 w-4 rounded-full bg-black text-white text-xs flex items-center justify-center border border-white">
                       3
                     </Badge>
                   </Button>
 
-                  <Button variant="ghost" size="sm" className="relative text-white hover:text-gray-300" asChild>
+                  <Button variant="ghost" size="sm" className="relative text-white" asChild>
                     <Link href="/wishlist">
                       <Heart className="h-5 w-5" />
-                      <Badge className="absolute -top-1 -right-1 h-4 w-4 rounded-full bg-red-500 text-white text-xs flex items-center justify-center">
+                      <Badge className="absolute -top-1 -right-1 h-4 w-4 rounded-full bg-black text-white text-xs flex items-center justify-center border border-white">
                         12
                       </Badge>
                     </Link>
                   </Button>
 
-                  <Button variant="ghost" size="sm" className="relative text-white hover:text-gray-300">
+                  <Button variant="ghost" size="sm" className="relative text-white">
                     <ShoppingBag className="h-5 w-5" />
-                    <Badge className="absolute -top-1 -right-1 h-4 w-4 rounded-full bg-purple-500 text-white text-xs flex items-center justify-center">
+                    <Badge className="absolute -top-1 -right-1 h-4 w-4 rounded-full bg-black text-white text-xs flex items-center justify-center border border-white">
                       2
                     </Badge>
                   </Button>
 
                   <DropdownMenu>
                     <DropdownMenuTrigger asChild>
-                      <Button variant="ghost" size="sm" className="flex items-center space-x-2 text-white hover:text-gray-300">
+                      <Button variant="ghost" size="sm" className="flex items-center space-x-2 text-white">
                         <User className="h-5 w-5" />
                         <span className="hidden lg:inline text-sm">
                           Account
@@ -215,7 +215,7 @@ export default function Header({ onSearch }: HeaderProps) {
                 </>
               ) : (
                 <div className="flex items-center space-x-2">
-                  <Button variant="ghost" size="sm" className="text-white hover:text-gray-300" asChild>
+                  <Button variant="ghost" size="sm" className="text-white bg-transparent border border-white" asChild>
                     <a href="/api/login">Sign In</a>
                   </Button>
                   <Button size="sm" className="bg-white text-black border border-gray-300" asChild>
@@ -227,7 +227,7 @@ export default function Header({ onSearch }: HeaderProps) {
               <Button
                 variant="ghost"
                 size="sm"
-                className="lg:hidden text-white hover:text-gray-300"
+                className="lg:hidden text-white"
                 onClick={() => setIsMenuOpen(!isMenuOpen)}
               >
                 <Menu className="h-5 w-5" />
@@ -241,7 +241,7 @@ export default function Header({ onSearch }: HeaderProps) {
       <div className="bg-gray-50 border-b border-black/10">
         <div className="container mx-auto px-4 sm:px-6 lg:px-8">
           <div className="flex items-center justify-center space-x-8 py-3">
-            <Link href="/" className="text-sm font-medium text-gray-700 hover:text-black transition-colors duration-200 tracking-wide">
+            <Link href="/" className="text-sm font-medium text-gray-700 tracking-wide">
               HOME
             </Link>
             
@@ -249,7 +249,7 @@ export default function Header({ onSearch }: HeaderProps) {
             <Link href="/luxury-marketplace" className="relative">
               <Button 
                 size="sm" 
-                className="bg-black text-white hover:bg-gray-900 font-medium text-xs px-4 py-2 tracking-wide uppercase"
+                className="bg-black text-white font-medium text-xs px-4 py-2 tracking-wide uppercase"
               >
                 <span className="flex items-center gap-2">
                   <Crown className="h-4 w-4 text-yellow-400" />
@@ -264,7 +264,7 @@ export default function Header({ onSearch }: HeaderProps) {
             
             {Object.entries(navigationCategories).map(([category, items]) => (
               <DropdownMenu key={category}>
-                <DropdownMenuTrigger className="flex items-center space-x-1 text-sm font-medium text-gray-700 hover:text-black focus:outline-none transition-colors duration-200 tracking-wide">
+                <DropdownMenuTrigger className="flex items-center space-x-1 text-sm font-medium text-gray-700 focus:outline-none tracking-wide">
                   <span>{category.toUpperCase()}</span>
                   <ChevronDown className="h-3 w-3" />
                 </DropdownMenuTrigger>
@@ -272,10 +272,10 @@ export default function Header({ onSearch }: HeaderProps) {
                   {items.map((item) => (
                     <DropdownMenuItem 
                       key={item.path} 
-                      className="hover:bg-gray-50 transition-colors duration-200 cursor-pointer"
+                      className="cursor-pointer"
                       onClick={() => window.location.href = item.path}
                     >
-                      <span className="w-full text-gray-700 hover:text-black font-medium">
+                      <span className="w-full text-gray-700 font-medium">
                         {item.name}
                       </span>
                     </DropdownMenuItem>
@@ -287,74 +287,74 @@ export default function Header({ onSearch }: HeaderProps) {
 
             
             <DropdownMenu>
-              <DropdownMenuTrigger className="flex items-center space-x-1 text-sm font-medium text-gray-700 hover:text-black focus:outline-none transition-colors duration-200 tracking-wide">
+              <DropdownMenuTrigger className="flex items-center space-x-1 text-sm font-medium text-gray-700 focus:outline-none tracking-wide">
                 <span>FASHION EDUCATION</span>
                 <ChevronDown className="h-3 w-3" />
               </DropdownMenuTrigger>
               <DropdownMenuContent className="w-64 bg-white border border-black/10 shadow-lg">
                 <DropdownMenuItem 
-                  className="hover:bg-gray-50 transition-colors duration-200 cursor-pointer"
+                  className="cursor-pointer"
                   onClick={() => window.location.href = '/fashion-education'}
                 >
-                  <span className="w-full text-gray-700 hover:text-black font-medium">
+                  <span className="w-full text-gray-700 font-medium">
                     Education Hub
                   </span>
                 </DropdownMenuItem>
                 <DropdownMenuSeparator />
                 <DropdownMenuItem 
-                  className="hover:bg-gray-50 transition-colors duration-200 cursor-pointer"
+                  className="cursor-pointer"
                   onClick={() => window.location.href = '/fashion-education?category=brand-creation'}
                 >
-                  <span className="w-full text-gray-700 hover:text-black font-medium">
+                  <span className="w-full text-gray-700 font-medium">
                     Brand Creation Masterclass
                   </span>
                 </DropdownMenuItem>
                 <DropdownMenuItem 
-                  className="hover:bg-gray-50 transition-colors duration-200 cursor-pointer"
+                  className="cursor-pointer"
                   onClick={() => window.location.href = '/fashion-education?category=design-fundamentals'}
                 >
-                  <span className="w-full text-gray-700 hover:text-black font-medium">
+                  <span className="w-full text-gray-700 font-medium">
                     Design & Sketching
                   </span>
                 </DropdownMenuItem>
                 <DropdownMenuItem 
-                  className="hover:bg-gray-50 transition-colors duration-200 cursor-pointer"
+                  className="cursor-pointer"
                   onClick={() => window.location.href = '/fashion-education?category=monetization'}
                 >
-                  <span className="w-full text-gray-700 hover:text-black font-medium">
+                  <span className="w-full text-gray-700 font-medium">
                     Brand Monetization
                   </span>
                 </DropdownMenuItem>
                 <DropdownMenuItem 
-                  className="hover:bg-gray-50 transition-colors duration-200 cursor-pointer"
+                  className="cursor-pointer"
                   onClick={() => window.location.href = '/fashion-education?category=modeling'}
                 >
-                  <span className="w-full text-gray-700 hover:text-black font-medium">
+                  <span className="w-full text-gray-700 font-medium">
                     Modeling Career
                   </span>
                 </DropdownMenuItem>
                 <DropdownMenuItem 
-                  className="hover:bg-gray-50 transition-colors duration-200 cursor-pointer"
+                  className="cursor-pointer"
                   onClick={() => window.location.href = '/fashion-education?category=marketing'}
                 >
-                  <span className="w-full text-gray-700 hover:text-black font-medium">
+                  <span className="w-full text-gray-700 font-medium">
                     Marketing & Hype Creation
                   </span>
                 </DropdownMenuItem>
                 <DropdownMenuItem 
-                  className="hover:bg-gray-50 transition-colors duration-200 cursor-pointer"
+                  className="cursor-pointer"
                   onClick={() => window.location.href = '/fashion-education?category=technical-skills'}
                 >
-                  <span className="w-full text-gray-700 hover:text-black font-medium">
+                  <span className="w-full text-gray-700 font-medium">
                     Cutting, Sewing & Production
                   </span>
                 </DropdownMenuItem>
                 <DropdownMenuSeparator />
                 <DropdownMenuItem 
-                  className="hover:bg-gray-50 transition-colors duration-200 cursor-pointer"
+                  className="cursor-pointer"
                   onClick={() => window.location.href = '/fashion-education?tab=games'}
                 >
-                  <span className="w-full text-gray-700 hover:text-black font-medium">
+                  <span className="w-full text-gray-700 font-medium">
                     Educational Games
                   </span>
                 </DropdownMenuItem>
@@ -382,7 +382,7 @@ export default function Header({ onSearch }: HeaderProps) {
             </form>
 
             <Link href="/">
-              <a className="block px-3 py-2 rounded-lg transition-colors text-gray-700 hover:bg-gray-100" onClick={() => setIsMenuOpen(false)}>
+              <a className="block px-3 py-2 rounded-lg text-gray-700" onClick={() => setIsMenuOpen(false)}>
                 Home
               </a>
             </Link>
@@ -395,10 +395,10 @@ export default function Header({ onSearch }: HeaderProps) {
                 {items.map((item) => (
                   <Link key={item.path} href={item.path}>
                     <a
-                      className={`block px-6 py-2 rounded-lg transition-colors ${
+                      className={`block px-6 py-2 rounded-lg ${
                         isActivePath(item.path)
-                          ? "bg-purple-100 text-purple-700"
-                          : "text-gray-600 hover:bg-gray-100"
+                          ? "bg-black text-white"
+                          : "text-gray-600"
                       }`}
                       onClick={() => setIsMenuOpen(false)}
                     >
