@@ -25,7 +25,7 @@ import {
   Info, HelpCircle, Star, MapPin, Calendar, Phone, Mail, Globe,
   Facebook, Instagram, Twitter, Youtube, Linkedin, Camera,
   Video, Music, Mic, Headphones, Volume2, Megaphone, Radio, Tv,
-  Monitor, Smartphone, Tablet, Laptop, Watch, Gamepad2, Joystick, FileText
+  Monitor, Smartphone, Tablet, Laptop, Watch, Gamepad2, Joystick, FileText, Lightbulb
 } from 'lucide-react';
 import { SiInstagram, SiTiktok, SiYoutube, SiLinkedin, SiFacebook } from "react-icons/si";
 
@@ -827,6 +827,414 @@ export default function RevenueOptimization() {
                 </div>
               </CardContent>
             </Card>
+          </TabsContent>
+
+          {/* Strategies Tab */}
+          <TabsContent value="strategies" className="space-y-6">
+            {/* Strategy Overview */}
+            <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
+              <Card className="bg-white border-gray-200 shadow-sm">
+                <CardContent className="p-6">
+                  <div className="flex items-center justify-between">
+                    <div>
+                      <p className="text-gray-600 text-sm font-medium">Active Strategies</p>
+                      <p className="text-3xl font-bold text-black">8</p>
+                      <div className="flex items-center mt-2">
+                        <Target className="h-3 w-3 text-green-600 mr-1" />
+                        <span className="text-xs text-green-600">All performing well</span>
+                      </div>
+                    </div>
+                    <Target className="h-10 w-10 text-black" />
+                  </div>
+                </CardContent>
+              </Card>
+
+              <Card className="bg-white border-gray-200 shadow-sm">
+                <CardContent className="p-6">
+                  <div className="flex items-center justify-between">
+                    <div>
+                      <p className="text-gray-600 text-sm font-medium">Strategy ROI</p>
+                      <p className="text-3xl font-bold text-black">284%</p>
+                      <div className="flex items-center mt-2">
+                        <ArrowUpRight className="h-3 w-3 text-green-600 mr-1" />
+                        <span className="text-xs text-green-600">+42% this quarter</span>
+                      </div>
+                    </div>
+                    <TrendingUp className="h-10 w-10 text-black" />
+                  </div>
+                </CardContent>
+              </Card>
+
+              <Card className="bg-white border-gray-200 shadow-sm">
+                <CardContent className="p-6">
+                  <div className="flex items-center justify-between">
+                    <div>
+                      <p className="text-gray-600 text-sm font-medium">Revenue Impact</p>
+                      <p className="text-3xl font-bold text-black">$89.2K</p>
+                      <div className="flex items-center mt-2">
+                        <DollarSign className="h-3 w-3 text-green-600 mr-1" />
+                        <span className="text-xs text-green-600">This month</span>
+                      </div>
+                    </div>
+                    <DollarSign className="h-10 w-10 text-black" />
+                  </div>
+                </CardContent>
+              </Card>
+            </div>
+
+            {/* Revenue Optimization Strategies */}
+            <Card className="bg-white border-gray-200 shadow-sm">
+              <CardHeader>
+                <CardTitle className="text-black flex items-center">
+                  <Brain className="h-6 w-6 mr-2 text-black" />
+                  Revenue Optimization Strategies
+                </CardTitle>
+                <CardDescription className="text-gray-600">
+                  Proven strategies to maximize your fashion platform revenue
+                </CardDescription>
+              </CardHeader>
+              <CardContent>
+                <div className="grid grid-cols-1 lg:grid-cols-2 gap-6">
+                  {[
+                    {
+                      id: 1,
+                      name: "Dynamic Pricing Strategy",
+                      description: "AI-powered pricing adjustments based on demand, seasonality, and competitor analysis",
+                      category: "Pricing",
+                      status: "active",
+                      impact: "high",
+                      revenue: 24500,
+                      growth: 18.5,
+                      metrics: {
+                        conversions: "+23%",
+                        avgOrderValue: "+$47",
+                        customerRetention: "+15%",
+                        profitMargin: "+8.3%"
+                      },
+                      implementation: {
+                        timeframe: "2-3 weeks",
+                        difficulty: "Medium",
+                        resources: "AI Development Team"
+                      }
+                    },
+                    {
+                      id: 2,
+                      name: "Influencer Partnership Program",
+                      description: "Strategic collaborations with fashion influencers for authentic product promotion",
+                      category: "Marketing",
+                      status: "active",
+                      impact: "high",
+                      revenue: 31200,
+                      growth: 28.7,
+                      metrics: {
+                        reach: "2.4M followers",
+                        engagement: "+34%",
+                        clickThrough: "+12%",
+                        brandAwareness: "+67%"
+                      },
+                      implementation: {
+                        timeframe: "4-6 weeks",
+                        difficulty: "High",
+                        resources: "Marketing & PR Team"
+                      }
+                    },
+                    {
+                      id: 3,
+                      name: "Personalized Recommendation Engine",
+                      description: "ML-driven product recommendations based on user behavior and preferences",
+                      category: "Personalization",
+                      status: "testing",
+                      impact: "medium",
+                      revenue: 18900,
+                      growth: 22.1,
+                      metrics: {
+                        clickThrough: "+41%",
+                        conversionRate: "+19%",
+                        sessionDuration: "+3:24",
+                        customerSatisfaction: "4.7/5"
+                      },
+                      implementation: {
+                        timeframe: "6-8 weeks",
+                        difficulty: "High",
+                        resources: "Data Science Team"
+                      }
+                    },
+                    {
+                      id: 4,
+                      name: "Seasonal Campaign Optimization",
+                      description: "Data-driven seasonal marketing campaigns targeting peak shopping periods",
+                      category: "Campaigns",
+                      status: "active",
+                      impact: "medium",
+                      revenue: 15600,
+                      growth: 16.3,
+                      metrics: {
+                        seasonalRevenue: "+45%",
+                        campaignROI: "320%",
+                        customerAcquisition: "+89",
+                        brandEngagement: "+28%"
+                      },
+                      implementation: {
+                        timeframe: "1-2 weeks",
+                        difficulty: "Low",
+                        resources: "Marketing Team"
+                      }
+                    },
+                    {
+                      id: 5,
+                      name: "Cross-Platform Integration",
+                      description: "Seamless integration across social media platforms for unified brand experience",
+                      category: "Integration",
+                      status: "planning",
+                      impact: "high",
+                      revenue: 28400,
+                      growth: 35.2,
+                      metrics: {
+                        platformReach: "5 platforms",
+                        unifiedExperience: "95%",
+                        crossSales: "+52%",
+                        dataAccuracy: "+78%"
+                      },
+                      implementation: {
+                        timeframe: "8-12 weeks",
+                        difficulty: "High",
+                        resources: "Full Development Team"
+                      }
+                    },
+                    {
+                      id: 6,
+                      name: "Loyalty Program Enhancement",
+                      description: "Gamified loyalty system with tier-based rewards and exclusive benefits",
+                      category: "Retention",
+                      status: "active",
+                      impact: "medium",
+                      revenue: 12800,
+                      growth: 14.7,
+                      metrics: {
+                        memberRetention: "+67%",
+                        repeatPurchases: "+43%",
+                        avgLifetimeValue: "+$234",
+                        programEngagement: "89%"
+                      },
+                      implementation: {
+                        timeframe: "3-4 weeks",
+                        difficulty: "Medium",
+                        resources: "Product & Marketing Teams"
+                      }
+                    }
+                  ].map((strategy) => (
+                    <Card key={strategy.id} className="bg-gray-50 border-gray-200">
+                      <CardContent className="p-6">
+                        <div className="flex items-start justify-between mb-4">
+                          <div className="flex-1">
+                            <div className="flex items-center gap-3 mb-2">
+                              <h3 className="text-black font-semibold text-lg">{strategy.name}</h3>
+                              <Badge className={`text-xs ${
+                                strategy.status === 'active' ? 'bg-green-50 text-green-700 border border-green-200' :
+                                strategy.status === 'testing' ? 'bg-yellow-50 text-yellow-700 border border-yellow-200' :
+                                strategy.status === 'planning' ? 'bg-blue-50 text-blue-700 border border-blue-200' :
+                                'bg-gray-50 text-gray-700 border border-gray-200'
+                              }`}>
+                                {strategy.status.toUpperCase()}
+                              </Badge>
+                              <Badge className={`text-xs ${
+                                strategy.category === 'Pricing' ? 'bg-purple-50 text-purple-700 border border-purple-200' :
+                                strategy.category === 'Marketing' ? 'bg-pink-50 text-pink-700 border border-pink-200' :
+                                strategy.category === 'Personalization' ? 'bg-cyan-50 text-cyan-700 border border-cyan-200' :
+                                strategy.category === 'Campaigns' ? 'bg-orange-50 text-orange-700 border border-orange-200' :
+                                strategy.category === 'Integration' ? 'bg-indigo-50 text-indigo-700 border border-indigo-200' :
+                                'bg-emerald-50 text-emerald-700 border border-emerald-200'
+                              }`}>
+                                {strategy.category.toUpperCase()}
+                              </Badge>
+                            </div>
+                            <p className="text-gray-600 text-sm mb-4">{strategy.description}</p>
+                            
+                            <div className="grid grid-cols-2 gap-3 mb-4">
+                              <div className="bg-white rounded-lg p-3 border border-gray-200">
+                                <p className="text-gray-600 text-xs">Revenue Impact</p>
+                                <p className="text-green-600 font-bold">${strategy.revenue.toLocaleString()}</p>
+                              </div>
+                              <div className="bg-white rounded-lg p-3 border border-gray-200">
+                                <p className="text-gray-600 text-xs">Growth Rate</p>
+                                <p className="text-green-600 font-bold">+{strategy.growth}%</p>
+                              </div>
+                            </div>
+
+                            <div className="space-y-2 mb-4">
+                              <h4 className="text-black font-semibold text-sm">Key Metrics</h4>
+                              <div className="grid grid-cols-2 gap-2 text-xs">
+                                {Object.entries(strategy.metrics).map(([key, value], index) => (
+                                  <div key={index} className="flex justify-between">
+                                    <span className="text-gray-600 capitalize">{key.replace(/([A-Z])/g, ' $1')}</span>
+                                    <span className="text-black font-semibold">{value}</span>
+                                  </div>
+                                ))}
+                              </div>
+                            </div>
+
+                            <div className="bg-blue-50 rounded-lg p-3 border border-blue-200 mb-4">
+                              <h4 className="text-blue-700 font-semibold text-sm mb-2">Implementation Details</h4>
+                              <div className="space-y-1 text-xs">
+                                <div className="flex justify-between">
+                                  <span className="text-gray-600">Timeframe</span>
+                                  <span className="text-black font-semibold">{strategy.implementation.timeframe}</span>
+                                </div>
+                                <div className="flex justify-between">
+                                  <span className="text-gray-600">Difficulty</span>
+                                  <Badge className={`text-xs ${
+                                    strategy.implementation.difficulty === 'Low' ? 'bg-green-50 text-green-700 border border-green-200' :
+                                    strategy.implementation.difficulty === 'Medium' ? 'bg-yellow-50 text-yellow-700 border border-yellow-200' :
+                                    'bg-red-50 text-red-700 border border-red-200'
+                                  }`}>
+                                    {strategy.implementation.difficulty}
+                                  </Badge>
+                                </div>
+                                <div className="flex justify-between">
+                                  <span className="text-gray-600">Resources</span>
+                                  <span className="text-black font-semibold text-xs">{strategy.implementation.resources}</span>
+                                </div>
+                              </div>
+                            </div>
+                          </div>
+                        </div>
+
+                        <div className="flex gap-2">
+                          <Button
+                            size="sm"
+                            className={`flex-1 ${
+                              strategy.status === 'active' ? 'bg-green-600 hover:bg-green-700' :
+                              strategy.status === 'testing' ? 'bg-yellow-600 hover:bg-yellow-700' :
+                              'bg-black hover:bg-gray-800'
+                            } text-white`}
+                          >
+                            {strategy.status === 'active' ? (
+                              <>
+                                <Eye className="h-4 w-4 mr-2" />
+                                Monitor
+                              </>
+                            ) : strategy.status === 'testing' ? (
+                              <>
+                                <Activity className="h-4 w-4 mr-2" />
+                                View Results
+                              </>
+                            ) : (
+                              <>
+                                <Plus className="h-4 w-4 mr-2" />
+                                Implement
+                              </>
+                            )}
+                          </Button>
+                          <Button size="sm" variant="outline" className="border-gray-300 text-black">
+                            <Settings className="h-4 w-4" />
+                          </Button>
+                        </div>
+                      </CardContent>
+                    </Card>
+                  ))}
+                </div>
+              </CardContent>
+            </Card>
+
+            {/* Strategy Performance Dashboard */}
+            <div className="grid grid-cols-1 lg:grid-cols-2 gap-6">
+              <Card className="bg-white border-gray-200 shadow-sm">
+                <CardHeader>
+                  <CardTitle className="text-black flex items-center">
+                    <BarChart3 className="h-6 w-6 mr-2 text-black" />
+                    Strategy Performance Comparison
+                  </CardTitle>
+                </CardHeader>
+                <CardContent>
+                  <div className="space-y-4">
+                    {[
+                      { name: "Influencer Partnerships", performance: 92, revenue: 31200 },
+                      { name: "Dynamic Pricing", performance: 87, revenue: 24500 },
+                      { name: "Personalized Recommendations", performance: 78, revenue: 18900 },
+                      { name: "Seasonal Campaigns", performance: 74, revenue: 15600 },
+                      { name: "Loyalty Program", performance: 68, revenue: 12800 }
+                    ].map((strategy, index) => (
+                      <div key={index} className="space-y-2">
+                        <div className="flex items-center justify-between">
+                          <span className="text-black font-medium text-sm">{strategy.name}</span>
+                          <div className="flex items-center gap-2">
+                            <span className="text-green-600 font-bold text-sm">${strategy.revenue.toLocaleString()}</span>
+                            <span className="text-black text-sm">{strategy.performance}%</span>
+                          </div>
+                        </div>
+                        <Progress value={strategy.performance} className="h-2" />
+                      </div>
+                    ))}
+                  </div>
+                </CardContent>
+              </Card>
+
+              <Card className="bg-white border-gray-200 shadow-sm">
+                <CardHeader>
+                  <CardTitle className="text-black flex items-center">
+                    <Lightbulb className="h-6 w-6 mr-2 text-black" />
+                    Strategy Recommendations
+                  </CardTitle>
+                </CardHeader>
+                <CardContent>
+                  <div className="space-y-4">
+                    {[
+                      {
+                        priority: "High",
+                        recommendation: "Expand influencer partnership program to micro-influencers",
+                        impact: "+$15K potential monthly revenue",
+                        effort: "Medium"
+                      },
+                      {
+                        priority: "High",
+                        recommendation: "Implement A/B testing for dynamic pricing algorithm",
+                        impact: "+8% conversion rate improvement",
+                        effort: "Low"
+                      },
+                      {
+                        priority: "Medium",
+                        recommendation: "Cross-platform integration for unified customer experience",
+                        impact: "+$28K potential monthly revenue",
+                        effort: "High"
+                      },
+                      {
+                        priority: "Medium",
+                        recommendation: "Enhanced loyalty program with gamification elements",
+                        impact: "+25% customer retention",
+                        effort: "Medium"
+                      },
+                      {
+                        priority: "Low",
+                        recommendation: "Seasonal campaign automation with AI predictions",
+                        impact: "+12% campaign efficiency",
+                        effort: "High"
+                      }
+                    ].map((rec, index) => (
+                      <div key={index} className="p-4 bg-gray-50 rounded-lg border border-gray-200">
+                        <div className="flex items-center gap-2 mb-2">
+                          <Badge className={`text-xs ${
+                            rec.priority === 'High' ? 'bg-red-50 text-red-700 border border-red-200' :
+                            rec.priority === 'Medium' ? 'bg-yellow-50 text-yellow-700 border border-yellow-200' :
+                            'bg-green-50 text-green-700 border border-green-200'
+                          }`}>
+                            {rec.priority} Priority
+                          </Badge>
+                          <Badge className={`text-xs ${
+                            rec.effort === 'Low' ? 'bg-green-50 text-green-700 border border-green-200' :
+                            rec.effort === 'Medium' ? 'bg-yellow-50 text-yellow-700 border border-yellow-200' :
+                            'bg-red-50 text-red-700 border border-red-200'
+                          }`}>
+                            {rec.effort} Effort
+                          </Badge>
+                        </div>
+                        <p className="text-black font-semibold text-sm mb-1">{rec.recommendation}</p>
+                        <p className="text-green-600 font-bold text-sm">{rec.impact}</p>
+                      </div>
+                    ))}
+                  </div>
+                </CardContent>
+              </Card>
+            </div>
           </TabsContent>
 
           {/* Commissions Tab */}
