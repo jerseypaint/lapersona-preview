@@ -1108,7 +1108,7 @@ export default function FashionMoodboard() {
             </div>
 
             {/* Real-time Stats Bar */}
-            <Card className="mb-6 bg-gradient-to-r from-purple-100 to-pink-100 border-2 border-purple-200">
+            <Card className="mb-6 bg-white border-2 border-gray-200">
               <CardContent className="p-4">
                 <div className="flex items-center justify-between">
                   <div className="flex items-center space-x-8">
