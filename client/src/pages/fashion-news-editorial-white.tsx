@@ -5,6 +5,12 @@ import { Badge } from "@/components/ui/badge";
 import { Input } from "@/components/ui/input";
 import { Textarea } from "@/components/ui/textarea";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
+import { Dialog, DialogContent, DialogDescription, DialogHeader, DialogTitle } from "@/components/ui/dialog";
+import { Label } from "@/components/ui/label";
+import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select";
+import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
+import { Separator } from "@/components/ui/separator";
+import { useToast } from "@/hooks/use-toast";
 import { 
   PenTool, 
   Eye, 
@@ -34,7 +40,16 @@ import {
   FileText,
   Archive,
   Download,
-  Upload
+  Upload,
+  Lightbulb,
+  Target,
+  Type,
+  AlignLeft,
+  Settings,
+  Wand2,
+  RefreshCw,
+  Copy,
+  Save
 } from "lucide-react";
 
 export default function FashionNewsEditorial() {
@@ -56,6 +71,10 @@ export default function FashionNewsEditorial() {
   const [wordCount, setWordCount] = useState(0);
   const [readingTime, setReadingTime] = useState(0);
   const [activeTab, setActiveTab] = useState(initialTab);
+  const [showArticleGeneratorModal, setShowArticleGeneratorModal] = useState(false);
+  const [generatedContent, setGeneratedContent] = useState('');
+  const [isGenerating, setIsGenerating] = useState(false);
+  const { toast } = useToast();
 
   useEffect(() => {
     const interval = setInterval(() => {
@@ -253,19 +272,22 @@ export default function FashionNewsEditorial() {
                 <CardTitle className="text-black">Writing Tools</CardTitle>
               </CardHeader>
               <CardContent className="space-y-4">
-                <Button className="w-full bg-black text-white hover:bg-gray-800">
+                <Button 
+                  className="w-full bg-black text-white"
+                  onClick={() => setShowArticleGeneratorModal(true)}
+                >
                   <PenTool className="h-4 w-4 mr-2" />
                   Article Generator
                 </Button>
-                <Button className="w-full bg-black text-white hover:bg-gray-800">
+                <Button className="w-full bg-black text-white">
                   <Zap className="h-4 w-4 mr-2" />
                   AI Style Assistant
                 </Button>
-                <Button className="w-full bg-black text-white hover:bg-gray-800">
+                <Button className="w-full bg-black text-white">
                   <Camera className="h-4 w-4 mr-2" />
                   Photo Library
                 </Button>
-                <Button className="w-full bg-black text-white hover:bg-gray-800">
+                <Button className="w-full bg-black text-white">
                   <BarChart3 className="h-4 w-4 mr-2" />
                   SEO Optimizer
                 </Button>
@@ -279,7 +301,7 @@ export default function FashionNewsEditorial() {
               <CardContent>
                 <div className="space-y-3">
                   {['Milan Fashion Week 2024 Recap', 'Sustainable Luxury Trends', 'Digital Fashion Revolution'].map((title, index) => (
-                    <div key={index} className="p-3 border border-gray-300 rounded-lg hover:border-black transition-colors">
+                    <div key={index} className="p-3 border border-gray-300 rounded-lg">
                       <div className="font-semibold text-black">{title}</div>
                       <div className="text-sm text-gray-600">Last edited 2 hours ago</div>
                     </div>
@@ -305,7 +327,7 @@ export default function FashionNewsEditorial() {
               placeholder={`Search ${selectedCategory} content...`}
               className="w-full sm:w-80 border-black text-black placeholder-gray-500"
             />
-            <Button variant="outline" className="border-black text-black hover:bg-gray-100 flex-shrink-0">
+            <Button variant="outline" className="border-black text-black flex-shrink-0">
               <Filter className="h-4 w-4 mr-2" />
               Filters
             </Button>
@@ -324,7 +346,7 @@ export default function FashionNewsEditorial() {
             <CardContent className="bg-white">
               <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4">
                 {articles.filter(article => article.trending).map((article) => (
-                  <div key={article.id} className="bg-white text-black rounded-lg p-4 border border-black hover:border-gray-500 transition-colors">
+                  <div key={article.id} className="bg-white text-black rounded-lg p-4 border border-black">
                     <h4 className="text-creator-body text-black font-semibold mb-2 line-clamp-2">{article.title}</h4>
                     <div className="flex items-center gap-2 text-sm text-gray-600">
                       <Eye className="h-3 w-3 text-black" />
@@ -355,7 +377,7 @@ export default function FashionNewsEditorial() {
 
         <div className="grid grid-cols-1 gap-4">
           {filteredArticles.map((article) => (
-            <Card key={article.id} className="border-black hover:shadow-lg transition-shadow">
+            <Card key={article.id} className="border-black">
               <CardContent className="p-6">
                 <div className="flex items-start gap-4">
                   <div className="w-12 h-12 bg-black rounded-full flex items-center justify-center flex-shrink-0">
@@ -374,10 +396,10 @@ export default function FashionNewsEditorial() {
                         <p className="text-creator-caption text-gray-600">{article.authorTitle}</p>
                       </div>
                       <div className="flex items-center gap-2 flex-shrink-0">
-                        <Button size="sm" variant="outline" className="border-black text-black hover:bg-gray-100">
+                        <Button size="sm" variant="outline" className="border-black text-black">
                           <Bookmark className="h-3 w-3" />
                         </Button>
-                        <Button size="sm" variant="outline" className="border-black text-black hover:bg-gray-100">
+                        <Button size="sm" variant="outline" className="border-black text-black">
                           <Share className="h-3 w-3" />
                         </Button>
                       </div>
@@ -430,6 +452,7 @@ export default function FashionNewsEditorial() {
   };
 
   return (
+    <>
     <div className="min-h-screen bg-white text-black">
       <div className="container mx-auto px-4 py-8 max-w-7xl">
         <div className="mb-8">
@@ -460,7 +483,7 @@ export default function FashionNewsEditorial() {
             </div>
             <Button 
               onClick={() => setIsWriting(!isWriting)}
-              className="bg-black text-white hover:bg-gray-800 flex-shrink-0"
+              className="bg-black text-white flex-shrink-0"
             >
               <Plus className="h-4 w-4 mr-2" />
               {isWriting ? 'Cancel' : 'New Article'}
@@ -491,7 +514,7 @@ export default function FashionNewsEditorial() {
                       className={`w-full justify-start text-sm ${
                         activeTab === tab.id 
                           ? 'bg-black text-white' 
-                          : 'text-black hover:bg-gray-100'
+                          : 'text-black'
                       }`}
                       onClick={() => setActiveTab(tab.id)}
                     >
@@ -515,7 +538,7 @@ export default function FashionNewsEditorial() {
                       className={`w-full justify-start text-sm ${
                         selectedCategory === category.id 
                           ? 'bg-black text-white' 
-                          : 'text-black hover:bg-gray-100'
+                          : 'text-black'
                       }`}
                       onClick={() => {
                         setSelectedCategory(category.id);
@@ -534,15 +557,15 @@ export default function FashionNewsEditorial() {
                   <CardTitle className="text-base text-black">Editor Tools</CardTitle>
                 </CardHeader>
                 <CardContent className="space-y-2">
-                  <Button size="sm" className="w-full bg-black text-white hover:bg-gray-800 text-sm">
+                  <Button size="sm" className="w-full bg-black text-white text-sm">
                     <Zap className="h-4 w-4 mr-2" />
                     AI Writing Assistant
                   </Button>
-                  <Button size="sm" variant="outline" className="w-full border-black text-black hover:bg-gray-100 text-sm">
+                  <Button size="sm" variant="outline" className="w-full border-black text-black text-sm">
                     <Camera className="h-4 w-4 mr-2" />
                     Photo Editor
                   </Button>
-                  <Button size="sm" className="w-full bg-black text-white hover:bg-gray-800 text-sm">
+                  <Button size="sm" className="w-full bg-black text-white text-sm">
                     <BarChart3 className="h-4 w-4 mr-2" />
                     Analytics Studio
                   </Button>
@@ -557,5 +580,626 @@ export default function FashionNewsEditorial() {
         </div>
       </div>
     </div>
+
+    {/* Article Generator Modal */}
+    {showArticleGeneratorModal && (
+      <Dialog open={showArticleGeneratorModal} onOpenChange={setShowArticleGeneratorModal}>
+        <DialogContent className="bg-white border-black text-black max-w-6xl max-h-[90vh] overflow-y-auto">
+          <DialogHeader>
+            <DialogTitle className="flex items-center gap-3 text-black text-2xl">
+              <Wand2 className="h-8 w-8 text-black" />
+              AI Article Generator
+            </DialogTitle>
+            <DialogDescription className="text-gray-600 text-lg">
+              Create compelling fashion articles with AI-powered writing assistance and professional templates
+            </DialogDescription>
+          </DialogHeader>
+          
+          <Tabs defaultValue="generate" className="space-y-6">
+            <TabsList className="grid w-full grid-cols-4 bg-gray-100 border border-gray-200">
+              <TabsTrigger value="generate" className="data-[state=active]:bg-black data-[state=active]:text-white">
+                <Lightbulb className="h-4 w-4 mr-2" />
+                Generate
+              </TabsTrigger>
+              <TabsTrigger value="templates" className="data-[state=active]:bg-black data-[state=active]:text-white">
+                <FileText className="h-4 w-4 mr-2" />
+                Templates
+              </TabsTrigger>
+              <TabsTrigger value="editor" className="data-[state=active]:bg-black data-[state=active]:text-white">
+                <Type className="h-4 w-4 mr-2" />
+                Editor
+              </TabsTrigger>
+              <TabsTrigger value="settings" className="data-[state=active]:bg-black data-[state=active]:text-white">
+                <Settings className="h-4 w-4 mr-2" />
+                Settings
+              </TabsTrigger>
+            </TabsList>
+
+            {/* Generate Tab */}
+            <TabsContent value="generate" className="space-y-6">
+              <div className="grid grid-cols-1 lg:grid-cols-2 gap-6">
+                {/* Left Column - Input Form */}
+                <div className="space-y-6">
+                  <Card className="bg-white border-gray-300">
+                    <CardHeader>
+                      <CardTitle className="text-black flex items-center gap-2">
+                        <Target className="h-5 w-5" />
+                        Article Configuration
+                      </CardTitle>
+                    </CardHeader>
+                    <CardContent className="space-y-4">
+                      <div>
+                        <Label className="text-black font-semibold">Article Type</Label>
+                        <Select>
+                          <SelectTrigger className="bg-white border-black mt-1">
+                            <SelectValue placeholder="Select article type" />
+                          </SelectTrigger>
+                          <SelectContent className="bg-white border-black">
+                            <SelectItem value="runway-review">Runway Review</SelectItem>
+                            <SelectItem value="trend-analysis">Trend Analysis</SelectItem>
+                            <SelectItem value="designer-profile">Designer Profile</SelectItem>
+                            <SelectItem value="fashion-week">Fashion Week Coverage</SelectItem>
+                            <SelectItem value="street-style">Street Style Report</SelectItem>
+                            <SelectItem value="brand-story">Brand Story</SelectItem>
+                            <SelectItem value="sustainability">Sustainability Feature</SelectItem>
+                            <SelectItem value="beauty-review">Beauty Review</SelectItem>
+                          </SelectContent>
+                        </Select>
+                      </div>
+
+                      <div>
+                        <Label className="text-black font-semibold">Topic/Subject</Label>
+                        <Input
+                          placeholder="e.g., 'Paris Fashion Week Fall 2024 highlights'"
+                          className="bg-white border-black text-black mt-1"
+                        />
+                      </div>
+
+                      <div className="grid grid-cols-2 gap-4">
+                        <div>
+                          <Label className="text-black font-semibold">Target Word Count</Label>
+                          <Select>
+                            <SelectTrigger className="bg-white border-black mt-1">
+                              <SelectValue placeholder="Word count" />
+                            </SelectTrigger>
+                            <SelectContent className="bg-white border-black">
+                              <SelectItem value="500">500 words</SelectItem>
+                              <SelectItem value="800">800 words</SelectItem>
+                              <SelectItem value="1200">1,200 words</SelectItem>
+                              <SelectItem value="1500">1,500 words</SelectItem>
+                              <SelectItem value="2000">2,000+ words</SelectItem>
+                            </SelectContent>
+                          </Select>
+                        </div>
+                        <div>
+                          <Label className="text-black font-semibold">Writing Tone</Label>
+                          <Select>
+                            <SelectTrigger className="bg-white border-black mt-1">
+                              <SelectValue placeholder="Tone" />
+                            </SelectTrigger>
+                            <SelectContent className="bg-white border-black">
+                              <SelectItem value="professional">Professional</SelectItem>
+                              <SelectItem value="conversational">Conversational</SelectItem>
+                              <SelectItem value="editorial">Editorial</SelectItem>
+                              <SelectItem value="luxury">Luxury/Aspirational</SelectItem>
+                              <SelectItem value="trendy">Trendy/Contemporary</SelectItem>
+                            </SelectContent>
+                          </Select>
+                        </div>
+                      </div>
+
+                      <div>
+                        <Label className="text-black font-semibold">Key Points to Include</Label>
+                        <Textarea
+                          placeholder="Enter key points, themes, or specific details you want covered..."
+                          className="bg-white border-black text-black mt-1 min-h-[100px]"
+                        />
+                      </div>
+
+                      <div>
+                        <Label className="text-black font-semibold">SEO Keywords</Label>
+                        <Input
+                          placeholder="fashion, runway, designer, trends (comma-separated)"
+                          className="bg-white border-black text-black mt-1"
+                        />
+                      </div>
+
+                      <div className="space-y-3">
+                        <div className="flex items-center space-x-2">
+                          <input
+                            type="checkbox"
+                            id="includeImages"
+                            className="rounded border-gray-300"
+                            defaultChecked={true}
+                          />
+                          <Label htmlFor="includeImages" className="text-black">
+                            Include image suggestions
+                          </Label>
+                        </div>
+                        <div className="flex items-center space-x-2">
+                          <input
+                            type="checkbox"
+                            id="addQuotes"
+                            className="rounded border-gray-300"
+                          />
+                          <Label htmlFor="addQuotes" className="text-black">
+                            Add industry expert quotes
+                          </Label>
+                        </div>
+                        <div className="flex items-center space-x-2">
+                          <input
+                            type="checkbox"
+                            id="seoOptimize"
+                            className="rounded border-gray-300"
+                            defaultChecked={true}
+                          />
+                          <Label htmlFor="seoOptimize" className="text-black">
+                            SEO optimize content
+                          </Label>
+                        </div>
+                      </div>
+
+                      <Button 
+                        className="w-full bg-black text-white"
+                        disabled={isGenerating}
+                        onClick={() => {
+                          setIsGenerating(true);
+                          setTimeout(() => {
+                            setGeneratedContent(`# The Future of Sustainable Fashion: A Deep Dive into Eco-Conscious Design
+
+The fashion industry stands at a critical crossroads. As consumers become increasingly aware of environmental impact, designers and brands are reimagining their approach to creation, production, and distribution.
+
+## The Rise of Conscious Consumption
+
+Today's fashion consumers are no longer satisfied with fast fashion's disposable mentality. Instead, they're seeking pieces that tell a story, support ethical practices, and contribute to a more sustainable future.
+
+### Key Trends Shaping the Industry:
+
+- **Circular Design**: Creating garments with end-of-life in mind
+- **Local Production**: Reducing carbon footprint through regional manufacturing
+- **Material Innovation**: Developing eco-friendly alternatives to traditional fabrics
+- **Transparency**: Brands opening their supply chains to consumer scrutiny
+
+## Designer Spotlight: Leading the Change
+
+Several pioneering designers are setting new standards for sustainable fashion:
+
+*"Fashion should enhance life, not destroy it. Every piece we create should contribute positively to both the wearer and the world."* - Leading sustainable fashion designer
+
+### Innovation in Action
+
+From lab-grown leather to recycled ocean plastics, material innovation is driving the industry forward. These breakthrough materials offer the luxury and performance consumers expect while dramatically reducing environmental impact.
+
+## The Business Case for Sustainability
+
+Contrary to traditional belief, sustainable practices are proving profitable:
+
+- Reduced waste decreases production costs
+- Ethical practices attract conscious consumers
+- Sustainable materials often offer superior quality and longevity
+- Brand reputation benefits from environmental leadership
+
+## Looking Forward
+
+The future of fashion lies in balance - maintaining creativity and desirability while respecting planetary boundaries. As this movement gains momentum, we can expect to see:
+
+1. **Increased transparency** across supply chains
+2. **Greater material innovation** in sustainable alternatives
+3. **Consumer education** about garment care and longevity
+4. **Policy changes** supporting sustainable practices
+
+The transformation is already underway. Fashion's future will be defined not just by what we wear, but by how consciously we choose to wear it.
+
+---
+
+*This article represents the cutting edge of fashion journalism, combining industry insight with forward-thinking analysis. For more sustainability coverage, follow our editorial team's ongoing series on conscious fashion.*`);
+                            setIsGenerating(false);
+                            toast({
+                              title: "Article Generated Successfully",
+                              description: "Your AI-powered article is ready for review and editing.",
+                            });
+                          }, 2000);
+                        }}
+                      >
+                        {isGenerating ? (
+                          <>
+                            <RefreshCw className="h-4 w-4 mr-2 animate-spin" />
+                            Generating Article...
+                          </>
+                        ) : (
+                          <>
+                            <Wand2 className="h-4 w-4 mr-2" />
+                            Generate Article
+                          </>
+                        )}
+                      </Button>
+                    </CardContent>
+                  </Card>
+                </div>
+
+                {/* Right Column - AI Preview */}
+                <div className="space-y-6">
+                  <Card className="bg-gray-50 border-gray-300">
+                    <CardHeader>
+                      <CardTitle className="text-black flex items-center gap-2">
+                        <Eye className="h-5 w-5" />
+                        AI Writing Preview
+                      </CardTitle>
+                    </CardHeader>
+                    <CardContent>
+                      {isGenerating ? (
+                        <div className="flex items-center justify-center py-12">
+                          <div className="text-center">
+                            <RefreshCw className="h-8 w-8 text-black animate-spin mx-auto mb-4" />
+                            <p className="text-black font-semibold">Generating your article...</p>
+                            <p className="text-gray-600 text-sm">This may take 15-30 seconds</p>
+                          </div>
+                        </div>
+                      ) : generatedContent ? (
+                        <div className="space-y-4">
+                          <div className="bg-white border border-gray-300 rounded-lg p-4 max-h-96 overflow-y-auto">
+                            <div className="prose prose-sm max-w-none">
+                              <div className="whitespace-pre-wrap text-black text-sm leading-relaxed">
+                                {generatedContent}
+                              </div>
+                            </div>
+                          </div>
+                          <div className="flex gap-2">
+                            <Button
+                              size="sm"
+                              variant="outline"
+                              className="border-black text-black bg-white"
+                              onClick={() => {
+                                navigator.clipboard.writeText(generatedContent);
+                                toast({
+                                  title: "Copied to Clipboard",
+                                  description: "Article content has been copied successfully.",
+                                });
+                              }}
+                            >
+                              <Copy className="h-3 w-3 mr-1" />
+                              Copy
+                            </Button>
+                            <Button
+                              size="sm"
+                              variant="outline"
+                              className="border-black text-black bg-white"
+                            >
+                              <Save className="h-3 w-3 mr-1" />
+                              Save Draft
+                            </Button>
+                            <Button
+                              size="sm"
+                              className="bg-black text-white"
+                            >
+                              <Send className="h-3 w-3 mr-1" />
+                              Publish
+                            </Button>
+                          </div>
+                        </div>
+                      ) : (
+                        <div className="text-center py-12">
+                          <Lightbulb className="h-12 w-12 text-gray-400 mx-auto mb-4" />
+                          <h3 className="text-black font-semibold mb-2">Ready to Generate</h3>
+                          <p className="text-gray-600">Fill out the form and click Generate to create your AI-powered article</p>
+                        </div>
+                      )}
+                    </CardContent>
+                  </Card>
+
+                  {/* Article Analytics Preview */}
+                  <Card className="bg-white border-gray-300">
+                    <CardHeader>
+                      <CardTitle className="text-black flex items-center gap-2 text-sm">
+                        <BarChart3 className="h-4 w-4" />
+                        Predicted Performance
+                      </CardTitle>
+                    </CardHeader>
+                    <CardContent className="space-y-3">
+                      <div className="grid grid-cols-2 gap-4 text-sm">
+                        <div className="text-center p-2 bg-gray-50 rounded">
+                          <div className="text-black font-bold">8.5/10</div>
+                          <div className="text-gray-600">SEO Score</div>
+                        </div>
+                        <div className="text-center p-2 bg-gray-50 rounded">
+                          <div className="text-black font-bold">4.2 min</div>
+                          <div className="text-gray-600">Read Time</div>
+                        </div>
+                        <div className="text-center p-2 bg-gray-50 rounded">
+                          <div className="text-black font-bold">92%</div>
+                          <div className="text-gray-600">Engagement</div>
+                        </div>
+                        <div className="text-center p-2 bg-gray-50 rounded">
+                          <div className="text-black font-bold">A+</div>
+                          <div className="text-gray-600">Quality</div>
+                        </div>
+                      </div>
+                    </CardContent>
+                  </Card>
+                </div>
+              </div>
+            </TabsContent>
+
+            {/* Templates Tab */}
+            <TabsContent value="templates" className="space-y-6">
+              <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+                {[
+                  {
+                    name: "Runway Review",
+                    description: "Professional runway show analysis and critique",
+                    category: "Fashion Week",
+                    wordCount: "800-1200",
+                    popularity: "High"
+                  },
+                  {
+                    name: "Designer Profile",
+                    description: "In-depth designer biography and career analysis",
+                    category: "Profiles",
+                    wordCount: "1500-2000",
+                    popularity: "Medium"
+                  },
+                  {
+                    name: "Trend Forecast",
+                    description: "Seasonal trend predictions and analysis",
+                    category: "Trends",
+                    wordCount: "1000-1500",
+                    popularity: "High"
+                  },
+                  {
+                    name: "Brand Story",
+                    description: "Brand history, values, and market position",
+                    category: "Business",
+                    wordCount: "1200-1800",
+                    popularity: "Medium"
+                  },
+                  {
+                    name: "Street Style Report",
+                    description: "Real-world fashion inspiration and analysis",
+                    category: "Street Style",
+                    wordCount: "600-900",
+                    popularity: "High"
+                  },
+                  {
+                    name: "Sustainability Feature",
+                    description: "Eco-fashion and ethical production coverage",
+                    category: "Sustainability",
+                    wordCount: "1000-1400",
+                    popularity: "Growing"
+                  }
+                ].map((template, index) => (
+                  <Card key={index} className="bg-white border-gray-300">
+                    <CardContent className="p-4">
+                      <div className="space-y-3">
+                        <div>
+                          <h4 className="text-black font-semibold">{template.name}</h4>
+                          <p className="text-gray-600 text-sm">{template.description}</p>
+                        </div>
+                        <div className="space-y-2 text-xs">
+                          <div className="flex justify-between">
+                            <span className="text-gray-600">Category:</span>
+                            <span className="text-black">{template.category}</span>
+                          </div>
+                          <div className="flex justify-between">
+                            <span className="text-gray-600">Length:</span>
+                            <span className="text-black">{template.wordCount} words</span>
+                          </div>
+                          <div className="flex justify-between">
+                            <span className="text-gray-600">Popularity:</span>
+                            <Badge className={`text-xs ${
+                              template.popularity === 'High' ? 'bg-green-100 text-green-700' :
+                              template.popularity === 'Growing' ? 'bg-blue-100 text-blue-700' :
+                              'bg-gray-100 text-gray-700'
+                            }`}>
+                              {template.popularity}
+                            </Badge>
+                          </div>
+                        </div>
+                        <Button size="sm" className="w-full bg-black text-white">
+                          Use Template
+                        </Button>
+                      </div>
+                    </CardContent>
+                  </Card>
+                ))}
+              </div>
+            </TabsContent>
+
+            {/* Editor Tab */}
+            <TabsContent value="editor" className="space-y-6">
+              <div className="grid grid-cols-1 lg:grid-cols-3 gap-6">
+                {/* Editor */}
+                <div className="lg:col-span-2">
+                  <Card className="bg-white border-gray-300">
+                    <CardHeader>
+                      <CardTitle className="text-black flex items-center gap-2">
+                        <AlignLeft className="h-5 w-5" />
+                        Article Editor
+                      </CardTitle>
+                    </CardHeader>
+                    <CardContent>
+                      <Textarea
+                        value={generatedContent}
+                        onChange={(e) => setGeneratedContent(e.target.value)}
+                        placeholder="Start writing your article or generate content using AI..."
+                        className="bg-white border-black text-black min-h-[400px] font-mono text-sm"
+                      />
+                      <div className="flex items-center justify-between mt-4 text-sm text-gray-600">
+                        <div className="flex items-center gap-4">
+                          <span>{generatedContent.split(' ').length} words</span>
+                          <span>•</span>
+                          <span>{Math.ceil(generatedContent.split(' ').length / 200)} min read</span>
+                        </div>
+                        <div className="flex gap-2">
+                          <Button size="sm" variant="outline" className="border-black text-black bg-white">
+                            <Save className="h-3 w-3 mr-1" />
+                            Save
+                          </Button>
+                          <Button size="sm" className="bg-black text-white">
+                            <Eye className="h-3 w-3 mr-1" />
+                            Preview
+                          </Button>
+                        </div>
+                      </div>
+                    </CardContent>
+                  </Card>
+                </div>
+
+                {/* Sidebar Tools */}
+                <div className="space-y-4">
+                  <Card className="bg-gray-50 border-gray-300">
+                    <CardHeader>
+                      <CardTitle className="text-black text-sm">Writing Assistant</CardTitle>
+                    </CardHeader>
+                    <CardContent className="space-y-2">
+                      <Button size="sm" className="w-full bg-black text-white text-xs">
+                        <Zap className="h-3 w-3 mr-1" />
+                        Improve Grammar
+                      </Button>
+                      <Button size="sm" variant="outline" className="w-full border-black text-black bg-white text-xs">
+                        <Target className="h-3 w-3 mr-1" />
+                        SEO Optimize
+                      </Button>
+                      <Button size="sm" variant="outline" className="w-full border-black text-black bg-white text-xs">
+                        <Type className="h-3 w-3 mr-1" />
+                        Tone Adjust
+                      </Button>
+                    </CardContent>
+                  </Card>
+
+                  <Card className="bg-white border-gray-300">
+                    <CardHeader>
+                      <CardTitle className="text-black text-sm">Article Stats</CardTitle>
+                    </CardHeader>
+                    <CardContent className="space-y-2 text-xs">
+                      <div className="flex justify-between">
+                        <span className="text-gray-600">Characters:</span>
+                        <span className="text-black">{generatedContent.length}</span>
+                      </div>
+                      <div className="flex justify-between">
+                        <span className="text-gray-600">Paragraphs:</span>
+                        <span className="text-black">{generatedContent.split('\n\n').length}</span>
+                      </div>
+                      <div className="flex justify-between">
+                        <span className="text-gray-600">Sentences:</span>
+                        <span className="text-black">{generatedContent.split('.').length - 1}</span>
+                      </div>
+                    </CardContent>
+                  </Card>
+                </div>
+              </div>
+            </TabsContent>
+
+            {/* Settings Tab */}
+            <TabsContent value="settings" className="space-y-6">
+              <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
+                <Card className="bg-white border-gray-300">
+                  <CardHeader>
+                    <CardTitle className="text-black">AI Preferences</CardTitle>
+                  </CardHeader>
+                  <CardContent className="space-y-4">
+                    <div>
+                      <Label className="text-black font-semibold">Default Writing Style</Label>
+                      <Select>
+                        <SelectTrigger className="bg-white border-black mt-1">
+                          <SelectValue placeholder="Select style" />
+                        </SelectTrigger>
+                        <SelectContent className="bg-white border-black">
+                          <SelectItem value="editorial">Editorial</SelectItem>
+                          <SelectItem value="luxury">Luxury Fashion</SelectItem>
+                          <SelectItem value="street">Street Style</SelectItem>
+                          <SelectItem value="academic">Academic</SelectItem>
+                        </SelectContent>
+                      </Select>
+                    </div>
+                    <div>
+                      <Label className="text-black font-semibold">Article Length Preference</Label>
+                      <Select>
+                        <SelectTrigger className="bg-white border-black mt-1">
+                          <SelectValue placeholder="Select length" />
+                        </SelectTrigger>
+                        <SelectContent className="bg-white border-black">
+                          <SelectItem value="short">Short (500-800 words)</SelectItem>
+                          <SelectItem value="medium">Medium (800-1200 words)</SelectItem>
+                          <SelectItem value="long">Long (1200+ words)</SelectItem>
+                        </SelectContent>
+                      </Select>
+                    </div>
+                  </CardContent>
+                </Card>
+
+                <Card className="bg-white border-gray-300">
+                  <CardHeader>
+                    <CardTitle className="text-black">Publishing Settings</CardTitle>
+                  </CardHeader>
+                  <CardContent className="space-y-4">
+                    <div className="space-y-3">
+                      <div className="flex items-center space-x-2">
+                        <input
+                          type="checkbox"
+                          id="autoSave"
+                          className="rounded border-gray-300"
+                          defaultChecked={true}
+                        />
+                        <Label htmlFor="autoSave" className="text-black">
+                          Auto-save drafts
+                        </Label>
+                      </div>
+                      <div className="flex items-center space-x-2">
+                        <input
+                          type="checkbox"
+                          id="seoOptimization"
+                          className="rounded border-gray-300"
+                          defaultChecked={true}
+                        />
+                        <Label htmlFor="seoOptimization" className="text-black">
+                          Automatic SEO optimization
+                        </Label>
+                      </div>
+                      <div className="flex items-center space-x-2">
+                        <input
+                          type="checkbox"
+                          id="grammarCheck"
+                          className="rounded border-gray-300"
+                          defaultChecked={true}
+                        />
+                        <Label htmlFor="grammarCheck" className="text-black">
+                          Grammar checking
+                        </Label>
+                      </div>
+                    </div>
+                  </CardContent>
+                </Card>
+              </div>
+            </TabsContent>
+          </Tabs>
+
+          {/* Bottom Action Bar */}
+          <div className="flex gap-4 pt-6 border-t border-gray-300">
+            <Button
+              variant="outline"
+              onClick={() => setShowArticleGeneratorModal(false)}
+              className="border-black text-black bg-white"
+            >
+              Close
+            </Button>
+            <Button
+              variant="outline"
+              className="border-black text-black bg-white"
+            >
+              <Save className="h-4 w-4 mr-2" />
+              Save Draft
+            </Button>
+            <Button
+              className="bg-black text-white flex-1"
+              disabled={!generatedContent}
+            >
+              <Send className="h-4 w-4 mr-2" />
+              Publish Article
+            </Button>
+          </div>
+        </DialogContent>
+      </Dialog>
+    )}
+    </>
   );
 }
