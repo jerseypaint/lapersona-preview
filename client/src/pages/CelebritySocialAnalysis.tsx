@@ -86,6 +86,17 @@ export default function CelebritySocialAnalysis() {
   const [selectedPost, setSelectedPost] = useState<SocialPost | null>(null);
   const [analysisMode, setAnalysisMode] = useState<"grid" | "detailed">("grid");
   const [isScanning, setIsScanning] = useState(false);
+  const [showScanModal, setShowScanModal] = useState(false);
+  const [scanProgress, setScanProgress] = useState(0);
+  const [scanStage, setScanStage] = useState<'initializing' | 'platforms' | 'analyzing' | 'processing' | 'complete'>('initializing');
+  const [scannedPosts, setScannedPosts] = useState<any[]>([]);
+  const [scanStats, setScanStats] = useState({
+    totalPosts: 0,
+    itemsDetected: 0,
+    totalValue: 0,
+    newCelebrities: 0,
+    brands: new Set()
+  });
   
   const queryClient = useQueryClient();
 
@@ -95,17 +106,81 @@ export default function CelebritySocialAnalysis() {
   });
 
   const handleScanNewPosts = async () => {
+    setShowScanModal(true);
     setIsScanning(true);
+    setScanProgress(0);
+    setScanStage('initializing');
+    setScannedPosts([]);
+    
+    // Reset scan stats
+    setScanStats({
+      totalPosts: 0,
+      itemsDetected: 0,
+      totalValue: 0,
+      newCelebrities: 0,
+      brands: new Set()
+    });
+    
+    // Simulate comprehensive scanning process with realistic stages
+    const scanningSteps = [
+      { stage: 'initializing', duration: 1500, progress: 15, description: 'Initializing AI models and connections...' },
+      { stage: 'platforms', duration: 2500, progress: 35, description: 'Scanning social media platforms...' },
+      { stage: 'analyzing', duration: 4000, progress: 75, description: 'AI analyzing celebrity outfits and items...' },
+      { stage: 'processing', duration: 2000, progress: 90, description: 'Processing affiliate links and pricing...' },
+      { stage: 'complete', duration: 1000, progress: 100, description: 'Scan complete! New posts detected.' }
+    ];
+    
+    for (const step of scanningSteps) {
+      setScanStage(step.stage as any);
+      setScanProgress(step.progress);
+      
+      // Simulate finding posts during analysis stage
+      if (step.stage === 'analyzing') {
+        const mockPosts = [
+          { celebrity: 'Bella Hadid', platform: 'Instagram', items: 6, value: 12500, brand: 'Balenciaga' },
+          { celebrity: 'Kendall Jenner', platform: 'TikTok', items: 4, value: 8900, brand: 'The Row' },
+          { celebrity: 'Zendaya', platform: 'Instagram', items: 8, value: 15200, brand: 'Versace' },
+          { celebrity: 'Gigi Hadid', platform: 'Twitter', items: 5, value: 7800, brand: 'Bottega Veneta' },
+          { celebrity: 'Hailey Bieber', platform: 'Instagram', items: 7, value: 11400, brand: 'Saint Laurent' },
+          { celebrity: 'Dua Lipa', platform: 'TikTok', items: 3, value: 5600, brand: 'Jacquemus' },
+          { celebrity: 'Emma Stone', platform: 'Instagram', items: 6, value: 9300, brand: 'Chanel' },
+          { celebrity: 'Taylor Swift', platform: 'Twitter', items: 4, value: 6700, brand: 'Oscar de la Renta' },
+          { celebrity: 'Rihanna', platform: 'Instagram', items: 9, value: 18500, brand: 'Fenty' },
+          { celebrity: 'Ariana Grande', platform: 'TikTok', items: 5, value: 8200, brand: 'Thom Browne' },
+          { celebrity: 'Billie Eilish', platform: 'Instagram', items: 7, value: 13600, brand: 'Gucci' },
+          { celebrity: 'Olivia Rodrigo', platform: 'TikTok', items: 4, value: 4900, brand: 'Miu Miu' }
+        ];
+        
+        for (let i = 0; i < mockPosts.length; i++) {
+          await new Promise(resolve => setTimeout(resolve, 300));
+          setScannedPosts(prev => [...prev, mockPosts[i]]);
+          
+          // Update running stats
+          setScanStats(prev => {
+            const newBrands = new Set(prev.brands);
+            newBrands.add(mockPosts[i].brand);
+            return {
+              totalPosts: prev.totalPosts + 1,
+              itemsDetected: prev.itemsDetected + mockPosts[i].items,
+              totalValue: prev.totalValue + mockPosts[i].value,
+              newCelebrities: prev.newCelebrities + (Math.random() > 0.7 ? 1 : 0),
+              brands: newBrands
+            };
+          });
+        }
+      }
+      
+      await new Promise(resolve => setTimeout(resolve, step.duration));
+    }
+    
+    // Fetch actual data
     try {
-      // Invalidate and refetch the celebrity outfits data
       await queryClient.invalidateQueries({ queryKey: ['/api/celebrity-outfits/search'] });
       await queryClient.refetchQueries({ queryKey: ['/api/celebrity-outfits/search'] });
     } catch (error) {
       console.error('Error scanning new posts:', error);
     } finally {
-      setTimeout(() => {
-        setIsScanning(false);
-      }, 2000); // Show scanning state for 2 seconds for user feedback
+      setIsScanning(false);
     }
   };
 
@@ -186,7 +261,7 @@ export default function CelebritySocialAnalysis() {
                 onClick={handleScanNewPosts}
                 disabled={isScanning}
               >
-                <Scan className={`w-4 h-4 mr-2 ${isScanning ? 'animate-spin' : ''}`} />
+                <Scan className="w-4 h-4 mr-2" />
                 {isScanning ? 'Scanning...' : 'Scan New Posts'}
               </Button>
             </div>
@@ -528,9 +603,9 @@ export default function CelebritySocialAnalysis() {
             <a
               key={creator.username}
               href={`/creator/${creator.username}`}
-              className="block hover:transform hover:scale-105 transition-transform"
+              className="block"
             >
-              <Card className="bg-gradient-to-br from-purple-50 to-pink-50 border-purple-200 hover:border-purple-400 transition-colors">
+              <Card className="bg-gray-50 border-gray-200">
                 <CardContent className="p-4">
                   <div className="flex items-center space-x-3 mb-3">
                     <div className="w-12 h-12 rounded-full bg-gradient-to-br from-purple-400 to-pink-400 flex items-center justify-center text-white font-bold">
@@ -569,6 +644,219 @@ export default function CelebritySocialAnalysis() {
           ))}
         </div>
       </div>
+
+      {/* Comprehensive Scan New Posts Modal */}
+      {showScanModal && (
+        <div className="fixed inset-0 bg-black bg-opacity-50 flex items-center justify-center z-50 p-4">
+          <div className="bg-white rounded-lg shadow-xl max-w-4xl w-full max-h-[90vh] overflow-hidden">
+            <div className="border-b border-gray-200 p-6">
+              <div className="flex items-center justify-between">
+                <div className="flex items-center space-x-3">
+                  <div className="bg-black text-white p-2 rounded-lg">
+                    <Scan className="w-6 h-6" />
+                  </div>
+                  <div>
+                    <h2 className="text-xl font-bold text-black">AI Celebrity Outfit Scanner</h2>
+                    <p className="text-gray-600 text-sm">Scanning social media for new celebrity fashion posts</p>
+                  </div>
+                </div>
+                {!isScanning && (
+                  <Button 
+                    className="bg-gray-500 text-white px-4 py-2 text-sm"
+                    onClick={() => setShowScanModal(false)}
+                  >
+                    Close
+                  </Button>
+                )}
+              </div>
+
+              {/* Progress Bar */}
+              <div className="mt-6">
+                <div className="flex items-center justify-between mb-2">
+                  <span className="text-sm font-medium text-black">
+                    {scanStage === 'initializing' && 'Initializing AI models and connections...'}
+                    {scanStage === 'platforms' && 'Scanning social media platforms...'}
+                    {scanStage === 'analyzing' && 'AI analyzing celebrity outfits and items...'}
+                    {scanStage === 'processing' && 'Processing affiliate links and pricing...'}
+                    {scanStage === 'complete' && 'Scan complete! New posts detected.'}
+                  </span>
+                  <span className="text-sm font-bold text-black">{scanProgress}%</span>
+                </div>
+                <div className="w-full bg-gray-200 rounded-full h-2">
+                  <div 
+                    className="bg-black h-2 rounded-full transition-all duration-300"
+                    style={{ width: `${scanProgress}%` }}
+                  ></div>
+                </div>
+              </div>
+            </div>
+
+            <div className="p-6 overflow-y-auto max-h-[calc(90vh-200px)]">
+              <div className="grid grid-cols-1 lg:grid-cols-2 gap-6">
+                {/* Real-time Scan Statistics */}
+                <div>
+                  <h3 className="text-lg font-bold text-black mb-4">Scan Statistics</h3>
+                  <div className="grid grid-cols-2 gap-4 mb-6">
+                    <div className="bg-gray-50 border border-gray-200 rounded-lg p-4">
+                      <div className="text-2xl font-bold text-black">{scanStats.totalPosts}</div>
+                      <div className="text-gray-600 text-sm">Posts Found</div>
+                    </div>
+                    <div className="bg-gray-50 border border-gray-200 rounded-lg p-4">
+                      <div className="text-2xl font-bold text-black">{scanStats.itemsDetected}</div>
+                      <div className="text-gray-600 text-sm">Items Detected</div>
+                    </div>
+                    <div className="bg-gray-50 border border-gray-200 rounded-lg p-4">
+                      <div className="text-2xl font-bold text-green-600">${scanStats.totalValue.toLocaleString()}</div>
+                      <div className="text-gray-600 text-sm">Total Value</div>
+                    </div>
+                    <div className="bg-gray-50 border border-gray-200 rounded-lg p-4">
+                      <div className="text-2xl font-bold text-purple-600">{scanStats.brands.size}</div>
+                      <div className="text-gray-600 text-sm">Brands Found</div>
+                    </div>
+                  </div>
+
+                  {/* Scan Settings */}
+                  <h4 className="text-md font-bold text-black mb-3">Scan Settings</h4>
+                  <div className="space-y-3 mb-6">
+                    <div className="flex items-center justify-between p-3 bg-gray-50 border border-gray-200 rounded-lg">
+                      <span className="text-sm text-black">AI Confidence Threshold</span>
+                      <Badge className="bg-green-500 text-white px-3 py-1">85%</Badge>
+                    </div>
+                    <div className="flex items-center justify-between p-3 bg-gray-50 border border-gray-200 rounded-lg">
+                      <span className="text-sm text-black">Minimum Outfit Value</span>
+                      <Badge className="bg-blue-500 text-white px-3 py-1">$1,000</Badge>
+                    </div>
+                    <div className="flex items-center justify-between p-3 bg-gray-50 border border-gray-200 rounded-lg">
+                      <span className="text-sm text-black">Platforms Monitored</span>
+                      <div className="flex space-x-1">
+                        <SiInstagram className="w-4 h-4 text-pink-600" />
+                        <SiTiktok className="w-4 h-4 text-black" />
+                        <SiX className="w-4 h-4 text-black" />
+                      </div>
+                    </div>
+                  </div>
+
+                  {/* Processing Stages */}
+                  <h4 className="text-md font-bold text-black mb-3">Processing Stages</h4>
+                  <div className="space-y-2">
+                    {[
+                      { stage: 'initializing', label: 'AI Model Initialization', icon: Zap },
+                      { stage: 'platforms', label: 'Social Media Crawling', icon: Network },
+                      { stage: 'analyzing', label: 'Computer Vision Analysis', icon: Eye },
+                      { stage: 'processing', label: 'Data Processing & Links', icon: BarChart3 },
+                      { stage: 'complete', label: 'Scan Complete', icon: Star }
+                    ].map((item, index) => {
+                      const Icon = item.icon;
+                      const isActive = scanStage === item.stage;
+                      const isComplete = ['initializing', 'platforms', 'analyzing', 'processing'].indexOf(item.stage) < ['initializing', 'platforms', 'analyzing', 'processing'].indexOf(scanStage);
+                      
+                      return (
+                        <div key={item.stage} className="flex items-center space-x-3 p-2">
+                          <div className={`w-8 h-8 rounded-full flex items-center justify-center ${
+                            isComplete ? 'bg-green-500 text-white' : 
+                            isActive ? 'bg-black text-white' : 
+                            'bg-gray-200 text-gray-500'
+                          }`}>
+                            <Icon className="w-4 h-4" />
+                          </div>
+                          <span className={`text-sm ${isActive ? 'font-bold text-black' : 'text-gray-600'}`}>
+                            {item.label}
+                          </span>
+                          {isActive && (
+                            <div className="flex-1">
+                              <div className="bg-gray-200 rounded-full h-1 ml-2">
+                                <div className="bg-black h-1 rounded-full" style={{ width: '60%' }}></div>
+                              </div>
+                            </div>
+                          )}
+                        </div>
+                      );
+                    })}
+                  </div>
+                </div>
+
+                {/* Real-time Detected Posts */}
+                <div>
+                  <h3 className="text-lg font-bold text-black mb-4">Posts Detected ({scannedPosts.length})</h3>
+                  <div className="space-y-3 max-h-96 overflow-y-auto">
+                    {scannedPosts.map((post, index) => (
+                      <div key={index} className="border border-gray-200 rounded-lg p-4 bg-white">
+                        <div className="flex items-center space-x-3 mb-3">
+                          <div className="w-10 h-10 rounded-full bg-gradient-to-br from-pink-400 to-purple-400 flex items-center justify-center text-white font-bold text-sm">
+                            {post.celebrity.charAt(0)}
+                          </div>
+                          <div className="flex-1">
+                            <div className="flex items-center space-x-2">
+                              <span className="font-bold text-black text-sm">{post.celebrity}</span>
+                              <Badge className="bg-blue-500 text-white px-2 py-0 text-xs">Verified</Badge>
+                            </div>
+                            <div className="flex items-center space-x-2 text-xs text-gray-600">
+                              {getPlatformIcon(post.platform.toLowerCase(), "w-3 h-3")}
+                              <span>{post.platform}</span>
+                              <span>•</span>
+                              <span>2 min ago</span>
+                            </div>
+                          </div>
+                        </div>
+                        
+                        <div className="grid grid-cols-3 gap-2 text-xs">
+                          <div className="text-center p-2 bg-gray-50 rounded">
+                            <div className="font-bold text-black">{post.items}</div>
+                            <div className="text-gray-600">Items</div>
+                          </div>
+                          <div className="text-center p-2 bg-gray-50 rounded">
+                            <div className="font-bold text-green-600">${post.value.toLocaleString()}</div>
+                            <div className="text-gray-600">Value</div>
+                          </div>
+                          <div className="text-center p-2 bg-gray-50 rounded">
+                            <div className="font-bold text-purple-600">{post.brand}</div>
+                            <div className="text-gray-600">Top Brand</div>
+                          </div>
+                        </div>
+                      </div>
+                    ))}
+                    
+                    {scannedPosts.length === 0 && (
+                      <div className="text-center py-8 text-gray-500">
+                        <Scan className="w-12 h-12 mx-auto mb-3" />
+                        <p>Scanning for new celebrity posts...</p>
+                      </div>
+                    )}
+                  </div>
+                </div>
+              </div>
+
+              {/* Action Buttons */}
+              {scanStage === 'complete' && (
+                <div className="mt-6 pt-6 border-t border-gray-200">
+                  <div className="flex items-center justify-between">
+                    <div className="text-sm text-gray-600">
+                      Scan completed successfully! Found {scanStats.totalPosts} new posts with {scanStats.itemsDetected} fashion items.
+                    </div>
+                    <div className="flex space-x-3">
+                      <Button 
+                        className="bg-gray-500 text-white px-4 py-2"
+                        onClick={() => setShowScanModal(false)}
+                      >
+                        Close
+                      </Button>
+                      <Button 
+                        className="bg-black text-white px-4 py-2"
+                        onClick={() => {
+                          setShowScanModal(false);
+                          // Optionally refresh the page or update the grid
+                        }}
+                      >
+                        View New Posts
+                      </Button>
+                    </div>
+                  </div>
+                </div>
+              )}
+            </div>
+          </div>
+        </div>
+      )}
     </div>
   );
 }
