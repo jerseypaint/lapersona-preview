@@ -57,6 +57,20 @@ export default function Wishlist() {
   const [selectedSize, setSelectedSize] = useState("");
   const [selectedColor, setSelectedColor] = useState("");
   const [quantity, setQuantity] = useState(1);
+  const [alertSettings, setAlertSettings] = useState({
+    priceDrops: true,
+    backInStock: true,
+    newArrivals: false,
+    priceIncrease: false,
+    salesEvents: true,
+    weeklyDigest: true,
+    instantNotifications: false,
+    emailNotifications: true,
+    pushNotifications: false,
+    smsNotifications: false
+  });
+  const [alertFrequency, setAlertFrequency] = useState("immediate");
+  const [priceDropThreshold, setPriceDropThreshold] = useState("10");
 
   const { data: wishlist, isLoading } = useQuery({
     queryKey: ["/api/wishlist"],
@@ -415,6 +429,26 @@ export default function Wishlist() {
       setSelectedColor("");
       setQuantity(1);
     }, 1000);
+  };
+
+  const handleSaveAlertSettings = () => {
+    // Simulate saving alert settings
+    const alertData = {
+      settings: alertSettings,
+      frequency: alertFrequency,
+      priceDropThreshold: `${priceDropThreshold}%`,
+      timestamp: new Date().toISOString(),
+      totalItems: filteredWishlist.length
+    };
+
+    // Simulate API call
+    setTimeout(() => {
+      toast({
+        title: "Alert Settings Saved!",
+        description: `Your notification preferences have been updated for ${filteredWishlist.length} items`
+      });
+      setShowNotificationSettings(false);
+    }, 500);
   };
 
   if (isLoading) {
@@ -1026,6 +1060,291 @@ export default function Wishlist() {
                   <Button variant="outline" className="border-black text-black">
                     Share on Instagram
                   </Button>
+                </div>
+              </div>
+            </DialogContent>
+          </Dialog>
+
+          {/* Comprehensive Alerts/Notification Settings Modal */}
+          <Dialog open={showNotificationSettings} onOpenChange={setShowNotificationSettings}>
+            <DialogContent className="bg-white border-black max-w-4xl max-h-[90vh] overflow-y-auto">
+              <DialogHeader>
+                <DialogTitle className="text-black flex items-center text-xl">
+                  <Bell className="h-6 w-6 mr-3 text-black" />
+                  Alert & Notification Settings
+                </DialogTitle>
+                <p className="text-gray-600 text-sm">
+                  Customize how and when you receive notifications about your wishlist items
+                </p>
+              </DialogHeader>
+
+              <div className="space-y-6 py-4">
+                {/* Alert Statistics */}
+                <div className="grid grid-cols-4 gap-4">
+                  <div className="text-center p-3 bg-gray-50 border border-gray-200 rounded-lg">
+                    <div className="text-2xl font-bold text-red-600">3</div>
+                    <div className="text-sm text-gray-600">Price Drops</div>
+                  </div>
+                  <div className="text-center p-3 bg-gray-50 border border-gray-200 rounded-lg">
+                    <div className="text-2xl font-bold text-green-600">7</div>
+                    <div className="text-sm text-gray-600">Back in Stock</div>
+                  </div>
+                  <div className="text-center p-3 bg-gray-50 border border-gray-200 rounded-lg">
+                    <div className="text-2xl font-bold text-blue-600">12</div>
+                    <div className="text-sm text-gray-600">Active Alerts</div>
+                  </div>
+                  <div className="text-center p-3 bg-gray-50 border border-gray-200 rounded-lg">
+                    <div className="text-2xl font-bold text-purple-600">24</div>
+                    <div className="text-sm text-gray-600">Items Monitored</div>
+                  </div>
+                </div>
+
+                <div className="grid grid-cols-1 lg:grid-cols-2 gap-6">
+                  {/* Alert Types */}
+                  <div>
+                    <h3 className="text-lg font-bold text-black mb-4">Alert Types</h3>
+                    <div className="space-y-4">
+                      <div className="flex items-center justify-between p-3 bg-gray-50 border border-gray-200 rounded-lg">
+                        <div>
+                          <Label className="text-black font-medium">Price Drops</Label>
+                          <p className="text-sm text-gray-600">Get notified when items go on sale</p>
+                        </div>
+                        <Switch 
+                          checked={alertSettings.priceDrops}
+                          onCheckedChange={(checked) => 
+                            setAlertSettings(prev => ({ ...prev, priceDrops: checked }))
+                          }
+                        />
+                      </div>
+
+                      <div className="flex items-center justify-between p-3 bg-gray-50 border border-gray-200 rounded-lg">
+                        <div>
+                          <Label className="text-black font-medium">Back in Stock</Label>
+                          <p className="text-sm text-gray-600">Alert when sold-out items return</p>
+                        </div>
+                        <Switch 
+                          checked={alertSettings.backInStock}
+                          onCheckedChange={(checked) => 
+                            setAlertSettings(prev => ({ ...prev, backInStock: checked }))
+                          }
+                        />
+                      </div>
+
+                      <div className="flex items-center justify-between p-3 bg-gray-50 border border-gray-200 rounded-lg">
+                        <div>
+                          <Label className="text-black font-medium">New Arrivals</Label>
+                          <p className="text-sm text-gray-600">Discover new items from favorite brands</p>
+                        </div>
+                        <Switch 
+                          checked={alertSettings.newArrivals}
+                          onCheckedChange={(checked) => 
+                            setAlertSettings(prev => ({ ...prev, newArrivals: checked }))
+                          }
+                        />
+                      </div>
+
+                      <div className="flex items-center justify-between p-3 bg-gray-50 border border-gray-200 rounded-lg">
+                        <div>
+                          <Label className="text-black font-medium">Price Increases</Label>
+                          <p className="text-sm text-gray-600">Know when prices go up</p>
+                        </div>
+                        <Switch 
+                          checked={alertSettings.priceIncrease}
+                          onCheckedChange={(checked) => 
+                            setAlertSettings(prev => ({ ...prev, priceIncrease: checked }))
+                          }
+                        />
+                      </div>
+
+                      <div className="flex items-center justify-between p-3 bg-gray-50 border border-gray-200 rounded-lg">
+                        <div>
+                          <Label className="text-black font-medium">Sales Events</Label>
+                          <p className="text-sm text-gray-600">Special promotions and sales</p>
+                        </div>
+                        <Switch 
+                          checked={alertSettings.salesEvents}
+                          onCheckedChange={(checked) => 
+                            setAlertSettings(prev => ({ ...prev, salesEvents: checked }))
+                          }
+                        />
+                      </div>
+
+                      <div className="flex items-center justify-between p-3 bg-gray-50 border border-gray-200 rounded-lg">
+                        <div>
+                          <Label className="text-black font-medium">Weekly Digest</Label>
+                          <p className="text-sm text-gray-600">Summary of all wishlist updates</p>
+                        </div>
+                        <Switch 
+                          checked={alertSettings.weeklyDigest}
+                          onCheckedChange={(checked) => 
+                            setAlertSettings(prev => ({ ...prev, weeklyDigest: checked }))
+                          }
+                        />
+                      </div>
+                    </div>
+                  </div>
+
+                  {/* Notification Methods */}
+                  <div>
+                    <h3 className="text-lg font-bold text-black mb-4">Notification Methods</h3>
+                    <div className="space-y-4">
+                      <div className="flex items-center justify-between p-3 bg-gray-50 border border-gray-200 rounded-lg">
+                        <div>
+                          <Label className="text-black font-medium">Email Notifications</Label>
+                          <p className="text-sm text-gray-600">Receive alerts via email</p>
+                        </div>
+                        <Switch 
+                          checked={alertSettings.emailNotifications}
+                          onCheckedChange={(checked) => 
+                            setAlertSettings(prev => ({ ...prev, emailNotifications: checked }))
+                          }
+                        />
+                      </div>
+
+                      <div className="flex items-center justify-between p-3 bg-gray-50 border border-gray-200 rounded-lg">
+                        <div>
+                          <Label className="text-black font-medium">Push Notifications</Label>
+                          <p className="text-sm text-gray-600">Browser notifications</p>
+                        </div>
+                        <Switch 
+                          checked={alertSettings.pushNotifications}
+                          onCheckedChange={(checked) => 
+                            setAlertSettings(prev => ({ ...prev, pushNotifications: checked }))
+                          }
+                        />
+                      </div>
+
+                      <div className="flex items-center justify-between p-3 bg-gray-50 border border-gray-200 rounded-lg">
+                        <div>
+                          <Label className="text-black font-medium">SMS Notifications</Label>
+                          <p className="text-sm text-gray-600">Text message alerts</p>
+                        </div>
+                        <Switch 
+                          checked={alertSettings.smsNotifications}
+                          onCheckedChange={(checked) => 
+                            setAlertSettings(prev => ({ ...prev, smsNotifications: checked }))
+                          }
+                        />
+                      </div>
+
+                      <div className="flex items-center justify-between p-3 bg-gray-50 border border-gray-200 rounded-lg">
+                        <div>
+                          <Label className="text-black font-medium">Instant Notifications</Label>
+                          <p className="text-sm text-gray-600">Real-time alerts</p>
+                        </div>
+                        <Switch 
+                          checked={alertSettings.instantNotifications}
+                          onCheckedChange={(checked) => 
+                            setAlertSettings(prev => ({ ...prev, instantNotifications: checked }))
+                          }
+                        />
+                      </div>
+
+                      {/* Alert Frequency */}
+                      <div className="p-3 bg-gray-50 border border-gray-200 rounded-lg">
+                        <Label className="text-black font-medium mb-2 block">Alert Frequency</Label>
+                        <Select value={alertFrequency} onValueChange={setAlertFrequency}>
+                          <SelectTrigger className="border-black">
+                            <SelectValue />
+                          </SelectTrigger>
+                          <SelectContent className="bg-white border-black">
+                            <SelectItem value="immediate">Immediate</SelectItem>
+                            <SelectItem value="hourly">Hourly Digest</SelectItem>
+                            <SelectItem value="daily">Daily Summary</SelectItem>
+                            <SelectItem value="weekly">Weekly Roundup</SelectItem>
+                          </SelectContent>
+                        </Select>
+                      </div>
+
+                      {/* Price Drop Threshold */}
+                      <div className="p-3 bg-gray-50 border border-gray-200 rounded-lg">
+                        <Label className="text-black font-medium mb-2 block">Price Drop Threshold</Label>
+                        <div className="flex items-center space-x-2">
+                          <Input 
+                            type="number" 
+                            value={priceDropThreshold}
+                            onChange={(e) => setPriceDropThreshold(e.target.value)}
+                            className="border-black text-black"
+                            min="1"
+                            max="50"
+                          />
+                          <span className="text-black">% minimum drop</span>
+                        </div>
+                        <p className="text-sm text-gray-600 mt-1">Only alert for price drops above this percentage</p>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+
+                {/* Recent Alerts History */}
+                <div>
+                  <h3 className="text-lg font-bold text-black mb-4">Recent Alerts</h3>
+                  <div className="space-y-3">
+                    {[
+                      { type: 'price_drop', item: 'Hermès Birkin 35', change: '15% price drop', time: '2 hours ago', icon: '📉', color: 'text-red-600' },
+                      { type: 'back_in_stock', item: 'Chanel Classic Flap Bag', change: 'Back in stock at Nordstrom', time: '1 day ago', icon: '✅', color: 'text-green-600' },
+                      { type: 'new_arrival', item: 'Louis Vuitton Spring Collection', change: 'New items added', time: '2 days ago', icon: '✨', color: 'text-blue-600' },
+                      { type: 'sale_event', item: 'Saks Fifth Avenue', change: 'Private sale event starting', time: '3 days ago', icon: '🎉', color: 'text-purple-600' }
+                    ].map((alert, index) => (
+                      <div key={index} className="flex items-center justify-between p-3 bg-gray-50 border border-gray-200 rounded-lg">
+                        <div className="flex items-center space-x-3">
+                          <span className="text-2xl">{alert.icon}</span>
+                          <div>
+                            <div className="font-medium text-black">{alert.item}</div>
+                            <div className={`text-sm ${alert.color}`}>{alert.change}</div>
+                          </div>
+                        </div>
+                        <div className="text-sm text-gray-600">{alert.time}</div>
+                      </div>
+                    ))}
+                  </div>
+                </div>
+
+                {/* Smart Alert Features */}
+                <div className="bg-blue-50 border border-blue-200 rounded-lg p-4">
+                  <h4 className="font-bold text-black mb-3 flex items-center">
+                    <Sparkles className="h-5 w-5 mr-2 text-blue-600" />
+                    Smart Alert Features
+                  </h4>
+                  <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
+                    <div className="flex items-center space-x-3">
+                      <div className="w-8 h-8 bg-blue-600 text-white rounded-lg flex items-center justify-center text-sm font-bold">AI</div>
+                      <div>
+                        <div className="font-medium text-black">Trend Analysis</div>
+                        <div className="text-sm text-gray-600">Predict future price movements</div>
+                      </div>
+                    </div>
+                    <div className="flex items-center space-x-3">
+                      <div className="w-8 h-8 bg-green-600 text-white rounded-lg flex items-center justify-center text-sm font-bold">⚡</div>
+                      <div>
+                        <div className="font-medium text-black">Flash Sale Alerts</div>
+                        <div className="text-sm text-gray-600">Instant notifications for limited-time offers</div>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+
+                {/* Action Buttons */}
+                <div className="flex items-center justify-between pt-4 border-t border-gray-200">
+                  <div className="text-sm text-gray-600">
+                    Settings will apply to {filteredWishlist.length} wishlist items
+                  </div>
+                  <div className="flex space-x-3">
+                    <Button 
+                      variant="outline" 
+                      className="border-black text-black"
+                      onClick={() => setShowNotificationSettings(false)}
+                    >
+                      Cancel
+                    </Button>
+                    <Button 
+                      className="bg-black text-white"
+                      onClick={handleSaveAlertSettings}
+                    >
+                      <Bell className="h-4 w-4 mr-2" />
+                      Save Alert Settings
+                    </Button>
+                  </div>
                 </div>
               </div>
             </DialogContent>
