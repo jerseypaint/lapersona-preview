@@ -101,17 +101,15 @@ export default function Profile() {
               </Card>
             </Link>
 
-            <Link href="/price-alerts">
-              <Card className="cursor-pointer hover:shadow-lg transition-shadow">
-                <CardContent className="p-6 text-center">
-                  <Bell className="h-8 w-8 mx-auto mb-4 text-blue-500" />
-                  <h3 className="font-semibold mb-2">Price Alerts</h3>
-                  <p className="text-sm text-gray-600">
-                    {profile?.priceAlertsCount || 0} active alerts
-                  </p>
-                </CardContent>
-              </Card>
-            </Link>
+            <Card className="cursor-pointer hover:shadow-lg transition-shadow">
+              <CardContent className="p-6 text-center">
+                <Bell className="h-8 w-8 mx-auto mb-4 text-blue-500" />
+                <h3 className="font-semibold mb-2">Notifications</h3>
+                <p className="text-sm text-gray-600">
+                  {profile?.priceAlertsCount || 0} notifications
+                </p>
+              </CardContent>
+            </Card>
 
             <Card className="cursor-pointer hover:shadow-lg transition-shadow">
               <CardContent className="p-6 text-center">

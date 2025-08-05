@@ -14,7 +14,7 @@ const ProductDetail = lazy(() => import("@/pages/product-detail"));
 const Landing = lazy(() => import("@/pages/landing"));
 const Profile = lazy(() => import("@/pages/profile"));
 const Wishlist = lazy(() => import("@/pages/wishlist"));
-const PriceAlerts = lazy(() => import("@/pages/price-alerts"));
+
 const NotFound = lazy(() => import("@/pages/not-found"));
 const VirtualCloset = lazy(() => import("@/pages/virtual-closet"));
 const VirtualTryOn = lazy(() => import("@/pages/virtual-tryon"));
@@ -127,7 +127,7 @@ function Router() {
               <Route path="/" component={Home} />
               <Route path="/profile" component={Profile} />
               <Route path="/wishlist" component={Wishlist} />
-              <Route path="/price-alerts" component={PriceAlerts} />
+
             </>
           )}
           <Route path="/shop" component={Shop} />

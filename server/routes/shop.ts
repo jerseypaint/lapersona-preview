@@ -1,6 +1,6 @@
 import { Router } from "express";
 import { db } from "../db";
-import { products, productRetailers, wishlist, priceAlerts, brands, retailers, categories } from "@shared/schema";
+import { products, productRetailers, wishlist, brands, retailers, categories } from "@shared/schema";
 import { and, eq, gte, lte, like, desc, asc, inArray, sql } from "drizzle-orm";
 import { z } from "zod";
 import { isAuthenticated } from "../replitAuth";
@@ -152,26 +152,7 @@ router.post("/wishlist", isAuthenticated, async (req: any, res) => {
   }
 });
 
-// Set price alert
-router.post("/price-alerts", isAuthenticated, async (req: any, res) => {
-  try {
-    const { productId, targetPrice } = req.body;
-    const userId = req.user.claims.sub;
 
-    await db.insert(priceAlerts).values({
-      userId,
-      productId,
-      targetPrice,
-      isActive: true,
-      createdAt: new Date()
-    });
-
-    res.json({ success: true });
-  } catch (error) {
-    console.error("Error setting price alert:", error);
-    res.status(500).json({ error: "Failed to set price alert" });
-  }
-});
 
 // Get product details with all retailer options
 router.get("/products/:id", async (req, res) => {

@@ -52,7 +52,7 @@ export default function Header({ onSearch }: HeaderProps) {
       { name: "Creator Profiles", path: "/creator-directory" },
       { name: "PERSONA Membership", path: "/membership" },
       { name: "Wishlist Manager", path: "/wishlist-manager" },
-      { name: "Price Alerts", path: "/price-tracker" },
+
       { name: "Style Preferences", path: "/user-profile/preferences" },
       { name: "Creator Hub", path: "/ultimate-fashion" },
       { name: "Revenue Dashboard", path: "/revenue-dashboard" },
@@ -86,7 +86,7 @@ export default function Header({ onSearch }: HeaderProps) {
       { name: "Live Streams", path: "/live-streams" },
       { name: "Designer Showcase", path: "/designer-showcase" },
       { name: "Challenges", path: "/social-fashion-challenges" },
-      { name: "Price Alerts", path: "/price-alerts" },
+
       { name: "Wishlist", path: "/wishlist" },
     ],
     "Business Tools": [
@@ -156,14 +156,12 @@ export default function Header({ onSearch }: HeaderProps) {
             <div className="flex items-center space-x-2">
               {isAuthenticated ? (
                 <>
-                  <Link href="/price-alerts">
-                    <Button variant="ghost" size="sm" className="relative">
-                      <Bell className="h-5 w-5" />
-                      <Badge className="absolute -top-1 -right-1 h-4 w-4 rounded-full bg-red-500 text-white text-xs flex items-center justify-center">
-                        3
-                      </Badge>
-                    </Button>
-                  </Link>
+                  <Button variant="ghost" size="sm" className="relative">
+                    <Bell className="h-5 w-5" />
+                    <Badge className="absolute -top-1 -right-1 h-4 w-4 rounded-full bg-red-500 text-white text-xs flex items-center justify-center">
+                      3
+                    </Badge>
+                  </Button>
 
                   <Button variant="ghost" size="sm" className="relative" asChild>
                     <Link href="/wishlist">

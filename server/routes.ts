@@ -24,7 +24,7 @@ import {
   insertProductSchema, 
   insertUserSchema,
   insertWishlistSchema,
-  insertPriceAlertSchema,
+
   insertUserInteractionSchema,
   insertOutfitSuggestionSchema,
   SearchFilters,
@@ -571,48 +571,7 @@ export async function registerRoutes(app: Express): Promise<Server> {
     }
   });
 
-  // Price alerts routes
-  app.get("/api/price-alerts", isAuthenticated, async (req: any, res) => {
-    try {
-      const userId = req.user.claims.sub;
-      const alerts = await storage.getPriceAlerts(userId);
-      res.json(alerts);
-    } catch (error) {
-      res.status(500).json({ message: "Failed to fetch price alerts" });
-    }
-  });
 
-  app.post("/api/price-alerts", isAuthenticated, async (req: any, res) => {
-    try {
-      const userId = req.user.claims.sub;
-      const { productId, targetPrice } = req.body;
-      
-      const alert = await storage.createPriceAlert({
-        userId,
-        productId: parseInt(productId),
-        targetPrice: targetPrice.toString()
-      });
-      
-      res.json(alert);
-    } catch (error) {
-      res.status(500).json({ message: "Failed to create price alert" });
-    }
-  });
-
-  app.delete("/api/price-alerts/:id", isAuthenticated, async (req: any, res) => {
-    try {
-      const id = parseInt(req.params.id);
-      const removed = await storage.removePriceAlert(id);
-      
-      if (!removed) {
-        return res.status(404).json({ message: "Price alert not found" });
-      }
-      
-      res.json({ success: true });
-    } catch (error) {
-      res.status(500).json({ message: "Failed to remove price alert" });
-    }
-  });
 
   // User interactions
   app.post("/api/interactions", async (req, res) => {

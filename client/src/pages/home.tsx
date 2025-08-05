@@ -5,7 +5,7 @@ import BrandShowcase from "@/components/brand-showcase";
 import TrendingProducts from "@/components/trending-products";
 import CategoryShowcase from "@/components/category-showcase";
 import Recommendations from "@/components/recommendations";
-import PriceAlerts from "@/components/price-alerts";
+
 import Footer from "@/components/footer";
 
 export default function Home() {
@@ -19,7 +19,7 @@ export default function Home() {
         <TrendingProducts />
         <CategoryShowcase />
         <Recommendations />
-        <PriceAlerts />
+
       </main>
       <Footer />
     </div>

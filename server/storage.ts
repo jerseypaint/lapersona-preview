@@ -6,7 +6,7 @@ import {
   ProductRetailer, InsertProductRetailer,
   User, InsertUser, UpsertUser,
   Wishlist, InsertWishlist,
-  PriceAlert, InsertPriceAlert,
+
   UserInteraction, InsertUserInteraction,
   OutfitSuggestion, InsertOutfitSuggestion, OutfitWithProducts,
   UserPurchaseHistory, UserProfile,
@@ -49,7 +49,7 @@ async function withRetry<T>(operation: () => Promise<T>, maxRetries = 3): Promis
 import { eq, and, desc, asc, sql, inArray, gt, lt, like, or } from "drizzle-orm";
 import { 
   brands, retailers, categories, products, productRetailers, 
-  users, wishlist, priceAlerts, userInteractions, outfitSuggestions,
+  users, wishlist, userInteractions, outfitSuggestions,
   userPurchaseHistory, priceHistoryLog, aiRecommendations,
   // Creator tables
   creatorProfiles, creatorPosts, creatorFollowers, creatorTokens,
@@ -102,10 +102,7 @@ export interface IStorage {
   removeFromWishlist(userId: string, productId: number): Promise<boolean>;
   isProductWishlisted(userId: string, productId: number): Promise<boolean>;
 
-  // Price Alerts
-  getPriceAlerts(userId: string): Promise<(PriceAlert & { product: ProductWithDetails })[]>;
-  createPriceAlert(priceAlert: InsertPriceAlert): Promise<PriceAlert>;
-  removePriceAlert(id: number): Promise<boolean>;
+
 
   // User Interactions
   recordInteraction(interaction: InsertUserInteraction): Promise<UserInteraction>;
@@ -283,7 +280,6 @@ export class DatabaseStorage implements IStorage {
 
     // Check if wishlisted
     let isWishlisted = false;
-    let hasPriceAlert = false;
     
     if (userId) {
       const [wishlistItem] = await db
@@ -291,12 +287,6 @@ export class DatabaseStorage implements IStorage {
         .from(wishlist)
         .where(and(eq(wishlist.userId, userId), eq(wishlist.productId, product.id)));
       isWishlisted = !!wishlistItem;
-
-      const [priceAlertItem] = await db
-        .select()
-        .from(priceAlerts)
-        .where(and(eq(priceAlerts.userId, userId), eq(priceAlerts.productId, product.id), eq(priceAlerts.isActive, true)));
-      hasPriceAlert = !!priceAlertItem;
     }
 
     return {
@@ -306,8 +296,7 @@ export class DatabaseStorage implements IStorage {
       retailers: retailersData,
       minPrice,
       maxPrice,
-      isWishlisted,
-      hasPriceAlert
+      isWishlisted
     };
   }
 
@@ -611,10 +600,7 @@ export class DatabaseStorage implements IStorage {
       .from(wishlist)
       .where(eq(wishlist.userId, id));
 
-    const [priceAlertsCount] = await db
-      .select({ count: sql<number>`count(*)` })
-      .from(priceAlerts)
-      .where(and(eq(priceAlerts.userId, id), eq(priceAlerts.isActive, true)));
+
 
     const [outfitsCount] = await db
       .select({ count: sql<number>`count(*)` })
@@ -632,7 +618,6 @@ export class DatabaseStorage implements IStorage {
     return {
       ...user,
       wishlistCount: wishlistCount.count,
-      priceAlertsCount: priceAlertsCount.count,
       outfitsCount: outfitsCount.count,
       purchaseHistory
     };
@@ -677,34 +662,7 @@ export class DatabaseStorage implements IStorage {
     return !!item;
   }
 
-  async getPriceAlerts(userId: string): Promise<(PriceAlert & { product: ProductWithDetails })[]> {
-    const alerts = await db
-      .select()
-      .from(priceAlerts)
-      .where(and(eq(priceAlerts.userId, userId), eq(priceAlerts.isActive, true)));
 
-    const alertsWithProducts = await Promise.all(
-      alerts.map(async (alert) => {
-        const product = await this.getProduct(alert.productId, userId);
-        return {
-          ...alert,
-          product: product!
-        };
-      })
-    );
-
-    return alertsWithProducts.filter(a => a.product);
-  }
-
-  async createPriceAlert(priceAlert: InsertPriceAlert): Promise<PriceAlert> {
-    const [newPriceAlert] = await db.insert(priceAlerts).values(priceAlert).returning();
-    return newPriceAlert;
-  }
-
-  async removePriceAlert(id: number): Promise<boolean> {
-    const result = await db.delete(priceAlerts).where(eq(priceAlerts.id, id));
-    return result.rowCount > 0;
-  }
 
   async recordInteraction(interaction: InsertUserInteraction): Promise<UserInteraction> {
     const [newInteraction] = await db.insert(userInteractions).values(interaction).returning();
