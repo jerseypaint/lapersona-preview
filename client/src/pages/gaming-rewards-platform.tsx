@@ -545,47 +545,47 @@ export default function GamingRewardsPlatform() {
 
           {/* Daily Missions Tab */}
           <TabsContent value="missions" className="space-y-6">
-            <Card className="bg-gradient-to-br from-emerald-900 to-cyan-900 border-emerald-500">
+            <Card className="bg-white border-gray-200 shadow-sm">
               <CardHeader>
-                <CardTitle className="flex items-center gap-2">
-                  <Zap className="w-5 h-5" />
+                <CardTitle className="flex items-center gap-2 text-black">
+                  <Zap className="w-5 h-5 text-black" />
                   Daily Missions
                 </CardTitle>
               </CardHeader>
               <CardContent className="space-y-4">
-                <div className="flex items-center justify-between p-3 bg-black/20 rounded-lg">
+                <div className="flex items-center justify-between p-3 bg-gray-50 rounded-lg border border-gray-200">
                   <div className="flex items-center gap-3">
-                    <Heart className="w-5 h-5 text-red-400" />
+                    <Heart className="w-5 h-5 text-black" />
                     <div>
-                      <div className="font-semibold">Like 10 fashion posts</div>
-                      <div className="text-sm text-gray-300">Progress: 7/10</div>
+                      <div className="font-semibold text-black">Like 10 fashion posts</div>
+                      <div className="text-sm text-gray-600">Progress: 7/10</div>
                     </div>
                   </div>
-                  <div className="text-emerald-400 font-bold">+50 pts</div>
+                  <div className="text-black font-bold">+50 pts</div>
                 </div>
                 
-                <div className="flex items-center justify-between p-3 bg-black/20 rounded-lg">
+                <div className="flex items-center justify-between p-3 bg-gray-50 rounded-lg border border-gray-200">
                   <div className="flex items-center gap-3">
-                    <Share2 className="w-5 h-5 text-blue-400" />
+                    <Share2 className="w-5 h-5 text-black" />
                     <div>
-                      <div className="font-semibold">Share 3 outfit ideas</div>
-                      <div className="text-sm text-gray-300">Progress: 2/3</div>
+                      <div className="font-semibold text-black">Share 3 outfit ideas</div>
+                      <div className="text-sm text-gray-600">Progress: 2/3</div>
                     </div>
                   </div>
-                  <div className="text-emerald-400 font-bold">+75 pts</div>
+                  <div className="text-black font-bold">+75 pts</div>
                 </div>
                 
-                <div className="flex items-center justify-between p-3 bg-black/20 rounded-lg">
+                <div className="flex items-center justify-between p-3 bg-gray-50 rounded-lg border border-gray-200">
                   <div className="flex items-center gap-3">
-                    <MessageSquare className="w-5 h-5 text-purple-400" />
+                    <MessageSquare className="w-5 h-5 text-black" />
                     <div>
-                      <div className="font-semibold">Comment on 5 posts</div>
-                      <div className="text-sm text-gray-300">Progress: 5/5</div>
+                      <div className="font-semibold text-black">Comment on 5 posts</div>
+                      <div className="text-sm text-gray-600">Progress: 5/5</div>
                     </div>
                   </div>
                   <div className="flex items-center gap-2">
-                    <Check className="w-4 h-4 text-green-400" />
-                    <div className="text-green-400 font-bold">+100 pts</div>
+                    <Check className="w-4 h-4 text-green-600" />
+                    <div className="text-green-600 font-bold">+100 pts</div>
                   </div>
                 </div>
               </CardContent>
