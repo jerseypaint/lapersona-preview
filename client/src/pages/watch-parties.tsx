@@ -11,6 +11,7 @@ import { useToast } from "@/hooks/use-toast";
 import { Progress } from "@/components/ui/progress";
 import { Avatar, AvatarFallback, AvatarImage } from "@/components/ui/avatar";
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select";
+import { Switch } from "@/components/ui/switch";
 import { 
   Play, Users, Calendar, Clock, MessageCircle, Heart, Share2, Settings, Plus, Video, Mic, MicOff,
   Volume2, VolumeX, Pause, SkipBack, SkipForward, Maximize, Minimize, Search, Filter,
@@ -23,7 +24,8 @@ import {
   Camera, CameraOff, Monitor, Smartphone, Tablet, Tv, Headphones,
   UserPlus, UserMinus, Archive, Upload, Download, Save, Edit, Trash2,
   MoreHorizontal, Settings2, Sliders, PlusCircle, MinusCircle, Rss,
-  Waves, SpeakerIcon as Speaker, Disc3
+  Waves, SpeakerIcon as Speaker, Disc3, Info, ShoppingBag, HelpCircle,
+  User, Gift, Trophy, Brain
 } from "lucide-react";
 
 // Enhanced interfaces for sophisticated watch party platform
@@ -160,6 +162,7 @@ export default function WatchParties() {
   const [activeFilters, setActiveFilters] = useState<string[]>([]);
   const [showCreateModal, setShowCreateModal] = useState(false);
   const [showGoLiveModal, setShowGoLiveModal] = useState(false);
+  const [showJoinModal, setShowJoinModal] = useState(false);
   const [showPartyModal, setShowPartyModal] = useState(false);
   const [showAnalyticsModal, setShowAnalyticsModal] = useState(false);
   const [selectedParty, setSelectedParty] = useState<WatchParty | null>(null);
@@ -714,7 +717,7 @@ export default function WatchParties() {
                 className="text-xs border-black text-black bg-white"
                 onClick={(e) => {
                   e.stopPropagation();
-                  handlePartyAction(party.id, 'join');
+                  setShowJoinModal(true);
                 }}
               >
                 <Users className="w-3 h-3 mr-1" />
@@ -3169,6 +3172,684 @@ export default function WatchParties() {
                   </div>
                 </div>
               )}
+            </DialogContent>
+          </Dialog>
+
+          {/* Join Modal */}
+          <Dialog open={showJoinModal} onOpenChange={setShowJoinModal}>
+            <DialogContent className="max-w-5xl max-h-[90vh] overflow-y-auto bg-white border-2 border-black">
+              <DialogHeader>
+                <DialogTitle className="text-xl font-bold text-black flex items-center">
+                  <Users className="h-5 w-5 mr-2" />
+                  Join Fashion Watch Party
+                </DialogTitle>
+              </DialogHeader>
+              
+              <div className="p-6">
+                {/* Join Navigation Tabs */}
+                <Tabs defaultValue="details" className="space-y-6">
+                  <TabsList className="grid w-full grid-cols-5 bg-white border-2 border-black">
+                    <TabsTrigger value="details" className="text-black data-[state=active]:bg-black data-[state=active]:text-white">
+                      <Info className="h-4 w-4 mr-2" />
+                      Details
+                    </TabsTrigger>
+                    <TabsTrigger value="social" className="text-black data-[state=active]:bg-black data-[state=active]:text-white">
+                      <Users className="h-4 w-4 mr-2" />
+                      Social
+                    </TabsTrigger>
+                    <TabsTrigger value="features" className="text-black data-[state=active]:bg-black data-[state=active]:text-white">
+                      <Star className="h-4 w-4 mr-2" />
+                      Features
+                    </TabsTrigger>
+                    <TabsTrigger value="rewards" className="text-black data-[state=active]:bg-black data-[state=active]:text-white">
+                      <Gift className="h-4 w-4 mr-2" />
+                      Rewards
+                    </TabsTrigger>
+                    <TabsTrigger value="settings" className="text-black data-[state=active]:bg-black data-[state=active]:text-white">
+                      <Settings className="h-4 w-4 mr-2" />
+                      Settings
+                    </TabsTrigger>
+                  </TabsList>
+
+                  {/* Party Details Tab */}
+                  <TabsContent value="details" className="space-y-6">
+                    <div className="grid grid-cols-1 lg:grid-cols-2 gap-6">
+                      {/* Party Information */}
+                      <Card className="border-2 border-black bg-white">
+                        <CardHeader>
+                          <CardTitle className="text-black">Party Information</CardTitle>
+                        </CardHeader>
+                        <CardContent className="p-4 space-y-4">
+                          <div className="flex items-center space-x-3">
+                            <div className="w-16 h-16 bg-gray-200 rounded-lg flex items-center justify-center">
+                              <Play className="w-8 h-8 text-black" />
+                            </div>
+                            <div>
+                              <h3 className="font-bold text-black">Fashion Week 2025 Preview</h3>
+                              <p className="text-sm text-gray-600">Hosted by @fashionista_maya</p>
+                              <div className="flex items-center space-x-2 mt-1">
+                                <Badge variant="outline" className="border-black text-black">Live</Badge>
+                                <Badge variant="outline" className="border-black text-black">Premium</Badge>
+                              </div>
+                            </div>
+                          </div>
+                          
+                          <div className="space-y-3">
+                            <div className="flex items-center justify-between">
+                              <span className="text-sm text-black">Duration</span>
+                              <span className="text-sm font-medium text-black">2h 30m</span>
+                            </div>
+                            <div className="flex items-center justify-between">
+                              <span className="text-sm text-black">Current Viewers</span>
+                              <span className="text-sm font-medium text-black">3,247</span>
+                            </div>
+                            <div className="flex items-center justify-between">
+                              <span className="text-sm text-black">Started</span>
+                              <span className="text-sm font-medium text-black">45 min ago</span>
+                            </div>
+                            <div className="flex items-center justify-between">
+                              <span className="text-sm text-black">Language</span>
+                              <span className="text-sm font-medium text-black">English</span>
+                            </div>
+                          </div>
+
+                          <div className="border-t border-black pt-4">
+                            <p className="text-sm text-black">
+                              Join us for an exclusive preview of the upcoming Fashion Week collections. 
+                              We'll be analyzing trends, discussing key pieces, and taking live questions 
+                              from the audience.
+                            </p>
+                          </div>
+                        </CardContent>
+                      </Card>
+
+                      {/* Host Information */}
+                      <Card className="border-2 border-black bg-white">
+                        <CardHeader>
+                          <CardTitle className="text-black">Host Profile</CardTitle>
+                        </CardHeader>
+                        <CardContent className="p-4 space-y-4">
+                          <div className="flex items-center space-x-3">
+                            <div className="w-12 h-12 bg-gray-200 rounded-full flex items-center justify-center">
+                              <User className="w-6 h-6 text-black" />
+                            </div>
+                            <div>
+                              <h4 className="font-bold text-black">Maya Rodriguez</h4>
+                              <p className="text-sm text-gray-600">@fashionista_maya</p>
+                              <div className="flex items-center space-x-1">
+                                <Star className="w-3 h-3 text-yellow-500" />
+                                <span className="text-xs text-black">4.9 • 892 reviews</span>
+                              </div>
+                            </div>
+                          </div>
+
+                          <div className="grid grid-cols-3 gap-4 text-center">
+                            <div>
+                              <p className="font-bold text-black">127</p>
+                              <p className="text-xs text-gray-600">Parties Hosted</p>
+                            </div>
+                            <div>
+                              <p className="font-bold text-black">45.2K</p>
+                              <p className="text-xs text-gray-600">Followers</p>
+                            </div>
+                            <div>
+                              <p className="font-bold text-black">892K</p>
+                              <p className="text-xs text-gray-600">Total Views</p>
+                            </div>
+                          </div>
+
+                          <div className="space-y-2">
+                            <p className="text-sm font-medium text-black">Specialties</p>
+                            <div className="flex flex-wrap gap-2">
+                              <Badge variant="outline" className="border-black text-black">Luxury Fashion</Badge>
+                              <Badge variant="outline" className="border-black text-black">Trend Analysis</Badge>
+                              <Badge variant="outline" className="border-black text-black">Designer Interviews</Badge>
+                            </div>
+                          </div>
+
+                          <Button className="w-full bg-black text-white border-black">
+                            <UserPlus className="w-4 h-4 mr-2" />
+                            Follow Host
+                          </Button>
+                        </CardContent>
+                      </Card>
+                    </div>
+
+                    {/* Join Options */}
+                    <Card className="border-2 border-black bg-white">
+                      <CardHeader>
+                        <CardTitle className="text-black">Participation Options</CardTitle>
+                      </CardHeader>
+                      <CardContent className="p-4">
+                        <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
+                          <div className="p-4 border border-black rounded-lg text-center">
+                            <Eye className="w-8 h-8 mx-auto mb-2 text-black" />
+                            <h4 className="font-medium text-black mb-2">Viewer</h4>
+                            <p className="text-xs text-gray-600 mb-3">Watch and participate in chat</p>
+                            <Button variant="outline" className="w-full border-black text-black bg-white">Join as Viewer</Button>
+                          </div>
+                          <div className="p-4 border border-black rounded-lg text-center">
+                            <MessageCircle className="w-8 h-8 mx-auto mb-2 text-black" />
+                            <h4 className="font-medium text-black mb-2">Active Participant</h4>
+                            <p className="text-xs text-gray-600 mb-3">Chat, polls, and Q&A features</p>
+                            <Button variant="outline" className="w-full border-black text-black bg-white">Join Actively</Button>
+                          </div>
+                          <div className="p-4 border border-black rounded-lg text-center">
+                            <Crown className="w-8 h-8 mx-auto mb-2 text-black" />
+                            <h4 className="font-medium text-black mb-2">VIP Guest</h4>
+                            <p className="text-xs text-gray-600 mb-3">Video chat and exclusive access</p>
+                            <Button className="w-full bg-black text-white">Join as VIP ($5)</Button>
+                          </div>
+                        </div>
+                      </CardContent>
+                    </Card>
+                  </TabsContent>
+
+                  {/* Social Features Tab */}
+                  <TabsContent value="social" className="space-y-6">
+                    <div className="grid grid-cols-1 lg:grid-cols-2 gap-6">
+                      {/* Current Participants */}
+                      <Card className="border-2 border-black bg-white">
+                        <CardHeader>
+                          <CardTitle className="text-black">Current Participants (3,247)</CardTitle>
+                        </CardHeader>
+                        <CardContent className="p-4">
+                          <div className="space-y-3">
+                            {[
+                              { name: "Sarah Chen", role: "VIP", status: "Speaking", avatar: "SC" },
+                              { name: "Mike Johnson", role: "Active", status: "Chatting", avatar: "MJ" },
+                              { name: "Emma Watson", role: "Viewer", status: "Watching", avatar: "EW" },
+                              { name: "Alex Kim", role: "VIP", status: "Q&A", avatar: "AK" },
+                              { name: "Lisa Rodriguez", role: "Active", status: "Polling", avatar: "LR" }
+                            ].map((participant, index) => (
+                              <div key={index} className="flex items-center justify-between p-2 bg-gray-50 rounded">
+                                <div className="flex items-center space-x-3">
+                                  <div className="w-8 h-8 bg-black text-white rounded-full flex items-center justify-center text-xs font-bold">
+                                    {participant.avatar}
+                                  </div>
+                                  <div>
+                                    <p className="text-sm font-medium text-black">{participant.name}</p>
+                                    <p className="text-xs text-gray-600">{participant.status}</p>
+                                  </div>
+                                </div>
+                                <Badge variant="outline" className="border-black text-black text-xs">
+                                  {participant.role}
+                                </Badge>
+                              </div>
+                            ))}
+                          </div>
+                          <Button variant="outline" className="w-full mt-4 border-black text-black bg-white">
+                            View All Participants
+                          </Button>
+                        </CardContent>
+                      </Card>
+
+                      {/* Social Features */}
+                      <Card className="border-2 border-black bg-white">
+                        <CardHeader>
+                          <CardTitle className="text-black">Social Features</CardTitle>
+                        </CardHeader>
+                        <CardContent className="p-4 space-y-4">
+                          <div className="space-y-3">
+                            <div className="flex items-center justify-between p-3 border border-black rounded">
+                              <div className="flex items-center space-x-3">
+                                <MessageCircle className="w-5 h-5 text-black" />
+                                <div>
+                                  <p className="font-medium text-black">Live Chat</p>
+                                  <p className="text-xs text-gray-600">Join the conversation</p>
+                                </div>
+                              </div>
+                              <Switch />
+                            </div>
+                            
+                            <div className="flex items-center justify-between p-3 border border-black rounded">
+                              <div className="flex items-center space-x-3">
+                                <BarChart3 className="w-5 h-5 text-black" />
+                                <div>
+                                  <p className="font-medium text-black">Live Polls</p>
+                                  <p className="text-xs text-gray-600">Vote on fashion choices</p>
+                                </div>
+                              </div>
+                              <Switch defaultChecked />
+                            </div>
+                            
+                            <div className="flex items-center justify-between p-3 border border-black rounded">
+                              <div className="flex items-center space-x-3">
+                                <HelpCircle className="w-5 h-5 text-black" />
+                                <div>
+                                  <p className="font-medium text-black">Q&A Sessions</p>
+                                  <p className="text-xs text-gray-600">Ask questions to host</p>
+                                </div>
+                              </div>
+                              <Switch defaultChecked />
+                            </div>
+                            
+                            <div className="flex items-center justify-between p-3 border border-black rounded">
+                              <div className="flex items-center space-x-3">
+                                <Heart className="w-5 h-5 text-black" />
+                                <div>
+                                  <p className="font-medium text-black">Reactions</p>
+                                  <p className="text-xs text-gray-600">Express your feelings</p>
+                                </div>
+                              </div>
+                              <Switch defaultChecked />
+                            </div>
+                            
+                            <div className="flex items-center justify-between p-3 border border-black rounded">
+                              <div className="flex items-center space-x-3">
+                                <Share2 className="w-5 h-5 text-black" />
+                                <div>
+                                  <p className="font-medium text-black">Social Sharing</p>
+                                  <p className="text-xs text-gray-600">Share to social media</p>
+                                </div>
+                              </div>
+                              <Switch />
+                            </div>
+                          </div>
+                        </CardContent>
+                      </Card>
+                    </div>
+                  </TabsContent>
+
+                  {/* Interactive Features Tab */}
+                  <TabsContent value="features" className="space-y-6">
+                    <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+                      {/* Shopping Integration */}
+                      <Card className="border-2 border-black bg-white">
+                        <CardHeader>
+                          <CardTitle className="text-black flex items-center">
+                            <ShoppingBag className="w-5 h-5 mr-2" />
+                            Shop Featured Items
+                          </CardTitle>
+                        </CardHeader>
+                        <CardContent className="p-4">
+                          <div className="space-y-3">
+                            {[
+                              { item: "Designer Blazer", price: "$1,299", brand: "Saint Laurent" },
+                              { item: "Luxury Handbag", price: "$2,850", brand: "Hermès" },
+                              { item: "Statement Earrings", price: "$450", brand: "Chanel" }
+                            ].map((product, index) => (
+                              <div key={index} className="flex items-center justify-between p-2 bg-gray-50 rounded">
+                                <div>
+                                  <p className="text-sm font-medium text-black">{product.item}</p>
+                                  <p className="text-xs text-gray-600">{product.brand}</p>
+                                </div>
+                                <div className="text-right">
+                                  <p className="text-sm font-bold text-black">{product.price}</p>
+                                  <Button size="sm" variant="outline" className="border-black text-black bg-white text-xs">
+                                    Add to Cart
+                                  </Button>
+                                </div>
+                              </div>
+                            ))}
+                          </div>
+                        </CardContent>
+                      </Card>
+
+                      {/* Style Challenges */}
+                      <Card className="border-2 border-black bg-white">
+                        <CardHeader>
+                          <CardTitle className="text-black flex items-center">
+                            <Trophy className="w-5 h-5 mr-2" />
+                            Style Challenges
+                          </CardTitle>
+                        </CardHeader>
+                        <CardContent className="p-4">
+                          <div className="space-y-3">
+                            <div className="p-3 border border-black rounded">
+                              <h4 className="font-medium text-black">Outfit of the Day</h4>
+                              <p className="text-xs text-gray-600 mb-2">Create your best OOTD</p>
+                              <div className="flex items-center justify-between">
+                                <span className="text-xs text-black">Prize: $100 voucher</span>
+                                <Button size="sm" variant="outline" className="border-black text-black bg-white text-xs">
+                                  Join
+                                </Button>
+                              </div>
+                            </div>
+                            
+                            <div className="p-3 border border-black rounded">
+                              <h4 className="font-medium text-black">Color Matching</h4>
+                              <p className="text-xs text-gray-600 mb-2">Match the runway looks</p>
+                              <div className="flex items-center justify-between">
+                                <span className="text-xs text-black">Prize: Designer accessory</span>
+                                <Button size="sm" variant="outline" className="border-black text-black bg-white text-xs">
+                                  Join
+                                </Button>
+                              </div>
+                            </div>
+                          </div>
+                        </CardContent>
+                      </Card>
+
+                      {/* Exclusive Content */}
+                      <Card className="border-2 border-black bg-white">
+                        <CardHeader>
+                          <CardTitle className="text-black flex items-center">
+                            <Lock className="w-5 h-5 mr-2" />
+                            VIP Features
+                          </CardTitle>
+                        </CardHeader>
+                        <CardContent className="p-4">
+                          <div className="space-y-3">
+                            <div className="flex items-center justify-between">
+                              <div className="flex items-center space-x-2">
+                                <Video className="w-4 h-4 text-black" />
+                                <span className="text-sm text-black">HD Video Quality</span>
+                              </div>
+                              <Check className="w-4 h-4 text-green-600" />
+                            </div>
+                            
+                            <div className="flex items-center justify-between">
+                              <div className="flex items-center space-x-2">
+                                <Mic className="w-4 h-4 text-black" />
+                                <span className="text-sm text-black">Voice Questions</span>
+                              </div>
+                              <Crown className="w-4 h-4 text-black" />
+                            </div>
+                            
+                            <div className="flex items-center justify-between">
+                              <div className="flex items-center space-x-2">
+                                <Download className="w-4 h-4 text-black" />
+                                <span className="text-sm text-black">Exclusive Downloads</span>
+                              </div>
+                              <Crown className="w-4 h-4 text-black" />
+                            </div>
+                            
+                            <div className="flex items-center justify-between">
+                              <div className="flex items-center space-x-2">
+                                <MessageCircle className="w-4 h-4 text-black" />
+                                <span className="text-sm text-black">Direct Chat with Host</span>
+                              </div>
+                              <Crown className="w-4 h-4 text-black" />
+                            </div>
+                          </div>
+                          
+                          <Button className="w-full mt-4 bg-black text-white">
+                            Upgrade to VIP ($5)
+                          </Button>
+                        </CardContent>
+                      </Card>
+                    </div>
+                  </TabsContent>
+
+                  {/* Rewards Tab */}
+                  <TabsContent value="rewards" className="space-y-6">
+                    <div className="grid grid-cols-1 lg:grid-cols-2 gap-6">
+                      {/* Available Rewards */}
+                      <Card className="border-2 border-black bg-white">
+                        <CardHeader>
+                          <CardTitle className="text-black">Available Rewards</CardTitle>
+                        </CardHeader>
+                        <CardContent className="p-4">
+                          <div className="space-y-4">
+                            {[
+                              { 
+                                title: "Participation Points", 
+                                description: "Earn 10 points for joining", 
+                                points: "+10",
+                                icon: Star 
+                              },
+                              { 
+                                title: "Engagement Bonus", 
+                                description: "Active chat participation", 
+                                points: "+25",
+                                icon: MessageCircle 
+                              },
+                              { 
+                                title: "Fashion Quiz", 
+                                description: "Correct trend predictions", 
+                                points: "+50",
+                                icon: Brain 
+                              },
+                              { 
+                                title: "VIP Upgrade Reward", 
+                                description: "Exclusive content access", 
+                                points: "+100",
+                                icon: Crown 
+                              }
+                            ].map((reward, index) => (
+                              <div key={index} className="flex items-center justify-between p-3 border border-black rounded">
+                                <div className="flex items-center space-x-3">
+                                  <reward.icon className="w-5 h-5 text-black" />
+                                  <div>
+                                    <p className="font-medium text-black">{reward.title}</p>
+                                    <p className="text-xs text-gray-600">{reward.description}</p>
+                                  </div>
+                                </div>
+                                <div className="text-right">
+                                  <p className="font-bold text-green-600">{reward.points}</p>
+                                  <p className="text-xs text-gray-600">points</p>
+                                </div>
+                              </div>
+                            ))}
+                          </div>
+                        </CardContent>
+                      </Card>
+
+                      {/* Reward Store */}
+                      <Card className="border-2 border-black bg-white">
+                        <CardHeader>
+                          <CardTitle className="text-black">Reward Store</CardTitle>
+                          <p className="text-sm text-gray-600">Your current balance: 1,247 points</p>
+                        </CardHeader>
+                        <CardContent className="p-4">
+                          <div className="space-y-3">
+                            {[
+                              { item: "Fashion Week Tickets", cost: "5,000", available: true },
+                              { item: "$50 Shopping Voucher", cost: "2,500", available: true },
+                              { item: "Designer Consultation", cost: "1,500", available: true },
+                              { item: "Premium Membership", cost: "1,000", available: true },
+                              { item: "Exclusive Style Guide", cost: "500", available: true }
+                            ].map((item, index) => (
+                              <div key={index} className="flex items-center justify-between p-3 bg-gray-50 rounded">
+                                <div>
+                                  <p className="font-medium text-black">{item.item}</p>
+                                  <p className="text-xs text-gray-600">{item.cost} points</p>
+                                </div>
+                                <Button 
+                                  size="sm" 
+                                  variant="outline" 
+                                  className="border-black text-black bg-white text-xs"
+                                  disabled={!item.available}
+                                >
+                                  {item.available ? 'Redeem' : 'Locked'}
+                                </Button>
+                              </div>
+                            ))}
+                          </div>
+                        </CardContent>
+                      </Card>
+                    </div>
+                  </TabsContent>
+
+                  {/* Settings Tab */}
+                  <TabsContent value="settings" className="space-y-6">
+                    <div className="grid grid-cols-1 lg:grid-cols-2 gap-6">
+                      {/* Privacy Settings */}
+                      <Card className="border-2 border-black bg-white">
+                        <CardHeader>
+                          <CardTitle className="text-black">Privacy & Visibility</CardTitle>
+                        </CardHeader>
+                        <CardContent className="p-4 space-y-4">
+                          <div className="flex items-center justify-between">
+                            <div>
+                              <p className="font-medium text-black">Show Profile in Participant List</p>
+                              <p className="text-xs text-gray-600">Others can see your profile</p>
+                            </div>
+                            <Switch defaultChecked />
+                          </div>
+                          
+                          <div className="flex items-center justify-between">
+                            <div>
+                              <p className="font-medium text-black">Allow Direct Messages</p>
+                              <p className="text-xs text-gray-600">Receive messages from other participants</p>
+                            </div>
+                            <Switch />
+                          </div>
+                          
+                          <div className="flex items-center justify-between">
+                            <div>
+                              <p className="font-medium text-black">Share Activity Status</p>
+                              <p className="text-xs text-gray-600">Show when you're active in chat</p>
+                            </div>
+                            <Switch defaultChecked />
+                          </div>
+                          
+                          <div className="flex items-center justify-between">
+                            <div>
+                              <p className="font-medium text-black">Anonymous Mode</p>
+                              <p className="text-xs text-gray-600">Join without showing identity</p>
+                            </div>
+                            <Switch />
+                          </div>
+                        </CardContent>
+                      </Card>
+
+                      {/* Notification Settings */}
+                      <Card className="border-2 border-black bg-white">
+                        <CardHeader>
+                          <CardTitle className="text-black">Notifications</CardTitle>
+                        </CardHeader>
+                        <CardContent className="p-4 space-y-4">
+                          <div className="flex items-center justify-between">
+                            <div>
+                              <p className="font-medium text-black">Chat Mentions</p>
+                              <p className="text-xs text-gray-600">When someone mentions you</p>
+                            </div>
+                            <Switch defaultChecked />
+                          </div>
+                          
+                          <div className="flex items-center justify-between">
+                            <div>
+                              <p className="font-medium text-black">Host Announcements</p>
+                              <p className="text-xs text-gray-600">Important updates from host</p>
+                            </div>
+                            <Switch defaultChecked />
+                          </div>
+                          
+                          <div className="flex items-center justify-between">
+                            <div>
+                              <p className="font-medium text-black">Poll Notifications</p>
+                              <p className="text-xs text-gray-600">New polls and voting reminders</p>
+                            </div>
+                            <Switch />
+                          </div>
+                          
+                          <div className="flex items-center justify-between">
+                            <div>
+                              <p className="font-medium text-black">Reward Alerts</p>
+                              <p className="text-xs text-gray-600">When you earn points or rewards</p>
+                            </div>
+                            <Switch defaultChecked />
+                          </div>
+                        </CardContent>
+                      </Card>
+
+                      {/* Quality Settings */}
+                      <Card className="border-2 border-black bg-white">
+                        <CardHeader>
+                          <CardTitle className="text-black">Video & Audio Quality</CardTitle>
+                        </CardHeader>
+                        <CardContent className="p-4 space-y-4">
+                          <div>
+                            <Label className="text-black">Video Quality</Label>
+                            <select className="w-full mt-1 p-2 border border-black rounded bg-white text-black">
+                              <option>Auto (Recommended)</option>
+                              <option>1080p HD</option>
+                              <option>720p</option>
+                              <option>480p</option>
+                            </select>
+                          </div>
+                          
+                          <div>
+                            <Label className="text-black">Audio Quality</Label>
+                            <select className="w-full mt-1 p-2 border border-black rounded bg-white text-black">
+                              <option>High Quality</option>
+                              <option>Standard</option>
+                              <option>Low Bandwidth</option>
+                            </select>
+                          </div>
+                          
+                          <div className="flex items-center justify-between">
+                            <div>
+                              <p className="font-medium text-black">Auto-adjust for Connection</p>
+                              <p className="text-xs text-gray-600">Optimize based on internet speed</p>
+                            </div>
+                            <Switch defaultChecked />
+                          </div>
+                        </CardContent>
+                      </Card>
+
+                      {/* Chat Settings */}
+                      <Card className="border-2 border-black bg-white">
+                        <CardHeader>
+                          <CardTitle className="text-black">Chat Preferences</CardTitle>
+                        </CardHeader>
+                        <CardContent className="p-4 space-y-4">
+                          <div>
+                            <Label className="text-black">Chat Font Size</Label>
+                            <select className="w-full mt-1 p-2 border border-black rounded bg-white text-black">
+                              <option>Small</option>
+                              <option>Medium</option>
+                              <option>Large</option>
+                            </select>
+                          </div>
+                          
+                          <div className="flex items-center justify-between">
+                            <div>
+                              <p className="font-medium text-black">Auto-scroll Chat</p>
+                              <p className="text-xs text-gray-600">Follow new messages automatically</p>
+                            </div>
+                            <Switch defaultChecked />
+                          </div>
+                          
+                          <div className="flex items-center justify-between">
+                            <div>
+                              <p className="font-medium text-black">Sound Effects</p>
+                              <p className="text-xs text-gray-600">Chat sounds and notifications</p>
+                            </div>
+                            <Switch />
+                          </div>
+                          
+                          <div className="flex items-center justify-between">
+                            <div>
+                              <p className="font-medium text-black">Filter Inappropriate Content</p>
+                              <p className="text-xs text-gray-600">Hide offensive messages</p>
+                            </div>
+                            <Switch defaultChecked />
+                          </div>
+                        </CardContent>
+                      </Card>
+                    </div>
+                  </TabsContent>
+                </Tabs>
+
+                {/* Join Action Bar */}
+                <div className="border-t border-black pt-6">
+                  <div className="flex items-center justify-between">
+                    <div className="flex items-center space-x-4">
+                      <div className="text-sm text-black">
+                        <span className="font-medium">Ready to join?</span>
+                        <span className="ml-2 text-gray-600">3,247 people watching live</span>
+                      </div>
+                    </div>
+                    
+                    <div className="flex items-center space-x-3">
+                      <Button 
+                        variant="outline" 
+                        className="border-black text-black bg-white"
+                        onClick={() => setShowJoinModal(false)}
+                      >
+                        Cancel
+                      </Button>
+                      <Button className="bg-black text-white">
+                        <Users className="w-4 h-4 mr-2" />
+                        Join Watch Party
+                      </Button>
+                    </div>
+                  </div>
+                </div>
+              </div>
             </DialogContent>
           </Dialog>
         </div>
