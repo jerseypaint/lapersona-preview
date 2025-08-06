@@ -86,7 +86,20 @@ const mockPanels: LivePanel[] = [
 export default function LivePanels() {
   const [showCreateModal, setShowCreateModal] = useState(false);
   const [showJoinModal, setShowJoinModal] = useState(false);
+  const [showRegisterModal, setShowRegisterModal] = useState(false);
   const [selectedPanel, setSelectedPanel] = useState<LivePanel | null>(null);
+  const [registeredPanels, setRegisteredPanels] = useState<string[]>([]);
+  const [registrationData, setRegistrationData] = useState({
+    firstName: '',
+    lastName: '',
+    email: '',
+    company: '',
+    jobTitle: '',
+    interests: '',
+    questions: '',
+    notifications: true,
+    recordingAccess: true
+  });
   const [isJoined, setIsJoined] = useState(false);
   const [isMuted, setIsMuted] = useState(false);
   const [isCameraOff, setIsCameraOff] = useState(true);
@@ -186,6 +199,35 @@ export default function LivePanels() {
       setChatMessages([...chatMessages, newMessage]);
       setChatMessage('');
     }
+  };
+
+  const handleRegisterForPanel = (panel: LivePanel) => {
+    setSelectedPanel(panel);
+    setShowRegisterModal(true);
+  };
+
+  const handleCompleteRegistration = () => {
+    if (selectedPanel && registrationData.firstName && registrationData.lastName && registrationData.email) {
+      setRegisteredPanels([...registeredPanels, selectedPanel.id]);
+      setShowRegisterModal(false);
+      // Reset form
+      setRegistrationData({
+        firstName: '',
+        lastName: '',
+        email: '',
+        company: '',
+        jobTitle: '',
+        interests: '',
+        questions: '',
+        notifications: true,
+        recordingAccess: true
+      });
+      setSelectedPanel(null);
+    }
+  };
+
+  const isRegisteredForPanel = (panelId: string) => {
+    return registeredPanels.includes(panelId);
   };
 
   return (
@@ -354,10 +396,24 @@ export default function LivePanels() {
                   </div>
 
                   <div className="flex items-center gap-2">
-                    <Button className="flex-1">
-                      Register
+                    <Button 
+                      className={`flex-1 ${isRegisteredForPanel(panel.id) ? 'bg-green-600 text-white' : 'bg-black text-white'} border-2 border-black`}
+                      onClick={() => handleRegisterForPanel(panel)}
+                      disabled={isRegisteredForPanel(panel.id)}
+                    >
+                      {isRegisteredForPanel(panel.id) ? (
+                        <>
+                          <UserCheck className="h-4 w-4 mr-2" />
+                          Registered
+                        </>
+                      ) : (
+                        <>
+                          <UserPlus className="h-4 w-4 mr-2" />
+                          Register
+                        </>
+                      )}
                     </Button>
-                    <Button variant="outline" size="sm">
+                    <Button variant="outline" size="sm" className="border-2 border-black text-black">
                       <Share2 className="h-4 w-4" />
                     </Button>
                   </div>
@@ -640,6 +696,238 @@ export default function LivePanels() {
                     </div>
                   )}
                 </div>
+              </div>
+            </div>
+          )}
+        </DialogContent>
+      </Dialog>
+
+      {/* Panel Registration Modal */}
+      <Dialog open={showRegisterModal} onOpenChange={setShowRegisterModal}>
+        <DialogContent className="max-w-4xl bg-white border-2 border-black">
+          <DialogHeader>
+            <DialogTitle className="text-2xl font-bold text-black flex items-center">
+              <UserPlus className="h-6 w-6 mr-3" />
+              Register for Panel
+            </DialogTitle>
+          </DialogHeader>
+          
+          {selectedPanel && (
+            <div className="space-y-6">
+              {/* Panel Summary */}
+              <Card className="border-2 border-black bg-gray-50">
+                <CardContent className="p-4">
+                  <div className="flex items-start space-x-4">
+                    <div className="w-16 h-16 bg-black rounded-lg flex items-center justify-center">
+                      <Video className="h-8 w-8 text-white" />
+                    </div>
+                    <div className="flex-1">
+                      <h3 className="text-xl font-bold text-black mb-2">{selectedPanel.title}</h3>
+                      <p className="text-gray-600 mb-2">{selectedPanel.description}</p>
+                      <div className="grid grid-cols-3 gap-4 text-sm">
+                        <div>
+                          <span className="font-medium text-black">Host:</span>
+                          <p className="text-gray-600">{selectedPanel.host}</p>
+                        </div>
+                        <div>
+                          <span className="font-medium text-black">Date:</span>
+                          <p className="text-gray-600">{formatDate(selectedPanel.scheduledDate)}</p>
+                        </div>
+                        <div>
+                          <span className="font-medium text-black">Duration:</span>
+                          <p className="text-gray-600">{selectedPanel.duration} minutes</p>
+                        </div>
+                      </div>
+                      <div className="mt-3">
+                        <span className="font-medium text-black">Featured Speakers:</span>
+                        <div className="flex flex-wrap gap-1 mt-1">
+                          {selectedPanel.speakers.map((speaker) => (
+                            <Badge key={speaker} className="bg-gray-200 text-black">
+                              {speaker}
+                            </Badge>
+                          ))}
+                        </div>
+                      </div>
+                    </div>
+                  </div>
+                </CardContent>
+              </Card>
+
+              {/* Registration Form */}
+              <div className="grid grid-cols-2 gap-6">
+                {/* Personal Information */}
+                <Card className="border-2 border-black">
+                  <CardHeader>
+                    <CardTitle className="text-black">Personal Information</CardTitle>
+                  </CardHeader>
+                  <CardContent className="space-y-4">
+                    <div className="grid grid-cols-2 gap-4">
+                      <div>
+                        <Label className="text-black font-medium">First Name *</Label>
+                        <Input
+                          value={registrationData.firstName}
+                          onChange={(e) => setRegistrationData({...registrationData, firstName: e.target.value})}
+                          placeholder="Enter first name"
+                          className="border-2 border-gray-300"
+                        />
+                      </div>
+                      <div>
+                        <Label className="text-black font-medium">Last Name *</Label>
+                        <Input
+                          value={registrationData.lastName}
+                          onChange={(e) => setRegistrationData({...registrationData, lastName: e.target.value})}
+                          placeholder="Enter last name"
+                          className="border-2 border-gray-300"
+                        />
+                      </div>
+                    </div>
+                    
+                    <div>
+                      <Label className="text-black font-medium">Email Address *</Label>
+                      <Input
+                        type="email"
+                        value={registrationData.email}
+                        onChange={(e) => setRegistrationData({...registrationData, email: e.target.value})}
+                        placeholder="Enter email address"
+                        className="border-2 border-gray-300"
+                      />
+                    </div>
+
+                    <div>
+                      <Label className="text-black font-medium">Company/Organization</Label>
+                      <Input
+                        value={registrationData.company}
+                        onChange={(e) => setRegistrationData({...registrationData, company: e.target.value})}
+                        placeholder="Enter company name"
+                        className="border-2 border-gray-300"
+                      />
+                    </div>
+
+                    <div>
+                      <Label className="text-black font-medium">Job Title</Label>
+                      <Input
+                        value={registrationData.jobTitle}
+                        onChange={(e) => setRegistrationData({...registrationData, jobTitle: e.target.value})}
+                        placeholder="Enter job title"
+                        className="border-2 border-gray-300"
+                      />
+                    </div>
+                  </CardContent>
+                </Card>
+
+                {/* Engagement & Preferences */}
+                <Card className="border-2 border-black">
+                  <CardHeader>
+                    <CardTitle className="text-black">Engagement & Preferences</CardTitle>
+                  </CardHeader>
+                  <CardContent className="space-y-4">
+                    <div>
+                      <Label className="text-black font-medium">Areas of Interest</Label>
+                      <Textarea
+                        value={registrationData.interests}
+                        onChange={(e) => setRegistrationData({...registrationData, interests: e.target.value})}
+                        placeholder="What aspects of this panel are you most interested in?"
+                        rows={3}
+                        className="border-2 border-gray-300"
+                      />
+                    </div>
+
+                    <div>
+                      <Label className="text-black font-medium">Questions for Speakers</Label>
+                      <Textarea
+                        value={registrationData.questions}
+                        onChange={(e) => setRegistrationData({...registrationData, questions: e.target.value})}
+                        placeholder="Any specific questions you'd like to ask during the Q&A?"
+                        rows={3}
+                        className="border-2 border-gray-300"
+                      />
+                    </div>
+
+                    <div className="space-y-3">
+                      <div className="flex items-center space-x-3">
+                        <input
+                          type="checkbox"
+                          id="notifications"
+                          checked={registrationData.notifications}
+                          onChange={(e) => setRegistrationData({...registrationData, notifications: e.target.checked})}
+                          className="w-4 h-4"
+                        />
+                        <label htmlFor="notifications" className="text-black">
+                          Send me email reminders and updates about this panel
+                        </label>
+                      </div>
+                      
+                      <div className="flex items-center space-x-3">
+                        <input
+                          type="checkbox"
+                          id="recordingAccess"
+                          checked={registrationData.recordingAccess}
+                          onChange={(e) => setRegistrationData({...registrationData, recordingAccess: e.target.checked})}
+                          className="w-4 h-4"
+                        />
+                        <label htmlFor="recordingAccess" className="text-black">
+                          I would like access to the panel recording
+                        </label>
+                      </div>
+                    </div>
+
+                    {/* Registration Benefits */}
+                    <div className="mt-6 p-4 bg-blue-50 border border-blue-200 rounded-lg">
+                      <h4 className="font-medium text-black mb-2">Registration Benefits:</h4>
+                      <ul className="text-sm text-gray-700 space-y-1">
+                        <li>• Live access to panel discussion and Q&A</li>
+                        <li>• Networking opportunities with other attendees</li>
+                        <li>• Access to exclusive resources and materials</li>
+                        <li>• Recording access for 30 days after the event</li>
+                        <li>• Certificate of attendance</li>
+                      </ul>
+                    </div>
+                  </CardContent>
+                </Card>
+              </div>
+
+              {/* Registration Summary */}
+              <Card className="border-2 border-black bg-gray-50">
+                <CardContent className="p-4">
+                  <div className="flex items-center justify-between">
+                    <div>
+                      <h4 className="font-bold text-black">Registration Summary</h4>
+                      <div className="grid grid-cols-2 gap-4 mt-2 text-sm">
+                        <div>
+                          <span className="text-gray-600">Current registrations:</span>
+                          <span className="font-medium text-black ml-2">{selectedPanel.participants}/{selectedPanel.maxParticipants}</span>
+                        </div>
+                        <div>
+                          <span className="text-gray-600">Spaces remaining:</span>
+                          <span className="font-medium text-black ml-2">{selectedPanel.maxParticipants - selectedPanel.participants}</span>
+                        </div>
+                      </div>
+                    </div>
+                    <div className="text-center">
+                      <div className="text-2xl font-bold text-green-600">FREE</div>
+                      <div className="text-sm text-gray-600">Registration</div>
+                    </div>
+                  </div>
+                </CardContent>
+              </Card>
+
+              {/* Action Buttons */}
+              <div className="flex space-x-4">
+                <Button 
+                  variant="outline" 
+                  onClick={() => setShowRegisterModal(false)}
+                  className="flex-1 border-2 border-black text-black"
+                >
+                  Cancel
+                </Button>
+                <Button 
+                  onClick={handleCompleteRegistration}
+                  className="flex-1 bg-black text-white"
+                  disabled={!registrationData.firstName || !registrationData.lastName || !registrationData.email}
+                >
+                  <UserCheck className="h-5 w-5 mr-2" />
+                  Complete Registration
+                </Button>
               </div>
             </div>
           )}
