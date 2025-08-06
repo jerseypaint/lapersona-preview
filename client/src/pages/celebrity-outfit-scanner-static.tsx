@@ -172,6 +172,10 @@ export default function INeedIt() {
   const [saveWishlistTab, setSaveWishlistTab] = useState('overview');
   const [showUpdatePreferencesModal, setShowUpdatePreferencesModal] = useState(false);
   const [updatePreferencesTab, setUpdatePreferencesTab] = useState('overview');
+  const [showViewDetailsModal, setShowViewDetailsModal] = useState(false);
+  const [viewDetailsTab, setViewDetailsTab] = useState('overview');
+  const [selectedTrendingItem, setSelectedTrendingItem] = useState<any>(null);
+  const [selectedTrendItem, setSelectedTrendItem] = useState(null);
 
   const { data: outfits, isLoading } = useQuery({
     queryKey: ['/api/celebrity-outfits/search'],
@@ -1061,7 +1065,13 @@ export default function INeedIt() {
                         </div>
                       </div>
                       
-                      <Button className="w-full bg-black text-white hover:bg-gray-800 rounded-none py-2 font-medium tracking-wider uppercase text-xs">
+                      <Button 
+                        className="w-full bg-black text-white rounded-none py-2 font-medium tracking-wider uppercase text-xs"
+                        onClick={() => {
+                          setSelectedTrendingItem(item);
+                          setShowViewDetailsModal(true);
+                        }}
+                      >
                         View Details
                       </Button>
                     </CardContent>
@@ -20178,6 +20188,714 @@ export default function INeedIt() {
                       <Button className="bg-white text-black border border-gray-300 px-6 py-2">
                         <File className="w-4 h-4 mr-2" />
                         Export Settings
+                      </Button>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        )}
+
+        {/* Comprehensive View Details Modal - Advanced Fashion Item Analysis Hub */}
+        {showViewDetailsModal && (
+          <div className="fixed inset-0 z-50 bg-black/50 flex items-center justify-center p-4">
+            <div className="bg-white max-w-6xl w-full max-h-[90vh] overflow-y-auto border border-gray-300">
+              <div className="border-b border-gray-200 p-4">
+                <div className="flex items-center justify-between">
+                  <div className="flex items-center space-x-3">
+                    <div className="w-8 h-8 bg-black flex items-center justify-center">
+                      <Eye className="w-5 h-5 text-white" />
+                    </div>
+                    <div>
+                      <h2 className="text-xl font-medium text-black">Fashion Item Analysis Hub</h2>
+                      <p className="text-sm text-gray-600">Comprehensive details for {selectedTrendingItem?.item?.brand} {selectedTrendingItem?.item?.type}</p>
+                    </div>
+                  </div>
+                  <button 
+                    onClick={() => setShowViewDetailsModal(false)}
+                    className="text-gray-500 hover:text-black p-2"
+                  >
+                    ×
+                  </button>
+                </div>
+              </div>
+
+              <div className="flex">
+                {/* Navigation Tabs */}
+                <div className="w-64 border-r border-gray-200 bg-gray-50">
+                  <div className="p-4 space-y-2">
+                    <button
+                      onClick={() => setViewDetailsTab('overview')}
+                      className={`w-full text-left px-3 py-2 text-sm border border-gray-300 ${
+                        viewDetailsTab === 'overview' ? 'bg-black text-white' : 'bg-white text-black'
+                      }`}
+                    >
+                      <Eye className="w-4 h-4 inline mr-2" />
+                      Item Overview
+                    </button>
+                    <button
+                      onClick={() => setViewDetailsTab('analytics')}
+                      className={`w-full text-left px-3 py-2 text-sm border border-gray-300 ${
+                        viewDetailsTab === 'analytics' ? 'bg-black text-white' : 'bg-white text-black'
+                      }`}
+                    >
+                      <BarChart className="w-4 h-4 inline mr-2" />
+                      Trend Analytics
+                    </button>
+                    <button
+                      onClick={() => setViewDetailsTab('celebrity')}
+                      className={`w-full text-left px-3 py-2 text-sm border border-gray-300 ${
+                        viewDetailsTab === 'celebrity' ? 'bg-black text-white' : 'bg-white text-black'
+                      }`}
+                    >
+                      <Star className="w-4 h-4 inline mr-2" />
+                      Celebrity Analysis
+                    </button>
+                    <button
+                      onClick={() => setViewDetailsTab('shopping')}
+                      className={`w-full text-left px-3 py-2 text-sm border border-gray-300 ${
+                        viewDetailsTab === 'shopping' ? 'bg-black text-white' : 'bg-white text-black'
+                      }`}
+                    >
+                      <ShoppingCart className="w-4 h-4 inline mr-2" />
+                      Shopping Options
+                    </button>
+                    <button
+                      onClick={() => setViewDetailsTab('marketplace')}
+                      className={`w-full text-left px-3 py-2 text-sm border border-gray-300 ${
+                        viewDetailsTab === 'marketplace' ? 'bg-black text-white' : 'bg-white text-black'
+                      }`}
+                    >
+                      <Store className="w-4 h-4 inline mr-2" />
+                      Market Intelligence
+                    </button>
+                    <button
+                      onClick={() => setViewDetailsTab('ai')}
+                      className={`w-full text-left px-3 py-2 text-sm border border-gray-300 ${
+                        viewDetailsTab === 'ai' ? 'bg-black text-white' : 'bg-white text-black'
+                      }`}
+                    >
+                      <Bot className="w-4 h-4 inline mr-2" />
+                      AI Predictions
+                    </button>
+                  </div>
+                </div>
+
+                {/* Main Content */}
+                <div className="flex-1 p-6">
+                  {viewDetailsTab === 'overview' && (
+                    <div className="space-y-6">
+                      <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
+                        {/* Item Details */}
+                        <div className="border border-gray-300 p-6">
+                          <h3 className="text-lg font-medium text-black mb-4">Item Details</h3>
+                          <div className="space-y-4">
+                            <div className="flex justify-between">
+                              <span className="text-gray-600">Brand:</span>
+                              <span className="text-black font-medium">{selectedTrendingItem?.item?.brand}</span>
+                            </div>
+                            <div className="flex justify-between">
+                              <span className="text-gray-600">Type:</span>
+                              <span className="text-black font-medium">{selectedTrendingItem?.item?.type}</span>
+                            </div>
+                            <div className="flex justify-between">
+                              <span className="text-gray-600">Popularity Score:</span>
+                              <span className="text-black font-medium">{selectedTrendingItem?.popularity}%</span>
+                            </div>
+                            <div className="flex justify-between">
+                              <span className="text-gray-600">Price Range:</span>
+                              <span className="text-black font-medium">$2,800 - $4,200</span>
+                            </div>
+                            <div className="flex justify-between">
+                              <span className="text-gray-600">Availability:</span>
+                              <span className="text-green-600 font-medium">In Stock</span>
+                            </div>
+                            <div className="flex justify-between">
+                              <span className="text-gray-600">Luxury Tier:</span>
+                              <span className="text-black font-medium">Ultra-Premium</span>
+                            </div>
+                          </div>
+                        </div>
+
+                        {/* Worn By Celebrities */}
+                        <div className="border border-gray-300 p-6">
+                          <h3 className="text-lg font-medium text-black mb-4">Celebrity Sightings</h3>
+                          <div className="space-y-3">
+                            {selectedTrendingItem?.wornBy?.map((celebrity, index) => (
+                              <div key={index} className="flex items-center justify-between p-3 bg-gray-50 border border-gray-200">
+                                <div className="flex items-center space-x-3">
+                                  <div className="w-10 h-10 bg-black flex items-center justify-center">
+                                    <span className="text-white text-xs font-medium">{celebrity.slice(0, 2).toUpperCase()}</span>
+                                  </div>
+                                  <div>
+                                    <p className="text-black font-medium text-sm">{celebrity}</p>
+                                    <p className="text-gray-600 text-xs">{Math.floor(Math.random() * 30) + 1} days ago</p>
+                                  </div>
+                                </div>
+                                <div className="text-right">
+                                  <p className="text-black font-medium text-sm">{Math.floor(Math.random() * 50) + 20} mentions</p>
+                                  <p className="text-gray-500 text-xs">Social impact</p>
+                                </div>
+                              </div>
+                            ))}
+                          </div>
+                        </div>
+                      </div>
+
+                      {/* Recent Activity */}
+                      <div className="border border-gray-300 p-6">
+                        <h3 className="text-lg font-medium text-black mb-4">Recent Activity Timeline</h3>
+                        <div className="space-y-4">
+                          <div className="flex items-center space-x-4 p-3 bg-blue-50 border border-blue-200">
+                            <div className="w-3 h-3 bg-blue-500 rounded-full"></div>
+                            <div className="flex-1">
+                              <p className="text-black font-medium text-sm">Featured in Vogue Magazine</p>
+                              <p className="text-gray-600 text-xs">2 hours ago</p>
+                            </div>
+                            <span className="text-blue-600 text-xs font-medium">+847 searches</span>
+                          </div>
+                          <div className="flex items-center space-x-4 p-3 bg-green-50 border border-green-200">
+                            <div className="w-3 h-3 bg-green-500 rounded-full"></div>
+                            <div className="flex-1">
+                              <p className="text-black font-medium text-sm">Spotted on Kim Kardashian</p>
+                              <p className="text-gray-600 text-xs">6 hours ago</p>
+                            </div>
+                            <span className="text-green-600 text-xs font-medium">+1,294 purchases</span>
+                          </div>
+                          <div className="flex items-center space-x-4 p-3 bg-purple-50 border border-purple-200">
+                            <div className="w-3 h-3 bg-purple-500 rounded-full"></div>
+                            <div className="flex-1">
+                              <p className="text-black font-medium text-sm">Trend Alert: Rising Popularity</p>
+                              <p className="text-gray-600 text-xs">1 day ago</p>
+                            </div>
+                            <span className="text-purple-600 text-xs font-medium">+2,847 views</span>
+                          </div>
+                        </div>
+                      </div>
+                    </div>
+                  )}
+
+                  {viewDetailsTab === 'analytics' && (
+                    <div className="space-y-6">
+                      {/* Trend Analytics Cards */}
+                      <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
+                        <div className="border border-gray-300 p-6 text-center">
+                          <div className="text-3xl font-light text-black mb-2">847%</div>
+                          <div className="text-sm text-gray-600">Popularity Increase</div>
+                          <div className="text-xs text-gray-500 mt-1">Last 30 days</div>
+                        </div>
+                        <div className="border border-gray-300 p-6 text-center">
+                          <div className="text-3xl font-light text-black mb-2">14,739</div>
+                          <div className="text-sm text-gray-600">Total Searches</div>
+                          <div className="text-xs text-gray-500 mt-1">This month</div>
+                        </div>
+                        <div className="border border-gray-300 p-6 text-center">
+                          <div className="text-3xl font-light text-black mb-2">$2.4M</div>
+                          <div className="text-sm text-gray-600">Sales Generated</div>
+                          <div className="text-xs text-gray-500 mt-1">Revenue tracked</div>
+                        </div>
+                      </div>
+
+                      {/* Performance Metrics */}
+                      <div className="border border-gray-300 p-6">
+                        <h3 className="text-lg font-medium text-black mb-4">Performance Metrics</h3>
+                        <div className="space-y-4">
+                          <div>
+                            <div className="flex justify-between mb-2">
+                              <span className="text-gray-600">Social Media Mentions</span>
+                              <span className="text-black font-medium">94%</span>
+                            </div>
+                            <div className="w-full bg-gray-200 h-2">
+                              <div className="bg-blue-500 h-2" style={{width: '94%'}}></div>
+                            </div>
+                          </div>
+                          <div>
+                            <div className="flex justify-between mb-2">
+                              <span className="text-gray-600">Purchase Intent</span>
+                              <span className="text-black font-medium">87%</span>
+                            </div>
+                            <div className="w-full bg-gray-200 h-2">
+                              <div className="bg-green-500 h-2" style={{width: '87%'}}></div>
+                            </div>
+                          </div>
+                          <div>
+                            <div className="flex justify-between mb-2">
+                              <span className="text-gray-600">Brand Loyalty</span>
+                              <span className="text-black font-medium">76%</span>
+                            </div>
+                            <div className="w-full bg-gray-200 h-2">
+                              <div className="bg-purple-500 h-2" style={{width: '76%'}}></div>
+                            </div>
+                          </div>
+                          <div>
+                            <div className="flex justify-between mb-2">
+                              <span className="text-gray-600">Market Dominance</span>
+                              <span className="text-black font-medium">89%</span>
+                            </div>
+                            <div className="w-full bg-gray-200 h-2">
+                              <div className="bg-orange-500 h-2" style={{width: '89%'}}></div>
+                            </div>
+                          </div>
+                        </div>
+                      </div>
+
+                      {/* Trend Comparison */}
+                      <div className="border border-gray-300 p-6">
+                        <h3 className="text-lg font-medium text-black mb-4">Competitive Analysis</h3>
+                        <div className="space-y-4">
+                          <div className="flex items-center justify-between p-3 bg-gray-50 border border-gray-200">
+                            <div className="flex items-center space-x-3">
+                              <span className="text-sm font-medium text-gray-500">#1</span>
+                              <span className="font-medium text-black">{selectedTrendingItem?.item?.brand} {selectedTrendingItem?.item?.type}</span>
+                            </div>
+                            <div className="text-sm text-green-600 font-medium">+847%</div>
+                          </div>
+                          <div className="flex items-center justify-between p-3 bg-gray-50 border border-gray-200">
+                            <div className="flex items-center space-x-3">
+                              <span className="text-sm font-medium text-gray-500">#2</span>
+                              <span className="font-medium text-black">Chanel Classic Flap</span>
+                            </div>
+                            <div className="text-sm text-blue-600 font-medium">+623%</div>
+                          </div>
+                          <div className="flex items-center justify-between p-3 bg-gray-50 border border-gray-200">
+                            <div className="flex items-center space-x-3">
+                              <span className="text-sm font-medium text-gray-500">#3</span>
+                              <span className="font-medium text-black">Louis Vuitton Neverfull</span>
+                            </div>
+                            <div className="text-sm text-orange-600 font-medium">+456%</div>
+                          </div>
+                        </div>
+                      </div>
+                    </div>
+                  )}
+
+                  {viewDetailsTab === 'celebrity' && (
+                    <div className="space-y-6">
+                      {/* Celebrity Impact Analysis */}
+                      <div className="border border-gray-300 p-6">
+                        <h3 className="text-lg font-medium text-black mb-4">Celebrity Impact Analysis</h3>
+                        <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
+                          {selectedTrendingItem?.wornBy?.map((celebrity, index) => (
+                            <div key={index} className="border border-gray-200 p-4">
+                              <div className="flex items-center space-x-3 mb-4">
+                                <div className="w-12 h-12 bg-black flex items-center justify-center">
+                                  <span className="text-white text-sm font-medium">{celebrity.slice(0, 2).toUpperCase()}</span>
+                                </div>
+                                <div>
+                                  <h4 className="font-medium text-black">{celebrity}</h4>
+                                  <p className="text-sm text-gray-600">Fashion Icon</p>
+                                </div>
+                              </div>
+                              <div className="space-y-3">
+                                <div className="flex justify-between">
+                                  <span className="text-gray-600">Social Reach:</span>
+                                  <span className="text-black font-medium">{Math.floor(Math.random() * 200) + 50}M followers</span>
+                                </div>
+                                <div className="flex justify-between">
+                                  <span className="text-gray-600">Fashion Influence:</span>
+                                  <span className="text-green-600 font-medium">{Math.floor(Math.random() * 20) + 80}%</span>
+                                </div>
+                                <div className="flex justify-between">
+                                  <span className="text-gray-600">Purchase Impact:</span>
+                                  <span className="text-purple-600 font-medium">+{Math.floor(Math.random() * 1000) + 500} sales</span>
+                                </div>
+                                <div className="flex justify-between">
+                                  <span className="text-gray-600">Brand Value:</span>
+                                  <span className="text-black font-medium">${Math.floor(Math.random() * 10) + 5}M</span>
+                                </div>
+                              </div>
+                            </div>
+                          ))}
+                        </div>
+                      </div>
+
+                      {/* Celebrity Trend Timeline */}
+                      <div className="border border-gray-300 p-6">
+                        <h3 className="text-lg font-medium text-black mb-4">Celebrity Trend Timeline</h3>
+                        <div className="space-y-4">
+                          <div className="flex items-center space-x-4 p-4 bg-gradient-to-r from-purple-50 to-pink-50 border border-purple-200">
+                            <div className="w-4 h-4 bg-purple-500 rounded-full"></div>
+                            <div className="flex-1">
+                              <p className="text-black font-medium">Kim Kardashian spotted wearing this item</p>
+                              <p className="text-gray-600 text-sm">Red carpet event at Met Gala</p>
+                              <p className="text-xs text-gray-500">6 hours ago</p>
+                            </div>
+                            <div className="text-right">
+                              <p className="text-purple-600 font-medium">+2,847 searches</p>
+                              <p className="text-xs text-gray-500">Immediate impact</p>
+                            </div>
+                          </div>
+                          <div className="flex items-center space-x-4 p-4 bg-gradient-to-r from-blue-50 to-cyan-50 border border-blue-200">
+                            <div className="w-4 h-4 bg-blue-500 rounded-full"></div>
+                            <div className="flex-1">
+                              <p className="text-black font-medium">Featured in Vogue Instagram</p>
+                              <p className="text-gray-600 text-sm">Style breakdown post</p>
+                              <p className="text-xs text-gray-500">1 day ago</p>
+                            </div>
+                            <div className="text-right">
+                              <p className="text-blue-600 font-medium">+1,234 likes</p>
+                              <p className="text-xs text-gray-500">High engagement</p>
+                            </div>
+                          </div>
+                          <div className="flex items-center space-x-4 p-4 bg-gradient-to-r from-green-50 to-emerald-50 border border-green-200">
+                            <div className="w-4 h-4 bg-green-500 rounded-full"></div>
+                            <div className="flex-1">
+                              <p className="text-black font-medium">TikTok trend started</p>
+                              <p className="text-gray-600 text-sm">#GetTheLook challenge</p>
+                              <p className="text-xs text-gray-500">3 days ago</p>
+                            </div>
+                            <div className="text-right">
+                              <p className="text-green-600 font-medium">847K views</p>
+                              <p className="text-xs text-gray-500">Viral content</p>
+                            </div>
+                          </div>
+                        </div>
+                      </div>
+                    </div>
+                  )}
+
+                  {viewDetailsTab === 'shopping' && (
+                    <div className="space-y-6">
+                      {/* Shopping Options */}
+                      <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
+                        <div className="border border-gray-300 p-6">
+                          <h3 className="text-lg font-medium text-black mb-4">Official Retailers</h3>
+                          <div className="space-y-3">
+                            <div className="flex items-center justify-between p-3 bg-gray-50 border border-gray-200">
+                              <div>
+                                <p className="text-black font-medium">Hermès Official Store</p>
+                                <p className="text-sm text-gray-600">Authentic guarantee</p>
+                              </div>
+                              <div className="text-right">
+                                <p className="text-black font-medium">$4,200</p>
+                                <Button size="sm" className="bg-black text-white text-xs mt-1">Buy Now</Button>
+                              </div>
+                            </div>
+                            <div className="flex items-center justify-between p-3 bg-gray-50 border border-gray-200">
+                              <div>
+                                <p className="text-black font-medium">Net-A-Porter</p>
+                                <p className="text-sm text-gray-600">Free shipping</p>
+                              </div>
+                              <div className="text-right">
+                                <p className="text-black font-medium">$4,150</p>
+                                <Button size="sm" className="bg-black text-white text-xs mt-1">Buy Now</Button>
+                              </div>
+                            </div>
+                            <div className="flex items-center justify-between p-3 bg-gray-50 border border-gray-200">
+                              <div>
+                                <p className="text-black font-medium">Bergdorf Goodman</p>
+                                <p className="text-sm text-gray-600">In-store pickup</p>
+                              </div>
+                              <div className="text-right">
+                                <p className="text-black font-medium">$4,195</p>
+                                <Button size="sm" className="bg-black text-white text-xs mt-1">Buy Now</Button>
+                              </div>
+                            </div>
+                          </div>
+                        </div>
+
+                        <div className="border border-gray-300 p-6">
+                          <h3 className="text-lg font-medium text-black mb-4">Alternative Options</h3>
+                          <div className="space-y-3">
+                            <div className="flex items-center justify-between p-3 bg-yellow-50 border border-yellow-200">
+                              <div>
+                                <p className="text-black font-medium">Similar Style - Chanel</p>
+                                <p className="text-sm text-gray-600">98% style match</p>
+                              </div>
+                              <div className="text-right">
+                                <p className="text-black font-medium">$3,800</p>
+                                <Button size="sm" className="bg-yellow-600 text-white text-xs mt-1">View</Button>
+                              </div>
+                            </div>
+                            <div className="flex items-center justify-between p-3 bg-blue-50 border border-blue-200">
+                              <div>
+                                <p className="text-black font-medium">Budget Alternative</p>
+                                <p className="text-sm text-gray-600">Designer-inspired</p>
+                              </div>
+                              <div className="text-right">
+                                <p className="text-black font-medium">$299</p>
+                                <Button size="sm" className="bg-blue-600 text-white text-xs mt-1">View</Button>
+                              </div>
+                            </div>
+                            <div className="flex items-center justify-between p-3 bg-green-50 border border-green-200">
+                              <div>
+                                <p className="text-black font-medium">Pre-Owned Luxury</p>
+                                <p className="text-sm text-gray-600">Authenticated</p>
+                              </div>
+                              <div className="text-right">
+                                <p className="text-black font-medium">$2,800</p>
+                                <Button size="sm" className="bg-green-600 text-white text-xs mt-1">View</Button>
+                              </div>
+                            </div>
+                          </div>
+                        </div>
+                      </div>
+
+                      {/* Price Tracking */}
+                      <div className="border border-gray-300 p-6">
+                        <h3 className="text-lg font-medium text-black mb-4">Price History & Alerts</h3>
+                        <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
+                          <div className="text-center">
+                            <div className="text-2xl font-light text-black mb-2">$3,950</div>
+                            <div className="text-sm text-gray-600">Lowest Price</div>
+                            <div className="text-xs text-gray-500">30 days ago</div>
+                          </div>
+                          <div className="text-center">
+                            <div className="text-2xl font-light text-black mb-2">$4,200</div>
+                            <div className="text-sm text-gray-600">Current Average</div>
+                            <div className="text-xs text-gray-500">Real-time</div>
+                          </div>
+                          <div className="text-center">
+                            <div className="text-2xl font-light text-black mb-2">$4,500</div>
+                            <div className="text-sm text-gray-600">Highest Price</div>
+                            <div className="text-xs text-gray-500">15 days ago</div>
+                          </div>
+                        </div>
+                        <div className="mt-6 flex space-x-3">
+                          <Button className="bg-blue-600 text-white px-4 py-2">
+                            <Bell className="w-4 h-4 mr-2" />
+                            Set Price Alert
+                          </Button>
+                          <Button className="bg-green-600 text-white px-4 py-2">
+                            <Heart className="w-4 h-4 mr-2" />
+                            Add to Wishlist
+                          </Button>
+                        </div>
+                      </div>
+                    </div>
+                  )}
+
+                  {viewDetailsTab === 'marketplace' && (
+                    <div className="space-y-6">
+                      {/* Market Intelligence */}
+                      <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
+                        <div className="border border-gray-300 p-6 text-center">
+                          <div className="text-3xl font-light text-black mb-2">847</div>
+                          <div className="text-sm text-gray-600">Active Listings</div>
+                          <div className="text-xs text-gray-500">Across all platforms</div>
+                        </div>
+                        <div className="border border-gray-300 p-6 text-center">
+                          <div className="text-3xl font-light text-black mb-2">94%</div>
+                          <div className="text-sm text-gray-600">Authenticity Rate</div>
+                          <div className="text-xs text-gray-500">Verified sellers</div>
+                        </div>
+                        <div className="border border-gray-300 p-6 text-center">
+                          <div className="text-3xl font-light text-black mb-2">$247</div>
+                          <div className="text-sm text-gray-600">Avg. Savings</div>
+                          <div className="text-xs text-gray-500">vs. retail price</div>
+                        </div>
+                      </div>
+
+                      {/* Global Market Analysis */}
+                      <div className="border border-gray-300 p-6">
+                        <h3 className="text-lg font-medium text-black mb-4">Global Market Distribution</h3>
+                        <div className="grid grid-cols-2 md:grid-cols-4 gap-4">
+                          <div className="text-center p-3 bg-gray-50 border border-gray-200">
+                            <div className="text-lg font-medium text-black">47%</div>
+                            <div className="text-sm text-gray-600">North America</div>
+                          </div>
+                          <div className="text-center p-3 bg-gray-50 border border-gray-200">
+                            <div className="text-lg font-medium text-black">28%</div>
+                            <div className="text-sm text-gray-600">Europe</div>
+                          </div>
+                          <div className="text-center p-3 bg-gray-50 border border-gray-200">
+                            <div className="text-lg font-medium text-black">18%</div>
+                            <div className="text-sm text-gray-600">Asia Pacific</div>
+                          </div>
+                          <div className="text-center p-3 bg-gray-50 border border-gray-200">
+                            <div className="text-lg font-medium text-black">7%</div>
+                            <div className="text-sm text-gray-600">Other</div>
+                          </div>
+                        </div>
+                      </div>
+
+                      {/* Demand Forecasting */}
+                      <div className="border border-gray-300 p-6">
+                        <h3 className="text-lg font-medium text-black mb-4">Demand Forecasting</h3>
+                        <div className="space-y-4">
+                          <div className="flex items-center justify-between p-3 bg-green-50 border border-green-200">
+                            <div>
+                              <p className="text-black font-medium">Next 30 Days</p>
+                              <p className="text-sm text-gray-600">Projected demand increase</p>
+                            </div>
+                            <div className="text-right">
+                              <p className="text-green-600 font-medium">+124%</p>
+                              <p className="text-xs text-gray-500">High confidence</p>
+                            </div>
+                          </div>
+                          <div className="flex items-center justify-between p-3 bg-blue-50 border border-blue-200">
+                            <div>
+                              <p className="text-black font-medium">Peak Season</p>
+                              <p className="text-sm text-gray-600">Fashion week impact</p>
+                            </div>
+                            <div className="text-right">
+                              <p className="text-blue-600 font-medium">+289%</p>
+                              <p className="text-xs text-gray-500">September</p>
+                            </div>
+                          </div>
+                          <div className="flex items-center justify-between p-3 bg-purple-50 border border-purple-200">
+                            <div>
+                              <p className="text-black font-medium">Celebrity Effect</p>
+                              <p className="text-sm text-gray-600">Influencer impact window</p>
+                            </div>
+                            <div className="text-right">
+                              <p className="text-purple-600 font-medium">72 hours</p>
+                              <p className="text-xs text-gray-500">Optimal timing</p>
+                            </div>
+                          </div>
+                        </div>
+                      </div>
+                    </div>
+                  )}
+
+                  {viewDetailsTab === 'ai' && (
+                    <div className="space-y-6">
+                      {/* AI Predictions */}
+                      <div className="border border-gray-300 p-6">
+                        <h3 className="text-lg font-medium text-black mb-4">AI Fashion Intelligence</h3>
+                        <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
+                          <div className="bg-gradient-to-br from-blue-50 to-purple-50 border border-blue-200 p-4">
+                            <div className="flex items-center space-x-3 mb-3">
+                              <Brain className="w-6 h-6 text-blue-600" />
+                              <h4 className="font-medium text-black">Trend Prediction</h4>
+                            </div>
+                            <div className="space-y-2 text-sm">
+                              <div className="flex justify-between">
+                                <span className="text-gray-600">Peak popularity:</span>
+                                <span className="text-blue-600 font-medium">14 days</span>
+                              </div>
+                              <div className="flex justify-between">
+                                <span className="text-gray-600">Longevity score:</span>
+                                <span className="text-green-600 font-medium">89/100</span>
+                              </div>
+                              <div className="flex justify-between">
+                                <span className="text-gray-600">Market impact:</span>
+                                <span className="text-purple-600 font-medium">High</span>
+                              </div>
+                            </div>
+                          </div>
+
+                          <div className="bg-gradient-to-br from-green-50 to-emerald-50 border border-green-200 p-4">
+                            <div className="flex items-center space-x-3 mb-3">
+                              <TrendingUp className="w-6 h-6 text-green-600" />
+                              <h4 className="font-medium text-black">Investment Potential</h4>
+                            </div>
+                            <div className="space-y-2 text-sm">
+                              <div className="flex justify-between">
+                                <span className="text-gray-600">Resale value:</span>
+                                <span className="text-green-600 font-medium">$3,200</span>
+                              </div>
+                              <div className="flex justify-between">
+                                <span className="text-gray-600">Appreciation rate:</span>
+                                <span className="text-blue-600 font-medium">+12%/year</span>
+                              </div>
+                              <div className="flex justify-between">
+                                <span className="text-gray-600">Market risk:</span>
+                                <span className="text-yellow-600 font-medium">Low</span>
+                              </div>
+                            </div>
+                          </div>
+                        </div>
+                      </div>
+
+                      {/* Style Recommendations */}
+                      <div className="border border-gray-300 p-6">
+                        <h3 className="text-lg font-medium text-black mb-4">AI Style Recommendations</h3>
+                        <div className="space-y-4">
+                          <div className="flex items-center space-x-4 p-4 bg-gradient-to-r from-pink-50 to-rose-50 border border-pink-200">
+                            <div className="w-12 h-12 bg-pink-100 flex items-center justify-center">
+                              <Sparkles className="w-6 h-6 text-pink-600" />
+                            </div>
+                            <div className="flex-1">
+                              <p className="text-black font-medium">Perfect Style Match</p>
+                              <p className="text-gray-600 text-sm">Based on your style DNA, this item scores 97% compatibility</p>
+                            </div>
+                            <div className="text-pink-600 font-medium">97%</div>
+                          </div>
+                          <div className="flex items-center space-x-4 p-4 bg-gradient-to-r from-blue-50 to-cyan-50 border border-blue-200">
+                            <div className="w-12 h-12 bg-blue-100 flex items-center justify-center">
+                              <Target className="w-6 h-6 text-blue-600" />
+                            </div>
+                            <div className="flex-1">
+                              <p className="text-black font-medium">Occasion Fit</p>
+                              <p className="text-gray-600 text-sm">Ideal for formal events, galas, and luxury occasions</p>
+                            </div>
+                            <div className="text-blue-600 font-medium">Perfect</div>
+                          </div>
+                          <div className="flex items-center space-x-4 p-4 bg-gradient-to-r from-green-50 to-emerald-50 border border-green-200">
+                            <div className="w-12 h-12 bg-green-100 flex items-center justify-center">
+                              <Zap className="w-6 h-6 text-green-600" />
+                            </div>
+                            <div className="flex-1">
+                              <p className="text-black font-medium">Wardrobe Synergy</p>
+                              <p className="text-gray-600 text-sm">Pairs perfectly with 14 items in your current wardrobe</p>
+                            </div>
+                            <div className="text-green-600 font-medium">Excellent</div>
+                          </div>
+                        </div>
+                      </div>
+
+                      {/* Future Trend Predictions */}
+                      <div className="border border-gray-300 p-6">
+                        <h3 className="text-lg font-medium text-black mb-4">Future Trend Predictions</h3>
+                        <div className="space-y-3">
+                          <div className="flex items-center justify-between p-3 bg-purple-50 border border-purple-200">
+                            <div>
+                              <p className="text-black font-medium">Q4 2024 Forecast</p>
+                              <p className="text-sm text-gray-600">Holiday season impact</p>
+                            </div>
+                            <div className="text-right">
+                              <p className="text-purple-600 font-medium">+234% demand</p>
+                              <p className="text-xs text-gray-500">93% confidence</p>
+                            </div>
+                          </div>
+                          <div className="flex items-center justify-between p-3 bg-orange-50 border border-orange-200">
+                            <div>
+                              <p className="text-black font-medium">2025 Trend Evolution</p>
+                              <p className="text-sm text-gray-600">Style direction shift</p>
+                            </div>
+                            <div className="text-right">
+                              <p className="text-orange-600 font-medium">Stable growth</p>
+                              <p className="text-xs text-gray-500">87% confidence</p>
+                            </div>
+                          </div>
+                          <div className="flex items-center justify-between p-3 bg-teal-50 border border-teal-200">
+                            <div>
+                              <p className="text-black font-medium">Celebrity Influence Decay</p>
+                              <p className="text-sm text-gray-600">Impact timeline</p>
+                            </div>
+                            <div className="text-right">
+                              <p className="text-teal-600 font-medium">6-8 months</p>
+                              <p className="text-xs text-gray-500">Historical data</p>
+                            </div>
+                          </div>
+                        </div>
+                      </div>
+                    </div>
+                  )}
+
+                  <div className="border-t border-gray-200 pt-6 mt-6">
+                    <div className="flex space-x-3">
+                      <Button className="bg-blue-600 text-white px-6 py-2">
+                        <ShoppingCart className="w-4 h-4 mr-2" />
+                        Add to Cart
+                      </Button>
+                      <Button className="bg-green-600 text-white px-6 py-2">
+                        <Heart className="w-4 h-4 mr-2" />
+                        Save to Wishlist
+                      </Button>
+                      <Button className="bg-purple-600 text-white px-6 py-2">
+                        <Share2 className="w-4 h-4 mr-2" />
+                        Share Item
+                      </Button>
+                      <Button className="bg-orange-600 text-white px-6 py-2">
+                        <Bell className="w-4 h-4 mr-2" />
+                        Set Alert
+                      </Button>
+                      <Button className="bg-white text-black border border-gray-300 px-6 py-2">
+                        <File className="w-4 h-4 mr-2" />
+                        Export Analysis
                       </Button>
                     </div>
                   </div>
