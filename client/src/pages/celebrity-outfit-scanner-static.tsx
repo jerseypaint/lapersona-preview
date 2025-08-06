@@ -1820,7 +1820,10 @@ export default function INeedIt() {
                             <div className="flex space-x-2 mt-3">
                               <Button 
                                 className="bg-black text-white px-4 py-2 text-xs"
-                                onClick={() => setShowGenerateLinkModal(true)}
+                                onClick={() => {
+                                  setSelectedProduct('bottega');
+                                  setShowGenerateLinkModal(true);
+                                }}
                               >
                                 Generate Link
                               </Button>
@@ -14029,16 +14032,35 @@ export default function INeedIt() {
                             <div>
                               <label className="block text-sm font-medium text-black mb-2">Product</label>
                               <div className="border border-gray-300 p-3 bg-gray-50">
-                                <div className="font-medium text-black">Hermès Kelly Bag</div>
-                                <div className="text-sm text-gray-600">Luxury Handbag • $8,400</div>
+                                {selectedProduct === 'hermes' ? (
+                                  <>
+                                    <div className="font-medium text-black">Hermès Kelly Bag</div>
+                                    <div className="text-sm text-gray-600">Luxury Handbag • $8,400</div>
+                                  </>
+                                ) : (
+                                  <>
+                                    <div className="font-medium text-black">Bottega Veneta Shoes</div>
+                                    <div className="text-sm text-gray-600">Designer Footwear • $1,200</div>
+                                  </>
+                                )}
                               </div>
                             </div>
                             <div>
                               <label className="block text-sm font-medium text-black mb-2">Commission Rate</label>
                               <select className="w-full border border-gray-300 px-3 py-2 bg-white text-black">
-                                <option>18% Standard Rate</option>
-                                <option>20% Premium Rate</option>
-                                <option>15% Basic Rate</option>
+                                {selectedProduct === 'hermes' ? (
+                                  <>
+                                    <option>18% Standard Rate</option>
+                                    <option>20% Premium Rate</option>
+                                    <option>15% Basic Rate</option>
+                                  </>
+                                ) : (
+                                  <>
+                                    <option>15% Standard Rate</option>
+                                    <option>17% Premium Rate</option>
+                                    <option>12% Basic Rate</option>
+                                  </>
+                                )}
                               </select>
                             </div>
                             <div>
@@ -14054,16 +14076,24 @@ export default function INeedIt() {
                             <div className="bg-gray-50 border border-gray-200 p-4">
                               <h4 className="font-medium text-black mb-3">Link Preview</h4>
                               <div className="bg-white border border-gray-300 p-3 font-mono text-sm break-all text-black">
-                                https://ineedit.co/link/hermes-kelly-bag?ref=celebrity&comm=18&track=847392
+                                {selectedProduct === 'hermes' ? (
+                                  'https://ineedit.co/link/hermes-kelly-bag?ref=celebrity&comm=18&track=847392'
+                                ) : (
+                                  'https://ineedit.co/link/bottega-veneta-shoes?ref=celebrity&comm=15&track=847393'
+                                )}
                               </div>
                             </div>
                             <div className="grid grid-cols-2 gap-4 text-sm">
                               <div className="text-center p-3 bg-green-50 border border-green-200">
-                                <div className="text-lg font-bold text-black">$1,512</div>
+                                <div className="text-lg font-bold text-black">
+                                  {selectedProduct === 'hermes' ? '$1,512' : '$180'}
+                                </div>
                                 <div className="text-gray-600">Potential Earnings</div>
                               </div>
                               <div className="text-center p-3 bg-blue-50 border border-blue-200">
-                                <div className="text-lg font-bold text-black">847</div>
+                                <div className="text-lg font-bold text-black">
+                                  {selectedProduct === 'hermes' ? '847' : '848'}
+                                </div>
                                 <div className="text-gray-600">Campaign ID</div>
                               </div>
                             </div>
@@ -14088,18 +14118,37 @@ export default function INeedIt() {
                               <h4 className="font-medium text-black">Smart Rate Selection</h4>
                             </div>
                             <div className="space-y-2 text-sm">
-                              <div className="flex justify-between">
-                                <span className="text-gray-600">Current Rate:</span>
-                                <span className="text-black font-medium">18%</span>
-                              </div>
-                              <div className="flex justify-between">
-                                <span className="text-gray-600">Optimal Rate:</span>
-                                <span className="text-green-600 font-medium">20%</span>
-                              </div>
-                              <div className="flex justify-between">
-                                <span className="text-gray-600">Boost Potential:</span>
-                                <span className="text-black font-medium">+$336</span>
-                              </div>
+                              {selectedProduct === 'hermes' ? (
+                                <>
+                                  <div className="flex justify-between">
+                                    <span className="text-gray-600">Current Rate:</span>
+                                    <span className="text-black font-medium">18%</span>
+                                  </div>
+                                  <div className="flex justify-between">
+                                    <span className="text-gray-600">Optimal Rate:</span>
+                                    <span className="text-green-600 font-medium">20%</span>
+                                  </div>
+                                  <div className="flex justify-between">
+                                    <span className="text-gray-600">Boost Potential:</span>
+                                    <span className="text-black font-medium">+$336</span>
+                                  </div>
+                                </>
+                              ) : (
+                                <>
+                                  <div className="flex justify-between">
+                                    <span className="text-gray-600">Current Rate:</span>
+                                    <span className="text-black font-medium">15%</span>
+                                  </div>
+                                  <div className="flex justify-between">
+                                    <span className="text-gray-600">Optimal Rate:</span>
+                                    <span className="text-green-600 font-medium">17%</span>
+                                  </div>
+                                  <div className="flex justify-between">
+                                    <span className="text-gray-600">Boost Potential:</span>
+                                    <span className="text-black font-medium">+$24</span>
+                                  </div>
+                                </>
+                              )}
                             </div>
                           </div>
                           <div className="bg-blue-50 border border-blue-200 p-4">
