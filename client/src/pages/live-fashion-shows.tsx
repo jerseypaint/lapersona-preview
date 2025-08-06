@@ -6,6 +6,10 @@ import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
 import { Input } from "@/components/ui/input";
 import { Progress } from "@/components/ui/progress";
 import { Slider } from "@/components/ui/slider";
+import { Dialog, DialogContent, DialogHeader, DialogTitle } from "@/components/ui/dialog";
+import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select";
+import { Label } from "@/components/ui/label";
+import { useToast } from "@/hooks/use-toast";
 import { 
   Play, 
   Calendar, 
@@ -49,7 +53,20 @@ import {
   Flame,
   Award,
   Crown,
-  Diamond
+  Diamond,
+  ZoomIn,
+  ZoomOut,
+  Move,
+  RotateCw,
+  Focus,
+  Aperture,
+  Image,
+  Layers,
+  Monitor,
+  Smartphone,
+  Tablet,
+  Info,
+  X
 } from "lucide-react";
 
 export default function LiveFashionShows() {
@@ -69,6 +86,12 @@ export default function LiveFashionShows() {
   const [showAIInsights, setShowAIInsights] = useState(false);
   const [currentPlayTime, setCurrentPlayTime] = useState(0);
   const [totalDuration, setTotalDuration] = useState(2700); // 45 minutes in seconds
+  const [closeUpModalOpen, setCloseUpModalOpen] = useState(false);
+  const [zoomLevel, setZoomLevel] = useState([100]);
+  const [focusMode, setFocusMode] = useState("auto");
+  const [cameraAngle, setCameraAngle] = useState("front");
+  const [detailTracker, setDetailTracker] = useState("garment");
+  const { toast } = useToast();
   
   // Chat messages simulation
   const [chatMessages, setChatMessages] = useState([
@@ -266,6 +289,23 @@ export default function LiveFashionShows() {
         ? prev.filter(id => id !== outfitId)
         : [...prev, outfitId]
     );
+  };
+
+  const handleCloseUpCamera = () => {
+    if (selectedCamera === "closeup") {
+      setCloseUpModalOpen(true);
+    } else {
+      setSelectedCamera("closeup");
+      setCloseUpModalOpen(true);
+    }
+  };
+
+  const activateCloseUpMode = () => {
+    toast({
+      title: "Close-up Camera Activated!",
+      description: `Now viewing detailed shots with ${zoomLevel[0]}% zoom and ${focusMode} focus`,
+    });
+    setCloseUpModalOpen(false);
   };
 
   return (
@@ -532,7 +572,7 @@ export default function LiveFashionShows() {
                           ? 'bg-black text-white border-black' 
                           : 'bg-white/90 text-black border-gray-300 hover:bg-gray-100'
                       }`}
-                      onClick={() => setSelectedCamera(camera.id)}
+                      onClick={() => camera.id === "closeup" ? handleCloseUpCamera() : setSelectedCamera(camera.id)}
                     >
                       <Camera className="h-3 w-3 mr-2" />
                       {camera.name}
@@ -1034,6 +1074,389 @@ export default function LiveFashionShows() {
             </CardContent>
           </Card>
         </div>
+
+        {/* Close-up Camera Modal */}
+        <Dialog open={closeUpModalOpen} onOpenChange={setCloseUpModalOpen}>
+          <DialogContent className="max-w-5xl max-h-[95vh] overflow-y-auto">
+            <DialogHeader>
+              <DialogTitle className="text-black text-2xl flex items-center">
+                <Camera className="h-6 w-6 mr-3" />
+                Close-up Camera Control - Advanced Detail Viewing
+              </DialogTitle>
+            </DialogHeader>
+            
+            <div className="space-y-6">
+              {/* Camera Preview Section */}
+              <div className="relative bg-black rounded-lg overflow-hidden">
+                <div className="aspect-video bg-gradient-to-br from-gray-900 to-black flex items-center justify-center">
+                  <div className="text-center text-white">
+                    <div className="w-24 h-24 bg-gray-800 rounded-full flex items-center justify-center mx-auto mb-4 border-4 border-gray-600">
+                      <ZoomIn className="h-10 w-10 text-white" />
+                    </div>
+                    <h3 className="text-xl font-bold mb-2">Close-up Camera Preview</h3>
+                    <p className="text-gray-300">Ultra-detailed garment and accessory viewing</p>
+                    <div className="mt-4 text-sm text-gray-400">
+                      Current Zoom: {zoomLevel[0]}% | Focus: {focusMode} | Angle: {cameraAngle}
+                    </div>
+                  </div>
+                </div>
+                
+                {/* Live Camera Indicator */}
+                <div className="absolute top-4 left-4 bg-red-600 text-white px-3 py-1 rounded-full text-sm font-medium flex items-center">
+                  <div className="w-2 h-2 bg-white rounded-full mr-2 animate-pulse"></div>
+                  LIVE DETAIL VIEW
+                </div>
+                
+                {/* Zoom Level Display */}
+                <div className="absolute top-4 right-4 bg-black/70 text-white px-3 py-1 rounded-full text-sm flex items-center">
+                  <ZoomIn className="h-4 w-4 mr-1" />
+                  {zoomLevel[0]}% Zoom
+                </div>
+                
+                {/* Current Model Info */}
+                <div className="absolute bottom-4 left-4 bg-black/80 text-white px-4 py-2 rounded-lg">
+                  <div className="text-sm font-medium">Look 12: Evening Gown</div>
+                  <div className="text-xs text-gray-300">Model: Aria Blackwood | Designer: Chanel</div>
+                </div>
+                
+                {/* Camera Controls Overlay */}
+                <div className="absolute bottom-4 right-4 flex items-center space-x-2">
+                  <Button size="sm" variant="secondary" className="bg-black/70 text-white border-white/30">
+                    <Focus className="h-4 w-4" />
+                  </Button>
+                  <Button size="sm" variant="secondary" className="bg-black/70 text-white border-white/30">
+                    <Aperture className="h-4 w-4" />
+                  </Button>
+                  <Button size="sm" variant="secondary" className="bg-black/70 text-white border-white/30">
+                    <Image className="h-4 w-4" />
+                  </Button>
+                </div>
+              </div>
+
+              {/* Camera Configuration Panel */}
+              <div className="grid grid-cols-1 md:grid-cols-4 gap-6">
+                {/* Zoom Control */}
+                <div className="space-y-3">
+                  <Label className="text-black font-bold text-lg">Zoom Level</Label>
+                  <div className="space-y-3">
+                    <Slider
+                      value={zoomLevel}
+                      onValueChange={setZoomLevel}
+                      max={500}
+                      min={50}
+                      step={25}
+                      className="w-full"
+                    />
+                    <div className="flex justify-between text-xs text-gray-600">
+                      <span>50%</span>
+                      <span className="font-medium">{zoomLevel[0]}%</span>
+                      <span>500%</span>
+                    </div>
+                  </div>
+                  <div className="grid grid-cols-2 gap-2">
+                    <Button 
+                      size="sm" 
+                      variant="outline" 
+                      className="border-black text-black"
+                      onClick={() => setZoomLevel([Math.max(50, zoomLevel[0] - 50)])}
+                    >
+                      <ZoomOut className="h-4 w-4 mr-1" />
+                      Out
+                    </Button>
+                    <Button 
+                      size="sm" 
+                      variant="outline" 
+                      className="border-black text-black"
+                      onClick={() => setZoomLevel([Math.min(500, zoomLevel[0] + 50)])}
+                    >
+                      <ZoomIn className="h-4 w-4 mr-1" />
+                      In
+                    </Button>
+                  </div>
+                </div>
+
+                {/* Focus Mode */}
+                <div className="space-y-3">
+                  <Label className="text-black font-bold text-lg">Focus Mode</Label>
+                  <Select value={focusMode} onValueChange={setFocusMode}>
+                    <SelectTrigger className="border-black">
+                      <SelectValue placeholder="Select focus mode" />
+                    </SelectTrigger>
+                    <SelectContent>
+                      <SelectItem value="auto">Auto Focus</SelectItem>
+                      <SelectItem value="manual">Manual Focus</SelectItem>
+                      <SelectItem value="macro">Macro (Extreme Detail)</SelectItem>
+                      <SelectItem value="portrait">Portrait Mode</SelectItem>
+                      <SelectItem value="fabric">Fabric Detail</SelectItem>
+                      <SelectItem value="jewelry">Jewelry/Accessories</SelectItem>
+                    </SelectContent>
+                  </Select>
+                  <p className="text-xs text-gray-600">Optimizes focus for different fashion elements</p>
+                </div>
+
+                {/* Camera Angle */}
+                <div className="space-y-3">
+                  <Label className="text-black font-bold text-lg">Camera Angle</Label>
+                  <Select value={cameraAngle} onValueChange={setCameraAngle}>
+                    <SelectTrigger className="border-black">
+                      <SelectValue placeholder="Select angle" />
+                    </SelectTrigger>
+                    <SelectContent>
+                      <SelectItem value="front">Front View</SelectItem>
+                      <SelectItem value="side">Side Profile</SelectItem>
+                      <SelectItem value="back">Back Detail</SelectItem>
+                      <SelectItem value="overhead">Overhead View</SelectItem>
+                      <SelectItem value="low">Low Angle</SelectItem>
+                      <SelectItem value="360">360° Rotation</SelectItem>
+                    </SelectContent>
+                  </Select>
+                  <p className="text-xs text-gray-600">Choose optimal viewing angle for garment details</p>
+                </div>
+
+                {/* Detail Tracker */}
+                <div className="space-y-3">
+                  <Label className="text-black font-bold text-lg">Detail Tracker</Label>
+                  <Select value={detailTracker} onValueChange={setDetailTracker}>
+                    <SelectTrigger className="border-black">
+                      <SelectValue placeholder="Track details" />
+                    </SelectTrigger>
+                    <SelectContent>
+                      <SelectItem value="garment">Garment Construction</SelectItem>
+                      <SelectItem value="fabric">Fabric Texture</SelectItem>
+                      <SelectItem value="accessories">Accessories</SelectItem>
+                      <SelectItem value="shoes">Footwear</SelectItem>
+                      <SelectItem value="jewelry">Jewelry Details</SelectItem>
+                      <SelectItem value="makeup">Makeup/Hair</SelectItem>
+                    </SelectContent>
+                  </Select>
+                  <p className="text-xs text-gray-600">AI-powered detail tracking and analysis</p>
+                </div>
+              </div>
+
+              {/* Advanced Camera Features */}
+              <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
+                {/* Technical Specifications */}
+                <div className="p-6 bg-gray-50 rounded-lg border border-gray-200">
+                  <h4 className="font-bold text-black mb-4 flex items-center">
+                    <Settings className="h-5 w-5 mr-2" />
+                    Technical Specifications
+                  </h4>
+                  <div className="space-y-3 text-sm">
+                    <div className="flex justify-between">
+                      <span className="text-gray-600">Resolution:</span>
+                      <span className="font-medium text-black">8K Ultra HD</span>
+                    </div>
+                    <div className="flex justify-between">
+                      <span className="text-gray-600">Frame Rate:</span>
+                      <span className="font-medium text-black">60 FPS</span>
+                    </div>
+                    <div className="flex justify-between">
+                      <span className="text-gray-600">Dynamic Range:</span>
+                      <span className="font-medium text-black">HDR10+</span>
+                    </div>
+                    <div className="flex justify-between">
+                      <span className="text-gray-600">Color Accuracy:</span>
+                      <span className="font-medium text-black">99% DCI-P3</span>
+                    </div>
+                    <div className="flex justify-between">
+                      <span className="text-gray-600">Stabilization:</span>
+                      <span className="font-medium text-black">AI Gyroscopic</span>
+                    </div>
+                    <div className="flex justify-between">
+                      <span className="text-gray-600">Low Light:</span>
+                      <span className="font-medium text-black">Enhanced</span>
+                    </div>
+                  </div>
+                </div>
+
+                {/* AI Enhancement Features */}
+                <div className="p-6 bg-blue-50 rounded-lg border border-blue-200">
+                  <h4 className="font-bold text-black mb-4 flex items-center">
+                    <Zap className="h-5 w-5 mr-2" />
+                    AI Enhancement Features
+                  </h4>
+                  <ul className="text-sm text-black space-y-2">
+                    <li className="flex items-center">
+                      <div className="w-2 h-2 bg-green-500 rounded-full mr-3"></div>
+                      Real-time fabric analysis and texture mapping
+                    </li>
+                    <li className="flex items-center">
+                      <div className="w-2 h-2 bg-green-500 rounded-full mr-3"></div>
+                      Automatic color correction and enhancement
+                    </li>
+                    <li className="flex items-center">
+                      <div className="w-2 h-2 bg-green-500 rounded-full mr-3"></div>
+                      Smart object tracking and following
+                    </li>
+                    <li className="flex items-center">
+                      <div className="w-2 h-2 bg-green-500 rounded-full mr-3"></div>
+                      Depth-of-field adjustment for focus
+                    </li>
+                    <li className="flex items-center">
+                      <div className="w-2 h-2 bg-green-500 rounded-full mr-3"></div>
+                      Motion blur reduction technology
+                    </li>
+                    <li className="flex items-center">
+                      <div className="w-2 h-2 bg-green-500 rounded-full mr-3"></div>
+                      Instant detail annotation and labeling
+                    </li>
+                  </ul>
+                </div>
+              </div>
+
+              {/* Live Detail Analytics */}
+              <div className="p-6 bg-green-50 rounded-lg border border-green-200">
+                <h4 className="font-bold text-black mb-4 flex items-center">
+                  <Layers className="h-5 w-5 mr-2" />
+                  Live Detail Analytics
+                </h4>
+                <div className="grid grid-cols-2 md:grid-cols-4 gap-4 text-center">
+                  <div>
+                    <div className="text-2xl font-bold text-green-600 mb-1">47</div>
+                    <div className="text-sm text-black">Details Captured</div>
+                  </div>
+                  <div>
+                    <div className="text-2xl font-bold text-green-600 mb-1">12</div>
+                    <div className="text-sm text-black">Fabric Samples</div>
+                  </div>
+                  <div>
+                    <div className="text-2xl font-bold text-green-600 mb-1">8</div>
+                    <div className="text-sm text-black">Accessories</div>
+                  </div>
+                  <div>
+                    <div className="text-2xl font-bold text-green-600 mb-1">3</div>
+                    <div className="text-sm text-black">Color Palettes</div>
+                  </div>
+                </div>
+              </div>
+
+              {/* Viewing Options */}
+              <div className="space-y-4">
+                <Label className="text-black font-bold text-lg">Advanced Viewing Options</Label>
+                
+                <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
+                  <div className="flex items-center justify-between p-4 border border-gray-200 rounded-lg">
+                    <div>
+                      <div className="font-medium text-black">AI Color Analysis</div>
+                      <div className="text-sm text-gray-600">Real-time color matching and palette extraction</div>
+                    </div>
+                    <input type="checkbox" defaultChecked className="h-4 w-4" />
+                  </div>
+
+                  <div className="flex items-center justify-between p-4 border border-gray-200 rounded-lg">
+                    <div>
+                      <div className="font-medium text-black">Fabric Texture Detection</div>
+                      <div className="text-sm text-gray-600">Identify fabric types and weave patterns</div>
+                    </div>
+                    <input type="checkbox" defaultChecked className="h-4 w-4" />
+                  </div>
+
+                  <div className="flex items-center justify-between p-4 border border-gray-200 rounded-lg">
+                    <div>
+                      <div className="font-medium text-black">Construction Analysis</div>
+                      <div className="text-sm text-gray-600">Analyze seams, cuts, and garment construction</div>
+                    </div>
+                    <input type="checkbox" className="h-4 w-4" />
+                  </div>
+
+                  <div className="flex items-center justify-between p-4 border border-gray-200 rounded-lg">
+                    <div>
+                      <div className="font-medium text-black">Auto-Follow Model</div>
+                      <div className="text-sm text-gray-600">Camera automatically follows model movement</div>
+                    </div>
+                    <input type="checkbox" defaultChecked className="h-4 w-4" />
+                  </div>
+
+                  <div className="flex items-center justify-between p-4 border border-gray-200 rounded-lg">
+                    <div>
+                      <div className="font-medium text-black">Price Point Detection</div>
+                      <div className="text-sm text-gray-600">AI estimates value based on materials and craftsmanship</div>
+                    </div>
+                    <input type="checkbox" className="h-4 w-4" />
+                  </div>
+
+                  <div className="flex items-center justify-between p-4 border border-gray-200 rounded-lg">
+                    <div>
+                      <div className="font-medium text-black">Shopping Links Overlay</div>
+                      <div className="text-sm text-gray-600">Display purchase options for identified items</div>
+                    </div>
+                    <input type="checkbox" defaultChecked className="h-4 w-4" />
+                  </div>
+                </div>
+              </div>
+
+              {/* Device Compatibility */}
+              <div className="p-6 bg-yellow-50 rounded-lg border border-yellow-200">
+                <h4 className="font-bold text-black mb-3">Device Compatibility & Performance</h4>
+                <div className="grid grid-cols-1 md:grid-cols-3 gap-4 text-sm">
+                  <div className="flex items-center space-x-3">
+                    <Monitor className="h-8 w-8 text-gray-600" />
+                    <div>
+                      <div className="font-medium text-black">Desktop/Laptop</div>
+                      <div className="text-gray-600">Full features, 8K streaming</div>
+                    </div>
+                  </div>
+                  <div className="flex items-center space-x-3">
+                    <Tablet className="h-8 w-8 text-gray-600" />
+                    <div>
+                      <div className="font-medium text-black">Tablet</div>
+                      <div className="text-gray-600">Most features, 4K streaming</div>
+                    </div>
+                  </div>
+                  <div className="flex items-center space-x-3">
+                    <Smartphone className="h-8 w-8 text-gray-600" />
+                    <div>
+                      <div className="font-medium text-black">Mobile</div>
+                      <div className="text-gray-600">Core features, 1080p streaming</div>
+                    </div>
+                  </div>
+                </div>
+              </div>
+
+              {/* Action Buttons */}
+              <div className="flex gap-4 pt-4 border-t border-gray-200">
+                <Button 
+                  className="flex-1 bg-green-600 text-white hover:bg-green-700"
+                  onClick={activateCloseUpMode}
+                >
+                  <ZoomIn className="h-4 w-4 mr-2" />
+                  Activate Close-up Mode ({zoomLevel[0]}%)
+                </Button>
+                <Button 
+                  variant="outline" 
+                  className="border-black text-black"
+                  onClick={() => setCloseUpModalOpen(false)}
+                >
+                  Cancel
+                </Button>
+                <Button variant="outline" className="border-black text-black">
+                  <Settings className="h-4 w-4 mr-2" />
+                  Advanced Settings
+                </Button>
+              </div>
+
+              {/* Camera Stats */}
+              <div className="grid grid-cols-4 gap-4 text-center text-sm">
+                <div className="p-3 bg-gray-50 rounded border">
+                  <div className="font-bold text-black text-lg">ULTRA HD</div>
+                  <div className="text-gray-600">8K Resolution</div>
+                </div>
+                <div className="p-3 bg-gray-50 rounded border">
+                  <div className="font-bold text-black text-lg">AI POWERED</div>
+                  <div className="text-gray-600">Smart Tracking</div>
+                </div>
+                <div className="p-3 bg-gray-50 rounded border">
+                  <div className="font-bold text-black text-lg">REAL-TIME</div>
+                  <div className="text-gray-600">Live Analysis</div>
+                </div>
+                <div className="p-3 bg-gray-50 rounded border">
+                  <div className="font-bold text-black text-lg">500% MAX</div>
+                  <div className="text-gray-600">Zoom Level</div>
+                </div>
+              </div>
+            </div>
+          </DialogContent>
+        </Dialog>
       </div>
     </div>
   );
