@@ -989,7 +989,7 @@ export default function FashionPodcasts() {
               <div className="flex items-center space-x-4">
                 <Dialog open={showAnalyticsModal} onOpenChange={setShowAnalyticsModal}>
                   <DialogTrigger asChild>
-                    <Button variant="outline" className="border-black text-black hover:bg-black hover:text-white">
+                    <Button variant="outline" className="border-black text-black">
                       <BarChart3 className="h-4 w-4 mr-2" />
                       Analytics
                     </Button>
@@ -998,14 +998,14 @@ export default function FashionPodcasts() {
 
                 <Dialog open={showCreatorModal} onOpenChange={setShowCreatorModal}>
                   <DialogTrigger asChild>
-                    <Button variant="outline" className="border-black text-black hover:bg-black hover:text-white">
+                    <Button variant="outline" className="border-black text-black">
                       <Users className="h-4 w-4 mr-2" />
                       Creators
                     </Button>
                   </DialogTrigger>
                 </Dialog>
 
-                <Button className="bg-black text-white hover:bg-gray-800">
+                <Button className="bg-black text-white">
                   <Upload className="h-4 w-4 mr-2" />
                   Upload Podcast
                 </Button>
@@ -1843,6 +1843,420 @@ export default function FashionPodcasts() {
                   </div>
                 </div>
               )}
+            </DialogContent>
+          </Dialog>
+
+          {/* Analytics Modal */}
+          <Dialog open={showAnalyticsModal} onOpenChange={setShowAnalyticsModal}>
+            <DialogContent className="max-w-7xl max-h-[90vh] bg-white border-2 border-gray-200">
+              <DialogHeader>
+                <DialogTitle className="text-2xl font-bold text-black flex items-center">
+                  <BarChart3 className="h-6 w-6 mr-3 text-black" />
+                  Fashion Podcast Analytics Dashboard
+                </DialogTitle>
+              </DialogHeader>
+
+              <div className="space-y-6 p-6">
+                {/* Analytics Navigation */}
+                <Tabs defaultValue="overview" className="w-full">
+                  <TabsList className="grid w-full grid-cols-6 bg-gray-100 border border-gray-200">
+                    <TabsTrigger value="overview" className="text-black data-[state=active]:bg-black data-[state=active]:text-white">
+                      <PieChart className="h-4 w-4 mr-2" />
+                      Overview
+                    </TabsTrigger>
+                    <TabsTrigger value="audience" className="text-black data-[state=active]:bg-black data-[state=active]:text-white">
+                      <Users className="h-4 w-4 mr-2" />
+                      Audience
+                    </TabsTrigger>
+                    <TabsTrigger value="content" className="text-black data-[state=active]:bg-black data-[state=active]:text-white">
+                      <Mic className="h-4 w-4 mr-2" />
+                      Content
+                    </TabsTrigger>
+                    <TabsTrigger value="engagement" className="text-black data-[state=active]:bg-black data-[state=active]:text-white">
+                      <Heart className="h-4 w-4 mr-2" />
+                      Engagement
+                    </TabsTrigger>
+                    <TabsTrigger value="revenue" className="text-black data-[state=active]:bg-black data-[state=active]:text-white">
+                      <DollarSign className="h-4 w-4 mr-2" />
+                      Revenue
+                    </TabsTrigger>
+                    <TabsTrigger value="insights" className="text-black data-[state=active]:bg-black data-[state=active]:text-white">
+                      <Lightbulb className="h-4 w-4 mr-2" />
+                      Insights
+                    </TabsTrigger>
+                  </TabsList>
+
+                  {/* Overview Tab */}
+                  <TabsContent value="overview" className="space-y-6">
+                    {/* Key Metrics Cards */}
+                    <div className="grid grid-cols-2 md:grid-cols-4 gap-4">
+                      <Card className="border-2 border-gray-200">
+                        <CardContent className="p-4">
+                          <div className="flex items-center justify-between">
+                            <div>
+                              <p className="text-sm text-gray-600">Total Listens</p>
+                              <p className="text-2xl font-bold text-black">24.8M</p>
+                              <p className="text-xs text-green-600">+18.5% vs last month</p>
+                            </div>
+                            <div className="p-3 bg-blue-100 rounded-lg">
+                              <Headphones className="h-6 w-6 text-blue-600" />
+                            </div>
+                          </div>
+                        </CardContent>
+                      </Card>
+
+                      <Card className="border-2 border-gray-200">
+                        <CardContent className="p-4">
+                          <div className="flex items-center justify-between">
+                            <div>
+                              <p className="text-sm text-gray-600">Active Listeners</p>
+                              <p className="text-2xl font-bold text-black">485K</p>
+                              <p className="text-xs text-green-600">+12.3% vs last month</p>
+                            </div>
+                            <div className="p-3 bg-green-100 rounded-lg">
+                              <Users className="h-6 w-6 text-green-600" />
+                            </div>
+                          </div>
+                        </CardContent>
+                      </Card>
+
+                      <Card className="border-2 border-gray-200">
+                        <CardContent className="p-4">
+                          <div className="flex items-center justify-between">
+                            <div>
+                              <p className="text-sm text-gray-600">Avg. Listen Time</p>
+                              <p className="text-2xl font-bold text-black">34m</p>
+                              <p className="text-xs text-green-600">+8.7% vs last month</p>
+                            </div>
+                            <div className="p-3 bg-purple-100 rounded-lg">
+                              <Clock className="h-6 w-6 text-purple-600" />
+                            </div>
+                          </div>
+                        </CardContent>
+                      </Card>
+
+                      <Card className="border-2 border-gray-200">
+                        <CardContent className="p-4">
+                          <div className="flex items-center justify-between">
+                            <div>
+                              <p className="text-sm text-gray-600">Revenue</p>
+                              <p className="text-2xl font-bold text-black">$127K</p>
+                              <p className="text-xs text-green-600">+25.4% vs last month</p>
+                            </div>
+                            <div className="p-3 bg-yellow-100 rounded-lg">
+                              <DollarSign className="h-6 w-6 text-yellow-600" />
+                            </div>
+                          </div>
+                        </CardContent>
+                      </Card>
+                    </div>
+
+                    {/* Charts Row */}
+                    <div className="grid lg:grid-cols-2 gap-6">
+                      {/* Listen Trends Chart */}
+                      <Card className="border-2 border-gray-200">
+                        <CardHeader>
+                          <CardTitle className="text-black flex items-center">
+                            <LineChart className="h-5 w-5 mr-2" />
+                            Listen Trends (Last 30 Days)
+                          </CardTitle>
+                        </CardHeader>
+                        <CardContent>
+                          <div className="h-64 flex items-center justify-center border border-gray-200 rounded bg-gray-50">
+                            <div className="text-center">
+                              <BarChart3 className="h-12 w-12 text-gray-400 mx-auto mb-2" />
+                              <p className="text-sm text-gray-600">Interactive listening trends chart</p>
+                              <p className="text-xs text-gray-500">Peak: 2.4M daily listens on Mar 15</p>
+                            </div>
+                          </div>
+                        </CardContent>
+                      </Card>
+
+                      {/* Top Categories Performance */}
+                      <Card className="border-2 border-gray-200">
+                        <CardHeader>
+                          <CardTitle className="text-black flex items-center">
+                            <Target className="h-5 w-5 mr-2" />
+                            Top Performing Categories
+                          </CardTitle>
+                        </CardHeader>
+                        <CardContent>
+                          <div className="space-y-4">
+                            {[
+                              { category: 'Business & Strategy', listens: '8.2M', growth: '+28%', color: 'blue' },
+                              { category: 'Designer Interviews', listens: '6.7M', growth: '+22%', color: 'purple' },
+                              { category: 'Sustainability', listens: '4.1M', growth: '+35%', color: 'green' },
+                              { category: 'Fashion History', listens: '3.8M', growth: '+15%', color: 'orange' },
+                              { category: 'Trend Analysis', listens: '2.0M', growth: '+42%', color: 'red' }
+                            ].map((item, index) => (
+                              <div key={index} className="flex items-center justify-between p-3 border border-gray-200 rounded-lg">
+                                <div className="flex items-center space-x-3">
+                                  <div className={`w-3 h-3 rounded-full bg-${item.color}-500`}></div>
+                                  <div>
+                                    <p className="font-medium text-black text-sm">{item.category}</p>
+                                    <p className="text-xs text-gray-500">{item.listens} total listens</p>
+                                  </div>
+                                </div>
+                                <Badge className={`bg-green-100 text-green-700 border-green-200`}>
+                                  {item.growth}
+                                </Badge>
+                              </div>
+                            ))}
+                          </div>
+                        </CardContent>
+                      </Card>
+                    </div>
+                  </TabsContent>
+
+                  {/* Audience Tab */}
+                  <TabsContent value="audience" className="space-y-6">
+                    <div className="grid lg:grid-cols-3 gap-6">
+                      {/* Demographics */}
+                      <Card className="border-2 border-gray-200">
+                        <CardHeader>
+                          <CardTitle className="text-black">Listener Demographics</CardTitle>
+                        </CardHeader>
+                        <CardContent className="space-y-4">
+                          <div>
+                            <p className="text-sm text-gray-600 mb-2">Age Groups</p>
+                            <div className="space-y-2">
+                              {[
+                                { range: '18-24', percentage: 22, count: '106K' },
+                                { range: '25-34', percentage: 38, count: '184K' },
+                                { range: '35-44', percentage: 25, count: '121K' },
+                                { range: '45-54', percentage: 12, count: '58K' },
+                                { range: '55+', percentage: 3, count: '14K' }
+                              ].map((age) => (
+                                <div key={age.range} className="flex items-center justify-between">
+                                  <span className="text-sm text-black">{age.range}</span>
+                                  <div className="flex items-center space-x-2">
+                                    <div className="w-20 h-2 bg-gray-200 rounded">
+                                      <div 
+                                        className="h-2 bg-blue-500 rounded" 
+                                        style={{ width: `${age.percentage}%` }}
+                                      ></div>
+                                    </div>
+                                    <span className="text-xs text-gray-500 w-12">{age.percentage}%</span>
+                                    <span className="text-xs text-gray-500 w-12">{age.count}</span>
+                                  </div>
+                                </div>
+                              ))}
+                            </div>
+                          </div>
+
+                          <div>
+                            <p className="text-sm text-gray-600 mb-2">Gender Distribution</p>
+                            <div className="space-y-2">
+                              <div className="flex items-center justify-between">
+                                <span className="text-sm text-black">Female</span>
+                                <span className="text-sm font-medium text-black">68% (330K)</span>
+                              </div>
+                              <div className="flex items-center justify-between">
+                                <span className="text-sm text-black">Male</span>
+                                <span className="text-sm font-medium text-black">30% (145K)</span>
+                              </div>
+                              <div className="flex items-center justify-between">
+                                <span className="text-sm text-black">Other</span>
+                                <span className="text-sm font-medium text-black">2% (10K)</span>
+                              </div>
+                            </div>
+                          </div>
+                        </CardContent>
+                      </Card>
+
+                      {/* Geographic Data */}
+                      <Card className="border-2 border-gray-200">
+                        <CardHeader>
+                          <CardTitle className="text-black">Top Locations</CardTitle>
+                        </CardHeader>
+                        <CardContent>
+                          <div className="space-y-3">
+                            {[
+                              { country: 'United States', listeners: '145K', percentage: 30 },
+                              { country: 'United Kingdom', listeners: '67K', percentage: 14 },
+                              { country: 'France', listeners: '52K', percentage: 11 },
+                              { country: 'Italy', listeners: '39K', percentage: 8 },
+                              { country: 'Germany', listeners: '34K', percentage: 7 },
+                              { country: 'Canada', listeners: '29K', percentage: 6 },
+                              { country: 'Australia', listeners: '24K', percentage: 5 }
+                            ].map((location) => (
+                              <div key={location.country} className="flex items-center justify-between">
+                                <span className="text-sm text-black">{location.country}</span>
+                                <div className="flex items-center space-x-2">
+                                  <span className="text-sm text-gray-600">{location.listeners}</span>
+                                  <span className="text-xs text-gray-500">({location.percentage}%)</span>
+                                </div>
+                              </div>
+                            ))}
+                          </div>
+                        </CardContent>
+                      </Card>
+
+                      {/* Listening Behavior */}
+                      <Card className="border-2 border-gray-200">
+                        <CardHeader>
+                          <CardTitle className="text-black">Listening Behavior</CardTitle>
+                        </CardHeader>
+                        <CardContent className="space-y-4">
+                          <div>
+                            <p className="text-sm text-gray-600 mb-2">Peak Listening Times</p>
+                            <div className="space-y-2">
+                              <div className="flex justify-between">
+                                <span className="text-sm text-black">Morning (6-10 AM)</span>
+                                <span className="text-sm font-medium text-black">35%</span>
+                              </div>
+                              <div className="flex justify-between">
+                                <span className="text-sm text-black">Commute (5-7 PM)</span>
+                                <span className="text-sm font-medium text-black">28%</span>
+                              </div>
+                              <div className="flex justify-between">
+                                <span className="text-sm text-black">Evening (8-11 PM)</span>
+                                <span className="text-sm font-medium text-black">22%</span>
+                              </div>
+                              <div className="flex justify-between">
+                                <span className="text-sm text-black">Lunch (12-2 PM)</span>
+                                <span className="text-sm font-medium text-black">15%</span>
+                              </div>
+                            </div>
+                          </div>
+
+                          <div>
+                            <p className="text-sm text-gray-600 mb-2">Platform Distribution</p>
+                            <div className="space-y-2">
+                              <div className="flex justify-between">
+                                <span className="text-sm text-black">Mobile App</span>
+                                <span className="text-sm font-medium text-black">52%</span>
+                              </div>
+                              <div className="flex justify-between">
+                                <span className="text-sm text-black">Web Browser</span>
+                                <span className="text-sm font-medium text-black">31%</span>
+                              </div>
+                              <div className="flex justify-between">
+                                <span className="text-sm text-black">Smart Speakers</span>
+                                <span className="text-sm font-medium text-black">17%</span>
+                              </div>
+                            </div>
+                          </div>
+                        </CardContent>
+                      </Card>
+                    </div>
+                  </TabsContent>
+
+                  {/* Content Tab */}
+                  <TabsContent value="content" className="space-y-6">
+                    <div className="grid lg:grid-cols-2 gap-6">
+                      {/* Top Episodes */}
+                      <Card className="border-2 border-gray-200">
+                        <CardHeader>
+                          <CardTitle className="text-black">Top Performing Episodes</CardTitle>
+                        </CardHeader>
+                        <CardContent>
+                          <div className="space-y-4">
+                            {enhancedEpisodes.slice(0, 5).map((episode, index) => (
+                              <div key={episode.id} className="flex items-center space-x-3 p-3 border border-gray-200 rounded-lg">
+                                <div className="flex items-center justify-center w-8 h-8 bg-gray-100 rounded text-sm font-bold text-black">
+                                  #{index + 1}
+                                </div>
+                                <img src={episode.coverImage} alt="" className="w-12 h-12 rounded-lg object-cover" />
+                                <div className="flex-1 min-w-0">
+                                  <p className="font-medium text-black text-sm line-clamp-1">{episode.title}</p>
+                                  <p className="text-xs text-gray-600">{episode.host}</p>
+                                  <div className="flex items-center space-x-4 mt-1">
+                                    <span className="text-xs text-gray-500">{(episode.listens / 1000000).toFixed(1)}M listens</span>
+                                    <span className="text-xs text-gray-500">{episode.engagement.completionRate}% completion</span>
+                                  </div>
+                                </div>
+                              </div>
+                            ))}
+                          </div>
+                        </CardContent>
+                      </Card>
+
+                      {/* Content Performance Metrics */}
+                      <Card className="border-2 border-gray-200">
+                        <CardHeader>
+                          <CardTitle className="text-black">Content Performance Metrics</CardTitle>
+                        </CardHeader>
+                        <CardContent className="space-y-4">
+                          <div className="grid grid-cols-2 gap-4">
+                            <div className="p-3 bg-blue-50 rounded-lg border border-blue-200">
+                              <p className="text-sm text-blue-600">Avg. Episode Length</p>
+                              <p className="text-xl font-bold text-blue-700">42m 35s</p>
+                              <p className="text-xs text-blue-600">+5m vs last month</p>
+                            </div>
+                            <div className="p-3 bg-green-50 rounded-lg border border-green-200">
+                              <p className="text-sm text-green-600">Completion Rate</p>
+                              <p className="text-xl font-bold text-green-700">73.8%</p>
+                              <p className="text-xs text-green-600">+2.1% vs last month</p>
+                            </div>
+                            <div className="p-3 bg-purple-50 rounded-lg border border-purple-200">
+                              <p className="text-sm text-purple-600">Episodes Published</p>
+                              <p className="text-xl font-bold text-purple-700">156</p>
+                              <p className="text-xs text-purple-600">+23 vs last month</p>
+                            </div>
+                            <div className="p-3 bg-orange-50 rounded-lg border border-orange-200">
+                              <p className="text-sm text-orange-600">Avg. Rating</p>
+                              <p className="text-xl font-bold text-orange-700">4.7★</p>
+                              <p className="text-xs text-orange-600">+0.2 vs last month</p>
+                            </div>
+                          </div>
+
+                          <div>
+                            <p className="text-sm text-gray-600 mb-3">Content Type Performance</p>
+                            <div className="space-y-2">
+                              {[
+                                { type: 'Expert Interviews', engagement: 89, listens: '12.4M' },
+                                { type: 'Industry Analysis', engagement: 82, listens: '8.7M' },
+                                { type: 'Designer Spotlights', engagement: 78, listens: '6.2M' },
+                                { type: 'Trend Discussions', engagement: 75, listens: '4.8M' },
+                                { type: 'News & Updates', engagement: 71, listens: '3.1M' }
+                              ].map((content) => (
+                                <div key={content.type} className="flex items-center justify-between">
+                                  <span className="text-sm text-black">{content.type}</span>
+                                  <div className="flex items-center space-x-2">
+                                    <span className="text-xs text-gray-500">{content.listens}</span>
+                                    <div className="w-16 h-2 bg-gray-200 rounded">
+                                      <div 
+                                        className="h-2 bg-purple-500 rounded" 
+                                        style={{ width: `${content.engagement}%` }}
+                                      ></div>
+                                    </div>
+                                    <span className="text-xs text-gray-500 w-8">{content.engagement}%</span>
+                                  </div>
+                                </div>
+                              ))}
+                            </div>
+                          </div>
+                        </CardContent>
+                      </Card>
+                    </div>
+                  </TabsContent>
+
+                  {/* Action Buttons */}
+                  <div className="flex items-center justify-between pt-6 border-t border-gray-200">
+                    <div className="flex items-center space-x-3">
+                      <Button variant="outline" className="border-black text-black">
+                        <Download className="h-4 w-4 mr-2" />
+                        Export Report
+                      </Button>
+                      <Button variant="outline" className="border-black text-black">
+                        <Share2 className="h-4 w-4 mr-2" />
+                        Share Dashboard
+                      </Button>
+                    </div>
+                    
+                    <div className="flex items-center space-x-2">
+                      <Button variant="outline" onClick={() => setShowAnalyticsModal(false)} className="border-gray-300 text-gray-600">
+                        Close
+                      </Button>
+                      <Button className="bg-black text-white">
+                        <Settings className="h-4 w-4 mr-2" />
+                        Configure Analytics
+                      </Button>
+                    </div>
+                  </div>
+                </Tabs>
+              </div>
             </DialogContent>
           </Dialog>
         </div>
