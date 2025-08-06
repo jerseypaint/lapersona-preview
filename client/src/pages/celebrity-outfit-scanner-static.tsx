@@ -13,7 +13,7 @@ import {
   Smartphone, Target, Clock, Shuffle, Copy, Lock, Crown, Gift, Cpu, 
   Wand2, Scan, Bot, Atom, Dna, Waves, Rocket, Diamond, Infinity,
   Gauge, Database, Network, Flashlight, Orbit, Fingerprint, Monitor,
-  User, Shield, CheckCircle
+  User, Shield, CheckCircle, Save, FileText, Folder, Archive, Template, History
 } from "lucide-react";
 import { useQuery } from "@tanstack/react-query";
 
@@ -136,6 +136,8 @@ export default function INeedIt() {
   const [showEarningsModal, setShowEarningsModal] = useState(false);
   const [showSetupModal, setShowSetupModal] = useState(false);
   const [setupTab, setSetupTab] = useState('account');
+  const [showDraftModal, setShowDraftModal] = useState(false);
+  const [draftTab, setDraftTab] = useState('save');
   const [earningsActiveTab, setEarningsActiveTab] = useState('overview');
 
   const { data: outfits, isLoading } = useQuery({
@@ -5809,7 +5811,10 @@ export default function INeedIt() {
                               <DollarSign className="w-4 h-4 mr-2" />
                               Complete Setup & Start Earning
                             </Button>
-                            <Button className="bg-white text-black border border-gray-300 px-6 py-3">
+                            <Button 
+                              className="bg-white text-black border border-gray-300 px-6 py-3"
+                              onClick={() => setShowDraftModal(true)}
+                            >
                               Save as Draft
                             </Button>
                           </div>
@@ -6483,6 +6488,770 @@ export default function INeedIt() {
                             </Button>
                             <Button className="bg-white text-black border border-gray-300 px-6 py-3">
                               Download Setup Guide
+                            </Button>
+                          </div>
+                        </div>
+                      </div>
+                    </div>
+                  )}
+                </div>
+              </div>
+            </div>
+          </div>
+        )}
+
+        {/* Save as Draft Modal */}
+        {showDraftModal && (
+          <div className="fixed inset-0 z-50 bg-black/50 flex items-center justify-center p-4">
+            <div className="bg-white max-w-6xl w-full max-h-[90vh] overflow-y-auto border border-gray-300">
+              <div className="border-b border-gray-200 p-4">
+                <div className="flex items-center justify-between">
+                  <div className="flex items-center space-x-3">
+                    <div className="w-8 h-8 bg-black flex items-center justify-center">
+                      <Save className="w-5 h-5 text-white" />
+                    </div>
+                    <div>
+                      <h2 className="text-xl font-medium text-black">Draft Management Center</h2>
+                      <p className="text-sm text-gray-600">Save, organize, and manage your celebrity fashion scanning drafts</p>
+                    </div>
+                  </div>
+                  <button 
+                    onClick={() => setShowDraftModal(false)}
+                    className="text-gray-500 hover:text-black p-2"
+                  >
+                    ×
+                  </button>
+                </div>
+              </div>
+
+              <div className="flex">
+                {/* Navigation Tabs */}
+                <div className="w-64 border-r border-gray-200 bg-gray-50">
+                  <div className="p-4 space-y-2">
+                    <button
+                      onClick={() => setDraftTab('save')}
+                      className={`w-full text-left px-3 py-2 text-sm border border-gray-300 ${
+                        draftTab === 'save' ? 'bg-black text-white' : 'bg-white text-black'
+                      }`}
+                    >
+                      <Save className="w-4 h-4 inline mr-2" />
+                      Save Current Work
+                    </button>
+                    <button
+                      onClick={() => setDraftTab('library')}
+                      className={`w-full text-left px-3 py-2 text-sm border border-gray-300 ${
+                        draftTab === 'library' ? 'bg-black text-white' : 'bg-white text-black'
+                      }`}
+                    >
+                      <Folder className="w-4 h-4 inline mr-2" />
+                      Draft Library
+                    </button>
+                    <button
+                      onClick={() => setDraftTab('templates')}
+                      className={`w-full text-left px-3 py-2 text-sm border border-gray-300 ${
+                        draftTab === 'templates' ? 'bg-black text-white' : 'bg-white text-black'
+                      }`}
+                    >
+                      <Template className="w-4 h-4 inline mr-2" />
+                      Templates
+                    </button>
+                    <button
+                      onClick={() => setDraftTab('collaboration')}
+                      className={`w-full text-left px-3 py-2 text-sm border border-gray-300 ${
+                        draftTab === 'collaboration' ? 'bg-black text-white' : 'bg-white text-black'
+                      }`}
+                    >
+                      <Users className="w-4 h-4 inline mr-2" />
+                      Collaboration
+                    </button>
+                    <button
+                      onClick={() => setDraftTab('versions')}
+                      className={`w-full text-left px-3 py-2 text-sm border border-gray-300 ${
+                        draftTab === 'versions' ? 'bg-black text-white' : 'bg-white text-black'
+                      }`}
+                    >
+                      <History className="w-4 h-4 inline mr-2" />
+                      Version Control
+                    </button>
+                    <button
+                      onClick={() => setDraftTab('publish')}
+                      className={`w-full text-left px-3 py-2 text-sm border border-gray-300 ${
+                        draftTab === 'publish' ? 'bg-black text-white' : 'bg-white text-black'
+                      }`}
+                    >
+                      <Archive className="w-4 h-4 inline mr-2" />
+                      Publishing Options
+                    </button>
+                  </div>
+                </div>
+
+                {/* Main Content */}
+                <div className="flex-1 p-6">
+                  {draftTab === 'save' && (
+                    <div className="space-y-6">
+                      <div className="border border-gray-300 p-6">
+                        <h3 className="text-lg font-medium text-black mb-4">Save Current Work</h3>
+                        <div className="space-y-4">
+                          <div>
+                            <label className="block text-sm font-medium text-black mb-2">Draft Title</label>
+                            <Input 
+                              placeholder="Celebrity Outfit Scan - Fashion Week Spring 2024"
+                              className="bg-white border-gray-300 text-black"
+                            />
+                          </div>
+                          <div>
+                            <label className="block text-sm font-medium text-black mb-2">Description</label>
+                            <textarea 
+                              placeholder="Brief description of the scanned outfits, celebrity, and fashion analysis..."
+                              className="w-full h-24 p-3 border border-gray-300 text-black bg-white resize-none"
+                            />
+                          </div>
+                          <div className="grid grid-cols-2 gap-4">
+                            <div>
+                              <label className="block text-sm font-medium text-black mb-2">Category</label>
+                              <Select>
+                                <SelectTrigger className="bg-white border-gray-300 text-black">
+                                  <SelectValue placeholder="Select category" />
+                                </SelectTrigger>
+                                <SelectContent>
+                                  <SelectItem value="red-carpet">Red Carpet</SelectItem>
+                                  <SelectItem value="street-style">Street Style</SelectItem>
+                                  <SelectItem value="fashion-week">Fashion Week</SelectItem>
+                                  <SelectItem value="casual">Casual Looks</SelectItem>
+                                  <SelectItem value="formal">Formal Events</SelectItem>
+                                  <SelectItem value="brand-campaign">Brand Campaign</SelectItem>
+                                </SelectContent>
+                              </Select>
+                            </div>
+                            <div>
+                              <label className="block text-sm font-medium text-black mb-2">Priority Level</label>
+                              <Select>
+                                <SelectTrigger className="bg-white border-gray-300 text-black">
+                                  <SelectValue placeholder="Select priority" />
+                                </SelectTrigger>
+                                <SelectContent>
+                                  <SelectItem value="high">High Priority</SelectItem>
+                                  <SelectItem value="medium">Medium Priority</SelectItem>
+                                  <SelectItem value="low">Low Priority</SelectItem>
+                                </SelectContent>
+                              </Select>
+                            </div>
+                          </div>
+                          <div className="flex items-center space-x-4">
+                            <div className="flex items-center space-x-2">
+                              <input type="checkbox" className="w-4 h-4" />
+                              <span className="text-sm text-black">Auto-save every 5 minutes</span>
+                            </div>
+                            <div className="flex items-center space-x-2">
+                              <input type="checkbox" className="w-4 h-4" />
+                              <span className="text-sm text-black">Include metadata</span>
+                            </div>
+                            <div className="flex items-center space-x-2">
+                              <input type="checkbox" className="w-4 h-4" />
+                              <span className="text-sm text-black">Private draft</span>
+                            </div>
+                          </div>
+                        </div>
+                      </div>
+
+                      <div className="border border-gray-300 p-6">
+                        <h3 className="text-lg font-medium text-black mb-4">Current Session Summary</h3>
+                        <div className="grid grid-cols-3 gap-4 mb-6">
+                          <div className="text-center p-4 bg-gray-50 border border-gray-200">
+                            <div className="text-2xl font-medium text-black">8</div>
+                            <div className="text-sm text-gray-600">Outfits Scanned</div>
+                          </div>
+                          <div className="text-center p-4 bg-gray-50 border border-gray-200">
+                            <div className="text-2xl font-medium text-black">42</div>
+                            <div className="text-sm text-gray-600">Items Identified</div>
+                          </div>
+                          <div className="text-center p-4 bg-gray-50 border border-gray-200">
+                            <div className="text-2xl font-medium text-black">$12,340</div>
+                            <div className="text-sm text-gray-600">Total Value</div>
+                          </div>
+                        </div>
+
+                        <div className="flex space-x-4">
+                          <Button className="bg-black text-white px-6 py-3 flex-1">
+                            <Save className="w-4 h-4 mr-2" />
+                            Save Draft
+                          </Button>
+                          <Button className="bg-white text-black border border-gray-300 px-6 py-3">
+                            <Copy className="w-4 h-4 mr-2" />
+                            Save as Copy
+                          </Button>
+                        </div>
+                      </div>
+                    </div>
+                  )}
+
+                  {draftTab === 'library' && (
+                    <div className="space-y-6">
+                      <div className="border border-gray-300 p-6">
+                        <div className="flex items-center justify-between mb-4">
+                          <h3 className="text-lg font-medium text-black">Your Draft Library</h3>
+                          <div className="flex space-x-2">
+                            <Button className="bg-white text-black border border-gray-300 text-sm px-4 py-2">
+                              <Filter className="w-4 h-4 mr-1" />
+                              Filter
+                            </Button>
+                            <Button className="bg-white text-black border border-gray-300 text-sm px-4 py-2">
+                              Sort by Date
+                            </Button>
+                          </div>
+                        </div>
+
+                        <div className="grid grid-cols-1 gap-4">
+                          <div className="border border-gray-200 p-4 bg-gray-50">
+                            <div className="flex items-center justify-between mb-3">
+                              <div className="flex items-center space-x-3">
+                                <div className="w-12 h-12 bg-black text-white flex items-center justify-center text-xs">
+                                  RD
+                                </div>
+                                <div>
+                                  <h4 className="font-medium text-black">Red Carpet Analysis - Oscars 2024</h4>
+                                  <p className="text-sm text-gray-600">Created 2 days ago • 12 outfits • High Priority</p>
+                                </div>
+                              </div>
+                              <div className="flex space-x-2">
+                                <Button className="bg-white text-black border border-gray-300 text-xs px-3 py-1">Edit</Button>
+                                <Button className="bg-black text-white text-xs px-3 py-1">Open</Button>
+                              </div>
+                            </div>
+                            <div className="flex items-center space-x-4 text-xs text-gray-600">
+                              <span>Last modified: Yesterday</span>
+                              <span>Size: 2.4 MB</span>
+                              <span>Status: In Progress</span>
+                            </div>
+                          </div>
+
+                          <div className="border border-gray-200 p-4">
+                            <div className="flex items-center justify-between mb-3">
+                              <div className="flex items-center space-x-3">
+                                <div className="w-12 h-12 bg-black text-white flex items-center justify-center text-xs">
+                                  SS
+                                </div>
+                                <div>
+                                  <h4 className="font-medium text-black">Street Style Collection - Milan Fashion Week</h4>
+                                  <p className="text-sm text-gray-600">Created 1 week ago • 25 outfits • Medium Priority</p>
+                                </div>
+                              </div>
+                              <div className="flex space-x-2">
+                                <Button className="bg-white text-black border border-gray-300 text-xs px-3 py-1">Edit</Button>
+                                <Button className="bg-black text-white text-xs px-3 py-1">Open</Button>
+                              </div>
+                            </div>
+                            <div className="flex items-center space-x-4 text-xs text-gray-600">
+                              <span>Last modified: 3 days ago</span>
+                              <span>Size: 5.1 MB</span>
+                              <span>Status: Complete</span>
+                            </div>
+                          </div>
+
+                          <div className="border border-gray-200 p-4">
+                            <div className="flex items-center justify-between mb-3">
+                              <div className="flex items-center space-x-3">
+                                <div className="w-12 h-12 bg-black text-white flex items-center justify-center text-xs">
+                                  CL
+                                </div>
+                                <div>
+                                  <h4 className="font-medium text-black">Celebrity Airport Looks - Spring 2024</h4>
+                                  <p className="text-sm text-gray-600">Created 2 weeks ago • 18 outfits • Low Priority</p>
+                                </div>
+                              </div>
+                              <div className="flex space-x-2">
+                                <Button className="bg-white text-black border border-gray-300 text-xs px-3 py-1">Edit</Button>
+                                <Button className="bg-black text-white text-xs px-3 py-1">Open</Button>
+                              </div>
+                            </div>
+                            <div className="flex items-center space-x-4 text-xs text-gray-600">
+                              <span>Last modified: 1 week ago</span>
+                              <span>Size: 3.7 MB</span>
+                              <span>Status: Archived</span>
+                            </div>
+                          </div>
+                        </div>
+                      </div>
+
+                      <div className="border border-gray-300 p-6">
+                        <h3 className="text-lg font-medium text-black mb-4">Storage Information</h3>
+                        <div className="grid grid-cols-4 gap-4">
+                          <div className="text-center p-4 bg-gray-50 border border-gray-200">
+                            <div className="text-xl font-medium text-black">24</div>
+                            <div className="text-sm text-gray-600">Total Drafts</div>
+                          </div>
+                          <div className="text-center p-4 bg-gray-50 border border-gray-200">
+                            <div className="text-xl font-medium text-black">156 MB</div>
+                            <div className="text-sm text-gray-600">Storage Used</div>
+                          </div>
+                          <div className="text-center p-4 bg-gray-50 border border-gray-200">
+                            <div className="text-xl font-medium text-black">844 MB</div>
+                            <div className="text-sm text-gray-600">Available</div>
+                          </div>
+                          <div className="text-center p-4 bg-gray-50 border border-gray-200">
+                            <div className="text-xl font-medium text-black">15.6%</div>
+                            <div className="text-sm text-gray-600">Usage</div>
+                          </div>
+                        </div>
+                      </div>
+                    </div>
+                  )}
+
+                  {draftTab === 'templates' && (
+                    <div className="space-y-6">
+                      <div className="border border-gray-300 p-6">
+                        <h3 className="text-lg font-medium text-black mb-4">Pre-made Templates</h3>
+                        <div className="grid grid-cols-2 gap-4">
+                          <div className="border border-gray-200 p-4 bg-gray-50">
+                            <div className="flex items-center space-x-3 mb-3">
+                              <Template className="w-8 h-8 text-black" />
+                              <div>
+                                <h4 className="font-medium text-black">Red Carpet Analysis</h4>
+                                <p className="text-sm text-gray-600">For award shows and premieres</p>
+                              </div>
+                            </div>
+                            <div className="space-y-2 text-xs text-gray-600 mb-4">
+                              <div>• Celebrity identification fields</div>
+                              <div>• Designer credit tracking</div>
+                              <div>• Event context metadata</div>
+                              <div>• Styling team information</div>
+                            </div>
+                            <Button className="bg-black text-white text-sm px-4 py-2 w-full">
+                              Use Template
+                            </Button>
+                          </div>
+
+                          <div className="border border-gray-200 p-4">
+                            <div className="flex items-center space-x-3 mb-3">
+                              <Template className="w-8 h-8 text-black" />
+                              <div>
+                                <h4 className="font-medium text-black">Street Style Collection</h4>
+                                <p className="text-sm text-gray-600">For everyday fashion analysis</p>
+                              </div>
+                            </div>
+                            <div className="space-y-2 text-xs text-gray-600 mb-4">
+                              <div>• Location tagging system</div>
+                              <div>• Trend identification tools</div>
+                              <div>• Price range categorization</div>
+                              <div>• Accessibility ratings</div>
+                            </div>
+                            <Button className="bg-black text-white text-sm px-4 py-2 w-full">
+                              Use Template
+                            </Button>
+                          </div>
+
+                          <div className="border border-gray-200 p-4">
+                            <div className="flex items-center space-x-3 mb-3">
+                              <Template className="w-8 h-8 text-black" />
+                              <div>
+                                <h4 className="font-medium text-black">Fashion Week Coverage</h4>
+                                <p className="text-sm text-gray-600">For runway and backstage looks</p>
+                              </div>
+                            </div>
+                            <div className="space-y-2 text-xs text-gray-600 mb-4">
+                              <div>• Designer collection tracking</div>
+                              <div>• Model information fields</div>
+                              <div>• Season classification</div>
+                              <div>• Trend prediction notes</div>
+                            </div>
+                            <Button className="bg-black text-white text-sm px-4 py-2 w-full">
+                              Use Template
+                            </Button>
+                          </div>
+
+                          <div className="border border-gray-200 p-4">
+                            <div className="flex items-center space-x-3 mb-3">
+                              <Template className="w-8 h-8 text-black" />
+                              <div>
+                                <h4 className="font-medium text-black">Brand Campaign Analysis</h4>
+                                <p className="text-sm text-gray-600">For sponsored content tracking</p>
+                              </div>
+                            </div>
+                            <div className="space-y-2 text-xs text-gray-600 mb-4">
+                              <div>• Brand partnership details</div>
+                              <div>• Campaign performance metrics</div>
+                              <div>• Engagement rate tracking</div>
+                              <div>• ROI calculations</div>
+                            </div>
+                            <Button className="bg-black text-white text-sm px-4 py-2 w-full">
+                              Use Template
+                            </Button>
+                          </div>
+                        </div>
+                      </div>
+
+                      <div className="border border-gray-300 p-6">
+                        <h3 className="text-lg font-medium text-black mb-4">Create Custom Template</h3>
+                        <div className="grid grid-cols-2 gap-6">
+                          <div className="space-y-4">
+                            <div>
+                              <label className="block text-sm font-medium text-black mb-2">Template Name</label>
+                              <Input 
+                                placeholder="My Custom Template"
+                                className="bg-white border-gray-300 text-black"
+                              />
+                            </div>
+                            <div>
+                              <label className="block text-sm font-medium text-black mb-2">Category</label>
+                              <Select>
+                                <SelectTrigger className="bg-white border-gray-300 text-black">
+                                  <SelectValue placeholder="Select category" />
+                                </SelectTrigger>
+                                <SelectContent>
+                                  <SelectItem value="events">Events</SelectItem>
+                                  <SelectItem value="daily">Daily Looks</SelectItem>
+                                  <SelectItem value="commercial">Commercial</SelectItem>
+                                  <SelectItem value="editorial">Editorial</SelectItem>
+                                </SelectContent>
+                              </Select>
+                            </div>
+                          </div>
+                          <div className="space-y-4">
+                            <div>
+                              <label className="block text-sm font-medium text-black mb-2">Description</label>
+                              <textarea 
+                                placeholder="Describe the purpose and use case for this template..."
+                                className="w-full h-20 p-3 border border-gray-300 text-black bg-white resize-none"
+                              />
+                            </div>
+                            <Button className="bg-black text-white px-6 py-2 w-full">
+                              Create Template
+                            </Button>
+                          </div>
+                        </div>
+                      </div>
+                    </div>
+                  )}
+
+                  {draftTab === 'collaboration' && (
+                    <div className="space-y-6">
+                      <div className="border border-gray-300 p-6">
+                        <h3 className="text-lg font-medium text-black mb-4">Team Collaboration</h3>
+                        <div className="grid grid-cols-1 gap-4">
+                          <div className="border border-gray-200 p-4 bg-gray-50">
+                            <div className="flex items-center justify-between mb-3">
+                              <div className="flex items-center space-x-3">
+                                <div className="w-10 h-10 bg-black text-white rounded-full flex items-center justify-center text-sm">
+                                  AK
+                                </div>
+                                <div>
+                                  <h4 className="font-medium text-black">Alex Kim</h4>
+                                  <p className="text-sm text-gray-600">Fashion Analyst • Owner</p>
+                                </div>
+                              </div>
+                              <Badge className="bg-green-500 text-white">Online</Badge>
+                            </div>
+                            <div className="text-sm text-gray-600">
+                              Working on: Red Carpet Analysis - Oscars 2024
+                            </div>
+                          </div>
+
+                          <div className="border border-gray-200 p-4">
+                            <div className="flex items-center justify-between mb-3">
+                              <div className="flex items-center space-x-3">
+                                <div className="w-10 h-10 bg-black text-white rounded-full flex items-center justify-center text-sm">
+                                  SM
+                                </div>
+                                <div>
+                                  <h4 className="font-medium text-black">Sarah Martinez</h4>
+                                  <p className="text-sm text-gray-600">Style Editor • Collaborator</p>
+                                </div>
+                              </div>
+                              <Badge className="bg-yellow-500 text-white">Away</Badge>
+                            </div>
+                            <div className="text-sm text-gray-600">
+                              Last active: 2 hours ago
+                            </div>
+                          </div>
+
+                          <div className="border border-gray-200 p-4">
+                            <div className="flex items-center justify-between mb-3">
+                              <div className="flex items-center space-x-3">
+                                <div className="w-10 h-10 bg-black text-white rounded-full flex items-center justify-center text-sm">
+                                  JL
+                                </div>
+                                <div>
+                                  <h4 className="font-medium text-black">Jordan Lee</h4>
+                                  <p className="text-sm text-gray-600">Content Creator • Viewer</p>
+                                </div>
+                              </div>
+                              <Badge className="bg-gray-500 text-white">Offline</Badge>
+                            </div>
+                            <div className="text-sm text-gray-600">
+                              Last active: Yesterday
+                            </div>
+                          </div>
+                        </div>
+                      </div>
+
+                      <div className="border border-gray-300 p-6">
+                        <h3 className="text-lg font-medium text-black mb-4">Sharing & Permissions</h3>
+                        <div className="space-y-4">
+                          <div className="flex items-center justify-between p-4 bg-gray-50 border border-gray-200">
+                            <div>
+                              <h4 className="font-medium text-black">Public Access</h4>
+                              <p className="text-sm text-gray-600">Anyone with the link can view</p>
+                            </div>
+                            <div className="flex items-center space-x-2">
+                              <span className="text-sm text-gray-600">Enabled</span>
+                              <div className="w-10 h-6 bg-black rounded-full"></div>
+                            </div>
+                          </div>
+
+                          <div className="flex items-center justify-between p-4 border border-gray-200">
+                            <div>
+                              <h4 className="font-medium text-black">Comment Permissions</h4>
+                              <p className="text-sm text-gray-600">Allow collaborators to add comments</p>
+                            </div>
+                            <div className="flex items-center space-x-2">
+                              <span className="text-sm text-gray-600">Enabled</span>
+                              <div className="w-10 h-6 bg-black rounded-full"></div>
+                            </div>
+                          </div>
+
+                          <div className="flex items-center justify-between p-4 border border-gray-200">
+                            <div>
+                              <h4 className="font-medium text-black">Edit Permissions</h4>
+                              <p className="text-sm text-gray-600">Allow collaborators to make changes</p>
+                            </div>
+                            <div className="flex items-center space-x-2">
+                              <span className="text-sm text-gray-600">Disabled</span>
+                              <div className="w-10 h-6 bg-gray-300 rounded-full"></div>
+                            </div>
+                          </div>
+                        </div>
+
+                        <div className="mt-6">
+                          <div className="flex space-x-4">
+                            <Input 
+                              placeholder="Enter email address to invite collaborator"
+                              className="bg-white border-gray-300 text-black flex-1"
+                            />
+                            <Button className="bg-black text-white px-6 py-2">
+                              Send Invite
+                            </Button>
+                          </div>
+                        </div>
+                      </div>
+                    </div>
+                  )}
+
+                  {draftTab === 'versions' && (
+                    <div className="space-y-6">
+                      <div className="border border-gray-300 p-6">
+                        <h3 className="text-lg font-medium text-black mb-4">Version History</h3>
+                        <div className="space-y-4">
+                          <div className="border border-gray-200 p-4 bg-blue-50">
+                            <div className="flex items-center justify-between mb-2">
+                              <div className="flex items-center space-x-3">
+                                <div className="w-8 h-8 bg-blue-600 text-white rounded-full flex items-center justify-center text-xs">
+                                  v3
+                                </div>
+                                <div>
+                                  <h4 className="font-medium text-black">Version 3.0 (Current)</h4>
+                                  <p className="text-sm text-gray-600">Saved 10 minutes ago by Alex Kim</p>
+                                </div>
+                              </div>
+                              <Badge className="bg-blue-600 text-white">Current</Badge>
+                            </div>
+                            <p className="text-sm text-gray-700">Added celebrity metadata and improved outfit categorization</p>
+                          </div>
+
+                          <div className="border border-gray-200 p-4">
+                            <div className="flex items-center justify-between mb-2">
+                              <div className="flex items-center space-x-3">
+                                <div className="w-8 h-8 bg-gray-600 text-white rounded-full flex items-center justify-center text-xs">
+                                  v2
+                                </div>
+                                <div>
+                                  <h4 className="font-medium text-black">Version 2.1</h4>
+                                  <p className="text-sm text-gray-600">Saved 2 hours ago by Sarah Martinez</p>
+                                </div>
+                              </div>
+                              <div className="flex space-x-2">
+                                <Button className="bg-white text-black border border-gray-300 text-xs px-3 py-1">View</Button>
+                                <Button className="bg-black text-white text-xs px-3 py-1">Restore</Button>
+                              </div>
+                            </div>
+                            <p className="text-sm text-gray-600">Updated price analysis and added brand information</p>
+                          </div>
+
+                          <div className="border border-gray-200 p-4">
+                            <div className="flex items-center justify-between mb-2">
+                              <div className="flex items-center space-x-3">
+                                <div className="w-8 h-8 bg-gray-600 text-white rounded-full flex items-center justify-center text-xs">
+                                  v1
+                                </div>
+                                <div>
+                                  <h4 className="font-medium text-black">Version 1.0</h4>
+                                  <p className="text-sm text-gray-600">Saved yesterday by Alex Kim</p>
+                                </div>
+                              </div>
+                              <div className="flex space-x-2">
+                                <Button className="bg-white text-black border border-gray-300 text-xs px-3 py-1">View</Button>
+                                <Button className="bg-black text-white text-xs px-3 py-1">Restore</Button>
+                              </div>
+                            </div>
+                            <p className="text-sm text-gray-600">Initial draft with basic outfit scanning results</p>
+                          </div>
+                        </div>
+                      </div>
+
+                      <div className="border border-gray-300 p-6">
+                        <h3 className="text-lg font-medium text-black mb-4">Auto-Save Settings</h3>
+                        <div className="space-y-4">
+                          <div className="flex items-center justify-between p-4 bg-gray-50 border border-gray-200">
+                            <div>
+                              <h4 className="font-medium text-black">Automatic Versioning</h4>
+                              <p className="text-sm text-gray-600">Create new version every 30 minutes</p>
+                            </div>
+                            <div className="flex items-center space-x-2">
+                              <span className="text-sm text-gray-600">Enabled</span>
+                              <div className="w-10 h-6 bg-black rounded-full"></div>
+                            </div>
+                          </div>
+
+                          <div className="flex items-center justify-between p-4 border border-gray-200">
+                            <div>
+                              <h4 className="font-medium text-black">Version Limit</h4>
+                              <p className="text-sm text-gray-600">Keep last 10 versions per draft</p>
+                            </div>
+                            <Select>
+                              <SelectTrigger className="bg-white border-gray-300 text-black w-24">
+                                <SelectValue placeholder="10" />
+                              </SelectTrigger>
+                              <SelectContent>
+                                <SelectItem value="5">5</SelectItem>
+                                <SelectItem value="10">10</SelectItem>
+                                <SelectItem value="20">20</SelectItem>
+                                <SelectItem value="unlimited">∞</SelectItem>
+                              </SelectContent>
+                            </Select>
+                          </div>
+                        </div>
+                      </div>
+                    </div>
+                  )}
+
+                  {draftTab === 'publish' && (
+                    <div className="space-y-6">
+                      <div className="border border-gray-300 p-6">
+                        <h3 className="text-lg font-medium text-black mb-4">Publishing Options</h3>
+                        <div className="grid grid-cols-2 gap-6">
+                          <div className="border border-gray-200 p-4 bg-gray-50">
+                            <div className="flex items-center space-x-3 mb-3">
+                              <Archive className="w-8 h-8 text-black" />
+                              <div>
+                                <h4 className="font-medium text-black">Export to PDF</h4>
+                                <p className="text-sm text-gray-600">Professional report format</p>
+                              </div>
+                            </div>
+                            <div className="space-y-2 text-xs text-gray-600 mb-4">
+                              <div>• High-resolution images</div>
+                              <div>• Detailed analysis charts</div>
+                              <div>• Brand and pricing information</div>
+                              <div>• Professional layout</div>
+                            </div>
+                            <Button className="bg-black text-white text-sm px-4 py-2 w-full">
+                              Generate PDF
+                            </Button>
+                          </div>
+
+                          <div className="border border-gray-200 p-4">
+                            <div className="flex items-center space-x-3 mb-3">
+                              <Share className="w-8 h-8 text-black" />
+                              <div>
+                                <h4 className="font-medium text-black">Share to Social Media</h4>
+                                <p className="text-sm text-gray-600">Instagram, TikTok, Twitter</p>
+                              </div>
+                            </div>
+                            <div className="space-y-2 text-xs text-gray-600 mb-4">
+                              <div>• Optimized for each platform</div>
+                              <div>• Automatic hashtag suggestions</div>
+                              <div>• Affiliate link integration</div>
+                              <div>• Scheduling options</div>
+                            </div>
+                            <Button className="bg-black text-white text-sm px-4 py-2 w-full">
+                              Share Content
+                            </Button>
+                          </div>
+
+                          <div className="border border-gray-200 p-4">
+                            <div className="flex items-center space-x-3 mb-3">
+                              <Globe className="w-8 h-8 text-black" />
+                              <div>
+                                <h4 className="font-medium text-black">Publish to Blog</h4>
+                                <p className="text-sm text-gray-600">Fashion blog integration</p>
+                              </div>
+                            </div>
+                            <div className="space-y-2 text-xs text-gray-600 mb-4">
+                              <div>• SEO-optimized content</div>
+                              <div>• Custom blog templates</div>
+                              <div>• Image galleries</div>
+                              <div>• Comment system integration</div>
+                            </div>
+                            <Button className="bg-black text-white text-sm px-4 py-2 w-full">
+                              Publish Article
+                            </Button>
+                          </div>
+
+                          <div className="border border-gray-200 p-4">
+                            <div className="flex items-center space-x-3 mb-3">
+                              <Database className="w-8 h-8 text-black" />
+                              <div>
+                                <h4 className="font-medium text-black">Export Data</h4>
+                                <p className="text-sm text-gray-600">CSV, JSON, XML formats</p>
+                              </div>
+                            </div>
+                            <div className="space-y-2 text-xs text-gray-600 mb-4">
+                              <div>• Structured data export</div>
+                              <div>• API integration ready</div>
+                              <div>• Multiple file formats</div>
+                              <div>• Bulk export options</div>
+                            </div>
+                            <Button className="bg-black text-white text-sm px-4 py-2 w-full">
+                              Export Data
+                            </Button>
+                          </div>
+                        </div>
+                      </div>
+
+                      <div className="border border-gray-300 p-6">
+                        <h3 className="text-lg font-medium text-black mb-4">Scheduled Publishing</h3>
+                        <div className="grid grid-cols-2 gap-6">
+                          <div className="space-y-4">
+                            <div>
+                              <label className="block text-sm font-medium text-black mb-2">Publish Date</label>
+                              <Input 
+                                type="date"
+                                className="bg-white border-gray-300 text-black"
+                              />
+                            </div>
+                            <div>
+                              <label className="block text-sm font-medium text-black mb-2">Publish Time</label>
+                              <Input 
+                                type="time"
+                                className="bg-white border-gray-300 text-black"
+                              />
+                            </div>
+                          </div>
+                          <div className="space-y-4">
+                            <div>
+                              <label className="block text-sm font-medium text-black mb-2">Platform</label>
+                              <Select>
+                                <SelectTrigger className="bg-white border-gray-300 text-black">
+                                  <SelectValue placeholder="Select platform" />
+                                </SelectTrigger>
+                                <SelectContent>
+                                  <SelectItem value="blog">Fashion Blog</SelectItem>
+                                  <SelectItem value="instagram">Instagram</SelectItem>
+                                  <SelectItem value="tiktok">TikTok</SelectItem>
+                                  <SelectItem value="all">All Platforms</SelectItem>
+                                </SelectContent>
+                              </Select>
+                            </div>
+                            <Button className="bg-black text-white px-6 py-2 w-full">
+                              Schedule Publication
                             </Button>
                           </div>
                         </div>
