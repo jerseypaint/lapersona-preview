@@ -12,7 +12,8 @@ import {
   Plus, Calendar, Users, Mic, Video, Settings, Share2, Clock, Globe, Lock,
   MessageCircle, Volume2, VolumeX, Camera, CameraOff, MicOff, Hand,
   Monitor, Phone, PhoneOff, UserPlus, Crown, Radio, Eye, Heart,
-  Send, MoreVertical, Maximize2, Minimize2, ThumbsUp, ThumbsDown
+  Send, MoreVertical, Maximize2, Minimize2, ThumbsUp, ThumbsDown,
+  Play, Pause, SkipBack, SkipForward, Maximize, List, FileText, Download, UserCheck
 } from "lucide-react";
 
 interface LivePanel {
@@ -87,6 +88,7 @@ export default function LivePanels() {
   const [showCreateModal, setShowCreateModal] = useState(false);
   const [showJoinModal, setShowJoinModal] = useState(false);
   const [showRegisterModal, setShowRegisterModal] = useState(false);
+  const [showRecordingModal, setShowRecordingModal] = useState(false);
   const [selectedPanel, setSelectedPanel] = useState<LivePanel | null>(null);
   const [registeredPanels, setRegisteredPanels] = useState<string[]>([]);
   const [registrationData, setRegistrationData] = useState({
@@ -99,6 +101,17 @@ export default function LivePanels() {
     questions: '',
     notifications: true,
     recordingAccess: true
+  });
+  const [recordingPlayer, setRecordingPlayer] = useState({
+    isPlaying: false,
+    currentTime: 0,
+    duration: 0,
+    volume: 0.8,
+    playbackSpeed: 1,
+    quality: '1080p',
+    isFullscreen: false,
+    showTranscript: false,
+    showChapters: false
   });
   const [isJoined, setIsJoined] = useState(false);
   const [isMuted, setIsMuted] = useState(false);
@@ -229,6 +242,56 @@ export default function LivePanels() {
   const isRegisteredForPanel = (panelId: string) => {
     return registeredPanels.includes(panelId);
   };
+
+  const handleWatchRecording = (panel: LivePanel) => {
+    setSelectedPanel(panel);
+    setShowRecordingModal(true);
+    // Reset player state
+    setRecordingPlayer({
+      isPlaying: false,
+      currentTime: 0,
+      duration: 3600, // 60 minutes in seconds
+      volume: 0.8,
+      playbackSpeed: 1,
+      quality: '1080p',
+      isFullscreen: false,
+      showTranscript: false,
+      showChapters: false
+    });
+  };
+
+  const togglePlayPause = () => {
+    setRecordingPlayer(prev => ({ ...prev, isPlaying: !prev.isPlaying }));
+  };
+
+  const formatTime = (seconds: number) => {
+    const hours = Math.floor(seconds / 3600);
+    const minutes = Math.floor((seconds % 3600) / 60);
+    const secs = Math.floor(seconds % 60);
+    if (hours > 0) {
+      return `${hours}:${minutes.toString().padStart(2, '0')}:${secs.toString().padStart(2, '0')}`;
+    }
+    return `${minutes}:${secs.toString().padStart(2, '0')}`;
+  };
+
+  // Sample recording chapters
+  const recordingChapters = [
+    { id: 1, title: "Introduction & Welcome", startTime: 0, endTime: 300 },
+    { id: 2, title: "Sustainable Fashion Overview", startTime: 300, endTime: 900 },
+    { id: 3, title: "Industry Challenges", startTime: 900, endTime: 1500 },
+    { id: 4, title: "Innovation Showcase", startTime: 1500, endTime: 2400 },
+    { id: 5, title: "Q&A Session", startTime: 2400, endTime: 3300 },
+    { id: 6, title: "Closing Remarks", startTime: 3300, endTime: 3600 }
+  ];
+
+  // Sample transcript data
+  const transcriptSegments = [
+    { id: 1, speaker: "Sarah Chen", time: 0, text: "Welcome everyone to today's panel on sustainable fashion innovation." },
+    { id: 2, speaker: "Sarah Chen", time: 15, text: "We have an incredible lineup of speakers today who will share insights on the future of eco-friendly fashion." },
+    { id: 3, speaker: "Dr. Martinez", time: 45, text: "Thank you Sarah. I'm excited to discuss how sustainable materials are revolutionizing the industry." },
+    { id: 4, speaker: "Sarah Chen", time: 60, text: "Dr. Martinez, can you start by telling us about the most promising sustainable materials you're seeing?" },
+    { id: 5, speaker: "Dr. Martinez", time: 75, text: "Absolutely. We're seeing incredible innovation in bio-based materials, from mushroom leather to recycled ocean plastic." }
+  ];
 
   return (
     <div className="min-h-screen bg-white dark:bg-black">
@@ -448,7 +511,13 @@ export default function LivePanels() {
                             Hosted by {panel.host} • {formatDate(panel.scheduledDate)}
                           </p>
                         </div>
-                        <Button variant="outline" size="sm">
+                        <Button 
+                          variant="outline" 
+                          size="sm"
+                          onClick={() => handleWatchRecording(panel)}
+                          className="border-2 border-black text-black"
+                        >
+                          <Play className="h-4 w-4 mr-2" />
                           Watch Recording
                         </Button>
                       </div>
@@ -928,6 +997,289 @@ export default function LivePanels() {
                   <UserCheck className="h-5 w-5 mr-2" />
                   Complete Registration
                 </Button>
+              </div>
+            </div>
+          )}
+        </DialogContent>
+      </Dialog>
+
+      {/* Watch Recording Modal */}
+      <Dialog open={showRecordingModal} onOpenChange={setShowRecordingModal}>
+        <DialogContent className="max-w-7xl h-[90vh] bg-white border-2 border-black p-0">
+          <DialogHeader className="p-6 border-b border-black">
+            <DialogTitle className="text-2xl font-bold text-black flex items-center">
+              <Play className="h-6 w-6 mr-3" />
+              Panel Recording
+              <Badge className="ml-4 bg-gray-100 text-black">ARCHIVED</Badge>
+            </DialogTitle>
+          </DialogHeader>
+          
+          {selectedPanel && (
+            <div className="flex h-full">
+              {/* Main Video Player */}
+              <div className="flex-1 flex flex-col">
+                {/* Video Area */}
+                <div className="flex-1 bg-black relative">
+                  {/* Video Player Container */}
+                  <div className="w-full h-full flex items-center justify-center">
+                    <div className="w-full h-full bg-gray-900 relative">
+                      {/* Video Placeholder */}
+                      <div className="absolute inset-0 flex items-center justify-center">
+                        <div className="text-center text-white">
+                          <div className="w-32 h-32 bg-gray-700 rounded-full mx-auto mb-6 flex items-center justify-center">
+                            {recordingPlayer.isPlaying ? (
+                              <Pause className="h-16 w-16" />
+                            ) : (
+                              <Play className="h-16 w-16" />
+                            )}
+                          </div>
+                          <h3 className="text-2xl font-bold mb-2">{selectedPanel.title}</h3>
+                          <p className="text-gray-300 mb-4">Recorded on {formatDate(selectedPanel.scheduledDate)}</p>
+                          <p className="text-lg">{selectedPanel.participants} participants • {selectedPanel.duration} minutes</p>
+                        </div>
+                      </div>
+
+                      {/* Video Controls Overlay */}
+                      <div className="absolute bottom-0 left-0 right-0 bg-gradient-to-t from-black/80 to-transparent p-6">
+                        {/* Progress Bar */}
+                        <div className="mb-4">
+                          <div className="flex items-center space-x-4 text-white text-sm mb-2">
+                            <span>{formatTime(recordingPlayer.currentTime)}</span>
+                            <div className="flex-1 bg-gray-600 h-2 rounded-full relative">
+                              <div 
+                                className="bg-white h-2 rounded-full" 
+                                style={{ width: `${(recordingPlayer.currentTime / recordingPlayer.duration) * 100}%` }}
+                              ></div>
+                            </div>
+                            <span>{formatTime(recordingPlayer.duration)}</span>
+                          </div>
+                        </div>
+
+                        {/* Control Buttons */}
+                        <div className="flex items-center justify-between">
+                          <div className="flex items-center space-x-4">
+                            <Button
+                              variant="ghost"
+                              size="lg"
+                              onClick={togglePlayPause}
+                              className="text-white bg-white/20"
+                            >
+                              {recordingPlayer.isPlaying ? (
+                                <Pause className="h-6 w-6" />
+                              ) : (
+                                <Play className="h-6 w-6" />
+                              )}
+                            </Button>
+                            
+                            <Button variant="ghost" size="sm" className="text-white">
+                              <SkipBack className="h-5 w-5" />
+                            </Button>
+                            
+                            <Button variant="ghost" size="sm" className="text-white">
+                              <SkipForward className="h-5 w-5" />
+                            </Button>
+
+                            <div className="flex items-center space-x-2">
+                              <Volume2 className="h-5 w-5 text-white" />
+                              <div className="w-20 bg-gray-600 h-1 rounded-full">
+                                <div 
+                                  className="bg-white h-1 rounded-full" 
+                                  style={{ width: `${recordingPlayer.volume * 100}%` }}
+                                ></div>
+                              </div>
+                            </div>
+                          </div>
+
+                          <div className="flex items-center space-x-2">
+                            <select 
+                              value={recordingPlayer.playbackSpeed}
+                              onChange={(e) => setRecordingPlayer(prev => ({ ...prev, playbackSpeed: parseFloat(e.target.value) }))}
+                              className="bg-white/20 text-white border border-white/30 rounded px-2 py-1 text-sm"
+                            >
+                              <option value={0.5}>0.5x</option>
+                              <option value={0.75}>0.75x</option>
+                              <option value={1}>1x</option>
+                              <option value={1.25}>1.25x</option>
+                              <option value={1.5}>1.5x</option>
+                              <option value={2}>2x</option>
+                            </select>
+
+                            <select 
+                              value={recordingPlayer.quality}
+                              onChange={(e) => setRecordingPlayer(prev => ({ ...prev, quality: e.target.value }))}
+                              className="bg-white/20 text-white border border-white/30 rounded px-2 py-1 text-sm"
+                            >
+                              <option value="720p">720p</option>
+                              <option value="1080p">1080p</option>
+                              <option value="1440p">1440p</option>
+                            </select>
+
+                            <Button variant="ghost" size="sm" className="text-white">
+                              <Maximize className="h-5 w-5" />
+                            </Button>
+                          </div>
+                        </div>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+
+                {/* Recording Info Bar */}
+                <div className="bg-gray-100 p-4 border-t border-black">
+                  <div className="flex items-center justify-between">
+                    <div>
+                      <h4 className="font-bold text-black">{selectedPanel.title}</h4>
+                      <p className="text-gray-600">Hosted by {selectedPanel.host} • {formatDate(selectedPanel.scheduledDate)}</p>
+                    </div>
+                    <div className="flex items-center space-x-4">
+                      <Button
+                        variant={recordingPlayer.showChapters ? "default" : "outline"}
+                        size="sm"
+                        onClick={() => setRecordingPlayer(prev => ({ ...prev, showChapters: !prev.showChapters }))}
+                        className="border-2 border-black"
+                      >
+                        <List className="h-4 w-4 mr-2" />
+                        Chapters
+                      </Button>
+                      <Button
+                        variant={recordingPlayer.showTranscript ? "default" : "outline"}
+                        size="sm"
+                        onClick={() => setRecordingPlayer(prev => ({ ...prev, showTranscript: !prev.showTranscript }))}
+                        className="border-2 border-black"
+                      >
+                        <FileText className="h-4 w-4 mr-2" />
+                        Transcript
+                      </Button>
+                      <Button variant="outline" size="sm" className="border-2 border-black text-black">
+                        <Download className="h-4 w-4 mr-2" />
+                        Download
+                      </Button>
+                    </div>
+                  </div>
+                </div>
+              </div>
+
+              {/* Right Sidebar - Chapters & Transcript */}
+              <div className="w-80 border-l-2 border-black flex flex-col bg-gray-50">
+                {/* Recording Details */}
+                <div className="p-4 border-b border-black">
+                  <h4 className="font-bold text-black mb-2">Recording Details</h4>
+                  <div className="space-y-2 text-sm">
+                    <div className="flex items-center justify-between">
+                      <span className="text-gray-600">Duration:</span>
+                      <span className="text-black">{formatTime(recordingPlayer.duration)}</span>
+                    </div>
+                    <div className="flex items-center justify-between">
+                      <span className="text-gray-600">Attendees:</span>
+                      <span className="text-black">{selectedPanel.participants} people</span>
+                    </div>
+                    <div className="flex items-center justify-between">
+                      <span className="text-gray-600">Quality:</span>
+                      <Badge className="bg-gray-200 text-black">{recordingPlayer.quality}</Badge>
+                    </div>
+                    <div className="flex items-center justify-between">
+                      <span className="text-gray-600">Category:</span>
+                      <Badge className="bg-gray-200 text-black">{selectedPanel.category}</Badge>
+                    </div>
+                  </div>
+                </div>
+
+                {/* Chapters Tab */}
+                {recordingPlayer.showChapters && (
+                  <div className="flex-1 flex flex-col">
+                    <div className="p-4 border-b border-black">
+                      <h4 className="font-bold text-black">Chapters</h4>
+                    </div>
+                    <div className="flex-1 p-4 overflow-y-auto space-y-2">
+                      {recordingChapters.map((chapter) => (
+                        <div 
+                          key={chapter.id} 
+                          className="p-3 bg-white border border-gray-200 rounded-lg cursor-pointer"
+                          onClick={() => setRecordingPlayer(prev => ({ ...prev, currentTime: chapter.startTime }))}
+                        >
+                          <div className="flex items-start justify-between">
+                            <div className="flex-1">
+                              <h5 className="font-medium text-black">{chapter.title}</h5>
+                              <p className="text-sm text-gray-600">
+                                {formatTime(chapter.startTime)} - {formatTime(chapter.endTime)}
+                              </p>
+                            </div>
+                            <Button variant="ghost" size="sm">
+                              <Play className="h-4 w-4" />
+                            </Button>
+                          </div>
+                        </div>
+                      ))}
+                    </div>
+                  </div>
+                )}
+
+                {/* Transcript Tab */}
+                {recordingPlayer.showTranscript && (
+                  <div className="flex-1 flex flex-col">
+                    <div className="p-4 border-b border-black">
+                      <h4 className="font-bold text-black">Transcript</h4>
+                    </div>
+                    <div className="flex-1 p-4 overflow-y-auto space-y-3">
+                      {transcriptSegments.map((segment) => (
+                        <div 
+                          key={segment.id} 
+                          className="p-3 bg-white border border-gray-200 rounded-lg cursor-pointer"
+                          onClick={() => setRecordingPlayer(prev => ({ ...prev, currentTime: segment.time }))}
+                        >
+                          <div className="flex items-start space-x-3">
+                            <div className="text-xs text-gray-500 w-12 flex-shrink-0">
+                              {formatTime(segment.time)}
+                            </div>
+                            <div className="flex-1">
+                              <p className="text-sm font-medium text-black">{segment.speaker}</p>
+                              <p className="text-sm text-gray-700">{segment.text}</p>
+                            </div>
+                          </div>
+                        </div>
+                      ))}
+                    </div>
+                  </div>
+                )}
+
+                {/* Default Content */}
+                {!recordingPlayer.showChapters && !recordingPlayer.showTranscript && (
+                  <div className="flex-1 flex flex-col">
+                    <div className="p-4 border-b border-black">
+                      <h4 className="font-bold text-black">Panel Summary</h4>
+                    </div>
+                    <div className="flex-1 p-4">
+                      <p className="text-gray-700 mb-4">{selectedPanel.description}</p>
+                      
+                      <div className="mb-4">
+                        <h5 className="font-medium text-black mb-2">Featured Speakers</h5>
+                        <div className="space-y-2">
+                          {selectedPanel.speakers.map((speaker) => (
+                            <div key={speaker} className="flex items-center space-x-3">
+                              <Avatar className="w-8 h-8">
+                                <AvatarFallback className="bg-gray-300 text-black">
+                                  {speaker[0]}
+                                </AvatarFallback>
+                              </Avatar>
+                              <span className="text-black">{speaker}</span>
+                            </div>
+                          ))}
+                        </div>
+                      </div>
+
+                      <div>
+                        <h5 className="font-medium text-black mb-2">Recording Features</h5>
+                        <ul className="text-sm text-gray-700 space-y-1">
+                          <li>• Interactive chapter navigation</li>
+                          <li>• Full transcript with timestamps</li>
+                          <li>• Variable playback speeds</li>
+                          <li>• Multiple quality options</li>
+                          <li>• Download for offline viewing</li>
+                        </ul>
+                      </div>
+                    </div>
+                  </div>
+                )}
               </div>
             </div>
           )}
