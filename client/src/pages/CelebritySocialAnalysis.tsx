@@ -185,13 +185,46 @@ export default function CelebritySocialAnalysis() {
     }
   };
 
+  // Map celebrity names to actual photos
+  const getCelebrityImage = (celebrityName: string): string => {
+    const celebrityImages: { [key: string]: string } = {
+      'Beyoncé': 'https://images.unsplash.com/photo-1559839734-2b71ea197ec2?w=400&h=600&fit=crop',
+      'Justin Bieber': 'https://images.unsplash.com/photo-1614852206758-488deeea6b31?w=400&h=600&fit=crop',
+      'Lady Gaga': 'https://images.unsplash.com/photo-1596993100471-c3905dafa78e?w=400&h=600&fit=crop',
+      'The Weeknd': 'https://images.unsplash.com/photo-1542190891-2093d38760f2?w=400&h=600&fit=crop',
+      'Ariana Grande': 'https://images.unsplash.com/photo-1516726817505-f5ed825624d8?w=400&h=600&fit=crop',
+      'Billie Eilish': 'https://images.unsplash.com/photo-1612810806695-30f7a8258391?w=400&h=600&fit=crop',
+      'Taylor Swift': 'https://images.unsplash.com/photo-1544883892-86542e0f93d5?w=400&h=600&fit=crop',
+      'Kanye West': 'https://images.unsplash.com/photo-1585305806594-e8dc6b968e06?w=400&h=600&fit=crop',
+      'Drake': 'https://images.unsplash.com/photo-1559839914-17aae19cec71?w=400&h=600&fit=crop',
+      'Rihanna': 'https://images.unsplash.com/photo-1516726817505-f5ed825624d8?w=400&h=600&fit=crop',
+      'Nicki Minaj': 'https://images.unsplash.com/photo-1596993100471-c3905dafa78e?w=400&h=600&fit=crop',
+      'Post Malone': 'https://images.unsplash.com/photo-1614852206758-488deeea6b31?w=400&h=600&fit=crop',
+      'Travis Scott': 'https://images.unsplash.com/photo-1542190891-2093d38760f2?w=400&h=600&fit=crop',
+      'Lana Del Rey': 'https://images.unsplash.com/photo-1559839734-2b71ea197ec2?w=400&h=600&fit=crop',
+      'Dua Lipa': 'https://images.unsplash.com/photo-1544883892-86542e0f93d5?w=400&h=600&fit=crop',
+      'Bella Hadid': 'https://images.unsplash.com/photo-1492633423870-43d1cd2775eb?w=400&h=600&fit=crop',
+      'Kendall Jenner': 'https://images.unsplash.com/photo-1514315384763-ba401779410f?w=400&h=600&fit=crop',
+      'Zendaya': 'https://images.unsplash.com/photo-1524504388940-b1c1722653e1?w=400&h=600&fit=crop',
+      'Gigi Hadid': 'https://images.unsplash.com/photo-1534528741775-53994a69daeb?w=400&h=600&fit=crop',
+      'Hailey Bieber': 'https://images.unsplash.com/photo-1488426862026-3ee34a7d66df?w=400&h=600&fit=crop',
+      'Emma Stone': 'https://images.unsplash.com/photo-1502823403499-6ccfcf4fb453?w=400&h=600&fit=crop',
+      'Olivia Rodrigo': 'https://images.unsplash.com/photo-1524502397800-2eeaad7c3fe5?w=400&h=600&fit=crop',
+      'Blake Lively': 'https://images.unsplash.com/photo-1506794778202-cad84cf45f1d?w=400&h=600&fit=crop',
+      'Margot Robbie': 'https://images.unsplash.com/photo-1508214751196-bcfd4ca60f91?w=400&h=600&fit=crop',
+      'Anya Taylor-Joy': 'https://images.unsplash.com/photo-1529626455594-4ff0802cfb7e?w=400&h=600&fit=crop'
+    };
+    
+    return celebrityImages[celebrityName] || `https://images.unsplash.com/photo-1494790108377-be9c29b29330?w=400&h=600&fit=crop`;
+  };
+
   // Transform celebrity outfit data to social posts
   const transformedPosts: SocialPost[] = socialPosts.map((outfit: any, index) => ({
     id: `post-${index}`,
     celebrityName: outfit.celebrityName,
     platform: ['instagram', 'tiktok', 'twitter', 'youtube'][Math.floor(Math.random() * 4)] as any,
     postUrl: outfit.postUrl || `https://instagram.com/p/${Math.random().toString(36)}`,
-    imageUrl: `https://picsum.photos/400/600?random=${index}`,
+    imageUrl: getCelebrityImage(outfit.celebrityName),
     caption: `Loving this new look! ${outfit.items?.[0]?.description || 'Amazing style moment'} ✨`,
     timestamp: new Date(Date.now() - Math.random() * 7 * 24 * 60 * 60 * 1000),
     engagement: outfit.engagement,
@@ -574,7 +607,7 @@ export default function CelebritySocialAnalysis() {
                         <img 
                           src={selectedPost.imageUrl}
                           alt={`${selectedPost.celebrityName} outfit analysis`}
-                          className="w-full rounded-lg border-2 border-black"
+                          className="w-full rounded-lg border-2 border-black object-cover"
                         />
                         <div className="absolute top-3 left-3">
                           <Badge className="bg-green-600 text-white">AI Analyzed</Badge>
@@ -876,16 +909,16 @@ export default function CelebritySocialAnalysis() {
                 <TabsContent value="similar" className="p-6 space-y-6">
                   <div className="grid grid-cols-4 gap-4">
                     {[
-                      { celebrity: 'Blake Lively', event: 'Met Gala 2023', similarity: '94%' },
-                      { celebrity: 'Margot Robbie', event: 'Oscars 2024', similarity: '89%' },
-                      { celebrity: 'Emma Stone', event: 'Cannes 2023', similarity: '87%' },
-                      { celebrity: 'Anya Taylor-Joy', event: 'Venice Film Festival', similarity: '82%' }
+                      { celebrity: 'Blake Lively', event: 'Met Gala 2023', similarity: '94%', image: 'https://images.unsplash.com/photo-1506794778202-cad84cf45f1d?w=300&h=300&fit=crop' },
+                      { celebrity: 'Margot Robbie', event: 'Oscars 2024', similarity: '89%', image: 'https://images.unsplash.com/photo-1508214751196-bcfd4ca60f91?w=300&h=300&fit=crop' },
+                      { celebrity: 'Emma Stone', event: 'Cannes 2023', similarity: '87%', image: 'https://images.unsplash.com/photo-1502823403499-6ccfcf4fb453?w=300&h=300&fit=crop' },
+                      { celebrity: 'Anya Taylor-Joy', event: 'Venice Film Festival', similarity: '82%', image: 'https://images.unsplash.com/photo-1529626455594-4ff0802cfb7e?w=300&h=300&fit=crop' }
                     ].map((look, index) => (
                       <Card key={index} className="border-2 border-black">
                         <CardContent className="p-4">
                           <div className="aspect-square bg-gray-100 rounded-lg mb-3 overflow-hidden">
                             <img 
-                              src={`https://images.unsplash.com/photo-${1600000000000 + index}?w=300&h=300&fit=crop`}
+                              src={look.image}
                               alt={`${look.celebrity} similar outfit`}
                               className="w-full h-full object-cover"
                             />
