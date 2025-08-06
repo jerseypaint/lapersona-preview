@@ -124,6 +124,10 @@ export default function INeedIt() {
   const [activeTab, setActiveTab] = useState('scanner');
   const [showBrandPortalModal, setShowBrandPortalModal] = useState(false);
   const [brandActiveTab, setBrandActiveTab] = useState('overview');
+  const [showCreatorModal, setShowCreatorModal] = useState(false);
+  const [creatorActiveTab, setCreatorActiveTab] = useState('overview');
+  const [showBrandPartnerModal, setShowBrandPartnerModal] = useState(false);
+  const [partnerActiveTab, setPartnerActiveTab] = useState('overview');
 
   const { data: outfits, isLoading } = useQuery({
     queryKey: ['/api/celebrity-outfits/search'],
@@ -721,11 +725,17 @@ export default function INeedIt() {
               </div>
               
               <div className="flex items-center space-x-4">
-                <Button className="bg-white text-green-600 hover:bg-gray-100 px-6 py-2 rounded-none font-semibold">
+                <Button 
+                  onClick={() => setShowCreatorModal(true)}
+                  className="bg-white text-green-600 px-6 py-2 rounded-none font-semibold border border-gray-300"
+                >
                   <DollarSign className="w-4 h-4 mr-2" />
                   Become Creator
                 </Button>
-                <Button className="bg-white text-blue-600 hover:bg-gray-100 px-6 py-2 rounded-none font-semibold">
+                <Button 
+                  onClick={() => setShowBrandPartnerModal(true)}
+                  className="bg-white text-blue-600 px-6 py-2 rounded-none font-semibold border border-gray-300"
+                >
                   <Network className="w-4 h-4 mr-2" />
                   Brand Portal
                 </Button>
@@ -2609,6 +2619,1115 @@ export default function INeedIt() {
                             </div>
                           </div>
                         </div>
+                      </div>
+                    </div>
+                  )}
+                </div>
+              </div>
+            </div>
+          </div>
+        )}
+
+        {/* Become Creator Modal */}
+        {showCreatorModal && (
+          <div className="fixed inset-0 z-50 bg-black/50 flex items-center justify-center p-4">
+            <div className="bg-white max-w-7xl w-full max-h-[90vh] overflow-y-auto border border-gray-300">
+              <div className="border-b border-gray-200 p-6">
+                <div className="flex items-center justify-between">
+                  <div className="flex items-center space-x-4">
+                    <div className="w-12 h-12 bg-green-600 flex items-center justify-center">
+                      <DollarSign className="w-6 h-6 text-white" />
+                    </div>
+                    <div>
+                      <h2 className="text-2xl font-black tracking-tighter text-black">Creator Partnership Program</h2>
+                      <p className="text-sm text-gray-600">Join the world's most lucrative fashion creator network</p>
+                    </div>
+                  </div>
+                  <button 
+                    onClick={() => setShowCreatorModal(false)}
+                    className="text-gray-500 p-2"
+                  >
+                    ×
+                  </button>
+                </div>
+              </div>
+
+              <div className="flex">
+                {/* Navigation Tabs */}
+                <div className="w-72 border-r border-gray-200 bg-gray-50">
+                  <div className="p-4 space-y-2">
+                    <button
+                      onClick={() => setCreatorActiveTab('overview')}
+                      className={`w-full text-left px-3 py-2 text-sm border border-gray-300 ${
+                        creatorActiveTab === 'overview' ? 'bg-black text-white' : 'bg-white text-black'
+                      }`}
+                    >
+                      <Star className="w-4 h-4 inline mr-2" />
+                      Program Overview
+                    </button>
+                    <button
+                      onClick={() => setCreatorActiveTab('earnings')}
+                      className={`w-full text-left px-3 py-2 text-sm border border-gray-300 ${
+                        creatorActiveTab === 'earnings' ? 'bg-black text-white' : 'bg-white text-black'
+                      }`}
+                    >
+                      <DollarSign className="w-4 h-4 inline mr-2" />
+                      Earnings Structure
+                    </button>
+                    <button
+                      onClick={() => setCreatorActiveTab('requirements')}
+                      className={`w-full text-left px-3 py-2 text-sm border border-gray-300 ${
+                        creatorActiveTab === 'requirements' ? 'bg-black text-white' : 'bg-white text-black'
+                      }`}
+                    >
+                      <CheckCircle className="w-4 h-4 inline mr-2" />
+                      Requirements
+                    </button>
+                    <button
+                      onClick={() => setCreatorActiveTab('tools')}
+                      className={`w-full text-left px-3 py-2 text-sm border border-gray-300 ${
+                        creatorActiveTab === 'tools' ? 'bg-black text-white' : 'bg-white text-black'
+                      }`}
+                    >
+                      <Wrench className="w-4 h-4 inline mr-2" />
+                      Creator Tools
+                    </button>
+                    <button
+                      onClick={() => setCreatorActiveTab('success')}
+                      className={`w-full text-left px-3 py-2 text-sm border border-gray-300 ${
+                        creatorActiveTab === 'success' ? 'bg-black text-white' : 'bg-white text-black'
+                      }`}
+                    >
+                      <Trophy className="w-4 h-4 inline mr-2" />
+                      Success Stories
+                    </button>
+                    <button
+                      onClick={() => setCreatorActiveTab('application')}
+                      className={`w-full text-left px-3 py-2 text-sm border border-gray-300 ${
+                        creatorActiveTab === 'application' ? 'bg-black text-white' : 'bg-white text-black'
+                      }`}
+                    >
+                      <FileText className="w-4 h-4 inline mr-2" />
+                      Apply Now
+                    </button>
+                  </div>
+                </div>
+
+                {/* Main Content */}
+                <div className="flex-1 p-6">
+                  {creatorActiveTab === 'overview' && (
+                    <div className="space-y-6">
+                      <div className="border border-gray-300 p-6">
+                        <h3 className="text-xl font-medium text-black mb-4">Creator Partnership Program</h3>
+                        <p className="text-gray-700 mb-6 leading-relaxed">
+                          Join the world's most sophisticated creator monetization platform. Our AI-powered system connects fashion influencers with luxury brands, providing unprecedented earning opportunities through celebrity outfit discovery and affiliate marketing.
+                        </p>
+                        
+                        <div className="grid grid-cols-4 gap-4 mb-6">
+                          <div className="text-center p-4 bg-gray-50 border border-gray-200">
+                            <div className="text-2xl font-bold text-black">2,847</div>
+                            <div className="text-sm text-gray-600">Active Creators</div>
+                          </div>
+                          <div className="text-center p-4 bg-gray-50 border border-gray-200">
+                            <div className="text-2xl font-bold text-black">£847K</div>
+                            <div className="text-sm text-gray-600">Daily Earnings</div>
+                          </div>
+                          <div className="text-center p-4 bg-gray-50 border border-gray-200">
+                            <div className="text-2xl font-bold text-black">18.7%</div>
+                            <div className="text-sm text-gray-600">Avg Commission</div>
+                          </div>
+                          <div className="text-center p-4 bg-gray-50 border border-gray-200">
+                            <div className="text-2xl font-bold text-black">97.3%</div>
+                            <div className="text-sm text-gray-600">Success Rate</div>
+                          </div>
+                        </div>
+
+                        <div className="border border-gray-200 p-4">
+                          <h4 className="font-medium text-black mb-3">Key Benefits</h4>
+                          <div className="grid grid-cols-2 gap-4 text-sm">
+                            <div className="space-y-2">
+                              <div className="flex items-center space-x-2">
+                                <CheckCircle className="w-4 h-4 text-green-600" />
+                                <span className="text-black">Premium commission rates (7-20%)</span>
+                              </div>
+                              <div className="flex items-center space-x-2">
+                                <CheckCircle className="w-4 h-4 text-green-600" />
+                                <span className="text-black">AI-powered outfit matching</span>
+                              </div>
+                              <div className="flex items-center space-x-2">
+                                <CheckCircle className="w-4 h-4 text-green-600" />
+                                <span className="text-black">Real-time earnings tracking</span>
+                              </div>
+                              <div className="flex items-center space-x-2">
+                                <CheckCircle className="w-4 h-4 text-green-600" />
+                                <span className="text-black">Exclusive brand partnerships</span>
+                              </div>
+                            </div>
+                            <div className="space-y-2">
+                              <div className="flex items-center space-x-2">
+                                <CheckCircle className="w-4 h-4 text-green-600" />
+                                <span className="text-black">Weekly payout guarantee</span>
+                              </div>
+                              <div className="flex items-center space-x-2">
+                                <CheckCircle className="w-4 h-4 text-green-600" />
+                                <span className="text-black">Advanced analytics dashboard</span>
+                              </div>
+                              <div className="flex items-center space-x-2">
+                                <CheckCircle className="w-4 h-4 text-green-600" />
+                                <span className="text-black">Personalized style consultant</span>
+                              </div>
+                              <div className="flex items-center space-x-2">
+                                <CheckCircle className="w-4 h-4 text-green-600" />
+                                <span className="text-black">Global marketplace access</span>
+                              </div>
+                            </div>
+                          </div>
+                        </div>
+                      </div>
+                    </div>
+                  )}
+
+                  {creatorActiveTab === 'earnings' && (
+                    <div className="space-y-6">
+                      <div className="border border-gray-300 p-6">
+                        <h3 className="text-xl font-medium text-black mb-4">Earnings Structure</h3>
+                        <div className="grid grid-cols-3 gap-6">
+                          <div className="border border-gray-200 p-4">
+                            <h4 className="font-medium text-black mb-3 text-center">Starter Tier</h4>
+                            <div className="text-center mb-4">
+                              <div className="text-2xl font-bold text-black">7-12%</div>
+                              <div className="text-sm text-gray-600">Commission Rate</div>
+                            </div>
+                            <ul className="text-xs text-gray-600 space-y-1">
+                              <li>• 0-10K followers</li>
+                              <li>• Basic analytics</li>
+                              <li>• Weekly payouts</li>
+                              <li>• Standard brand access</li>
+                            </ul>
+                          </div>
+
+                          <div className="border border-gray-200 p-4 bg-blue-50">
+                            <h4 className="font-medium text-black mb-3 text-center">Professional Tier</h4>
+                            <div className="text-center mb-4">
+                              <div className="text-2xl font-bold text-black">12-16%</div>
+                              <div className="text-sm text-gray-600">Commission Rate</div>
+                            </div>
+                            <ul className="text-xs text-gray-600 space-y-1">
+                              <li>• 10K-100K followers</li>
+                              <li>• Advanced analytics</li>
+                              <li>• Bi-weekly payouts</li>
+                              <li>• Premium brand access</li>
+                            </ul>
+                          </div>
+
+                          <div className="border border-gray-200 p-4 bg-yellow-50">
+                            <h4 className="font-medium text-black mb-3 text-center">Elite Tier</h4>
+                            <div className="text-center mb-4">
+                              <div className="text-2xl font-bold text-black">16-20%</div>
+                              <div className="text-sm text-gray-600">Commission Rate</div>
+                            </div>
+                            <ul className="text-xs text-gray-600 space-y-1">
+                              <li>• 100K+ followers</li>
+                              <li>• Custom analytics</li>
+                              <li>• Daily payouts</li>
+                              <li>• Luxury brand exclusives</li>
+                            </ul>
+                          </div>
+                        </div>
+
+                        <div className="mt-6 border border-gray-200 p-4">
+                          <h4 className="font-medium text-black mb-3">Top Performer Bonuses</h4>
+                          <div className="grid grid-cols-4 gap-4 text-center">
+                            <div className="bg-green-50 p-3 border border-green-200">
+                              <div className="text-lg font-medium text-black">£10K</div>
+                              <div className="text-xs text-gray-600">Monthly Top Seller</div>
+                            </div>
+                            <div className="bg-blue-50 p-3 border border-blue-200">
+                              <div className="text-lg font-medium text-black">£5K</div>
+                              <div className="text-xs text-gray-600">Most Viral Content</div>
+                            </div>
+                            <div className="bg-purple-50 p-3 border border-purple-200">
+                              <div className="text-lg font-medium text-black">£3K</div>
+                              <div className="text-xs text-gray-600">Best Engagement</div>
+                            </div>
+                            <div className="bg-orange-50 p-3 border border-orange-200">
+                              <div className="text-lg font-medium text-black">£2K</div>
+                              <div className="text-xs text-gray-600">Innovation Award</div>
+                            </div>
+                          </div>
+                        </div>
+                      </div>
+                    </div>
+                  )}
+
+                  {creatorActiveTab === 'requirements' && (
+                    <div className="space-y-6">
+                      <div className="border border-gray-300 p-6">
+                        <h3 className="text-xl font-medium text-black mb-4">Creator Requirements</h3>
+                        <div className="space-y-6">
+                          <div className="border border-gray-200 p-4">
+                            <h4 className="font-medium text-black mb-3">Essential Requirements</h4>
+                            <div className="space-y-3 text-sm">
+                              <div className="flex items-center space-x-3">
+                                <CheckCircle className="w-5 h-5 text-green-600" />
+                                <span className="text-black">Minimum 1,000 active followers on any platform</span>
+                              </div>
+                              <div className="flex items-center space-x-3">
+                                <CheckCircle className="w-5 h-5 text-green-600" />
+                                <span className="text-black">Fashion/lifestyle content focus</span>
+                              </div>
+                              <div className="flex items-center space-x-3">
+                                <CheckCircle className="w-5 h-5 text-green-600" />
+                                <span className="text-black">Regular posting schedule (3+ posts/week)</span>
+                              </div>
+                              <div className="flex items-center space-x-3">
+                                <CheckCircle className="w-5 h-5 text-green-600" />
+                                <span className="text-black">High-quality content standards</span>
+                              </div>
+                              <div className="flex items-center space-x-3">
+                                <CheckCircle className="w-5 h-5 text-green-600" />
+                                <span className="text-black">Valid business registration or tax ID</span>
+                              </div>
+                            </div>
+                          </div>
+
+                          <div className="border border-gray-200 p-4">
+                            <h4 className="font-medium text-black mb-3">Preferred Qualifications</h4>
+                            <div className="space-y-3 text-sm">
+                              <div className="flex items-center space-x-3">
+                                <Star className="w-5 h-5 text-yellow-600" />
+                                <span className="text-black">Fashion industry experience</span>
+                              </div>
+                              <div className="flex items-center space-x-3">
+                                <Star className="w-5 h-5 text-yellow-600" />
+                                <span className="text-black">Previous affiliate marketing success</span>
+                              </div>
+                              <div className="flex items-center space-x-3">
+                                <Star className="w-5 h-5 text-yellow-600" />
+                                <span className="text-black">Multi-platform presence</span>
+                              </div>
+                              <div className="flex items-center space-x-3">
+                                <Star className="w-5 h-5 text-yellow-600" />
+                                <span className="text-black">Engagement rate above 3%</span>
+                              </div>
+                              <div className="flex items-center space-x-3">
+                                <Star className="w-5 h-5 text-yellow-600" />
+                                <span className="text-black">Professional content creation tools</span>
+                              </div>
+                            </div>
+                          </div>
+
+                          <div className="border border-gray-200 p-4">
+                            <h4 className="font-medium text-black mb-3">Application Process</h4>
+                            <div className="space-y-3">
+                              {[
+                                { step: 1, title: 'Submit Application', desc: 'Complete our detailed creator profile' },
+                                { step: 2, title: 'Portfolio Review', desc: 'Our team evaluates your content quality' },
+                                { step: 3, title: 'Interview Process', desc: '30-minute video call with our team' },
+                                { step: 4, title: 'Trial Period', desc: '30-day performance evaluation' },
+                                { step: 5, title: 'Full Partnership', desc: 'Access to all creator benefits' }
+                              ].map((item, index) => (
+                                <div key={index} className="flex items-center space-x-4 p-3 bg-gray-50 border border-gray-200">
+                                  <div className="w-8 h-8 bg-black text-white flex items-center justify-center text-sm font-medium">
+                                    {item.step}
+                                  </div>
+                                  <div>
+                                    <h5 className="font-medium text-black">{item.title}</h5>
+                                    <p className="text-sm text-gray-600">{item.desc}</p>
+                                  </div>
+                                </div>
+                              ))}
+                            </div>
+                          </div>
+                        </div>
+                      </div>
+                    </div>
+                  )}
+
+                  {creatorActiveTab === 'tools' && (
+                    <div className="space-y-6">
+                      <div className="border border-gray-300 p-6">
+                        <h3 className="text-xl font-medium text-black mb-4">Creator Tools & Resources</h3>
+                        <div className="grid grid-cols-2 gap-6">
+                          <div className="border border-gray-200 p-4">
+                            <div className="flex items-center space-x-3 mb-3">
+                              <Camera className="w-6 h-6 text-black" />
+                              <h4 className="font-medium text-black">AI Content Scanner</h4>
+                            </div>
+                            <p className="text-sm text-gray-600 mb-3">Automatically identify and tag fashion items in your content</p>
+                            <ul className="text-xs text-gray-500 space-y-1">
+                              <li>• Real-time outfit recognition</li>
+                              <li>• Automatic affiliate link generation</li>
+                              <li>• Style compatibility scoring</li>
+                              <li>• Brand partnership suggestions</li>
+                            </ul>
+                          </div>
+
+                          <div className="border border-gray-200 p-4">
+                            <div className="flex items-center space-x-3 mb-3">
+                              <BarChart3 className="w-6 h-6 text-black" />
+                              <h4 className="font-medium text-black">Analytics Dashboard</h4>
+                            </div>
+                            <p className="text-sm text-gray-600 mb-3">Comprehensive performance tracking and insights</p>
+                            <ul className="text-xs text-gray-500 space-y-1">
+                              <li>• Real-time earnings tracking</li>
+                              <li>• Engagement analytics</li>
+                              <li>• Conversion rate optimization</li>
+                              <li>• Audience demographic insights</li>
+                            </ul>
+                          </div>
+
+                          <div className="border border-gray-200 p-4">
+                            <div className="flex items-center space-x-3 mb-3">
+                              <Sparkles className="w-6 h-6 text-black" />
+                              <h4 className="font-medium text-black">Style Assistant AI</h4>
+                            </div>
+                            <p className="text-sm text-gray-600 mb-3">Personalized content and styling recommendations</p>
+                            <ul className="text-xs text-gray-500 space-y-1">
+                              <li>• Trend prediction alerts</li>
+                              <li>• Content optimization tips</li>
+                              <li>• Seasonal style guides</li>
+                              <li>• Personalized product curation</li>
+                            </ul>
+                          </div>
+
+                          <div className="border border-gray-200 p-4">
+                            <div className="flex items-center space-x-3 mb-3">
+                              <Users className="w-6 h-6 text-black" />
+                              <h4 className="font-medium text-black">Community Platform</h4>
+                            </div>
+                            <p className="text-sm text-gray-600 mb-3">Connect with fellow creators and industry experts</p>
+                            <ul className="text-xs text-gray-500 space-y-1">
+                              <li>• Creator networking events</li>
+                              <li>• Exclusive masterclasses</li>
+                              <li>• Collaboration opportunities</li>
+                              <li>• Industry expert mentorship</li>
+                            </ul>
+                          </div>
+                        </div>
+                      </div>
+                    </div>
+                  )}
+
+                  {creatorActiveTab === 'success' && (
+                    <div className="space-y-6">
+                      <div className="border border-gray-300 p-6">
+                        <h3 className="text-xl font-medium text-black mb-4">Creator Success Stories</h3>
+                        <div className="space-y-6">
+                          {[
+                            {
+                              name: '@fashionista_emma',
+                              followers: '247K',
+                              earnings: '£24K/month',
+                              specialty: 'Luxury Handbags',
+                              story: 'Went from part-time blogger to full-time luxury influencer in 8 months. Emma\'s handbag reviews generate consistent 18% commission rates.'
+                            },
+                            {
+                              name: '@style_maven_alex',
+                              followers: '184K',
+                              earnings: '£18K/month',
+                              specialty: 'Sustainable Fashion',
+                              story: 'Built a sustainable fashion empire focusing on ethical brands. Alex\'s authentic approach drives 94% audience trust and repeat purchases.'
+                            },
+                            {
+                              name: '@luxury_lifestyle_maya',
+                              followers: '892K',
+                              earnings: '£67K/month',
+                              specialty: 'Celebrity Style Recreation',
+                              story: 'Specializes in recreating celebrity outfits at various price points. Maya\'s content reaches millions and drives premium brand partnerships.'
+                            }
+                          ].map((creator, index) => (
+                            <div key={index} className="border border-gray-200 p-4">
+                              <div className="flex items-start space-x-4">
+                                <div className="w-16 h-16 bg-gradient-to-br from-purple-400 to-pink-500 flex items-center justify-center text-white font-bold text-lg">
+                                  {creator.name.charAt(1).toUpperCase()}
+                                </div>
+                                <div className="flex-1">
+                                  <div className="flex items-center justify-between mb-2">
+                                    <h4 className="font-medium text-black">{creator.name}</h4>
+                                    <div className="flex items-center space-x-4 text-sm">
+                                      <span className="text-gray-600">Followers: <span className="text-black font-medium">{creator.followers}</span></span>
+                                      <span className="text-gray-600">Earnings: <span className="text-green-600 font-medium">{creator.earnings}</span></span>
+                                    </div>
+                                  </div>
+                                  <div className="mb-2">
+                                    <span className="text-xs bg-gray-100 text-gray-700 px-2 py-1 border border-gray-300">
+                                      {creator.specialty}
+                                    </span>
+                                  </div>
+                                  <p className="text-sm text-gray-700">{creator.story}</p>
+                                </div>
+                              </div>
+                            </div>
+                          ))}
+                        </div>
+
+                        <div className="border border-gray-200 p-4">
+                          <h4 className="font-medium text-black mb-3">Achievement Milestones</h4>
+                          <div className="grid grid-cols-4 gap-4 text-center">
+                            <div className="bg-yellow-50 p-3 border border-yellow-200">
+                              <Trophy className="w-8 h-8 text-yellow-600 mx-auto mb-2" />
+                              <div className="text-lg font-medium text-black">247</div>
+                              <div className="text-xs text-gray-600">Millionaire Creators</div>
+                            </div>
+                            <div className="bg-green-50 p-3 border border-green-200">
+                              <Star className="w-8 h-8 text-green-600 mx-auto mb-2" />
+                              <div className="text-lg font-medium text-black">94%</div>
+                              <div className="text-xs text-gray-600">Success Rate</div>
+                            </div>
+                            <div className="bg-blue-50 p-3 border border-blue-200">
+                              <TrendingUp className="w-8 h-8 text-blue-600 mx-auto mb-2" />
+                              <div className="text-lg font-medium text-black">347%</div>
+                              <div className="text-xs text-gray-600">Avg Income Growth</div>
+                            </div>
+                            <div className="bg-purple-50 p-3 border border-purple-200">
+                              <Users className="w-8 h-8 text-purple-600 mx-auto mb-2" />
+                              <div className="text-lg font-medium text-black">2,847</div>
+                              <div className="text-xs text-gray-600">Active Creators</div>
+                            </div>
+                          </div>
+                        </div>
+                      </div>
+                    </div>
+                  )}
+
+                  {creatorActiveTab === 'application' && (
+                    <div className="space-y-6">
+                      <div className="border border-gray-300 p-6">
+                        <h3 className="text-xl font-medium text-black mb-4">Creator Application</h3>
+                        <form className="space-y-6">
+                          <div className="grid grid-cols-2 gap-6">
+                            <div>
+                              <label className="block text-sm font-medium text-black mb-2">Full Name</label>
+                              <input type="text" className="w-full border border-gray-300 px-3 py-2 text-black bg-white" />
+                            </div>
+                            <div>
+                              <label className="block text-sm font-medium text-black mb-2">Email Address</label>
+                              <input type="email" className="w-full border border-gray-300 px-3 py-2 text-black bg-white" />
+                            </div>
+                          </div>
+
+                          <div className="grid grid-cols-2 gap-6">
+                            <div>
+                              <label className="block text-sm font-medium text-black mb-2">Primary Social Platform</label>
+                              <select className="w-full border border-gray-300 px-3 py-2 text-black bg-white">
+                                <option>Instagram</option>
+                                <option>TikTok</option>
+                                <option>YouTube</option>
+                                <option>Twitter/X</option>
+                                <option>Pinterest</option>
+                              </select>
+                            </div>
+                            <div>
+                              <label className="block text-sm font-medium text-black mb-2">Follower Count</label>
+                              <select className="w-full border border-gray-300 px-3 py-2 text-black bg-white">
+                                <option>1K - 10K</option>
+                                <option>10K - 50K</option>
+                                <option>50K - 100K</option>
+                                <option>100K - 500K</option>
+                                <option>500K+</option>
+                              </select>
+                            </div>
+                          </div>
+
+                          <div>
+                            <label className="block text-sm font-medium text-black mb-2">Social Media Profile URL</label>
+                            <input type="url" className="w-full border border-gray-300 px-3 py-2 text-black bg-white" placeholder="https://instagram.com/yourusername" />
+                          </div>
+
+                          <div>
+                            <label className="block text-sm font-medium text-black mb-2">Content Focus</label>
+                            <div className="grid grid-cols-3 gap-3">
+                              {['Fashion & Style', 'Beauty & Makeup', 'Lifestyle', 'Luxury Fashion', 'Sustainable Fashion', 'Streetwear'].map((focus) => (
+                                <label key={focus} className="flex items-center space-x-2">
+                                  <input type="checkbox" className="border border-gray-300" />
+                                  <span className="text-sm text-black">{focus}</span>
+                                </label>
+                              ))}
+                            </div>
+                          </div>
+
+                          <div>
+                            <label className="block text-sm font-medium text-black mb-2">Why do you want to join INEEDIT?</label>
+                            <textarea rows={4} className="w-full border border-gray-300 px-3 py-2 text-black bg-white" placeholder="Tell us about your goals and what makes you unique..."></textarea>
+                          </div>
+
+                          <div>
+                            <label className="block text-sm font-medium text-black mb-2">Previous Affiliate Experience</label>
+                            <select className="w-full border border-gray-300 px-3 py-2 text-black bg-white">
+                              <option>No experience</option>
+                              <option>Beginner (less than 1 year)</option>
+                              <option>Intermediate (1-3 years)</option>
+                              <option>Advanced (3+ years)</option>
+                            </select>
+                          </div>
+
+                          <div className="border border-gray-200 p-4">
+                            <h4 className="font-medium text-black mb-3">Portfolio Submission</h4>
+                            <p className="text-sm text-gray-600 mb-3">Upload your 3 best fashion/style posts from the last 30 days</p>
+                            <div className="space-y-3">
+                              <div>
+                                <label className="block text-sm text-black mb-1">Post 1 URL</label>
+                                <input type="url" className="w-full border border-gray-300 px-3 py-2 text-black bg-white" />
+                              </div>
+                              <div>
+                                <label className="block text-sm text-black mb-1">Post 2 URL</label>
+                                <input type="url" className="w-full border border-gray-300 px-3 py-2 text-black bg-white" />
+                              </div>
+                              <div>
+                                <label className="block text-sm text-black mb-1">Post 3 URL</label>
+                                <input type="url" className="w-full border border-gray-300 px-3 py-2 text-black bg-white" />
+                              </div>
+                            </div>
+                          </div>
+
+                          <div className="flex items-center space-x-2">
+                            <input type="checkbox" className="border border-gray-300" />
+                            <span className="text-sm text-black">I agree to the Creator Terms & Conditions and Privacy Policy</span>
+                          </div>
+
+                          <div className="flex space-x-3">
+                            <Button className="bg-green-600 text-white px-8 py-3">
+                              Submit Application
+                            </Button>
+                            <Button className="bg-white text-black border border-gray-300 px-6 py-3">
+                              Save Draft
+                            </Button>
+                          </div>
+                        </form>
+                      </div>
+                    </div>
+                  )}
+                </div>
+              </div>
+            </div>
+          </div>
+        )}
+
+        {/* Brand Partner Portal Modal */}
+        {showBrandPartnerModal && (
+          <div className="fixed inset-0 z-50 bg-black/50 flex items-center justify-center p-4">
+            <div className="bg-white max-w-7xl w-full max-h-[90vh] overflow-y-auto border border-gray-300">
+              <div className="border-b border-gray-200 p-6">
+                <div className="flex items-center justify-between">
+                  <div className="flex items-center space-x-4">
+                    <div className="w-12 h-12 bg-blue-600 flex items-center justify-center">
+                      <Network className="w-6 h-6 text-white" />
+                    </div>
+                    <div>
+                      <h2 className="text-2xl font-black tracking-tighter text-black">Brand Partnership Portal</h2>
+                      <p className="text-sm text-gray-600">Connect with the world's top fashion creators</p>
+                    </div>
+                  </div>
+                  <button 
+                    onClick={() => setShowBrandPartnerModal(false)}
+                    className="text-gray-500 p-2"
+                  >
+                    ×
+                  </button>
+                </div>
+              </div>
+
+              <div className="flex">
+                {/* Navigation Tabs */}
+                <div className="w-72 border-r border-gray-200 bg-gray-50">
+                  <div className="p-4 space-y-2">
+                    <button
+                      onClick={() => setPartnerActiveTab('overview')}
+                      className={`w-full text-left px-3 py-2 text-sm border border-gray-300 ${
+                        partnerActiveTab === 'overview' ? 'bg-black text-white' : 'bg-white text-black'
+                      }`}
+                    >
+                      <BarChart3 className="w-4 h-4 inline mr-2" />
+                      Partnership Overview
+                    </button>
+                    <button
+                      onClick={() => setPartnerActiveTab('benefits')}
+                      className={`w-full text-left px-3 py-2 text-sm border border-gray-300 ${
+                        partnerActiveTab === 'benefits' ? 'bg-black text-white' : 'bg-white text-black'
+                      }`}
+                    >
+                      <Star className="w-4 h-4 inline mr-2" />
+                      Partner Benefits
+                    </button>
+                    <button
+                      onClick={() => setPartnerActiveTab('creators')}
+                      className={`w-full text-left px-3 py-2 text-sm border border-gray-300 ${
+                        partnerActiveTab === 'creators' ? 'bg-black text-white' : 'bg-white text-black'
+                      }`}
+                    >
+                      <Users className="w-4 h-4 inline mr-2" />
+                      Creator Network
+                    </button>
+                    <button
+                      onClick={() => setPartnerActiveTab('campaigns')}
+                      className={`w-full text-left px-3 py-2 text-sm border border-gray-300 ${
+                        partnerActiveTab === 'campaigns' ? 'bg-black text-white' : 'bg-white text-black'
+                      }`}
+                    >
+                      <Megaphone className="w-4 h-4 inline mr-2" />
+                      Campaign Management
+                    </button>
+                    <button
+                      onClick={() => setPartnerActiveTab('analytics')}
+                      className={`w-full text-left px-3 py-2 text-sm border border-gray-300 ${
+                        partnerActiveTab === 'analytics' ? 'bg-black text-white' : 'bg-white text-black'
+                      }`}
+                    >
+                      <TrendingUp className="w-4 h-4 inline mr-2" />
+                      Performance Analytics
+                    </button>
+                    <button
+                      onClick={() => setPartnerActiveTab('partnership')}
+                      className={`w-full text-left px-3 py-2 text-sm border border-gray-300 ${
+                        partnerActiveTab === 'partnership' ? 'bg-black text-white' : 'bg-white text-black'
+                      }`}
+                    >
+                      <Handshake className="w-4 h-4 inline mr-2" />
+                      Start Partnership
+                    </button>
+                  </div>
+                </div>
+
+                {/* Main Content */}
+                <div className="flex-1 p-6">
+                  {partnerActiveTab === 'overview' && (
+                    <div className="space-y-6">
+                      <div className="border border-gray-300 p-6">
+                        <h3 className="text-xl font-medium text-black mb-4">Brand Partnership Program</h3>
+                        <p className="text-gray-700 mb-6 leading-relaxed">
+                          Partner with the world's most sophisticated creator network to amplify your brand's reach. Our AI-powered platform connects luxury brands with verified fashion influencers, delivering authentic content and measurable ROI.
+                        </p>
+                        
+                        <div className="grid grid-cols-4 gap-4 mb-6">
+                          <div className="text-center p-4 bg-gray-50 border border-gray-200">
+                            <div className="text-2xl font-bold text-black">2,847</div>
+                            <div className="text-sm text-gray-600">Verified Creators</div>
+                          </div>
+                          <div className="text-center p-4 bg-gray-50 border border-gray-200">
+                            <div className="text-2xl font-bold text-black">£2.4B</div>
+                            <div className="text-sm text-gray-600">Generated Sales</div>
+                          </div>
+                          <div className="text-center p-4 bg-gray-50 border border-gray-200">
+                            <div className="text-2xl font-bold text-black">94.7%</div>
+                            <div className="text-sm text-gray-600">Campaign Success Rate</div>
+                          </div>
+                          <div className="text-center p-4 bg-gray-50 border border-gray-200">
+                            <div className="text-2xl font-bold text-black">247</div>
+                            <div className="text-sm text-gray-600">Luxury Partners</div>
+                          </div>
+                        </div>
+
+                        <div className="border border-gray-200 p-4">
+                          <h4 className="font-medium text-black mb-3">Why Choose INEEDIT for Brand Partnerships?</h4>
+                          <div className="grid grid-cols-2 gap-4 text-sm">
+                            <div className="space-y-2">
+                              <div className="flex items-center space-x-2">
+                                <CheckCircle className="w-4 h-4 text-blue-600" />
+                                <span className="text-black">AI-powered creator matching</span>
+                              </div>
+                              <div className="flex items-center space-x-2">
+                                <CheckCircle className="w-4 h-4 text-blue-600" />
+                                <span className="text-black">Real-time performance tracking</span>
+                              </div>
+                              <div className="flex items-center space-x-2">
+                                <CheckCircle className="w-4 h-4 text-blue-600" />
+                                <span className="text-black">Verified creator authenticity</span>
+                              </div>
+                              <div className="flex items-center space-x-2">
+                                <CheckCircle className="w-4 h-4 text-blue-600" />
+                                <span className="text-black">Comprehensive analytics dashboard</span>
+                              </div>
+                            </div>
+                            <div className="space-y-2">
+                              <div className="flex items-center space-x-2">
+                                <CheckCircle className="w-4 h-4 text-blue-600" />
+                                <span className="text-black">Global reach across platforms</span>
+                              </div>
+                              <div className="flex items-center space-x-2">
+                                <CheckCircle className="w-4 h-4 text-blue-600" />
+                                <span className="text-black">Fraud protection guarantee</span>
+                              </div>
+                              <div className="flex items-center space-x-2">
+                                <CheckCircle className="w-4 h-4 text-blue-600" />
+                                <span className="text-black">Dedicated account management</span>
+                              </div>
+                              <div className="flex items-center space-x-2">
+                                <CheckCircle className="w-4 h-4 text-blue-600" />
+                                <span className="text-black">Custom campaign strategies</span>
+                              </div>
+                            </div>
+                          </div>
+                        </div>
+                      </div>
+                    </div>
+                  )}
+
+                  {partnerActiveTab === 'benefits' && (
+                    <div className="space-y-6">
+                      <div className="border border-gray-300 p-6">
+                        <h3 className="text-xl font-medium text-black mb-4">Partnership Benefits</h3>
+                        <div className="grid grid-cols-2 gap-6">
+                          <div className="border border-gray-200 p-4">
+                            <div className="flex items-center space-x-3 mb-3">
+                              <Target className="w-6 h-6 text-black" />
+                              <h4 className="font-medium text-black">Precision Targeting</h4>
+                            </div>
+                            <p className="text-sm text-gray-600 mb-3">AI-powered creator matching based on brand values, audience demographics, and content style</p>
+                            <ul className="text-xs text-gray-500 space-y-1">
+                              <li>• Advanced audience analysis</li>
+                              <li>• Brand alignment scoring</li>
+                              <li>• Geographic targeting</li>
+                              <li>• Demographic matching</li>
+                            </ul>
+                          </div>
+
+                          <div className="border border-gray-200 p-4">
+                            <div className="flex items-center space-x-3 mb-3">
+                              <Shield className="w-6 h-6 text-black" />
+                              <h4 className="font-medium text-black">Quality Assurance</h4>
+                            </div>
+                            <p className="text-sm text-gray-600 mb-3">Rigorous creator verification and content quality standards</p>
+                            <ul className="text-xs text-gray-500 space-y-1">
+                              <li>• Creator background verification</li>
+                              <li>• Content quality review</li>
+                              <li>• Engagement authenticity check</li>
+                              <li>• Performance guarantee</li>
+                            </ul>
+                          </div>
+
+                          <div className="border border-gray-200 p-4">
+                            <div className="flex items-center space-x-3 mb-3">
+                              <BarChart3 className="w-6 h-6 text-black" />
+                              <h4 className="font-medium text-black">Advanced Analytics</h4>
+                            </div>
+                            <p className="text-sm text-gray-600 mb-3">Comprehensive performance tracking and ROI measurement</p>
+                            <ul className="text-xs text-gray-500 space-y-1">
+                              <li>• Real-time campaign metrics</li>
+                              <li>• Conversion tracking</li>
+                              <li>• Audience insights</li>
+                              <li>• ROI optimization recommendations</li>
+                            </ul>
+                          </div>
+
+                          <div className="border border-gray-200 p-4">
+                            <div className="flex items-center space-x-3 mb-3">
+                              <Globe className="w-6 h-6 text-black" />
+                              <h4 className="font-medium text-black">Global Reach</h4>
+                            </div>
+                            <p className="text-sm text-gray-600 mb-3">Access to creators across all major platforms and markets</p>
+                            <ul className="text-xs text-gray-500 space-y-1">
+                              <li>• Multi-platform campaigns</li>
+                              <li>• International creator network</li>
+                              <li>• Localized content strategies</li>
+                              <li>• Cross-cultural expertise</li>
+                            </ul>
+                          </div>
+                        </div>
+
+                        <div className="mt-6 border border-gray-200 p-4">
+                          <h4 className="font-medium text-black mb-3">Partnership Tiers</h4>
+                          <div className="grid grid-cols-3 gap-4">
+                            <div className="text-center p-4 bg-gray-50 border border-gray-200">
+                              <h5 className="font-medium text-black mb-2">Starter</h5>
+                              <div className="text-lg font-bold text-black mb-2">£5K/month</div>
+                              <ul className="text-xs text-gray-600 space-y-1">
+                                <li>• Up to 10 creators</li>
+                                <li>• Basic analytics</li>
+                                <li>• Email support</li>
+                              </ul>
+                            </div>
+                            <div className="text-center p-4 bg-blue-50 border border-blue-200">
+                              <h5 className="font-medium text-black mb-2">Professional</h5>
+                              <div className="text-lg font-bold text-black mb-2">£15K/month</div>
+                              <ul className="text-xs text-gray-600 space-y-1">
+                                <li>• Up to 50 creators</li>
+                                <li>• Advanced analytics</li>
+                                <li>• Dedicated manager</li>
+                              </ul>
+                            </div>
+                            <div className="text-center p-4 bg-yellow-50 border border-yellow-200">
+                              <h5 className="font-medium text-black mb-2">Enterprise</h5>
+                              <div className="text-lg font-bold text-black mb-2">Custom</div>
+                              <ul className="text-xs text-gray-600 space-y-1">
+                                <li>• Unlimited creators</li>
+                                <li>• Custom analytics</li>
+                                <li>• White-label solutions</li>
+                              </ul>
+                            </div>
+                          </div>
+                        </div>
+                      </div>
+                    </div>
+                  )}
+
+                  {partnerActiveTab === 'creators' && (
+                    <div className="space-y-6">
+                      <div className="border border-gray-300 p-6">
+                        <h3 className="text-xl font-medium text-black mb-4">Creator Network</h3>
+                        <div className="space-y-6">
+                          <div className="border border-gray-200 p-4">
+                            <h4 className="font-medium text-black mb-3">Creator Categories</h4>
+                            <div className="grid grid-cols-3 gap-4">
+                              {[
+                                { category: 'Nano Creators', range: '1K-10K', count: '1,247', rate: '£50-200' },
+                                { category: 'Micro Creators', range: '10K-100K', count: '847', rate: '£200-1K' },
+                                { category: 'Macro Creators', range: '100K-1M', count: '247', rate: '£1K-10K' },
+                                { category: 'Mega Creators', range: '1M+', count: '47', rate: '£10K+' },
+                                { category: 'Celebrity Tier', range: '5M+', count: '12', rate: '£50K+' },
+                                { category: 'Fashion Icons', range: 'Variable', count: '8', rate: 'Custom' }
+                              ].map((tier, index) => (
+                                <div key={index} className="bg-gray-50 p-3 border border-gray-200 text-center">
+                                  <h5 className="font-medium text-black text-sm">{tier.category}</h5>
+                                  <div className="text-xs text-gray-600 mt-1">{tier.range} followers</div>
+                                  <div className="text-xs text-gray-600">{tier.count} creators</div>
+                                  <div className="text-xs text-black font-medium">{tier.rate}/post</div>
+                                </div>
+                              ))}
+                            </div>
+                          </div>
+
+                          <div className="border border-gray-200 p-4">
+                            <h4 className="font-medium text-black mb-3">Featured Creators</h4>
+                            <div className="space-y-3">
+                              {[
+                                { name: '@luxury_lifestyle_maya', followers: '892K', engagement: '8.4%', specialty: 'Luxury Fashion', rate: '£5.2K' },
+                                { name: '@sustainable_style_alex', followers: '247K', engagement: '12.1%', specialty: 'Sustainable Fashion', rate: '£1.8K' },
+                                { name: '@streetwear_king_jordan', followers: '654K', engagement: '9.7%', specialty: 'Streetwear', rate: '£3.4K' },
+                                { name: '@classic_elegance_sophia', followers: '184K', engagement: '14.2%', specialty: 'Classic Style', rate: '£1.2K' }
+                              ].map((creator, index) => (
+                                <div key={index} className="flex items-center justify-between p-3 bg-gray-50 border border-gray-200">
+                                  <div className="flex items-center space-x-3">
+                                    <div className="w-10 h-10 bg-gradient-to-br from-purple-400 to-pink-500 flex items-center justify-center text-white font-bold text-sm">
+                                      {creator.name.charAt(1).toUpperCase()}
+                                    </div>
+                                    <div>
+                                      <h6 className="font-medium text-black text-sm">{creator.name}</h6>
+                                      <p className="text-xs text-gray-600">{creator.specialty}</p>
+                                    </div>
+                                  </div>
+                                  <div className="flex items-center space-x-4 text-xs">
+                                    <div className="text-center">
+                                      <div className="text-black font-medium">{creator.followers}</div>
+                                      <div className="text-gray-600">Followers</div>
+                                    </div>
+                                    <div className="text-center">
+                                      <div className="text-black font-medium">{creator.engagement}</div>
+                                      <div className="text-gray-600">Engagement</div>
+                                    </div>
+                                    <div className="text-center">
+                                      <div className="text-green-600 font-medium">{creator.rate}</div>
+                                      <div className="text-gray-600">Per Post</div>
+                                    </div>
+                                  </div>
+                                </div>
+                              ))}
+                            </div>
+                          </div>
+                        </div>
+                      </div>
+                    </div>
+                  )}
+
+                  {partnerActiveTab === 'campaigns' && (
+                    <div className="space-y-6">
+                      <div className="border border-gray-300 p-6">
+                        <h3 className="text-xl font-medium text-black mb-4">Campaign Management</h3>
+                        <div className="grid grid-cols-2 gap-6">
+                          <div className="border border-gray-200 p-4">
+                            <h4 className="font-medium text-black mb-3">Campaign Types</h4>
+                            <div className="space-y-3">
+                              {[
+                                { type: 'Product Launch', desc: 'Introduce new products with targeted creator content', duration: '2-4 weeks' },
+                                { type: 'Brand Awareness', desc: 'Build brand recognition and reach new audiences', duration: '4-8 weeks' },
+                                { type: 'Seasonal Campaigns', desc: 'Leverage seasonal trends and shopping periods', duration: '6-12 weeks' },
+                                { type: 'Event Promotion', desc: 'Promote fashion shows, launches, and events', duration: '1-3 weeks' }
+                              ].map((campaign, index) => (
+                                <div key={index} className="p-3 bg-gray-50 border border-gray-200">
+                                  <h5 className="font-medium text-black text-sm">{campaign.type}</h5>
+                                  <p className="text-xs text-gray-600 mt-1">{campaign.desc}</p>
+                                  <div className="text-xs text-black font-medium mt-2">Duration: {campaign.duration}</div>
+                                </div>
+                              ))}
+                            </div>
+                          </div>
+
+                          <div className="border border-gray-200 p-4">
+                            <h4 className="font-medium text-black mb-3">Campaign Process</h4>
+                            <div className="space-y-3">
+                              {[
+                                { step: 1, title: 'Strategy Development', desc: 'Define goals, target audience, and budget' },
+                                { step: 2, title: 'Creator Selection', desc: 'AI-powered matching with verified creators' },
+                                { step: 3, title: 'Content Creation', desc: 'Collaborative content development and approval' },
+                                { step: 4, title: 'Campaign Launch', desc: 'Coordinated multi-platform content release' },
+                                { step: 5, title: 'Performance Tracking', desc: 'Real-time monitoring and optimization' },
+                                { step: 6, title: 'Results Analysis', desc: 'Comprehensive ROI and impact reporting' }
+                              ].map((step, index) => (
+                                <div key={index} className="flex items-start space-x-3">
+                                  <div className="w-6 h-6 bg-black text-white flex items-center justify-center text-xs font-medium">
+                                    {step.step}
+                                  </div>
+                                  <div>
+                                    <h6 className="font-medium text-black text-sm">{step.title}</h6>
+                                    <p className="text-xs text-gray-600">{step.desc}</p>
+                                  </div>
+                                </div>
+                              ))}
+                            </div>
+                          </div>
+                        </div>
+                      </div>
+                    </div>
+                  )}
+
+                  {partnerActiveTab === 'analytics' && (
+                    <div className="space-y-6">
+                      <div className="border border-gray-300 p-6">
+                        <h3 className="text-xl font-medium text-black mb-4">Performance Analytics</h3>
+                        <div className="grid grid-cols-3 gap-6 mb-6">
+                          <div className="text-center p-4 bg-gray-50 border border-gray-200">
+                            <div className="text-2xl font-bold text-black">94.7%</div>
+                            <div className="text-sm text-gray-600">Campaign Success Rate</div>
+                            <div className="text-xs text-green-600 mt-1">+12.4% vs industry</div>
+                          </div>
+                          <div className="text-center p-4 bg-gray-50 border border-gray-200">
+                            <div className="text-2xl font-bold text-black">18.7x</div>
+                            <div className="text-sm text-gray-600">Average ROI</div>
+                            <div className="text-xs text-green-600 mt-1">+24.3% YoY growth</div>
+                          </div>
+                          <div className="text-center p-4 bg-gray-50 border border-gray-200">
+                            <div className="text-2xl font-bold text-black">£2.4B</div>
+                            <div className="text-sm text-gray-600">Total Sales Generated</div>
+                            <div className="text-xs text-green-600 mt-1">+47% growth</div>
+                          </div>
+                        </div>
+
+                        <div className="border border-gray-200 p-4">
+                          <h4 className="font-medium text-black mb-3">Performance Metrics</h4>
+                          <div className="space-y-3">
+                            {[
+                              { metric: 'Reach', value: '847M', change: '+18%' },
+                              { metric: 'Engagement Rate', value: '8.4%', change: '+12%' },
+                              { metric: 'Click-Through Rate', value: '4.7%', change: '+24%' },
+                              { metric: 'Conversion Rate', value: '2.8%', change: '+31%' },
+                              { metric: 'Cost Per Acquisition', value: '£24', change: '-15%' }
+                            ].map((metric, index) => (
+                              <div key={index} className="flex items-center justify-between p-3 bg-gray-50 border border-gray-200">
+                                <span className="font-medium text-black">{metric.metric}</span>
+                                <div className="flex items-center space-x-3">
+                                  <span className="text-black font-medium">{metric.value}</span>
+                                  <span className={`text-xs font-medium ${metric.change.startsWith('+') ? 'text-green-600' : 'text-red-600'}`}>
+                                    {metric.change}
+                                  </span>
+                                </div>
+                              </div>
+                            ))}
+                          </div>
+                        </div>
+                      </div>
+                    </div>
+                  )}
+
+                  {partnerActiveTab === 'partnership' && (
+                    <div className="space-y-6">
+                      <div className="border border-gray-300 p-6">
+                        <h3 className="text-xl font-medium text-black mb-4">Start Your Partnership</h3>
+                        <form className="space-y-6">
+                          <div className="grid grid-cols-2 gap-6">
+                            <div>
+                              <label className="block text-sm font-medium text-black mb-2">Company Name</label>
+                              <input type="text" className="w-full border border-gray-300 px-3 py-2 text-black bg-white" />
+                            </div>
+                            <div>
+                              <label className="block text-sm font-medium text-black mb-2">Industry</label>
+                              <select className="w-full border border-gray-300 px-3 py-2 text-black bg-white">
+                                <option>Luxury Fashion</option>
+                                <option>Beauty & Cosmetics</option>
+                                <option>Accessories</option>
+                                <option>Footwear</option>
+                                <option>Jewelry & Watches</option>
+                                <option>Other</option>
+                              </select>
+                            </div>
+                          </div>
+
+                          <div className="grid grid-cols-2 gap-6">
+                            <div>
+                              <label className="block text-sm font-medium text-black mb-2">Contact Name</label>
+                              <input type="text" className="w-full border border-gray-300 px-3 py-2 text-black bg-white" />
+                            </div>
+                            <div>
+                              <label className="block text-sm font-medium text-black mb-2">Email Address</label>
+                              <input type="email" className="w-full border border-gray-300 px-3 py-2 text-black bg-white" />
+                            </div>
+                          </div>
+
+                          <div>
+                            <label className="block text-sm font-medium text-black mb-2">Campaign Budget Range</label>
+                            <select className="w-full border border-gray-300 px-3 py-2 text-black bg-white">
+                              <option>£5K - £15K</option>
+                              <option>£15K - £50K</option>
+                              <option>£50K - £100K</option>
+                              <option>£100K - £500K</option>
+                              <option>£500K+</option>
+                            </select>
+                          </div>
+
+                          <div>
+                            <label className="block text-sm font-medium text-black mb-2">Campaign Objectives</label>
+                            <div className="grid grid-cols-2 gap-3">
+                              {['Brand Awareness', 'Product Launch', 'Sales Growth', 'Market Expansion', 'Engagement', 'Community Building'].map((objective) => (
+                                <label key={objective} className="flex items-center space-x-2">
+                                  <input type="checkbox" className="border border-gray-300" />
+                                  <span className="text-sm text-black">{objective}</span>
+                                </label>
+                              ))}
+                            </div>
+                          </div>
+
+                          <div>
+                            <label className="block text-sm font-medium text-black mb-2">Target Audience</label>
+                            <textarea rows={3} className="w-full border border-gray-300 px-3 py-2 text-black bg-white" placeholder="Describe your target demographic, interests, and geographic preferences..."></textarea>
+                          </div>
+
+                          <div>
+                            <label className="block text-sm font-medium text-black mb-2">Campaign Timeline</label>
+                            <div className="grid grid-cols-2 gap-6">
+                              <div>
+                                <label className="block text-xs text-gray-600 mb-1">Preferred Start Date</label>
+                                <input type="date" className="w-full border border-gray-300 px-3 py-2 text-black bg-white" />
+                              </div>
+                              <div>
+                                <label className="block text-xs text-gray-600 mb-1">Campaign Duration</label>
+                                <select className="w-full border border-gray-300 px-3 py-2 text-black bg-white">
+                                  <option>2-4 weeks</option>
+                                  <option>1-3 months</option>
+                                  <option>3-6 months</option>
+                                  <option>6+ months</option>
+                                </select>
+                              </div>
+                            </div>
+                          </div>
+
+                          <div>
+                            <label className="block text-sm font-medium text-black mb-2">Additional Information</label>
+                            <textarea rows={4} className="w-full border border-gray-300 px-3 py-2 text-black bg-white" placeholder="Tell us about your brand, specific requirements, or any questions you have..."></textarea>
+                          </div>
+
+                          <div className="flex items-center space-x-2">
+                            <input type="checkbox" className="border border-gray-300" />
+                            <span className="text-sm text-black">I agree to the Brand Partnership Terms & Conditions</span>
+                          </div>
+
+                          <div className="flex space-x-3">
+                            <Button className="bg-blue-600 text-white px-8 py-3">
+                              Submit Partnership Request
+                            </Button>
+                            <Button className="bg-white text-black border border-gray-300 px-6 py-3">
+                              Schedule Consultation
+                            </Button>
+                          </div>
+                        </form>
                       </div>
                     </div>
                   )}
