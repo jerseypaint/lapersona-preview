@@ -15,7 +15,7 @@ import {
   Gauge, Database, Network, Flashlight, Orbit, Fingerprint, Monitor,
   User, Shield, CheckCircle, Save, FileText, Folder, Archive, Layout, History,
   Link, Activity, BarChart, ChartLine, Lightbulb, Cog, PieChart, Calculator,
-  Wrench, Trophy, Megaphone, Handshake, RotateCcw, RefreshCw, FileTemplate,
+  Wrench, Trophy, Megaphone, Handshake, RotateCcw, RefreshCw, File,
   FolderOpen, TrendingDown, Share2, Plus, AlertTriangle, Grid3X3, ShoppingCart,
   CreditCard
 } from "lucide-react";
@@ -170,6 +170,8 @@ export default function INeedIt() {
   const [startShoppingTab, setStartShoppingTab] = useState('overview');
   const [showSaveWishlistModal, setShowSaveWishlistModal] = useState(false);
   const [saveWishlistTab, setSaveWishlistTab] = useState('overview');
+  const [showUpdatePreferencesModal, setShowUpdatePreferencesModal] = useState(false);
+  const [updatePreferencesTab, setUpdatePreferencesTab] = useState('overview');
 
   const { data: outfits, isLoading } = useQuery({
     queryKey: ['/api/celebrity-outfits/search'],
@@ -17134,7 +17136,10 @@ export default function INeedIt() {
                         <Heart className="w-4 h-4 mr-2" />
                         Save to Wishlist
                       </Button>
-                      <Button className="bg-white text-black border border-gray-300 px-6 py-2">
+                      <Button 
+                        onClick={() => setShowUpdatePreferencesModal(true)}
+                        className="bg-white text-black border border-gray-300 px-6 py-2"
+                      >
                         <Settings className="w-4 h-4 mr-2" />
                         Update Preferences
                       </Button>
@@ -19373,6 +19378,806 @@ export default function INeedIt() {
                       <Button className="bg-white text-black border border-gray-300 px-6 py-2">
                         <Settings className="w-4 h-4 mr-2" />
                         Wishlist Settings
+                      </Button>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        )}
+
+        {/* Update Preferences Modal */}
+        {showUpdatePreferencesModal && (
+          <div className="fixed inset-0 z-50 bg-black/50 flex items-center justify-center p-4">
+            <div className="bg-white max-w-6xl w-full max-h-[90vh] overflow-y-auto border border-gray-300">
+              <div className="border-b border-gray-200 p-6">
+                <div className="flex items-center justify-between">
+                  <div className="flex items-center space-x-4">
+                    <Settings className="w-8 h-8 text-black" />
+                    <div>
+                      <h2 className="text-2xl font-bold text-black">Advanced Preferences Manager</h2>
+                      <p className="text-sm text-gray-600">Comprehensive AI-powered preference system with personalized celebrity style matching and shopping customization</p>
+                    </div>
+                  </div>
+                  <button 
+                    onClick={() => setShowUpdatePreferencesModal(false)}
+                    className="text-gray-500 hover:text-black p-2"
+                  >
+                    ×
+                  </button>
+                </div>
+              </div>
+
+              <div className="flex">
+                <div className="w-64 border-r border-gray-200 bg-gray-50">
+                  <div className="p-4 space-y-2">
+                    <button
+                      onClick={() => setUpdatePreferencesTab('overview')}
+                      className={`w-full text-left px-3 py-2 text-sm border border-gray-300 ${
+                        updatePreferencesTab === 'overview' ? 'bg-black text-white' : 'bg-white text-black'
+                      }`}
+                    >
+                      <Settings className="w-4 h-4 inline mr-2" />
+                      Preferences Hub
+                    </button>
+                    <button
+                      onClick={() => setUpdatePreferencesTab('style')}
+                      className={`w-full text-left px-3 py-2 text-sm border border-gray-300 ${
+                        updatePreferencesTab === 'style' ? 'bg-black text-white' : 'bg-white text-black'
+                      }`}
+                    >
+                      <Palette className="w-4 h-4 inline mr-2" />
+                      Style Preferences
+                    </button>
+                    <button
+                      onClick={() => setUpdatePreferencesTab('shopping')}
+                      className={`w-full text-left px-3 py-2 text-sm border border-gray-300 ${
+                        updatePreferencesTab === 'shopping' ? 'bg-black text-white' : 'bg-white text-black'
+                      }`}
+                    >
+                      <ShoppingBag className="w-4 h-4 inline mr-2" />
+                      Shopping Settings
+                    </button>
+                    <button
+                      onClick={() => setUpdatePreferencesTab('notifications')}
+                      className={`w-full text-left px-3 py-2 text-sm border border-gray-300 ${
+                        updatePreferencesTab === 'notifications' ? 'bg-black text-white' : 'bg-white text-black'
+                      }`}
+                    >
+                      <Bell className="w-4 h-4 inline mr-2" />
+                      Notifications
+                    </button>
+                    <button
+                      onClick={() => setUpdatePreferencesTab('privacy')}
+                      className={`w-full text-left px-3 py-2 text-sm border border-gray-300 ${
+                        updatePreferencesTab === 'privacy' ? 'bg-black text-white' : 'bg-white text-black'
+                      }`}
+                    >
+                      <Shield className="w-4 h-4 inline mr-2" />
+                      Privacy Controls
+                    </button>
+                    <button
+                      onClick={() => setUpdatePreferencesTab('advanced')}
+                      className={`w-full text-left px-3 py-2 text-sm border border-gray-300 ${
+                        updatePreferencesTab === 'advanced' ? 'bg-black text-white' : 'bg-white text-black'
+                      }`}
+                    >
+                      <Cpu className="w-4 h-4 inline mr-2" />
+                      Advanced AI
+                    </button>
+                  </div>
+                </div>
+
+                <div className="flex-1 p-6">
+                  {updatePreferencesTab === 'overview' && (
+                    <div className="space-y-6">
+                      <div className="border border-gray-300 p-6">
+                        <h3 className="text-xl font-medium text-black mb-4">Preferences Management Hub</h3>
+                        <p className="text-gray-700 mb-6 leading-relaxed">
+                          Your comprehensive preferences control center powered by advanced AI technology. Customize your 
+                          celebrity style matching experience, shopping preferences, notification settings, and privacy controls. 
+                          Our intelligent system learns from your choices to provide increasingly personalized recommendations.
+                        </p>
+                        
+                        <div className="grid grid-cols-3 gap-4 mb-6">
+                          <div className="text-center p-4 bg-blue-50 border border-blue-200">
+                            <div className="text-2xl font-bold text-black">2,847</div>
+                            <div className="text-sm text-gray-600">Preferences Learned</div>
+                          </div>
+                          <div className="text-center p-4 bg-green-50 border border-green-200">
+                            <div className="text-2xl font-bold text-black">97.3%</div>
+                            <div className="text-sm text-gray-600">Accuracy Rate</div>
+                          </div>
+                          <div className="text-center p-4 bg-purple-50 border border-purple-200">
+                            <div className="text-2xl font-bold text-black">184</div>
+                            <div className="text-sm text-gray-600">Active Settings</div>
+                          </div>
+                        </div>
+
+                        <div className="bg-gradient-to-r from-blue-50 to-indigo-50 border border-blue-200 p-4">
+                          <h4 className="font-medium text-black mb-3">Current Preference Status</h4>
+                          <div className="space-y-2 text-sm">
+                            <div className="flex justify-between">
+                              <span className="text-gray-600">Style Profile Completeness:</span>
+                              <span className="text-blue-600 font-medium">94.7% complete</span>
+                            </div>
+                            <div className="flex justify-between">
+                              <span className="text-gray-600">Shopping Preferences Set:</span>
+                              <span className="text-green-600 font-medium">89 custom settings</span>
+                            </div>
+                            <div className="flex justify-between">
+                              <span className="text-gray-600">Privacy Level:</span>
+                              <span className="text-purple-600 font-medium">High security (Premium)</span>
+                            </div>
+                            <div className="flex justify-between">
+                              <span className="text-gray-600">AI Learning Status:</span>
+                              <span className="text-red-600 font-medium">Actively optimizing</span>
+                            </div>
+                          </div>
+                        </div>
+
+                        <div className="bg-yellow-50 border border-yellow-200 p-4 mt-4">
+                          <h4 className="font-medium text-black mb-3">Smart Preference Features</h4>
+                          <div className="grid grid-cols-2 gap-4 text-sm">
+                            <div className="space-y-2">
+                              <div className="flex justify-between">
+                                <span className="text-gray-600">Auto-Learning Mode:</span>
+                                <span className="text-black font-medium">Enabled (Advanced)</span>
+                              </div>
+                              <div className="flex justify-between">
+                                <span className="text-gray-600">Predictive Suggestions:</span>
+                                <span className="text-black font-medium">87% accuracy rate</span>
+                              </div>
+                              <div className="flex justify-between">
+                                <span className="text-gray-600">Style Evolution Tracking:</span>
+                                <span className="text-black font-medium">Monthly analysis</span>
+                              </div>
+                            </div>
+                            <div className="space-y-2">
+                              <div className="flex justify-between">
+                                <span className="text-gray-600">Celebrity Matching:</span>
+                                <span className="text-green-600 font-medium">247 style connections</span>
+                              </div>
+                              <div className="flex justify-between">
+                                <span className="text-gray-600">Budget Optimization:</span>
+                                <span className="text-blue-600 font-medium">23% savings increase</span>
+                              </div>
+                              <div className="flex justify-between">
+                                <span className="text-gray-600">Preference Sync:</span>
+                                <span className="text-purple-600 font-medium">Real-time updates</span>
+                              </div>
+                            </div>
+                          </div>
+                        </div>
+                      </div>
+                    </div>
+                  )}
+
+                  {updatePreferencesTab === 'style' && (
+                    <div className="space-y-6">
+                      <div className="border border-gray-300 p-6">
+                        <h3 className="text-xl font-medium text-black mb-4">Advanced Style Preferences</h3>
+                        <div className="grid grid-cols-2 gap-6">
+                          <div className="space-y-4">
+                            <div className="border border-gray-200 p-4">
+                              <h4 className="font-medium text-black mb-3">Core Style Settings</h4>
+                              <div className="space-y-4">
+                                <div>
+                                  <label className="text-sm text-gray-600 mb-2 block">Primary Style Category</label>
+                                  <select className="w-full border border-gray-300 px-3 py-2 text-sm bg-white text-black">
+                                    <option>Luxury Minimalist (Current)</option>
+                                    <option>Bohemian Chic</option>
+                                    <option>Street Style Urban</option>
+                                    <option>Classic Professional</option>
+                                    <option>Avant-Garde Fashion</option>
+                                    <option>Romantic Feminine</option>
+                                    <option>Edgy Contemporary</option>
+                                  </select>
+                                </div>
+                                <div>
+                                  <label className="text-sm text-gray-600 mb-2 block">Color Preference Profile</label>
+                                  <select className="w-full border border-gray-300 px-3 py-2 text-sm bg-white text-black">
+                                    <option>Neutral Sophisticate</option>
+                                    <option>Bold & Vibrant</option>
+                                    <option>Earthy Natural Tones</option>
+                                    <option>Monochrome Classic</option>
+                                    <option>Pastel Dreamer</option>
+                                    <option>Deep Rich Jewel Tones</option>
+                                  </select>
+                                </div>
+                                <div>
+                                  <label className="text-sm text-gray-600 mb-2 block">Celebrity Style Inspiration</label>
+                                  <select className="w-full border border-gray-300 px-3 py-2 text-sm bg-white text-black">
+                                    <option>Kim Kardashian (94.7% match)</option>
+                                    <option>Rosie Huntington-Whiteley</option>
+                                    <option>Hailey Bieber</option>
+                                    <option>Gigi Hadid</option>
+                                    <option>Gwyneth Paltrow</option>
+                                    <option>Blake Lively</option>
+                                    <option>Zendaya</option>
+                                  </select>
+                                </div>
+                              </div>
+                            </div>
+                          </div>
+                          <div className="space-y-4">
+                            <div className="border border-gray-200 p-4">
+                              <h4 className="font-medium text-black mb-3">Style Preferences</h4>
+                              <div className="space-y-3">
+                                <div className="flex items-center justify-between">
+                                  <span className="text-sm text-gray-600">Prioritize Investment Pieces</span>
+                                  <input type="checkbox" className="w-4 h-4" defaultChecked />
+                                </div>
+                                <div className="flex items-center justify-between">
+                                  <span className="text-sm text-gray-600">Include Sustainable Brands</span>
+                                  <input type="checkbox" className="w-4 h-4" defaultChecked />
+                                </div>
+                                <div className="flex items-center justify-between">
+                                  <span className="text-sm text-gray-600">Show Emerging Designers</span>
+                                  <input type="checkbox" className="w-4 h-4" />
+                                </div>
+                                <div className="flex items-center justify-between">
+                                  <span className="text-sm text-gray-600">Include Vintage Options</span>
+                                  <input type="checkbox" className="w-4 h-4" />
+                                </div>
+                                <div className="flex items-center justify-between">
+                                  <span className="text-sm text-gray-600">Highlight Trend Pieces</span>
+                                  <input type="checkbox" className="w-4 h-4" defaultChecked />
+                                </div>
+                                <div className="flex items-center justify-between">
+                                  <span className="text-sm text-gray-600">Show Celebrity Exact Matches</span>
+                                  <input type="checkbox" className="w-4 h-4" defaultChecked />
+                                </div>
+                                <div className="flex items-center justify-between">
+                                  <span className="text-sm text-gray-600">Include Similar Alternatives</span>
+                                  <input type="checkbox" className="w-4 h-4" defaultChecked />
+                                </div>
+                              </div>
+                            </div>
+                          </div>
+                        </div>
+                        <div className="bg-purple-50 border border-purple-200 p-4 mt-6">
+                          <h4 className="font-medium text-black mb-3">AI Style Learning</h4>
+                          <div className="grid grid-cols-3 gap-4 text-sm">
+                            <div className="space-y-2">
+                              <div className="flex justify-between">
+                                <span className="text-gray-600">Learning Speed:</span>
+                                <span className="text-purple-600 font-medium">Adaptive AI</span>
+                              </div>
+                              <div className="flex justify-between">
+                                <span className="text-gray-600">Style Evolution:</span>
+                                <span className="text-blue-600 font-medium">Tracked monthly</span>
+                              </div>
+                            </div>
+                            <div className="space-y-2">
+                              <div className="flex justify-between">
+                                <span className="text-gray-600">Preference Accuracy:</span>
+                                <span className="text-green-600 font-medium">94.7% precision</span>
+                              </div>
+                              <div className="flex justify-between">
+                                <span className="text-gray-600">Match Quality:</span>
+                                <span className="text-red-600 font-medium">Premium grade</span>
+                              </div>
+                            </div>
+                            <div className="space-y-2">
+                              <div className="flex justify-between">
+                                <span className="text-gray-600">Update Frequency:</span>
+                                <span className="text-orange-600 font-medium">Real-time</span>
+                              </div>
+                              <div className="flex justify-between">
+                                <span className="text-gray-600">Style Database:</span>
+                                <span className="text-indigo-600 font-medium">2.4M vectors</span>
+                              </div>
+                            </div>
+                          </div>
+                        </div>
+                      </div>
+                    </div>
+                  )}
+
+                  {updatePreferencesTab === 'shopping' && (
+                    <div className="space-y-6">
+                      <div className="border border-gray-300 p-6">
+                        <h3 className="text-xl font-medium text-black mb-4">Shopping Preferences & Settings</h3>
+                        <div className="grid grid-cols-2 gap-6">
+                          <div className="space-y-4">
+                            <div className="border border-gray-200 p-4">
+                              <h4 className="font-medium text-black mb-3">Budget & Price Settings</h4>
+                              <div className="space-y-4">
+                                <div>
+                                  <label className="text-sm text-gray-600 mb-2 block">Primary Budget Range (USD)</label>
+                                  <select className="w-full border border-gray-300 px-3 py-2 text-sm bg-white text-black">
+                                    <option>Ultra Luxury ($2,000+)</option>
+                                    <option>Premium ($500-2,000)</option>
+                                    <option>Accessible Luxury ($200-500)</option>
+                                    <option>Designer Conscious ($100-200)</option>
+                                    <option>Affordable Fashion ($50-100)</option>
+                                  </select>
+                                </div>
+                                <div>
+                                  <label className="text-sm text-gray-600 mb-2 block">Sale Alert Threshold</label>
+                                  <select className="w-full border border-gray-300 px-3 py-2 text-sm bg-white text-black">
+                                    <option>10% or more discount</option>
+                                    <option>20% or more discount</option>
+                                    <option>30% or more discount</option>
+                                    <option>50% or more discount</option>
+                                    <option>Only major sales (70%+)</option>
+                                  </select>
+                                </div>
+                                <div>
+                                  <label className="text-sm text-gray-600 mb-2 block">Payment Preference</label>
+                                  <select className="w-full border border-gray-300 px-3 py-2 text-sm bg-white text-black">
+                                    <option>Credit Card (Primary)</option>
+                                    <option>PayPal</option>
+                                    <option>Apple Pay</option>
+                                    <option>Buy Now Pay Later</option>
+                                    <option>Bank Transfer</option>
+                                  </select>
+                                </div>
+                              </div>
+                            </div>
+                          </div>
+                          <div className="space-y-4">
+                            <div className="border border-gray-200 p-4">
+                              <h4 className="font-medium text-black mb-3">Shopping Behavior Settings</h4>
+                              <div className="space-y-3">
+                                <div className="flex items-center justify-between">
+                                  <span className="text-sm text-gray-600">Auto-save to Wishlist</span>
+                                  <input type="checkbox" className="w-4 h-4" defaultChecked />
+                                </div>
+                                <div className="flex items-center justify-between">
+                                  <span className="text-sm text-gray-600">Price Drop Notifications</span>
+                                  <input type="checkbox" className="w-4 h-4" defaultChecked />
+                                </div>
+                                <div className="flex items-center justify-between">
+                                  <span className="text-sm text-gray-600">Stock Level Alerts</span>
+                                  <input type="checkbox" className="w-4 h-4" />
+                                </div>
+                                <div className="flex items-center justify-between">
+                                  <span className="text-sm text-gray-600">Celebrity Purchase Alerts</span>
+                                  <input type="checkbox" className="w-4 h-4" defaultChecked />
+                                </div>
+                                <div className="flex items-center justify-between">
+                                  <span className="text-sm text-gray-600">Show Affiliate Commissions</span>
+                                  <input type="checkbox" className="w-4 h-4" />
+                                </div>
+                                <div className="flex items-center justify-between">
+                                  <span className="text-sm text-gray-600">Include Shipping Costs</span>
+                                  <input type="checkbox" className="w-4 h-4" defaultChecked />
+                                </div>
+                                <div className="flex items-center justify-between">
+                                  <span className="text-sm text-gray-600">Quick Checkout Mode</span>
+                                  <input type="checkbox" className="w-4 h-4" />
+                                </div>
+                              </div>
+                            </div>
+                          </div>
+                        </div>
+                        <div className="bg-green-50 border border-green-200 p-4 mt-6">
+                          <h4 className="font-medium text-black mb-3">Smart Shopping Analytics</h4>
+                          <div className="grid grid-cols-4 gap-3 text-sm">
+                            <div className="space-y-2">
+                              <div className="flex justify-between">
+                                <span className="text-gray-600">Avg. Purchase:</span>
+                                <span className="text-green-600 font-medium">$890 USD</span>
+                              </div>
+                              <div className="flex justify-between">
+                                <span className="text-gray-600">Monthly Budget:</span>
+                                <span className="text-blue-600 font-medium">$2,470 USD</span>
+                              </div>
+                            </div>
+                            <div className="space-y-2">
+                              <div className="flex justify-between">
+                                <span className="text-gray-600">Savings Rate:</span>
+                                <span className="text-purple-600 font-medium">23% discount</span>
+                              </div>
+                              <div className="flex justify-between">
+                                <span className="text-gray-600">ROI Score:</span>
+                                <span className="text-red-600 font-medium">Premium (A+)</span>
+                              </div>
+                            </div>
+                            <div className="space-y-2">
+                              <div className="flex justify-between">
+                                <span className="text-gray-600">Items/Month:</span>
+                                <span className="text-orange-600 font-medium">7.3 purchases</span>
+                              </div>
+                              <div className="flex justify-between">
+                                <span className="text-gray-600">Wishlist Rate:</span>
+                                <span className="text-indigo-600 font-medium">34.7% conversion</span>
+                              </div>
+                            </div>
+                            <div className="space-y-2">
+                              <div className="flex justify-between">
+                                <span className="text-gray-600">Loyalty Level:</span>
+                                <span className="text-pink-600 font-medium">VIP Status</span>
+                              </div>
+                              <div className="flex justify-between">
+                                <span className="text-gray-600">Rewards Earned:</span>
+                                <span className="text-teal-600 font-medium">$4,890 points</span>
+                              </div>
+                            </div>
+                          </div>
+                        </div>
+                      </div>
+                    </div>
+                  )}
+
+                  {updatePreferencesTab === 'notifications' && (
+                    <div className="space-y-6">
+                      <div className="border border-gray-300 p-6">
+                        <h3 className="text-xl font-medium text-black mb-4">Notification Management Center</h3>
+                        <div className="grid grid-cols-3 gap-4 mb-6">
+                          <div className="border border-gray-200 p-4">
+                            <h4 className="font-medium text-black mb-3">Celebrity Alerts</h4>
+                            <div className="space-y-3">
+                              <div className="flex items-center justify-between">
+                                <span className="text-sm text-gray-600">New Outfit Posts</span>
+                                <input type="checkbox" className="w-4 h-4" defaultChecked />
+                              </div>
+                              <div className="flex items-center justify-between">
+                                <span className="text-sm text-gray-600">Red Carpet Events</span>
+                                <input type="checkbox" className="w-4 h-4" defaultChecked />
+                              </div>
+                              <div className="flex items-center justify-between">
+                                <span className="text-sm text-gray-600">Street Style Updates</span>
+                                <input type="checkbox" className="w-4 h-4" />
+                              </div>
+                              <div className="flex items-center justify-between">
+                                <span className="text-sm text-gray-600">Fashion Week Looks</span>
+                                <input type="checkbox" className="w-4 h-4" defaultChecked />
+                              </div>
+                              <div className="flex items-center justify-between">
+                                <span className="text-sm text-gray-600">Style Match Alerts</span>
+                                <input type="checkbox" className="w-4 h-4" defaultChecked />
+                              </div>
+                            </div>
+                          </div>
+                          <div className="border border-gray-200 p-4">
+                            <h4 className="font-medium text-black mb-3">Shopping Notifications</h4>
+                            <div className="space-y-3">
+                              <div className="flex items-center justify-between">
+                                <span className="text-sm text-gray-600">Price Drop Alerts</span>
+                                <input type="checkbox" className="w-4 h-4" defaultChecked />
+                              </div>
+                              <div className="flex items-center justify-between">
+                                <span className="text-sm text-gray-600">Flash Sale Notifications</span>
+                                <input type="checkbox" className="w-4 h-4" defaultChecked />
+                              </div>
+                              <div className="flex items-center justify-between">
+                                <span className="text-sm text-gray-600">Wishlist Item Updates</span>
+                                <input type="checkbox" className="w-4 h-4" />
+                              </div>
+                              <div className="flex items-center justify-between">
+                                <span className="text-sm text-gray-600">Stock Level Warnings</span>
+                                <input type="checkbox" className="w-4 h-4" />
+                              </div>
+                              <div className="flex items-center justify-between">
+                                <span className="text-sm text-gray-600">New Collection Launches</span>
+                                <input type="checkbox" className="w-4 h-4" defaultChecked />
+                              </div>
+                            </div>
+                          </div>
+                          <div className="border border-gray-200 p-4">
+                            <h4 className="font-medium text-black mb-3">Delivery Preferences</h4>
+                            <div className="space-y-3">
+                              <div>
+                                <label className="text-sm text-gray-600 mb-1 block">Email Frequency</label>
+                                <select className="w-full border border-gray-300 px-2 py-1 text-xs bg-white text-black">
+                                  <option>Real-time (Immediate)</option>
+                                  <option>Daily Summary</option>
+                                  <option>Weekly Digest</option>
+                                  <option>Monthly Report</option>
+                                </select>
+                              </div>
+                              <div>
+                                <label className="text-sm text-gray-600 mb-1 block">Push Notifications</label>
+                                <select className="w-full border border-gray-300 px-2 py-1 text-xs bg-white text-black">
+                                  <option>All Notifications</option>
+                                  <option>High Priority Only</option>
+                                  <option>Custom Selection</option>
+                                  <option>Disabled</option>
+                                </select>
+                              </div>
+                              <div>
+                                <label className="text-sm text-gray-600 mb-1 block">SMS Alerts</label>
+                                <select className="w-full border border-gray-300 px-2 py-1 text-xs bg-white text-black">
+                                  <option>Emergency Only</option>
+                                  <option>High Value Items</option>
+                                  <option>All Price Drops</option>
+                                  <option>Disabled</option>
+                                </select>
+                              </div>
+                            </div>
+                          </div>
+                        </div>
+                        <div className="bg-blue-50 border border-blue-200 p-4">
+                          <h4 className="font-medium text-black mb-3">Smart Notification Analytics</h4>
+                          <div className="grid grid-cols-4 gap-4 text-sm">
+                            <div className="space-y-2">
+                              <div className="flex justify-between">
+                                <span className="text-gray-600">Open Rate:</span>
+                                <span className="text-blue-600 font-medium">89.7% engaged</span>
+                              </div>
+                              <div className="flex justify-between">
+                                <span className="text-gray-600">Click Through:</span>
+                                <span className="text-green-600 font-medium">47.3% action</span>
+                              </div>
+                            </div>
+                            <div className="space-y-2">
+                              <div className="flex justify-between">
+                                <span className="text-gray-600">Notifications/Week:</span>
+                                <span className="text-purple-600 font-medium">23.4 average</span>
+                              </div>
+                              <div className="flex justify-between">
+                                <span className="text-gray-600">Purchase Conversion:</span>
+                                <span className="text-red-600 font-medium">34.7% rate</span>
+                              </div>
+                            </div>
+                            <div className="space-y-2">
+                              <div className="flex justify-between">
+                                <span className="text-gray-600">Response Time:</span>
+                                <span className="text-orange-600 font-medium">12 min average</span>
+                              </div>
+                              <div className="flex justify-between">
+                                <span className="text-gray-600">Savings Generated:</span>
+                                <span className="text-indigo-600 font-medium">$4,890 USD</span>
+                              </div>
+                            </div>
+                            <div className="space-y-2">
+                              <div className="flex justify-between">
+                                <span className="text-gray-600">Relevance Score:</span>
+                                <span className="text-pink-600 font-medium">Premium (A+)</span>
+                              </div>
+                              <div className="flex justify-between">
+                                <span className="text-gray-600">Satisfaction:</span>
+                                <span className="text-teal-600 font-medium">94.7% positive</span>
+                              </div>
+                            </div>
+                          </div>
+                        </div>
+                      </div>
+                    </div>
+                  )}
+
+                  {updatePreferencesTab === 'privacy' && (
+                    <div className="space-y-6">
+                      <div className="border border-gray-300 p-6">
+                        <h3 className="text-xl font-medium text-black mb-4">Privacy & Security Controls</h3>
+                        <div className="grid grid-cols-2 gap-6">
+                          <div className="space-y-4">
+                            <div className="border border-gray-200 p-4">
+                              <h4 className="font-medium text-black mb-3">Data Privacy Settings</h4>
+                              <div className="space-y-3">
+                                <div className="flex items-center justify-between">
+                                  <span className="text-sm text-gray-600">Share Style Data for AI Learning</span>
+                                  <input type="checkbox" className="w-4 h-4" defaultChecked />
+                                </div>
+                                <div className="flex items-center justify-between">
+                                  <span className="text-sm text-gray-600">Allow Purchase History Analysis</span>
+                                  <input type="checkbox" className="w-4 h-4" defaultChecked />
+                                </div>
+                                <div className="flex items-center justify-between">
+                                  <span className="text-sm text-gray-600">Enable Behavioral Tracking</span>
+                                  <input type="checkbox" className="w-4 h-4" />
+                                </div>
+                                <div className="flex items-center justify-between">
+                                  <span className="text-sm text-gray-600">Share Data with Partner Brands</span>
+                                  <input type="checkbox" className="w-4 h-4" />
+                                </div>
+                                <div className="flex items-center justify-between">
+                                  <span className="text-sm text-gray-600">Public Wishlist Visibility</span>
+                                  <input type="checkbox" className="w-4 h-4" />
+                                </div>
+                                <div className="flex items-center justify-between">
+                                  <span className="text-sm text-gray-600">Location Data for Recommendations</span>
+                                  <input type="checkbox" className="w-4 h-4" defaultChecked />
+                                </div>
+                              </div>
+                            </div>
+                          </div>
+                          <div className="space-y-4">
+                            <div className="border border-gray-200 p-4">
+                              <h4 className="font-medium text-black mb-3">Security Preferences</h4>
+                              <div className="space-y-4">
+                                <div>
+                                  <label className="text-sm text-gray-600 mb-2 block">Two-Factor Authentication</label>
+                                  <select className="w-full border border-gray-300 px-3 py-2 text-sm bg-white text-black">
+                                    <option>Enabled (SMS + App)</option>
+                                    <option>SMS Only</option>
+                                    <option>Authenticator App Only</option>
+                                    <option>Disabled</option>
+                                  </select>
+                                </div>
+                                <div>
+                                  <label className="text-sm text-gray-600 mb-2 block">Session Timeout</label>
+                                  <select className="w-full border border-gray-300 px-3 py-2 text-sm bg-white text-black">
+                                    <option>30 minutes</option>
+                                    <option>1 hour</option>
+                                    <option>4 hours</option>
+                                    <option>24 hours</option>
+                                    <option>Never (Stay logged in)</option>
+                                  </select>
+                                </div>
+                                <div>
+                                  <label className="text-sm text-gray-600 mb-2 block">Login Notifications</label>
+                                  <select className="w-full border border-gray-300 px-3 py-2 text-sm bg-white text-black">
+                                    <option>All Login Attempts</option>
+                                    <option>New Device Only</option>
+                                    <option>Suspicious Activity</option>
+                                    <option>Disabled</option>
+                                  </select>
+                                </div>
+                              </div>
+                            </div>
+                          </div>
+                        </div>
+                        <div className="bg-red-50 border border-red-200 p-4 mt-6">
+                          <h4 className="font-medium text-black mb-3">Data Management Actions</h4>
+                          <div className="grid grid-cols-4 gap-3 text-sm">
+                            <Button className="bg-blue-600 text-white px-3 py-2">
+                              <Download className="w-4 h-4 mr-1" />
+                              Export Data
+                            </Button>
+                            <Button className="bg-yellow-600 text-white px-3 py-2">
+                              <Archive className="w-4 h-4 mr-1" />
+                              Archive History
+                            </Button>
+                            <Button className="bg-orange-600 text-white px-3 py-2">
+                              <RefreshCw className="w-4 h-4 mr-1" />
+                              Reset Preferences
+                            </Button>
+                            <Button className="bg-red-600 text-white px-3 py-2">
+                              <FileText className="w-4 h-4 mr-1" />
+                              Delete Account
+                            </Button>
+                          </div>
+                        </div>
+                      </div>
+                    </div>
+                  )}
+
+                  {updatePreferencesTab === 'advanced' && (
+                    <div className="space-y-6">
+                      <div className="border border-gray-300 p-6">
+                        <h3 className="text-xl font-medium text-black mb-4">Advanced AI Configuration</h3>
+                        <div className="grid grid-cols-2 gap-6">
+                          <div className="space-y-4">
+                            <div className="border border-gray-200 p-4">
+                              <h4 className="font-medium text-black mb-3">AI Learning Parameters</h4>
+                              <div className="space-y-4">
+                                <div>
+                                  <label className="text-sm text-gray-600 mb-2 block">Learning Speed</label>
+                                  <select className="w-full border border-gray-300 px-3 py-2 text-sm bg-white text-black">
+                                    <option>Adaptive (Recommended)</option>
+                                    <option>Fast Learning</option>
+                                    <option>Conservative</option>
+                                    <option>Manual Override</option>
+                                  </select>
+                                </div>
+                                <div>
+                                  <label className="text-sm text-gray-600 mb-2 block">Recommendation Confidence</label>
+                                  <select className="w-full border border-gray-300 px-3 py-2 text-sm bg-white text-black">
+                                    <option>High Confidence (85%+)</option>
+                                    <option>Medium Confidence (70%+)</option>
+                                    <option>All Suggestions (50%+)</option>
+                                    <option>Experimental Mode</option>
+                                  </select>
+                                </div>
+                                <div>
+                                  <label className="text-sm text-gray-600 mb-2 block">Style Evolution Tracking</label>
+                                  <select className="w-full border border-gray-300 px-3 py-2 text-sm bg-white text-black">
+                                    <option>Continuous (Real-time)</option>
+                                    <option>Weekly Analysis</option>
+                                    <option>Monthly Reviews</option>
+                                    <option>Seasonal Updates</option>
+                                  </select>
+                                </div>
+                              </div>
+                            </div>
+                          </div>
+                          <div className="space-y-4">
+                            <div className="border border-gray-200 p-4">
+                              <h4 className="font-medium text-black mb-3">Advanced Features</h4>
+                              <div className="space-y-3">
+                                <div className="flex items-center justify-between">
+                                  <span className="text-sm text-gray-600">Predictive Analytics</span>
+                                  <input type="checkbox" className="w-4 h-4" defaultChecked />
+                                </div>
+                                <div className="flex items-center justify-between">
+                                  <span className="text-sm text-gray-600">Deep Style Neural Networks</span>
+                                  <input type="checkbox" className="w-4 h-4" defaultChecked />
+                                </div>
+                                <div className="flex items-center justify-between">
+                                  <span className="text-sm text-gray-600">Behavioral Pattern Recognition</span>
+                                  <input type="checkbox" className="w-4 h-4" />
+                                </div>
+                                <div className="flex items-center justify-between">
+                                  <span className="text-sm text-gray-600">Cross-Platform Style Sync</span>
+                                  <input type="checkbox" className="w-4 h-4" defaultChecked />
+                                </div>
+                                <div className="flex items-center justify-between">
+                                  <span className="text-sm text-gray-600">Trend Prediction Engine</span>
+                                  <input type="checkbox" className="w-4 h-4" defaultChecked />
+                                </div>
+                                <div className="flex items-center justify-between">
+                                  <span className="text-sm text-gray-600">Celebrity Style DNA Matching</span>
+                                  <input type="checkbox" className="w-4 h-4" defaultChecked />
+                                </div>
+                                <div className="flex items-center justify-between">
+                                  <span className="text-sm text-gray-600">Advanced Budget Optimization</span>
+                                  <input type="checkbox" className="w-4 h-4" />
+                                </div>
+                              </div>
+                            </div>
+                          </div>
+                        </div>
+                        <div className="bg-indigo-50 border border-indigo-200 p-4 mt-6">
+                          <h4 className="font-medium text-black mb-3">AI Performance Metrics</h4>
+                          <div className="grid grid-cols-4 gap-4 text-sm">
+                            <div className="space-y-2">
+                              <div className="flex justify-between">
+                                <span className="text-gray-600">Neural Networks:</span>
+                                <span className="text-indigo-600 font-medium">847 active</span>
+                              </div>
+                              <div className="flex justify-between">
+                                <span className="text-gray-600">Processing Speed:</span>
+                                <span className="text-purple-600 font-medium">Real-time</span>
+                              </div>
+                            </div>
+                            <div className="space-y-2">
+                              <div className="flex justify-between">
+                                <span className="text-gray-600">Pattern Database:</span>
+                                <span className="text-green-600 font-medium">2.4M vectors</span>
+                              </div>
+                              <div className="flex justify-between">
+                                <span className="text-gray-600">Learning Rate:</span>
+                                <span className="text-blue-600 font-medium">Optimized</span>
+                              </div>
+                            </div>
+                            <div className="space-y-2">
+                              <div className="flex justify-between">
+                                <span className="text-gray-600">Accuracy Score:</span>
+                                <span className="text-red-600 font-medium">98.97%</span>
+                              </div>
+                              <div className="flex justify-between">
+                                <span className="text-gray-600">Model Version:</span>
+                                <span className="text-orange-600 font-medium">v4.7.3</span>
+                              </div>
+                            </div>
+                            <div className="space-y-2">
+                              <div className="flex justify-between">
+                                <span className="text-gray-600">Update Status:</span>
+                                <span className="text-pink-600 font-medium">Latest</span>
+                              </div>
+                              <div className="flex justify-between">
+                                <span className="text-gray-600">Performance:</span>
+                                <span className="text-teal-600 font-medium">Premium (A+)</span>
+                              </div>
+                            </div>
+                          </div>
+                        </div>
+                      </div>
+                    </div>
+                  )}
+
+                  <div className="border-t border-gray-200 pt-6 mt-6">
+                    <div className="flex space-x-3">
+                      <Button className="bg-blue-600 text-white px-6 py-2">
+                        <Save className="w-4 h-4 mr-2" />
+                        Save All Preferences
+                      </Button>
+                      <Button className="bg-green-600 text-white px-6 py-2">
+                        <CheckCircle className="w-4 h-4 mr-2" />
+                        Apply Changes
+                      </Button>
+                      <Button className="bg-orange-600 text-white px-6 py-2">
+                        <RotateCcw className="w-4 h-4 mr-2" />
+                        Reset to Defaults
+                      </Button>
+                      <Button className="bg-white text-black border border-gray-300 px-6 py-2">
+                        <File className="w-4 h-4 mr-2" />
+                        Export Settings
                       </Button>
                     </div>
                   </div>
