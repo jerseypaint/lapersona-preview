@@ -15,7 +15,9 @@ import {
   Gauge, Database, Network, Flashlight, Orbit, Fingerprint, Monitor,
   User, Shield, CheckCircle, Save, FileText, Folder, Archive, Layout, History,
   Link, Activity, BarChart, ChartLine, Lightbulb, Cog, PieChart, Calculator,
-  Wrench, Trophy, Megaphone, Handshake, RotateCcw, RefreshCw, FileTemplate
+  Wrench, Trophy, Megaphone, Handshake, RotateCcw, RefreshCw, FileTemplate,
+  FolderOpen, TrendingDown, Share2, Plus, AlertTriangle, Grid3X3, ShoppingCart,
+  CreditCard
 } from "lucide-react";
 import { useQuery } from "@tanstack/react-query";
 
@@ -166,6 +168,8 @@ export default function INeedIt() {
   const [perfectMatchTab, setPerfectMatchTab] = useState('overview');
   const [showStartShoppingModal, setShowStartShoppingModal] = useState(false);
   const [startShoppingTab, setStartShoppingTab] = useState('overview');
+  const [showSaveWishlistModal, setShowSaveWishlistModal] = useState(false);
+  const [saveWishlistTab, setSaveWishlistTab] = useState('overview');
 
   const { data: outfits, isLoading } = useQuery({
     queryKey: ['/api/celebrity-outfits/search'],
@@ -17123,7 +17127,10 @@ export default function INeedIt() {
                         <ShoppingBag className="w-4 h-4 mr-2" />
                         Start Shopping
                       </Button>
-                      <Button className="bg-green-600 text-white px-6 py-2">
+                      <Button 
+                        onClick={() => setShowSaveWishlistModal(true)}
+                        className="bg-green-600 text-white px-6 py-2"
+                      >
                         <Heart className="w-4 h-4 mr-2" />
                         Save to Wishlist
                       </Button>
@@ -18593,6 +18600,779 @@ export default function INeedIt() {
                       <Button className="bg-white text-black border border-gray-300 px-6 py-2">
                         <Settings className="w-4 h-4 mr-2" />
                         Shopping Preferences
+                      </Button>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        )}
+
+        {/* Save to Wishlist Modal */}
+        {showSaveWishlistModal && (
+          <div className="fixed inset-0 z-50 bg-black/50 flex items-center justify-center p-4">
+            <div className="bg-white max-w-6xl w-full max-h-[90vh] overflow-y-auto border border-gray-300">
+              <div className="border-b border-gray-200 p-6">
+                <div className="flex items-center justify-between">
+                  <div className="flex items-center space-x-4">
+                    <Heart className="w-8 h-8 text-black" />
+                    <div>
+                      <h2 className="text-2xl font-bold text-black">Advanced Wishlist Manager</h2>
+                      <p className="text-sm text-gray-600">Comprehensive celebrity-inspired wishlist with AI curation, price tracking, and smart recommendations</p>
+                    </div>
+                  </div>
+                  <button 
+                    onClick={() => setShowSaveWishlistModal(false)}
+                    className="text-gray-500 hover:text-black p-2"
+                  >
+                    ×
+                  </button>
+                </div>
+              </div>
+
+              <div className="flex">
+                <div className="w-64 border-r border-gray-200 bg-gray-50">
+                  <div className="p-4 space-y-2">
+                    <button
+                      onClick={() => setSaveWishlistTab('overview')}
+                      className={`w-full text-left px-3 py-2 text-sm border border-gray-300 ${
+                        saveWishlistTab === 'overview' ? 'bg-black text-white' : 'bg-white text-black'
+                      }`}
+                    >
+                      <Heart className="w-4 h-4 inline mr-2" />
+                      Wishlist Hub
+                    </button>
+                    <button
+                      onClick={() => setSaveWishlistTab('collections')}
+                      className={`w-full text-left px-3 py-2 text-sm border border-gray-300 ${
+                        saveWishlistTab === 'collections' ? 'bg-black text-white' : 'bg-white text-black'
+                      }`}
+                    >
+                      <FolderOpen className="w-4 h-4 inline mr-2" />
+                      Collections
+                    </button>
+                    <button
+                      onClick={() => setSaveWishlistTab('tracking')}
+                      className={`w-full text-left px-3 py-2 text-sm border border-gray-300 ${
+                        saveWishlistTab === 'tracking' ? 'bg-black text-white' : 'bg-white text-black'
+                      }`}
+                    >
+                      <TrendingDown className="w-4 h-4 inline mr-2" />
+                      Price Tracking
+                    </button>
+                    <button
+                      onClick={() => setSaveWishlistTab('curation')}
+                      className={`w-full text-left px-3 py-2 text-sm border border-gray-300 ${
+                        saveWishlistTab === 'curation' ? 'bg-black text-white' : 'bg-white text-black'
+                      }`}
+                    >
+                      <Sparkles className="w-4 h-4 inline mr-2" />
+                      AI Curation
+                    </button>
+                    <button
+                      onClick={() => setSaveWishlistTab('sharing')}
+                      className={`w-full text-left px-3 py-2 text-sm border border-gray-300 ${
+                        saveWishlistTab === 'sharing' ? 'bg-black text-white' : 'bg-white text-black'
+                      }`}
+                    >
+                      <Share2 className="w-4 h-4 inline mr-2" />
+                      Social Sharing
+                    </button>
+                    <button
+                      onClick={() => setSaveWishlistTab('analytics')}
+                      className={`w-full text-left px-3 py-2 text-sm border border-gray-300 ${
+                        saveWishlistTab === 'analytics' ? 'bg-black text-white' : 'bg-white text-black'
+                      }`}
+                    >
+                      <BarChart3 className="w-4 h-4 inline mr-2" />
+                      Wishlist Analytics
+                    </button>
+                  </div>
+                </div>
+
+                <div className="flex-1 p-6">
+                  {saveWishlistTab === 'overview' && (
+                    <div className="space-y-6">
+                      <div className="border border-gray-300 p-6">
+                        <h3 className="text-xl font-medium text-black mb-4">Wishlist Management Hub</h3>
+                        <p className="text-gray-700 mb-6 leading-relaxed">
+                          Your comprehensive wishlist manager powered by AI technology. Save celebrity-inspired looks, 
+                          track price changes, organize collections, and get smart notifications when your dream items 
+                          go on sale. Turn your wishlist into a strategic fashion investment portfolio.
+                        </p>
+                        
+                        <div className="grid grid-cols-3 gap-4 mb-6">
+                          <div className="text-center p-4 bg-pink-50 border border-pink-200">
+                            <div className="text-2xl font-bold text-black">347</div>
+                            <div className="text-sm text-gray-600">Total Wishlist Items</div>
+                          </div>
+                          <div className="text-center p-4 bg-green-50 border border-green-200">
+                            <div className="text-2xl font-bold text-black">$47,290</div>
+                            <div className="text-sm text-gray-600">Total Wishlist Value</div>
+                          </div>
+                          <div className="text-center p-4 bg-blue-50 border border-blue-200">
+                            <div className="text-2xl font-bold text-black">73%</div>
+                            <div className="text-sm text-gray-600">Items Currently On Sale</div>
+                          </div>
+                        </div>
+
+                        <div className="bg-gradient-to-r from-green-50 to-emerald-50 border border-green-200 p-4">
+                          <h4 className="font-medium text-black mb-3">Current Wishlist Status</h4>
+                          <div className="space-y-2 text-sm">
+                            <div className="flex justify-between">
+                              <span className="text-gray-600">Active Collections:</span>
+                              <span className="text-green-600 font-medium">12 curated lists</span>
+                            </div>
+                            <div className="flex justify-between">
+                              <span className="text-gray-600">Price Alerts Set:</span>
+                              <span className="text-blue-600 font-medium">89 items monitored</span>
+                            </div>
+                            <div className="flex justify-between">
+                              <span className="text-gray-600">Average Savings:</span>
+                              <span className="text-purple-600 font-medium">$890 per purchase</span>
+                            </div>
+                            <div className="flex justify-between">
+                              <span className="text-gray-600">Monthly Purchases:</span>
+                              <span className="text-red-600 font-medium">7 items from wishlist</span>
+                            </div>
+                          </div>
+                        </div>
+
+                        <div className="bg-yellow-50 border border-yellow-200 p-4 mt-4">
+                          <h4 className="font-medium text-black mb-3">Smart Wishlist Features</h4>
+                          <div className="grid grid-cols-2 gap-4 text-sm">
+                            <div className="space-y-2">
+                              <div className="flex justify-between">
+                                <span className="text-gray-600">AI Style Matching:</span>
+                                <span className="text-black font-medium">Auto-organizing items</span>
+                              </div>
+                              <div className="flex justify-between">
+                                <span className="text-gray-600">Price Predictions:</span>
+                                <span className="text-black font-medium">87% accuracy rate</span>
+                              </div>
+                              <div className="flex justify-between">
+                                <span className="text-gray-600">Stock Monitoring:</span>
+                                <span className="text-black font-medium">Real-time updates</span>
+                              </div>
+                            </div>
+                            <div className="space-y-2">
+                              <div className="flex justify-between">
+                                <span className="text-gray-600">Celebrity Matches:</span>
+                                <span className="text-green-600 font-medium">247 style connections</span>
+                              </div>
+                              <div className="flex justify-between">
+                                <span className="text-gray-600">Trend Alignment:</span>
+                                <span className="text-blue-600 font-medium">92% future relevance</span>
+                              </div>
+                              <div className="flex justify-between">
+                                <span className="text-gray-600">Investment Score:</span>
+                                <span className="text-purple-600 font-medium">Premium rating (A+)</span>
+                              </div>
+                            </div>
+                          </div>
+                        </div>
+                      </div>
+                    </div>
+                  )}
+
+                  {saveWishlistTab === 'collections' && (
+                    <div className="space-y-6">
+                      <div className="border border-gray-300 p-6">
+                        <h3 className="text-xl font-medium text-black mb-4">Curated Wishlist Collections</h3>
+                        <div className="grid grid-cols-3 gap-4 mb-6">
+                          <div className="border border-gray-200 p-4">
+                            <h4 className="font-medium text-black mb-3">Celebrity-Inspired</h4>
+                            <div className="space-y-3">
+                              <div className="p-3 bg-purple-50 border border-purple-200">
+                                <div className="flex items-center justify-between">
+                                  <div>
+                                    <div className="font-medium text-black text-sm">Kim K Minimalist</div>
+                                    <div className="text-xs text-gray-600">23 items • $12,890 total</div>
+                                  </div>
+                                  <div className="text-xs text-purple-600 font-medium">94% saved</div>
+                                </div>
+                              </div>
+                              <div className="p-3 bg-blue-50 border border-blue-200">
+                                <div className="flex items-center justify-between">
+                                  <div>
+                                    <div className="font-medium text-black text-sm">Bella Street Style</div>
+                                    <div className="text-xs text-gray-600">31 items • $8,470 total</div>
+                                  </div>
+                                  <div className="text-xs text-blue-600 font-medium">87% saved</div>
+                                </div>
+                              </div>
+                              <div className="p-3 bg-green-50 border border-green-200">
+                                <div className="flex items-center justify-between">
+                                  <div>
+                                    <div className="font-medium text-black text-sm">Zendaya Glam</div>
+                                    <div className="text-xs text-gray-600">18 items • $15,290 total</div>
+                                  </div>
+                                  <div className="text-xs text-green-600 font-medium">91% saved</div>
+                                </div>
+                              </div>
+                            </div>
+                          </div>
+                          <div className="border border-gray-200 p-4">
+                            <h4 className="font-medium text-black mb-3">Seasonal Collections</h4>
+                            <div className="space-y-3 text-sm">
+                              <div className="flex justify-between">
+                                <span className="text-gray-600">Spring Essentials:</span>
+                                <span className="text-black font-medium">47 items</span>
+                              </div>
+                              <div className="flex justify-between">
+                                <span className="text-gray-600">Summer Luxe:</span>
+                                <span className="text-black font-medium">38 items</span>
+                              </div>
+                              <div className="flex justify-between">
+                                <span className="text-gray-600">Fall Staples:</span>
+                                <span className="text-black font-medium">52 items</span>
+                              </div>
+                              <div className="flex justify-between">
+                                <span className="text-gray-600">Winter Coats:</span>
+                                <span className="text-black font-medium">29 items</span>
+                              </div>
+                              <div className="flex justify-between">
+                                <span className="text-gray-600">Holiday Glam:</span>
+                                <span className="text-black font-medium">34 items</span>
+                              </div>
+                              <div className="flex justify-between">
+                                <span className="text-gray-600">Resort Wear:</span>
+                                <span className="text-black font-medium">41 items</span>
+                              </div>
+                            </div>
+                          </div>
+                          <div className="border border-gray-200 p-4">
+                            <h4 className="font-medium text-black mb-3">Investment Pieces</h4>
+                            <div className="space-y-3 text-sm">
+                              <div className="flex justify-between">
+                                <span className="text-gray-600">Luxury Handbags:</span>
+                                <span className="text-red-600 font-medium">$47,290 value</span>
+                              </div>
+                              <div className="flex justify-between">
+                                <span className="text-gray-600">Designer Shoes:</span>
+                                <span className="text-blue-600 font-medium">$23,870 value</span>
+                              </div>
+                              <div className="flex justify-between">
+                                <span className="text-gray-600">Statement Coats:</span>
+                                <span className="text-green-600 font-medium">$18,960 value</span>
+                              </div>
+                              <div className="flex justify-between">
+                                <span className="text-gray-600">Fine Jewelry:</span>
+                                <span className="text-purple-600 font-medium">$89,470 value</span>
+                              </div>
+                              <div className="flex justify-between">
+                                <span className="text-gray-600">Vintage Pieces:</span>
+                                <span className="text-orange-600 font-medium">$34,290 value</span>
+                              </div>
+                              <div className="flex justify-between">
+                                <span className="text-gray-600">Limited Editions:</span>
+                                <span className="text-indigo-600 font-medium">$67,890 value</span>
+                              </div>
+                            </div>
+                          </div>
+                        </div>
+                        <div className="bg-indigo-50 border border-indigo-200 p-4">
+                          <h4 className="font-medium text-black mb-3">Smart Collection Features</h4>
+                          <div className="grid grid-cols-4 gap-3 text-sm">
+                            <Button className="bg-white text-black border border-gray-300 px-3 py-2">
+                              <Plus className="w-4 h-4 mr-1" />
+                              New Collection
+                            </Button>
+                            <Button className="bg-white text-black border border-gray-300 px-3 py-2">
+                              <Shuffle className="w-4 h-4 mr-1" />
+                              Auto-Organize
+                            </Button>
+                            <Button className="bg-white text-black border border-gray-300 px-3 py-2">
+                              <Share2 className="w-4 h-4 mr-1" />
+                              Share Collection
+                            </Button>
+                            <Button className="bg-white text-black border border-gray-300 px-3 py-2">
+                              <Download className="w-4 h-4 mr-1" />
+                              Export List
+                            </Button>
+                          </div>
+                        </div>
+                      </div>
+                    </div>
+                  )}
+
+                  {saveWishlistTab === 'tracking' && (
+                    <div className="space-y-6">
+                      <div className="border border-gray-300 p-6">
+                        <h3 className="text-xl font-medium text-black mb-4">Advanced Price Tracking</h3>
+                        <div className="grid grid-cols-2 gap-6">
+                          <div className="space-y-4">
+                            <div className="border border-gray-200 p-4">
+                              <h4 className="font-medium text-black mb-3">Active Price Alerts</h4>
+                              <div className="space-y-3">
+                                <div className="flex items-center space-x-3 p-3 bg-red-50 border border-red-200">
+                                  <AlertTriangle className="w-5 h-5 text-red-600" />
+                                  <div className="flex-1">
+                                    <div className="font-medium text-black text-sm">Bottega Veneta Jodie Bag</div>
+                                    <div className="text-xs text-gray-600">Price dropped 15% • Alert triggered</div>
+                                    <div className="text-sm font-medium text-red-600">Now $2,036 (was $2,390)</div>
+                                  </div>
+                                </div>
+                                <div className="flex items-center space-x-3 p-3 bg-orange-50 border border-orange-200">
+                                  <Clock className="w-5 h-5 text-orange-600" />
+                                  <div className="flex-1">
+                                    <div className="font-medium text-black text-sm">The Row Leather Coat</div>
+                                    <div className="text-xs text-gray-600">Price stable • Watching for 20% drop</div>
+                                    <div className="text-sm font-medium text-orange-600">Current $3,850 • Target $3,080</div>
+                                  </div>
+                                </div>
+                                <div className="flex items-center space-x-3 p-3 bg-green-50 border border-green-200">
+                                  <TrendingDown className="w-5 h-5 text-green-600" />
+                                  <div className="flex-1">
+                                    <div className="font-medium text-black text-sm">Saint Laurent Kate Bag</div>
+                                    <div className="text-xs text-gray-600">Flash sale active • 25% off</div>
+                                    <div className="text-sm font-medium text-green-600">Now $2,167 (was $2,890)</div>
+                                  </div>
+                                </div>
+                              </div>
+                            </div>
+                          </div>
+                          <div className="space-y-4">
+                            <div className="border border-gray-200 p-4">
+                              <h4 className="font-medium text-black mb-3">Price Tracking Analytics</h4>
+                              <div className="space-y-3 text-sm">
+                                <div className="flex justify-between">
+                                  <span className="text-gray-600">Items Being Tracked:</span>
+                                  <span className="text-black font-medium">89 products</span>
+                                </div>
+                                <div className="flex justify-between">
+                                  <span className="text-gray-600">Average Price Drop:</span>
+                                  <span className="text-green-600 font-medium">23% when alert triggered</span>
+                                </div>
+                                <div className="flex justify-between">
+                                  <span className="text-gray-600">Total Savings This Month:</span>
+                                  <span className="text-blue-600 font-medium">$4,890 USD</span>
+                                </div>
+                                <div className="flex justify-between">
+                                  <span className="text-gray-600">Best Deal Found:</span>
+                                  <span className="text-purple-600 font-medium">47% off Loewe Puzzle</span>
+                                </div>
+                                <div className="flex justify-between">
+                                  <span className="text-gray-600">Alert Success Rate:</span>
+                                  <span className="text-red-600 font-medium">94.7% accuracy</span>
+                                </div>
+                                <div className="flex justify-between">
+                                  <span className="text-gray-600">Price Prediction:</span>
+                                  <span className="text-orange-600 font-medium">87% forecast accuracy</span>
+                                </div>
+                              </div>
+                            </div>
+                          </div>
+                        </div>
+                        <div className="bg-blue-50 border border-blue-200 p-4 mt-6">
+                          <h4 className="font-medium text-black mb-3">Smart Tracking Settings</h4>
+                          <div className="grid grid-cols-2 gap-4 text-sm">
+                            <div className="space-y-2">
+                              <div className="font-medium text-gray-700">Notification Preferences</div>
+                              <div className="space-y-1">
+                                <label className="flex items-center space-x-2">
+                                  <input type="checkbox" className="w-4 h-4" defaultChecked />
+                                  <span className="text-gray-600">Instant email alerts</span>
+                                </label>
+                                <label className="flex items-center space-x-2">
+                                  <input type="checkbox" className="w-4 h-4" defaultChecked />
+                                  <span className="text-gray-600">Push notifications</span>
+                                </label>
+                                <label className="flex items-center space-x-2">
+                                  <input type="checkbox" className="w-4 h-4" />
+                                  <span className="text-gray-600">SMS alerts for big drops</span>
+                                </label>
+                              </div>
+                            </div>
+                            <div className="space-y-2">
+                              <div className="font-medium text-gray-700">Tracking Sensitivity</div>
+                              <div className="space-y-1">
+                                <label className="flex items-center space-x-2">
+                                  <input type="radio" name="sensitivity" className="w-4 h-4" />
+                                  <span className="text-gray-600">Any price change (High)</span>
+                                </label>
+                                <label className="flex items-center space-x-2">
+                                  <input type="radio" name="sensitivity" className="w-4 h-4" defaultChecked />
+                                  <span className="text-gray-600">10%+ price drop (Medium)</span>
+                                </label>
+                                <label className="flex items-center space-x-2">
+                                  <input type="radio" name="sensitivity" className="w-4 h-4" />
+                                  <span className="text-gray-600">20%+ price drop (Low)</span>
+                                </label>
+                              </div>
+                            </div>
+                          </div>
+                        </div>
+                      </div>
+                    </div>
+                  )}
+
+                  {saveWishlistTab === 'curation' && (
+                    <div className="space-y-6">
+                      <div className="border border-gray-300 p-6">
+                        <h3 className="text-xl font-medium text-black mb-4">AI-Powered Wishlist Curation</h3>
+                        <div className="grid grid-cols-2 gap-6">
+                          <div className="space-y-4">
+                            <div className="border border-gray-200 p-4">
+                              <h4 className="font-medium text-black mb-3">Smart Recommendations</h4>
+                              <div className="space-y-4">
+                                <div className="p-3 bg-purple-50 border border-purple-200">
+                                  <div className="flex items-center space-x-3">
+                                    <Sparkles className="w-5 h-5 text-purple-600" />
+                                    <div className="flex-1">
+                                      <div className="font-medium text-black text-sm">Perfect Style Match</div>
+                                      <div className="text-xs text-gray-600">Based on your Kim K minimalist preference</div>
+                                      <div className="text-sm text-purple-600 mt-1">Celine Mini Belt Bag • 97% match</div>
+                                    </div>
+                                  </div>
+                                </div>
+                                <div className="p-3 bg-blue-50 border border-blue-200">
+                                  <div className="flex items-center space-x-3">
+                                    <Brain className="w-5 h-5 text-blue-600" />
+                                    <div className="flex-1">
+                                      <div className="font-medium text-black text-sm">Trend Prediction</div>
+                                      <div className="text-xs text-gray-600">AI forecasts this will trend in 6 weeks</div>
+                                      <div className="text-sm text-blue-600 mt-1">Toteme Scarf Coat • Add now?</div>
+                                    </div>
+                                  </div>
+                                </div>
+                                <div className="p-3 bg-green-50 border border-green-200">
+                                  <div className="flex items-center space-x-3">
+                                    <Target className="w-5 h-5 text-green-600" />
+                                    <div className="flex-1">
+                                      <div className="font-medium text-black text-sm">Wardrobe Gap</div>
+                                      <div className="text-xs text-gray-600">Missing category in your collection</div>
+                                      <div className="text-sm text-green-600 mt-1">Statement earrings • Fill gap?</div>
+                                    </div>
+                                  </div>
+                                </div>
+                              </div>
+                            </div>
+                          </div>
+                          <div className="space-y-4">
+                            <div className="border border-gray-200 p-4">
+                              <h4 className="font-medium text-black mb-3">Curation Intelligence</h4>
+                              <div className="space-y-3 text-sm">
+                                <div className="flex justify-between">
+                                  <span className="text-gray-600">Style Consistency Score:</span>
+                                  <span className="text-purple-600 font-medium">94.7% coherent</span>
+                                </div>
+                                <div className="flex justify-between">
+                                  <span className="text-gray-600">Trend Alignment:</span>
+                                  <span className="text-blue-600 font-medium">89% future-relevant</span>
+                                </div>
+                                <div className="flex justify-between">
+                                  <span className="text-gray-600">Investment Quality:</span>
+                                  <span className="text-green-600 font-medium">Premium grade (A)</span>
+                                </div>
+                                <div className="flex justify-between">
+                                  <span className="text-gray-600">Celebrity Matches:</span>
+                                  <span className="text-red-600 font-medium">247 style connections</span>
+                                </div>
+                                <div className="flex justify-between">
+                                  <span className="text-gray-600">Price Optimization:</span>
+                                  <span className="text-orange-600 font-medium">87% below market</span>
+                                </div>
+                                <div className="flex justify-between">
+                                  <span className="text-gray-600">Duplicate Detection:</span>
+                                  <span className="text-indigo-600 font-medium">100% accuracy</span>
+                                </div>
+                              </div>
+                            </div>
+                          </div>
+                        </div>
+                        <div className="bg-gray-50 border border-gray-200 p-4 mt-6">
+                          <h4 className="font-medium text-black mb-3">AI Curation Actions</h4>
+                          <div className="grid grid-cols-3 gap-3 text-sm">
+                            <Button className="bg-purple-600 text-white px-4 py-2">
+                              <Wand2 className="w-4 h-4 mr-1" />
+                              Auto-Curate
+                            </Button>
+                            <Button className="bg-blue-600 text-white px-4 py-2">
+                              <Shuffle className="w-4 h-4 mr-1" />
+                              Style Refresh
+                            </Button>
+                            <Button className="bg-green-600 text-white px-4 py-2">
+                              <Target className="w-4 h-4 mr-1" />
+                              Fill Gaps
+                            </Button>
+                            <Button className="bg-white text-black border border-gray-300 px-4 py-2">
+                              <Filter className="w-4 h-4 mr-1" />
+                              Smart Filter
+                            </Button>
+                            <Button className="bg-white text-black border border-gray-300 px-4 py-2">
+                              <TrendingUp className="w-4 h-4 mr-1" />
+                              Trend Boost
+                            </Button>
+                            <Button className="bg-white text-black border border-gray-300 px-4 py-2">
+                              <Zap className="w-4 h-4 mr-1" />
+                              Quick Clean
+                            </Button>
+                          </div>
+                        </div>
+                      </div>
+                    </div>
+                  )}
+
+                  {saveWishlistTab === 'sharing' && (
+                    <div className="space-y-6">
+                      <div className="border border-gray-300 p-6">
+                        <h3 className="text-xl font-medium text-black mb-4">Social Wishlist Sharing</h3>
+                        <div className="grid grid-cols-3 gap-4 mb-6">
+                          <div className="border border-gray-200 p-4">
+                            <h4 className="font-medium text-black mb-3 text-center">Share Options</h4>
+                            <div className="space-y-3">
+                              <Button className="w-full bg-blue-600 text-white px-3 py-2 text-sm">
+                                <Share2 className="w-4 h-4 mr-2" />
+                                Share Full Wishlist
+                              </Button>
+                              <Button className="w-full bg-purple-600 text-white px-3 py-2 text-sm">
+                                <FolderOpen className="w-4 h-4 mr-2" />
+                                Share Collection
+                              </Button>
+                              <Button className="w-full bg-green-600 text-white px-3 py-2 text-sm">
+                                <Heart className="w-4 h-4 mr-2" />
+                                Share Favorites
+                              </Button>
+                              <Button className="w-full bg-white text-black border border-gray-300 px-3 py-2 text-sm">
+                                <Link className="w-4 h-4 mr-2" />
+                                Generate Link
+                              </Button>
+                            </div>
+                          </div>
+                          <div className="border border-gray-200 p-4">
+                            <h4 className="font-medium text-black mb-3 text-center">Social Platforms</h4>
+                            <div className="space-y-3 text-sm">
+                              <div className="flex justify-between">
+                                <span className="text-gray-600">Instagram Stories:</span>
+                                <span className="text-black font-medium">Ready to share</span>
+                              </div>
+                              <div className="flex justify-between">
+                                <span className="text-gray-600">TikTok Videos:</span>
+                                <span className="text-black font-medium">Auto-generate</span>
+                              </div>
+                              <div className="flex justify-between">
+                                <span className="text-gray-600">Pinterest Boards:</span>
+                                <span className="text-black font-medium">Direct sync</span>
+                              </div>
+                              <div className="flex justify-between">
+                                <span className="text-gray-600">Email Lists:</span>
+                                <span className="text-black font-medium">HTML format</span>
+                              </div>
+                              <div className="flex justify-between">
+                                <span className="text-gray-600">PDF Lookbook:</span>
+                                <span className="text-black font-medium">Professional style</span>
+                              </div>
+                              <div className="flex justify-between">
+                                <span className="text-gray-600">QR Codes:</span>
+                                <span className="text-black font-medium">Instant access</span>
+                              </div>
+                            </div>
+                          </div>
+                          <div className="border border-gray-200 p-4">
+                            <h4 className="font-medium text-black mb-3 text-center">Privacy Controls</h4>
+                            <div className="space-y-3 text-sm">
+                              <div className="flex items-center justify-between">
+                                <span className="text-gray-600">Public Wishlist</span>
+                                <input type="checkbox" className="w-4 h-4" />
+                              </div>
+                              <div className="flex items-center justify-between">
+                                <span className="text-gray-600">Friends Only</span>
+                                <input type="checkbox" className="w-4 h-4" defaultChecked />
+                              </div>
+                              <div className="flex items-center justify-between">
+                                <span className="text-gray-600">Hide Prices</span>
+                                <input type="checkbox" className="w-4 h-4" />
+                              </div>
+                              <div className="flex items-center justify-between">
+                                <span className="text-gray-600">Allow Comments</span>
+                                <input type="checkbox" className="w-4 h-4" defaultChecked />
+                              </div>
+                              <div className="flex items-center justify-between">
+                                <span className="text-gray-600">Track Views</span>
+                                <input type="checkbox" className="w-4 h-4" defaultChecked />
+                              </div>
+                              <div className="flex items-center justify-between">
+                                <span className="text-gray-600">Affiliate Links</span>
+                                <input type="checkbox" className="w-4 h-4" defaultChecked />
+                              </div>
+                            </div>
+                          </div>
+                        </div>
+                        <div className="bg-pink-50 border border-pink-200 p-4">
+                          <h4 className="font-medium text-black mb-3">Social Engagement Metrics</h4>
+                          <div className="grid grid-cols-4 gap-4 text-sm">
+                            <div className="space-y-2">
+                              <div className="flex justify-between">
+                                <span className="text-gray-600">Total Views:</span>
+                                <span className="text-pink-600 font-medium">47.2K</span>
+                              </div>
+                              <div className="flex justify-between">
+                                <span className="text-gray-600">Shares:</span>
+                                <span className="text-blue-600 font-medium">1,247</span>
+                              </div>
+                            </div>
+                            <div className="space-y-2">
+                              <div className="flex justify-between">
+                                <span className="text-gray-600">Likes/Hearts:</span>
+                                <span className="text-red-600 font-medium">8,903</span>
+                              </div>
+                              <div className="flex justify-between">
+                                <span className="text-gray-600">Comments:</span>
+                                <span className="text-green-600 font-medium">567</span>
+                              </div>
+                            </div>
+                            <div className="space-y-2">
+                              <div className="flex justify-between">
+                                <span className="text-gray-600">Saves:</span>
+                                <span className="text-purple-600 font-medium">2,134</span>
+                              </div>
+                              <div className="flex justify-between">
+                                <span className="text-gray-600">Clicks:</span>
+                                <span className="text-orange-600 font-medium">12,890</span>
+                              </div>
+                            </div>
+                            <div className="space-y-2">
+                              <div className="flex justify-between">
+                                <span className="text-gray-600">Purchases:</span>
+                                <span className="text-indigo-600 font-medium">347</span>
+                              </div>
+                              <div className="flex justify-between">
+                                <span className="text-gray-600">Commission:</span>
+                                <span className="text-black font-medium">$4,890</span>
+                              </div>
+                            </div>
+                          </div>
+                        </div>
+                      </div>
+                    </div>
+                  )}
+
+                  {saveWishlistTab === 'analytics' && (
+                    <div className="space-y-6">
+                      <div className="border border-gray-300 p-6">
+                        <h3 className="text-xl font-medium text-black mb-4">Wishlist Analytics Dashboard</h3>
+                        <div className="grid grid-cols-2 gap-6">
+                          <div className="space-y-4">
+                            <div className="border border-gray-200 p-4">
+                              <h4 className="font-medium text-black mb-3">Performance Metrics</h4>
+                              <div className="space-y-3 text-sm">
+                                <div className="flex justify-between">
+                                  <span className="text-gray-600">Wishlist Conversion Rate:</span>
+                                  <span className="text-black font-medium">34.7% purchase rate</span>
+                                </div>
+                                <div className="flex justify-between">
+                                  <span className="text-gray-600">Average Time to Purchase:</span>
+                                  <span className="text-green-600 font-medium">18 days average</span>
+                                </div>
+                                <div className="flex justify-between">
+                                  <span className="text-gray-600">Total Wishlist Value:</span>
+                                  <span className="text-blue-600 font-medium">$47,290 USD</span>
+                                </div>
+                                <div className="flex justify-between">
+                                  <span className="text-gray-600">Items Purchased from List:</span>
+                                  <span className="text-purple-600 font-medium">89 items (73%)</span>
+                                </div>
+                                <div className="flex justify-between">
+                                  <span className="text-gray-600">Average Savings per Item:</span>
+                                  <span className="text-red-600 font-medium">$347 (23% discount)</span>
+                                </div>
+                                <div className="flex justify-between">
+                                  <span className="text-gray-600">Price Alert Success:</span>
+                                  <span className="text-orange-600 font-medium">94.7% accuracy</span>
+                                </div>
+                              </div>
+                            </div>
+                          </div>
+                          <div className="space-y-4">
+                            <div className="border border-gray-200 p-4">
+                              <h4 className="font-medium text-black mb-3">Behavioral Insights</h4>
+                              <div className="space-y-3 text-sm">
+                                <div className="flex justify-between">
+                                  <span className="text-gray-600">Most Wishlisted Category:</span>
+                                  <span className="text-black font-medium">Handbags (34%)</span>
+                                </div>
+                                <div className="flex justify-between">
+                                  <span className="text-gray-600">Peak Wishlist Activity:</span>
+                                  <span className="text-black font-medium">Sunday evenings</span>
+                                </div>
+                                <div className="flex justify-between">
+                                  <span className="text-gray-600">Average Items Added/Week:</span>
+                                  <span className="text-black font-medium">12.3 new items</span>
+                                </div>
+                                <div className="flex justify-between">
+                                  <span className="text-gray-600">Seasonal Preference:</span>
+                                  <span className="text-black font-medium">Fall/Winter (67%)</span>
+                                </div>
+                                <div className="flex justify-between">
+                                  <span className="text-gray-600">Price Range Sweet Spot:</span>
+                                  <span className="text-black font-medium">$800-$2,500</span>
+                                </div>
+                                <div className="flex justify-between">
+                                  <span className="text-gray-600">Celebrity Influence:</span>
+                                  <span className="text-black font-medium">Kim K (47% items)</span>
+                                </div>
+                              </div>
+                            </div>
+                          </div>
+                        </div>
+                        <div className="bg-indigo-50 border border-indigo-200 p-4 mt-6">
+                          <h4 className="font-medium text-black mb-3">Advanced Analytics Features</h4>
+                          <div className="grid grid-cols-3 gap-4 text-sm">
+                            <div className="space-y-2">
+                              <div className="flex justify-between">
+                                <span className="text-gray-600">ROI Tracking:</span>
+                                <span className="text-indigo-600 font-medium">247% return value</span>
+                              </div>
+                              <div className="flex justify-between">
+                                <span className="text-gray-600">Trend Prediction:</span>
+                                <span className="text-purple-600 font-medium">89% accuracy</span>
+                              </div>
+                            </div>
+                            <div className="space-y-2">
+                              <div className="flex justify-between">
+                                <span className="text-gray-600">Style Evolution:</span>
+                                <span className="text-green-600 font-medium">Tracked monthly</span>
+                              </div>
+                              <div className="flex justify-between">
+                                <span className="text-gray-600">Budget Optimization:</span>
+                                <span className="text-blue-600 font-medium">23% under target</span>
+                              </div>
+                            </div>
+                            <div className="space-y-2">
+                              <div className="flex justify-between">
+                                <span className="text-gray-600">Social Impact:</span>
+                                <span className="text-red-600 font-medium">47K engagement</span>
+                              </div>
+                              <div className="flex justify-between">
+                                <span className="text-gray-600">Influence Score:</span>
+                                <span className="text-orange-600 font-medium">Premium (A+)</span>
+                              </div>
+                            </div>
+                          </div>
+                        </div>
+                      </div>
+                    </div>
+                  )}
+
+                  <div className="border-t border-gray-200 pt-6 mt-6">
+                    <div className="flex space-x-3">
+                      <Button className="bg-green-600 text-white px-6 py-2">
+                        <Heart className="w-4 h-4 mr-2" />
+                        Save Current Item
+                      </Button>
+                      <Button className="bg-blue-600 text-white px-6 py-2">
+                        <ShoppingBag className="w-4 h-4 mr-2" />
+                        Shop from Wishlist
+                      </Button>
+                      <Button className="bg-purple-600 text-white px-6 py-2">
+                        <Share2 className="w-4 h-4 mr-2" />
+                        Share Wishlist
+                      </Button>
+                      <Button className="bg-white text-black border border-gray-300 px-6 py-2">
+                        <Settings className="w-4 h-4 mr-2" />
+                        Wishlist Settings
                       </Button>
                     </div>
                   </div>
