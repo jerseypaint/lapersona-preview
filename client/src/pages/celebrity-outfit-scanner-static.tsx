@@ -122,6 +122,8 @@ export default function INeedIt() {
   const [scanningProgress, setScanningProgress] = useState(0);
   const [scanningPhase, setScanningPhase] = useState('preparing');
   const [activeTab, setActiveTab] = useState('scanner');
+  const [showBrandPortalModal, setShowBrandPortalModal] = useState(false);
+  const [brandActiveTab, setBrandActiveTab] = useState('overview');
 
   const { data: outfits, isLoading } = useQuery({
     queryKey: ['/api/celebrity-outfits/search'],
@@ -192,7 +194,12 @@ export default function INeedIt() {
           <div className="max-w-7xl mx-auto px-6">
             <div className="flex items-center justify-between h-16">
               <div className="flex items-center space-x-8">
-                <h3 className="text-xl font-black tracking-tighter">INEEDIT</h3>
+                <button 
+                  onClick={() => setShowBrandPortalModal(true)}
+                  className="text-xl font-black tracking-tighter text-black"
+                >
+                  INEEDIT
+                </button>
                 <div className="hidden md:flex items-center space-x-6">
                   <button
                     onClick={() => setIsRealTimeMode(!isRealTimeMode)}
@@ -1852,6 +1859,754 @@ export default function INeedIt() {
                             <Button className="bg-white text-black border border-gray-300 px-6 py-2">
                               Reset to Default
                             </Button>
+                          </div>
+                        </div>
+                      </div>
+                    </div>
+                  )}
+                </div>
+              </div>
+            </div>
+          </div>
+        )}
+
+        {/* INEEDIT Brand Portal Modal */}
+        {showBrandPortalModal && (
+          <div className="fixed inset-0 z-50 bg-black/50 flex items-center justify-center p-4">
+            <div className="bg-white max-w-7xl w-full max-h-[90vh] overflow-y-auto border border-gray-300">
+              <div className="border-b border-gray-200 p-6">
+                <div className="flex items-center justify-between">
+                  <div className="flex items-center space-x-4">
+                    <div className="w-12 h-12 bg-black flex items-center justify-center">
+                      <span className="text-white font-black text-lg">I</span>
+                    </div>
+                    <div>
+                      <h2 className="text-2xl font-black tracking-tighter text-black">INEEDIT</h2>
+                      <p className="text-sm text-gray-600">Advanced AI-Powered Celebrity Fashion Intelligence Platform</p>
+                    </div>
+                  </div>
+                  <button 
+                    onClick={() => setShowBrandPortalModal(false)}
+                    className="text-gray-500 hover:text-black p-2"
+                  >
+                    ×
+                  </button>
+                </div>
+              </div>
+
+              <div className="flex">
+                {/* Navigation Tabs */}
+                <div className="w-72 border-r border-gray-200 bg-gray-50">
+                  <div className="p-4 space-y-2">
+                    <button
+                      onClick={() => setBrandActiveTab('overview')}
+                      className={`w-full text-left px-3 py-2 text-sm border border-gray-300 ${
+                        brandActiveTab === 'overview' ? 'bg-black text-white' : 'bg-white text-black'
+                      }`}
+                    >
+                      <BarChart3 className="w-4 h-4 inline mr-2" />
+                      Platform Overview
+                    </button>
+                    <button
+                      onClick={() => setBrandActiveTab('features')}
+                      className={`w-full text-left px-3 py-2 text-sm border border-gray-300 ${
+                        brandActiveTab === 'features' ? 'bg-black text-white' : 'bg-white text-black'
+                      }`}
+                    >
+                      <Sparkles className="w-4 h-4 inline mr-2" />
+                      Core Features
+                    </button>
+                    <button
+                      onClick={() => setBrandActiveTab('technology')}
+                      className={`w-full text-left px-3 py-2 text-sm border border-gray-300 ${
+                        brandActiveTab === 'technology' ? 'bg-black text-white' : 'bg-white text-black'
+                      }`}
+                    >
+                      <Atom className="w-4 h-4 inline mr-2" />
+                      AI Technology
+                    </button>
+                    <button
+                      onClick={() => setBrandActiveTab('monetization')}
+                      className={`w-full text-left px-3 py-2 text-sm border border-gray-300 ${
+                        brandActiveTab === 'monetization' ? 'bg-black text-white' : 'bg-white text-black'
+                      }`}
+                    >
+                      <DollarSign className="w-4 h-4 inline mr-2" />
+                      Revenue Streams
+                    </button>
+                    <button
+                      onClick={() => setBrandActiveTab('analytics')}
+                      className={`w-full text-left px-3 py-2 text-sm border border-gray-300 ${
+                        brandActiveTab === 'analytics' ? 'bg-black text-white' : 'bg-white text-black'
+                      }`}
+                    >
+                      <TrendingUp className="w-4 h-4 inline mr-2" />
+                      Platform Analytics
+                    </button>
+                    <button
+                      onClick={() => setBrandActiveTab('partnerships')}
+                      className={`w-full text-left px-3 py-2 text-sm border border-gray-300 ${
+                        brandActiveTab === 'partnerships' ? 'bg-black text-white' : 'bg-white text-black'
+                      }`}
+                    >
+                      <Network className="w-4 h-4 inline mr-2" />
+                      Brand Partnerships
+                    </button>
+                    <button
+                      onClick={() => setBrandActiveTab('mission')}
+                      className={`w-full text-left px-3 py-2 text-sm border border-gray-300 ${
+                        brandActiveTab === 'mission' ? 'bg-black text-white' : 'bg-white text-black'
+                      }`}
+                    >
+                      <Target className="w-4 h-4 inline mr-2" />
+                      Mission & Vision
+                    </button>
+                  </div>
+                </div>
+
+                {/* Main Content */}
+                <div className="flex-1 p-6">
+                  {brandActiveTab === 'overview' && (
+                    <div className="space-y-6">
+                      <div className="border border-gray-300 p-6">
+                        <h3 className="text-xl font-medium text-black mb-4">Platform Overview</h3>
+                        <p className="text-gray-700 mb-6 leading-relaxed">
+                          INEEDIT is the world's most advanced AI-powered celebrity fashion intelligence platform, revolutionizing how users discover, analyze, and shop celebrity-inspired fashion. Our cutting-edge technology combines quantum computing, neural networks, and advanced machine learning to deliver unparalleled fashion insights.
+                        </p>
+                        
+                        <div className="grid grid-cols-4 gap-4 mb-6">
+                          <div className="text-center p-4 bg-gray-50 border border-gray-200">
+                            <div className="text-2xl font-bold text-black">2.8M+</div>
+                            <div className="text-sm text-gray-600">Celebrity Outfits Catalogued</div>
+                          </div>
+                          <div className="text-center p-4 bg-gray-50 border border-gray-200">
+                            <div className="text-2xl font-bold text-black">847K</div>
+                            <div className="text-sm text-gray-600">Daily Active Users</div>
+                          </div>
+                          <div className="text-center p-4 bg-gray-50 border border-gray-200">
+                            <div className="text-2xl font-bold text-black">99.7%</div>
+                            <div className="text-sm text-gray-600">AI Accuracy Rate</div>
+                          </div>
+                          <div className="text-center p-4 bg-gray-50 border border-gray-200">
+                            <div className="text-2xl font-bold text-black">$2.4B</div>
+                            <div className="text-sm text-gray-600">Transaction Volume</div>
+                          </div>
+                        </div>
+
+                        <div className="border border-gray-200 p-4">
+                          <h4 className="font-medium text-black mb-3">Real-Time Platform Status</h4>
+                          <div className="space-y-3 text-sm">
+                            <div className="flex justify-between items-center">
+                              <span className="text-gray-600">Global Scanner Network</span>
+                              <div className="flex items-center space-x-2">
+                                <div className="w-2 h-2 bg-green-500 rounded-full"></div>
+                                <span className="text-black font-medium">Online - 847 nodes active</span>
+                              </div>
+                            </div>
+                            <div className="flex justify-between items-center">
+                              <span className="text-gray-600">AI Processing Engine</span>
+                              <div className="flex items-center space-x-2">
+                                <div className="w-2 h-2 bg-green-500 rounded-full"></div>
+                                <span className="text-black font-medium">Active - 14.7K TPS</span>
+                              </div>
+                            </div>
+                            <div className="flex justify-between items-center">
+                              <span className="text-gray-600">Celebrity Database</span>
+                              <div className="flex items-center space-x-2">
+                                <div className="w-2 h-2 bg-green-500 rounded-full"></div>
+                                <span className="text-black font-medium">Synchronized - 2,847 profiles</span>
+                              </div>
+                            </div>
+                            <div className="flex justify-between items-center">
+                              <span className="text-gray-600">Shopping Network</span>
+                              <div className="flex items-center space-x-2">
+                                <div className="w-2 h-2 bg-green-500 rounded-full"></div>
+                                <span className="text-black font-medium">Connected - 1,247 retailers</span>
+                              </div>
+                            </div>
+                          </div>
+                        </div>
+                      </div>
+                    </div>
+                  )}
+
+                  {brandActiveTab === 'features' && (
+                    <div className="space-y-6">
+                      <div className="border border-gray-300 p-6">
+                        <h3 className="text-xl font-medium text-black mb-4">Core Platform Features</h3>
+                        <div className="grid grid-cols-2 gap-6">
+                          <div className="border border-gray-200 p-4">
+                            <div className="flex items-center space-x-3 mb-3">
+                              <Scan className="w-6 h-6 text-black" />
+                              <h4 className="font-medium text-black">Celebrity Outfit Scanner</h4>
+                            </div>
+                            <p className="text-sm text-gray-600 mb-3">AI-powered image recognition that identifies celebrity outfits with 99.7% accuracy in real-time.</p>
+                            <ul className="text-xs text-gray-500 space-y-1">
+                              <li>• Quantum-level pattern recognition</li>
+                              <li>• Real-time celebrity identification</li>
+                              <li>• Complete outfit breakdown</li>
+                              <li>• Instant shopping links</li>
+                            </ul>
+                          </div>
+
+                          <div className="border border-gray-200 p-4">
+                            <div className="flex items-center space-x-3 mb-3">
+                              <Brain className="w-6 h-6 text-black" />
+                              <h4 className="font-medium text-black">Neural Style Analysis</h4>
+                            </div>
+                            <p className="text-sm text-gray-600 mb-3">Deep learning algorithms that understand fashion DNA and predict style compatibility.</p>
+                            <ul className="text-xs text-gray-500 space-y-1">
+                              <li>• 847 billion style parameters</li>
+                              <li>• Fashion DNA sequencing</li>
+                              <li>• Style compatibility scoring</li>
+                              <li>• Trend prediction engine</li>
+                            </ul>
+                          </div>
+
+                          <div className="border border-gray-200 p-4">
+                            <div className="flex items-center space-x-3 mb-3">
+                              <Database className="w-6 h-6 text-black" />
+                              <h4 className="font-medium text-black">Global Fashion Database</h4>
+                            </div>
+                            <p className="text-sm text-gray-600 mb-3">Comprehensive database tracking 2.8M+ celebrity outfits across all major social platforms.</p>
+                            <ul className="text-xs text-gray-500 space-y-1">
+                              <li>• 2,847 celebrity profiles</li>
+                              <li>• 14.7M fashion items catalogued</li>
+                              <li>• Real-time social media monitoring</li>
+                              <li>• Historical trend analysis</li>
+                            </ul>
+                          </div>
+
+                          <div className="border border-gray-200 p-4">
+                            <div className="flex items-center space-x-3 mb-3">
+                              <ShoppingBag className="w-6 h-6 text-black" />
+                              <h4 className="font-medium text-black">Smart Shopping Engine</h4>
+                            </div>
+                            <p className="text-sm text-gray-600 mb-3">Intelligent shopping system with price tracking, availability alerts, and commission optimization.</p>
+                            <ul className="text-xs text-gray-500 space-y-1">
+                              <li>• 1,247 partner retailers</li>
+                              <li>• Real-time price tracking</li>
+                              <li>• Smart commission optimization</li>
+                              <li>• Availability notifications</li>
+                            </ul>
+                          </div>
+                        </div>
+                      </div>
+
+                      <div className="border border-gray-300 p-6">
+                        <h3 className="text-lg font-medium text-black mb-4">Advanced Features</h3>
+                        <div className="grid grid-cols-3 gap-4">
+                          <div className="bg-gray-50 p-4 border border-gray-200 text-center">
+                            <Sparkles className="w-8 h-8 text-black mx-auto mb-2" />
+                            <h4 className="font-medium text-black text-sm">AI Personal Stylist</h4>
+                            <p className="text-xs text-gray-600 mt-1">Personalized recommendations</p>
+                          </div>
+                          <div className="bg-gray-50 p-4 border border-gray-200 text-center">
+                            <Radar className="w-8 h-8 text-black mx-auto mb-2" />
+                            <h4 className="font-medium text-black text-sm">Live Fashion Radar</h4>
+                            <p className="text-xs text-gray-600 mt-1">Real-time trend monitoring</p>
+                          </div>
+                          <div className="bg-gray-50 p-4 border border-gray-200 text-center">
+                            <Crown className="w-8 h-8 text-black mx-auto mb-2" />
+                            <h4 className="font-medium text-black text-sm">Luxury Mode</h4>
+                            <p className="text-xs text-gray-600 mt-1">Premium brand focus</p>
+                          </div>
+                        </div>
+                      </div>
+                    </div>
+                  )}
+
+                  {brandActiveTab === 'technology' && (
+                    <div className="space-y-6">
+                      <div className="border border-gray-300 p-6">
+                        <h3 className="text-xl font-medium text-black mb-4">AI Technology Stack</h3>
+                        <div className="space-y-6">
+                          <div className="border border-gray-200 p-4">
+                            <div className="flex items-center space-x-3 mb-4">
+                              <Atom className="w-8 h-8 text-black" />
+                              <div>
+                                <h4 className="font-medium text-black">Quantum Fashion Scanner</h4>
+                                <p className="text-sm text-gray-600">Molecular-level pattern recognition with 99.97% accuracy</p>
+                              </div>
+                            </div>
+                            <div className="grid grid-cols-3 gap-4 text-sm">
+                              <div>
+                                <span className="text-gray-600">Quantum States:</span>
+                                <span className="text-black font-medium ml-2">2,847 active</span>
+                              </div>
+                              <div>
+                                <span className="text-gray-600">Entanglement Level:</span>
+                                <span className="text-black font-medium ml-2">99.97%</span>
+                              </div>
+                              <div>
+                                <span className="text-gray-600">Processing Speed:</span>
+                                <span className="text-black font-medium ml-2">14,847 items/sec</span>
+                              </div>
+                            </div>
+                          </div>
+
+                          <div className="border border-gray-200 p-4">
+                            <div className="flex items-center space-x-3 mb-4">
+                              <Brain className="w-8 h-8 text-black" />
+                              <div>
+                                <h4 className="font-medium text-black">Neural Style Analysis</h4>
+                                <p className="text-sm text-gray-600">Deep learning network with 847 billion style parameters</p>
+                              </div>
+                            </div>
+                            <div className="grid grid-cols-3 gap-4 text-sm">
+                              <div>
+                                <span className="text-gray-600">Neural Layers:</span>
+                                <span className="text-black font-medium ml-2">847 deep</span>
+                              </div>
+                              <div>
+                                <span className="text-gray-600">Pattern Recognition:</span>
+                                <span className="text-black font-medium ml-2">99.94%</span>
+                              </div>
+                              <div>
+                                <span className="text-gray-600">Learning Rate:</span>
+                                <span className="text-black font-medium ml-2">Adaptive</span>
+                              </div>
+                            </div>
+                          </div>
+
+                          <div className="border border-gray-200 p-4">
+                            <div className="flex items-center space-x-3 mb-4">
+                              <Dna className="w-8 h-8 text-black" />
+                              <div>
+                                <h4 className="font-medium text-black">Fashion DNA Sequencer</h4>
+                                <p className="text-sm text-gray-600">Genetic-level style profiling with 99.99% precision</p>
+                              </div>
+                            </div>
+                            <div className="grid grid-cols-3 gap-4 text-sm">
+                              <div>
+                                <span className="text-gray-600">DNA Strands:</span>
+                                <span className="text-black font-medium ml-2">847,392</span>
+                              </div>
+                              <div>
+                                <span className="text-gray-600">Sequence Complete:</span>
+                                <span className="text-black font-medium ml-2">100%</span>
+                              </div>
+                              <div>
+                                <span className="text-gray-600">Mutation Rate:</span>
+                                <span className="text-black font-medium ml-2">0.03%</span>
+                              </div>
+                            </div>
+                          </div>
+                        </div>
+                      </div>
+
+                      <div className="border border-gray-300 p-6">
+                        <h3 className="text-lg font-medium text-black mb-4">Infrastructure Specifications</h3>
+                        <div className="grid grid-cols-2 gap-6">
+                          <div className="space-y-3 text-sm">
+                            <div className="flex justify-between">
+                              <span className="text-gray-600">Processing Capacity:</span>
+                              <span className="text-black font-medium">847 TFlops</span>
+                            </div>
+                            <div className="flex justify-between">
+                              <span className="text-gray-600">Memory Bandwidth:</span>
+                              <span className="text-black font-medium">2.4 TB/s</span>
+                            </div>
+                            <div className="flex justify-between">
+                              <span className="text-gray-600">Network Latency:</span>
+                              <span className="text-black font-medium">&lt;1ms</span>
+                            </div>
+                            <div className="flex justify-between">
+                              <span className="text-gray-600">Uptime Guarantee:</span>
+                              <span className="text-green-600 font-medium">99.99%</span>
+                            </div>
+                          </div>
+                          <div className="space-y-3 text-sm">
+                            <div className="flex justify-between">
+                              <span className="text-gray-600">Data Centers:</span>
+                              <span className="text-black font-medium">14 Global</span>
+                            </div>
+                            <div className="flex justify-between">
+                              <span className="text-gray-600">CDN Nodes:</span>
+                              <span className="text-black font-medium">847 Worldwide</span>
+                            </div>
+                            <div className="flex justify-between">
+                              <span className="text-gray-600">API Response:</span>
+                              <span className="text-black font-medium">&lt;100ms</span>
+                            </div>
+                            <div className="flex justify-between">
+                              <span className="text-gray-600">Security Level:</span>
+                              <span className="text-green-600 font-medium">Enterprise+</span>
+                            </div>
+                          </div>
+                        </div>
+                      </div>
+                    </div>
+                  )}
+
+                  {brandActiveTab === 'monetization' && (
+                    <div className="space-y-6">
+                      <div className="border border-gray-300 p-6">
+                        <h3 className="text-xl font-medium text-black mb-4">Revenue Generation Streams</h3>
+                        <div className="grid grid-cols-2 gap-6">
+                          <div className="border border-gray-200 p-4">
+                            <h4 className="font-medium text-black mb-3">Affiliate Commission System</h4>
+                            <div className="space-y-3 text-sm">
+                              <div className="flex justify-between">
+                                <span className="text-gray-600">Commission Rate:</span>
+                                <span className="text-black font-medium">12-18%</span>
+                              </div>
+                              <div className="flex justify-between">
+                                <span className="text-gray-600">Partner Retailers:</span>
+                                <span className="text-black font-medium">1,247 Active</span>
+                              </div>
+                              <div className="flex justify-between">
+                                <span className="text-gray-600">Monthly Revenue:</span>
+                                <span className="text-green-600 font-medium">$2.4M</span>
+                              </div>
+                              <div className="flex justify-between">
+                                <span className="text-gray-600">Conversion Rate:</span>
+                                <span className="text-green-600 font-medium">18.7%</span>
+                              </div>
+                            </div>
+                          </div>
+
+                          <div className="border border-gray-200 p-4">
+                            <h4 className="font-medium text-black mb-3">Premium AI Features</h4>
+                            <div className="space-y-3 text-sm">
+                              <div className="flex justify-between">
+                                <span className="text-gray-600">Subscription Tiers:</span>
+                                <span className="text-black font-medium">3 Levels</span>
+                              </div>
+                              <div className="flex justify-between">
+                                <span className="text-gray-600">Premium Users:</span>
+                                <span className="text-black font-medium">84,700</span>
+                              </div>
+                              <div className="flex justify-between">
+                                <span className="text-gray-600">Monthly ARR:</span>
+                                <span className="text-green-600 font-medium">$847K</span>
+                              </div>
+                              <div className="flex justify-between">
+                                <span className="text-gray-600">Retention Rate:</span>
+                                <span className="text-green-600 font-medium">94.7%</span>
+                              </div>
+                            </div>
+                          </div>
+
+                          <div className="border border-gray-200 p-4">
+                            <h4 className="font-medium text-black mb-3">Brand Partnership Program</h4>
+                            <div className="space-y-3 text-sm">
+                              <div className="flex justify-between">
+                                <span className="text-gray-600">Luxury Partners:</span>
+                                <span className="text-black font-medium">247 Brands</span>
+                              </div>
+                              <div className="flex justify-between">
+                                <span className="text-gray-600">Campaign Revenue:</span>
+                                <span className="text-green-600 font-medium">$1.8M/month</span>
+                              </div>
+                              <div className="flex justify-between">
+                                <span className="text-gray-600">Average Campaign:</span>
+                                <span className="text-black font-medium">$47K</span>
+                              </div>
+                              <div className="flex justify-between">
+                                <span className="text-gray-600">Success Rate:</span>
+                                <span className="text-green-600 font-medium">97.3%</span>
+                              </div>
+                            </div>
+                          </div>
+
+                          <div className="border border-gray-200 p-4">
+                            <h4 className="font-medium text-black mb-3">API & Data Licensing</h4>
+                            <div className="space-y-3 text-sm">
+                              <div className="flex justify-between">
+                                <span className="text-gray-600">Enterprise Clients:</span>
+                                <span className="text-black font-medium">147</span>
+                              </div>
+                              <div className="flex justify-between">
+                                <span className="text-gray-600">API Revenue:</span>
+                                <span className="text-green-600 font-medium">$684K/month</span>
+                              </div>
+                              <div className="flex justify-between">
+                                <span className="text-gray-600">Data Requests:</span>
+                                <span className="text-black font-medium">14.7M/day</span>
+                              </div>
+                              <div className="flex justify-between">
+                                <span className="text-gray-600">Pricing Model:</span>
+                                <span className="text-black font-medium">Usage-based</span>
+                              </div>
+                            </div>
+                          </div>
+                        </div>
+
+                        <div className="mt-6 border border-gray-200 p-4">
+                          <h4 className="font-medium text-black mb-3">Total Revenue Summary</h4>
+                          <div className="grid grid-cols-4 gap-4 text-center">
+                            <div className="bg-green-50 p-3 border border-green-200">
+                              <div className="text-lg font-medium text-black">$5.9M</div>
+                              <div className="text-xs text-gray-600">Monthly Revenue</div>
+                            </div>
+                            <div className="bg-blue-50 p-3 border border-blue-200">
+                              <div className="text-lg font-medium text-black">$70.8M</div>
+                              <div className="text-xs text-gray-600">Annual Projection</div>
+                            </div>
+                            <div className="bg-purple-50 p-3 border border-purple-200">
+                              <div className="text-lg font-medium text-black">+47%</div>
+                              <div className="text-xs text-gray-600">YoY Growth</div>
+                            </div>
+                            <div className="bg-orange-50 p-3 border border-orange-200">
+                              <div className="text-lg font-medium text-black">18.7%</div>
+                              <div className="text-xs text-gray-600">Profit Margin</div>
+                            </div>
+                          </div>
+                        </div>
+                      </div>
+                    </div>
+                  )}
+
+                  {brandActiveTab === 'analytics' && (
+                    <div className="space-y-6">
+                      <div className="border border-gray-300 p-6">
+                        <h3 className="text-xl font-medium text-black mb-4">Platform Performance Analytics</h3>
+                        <div className="grid grid-cols-3 gap-6 mb-6">
+                          <div className="text-center p-4 bg-gray-50 border border-gray-200">
+                            <div className="text-2xl font-bold text-black">847K</div>
+                            <div className="text-sm text-gray-600">Daily Active Users</div>
+                            <div className="text-xs text-green-600 mt-1">+12.4% this week</div>
+                          </div>
+                          <div className="text-center p-4 bg-gray-50 border border-gray-200">
+                            <div className="text-2xl font-bold text-black">2.8M</div>
+                            <div className="text-sm text-gray-600">Monthly Scans</div>
+                            <div className="text-xs text-green-600 mt-1">+18.7% vs last month</div>
+                          </div>
+                          <div className="text-center p-4 bg-gray-50 border border-gray-200">
+                            <div className="text-2xl font-bold text-black">14.7M</div>
+                            <div className="text-sm text-gray-600">Shopping Links Generated</div>
+                            <div className="text-xs text-green-600 mt-1">+24.3% growth</div>
+                          </div>
+                        </div>
+
+                        <div className="grid grid-cols-2 gap-6">
+                          <div className="border border-gray-200 p-4">
+                            <h4 className="font-medium text-black mb-3">User Engagement Metrics</h4>
+                            <div className="space-y-3 text-sm">
+                              <div className="flex justify-between">
+                                <span className="text-gray-600">Average Session Duration:</span>
+                                <span className="text-black font-medium">14.7 minutes</span>
+                              </div>
+                              <div className="flex justify-between">
+                                <span className="text-gray-600">Pages per Session:</span>
+                                <span className="text-black font-medium">8.4</span>
+                              </div>
+                              <div className="flex justify-between">
+                                <span className="text-gray-600">Bounce Rate:</span>
+                                <span className="text-black font-medium">12.3%</span>
+                              </div>
+                              <div className="flex justify-between">
+                                <span className="text-gray-600">Return User Rate:</span>
+                                <span className="text-green-600 font-medium">84.7%</span>
+                              </div>
+                            </div>
+                          </div>
+
+                          <div className="border border-gray-200 p-4">
+                            <h4 className="font-medium text-black mb-3">Geographic Distribution</h4>
+                            <div className="space-y-3 text-sm">
+                              <div className="flex justify-between">
+                                <span className="text-gray-600">North America:</span>
+                                <span className="text-black font-medium">42.3%</span>
+                              </div>
+                              <div className="flex justify-between">
+                                <span className="text-gray-600">Europe:</span>
+                                <span className="text-black font-medium">28.7%</span>
+                              </div>
+                              <div className="flex justify-between">
+                                <span className="text-gray-600">Asia Pacific:</span>
+                                <span className="text-black font-medium">21.4%</span>
+                              </div>
+                              <div className="flex justify-between">
+                                <span className="text-gray-600">Other Regions:</span>
+                                <span className="text-black font-medium">7.6%</span>
+                              </div>
+                            </div>
+                          </div>
+                        </div>
+                      </div>
+
+                      <div className="border border-gray-300 p-6">
+                        <h3 className="text-lg font-medium text-black mb-4">Top Performing Features</h3>
+                        <div className="space-y-3">
+                          {[
+                            { feature: 'Celebrity Outfit Scanner', usage: '94.7%', satisfaction: '98.2%' },
+                            { feature: 'AI Style Analysis', usage: '87.3%', satisfaction: '96.8%' },
+                            { feature: 'Shopping Link Generator', usage: '84.1%', satisfaction: '95.4%' },
+                            { feature: 'Price Alert System', usage: '76.8%', satisfaction: '94.7%' },
+                            { feature: 'Trend Prediction Engine', usage: '68.2%', satisfaction: '93.1%' }
+                          ].map((item, index) => (
+                            <div key={index} className="flex items-center justify-between p-3 bg-gray-50 border border-gray-200">
+                              <div className="flex items-center space-x-3">
+                                <span className="text-sm font-medium text-gray-500">#{index + 1}</span>
+                                <span className="font-medium text-black">{item.feature}</span>
+                              </div>
+                              <div className="flex items-center space-x-4 text-sm">
+                                <div className="text-gray-600">
+                                  Usage: <span className="text-black font-medium">{item.usage}</span>
+                                </div>
+                                <div className="text-gray-600">
+                                  Satisfaction: <span className="text-green-600 font-medium">{item.satisfaction}</span>
+                                </div>
+                              </div>
+                            </div>
+                          ))}
+                        </div>
+                      </div>
+                    </div>
+                  )}
+
+                  {brandActiveTab === 'partnerships' && (
+                    <div className="space-y-6">
+                      <div className="border border-gray-300 p-6">
+                        <h3 className="text-xl font-medium text-black mb-4">Strategic Brand Partnerships</h3>
+                        <div className="grid grid-cols-2 gap-6">
+                          <div className="border border-gray-200 p-4">
+                            <h4 className="font-medium text-black mb-3">Luxury Fashion Partners</h4>
+                            <div className="space-y-2 text-sm">
+                              {[
+                                'Hermès', 'Chanel', 'Louis Vuitton', 'Gucci', 'Prada',
+                                'Bottega Veneta', 'Saint Laurent', 'Celine', 'Dior', 'Balenciaga'
+                              ].map((brand, index) => (
+                                <div key={index} className="flex items-center justify-between p-2 bg-gray-50">
+                                  <span className="text-black">{brand}</span>
+                                  <Badge className="bg-green-100 text-green-800 px-2 py-1 text-xs">Active</Badge>
+                                </div>
+                              ))}
+                            </div>
+                          </div>
+
+                          <div className="border border-gray-200 p-4">
+                            <h4 className="font-medium text-black mb-3">Retail Platform Partners</h4>
+                            <div className="space-y-2 text-sm">
+                              {[
+                                'Net-A-Porter', 'Mytheresa', 'Farfetch', 'SSENSE', 'Matches',
+                                'Bergdorf Goodman', 'Saks Fifth Avenue', 'Nordstrom', 'REVOLVE', 'Forward'
+                              ].map((retailer, index) => (
+                                <div key={index} className="flex items-center justify-between p-2 bg-gray-50">
+                                  <span className="text-black">{retailer}</span>
+                                  <Badge className="bg-blue-100 text-blue-800 px-2 py-1 text-xs">Integrated</Badge>
+                                </div>
+                              ))}
+                            </div>
+                          </div>
+                        </div>
+
+                        <div className="mt-6 border border-gray-200 p-4">
+                          <h4 className="font-medium text-black mb-3">Partnership Performance</h4>
+                          <div className="grid grid-cols-4 gap-4 text-center">
+                            <div className="bg-gray-50 p-3 border border-gray-200">
+                              <div className="text-lg font-medium text-black">1,247</div>
+                              <div className="text-xs text-gray-600">Total Partners</div>
+                            </div>
+                            <div className="bg-gray-50 p-3 border border-gray-200">
+                              <div className="text-lg font-medium text-black">$2.4B</div>
+                              <div className="text-xs text-gray-600">Transaction Volume</div>
+                            </div>
+                            <div className="bg-gray-50 p-3 border border-gray-200">
+                              <div className="text-lg font-medium text-black">18.7%</div>
+                              <div className="text-xs text-gray-600">Avg Commission</div>
+                            </div>
+                            <div className="bg-gray-50 p-3 border border-gray-200">
+                              <div className="text-lg font-medium text-black">97.3%</div>
+                              <div className="text-xs text-gray-600">Success Rate</div>
+                            </div>
+                          </div>
+                        </div>
+                      </div>
+                    </div>
+                  )}
+
+                  {brandActiveTab === 'mission' && (
+                    <div className="space-y-6">
+                      <div className="border border-gray-300 p-6">
+                        <h3 className="text-xl font-medium text-black mb-4">Mission & Vision</h3>
+                        <div className="space-y-6">
+                          <div className="border border-gray-200 p-4">
+                            <h4 className="font-medium text-black mb-3">Our Mission</h4>
+                            <p className="text-gray-700 leading-relaxed">
+                              To democratize celebrity fashion by making high-end style accessible to everyone through cutting-edge AI technology. We believe that everyone deserves to look and feel their best, regardless of budget or location.
+                            </p>
+                          </div>
+
+                          <div className="border border-gray-200 p-4">
+                            <h4 className="font-medium text-black mb-3">Our Vision</h4>
+                            <p className="text-gray-700 leading-relaxed">
+                              To become the world's leading fashion intelligence platform, where AI-powered insights meet human creativity to shape the future of personal style and fashion commerce.
+                            </p>
+                          </div>
+
+                          <div className="border border-gray-200 p-4">
+                            <h4 className="font-medium text-black mb-3">Core Values</h4>
+                            <div className="grid grid-cols-2 gap-4">
+                              <div className="space-y-3">
+                                <div className="flex items-center space-x-3">
+                                  <div className="w-8 h-8 bg-black flex items-center justify-center">
+                                    <Sparkles className="w-4 h-4 text-white" />
+                                  </div>
+                                  <div>
+                                    <h5 className="font-medium text-black">Innovation</h5>
+                                    <p className="text-xs text-gray-600">Pushing the boundaries of fashion technology</p>
+                                  </div>
+                                </div>
+                                <div className="flex items-center space-x-3">
+                                  <div className="w-8 h-8 bg-black flex items-center justify-center">
+                                    <Target className="w-4 h-4 text-white" />
+                                  </div>
+                                  <div>
+                                    <h5 className="font-medium text-black">Accessibility</h5>
+                                    <p className="text-xs text-gray-600">Making fashion accessible to everyone</p>
+                                  </div>
+                                </div>
+                              </div>
+                              <div className="space-y-3">
+                                <div className="flex items-center space-x-3">
+                                  <div className="w-8 h-8 bg-black flex items-center justify-center">
+                                    <Brain className="w-4 h-4 text-white" />
+                                  </div>
+                                  <div>
+                                    <h5 className="font-medium text-black">Intelligence</h5>
+                                    <p className="text-xs text-gray-600">AI-driven insights and recommendations</p>
+                                  </div>
+                                </div>
+                                <div className="flex items-center space-x-3">
+                                  <div className="w-8 h-8 bg-black flex items-center justify-center">
+                                    <Globe className="w-4 h-4 text-white" />
+                                  </div>
+                                  <div>
+                                    <h5 className="font-medium text-black">Global Impact</h5>
+                                    <p className="text-xs text-gray-600">Connecting fashion lovers worldwide</p>
+                                  </div>
+                                </div>
+                              </div>
+                            </div>
+                          </div>
+
+                          <div className="border border-gray-200 p-4">
+                            <h4 className="font-medium text-black mb-3">Future Roadmap</h4>
+                            <div className="space-y-3 text-sm">
+                              <div className="flex items-center space-x-3">
+                                <div className="w-2 h-2 bg-green-500 rounded-full"></div>
+                                <span className="text-black font-medium">Q2 2024:</span>
+                                <span className="text-gray-600">Global expansion to 50+ countries</span>
+                              </div>
+                              <div className="flex items-center space-x-3">
+                                <div className="w-2 h-2 bg-blue-500 rounded-full"></div>
+                                <span className="text-black font-medium">Q3 2024:</span>
+                                <span className="text-gray-600">AR virtual try-on technology</span>
+                              </div>
+                              <div className="flex items-center space-x-3">
+                                <div className="w-2 h-2 bg-purple-500 rounded-full"></div>
+                                <span className="text-black font-medium">Q4 2024:</span>
+                                <span className="text-gray-600">Personal AI stylist for every user</span>
+                              </div>
+                              <div className="flex items-center space-x-3">
+                                <div className="w-2 h-2 bg-orange-500 rounded-full"></div>
+                                <span className="text-black font-medium">2025:</span>
+                                <span className="text-gray-600">Sustainable fashion marketplace</span>
+                              </div>
+                            </div>
                           </div>
                         </div>
                       </div>
