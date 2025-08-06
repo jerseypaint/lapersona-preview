@@ -834,219 +834,121 @@ export default function INeedIt() {
                         </div>
                       </div>
                       
-                      <CardContent className="p-8 space-y-6 bg-white">
-                        <div className="flex items-start justify-between">
-                          <h3 className="text-2xl font-light text-black tracking-wide leading-tight">{outfit.celebrityName}</h3>
-                          <Badge variant="outline" className="border-gray-300 text-gray-600 rounded-none px-3 py-1 font-light tracking-wide">
-                            {outfit.items.length} items
-                          </Badge>
-                        </div>
-                        
-                        <div className="space-y-4">
-                          <div className="flex items-center justify-between border-b border-gray-200 pb-3">
-                            <span className="text-gray-500 font-light text-sm tracking-wider uppercase">Total Value</span>
-                            <span className="text-black font-light text-xl">${outfit.totalValue.toLocaleString()}</span>
+                      <CardContent className="p-4 bg-white">
+                        <div className="space-y-3">
+                          <div className="flex items-start justify-between">
+                            <h3 className="text-lg font-medium text-black truncate">{outfit.celebrityName}</h3>
+                            <Badge variant="outline" className="border-gray-300 text-gray-600 rounded-none px-2 py-1 text-xs">
+                              {outfit.items.length} items
+                            </Badge>
                           </div>
                           
-                          <div className="flex items-center justify-between border-b border-gray-200 pb-3">
-                            <span className="text-gray-500 font-light text-sm tracking-wider uppercase">Engagement</span>
-                            <span className="text-black font-light">{(outfit.engagement.likes / 1000).toFixed(1)}K</span>
+                          <div className="grid grid-cols-2 gap-3 text-sm">
+                            <div className="space-y-1">
+                              <span className="text-gray-500 text-xs uppercase">Total Value</span>
+                              <div className="text-black font-medium">${outfit.totalValue.toLocaleString()}</div>
+                            </div>
+                            <div className="space-y-1">
+                              <span className="text-gray-500 text-xs uppercase">Engagement</span>
+                              <div className="text-black font-medium">{(outfit.engagement.likes / 1000).toFixed(1)}K</div>
+                            </div>
                           </div>
                           
                           {outfit.occasion && (
-                            <div className="flex items-center justify-between border-b border-gray-200 pb-3">
-                              <span className="text-gray-500 font-light text-sm tracking-wider uppercase">Occasion</span>
-                              <span className="text-black font-light capitalize">{outfit.occasion}</span>
+                            <div className="text-center py-2 border-t border-gray-200">
+                              <span className="text-gray-500 text-xs uppercase">Occasion: </span>
+                              <span className="text-black text-xs capitalize">{outfit.occasion}</span>
                             </div>
                           )}
                         </div>
                         
-                        <div className="space-y-4">
-                          <h4 className="text-black font-medium text-sm tracking-wider uppercase border-b border-gray-200 pb-3">Featured Items</h4>
-                          {outfit.items.slice(0, 3).map((item, i) => (
-                            <div key={i} className="p-4 bg-gray-50 border border-gray-200 rounded-none space-y-3">
-                              <div className="flex items-center justify-between">
-                                <span className="text-black text-sm font-light tracking-wide">{item.brand} {item.type}</span>
-                                <Badge className="bg-black text-white text-xs rounded-none px-2 py-1 font-medium tracking-wider uppercase">
+                        <div className="space-y-2">
+                          <h4 className="text-black font-medium text-xs uppercase border-b border-gray-200 pb-1">Featured Items</h4>
+                          {outfit.items.slice(0, 2).map((item, i) => (
+                            <div key={i} className="p-2 bg-gray-50 border border-gray-200 rounded-none">
+                              <div className="flex items-center justify-between mb-1">
+                                <span className="text-black text-xs font-medium truncate">{item.brand} {item.type}</span>
+                                <Badge className="bg-black text-white text-xs rounded-none px-1 py-0.5">
                                   {Math.round(item.confidence)}%
                                 </Badge>
                               </div>
                               
-                              {item.price && (
-                                <div className="flex items-center justify-between">
-                                  <span className="text-gray-500 text-xs font-light tracking-wider uppercase">Price</span>
-                                  <span className="text-black font-light text-sm">${item.price.toLocaleString()}</span>
-                                </div>
-                              )}
-                              
                               {item.purchaseLinks && item.purchaseLinks.length > 0 && (
-                                <div className="space-y-2">
-                                  <span className="text-gray-500 text-xs font-light tracking-wider uppercase">Shop At</span>
-                                  <div className="flex flex-wrap gap-2">
-                                    {item.purchaseLinks.slice(0, 3).map((link, linkI) => (
-                                      <a
-                                        key={linkI}
-                                        href={link.url}
-                                        target="_blank"
-                                        rel="noopener noreferrer"
-                                        className="inline-flex items-center gap-1 px-3 py-1 bg-white text-black text-xs rounded-none hover:bg-gray-100 transition-colors font-medium tracking-wider uppercase border border-gray-300"
-                                      >
-                                        <ShoppingBag className="w-3 h-3" />
-                                        {link.retailer}
-                                        {link.price && <span className="text-black/70">• {link.price}</span>}
-                                      </a>
-                                    ))}
-                                  </div>
+                                <div className="flex flex-wrap gap-1">
+                                  <span className="text-gray-500 text-xs uppercase mr-1">Shop At</span>
+                                  {item.purchaseLinks.slice(0, 3).map((link, linkI) => (
+                                    <a
+                                      key={linkI}
+                                      href={link.url}
+                                      target="_blank"
+                                      rel="noopener noreferrer"
+                                      className="inline-flex items-center gap-1 px-2 py-0.5 bg-white text-black text-xs border border-gray-300"
+                                    >
+                                      {link.retailer}
+                                      {link.price && <span className="text-gray-600">• {link.price}</span>}
+                                    </a>
+                                  ))}
                                 </div>
                               )}
                             </div>
                           ))}
                         </div>
                         
-                        <div className="flex items-center justify-between pt-4 border-t border-gray-200">
-                          <div className="flex items-center space-x-3">
-                            <Button 
-                              size="sm" 
-                              variant="ghost" 
-                              className="text-gray-500 hover:text-red-600 p-2 transition-colors"
-                              onClick={() => {
-                                const outfitKey = `${outfit.celebrityName}-${index}`;
-                                setFavorites(prev => 
-                                  prev.includes(outfitKey) 
-                                    ? prev.filter(f => f !== outfitKey)
-                                    : [...prev, outfitKey]
-                                );
-                              }}
-                            >
-                              <Heart className={`w-5 h-5 ${favorites.includes(`${outfit.celebrityName}-${index}`) ? 'fill-red-600 text-red-600' : ''}`} />
-                            </Button>
-                            
-                            <Button size="sm" variant="ghost" className="text-gray-500 hover:text-blue-600 p-2 transition-colors">
-                              <Bookmark className="w-5 h-5" />
-                            </Button>
-                            
-                            <Button size="sm" variant="ghost" className="text-gray-500 hover:text-green-600 p-2 transition-colors">
-                              <Download className="w-5 h-5" />
-                            </Button>
-                            
-                            <Button size="sm" variant="ghost" className="text-gray-500 hover:text-purple-600 p-2 transition-colors">
-                              <Share className="w-5 h-5" />
-                            </Button>
-                            
-                            {virtualTryOn && (
-                              <Button size="sm" variant="ghost" className="text-purple-600 p-2">
-                                <Scissors className="w-5 h-5" />
-                              </Button>
-                            )}
-                          </div>
-                          
-                          <div className="flex items-center space-x-2">
-                            {outfitBuilder && (
+                        <div className="pt-2 border-t border-gray-200 space-y-2">
+                          <div className="flex items-center justify-between">
+                            <div className="flex items-center space-x-1">
                               <Button 
-                                size="sm"
-                                className={`mr-2 px-3 py-1 text-xs rounded-none transition-colors ${
-                                  selectedOutfits.includes(`${outfit.celebrityName}-${index}`)
-                                    ? 'bg-blue-600 text-white'
-                                    : 'bg-gray-100 text-gray-600 hover:bg-gray-200'
-                                }`}
+                                size="sm" 
+                                variant="ghost" 
+                                className="text-gray-500 p-1"
                                 onClick={() => {
                                   const outfitKey = `${outfit.celebrityName}-${index}`;
-                                  setSelectedOutfits(prev => 
-                                    prev.includes(outfitKey)
-                                      ? prev.filter(id => id !== outfitKey)
+                                  setFavorites(prev => 
+                                    prev.includes(outfitKey) 
+                                      ? prev.filter(f => f !== outfitKey)
                                       : [...prev, outfitKey]
                                   );
                                 }}
                               >
-                                <Copy className="w-3 h-3 mr-1" />
-                                {selectedOutfits.includes(`${outfit.celebrityName}-${index}`) ? 'Added' : 'Add to Builder'}
+                                <Heart className={`w-4 h-4 ${favorites.includes(`${outfit.celebrityName}-${index}`) ? 'fill-red-600 text-red-600' : ''}`} />
                               </Button>
-                            )}
-                            
-                            {quantumScanning && (
-                              <Button className="bg-gradient-to-r from-cyan-500 to-blue-600 text-white hover:from-cyan-600 hover:to-blue-700 rounded-none px-3 py-1 font-medium tracking-wider uppercase text-xs mr-2">
-                                <Atom className="w-3 h-3 mr-1" />
-                                Quantum Match: 99.97%
+                              
+                              <Button size="sm" variant="ghost" className="text-gray-500 p-1">
+                                <Bookmark className="w-4 h-4" />
                               </Button>
-                            )}
-                            
-                            {neuralAnalysis && (
-                              <Button className="bg-gradient-to-r from-purple-600 to-indigo-700 text-white hover:from-purple-700 hover:to-indigo-800 rounded-none px-3 py-1 font-medium tracking-wider uppercase text-xs mr-2">
-                                <Brain className="w-3 h-3 mr-1" />
-                                Neural Score: 94.3%
+                              
+                              <Button size="sm" variant="ghost" className="text-gray-500 p-1">
+                                <Download className="w-4 h-4" />
                               </Button>
-                            )}
-                            
-                            {realTimeTracking && (
-                              <Button className="bg-gradient-to-r from-red-500 to-orange-600 text-white hover:from-red-600 hover:to-orange-700 rounded-none px-3 py-1 font-medium tracking-wider uppercase text-xs mr-2">
-                                <Radar className="w-3 h-3 mr-1" />
-                                Global Trend: #1
+                              
+                              <Button size="sm" variant="ghost" className="text-gray-500 p-1">
+                                <Share className="w-4 h-4" />
                               </Button>
-                            )}
+                            </div>
                             
-                            {fashionDNA && (
-                              <Button className="bg-gradient-to-r from-green-500 to-emerald-600 text-white hover:from-green-600 hover:to-emerald-700 rounded-none px-3 py-1 font-medium tracking-wider uppercase text-xs mr-2">
-                                <Dna className="w-3 h-3 mr-1" />
-                                DNA Match: 99.99%
+                            <div className="flex justify-between gap-1">
+                              <Button className="bg-white text-black border border-gray-300 px-2 py-1 text-xs">
+                                <Star className="w-3 h-3 mr-1" />
+                                Style Match
                               </Button>
-                            )}
-                            
-                            {deepLearning && (
-                              <Button className="bg-gradient-to-r from-yellow-500 to-orange-500 text-white hover:from-yellow-600 hover:to-orange-600 rounded-none px-3 py-1 font-medium tracking-wider uppercase text-xs mr-2">
-                                <Cpu className="w-3 h-3 mr-1" />
-                                Future Trend: +847%
+                              
+                              <Button className="bg-black text-white px-3 py-1 text-xs">
+                                <ShoppingBag className="w-3 h-3 mr-1" />
+                                Shop
                               </Button>
-                            )}
-                            
-                            {marketIntelligence && (
-                              <Button className="bg-gradient-to-r from-indigo-600 to-purple-700 text-white hover:from-indigo-700 hover:to-purple-800 rounded-none px-3 py-1 font-medium tracking-wider uppercase text-xs mr-2">
-                                <Database className="w-3 h-3 mr-1" />
-                                Market Cap: $2.4B
-                              </Button>
-                            )}
-                            
-                            {luxuryMode && (
-                              <Button className="bg-gradient-to-r from-yellow-500 to-yellow-600 text-white hover:from-yellow-600 hover:to-yellow-700 rounded-none px-4 py-2 font-medium tracking-wider uppercase text-xs mr-2">
-                                <Crown className="w-4 h-4 mr-2" />
-                                VIP Access
-                              </Button>
-                            )}
-                            
-                            {priceAlerts && outfit.totalValue > 5000 && (
-                              <Button className="bg-green-600 text-white hover:bg-green-700 rounded-none px-4 py-2 font-medium tracking-wider uppercase text-xs mr-2">
-                                <Target className="w-4 h-4 mr-2" />
-                                Set Alert
-                              </Button>
-                            )}
-                            
-                            <Button className="bg-white text-black border border-gray-300 hover:bg-gray-50 rounded-none px-4 py-2 font-medium tracking-wider uppercase text-xs">
-                              <Star className="w-4 h-4 mr-2" />
-                              Style Match
-                            </Button>
-                            
-                            <Button className="bg-black text-white hover:bg-gray-800 rounded-none px-6 py-2 font-medium tracking-wider uppercase ml-2">
-                              <ShoppingBag className="w-4 h-4 mr-2" />
-                              Shop
-                            </Button>
-                            
-                            {/* LTK-style Commission Tracking */}
-                            <div className="mt-3 p-3 bg-green-50 border border-green-200 rounded-none">
-                              <div className="flex items-center justify-between text-sm">
-                                <div>
-                                  <span className="text-green-700 font-medium">Creator Earnings:</span>
-                                  <span className="text-green-800 font-bold ml-2">£{Math.floor(outfit.totalValue * 0.16)}</span>
-                                </div>
-                                <Badge className="bg-green-500 text-white px-2 py-1 text-xs">
-                                  {Math.floor(Math.random() * 13 + 7)}-16% commission
-                                </Badge>
+                            </div>
+                          </div>
+                          
+                          {/* Creator Earnings Widget */}
+                          <div className="p-2 bg-green-50 border border-green-200">
+                            <div className="flex items-center justify-between text-xs">
+                              <div>
+                                <span className="text-green-700 font-medium">Creator Earnings:</span>
+                                <span className="text-green-800 font-bold ml-1">£{Math.floor(outfit.totalValue * 0.16)}</span>
                               </div>
-                              <div className="flex items-center justify-between text-xs mt-2 text-gray-600">
-                                <span>Brand Partnership Active</span>
-                                <span className="flex items-center">
-                                  <DollarSign className="w-3 h-3 mr-1" />
-                                  £{Math.floor(outfit.totalValue * 0.05)} platform fee
-                                </span>
-                              </div>
+                              <Badge className="bg-green-500 text-white px-1 py-0.5 text-xs">
+                                {Math.floor(Math.random() * 13 + 7)}-16% commission
+                              </Badge>
                             </div>
                           </div>
                         </div>
