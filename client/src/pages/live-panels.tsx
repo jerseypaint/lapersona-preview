@@ -512,10 +512,9 @@ export default function LivePanels() {
                           </p>
                         </div>
                         <Button 
-                          variant="outline" 
                           size="sm"
                           onClick={() => handleWatchRecording(panel)}
-                          className="border-2 border-black text-black"
+                          className="bg-black text-white border-2 border-black"
                         >
                           <Play className="h-4 w-4 mr-2" />
                           Watch Recording
