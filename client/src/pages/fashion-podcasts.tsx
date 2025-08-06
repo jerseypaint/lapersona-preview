@@ -227,6 +227,8 @@ export default function FashionPodcasts() {
   const [showPlaylistModal, setShowPlaylistModal] = useState(false);
   const [showAnalyticsModal, setShowAnalyticsModal] = useState(false);
   const [showTranscript, setShowTranscript] = useState(false);
+  const [showSaveModal, setShowSaveModal] = useState(false);
+  const [selectedEpisodeToSave, setSelectedEpisodeToSave] = useState<PodcastEpisode | null>(null);
   const [listenHistory, setListenHistory] = useState<string[]>([]);
   const [subscriptions, setSubscriptions] = useState<string[]>([]);
   const [likedEpisodes, setLikedEpisodes] = useState<string[]>([]);
@@ -678,12 +680,8 @@ export default function FashionPodcasts() {
         toast({ title: likedEpisodes.includes(episodeId) ? "Removed from liked episodes" : "Added to liked episodes" });
         break;
       case 'save':
-        setSavedEpisodes(prev => 
-          prev.includes(episodeId) 
-            ? prev.filter(id => id !== episodeId)
-            : [...prev, episodeId]
-        );
-        toast({ title: savedEpisodes.includes(episodeId) ? "Removed from saved episodes" : "Saved to listen later" });
+        setSelectedEpisodeToSave(episode);
+        setShowSaveModal(true);
         break;
       case 'share':
         navigator.clipboard.writeText(`${window.location.origin}/podcast/${episodeId}`);
@@ -1494,6 +1492,353 @@ export default function FashionPodcasts() {
                           #{tag}
                         </Badge>
                       ))}
+                    </div>
+                  </div>
+                </div>
+              )}
+            </DialogContent>
+          </Dialog>
+
+          {/* Save Episode Modal */}
+          <Dialog open={showSaveModal} onOpenChange={setShowSaveModal}>
+            <DialogContent className="max-w-4xl max-h-[90vh] bg-white border-2 border-gray-200">
+              <DialogHeader>
+                <DialogTitle className="text-2xl font-bold text-black flex items-center">
+                  <Bookmark className="h-6 w-6 mr-3 text-black" />
+                  Save Episode to Collection
+                </DialogTitle>
+              </DialogHeader>
+
+              {selectedEpisodeToSave && (
+                <div className="space-y-6 p-6">
+                  {/* Episode Preview */}
+                  <div className="flex items-center space-x-4 p-4 bg-gray-50 rounded-lg border border-gray-200">
+                    <img 
+                      src={selectedEpisodeToSave.coverImage} 
+                      alt={selectedEpisodeToSave.title}
+                      className="w-16 h-16 rounded-lg object-cover"
+                    />
+                    <div className="flex-1">
+                      <h3 className="font-bold text-black text-lg line-clamp-1">{selectedEpisodeToSave.title}</h3>
+                      <p className="text-gray-600">{selectedEpisodeToSave.podcastName}</p>
+                      <div className="flex items-center space-x-4 mt-1">
+                        <span className="text-sm text-gray-500">{selectedEpisodeToSave.duration}</span>
+                        <Badge variant="outline" className="text-xs">
+                          {selectedEpisodeToSave.category}
+                        </Badge>
+                      </div>
+                    </div>
+                  </div>
+
+                  {/* Collection Management Tabs */}
+                  <Tabs defaultValue="collections" className="w-full">
+                    <TabsList className="grid w-full grid-cols-4 bg-gray-100 border border-gray-200">
+                      <TabsTrigger value="collections" className="text-black data-[state=active]:bg-black data-[state=active]:text-white">
+                        <Bookmark className="h-4 w-4 mr-2" />
+                        Collections
+                      </TabsTrigger>
+                      <TabsTrigger value="playlists" className="text-black data-[state=active]:bg-black data-[state=active]:text-white">
+                        <List className="h-4 w-4 mr-2" />
+                        Playlists
+                      </TabsTrigger>
+                      <TabsTrigger value="tags" className="text-black data-[state=active]:bg-black data-[state=active]:text-white">
+                        <Tag className="h-4 w-4 mr-2" />
+                        Tags
+                      </TabsTrigger>
+                      <TabsTrigger value="notes" className="text-black data-[state=active]:bg-black data-[state=active]:text-white">
+                        <Edit className="h-4 w-4 mr-2" />
+                        Notes
+                      </TabsTrigger>
+                    </TabsList>
+
+                    {/* Collections Tab */}
+                    <TabsContent value="collections" className="space-y-4">
+                      <div className="space-y-3">
+                        <div className="flex items-center justify-between">
+                          <h4 className="font-semibold text-black">My Collections</h4>
+                          <Button size="sm" variant="outline" className="border-black text-black">
+                            <Plus className="h-4 w-4 mr-2" />
+                            New Collection
+                          </Button>
+                        </div>
+
+                        <div className="grid grid-cols-2 gap-3">
+                          {[
+                            { id: 'listen-later', name: 'Listen Later', count: 24, icon: Clock, color: 'blue' },
+                            { id: 'favorites', name: 'Favorites', count: 18, icon: Heart, color: 'red' },
+                            { id: 'business-insights', name: 'Business Insights', count: 12, icon: TrendingUp, color: 'green' },
+                            { id: 'sustainability', name: 'Sustainability Focus', count: 8, icon: Globe, color: 'emerald' },
+                            { id: 'interviews', name: 'Best Interviews', count: 15, icon: Mic, color: 'purple' },
+                            { id: 'weekly-digest', name: 'Weekly Digest', count: 6, icon: Calendar, color: 'orange' }
+                          ].map((collection) => {
+                            const IconComponent = collection.icon;
+                            return (
+                              <div
+                                key={collection.id}
+                                className="p-3 border border-gray-200 rounded-lg cursor-pointer"
+                              >
+                                <div className="flex items-center justify-between">
+                                  <div className="flex items-center space-x-3">
+                                    <div className={`p-2 rounded-lg bg-${collection.color}-100`}>
+                                      <IconComponent className={`h-4 w-4 text-${collection.color}-600`} />
+                                    </div>
+                                    <div>
+                                      <p className="font-medium text-black text-sm">{collection.name}</p>
+                                      <p className="text-xs text-gray-500">{collection.count} episodes</p>
+                                    </div>
+                                  </div>
+                                  <input 
+                                    type="checkbox" 
+                                    className="w-4 h-4 rounded border-gray-300" 
+                                  />
+                                </div>
+                              </div>
+                            );
+                          })}
+                        </div>
+                      </div>
+                    </TabsContent>
+
+                    {/* Playlists Tab */}
+                    <TabsContent value="playlists" className="space-y-4">
+                      <div className="space-y-3">
+                        <div className="flex items-center justify-between">
+                          <h4 className="font-semibold text-black">Smart Playlists</h4>
+                          <Button size="sm" variant="outline" className="border-black text-black">
+                            <Plus className="h-4 w-4 mr-2" />
+                            Create Playlist
+                          </Button>
+                        </div>
+
+                        <div className="space-y-2">
+                          {[
+                            { name: 'Morning Motivation', episodes: 12, duration: '2h 34m', auto: true },
+                            { name: 'Fashion Week Special', episodes: 8, duration: '3h 45m', auto: false },
+                            { name: 'Sustainability Series', episodes: 15, duration: '4h 12m', auto: true },
+                            { name: 'Designer Interviews', episodes: 20, duration: '6h 28m', auto: false }
+                          ].map((playlist, index) => (
+                            <div
+                              key={index}
+                              className="flex items-center justify-between p-3 border border-gray-200 rounded-lg"
+                            >
+                              <div className="flex items-center space-x-3">
+                                <div className="p-2 bg-purple-100 rounded-lg">
+                                  <List className="h-4 w-4 text-purple-600" />
+                                </div>
+                                <div>
+                                  <div className="flex items-center space-x-2">
+                                    <p className="font-medium text-black text-sm">{playlist.name}</p>
+                                    {playlist.auto && (
+                                      <Badge variant="outline" className="text-xs border-blue-200 text-blue-600">
+                                        Auto
+                                      </Badge>
+                                    )}
+                                  </div>
+                                  <p className="text-xs text-gray-500">{playlist.episodes} episodes • {playlist.duration}</p>
+                                </div>
+                              </div>
+                              <input 
+                                type="checkbox" 
+                                className="w-4 h-4 rounded border-gray-300" 
+                              />
+                            </div>
+                          ))}
+                        </div>
+                      </div>
+                    </TabsContent>
+
+                    {/* Tags Tab */}
+                    <TabsContent value="tags" className="space-y-4">
+                      <div className="space-y-3">
+                        <h4 className="font-semibold text-black">Add Tags</h4>
+                        
+                        <div className="space-y-3">
+                          <Input
+                            placeholder="Add custom tags (comma separated)"
+                            className="border-black text-black"
+                          />
+                          
+                          <div className="space-y-2">
+                            <p className="text-sm text-gray-600">Suggested Tags:</p>
+                            <div className="flex flex-wrap gap-2">
+                              {['business-strategy', 'sustainability', 'fashion-week', 'designer-profile', 'trend-analysis', 'innovation', 'luxury-fashion', 'retail-insights'].map((tag) => (
+                                <Button
+                                  key={tag}
+                                  variant="outline"
+                                  size="sm"
+                                  className="text-xs border-gray-300"
+                                >
+                                  <Hash className="h-3 w-3 mr-1" />
+                                  {tag}
+                                </Button>
+                              ))}
+                            </div>
+                          </div>
+
+                          <div className="space-y-2">
+                            <p className="text-sm text-gray-600">Popular Tags:</p>
+                            <div className="flex flex-wrap gap-2">
+                              {[
+                                { tag: 'must-listen', count: 156 },
+                                { tag: 'expert-interview', count: 89 },
+                                { tag: 'industry-insights', count: 234 },
+                                { tag: 'fashion-history', count: 67 },
+                                { tag: 'sustainable-fashion', count: 145 }
+                              ].map((item) => (
+                                <Button
+                                  key={item.tag}
+                                  variant="outline"
+                                  size="sm"
+                                  className="text-xs border-gray-300"
+                                >
+                                  <Hash className="h-3 w-3 mr-1" />
+                                  {item.tag}
+                                  <Badge variant="secondary" className="ml-2 text-xs">
+                                    {item.count}
+                                  </Badge>
+                                </Button>
+                              ))}
+                            </div>
+                          </div>
+                        </div>
+                      </div>
+                    </TabsContent>
+
+                    {/* Notes Tab */}
+                    <TabsContent value="notes" className="space-y-4">
+                      <div className="space-y-3">
+                        <h4 className="font-semibold text-black">Personal Notes</h4>
+                        
+                        <div className="space-y-4">
+                          <div>
+                            <Label htmlFor="episode-notes" className="text-sm text-black">Episode Notes</Label>
+                            <textarea
+                              id="episode-notes"
+                              placeholder="Add your thoughts, key takeaways, or reminders about this episode..."
+                              className="w-full h-24 p-3 border border-gray-300 rounded-lg resize-none text-black"
+                            />
+                          </div>
+
+                          <div>
+                            <Label htmlFor="timestamp-notes" className="text-sm text-black">Timestamp Notes</Label>
+                            <div className="space-y-2">
+                              <div className="flex items-center space-x-2">
+                                <Input
+                                  placeholder="Timestamp (e.g., 12:34)"
+                                  className="w-24 border-black text-black"
+                                />
+                                <Input
+                                  placeholder="Note for this timestamp..."
+                                  className="flex-1 border-black text-black"
+                                />
+                                <Button size="sm" variant="outline" className="border-black text-black">
+                                  <Plus className="h-4 w-4" />
+                                </Button>
+                              </div>
+                            </div>
+                          </div>
+
+                          <div>
+                            <Label className="text-sm text-black">Rating & Review</Label>
+                            <div className="flex items-center space-x-4 mt-2">
+                              <div className="flex items-center space-x-1">
+                                {[1, 2, 3, 4, 5].map((star) => (
+                                  <Star
+                                    key={star}
+                                    className="h-5 w-5 cursor-pointer hover:text-yellow-500 text-gray-300"
+                                  />
+                                ))}
+                              </div>
+                              <span className="text-sm text-gray-500">Rate this episode</span>
+                            </div>
+                          </div>
+                        </div>
+                      </div>
+                    </TabsContent>
+                  </Tabs>
+
+                  {/* Save Options */}
+                  <div className="border-t border-gray-200 pt-4 space-y-4">
+                    <div className="space-y-3">
+                      <h4 className="font-semibold text-black">Save Options</h4>
+                      
+                      <div className="grid grid-cols-2 gap-4">
+                        <div className="space-y-2">
+                          <div className="flex items-center space-x-2">
+                            <input
+                              type="checkbox"
+                              id="auto-download"
+                              className="w-4 h-4 rounded border-gray-300"
+                            />
+                            <Label htmlFor="auto-download" className="text-sm text-black">Auto-download for offline listening</Label>
+                          </div>
+                          <div className="flex items-center space-x-2">
+                            <input
+                              type="checkbox"
+                              id="notifications"
+                              className="w-4 h-4 rounded border-gray-300"
+                            />
+                            <Label htmlFor="notifications" className="text-sm text-black">Notify when similar episodes are released</Label>
+                          </div>
+                        </div>
+                        
+                        <div className="space-y-2">
+                          <div className="flex items-center space-x-2">
+                            <input
+                              type="checkbox"
+                              id="transcript"
+                              className="w-4 h-4 rounded border-gray-300"
+                            />
+                            <Label htmlFor="transcript" className="text-sm text-black">Save transcript for searchability</Label>
+                          </div>
+                          <div className="flex items-center space-x-2">
+                            <input
+                              type="checkbox"
+                              id="share-publicly"
+                              className="w-4 h-4 rounded border-gray-300"
+                            />
+                            <Label htmlFor="share-publicly" className="text-sm text-black">Add to public saved episodes</Label>
+                          </div>
+                        </div>
+                      </div>
+                    </div>
+
+                    {/* Action Buttons */}
+                    <div className="flex items-center justify-between pt-4">
+                      <div className="flex items-center space-x-2">
+                        <Button
+                          variant="outline"
+                          onClick={() => setShowSaveModal(false)}
+                          className="border-gray-300 text-gray-600"
+                        >
+                          Cancel
+                        </Button>
+                        <Button
+                          variant="outline"
+                          className="border-black text-black"
+                        >
+                          <Clock className="h-4 w-4 mr-2" />
+                          Quick Save to Listen Later
+                        </Button>
+                      </div>
+                      
+                      <Button
+                        onClick={() => {
+                          if (selectedEpisodeToSave) {
+                            setSavedEpisodes(prev => [...prev, selectedEpisodeToSave.id]);
+                            toast({
+                              title: "Episode Saved Successfully",
+                              description: `"${selectedEpisodeToSave.title}" has been saved to your collections with all selected options.`,
+                            });
+                            setShowSaveModal(false);
+                            setSelectedEpisodeToSave(null);
+                          }
+                        }}
+                        className="bg-black text-white"
+                      >
+                        <Bookmark className="h-4 w-4 mr-2" />
+                        Save Episode
+                      </Button>
                     </div>
                   </div>
                 </div>
