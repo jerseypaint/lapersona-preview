@@ -137,11 +137,23 @@ export default function LivePanels() {
     title: '',
     description: '',
     scheduledDate: '',
+    scheduledTime: '',
     duration: 60,
     category: '',
     isPublic: true,
     maxParticipants: 100,
-    tags: ''
+    tags: '',
+    speakers: '',
+    agenda: '',
+    requirements: '',
+    recordingEnabled: true,
+    moderationEnabled: true,
+    chatEnabled: true,
+    qaEnabled: true,
+    handRaiseEnabled: true,
+    waitingRoomEnabled: false,
+    accessCode: '',
+    timezone: 'EST'
   });
 
   const formatDate = (dateString: string) => {
@@ -165,19 +177,41 @@ export default function LivePanels() {
   };
 
   const handleCreatePanel = () => {
+    // Validation
+    if (!newPanel.title || !newPanel.description || !newPanel.scheduledDate || !newPanel.scheduledTime || !newPanel.category) {
+      alert('Please fill in all required fields');
+      return;
+    }
+    
     // In a real app, this would submit to the backend
     console.log('Creating panel:', newPanel);
     setShowCreateModal(false);
+    
+    // Show success message
+    alert('Panel created successfully! You will receive a confirmation email with panel details.');
+    
     // Reset form
     setNewPanel({
       title: '',
       description: '',
       scheduledDate: '',
+      scheduledTime: '',
       duration: 60,
       category: '',
       isPublic: true,
       maxParticipants: 100,
-      tags: ''
+      tags: '',
+      speakers: '',
+      agenda: '',
+      requirements: '',
+      recordingEnabled: true,
+      moderationEnabled: true,
+      chatEnabled: true,
+      qaEnabled: true,
+      handRaiseEnabled: true,
+      waitingRoomEnabled: false,
+      accessCode: '',
+      timezone: 'EST'
     });
   };
 
@@ -1286,124 +1320,327 @@ export default function LivePanels() {
       </Dialog>
 
       {/* Create Panel Modal */}
-      {showCreateModal && (
-        <div className="fixed inset-0 bg-black/50 flex items-center justify-center p-4 z-50">
-          <Card className="w-full max-w-2xl max-h-[90vh] overflow-y-auto">
-            <CardHeader>
-              <CardTitle>Create New Live Panel</CardTitle>
-            </CardHeader>
-            <CardContent className="space-y-4">
-              <div>
-                <Label htmlFor="title">Panel Title</Label>
-                <Input
-                  id="title"
-                  value={newPanel.title}
-                  onChange={(e) => setNewPanel({ ...newPanel, title: e.target.value })}
-                  placeholder="Enter panel title..."
-                />
-              </div>
-
-              <div>
-                <Label htmlFor="description">Description</Label>
-                <Textarea
-                  id="description"
-                  value={newPanel.description}
-                  onChange={(e) => setNewPanel({ ...newPanel, description: e.target.value })}
-                  placeholder="Describe your panel..."
-                  rows={3}
-                />
-              </div>
-
-              <div className="grid grid-cols-2 gap-4">
+      <Dialog open={showCreateModal} onOpenChange={setShowCreateModal}>
+        <DialogContent className="max-w-6xl max-h-[90vh] bg-white border-2 border-black p-0 overflow-y-auto">
+          <DialogHeader className="p-6 border-b border-black">
+            <DialogTitle className="text-2xl font-bold text-black flex items-center">
+              <Plus className="h-6 w-6 mr-3" />
+              Create New Live Panel
+            </DialogTitle>
+          </DialogHeader>
+          
+          <div className="p-6 space-y-8">
+            {/* Basic Information Section */}
+            <Card className="border-2 border-black">
+              <CardHeader>
+                <CardTitle className="text-black flex items-center">
+                  <Video className="h-5 w-5 mr-2" />
+                  Basic Information
+                </CardTitle>
+              </CardHeader>
+              <CardContent className="space-y-4">
                 <div>
-                  <Label htmlFor="category">Category</Label>
-                  <select
-                    id="category"
-                    value={newPanel.category}
-                    onChange={(e) => setNewPanel({ ...newPanel, category: e.target.value })}
-                    className="w-full px-3 py-2 border border-gray-200 dark:border-gray-700 rounded-lg bg-white dark:bg-gray-800 text-gray-900 dark:text-white focus:border-black dark:focus:border-white outline-none transition-colors"
-                  >
-                    <option value="">Select category</option>
-                    <option value="Sustainability">Sustainability</option>
-                    <option value="Technology">Technology</option>
-                    <option value="Design">Design</option>
-                    <option value="Business">Business</option>
-                    <option value="Trends">Trends</option>
-                  </select>
-                </div>
-                <div>
-                  <Label htmlFor="duration">Duration (minutes)</Label>
+                  <Label className="text-black font-medium">Panel Title *</Label>
                   <Input
-                    id="duration"
-                    type="number"
-                    value={newPanel.duration}
-                    onChange={(e) => setNewPanel({ ...newPanel, duration: parseInt(e.target.value) })}
-                    min="15"
-                    max="180"
+                    value={newPanel.title}
+                    onChange={(e) => setNewPanel({ ...newPanel, title: e.target.value })}
+                    placeholder="Enter an engaging panel title..."
+                    className="border-2 border-gray-300 text-black"
                   />
                 </div>
-              </div>
 
-              <div className="grid grid-cols-2 gap-4">
                 <div>
-                  <Label htmlFor="scheduledDate">Scheduled Date & Time</Label>
-                  <Input
-                    id="scheduledDate"
-                    type="datetime-local"
-                    value={newPanel.scheduledDate}
-                    onChange={(e) => setNewPanel({ ...newPanel, scheduledDate: e.target.value })}
+                  <Label className="text-black font-medium">Description *</Label>
+                  <Textarea
+                    value={newPanel.description}
+                    onChange={(e) => setNewPanel({ ...newPanel, description: e.target.value })}
+                    placeholder="Provide a detailed description of your panel, topics to be covered, and what attendees can expect..."
+                    rows={4}
+                    className="border-2 border-gray-300 text-black"
                   />
                 </div>
+
+                <div className="grid grid-cols-3 gap-4">
+                  <div>
+                    <Label className="text-black font-medium">Category *</Label>
+                    <select
+                      value={newPanel.category}
+                      onChange={(e) => setNewPanel({ ...newPanel, category: e.target.value })}
+                      className="w-full px-3 py-2 border-2 border-gray-300 rounded-lg bg-white text-black"
+                    >
+                      <option value="">Select category</option>
+                      <option value="Sustainability">Sustainability</option>
+                      <option value="Technology">Technology</option>
+                      <option value="Design">Design</option>
+                      <option value="Business">Business</option>
+                      <option value="Trends">Trends</option>
+                      <option value="Fashion Week">Fashion Week</option>
+                      <option value="Industry">Industry</option>
+                      <option value="Innovation">Innovation</option>
+                    </select>
+                  </div>
+                  <div>
+                    <Label className="text-black font-medium">Duration (minutes)</Label>
+                    <Input
+                      type="number"
+                      value={newPanel.duration}
+                      onChange={(e) => setNewPanel({ ...newPanel, duration: parseInt(e.target.value) })}
+                      min="15"
+                      max="240"
+                      className="border-2 border-gray-300 text-black"
+                    />
+                  </div>
+                  <div>
+                    <Label className="text-black font-medium">Max Participants</Label>
+                    <Input
+                      type="number"
+                      value={newPanel.maxParticipants}
+                      onChange={(e) => setNewPanel({ ...newPanel, maxParticipants: parseInt(e.target.value) })}
+                      min="10"
+                      max="2000"
+                      className="border-2 border-gray-300 text-black"
+                    />
+                  </div>
+                </div>
+
                 <div>
-                  <Label htmlFor="maxParticipants">Max Participants</Label>
+                  <Label className="text-black font-medium">Tags (comma-separated)</Label>
                   <Input
-                    id="maxParticipants"
-                    type="number"
-                    value={newPanel.maxParticipants}
-                    onChange={(e) => setNewPanel({ ...newPanel, maxParticipants: parseInt(e.target.value) })}
-                    min="10"
-                    max="1000"
+                    value={newPanel.tags}
+                    onChange={(e) => setNewPanel({ ...newPanel, tags: e.target.value })}
+                    placeholder="sustainability, innovation, trends, fashion week..."
+                    className="border-2 border-gray-300 text-black"
                   />
                 </div>
-              </div>
+              </CardContent>
+            </Card>
 
-              <div>
-                <Label htmlFor="tags">Tags (comma-separated)</Label>
-                <Input
-                  id="tags"
-                  value={newPanel.tags}
-                  onChange={(e) => setNewPanel({ ...newPanel, tags: e.target.value })}
-                  placeholder="sustainability, innovation, trends..."
-                />
-              </div>
+            {/* Scheduling Section */}
+            <Card className="border-2 border-black">
+              <CardHeader>
+                <CardTitle className="text-black flex items-center">
+                  <Calendar className="h-5 w-5 mr-2" />
+                  Scheduling & Timing
+                </CardTitle>
+              </CardHeader>
+              <CardContent className="space-y-4">
+                <div className="grid grid-cols-3 gap-4">
+                  <div>
+                    <Label className="text-black font-medium">Scheduled Date *</Label>
+                    <Input
+                      type="date"
+                      value={newPanel.scheduledDate}
+                      onChange={(e) => setNewPanel({ ...newPanel, scheduledDate: e.target.value })}
+                      className="border-2 border-gray-300 text-black"
+                    />
+                  </div>
+                  <div>
+                    <Label className="text-black font-medium">Scheduled Time *</Label>
+                    <Input
+                      type="time"
+                      value={newPanel.scheduledTime}
+                      onChange={(e) => setNewPanel({ ...newPanel, scheduledTime: e.target.value })}
+                      className="border-2 border-gray-300 text-black"
+                    />
+                  </div>
+                  <div>
+                    <Label className="text-black font-medium">Timezone</Label>
+                    <select
+                      value={newPanel.timezone}
+                      onChange={(e) => setNewPanel({ ...newPanel, timezone: e.target.value })}
+                      className="w-full px-3 py-2 border-2 border-gray-300 rounded-lg bg-white text-black"
+                    >
+                      <option value="EST">Eastern Time (EST)</option>
+                      <option value="PST">Pacific Time (PST)</option>
+                      <option value="CST">Central Time (CST)</option>
+                      <option value="MST">Mountain Time (MST)</option>
+                      <option value="UTC">UTC</option>
+                    </select>
+                  </div>
+                </div>
+              </CardContent>
+            </Card>
 
-              <div className="flex items-center gap-2">
-                <input
-                  type="checkbox"
-                  id="isPublic"
-                  checked={newPanel.isPublic}
-                  onChange={(e) => setNewPanel({ ...newPanel, isPublic: e.target.checked })}
-                  className="rounded"
-                />
-                <Label htmlFor="isPublic">Make this panel public</Label>
-              </div>
+            {/* Speakers & Content Section */}
+            <Card className="border-2 border-black">
+              <CardHeader>
+                <CardTitle className="text-black flex items-center">
+                  <Users className="h-5 w-5 mr-2" />
+                  Speakers & Content
+                </CardTitle>
+              </CardHeader>
+              <CardContent className="space-y-4">
+                <div>
+                  <Label className="text-black font-medium">Featured Speakers</Label>
+                  <Input
+                    value={newPanel.speakers}
+                    onChange={(e) => setNewPanel({ ...newPanel, speakers: e.target.value })}
+                    placeholder="Speaker names, titles, and credentials (comma-separated)..."
+                    className="border-2 border-gray-300 text-black"
+                  />
+                </div>
 
-              <div className="flex gap-4 pt-4">
-                <Button onClick={handleCreatePanel} className="flex-1">
-                  Create Panel
-                </Button>
+                <div>
+                  <Label className="text-black font-medium">Panel Agenda</Label>
+                  <Textarea
+                    value={newPanel.agenda}
+                    onChange={(e) => setNewPanel({ ...newPanel, agenda: e.target.value })}
+                    placeholder="Outline the key topics, discussion points, and timeline for your panel..."
+                    rows={4}
+                    className="border-2 border-gray-300 text-black"
+                  />
+                </div>
+
+                <div>
+                  <Label className="text-black font-medium">Technical Requirements</Label>
+                  <Textarea
+                    value={newPanel.requirements}
+                    onChange={(e) => setNewPanel({ ...newPanel, requirements: e.target.value })}
+                    placeholder="List any special equipment, software, or technical setup needed..."
+                    rows={3}
+                    className="border-2 border-gray-300 text-black"
+                  />
+                </div>
+              </CardContent>
+            </Card>
+
+            {/* Panel Settings Section */}
+            <Card className="border-2 border-black">
+              <CardHeader>
+                <CardTitle className="text-black flex items-center">
+                  <Settings className="h-5 w-5 mr-2" />
+                  Panel Settings & Permissions
+                </CardTitle>
+              </CardHeader>
+              <CardContent className="space-y-6">
+                {/* Visibility Settings */}
+                <div>
+                  <h4 className="font-medium text-black mb-3">Visibility & Access</h4>
+                  <div className="grid grid-cols-2 gap-4">
+                    <div className="flex items-center space-x-3">
+                      <input
+                        type="checkbox"
+                        id="isPublic"
+                        checked={newPanel.isPublic}
+                        onChange={(e) => setNewPanel({ ...newPanel, isPublic: e.target.checked })}
+                        className="w-4 h-4 rounded border-2 border-gray-300"
+                      />
+                      <Label htmlFor="isPublic" className="text-black">Public Panel</Label>
+                    </div>
+                    <div className="flex items-center space-x-3">
+                      <input
+                        type="checkbox"
+                        id="waitingRoom"
+                        checked={newPanel.waitingRoomEnabled}
+                        onChange={(e) => setNewPanel({ ...newPanel, waitingRoomEnabled: e.target.checked })}
+                        className="w-4 h-4 rounded border-2 border-gray-300"
+                      />
+                      <Label htmlFor="waitingRoom" className="text-black">Enable Waiting Room</Label>
+                    </div>
+                  </div>
+                  
+                  <div className="mt-3">
+                    <Label className="text-black font-medium">Access Code (Optional)</Label>
+                    <Input
+                      value={newPanel.accessCode}
+                      onChange={(e) => setNewPanel({ ...newPanel, accessCode: e.target.value })}
+                      placeholder="Enter access code for private panels..."
+                      className="border-2 border-gray-300 text-black"
+                    />
+                  </div>
+                </div>
+
+                {/* Interactive Features */}
+                <div>
+                  <h4 className="font-medium text-black mb-3">Interactive Features</h4>
+                  <div className="grid grid-cols-3 gap-4">
+                    <div className="flex items-center space-x-3">
+                      <input
+                        type="checkbox"
+                        id="chatEnabled"
+                        checked={newPanel.chatEnabled}
+                        onChange={(e) => setNewPanel({ ...newPanel, chatEnabled: e.target.checked })}
+                        className="w-4 h-4 rounded border-2 border-gray-300"
+                      />
+                      <Label htmlFor="chatEnabled" className="text-black">Live Chat</Label>
+                    </div>
+                    <div className="flex items-center space-x-3">
+                      <input
+                        type="checkbox"
+                        id="qaEnabled"
+                        checked={newPanel.qaEnabled}
+                        onChange={(e) => setNewPanel({ ...newPanel, qaEnabled: e.target.checked })}
+                        className="w-4 h-4 rounded border-2 border-gray-300"
+                      />
+                      <Label htmlFor="qaEnabled" className="text-black">Q&A Session</Label>
+                    </div>
+                    <div className="flex items-center space-x-3">
+                      <input
+                        type="checkbox"
+                        id="handRaise"
+                        checked={newPanel.handRaiseEnabled}
+                        onChange={(e) => setNewPanel({ ...newPanel, handRaiseEnabled: e.target.checked })}
+                        className="w-4 h-4 rounded border-2 border-gray-300"
+                      />
+                      <Label htmlFor="handRaise" className="text-black">Hand Raising</Label>
+                    </div>
+                  </div>
+                </div>
+
+                {/* Recording & Moderation */}
+                <div>
+                  <h4 className="font-medium text-black mb-3">Recording & Moderation</h4>
+                  <div className="grid grid-cols-2 gap-4">
+                    <div className="flex items-center space-x-3">
+                      <input
+                        type="checkbox"
+                        id="recording"
+                        checked={newPanel.recordingEnabled}
+                        onChange={(e) => setNewPanel({ ...newPanel, recordingEnabled: e.target.checked })}
+                        className="w-4 h-4 rounded border-2 border-gray-300"
+                      />
+                      <Label htmlFor="recording" className="text-black">Enable Recording</Label>
+                    </div>
+                    <div className="flex items-center space-x-3">
+                      <input
+                        type="checkbox"
+                        id="moderation"
+                        checked={newPanel.moderationEnabled}
+                        onChange={(e) => setNewPanel({ ...newPanel, moderationEnabled: e.target.checked })}
+                        className="w-4 h-4 rounded border-2 border-gray-300"
+                      />
+                      <Label htmlFor="moderation" className="text-black">Enable Moderation</Label>
+                    </div>
+                  </div>
+                </div>
+              </CardContent>
+            </Card>
+
+            {/* Action Buttons */}
+            <div className="flex items-center justify-between pt-6 border-t border-black">
+              <div className="text-sm text-gray-600">
+                * Required fields must be completed
+              </div>
+              <div className="flex gap-4">
                 <Button 
                   variant="outline" 
                   onClick={() => setShowCreateModal(false)}
-                  className="flex-1"
+                  className="px-8 border-2 border-black text-black"
                 >
                   Cancel
                 </Button>
+                <Button 
+                  onClick={handleCreatePanel} 
+                  className="px-8 bg-black text-white"
+                >
+                  <Plus className="h-4 w-4 mr-2" />
+                  Create Panel
+                </Button>
               </div>
-            </CardContent>
-          </Card>
-        </div>
-      )}
+            </div>
+          </div>
+        </DialogContent>
+      </Dialog>
     </div>
   );
 }
