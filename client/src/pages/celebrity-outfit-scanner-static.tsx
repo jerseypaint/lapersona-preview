@@ -132,6 +132,8 @@ export default function INeedIt() {
   const [similarityActiveTab, setSimilarityActiveTab] = useState('matching');
   const [showAutoRefreshModal, setShowAutoRefreshModal] = useState(false);
   const [autoRefreshActiveTab, setAutoRefreshActiveTab] = useState('settings');
+  const [showEarningsModal, setShowEarningsModal] = useState(false);
+  const [earningsActiveTab, setEarningsActiveTab] = useState('overview');
 
   const { data: outfits, isLoading } = useQuery({
     queryKey: ['/api/celebrity-outfits/search'],
@@ -1168,7 +1170,10 @@ export default function INeedIt() {
                 </div>
               </div>
               <div className="mt-2">
-                <Button className="w-full bg-green-500 text-white hover:bg-green-600 py-1 text-xs rounded-none">
+                <Button 
+                  className="w-full bg-green-500 text-white py-1 text-xs rounded-none"
+                  onClick={() => setShowEarningsModal(true)}
+                >
                   Start Earning Today
                 </Button>
               </div>
@@ -4851,6 +4856,930 @@ export default function INeedIt() {
                             <Button className="bg-white text-black border border-gray-300 px-4 py-2">
                               <Download className="w-4 h-4 mr-2" />
                               Generate Report
+                            </Button>
+                          </div>
+                        </div>
+                      </div>
+                    </div>
+                  )}
+                </div>
+              </div>
+            </div>
+          </div>
+        )}
+
+        {/* Comprehensive Earnings & Monetization Platform Modal */}
+        {showEarningsModal && (
+          <div className="fixed inset-0 z-50 bg-black/50 flex items-center justify-center p-4">
+            <div className="bg-white max-w-6xl w-full max-h-[90vh] overflow-y-auto border border-gray-300">
+              <div className="border-b border-gray-200 p-6">
+                <div className="flex items-center justify-between">
+                  <div className="flex items-center space-x-4">
+                    <div className="w-12 h-12 bg-green-500 flex items-center justify-center">
+                      <DollarSign className="w-6 h-6 text-white" />
+                    </div>
+                    <div>
+                      <h2 className="text-2xl font-black tracking-tighter text-black">Fashion Earnings Platform</h2>
+                      <p className="text-sm text-gray-600">Start monetizing celebrity outfits with AI-powered affiliate marketing</p>
+                    </div>
+                  </div>
+                  <button 
+                    onClick={() => setShowEarningsModal(false)}
+                    className="text-gray-500 p-2"
+                  >
+                    ×
+                  </button>
+                </div>
+              </div>
+
+              <div className="flex">
+                {/* Navigation Tabs */}
+                <div className="w-64 border-r border-gray-200 bg-gray-50">
+                  <div className="p-4 space-y-2">
+                    <button
+                      onClick={() => setEarningsActiveTab('overview')}
+                      className={`w-full text-left px-3 py-2 text-sm border border-gray-300 ${
+                        earningsActiveTab === 'overview' ? 'bg-black text-white' : 'bg-white text-black'
+                      }`}
+                    >
+                      <BarChart3 className="w-4 h-4 inline mr-2" />
+                      Earnings Overview
+                    </button>
+                    <button
+                      onClick={() => setEarningsActiveTab('commission')}
+                      className={`w-full text-left px-3 py-2 text-sm border border-gray-300 ${
+                        earningsActiveTab === 'commission' ? 'bg-black text-white' : 'bg-white text-black'
+                      }`}
+                    >
+                      <TrendingUp className="w-4 h-4 inline mr-2" />
+                      Commission Rates
+                    </button>
+                    <button
+                      onClick={() => setEarningsActiveTab('tracking')}
+                      className={`w-full text-left px-3 py-2 text-sm border border-gray-300 ${
+                        earningsActiveTab === 'tracking' ? 'bg-black text-white' : 'bg-white text-black'
+                      }`}
+                    >
+                      <Target className="w-4 h-4 inline mr-2" />
+                      Performance Tracking
+                    </button>
+                    <button
+                      onClick={() => setEarningsActiveTab('tools')}
+                      className={`w-full text-left px-3 py-2 text-sm border border-gray-300 ${
+                        earningsActiveTab === 'tools' ? 'bg-black text-white' : 'bg-white text-black'
+                      }`}
+                    >
+                      <Cpu className="w-4 h-4 inline mr-2" />
+                      AI Monetization Tools
+                    </button>
+                    <button
+                      onClick={() => setEarningsActiveTab('analytics')}
+                      className={`w-full text-left px-3 py-2 text-sm border border-gray-300 ${
+                        earningsActiveTab === 'analytics' ? 'bg-black text-white' : 'bg-white text-black'
+                      }`}
+                    >
+                      <Brain className="w-4 h-4 inline mr-2" />
+                      Revenue Analytics
+                    </button>
+                    <button
+                      onClick={() => setEarningsActiveTab('setup')}
+                      className={`w-full text-left px-3 py-2 text-sm border border-gray-300 ${
+                        earningsActiveTab === 'setup' ? 'bg-black text-white' : 'bg-white text-black'
+                      }`}
+                    >
+                      <Settings className="w-4 h-4 inline mr-2" />
+                      Account Setup
+                    </button>
+                  </div>
+                </div>
+
+                {/* Main Content */}
+                <div className="flex-1 p-6">
+                  {earningsActiveTab === 'overview' && (
+                    <div className="space-y-6">
+                      <div className="border border-gray-300 p-6">
+                        <h3 className="text-xl font-medium text-black mb-4">Earnings Dashboard</h3>
+                        <p className="text-gray-700 mb-6 leading-relaxed">
+                          Monitor your celebrity outfit affiliate earnings in real-time with comprehensive analytics and performance metrics.
+                        </p>
+                        
+                        <div className="grid grid-cols-4 gap-4 mb-6">
+                          <div className="bg-green-50 border border-green-200 p-4 text-center">
+                            <div className="text-2xl font-black text-green-600">£2,847</div>
+                            <div className="text-sm text-gray-600">Today's Earnings</div>
+                            <div className="text-xs text-green-600 mt-1">+18% vs yesterday</div>
+                          </div>
+                          <div className="bg-blue-50 border border-blue-200 p-4 text-center">
+                            <div className="text-2xl font-black text-blue-600">£14,392</div>
+                            <div className="text-sm text-gray-600">This Month</div>
+                            <div className="text-xs text-blue-600 mt-1">+47% vs last month</div>
+                          </div>
+                          <div className="bg-purple-50 border border-purple-200 p-4 text-center">
+                            <div className="text-2xl font-black text-purple-600">16.4%</div>
+                            <div className="text-sm text-gray-600">Avg Commission</div>
+                            <div className="text-xs text-purple-600 mt-1">Premium rate</div>
+                          </div>
+                          <div className="bg-orange-50 border border-orange-200 p-4 text-center">
+                            <div className="text-2xl font-black text-orange-600">847</div>
+                            <div className="text-sm text-gray-600">Successful Conversions</div>
+                            <div className="text-xs text-orange-600 mt-1">94.7% conversion rate</div>
+                          </div>
+                        </div>
+
+                        <div className="border border-gray-200 p-4 mb-6">
+                          <h4 className="font-medium text-black mb-3">Live Earnings Stream</h4>
+                          <div className="space-y-3 max-h-48 overflow-y-auto">
+                            {[
+                              { celebrity: 'Kim Kardashian', item: 'Hermès Kelly Bag', amount: '£847', commission: '18%', time: '2 min ago' },
+                              { celebrity: 'Kylie Jenner', item: 'Bottega Veneta Shoes', amount: '£432', commission: '16%', time: '5 min ago' },
+                              { celebrity: 'Ariana Grande', item: 'Chanel Jacket', amount: '£1,247', commission: '14%', time: '8 min ago' },
+                              { celebrity: 'Taylor Swift', item: 'Dior Handbag', amount: '£623', commission: '17%', time: '12 min ago' },
+                              { celebrity: 'Zendaya', item: 'Versace Dress', amount: '£892', commission: '19%', time: '15 min ago' }
+                            ].map((earning, index) => (
+                              <div key={index} className="flex items-center justify-between p-3 bg-gray-50 border border-gray-200">
+                                <div className="flex-1">
+                                  <div className="font-medium text-black">{earning.celebrity}</div>
+                                  <div className="text-sm text-gray-600">{earning.item}</div>
+                                </div>
+                                <div className="text-right">
+                                  <div className="font-medium text-green-600">{earning.amount}</div>
+                                  <div className="text-xs text-gray-500">{earning.commission} • {earning.time}</div>
+                                </div>
+                              </div>
+                            ))}
+                          </div>
+                        </div>
+
+                        <div className="grid grid-cols-2 gap-6">
+                          <div className="border border-gray-200 p-4">
+                            <h4 className="font-medium text-black mb-3">Top Performing Categories</h4>
+                            <div className="space-y-2">
+                              {[
+                                { category: 'Luxury Handbags', percentage: '34%', amount: '£4,847' },
+                                { category: 'Designer Shoes', percentage: '26%', amount: '£3,729' },
+                                { category: 'Evening Wear', percentage: '22%', amount: '£3,156' },
+                                { category: 'Accessories', percentage: '18%', amount: '£2,583' }
+                              ].map((cat, index) => (
+                                <div key={index} className="flex items-center justify-between">
+                                  <span className="text-black text-sm">{cat.category}</span>
+                                  <div className="text-right">
+                                    <div className="text-sm font-medium text-black">{cat.amount}</div>
+                                    <div className="text-xs text-gray-500">{cat.percentage}</div>
+                                  </div>
+                                </div>
+                              ))}
+                            </div>
+                          </div>
+
+                          <div className="border border-gray-200 p-4">
+                            <h4 className="font-medium text-black mb-3">Payment Schedule</h4>
+                            <div className="space-y-3">
+                              <div className="flex items-center justify-between p-2 bg-green-50 border border-green-200">
+                                <span className="text-black text-sm">Next Payment</span>
+                                <div className="text-right">
+                                  <div className="text-sm font-medium text-green-600">£8,947</div>
+                                  <div className="text-xs text-gray-500">Tomorrow</div>
+                                </div>
+                              </div>
+                              <div className="flex items-center justify-between">
+                                <span className="text-gray-600 text-sm">Pending</span>
+                                <span className="text-black text-sm">£2,847</span>
+                              </div>
+                              <div className="flex items-center justify-between">
+                                <span className="text-gray-600 text-sm">Processing</span>
+                                <span className="text-black text-sm">£1,423</span>
+                              </div>
+                              <div className="flex items-center justify-between">
+                                <span className="text-gray-600 text-sm">Total Lifetime</span>
+                                <span className="text-black text-sm font-medium">£147,392</span>
+                              </div>
+                            </div>
+                          </div>
+                        </div>
+                      </div>
+                    </div>
+                  )}
+
+                  {earningsActiveTab === 'commission' && (
+                    <div className="space-y-6">
+                      <div className="border border-gray-300 p-6">
+                        <h3 className="text-xl font-medium text-black mb-4">Commission Rate Structure</h3>
+                        <p className="text-gray-700 mb-6 leading-relaxed">
+                          Maximize your earnings with our tiered commission system. Higher performance unlocks premium rates across luxury brands.
+                        </p>
+                        
+                        <div className="grid grid-cols-3 gap-4 mb-6">
+                          <div className="border border-gray-300 p-4 text-center">
+                            <div className="bg-gray-100 p-3 mb-3">
+                              <Star className="w-8 h-8 text-gray-600 mx-auto" />
+                            </div>
+                            <h4 className="font-medium text-black mb-2">Starter</h4>
+                            <div className="text-2xl font-black text-black mb-2">8-12%</div>
+                            <div className="text-sm text-gray-600 mb-4">Standard brands commission</div>
+                            <div className="space-y-1 text-xs text-gray-600">
+                              <div>• Basic affiliate links</div>
+                              <div>• Weekly payments</div>
+                              <div>• Standard support</div>
+                            </div>
+                          </div>
+
+                          <div className="border border-blue-300 bg-blue-50 p-4 text-center">
+                            <div className="bg-blue-200 p-3 mb-3">
+                              <Crown className="w-8 h-8 text-blue-600 mx-auto" />
+                            </div>
+                            <h4 className="font-medium text-black mb-2">Professional</h4>
+                            <div className="text-2xl font-black text-blue-600 mb-2">12-18%</div>
+                            <div className="text-sm text-gray-600 mb-4">Premium brands included</div>
+                            <div className="space-y-1 text-xs text-gray-600">
+                              <div>• Priority affiliate access</div>
+                              <div>• Daily payments</div>
+                              <div>• Dedicated support</div>
+                              <div>• Performance bonuses</div>
+                            </div>
+                          </div>
+
+                          <div className="border border-purple-300 bg-purple-50 p-4 text-center">
+                            <div className="bg-purple-200 p-3 mb-3">
+                              <Diamond className="w-8 h-8 text-purple-600 mx-auto" />
+                            </div>
+                            <h4 className="font-medium text-black mb-2">Elite</h4>
+                            <div className="text-2xl font-black text-purple-600 mb-2">18-25%</div>
+                            <div className="text-sm text-gray-600 mb-4">Luxury brands exclusive</div>
+                            <div className="space-y-1 text-xs text-gray-600">
+                              <div>• Exclusive brand access</div>
+                              <div>• Real-time payments</div>
+                              <div>• VIP support</div>
+                              <div>• Revenue sharing</div>
+                              <div>• Custom terms</div>
+                            </div>
+                          </div>
+                        </div>
+
+                        <div className="border border-gray-200 p-4 mb-6">
+                          <h4 className="font-medium text-black mb-3">Brand Commission Rates</h4>
+                          <div className="grid grid-cols-2 gap-4">
+                            <div className="space-y-2">
+                              <h5 className="text-sm font-medium text-black">Luxury Brands (18-25%)</h5>
+                              {[
+                                { brand: 'Hermès', rate: '25%', tier: 'Elite' },
+                                { brand: 'Chanel', rate: '22%', tier: 'Elite' },
+                                { brand: 'Louis Vuitton', rate: '20%', tier: 'Elite' },
+                                { brand: 'Dior', rate: '19%', tier: 'Elite' },
+                                { brand: 'Bottega Veneta', rate: '18%', tier: 'Professional+' }
+                              ].map((brand, index) => (
+                                <div key={index} className="flex items-center justify-between p-2 bg-purple-50 border border-purple-200">
+                                  <span className="text-black text-sm">{brand.brand}</span>
+                                  <div className="text-right">
+                                    <span className="text-purple-600 font-medium text-sm">{brand.rate}</span>
+                                    <div className="text-xs text-gray-500">{brand.tier}</div>
+                                  </div>
+                                </div>
+                              ))}
+                            </div>
+
+                            <div className="space-y-2">
+                              <h5 className="text-sm font-medium text-black">Designer Brands (12-18%)</h5>
+                              {[
+                                { brand: 'Gucci', rate: '18%', tier: 'Professional' },
+                                { brand: 'Prada', rate: '17%', tier: 'Professional' },
+                                { brand: 'Versace', rate: '16%', tier: 'Professional' },
+                                { brand: 'Balenciaga', rate: '15%', tier: 'Professional' },
+                                { brand: 'Saint Laurent', rate: '14%', tier: 'Starter+' }
+                              ].map((brand, index) => (
+                                <div key={index} className="flex items-center justify-between p-2 bg-blue-50 border border-blue-200">
+                                  <span className="text-black text-sm">{brand.brand}</span>
+                                  <div className="text-right">
+                                    <span className="text-blue-600 font-medium text-sm">{brand.rate}</span>
+                                    <div className="text-xs text-gray-500">{brand.tier}</div>
+                                  </div>
+                                </div>
+                              ))}
+                            </div>
+                          </div>
+                        </div>
+
+                        <div className="bg-green-50 border border-green-200 p-4">
+                          <h4 className="font-medium text-black mb-3">Performance Bonuses</h4>
+                          <div className="grid grid-cols-3 gap-4 text-sm">
+                            <div className="text-center">
+                              <div className="text-lg font-black text-green-600">+5%</div>
+                              <div className="text-gray-600">Monthly targets met</div>
+                            </div>
+                            <div className="text-center">
+                              <div className="text-lg font-black text-green-600">+10%</div>
+                              <div className="text-gray-600">Quarterly excellence</div>
+                            </div>
+                            <div className="text-center">
+                              <div className="text-lg font-black text-green-600">+15%</div>
+                              <div className="text-gray-600">Annual achievement</div>
+                            </div>
+                          </div>
+                        </div>
+                      </div>
+                    </div>
+                  )}
+
+                  {earningsActiveTab === 'tracking' && (
+                    <div className="space-y-6">
+                      <div className="border border-gray-300 p-6">
+                        <h3 className="text-xl font-medium text-black mb-4">Performance Tracking Dashboard</h3>
+                        <p className="text-gray-700 mb-6 leading-relaxed">
+                          Monitor your affiliate performance with real-time analytics, conversion tracking, and detailed revenue breakdowns.
+                        </p>
+                        
+                        <div className="grid grid-cols-3 gap-4 mb-6">
+                          <div className="border border-gray-200 p-4">
+                            <h4 className="font-medium text-black mb-3">Click Performance</h4>
+                            <div className="space-y-2">
+                              <div className="flex justify-between">
+                                <span className="text-gray-600 text-sm">Total Clicks Today</span>
+                                <span className="text-black font-medium">2,847</span>
+                              </div>
+                              <div className="flex justify-between">
+                                <span className="text-gray-600 text-sm">Click-through Rate</span>
+                                <span className="text-black font-medium">94.7%</span>
+                              </div>
+                              <div className="flex justify-between">
+                                <span className="text-gray-600 text-sm">Unique Visitors</span>
+                                <span className="text-black font-medium">1,923</span>
+                              </div>
+                              <div className="flex justify-between">
+                                <span className="text-gray-600 text-sm">Return Rate</span>
+                                <span className="text-green-600 font-medium">67.3%</span>
+                              </div>
+                            </div>
+                          </div>
+
+                          <div className="border border-gray-200 p-4">
+                            <h4 className="font-medium text-black mb-3">Conversion Metrics</h4>
+                            <div className="space-y-2">
+                              <div className="flex justify-between">
+                                <span className="text-gray-600 text-sm">Conversions Today</span>
+                                <span className="text-black font-medium">847</span>
+                              </div>
+                              <div className="flex justify-between">
+                                <span className="text-gray-600 text-sm">Conversion Rate</span>
+                                <span className="text-green-600 font-medium">29.8%</span>
+                              </div>
+                              <div className="flex justify-between">
+                                <span className="text-gray-600 text-sm">Avg Order Value</span>
+                                <span className="text-black font-medium">£1,247</span>
+                              </div>
+                              <div className="flex justify-between">
+                                <span className="text-gray-600 text-sm">Commission per Sale</span>
+                                <span className="text-purple-600 font-medium">£204</span>
+                              </div>
+                            </div>
+                          </div>
+
+                          <div className="border border-gray-200 p-4">
+                            <h4 className="font-medium text-black mb-3">Revenue Analytics</h4>
+                            <div className="space-y-2">
+                              <div className="flex justify-between">
+                                <span className="text-gray-600 text-sm">Revenue Today</span>
+                                <span className="text-black font-medium">£2,847</span>
+                              </div>
+                              <div className="flex justify-between">
+                                <span className="text-gray-600 text-sm">Revenue Growth</span>
+                                <span className="text-green-600 font-medium">+47%</span>
+                              </div>
+                              <div className="flex justify-between">
+                                <span className="text-gray-600 text-sm">Monthly Target</span>
+                                <span className="text-black font-medium">£25,000</span>
+                              </div>
+                              <div className="flex justify-between">
+                                <span className="text-gray-600 text-sm">Progress</span>
+                                <span className="text-blue-600 font-medium">57.5%</span>
+                              </div>
+                            </div>
+                          </div>
+                        </div>
+
+                        <div className="border border-gray-200 p-4 mb-6">
+                          <h4 className="font-medium text-black mb-3">Recent Conversions</h4>
+                          <div className="space-y-3 max-h-64 overflow-y-auto">
+                            {[
+                              { time: '2 min ago', celebrity: 'Kim Kardashian', item: 'Hermès Kelly Bag', customer: 'Sarah M.', amount: '£8,400', commission: '£1,512' },
+                              { time: '5 min ago', celebrity: 'Kylie Jenner', item: 'Bottega Veneta Shoes', customer: 'Emma L.', amount: '£2,700', commission: '£432' },
+                              { time: '8 min ago', celebrity: 'Ariana Grande', item: 'Chanel Jacket', customer: 'Olivia R.', amount: '£8,900', commission: '£1,247' },
+                              { time: '12 min ago', celebrity: 'Taylor Swift', item: 'Dior Handbag', customer: 'Sophia K.', amount: '£3,650', commission: '£623' },
+                              { time: '15 min ago', celebrity: 'Zendaya', item: 'Versace Dress', customer: 'Ava P.', amount: '£4,950', commission: '£892' }
+                            ].map((conversion, index) => (
+                              <div key={index} className="border border-gray-200 p-3">
+                                <div className="flex items-center justify-between mb-2">
+                                  <div className="font-medium text-black">{conversion.celebrity}</div>
+                                  <div className="text-xs text-gray-500">{conversion.time}</div>
+                                </div>
+                                <div className="text-sm text-gray-600 mb-2">{conversion.item}</div>
+                                <div className="flex items-center justify-between text-sm">
+                                  <span className="text-gray-600">Customer: {conversion.customer}</span>
+                                  <div className="text-right">
+                                    <div className="text-black">Order: {conversion.amount}</div>
+                                    <div className="text-green-600 font-medium">Earned: {conversion.commission}</div>
+                                  </div>
+                                </div>
+                              </div>
+                            ))}
+                          </div>
+                        </div>
+
+                        <div className="grid grid-cols-2 gap-6">
+                          <div className="border border-gray-200 p-4">
+                            <h4 className="font-medium text-black mb-3">Top Performing Celebrities</h4>
+                            <div className="space-y-2">
+                              {[
+                                { name: 'Kim Kardashian', conversions: 247, revenue: '£14,847' },
+                                { name: 'Kylie Jenner', conversions: 189, revenue: '£11,234' },
+                                { name: 'Ariana Grande', conversions: 156, revenue: '£9,876' },
+                                { name: 'Taylor Swift', conversions: 134, revenue: '£8,234' }
+                              ].map((celeb, index) => (
+                                <div key={index} className="flex items-center justify-between">
+                                  <span className="text-black text-sm">{celeb.name}</span>
+                                  <div className="text-right">
+                                    <div className="text-sm font-medium text-black">{celeb.revenue}</div>
+                                    <div className="text-xs text-gray-500">{celeb.conversions} sales</div>
+                                  </div>
+                                </div>
+                              ))}
+                            </div>
+                          </div>
+
+                          <div className="border border-gray-200 p-4">
+                            <h4 className="font-medium text-black mb-3">Weekly Performance Trend</h4>
+                            <div className="space-y-2">
+                              {[
+                                { day: 'Monday', revenue: '£2,847', change: '+12%' },
+                                { day: 'Tuesday', revenue: '£3,156', change: '+18%' },
+                                { day: 'Wednesday', revenue: '£2,934', change: '+8%' },
+                                { day: 'Thursday', revenue: '£3,478', change: '+25%' },
+                                { day: 'Friday', revenue: '£4,123', change: '+34%' },
+                                { day: 'Saturday', revenue: '£3,892', change: '+22%' },
+                                { day: 'Sunday', revenue: '£2,567', change: '+5%' }
+                              ].map((day, index) => (
+                                <div key={index} className="flex items-center justify-between">
+                                  <span className="text-black text-sm">{day.day}</span>
+                                  <div className="text-right">
+                                    <div className="text-sm font-medium text-black">{day.revenue}</div>
+                                    <div className="text-xs text-green-600">{day.change}</div>
+                                  </div>
+                                </div>
+                              ))}
+                            </div>
+                          </div>
+                        </div>
+                      </div>
+                    </div>
+                  )}
+
+                  {earningsActiveTab === 'tools' && (
+                    <div className="space-y-6">
+                      <div className="border border-gray-300 p-6">
+                        <h3 className="text-xl font-medium text-black mb-4">AI-Powered Monetization Tools</h3>
+                        <p className="text-gray-700 mb-6 leading-relaxed">
+                          Advanced artificial intelligence tools to maximize your fashion affiliate earnings through automated optimization and strategic insights.
+                        </p>
+                        
+                        <div className="grid grid-cols-2 gap-6 mb-6">
+                          <div className="border border-blue-200 bg-blue-50 p-4">
+                            <div className="flex items-center space-x-3 mb-3">
+                              <Brain className="w-6 h-6 text-blue-600" />
+                              <h4 className="font-medium text-black">Smart Link Optimization</h4>
+                            </div>
+                            <p className="text-sm text-gray-600 mb-4">AI automatically selects the highest-converting affiliate links based on real-time performance data</p>
+                            <div className="space-y-2 text-xs">
+                              <div className="flex justify-between">
+                                <span className="text-gray-600">Conversion Rate Improvement:</span>
+                                <span className="text-blue-600 font-medium">+47%</span>
+                              </div>
+                              <div className="flex justify-between">
+                                <span className="text-gray-600">Revenue Boost:</span>
+                                <span className="text-blue-600 font-medium">+34%</span>
+                              </div>
+                              <div className="flex justify-between">
+                                <span className="text-gray-600">Links Optimized Daily:</span>
+                                <span className="text-blue-600 font-medium">2,847</span>
+                              </div>
+                            </div>
+                            <Button className="w-full bg-blue-600 text-white mt-4 py-2 text-sm">
+                              <Cpu className="w-4 h-4 mr-2" />
+                              Enable Smart Links
+                            </Button>
+                          </div>
+
+                          <div className="border border-purple-200 bg-purple-50 p-4">
+                            <div className="flex items-center space-x-3 mb-3">
+                              <Wand2 className="w-6 h-6 text-purple-600" />
+                              <h4 className="font-medium text-black">Predictive Pricing</h4>
+                            </div>
+                            <p className="text-sm text-gray-600 mb-4">ML algorithms predict optimal timing for price-sensitive items to maximize commission earnings</p>
+                            <div className="space-y-2 text-xs">
+                              <div className="flex justify-between">
+                                <span className="text-gray-600">Timing Accuracy:</span>
+                                <span className="text-purple-600 font-medium">94.7%</span>
+                              </div>
+                              <div className="flex justify-between">
+                                <span className="text-gray-600">Revenue Timing Boost:</span>
+                                <span className="text-purple-600 font-medium">+28%</span>
+                              </div>
+                              <div className="flex justify-between">
+                                <span className="text-gray-600">Items Tracked:</span>
+                                <span className="text-purple-600 font-medium">847K</span>
+                              </div>
+                            </div>
+                            <Button className="w-full bg-purple-600 text-white mt-4 py-2 text-sm">
+                              <Atom className="w-4 h-4 mr-2" />
+                              Activate Predictions
+                            </Button>
+                          </div>
+                        </div>
+
+                        <div className="border border-gray-200 p-4 mb-6">
+                          <h4 className="font-medium text-black mb-3">AI Content Generation</h4>
+                          <div className="grid grid-cols-3 gap-4">
+                            <div className="bg-gray-50 p-3 border border-gray-200 text-center">
+                              <div className="text-lg font-black text-black">2,847</div>
+                              <div className="text-sm text-gray-600">Auto-Generated Posts</div>
+                              <div className="text-xs text-green-600 mt-1">94.7% engagement rate</div>
+                            </div>
+                            <div className="bg-gray-50 p-3 border border-gray-200 text-center">
+                              <div className="text-lg font-black text-black">847</div>
+                              <div className="text-sm text-gray-600">Smart Descriptions</div>
+                              <div className="text-xs text-blue-600 mt-1">+47% click-through</div>
+                            </div>
+                            <div className="bg-gray-50 p-3 border border-gray-200 text-center">
+                              <div className="text-lg font-black text-black">14K</div>
+                              <div className="text-sm text-gray-600">SEO Optimizations</div>
+                              <div className="text-xs text-purple-600 mt-1">Top 3 rankings</div>
+                            </div>
+                          </div>
+                        </div>
+
+                        <div className="grid grid-cols-2 gap-6">
+                          <div className="border border-green-200 bg-green-50 p-4">
+                            <div className="flex items-center space-x-3 mb-3">
+                              <Target className="w-6 h-6 text-green-600" />
+                              <h4 className="font-medium text-black">Audience Targeting</h4>
+                            </div>
+                            <p className="text-sm text-gray-600 mb-4">Advanced demographic and psychographic targeting for maximum conversion rates</p>
+                            <div className="space-y-2">
+                              <Button className="w-full bg-green-600 text-white py-2 text-sm">
+                                Configure Targeting
+                              </Button>
+                              <div className="grid grid-cols-2 gap-2 text-xs">
+                                <div className="text-center p-2 bg-white border border-green-200">
+                                  <div className="font-medium text-black">Precision</div>
+                                  <div className="text-green-600">99.4%</div>
+                                </div>
+                                <div className="text-center p-2 bg-white border border-green-200">
+                                  <div className="font-medium text-black">ROI</div>
+                                  <div className="text-green-600">+847%</div>
+                                </div>
+                              </div>
+                            </div>
+                          </div>
+
+                          <div className="border border-orange-200 bg-orange-50 p-4">
+                            <div className="flex items-center space-x-3 mb-3">
+                              <Rocket className="w-6 h-6 text-orange-600" />
+                              <h4 className="font-medium text-black">Performance Booster</h4>
+                            </div>
+                            <p className="text-sm text-gray-600 mb-4">Real-time performance optimization using machine learning and behavioral analysis</p>
+                            <div className="space-y-2">
+                              <Button className="w-full bg-orange-600 text-white py-2 text-sm">
+                                Launch Optimization
+                              </Button>
+                              <div className="grid grid-cols-2 gap-2 text-xs">
+                                <div className="text-center p-2 bg-white border border-orange-200">
+                                  <div className="font-medium text-black">Speed</div>
+                                  <div className="text-orange-600">Real-time</div>
+                                </div>
+                                <div className="text-center p-2 bg-white border border-orange-200">
+                                  <div className="font-medium text-black">Boost</div>
+                                  <div className="text-orange-600">+67%</div>
+                                </div>
+                              </div>
+                            </div>
+                          </div>
+                        </div>
+                      </div>
+                    </div>
+                  )}
+
+                  {earningsActiveTab === 'analytics' && (
+                    <div className="space-y-6">
+                      <div className="border border-gray-300 p-6">
+                        <h3 className="text-xl font-medium text-black mb-4">Advanced Revenue Analytics</h3>
+                        <p className="text-gray-700 mb-6 leading-relaxed">
+                          Deep analytical insights into your affiliate performance with predictive modeling and competitive intelligence.
+                        </p>
+                        
+                        <div className="grid grid-cols-4 gap-4 mb-6">
+                          <div className="bg-gradient-to-br from-blue-50 to-cyan-50 border border-blue-200 p-4 text-center">
+                            <div className="text-2xl font-black text-blue-600">£14,847</div>
+                            <div className="text-sm text-gray-600">Monthly Revenue</div>
+                            <div className="text-xs text-blue-600 mt-1">+47% growth</div>
+                          </div>
+                          <div className="bg-gradient-to-br from-green-50 to-emerald-50 border border-green-200 p-4 text-center">
+                            <div className="text-2xl font-black text-green-600">94.7%</div>
+                            <div className="text-sm text-gray-600">Success Rate</div>
+                            <div className="text-xs text-green-600 mt-1">Industry leading</div>
+                          </div>
+                          <div className="bg-gradient-to-br from-purple-50 to-pink-50 border border-purple-200 p-4 text-center">
+                            <div className="text-2xl font-black text-purple-600">847</div>
+                            <div className="text-sm text-gray-600">Active Links</div>
+                            <div className="text-xs text-purple-600 mt-1">All optimized</div>
+                          </div>
+                          <div className="bg-gradient-to-br from-orange-50 to-red-50 border border-orange-200 p-4 text-center">
+                            <div className="text-2xl font-black text-orange-600">£204</div>
+                            <div className="text-sm text-gray-600">Avg Per Sale</div>
+                            <div className="text-xs text-orange-600 mt-1">+28% vs industry</div>
+                          </div>
+                        </div>
+
+                        <div className="border border-gray-200 p-4 mb-6">
+                          <h4 className="font-medium text-black mb-3">Revenue Forecasting</h4>
+                          <div className="grid grid-cols-3 gap-4">
+                            <div className="text-center p-3 bg-gray-50 border border-gray-200">
+                              <div className="text-lg font-black text-black">£24,567</div>
+                              <div className="text-sm text-gray-600">Next Month Projection</div>
+                              <div className="text-xs text-green-600 mt-1">67% confidence</div>
+                            </div>
+                            <div className="text-center p-3 bg-gray-50 border border-gray-200">
+                              <div className="text-lg font-black text-black">£89,234</div>
+                              <div className="text-sm text-gray-600">Quarterly Forecast</div>
+                              <div className="text-xs text-blue-600 mt-1">89% confidence</div>
+                            </div>
+                            <div className="text-center p-3 bg-gray-50 border border-gray-200">
+                              <div className="text-lg font-black text-black">£347K</div>
+                              <div className="text-sm text-gray-600">Annual Projection</div>
+                              <div className="text-xs text-purple-600 mt-1">94% confidence</div>
+                            </div>
+                          </div>
+                        </div>
+
+                        <div className="grid grid-cols-2 gap-6">
+                          <div className="border border-gray-200 p-4">
+                            <h4 className="font-medium text-black mb-3">Performance Benchmarking</h4>
+                            <div className="space-y-3">
+                              {[
+                                { metric: 'Conversion Rate', value: '29.8%', benchmark: '15.2%', status: '+96%' },
+                                { metric: 'Click-through Rate', value: '94.7%', benchmark: '12.3%', status: '+670%' },
+                                { metric: 'Revenue per Visitor', value: '£14.82', benchmark: '£4.27', status: '+247%' },
+                                { metric: 'Return Customer Rate', value: '67.3%', benchmark: '23.8%', status: '+183%' }
+                              ].map((item, index) => (
+                                <div key={index} className="bg-gray-50 border border-gray-200 p-3">
+                                  <div className="flex justify-between items-center mb-1">
+                                    <span className="text-sm text-black">{item.metric}</span>
+                                    <span className="text-sm font-medium text-green-600">{item.status}</span>
+                                  </div>
+                                  <div className="flex justify-between text-xs">
+                                    <span className="text-gray-600">You: {item.value}</span>
+                                    <span className="text-gray-600">Industry: {item.benchmark}</span>
+                                  </div>
+                                </div>
+                              ))}
+                            </div>
+                          </div>
+
+                          <div className="border border-gray-200 p-4">
+                            <h4 className="font-medium text-black mb-3">Market Intelligence</h4>
+                            <div className="space-y-3">
+                              <div className="bg-blue-50 border border-blue-200 p-3">
+                                <div className="flex items-center justify-between mb-2">
+                                  <span className="text-sm font-medium text-black">Trending Categories</span>
+                                  <span className="text-xs text-blue-600">Live Data</span>
+                                </div>
+                                <div className="space-y-1 text-xs">
+                                  <div className="flex justify-between">
+                                    <span className="text-gray-600">Luxury Handbags</span>
+                                    <span className="text-green-600">+47%</span>
+                                  </div>
+                                  <div className="flex justify-between">
+                                    <span className="text-gray-600">Designer Shoes</span>
+                                    <span className="text-green-600">+34%</span>
+                                  </div>
+                                  <div className="flex justify-between">
+                                    <span className="text-gray-600">Statement Jewelry</span>
+                                    <span className="text-green-600">+28%</span>
+                                  </div>
+                                </div>
+                              </div>
+
+                              <div className="bg-purple-50 border border-purple-200 p-3">
+                                <div className="flex items-center justify-between mb-2">
+                                  <span className="text-sm font-medium text-black">Competitive Analysis</span>
+                                  <span className="text-xs text-purple-600">Updated</span>
+                                </div>
+                                <div className="space-y-1 text-xs">
+                                  <div className="flex justify-between">
+                                    <span className="text-gray-600">Market Position</span>
+                                    <span className="text-purple-600">#3 of 2,847</span>
+                                  </div>
+                                  <div className="flex justify-between">
+                                    <span className="text-gray-600">Revenue Rank</span>
+                                    <span className="text-purple-600">Top 1%</span>
+                                  </div>
+                                  <div className="flex justify-between">
+                                    <span className="text-gray-600">Growth Rate</span>
+                                    <span className="text-purple-600">347% faster</span>
+                                  </div>
+                                </div>
+                              </div>
+                            </div>
+                          </div>
+                        </div>
+                      </div>
+                    </div>
+                  )}
+
+                  {earningsActiveTab === 'setup' && (
+                    <div className="space-y-6">
+                      <div className="border border-gray-300 p-6">
+                        <h3 className="text-xl font-medium text-black mb-4">Account Setup & Configuration</h3>
+                        <p className="text-gray-700 mb-6 leading-relaxed">
+                          Complete your affiliate setup to start earning from celebrity fashion outfit recommendations with optimized commission rates.
+                        </p>
+                        
+                        <div className="space-y-6">
+                          <div className="border border-gray-200 p-4">
+                            <h4 className="font-medium text-black mb-3">Personal Information</h4>
+                            <form className="space-y-4">
+                              <div className="grid grid-cols-2 gap-4">
+                                <div>
+                                  <label className="block text-sm font-medium text-black mb-2">Full Name</label>
+                                  <input 
+                                    type="text" 
+                                    className="w-full px-3 py-2 border border-gray-300 text-black bg-white" 
+                                    placeholder="Your full name"
+                                  />
+                                </div>
+                                <div>
+                                  <label className="block text-sm font-medium text-black mb-2">Email Address</label>
+                                  <input 
+                                    type="email" 
+                                    className="w-full px-3 py-2 border border-gray-300 text-black bg-white" 
+                                    placeholder="your@email.com"
+                                  />
+                                </div>
+                              </div>
+                              <div className="grid grid-cols-2 gap-4">
+                                <div>
+                                  <label className="block text-sm font-medium text-black mb-2">Phone Number</label>
+                                  <input 
+                                    type="tel" 
+                                    className="w-full px-3 py-2 border border-gray-300 text-black bg-white" 
+                                    placeholder="+1 (555) 123-4567"
+                                  />
+                                </div>
+                                <div>
+                                  <label className="block text-sm font-medium text-black mb-2">Country</label>
+                                  <select className="w-full px-3 py-2 border border-gray-300 text-black bg-white">
+                                    <option>United States</option>
+                                    <option>United Kingdom</option>
+                                    <option>Canada</option>
+                                    <option>Australia</option>
+                                    <option>Germany</option>
+                                    <option>France</option>
+                                  </select>
+                                </div>
+                              </div>
+                            </form>
+                          </div>
+
+                          <div className="border border-gray-200 p-4">
+                            <h4 className="font-medium text-black mb-3">Payment Information</h4>
+                            <form className="space-y-4">
+                              <div>
+                                <label className="block text-sm font-medium text-black mb-2">Preferred Payment Method</label>
+                                <div className="grid grid-cols-3 gap-3">
+                                  <label className="flex items-center space-x-2 p-3 border border-gray-300 cursor-pointer">
+                                    <input type="radio" name="paymentMethod" value="paypal" className="border border-gray-300" defaultChecked />
+                                    <span className="text-sm text-black">PayPal</span>
+                                  </label>
+                                  <label className="flex items-center space-x-2 p-3 border border-gray-300 cursor-pointer">
+                                    <input type="radio" name="paymentMethod" value="bank" className="border border-gray-300" />
+                                    <span className="text-sm text-black">Bank Transfer</span>
+                                  </label>
+                                  <label className="flex items-center space-x-2 p-3 border border-gray-300 cursor-pointer">
+                                    <input type="radio" name="paymentMethod" value="crypto" className="border border-gray-300" />
+                                    <span className="text-sm text-black">Cryptocurrency</span>
+                                  </label>
+                                </div>
+                              </div>
+                              <div className="grid grid-cols-2 gap-4">
+                                <div>
+                                  <label className="block text-sm font-medium text-black mb-2">PayPal Email</label>
+                                  <input 
+                                    type="email" 
+                                    className="w-full px-3 py-2 border border-gray-300 text-black bg-white" 
+                                    placeholder="paypal@email.com"
+                                  />
+                                </div>
+                                <div>
+                                  <label className="block text-sm font-medium text-black mb-2">Payment Schedule</label>
+                                  <select className="w-full px-3 py-2 border border-gray-300 text-black bg-white">
+                                    <option>Daily</option>
+                                    <option>Weekly</option>
+                                    <option>Monthly</option>
+                                  </select>
+                                </div>
+                              </div>
+                            </form>
+                          </div>
+
+                          <div className="border border-gray-200 p-4">
+                            <h4 className="font-medium text-black mb-3">Tax Information</h4>
+                            <form className="space-y-4">
+                              <div className="grid grid-cols-2 gap-4">
+                                <div>
+                                  <label className="block text-sm font-medium text-black mb-2">Tax ID / SSN</label>
+                                  <input 
+                                    type="text" 
+                                    className="w-full px-3 py-2 border border-gray-300 text-black bg-white" 
+                                    placeholder="XXX-XX-XXXX"
+                                  />
+                                </div>
+                                <div>
+                                  <label className="block text-sm font-medium text-black mb-2">Business Entity Type</label>
+                                  <select className="w-full px-3 py-2 border border-gray-300 text-black bg-white">
+                                    <option>Individual</option>
+                                    <option>LLC</option>
+                                    <option>Corporation</option>
+                                    <option>Partnership</option>
+                                  </select>
+                                </div>
+                              </div>
+                            </form>
+                          </div>
+
+                          <div className="border border-gray-200 p-4">
+                            <h4 className="font-medium text-black mb-3">Platform Preferences</h4>
+                            <div className="space-y-4">
+                              <div>
+                                <label className="block text-sm font-medium text-black mb-2">Notification Settings</label>
+                                <div className="space-y-2">
+                                  <label className="flex items-center space-x-2">
+                                    <input type="checkbox" className="border border-gray-300" defaultChecked />
+                                    <span className="text-sm text-black">Email notifications for new earnings</span>
+                                  </label>
+                                  <label className="flex items-center space-x-2">
+                                    <input type="checkbox" className="border border-gray-300" defaultChecked />
+                                    <span className="text-sm text-black">Daily performance reports</span>
+                                  </label>
+                                  <label className="flex items-center space-x-2">
+                                    <input type="checkbox" className="border border-gray-300" />
+                                    <span className="text-sm text-black">Weekly trend analysis</span>
+                                  </label>
+                                  <label className="flex items-center space-x-2">
+                                    <input type="checkbox" className="border border-gray-300" />
+                                    <span className="text-sm text-black">Monthly commission statements</span>
+                                  </label>
+                                </div>
+                              </div>
+
+                              <div>
+                                <label className="block text-sm font-medium text-black mb-2">Content Preferences</label>
+                                <div className="grid grid-cols-2 gap-4">
+                                  <div className="space-y-2">
+                                    <label className="flex items-center space-x-2">
+                                      <input type="checkbox" className="border border-gray-300" defaultChecked />
+                                      <span className="text-sm text-black">Luxury brands focus</span>
+                                    </label>
+                                    <label className="flex items-center space-x-2">
+                                      <input type="checkbox" className="border border-gray-300" defaultChecked />
+                                      <span className="text-sm text-black">High-end accessories</span>
+                                    </label>
+                                    <label className="flex items-center space-x-2">
+                                      <input type="checkbox" className="border border-gray-300" />
+                                      <span className="text-sm text-black">Sustainable fashion</span>
+                                    </label>
+                                  </div>
+                                  <div className="space-y-2">
+                                    <label className="flex items-center space-x-2">
+                                      <input type="checkbox" className="border border-gray-300" defaultChecked />
+                                      <span className="text-sm text-black">Designer shoes</span>
+                                    </label>
+                                    <label className="flex items-center space-x-2">
+                                      <input type="checkbox" className="border border-gray-300" />
+                                      <span className="text-sm text-black">Vintage pieces</span>
+                                    </label>
+                                    <label className="flex items-center space-x-2">
+                                      <input type="checkbox" className="border border-gray-300" defaultChecked />
+                                      <span className="text-sm text-black">Seasonal collections</span>
+                                    </label>
+                                  </div>
+                                </div>
+                              </div>
+                            </div>
+                          </div>
+
+                          <div className="flex space-x-3">
+                            <Button className="bg-green-500 text-white px-6 py-3 flex-1">
+                              <DollarSign className="w-4 h-4 mr-2" />
+                              Complete Setup & Start Earning
+                            </Button>
+                            <Button className="bg-white text-black border border-gray-300 px-6 py-3">
+                              Save as Draft
                             </Button>
                           </div>
                         </div>
