@@ -66,7 +66,8 @@ import {
   Filter,
   RefreshCw,
   Lock,
-  Unlock
+  Unlock,
+  Download
 } from "lucide-react";
 
 export default function SocialImpactFashion() {
@@ -77,9 +78,24 @@ export default function SocialImpactFashion() {
   const [socialShareOpen, setSocialShareOpen] = useState(false);
   const [challengeModalOpen, setChallengeModalOpen] = useState(false);
   const [joinCauseModalOpen, setJoinCauseModalOpen] = useState(false);
+  const [campaignGeneratorOpen, setCampaignGeneratorOpen] = useState(false);
+  const [campaignPreviewOpen, setCampaignPreviewOpen] = useState(false);
   const [donationAmount, setDonationAmount] = useState("");
   const [selectedChallenge, setSelectedChallenge] = useState<any>(null);
   const [selectedCauseDetails, setSelectedCauseDetails] = useState<any>(null);
+  const [campaignForm, setCampaignForm] = useState({
+    type: "",
+    title: "",
+    description: "",
+    targetAudience: "",
+    platforms: [],
+    schedule: "",
+    hashtags: "",
+    callToAction: "",
+    visualStyle: "",
+    duration: ""
+  });
+  const [generatedCampaign, setGeneratedCampaign] = useState<any>(null);
   const [joinCauseForm, setJoinCauseForm] = useState({
     participationLevel: "",
     commitmentType: "",
@@ -397,6 +413,95 @@ export default function SocialImpactFashion() {
       description: `Your fashion activism journey has been shared on ${platform}!`,
     });
     setSocialShareOpen(false);
+  };
+
+  const generateCampaign = () => {
+    setCampaignGeneratorOpen(true);
+  };
+
+  const handleCampaignGeneration = () => {
+    const campaignTemplates = {
+      awareness: {
+        title: `Join the ${campaignForm.targetAudience || 'Fashion'} Movement`,
+        description: "Raising awareness about sustainable fashion practices and their positive impact on our planet.",
+        content: [
+          "🌱 Did you know the fashion industry produces 10% of global carbon emissions?",
+          "✨ Together, we can make a difference by choosing sustainable brands",
+          "💚 Every purchase counts towards a better future",
+          "📢 Share this post to spread awareness!"
+        ],
+        hashtags: ["#SustainableFashion", "#EcoFriendly", "#FashionRevolution", "#ClimateAction"],
+        platforms: ["Instagram", "Twitter", "TikTok", "Facebook"],
+        visualSuggestions: ["Earth tones color palette", "Before/after environmental impact", "Infographic design"]
+      },
+      action: {
+        title: `Take Action: ${campaignForm.callToAction || 'Shop Sustainably'}`,
+        description: "Mobilizing the community to take concrete steps towards sustainable fashion.",
+        content: [
+          "🎯 CHALLENGE: Make your next fashion purchase sustainable",
+          "📋 Research brands' environmental practices before buying",
+          "🔄 Share your sustainable fashion finds with #MySustainableFind",
+          "👥 Tag 3 friends to join the movement"
+        ],
+        hashtags: ["#SustainableChallenge", "#FashionAction", "#EcoChallenge", "#GreenFashion"],
+        platforms: ["Instagram Stories", "TikTok", "Twitter", "LinkedIn"],
+        visualSuggestions: ["Step-by-step action guide", "Progress tracking visual", "Call-to-action buttons"]
+      },
+      brand: {
+        title: `Spotlight: Supporting Ethical Fashion Brands`,
+        description: "Highlighting brands that are making a positive impact in the fashion industry.",
+        content: [
+          "✨ Brand Spotlight: Discover amazing sustainable fashion brands",
+          "🏆 These brands are leading the way in ethical practices",
+          "💝 Supporting them means supporting positive change",
+          "🛍️ Shop with purpose and make every purchase count"
+        ],
+        hashtags: ["#EthicalBrands", "#SustainableShopping", "#BrandSpotlight", "#FashionForGood"],
+        platforms: ["Instagram", "Pinterest", "Facebook", "Blog Post"],
+        visualSuggestions: ["Brand logos collage", "Product showcase grid", "Impact statistics infographic"]
+      }
+    };
+
+    const selectedTemplate = campaignTemplates[campaignForm.type as keyof typeof campaignTemplates] || campaignTemplates.awareness;
+    
+    setGeneratedCampaign({
+      ...selectedTemplate,
+      customTitle: campaignForm.title || selectedTemplate.title,
+      customDescription: campaignForm.description || selectedTemplate.description,
+      targetAudience: campaignForm.targetAudience,
+      selectedPlatforms: campaignForm.platforms,
+      schedule: campaignForm.schedule,
+      duration: campaignForm.duration,
+      visualStyle: campaignForm.visualStyle,
+      additionalHashtags: campaignForm.hashtags ? campaignForm.hashtags.split(',').map(tag => tag.trim()) : []
+    });
+
+    toast({
+      title: "Campaign Generated!",
+      description: "Your social media campaign has been created with optimized content and strategies.",
+    });
+    setCampaignGeneratorOpen(false);
+    setCampaignPreviewOpen(true);
+  };
+
+  const previewCampaign = () => {
+    if (!generatedCampaign) {
+      // Generate a default preview if no campaign was generated yet
+      setGeneratedCampaign({
+        title: "Sample Sustainable Fashion Campaign",
+        description: "A preview of how your campaign will look across social media platforms.",
+        content: [
+          "🌱 Join the sustainable fashion movement today!",
+          "✨ Every choice makes a difference for our planet",
+          "💚 Share your eco-friendly fashion finds",
+          "📢 Tag friends to spread awareness!"
+        ],
+        hashtags: ["#SustainableFashion", "#EcoFriendly", "#FashionRevolution"],
+        platforms: ["Instagram", "Twitter", "TikTok"],
+        visualSuggestions: ["Earth tones", "Nature imagery", "Clean modern design"]
+      });
+    }
+    setCampaignPreviewOpen(true);
   };
 
   return (
@@ -774,11 +879,18 @@ export default function SocialImpactFashion() {
                         </Select>
                       </div>
                       <div className="flex gap-3">
-                        <Button className="flex-1 bg-black text-white">
+                        <Button 
+                          className="flex-1 bg-black text-white"
+                          onClick={generateCampaign}
+                        >
                           <Wand2 className="h-4 w-4 mr-2" />
                           Generate Campaign
                         </Button>
-                        <Button variant="outline" className="border-black text-black">
+                        <Button 
+                          variant="outline" 
+                          className="border-black text-black"
+                          onClick={previewCampaign}
+                        >
                           <Eye className="h-4 w-4 mr-2" />
                           Preview
                         </Button>
@@ -1586,6 +1698,363 @@ export default function SocialImpactFashion() {
                     </ul>
                   </div>
                 )}
+              </div>
+            )}
+          </DialogContent>
+        </Dialog>
+
+        {/* Campaign Generator Modal */}
+        <Dialog open={campaignGeneratorOpen} onOpenChange={setCampaignGeneratorOpen}>
+          <DialogContent className="max-w-2xl max-h-[90vh] overflow-y-auto">
+            <DialogHeader>
+              <DialogTitle className="text-black text-2xl flex items-center">
+                <Wand2 className="h-6 w-6 mr-3" />
+                AI Campaign Generator
+              </DialogTitle>
+            </DialogHeader>
+            <div className="space-y-6">
+              {/* Campaign Type Selection */}
+              <div className="space-y-3">
+                <Label className="text-black font-bold text-lg">Campaign Type</Label>
+                <Select value={campaignForm.type} onValueChange={(value) => setCampaignForm({...campaignForm, type: value})}>
+                  <SelectTrigger className="border-black">
+                    <SelectValue placeholder="Choose campaign type" />
+                  </SelectTrigger>
+                  <SelectContent>
+                    <SelectItem value="awareness">Awareness Campaign - Educate and inform</SelectItem>
+                    <SelectItem value="action">Call to Action - Mobilize behavior change</SelectItem>
+                    <SelectItem value="brand">Brand Spotlight - Highlight ethical brands</SelectItem>
+                  </SelectContent>
+                </Select>
+              </div>
+
+              {/* Campaign Details */}
+              <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
+                <div className="space-y-3">
+                  <Label className="text-black font-bold">Campaign Title (Optional)</Label>
+                  <Input 
+                    placeholder="e.g., Sustainable Summer Style"
+                    className="border-black"
+                    value={campaignForm.title}
+                    onChange={(e) => setCampaignForm({...campaignForm, title: e.target.value})}
+                  />
+                </div>
+                <div className="space-y-3">
+                  <Label className="text-black font-bold">Target Audience</Label>
+                  <Select value={campaignForm.targetAudience} onValueChange={(value) => setCampaignForm({...campaignForm, targetAudience: value})}>
+                    <SelectTrigger className="border-black">
+                      <SelectValue placeholder="Select audience" />
+                    </SelectTrigger>
+                    <SelectContent>
+                      <SelectItem value="gen-z">Gen Z (18-24)</SelectItem>
+                      <SelectItem value="millennials">Millennials (25-40)</SelectItem>
+                      <SelectItem value="gen-x">Gen X (41-56)</SelectItem>
+                      <SelectItem value="all">All Ages</SelectItem>
+                      <SelectItem value="fashion-enthusiasts">Fashion Enthusiasts</SelectItem>
+                      <SelectItem value="eco-conscious">Eco-Conscious Consumers</SelectItem>
+                    </SelectContent>
+                  </Select>
+                </div>
+              </div>
+
+              {/* Platform Selection */}
+              <div className="space-y-3">
+                <Label className="text-black font-bold text-lg">Social Media Platforms</Label>
+                <div className="grid grid-cols-2 gap-3">
+                  {[
+                    { value: "instagram", name: "Instagram", icon: "📷" },
+                    { value: "tiktok", name: "TikTok", icon: "🎵" },
+                    { value: "twitter", name: "Twitter/X", icon: "🐦" },
+                    { value: "facebook", name: "Facebook", icon: "👥" },
+                    { value: "pinterest", name: "Pinterest", icon: "📌" },
+                    { value: "linkedin", name: "LinkedIn", icon: "💼" }
+                  ].map((platform) => (
+                    <div 
+                      key={platform.value}
+                      className={`p-3 rounded-lg border-2 cursor-pointer flex items-center ${
+                        campaignForm.platforms.includes(platform.value) 
+                          ? 'border-black bg-gray-50' 
+                          : 'border-gray-200'
+                      }`}
+                      onClick={() => {
+                        if (campaignForm.platforms.includes(platform.value)) {
+                          setCampaignForm({...campaignForm, platforms: campaignForm.platforms.filter(p => p !== platform.value)});
+                        } else {
+                          setCampaignForm({...campaignForm, platforms: [...campaignForm.platforms, platform.value]});
+                        }
+                      }}
+                    >
+                      <span className="text-2xl mr-3">{platform.icon}</span>
+                      <span className="text-black font-medium">{platform.name}</span>
+                      {campaignForm.platforms.includes(platform.value) && (
+                        <CheckCircle className="h-5 w-5 text-black ml-auto" />
+                      )}
+                    </div>
+                  ))}
+                </div>
+              </div>
+
+              {/* Campaign Description */}
+              <div className="space-y-3">
+                <Label className="text-black font-bold text-lg">Campaign Description (Optional)</Label>
+                <Textarea 
+                  placeholder="Describe your campaign goals and message..."
+                  className="border-black h-24"
+                  value={campaignForm.description}
+                  onChange={(e) => setCampaignForm({...campaignForm, description: e.target.value})}
+                />
+              </div>
+
+              {/* Schedule and Duration */}
+              <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
+                <div className="space-y-3">
+                  <Label className="text-black font-bold">Posting Schedule</Label>
+                  <Select value={campaignForm.schedule} onValueChange={(value) => setCampaignForm({...campaignForm, schedule: value})}>
+                    <SelectTrigger className="border-black">
+                      <SelectValue placeholder="When to post" />
+                    </SelectTrigger>
+                    <SelectContent>
+                      <SelectItem value="immediate">Post Immediately</SelectItem>
+                      <SelectItem value="peak-hours">Peak Hours (6-9 PM)</SelectItem>
+                      <SelectItem value="morning">Morning (8-11 AM)</SelectItem>
+                      <SelectItem value="weekend">Weekend Only</SelectItem>
+                      <SelectItem value="weekdays">Weekdays Only</SelectItem>
+                    </SelectContent>
+                  </Select>
+                </div>
+                <div className="space-y-3">
+                  <Label className="text-black font-bold">Campaign Duration</Label>
+                  <Select value={campaignForm.duration} onValueChange={(value) => setCampaignForm({...campaignForm, duration: value})}>
+                    <SelectTrigger className="border-black">
+                      <SelectValue placeholder="How long to run" />
+                    </SelectTrigger>
+                    <SelectContent>
+                      <SelectItem value="1-week">1 Week</SelectItem>
+                      <SelectItem value="2-weeks">2 Weeks</SelectItem>
+                      <SelectItem value="1-month">1 Month</SelectItem>
+                      <SelectItem value="ongoing">Ongoing</SelectItem>
+                    </SelectContent>
+                  </Select>
+                </div>
+              </div>
+
+              {/* Visual Style and Hashtags */}
+              <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
+                <div className="space-y-3">
+                  <Label className="text-black font-bold">Visual Style Preference</Label>
+                  <Select value={campaignForm.visualStyle} onValueChange={(value) => setCampaignForm({...campaignForm, visualStyle: value})}>
+                    <SelectTrigger className="border-black">
+                      <SelectValue placeholder="Choose visual style" />
+                    </SelectTrigger>
+                    <SelectContent>
+                      <SelectItem value="minimalist">Minimalist & Clean</SelectItem>
+                      <SelectItem value="vibrant">Vibrant & Bold</SelectItem>
+                      <SelectItem value="natural">Natural & Earthy</SelectItem>
+                      <SelectItem value="modern">Modern & Sleek</SelectItem>
+                      <SelectItem value="playful">Playful & Fun</SelectItem>
+                    </SelectContent>
+                  </Select>
+                </div>
+                <div className="space-y-3">
+                  <Label className="text-black font-bold">Additional Hashtags</Label>
+                  <Input 
+                    placeholder="e.g., #MyBrand, #EcoLife"
+                    className="border-black"
+                    value={campaignForm.hashtags}
+                    onChange={(e) => setCampaignForm({...campaignForm, hashtags: e.target.value})}
+                  />
+                  <p className="text-xs text-gray-600">Separate with commas</p>
+                </div>
+              </div>
+
+              {/* Call to Action */}
+              <div className="space-y-3">
+                <Label className="text-black font-bold text-lg">Call to Action</Label>
+                <Input 
+                  placeholder="e.g., Shop sustainable brands, Share your story, Join the movement"
+                  className="border-black"
+                  value={campaignForm.callToAction}
+                  onChange={(e) => setCampaignForm({...campaignForm, callToAction: e.target.value})}
+                />
+              </div>
+
+              {/* Action Buttons */}
+              <div className="flex gap-4 pt-4 border-t border-gray-200">
+                <Button 
+                  className="flex-1 bg-black text-white"
+                  onClick={handleCampaignGeneration}
+                  disabled={!campaignForm.type}
+                >
+                  <Wand2 className="h-4 w-4 mr-2" />
+                  Generate Campaign
+                </Button>
+                <Button 
+                  variant="outline" 
+                  className="border-black text-black"
+                  onClick={() => setCampaignGeneratorOpen(false)}
+                >
+                  Cancel
+                </Button>
+              </div>
+            </div>
+          </DialogContent>
+        </Dialog>
+
+        {/* Campaign Preview Modal */}
+        <Dialog open={campaignPreviewOpen} onOpenChange={setCampaignPreviewOpen}>
+          <DialogContent className="max-w-4xl max-h-[90vh] overflow-y-auto">
+            <DialogHeader>
+              <DialogTitle className="text-black text-2xl flex items-center">
+                <Eye className="h-6 w-6 mr-3" />
+                Campaign Preview
+              </DialogTitle>
+            </DialogHeader>
+            {generatedCampaign && (
+              <div className="space-y-6">
+                {/* Campaign Overview */}
+                <div className="p-6 bg-gray-50 rounded-lg border-2 border-gray-200">
+                  <h3 className="font-bold text-black text-xl mb-2">{generatedCampaign.customTitle || generatedCampaign.title}</h3>
+                  <p className="text-black mb-4">{generatedCampaign.customDescription || generatedCampaign.description}</p>
+                  <div className="grid grid-cols-2 md:grid-cols-4 gap-4 text-sm">
+                    <div className="bg-white p-3 rounded border">
+                      <div className="font-medium text-black">Target Audience</div>
+                      <div className="text-gray-600">{generatedCampaign.targetAudience || 'General'}</div>
+                    </div>
+                    <div className="bg-white p-3 rounded border">
+                      <div className="font-medium text-black">Platforms</div>
+                      <div className="text-gray-600">{generatedCampaign.selectedPlatforms?.length || generatedCampaign.platforms.length} selected</div>
+                    </div>
+                    <div className="bg-white p-3 rounded border">
+                      <div className="font-medium text-black">Duration</div>
+                      <div className="text-gray-600">{generatedCampaign.duration || 'Flexible'}</div>
+                    </div>
+                    <div className="bg-white p-3 rounded border">
+                      <div className="font-medium text-black">Visual Style</div>
+                      <div className="text-gray-600">{generatedCampaign.visualStyle || 'Standard'}</div>
+                    </div>
+                  </div>
+                </div>
+
+                {/* Platform-Specific Previews */}
+                <div className="space-y-6">
+                  <h4 className="text-lg font-bold text-black">Platform-Specific Content</h4>
+                  
+                  {/* Instagram Preview */}
+                  <div className="border-2 border-gray-200 rounded-lg p-6">
+                    <div className="flex items-center mb-4">
+                      <div className="w-12 h-12 bg-gradient-to-br from-purple-500 to-pink-500 rounded-lg flex items-center justify-center mr-4">
+                        <Camera className="h-6 w-6 text-white" />
+                      </div>
+                      <div>
+                        <h5 className="font-bold text-black">Instagram Post</h5>
+                        <p className="text-sm text-gray-600">Feed post with carousel images</p>
+                      </div>
+                    </div>
+                    <div className="bg-white border rounded-lg p-4 mb-4">
+                      <div className="space-y-2">
+                        {generatedCampaign.content.map((line: string, index: number) => (
+                          <p key={index} className="text-black">{line}</p>
+                        ))}
+                      </div>
+                      <div className="mt-4 pt-4 border-t border-gray-200">
+                        <div className="flex flex-wrap gap-2">
+                          {[...generatedCampaign.hashtags, ...(generatedCampaign.additionalHashtags || [])].map((tag: string, index: number) => (
+                            <span key={index} className="text-blue-600 text-sm">{tag.startsWith('#') ? tag : `#${tag}`}</span>
+                          ))}
+                        </div>
+                      </div>
+                    </div>
+                  </div>
+
+                  {/* Twitter Preview */}
+                  <div className="border-2 border-gray-200 rounded-lg p-6">
+                    <div className="flex items-center mb-4">
+                      <div className="w-12 h-12 bg-blue-500 rounded-lg flex items-center justify-center mr-4">
+                        <MessageSquare className="h-6 w-6 text-white" />
+                      </div>
+                      <div>
+                        <h5 className="font-bold text-black">Twitter/X Post</h5>
+                        <p className="text-sm text-gray-600">Optimized for 280 characters</p>
+                      </div>
+                    </div>
+                    <div className="bg-white border rounded-lg p-4">
+                      <p className="text-black mb-3">
+                        {generatedCampaign.content[0]} {generatedCampaign.hashtags.slice(0, 3).join(' ')}
+                      </p>
+                      <div className="flex items-center text-sm text-gray-600 space-x-6">
+                        <span className="flex items-center"><MessageCircle className="h-4 w-4 mr-1" /> Reply</span>
+                        <span className="flex items-center"><RefreshCw className="h-4 w-4 mr-1" /> Retweet</span>
+                        <span className="flex items-center"><Heart className="h-4 w-4 mr-1" /> Like</span>
+                        <span className="flex items-center"><Share2 className="h-4 w-4 mr-1" /> Share</span>
+                      </div>
+                    </div>
+                  </div>
+
+                  {/* TikTok Preview */}
+                  <div className="border-2 border-gray-200 rounded-lg p-6">
+                    <div className="flex items-center mb-4">
+                      <div className="w-12 h-12 bg-black rounded-lg flex items-center justify-center mr-4">
+                        <Video className="h-6 w-6 text-white" />
+                      </div>
+                      <div>
+                        <h5 className="font-bold text-black">TikTok Video</h5>
+                        <p className="text-sm text-gray-600">Short-form video content</p>
+                      </div>
+                    </div>
+                    <div className="bg-white border rounded-lg p-4">
+                      <div className="text-center mb-4">
+                        <div className="w-32 h-48 bg-gray-200 rounded-lg mx-auto flex items-center justify-center">
+                          <Play className="h-12 w-12 text-gray-500" />
+                        </div>
+                      </div>
+                      <p className="text-black text-sm">{generatedCampaign.content.join(' ')}</p>
+                      <div className="mt-3 flex flex-wrap gap-2">
+                        {generatedCampaign.hashtags.slice(0, 5).map((tag: string, index: number) => (
+                          <span key={index} className="text-blue-600 text-sm">{tag}</span>
+                        ))}
+                      </div>
+                    </div>
+                  </div>
+                </div>
+
+                {/* Visual Suggestions */}
+                <div className="p-6 bg-blue-50 rounded-lg border border-blue-200">
+                  <h4 className="font-bold text-black mb-3 flex items-center">
+                    <ImageIcon className="h-5 w-5 mr-2" />
+                    Visual Content Suggestions
+                  </h4>
+                  <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
+                    {generatedCampaign.visualSuggestions.map((suggestion: string, index: number) => (
+                      <div key={index} className="bg-white p-4 rounded border">
+                        <Camera className="h-8 w-8 text-blue-600 mb-2" />
+                        <p className="text-sm font-medium text-black">{suggestion}</p>
+                      </div>
+                    ))}
+                  </div>
+                </div>
+
+                {/* Action Buttons */}
+                <div className="flex gap-4 pt-4 border-t border-gray-200">
+                  <Button className="flex-1 bg-black text-white">
+                    <Download className="h-4 w-4 mr-2" />
+                    Download Campaign Kit
+                  </Button>
+                  <Button variant="outline" className="border-black text-black">
+                    <Share2 className="h-4 w-4 mr-2" />
+                    Share Preview
+                  </Button>
+                  <Button variant="outline" className="border-black text-black">
+                    <Calendar className="h-4 w-4 mr-2" />
+                    Schedule Posts
+                  </Button>
+                  <Button 
+                    variant="outline" 
+                    className="border-black text-black"
+                    onClick={() => setCampaignPreviewOpen(false)}
+                  >
+                    Close
+                  </Button>
+                </div>
               </div>
             )}
           </DialogContent>
