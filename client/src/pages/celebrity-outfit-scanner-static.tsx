@@ -3525,10 +3525,10 @@ export default function INeedIt() {
                             <h4 className="font-medium text-black mb-3">Featured Creators</h4>
                             <div className="space-y-3">
                               {[
-                                { name: '@luxury_lifestyle_maya', followers: '892K', engagement: '8.4%', specialty: 'Luxury Fashion', rate: '£5.2K' },
-                                { name: '@sustainable_style_alex', followers: '247K', engagement: '12.1%', specialty: 'Sustainable Fashion', rate: '£1.8K' },
-                                { name: '@streetwear_king_jordan', followers: '654K', engagement: '9.7%', specialty: 'Streetwear', rate: '£3.4K' },
-                                { name: '@classic_elegance_sophia', followers: '184K', engagement: '14.2%', specialty: 'Classic Style', rate: '£1.2K' }
+                                { name: '@luxury_lifestyle_maya', followers: '892K', engagement: '8.4%', specialty: 'Luxury Fashion', rate: '$6.5K' },
+                                { name: '@sustainable_style_alex', followers: '247K', engagement: '12.1%', specialty: 'Sustainable Fashion', rate: '$2.3K' },
+                                { name: '@streetwear_king_jordan', followers: '654K', engagement: '9.7%', specialty: 'Streetwear', rate: '$4.3K' },
+                                { name: '@classic_elegance_sophia', followers: '184K', engagement: '14.2%', specialty: 'Classic Style', rate: '$1.5K' }
                               ].map((creator, index) => (
                                 <div key={index} className="flex items-center justify-between p-3 bg-gray-50 border border-gray-200">
                                   <div className="flex items-center space-x-3">
@@ -3699,11 +3699,11 @@ export default function INeedIt() {
                           <div>
                             <label className="block text-sm font-medium text-black mb-2">Campaign Budget Range</label>
                             <select className="w-full border border-gray-300 px-3 py-2 text-black bg-white">
-                              <option>£5K - £15K</option>
-                              <option>£15K - £50K</option>
-                              <option>£50K - £100K</option>
-                              <option>£100K - £500K</option>
-                              <option>£500K+</option>
+                              <option>$6K - $19K</option>
+                              <option>$19K - $63K</option>
+                              <option>$63K - $125K</option>
+                              <option>$125K - $625K</option>
+                              <option>$625K+</option>
                             </select>
                           </div>
 
@@ -5015,11 +5015,11 @@ export default function INeedIt() {
                           <h4 className="font-medium text-black mb-3">Live Earnings Stream</h4>
                           <div className="space-y-3 max-h-48 overflow-y-auto">
                             {[
-                              { celebrity: 'Kim Kardashian', item: 'Hermès Kelly Bag', amount: '£847', commission: '18%', time: '2 min ago' },
-                              { celebrity: 'Kylie Jenner', item: 'Bottega Veneta Shoes', amount: '£432', commission: '16%', time: '5 min ago' },
-                              { celebrity: 'Ariana Grande', item: 'Chanel Jacket', amount: '£1,247', commission: '14%', time: '8 min ago' },
-                              { celebrity: 'Taylor Swift', item: 'Dior Handbag', amount: '£623', commission: '17%', time: '12 min ago' },
-                              { celebrity: 'Zendaya', item: 'Versace Dress', amount: '£892', commission: '19%', time: '15 min ago' }
+                              { celebrity: 'Kim Kardashian', item: 'Hermès Kelly Bag', amount: '$1,059', commission: '18%', time: '2 min ago' },
+                              { celebrity: 'Kylie Jenner', item: 'Bottega Veneta Shoes', amount: '$540', commission: '16%', time: '5 min ago' },
+                              { celebrity: 'Ariana Grande', item: 'Chanel Jacket', amount: '$1,559', commission: '14%', time: '8 min ago' },
+                              { celebrity: 'Taylor Swift', item: 'Dior Handbag', amount: '$779', commission: '17%', time: '12 min ago' },
+                              { celebrity: 'Zendaya', item: 'Versace Dress', amount: '$1,115', commission: '19%', time: '15 min ago' }
                             ].map((earning, index) => (
                               <div key={index} className="flex items-center justify-between p-3 bg-gray-50 border border-gray-200">
                                 <div className="flex-1">
@@ -5040,10 +5040,10 @@ export default function INeedIt() {
                             <h4 className="font-medium text-black mb-3">Top Performing Categories</h4>
                             <div className="space-y-2">
                               {[
-                                { category: 'Luxury Handbags', percentage: '34%', amount: '£4,847' },
-                                { category: 'Designer Shoes', percentage: '26%', amount: '£3,729' },
-                                { category: 'Evening Wear', percentage: '22%', amount: '£3,156' },
-                                { category: 'Accessories', percentage: '18%', amount: '£2,583' }
+                                { category: 'Luxury Handbags', percentage: '34%', amount: '$6,059' },
+                                { category: 'Designer Shoes', percentage: '26%', amount: '$4,661' },
+                                { category: 'Evening Wear', percentage: '22%', amount: '$3,945' },
+                                { category: 'Accessories', percentage: '18%', amount: '$3,229' }
                               ].map((cat, index) => (
                                 <div key={index} className="flex items-center justify-between">
                                   <span className="text-black text-sm">{cat.category}</span>
@@ -5062,21 +5062,21 @@ export default function INeedIt() {
                               <div className="flex items-center justify-between p-2 bg-green-50 border border-green-200">
                                 <span className="text-black text-sm">Next Payment</span>
                                 <div className="text-right">
-                                  <div className="text-sm font-medium text-green-600">£8,947</div>
+                                  <div className="text-sm font-medium text-green-600">$11,184</div>
                                   <div className="text-xs text-gray-500">Tomorrow</div>
                                 </div>
                               </div>
                               <div className="flex items-center justify-between">
                                 <span className="text-gray-600 text-sm">Pending</span>
-                                <span className="text-black text-sm">£2,847</span>
+                                <span className="text-black text-sm">$3,559</span>
                               </div>
                               <div className="flex items-center justify-between">
                                 <span className="text-gray-600 text-sm">Processing</span>
-                                <span className="text-black text-sm">£1,423</span>
+                                <span className="text-black text-sm">$1,779</span>
                               </div>
                               <div className="flex items-center justify-between">
                                 <span className="text-gray-600 text-sm">Total Lifetime</span>
-                                <span className="text-black text-sm font-medium">£147,392</span>
+                                <span className="text-black text-sm font-medium">$184,240</span>
                               </div>
                             </div>
                           </div>
@@ -5248,11 +5248,11 @@ export default function INeedIt() {
                               </div>
                               <div className="flex justify-between">
                                 <span className="text-gray-600 text-sm">Avg Order Value</span>
-                                <span className="text-black font-medium">£1,247</span>
+                                <span className="text-black font-medium">$1,559</span>
                               </div>
                               <div className="flex justify-between">
                                 <span className="text-gray-600 text-sm">Commission per Sale</span>
-                                <span className="text-purple-600 font-medium">£204</span>
+                                <span className="text-purple-600 font-medium">$255</span>
                               </div>
                             </div>
                           </div>
@@ -5262,7 +5262,7 @@ export default function INeedIt() {
                             <div className="space-y-2">
                               <div className="flex justify-between">
                                 <span className="text-gray-600 text-sm">Revenue Today</span>
-                                <span className="text-black font-medium">£2,847</span>
+                                <span className="text-black font-medium">$3,559</span>
                               </div>
                               <div className="flex justify-between">
                                 <span className="text-gray-600 text-sm">Revenue Growth</span>
@@ -5270,7 +5270,7 @@ export default function INeedIt() {
                               </div>
                               <div className="flex justify-between">
                                 <span className="text-gray-600 text-sm">Monthly Target</span>
-                                <span className="text-black font-medium">£25,000</span>
+                                <span className="text-black font-medium">$31,250</span>
                               </div>
                               <div className="flex justify-between">
                                 <span className="text-gray-600 text-sm">Progress</span>
@@ -5284,11 +5284,11 @@ export default function INeedIt() {
                           <h4 className="font-medium text-black mb-3">Recent Conversions</h4>
                           <div className="space-y-3 max-h-64 overflow-y-auto">
                             {[
-                              { time: '2 min ago', celebrity: 'Kim Kardashian', item: 'Hermès Kelly Bag', customer: 'Sarah M.', amount: '£8,400', commission: '£1,512' },
-                              { time: '5 min ago', celebrity: 'Kylie Jenner', item: 'Bottega Veneta Shoes', customer: 'Emma L.', amount: '£2,700', commission: '£432' },
-                              { time: '8 min ago', celebrity: 'Ariana Grande', item: 'Chanel Jacket', customer: 'Olivia R.', amount: '£8,900', commission: '£1,247' },
-                              { time: '12 min ago', celebrity: 'Taylor Swift', item: 'Dior Handbag', customer: 'Sophia K.', amount: '£3,650', commission: '£623' },
-                              { time: '15 min ago', celebrity: 'Zendaya', item: 'Versace Dress', customer: 'Ava P.', amount: '£4,950', commission: '£892' }
+                              { time: '2 min ago', celebrity: 'Kim Kardashian', item: 'Hermès Kelly Bag', customer: 'Sarah M.', amount: '$10,500', commission: '$1,890' },
+                              { time: '5 min ago', celebrity: 'Kylie Jenner', item: 'Bottega Veneta Shoes', customer: 'Emma L.', amount: '$3,375', commission: '$540' },
+                              { time: '8 min ago', celebrity: 'Ariana Grande', item: 'Chanel Jacket', customer: 'Olivia R.', amount: '$11,125', commission: '$1,559' },
+                              { time: '12 min ago', celebrity: 'Taylor Swift', item: 'Dior Handbag', customer: 'Sophia K.', amount: '$4,563', commission: '$779' },
+                              { time: '15 min ago', celebrity: 'Zendaya', item: 'Versace Dress', customer: 'Ava P.', amount: '$6,188', commission: '$1,115' }
                             ].map((conversion, index) => (
                               <div key={index} className="border border-gray-200 p-3">
                                 <div className="flex items-center justify-between mb-2">
@@ -5313,10 +5313,10 @@ export default function INeedIt() {
                             <h4 className="font-medium text-black mb-3">Top Performing Celebrities</h4>
                             <div className="space-y-2">
                               {[
-                                { name: 'Kim Kardashian', conversions: 247, revenue: '£14,847' },
-                                { name: 'Kylie Jenner', conversions: 189, revenue: '£11,234' },
-                                { name: 'Ariana Grande', conversions: 156, revenue: '£9,876' },
-                                { name: 'Taylor Swift', conversions: 134, revenue: '£8,234' }
+                                { name: 'Kim Kardashian', conversions: 247, revenue: '$18,559' },
+                                { name: 'Kylie Jenner', conversions: 189, revenue: '$14,043' },
+                                { name: 'Ariana Grande', conversions: 156, revenue: '$12,345' },
+                                { name: 'Taylor Swift', conversions: 134, revenue: '$10,293' }
                               ].map((celeb, index) => (
                                 <div key={index} className="flex items-center justify-between">
                                   <span className="text-black text-sm">{celeb.name}</span>
@@ -5333,13 +5333,13 @@ export default function INeedIt() {
                             <h4 className="font-medium text-black mb-3">Weekly Performance Trend</h4>
                             <div className="space-y-2">
                               {[
-                                { day: 'Monday', revenue: '£2,847', change: '+12%' },
-                                { day: 'Tuesday', revenue: '£3,156', change: '+18%' },
-                                { day: 'Wednesday', revenue: '£2,934', change: '+8%' },
-                                { day: 'Thursday', revenue: '£3,478', change: '+25%' },
-                                { day: 'Friday', revenue: '£4,123', change: '+34%' },
-                                { day: 'Saturday', revenue: '£3,892', change: '+22%' },
-                                { day: 'Sunday', revenue: '£2,567', change: '+5%' }
+                                { day: 'Monday', revenue: '$3,559', change: '+12%' },
+                                { day: 'Tuesday', revenue: '$3,945', change: '+18%' },
+                                { day: 'Wednesday', revenue: '$3,668', change: '+8%' },
+                                { day: 'Thursday', revenue: '$4,348', change: '+25%' },
+                                { day: 'Friday', revenue: '$5,154', change: '+34%' },
+                                { day: 'Saturday', revenue: '$4,865', change: '+22%' },
+                                { day: 'Sunday', revenue: '$3,209', change: '+5%' }
                               ].map((day, index) => (
                                 <div key={index} className="flex items-center justify-between">
                                   <span className="text-black text-sm">{day.day}</span>
@@ -5500,7 +5500,7 @@ export default function INeedIt() {
                         
                         <div className="grid grid-cols-4 gap-4 mb-6">
                           <div className="bg-gradient-to-br from-blue-50 to-cyan-50 border border-blue-200 p-4 text-center">
-                            <div className="text-2xl font-black text-blue-600">£14,847</div>
+                            <div className="text-2xl font-black text-blue-600">$18,559</div>
                             <div className="text-sm text-gray-600">Monthly Revenue</div>
                             <div className="text-xs text-blue-600 mt-1">+47% growth</div>
                           </div>
@@ -5515,7 +5515,7 @@ export default function INeedIt() {
                             <div className="text-xs text-purple-600 mt-1">All optimized</div>
                           </div>
                           <div className="bg-gradient-to-br from-orange-50 to-red-50 border border-orange-200 p-4 text-center">
-                            <div className="text-2xl font-black text-orange-600">£204</div>
+                            <div className="text-2xl font-black text-orange-600">$255</div>
                             <div className="text-sm text-gray-600">Avg Per Sale</div>
                             <div className="text-xs text-orange-600 mt-1">+28% vs industry</div>
                           </div>
@@ -5525,17 +5525,17 @@ export default function INeedIt() {
                           <h4 className="font-medium text-black mb-3">Revenue Forecasting</h4>
                           <div className="grid grid-cols-3 gap-4">
                             <div className="text-center p-3 bg-gray-50 border border-gray-200">
-                              <div className="text-lg font-black text-black">£24,567</div>
+                              <div className="text-lg font-black text-black">$30,709</div>
                               <div className="text-sm text-gray-600">Next Month Projection</div>
                               <div className="text-xs text-green-600 mt-1">67% confidence</div>
                             </div>
                             <div className="text-center p-3 bg-gray-50 border border-gray-200">
-                              <div className="text-lg font-black text-black">£89,234</div>
+                              <div className="text-lg font-black text-black">$111,543</div>
                               <div className="text-sm text-gray-600">Quarterly Forecast</div>
                               <div className="text-xs text-blue-600 mt-1">89% confidence</div>
                             </div>
                             <div className="text-center p-3 bg-gray-50 border border-gray-200">
-                              <div className="text-lg font-black text-black">£347K</div>
+                              <div className="text-lg font-black text-black">$434K</div>
                               <div className="text-sm text-gray-600">Annual Projection</div>
                               <div className="text-xs text-purple-600 mt-1">94% confidence</div>
                             </div>
@@ -5549,7 +5549,7 @@ export default function INeedIt() {
                               {[
                                 { metric: 'Conversion Rate', value: '29.8%', benchmark: '15.2%', status: '+96%' },
                                 { metric: 'Click-through Rate', value: '94.7%', benchmark: '12.3%', status: '+670%' },
-                                { metric: 'Revenue per Visitor', value: '£14.82', benchmark: '£4.27', status: '+247%' },
+                                { metric: 'Revenue per Visitor', value: '$18.53', benchmark: '$5.34', status: '+247%' },
                                 { metric: 'Return Customer Rate', value: '67.3%', benchmark: '23.8%', status: '+183%' }
                               ].map((item, index) => (
                                 <div key={index} className="bg-gray-50 border border-gray-200 p-3">
