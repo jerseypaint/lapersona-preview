@@ -13,8 +13,8 @@ import {
   Smartphone, Target, Clock, Shuffle, Copy, Lock, Crown, Gift, Cpu, 
   Wand2, Scan, Bot, Atom, Dna, Waves, Rocket, Diamond, Infinity,
   Gauge, Database, Network, Flashlight, Orbit, Fingerprint, Monitor,
-  User, Shield, CheckCircle, Save, FileText, Folder, Archive, Template, History,
-  Link, Activity, Trending, ChartLine, Lightbulb, Cog
+  User, Shield, CheckCircle, Save, FileText, Folder, Archive, Layout, History,
+  Link, Activity, BarChart, ChartLine, Lightbulb, Cog, PieChart, Calculator
 } from "lucide-react";
 import { useQuery } from "@tanstack/react-query";
 
@@ -141,6 +141,8 @@ export default function INeedIt() {
   const [draftTab, setDraftTab] = useState('save');
   const [showSmartLinksModal, setShowSmartLinksModal] = useState(false);
   const [smartLinksTab, setSmartLinksTab] = useState('overview');
+  const [showPredictionsModal, setShowPredictionsModal] = useState(false);
+  const [predictionsTab, setPredictionsTab] = useState('overview');
   const [earningsActiveTab, setEarningsActiveTab] = useState('overview');
 
   const { data: outfits, isLoading } = useQuery({
@@ -5422,7 +5424,10 @@ export default function INeedIt() {
                                 <span className="text-purple-600 font-medium">847K</span>
                               </div>
                             </div>
-                            <Button className="w-full bg-purple-600 text-white mt-4 py-2 text-sm">
+                            <Button 
+                              className="w-full bg-purple-600 text-white mt-4 py-2 text-sm"
+                              onClick={() => setShowPredictionsModal(true)}
+                            >
                               <Atom className="w-4 h-4 mr-2" />
                               Activate Predictions
                             </Button>
@@ -7915,7 +7920,7 @@ export default function INeedIt() {
                                 </div>
                                 <div>
                                   <div className="font-medium text-black">High Performance Boost</div>
-                                  <div className="text-sm text-gray-600">Auto-promote links with >50% conversion rate</div>
+                                  <div className="text-sm text-gray-600">Auto-promote links with &gt;50% conversion rate</div>
                                 </div>
                               </div>
                               <Badge className="bg-green-500 text-white">Active</Badge>
@@ -7927,7 +7932,7 @@ export default function INeedIt() {
                                 </div>
                                 <div>
                                   <div className="font-medium text-black">Price Drop Alerts</div>
-                                  <div className="text-sm text-gray-600">Notify when tracked items drop >20%</div>
+                                  <div className="text-sm text-gray-600">Notify when tracked items drop &gt;20%</div>
                                 </div>
                               </div>
                               <Badge className="bg-blue-500 text-white">Active</Badge>
@@ -7951,7 +7956,7 @@ export default function INeedIt() {
                                 </div>
                                 <div>
                                   <div className="font-medium text-black">Low Performance Pause</div>
-                                  <div className="text-sm text-gray-600">Pause links with <5% conversion rate</div>
+                                  <div className="text-sm text-gray-600">Pause links with &lt;5% conversion rate</div>
                                 </div>
                               </div>
                               <Badge className="bg-gray-500 text-white">Inactive</Badge>
@@ -8183,6 +8188,865 @@ export default function INeedIt() {
                           <Button className="bg-white text-black border border-gray-300 px-6 py-3">
                             <Archive className="w-4 h-4 mr-2" />
                             Export Configuration
+                          </Button>
+                        </div>
+                      </div>
+                    </div>
+                  )}
+                </div>
+              </div>
+            </div>
+          </div>
+        )}
+
+        {/* Predictive Pricing Modal */}
+        {showPredictionsModal && (
+          <div className="fixed inset-0 z-50 bg-black/50 flex items-center justify-center p-4">
+            <div className="bg-white max-w-6xl w-full max-h-[90vh] overflow-y-auto border border-gray-300">
+              <div className="border-b border-gray-200 p-4">
+                <div className="flex items-center justify-between">
+                  <div className="flex items-center space-x-3">
+                    <div className="w-8 h-8 bg-purple-600 flex items-center justify-center">
+                      <Atom className="w-5 h-5 text-white" />
+                    </div>
+                    <div>
+                      <h2 className="text-xl font-medium text-black">Predictive Pricing AI System</h2>
+                      <p className="text-sm text-gray-600">ML algorithms predict optimal timing for price-sensitive items to maximize commission earnings</p>
+                    </div>
+                  </div>
+                  <button 
+                    onClick={() => setShowPredictionsModal(false)}
+                    className="text-gray-500 hover:text-black p-2"
+                  >
+                    ×
+                  </button>
+                </div>
+              </div>
+
+              <div className="flex">
+                {/* Navigation Tabs */}
+                <div className="w-64 border-r border-gray-200 bg-gray-50">
+                  <div className="p-4 space-y-2">
+                    <button
+                      onClick={() => setPredictionsTab('overview')}
+                      className={`w-full text-left px-3 py-2 text-sm border border-gray-300 ${
+                        predictionsTab === 'overview' ? 'bg-black text-white' : 'bg-white text-black'
+                      }`}
+                    >
+                      <Eye className="w-4 h-4 inline mr-2" />
+                      System Overview
+                    </button>
+                    <button
+                      onClick={() => setPredictionsTab('algorithms')}
+                      className={`w-full text-left px-3 py-2 text-sm border border-gray-300 ${
+                        predictionsTab === 'algorithms' ? 'bg-black text-white' : 'bg-white text-black'
+                      }`}
+                    >
+                      <Brain className="w-4 h-4 inline mr-2" />
+                      ML Algorithms
+                    </button>
+                    <button
+                      onClick={() => setPredictionsTab('analytics')}
+                      className={`w-full text-left px-3 py-2 text-sm border border-gray-300 ${
+                        predictionsTab === 'analytics' ? 'bg-black text-white' : 'bg-white text-black'
+                      }`}
+                    >
+                      <PieChart className="w-4 h-4 inline mr-2" />
+                      Performance Analytics
+                    </button>
+                    <button
+                      onClick={() => setPredictionsTab('timing')}
+                      className={`w-full text-left px-3 py-2 text-sm border border-gray-300 ${
+                        predictionsTab === 'timing' ? 'bg-black text-white' : 'bg-white text-black'
+                      }`}
+                    >
+                      <Clock className="w-4 h-4 inline mr-2" />
+                      Timing Optimization
+                    </button>
+                    <button
+                      onClick={() => setPredictionsTab('calculator')}
+                      className={`w-full text-left px-3 py-2 text-sm border border-gray-300 ${
+                        predictionsTab === 'calculator' ? 'bg-black text-white' : 'bg-white text-black'
+                      }`}
+                    >
+                      <Calculator className="w-4 h-4 inline mr-2" />
+                      Revenue Calculator
+                    </button>
+                    <button
+                      onClick={() => setPredictionsTab('settings')}
+                      className={`w-full text-left px-3 py-2 text-sm border border-gray-300 ${
+                        predictionsTab === 'settings' ? 'bg-black text-white' : 'bg-white text-black'
+                      }`}
+                    >
+                      <Cog className="w-4 h-4 inline mr-2" />
+                      Advanced Settings
+                    </button>
+                  </div>
+                </div>
+
+                {/* Main Content */}
+                <div className="flex-1 p-6">
+                  {predictionsTab === 'overview' && (
+                    <div className="space-y-6">
+                      <div className="border border-gray-300 p-6">
+                        <h3 className="text-lg font-medium text-black mb-4">Predictive Pricing System Overview</h3>
+                        <p className="text-gray-700 mb-6">
+                          Our advanced ML algorithms analyze market trends, user behavior, and price sensitivity to predict optimal timing for promotional activities and maximize your commission earnings.
+                        </p>
+
+                        <div className="grid grid-cols-4 gap-4 mb-6">
+                          <div className="text-center p-4 bg-purple-50 border border-purple-200">
+                            <div className="text-2xl font-medium text-purple-600">94.7%</div>
+                            <div className="text-sm text-gray-600">Timing Accuracy</div>
+                          </div>
+                          <div className="text-center p-4 bg-green-50 border border-green-200">
+                            <div className="text-2xl font-medium text-green-600">+28%</div>
+                            <div className="text-sm text-gray-600">Revenue Timing Boost</div>
+                          </div>
+                          <div className="text-center p-4 bg-blue-50 border border-blue-200">
+                            <div className="text-2xl font-medium text-blue-600">847K</div>
+                            <div className="text-sm text-gray-600">Items Tracked</div>
+                          </div>
+                          <div className="text-center p-4 bg-orange-50 border border-orange-200">
+                            <div className="text-2xl font-medium text-orange-600">$14,259</div>
+                            <div className="text-sm text-gray-600">Monthly Boost</div>
+                          </div>
+                        </div>
+
+                        <div className="border border-gray-200 p-4 mb-6">
+                          <h4 className="font-medium text-black mb-3">Key Prediction Features</h4>
+                          <div className="grid grid-cols-2 gap-4">
+                            <div className="space-y-3">
+                              <div className="flex items-center space-x-3">
+                                <div className="w-8 h-8 bg-purple-600 text-white flex items-center justify-center text-xs">
+                                  PT
+                                </div>
+                                <div>
+                                  <h5 className="font-medium text-black">Price Trend Analysis</h5>
+                                  <p className="text-sm text-gray-600">Real-time monitoring of price movements</p>
+                                </div>
+                              </div>
+                              <div className="flex items-center space-x-3">
+                                <div className="w-8 h-8 bg-blue-600 text-white flex items-center justify-center text-xs">
+                                  DF
+                                </div>
+                                <div>
+                                  <h5 className="font-medium text-black">Demand Forecasting</h5>
+                                  <p className="text-sm text-gray-600">Predict product demand fluctuations</p>
+                                </div>
+                              </div>
+                              <div className="flex items-center space-x-3">
+                                <div className="w-8 h-8 bg-green-600 text-white flex items-center justify-center text-xs">
+                                  SA
+                                </div>
+                                <div>
+                                  <h5 className="font-medium text-black">Seasonal Adjustments</h5>
+                                  <p className="text-sm text-gray-600">Factor in seasonal buying patterns</p>
+                                </div>
+                              </div>
+                            </div>
+                            <div className="space-y-3">
+                              <div className="flex items-center space-x-3">
+                                <div className="w-8 h-8 bg-orange-600 text-white flex items-center justify-center text-xs">
+                                  CA
+                                </div>
+                                <div>
+                                  <h5 className="font-medium text-black">Competitor Analysis</h5>
+                                  <p className="text-sm text-gray-600">Monitor competitor pricing strategies</p>
+                                </div>
+                              </div>
+                              <div className="flex items-center space-x-3">
+                                <div className="w-8 h-8 bg-red-600 text-white flex items-center justify-center text-xs">
+                                  BI
+                                </div>
+                                <div>
+                                  <h5 className="font-medium text-black">Behavioral Insights</h5>
+                                  <p className="text-sm text-gray-600">Analyze user purchasing behavior</p>
+                                </div>
+                              </div>
+                              <div className="flex items-center space-x-3">
+                                <div className="w-8 h-8 bg-indigo-600 text-white flex items-center justify-center text-xs">
+                                  IA
+                                </div>
+                                <div>
+                                  <h5 className="font-medium text-black">Inventory Alerts</h5>
+                                  <p className="text-sm text-gray-600">Predict stock-out scenarios</p>
+                                </div>
+                              </div>
+                            </div>
+                          </div>
+                        </div>
+
+                        <div className="flex space-x-4">
+                          <Button className="bg-purple-600 text-white px-6 py-3 flex-1">
+                            <Atom className="w-4 h-4 mr-2" />
+                            Activate Predictions
+                          </Button>
+                          <Button className="bg-white text-black border border-gray-300 px-6 py-3">
+                            <Eye className="w-4 h-4 mr-2" />
+                            View Demo
+                          </Button>
+                        </div>
+                      </div>
+
+                      <div className="border border-gray-300 p-6">
+                        <h3 className="text-lg font-medium text-black mb-4">Current Prediction Performance</h3>
+                        <div className="grid grid-cols-3 gap-4">
+                          <div className="border border-gray-200 p-4 bg-gray-50">
+                            <div className="flex items-center justify-between mb-2">
+                              <span className="text-sm font-medium text-black">Active Predictions</span>
+                              <span className="text-xs text-green-600">+15% this week</span>
+                            </div>
+                            <div className="text-2xl font-medium text-black">2,847</div>
+                            <div className="text-xs text-gray-600">Across all categories</div>
+                          </div>
+                          <div className="border border-gray-200 p-4">
+                            <div className="flex items-center justify-between mb-2">
+                              <span className="text-sm font-medium text-black">Accuracy Rate</span>
+                              <span className="text-xs text-green-600">+5.3% improvement</span>
+                            </div>
+                            <div className="text-2xl font-medium text-black">94.7%</div>
+                            <div className="text-xs text-gray-600">Industry leading</div>
+                          </div>
+                          <div className="border border-gray-200 p-4">
+                            <div className="flex items-center justify-between mb-2">
+                              <span className="text-sm font-medium text-black">Revenue Impact</span>
+                              <span className="text-xs text-green-600">+28% boost</span>
+                            </div>
+                            <div className="text-2xl font-medium text-black">$14,259</div>
+                            <div className="text-xs text-gray-600">Monthly additional revenue</div>
+                          </div>
+                        </div>
+                      </div>
+                    </div>
+                  )}
+
+                  {predictionsTab === 'algorithms' && (
+                    <div className="space-y-6">
+                      <div className="border border-gray-300 p-6">
+                        <h3 className="text-lg font-medium text-black mb-4">Machine Learning Algorithms</h3>
+                        <p className="text-gray-700 mb-6">
+                          Advanced machine learning models powered by deep neural networks analyze vast datasets to predict optimal pricing strategies and timing for maximum commission earnings.
+                        </p>
+
+                        <div className="grid grid-cols-2 gap-6 mb-6">
+                          <div className="border border-purple-200 bg-purple-50 p-4">
+                            <div className="flex items-center space-x-3 mb-3">
+                              <Brain className="w-6 h-6 text-purple-600" />
+                              <h4 className="font-medium text-black">Deep Neural Networks</h4>
+                            </div>
+                            <p className="text-sm text-gray-600 mb-4">Multi-layer neural networks process 67+ data points to predict price movements with 94.7% accuracy</p>
+                            <div className="space-y-2 text-xs">
+                              <div className="flex justify-between">
+                                <span className="text-gray-600">Network Layers:</span>
+                                <span className="text-purple-600 font-medium">12 Deep Layers</span>
+                              </div>
+                              <div className="flex justify-between">
+                                <span className="text-gray-600">Training Data:</span>
+                                <span className="text-purple-600 font-medium">847M+ Records</span>
+                              </div>
+                              <div className="flex justify-between">
+                                <span className="text-gray-600">Prediction Speed:</span>
+                                <span className="text-purple-600 font-medium">Real-time</span>
+                              </div>
+                            </div>
+                          </div>
+
+                          <div className="border border-blue-200 bg-blue-50 p-4">
+                            <div className="flex items-center space-x-3 mb-3">
+                              <BarChart className="w-6 h-6 text-blue-600" />
+                              <h4 className="font-medium text-black">Time Series Analysis</h4>
+                            </div>
+                            <p className="text-sm text-gray-600 mb-4">Advanced time series models identify patterns and seasonal trends to predict optimal timing windows</p>
+                            <div className="space-y-2 text-xs">
+                              <div className="flex justify-between">
+                                <span className="text-gray-600">Pattern Recognition:</span>
+                                <span className="text-blue-600 font-medium">LSTM Networks</span>
+                              </div>
+                              <div className="flex justify-between">
+                                <span className="text-gray-600">Seasonal Analysis:</span>
+                                <span className="text-blue-600 font-medium">ARIMA Models</span>
+                              </div>
+                              <div className="flex justify-between">
+                                <span className="text-gray-600">Forecast Horizon:</span>
+                                <span className="text-blue-600 font-medium">30 Days</span>
+                              </div>
+                            </div>
+                          </div>
+                        </div>
+
+                        <div className="border border-gray-200 p-4 mb-6">
+                          <h4 className="font-medium text-black mb-3">Algorithm Performance Metrics</h4>
+                          <div className="grid grid-cols-3 gap-4">
+                            <div className="space-y-3">
+                              <div className="flex items-center justify-between p-3 bg-gray-50 border border-gray-200">
+                                <span className="text-sm text-black">Price Prediction</span>
+                                <span className="text-sm font-medium text-green-600">94.7%</span>
+                              </div>
+                              <div className="flex items-center justify-between p-3 bg-gray-50 border border-gray-200">
+                                <span className="text-sm text-black">Demand Forecasting</span>
+                                <span className="text-sm font-medium text-green-600">91.3%</span>
+                              </div>
+                              <div className="flex items-center justify-between p-3 bg-gray-50 border border-gray-200">
+                                <span className="text-sm text-black">Trend Analysis</span>
+                                <span className="text-sm font-medium text-green-600">96.8%</span>
+                              </div>
+                            </div>
+                            <div className="space-y-3">
+                              <div className="flex items-center justify-between p-3 bg-gray-50 border border-gray-200">
+                                <span className="text-sm text-black">Timing Optimization</span>
+                                <span className="text-sm font-medium text-green-600">89.4%</span>
+                              </div>
+                              <div className="flex items-center justify-between p-3 bg-gray-50 border border-gray-200">
+                                <span className="text-sm text-black">Market Sentiment</span>
+                                <span className="text-sm font-medium text-green-600">87.9%</span>
+                              </div>
+                              <div className="flex items-center justify-between p-3 bg-gray-50 border border-gray-200">
+                                <span className="text-sm text-black">Risk Assessment</span>
+                                <span className="text-sm font-medium text-green-600">93.2%</span>
+                              </div>
+                            </div>
+                            <div className="space-y-3">
+                              <div className="flex items-center justify-between p-3 bg-gray-50 border border-gray-200">
+                                <span className="text-sm text-black">Competitor Analysis</span>
+                                <span className="text-sm font-medium text-green-600">92.6%</span>
+                              </div>
+                              <div className="flex items-center justify-between p-3 bg-gray-50 border border-gray-200">
+                                <span className="text-sm text-black">Inventory Prediction</span>
+                                <span className="text-sm font-medium text-green-600">88.7%</span>
+                              </div>
+                              <div className="flex items-center justify-between p-3 bg-gray-50 border border-gray-200">
+                                <span className="text-sm text-black">Revenue Optimization</span>
+                                <span className="text-sm font-medium text-green-600">95.4%</span>
+                              </div>
+                            </div>
+                          </div>
+                        </div>
+
+                        <div className="flex space-x-4">
+                          <Button className="bg-black text-white px-6 py-3 flex-1">
+                            <Brain className="w-4 h-4 mr-2" />
+                            Deploy Advanced Models
+                          </Button>
+                          <Button className="bg-white text-black border border-gray-300 px-6 py-3">
+                            <Cog className="w-4 h-4 mr-2" />
+                            Configure Parameters
+                          </Button>
+                        </div>
+                      </div>
+                    </div>
+                  )}
+
+                  {predictionsTab === 'analytics' && (
+                    <div className="space-y-6">
+                      <div className="border border-gray-300 p-6">
+                        <h3 className="text-lg font-medium text-black mb-4">Performance Analytics Dashboard</h3>
+                        <p className="text-gray-700 mb-6">
+                          Comprehensive analytics showing the impact of predictive pricing on your revenue generation and commission optimization performance.
+                        </p>
+
+                        <div className="grid grid-cols-4 gap-4 mb-6">
+                          <div className="text-center p-4 bg-purple-50 border border-purple-200">
+                            <div className="text-2xl font-medium text-purple-600">$14,259</div>
+                            <div className="text-sm text-gray-600">Monthly Revenue Boost</div>
+                            <div className="text-xs text-purple-600 mt-1">+28% improvement</div>
+                          </div>
+                          <div className="text-center p-4 bg-green-50 border border-green-200">
+                            <div className="text-2xl font-medium text-green-600">2,847</div>
+                            <div className="text-sm text-gray-600">Active Predictions</div>
+                            <div className="text-xs text-green-600 mt-1">All categories</div>
+                          </div>
+                          <div className="text-center p-4 bg-blue-50 border border-blue-200">
+                            <div className="text-2xl font-medium text-blue-600">94.7%</div>
+                            <div className="text-sm text-gray-600">Prediction Accuracy</div>
+                            <div className="text-xs text-blue-600 mt-1">Industry leading</div>
+                          </div>
+                          <div className="text-center p-4 bg-orange-50 border border-orange-200">
+                            <div className="text-2xl font-medium text-orange-600">847</div>
+                            <div className="text-sm text-gray-600">Optimal Timing Windows</div>
+                            <div className="text-xs text-orange-600 mt-1">Per day average</div>
+                          </div>
+                        </div>
+
+                        <div className="border border-gray-200 p-4 mb-6">
+                          <h4 className="font-medium text-black mb-3">Revenue Impact Analysis</h4>
+                          <div className="grid grid-cols-2 gap-6">
+                            <div className="space-y-3">
+                              <div className="bg-gray-50 border border-gray-200 p-3">
+                                <div className="flex justify-between items-center mb-2">
+                                  <span className="text-sm font-medium text-black">Timing Optimization Impact</span>
+                                  <span className="text-xs text-green-600">+28% revenue boost</span>
+                                </div>
+                                <div className="text-lg font-medium text-black">$14,259</div>
+                                <div className="text-xs text-gray-600">Monthly additional revenue</div>
+                              </div>
+                              <div className="bg-gray-50 border border-gray-200 p-3">
+                                <div className="flex justify-between items-center mb-2">
+                                  <span className="text-sm font-medium text-black">Commission Rate Improvement</span>
+                                  <span className="text-xs text-green-600">+15.3% average</span>
+                                </div>
+                                <div className="text-lg font-medium text-black">8.7%</div>
+                                <div className="text-xs text-gray-600">Average commission rate</div>
+                              </div>
+                            </div>
+                            <div className="space-y-3">
+                              <div className="bg-gray-50 border border-gray-200 p-3">
+                                <div className="flex justify-between items-center mb-2">
+                                  <span className="text-sm font-medium text-black">Conversion Rate Boost</span>
+                                  <span className="text-xs text-green-600">+42% improvement</span>
+                                </div>
+                                <div className="text-lg font-medium text-black">67.3%</div>
+                                <div className="text-xs text-gray-600">Optimized conversion rate</div>
+                              </div>
+                              <div className="bg-gray-50 border border-gray-200 p-3">
+                                <div className="flex justify-between items-center mb-2">
+                                  <span className="text-sm font-medium text-black">ROI Enhancement</span>
+                                  <span className="text-xs text-green-600">+184% increase</span>
+                                </div>
+                                <div className="text-lg font-medium text-black">847%</div>
+                                <div className="text-xs text-gray-600">Return on investment</div>
+                              </div>
+                            </div>
+                          </div>
+                        </div>
+
+                        <div className="border border-gray-200 p-4 mb-6">
+                          <h4 className="font-medium text-black mb-3">Top Performing Predictions</h4>
+                          <div className="space-y-3">
+                            <div className="flex items-center justify-between p-3 bg-purple-50 border border-purple-200">
+                              <div className="flex items-center space-x-3">
+                                <div className="w-8 h-8 bg-purple-600 text-white flex items-center justify-center text-xs">
+                                  #1
+                                </div>
+                                <div>
+                                  <div className="font-medium text-black">Hermès Summer Collection</div>
+                                  <div className="text-sm text-gray-600">Luxury handbags • 94.7% accuracy</div>
+                                </div>
+                              </div>
+                              <div className="text-right">
+                                <div className="font-medium text-purple-600">+47%</div>
+                                <div className="text-xs text-gray-600">Revenue boost</div>
+                              </div>
+                            </div>
+                            <div className="flex items-center justify-between p-3 border border-gray-200">
+                              <div className="flex items-center space-x-3">
+                                <div className="w-8 h-8 bg-blue-600 text-white flex items-center justify-center text-xs">
+                                  #2
+                                </div>
+                                <div>
+                                  <div className="font-medium text-black">Chanel Holiday Pricing</div>
+                                  <div className="text-sm text-gray-600">Designer accessories • 91.3% accuracy</div>
+                                </div>
+                              </div>
+                              <div className="text-right">
+                                <div className="font-medium text-blue-600">+34%</div>
+                                <div className="text-xs text-gray-600">Revenue boost</div>
+                              </div>
+                            </div>
+                            <div className="flex items-center justify-between p-3 border border-gray-200">
+                              <div className="flex items-center space-x-3">
+                                <div className="w-8 h-8 bg-green-600 text-white flex items-center justify-center text-xs">
+                                  #3
+                                </div>
+                                <div>
+                                  <div className="font-medium text-black">Louboutin Spring Launch</div>
+                                  <div className="text-sm text-gray-600">Designer shoes • 89.7% accuracy</div>
+                                </div>
+                              </div>
+                              <div className="text-right">
+                                <div className="font-medium text-green-600">+28%</div>
+                                <div className="text-xs text-gray-600">Revenue boost</div>
+                              </div>
+                            </div>
+                          </div>
+                        </div>
+
+                        <div className="flex space-x-4">
+                          <Button className="bg-black text-white px-6 py-3 flex-1">
+                            <PieChart className="w-4 h-4 mr-2" />
+                            View Full Analytics
+                          </Button>
+                          <Button className="bg-white text-black border border-gray-300 px-6 py-3">
+                            <Download className="w-4 h-4 mr-2" />
+                            Export Report
+                          </Button>
+                        </div>
+                      </div>
+                    </div>
+                  )}
+
+                  {predictionsTab === 'timing' && (
+                    <div className="space-y-6">
+                      <div className="border border-gray-300 p-6">
+                        <h3 className="text-lg font-medium text-black mb-4">Timing Optimization Engine</h3>
+                        <p className="text-gray-700 mb-6">
+                          Advanced algorithms analyze market cycles, consumer behavior patterns, and seasonal trends to identify optimal timing windows for maximum revenue generation.
+                        </p>
+
+                        <div className="grid grid-cols-3 gap-4 mb-6">
+                          <div className="text-center p-4 bg-blue-50 border border-blue-200">
+                            <div className="text-2xl font-medium text-blue-600">847</div>
+                            <div className="text-sm text-gray-600">Daily Timing Windows</div>
+                            <div className="text-xs text-blue-600 mt-1">Optimal opportunities</div>
+                          </div>
+                          <div className="text-center p-4 bg-green-50 border border-green-200">
+                            <div className="text-2xl font-medium text-green-600">94.7%</div>
+                            <div className="text-sm text-gray-600">Timing Accuracy</div>
+                            <div className="text-xs text-green-600 mt-1">Prediction success</div>
+                          </div>
+                          <div className="text-center p-4 bg-purple-50 border border-purple-200">
+                            <div className="text-2xl font-medium text-purple-600">+28%</div>
+                            <div className="text-sm text-gray-600">Revenue Boost</div>
+                            <div className="text-xs text-purple-600 mt-1">Via optimal timing</div>
+                          </div>
+                        </div>
+
+                        <div className="border border-gray-200 p-4 mb-6">
+                          <h4 className="font-medium text-black mb-3">Timing Optimization Factors</h4>
+                          <div className="space-y-3">
+                            <div className="flex items-center justify-between p-3 bg-blue-50 border border-blue-200">
+                              <div className="flex items-center space-x-3">
+                                <div className="w-8 h-8 bg-blue-600 text-white flex items-center justify-center text-xs">
+                                  MC
+                                </div>
+                                <div>
+                                  <div className="font-medium text-black">Market Cycles</div>
+                                  <div className="text-sm text-gray-600">Weekly and monthly buying patterns</div>
+                                </div>
+                              </div>
+                              <div className="text-right">
+                                <div className="font-medium text-blue-600">Active</div>
+                                <div className="text-xs text-gray-600">Monitoring</div>
+                              </div>
+                            </div>
+                            <div className="flex items-center justify-between p-3 bg-green-50 border border-green-200">
+                              <div className="flex items-center space-x-3">
+                                <div className="w-8 h-8 bg-green-600 text-white flex items-center justify-center text-xs">
+                                  ST
+                                </div>
+                                <div>
+                                  <div className="font-medium text-black">Seasonal Trends</div>
+                                  <div className="text-sm text-gray-600">Fashion seasons and holiday periods</div>
+                                </div>
+                              </div>
+                              <div className="text-right">
+                                <div className="font-medium text-green-600">Active</div>
+                                <div className="text-xs text-gray-600">Tracking</div>
+                              </div>
+                            </div>
+                            <div className="flex items-center justify-between p-3 bg-purple-50 border border-purple-200">
+                              <div className="flex items-center space-x-3">
+                                <div className="w-8 h-8 bg-purple-600 text-white flex items-center justify-center text-xs">
+                                  UB
+                                </div>
+                                <div>
+                                  <div className="font-medium text-black">User Behavior</div>
+                                  <div className="text-sm text-gray-600">Peak engagement and purchase times</div>
+                                </div>
+                              </div>
+                              <div className="text-right">
+                                <div className="font-medium text-purple-600">Active</div>
+                                <div className="text-xs text-gray-600">Analysis</div>
+                              </div>
+                            </div>
+                            <div className="flex items-center justify-between p-3 border border-gray-200">
+                              <div className="flex items-center space-x-3">
+                                <div className="w-8 h-8 bg-orange-600 text-white flex items-center justify-center text-xs">
+                                  CE
+                                </div>
+                                <div>
+                                  <div className="font-medium text-black">Cultural Events</div>
+                                  <div className="text-sm text-gray-600">Fashion weeks and celebrity events</div>
+                                </div>
+                              </div>
+                              <div className="text-right">
+                                <div className="font-medium text-orange-600">Active</div>
+                                <div className="text-xs text-gray-600">Monitoring</div>
+                              </div>
+                            </div>
+                          </div>
+                        </div>
+
+                        <div className="border border-gray-200 p-4 mb-6">
+                          <h4 className="font-medium text-black mb-3">Upcoming Optimal Windows</h4>
+                          <div className="space-y-3">
+                            <div className="p-3 bg-green-50 border border-green-200">
+                              <div className="flex justify-between items-center mb-2">
+                                <span className="font-medium text-black">Luxury Handbags Peak</span>
+                                <span className="text-sm text-green-600">High Confidence</span>
+                              </div>
+                              <div className="text-sm text-gray-600">Today 2:00 PM - 4:00 PM EST</div>
+                              <div className="text-xs text-green-600 mt-1">Expected +47% conversion boost</div>
+                            </div>
+                            <div className="p-3 bg-blue-50 border border-blue-200">
+                              <div className="flex justify-between items-center mb-2">
+                                <span className="font-medium text-black">Designer Shoes Surge</span>
+                                <span className="text-sm text-blue-600">Medium Confidence</span>
+                              </div>
+                              <div className="text-sm text-gray-600">Tomorrow 6:00 PM - 8:00 PM EST</div>
+                              <div className="text-xs text-blue-600 mt-1">Expected +34% conversion boost</div>
+                            </div>
+                            <div className="p-3 bg-purple-50 border border-purple-200">
+                              <div className="flex justify-between items-center mb-2">
+                                <span className="font-medium text-black">Weekend Fashion Wave</span>
+                                <span className="text-sm text-purple-600">High Confidence</span>
+                              </div>
+                              <div className="text-sm text-gray-600">Saturday 10:00 AM - 12:00 PM EST</div>
+                              <div className="text-xs text-purple-600 mt-1">Expected +28% conversion boost</div>
+                            </div>
+                          </div>
+                        </div>
+
+                        <div className="flex space-x-4">
+                          <Button className="bg-black text-white px-6 py-3 flex-1">
+                            <Clock className="w-4 h-4 mr-2" />
+                            Activate Timing Optimization
+                          </Button>
+                          <Button className="bg-white text-black border border-gray-300 px-6 py-3">
+                            <Bell className="w-4 h-4 mr-2" />
+                            Set Timing Alerts
+                          </Button>
+                        </div>
+                      </div>
+                    </div>
+                  )}
+
+                  {predictionsTab === 'calculator' && (
+                    <div className="space-y-6">
+                      <div className="border border-gray-300 p-6">
+                        <h3 className="text-lg font-medium text-black mb-4">Revenue Impact Calculator</h3>
+                        <p className="text-gray-700 mb-6">
+                          Calculate the potential revenue impact of implementing predictive pricing strategies for your specific product categories and traffic patterns.
+                        </p>
+
+                        <div className="border border-gray-200 p-4 mb-6">
+                          <h4 className="font-medium text-black mb-3">Current Performance Inputs</h4>
+                          <div className="grid grid-cols-2 gap-4">
+                            <div>
+                              <label className="block text-sm font-medium text-black mb-2">Monthly Traffic</label>
+                              <Input 
+                                type="number"
+                                placeholder="25000"
+                                className="bg-white border-gray-300 text-black"
+                              />
+                            </div>
+                            <div>
+                              <label className="block text-sm font-medium text-black mb-2">Current Conversion Rate (%)</label>
+                              <Input 
+                                type="number"
+                                placeholder="2.5"
+                                className="bg-white border-gray-300 text-black"
+                              />
+                            </div>
+                            <div>
+                              <label className="block text-sm font-medium text-black mb-2">Average Order Value ($)</label>
+                              <Input 
+                                type="number"
+                                placeholder="450"
+                                className="bg-white border-gray-300 text-black"
+                              />
+                            </div>
+                            <div>
+                              <label className="block text-sm font-medium text-black mb-2">Commission Rate (%)</label>
+                              <Input 
+                                type="number"
+                                placeholder="5.5"
+                                className="bg-white border-gray-300 text-black"
+                              />
+                            </div>
+                          </div>
+                        </div>
+
+                        <div className="border border-gray-200 p-4 mb-6">
+                          <h4 className="font-medium text-black mb-3">Predicted Impact Calculations</h4>
+                          <div className="grid grid-cols-4 gap-4 mb-4">
+                            <div className="text-center p-4 bg-blue-50 border border-blue-200">
+                              <div className="text-xl font-medium text-blue-600">$18,559</div>
+                              <div className="text-sm text-gray-600">Current Monthly Revenue</div>
+                            </div>
+                            <div className="text-center p-4 bg-green-50 border border-green-200">
+                              <div className="text-xl font-medium text-green-600">$23,756</div>
+                              <div className="text-sm text-gray-600">Predicted Revenue</div>
+                            </div>
+                            <div className="text-center p-4 bg-purple-50 border border-purple-200">
+                              <div className="text-xl font-medium text-purple-600">$5,197</div>
+                              <div className="text-sm text-gray-600">Additional Revenue</div>
+                            </div>
+                            <div className="text-center p-4 bg-orange-50 border border-orange-200">
+                              <div className="text-xl font-medium text-orange-600">+28%</div>
+                              <div className="text-sm text-gray-600">Revenue Increase</div>
+                            </div>
+                          </div>
+
+                          <div className="space-y-3">
+                            <div className="flex justify-between items-center p-3 bg-gray-50 border border-gray-200">
+                              <span className="text-sm text-black">Timing Optimization Impact</span>
+                              <span className="text-sm font-medium text-green-600">+15% conversion boost</span>
+                            </div>
+                            <div className="flex justify-between items-center p-3 bg-gray-50 border border-gray-200">
+                              <span className="text-sm text-black">Price Sensitivity Analysis</span>
+                              <span className="text-sm font-medium text-green-600">+8% AOV increase</span>
+                            </div>
+                            <div className="flex justify-between items-center p-3 bg-gray-50 border border-gray-200">
+                              <span className="text-sm text-black">Seasonal Adjustments</span>
+                              <span className="text-sm font-medium text-green-600">+5% commission rate</span>
+                            </div>
+                          </div>
+                        </div>
+
+                        <div className="border border-gray-200 p-4 mb-6">
+                          <h4 className="font-medium text-black mb-3">ROI Projection</h4>
+                          <div className="grid grid-cols-3 gap-4">
+                            <div className="text-center p-3 bg-gray-50 border border-gray-200">
+                              <div className="text-lg font-medium text-black">$62,364</div>
+                              <div className="text-sm text-gray-600">Additional Annual Revenue</div>
+                              <div className="text-xs text-green-600 mt-1">Conservative estimate</div>
+                            </div>
+                            <div className="text-center p-3 bg-gray-50 border border-gray-200">
+                              <div className="text-lg font-medium text-black">847%</div>
+                              <div className="text-sm text-gray-600">Return on Investment</div>
+                              <div className="text-xs text-blue-600 mt-1">12-month period</div>
+                            </div>
+                            <div className="text-center p-3 bg-gray-50 border border-gray-200">
+                              <div className="text-lg font-medium text-black">45 Days</div>
+                              <div className="text-sm text-gray-600">Payback Period</div>
+                              <div className="text-xs text-purple-600 mt-1">Break-even point</div>
+                            </div>
+                          </div>
+                        </div>
+
+                        <div className="flex space-x-4">
+                          <Button className="bg-black text-white px-6 py-3 flex-1">
+                            <Calculator className="w-4 h-4 mr-2" />
+                            Calculate My ROI
+                          </Button>
+                          <Button className="bg-white text-black border border-gray-300 px-6 py-3">
+                            <Download className="w-4 h-4 mr-2" />
+                            Export Projection
+                          </Button>
+                        </div>
+                      </div>
+                    </div>
+                  )}
+
+                  {predictionsTab === 'settings' && (
+                    <div className="space-y-6">
+                      <div className="border border-gray-300 p-6">
+                        <h3 className="text-lg font-medium text-black mb-4">Advanced Prediction Settings</h3>
+                        <p className="text-gray-700 mb-6">
+                          Configure advanced parameters for the predictive pricing system to optimize performance for your specific business requirements and market conditions.
+                        </p>
+
+                        <div className="border border-gray-200 p-4 mb-6">
+                          <h4 className="font-medium text-black mb-3">Prediction Parameters</h4>
+                          <div className="space-y-4">
+                            <div className="flex items-center justify-between p-3 bg-gray-50 border border-gray-200">
+                              <div>
+                                <div className="font-medium text-black">Real-time Price Monitoring</div>
+                                <div className="text-sm text-gray-600">Continuously monitor price changes across retailers</div>
+                              </div>
+                              <div className="w-12 h-6 bg-green-500 rounded-full"></div>
+                            </div>
+                            <div className="flex items-center justify-between p-3 bg-gray-50 border border-gray-200">
+                              <div>
+                                <div className="font-medium text-black">Demand Forecasting</div>
+                                <div className="text-sm text-gray-600">Predict product demand fluctuations</div>
+                              </div>
+                              <div className="w-12 h-6 bg-green-500 rounded-full"></div>
+                            </div>
+                            <div className="flex items-center justify-between p-3 border border-gray-200">
+                              <div>
+                                <div className="font-medium text-black">Competitor Price Tracking</div>
+                                <div className="text-sm text-gray-600">Monitor competitor pricing strategies</div>
+                              </div>
+                              <div className="w-12 h-6 bg-gray-300 rounded-full"></div>
+                            </div>
+                          </div>
+                        </div>
+
+                        <div className="border border-gray-200 p-4 mb-6">
+                          <h4 className="font-medium text-black mb-3">Algorithm Configuration</h4>
+                          <div className="grid grid-cols-2 gap-4">
+                            <div>
+                              <label className="block text-sm font-medium text-black mb-2">Prediction Confidence Threshold (%)</label>
+                              <Input 
+                                type="number"
+                                placeholder="85"
+                                className="bg-white border-gray-300 text-black"
+                              />
+                            </div>
+                            <div>
+                              <label className="block text-sm font-medium text-black mb-2">Market Volatility Sensitivity</label>
+                              <Select>
+                                <SelectTrigger className="bg-white border-gray-300 text-black">
+                                  <SelectValue placeholder="Select sensitivity" />
+                                </SelectTrigger>
+                                <SelectContent>
+                                  <SelectItem value="low">Low</SelectItem>
+                                  <SelectItem value="medium">Medium</SelectItem>
+                                  <SelectItem value="high">High</SelectItem>
+                                </SelectContent>
+                              </Select>
+                            </div>
+                            <div>
+                              <label className="block text-sm font-medium text-black mb-2">Prediction Update Frequency</label>
+                              <Select>
+                                <SelectTrigger className="bg-white border-gray-300 text-black">
+                                  <SelectValue placeholder="Select frequency" />
+                                </SelectTrigger>
+                                <SelectContent>
+                                  <SelectItem value="realtime">Real-time</SelectItem>
+                                  <SelectItem value="hourly">Hourly</SelectItem>
+                                  <SelectItem value="daily">Daily</SelectItem>
+                                </SelectContent>
+                              </Select>
+                            </div>
+                            <div>
+                              <label className="block text-sm font-medium text-black mb-2">Data Retention Period (days)</label>
+                              <Input 
+                                type="number"
+                                placeholder="365"
+                                className="bg-white border-gray-300 text-black"
+                              />
+                            </div>
+                          </div>
+                        </div>
+
+                        <div className="border border-gray-200 p-4 mb-6">
+                          <h4 className="font-medium text-black mb-3">Alert Configuration</h4>
+                          <div className="space-y-3">
+                            <div className="flex items-center justify-between p-3 bg-gray-50 border border-gray-200">
+                              <div>
+                                <div className="font-medium text-black">High Confidence Predictions</div>
+                                <div className="text-sm text-gray-600">Alert when predictions exceed 95% confidence</div>
+                              </div>
+                              <div className="w-12 h-6 bg-green-500 rounded-full"></div>
+                            </div>
+                            <div className="flex items-center justify-between p-3 bg-gray-50 border border-gray-200">
+                              <div>
+                                <div className="font-medium text-black">Market Opportunity Alerts</div>
+                                <div className="text-sm text-gray-600">Notify of significant revenue opportunities</div>
+                              </div>
+                              <div className="w-12 h-6 bg-green-500 rounded-full"></div>
+                            </div>
+                            <div className="flex items-center justify-between p-3 border border-gray-200">
+                              <div>
+                                <div className="font-medium text-black">System Performance Warnings</div>
+                                <div className="text-sm text-gray-600">Alert when prediction accuracy drops</div>
+                              </div>
+                              <div className="w-12 h-6 bg-gray-300 rounded-full"></div>
+                            </div>
+                          </div>
+                        </div>
+
+                        <div className="flex space-x-4">
+                          <Button className="bg-black text-white px-6 py-3 flex-1">
+                            <Cog className="w-4 h-4 mr-2" />
+                            Save Configuration
+                          </Button>
+                          <Button className="bg-white text-black border border-gray-300 px-6 py-3">
+                            <Archive className="w-4 h-4 mr-2" />
+                            Export Settings
                           </Button>
                         </div>
                       </div>
