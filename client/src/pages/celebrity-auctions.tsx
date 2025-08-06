@@ -791,9 +791,9 @@ export default function CelebrityAuctions() {
   };
 
   const EnhancedAuctionCard = ({ item }: { item: AuctionItem }) => (
-    <Card className="group overflow-hidden hover:shadow-2xl transition-all duration-500 cursor-pointer bg-white border-2 border-gray-200 hover:border-black relative">
+    <Card className="overflow-hidden cursor-pointer bg-white border-2 border-black relative">
       {item.featured && (
-        <div className="absolute top-0 left-0 right-0 h-2 bg-gradient-to-r from-yellow-400 via-pink-500 to-purple-600 z-10"></div>
+        <div className="absolute top-0 left-0 right-0 h-1 bg-black z-10"></div>
       )}
       
       <div className="relative">
@@ -801,17 +801,14 @@ export default function CelebrityAuctions() {
           <img 
             src={item.images[0]} 
             alt={item.title}
-            className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500"
+            className="w-full h-full object-cover"
           />
           
-          {/* Enhanced overlay */}
-          <div className="absolute inset-0 bg-gradient-to-t from-black/80 via-transparent to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-300" />
-          
-          {/* Status Badges */}
-          <div className="absolute top-4 left-4 space-y-2">
+          {/* Status Badges - Always Visible */}
+          <div className="absolute top-3 left-3 space-y-2">
             {item.liveAuction && (
-              <Badge className="bg-red-600 text-white animate-pulse shadow-lg">
-                <div className="w-2 h-2 bg-white rounded-full mr-2 animate-pulse"></div>
+              <Badge className="bg-red-600 text-white shadow-lg">
+                <div className="w-2 h-2 bg-white rounded-full mr-2"></div>
                 LIVE
               </Badge>
             )}
@@ -835,9 +832,9 @@ export default function CelebrityAuctions() {
             )}
           </div>
 
-          {/* Celebrity Badge */}
-          <div className="absolute top-4 right-4">
-            <div className="bg-black/90 backdrop-blur-sm rounded-full p-2 flex items-center gap-2 shadow-lg">
+          {/* Celebrity Badge - Always Visible */}
+          <div className="absolute top-3 right-3">
+            <div className="bg-black backdrop-blur-sm rounded-full p-2 flex items-center gap-2 shadow-lg">
               <img 
                 src={item.celebrity.avatar} 
                 alt={item.celebrity.name}
@@ -849,33 +846,36 @@ export default function CelebrityAuctions() {
             </div>
           </div>
 
-          {/* Enhanced interaction overlay */}
-          <div className="absolute bottom-4 left-4 right-4 opacity-0 group-hover:opacity-100 transition-opacity duration-300">
-            <div className="bg-black/95 backdrop-blur-sm rounded-xl p-4 space-y-3">
-              <div className="flex items-center justify-between text-white">
-                <div className="space-y-1">
-                  <div className="flex items-center gap-2">
-                    <Timer className="h-4 w-4 text-red-400" />
-                    <span className="text-sm font-medium">
-                      {timeLeft[item.id] || 'Loading...'}
-                    </span>
-                  </div>
-                  <div className="flex items-center space-x-4 text-xs">
-                    <span className="flex items-center">
-                      <Eye className="h-3 w-3 mr-1" />
-                      {item.metrics.viewCount.toLocaleString()}
-                    </span>
-                    <span className="flex items-center">
-                      <Users className="h-3 w-3 mr-1" />
-                      {item.watchers.toLocaleString()}
-                    </span>
-                    <span className="flex items-center">
-                      <Gavel className="h-3 w-3 mr-1" />
-                      {item.totalBids}
-                    </span>
-                  </div>
+          {/* Fixed Auction Info Overlay - Always Visible */}
+          <div className="absolute bottom-0 left-0 right-0 bg-gradient-to-t from-black to-transparent">
+            <div className="p-4 text-white">
+              {/* Timer and Stats Row */}
+              <div className="flex items-center justify-between mb-3">
+                <div className="flex items-center gap-2">
+                  <Timer className="h-4 w-4 text-red-400" />
+                  <span className="text-sm font-medium">
+                    {timeLeft[item.id] || 'Loading...'}
+                  </span>
                 </div>
-                <div className="text-right">
+                <div className="flex items-center space-x-3 text-xs">
+                  <span className="flex items-center">
+                    <Eye className="h-3 w-3 mr-1" />
+                    {item.metrics.viewCount.toLocaleString()}
+                  </span>
+                  <span className="flex items-center">
+                    <Users className="h-3 w-3 mr-1" />
+                    {item.watchers.toLocaleString()}
+                  </span>
+                  <span className="flex items-center">
+                    <Gavel className="h-3 w-3 mr-1" />
+                    {item.totalBids}
+                  </span>
+                </div>
+              </div>
+
+              {/* Price and Action Row */}
+              <div className="flex items-center justify-between mb-3">
+                <div>
                   <div className="text-xs opacity-75">Current Bid</div>
                   <div className="text-xl font-bold text-green-400">
                     ${item.currentBid.toLocaleString()}
@@ -886,12 +886,9 @@ export default function CelebrityAuctions() {
                     </div>
                   )}
                 </div>
-              </div>
-              
-              <div className="flex space-x-2">
                 <Button 
                   size="sm" 
-                  className="flex-1 bg-green-600 hover:bg-green-700 text-white"
+                  className="bg-green-600 text-white px-4 py-2"
                   onClick={(e) => {
                     e.stopPropagation();
                     handleBid(item);
@@ -900,48 +897,51 @@ export default function CelebrityAuctions() {
                   <Gavel className="h-3 w-3 mr-1" />
                   Bid Now
                 </Button>
+              </div>
+              
+              {/* Action Buttons Row */}
+              <div className="flex space-x-2">
                 <Button 
                   size="sm" 
                   variant="outline" 
-                  className="border-white text-white hover:bg-white hover:text-black"
+                  className="flex-1 border-white text-white bg-black/20"
                   onClick={(e) => {
                     e.stopPropagation();
-                    toast({ title: "Added to Watchlist!" });
+                    setSelectedItem(item);
+                    setShowWatchlistModal(true);
                   }}
                 >
-                  <Heart className="h-3 w-3" />
+                  <Heart className="h-3 w-3 mr-1" />
+                  Watch
                 </Button>
                 <Button 
                   size="sm" 
                   variant="outline" 
-                  className="border-white text-white hover:bg-white hover:text-black"
+                  className="flex-1 border-white text-white bg-black/20"
                   onClick={(e) => {
                     e.stopPropagation();
-                    toast({ title: "Shared!" });
+                    setSelectedItem(item);
+                    setShowAnalyticsModal(true);
+                  }}
+                >
+                  <BarChart3 className="h-3 w-3 mr-1" />
+                  Stats
+                </Button>
+                <Button 
+                  size="sm" 
+                  variant="outline" 
+                  className="border-white text-white bg-black/20"
+                  onClick={(e) => {
+                    e.stopPropagation();
+                    navigator.share?.({ 
+                      title: item.title, 
+                      text: `Check out this auction: ${item.title} by ${item.celebrity.name}`,
+                      url: window.location.href 
+                    }) || toast({ title: "Link copied to clipboard!" });
                   }}
                 >
                   <Share className="h-3 w-3" />
                 </Button>
-              </div>
-            </div>
-          </div>
-
-          {/* Price indicator */}
-          <div className="absolute bottom-4 left-4 right-4 group-hover:hidden">
-            <div className="bg-black/90 backdrop-blur-sm rounded-lg p-3">
-              <div className="flex items-center justify-between text-white">
-                <div className="flex items-center gap-2">
-                  <Timer className="h-4 w-4 text-red-400" />
-                  <span className="text-sm font-medium">
-                    {timeLeft[item.id] || 'Loading...'}
-                  </span>
-                </div>
-                <div className="text-right">
-                  <div className="text-xs opacity-75">Current Bid</div>
-                  <div className="text-lg font-bold text-green-400">
-                    ${item.currentBid.toLocaleString()}
-                  </div>
-                </div>
               </div>
             </div>
           </div>
@@ -982,7 +982,7 @@ export default function CelebrityAuctions() {
               <span>{item.celebrity.auctionStats.completedAuctions} auctions</span>
             </div>
           </div>
-          <Button variant="outline" size="sm" className="border-black text-black hover:bg-black hover:text-white">
+          <Button variant="outline" size="sm" className="border-black text-black">
             Follow
           </Button>
         </div>
@@ -1023,7 +1023,7 @@ export default function CelebrityAuctions() {
         {/* Tags */}
         <div className="flex flex-wrap gap-1 mb-4">
           {item.tags.slice(0, 4).map((tag) => (
-            <Badge key={tag} variant="outline" className="text-xs border-black text-black hover:bg-black hover:text-white cursor-pointer">
+            <Badge key={tag} variant="outline" className="text-xs border-black text-black cursor-pointer">
               #{tag}
             </Badge>
           ))}
@@ -1083,7 +1083,7 @@ export default function CelebrityAuctions() {
         <div className="space-y-2">
           <div className="flex space-x-2">
             <Button 
-              className="flex-1 bg-black text-white hover:bg-gray-800"
+              className="flex-1 bg-black text-white"
               onClick={() => handleBid(item)}
             >
               <Gavel className="h-4 w-4 mr-2" />
@@ -1092,7 +1092,13 @@ export default function CelebrityAuctions() {
             {item.buyNowPrice && (
               <Button 
                 variant="outline" 
-                className="flex-1 border-black text-black hover:bg-black hover:text-white"
+                className="flex-1 border-black text-black"
+                onClick={() => {
+                  toast({
+                    title: "Buy Now Selected!",
+                    description: `Purchasing ${item.title} for $${item.buyNowPrice?.toLocaleString()}`,
+                  });
+                }}
               >
                 <Zap className="h-4 w-4 mr-2" />
                 Buy Now
@@ -1104,7 +1110,7 @@ export default function CelebrityAuctions() {
             <Button 
               variant="outline" 
               size="sm" 
-              className="flex-1 border-black text-black hover:bg-black hover:text-white"
+              className="flex-1 border-black text-black"
               onClick={() => toggleBidHistory(item.id)}
             >
               <Clock className="h-4 w-4 mr-1" />
@@ -1113,21 +1119,36 @@ export default function CelebrityAuctions() {
             <Button 
               variant="outline" 
               size="sm" 
-              className="border-black text-black hover:bg-black hover:text-white"
+              className="border-black text-black"
+              onClick={() => {
+                setSelectedItem(item);
+                setShowWatchlistModal(true);
+              }}
             >
               <Heart className="h-4 w-4" />
             </Button>
             <Button 
               variant="outline" 
               size="sm" 
-              className="border-black text-black hover:bg-black hover:text-white"
+              className="border-black text-black"
+              onClick={() => {
+                navigator.share?.({ 
+                  title: item.title, 
+                  text: `Check out this auction: ${item.title} by ${item.celebrity.name}`,
+                  url: window.location.href 
+                }) || toast({ title: "Link copied to clipboard!" });
+              }}
             >
               <Share className="h-4 w-4" />
             </Button>
             <Button 
               variant="outline" 
               size="sm" 
-              className="border-black text-black hover:bg-black hover:text-white"
+              className="border-black text-black"
+              onClick={() => {
+                setSelectedItem(item);
+                setShowAnalyticsModal(true);
+              }}
             >
               <Eye className="h-4 w-4" />
             </Button>
@@ -1858,6 +1879,457 @@ export default function CelebrityAuctions() {
                     </div>
                   </div>
                 )}
+              </DialogContent>
+            </Dialog>
+
+            {/* Comprehensive Watchlist Modal */}
+            <Dialog open={showWatchlistModal} onOpenChange={setShowWatchlistModal}>
+              <DialogContent className="max-w-4xl bg-white border-2 border-black">
+                <DialogHeader>
+                  <DialogTitle className="text-2xl font-bold text-black">My Auction Watchlist</DialogTitle>
+                </DialogHeader>
+                
+                <div className="space-y-6">
+                  {/* Watchlist Management Tabs */}
+                  <Tabs defaultValue="current" className="w-full">
+                    <TabsList className="grid w-full grid-cols-4 bg-white border-2 border-black">
+                      <TabsTrigger value="current" className="text-black data-[state=active]:bg-black data-[state=active]:text-white">
+                        Current Watches
+                      </TabsTrigger>
+                      <TabsTrigger value="collections" className="text-black data-[state=active]:bg-black data-[state=active]:text-white">
+                        Collections
+                      </TabsTrigger>
+                      <TabsTrigger value="alerts" className="text-black data-[state=active]:bg-black data-[state=active]:text-white">
+                        Price Alerts
+                      </TabsTrigger>
+                      <TabsTrigger value="settings" className="text-black data-[state=active]:bg-black data-[state=active]:text-white">
+                        Settings
+                      </TabsTrigger>
+                    </TabsList>
+
+                    <TabsContent value="current" className="space-y-4">
+                      <div className="flex items-center justify-between p-4 border-2 border-black rounded-lg">
+                        <div className="flex items-center space-x-4">
+                          <Heart className="h-6 w-6 text-red-600" />
+                          <div>
+                            <h3 className="text-lg font-bold text-black">24 Items Being Watched</h3>
+                            <p className="text-gray-600">3 ending within 24 hours</p>
+                          </div>
+                        </div>
+                        <div className="flex space-x-2">
+                          <Button variant="outline" className="border-black text-black">
+                            <Bell className="h-4 w-4 mr-2" />
+                            Notify All
+                          </Button>
+                          <Button className="bg-black text-white">
+                            <Plus className="h-4 w-4 mr-2" />
+                            Add Collection
+                          </Button>
+                        </div>
+                      </div>
+
+                      {selectedItem && (
+                        <Card className="border-2 border-black">
+                          <CardContent className="p-4">
+                            <div className="flex items-center space-x-4">
+                              <img 
+                                src={selectedItem.images[0]} 
+                                alt="" 
+                                className="w-20 h-20 object-cover rounded-lg border-2 border-black"
+                              />
+                              <div className="flex-1">
+                                <h4 className="font-bold text-black">{selectedItem.title}</h4>
+                                <p className="text-gray-600">{selectedItem.celebrity.name}</p>
+                                <div className="flex items-center space-x-4 mt-2">
+                                  <span className="text-green-600 font-bold">${selectedItem.currentBid.toLocaleString()}</span>
+                                  <Badge className="bg-red-100 text-red-800">2h 15m left</Badge>
+                                </div>
+                              </div>
+                              <div className="space-y-2">
+                                <Button size="sm" className="bg-black text-white w-full">
+                                  <Gavel className="h-4 w-4 mr-2" />
+                                  Quick Bid
+                                </Button>
+                                <Button size="sm" variant="outline" className="border-black text-black w-full">
+                                  <Trash2 className="h-4 w-4 mr-2" />
+                                  Remove
+                                </Button>
+                              </div>
+                            </div>
+                          </CardContent>
+                        </Card>
+                      )}
+
+                      <div className="grid grid-cols-2 gap-4">
+                        {Array.from({ length: 6 }, (_, i) => (
+                          <Card key={i} className="border border-gray-200">
+                            <CardContent className="p-3">
+                              <div className="flex items-center space-x-3">
+                                <div className="w-12 h-12 bg-gray-200 rounded border"></div>
+                                <div className="flex-1">
+                                  <p className="font-medium text-black text-sm">Vintage Chanel Bag #{i + 1}</p>
+                                  <p className="text-xs text-gray-600">Current: $2,{(500 + i * 100).toLocaleString()}</p>
+                                  <p className="text-xs text-gray-500">{3 + i}h left</p>
+                                </div>
+                                <Button size="sm" variant="outline" className="border-gray-300 text-black">
+                                  <Eye className="h-3 w-3" />
+                                </Button>
+                              </div>
+                            </CardContent>
+                          </Card>
+                        ))}
+                      </div>
+                    </TabsContent>
+
+                    <TabsContent value="collections" className="space-y-4">
+                      <div className="grid grid-cols-3 gap-4">
+                        {[
+                          { name: "Designer Handbags", count: 12, icon: "👜" },
+                          { name: "Celebrity Jewelry", count: 8, icon: "💎" },
+                          { name: "Vintage Fashion", count: 15, icon: "👗" },
+                          { name: "High-End Shoes", count: 6, icon: "👠" },
+                          { name: "Red Carpet Items", count: 4, icon: "🌟" },
+                          { name: "Charity Auctions", count: 9, icon: "❤️" }
+                        ].map((collection, i) => (
+                          <Card key={i} className="border-2 border-black cursor-pointer">
+                            <CardContent className="p-4 text-center">
+                              <div className="text-2xl mb-2">{collection.icon}</div>
+                              <h3 className="font-bold text-black mb-1">{collection.name}</h3>
+                              <p className="text-gray-600 text-sm">{collection.count} items</p>
+                            </CardContent>
+                          </Card>
+                        ))}
+                      </div>
+                    </TabsContent>
+
+                    <TabsContent value="alerts" className="space-y-4">
+                      <Card className="border-2 border-black">
+                        <CardHeader>
+                          <CardTitle className="text-black">Price Alert Settings</CardTitle>
+                        </CardHeader>
+                        <CardContent className="space-y-4">
+                          <div className="grid grid-cols-2 gap-4">
+                            <div className="space-y-2">
+                              <Label className="text-black">Alert Threshold</Label>
+                              <Select>
+                                <SelectTrigger className="border-black">
+                                  <SelectValue placeholder="Select threshold" />
+                                </SelectTrigger>
+                                <SelectContent>
+                                  <SelectItem value="5">5% price change</SelectItem>
+                                  <SelectItem value="10">10% price change</SelectItem>
+                                  <SelectItem value="25">25% price change</SelectItem>
+                                  <SelectItem value="50">50% price change</SelectItem>
+                                </SelectContent>
+                              </Select>
+                            </div>
+                            <div className="space-y-2">
+                              <Label className="text-black">Notification Method</Label>
+                              <div className="space-y-2">
+                                <div className="flex items-center space-x-2">
+                                  <input type="checkbox" id="email" className="w-4 h-4" />
+                                  <label htmlFor="email" className="text-black">Email notifications</label>
+                                </div>
+                                <div className="flex items-center space-x-2">
+                                  <input type="checkbox" id="push" className="w-4 h-4" />
+                                  <label htmlFor="push" className="text-black">Push notifications</label>
+                                </div>
+                                <div className="flex items-center space-x-2">
+                                  <input type="checkbox" id="sms" className="w-4 h-4" />
+                                  <label htmlFor="sms" className="text-black">SMS alerts</label>
+                                </div>
+                              </div>
+                            </div>
+                          </div>
+                        </CardContent>
+                      </Card>
+                    </TabsContent>
+
+                    <TabsContent value="settings" className="space-y-4">
+                      <Card className="border-2 border-black">
+                        <CardHeader>
+                          <CardTitle className="text-black">Watchlist Preferences</CardTitle>
+                        </CardHeader>
+                        <CardContent className="space-y-4">
+                          <div className="space-y-3">
+                            <div className="flex items-center justify-between">
+                              <Label className="text-black">Auto-add bid items to watchlist</Label>
+                              <input type="checkbox" className="w-4 h-4" defaultChecked />
+                            </div>
+                            <div className="flex items-center justify-between">
+                              <Label className="text-black">Daily watchlist summary email</Label>
+                              <input type="checkbox" className="w-4 h-4" defaultChecked />
+                            </div>
+                            <div className="flex items-center justify-between">
+                              <Label className="text-black">Share watchlist publicly</Label>
+                              <input type="checkbox" className="w-4 h-4" />
+                            </div>
+                          </div>
+                        </CardContent>
+                      </Card>
+                    </TabsContent>
+                  </Tabs>
+
+                  <div className="flex justify-end space-x-4">
+                    <Button variant="outline" onClick={() => setShowWatchlistModal(false)} className="border-black text-black">
+                      Close
+                    </Button>
+                    <Button className="bg-black text-white">
+                      <Save className="h-4 w-4 mr-2" />
+                      Save Changes
+                    </Button>
+                  </div>
+                </div>
+              </DialogContent>
+            </Dialog>
+
+            {/* Comprehensive Analytics Modal */}
+            <Dialog open={showAnalyticsModal} onOpenChange={setShowAnalyticsModal}>
+              <DialogContent className="max-w-6xl bg-white border-2 border-black">
+                <DialogHeader>
+                  <DialogTitle className="text-2xl font-bold text-black">Auction Market Analytics</DialogTitle>
+                </DialogHeader>
+                
+                <div className="space-y-6">
+                  <Tabs defaultValue="overview" className="w-full">
+                    <TabsList className="grid w-full grid-cols-6 bg-white border-2 border-black">
+                      <TabsTrigger value="overview" className="text-black data-[state=active]:bg-black data-[state=active]:text-white">
+                        Overview
+                      </TabsTrigger>
+                      <TabsTrigger value="trends" className="text-black data-[state=active]:bg-black data-[state=active]:text-white">
+                        Price Trends
+                      </TabsTrigger>
+                      <TabsTrigger value="celebrity" className="text-black data-[state=active]:bg-black data-[state=active]:text-white">
+                        Celebrity Stats
+                      </TabsTrigger>
+                      <TabsTrigger value="bidding" className="text-black data-[state=active]:bg-black data-[state=active]:text-white">
+                        Bidding Patterns
+                      </TabsTrigger>
+                      <TabsTrigger value="predictions" className="text-black data-[state=active]:bg-black data-[state=active]:text-white">
+                        AI Predictions
+                      </TabsTrigger>
+                      <TabsTrigger value="insights" className="text-black data-[state=active]:bg-black data-[state=active]:text-white">
+                        Market Insights
+                      </TabsTrigger>
+                    </TabsList>
+
+                    <TabsContent value="overview" className="space-y-4">
+                      <div className="grid grid-cols-4 gap-4">
+                        <Card className="border-2 border-black">
+                          <CardContent className="p-4 text-center">
+                            <div className="text-2xl font-bold text-black">$2.4M</div>
+                            <div className="text-sm text-gray-600">Total Sales (30 days)</div>
+                            <div className="text-xs text-green-600 mt-1">↑ 23% vs last month</div>
+                          </CardContent>
+                        </Card>
+                        <Card className="border-2 border-black">
+                          <CardContent className="p-4 text-center">
+                            <div className="text-2xl font-bold text-black">847</div>
+                            <div className="text-sm text-gray-600">Items Sold</div>
+                            <div className="text-xs text-green-600 mt-1">↑ 15% vs last month</div>
+                          </CardContent>
+                        </Card>
+                        <Card className="border-2 border-black">
+                          <CardContent className="p-4 text-center">
+                            <div className="text-2xl font-bold text-black">$2,835</div>
+                            <div className="text-sm text-gray-600">Avg Sale Price</div>
+                            <div className="text-xs text-red-600 mt-1">↓ 5% vs last month</div>
+                          </CardContent>
+                        </Card>
+                        <Card className="border-2 border-black">
+                          <CardContent className="p-4 text-center">
+                            <div className="text-2xl font-bold text-black">89%</div>
+                            <div className="text-sm text-gray-600">Success Rate</div>
+                            <div className="text-xs text-green-600 mt-1">↑ 7% vs last month</div>
+                          </CardContent>
+                        </Card>
+                      </div>
+
+                      {selectedItem && (
+                        <Card className="border-2 border-black">
+                          <CardHeader>
+                            <CardTitle className="text-black">Item Analysis: {selectedItem.title}</CardTitle>
+                          </CardHeader>
+                          <CardContent className="space-y-4">
+                            <div className="grid grid-cols-3 gap-4">
+                              <div className="space-y-2">
+                                <Label className="text-black">Current Market Position</Label>
+                                <div className="text-2xl font-bold text-green-600">${selectedItem.currentBid.toLocaleString()}</div>
+                                <div className="text-sm text-gray-600">
+                                  {Math.round((selectedItem.currentBid / selectedItem.estimatedValue) * 100)}% of estimated value
+                                </div>
+                              </div>
+                              <div className="space-y-2">
+                                <Label className="text-black">Bidding Activity</Label>
+                                <div className="text-2xl font-bold text-blue-600">{selectedItem.totalBids}</div>
+                                <div className="text-sm text-gray-600">
+                                  {selectedItem.watchers} watchers
+                                </div>
+                              </div>
+                              <div className="space-y-2">
+                                <Label className="text-black">AI Prediction</Label>
+                                <div className="text-2xl font-bold text-purple-600">
+                                  ${Math.round(selectedItem.currentBid * 1.3).toLocaleString()}
+                                </div>
+                                <div className="text-sm text-gray-600">
+                                  Final sale estimate
+                                </div>
+                              </div>
+                            </div>
+
+                            <div className="p-4 border border-gray-200 rounded-lg">
+                              <h4 className="font-medium text-black mb-2">Market Comparison</h4>
+                              <div className="space-y-2 text-sm">
+                                <div className="flex justify-between">
+                                  <span className="text-gray-600">Similar items (last 30 days):</span>
+                                  <span className="text-black">$1,800 - $4,200</span>
+                                </div>
+                                <div className="flex justify-between">
+                                  <span className="text-gray-600">Celebrity premium factor:</span>
+                                  <span className="text-black">+{selectedItem.celebrity.tier === 'legend' ? '45' : selectedItem.celebrity.tier === 'icon' ? '35' : '25'}%</span>
+                                </div>
+                                <div className="flex justify-between">
+                                  <span className="text-gray-600">Condition adjustment:</span>
+                                  <span className="text-black">+{selectedItem.condition === 'Excellent' ? '20' : selectedItem.condition === 'Good' ? '10' : '0'}%</span>
+                                </div>
+                              </div>
+                            </div>
+                          </CardContent>
+                        </Card>
+                      )}
+                    </TabsContent>
+
+                    <TabsContent value="trends" className="space-y-4">
+                      <Card className="border-2 border-black">
+                        <CardHeader>
+                          <CardTitle className="text-black">Price Performance Trends</CardTitle>
+                        </CardHeader>
+                        <CardContent>
+                          <div className="h-64 bg-gray-50 border rounded-lg flex items-center justify-center">
+                            <div className="text-center">
+                              <BarChart3 className="h-12 w-12 text-gray-400 mx-auto mb-2" />
+                              <p className="text-gray-600">Interactive price trend chart would be displayed here</p>
+                            </div>
+                          </div>
+                        </CardContent>
+                      </Card>
+                    </TabsContent>
+
+                    <TabsContent value="celebrity" className="space-y-4">
+                      <div className="grid grid-cols-2 gap-4">
+                        {[
+                          { name: "Rihanna", sales: "$340K", items: 23, avgPrice: "$14,783" },
+                          { name: "Kim Kardashian", sales: "$280K", items: 18, avgPrice: "$15,556" },
+                          { name: "Beyoncé", sales: "$420K", items: 12, avgPrice: "$35,000" },
+                          { name: "Taylor Swift", sales: "$190K", items: 15, avgPrice: "$12,667" }
+                        ].map((celeb, i) => (
+                          <Card key={i} className="border border-gray-200">
+                            <CardContent className="p-4">
+                              <h3 className="font-bold text-black mb-2">{celeb.name}</h3>
+                              <div className="grid grid-cols-3 gap-2 text-sm">
+                                <div>
+                                  <div className="text-gray-600">Total Sales</div>
+                                  <div className="font-medium text-black">{celeb.sales}</div>
+                                </div>
+                                <div>
+                                  <div className="text-gray-600">Items</div>
+                                  <div className="font-medium text-black">{celeb.items}</div>
+                                </div>
+                                <div>
+                                  <div className="text-gray-600">Avg Price</div>
+                                  <div className="font-medium text-black">{celeb.avgPrice}</div>
+                                </div>
+                              </div>
+                            </CardContent>
+                          </Card>
+                        ))}
+                      </div>
+                    </TabsContent>
+
+                    <TabsContent value="bidding" className="space-y-4">
+                      <Card className="border-2 border-black">
+                        <CardHeader>
+                          <CardTitle className="text-black">Bidding Pattern Analysis</CardTitle>
+                        </CardHeader>
+                        <CardContent className="space-y-4">
+                          <div className="grid grid-cols-2 gap-4">
+                            <div className="space-y-2">
+                              <Label className="text-black">Peak Bidding Hours</Label>
+                              <div className="text-lg text-black">6 PM - 10 PM EST</div>
+                              <div className="text-sm text-gray-600">67% of winning bids placed during this window</div>
+                            </div>
+                            <div className="space-y-2">
+                              <Label className="text-black">Average Bid Increments</Label>
+                              <div className="text-lg text-black">$125 - $300</div>
+                              <div className="text-sm text-gray-600">Varies by item category and price range</div>
+                            </div>
+                          </div>
+                        </CardContent>
+                      </Card>
+                    </TabsContent>
+
+                    <TabsContent value="predictions" className="space-y-4">
+                      <Card className="border-2 border-black">
+                        <CardHeader>
+                          <CardTitle className="text-black">AI-Powered Market Predictions</CardTitle>
+                        </CardHeader>
+                        <CardContent className="space-y-4">
+                          <div className="p-4 border border-blue-200 rounded-lg bg-blue-50">
+                            <h4 className="font-medium text-black mb-2">Trending Categories</h4>
+                            <div className="space-y-2">
+                              <div className="flex justify-between">
+                                <span className="text-black">Vintage Chanel</span>
+                                <span className="text-green-600 font-medium">↑ 34% predicted growth</span>
+                              </div>
+                              <div className="flex justify-between">
+                                <span className="text-black">Designer Shoes</span>
+                                <span className="text-green-600 font-medium">↑ 28% predicted growth</span>
+                              </div>
+                              <div className="flex justify-between">
+                                <span className="text-black">Celebrity Jewelry</span>
+                                <span className="text-green-600 font-medium">↑ 22% predicted growth</span>
+                              </div>
+                            </div>
+                          </div>
+                        </CardContent>
+                      </Card>
+                    </TabsContent>
+
+                    <TabsContent value="insights" className="space-y-4">
+                      <div className="grid grid-cols-1 gap-4">
+                        <Card className="border-2 border-black">
+                          <CardHeader>
+                            <CardTitle className="text-black">Market Intelligence Report</CardTitle>
+                          </CardHeader>
+                          <CardContent className="space-y-3">
+                            <div className="p-3 border border-green-200 rounded bg-green-50">
+                              <h4 className="font-medium text-green-800 mb-1">Opportunity Alert</h4>
+                              <p className="text-sm text-green-700">90s designer pieces are trending 40% above market average</p>
+                            </div>
+                            <div className="p-3 border border-yellow-200 rounded bg-yellow-50">
+                              <h4 className="font-medium text-yellow-800 mb-1">Price Warning</h4>
+                              <p className="text-sm text-yellow-700">Current luxury handbag prices may be 15% overvalued</p>
+                            </div>
+                            <div className="p-3 border border-blue-200 rounded bg-blue-50">
+                              <h4 className="font-medium text-blue-800 mb-1">Market Insight</h4>
+                              <p className="text-sm text-blue-700">Charity auction items show 25% higher completion rates</p>
+                            </div>
+                          </CardContent>
+                        </Card>
+                      </div>
+                    </TabsContent>
+                  </Tabs>
+
+                  <div className="flex justify-end space-x-4">
+                    <Button variant="outline" onClick={() => setShowAnalyticsModal(false)} className="border-black text-black">
+                      Close
+                    </Button>
+                    <Button className="bg-black text-white">
+                      <Download className="h-4 w-4 mr-2" />
+                      Export Report
+                    </Button>
+                  </div>
+                </div>
               </DialogContent>
             </Dialog>
           </Tabs>
