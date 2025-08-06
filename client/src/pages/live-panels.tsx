@@ -5,7 +5,15 @@ import { Input } from "@/components/ui/input";
 import { Textarea } from "@/components/ui/textarea";
 import { Badge } from "@/components/ui/badge";
 import { Label } from "@/components/ui/label";
-import { Plus, Calendar, Users, Mic, Video, Settings, Share2, Clock, Globe, Lock } from "lucide-react";
+import { Dialog, DialogContent, DialogHeader, DialogTitle, DialogTrigger } from "@/components/ui/dialog";
+import { Avatar, AvatarFallback, AvatarImage } from "@/components/ui/avatar";
+import { Progress } from "@/components/ui/progress";
+import { 
+  Plus, Calendar, Users, Mic, Video, Settings, Share2, Clock, Globe, Lock,
+  MessageCircle, Volume2, VolumeX, Camera, CameraOff, MicOff, Hand,
+  Monitor, Phone, PhoneOff, UserPlus, Crown, Radio, Eye, Heart,
+  Send, MoreVertical, Maximize2, Minimize2, ThumbsUp, ThumbsDown
+} from "lucide-react";
 
 interface LivePanel {
   id: string;
@@ -77,7 +85,28 @@ const mockPanels: LivePanel[] = [
 
 export default function LivePanels() {
   const [showCreateModal, setShowCreateModal] = useState(false);
+  const [showJoinModal, setShowJoinModal] = useState(false);
+  const [selectedPanel, setSelectedPanel] = useState<LivePanel | null>(null);
+  const [isJoined, setIsJoined] = useState(false);
+  const [isMuted, setIsMuted] = useState(false);
+  const [isCameraOff, setIsCameraOff] = useState(true);
+  const [isHandRaised, setIsHandRaised] = useState(false);
+  const [chatMessage, setChatMessage] = useState('');
   const [activeTab, setActiveTab] = useState<'browse' | 'my-panels'>('browse');
+  const [chatMessages, setChatMessages] = useState([
+    { id: 1, user: 'Sarah Chen', message: 'Welcome everyone! Excited to discuss sustainable fashion today.', timestamp: '2:00 PM', isHost: true },
+    { id: 2, user: 'FashionLover23', message: 'Thanks for hosting this! Looking forward to learning.', timestamp: '2:01 PM', isHost: false },
+    { id: 3, user: 'EcoDesigner', message: 'Great topic! Sustainability is the future of fashion.', timestamp: '2:02 PM', isHost: false },
+    { id: 4, user: 'StyleInnovator', message: 'Can you share some examples of circular fashion?', timestamp: '2:03 PM', isHost: false }
+  ]);
+  const [panelParticipants] = useState([
+    { id: 1, name: 'Sarah Chen', role: 'Host', avatar: '', isSpeaking: true, isMuted: false },
+    { id: 2, name: 'Stella McCartney', role: 'Speaker', avatar: '', isSpeaking: false, isMuted: false },
+    { id: 3, name: 'Gabriela Hearst', role: 'Speaker', avatar: '', isSpeaking: false, isMuted: false },
+    { id: 4, name: 'FashionLover23', role: 'Participant', avatar: '', isSpeaking: false, isMuted: true },
+    { id: 5, name: 'EcoDesigner', role: 'Participant', avatar: '', isSpeaking: false, isMuted: true },
+    { id: 6, name: 'StyleInnovator', role: 'Participant', avatar: '', isSpeaking: false, isMuted: true }
+  ]);
   const [newPanel, setNewPanel] = useState({
     title: '',
     description: '',
@@ -124,6 +153,39 @@ export default function LivePanels() {
       maxParticipants: 100,
       tags: ''
     });
+  };
+
+  const handleJoinLive = (panel: LivePanel) => {
+    setSelectedPanel(panel);
+    setShowJoinModal(true);
+  };
+
+  const handleActualJoin = () => {
+    setIsJoined(true);
+  };
+
+  const handleLeavePanel = () => {
+    setIsJoined(false);
+    setShowJoinModal(false);
+    setSelectedPanel(null);
+    setIsMuted(false);
+    setIsCameraOff(true);
+    setIsHandRaised(false);
+    setChatMessage('');
+  };
+
+  const handleSendMessage = () => {
+    if (chatMessage.trim()) {
+      const newMessage = {
+        id: chatMessages.length + 1,
+        user: 'You',
+        message: chatMessage,
+        timestamp: new Date().toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' }),
+        isHost: false
+      };
+      setChatMessages([...chatMessages, newMessage]);
+      setChatMessage('');
+    }
   };
 
   return (
@@ -212,7 +274,11 @@ export default function LivePanels() {
                         </Badge>
                       ))}
                     </div>
-                    <Button className="bg-red-500 hover:bg-red-600">
+                    <Button 
+                      className="bg-red-500 text-white border-2 border-red-500" 
+                      onClick={() => handleJoinLive(panel)}
+                    >
+                      <Radio className="h-4 w-4 mr-2" />
                       Join Live
                     </Button>
                   </div>
@@ -346,6 +412,239 @@ export default function LivePanels() {
           </div>
         </div>
       </div>
+
+      {/* Join Live Panel Modal */}
+      <Dialog open={showJoinModal} onOpenChange={setShowJoinModal}>
+        <DialogContent className="max-w-7xl h-[90vh] bg-white border-2 border-black p-0">
+          <DialogHeader className="p-6 border-b border-black">
+            <DialogTitle className="text-2xl font-bold text-black flex items-center">
+              <Radio className="h-6 w-6 mr-3 text-red-500" />
+              {selectedPanel?.title}
+              <Badge className="ml-4 bg-red-100 text-red-800">LIVE</Badge>
+            </DialogTitle>
+          </DialogHeader>
+          
+          {selectedPanel && (
+            <div className="flex h-full">
+              {/* Main Video Area */}
+              <div className="flex-1 flex flex-col">
+                {/* Video Grid */}
+                <div className="flex-1 bg-black p-4">
+                  {!isJoined ? (
+                    // Pre-join preview
+                    <div className="h-full flex items-center justify-center text-white text-center">
+                      <div>
+                        <div className="text-6xl mb-4">👥</div>
+                        <h3 className="text-2xl font-bold mb-2">{selectedPanel.title}</h3>
+                        <p className="text-gray-300 mb-4">Hosted by {selectedPanel.host}</p>
+                        <p className="text-lg mb-6">{selectedPanel.participants} participants currently joined</p>
+                        <Button 
+                          onClick={handleActualJoin}
+                          className="bg-red-500 text-white px-8 py-3 text-lg"
+                        >
+                          <Video className="h-5 w-5 mr-2" />
+                          Join Panel Now
+                        </Button>
+                      </div>
+                    </div>
+                  ) : (
+                    // Active panel view
+                    <div className="h-full grid grid-cols-3 gap-4">
+                      {/* Main speaker (host) */}
+                      <div className="col-span-2 bg-gray-900 rounded-lg relative">
+                        <div className="absolute inset-0 flex items-center justify-center">
+                          <div className="text-center text-white">
+                            <div className="w-24 h-24 bg-gray-700 rounded-full mx-auto mb-4 flex items-center justify-center">
+                              <Video className="h-12 w-12" />
+                            </div>
+                            <p className="text-xl font-bold">Sarah Chen (Host)</p>
+                            <div className="flex items-center justify-center mt-2">
+                              <div className="w-3 h-3 bg-green-500 rounded-full mr-2"></div>
+                              <span className="text-green-400">Speaking</span>
+                            </div>
+                          </div>
+                        </div>
+                        <div className="absolute top-4 left-4">
+                          <Badge className="bg-yellow-500 text-black">Host</Badge>
+                        </div>
+                      </div>
+
+                      {/* Participants grid */}
+                      <div className="space-y-4">
+                        {panelParticipants.slice(1, 4).map((participant) => (
+                          <div key={participant.id} className="bg-gray-900 rounded-lg p-4 relative">
+                            <div className="text-center text-white">
+                              <div className="w-16 h-16 bg-gray-700 rounded-full mx-auto mb-2 flex items-center justify-center">
+                                <Video className="h-8 w-8" />
+                              </div>
+                              <p className="text-sm font-medium">{participant.name}</p>
+                              <Badge className={`text-xs mt-1 ${participant.role === 'Speaker' ? 'bg-blue-500' : 'bg-gray-500'}`}>
+                                {participant.role}
+                              </Badge>
+                            </div>
+                            {participant.isSpeaking && (
+                              <div className="absolute top-2 right-2">
+                                <div className="w-2 h-2 bg-green-500 rounded-full"></div>
+                              </div>
+                            )}
+                          </div>
+                        ))}
+                      </div>
+                    </div>
+                  )}
+                </div>
+
+                {/* Controls Bar */}
+                {isJoined && (
+                  <div className="bg-gray-100 p-4 border-t border-black">
+                    <div className="flex items-center justify-between">
+                      <div className="flex items-center space-x-4">
+                        <Button
+                          variant={isMuted ? "destructive" : "outline"}
+                          size="lg"
+                          onClick={() => setIsMuted(!isMuted)}
+                          className="border-2 border-black"
+                        >
+                          {isMuted ? <MicOff className="h-5 w-5" /> : <Mic className="h-5 w-5" />}
+                        </Button>
+                        <Button
+                          variant={isCameraOff ? "destructive" : "outline"}
+                          size="lg"
+                          onClick={() => setIsCameraOff(!isCameraOff)}
+                          className="border-2 border-black"
+                        >
+                          {isCameraOff ? <CameraOff className="h-5 w-5" /> : <Camera className="h-5 w-5" />}
+                        </Button>
+                        <Button
+                          variant={isHandRaised ? "default" : "outline"}
+                          size="lg"
+                          onClick={() => setIsHandRaised(!isHandRaised)}
+                          className="border-2 border-black"
+                        >
+                          <Hand className={`h-5 w-5 ${isHandRaised ? 'text-yellow-500' : ''}`} />
+                        </Button>
+                      </div>
+
+                      <div className="flex items-center space-x-4">
+                        <div className="flex items-center space-x-2 text-black">
+                          <Eye className="h-4 w-4" />
+                          <span className="font-medium">{selectedPanel.participants}</span>
+                        </div>
+                        <Button
+                          variant="destructive"
+                          size="lg"
+                          onClick={handleLeavePanel}
+                          className="bg-red-500 text-white"
+                        >
+                          <PhoneOff className="h-5 w-5 mr-2" />
+                          Leave Panel
+                        </Button>
+                      </div>
+                    </div>
+                  </div>
+                )}
+              </div>
+
+              {/* Right Sidebar - Chat & Participants */}
+              <div className="w-80 border-l-2 border-black flex flex-col bg-gray-50">
+                {/* Panel Info */}
+                <div className="p-4 border-b border-black">
+                  <h4 className="font-bold text-black mb-2">Panel Information</h4>
+                  <div className="space-y-2 text-sm">
+                    <div className="flex items-center justify-between">
+                      <span className="text-gray-600">Duration:</span>
+                      <span className="text-black">{selectedPanel.duration} minutes</span>
+                    </div>
+                    <div className="flex items-center justify-between">
+                      <span className="text-gray-600">Participants:</span>
+                      <span className="text-black">{selectedPanel.participants}/{selectedPanel.maxParticipants}</span>
+                    </div>
+                    <div className="flex items-center justify-between">
+                      <span className="text-gray-600">Category:</span>
+                      <Badge className="bg-gray-200 text-black">{selectedPanel.category}</Badge>
+                    </div>
+                  </div>
+                </div>
+
+                {/* Participants List */}
+                <div className="p-4 border-b border-black">
+                  <h4 className="font-bold text-black mb-3">Participants ({panelParticipants.length})</h4>
+                  <div className="space-y-2 max-h-40 overflow-y-auto">
+                    {panelParticipants.map((participant) => (
+                      <div key={participant.id} className="flex items-center space-x-3">
+                        <Avatar className="w-8 h-8">
+                          <AvatarFallback className="bg-gray-300 text-black">
+                            {participant.name[0]}
+                          </AvatarFallback>
+                        </Avatar>
+                        <div className="flex-1">
+                          <p className="text-sm font-medium text-black">{participant.name}</p>
+                          <Badge className={`text-xs ${
+                            participant.role === 'Host' ? 'bg-yellow-100 text-yellow-800' :
+                            participant.role === 'Speaker' ? 'bg-blue-100 text-blue-800' :
+                            'bg-gray-100 text-gray-800'
+                          }`}>
+                            {participant.role}
+                          </Badge>
+                        </div>
+                        {participant.isSpeaking && (
+                          <div className="w-2 h-2 bg-green-500 rounded-full"></div>
+                        )}
+                      </div>
+                    ))}
+                  </div>
+                </div>
+
+                {/* Live Chat */}
+                <div className="flex-1 flex flex-col">
+                  <div className="p-4 border-b border-black">
+                    <h4 className="font-bold text-black">Live Chat</h4>
+                  </div>
+                  
+                  <div className="flex-1 p-4 overflow-y-auto space-y-3">
+                    {chatMessages.map((msg) => (
+                      <div key={msg.id} className="space-y-1">
+                        <div className="flex items-center space-x-2">
+                          <span className={`text-sm font-medium ${msg.isHost ? 'text-red-600' : 'text-black'}`}>
+                            {msg.user}
+                          </span>
+                          {msg.isHost && (
+                            <Crown className="h-3 w-3 text-yellow-500" />
+                          )}
+                          <span className="text-xs text-gray-500">{msg.timestamp}</span>
+                        </div>
+                        <p className="text-sm text-gray-700">{msg.message}</p>
+                      </div>
+                    ))}
+                  </div>
+
+                  {/* Chat Input */}
+                  {isJoined && (
+                    <div className="p-4 border-t border-black">
+                      <div className="flex space-x-2">
+                        <Input
+                          value={chatMessage}
+                          onChange={(e) => setChatMessage(e.target.value)}
+                          placeholder="Type a message..."
+                          className="flex-1 border-black"
+                          onKeyPress={(e) => e.key === 'Enter' && handleSendMessage()}
+                        />
+                        <Button 
+                          onClick={handleSendMessage}
+                          size="sm"
+                          className="bg-black text-white"
+                        >
+                          <Send className="h-4 w-4" />
+                        </Button>
+                      </div>
+                    </div>
+                  )}
+                </div>
+              </div>
+            </div>
+          )}
+        </DialogContent>
+      </Dialog>
 
       {/* Create Panel Modal */}
       {showCreateModal && (
