@@ -76,8 +76,18 @@ export default function SocialImpactFashion() {
   const [activismStudioOpen, setActivismStudioOpen] = useState(false);
   const [socialShareOpen, setSocialShareOpen] = useState(false);
   const [challengeModalOpen, setChallengeModalOpen] = useState(false);
+  const [joinCauseModalOpen, setJoinCauseModalOpen] = useState(false);
   const [donationAmount, setDonationAmount] = useState("");
   const [selectedChallenge, setSelectedChallenge] = useState<any>(null);
+  const [selectedCauseDetails, setSelectedCauseDetails] = useState<any>(null);
+  const [joinCauseForm, setJoinCauseForm] = useState({
+    participationLevel: "",
+    commitmentType: "",
+    skills: [],
+    availableTime: "",
+    preferredActions: [],
+    personalMessage: ""
+  });
   const [userLevel, setUserLevel] = useState(7);
   const [userXP, setUserXP] = useState(2340);
   const [nextLevelXP, setNextLevelXP] = useState(3000);
@@ -359,6 +369,28 @@ export default function SocialImpactFashion() {
     });
   };
 
+  const joinCause = (cause: any) => {
+    const causeDetails = socialCauses.find(c => c.id === cause);
+    setSelectedCauseDetails(causeDetails);
+    setJoinCauseModalOpen(true);
+  };
+
+  const handleJoinCauseSubmit = () => {
+    toast({
+      title: "Successfully Joined Cause!",
+      description: `Welcome to ${selectedCauseDetails?.title}! You'll receive updates on how to make an impact.`,
+    });
+    setJoinCauseModalOpen(false);
+    setJoinCauseForm({
+      participationLevel: "",
+      commitmentType: "",
+      skills: [],
+      availableTime: "",
+      preferredActions: [],
+      personalMessage: ""
+    });
+  };
+
   const shareImpact = (platform: string) => {
     toast({
       title: "Impact Shared!",
@@ -589,7 +621,10 @@ export default function SocialImpactFashion() {
                         <span className="font-medium text-black bg-gray-100 px-2 py-1 rounded text-sm">{cause.impact}</span>
                       </div>
                       {selectedCause === cause.id && (
-                        <Button className="w-full mt-3 bg-black text-white">
+                        <Button 
+                          className="w-full mt-3 bg-black text-white"
+                          onClick={() => joinCause(cause.id)}
+                        >
                           <Users className="h-4 w-4 mr-2" />
                           Join This Cause
                         </Button>
@@ -1319,6 +1354,238 @@ export default function SocialImpactFashion() {
                     Set Reminder
                   </Button>
                 </div>
+              </div>
+            )}
+          </DialogContent>
+        </Dialog>
+
+        {/* Join Cause Modal */}
+        <Dialog open={joinCauseModalOpen} onOpenChange={setJoinCauseModalOpen}>
+          <DialogContent className="max-w-2xl max-h-[90vh] overflow-y-auto">
+            <DialogHeader>
+              <DialogTitle className="text-black text-2xl flex items-center">
+                <Heart className="h-6 w-6 mr-3" />
+                Join {selectedCauseDetails?.title}
+              </DialogTitle>
+            </DialogHeader>
+            {selectedCauseDetails && (
+              <div className="space-y-6">
+                {/* Cause Overview */}
+                <div className="p-6 bg-gray-50 rounded-lg border-2 border-gray-200">
+                  <div className="flex items-center mb-4">
+                    <selectedCauseDetails.icon className="h-8 w-8 mr-4 text-black" />
+                    <div>
+                      <h3 className="font-bold text-black text-lg">{selectedCauseDetails.title}</h3>
+                      <p className="text-sm text-gray-600">{selectedCauseDetails.description}</p>
+                    </div>
+                  </div>
+                  <div className="grid grid-cols-2 gap-4 text-sm">
+                    <div className="bg-white p-3 rounded border">
+                      <div className="font-medium text-black">Current Supporters</div>
+                      <div className="text-2xl font-bold text-black">{selectedCauseDetails.participants}</div>
+                    </div>
+                    <div className="bg-white p-3 rounded border">
+                      <div className="font-medium text-black">Impact Achieved</div>
+                      <div className="text-2xl font-bold text-black">{selectedCauseDetails.impact}</div>
+                    </div>
+                  </div>
+                </div>
+
+                {/* Participation Level */}
+                <div className="space-y-3">
+                  <Label className="text-black font-bold text-lg">Choose Your Participation Level</Label>
+                  <div className="grid grid-cols-1 gap-3">
+                    {[
+                      { 
+                        value: "supporter", 
+                        title: "Supporter", 
+                        description: "Receive updates and share content occasionally",
+                        time: "1-2 hours/month"
+                      },
+                      { 
+                        value: "advocate", 
+                        title: "Active Advocate", 
+                        description: "Participate in campaigns and events regularly",
+                        time: "3-5 hours/month"
+                      },
+                      { 
+                        value: "champion", 
+                        title: "Champion", 
+                        description: "Lead initiatives and mentor other activists",
+                        time: "10+ hours/month"
+                      }
+                    ].map((level) => (
+                      <div 
+                        key={level.value}
+                        className={`p-4 rounded-lg border-2 cursor-pointer ${
+                          joinCauseForm.participationLevel === level.value 
+                            ? 'border-black bg-gray-50' 
+                            : 'border-gray-200'
+                        }`}
+                        onClick={() => setJoinCauseForm({...joinCauseForm, participationLevel: level.value})}
+                      >
+                        <div className="flex items-center justify-between">
+                          <div>
+                            <h4 className="font-bold text-black">{level.title}</h4>
+                            <p className="text-sm text-black">{level.description}</p>
+                            <Badge className="mt-2 bg-gray-100 text-black">{level.time}</Badge>
+                          </div>
+                          {joinCauseForm.participationLevel === level.value && (
+                            <CheckCircle className="h-5 w-5 text-black" />
+                          )}
+                        </div>
+                      </div>
+                    ))}
+                  </div>
+                </div>
+
+                {/* Commitment Type */}
+                <div className="space-y-3">
+                  <Label className="text-black font-bold text-lg">Commitment Type</Label>
+                  <Select value={joinCauseForm.commitmentType} onValueChange={(value) => setJoinCauseForm({...joinCauseForm, commitmentType: value})}>
+                    <SelectTrigger className="border-black">
+                      <SelectValue placeholder="Choose your commitment style" />
+                    </SelectTrigger>
+                    <SelectContent>
+                      <SelectItem value="flexible">Flexible - Join when available</SelectItem>
+                      <SelectItem value="weekly">Weekly - Regular weekly participation</SelectItem>
+                      <SelectItem value="monthly">Monthly - Monthly events and campaigns</SelectItem>
+                      <SelectItem value="project">Project-based - Specific initiatives only</SelectItem>
+                    </SelectContent>
+                  </Select>
+                </div>
+
+                {/* Skills & Interests */}
+                <div className="space-y-3">
+                  <Label className="text-black font-bold text-lg">Your Skills & Interests</Label>
+                  <div className="grid grid-cols-2 gap-3">
+                    {[
+                      "Social Media", "Content Creation", "Event Planning", "Writing",
+                      "Design", "Photography", "Public Speaking", "Research",
+                      "Fundraising", "Community Outreach", "Education", "Technology"
+                    ].map((skill) => (
+                      <div key={skill} className="flex items-center space-x-2">
+                        <input
+                          type="checkbox"
+                          id={skill}
+                          className="rounded border-black"
+                          checked={joinCauseForm.skills.includes(skill)}
+                          onChange={(e) => {
+                            if (e.target.checked) {
+                              setJoinCauseForm({...joinCauseForm, skills: [...joinCauseForm.skills, skill]});
+                            } else {
+                              setJoinCauseForm({...joinCauseForm, skills: joinCauseForm.skills.filter(s => s !== skill)});
+                            }
+                          }}
+                        />
+                        <Label htmlFor={skill} className="text-black text-sm">{skill}</Label>
+                      </div>
+                    ))}
+                  </div>
+                </div>
+
+                {/* Available Time */}
+                <div className="space-y-3">
+                  <Label className="text-black font-bold text-lg">Available Time Per Week</Label>
+                  <Select value={joinCauseForm.availableTime} onValueChange={(value) => setJoinCauseForm({...joinCauseForm, availableTime: value})}>
+                    <SelectTrigger className="border-black">
+                      <SelectValue placeholder="How much time can you dedicate?" />
+                    </SelectTrigger>
+                    <SelectContent>
+                      <SelectItem value="1-2">1-2 hours per week</SelectItem>
+                      <SelectItem value="3-5">3-5 hours per week</SelectItem>
+                      <SelectItem value="6-10">6-10 hours per week</SelectItem>
+                      <SelectItem value="10+">10+ hours per week</SelectItem>
+                    </SelectContent>
+                  </Select>
+                </div>
+
+                {/* Preferred Actions */}
+                <div className="space-y-3">
+                  <Label className="text-black font-bold text-lg">How Would You Like to Help?</Label>
+                  <div className="grid grid-cols-1 gap-3">
+                    {[
+                      { value: "share", title: "Share Content", icon: Share2, description: "Amplify messages on social media" },
+                      { value: "create", title: "Create Content", icon: Camera, description: "Produce educational materials" },
+                      { value: "organize", title: "Organize Events", icon: Calendar, description: "Plan and coordinate activities" },
+                      { value: "research", title: "Research & Education", icon: FileText, description: "Gather data and create reports" },
+                      { value: "fundraise", title: "Fundraising", icon: DollarSign, description: "Help raise funds for the cause" },
+                      { value: "mentor", title: "Mentor Others", icon: Users, description: "Guide new activists" }
+                    ].map((action) => (
+                      <div 
+                        key={action.value}
+                        className={`p-4 rounded-lg border-2 cursor-pointer flex items-center ${
+                          joinCauseForm.preferredActions.includes(action.value) 
+                            ? 'border-black bg-gray-50' 
+                            : 'border-gray-200'
+                        }`}
+                        onClick={() => {
+                          if (joinCauseForm.preferredActions.includes(action.value)) {
+                            setJoinCauseForm({...joinCauseForm, preferredActions: joinCauseForm.preferredActions.filter(a => a !== action.value)});
+                          } else {
+                            setJoinCauseForm({...joinCauseForm, preferredActions: [...joinCauseForm.preferredActions, action.value]});
+                          }
+                        }}
+                      >
+                        <action.icon className="h-6 w-6 mr-4 text-black" />
+                        <div className="flex-1">
+                          <h4 className="font-medium text-black">{action.title}</h4>
+                          <p className="text-sm text-gray-600">{action.description}</p>
+                        </div>
+                        {joinCauseForm.preferredActions.includes(action.value) && (
+                          <CheckCircle className="h-5 w-5 text-black" />
+                        )}
+                      </div>
+                    ))}
+                  </div>
+                </div>
+
+                {/* Personal Message */}
+                <div className="space-y-3">
+                  <Label className="text-black font-bold text-lg">Personal Message (Optional)</Label>
+                  <Textarea 
+                    placeholder="Tell us why this cause matters to you or what you hope to achieve..."
+                    className="border-black h-24"
+                    value={joinCauseForm.personalMessage}
+                    onChange={(e) => setJoinCauseForm({...joinCauseForm, personalMessage: e.target.value})}
+                  />
+                </div>
+
+                {/* Action Buttons */}
+                <div className="flex gap-4 pt-4 border-t border-gray-200">
+                  <Button 
+                    className="flex-1 bg-black text-white"
+                    onClick={handleJoinCauseSubmit}
+                    disabled={!joinCauseForm.participationLevel}
+                  >
+                    <Heart className="h-4 w-4 mr-2" />
+                    Join This Cause
+                  </Button>
+                  <Button 
+                    variant="outline" 
+                    className="border-black text-black"
+                    onClick={() => setJoinCauseModalOpen(false)}
+                  >
+                    Cancel
+                  </Button>
+                </div>
+
+                {/* Next Steps Preview */}
+                {joinCauseForm.participationLevel && (
+                  <div className="p-4 bg-blue-50 rounded-lg border border-blue-200">
+                    <h4 className="font-bold text-black mb-2 flex items-center">
+                      <Info className="h-4 w-4 mr-2" />
+                      What Happens Next
+                    </h4>
+                    <ul className="text-sm text-black space-y-1">
+                      <li>• Welcome email with cause-specific resources</li>
+                      <li>• Invitation to exclusive community channels</li>
+                      <li>• Monthly newsletter with impact updates</li>
+                      <li>• Notifications about relevant campaigns and events</li>
+                      <li>• Access to activist toolkit and training materials</li>
+                    </ul>
+                  </div>
+                )}
               </div>
             )}
           </DialogContent>
