@@ -1080,16 +1080,554 @@ export default function FashionMoodboard() {
               <div className="flex items-center space-x-4">
                 <Dialog open={showAnalyticsModal} onOpenChange={setShowAnalyticsModal}>
                   <DialogTrigger asChild>
-                    <Button variant="outline" className="border-black text-black hover:bg-black hover:text-white">
+                    <Button variant="outline" className="border-black text-black">
                       <BarChart3 className="h-4 w-4 mr-2" />
                       Analytics
                     </Button>
                   </DialogTrigger>
+                  <DialogContent className="max-w-7xl max-h-[90vh] bg-white border-2 border-black p-0 overflow-y-auto">
+                    <DialogHeader className="p-6 border-b border-black">
+                      <DialogTitle className="text-2xl font-bold text-black flex items-center">
+                        <BarChart3 className="h-6 w-6 mr-3" />
+                        Fashion Moodboard Analytics Dashboard
+                      </DialogTitle>
+                    </DialogHeader>
+                    
+                    <div className="p-6">
+                      <Tabs defaultValue="overview" className="space-y-6">
+                        <TabsList className="grid w-full grid-cols-6 bg-white border-2 border-gray-200">
+                          <TabsTrigger value="overview" className="text-black data-[state=active]:bg-black data-[state=active]:text-white">
+                            <BarChart3 className="h-4 w-4 mr-2" />
+                            Overview
+                          </TabsTrigger>
+                          <TabsTrigger value="engagement" className="text-black data-[state=active]:bg-black data-[state=active]:text-white">
+                            <Heart className="h-4 w-4 mr-2" />
+                            Engagement
+                          </TabsTrigger>
+                          <TabsTrigger value="trends" className="text-black data-[state=active]:bg-black data-[state=active]:text-white">
+                            <TrendingUp className="h-4 w-4 mr-2" />
+                            Trends
+                          </TabsTrigger>
+                          <TabsTrigger value="performance" className="text-black data-[state=active]:bg-black data-[state=active]:text-white">
+                            <Target className="h-4 w-4 mr-2" />
+                            Performance
+                          </TabsTrigger>
+                          <TabsTrigger value="insights" className="text-black data-[state=active]:bg-black data-[state=active]:text-white">
+                            <Lightbulb className="h-4 w-4 mr-2" />
+                            AI Insights
+                          </TabsTrigger>
+                          <TabsTrigger value="reports" className="text-black data-[state=active]:bg-black data-[state=active]:text-white">
+                            <Download className="h-4 w-4 mr-2" />
+                            Reports
+                          </TabsTrigger>
+                        </TabsList>
+
+                        {/* Overview Tab */}
+                        <TabsContent value="overview" className="space-y-6">
+                          {/* Key Metrics Cards */}
+                          <div className="grid grid-cols-4 gap-6">
+                            <Card className="border-2 border-black">
+                              <CardContent className="p-6">
+                                <div className="flex items-center justify-between">
+                                  <div>
+                                    <p className="text-sm font-medium text-gray-600">Total Pins</p>
+                                    <p className="text-3xl font-bold text-black">2,847,563</p>
+                                    <div className="flex items-center mt-2">
+                                      <ArrowUp className="h-4 w-4 text-green-600" />
+                                      <span className="text-sm text-green-600 ml-1">+12.5% from last month</span>
+                                    </div>
+                                  </div>
+                                  <div className="w-12 h-12 bg-blue-100 rounded-lg flex items-center justify-center">
+                                    <ImageIcon className="h-6 w-6 text-blue-600" />
+                                  </div>
+                                </div>
+                              </CardContent>
+                            </Card>
+
+                            <Card className="border-2 border-black">
+                              <CardContent className="p-6">
+                                <div className="flex items-center justify-between">
+                                  <div>
+                                    <p className="text-sm font-medium text-gray-600">Active Users</p>
+                                    <p className="text-3xl font-bold text-black">156,234</p>
+                                    <div className="flex items-center mt-2">
+                                      <ArrowUp className="h-4 w-4 text-green-600" />
+                                      <span className="text-sm text-green-600 ml-1">+8.3% this week</span>
+                                    </div>
+                                  </div>
+                                  <div className="w-12 h-12 bg-green-100 rounded-lg flex items-center justify-center">
+                                    <Users className="h-6 w-6 text-green-600" />
+                                  </div>
+                                </div>
+                              </CardContent>
+                            </Card>
+
+                            <Card className="border-2 border-black">
+                              <CardContent className="p-6">
+                                <div className="flex items-center justify-between">
+                                  <div>
+                                    <p className="text-sm font-medium text-gray-600">Engagement Rate</p>
+                                    <p className="text-3xl font-bold text-black">73.2%</p>
+                                    <div className="flex items-center mt-2">
+                                      <ArrowUp className="h-4 w-4 text-green-600" />
+                                      <span className="text-sm text-green-600 ml-1">+5.7% improvement</span>
+                                    </div>
+                                  </div>
+                                  <div className="w-12 h-12 bg-purple-100 rounded-lg flex items-center justify-center">
+                                    <Heart className="h-6 w-6 text-purple-600" />
+                                  </div>
+                                </div>
+                              </CardContent>
+                            </Card>
+
+                            <Card className="border-2 border-black">
+                              <CardContent className="p-6">
+                                <div className="flex items-center justify-between">
+                                  <div>
+                                    <p className="text-sm font-medium text-gray-600">Revenue Impact</p>
+                                    <p className="text-3xl font-bold text-black">$1.2M</p>
+                                    <div className="flex items-center mt-2">
+                                      <ArrowUp className="h-4 w-4 text-green-600" />
+                                      <span className="text-sm text-green-600 ml-1">+18.9% monthly</span>
+                                    </div>
+                                  </div>
+                                  <div className="w-12 h-12 bg-yellow-100 rounded-lg flex items-center justify-center">
+                                    <Target className="h-6 w-6 text-yellow-600" />
+                                  </div>
+                                </div>
+                              </CardContent>
+                            </Card>
+                          </div>
+
+                          {/* Charts Section */}
+                          <div className="grid grid-cols-2 gap-6">
+                            {/* Pin Activity Chart */}
+                            <Card className="border-2 border-black">
+                              <CardHeader>
+                                <CardTitle className="text-black flex items-center">
+                                  <BarChart3 className="h-5 w-5 mr-2" />
+                                  Pin Activity Trends
+                                </CardTitle>
+                              </CardHeader>
+                              <CardContent>
+                                <div className="h-64 bg-gray-50 rounded-lg flex items-center justify-center">
+                                  <div className="text-center">
+                                    <BarChart3 className="h-12 w-12 text-gray-400 mx-auto mb-4" />
+                                    <p className="text-gray-600">Interactive chart showing daily pin uploads, saves, and shares over the last 30 days</p>
+                                  </div>
+                                </div>
+                                <div className="mt-4 grid grid-cols-3 gap-4 text-center">
+                                  <div>
+                                    <p className="text-sm text-gray-600">Uploads</p>
+                                    <p className="text-lg font-bold text-blue-600">15,234</p>
+                                  </div>
+                                  <div>
+                                    <p className="text-sm text-gray-600">Saves</p>
+                                    <p className="text-lg font-bold text-green-600">89,567</p>
+                                  </div>
+                                  <div>
+                                    <p className="text-sm text-gray-600">Shares</p>
+                                    <p className="text-lg font-bold text-purple-600">23,891</p>
+                                  </div>
+                                </div>
+                              </CardContent>
+                            </Card>
+
+                            {/* Category Performance */}
+                            <Card className="border-2 border-black">
+                              <CardHeader>
+                                <CardTitle className="text-black flex items-center">
+                                  <Grid className="h-5 w-5 mr-2" />
+                                  Category Performance
+                                </CardTitle>
+                              </CardHeader>
+                              <CardContent>
+                                <div className="space-y-4">
+                                  {[
+                                    { name: 'Outfit Inspiration', percentage: 85, pins: '234K', color: 'bg-blue-500' },
+                                    { name: 'Accessories', percentage: 72, pins: '189K', color: 'bg-green-500' },
+                                    { name: 'Color Palettes', percentage: 68, pins: '156K', color: 'bg-purple-500' },
+                                    { name: 'Seasonal Trends', percentage: 61, pins: '134K', color: 'bg-yellow-500' },
+                                    { name: 'DIY Fashion', percentage: 54, pins: '98K', color: 'bg-red-500' },
+                                    { name: 'Sustainable Fashion', percentage: 47, pins: '87K', color: 'bg-indigo-500' }
+                                  ].map((category, index) => (
+                                    <div key={index} className="space-y-2">
+                                      <div className="flex justify-between text-sm">
+                                        <span className="text-black font-medium">{category.name}</span>
+                                        <span className="text-gray-600">{category.pins} pins</span>
+                                      </div>
+                                      <div className="w-full bg-gray-200 rounded-full h-2">
+                                        <div 
+                                          className={`h-2 rounded-full ${category.color}`}
+                                          style={{ width: `${category.percentage}%` }}
+                                        />
+                                      </div>
+                                    </div>
+                                  ))}
+                                </div>
+                              </CardContent>
+                            </Card>
+                          </div>
+
+                          {/* Top Performing Pins */}
+                          <Card className="border-2 border-black">
+                            <CardHeader>
+                              <CardTitle className="text-black flex items-center">
+                                <Star className="h-5 w-5 mr-2" />
+                                Top Performing Pins This Month
+                              </CardTitle>
+                            </CardHeader>
+                            <CardContent>
+                              <div className="grid grid-cols-4 gap-4">
+                                {[
+                                  { title: 'Minimalist Autumn Collection', creator: 'Sarah Chen', views: '256K', saves: '45K', engagement: '89%' },
+                                  { title: 'Vintage Denim Styling Guide', creator: 'Alex Rivera', views: '198K', saves: '38K', engagement: '76%' },
+                                  { title: 'Sustainable Fashion Haul', creator: 'Emma Wilson', views: '187K', saves: '41K', engagement: '82%' },
+                                  { title: 'Color Theory in Fashion', creator: 'Maya Patel', views: '156K', saves: '29K', engagement: '68%' }
+                                ].map((pin, index) => (
+                                  <div key={index} className="bg-gray-50 p-4 rounded-lg border border-gray-200">
+                                    <div className="h-32 bg-gray-200 rounded-lg mb-3"></div>
+                                    <h4 className="font-medium text-black text-sm mb-1">{pin.title}</h4>
+                                    <p className="text-xs text-gray-600 mb-2">by {pin.creator}</p>
+                                    <div className="space-y-1 text-xs">
+                                      <div className="flex justify-between">
+                                        <span className="text-gray-600">Views:</span>
+                                        <span className="font-medium text-black">{pin.views}</span>
+                                      </div>
+                                      <div className="flex justify-between">
+                                        <span className="text-gray-600">Saves:</span>
+                                        <span className="font-medium text-black">{pin.saves}</span>
+                                      </div>
+                                      <div className="flex justify-between">
+                                        <span className="text-gray-600">Engagement:</span>
+                                        <span className="font-medium text-green-600">{pin.engagement}</span>
+                                      </div>
+                                    </div>
+                                  </div>
+                                ))}
+                              </div>
+                            </CardContent>
+                          </Card>
+                        </TabsContent>
+
+                        {/* Engagement Tab */}
+                        <TabsContent value="engagement" className="space-y-6">
+                          <div className="grid grid-cols-3 gap-6">
+                            {/* Engagement Metrics */}
+                            <Card className="border-2 border-black">
+                              <CardHeader>
+                                <CardTitle className="text-black">Engagement Breakdown</CardTitle>
+                              </CardHeader>
+                              <CardContent className="space-y-4">
+                                {[
+                                  { metric: 'Total Likes', value: '2.3M', change: '+15.2%', icon: Heart, color: 'text-red-600' },
+                                  { metric: 'Pin Saves', value: '1.8M', change: '+22.7%', icon: BookmarkPlus, color: 'text-blue-600' },
+                                  { metric: 'Shares', value: '456K', change: '+8.9%', icon: Share2, color: 'text-green-600' },
+                                  { metric: 'Comments', value: '234K', change: '+12.1%', icon: MessageCircle, color: 'text-purple-600' },
+                                  { metric: 'Collections', value: '189K', change: '+18.5%', icon: Bookmark, color: 'text-yellow-600' }
+                                ].map((item, index) => (
+                                  <div key={index} className="flex items-center justify-between p-3 bg-gray-50 rounded-lg">
+                                    <div className="flex items-center">
+                                      <item.icon className={`h-5 w-5 mr-3 ${item.color}`} />
+                                      <span className="text-black font-medium">{item.metric}</span>
+                                    </div>
+                                    <div className="text-right">
+                                      <p className="font-bold text-black">{item.value}</p>
+                                      <p className="text-sm text-green-600">{item.change}</p>
+                                    </div>
+                                  </div>
+                                ))}
+                              </CardContent>
+                            </Card>
+
+                            {/* User Demographics */}
+                            <Card className="border-2 border-black">
+                              <CardHeader>
+                                <CardTitle className="text-black">User Demographics</CardTitle>
+                              </CardHeader>
+                              <CardContent className="space-y-4">
+                                <div>
+                                  <h4 className="font-medium text-black mb-3">Age Groups</h4>
+                                  {[
+                                    { age: '18-24', percentage: 35, count: '54.6K' },
+                                    { age: '25-34', percentage: 42, count: '65.6K' },
+                                    { age: '35-44', percentage: 18, count: '28.1K' },
+                                    { age: '45+', percentage: 5, count: '7.8K' }
+                                  ].map((group, index) => (
+                                    <div key={index} className="space-y-1">
+                                      <div className="flex justify-between text-sm">
+                                        <span className="text-black">{group.age}</span>
+                                        <span className="text-gray-600">{group.count}</span>
+                                      </div>
+                                      <div className="w-full bg-gray-200 rounded-full h-2">
+                                        <div 
+                                          className="h-2 rounded-full bg-blue-500"
+                                          style={{ width: `${group.percentage}%` }}
+                                        />
+                                      </div>
+                                    </div>
+                                  ))}
+                                </div>
+                                
+                                <div>
+                                  <h4 className="font-medium text-black mb-3">Top Locations</h4>
+                                  <div className="space-y-2">
+                                    {['New York, US', 'London, UK', 'Paris, FR', 'Tokyo, JP', 'Sydney, AU'].map((location, index) => (
+                                      <div key={index} className="flex justify-between text-sm">
+                                        <span className="text-black">{location}</span>
+                                        <span className="text-gray-600">{[23, 18, 15, 12, 8][index]}%</span>
+                                      </div>
+                                    ))}
+                                  </div>
+                                </div>
+                              </CardContent>
+                            </Card>
+
+                            {/* Peak Activity Times */}
+                            <Card className="border-2 border-black">
+                              <CardHeader>
+                                <CardTitle className="text-black">Peak Activity Times</CardTitle>
+                              </CardHeader>
+                              <CardContent>
+                                <div className="space-y-4">
+                                  <div>
+                                    <h4 className="font-medium text-black mb-3">Daily Activity</h4>
+                                    <div className="grid grid-cols-7 gap-1">
+                                      {['Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat', 'Sun'].map((day, index) => (
+                                        <div key={day} className="text-center">
+                                          <p className="text-xs text-gray-600 mb-1">{day}</p>
+                                          <div className="h-16 bg-gray-200 rounded relative">
+                                            <div 
+                                              className="bg-blue-500 rounded absolute bottom-0 w-full"
+                                              style={{ height: `${[60, 75, 80, 85, 70, 45, 40][index]}%` }}
+                                            />
+                                          </div>
+                                          <p className="text-xs text-black mt-1">{[60, 75, 80, 85, 70, 45, 40][index]}%</p>
+                                        </div>
+                                      ))}
+                                    </div>
+                                  </div>
+                                  
+                                  <div>
+                                    <h4 className="font-medium text-black mb-3">Hourly Engagement</h4>
+                                    <div className="text-sm space-y-2">
+                                      <div className="flex justify-between">
+                                        <span className="text-gray-600">Peak Hours:</span>
+                                        <span className="text-black">7-9 PM</span>
+                                      </div>
+                                      <div className="flex justify-between">
+                                        <span className="text-gray-600">Low Activity:</span>
+                                        <span className="text-black">3-5 AM</span>
+                                      </div>
+                                      <div className="flex justify-between">
+                                        <span className="text-gray-600">Weekend Peak:</span>
+                                        <span className="text-black">2-4 PM</span>
+                                      </div>
+                                    </div>
+                                  </div>
+                                </div>
+                              </CardContent>
+                            </Card>
+                          </div>
+                        </TabsContent>
+
+                        {/* AI Insights Tab */}
+                        <TabsContent value="insights" className="space-y-6">
+                          <div className="grid grid-cols-2 gap-6">
+                            {/* AI Recommendations */}
+                            <Card className="border-2 border-black">
+                              <CardHeader>
+                                <CardTitle className="text-black flex items-center">
+                                  <Lightbulb className="h-5 w-5 mr-2" />
+                                  AI-Powered Insights
+                                </CardTitle>
+                              </CardHeader>
+                              <CardContent className="space-y-4">
+                                {[
+                                  {
+                                    title: 'Trending Color Combination',
+                                    insight: 'Warm earth tones (terracotta, sage green, cream) are seeing 156% increase in saves',
+                                    action: 'Create pins featuring these colors',
+                                    priority: 'High',
+                                    impact: '+23% engagement'
+                                  },
+                                  {
+                                    title: 'Optimal Posting Time',
+                                    insight: 'Your audience is most active on Wednesday evenings (7-9 PM EST)',
+                                    action: 'Schedule premium content for this window',
+                                    priority: 'Medium',
+                                    impact: '+15% visibility'
+                                  },
+                                  {
+                                    title: 'Content Gap Opportunity',
+                                    insight: 'Sustainable fashion accessories have low competition but high demand',
+                                    action: 'Create content in this niche',
+                                    priority: 'High',
+                                    impact: '+31% reach'
+                                  }
+                                ].map((insight, index) => (
+                                  <div key={index} className="p-4 bg-gray-50 rounded-lg border border-gray-200">
+                                    <div className="flex items-start justify-between mb-2">
+                                      <h4 className="font-medium text-black">{insight.title}</h4>
+                                      <Badge className={`text-xs ${insight.priority === 'High' ? 'bg-red-100 text-red-800' : 'bg-yellow-100 text-yellow-800'}`}>
+                                        {insight.priority}
+                                      </Badge>
+                                    </div>
+                                    <p className="text-sm text-gray-700 mb-3">{insight.insight}</p>
+                                    <div className="flex items-center justify-between">
+                                      <p className="text-sm font-medium text-black">{insight.action}</p>
+                                      <span className="text-xs text-green-600">{insight.impact}</span>
+                                    </div>
+                                  </div>
+                                ))}
+                              </CardContent>
+                            </Card>
+
+                            {/* Trend Predictions */}
+                            <Card className="border-2 border-black">
+                              <CardHeader>
+                                <CardTitle className="text-black flex items-center">
+                                  <TrendingUp className="h-5 w-5 mr-2" />
+                                  Trend Predictions
+                                </CardTitle>
+                              </CardHeader>
+                              <CardContent className="space-y-4">
+                                {[
+                                  {
+                                    trend: 'Cottagecore Revival',
+                                    probability: 87,
+                                    timeframe: 'Next 2-3 months',
+                                    description: 'Romantic, rural-inspired fashion making a comeback',
+                                    tags: ['floral prints', 'vintage', 'natural fabrics']
+                                  },
+                                  {
+                                    trend: 'Tech-Wear Integration',
+                                    probability: 73,
+                                    timeframe: 'Next 6 months',
+                                    description: 'Functional fashion with tech elements',
+                                    tags: ['smart fabrics', 'utility', 'minimalist']
+                                  },
+                                  {
+                                    trend: 'Maximalist Color Blocking',
+                                    probability: 65,
+                                    timeframe: 'Spring 2024',
+                                    description: 'Bold, contrasting color combinations',
+                                    tags: ['bright colors', 'geometric', 'statement']
+                                  }
+                                ].map((prediction, index) => (
+                                  <div key={index} className="p-4 bg-gray-50 rounded-lg border border-gray-200">
+                                    <div className="flex items-center justify-between mb-2">
+                                      <h4 className="font-medium text-black">{prediction.trend}</h4>
+                                      <div className="flex items-center">
+                                        <div className="w-16 bg-gray-200 rounded-full h-2 mr-2">
+                                          <div 
+                                            className="h-2 rounded-full bg-green-500"
+                                            style={{ width: `${prediction.probability}%` }}
+                                          />
+                                        </div>
+                                        <span className="text-sm text-black">{prediction.probability}%</span>
+                                      </div>
+                                    </div>
+                                    <p className="text-sm text-gray-700 mb-2">{prediction.description}</p>
+                                    <p className="text-xs text-gray-600 mb-2">Expected: {prediction.timeframe}</p>
+                                    <div className="flex flex-wrap gap-1">
+                                      {prediction.tags.map((tag, tagIndex) => (
+                                        <Badge key={tagIndex} variant="outline" className="text-xs border-gray-300">
+                                          {tag}
+                                        </Badge>
+                                      ))}
+                                    </div>
+                                  </div>
+                                ))}
+                              </CardContent>
+                            </Card>
+                          </div>
+                        </TabsContent>
+
+                        {/* Reports Tab */}
+                        <TabsContent value="reports" className="space-y-6">
+                          <Card className="border-2 border-black">
+                            <CardHeader>
+                              <CardTitle className="text-black flex items-center">
+                                <Download className="h-5 w-5 mr-2" />
+                                Generate Reports
+                              </CardTitle>
+                            </CardHeader>
+                            <CardContent className="space-y-6">
+                              <div className="grid grid-cols-3 gap-4">
+                                {[
+                                  {
+                                    title: 'Monthly Performance Report',
+                                    description: 'Comprehensive overview of pin performance, engagement metrics, and growth trends',
+                                    format: 'PDF',
+                                    size: '2.3 MB'
+                                  },
+                                  {
+                                    title: 'Engagement Analytics Export',
+                                    description: 'Detailed engagement data including likes, saves, shares, and user demographics',
+                                    format: 'CSV',
+                                    size: '1.8 MB'
+                                  },
+                                  {
+                                    title: 'Trend Analysis Report',
+                                    description: 'AI-powered insights on emerging trends and future predictions',
+                                    format: 'PDF',
+                                    size: '3.1 MB'
+                                  }
+                                ].map((report, index) => (
+                                  <div key={index} className="p-4 border-2 border-gray-200 rounded-lg">
+                                    <h4 className="font-medium text-black mb-2">{report.title}</h4>
+                                    <p className="text-sm text-gray-700 mb-3">{report.description}</p>
+                                    <div className="flex items-center justify-between mb-3">
+                                      <span className="text-xs text-gray-600">Format: {report.format}</span>
+                                      <span className="text-xs text-gray-600">Size: {report.size}</span>
+                                    </div>
+                                    <Button size="sm" className="w-full bg-black text-white">
+                                      <Download className="h-3 w-3 mr-2" />
+                                      Download Report
+                                    </Button>
+                                  </div>
+                                ))}
+                              </div>
+                              
+                              <div className="border-t border-gray-200 pt-4">
+                                <h4 className="font-medium text-black mb-3">Custom Report Builder</h4>
+                                <div className="grid grid-cols-2 gap-4">
+                                  <div>
+                                    <Label className="text-black">Date Range</Label>
+                                    <div className="flex gap-2">
+                                      <Input type="date" className="border-black" defaultValue="2024-01-01" />
+                                      <Input type="date" className="border-black" defaultValue="2024-01-31" />
+                                    </div>
+                                  </div>
+                                  <div>
+                                    <Label className="text-black">Metrics to Include</Label>
+                                    <div className="space-y-2 mt-1">
+                                      {['Engagement Data', 'User Demographics', 'Trend Analysis', 'Performance Metrics'].map((metric, index) => (
+                                        <div key={index} className="flex items-center space-x-2">
+                                          <input type="checkbox" id={`metric-${index}`} defaultChecked className="rounded" />
+                                          <label htmlFor={`metric-${index}`} className="text-sm text-black">{metric}</label>
+                                        </div>
+                                      ))}
+                                    </div>
+                                  </div>
+                                </div>
+                                <Button className="mt-4 bg-black text-white">
+                                  <BarChart3 className="h-4 w-4 mr-2" />
+                                  Generate Custom Report
+                                </Button>
+                              </div>
+                            </CardContent>
+                          </Card>
+                        </TabsContent>
+                      </Tabs>
+                    </div>
+                  </DialogContent>
                 </Dialog>
 
                 <Dialog open={showTrendsModal} onOpenChange={setShowTrendsModal}>
                   <DialogTrigger asChild>
-                    <Button variant="outline" className="border-black text-black hover:bg-black hover:text-white">
+                    <Button variant="outline" className="border-black text-black">
                       <TrendingUp className="h-4 w-4 mr-2" />
                       Trends
                     </Button>
@@ -1098,7 +1636,7 @@ export default function FashionMoodboard() {
 
                 <Dialog open={showCreateModal} onOpenChange={setShowCreateModal}>
                   <DialogTrigger asChild>
-                    <Button className="bg-black text-white hover:bg-gray-800">
+                    <Button className="bg-black text-white">
                       <Plus className="h-4 w-4 mr-2" />
                       Create Pin
                     </Button>
