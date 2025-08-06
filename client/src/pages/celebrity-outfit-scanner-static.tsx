@@ -5799,7 +5799,7 @@ export default function INeedIt() {
                           </div>
 
                           <div className="flex space-x-3">
-                            <Button className="bg-green-500 text-white px-6 py-3 flex-1">
+                            <Button className="bg-black text-white px-6 py-3 flex-1">
                               <DollarSign className="w-4 h-4 mr-2" />
                               Complete Setup & Start Earning
                             </Button>
