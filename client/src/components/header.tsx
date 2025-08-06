@@ -1,6 +1,6 @@
 import { useState } from "react";
 import { Link, useLocation } from "wouter";
-import { Search, Heart, Bell, ShoppingBag, User, Menu, ChevronDown, Crown, LogOut, Mail, Lock, Eye, EyeOff, Facebook, Twitter, Instagram, Github, Chrome, Apple, Shield, CheckCircle, AlertCircle, Smartphone, Key, Settings, UserPlus, LogIn } from "lucide-react";
+import { Search, Heart, Bell, ShoppingBag, User, Menu, ChevronDown, Crown, LogOut, Mail, Lock, Eye, EyeOff, Facebook, Twitter, Instagram, Github, Chrome, Apple, Shield, CheckCircle, AlertCircle, Smartphone, Key, Settings, UserPlus, LogIn, Wallet, Link as LinkIcon, MapPin, Globe, Phone, Calendar, Camera, FileText, Star, Coins } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Badge } from "@/components/ui/badge";
@@ -506,6 +506,15 @@ export default function Header({ onSearch }: HeaderProps) {
                     Account Recovery
                   </button>
                   <button
+                    onClick={() => setAuthActiveTab('crypto')}
+                    className={`w-full text-left px-3 py-2 text-sm border border-gray-300 ${
+                      authActiveTab === 'crypto' ? 'bg-black text-white' : 'bg-white text-black'
+                    }`}
+                  >
+                    <Wallet className="w-4 h-4 inline mr-2" />
+                    Crypto Wallet
+                  </button>
+                  <button
                     onClick={() => setAuthActiveTab('settings')}
                     className={`w-full text-left px-3 py-2 text-sm border border-gray-300 ${
                       authActiveTab === 'settings' ? 'bg-black text-white' : 'bg-white text-black'
@@ -685,6 +694,131 @@ export default function Header({ onSearch }: HeaderProps) {
                               <input type="radio" name="accountType" value="brand" className="border border-gray-300" />
                               <span className="text-sm text-black">Brand</span>
                             </label>
+                          </div>
+                        </div>
+
+                        {/* Enhanced Profile Details */}
+                        <div className="border border-gray-200 p-4">
+                          <h4 className="font-medium text-black mb-4">Profile Details</h4>
+                          <div className="space-y-4">
+                            <div className="grid grid-cols-2 gap-4">
+                              <div>
+                                <label className="block text-sm font-medium text-black mb-2">Phone Number</label>
+                                <div className="relative">
+                                  <Phone className="absolute left-3 top-1/2 transform -translate-y-1/2 text-gray-400 w-4 h-4" />
+                                  <input 
+                                    type="tel" 
+                                    className="w-full pl-10 pr-3 py-2 border border-gray-300 text-black bg-white" 
+                                    placeholder="+1 (555) 123-4567"
+                                  />
+                                </div>
+                              </div>
+                              <div>
+                                <label className="block text-sm font-medium text-black mb-2">Date of Birth</label>
+                                <div className="relative">
+                                  <Calendar className="absolute left-3 top-1/2 transform -translate-y-1/2 text-gray-400 w-4 h-4" />
+                                  <input 
+                                    type="date" 
+                                    className="w-full pl-10 pr-3 py-2 border border-gray-300 text-black bg-white"
+                                  />
+                                </div>
+                              </div>
+                            </div>
+
+                            <div>
+                              <label className="block text-sm font-medium text-black mb-2">Location</label>
+                              <div className="relative">
+                                <MapPin className="absolute left-3 top-1/2 transform -translate-y-1/2 text-gray-400 w-4 h-4" />
+                                <input 
+                                  type="text" 
+                                  className="w-full pl-10 pr-3 py-2 border border-gray-300 text-black bg-white" 
+                                  placeholder="City, State/Country"
+                                />
+                              </div>
+                            </div>
+
+                            <div>
+                              <label className="block text-sm font-medium text-black mb-2">Fashion Style</label>
+                              <div className="grid grid-cols-3 gap-2">
+                                <label className="flex items-center space-x-2 p-2 border border-gray-300 cursor-pointer text-xs">
+                                  <input type="checkbox" className="border border-gray-300" />
+                                  <span className="text-black">Minimalist</span>
+                                </label>
+                                <label className="flex items-center space-x-2 p-2 border border-gray-300 cursor-pointer text-xs">
+                                  <input type="checkbox" className="border border-gray-300" />
+                                  <span className="text-black">Streetwear</span>
+                                </label>
+                                <label className="flex items-center space-x-2 p-2 border border-gray-300 cursor-pointer text-xs">
+                                  <input type="checkbox" className="border border-gray-300" />
+                                  <span className="text-black">Luxury</span>
+                                </label>
+                                <label className="flex items-center space-x-2 p-2 border border-gray-300 cursor-pointer text-xs">
+                                  <input type="checkbox" className="border border-gray-300" />
+                                  <span className="text-black">Bohemian</span>
+                                </label>
+                                <label className="flex items-center space-x-2 p-2 border border-gray-300 cursor-pointer text-xs">
+                                  <input type="checkbox" className="border border-gray-300" />
+                                  <span className="text-black">Classic</span>
+                                </label>
+                                <label className="flex items-center space-x-2 p-2 border border-gray-300 cursor-pointer text-xs">
+                                  <input type="checkbox" className="border border-gray-300" />
+                                  <span className="text-black">Avant-garde</span>
+                                </label>
+                              </div>
+                            </div>
+
+                            <div>
+                              <label className="block text-sm font-medium text-black mb-2">Social Media Links</label>
+                              <div className="space-y-2">
+                                <div className="relative">
+                                  <Instagram className="absolute left-3 top-1/2 transform -translate-y-1/2 text-gray-400 w-4 h-4" />
+                                  <input 
+                                    type="url" 
+                                    className="w-full pl-10 pr-3 py-2 border border-gray-300 text-black bg-white" 
+                                    placeholder="Instagram profile URL"
+                                  />
+                                </div>
+                                <div className="relative">
+                                  <Twitter className="absolute left-3 top-1/2 transform -translate-y-1/2 text-gray-400 w-4 h-4" />
+                                  <input 
+                                    type="url" 
+                                    className="w-full pl-10 pr-3 py-2 border border-gray-300 text-black bg-white" 
+                                    placeholder="Twitter/X profile URL"
+                                  />
+                                </div>
+                              </div>
+                            </div>
+
+                            <div>
+                              <label className="block text-sm font-medium text-black mb-2">Bio</label>
+                              <textarea 
+                                className="w-full px-3 py-2 border border-gray-300 text-black bg-white" 
+                                rows={3}
+                                placeholder="Tell us about your fashion journey and interests..."
+                              />
+                            </div>
+
+                            <div>
+                              <label className="block text-sm font-medium text-black mb-2">Fashion Budget Range</label>
+                              <div className="grid grid-cols-4 gap-2">
+                                <label className="flex items-center space-x-2 p-2 border border-gray-300 cursor-pointer text-xs">
+                                  <input type="radio" name="budgetRange" className="border border-gray-300" />
+                                  <span className="text-black">Under $100</span>
+                                </label>
+                                <label className="flex items-center space-x-2 p-2 border border-gray-300 cursor-pointer text-xs">
+                                  <input type="radio" name="budgetRange" className="border border-gray-300" />
+                                  <span className="text-black">$100-$500</span>
+                                </label>
+                                <label className="flex items-center space-x-2 p-2 border border-gray-300 cursor-pointer text-xs">
+                                  <input type="radio" name="budgetRange" className="border border-gray-300" />
+                                  <span className="text-black">$500-$2K</span>
+                                </label>
+                                <label className="flex items-center space-x-2 p-2 border border-gray-300 cursor-pointer text-xs">
+                                  <input type="radio" name="budgetRange" className="border border-gray-300" />
+                                  <span className="text-black">$2K+</span>
+                                </label>
+                              </div>
+                            </div>
                           </div>
                         </div>
 
@@ -950,6 +1084,256 @@ export default function Header({ onSearch }: HeaderProps) {
                               <AlertCircle className="w-4 h-4 text-orange-600" />
                               <span className="text-sm text-black">Enable multiple 2FA methods</span>
                             </div>
+                          </div>
+                        </div>
+                      </div>
+                    </div>
+                  </div>
+                )}
+
+                {authActiveTab === 'crypto' && (
+                  <div className="space-y-6">
+                    <div className="border border-gray-300 p-6">
+                      <h3 className="text-xl font-medium text-black mb-4">Crypto Wallet Integration</h3>
+                      <p className="text-gray-700 mb-6 leading-relaxed">
+                        Connect your crypto wallets to enable seamless NFT transactions, token rewards, and decentralized fashion commerce on LAPERSONA.
+                      </p>
+                      
+                      <div className="space-y-6">
+                        {/* Wallet Connection Section */}
+                        <div className="border border-gray-200 p-6">
+                          <h4 className="font-medium text-black mb-4">Connect Your Wallets</h4>
+                          <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
+                            <Button className="w-full bg-orange-600 text-white py-4 justify-start">
+                              <div className="w-8 h-8 bg-orange-700 rounded mr-3 flex items-center justify-center">
+                                <Wallet className="w-5 h-5" />
+                              </div>
+                              <div className="text-left">
+                                <div className="font-medium">MetaMask</div>
+                                <div className="text-xs opacity-80">Most popular wallet</div>
+                              </div>
+                            </Button>
+                            <Button className="w-full bg-blue-600 text-white py-4 justify-start">
+                              <div className="w-8 h-8 bg-blue-700 rounded mr-3 flex items-center justify-center">
+                                <Wallet className="w-5 h-5" />
+                              </div>
+                              <div className="text-left">
+                                <div className="font-medium">Coinbase Wallet</div>
+                                <div className="text-xs opacity-80">Easy for beginners</div>
+                              </div>
+                            </Button>
+                            <Button className="w-full bg-purple-600 text-white py-4 justify-start">
+                              <div className="w-8 h-8 bg-purple-700 rounded mr-3 flex items-center justify-center">
+                                <Wallet className="w-5 h-5" />
+                              </div>
+                              <div className="text-left">
+                                <div className="font-medium">WalletConnect</div>
+                                <div className="text-xs opacity-80">Mobile wallets</div>
+                              </div>
+                            </Button>
+                            <Button className="w-full bg-teal-600 text-white py-4 justify-start">
+                              <div className="w-8 h-8 bg-teal-700 rounded mr-3 flex items-center justify-center">
+                                <Wallet className="w-5 h-5" />
+                              </div>
+                              <div className="text-left">
+                                <div className="font-medium">Trust Wallet</div>
+                                <div className="text-xs opacity-80">Mobile first</div>
+                              </div>
+                            </Button>
+                          </div>
+                        </div>
+
+                        {/* Connected Wallets */}
+                        <div className="border border-gray-200 p-6">
+                          <h4 className="font-medium text-black mb-4">Connected Wallets</h4>
+                          <div className="space-y-3">
+                            <div className="flex items-center justify-between p-4 bg-green-50 border border-green-200">
+                              <div className="flex items-center space-x-3">
+                                <div className="w-10 h-10 bg-orange-600 rounded flex items-center justify-center">
+                                  <Wallet className="w-5 h-5 text-white" />
+                                </div>
+                                <div>
+                                  <h5 className="font-medium text-black">MetaMask Wallet</h5>
+                                  <p className="text-sm text-gray-600">0x1234...89ab</p>
+                                </div>
+                              </div>
+                              <div className="text-right">
+                                <div className="text-green-600 font-medium text-sm">Connected</div>
+                                <div className="text-xs text-gray-500">Primary wallet</div>
+                              </div>
+                            </div>
+                            <div className="flex items-center justify-between p-4 bg-gray-50 border border-gray-200">
+                              <div className="flex items-center space-x-3">
+                                <div className="w-10 h-10 bg-blue-600 rounded flex items-center justify-center">
+                                  <Wallet className="w-5 h-5 text-white" />
+                                </div>
+                                <div>
+                                  <h5 className="font-medium text-black">Coinbase Wallet</h5>
+                                  <p className="text-sm text-gray-600">Not connected</p>
+                                </div>
+                              </div>
+                              <Button className="bg-blue-600 text-white px-4 py-2 text-sm">
+                                Connect
+                              </Button>
+                            </div>
+                          </div>
+                        </div>
+
+                        {/* Crypto Features */}
+                        <div className="border border-gray-200 p-6">
+                          <h4 className="font-medium text-black mb-4">Crypto Features</h4>
+                          <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
+                            <div className="space-y-4">
+                              <div className="flex items-center space-x-3 p-3 bg-purple-50 border border-purple-200">
+                                <div className="w-8 h-8 bg-purple-600 rounded flex items-center justify-center">
+                                  <FileText className="w-4 h-4 text-white" />
+                                </div>
+                                <div>
+                                  <h5 className="font-medium text-black">Fashion NFTs</h5>
+                                  <p className="text-xs text-gray-600">Create and trade fashion NFTs</p>
+                                </div>
+                              </div>
+                              <div className="flex items-center space-x-3 p-3 bg-yellow-50 border border-yellow-200">
+                                <div className="w-8 h-8 bg-yellow-600 rounded flex items-center justify-center">
+                                  <Coins className="w-4 h-4 text-white" />
+                                </div>
+                                <div>
+                                  <h5 className="font-medium text-black">Token Rewards</h5>
+                                  <p className="text-xs text-gray-600">Earn FASHION tokens</p>
+                                </div>
+                              </div>
+                              <div className="flex items-center space-x-3 p-3 bg-green-50 border border-green-200">
+                                <div className="w-8 h-8 bg-green-600 rounded flex items-center justify-center">
+                                  <Star className="w-4 h-4 text-white" />
+                                </div>
+                                <div>
+                                  <h5 className="font-medium text-black">Creator Coins</h5>
+                                  <p className="text-xs text-gray-600">Launch your creator token</p>
+                                </div>
+                              </div>
+                            </div>
+                            <div className="space-y-4">
+                              <div className="flex items-center space-x-3 p-3 bg-blue-50 border border-blue-200">
+                                <div className="w-8 h-8 bg-blue-600 rounded flex items-center justify-center">
+                                  <ShoppingBag className="w-4 h-4 text-white" />
+                                </div>
+                                <div>
+                                  <h5 className="font-medium text-black">Crypto Payments</h5>
+                                  <p className="text-xs text-gray-600">Pay with crypto</p>
+                                </div>
+                              </div>
+                              <div className="flex items-center space-x-3 p-3 bg-pink-50 border border-pink-200">
+                                <div className="w-8 h-8 bg-pink-600 rounded flex items-center justify-center">
+                                  <Heart className="w-4 h-4 text-white" />
+                                </div>
+                                <div>
+                                  <h5 className="font-medium text-black">Charity Donations</h5>
+                                  <p className="text-xs text-gray-600">Donate to fashion causes</p>
+                                </div>
+                              </div>
+                              <div className="flex items-center space-x-3 p-3 bg-teal-50 border border-teal-200">
+                                <div className="w-8 h-8 bg-teal-600 rounded flex items-center justify-center">
+                                  <Globe className="w-4 h-4 text-white" />
+                                </div>
+                                <div>
+                                  <h5 className="font-medium text-black">DeFi Fashion</h5>
+                                  <p className="text-xs text-gray-600">Decentralized fashion finance</p>
+                                </div>
+                              </div>
+                            </div>
+                          </div>
+                        </div>
+
+                        {/* Wallet Balance */}
+                        <div className="border border-gray-200 p-6">
+                          <h4 className="font-medium text-black mb-4">Wallet Balance & Assets</h4>
+                          <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
+                            <div className="text-center p-4 bg-gradient-to-br from-orange-50 to-yellow-50 border border-orange-200">
+                              <div className="text-2xl font-light text-black mb-2">0.00</div>
+                              <div className="text-sm text-gray-600">ETH</div>
+                              <div className="text-xs text-gray-500">≈ $0.00 USD</div>
+                            </div>
+                            <div className="text-center p-4 bg-gradient-to-br from-purple-50 to-pink-50 border border-purple-200">
+                              <div className="text-2xl font-light text-black mb-2">0</div>
+                              <div className="text-sm text-gray-600">FASHION Tokens</div>
+                              <div className="text-xs text-gray-500">≈ $0.00 USD</div>
+                            </div>
+                            <div className="text-center p-4 bg-gradient-to-br from-blue-50 to-cyan-50 border border-blue-200">
+                              <div className="text-2xl font-light text-black mb-2">0</div>
+                              <div className="text-sm text-gray-600">Fashion NFTs</div>
+                              <div className="text-xs text-gray-500">Collection items</div>
+                            </div>
+                          </div>
+                        </div>
+
+                        {/* Security Settings */}
+                        <div className="border border-gray-200 p-6">
+                          <h4 className="font-medium text-black mb-4">Crypto Security Settings</h4>
+                          <div className="space-y-4">
+                            <div className="flex items-center justify-between p-3 bg-gray-50 border border-gray-200">
+                              <div>
+                                <h5 className="font-medium text-black">Transaction Confirmations</h5>
+                                <p className="text-sm text-gray-600">Require confirmation for transactions above $100</p>
+                              </div>
+                              <Button className="bg-green-600 text-white px-4 py-2 text-sm">
+                                Enabled
+                              </Button>
+                            </div>
+                            <div className="flex items-center justify-between p-3 bg-gray-50 border border-gray-200">
+                              <div>
+                                <h5 className="font-medium text-black">Auto-Sign Limits</h5>
+                                <p className="text-sm text-gray-600">Automatic signing for small transactions</p>
+                              </div>
+                              <Button className="bg-blue-600 text-white px-4 py-2 text-sm">
+                                Configure
+                              </Button>
+                            </div>
+                            <div className="flex items-center justify-between p-3 bg-gray-50 border border-gray-200">
+                              <div>
+                                <h5 className="font-medium text-black">Wallet Notifications</h5>
+                                <p className="text-sm text-gray-600">Get notified of wallet activity</p>
+                              </div>
+                              <Button className="bg-green-600 text-white px-4 py-2 text-sm">
+                                Enabled
+                              </Button>
+                            </div>
+                          </div>
+                        </div>
+
+                        {/* Getting Started */}
+                        <div className="border border-blue-200 p-6 bg-blue-50">
+                          <h4 className="font-medium text-black mb-4">Getting Started with Crypto</h4>
+                          <div className="space-y-3">
+                            <div className="flex items-center space-x-2">
+                              <CheckCircle className="w-4 h-4 text-blue-600" />
+                              <span className="text-sm text-black">Install a crypto wallet (MetaMask recommended)</span>
+                            </div>
+                            <div className="flex items-center space-x-2">
+                              <CheckCircle className="w-4 h-4 text-blue-600" />
+                              <span className="text-sm text-black">Purchase some ETH for transaction fees</span>
+                            </div>
+                            <div className="flex items-center space-x-2">
+                              <CheckCircle className="w-4 h-4 text-blue-600" />
+                              <span className="text-sm text-black">Connect your wallet to LAPERSONA</span>
+                            </div>
+                            <div className="flex items-center space-x-2">
+                              <CheckCircle className="w-4 h-4 text-blue-600" />
+                              <span className="text-sm text-black">Start earning FASHION tokens by creating content</span>
+                            </div>
+                            <div className="flex items-center space-x-2">
+                              <CheckCircle className="w-4 h-4 text-blue-600" />
+                              <span className="text-sm text-black">Explore NFT fashion collections and marketplace</span>
+                            </div>
+                          </div>
+                          <div className="mt-4 flex space-x-3">
+                            <Button className="bg-blue-600 text-white px-6 py-2">
+                              <LinkIcon className="w-4 h-4 mr-2" />
+                              Learn More
+                            </Button>
+                            <Button className="bg-white text-black border border-gray-300 px-6 py-2">
+                              <FileText className="w-4 h-4 mr-2" />
+                              Crypto Guide
+                            </Button>
                           </div>
                         </div>
                       </div>
