@@ -12,7 +12,8 @@ import {
   ArrowRight, Play, Pause, Volume2, Bell, Settings, Sparkles, Globe, 
   Smartphone, Target, Clock, Shuffle, Copy, Lock, Crown, Gift, Cpu, 
   Wand2, Scan, Bot, Atom, Dna, Waves, Rocket, Diamond, Infinity,
-  Gauge, Database, Network, Flashlight, Orbit, Fingerprint, Monitor
+  Gauge, Database, Network, Flashlight, Orbit, Fingerprint, Monitor,
+  User, Shield, CheckCircle
 } from "lucide-react";
 import { useQuery } from "@tanstack/react-query";
 
@@ -133,6 +134,8 @@ export default function INeedIt() {
   const [showAutoRefreshModal, setShowAutoRefreshModal] = useState(false);
   const [autoRefreshActiveTab, setAutoRefreshActiveTab] = useState('settings');
   const [showEarningsModal, setShowEarningsModal] = useState(false);
+  const [showSetupModal, setShowSetupModal] = useState(false);
+  const [setupTab, setSetupTab] = useState('account');
   const [earningsActiveTab, setEarningsActiveTab] = useState('overview');
 
   const { data: outfits, isLoading } = useQuery({
@@ -5799,12 +5802,687 @@ export default function INeedIt() {
                           </div>
 
                           <div className="flex space-x-3">
-                            <Button className="bg-black text-white px-6 py-3 flex-1">
+                            <Button 
+                              className="bg-black text-white px-6 py-3 flex-1"
+                              onClick={() => setShowSetupModal(true)}
+                            >
                               <DollarSign className="w-4 h-4 mr-2" />
                               Complete Setup & Start Earning
                             </Button>
                             <Button className="bg-white text-black border border-gray-300 px-6 py-3">
                               Save as Draft
+                            </Button>
+                          </div>
+                        </div>
+                      </div>
+                    </div>
+                  )}
+                </div>
+              </div>
+            </div>
+          </div>
+        )}
+
+        {/* Complete Setup & Start Earning Modal */}
+        {showSetupModal && (
+          <div className="fixed inset-0 z-50 bg-black/50 flex items-center justify-center p-4">
+            <div className="bg-white max-w-6xl w-full max-h-[90vh] overflow-y-auto border border-gray-300">
+              <div className="border-b border-gray-200 p-4">
+                <div className="flex items-center justify-between">
+                  <div className="flex items-center space-x-3">
+                    <div className="w-8 h-8 bg-black flex items-center justify-center">
+                      <DollarSign className="w-5 h-5 text-white" />
+                    </div>
+                    <div>
+                      <h2 className="text-xl font-medium text-black">Complete Earnings Setup</h2>
+                      <p className="text-sm text-gray-600">Set up your account to start earning from celebrity fashion scanning</p>
+                    </div>
+                  </div>
+                  <button 
+                    onClick={() => setShowSetupModal(false)}
+                    className="text-gray-500 hover:text-black p-2"
+                  >
+                    ×
+                  </button>
+                </div>
+              </div>
+
+              <div className="flex">
+                {/* Navigation Tabs */}
+                <div className="w-64 border-r border-gray-200 bg-gray-50">
+                  <div className="p-4 space-y-2">
+                    <button
+                      onClick={() => setSetupTab('account')}
+                      className={`w-full text-left px-3 py-2 text-sm border border-gray-300 ${
+                        setupTab === 'account' ? 'bg-black text-white' : 'bg-white text-black'
+                      }`}
+                    >
+                      <User className="w-4 h-4 inline mr-2" />
+                      Account Setup
+                    </button>
+                    <button
+                      onClick={() => setSetupTab('payment')}
+                      className={`w-full text-left px-3 py-2 text-sm border border-gray-300 ${
+                        setupTab === 'payment' ? 'bg-black text-white' : 'bg-white text-black'
+                      }`}
+                    >
+                      <DollarSign className="w-4 h-4 inline mr-2" />
+                      Payment Methods
+                    </button>
+                    <button
+                      onClick={() => setSetupTab('verification')}
+                      className={`w-full text-left px-3 py-2 text-sm border border-gray-300 ${
+                        setupTab === 'verification' ? 'bg-black text-white' : 'bg-white text-black'
+                      }`}
+                    >
+                      <Shield className="w-4 h-4 inline mr-2" />
+                      Identity Verification
+                    </button>
+                    <button
+                      onClick={() => setSetupTab('commissions')}
+                      className={`w-full text-left px-3 py-2 text-sm border border-gray-300 ${
+                        setupTab === 'commissions' ? 'bg-black text-white' : 'bg-white text-black'
+                      }`}
+                    >
+                      <TrendingUp className="w-4 h-4 inline mr-2" />
+                      Commission Structure
+                    </button>
+                    <button
+                      onClick={() => setSetupTab('analytics')}
+                      className={`w-full text-left px-3 py-2 text-sm border border-gray-300 ${
+                        setupTab === 'analytics' ? 'bg-black text-white' : 'bg-white text-black'
+                      }`}
+                    >
+                      <BarChart3 className="w-4 h-4 inline mr-2" />
+                      Analytics Dashboard
+                    </button>
+                    <button
+                      onClick={() => setSetupTab('launch')}
+                      className={`w-full text-left px-3 py-2 text-sm border border-gray-300 ${
+                        setupTab === 'launch' ? 'bg-black text-white' : 'bg-white text-black'
+                      }`}
+                    >
+                      <Rocket className="w-4 h-4 inline mr-2" />
+                      Launch Earnings
+                    </button>
+                  </div>
+                </div>
+
+                {/* Main Content */}
+                <div className="flex-1 p-6">
+                  {setupTab === 'account' && (
+                    <div className="space-y-6">
+                      <div className="border border-gray-300 p-6">
+                        <h3 className="text-lg font-medium text-black mb-4">Account Information</h3>
+                        <div className="grid grid-cols-2 gap-6">
+                          <div className="space-y-4">
+                            <div>
+                              <label className="block text-sm font-medium text-black mb-2">Full Name</label>
+                              <Input 
+                                placeholder="Enter your full name"
+                                className="bg-white border-gray-300 text-black"
+                              />
+                            </div>
+                            <div>
+                              <label className="block text-sm font-medium text-black mb-2">Email Address</label>
+                              <Input 
+                                type="email"
+                                placeholder="your.email@example.com"
+                                className="bg-white border-gray-300 text-black"
+                              />
+                            </div>
+                            <div>
+                              <label className="block text-sm font-medium text-black mb-2">Phone Number</label>
+                              <Input 
+                                type="tel"
+                                placeholder="+1 (555) 123-4567"
+                                className="bg-white border-gray-300 text-black"
+                              />
+                            </div>
+                          </div>
+                          <div className="space-y-4">
+                            <div>
+                              <label className="block text-sm font-medium text-black mb-2">Date of Birth</label>
+                              <Input 
+                                type="date"
+                                className="bg-white border-gray-300 text-black"
+                              />
+                            </div>
+                            <div>
+                              <label className="block text-sm font-medium text-black mb-2">Country</label>
+                              <Select>
+                                <SelectTrigger className="bg-white border-gray-300 text-black">
+                                  <SelectValue placeholder="Select your country" />
+                                </SelectTrigger>
+                                <SelectContent>
+                                  <SelectItem value="us">United States</SelectItem>
+                                  <SelectItem value="uk">United Kingdom</SelectItem>
+                                  <SelectItem value="ca">Canada</SelectItem>
+                                  <SelectItem value="au">Australia</SelectItem>
+                                  <SelectItem value="de">Germany</SelectItem>
+                                  <SelectItem value="fr">France</SelectItem>
+                                </SelectContent>
+                              </Select>
+                            </div>
+                            <div>
+                              <label className="block text-sm font-medium text-black mb-2">Tax ID/SSN</label>
+                              <Input 
+                                placeholder="XXX-XX-XXXX"
+                                className="bg-white border-gray-300 text-black"
+                              />
+                            </div>
+                          </div>
+                        </div>
+                      </div>
+
+                      <div className="border border-gray-300 p-6">
+                        <h3 className="text-lg font-medium text-black mb-4">Profile Setup</h3>
+                        <div className="space-y-4">
+                          <div>
+                            <label className="block text-sm font-medium text-black mb-2">Creator Bio</label>
+                            <textarea 
+                              placeholder="Tell us about your fashion interests and expertise..."
+                              className="w-full h-24 p-3 border border-gray-300 text-black bg-white resize-none"
+                            />
+                          </div>
+                          <div className="grid grid-cols-2 gap-4">
+                            <div>
+                              <label className="block text-sm font-medium text-black mb-2">Instagram Handle</label>
+                              <Input 
+                                placeholder="@yourusername"
+                                className="bg-white border-gray-300 text-black"
+                              />
+                            </div>
+                            <div>
+                              <label className="block text-sm font-medium text-black mb-2">TikTok Handle</label>
+                              <Input 
+                                placeholder="@yourusername"
+                                className="bg-white border-gray-300 text-black"
+                              />
+                            </div>
+                          </div>
+                        </div>
+                      </div>
+                    </div>
+                  )}
+
+                  {setupTab === 'payment' && (
+                    <div className="space-y-6">
+                      <div className="border border-gray-300 p-6">
+                        <h3 className="text-lg font-medium text-black mb-4">Payment Method Selection</h3>
+                        <div className="grid grid-cols-1 gap-4">
+                          <div className="border border-gray-200 p-4 bg-gray-50">
+                            <div className="flex items-center space-x-3 mb-3">
+                              <input type="radio" name="payment" className="w-4 h-4" defaultChecked />
+                              <h4 className="font-medium text-black">Direct Bank Transfer</h4>
+                            </div>
+                            <p className="text-sm text-gray-600 mb-4">Receive payments directly to your bank account</p>
+                            <div className="grid grid-cols-2 gap-4">
+                              <div>
+                                <label className="block text-sm font-medium text-black mb-2">Bank Name</label>
+                                <Input 
+                                  placeholder="Chase Bank"
+                                  className="bg-white border-gray-300 text-black"
+                                />
+                              </div>
+                              <div>
+                                <label className="block text-sm font-medium text-black mb-2">Account Number</label>
+                                <Input 
+                                  placeholder="XXXX-XXXX-XXXX"
+                                  className="bg-white border-gray-300 text-black"
+                                />
+                              </div>
+                              <div>
+                                <label className="block text-sm font-medium text-black mb-2">Routing Number</label>
+                                <Input 
+                                  placeholder="123456789"
+                                  className="bg-white border-gray-300 text-black"
+                                />
+                              </div>
+                              <div>
+                                <label className="block text-sm font-medium text-black mb-2">Account Type</label>
+                                <Select>
+                                  <SelectTrigger className="bg-white border-gray-300 text-black">
+                                    <SelectValue placeholder="Select type" />
+                                  </SelectTrigger>
+                                  <SelectContent>
+                                    <SelectItem value="checking">Checking</SelectItem>
+                                    <SelectItem value="savings">Savings</SelectItem>
+                                  </SelectContent>
+                                </Select>
+                              </div>
+                            </div>
+                          </div>
+
+                          <div className="border border-gray-200 p-4">
+                            <div className="flex items-center space-x-3 mb-3">
+                              <input type="radio" name="payment" className="w-4 h-4" />
+                              <h4 className="font-medium text-black">PayPal</h4>
+                            </div>
+                            <p className="text-sm text-gray-600 mb-4">Receive payments through PayPal</p>
+                            <div>
+                              <label className="block text-sm font-medium text-black mb-2">PayPal Email</label>
+                              <Input 
+                                type="email"
+                                placeholder="your.paypal@email.com"
+                                className="bg-white border-gray-300 text-black"
+                              />
+                            </div>
+                          </div>
+
+                          <div className="border border-gray-200 p-4">
+                            <div className="flex items-center space-x-3 mb-3">
+                              <input type="radio" name="payment" className="w-4 h-4" />
+                              <h4 className="font-medium text-black">Digital Wallet</h4>
+                            </div>
+                            <p className="text-sm text-gray-600 mb-4">Cryptocurrency and digital payment options</p>
+                            <div className="grid grid-cols-2 gap-4">
+                              <div>
+                                <label className="block text-sm font-medium text-black mb-2">Wallet Type</label>
+                                <Select>
+                                  <SelectTrigger className="bg-white border-gray-300 text-black">
+                                    <SelectValue placeholder="Select wallet" />
+                                  </SelectTrigger>
+                                  <SelectContent>
+                                    <SelectItem value="bitcoin">Bitcoin</SelectItem>
+                                    <SelectItem value="ethereum">Ethereum</SelectItem>
+                                    <SelectItem value="usdc">USDC</SelectItem>
+                                  </SelectContent>
+                                </Select>
+                              </div>
+                              <div>
+                                <label className="block text-sm font-medium text-black mb-2">Wallet Address</label>
+                                <Input 
+                                  placeholder="0x..."
+                                  className="bg-white border-gray-300 text-black"
+                                />
+                              </div>
+                            </div>
+                          </div>
+                        </div>
+                      </div>
+
+                      <div className="border border-gray-300 p-6">
+                        <h3 className="text-lg font-medium text-black mb-4">Payment Schedule</h3>
+                        <div className="grid grid-cols-3 gap-4">
+                          <div className="text-center p-4 bg-gray-50 border border-gray-200">
+                            <div className="text-xl font-medium text-black">Daily</div>
+                            <div className="text-sm text-gray-600">Instant payouts</div>
+                            <div className="text-xs text-gray-500 mt-2">2% processing fee</div>
+                          </div>
+                          <div className="text-center p-4 bg-black text-white border border-gray-200">
+                            <div className="text-xl font-medium">Weekly</div>
+                            <div className="text-sm text-gray-300">Every Friday</div>
+                            <div className="text-xs text-gray-400 mt-2">1% processing fee</div>
+                          </div>
+                          <div className="text-center p-4 bg-gray-50 border border-gray-200">
+                            <div className="text-xl font-medium text-black">Monthly</div>
+                            <div className="text-sm text-gray-600">1st of each month</div>
+                            <div className="text-xs text-gray-500 mt-2">0.5% processing fee</div>
+                          </div>
+                        </div>
+                      </div>
+                    </div>
+                  )}
+
+                  {setupTab === 'verification' && (
+                    <div className="space-y-6">
+                      <div className="border border-gray-300 p-6">
+                        <h3 className="text-lg font-medium text-black mb-4">Identity Verification</h3>
+                        <div className="space-y-6">
+                          <div className="bg-blue-50 border border-blue-200 p-4">
+                            <div className="flex items-center space-x-3">
+                              <Shield className="w-6 h-6 text-blue-600" />
+                              <div>
+                                <h4 className="font-medium text-black">Why verify your identity?</h4>
+                                <p className="text-sm text-gray-600">Identity verification ensures secure payments and compliance with financial regulations</p>
+                              </div>
+                            </div>
+                          </div>
+
+                          <div className="grid grid-cols-2 gap-6">
+                            <div className="border border-gray-200 p-4">
+                              <h4 className="font-medium text-black mb-3">Government ID</h4>
+                              <div className="space-y-3">
+                                <div className="border-2 border-dashed border-gray-300 p-6 text-center">
+                                  <Camera className="w-12 h-12 text-gray-400 mx-auto mb-2" />
+                                  <p className="text-sm text-gray-600 mb-2">Upload front of ID</p>
+                                  <Button className="bg-black text-white text-xs px-4 py-2">
+                                    Choose File
+                                  </Button>
+                                </div>
+                                <div className="border-2 border-dashed border-gray-300 p-6 text-center">
+                                  <Camera className="w-12 h-12 text-gray-400 mx-auto mb-2" />
+                                  <p className="text-sm text-gray-600 mb-2">Upload back of ID</p>
+                                  <Button className="bg-black text-white text-xs px-4 py-2">
+                                    Choose File
+                                  </Button>
+                                </div>
+                              </div>
+                            </div>
+
+                            <div className="border border-gray-200 p-4">
+                              <h4 className="font-medium text-black mb-3">Proof of Address</h4>
+                              <div className="space-y-3">
+                                <p className="text-sm text-gray-600">Upload a recent utility bill, bank statement, or lease agreement</p>
+                                <div className="border-2 border-dashed border-gray-300 p-6 text-center">
+                                  <Camera className="w-12 h-12 text-gray-400 mx-auto mb-2" />
+                                  <p className="text-sm text-gray-600 mb-2">Upload document</p>
+                                  <Button className="bg-black text-white text-xs px-4 py-2">
+                                    Choose File
+                                  </Button>
+                                </div>
+                                <div className="text-xs text-gray-500">
+                                  Accepted formats: PDF, JPG, PNG (max 5MB)
+                                </div>
+                              </div>
+                            </div>
+                          </div>
+
+                          <div className="border border-gray-200 p-4">
+                            <h4 className="font-medium text-black mb-3">Verification Status</h4>
+                            <div className="space-y-3">
+                              <div className="flex items-center justify-between">
+                                <span className="text-sm text-gray-600">Email Verification</span>
+                                <Badge className="bg-green-500 text-white">Completed</Badge>
+                              </div>
+                              <div className="flex items-center justify-between">
+                                <span className="text-sm text-gray-600">Phone Verification</span>
+                                <Badge className="bg-yellow-500 text-white">Pending</Badge>
+                              </div>
+                              <div className="flex items-center justify-between">
+                                <span className="text-sm text-gray-600">Identity Documents</span>
+                                <Badge className="bg-gray-500 text-white">Not Started</Badge>
+                              </div>
+                              <div className="flex items-center justify-between">
+                                <span className="text-sm text-gray-600">Address Verification</span>
+                                <Badge className="bg-gray-500 text-white">Not Started</Badge>
+                              </div>
+                            </div>
+                          </div>
+                        </div>
+                      </div>
+                    </div>
+                  )}
+
+                  {setupTab === 'commissions' && (
+                    <div className="space-y-6">
+                      <div className="border border-gray-300 p-6">
+                        <h3 className="text-lg font-medium text-black mb-4">Commission Structure</h3>
+                        <div className="grid grid-cols-3 gap-6">
+                          <div className="text-center p-6 bg-gray-50 border border-gray-200">
+                            <div className="w-16 h-16 bg-black text-white rounded-full flex items-center justify-center mx-auto mb-4">
+                              <TrendingUp className="w-8 h-8" />
+                            </div>
+                            <h4 className="font-medium text-black mb-2">Starter</h4>
+                            <div className="text-3xl font-black text-black mb-2">12%</div>
+                            <div className="text-sm text-gray-600 mb-4">Commission Rate</div>
+                            <div className="space-y-2 text-xs text-gray-600">
+                              <div>$0 - $1,000 monthly</div>
+                              <div>Basic analytics</div>
+                              <div>Standard support</div>
+                            </div>
+                          </div>
+
+                          <div className="text-center p-6 bg-black text-white border border-gray-200">
+                            <div className="w-16 h-16 bg-white text-black rounded-full flex items-center justify-center mx-auto mb-4">
+                              <Crown className="w-8 h-8" />
+                            </div>
+                            <h4 className="font-medium mb-2">Professional</h4>
+                            <div className="text-3xl font-black mb-2">18%</div>
+                            <div className="text-sm text-gray-300 mb-4">Commission Rate</div>
+                            <div className="space-y-2 text-xs text-gray-300">
+                              <div>$1,000 - $10,000 monthly</div>
+                              <div>Advanced analytics</div>
+                              <div>Priority support</div>
+                            </div>
+                          </div>
+
+                          <div className="text-center p-6 bg-gray-50 border border-gray-200">
+                            <div className="w-16 h-16 bg-black text-white rounded-full flex items-center justify-center mx-auto mb-4">
+                              <Diamond className="w-8 h-8" />
+                            </div>
+                            <h4 className="font-medium text-black mb-2">Elite</h4>
+                            <div className="text-3xl font-black text-black mb-2">25%</div>
+                            <div className="text-sm text-gray-600 mb-4">Commission Rate</div>
+                            <div className="space-y-2 text-xs text-gray-600">
+                              <div>$10,000+ monthly</div>
+                              <div>Premium analytics</div>
+                              <div>Dedicated account manager</div>
+                            </div>
+                          </div>
+                        </div>
+                      </div>
+
+                      <div className="border border-gray-300 p-6">
+                        <h3 className="text-lg font-medium text-black mb-4">Bonus Opportunities</h3>
+                        <div className="grid grid-cols-2 gap-6">
+                          <div className="space-y-4">
+                            <h4 className="font-medium text-black">Performance Bonuses</h4>
+                            <div className="space-y-3 text-sm">
+                              <div className="flex justify-between p-3 bg-gray-50 border border-gray-200">
+                                <span className="text-gray-600">First Sale Bonus</span>
+                                <span className="text-black font-medium">$50</span>
+                              </div>
+                              <div className="flex justify-between p-3 bg-gray-50 border border-gray-200">
+                                <span className="text-gray-600">Monthly Target (50 sales)</span>
+                                <span className="text-black font-medium">$500</span>
+                              </div>
+                              <div className="flex justify-between p-3 bg-gray-50 border border-gray-200">
+                                <span className="text-gray-600">Quarterly Achievement</span>
+                                <span className="text-black font-medium">$2,000</span>
+                              </div>
+                            </div>
+                          </div>
+
+                          <div className="space-y-4">
+                            <h4 className="font-medium text-black">Referral Program</h4>
+                            <div className="space-y-3 text-sm">
+                              <div className="flex justify-between p-3 bg-gray-50 border border-gray-200">
+                                <span className="text-gray-600">Creator Referral</span>
+                                <span className="text-black font-medium">$100</span>
+                              </div>
+                              <div className="flex justify-between p-3 bg-gray-50 border border-gray-200">
+                                <span className="text-gray-600">Brand Partnership</span>
+                                <span className="text-black font-medium">$1,000</span>
+                              </div>
+                              <div className="flex justify-between p-3 bg-gray-50 border border-gray-200">
+                                <span className="text-gray-600">Ongoing Commission</span>
+                                <span className="text-black font-medium">2%</span>
+                              </div>
+                            </div>
+                          </div>
+                        </div>
+                      </div>
+                    </div>
+                  )}
+
+                  {setupTab === 'analytics' && (
+                    <div className="space-y-6">
+                      <div className="border border-gray-300 p-6">
+                        <h3 className="text-lg font-medium text-black mb-4">Analytics Dashboard Preview</h3>
+                        <div className="grid grid-cols-4 gap-4 mb-6">
+                          <div className="text-center p-4 bg-gray-50 border border-gray-200">
+                            <div className="text-2xl font-medium text-black">$0</div>
+                            <div className="text-sm text-gray-600">Total Earnings</div>
+                          </div>
+                          <div className="text-center p-4 bg-gray-50 border border-gray-200">
+                            <div className="text-2xl font-medium text-black">0</div>
+                            <div className="text-sm text-gray-600">Sales This Month</div>
+                          </div>
+                          <div className="text-center p-4 bg-gray-50 border border-gray-200">
+                            <div className="text-2xl font-medium text-black">0%</div>
+                            <div className="text-sm text-gray-600">Conversion Rate</div>
+                          </div>
+                          <div className="text-center p-4 bg-gray-50 border border-gray-200">
+                            <div className="text-2xl font-medium text-black">0</div>
+                            <div className="text-sm text-gray-600">Active Links</div>
+                          </div>
+                        </div>
+
+                        <div className="grid grid-cols-2 gap-6">
+                          <div className="border border-gray-200 p-4">
+                            <h4 className="font-medium text-black mb-3">Earnings Breakdown</h4>
+                            <div className="h-48 bg-gray-100 border border-gray-200 flex items-center justify-center">
+                              <div className="text-center text-gray-500">
+                                <BarChart3 className="w-12 h-12 mx-auto mb-2" />
+                                <p className="text-sm">Charts will appear after your first sale</p>
+                              </div>
+                            </div>
+                          </div>
+
+                          <div className="border border-gray-200 p-4">
+                            <h4 className="font-medium text-black mb-3">Traffic Sources</h4>
+                            <div className="h-48 bg-gray-100 border border-gray-200 flex items-center justify-center">
+                              <div className="text-center text-gray-500">
+                                <Target className="w-12 h-12 mx-auto mb-2" />
+                                <p className="text-sm">Traffic analytics coming soon</p>
+                              </div>
+                            </div>
+                          </div>
+                        </div>
+                      </div>
+
+                      <div className="border border-gray-300 p-6">
+                        <h3 className="text-lg font-medium text-black mb-4">Available Analytics Features</h3>
+                        <div className="grid grid-cols-2 gap-4">
+                          <div className="space-y-3">
+                            <div className="flex items-center space-x-3">
+                              <div className="w-2 h-2 bg-green-500 rounded-full"></div>
+                              <span className="text-sm text-black">Real-time earnings tracking</span>
+                            </div>
+                            <div className="flex items-center space-x-3">
+                              <div className="w-2 h-2 bg-green-500 rounded-full"></div>
+                              <span className="text-sm text-black">Conversion rate monitoring</span>
+                            </div>
+                            <div className="flex items-center space-x-3">
+                              <div className="w-2 h-2 bg-green-500 rounded-full"></div>
+                              <span className="text-sm text-black">Top performing products</span>
+                            </div>
+                            <div className="flex items-center space-x-3">
+                              <div className="w-2 h-2 bg-green-500 rounded-full"></div>
+                              <span className="text-sm text-black">Customer demographics</span>
+                            </div>
+                          </div>
+                          <div className="space-y-3">
+                            <div className="flex items-center space-x-3">
+                              <div className="w-2 h-2 bg-green-500 rounded-full"></div>
+                              <span className="text-sm text-black">Traffic source analysis</span>
+                            </div>
+                            <div className="flex items-center space-x-3">
+                              <div className="w-2 h-2 bg-green-500 rounded-full"></div>
+                              <span className="text-sm text-black">Seasonal trends</span>
+                            </div>
+                            <div className="flex items-center space-x-3">
+                              <div className="w-2 h-2 bg-green-500 rounded-full"></div>
+                              <span className="text-sm text-black">Competitor benchmarking</span>
+                            </div>
+                            <div className="flex items-center space-x-3">
+                              <div className="w-2 h-2 bg-green-500 rounded-full"></div>
+                              <span className="text-sm text-black">Payout history</span>
+                            </div>
+                          </div>
+                        </div>
+                      </div>
+                    </div>
+                  )}
+
+                  {setupTab === 'launch' && (
+                    <div className="space-y-6">
+                      <div className="border border-gray-300 p-6">
+                        <h3 className="text-lg font-medium text-black mb-4">Ready to Launch</h3>
+                        <div className="space-y-6">
+                          <div className="bg-green-50 border border-green-200 p-6">
+                            <div className="flex items-center space-x-3 mb-4">
+                              <div className="w-12 h-12 bg-green-500 text-white rounded-full flex items-center justify-center">
+                                <CheckCircle className="w-6 h-6" />
+                              </div>
+                              <div>
+                                <h4 className="font-medium text-black">Setup Complete!</h4>
+                                <p className="text-sm text-gray-600">Your account is ready to start earning commissions</p>
+                              </div>
+                            </div>
+                          </div>
+
+                          <div className="grid grid-cols-2 gap-6">
+                            <div className="border border-gray-200 p-4">
+                              <h4 className="font-medium text-black mb-3">Setup Checklist</h4>
+                              <div className="space-y-3">
+                                <div className="flex items-center space-x-3">
+                                  <CheckCircle className="w-5 h-5 text-green-500" />
+                                  <span className="text-sm text-black">Account information completed</span>
+                                </div>
+                                <div className="flex items-center space-x-3">
+                                  <CheckCircle className="w-5 h-5 text-green-500" />
+                                  <span className="text-sm text-black">Payment method configured</span>
+                                </div>
+                                <div className="flex items-center space-x-3">
+                                  <CheckCircle className="w-5 h-5 text-green-500" />
+                                  <span className="text-sm text-black">Identity verification submitted</span>
+                                </div>
+                                <div className="flex items-center space-x-3">
+                                  <CheckCircle className="w-5 h-5 text-green-500" />
+                                  <span className="text-sm text-black">Commission tier selected</span>
+                                </div>
+                                <div className="flex items-center space-x-3">
+                                  <CheckCircle className="w-5 h-5 text-green-500" />
+                                  <span className="text-sm text-black">Analytics dashboard configured</span>
+                                </div>
+                              </div>
+                            </div>
+
+                            <div className="border border-gray-200 p-4">
+                              <h4 className="font-medium text-black mb-3">Next Steps</h4>
+                              <div className="space-y-3">
+                                <div className="flex items-center space-x-3">
+                                  <div className="w-5 h-5 bg-black text-white rounded-full flex items-center justify-center text-xs">1</div>
+                                  <span className="text-sm text-black">Start scanning celebrity outfits</span>
+                                </div>
+                                <div className="flex items-center space-x-3">
+                                  <div className="w-5 h-5 bg-black text-white rounded-full flex items-center justify-center text-xs">2</div>
+                                  <span className="text-sm text-black">Share affiliate links</span>
+                                </div>
+                                <div className="flex items-center space-x-3">
+                                  <div className="w-5 h-5 bg-black text-white rounded-full flex items-center justify-center text-xs">3</div>
+                                  <span className="text-sm text-black">Track your earnings</span>
+                                </div>
+                                <div className="flex items-center space-x-3">
+                                  <div className="w-5 h-5 bg-black text-white rounded-full flex items-center justify-center text-xs">4</div>
+                                  <span className="text-sm text-black">Optimize performance</span>
+                                </div>
+                                <div className="flex items-center space-x-3">
+                                  <div className="w-5 h-5 bg-black text-white rounded-full flex items-center justify-center text-xs">5</div>
+                                  <span className="text-sm text-black">Receive your first payout</span>
+                                </div>
+                              </div>
+                            </div>
+                          </div>
+
+                          <div className="border border-gray-200 p-6 bg-gray-50">
+                            <h4 className="font-medium text-black mb-3">Launch Benefits</h4>
+                            <div className="grid grid-cols-3 gap-4">
+                              <div className="text-center">
+                                <div className="text-xl font-black text-black">$50</div>
+                                <div className="text-sm text-gray-600">Welcome Bonus</div>
+                              </div>
+                              <div className="text-center">
+                                <div className="text-xl font-black text-black">18%</div>
+                                <div className="text-sm text-gray-600">Starting Commission</div>
+                              </div>
+                              <div className="text-center">
+                                <div className="text-xl font-black text-black">24/7</div>
+                                <div className="text-sm text-gray-600">Support Access</div>
+                              </div>
+                            </div>
+                          </div>
+
+                          <div className="flex space-x-4">
+                            <Button className="bg-black text-white px-8 py-3 flex-1">
+                              <Rocket className="w-5 h-5 mr-2" />
+                              Launch My Earnings Account
+                            </Button>
+                            <Button className="bg-white text-black border border-gray-300 px-6 py-3">
+                              Download Setup Guide
                             </Button>
                           </div>
                         </div>
