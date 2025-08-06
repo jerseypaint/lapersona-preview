@@ -1,6 +1,6 @@
 import { useState } from "react";
 import { Link, useLocation } from "wouter";
-import { Search, Heart, Bell, ShoppingBag, User, Menu, ChevronDown, Crown, LogOut, Mail, Lock, Eye, EyeOff, Facebook, Twitter, Instagram, Github, Google, Apple, Shield, CheckCircle, AlertCircle, Smartphone, Key, Settings, UserPlus, LogIn } from "lucide-react";
+import { Search, Heart, Bell, ShoppingBag, User, Menu, ChevronDown, Crown, LogOut, Mail, Lock, Eye, EyeOff, Facebook, Twitter, Instagram, Github, Chrome, Apple, Shield, CheckCircle, AlertCircle, Smartphone, Key, Settings, UserPlus, LogIn } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Badge } from "@/components/ui/badge";
@@ -583,7 +583,7 @@ export default function Header({ onSearch }: HeaderProps) {
                             Facebook
                           </Button>
                           <Button className="bg-red-600 text-white">
-                            <Google className="w-4 h-4 mr-2" />
+                            <Chrome className="w-4 h-4 mr-2" />
                             Google
                           </Button>
                         </div>
@@ -744,7 +744,7 @@ export default function Header({ onSearch }: HeaderProps) {
                           Continue with Facebook
                         </Button>
                         <Button className="w-full bg-red-600 text-white py-3 justify-start">
-                          <Google className="w-5 h-5 mr-3" />
+                          <Chrome className="w-5 h-5 mr-3" />
                           Continue with Google
                         </Button>
                         <Button className="w-full bg-gray-800 text-white py-3 justify-start">
