@@ -164,6 +164,8 @@ export default function INeedIt() {
   const [styleMatchTab, setStyleMatchTab] = useState('overview');
   const [showPerfectMatchModal, setShowPerfectMatchModal] = useState(false);
   const [perfectMatchTab, setPerfectMatchTab] = useState('overview');
+  const [showStartShoppingModal, setShowStartShoppingModal] = useState(false);
+  const [startShoppingTab, setStartShoppingTab] = useState('overview');
 
   const { data: outfits, isLoading } = useQuery({
     queryKey: ['/api/celebrity-outfits/search'],
@@ -17114,7 +17116,10 @@ export default function INeedIt() {
                         <Star className="w-4 h-4 mr-2" />
                         Find My Perfect Match
                       </Button>
-                      <Button className="bg-blue-600 text-white px-6 py-2">
+                      <Button 
+                        onClick={() => setShowStartShoppingModal(true)}
+                        className="bg-blue-600 text-white px-6 py-2"
+                      >
                         <ShoppingBag className="w-4 h-4 mr-2" />
                         Start Shopping
                       </Button>
@@ -17839,6 +17844,755 @@ export default function INeedIt() {
                       <Button className="bg-white text-black border border-gray-300 px-6 py-2">
                         <User className="w-4 h-4 mr-2" />
                         Refine Preferences
+                      </Button>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        )}
+
+        {/* Start Shopping Modal */}
+        {showStartShoppingModal && (
+          <div className="fixed inset-0 z-50 bg-black/50 flex items-center justify-center p-4">
+            <div className="bg-white max-w-6xl w-full max-h-[90vh] overflow-y-auto border border-gray-300">
+              <div className="border-b border-gray-200 p-6">
+                <div className="flex items-center justify-between">
+                  <div className="flex items-center space-x-4">
+                    <ShoppingBag className="w-8 h-8 text-black" />
+                    <div>
+                      <h2 className="text-2xl font-bold text-black">AI-Powered Shopping Center</h2>
+                      <p className="text-sm text-gray-600">Comprehensive celebrity-inspired shopping experience with personalized recommendations and smart purchasing</p>
+                    </div>
+                  </div>
+                  <button 
+                    onClick={() => setShowStartShoppingModal(false)}
+                    className="text-gray-500 hover:text-black p-2"
+                  >
+                    ×
+                  </button>
+                </div>
+              </div>
+
+              <div className="flex">
+                <div className="w-64 border-r border-gray-200 bg-gray-50">
+                  <div className="p-4 space-y-2">
+                    <button
+                      onClick={() => setStartShoppingTab('overview')}
+                      className={`w-full text-left px-3 py-2 text-sm border border-gray-300 ${
+                        startShoppingTab === 'overview' ? 'bg-black text-white' : 'bg-white text-black'
+                      }`}
+                    >
+                      <ShoppingBag className="w-4 h-4 inline mr-2" />
+                      Shopping Hub
+                    </button>
+                    <button
+                      onClick={() => setStartShoppingTab('catalog')}
+                      className={`w-full text-left px-3 py-2 text-sm border border-gray-300 ${
+                        startShoppingTab === 'catalog' ? 'bg-black text-white' : 'bg-white text-black'
+                      }`}
+                    >
+                      <Grid3X3 className="w-4 h-4 inline mr-2" />
+                      Product Catalog
+                    </button>
+                    <button
+                      onClick={() => setStartShoppingTab('recommendations')}
+                      className={`w-full text-left px-3 py-2 text-sm border border-gray-300 ${
+                        startShoppingTab === 'recommendations' ? 'bg-black text-white' : 'bg-white text-black'
+                      }`}
+                    >
+                      <Sparkles className="w-4 h-4 inline mr-2" />
+                      AI Recommendations
+                    </button>
+                    <button
+                      onClick={() => setStartShoppingTab('cart')}
+                      className={`w-full text-left px-3 py-2 text-sm border border-gray-300 ${
+                        startShoppingTab === 'cart' ? 'bg-black text-white' : 'bg-white text-black'
+                      }`}
+                    >
+                      <ShoppingCart className="w-4 h-4 inline mr-2" />
+                      Smart Cart
+                    </button>
+                    <button
+                      onClick={() => setStartShoppingTab('deals')}
+                      className={`w-full text-left px-3 py-2 text-sm border border-gray-300 ${
+                        startShoppingTab === 'deals' ? 'bg-black text-white' : 'bg-white text-black'
+                      }`}
+                    >
+                      <Tag className="w-4 h-4 inline mr-2" />
+                      Exclusive Deals
+                    </button>
+                    <button
+                      onClick={() => setStartShoppingTab('analytics')}
+                      className={`w-full text-left px-3 py-2 text-sm border border-gray-300 ${
+                        startShoppingTab === 'analytics' ? 'bg-black text-white' : 'bg-white text-black'
+                      }`}
+                    >
+                      <TrendingUp className="w-4 h-4 inline mr-2" />
+                      Shopping Analytics
+                    </button>
+                  </div>
+                </div>
+
+                <div className="flex-1 p-6">
+                  {startShoppingTab === 'overview' && (
+                    <div className="space-y-6">
+                      <div className="border border-gray-300 p-6">
+                        <h3 className="text-xl font-medium text-black mb-4">AI Shopping Hub</h3>
+                        <p className="text-gray-700 mb-6 leading-relaxed">
+                          Welcome to your personalized shopping center powered by advanced AI technology. Discover celebrity-inspired 
+                          fashion with intelligent recommendations, exclusive deals, smart cart management, and comprehensive analytics 
+                          to enhance your shopping experience while maximizing your style investment returns.
+                        </p>
+                        
+                        <div className="grid grid-cols-3 gap-4 mb-6">
+                          <div className="text-center p-4 bg-blue-50 border border-blue-200">
+                            <div className="text-2xl font-bold text-black">12.4K+</div>
+                            <div className="text-sm text-gray-600">Products Available</div>
+                          </div>
+                          <div className="text-center p-4 bg-green-50 border border-green-200">
+                            <div className="text-2xl font-bold text-black">97.8%</div>
+                            <div className="text-sm text-gray-600">Customer Satisfaction</div>
+                          </div>
+                          <div className="text-center p-4 bg-purple-50 border border-purple-200">
+                            <div className="text-2xl font-bold text-black">$2.4M</div>
+                            <div className="text-sm text-gray-600">Revenue Generated</div>
+                          </div>
+                        </div>
+
+                        <div className="bg-gradient-to-r from-blue-50 to-indigo-50 border border-blue-200 p-4">
+                          <h4 className="font-medium text-black mb-3">Current Shopping Session</h4>
+                          <div className="space-y-2 text-sm">
+                            <div className="flex justify-between">
+                              <span className="text-gray-600">Active Shopping Phase:</span>
+                              <span className="text-blue-600 font-medium">Celebrity-Inspired Discovery</span>
+                            </div>
+                            <div className="flex justify-between">
+                              <span className="text-gray-600">Items in Cart:</span>
+                              <span className="text-green-600 font-medium">7 premium items</span>
+                            </div>
+                            <div className="flex justify-between">
+                              <span className="text-gray-600">Total Cart Value:</span>
+                              <span className="text-purple-600 font-medium">$8,470 USD</span>
+                            </div>
+                            <div className="flex justify-between">
+                              <span className="text-gray-600">Your Commission Earned:</span>
+                              <span className="text-red-600 font-medium">$1,270 (15% average)</span>
+                            </div>
+                          </div>
+                        </div>
+
+                        <div className="bg-yellow-50 border border-yellow-200 p-4 mt-4">
+                          <h4 className="font-medium text-black mb-3">Smart Shopping Features</h4>
+                          <div className="grid grid-cols-2 gap-4 text-sm">
+                            <div className="space-y-2">
+                              <div className="flex justify-between">
+                                <span className="text-gray-600">AI Style Matching:</span>
+                                <span className="text-black font-medium">Active & Learning</span>
+                              </div>
+                              <div className="flex justify-between">
+                                <span className="text-gray-600">Price Tracking:</span>
+                                <span className="text-black font-medium">Real-time monitoring</span>
+                              </div>
+                              <div className="flex justify-between">
+                                <span className="text-gray-600">Inventory Alerts:</span>
+                                <span className="text-black font-medium">Instant notifications</span>
+                              </div>
+                            </div>
+                            <div className="space-y-2">
+                              <div className="flex justify-between">
+                                <span className="text-gray-600">Exclusive Access:</span>
+                                <span className="text-green-600 font-medium">VIP Member (Premium)</span>
+                              </div>
+                              <div className="flex justify-between">
+                                <span className="text-gray-600">Express Shipping:</span>
+                                <span className="text-blue-600 font-medium">2-day guaranteed</span>
+                              </div>
+                              <div className="flex justify-between">
+                                <span className="text-gray-600">Return Policy:</span>
+                                <span className="text-purple-600 font-medium">Extended 60-days</span>
+                              </div>
+                            </div>
+                          </div>
+                        </div>
+                      </div>
+                    </div>
+                  )}
+
+                  {startShoppingTab === 'catalog' && (
+                    <div className="space-y-6">
+                      <div className="border border-gray-300 p-6">
+                        <h3 className="text-xl font-medium text-black mb-4">Celebrity-Inspired Product Catalog</h3>
+                        <div className="grid grid-cols-3 gap-4 mb-6">
+                          <div className="border border-gray-200 p-4">
+                            <h4 className="font-medium text-black mb-3">Featured Collections</h4>
+                            <div className="space-y-3">
+                              <div className="p-3 bg-gray-50 border border-gray-200">
+                                <div className="flex items-center space-x-3">
+                                  <div className="w-12 h-12 bg-gray-300"></div>
+                                  <div className="flex-1">
+                                    <div className="font-medium text-black text-sm">Kim K Minimalist</div>
+                                    <div className="text-xs text-gray-600">47 items • $890-$3,200</div>
+                                  </div>
+                                </div>
+                              </div>
+                              <div className="p-3 bg-gray-50 border border-gray-200">
+                                <div className="flex items-center space-x-3">
+                                  <div className="w-12 h-12 bg-gray-300"></div>
+                                  <div className="flex-1">
+                                    <div className="font-medium text-black text-sm">Bella Hadid Street</div>
+                                    <div className="text-xs text-gray-600">62 items • $120-$850</div>
+                                  </div>
+                                </div>
+                              </div>
+                              <div className="p-3 bg-gray-50 border border-gray-200">
+                                <div className="flex items-center space-x-3">
+                                  <div className="w-12 h-12 bg-gray-300"></div>
+                                  <div className="flex-1">
+                                    <div className="font-medium text-black text-sm">Zendaya Glam</div>
+                                    <div className="text-xs text-gray-600">38 items • $400-$2,800</div>
+                                  </div>
+                                </div>
+                              </div>
+                            </div>
+                          </div>
+                          <div className="border border-gray-200 p-4">
+                            <h4 className="font-medium text-black mb-3">Trending Items</h4>
+                            <div className="space-y-3 text-sm">
+                              <div className="flex justify-between">
+                                <span className="text-gray-600">Bottega Veneta Jodie Bag</span>
+                                <span className="text-green-600 font-medium">$2,390</span>
+                              </div>
+                              <div className="flex justify-between">
+                                <span className="text-gray-600">The Row Oversized Blazer</span>
+                                <span className="text-blue-600 font-medium">$2,850</span>
+                              </div>
+                              <div className="flex justify-between">
+                                <span className="text-gray-600">Toteme Cashmere Knit</span>
+                                <span className="text-purple-600 font-medium">$780</span>
+                              </div>
+                              <div className="flex justify-between">
+                                <span className="text-gray-600">Gianvito Rossi Pumps</span>
+                                <span className="text-red-600 font-medium">$875</span>
+                              </div>
+                              <div className="flex justify-between">
+                                <span className="text-gray-600">Lemaire Silk Blouse</span>
+                                <span className="text-indigo-600 font-medium">$590</span>
+                              </div>
+                            </div>
+                          </div>
+                          <div className="border border-gray-200 p-4">
+                            <h4 className="font-medium text-black mb-3">Category Overview</h4>
+                            <div className="space-y-3 text-sm">
+                              <div className="flex justify-between">
+                                <span className="text-gray-600">Handbags & Accessories:</span>
+                                <span className="text-black font-medium">2,847 items</span>
+                              </div>
+                              <div className="flex justify-between">
+                                <span className="text-gray-600">Ready-to-Wear:</span>
+                                <span className="text-black font-medium">4,129 items</span>
+                              </div>
+                              <div className="flex justify-between">
+                                <span className="text-gray-600">Footwear:</span>
+                                <span className="text-black font-medium">1,567 items</span>
+                              </div>
+                              <div className="flex justify-between">
+                                <span className="text-gray-600">Jewelry & Watches:</span>
+                                <span className="text-black font-medium">3,892 items</span>
+                              </div>
+                              <div className="flex justify-between">
+                                <span className="text-gray-600">Outerwear:</span>
+                                <span className="text-black font-medium">967 items</span>
+                              </div>
+                            </div>
+                          </div>
+                        </div>
+                        <div className="bg-indigo-50 border border-indigo-200 p-4">
+                          <h4 className="font-medium text-black mb-3">Advanced Search & Filtering</h4>
+                          <div className="grid grid-cols-4 gap-3 text-sm">
+                            <select className="border border-gray-300 px-3 py-2 bg-white text-black">
+                              <option>All Categories</option>
+                              <option>Handbags</option>
+                              <option>Clothing</option>
+                              <option>Shoes</option>
+                              <option>Jewelry</option>
+                            </select>
+                            <select className="border border-gray-300 px-3 py-2 bg-white text-black">
+                              <option>Price Range</option>
+                              <option>Under $500</option>
+                              <option>$500-$1,000</option>
+                              <option>$1,000-$2,500</option>
+                              <option>$2,500+</option>
+                            </select>
+                            <select className="border border-gray-300 px-3 py-2 bg-white text-black">
+                              <option>Celebrity Style</option>
+                              <option>Kim Kardashian</option>
+                              <option>Bella Hadid</option>
+                              <option>Zendaya</option>
+                              <option>Hailey Bieber</option>
+                            </select>
+                            <select className="border border-gray-300 px-3 py-2 bg-white text-black">
+                              <option>Brand Filter</option>
+                              <option>Bottega Veneta</option>
+                              <option>The Row</option>
+                              <option>Toteme</option>
+                              <option>Saint Laurent</option>
+                            </select>
+                          </div>
+                        </div>
+                      </div>
+                    </div>
+                  )}
+
+                  {startShoppingTab === 'recommendations' && (
+                    <div className="space-y-6">
+                      <div className="border border-gray-300 p-6">
+                        <h3 className="text-xl font-medium text-black mb-4">AI-Powered Recommendations</h3>
+                        <div className="grid grid-cols-2 gap-6">
+                          <div className="space-y-4">
+                            <div className="border border-gray-200 p-4">
+                              <h4 className="font-medium text-black mb-3">Personalized For You</h4>
+                              <div className="space-y-4">
+                                <div className="flex items-center space-x-3 p-3 bg-purple-50">
+                                  <div className="w-12 h-12 bg-gray-300"></div>
+                                  <div className="flex-1">
+                                    <div className="font-medium text-black text-sm">Bottega Veneta Chain Bag</div>
+                                    <div className="text-xs text-gray-600">98% style match • Kim K inspired</div>
+                                    <div className="text-sm font-medium text-purple-600">$2,190 • High priority</div>
+                                  </div>
+                                  <Button className="bg-black text-white px-3 py-1 text-xs">
+                                    Add to Cart
+                                  </Button>
+                                </div>
+                                <div className="flex items-center space-x-3 p-3 bg-blue-50">
+                                  <div className="w-12 h-12 bg-gray-300"></div>
+                                  <div className="flex-1">
+                                    <div className="font-medium text-black text-sm">The Row Leather Coat</div>
+                                    <div className="text-xs text-gray-600">94% style match • Perfect for season</div>
+                                    <div className="text-sm font-medium text-blue-600">$3,850 • Investment piece</div>
+                                  </div>
+                                  <Button className="bg-black text-white px-3 py-1 text-xs">
+                                    Add to Cart
+                                  </Button>
+                                </div>
+                                <div className="flex items-center space-x-3 p-3 bg-green-50">
+                                  <div className="w-12 h-12 bg-gray-300"></div>
+                                  <div className="flex-1">
+                                    <div className="font-medium text-black text-sm">Gianvito Rossi Boots</div>
+                                    <div className="text-xs text-gray-600">89% style match • Trending now</div>
+                                    <div className="text-sm font-medium text-green-600">$1,290 • Limited stock</div>
+                                  </div>
+                                  <Button className="bg-black text-white px-3 py-1 text-xs">
+                                    Add to Cart
+                                  </Button>
+                                </div>
+                              </div>
+                            </div>
+                          </div>
+                          <div className="space-y-4">
+                            <div className="border border-gray-200 p-4">
+                              <h4 className="font-medium text-black mb-3">AI Recommendation Engine</h4>
+                              <div className="space-y-3 text-sm">
+                                <div className="flex justify-between">
+                                  <span className="text-gray-600">Algorithm Version:</span>
+                                  <span className="text-purple-600 font-medium">v6.2 (Latest)</span>
+                                </div>
+                                <div className="flex justify-between">
+                                  <span className="text-gray-600">Style Profiles Analyzed:</span>
+                                  <span className="text-blue-600 font-medium">2.4M celebrity looks</span>
+                                </div>
+                                <div className="flex justify-between">
+                                  <span className="text-gray-600">Recommendation Accuracy:</span>
+                                  <span className="text-green-600 font-medium">97.8% success rate</span>
+                                </div>
+                                <div className="flex justify-between">
+                                  <span className="text-gray-600">Learning Speed:</span>
+                                  <span className="text-orange-600 font-medium">Real-time adaptation</span>
+                                </div>
+                                <div className="flex justify-between">
+                                  <span className="text-gray-600">Trend Prediction:</span>
+                                  <span className="text-red-600 font-medium">6-month forecast</span>
+                                </div>
+                                <div className="flex justify-between">
+                                  <span className="text-gray-600">Price Optimization:</span>
+                                  <span className="text-indigo-600 font-medium">Smart deals active</span>
+                                </div>
+                              </div>
+                            </div>
+                          </div>
+                        </div>
+                        <div className="bg-gray-50 border border-gray-200 p-4 mt-6">
+                          <h4 className="font-medium text-black mb-3">Complete Look Suggestions</h4>
+                          <div className="grid grid-cols-2 gap-4 text-sm">
+                            <div className="space-y-2">
+                              <div className="font-medium text-gray-700">Executive Power Look</div>
+                              <p className="text-gray-600">Structured blazer + silk blouse + tailored trousers + leather pumps + chain bag</p>
+                              <div className="text-xs text-purple-600">Total: $6,247 • 96% style confidence • Perfect for boardroom</div>
+                            </div>
+                            <div className="space-y-2">
+                              <div className="font-medium text-gray-700">Weekend Luxury Casual</div>
+                              <p className="text-gray-600">Cashmere sweater + designer jeans + luxury sneakers + structured tote</p>
+                              <div className="text-xs text-blue-600">Total: $3,890 • 92% style confidence • Effortless elegance</div>
+                            </div>
+                          </div>
+                        </div>
+                      </div>
+                    </div>
+                  )}
+
+                  {startShoppingTab === 'cart' && (
+                    <div className="space-y-6">
+                      <div className="border border-gray-300 p-6">
+                        <h3 className="text-xl font-medium text-black mb-4">Smart Shopping Cart</h3>
+                        <div className="grid grid-cols-2 gap-6">
+                          <div className="space-y-4">
+                            <div className="border border-gray-200 p-4">
+                              <h4 className="font-medium text-black mb-3">Cart Items (7)</h4>
+                              <div className="space-y-3">
+                                <div className="flex items-center justify-between p-2 bg-gray-50">
+                                  <div className="flex items-center space-x-3">
+                                    <div className="w-10 h-10 bg-gray-300"></div>
+                                    <div>
+                                      <div className="text-sm font-medium text-black">Bottega Veneta Jodie Bag</div>
+                                      <div className="text-xs text-gray-600">Mini, Butter Calf</div>
+                                    </div>
+                                  </div>
+                                  <div className="text-right">
+                                    <div className="text-sm font-medium text-green-600">$2,390</div>
+                                    <div className="text-xs text-gray-600">Qty: 1</div>
+                                  </div>
+                                </div>
+                                <div className="flex items-center justify-between p-2 bg-gray-50">
+                                  <div className="flex items-center space-x-3">
+                                    <div className="w-10 h-10 bg-gray-300"></div>
+                                    <div>
+                                      <div className="text-sm font-medium text-black">The Row Leather Coat</div>
+                                      <div className="text-xs text-gray-600">Black, Size M</div>
+                                    </div>
+                                  </div>
+                                  <div className="text-right">
+                                    <div className="text-sm font-medium text-blue-600">$3,850</div>
+                                    <div className="text-xs text-gray-600">Qty: 1</div>
+                                  </div>
+                                </div>
+                                <div className="flex items-center justify-between p-2 bg-gray-50">
+                                  <div className="flex items-center space-x-3">
+                                    <div className="w-10 h-10 bg-gray-300"></div>
+                                    <div>
+                                      <div className="text-sm font-medium text-black">Gianvito Rossi Pumps</div>
+                                      <div className="text-xs text-gray-600">Black Leather, 38</div>
+                                    </div>
+                                  </div>
+                                  <div className="text-right">
+                                    <div className="text-sm font-medium text-purple-600">$875</div>
+                                    <div className="text-xs text-gray-600">Qty: 1</div>
+                                  </div>
+                                </div>
+                                <div className="text-center text-xs text-gray-500">+ 4 more items</div>
+                              </div>
+                            </div>
+                          </div>
+                          <div className="space-y-4">
+                            <div className="border border-gray-200 p-4">
+                              <h4 className="font-medium text-black mb-3">Cart Summary</h4>
+                              <div className="space-y-3 text-sm">
+                                <div className="flex justify-between">
+                                  <span className="text-gray-600">Subtotal (7 items):</span>
+                                  <span className="text-black font-medium">$8,470</span>
+                                </div>
+                                <div className="flex justify-between">
+                                  <span className="text-gray-600">VIP Discount (15%):</span>
+                                  <span className="text-green-600 font-medium">-$1,270</span>
+                                </div>
+                                <div className="flex justify-between">
+                                  <span className="text-gray-600">Express Shipping:</span>
+                                  <span className="text-blue-600 font-medium">Free</span>
+                                </div>
+                                <div className="flex justify-between">
+                                  <span className="text-gray-600">Estimated Tax:</span>
+                                  <span className="text-gray-600 font-medium">$576</span>
+                                </div>
+                                <div className="border-t border-gray-200 pt-2">
+                                  <div className="flex justify-between">
+                                    <span className="text-black font-medium">Total:</span>
+                                    <span className="text-green-600 font-bold">$7,776</span>
+                                  </div>
+                                </div>
+                                <div className="flex justify-between text-xs">
+                                  <span className="text-gray-600">Your Commission:</span>
+                                  <span className="text-purple-600 font-medium">+$1,270 earned</span>
+                                </div>
+                              </div>
+                            </div>
+                          </div>
+                        </div>
+                        <div className="bg-green-50 border border-green-200 p-4 mt-6">
+                          <h4 className="font-medium text-black mb-3">Smart Cart Features</h4>
+                          <div className="grid grid-cols-3 gap-4 text-sm">
+                            <div className="space-y-2">
+                              <div className="flex justify-between">
+                                <span className="text-gray-600">Price Protection:</span>
+                                <span className="text-green-600 font-medium">30-day guarantee</span>
+                              </div>
+                              <div className="flex justify-between">
+                                <span className="text-gray-600">Size Exchange:</span>
+                                <span className="text-blue-600 font-medium">Free within 14 days</span>
+                              </div>
+                            </div>
+                            <div className="space-y-2">
+                              <div className="flex justify-between">
+                                <span className="text-gray-600">Style Insurance:</span>
+                                <span className="text-purple-600 font-medium">Included premium</span>
+                              </div>
+                              <div className="flex justify-between">
+                                <span className="text-gray-600">Authenticity:</span>
+                                <span className="text-orange-600 font-medium">100% verified</span>
+                              </div>
+                            </div>
+                            <div className="space-y-2">
+                              <div className="flex justify-between">
+                                <span className="text-gray-600">Wishlist Sync:</span>
+                                <span className="text-red-600 font-medium">Auto-saved</span>
+                              </div>
+                              <div className="flex justify-between">
+                                <span className="text-gray-600">Installments:</span>
+                                <span className="text-indigo-600 font-medium">4x available</span>
+                              </div>
+                            </div>
+                          </div>
+                        </div>
+                      </div>
+                    </div>
+                  )}
+
+                  {startShoppingTab === 'deals' && (
+                    <div className="space-y-6">
+                      <div className="border border-gray-300 p-6">
+                        <h3 className="text-xl font-medium text-black mb-4">Exclusive VIP Deals</h3>
+                        <div className="grid grid-cols-3 gap-4 mb-6">
+                          <div className="border border-gray-200 p-4">
+                            <h4 className="font-medium text-black mb-3 text-center">Flash Sales</h4>
+                            <div className="space-y-3">
+                              <div className="p-3 bg-red-50 border border-red-200">
+                                <div className="font-medium text-black text-sm">Saint Laurent Kate Bag</div>
+                                <div className="text-xs text-gray-600">Was $2,890 • Now $2,312</div>
+                                <div className="text-xs text-red-600 font-medium">20% OFF • 4h left</div>
+                              </div>
+                              <div className="p-3 bg-orange-50 border border-orange-200">
+                                <div className="font-medium text-black text-sm">Acne Studios Blazer</div>
+                                <div className="text-xs text-gray-600">Was $1,200 • Now $960</div>
+                                <div className="text-xs text-orange-600 font-medium">20% OFF • 7h left</div>
+                              </div>
+                              <div className="p-3 bg-purple-50 border border-purple-200">
+                                <div className="font-medium text-black text-sm">Loewe Puzzle Bag</div>
+                                <div className="text-xs text-gray-600">Was $3,200 • Now $2,560</div>
+                                <div className="text-xs text-purple-600 font-medium">20% OFF • 12h left</div>
+                              </div>
+                            </div>
+                          </div>
+                          <div className="border border-gray-200 p-4">
+                            <h4 className="font-medium text-black mb-3 text-center">Member Exclusives</h4>
+                            <div className="space-y-3 text-sm">
+                              <div className="flex justify-between">
+                                <span className="text-gray-600">Early Access Sales:</span>
+                                <span className="text-green-600 font-medium">Active</span>
+                              </div>
+                              <div className="flex justify-between">
+                                <span className="text-gray-600">VIP Pricing:</span>
+                                <span className="text-blue-600 font-medium">15% automatic</span>
+                              </div>
+                              <div className="flex justify-between">
+                                <span className="text-gray-600">Private Sales:</span>
+                                <span className="text-purple-600 font-medium">Weekly access</span>
+                              </div>
+                              <div className="flex justify-between">
+                                <span className="text-gray-600">Limited Editions:</span>
+                                <span className="text-red-600 font-medium">First priority</span>
+                              </div>
+                              <div className="flex justify-between">
+                                <span className="text-gray-600">Free Styling:</span>
+                                <span className="text-orange-600 font-medium">Included</span>
+                              </div>
+                              <div className="flex justify-between">
+                                <span className="text-gray-600">Concierge Service:</span>
+                                <span className="text-indigo-600 font-medium">24/7 available</span>
+                              </div>
+                            </div>
+                          </div>
+                          <div className="border border-gray-200 p-4">
+                            <h4 className="font-medium text-black mb-3 text-center">Bundle Offers</h4>
+                            <div className="space-y-3 text-sm">
+                              <div className="flex justify-between">
+                                <span className="text-gray-600">Complete Look Bundles:</span>
+                                <span className="text-black font-medium">25% savings</span>
+                              </div>
+                              <div className="flex justify-between">
+                                <span className="text-gray-600">Bag + Shoes Combo:</span>
+                                <span className="text-black font-medium">20% discount</span>
+                              </div>
+                              <div className="flex justify-between">
+                                <span className="text-gray-600">Seasonal Wardrobe:</span>
+                                <span className="text-black font-medium">30% savings</span>
+                              </div>
+                              <div className="flex justify-between">
+                                <span className="text-gray-600">Weekend Essentials:</span>
+                                <span className="text-black font-medium">18% discount</span>
+                              </div>
+                              <div className="flex justify-between">
+                                <span className="text-gray-600">Work Capsule:</span>
+                                <span className="text-black font-medium">22% savings</span>
+                              </div>
+                              <div className="flex justify-between">
+                                <span className="text-gray-600">Travel Luxury Set:</span>
+                                <span className="text-black font-medium">27% discount</span>
+                              </div>
+                            </div>
+                          </div>
+                        </div>
+                        <div className="bg-yellow-50 border border-yellow-200 p-4">
+                          <h4 className="font-medium text-black mb-3">Smart Deal Alerts</h4>
+                          <div className="grid grid-cols-2 gap-4 text-sm">
+                            <div className="space-y-2">
+                              <div className="font-medium text-gray-700">Price Drop Notifications</div>
+                              <p className="text-gray-600">Get instant alerts when items in your wishlist go on sale</p>
+                              <div className="text-xs text-yellow-600">47 items currently monitored • Average savings: 23%</div>
+                            </div>
+                            <div className="space-y-2">
+                              <div className="font-medium text-gray-700">Exclusive Deal Pipeline</div>
+                              <p className="text-gray-600">Preview upcoming sales and limited releases before public</p>
+                              <div className="text-xs text-blue-600">Next exclusive drop: Friday 2PM EST • Bottega Veneta collection</div>
+                            </div>
+                          </div>
+                        </div>
+                      </div>
+                    </div>
+                  )}
+
+                  {startShoppingTab === 'analytics' && (
+                    <div className="space-y-6">
+                      <div className="border border-gray-300 p-6">
+                        <h3 className="text-xl font-medium text-black mb-4">Shopping Analytics Dashboard</h3>
+                        <div className="grid grid-cols-2 gap-6">
+                          <div className="space-y-4">
+                            <div className="border border-gray-200 p-4">
+                              <h4 className="font-medium text-black mb-3">Performance Metrics</h4>
+                              <div className="space-y-3 text-sm">
+                                <div className="flex justify-between">
+                                  <span className="text-gray-600">Total Purchases This Month:</span>
+                                  <span className="text-black font-medium">$47,290</span>
+                                </div>
+                                <div className="flex justify-between">
+                                  <span className="text-gray-600">Commission Earned:</span>
+                                  <span className="text-green-600 font-medium">$7,093 (15% avg)</span>
+                                </div>
+                                <div className="flex justify-between">
+                                  <span className="text-gray-600">Items Purchased:</span>
+                                  <span className="text-blue-600 font-medium">23 luxury pieces</span>
+                                </div>
+                                <div className="flex justify-between">
+                                  <span className="text-gray-600">Average Order Value:</span>
+                                  <span className="text-purple-600 font-medium">$2,056</span>
+                                </div>
+                                <div className="flex justify-between">
+                                  <span className="text-gray-600">Style Match Accuracy:</span>
+                                  <span className="text-red-600 font-medium">94.7% satisfaction</span>
+                                </div>
+                                <div className="flex justify-between">
+                                  <span className="text-gray-600">Return Rate:</span>
+                                  <span className="text-orange-600 font-medium">3.2% (excellent)</span>
+                                </div>
+                              </div>
+                            </div>
+                          </div>
+                          <div className="space-y-4">
+                            <div className="border border-gray-200 p-4">
+                              <h4 className="font-medium text-black mb-3">Shopping Behavior</h4>
+                              <div className="space-y-3 text-sm">
+                                <div className="flex justify-between">
+                                  <span className="text-gray-600">Preferred Categories:</span>
+                                  <span className="text-black font-medium">Handbags, Outerwear</span>
+                                </div>
+                                <div className="flex justify-between">
+                                  <span className="text-gray-600">Favorite Brands:</span>
+                                  <span className="text-black font-medium">Bottega, The Row</span>
+                                </div>
+                                <div className="flex justify-between">
+                                  <span className="text-gray-600">Shopping Frequency:</span>
+                                  <span className="text-black font-medium">2.3x per week</span>
+                                </div>
+                                <div className="flex justify-between">
+                                  <span className="text-gray-600">Peak Shopping Hours:</span>
+                                  <span className="text-black font-medium">10AM-12PM, 7PM-9PM</span>
+                                </div>
+                                <div className="flex justify-between">
+                                  <span className="text-gray-600">Discovery Source:</span>
+                                  <span className="text-black font-medium">Celebrity Scanner (78%)</span>
+                                </div>
+                                <div className="flex justify-between">
+                                  <span className="text-gray-600">Seasonal Preference:</span>
+                                  <span className="text-black font-medium">Investment pieces</span>
+                                </div>
+                              </div>
+                            </div>
+                          </div>
+                        </div>
+                        <div className="bg-indigo-50 border border-indigo-200 p-4 mt-6">
+                          <h4 className="font-medium text-black mb-3">Trend Analysis & Predictions</h4>
+                          <div className="grid grid-cols-3 gap-4 text-sm">
+                            <div className="space-y-2">
+                              <div className="flex justify-between">
+                                <span className="text-gray-600">Style Evolution:</span>
+                                <span className="text-indigo-600 font-medium">Minimalist → Luxe</span>
+                              </div>
+                              <div className="flex justify-between">
+                                <span className="text-gray-600">Predicted Next Purchase:</span>
+                                <span className="text-purple-600 font-medium">Statement Coat</span>
+                              </div>
+                            </div>
+                            <div className="space-y-2">
+                              <div className="flex justify-between">
+                                <span className="text-gray-600">Budget Optimization:</span>
+                                <span className="text-green-600 font-medium">23% under target</span>
+                              </div>
+                              <div className="flex justify-between">
+                                <span className="text-gray-600">ROI on Purchases:</span>
+                                <span className="text-blue-600 font-medium">247% return value</span>
+                              </div>
+                            </div>
+                            <div className="space-y-2">
+                              <div className="flex justify-between">
+                                <span className="text-gray-600">Wardrobe Gaps:</span>
+                                <span className="text-red-600 font-medium">Evening wear, boots</span>
+                              </div>
+                              <div className="flex justify-between">
+                                <span className="text-gray-600">Investment Score:</span>
+                                <span className="text-orange-600 font-medium">Premium (A+)</span>
+                              </div>
+                            </div>
+                          </div>
+                        </div>
+                      </div>
+                    </div>
+                  )}
+
+                  <div className="border-t border-gray-200 pt-6 mt-6">
+                    <div className="flex space-x-3">
+                      <Button className="bg-blue-600 text-white px-6 py-2">
+                        <ShoppingBag className="w-4 h-4 mr-2" />
+                        Continue Shopping
+                      </Button>
+                      <Button className="bg-green-600 text-white px-6 py-2">
+                        <CreditCard className="w-4 h-4 mr-2" />
+                        Proceed to Checkout
+                      </Button>
+                      <Button className="bg-purple-600 text-white px-6 py-2">
+                        <Heart className="w-4 h-4 mr-2" />
+                        Save for Later
+                      </Button>
+                      <Button className="bg-white text-black border border-gray-300 px-6 py-2">
+                        <Settings className="w-4 h-4 mr-2" />
+                        Shopping Preferences
                       </Button>
                     </div>
                   </div>
