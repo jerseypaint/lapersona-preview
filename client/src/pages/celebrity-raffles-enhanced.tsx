@@ -62,7 +62,11 @@ import {
   VolumeX,
   Maximize,
   Activity,
-  Send
+  Send,
+  User,
+  ShoppingBag,
+  Shirt as ShirtIcon,
+  Footprints as FootprintsIcon
 } from "lucide-react";
 import { FaTiktok, FaDiscord, FaTwitch, FaSnapchat } from "react-icons/fa";
 
@@ -139,7 +143,7 @@ export default function CelebrityRafflesEnhanced() {
     {
       id: 1,
       celebrityName: "Bella Hadid",
-      celebrityImage: "👩",
+      celebrityImage: "",
       celebrityFollowers: "61.2M",
       isVerified: true,
       itemName: "Custom Versace Gown from Met Gala 2024",
@@ -172,7 +176,7 @@ export default function CelebrityRafflesEnhanced() {
     {
       id: 2,
       celebrityName: "A$AP Rocky",
-      celebrityImage: "🧑",
+      celebrityImage: "",
       celebrityFollowers: "18.7M",
       isVerified: true,
       itemName: "Custom AWGE x Needles Track Suit",
@@ -205,7 +209,7 @@ export default function CelebrityRafflesEnhanced() {
     {
       id: 3,
       celebrityName: "Zendaya",
-      celebrityImage: "👩",
+      celebrityImage: "",
       celebrityFollowers: "184M",
       isVerified: true,
       itemName: "Euphoria Set Wardrobe Collection",
@@ -1048,8 +1052,8 @@ export default function CelebrityRafflesEnhanced() {
                   <CardHeader className="pb-3">
                     <div className="flex items-center justify-between mb-4">
                       <div className="flex items-center gap-3">
-                        <div className="text-4xl relative">
-                          {raffle.celebrityImage}
+                        <div className="w-12 h-12 relative bg-gray-100 rounded-full flex items-center justify-center border border-black">
+                          <User className="h-6 w-6 text-black" />
                           {raffle.isVerified && (
                             <CheckCircle className="h-4 w-4 text-black absolute -top-1 -right-1" />
                           )}
@@ -1150,7 +1154,7 @@ export default function CelebrityRafflesEnhanced() {
                               {((raffle.userEntries / raffle.totalEntries) * 100).toFixed(3)}% win probability
                             </p>
                           </div>
-                          <div className="text-2xl">🎯</div>
+                          <Target className="h-6 w-6 text-black" />
                         </div>
                       </div>
                     )}
@@ -1203,24 +1207,30 @@ export default function CelebrityRafflesEnhanced() {
               <h3 className="text-xl font-semibold mb-2 text-white">Upcoming Raffles</h3>
               <p className="text-gray-500 mb-4">Get ready for these exclusive drops</p>
               <div className="grid grid-cols-1 md:grid-cols-3 gap-4 max-w-3xl mx-auto">
-                <Card className="bg-white p-4 hover:shadow-lg transition-shadow border border-gray-200">
-                  <div className="text-3xl mb-2">👗</div>
+                <Card className="bg-white p-4 border border-gray-200">
+                  <div className="w-12 h-12 bg-gray-100 rounded-full flex items-center justify-center mb-2 border border-black">
+                    <ShirtIcon className="h-6 w-6 text-black" />
+                  </div>
                   <p className="font-medium text-black">Taylor Swift</p>
                   <p className="text-sm text-gray-600">Eras Tour Outfits</p>
                   <Badge className="text-xs bg-purple-100 text-purple-700 mt-2">
                     Starts in 3 days
                   </Badge>
                 </Card>
-                <Card className="bg-white p-4 hover:shadow-lg transition-shadow border border-gray-200">
-                  <div className="text-3xl mb-2">👟</div>
+                <Card className="bg-white p-4 border border-gray-200">
+                  <div className="w-12 h-12 bg-gray-100 rounded-full flex items-center justify-center mb-2 border border-black">
+                    <FootprintsIcon className="h-6 w-6 text-black" />
+                  </div>
                   <p className="font-medium text-black">Travis Scott</p>
                   <p className="text-sm text-gray-600">Cactus Jack Collection</p>
                   <Badge className="text-xs bg-blue-100 text-blue-700 mt-2">
                     Starts in 5 days
                   </Badge>
                 </Card>
-                <Card className="bg-white p-4 hover:shadow-lg transition-shadow border border-gray-200">
-                  <div className="text-3xl mb-2">👜</div>
+                <Card className="bg-white p-4 border border-gray-200">
+                  <div className="w-12 h-12 bg-gray-100 rounded-full flex items-center justify-center mb-2 border border-black">
+                    <ShoppingBag className="h-6 w-6 text-black" />
+                  </div>
                   <p className="font-medium text-black">Kylie Jenner</p>
                   <p className="text-sm text-gray-600">Birkin Bag Collection</p>
                   <Badge className="text-xs bg-green-100 text-green-700 mt-2">
@@ -1406,7 +1416,9 @@ export default function CelebrityRafflesEnhanced() {
                   
                   {/* Video Content */}
                   <div className="relative z-10 text-center">
-                    <div className="text-6xl mb-4">🎥</div>
+                    <div className="w-16 h-16 mx-auto mb-4 bg-white/20 rounded-full flex items-center justify-center">
+                      <Video className="h-8 w-8 text-white" />
+                    </div>
                     <h3 className="text-3xl font-bold text-white mb-2">Celebrity Raffle Draw Studio</h3>
                     <p className="text-xl text-gray-200 mb-6">Live from PERSONA Studios, New York</p>
                     
