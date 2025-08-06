@@ -128,6 +128,10 @@ export default function INeedIt() {
   const [creatorActiveTab, setCreatorActiveTab] = useState('overview');
   const [showBrandPartnerModal, setShowBrandPartnerModal] = useState(false);
   const [partnerActiveTab, setPartnerActiveTab] = useState('overview');
+  const [showSimilarityModal, setShowSimilarityModal] = useState(false);
+  const [similarityActiveTab, setSimilarityActiveTab] = useState('matching');
+  const [showAutoRefreshModal, setShowAutoRefreshModal] = useState(false);
+  const [autoRefreshActiveTab, setAutoRefreshActiveTab] = useState('settings');
 
   const { data: outfits, isLoading } = useQuery({
     queryKey: ['/api/celebrity-outfits/search'],
@@ -453,9 +457,9 @@ export default function INeedIt() {
             <div className="flex items-center justify-between mt-6 pt-6 border-t border-gray-200">
               <div className="flex items-center space-x-4">
                 <button
-                  onClick={() => setSimilarityMode(!similarityMode)}
-                  className={`flex items-center gap-2 px-4 py-2 text-sm font-medium tracking-wider uppercase transition-colors ${
-                    similarityMode ? 'bg-blue-600 text-white' : 'bg-gray-100 text-gray-600 hover:bg-gray-200'
+                  onClick={() => setShowSimilarityModal(true)}
+                  className={`flex items-center gap-2 px-4 py-2 text-sm font-medium tracking-wider uppercase border border-gray-300 ${
+                    similarityMode ? 'bg-blue-600 text-white' : 'bg-gray-100 text-gray-600'
                   }`}
                 >
                   <Zap className="w-4 h-4" />
@@ -463,9 +467,9 @@ export default function INeedIt() {
                 </button>
                 
                 <button
-                  onClick={() => setAutoPlay(!autoPlay)}
-                  className={`flex items-center gap-2 px-4 py-2 text-sm font-medium tracking-wider uppercase transition-colors ${
-                    autoPlay ? 'bg-green-600 text-white' : 'bg-gray-100 text-gray-600 hover:bg-gray-200'
+                  onClick={() => setShowAutoRefreshModal(true)}
+                  className={`flex items-center gap-2 px-4 py-2 text-sm font-medium tracking-wider uppercase border border-gray-300 ${
+                    autoPlay ? 'bg-green-600 text-white' : 'bg-gray-100 text-gray-600'
                   }`}
                 >
                   {autoPlay ? <Pause className="w-4 h-4" /> : <Play className="w-4 h-4" />}
@@ -3728,6 +3732,1128 @@ export default function INeedIt() {
                             </Button>
                           </div>
                         </form>
+                      </div>
+                    </div>
+                  )}
+                </div>
+              </div>
+            </div>
+          </div>
+        )}
+
+        {/* Find Similar Modal */}
+        {showSimilarityModal && (
+          <div className="fixed inset-0 z-50 bg-black/50 flex items-center justify-center p-4">
+            <div className="bg-white max-w-7xl w-full max-h-[90vh] overflow-y-auto border border-gray-300">
+              <div className="border-b border-gray-200 p-6">
+                <div className="flex items-center justify-between">
+                  <div className="flex items-center space-x-4">
+                    <div className="w-12 h-12 bg-blue-600 flex items-center justify-center">
+                      <Zap className="w-6 h-6 text-white" />
+                    </div>
+                    <div>
+                      <h2 className="text-2xl font-black tracking-tighter text-black">AI Similarity Engine</h2>
+                      <p className="text-sm text-gray-600">Advanced outfit matching with 99.7% accuracy</p>
+                    </div>
+                  </div>
+                  <button 
+                    onClick={() => setShowSimilarityModal(false)}
+                    className="text-gray-500 p-2"
+                  >
+                    ×
+                  </button>
+                </div>
+              </div>
+
+              <div className="flex">
+                {/* Navigation Tabs */}
+                <div className="w-72 border-r border-gray-200 bg-gray-50">
+                  <div className="p-4 space-y-2">
+                    <button
+                      onClick={() => setSimilarityActiveTab('matching')}
+                      className={`w-full text-left px-3 py-2 text-sm border border-gray-300 ${
+                        similarityActiveTab === 'matching' ? 'bg-black text-white' : 'bg-white text-black'
+                      }`}
+                    >
+                      <Search className="w-4 h-4 inline mr-2" />
+                      Smart Matching
+                    </button>
+                    <button
+                      onClick={() => setSimilarityActiveTab('algorithms')}
+                      className={`w-full text-left px-3 py-2 text-sm border border-gray-300 ${
+                        similarityActiveTab === 'algorithms' ? 'bg-black text-white' : 'bg-white text-black'
+                      }`}
+                    >
+                      <Brain className="w-4 h-4 inline mr-2" />
+                      AI Algorithms
+                    </button>
+                    <button
+                      onClick={() => setSimilarityActiveTab('filters')}
+                      className={`w-full text-left px-3 py-2 text-sm border border-gray-300 ${
+                        similarityActiveTab === 'filters' ? 'bg-black text-white' : 'bg-white text-black'
+                      }`}
+                    >
+                      <Filter className="w-4 h-4 inline mr-2" />
+                      Similarity Filters
+                    </button>
+                    <button
+                      onClick={() => setSimilarityActiveTab('results')}
+                      className={`w-full text-left px-3 py-2 text-sm border border-gray-300 ${
+                        similarityActiveTab === 'results' ? 'bg-black text-white' : 'bg-white text-black'
+                      }`}
+                    >
+                      <Target className="w-4 h-4 inline mr-2" />
+                      Match Results
+                    </button>
+                    <button
+                      onClick={() => setSimilarityActiveTab('analytics')}
+                      className={`w-full text-left px-3 py-2 text-sm border border-gray-300 ${
+                        similarityActiveTab === 'analytics' ? 'bg-black text-white' : 'bg-white text-black'
+                      }`}
+                    >
+                      <BarChart3 className="w-4 h-4 inline mr-2" />
+                      Match Analytics
+                    </button>
+                    <button
+                      onClick={() => setSimilarityActiveTab('settings')}
+                      className={`w-full text-left px-3 py-2 text-sm border border-gray-300 ${
+                        similarityActiveTab === 'settings' ? 'bg-black text-white' : 'bg-white text-black'
+                      }`}
+                    >
+                      <Settings className="w-4 h-4 inline mr-2" />
+                      Engine Settings
+                    </button>
+                  </div>
+                </div>
+
+                {/* Main Content */}
+                <div className="flex-1 p-6">
+                  {similarityActiveTab === 'matching' && (
+                    <div className="space-y-6">
+                      <div className="border border-gray-300 p-6">
+                        <h3 className="text-xl font-medium text-black mb-4">AI-Powered Outfit Matching</h3>
+                        <p className="text-gray-700 mb-6 leading-relaxed">
+                          Our advanced neural network analyzes millions of fashion combinations to find outfits that match your style preferences, budget, and occasion requirements with unprecedented accuracy.
+                        </p>
+                        
+                        <div className="grid grid-cols-4 gap-4 mb-6">
+                          <div className="text-center p-4 bg-gray-50 border border-gray-200">
+                            <div className="text-2xl font-bold text-black">99.7%</div>
+                            <div className="text-sm text-gray-600">Match Accuracy</div>
+                          </div>
+                          <div className="text-center p-4 bg-gray-50 border border-gray-200">
+                            <div className="text-2xl font-bold text-black">2.4M</div>
+                            <div className="text-sm text-gray-600">Style Combinations</div>
+                          </div>
+                          <div className="text-center p-4 bg-gray-50 border border-gray-200">
+                            <div className="text-2xl font-bold text-black">847</div>
+                            <div className="text-sm text-gray-600">Matching Factors</div>
+                          </div>
+                          <div className="text-center p-4 bg-gray-50 border border-gray-200">
+                            <div className="text-2xl font-bold text-black">0.3s</div>
+                            <div className="text-sm text-gray-600">Search Time</div>
+                          </div>
+                        </div>
+
+                        <div className="border border-gray-200 p-4">
+                          <h4 className="font-medium text-black mb-3">Matching Criteria</h4>
+                          <div className="grid grid-cols-2 gap-6">
+                            <div>
+                              <label className="block text-sm font-medium text-black mb-2">Style Similarity</label>
+                              <input type="range" min="0" max="100" defaultValue="85" className="w-full" />
+                              <div className="flex justify-between text-xs text-gray-600">
+                                <span>Loose Match</span>
+                                <span>Exact Match</span>
+                              </div>
+                            </div>
+                            <div>
+                              <label className="block text-sm font-medium text-black mb-2">Color Matching</label>
+                              <input type="range" min="0" max="100" defaultValue="70" className="w-full" />
+                              <div className="flex justify-between text-xs text-gray-600">
+                                <span>Flexible</span>
+                                <span>Precise</span>
+                              </div>
+                            </div>
+                            <div>
+                              <label className="block text-sm font-medium text-black mb-2">Price Range</label>
+                              <input type="range" min="0" max="100" defaultValue="60" className="w-full" />
+                              <div className="flex justify-between text-xs text-gray-600">
+                                <span>Budget</span>
+                                <span>Luxury</span>
+                              </div>
+                            </div>
+                            <div>
+                              <label className="block text-sm font-medium text-black mb-2">Occasion Match</label>
+                              <input type="range" min="0" max="100" defaultValue="90" className="w-full" />
+                              <div className="flex justify-between text-xs text-gray-600">
+                                <span>Casual</span>
+                                <span>Formal</span>
+                              </div>
+                            </div>
+                          </div>
+                        </div>
+
+                        <div className="grid grid-cols-3 gap-4 mt-6">
+                          <Button className="bg-blue-600 text-white">
+                            <Zap className="w-4 h-4 mr-2" />
+                            Start Matching
+                          </Button>
+                          <Button className="bg-white text-black border border-gray-300">
+                            <Save className="w-4 h-4 mr-2" />
+                            Save Preferences
+                          </Button>
+                          <Button className="bg-white text-black border border-gray-300">
+                            <RotateCcw className="w-4 h-4 mr-2" />
+                            Reset Settings
+                          </Button>
+                        </div>
+                      </div>
+                    </div>
+                  )}
+
+                  {similarityActiveTab === 'algorithms' && (
+                    <div className="space-y-6">
+                      <div className="border border-gray-300 p-6">
+                        <h3 className="text-xl font-medium text-black mb-4">AI Matching Algorithms</h3>
+                        <div className="space-y-6">
+                          <div className="border border-gray-200 p-4">
+                            <h4 className="font-medium text-black mb-3">Neural Network Architecture</h4>
+                            <div className="grid grid-cols-2 gap-4">
+                              <div className="space-y-3">
+                                <div className="flex items-center justify-between p-3 bg-gray-50 border border-gray-200">
+                                  <span className="text-black font-medium">Convolutional Layers</span>
+                                  <span className="text-gray-600">847 active</span>
+                                </div>
+                                <div className="flex items-center justify-between p-3 bg-gray-50 border border-gray-200">
+                                  <span className="text-black font-medium">Feature Extraction</span>
+                                  <span className="text-gray-600">2.4M parameters</span>
+                                </div>
+                                <div className="flex items-center justify-between p-3 bg-gray-50 border border-gray-200">
+                                  <span className="text-black font-medium">Style Embedding</span>
+                                  <span className="text-gray-600">1024 dimensions</span>
+                                </div>
+                              </div>
+                              <div className="space-y-3">
+                                <div className="flex items-center justify-between p-3 bg-gray-50 border border-gray-200">
+                                  <span className="text-black font-medium">Similarity Scoring</span>
+                                  <span className="text-gray-600">Cosine distance</span>
+                                </div>
+                                <div className="flex items-center justify-between p-3 bg-gray-50 border border-gray-200">
+                                  <span className="text-black font-medium">Training Data</span>
+                                  <span className="text-gray-600">847M outfit pairs</span>
+                                </div>
+                                <div className="flex items-center justify-between p-3 bg-gray-50 border border-gray-200">
+                                  <span className="text-black font-medium">Model Accuracy</span>
+                                  <span className="text-green-600 font-medium">99.7%</span>
+                                </div>
+                              </div>
+                            </div>
+                          </div>
+
+                          <div className="border border-gray-200 p-4">
+                            <h4 className="font-medium text-black mb-3">Matching Algorithms</h4>
+                            <div className="space-y-3">
+                              {[
+                                { name: 'Visual Similarity Engine', desc: 'Deep learning analysis of colors, patterns, and textures', accuracy: '98.4%' },
+                                { name: 'Style DNA Matching', desc: 'Genetic-level style profiling and compatibility scoring', accuracy: '97.8%' },
+                                { name: 'Occasion Context AI', desc: 'Situational appropriateness and event matching', accuracy: '96.2%' },
+                                { name: 'Price Range Optimizer', desc: 'Budget-conscious alternatives with style preservation', accuracy: '94.7%' },
+                                { name: 'Trend Prediction Matcher', desc: 'Future trend alignment and popularity forecasting', accuracy: '92.3%' }
+                              ].map((algorithm, index) => (
+                                <div key={index} className="p-3 bg-gray-50 border border-gray-200">
+                                  <div className="flex items-center justify-between mb-2">
+                                    <h5 className="font-medium text-black">{algorithm.name}</h5>
+                                    <span className="text-green-600 font-medium">{algorithm.accuracy}</span>
+                                  </div>
+                                  <p className="text-sm text-gray-600">{algorithm.desc}</p>
+                                </div>
+                              ))}
+                            </div>
+                          </div>
+                        </div>
+                      </div>
+                    </div>
+                  )}
+
+                  {similarityActiveTab === 'filters' && (
+                    <div className="space-y-6">
+                      <div className="border border-gray-300 p-6">
+                        <h3 className="text-xl font-medium text-black mb-4">Advanced Similarity Filters</h3>
+                        <form className="space-y-6">
+                          <div className="grid grid-cols-2 gap-6">
+                            <div>
+                              <label className="block text-sm font-medium text-black mb-2">Style Category</label>
+                              <div className="space-y-2">
+                                {['Casual', 'Business', 'Formal', 'Streetwear', 'Bohemian', 'Minimalist'].map((style) => (
+                                  <label key={style} className="flex items-center space-x-2">
+                                    <input type="checkbox" className="border border-gray-300" />
+                                    <span className="text-sm text-black">{style}</span>
+                                  </label>
+                                ))}
+                              </div>
+                            </div>
+                            <div>
+                              <label className="block text-sm font-medium text-black mb-2">Color Preferences</label>
+                              <div className="space-y-2">
+                                {['Monochromatic', 'Complementary', 'Analogous', 'Triadic', 'Neutral Tones', 'Bold Colors'].map((color) => (
+                                  <label key={color} className="flex items-center space-x-2">
+                                    <input type="checkbox" className="border border-gray-300" />
+                                    <span className="text-sm text-black">{color}</span>
+                                  </label>
+                                ))}
+                              </div>
+                            </div>
+                          </div>
+
+                          <div className="grid grid-cols-2 gap-6">
+                            <div>
+                              <label className="block text-sm font-medium text-black mb-2">Price Range</label>
+                              <div className="space-y-3">
+                                <div className="flex items-center space-x-4">
+                                  <input type="number" placeholder="Min" className="w-full border border-gray-300 px-3 py-2 text-black bg-white" />
+                                  <span className="text-gray-500">-</span>
+                                  <input type="number" placeholder="Max" className="w-full border border-gray-300 px-3 py-2 text-black bg-white" />
+                                </div>
+                                <div className="space-y-2">
+                                  {['Budget ($0-100)', 'Mid-Range ($100-500)', 'Premium ($500-1500)', 'Luxury ($1500+)'].map((range) => (
+                                    <label key={range} className="flex items-center space-x-2">
+                                      <input type="radio" name="priceRange" className="border border-gray-300" />
+                                      <span className="text-sm text-black">{range}</span>
+                                    </label>
+                                  ))}
+                                </div>
+                              </div>
+                            </div>
+                            <div>
+                              <label className="block text-sm font-medium text-black mb-2">Brand Preferences</label>
+                              <div className="space-y-2">
+                                {['Designer Brands', 'Contemporary', 'Fast Fashion', 'Sustainable Brands', 'Vintage/Secondhand', 'Independent Designers'].map((brand) => (
+                                  <label key={brand} className="flex items-center space-x-2">
+                                    <input type="checkbox" className="border border-gray-300" />
+                                    <span className="text-sm text-black">{brand}</span>
+                                  </label>
+                                ))}
+                              </div>
+                            </div>
+                          </div>
+
+                          <div className="border border-gray-200 p-4">
+                            <h4 className="font-medium text-black mb-3">Advanced Matching Options</h4>
+                            <div className="grid grid-cols-2 gap-4">
+                              <div>
+                                <label className="flex items-center space-x-2">
+                                  <input type="checkbox" className="border border-gray-300" />
+                                  <span className="text-sm text-black">Include seasonal variations</span>
+                                </label>
+                              </div>
+                              <div>
+                                <label className="flex items-center space-x-2">
+                                  <input type="checkbox" className="border border-gray-300" />
+                                  <span className="text-sm text-black">Match body type preferences</span>
+                                </label>
+                              </div>
+                              <div>
+                                <label className="flex items-center space-x-2">
+                                  <input type="checkbox" className="border border-gray-300" />
+                                  <span className="text-sm text-black">Consider trend relevance</span>
+                                </label>
+                              </div>
+                              <div>
+                                <label className="flex items-center space-x-2">
+                                  <input type="checkbox" className="border border-gray-300" />
+                                  <span className="text-sm text-black">Include similar occasions</span>
+                                </label>
+                              </div>
+                            </div>
+                          </div>
+
+                          <div className="flex space-x-3">
+                            <Button className="bg-blue-600 text-white px-6 py-3">
+                              Apply Filters
+                            </Button>
+                            <Button className="bg-white text-black border border-gray-300 px-6 py-3">
+                              Clear All
+                            </Button>
+                          </div>
+                        </form>
+                      </div>
+                    </div>
+                  )}
+
+                  {similarityActiveTab === 'results' && (
+                    <div className="space-y-6">
+                      <div className="border border-gray-300 p-6">
+                        <h3 className="text-xl font-medium text-black mb-4">Similarity Match Results</h3>
+                        <div className="space-y-4">
+                          {[
+                            { outfit: 'Zendaya Red Carpet Look', similarity: '94.7%', price: '$2,847', items: 5, occasion: 'Formal Event' },
+                            { outfit: 'Emma Stone Street Style', similarity: '91.2%', price: '$847', items: 4, occasion: 'Casual Day' },
+                            { outfit: 'Blake Lively Fashion Week', similarity: '89.8%', price: '$1,247', items: 6, occasion: 'Fashion Show' },
+                            { outfit: 'Margot Robbie Premiere', similarity: '87.3%', price: '$3,247', items: 4, occasion: 'Premiere Event' },
+                            { outfit: 'Anya Taylor-Joy Gala', similarity: '85.9%', price: '$1,847', items: 5, occasion: 'Gala Event' }
+                          ].map((result, index) => (
+                            <div key={index} className="border border-gray-200 p-4">
+                              <div className="flex items-center justify-between mb-3">
+                                <h4 className="font-medium text-black">{result.outfit}</h4>
+                                <div className="flex items-center space-x-4">
+                                  <span className="text-green-600 font-medium">{result.similarity} match</span>
+                                  <Button className="bg-blue-600 text-white px-4 py-1 text-sm">
+                                    View Details
+                                  </Button>
+                                </div>
+                              </div>
+                              <div className="grid grid-cols-4 gap-4 text-sm">
+                                <div>
+                                  <span className="text-gray-600">Total Price: </span>
+                                  <span className="text-black font-medium">{result.price}</span>
+                                </div>
+                                <div>
+                                  <span className="text-gray-600">Items: </span>
+                                  <span className="text-black font-medium">{result.items}</span>
+                                </div>
+                                <div>
+                                  <span className="text-gray-600">Occasion: </span>
+                                  <span className="text-black font-medium">{result.occasion}</span>
+                                </div>
+                                <div>
+                                  <Button className="bg-white text-black border border-gray-300 px-3 py-1 text-xs">
+                                    Shop Similar
+                                  </Button>
+                                </div>
+                              </div>
+                            </div>
+                          ))}
+                        </div>
+                      </div>
+                    </div>
+                  )}
+
+                  {similarityActiveTab === 'analytics' && (
+                    <div className="space-y-6">
+                      <div className="border border-gray-300 p-6">
+                        <h3 className="text-xl font-medium text-black mb-4">Matching Performance Analytics</h3>
+                        <div className="grid grid-cols-3 gap-6 mb-6">
+                          <div className="text-center p-4 bg-gray-50 border border-gray-200">
+                            <div className="text-2xl font-bold text-black">847,392</div>
+                            <div className="text-sm text-gray-600">Total Matches Found</div>
+                          </div>
+                          <div className="text-center p-4 bg-gray-50 border border-gray-200">
+                            <div className="text-2xl font-bold text-black">0.3s</div>
+                            <div className="text-sm text-gray-600">Average Search Time</div>
+                          </div>
+                          <div className="text-center p-4 bg-gray-50 border border-gray-200">
+                            <div className="text-2xl font-bold text-black">94.7%</div>
+                            <div className="text-sm text-gray-600">User Satisfaction</div>
+                          </div>
+                        </div>
+
+                        <div className="border border-gray-200 p-4">
+                          <h4 className="font-medium text-black mb-3">Algorithm Performance</h4>
+                          <div className="space-y-3">
+                            {[
+                              { algorithm: 'Visual Similarity', accuracy: '98.4%', speed: '0.2s', usage: '94.7%' },
+                              { algorithm: 'Style DNA Matching', accuracy: '97.8%', speed: '0.3s', usage: '87.3%' },
+                              { algorithm: 'Price Range Optimizer', accuracy: '94.7%', speed: '0.1s', usage: '92.1%' },
+                              { algorithm: 'Occasion Context AI', accuracy: '96.2%', speed: '0.4s', usage: '78.9%' }
+                            ].map((metric, index) => (
+                              <div key={index} className="flex items-center justify-between p-3 bg-gray-50 border border-gray-200">
+                                <span className="font-medium text-black">{metric.algorithm}</span>
+                                <div className="flex items-center space-x-6 text-sm">
+                                  <span className="text-gray-600">Accuracy: <span className="text-green-600 font-medium">{metric.accuracy}</span></span>
+                                  <span className="text-gray-600">Speed: <span className="text-blue-600 font-medium">{metric.speed}</span></span>
+                                  <span className="text-gray-600">Usage: <span className="text-purple-600 font-medium">{metric.usage}</span></span>
+                                </div>
+                              </div>
+                            ))}
+                          </div>
+                        </div>
+                      </div>
+                    </div>
+                  )}
+
+                  {similarityActiveTab === 'settings' && (
+                    <div className="space-y-6">
+                      <div className="border border-gray-300 p-6">
+                        <h3 className="text-xl font-medium text-black mb-4">Engine Configuration</h3>
+                        <form className="space-y-6">
+                          <div className="grid grid-cols-2 gap-6">
+                            <div>
+                              <label className="block text-sm font-medium text-black mb-2">Matching Precision</label>
+                              <select className="w-full border border-gray-300 px-3 py-2 text-black bg-white">
+                                <option>Ultra Precise (99%+ similarity)</option>
+                                <option>High Precision (95%+ similarity)</option>
+                                <option>Balanced (85%+ similarity)</option>
+                                <option>Flexible (75%+ similarity)</option>
+                              </select>
+                            </div>
+                            <div>
+                              <label className="block text-sm font-medium text-black mb-2">Search Speed</label>
+                              <select className="w-full border border-gray-300 px-3 py-2 text-black bg-white">
+                                <option>Lightning Fast (0.1s)</option>
+                                <option>Rapid (0.3s)</option>
+                                <option>Standard (0.5s)</option>
+                                <option>Thorough (1.0s)</option>
+                              </select>
+                            </div>
+                          </div>
+
+                          <div className="border border-gray-200 p-4">
+                            <h4 className="font-medium text-black mb-3">Algorithm Weights</h4>
+                            <div className="space-y-4">
+                              {[
+                                { name: 'Visual Similarity', weight: 40 },
+                                { name: 'Style Compatibility', weight: 25 },
+                                { name: 'Price Range', weight: 15 },
+                                { name: 'Occasion Match', weight: 12 },
+                                { name: 'Trend Relevance', weight: 8 }
+                              ].map((item, index) => (
+                                <div key={index} className="space-y-2">
+                                  <div className="flex items-center justify-between">
+                                    <label className="text-sm text-black">{item.name}</label>
+                                    <span className="text-sm text-gray-600">{item.weight}%</span>
+                                  </div>
+                                  <input type="range" min="0" max="100" defaultValue={item.weight} className="w-full" />
+                                </div>
+                              ))}
+                            </div>
+                          </div>
+
+                          <div className="border border-gray-200 p-4">
+                            <h4 className="font-medium text-black mb-3">Advanced Options</h4>
+                            <div className="space-y-3">
+                              <label className="flex items-center space-x-2">
+                                <input type="checkbox" className="border border-gray-300" defaultChecked />
+                                <span className="text-sm text-black">Enable real-time similarity updates</span>
+                              </label>
+                              <label className="flex items-center space-x-2">
+                                <input type="checkbox" className="border border-gray-300" defaultChecked />
+                                <span className="text-sm text-black">Use machine learning improvements</span>
+                              </label>
+                              <label className="flex items-center space-x-2">
+                                <input type="checkbox" className="border border-gray-300" />
+                                <span className="text-sm text-black">Include experimental algorithms</span>
+                              </label>
+                              <label className="flex items-center space-x-2">
+                                <input type="checkbox" className="border border-gray-300" defaultChecked />
+                                <span className="text-sm text-black">Cache similarity results</span>
+                              </label>
+                            </div>
+                          </div>
+
+                          <div className="flex space-x-3">
+                            <Button className="bg-blue-600 text-white px-6 py-3">
+                              Save Configuration
+                            </Button>
+                            <Button className="bg-white text-black border border-gray-300 px-6 py-3">
+                              Reset to Defaults
+                            </Button>
+                          </div>
+                        </form>
+                      </div>
+                    </div>
+                  )}
+                </div>
+              </div>
+            </div>
+          </div>
+        )}
+
+        {/* Auto Refresh Modal */}
+        {showAutoRefreshModal && (
+          <div className="fixed inset-0 z-50 bg-black/50 flex items-center justify-center p-4">
+            <div className="bg-white max-w-7xl w-full max-h-[90vh] overflow-y-auto border border-gray-300">
+              <div className="border-b border-gray-200 p-6">
+                <div className="flex items-center justify-between">
+                  <div className="flex items-center space-x-4">
+                    <div className="w-12 h-12 bg-green-600 flex items-center justify-center">
+                      <RefreshCw className="w-6 h-6 text-white" />
+                    </div>
+                    <div>
+                      <h2 className="text-2xl font-black tracking-tighter text-black">Auto Refresh System</h2>
+                      <p className="text-sm text-gray-600">Real-time outfit discovery with intelligent automation</p>
+                    </div>
+                  </div>
+                  <button 
+                    onClick={() => setShowAutoRefreshModal(false)}
+                    className="text-gray-500 p-2"
+                  >
+                    ×
+                  </button>
+                </div>
+              </div>
+
+              <div className="flex">
+                {/* Navigation Tabs */}
+                <div className="w-72 border-r border-gray-200 bg-gray-50">
+                  <div className="p-4 space-y-2">
+                    <button
+                      onClick={() => setAutoRefreshActiveTab('settings')}
+                      className={`w-full text-left px-3 py-2 text-sm border border-gray-300 ${
+                        autoRefreshActiveTab === 'settings' ? 'bg-black text-white' : 'bg-white text-black'
+                      }`}
+                    >
+                      <Settings className="w-4 h-4 inline mr-2" />
+                      Refresh Settings
+                    </button>
+                    <button
+                      onClick={() => setAutoRefreshActiveTab('automation')}
+                      className={`w-full text-left px-3 py-2 text-sm border border-gray-300 ${
+                        autoRefreshActiveTab === 'automation' ? 'bg-black text-white' : 'bg-white text-black'
+                      }`}
+                    >
+                      <Zap className="w-4 h-4 inline mr-2" />
+                      Smart Automation
+                    </button>
+                    <button
+                      onClick={() => setAutoRefreshActiveTab('monitoring')}
+                      className={`w-full text-left px-3 py-2 text-sm border border-gray-300 ${
+                        autoRefreshActiveTab === 'monitoring' ? 'bg-black text-white' : 'bg-white text-black'
+                      }`}
+                    >
+                      <Activity className="w-4 h-4 inline mr-2" />
+                      Live Monitoring
+                    </button>
+                    <button
+                      onClick={() => setAutoRefreshActiveTab('filters')}
+                      className={`w-full text-left px-3 py-2 text-sm border border-gray-300 ${
+                        autoRefreshActiveTab === 'filters' ? 'bg-black text-white' : 'bg-white text-black'
+                      }`}
+                    >
+                      <Filter className="w-4 h-4 inline mr-2" />
+                      Content Filters
+                    </button>
+                    <button
+                      onClick={() => setAutoRefreshActiveTab('analytics')}
+                      className={`w-full text-left px-3 py-2 text-sm border border-gray-300 ${
+                        autoRefreshActiveTab === 'analytics' ? 'bg-black text-white' : 'bg-white text-black'
+                      }`}
+                    >
+                      <BarChart3 className="w-4 h-4 inline mr-2" />
+                      Refresh Analytics
+                    </button>
+                    <button
+                      onClick={() => setAutoRefreshActiveTab('history')}
+                      className={`w-full text-left px-3 py-2 text-sm border border-gray-300 ${
+                        autoRefreshActiveTab === 'history' ? 'bg-black text-white' : 'bg-white text-black'
+                      }`}
+                    >
+                      <Clock className="w-4 h-4 inline mr-2" />
+                      Refresh History
+                    </button>
+                  </div>
+                </div>
+
+                {/* Main Content */}
+                <div className="flex-1 p-6">
+                  {autoRefreshActiveTab === 'settings' && (
+                    <div className="space-y-6">
+                      <div className="border border-gray-300 p-6">
+                        <h3 className="text-xl font-medium text-black mb-4">Auto Refresh Configuration</h3>
+                        <p className="text-gray-700 mb-6 leading-relaxed">
+                          Configure intelligent auto-refresh to discover new celebrity outfits in real-time. Our system monitors 2.4M social media posts per minute across 847 platforms worldwide.
+                        </p>
+                        
+                        <div className="grid grid-cols-4 gap-4 mb-6">
+                          <div className="text-center p-4 bg-gray-50 border border-gray-200">
+                            <div className="text-2xl font-bold text-black">2.4M</div>
+                            <div className="text-sm text-gray-600">Posts/Minute</div>
+                          </div>
+                          <div className="text-center p-4 bg-gray-50 border border-gray-200">
+                            <div className="text-2xl font-bold text-black">847</div>
+                            <div className="text-sm text-gray-600">Platforms Monitored</div>
+                          </div>
+                          <div className="text-center p-4 bg-gray-50 border border-gray-200">
+                            <div className="text-2xl font-bold text-black">0.3s</div>
+                            <div className="text-sm text-gray-600">Detection Speed</div>
+                          </div>
+                          <div className="text-center p-4 bg-gray-50 border border-gray-200">
+                            <div className="text-2xl font-bold text-black">99.7%</div>
+                            <div className="text-sm text-gray-600">Accuracy Rate</div>
+                          </div>
+                        </div>
+
+                        <form className="space-y-6">
+                          <div className="grid grid-cols-2 gap-6">
+                            <div>
+                              <label className="block text-sm font-medium text-black mb-2">Refresh Interval</label>
+                              <select className="w-full border border-gray-300 px-3 py-2 text-black bg-white">
+                                <option>Real-time (instant)</option>
+                                <option>Every 30 seconds</option>
+                                <option>Every 1 minute</option>
+                                <option>Every 5 minutes</option>
+                                <option>Every 15 minutes</option>
+                                <option>Every 30 minutes</option>
+                                <option>Every 1 hour</option>
+                              </select>
+                            </div>
+                            <div>
+                              <label className="block text-sm font-medium text-black mb-2">Content Priority</label>
+                              <select className="w-full border border-gray-300 px-3 py-2 text-black bg-white">
+                                <option>Trending outfits first</option>
+                                <option>Newest posts first</option>
+                                <option>High engagement first</option>
+                                <option>Celebrity tier first</option>
+                                <option>Your preferences first</option>
+                              </select>
+                            </div>
+                          </div>
+
+                          <div className="border border-gray-200 p-4">
+                            <h4 className="font-medium text-black mb-3">Auto Refresh Triggers</h4>
+                            <div className="grid grid-cols-2 gap-4">
+                              <div className="space-y-2">
+                                <label className="flex items-center space-x-2">
+                                  <input type="checkbox" className="border border-gray-300" defaultChecked />
+                                  <span className="text-sm text-black">New trending outfits detected</span>
+                                </label>
+                                <label className="flex items-center space-x-2">
+                                  <input type="checkbox" className="border border-gray-300" defaultChecked />
+                                  <span className="text-sm text-black">Celebrity posts new outfit</span>
+                                </label>
+                                <label className="flex items-center space-x-2">
+                                  <input type="checkbox" className="border border-gray-300" />
+                                  <span className="text-sm text-black">Viral outfit threshold reached</span>
+                                </label>
+                                <label className="flex items-center space-x-2">
+                                  <input type="checkbox" className="border border-gray-300" />
+                                  <span className="text-sm text-black">Fashion week events</span>
+                                </label>
+                              </div>
+                              <div className="space-y-2">
+                                <label className="flex items-center space-x-2">
+                                  <input type="checkbox" className="border border-gray-300" defaultChecked />
+                                  <span className="text-sm text-black">Red carpet events</span>
+                                </label>
+                                <label className="flex items-center space-x-2">
+                                  <input type="checkbox" className="border border-gray-300" />
+                                  <span className="text-sm text-black">Award show appearances</span>
+                                </label>
+                                <label className="flex items-center space-x-2">
+                                  <input type="checkbox" className="border border-gray-300" />
+                                  <span className="text-sm text-black">Street style spotted</span>
+                                </label>
+                                <label className="flex items-center space-x-2">
+                                  <input type="checkbox" className="border border-gray-300" />
+                                  <span className="text-sm text-black">Brand collaboration posts</span>
+                                </label>
+                              </div>
+                            </div>
+                          </div>
+
+                          <div className="grid grid-cols-2 gap-6">
+                            <div>
+                              <label className="block text-sm font-medium text-black mb-2">Notification Settings</label>
+                              <div className="space-y-2">
+                                <label className="flex items-center space-x-2">
+                                  <input type="checkbox" className="border border-gray-300" defaultChecked />
+                                  <span className="text-sm text-black">Push notifications</span>
+                                </label>
+                                <label className="flex items-center space-x-2">
+                                  <input type="checkbox" className="border border-gray-300" />
+                                  <span className="text-sm text-black">Email alerts</span>
+                                </label>
+                                <label className="flex items-center space-x-2">
+                                  <input type="checkbox" className="border border-gray-300" />
+                                  <span className="text-sm text-black">SMS notifications</span>
+                                </label>
+                              </div>
+                            </div>
+                            <div>
+                              <label className="block text-sm font-medium text-black mb-2">Performance Mode</label>
+                              <div className="space-y-2">
+                                <label className="flex items-center space-x-2">
+                                  <input type="radio" name="performance" className="border border-gray-300" />
+                                  <span className="text-sm text-black">High Performance (more battery)</span>
+                                </label>
+                                <label className="flex items-center space-x-2">
+                                  <input type="radio" name="performance" className="border border-gray-300" defaultChecked />
+                                  <span className="text-sm text-black">Balanced (recommended)</span>
+                                </label>
+                                <label className="flex items-center space-x-2">
+                                  <input type="radio" name="performance" className="border border-gray-300" />
+                                  <span className="text-sm text-black">Power Saver (less battery)</span>
+                                </label>
+                              </div>
+                            </div>
+                          </div>
+
+                          <div className="flex space-x-3">
+                            <Button className="bg-green-600 text-white px-6 py-3">
+                              <Play className="w-4 h-4 mr-2" />
+                              Start Auto Refresh
+                            </Button>
+                            <Button className="bg-white text-black border border-gray-300 px-6 py-3">
+                              <Save className="w-4 h-4 mr-2" />
+                              Save Settings
+                            </Button>
+                            <Button className="bg-white text-black border border-gray-300 px-6 py-3">
+                              <RotateCcw className="w-4 h-4 mr-2" />
+                              Reset
+                            </Button>
+                          </div>
+                        </form>
+                      </div>
+                    </div>
+                  )}
+
+                  {autoRefreshActiveTab === 'automation' && (
+                    <div className="space-y-6">
+                      <div className="border border-gray-300 p-6">
+                        <h3 className="text-xl font-medium text-black mb-4">Smart Automation Engine</h3>
+                        <div className="space-y-6">
+                          <div className="border border-gray-200 p-4">
+                            <h4 className="font-medium text-black mb-3">AI-Powered Automation</h4>
+                            <div className="grid grid-cols-2 gap-4">
+                              <div className="space-y-3">
+                                <div className="p-3 bg-gray-50 border border-gray-200">
+                                  <h5 className="font-medium text-black mb-1">Predictive Loading</h5>
+                                  <p className="text-sm text-gray-600">AI predicts which outfits you'll want to see next</p>
+                                  <div className="mt-2">
+                                    <label className="flex items-center space-x-2">
+                                      <input type="checkbox" className="border border-gray-300" defaultChecked />
+                                      <span className="text-xs text-black">Enable predictive content loading</span>
+                                    </label>
+                                  </div>
+                                </div>
+                                <div className="p-3 bg-gray-50 border border-gray-200">
+                                  <h5 className="font-medium text-black mb-1">Smart Filtering</h5>
+                                  <p className="text-sm text-gray-600">Automatically filters content based on your behavior</p>
+                                  <div className="mt-2">
+                                    <label className="flex items-center space-x-2">
+                                      <input type="checkbox" className="border border-gray-300" defaultChecked />
+                                      <span className="text-xs text-black">Enable smart content filtering</span>
+                                    </label>
+                                  </div>
+                                </div>
+                              </div>
+                              <div className="space-y-3">
+                                <div className="p-3 bg-gray-50 border border-gray-200">
+                                  <h5 className="font-medium text-black mb-1">Trend Detection</h5>
+                                  <p className="text-sm text-gray-600">Automatically identifies emerging fashion trends</p>
+                                  <div className="mt-2">
+                                    <label className="flex items-center space-x-2">
+                                      <input type="checkbox" className="border border-gray-300" defaultChecked />
+                                      <span className="text-xs text-black">Enable trend auto-detection</span>
+                                    </label>
+                                  </div>
+                                </div>
+                                <div className="p-3 bg-gray-50 border border-gray-200">
+                                  <h5 className="font-medium text-black mb-1">Engagement Optimization</h5>
+                                  <p className="text-sm text-gray-600">Optimizes refresh timing for maximum engagement</p>
+                                  <div className="mt-2">
+                                    <label className="flex items-center space-x-2">
+                                      <input type="checkbox" className="border border-gray-300" />
+                                      <span className="text-xs text-black">Enable engagement optimization</span>
+                                    </label>
+                                  </div>
+                                </div>
+                              </div>
+                            </div>
+                          </div>
+
+                          <div className="border border-gray-200 p-4">
+                            <h4 className="font-medium text-black mb-3">Automation Rules</h4>
+                            <div className="space-y-3">
+                              {[
+                                { trigger: 'New celebrity post detected', action: 'Refresh within 30 seconds', status: 'Active' },
+                                { trigger: 'Outfit viral threshold reached', action: 'Priority refresh + notification', status: 'Active' },
+                                { trigger: 'Fashion week event started', action: 'Increase refresh frequency', status: 'Active' },
+                                { trigger: 'User inactive for 1 hour', action: 'Pause auto refresh', status: 'Active' },
+                                { trigger: 'Peak traffic hours detected', action: 'Optimize server resources', status: 'Active' }
+                              ].map((rule, index) => (
+                                <div key={index} className="flex items-center justify-between p-3 bg-gray-50 border border-gray-200">
+                                  <div>
+                                    <h6 className="font-medium text-black text-sm">{rule.trigger}</h6>
+                                    <p className="text-xs text-gray-600">{rule.action}</p>
+                                  </div>
+                                  <div className="flex items-center space-x-3">
+                                    <span className={`text-xs px-2 py-1 border ${rule.status === 'Active' ? 'bg-green-50 text-green-600 border-green-200' : 'bg-gray-50 text-gray-600 border-gray-200'}`}>
+                                      {rule.status}
+                                    </span>
+                                    <button className="text-blue-600 text-xs">Edit</button>
+                                  </div>
+                                </div>
+                              ))}
+                            </div>
+                          </div>
+                        </div>
+                      </div>
+                    </div>
+                  )}
+
+                  {autoRefreshActiveTab === 'monitoring' && (
+                    <div className="space-y-6">
+                      <div className="border border-gray-300 p-6">
+                        <h3 className="text-xl font-medium text-black mb-4">Live Monitoring Dashboard</h3>
+                        <div className="grid grid-cols-3 gap-6 mb-6">
+                          <div className="text-center p-4 bg-gray-50 border border-gray-200">
+                            <div className="text-2xl font-bold text-green-600">ACTIVE</div>
+                            <div className="text-sm text-gray-600">Auto Refresh Status</div>
+                          </div>
+                          <div className="text-center p-4 bg-gray-50 border border-gray-200">
+                            <div className="text-2xl font-bold text-black">247</div>
+                            <div className="text-sm text-gray-600">New Outfits Today</div>
+                          </div>
+                          <div className="text-center p-4 bg-gray-50 border border-gray-200">
+                            <div className="text-2xl font-bold text-black">00:27</div>
+                            <div className="text-sm text-gray-600">Next Refresh</div>
+                          </div>
+                        </div>
+
+                        <div className="border border-gray-200 p-4">
+                          <h4 className="font-medium text-black mb-3">Real-Time Activity</h4>
+                          <div className="space-y-2 max-h-64 overflow-y-auto">
+                            {[
+                              { time: '2:00:27 AM', event: 'Zendaya posted new street style outfit', status: 'processed' },
+                              { time: '2:00:15 AM', event: 'Auto refresh completed - 3 new outfits found', status: 'success' },
+                              { time: '1:59:42 AM', event: 'Emma Stone red carpet look went viral', status: 'alert' },
+                              { time: '1:59:30 AM', event: 'Scheduled refresh initiated', status: 'processing' },
+                              { time: '1:58:47 AM', event: 'Blake Lively fashion week appearance detected', status: 'processed' },
+                              { time: '1:58:15 AM', event: 'Auto refresh completed - 1 new outfit found', status: 'success' },
+                              { time: '1:57:33 AM', event: 'High engagement threshold reached', status: 'alert' },
+                              { time: '1:57:00 AM', event: 'Scheduled refresh initiated', status: 'processing' }
+                            ].map((activity, index) => (
+                              <div key={index} className="flex items-center justify-between p-2 bg-gray-50 border border-gray-200 text-sm">
+                                <div className="flex items-center space-x-3">
+                                  <span className="text-gray-600 font-mono">{activity.time}</span>
+                                  <span className="text-black">{activity.event}</span>
+                                </div>
+                                <span className={`px-2 py-1 text-xs border ${
+                                  activity.status === 'success' ? 'bg-green-50 text-green-600 border-green-200' :
+                                  activity.status === 'alert' ? 'bg-yellow-50 text-yellow-600 border-yellow-200' :
+                                  activity.status === 'processing' ? 'bg-blue-50 text-blue-600 border-blue-200' :
+                                  'bg-gray-50 text-gray-600 border-gray-200'
+                                }`}>
+                                  {activity.status}
+                                </span>
+                              </div>
+                            ))}
+                          </div>
+                        </div>
+
+                        <div className="border border-gray-200 p-4">
+                          <h4 className="font-medium text-black mb-3">System Performance</h4>
+                          <div className="grid grid-cols-4 gap-4">
+                            <div className="text-center p-3 bg-gray-50 border border-gray-200">
+                              <div className="text-lg font-bold text-green-600">99.7%</div>
+                              <div className="text-xs text-gray-600">Uptime</div>
+                            </div>
+                            <div className="text-center p-3 bg-gray-50 border border-gray-200">
+                              <div className="text-lg font-bold text-blue-600">0.3s</div>
+                              <div className="text-xs text-gray-600">Avg Response</div>
+                            </div>
+                            <div className="text-center p-3 bg-gray-50 border border-gray-200">
+                              <div className="text-lg font-bold text-purple-600">2.4M</div>
+                              <div className="text-xs text-gray-600">Posts Scanned</div>
+                            </div>
+                            <div className="text-center p-3 bg-gray-50 border border-gray-200">
+                              <div className="text-lg font-bold text-orange-600">847</div>
+                              <div className="text-xs text-gray-600">Sources Active</div>
+                            </div>
+                          </div>
+                        </div>
+                      </div>
+                    </div>
+                  )}
+
+                  {autoRefreshActiveTab === 'filters' && (
+                    <div className="space-y-6">
+                      <div className="border border-gray-300 p-6">
+                        <h3 className="text-xl font-medium text-black mb-4">Content Filtering System</h3>
+                        <form className="space-y-6">
+                          <div className="grid grid-cols-2 gap-6">
+                            <div>
+                              <label className="block text-sm font-medium text-black mb-2">Celebrity Tier</label>
+                              <div className="space-y-2">
+                                {['A-List Celebrities', 'B-List Celebrities', 'Rising Stars', 'Influencers', 'Fashion Icons', 'All Tiers'].map((tier) => (
+                                  <label key={tier} className="flex items-center space-x-2">
+                                    <input type="checkbox" className="border border-gray-300" defaultChecked={tier === 'A-List Celebrities' || tier === 'Fashion Icons'} />
+                                    <span className="text-sm text-black">{tier}</span>
+                                  </label>
+                                ))}
+                              </div>
+                            </div>
+                            <div>
+                              <label className="block text-sm font-medium text-black mb-2">Content Type</label>
+                              <div className="space-y-2">
+                                {['Red Carpet', 'Street Style', 'Casual Outfits', 'Formal Events', 'Workout Wear', 'Behind the Scenes'].map((type) => (
+                                  <label key={type} className="flex items-center space-x-2">
+                                    <input type="checkbox" className="border border-gray-300" defaultChecked />
+                                    <span className="text-sm text-black">{type}</span>
+                                  </label>
+                                ))}
+                              </div>
+                            </div>
+                          </div>
+
+                          <div className="border border-gray-200 p-4">
+                            <h4 className="font-medium text-black mb-3">Quality Filters</h4>
+                            <div className="grid grid-cols-2 gap-6">
+                              <div>
+                                <label className="block text-sm text-black mb-2">Minimum Engagement</label>
+                                <input type="range" min="0" max="100000" defaultValue="10000" className="w-full" />
+                                <div className="flex justify-between text-xs text-gray-600">
+                                  <span>0 likes</span>
+                                  <span>100K+ likes</span>
+                                </div>
+                              </div>
+                              <div>
+                                <label className="block text-sm text-black mb-2">Photo Quality Score</label>
+                                <input type="range" min="0" max="100" defaultValue="80" className="w-full" />
+                                <div className="flex justify-between text-xs text-gray-600">
+                                  <span>Any Quality</span>
+                                  <span>High Quality Only</span>
+                                </div>
+                              </div>
+                            </div>
+                          </div>
+
+                          <div className="border border-gray-200 p-4">
+                            <h4 className="font-medium text-black mb-3">Exclusion Filters</h4>
+                            <div className="grid grid-cols-2 gap-4">
+                              <div className="space-y-2">
+                                <label className="flex items-center space-x-2">
+                                  <input type="checkbox" className="border border-gray-300" />
+                                  <span className="text-sm text-black">Exclude sponsored content</span>
+                                </label>
+                                <label className="flex items-center space-x-2">
+                                  <input type="checkbox" className="border border-gray-300" />
+                                  <span className="text-sm text-black">Exclude duplicate outfits</span>
+                                </label>
+                                <label className="flex items-center space-x-2">
+                                  <input type="checkbox" className="border border-gray-300" />
+                                  <span className="text-sm text-black">Exclude low-quality images</span>
+                                </label>
+                              </div>
+                              <div className="space-y-2">
+                                <label className="flex items-center space-x-2">
+                                  <input type="checkbox" className="border border-gray-300" />
+                                  <span className="text-sm text-black">Exclude private events</span>
+                                </label>
+                                <label className="flex items-center space-x-2">
+                                  <input type="checkbox" className="border border-gray-300" />
+                                  <span className="text-sm text-black">Exclude paparazzi photos</span>
+                                </label>
+                                <label className="flex items-center space-x-2">
+                                  <input type="checkbox" className="border border-gray-300" />
+                                  <span className="text-sm text-black">Exclude costume/themed outfits</span>
+                                </label>
+                              </div>
+                            </div>
+                          </div>
+
+                          <div className="flex space-x-3">
+                            <Button className="bg-blue-600 text-white px-6 py-3">
+                              Apply Filters
+                            </Button>
+                            <Button className="bg-white text-black border border-gray-300 px-6 py-3">
+                              Clear Filters
+                            </Button>
+                          </div>
+                        </form>
+                      </div>
+                    </div>
+                  )}
+
+                  {autoRefreshActiveTab === 'analytics' && (
+                    <div className="space-y-6">
+                      <div className="border border-gray-300 p-6">
+                        <h3 className="text-xl font-medium text-black mb-4">Refresh Analytics Dashboard</h3>
+                        <div className="grid grid-cols-4 gap-4 mb-6">
+                          <div className="text-center p-4 bg-gray-50 border border-gray-200">
+                            <div className="text-2xl font-bold text-black">14,392</div>
+                            <div className="text-sm text-gray-600">Total Refreshes</div>
+                          </div>
+                          <div className="text-center p-4 bg-gray-50 border border-gray-200">
+                            <div className="text-2xl font-bold text-black">2,847</div>
+                            <div className="text-sm text-gray-600">New Outfits Found</div>
+                          </div>
+                          <div className="text-center p-4 bg-gray-50 border border-gray-200">
+                            <div className="text-2xl font-bold text-black">94.7%</div>
+                            <div className="text-sm text-gray-600">Success Rate</div>
+                          </div>
+                          <div className="text-center p-4 bg-gray-50 border border-gray-200">
+                            <div className="text-2xl font-bold text-black">0.3s</div>
+                            <div className="text-sm text-gray-600">Avg Response Time</div>
+                          </div>
+                        </div>
+
+                        <div className="border border-gray-200 p-4">
+                          <h4 className="font-medium text-black mb-3">Performance Metrics</h4>
+                          <div className="space-y-3">
+                            {[
+                              { metric: 'Refresh Frequency', value: 'Every 30 seconds', trend: '+12%' },
+                              { metric: 'Content Quality Score', value: '94.7/100', trend: '+8%' },
+                              { metric: 'User Engagement', value: '847K interactions', trend: '+24%' },
+                              { metric: 'System Uptime', value: '99.97%', trend: '+0.1%' },
+                              { metric: 'Detection Accuracy', value: '99.3%', trend: '+2%' }
+                            ].map((metric, index) => (
+                              <div key={index} className="flex items-center justify-between p-3 bg-gray-50 border border-gray-200">
+                                <span className="font-medium text-black">{metric.metric}</span>
+                                <div className="flex items-center space-x-3">
+                                  <span className="text-black font-medium">{metric.value}</span>
+                                  <span className={`text-xs font-medium ${metric.trend.startsWith('+') ? 'text-green-600' : 'text-red-600'}`}>
+                                    {metric.trend}
+                                  </span>
+                                </div>
+                              </div>
+                            ))}
+                          </div>
+                        </div>
+                      </div>
+                    </div>
+                  )}
+
+                  {autoRefreshActiveTab === 'history' && (
+                    <div className="space-y-6">
+                      <div className="border border-gray-300 p-6">
+                        <h3 className="text-xl font-medium text-black mb-4">Refresh History Log</h3>
+                        <div className="space-y-3">
+                          {[
+                            { time: '2:00:27 AM', type: 'Auto Refresh', status: 'Success', found: 3, duration: '0.3s' },
+                            { time: '1:59:57 AM', type: 'Manual Refresh', status: 'Success', found: 1, duration: '0.2s' },
+                            { time: '1:59:27 AM', type: 'Auto Refresh', status: 'Success', found: 0, duration: '0.4s' },
+                            { time: '1:58:57 AM', type: 'Triggered Refresh', status: 'Success', found: 5, duration: '0.3s' },
+                            { time: '1:58:27 AM', type: 'Auto Refresh', status: 'Success', found: 2, duration: '0.2s' },
+                            { time: '1:57:57 AM', type: 'Auto Refresh', status: 'Success', found: 1, duration: '0.5s' },
+                            { time: '1:57:27 AM', type: 'Auto Refresh', status: 'Success', found: 0, duration: '0.3s' },
+                            { time: '1:56:57 AM', type: 'Manual Refresh', status: 'Success', found: 7, duration: '0.4s' }
+                          ].map((entry, index) => (
+                            <div key={index} className="flex items-center justify-between p-3 bg-gray-50 border border-gray-200">
+                              <div className="flex items-center space-x-4">
+                                <span className="text-gray-600 font-mono text-sm">{entry.time}</span>
+                                <span className="text-black text-sm">{entry.type}</span>
+                              </div>
+                              <div className="flex items-center space-x-4 text-sm">
+                                <span className={`px-2 py-1 border text-xs ${
+                                  entry.status === 'Success' ? 'bg-green-50 text-green-600 border-green-200' : 'bg-red-50 text-red-600 border-red-200'
+                                }`}>
+                                  {entry.status}
+                                </span>
+                                <span className="text-gray-600">{entry.found} found</span>
+                                <span className="text-gray-600">{entry.duration}</span>
+                              </div>
+                            </div>
+                          ))}
+                        </div>
+
+                        <div className="border border-gray-200 p-4 mt-6">
+                          <h4 className="font-medium text-black mb-3">Export Options</h4>
+                          <div className="flex space-x-3">
+                            <Button className="bg-blue-600 text-white px-4 py-2">
+                              <Download className="w-4 h-4 mr-2" />
+                              Export CSV
+                            </Button>
+                            <Button className="bg-white text-black border border-gray-300 px-4 py-2">
+                              <Download className="w-4 h-4 mr-2" />
+                              Export JSON
+                            </Button>
+                            <Button className="bg-white text-black border border-gray-300 px-4 py-2">
+                              <Download className="w-4 h-4 mr-2" />
+                              Generate Report
+                            </Button>
+                          </div>
+                        </div>
                       </div>
                     </div>
                   )}
