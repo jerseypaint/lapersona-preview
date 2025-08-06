@@ -1578,7 +1578,7 @@ export default function INeedIt() {
                         <div className="space-y-4">
                           <div className="bg-green-50 border border-green-200 p-4">
                             <div className="flex items-center space-x-3">
-                              <div className="w-8 h-8 bg-green-500 flex items-center justify-center">
+                              <div className="w-8 h-8 bg-black flex items-center justify-center">
                                 <span className="text-white text-xs font-medium">KK</span>
                               </div>
                               <div className="flex-1">
