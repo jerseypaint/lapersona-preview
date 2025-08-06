@@ -5,6 +5,7 @@ import { Badge } from "@/components/ui/badge";
 import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
 import { Input } from "@/components/ui/input";
 import { Textarea } from "@/components/ui/textarea";
+import { Label } from "@/components/ui/label";
 import { Progress } from "@/components/ui/progress";
 import { Dialog, DialogContent, DialogHeader, DialogTitle, DialogTrigger } from "@/components/ui/dialog";
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select";
@@ -53,11 +54,16 @@ import {
   ThumbsUp,
   MessageCircle,
   Send,
+  ExternalLink,
+  Info,
+  Wand2,
+  FileText,
+  Save,
+  Search,
   ImageIcon,
   Bell,
   Settings,
   Filter,
-  Search,
   RefreshCw,
   Lock,
   Unlock
@@ -362,73 +368,84 @@ export default function SocialImpactFashion() {
   };
 
   return (
-    <div className="min-h-screen bg-gradient-to-br from-gray-50 via-white to-green-50 py-8">
-      <div className="container mx-auto px-4">
+    <div className="min-h-screen bg-white">
+      <div className="container mx-auto px-4 py-8">
         {/* Enhanced Header with Live Stats */}
-        <div className="mb-8">
-          <div className="text-center mb-6">
-            <h1 className="text-5xl font-bold bg-gradient-to-r from-green-600 via-blue-600 to-purple-600 bg-clip-text text-transparent mb-4">
+        <div className="mb-12">
+          <div className="text-center mb-8">
+            <h1 className="text-6xl font-bold text-black mb-6">
               Fashion Activism Hub
             </h1>
-            <p className="text-lg text-black max-w-3xl mx-auto">
+            <p className="text-xl text-black max-w-4xl mx-auto leading-relaxed">
               Transform fashion through collective action. Calculate your impact, join global movements, and earn rewards for positive change.
             </p>
           </div>
 
           {/* Live Global Impact Counter */}
-          <Card className="mb-6 bg-gradient-to-r from-green-100 to-blue-100 border-2 border-green-200">
-            <CardContent className="p-6">
-              <div className="text-center mb-4">
-                <h3 className="text-xl font-bold text-black mb-2 flex items-center justify-center">
-                  <Globe className="h-5 w-5 mr-2" />
+          <Card className="mb-8 bg-white border-2 border-black">
+            <CardContent className="p-8">
+              <div className="text-center mb-6">
+                <h3 className="text-2xl font-bold text-black mb-3 flex items-center justify-center">
+                  <Globe className="h-6 w-6 mr-3" />
                   Live Global Impact
-                  <Badge className="ml-2 bg-green-500 text-white animate-pulse">LIVE</Badge>
+                  <Badge className="ml-3 bg-black text-white">LIVE</Badge>
                 </h3>
               </div>
-              <div className="grid grid-cols-2 md:grid-cols-4 gap-4">
-                <div className="text-center">
-                  <div className="text-3xl font-bold text-green-600 mb-1">{liveStats.globalImpact.toLocaleString()}</div>
-                  <div className="text-sm text-black">Items Saved from Waste</div>
+              <div className="grid grid-cols-2 md:grid-cols-4 gap-6">
+                <div className="text-center p-6 bg-gray-50 rounded-lg border-2 border-gray-200">
+                  <div className="text-4xl font-bold text-black mb-2">{liveStats.globalImpact.toLocaleString()}</div>
+                  <div className="text-sm font-medium text-black">Items Saved from Waste</div>
+                  <div className="text-xs text-gray-600 mt-1">+2,340 today</div>
                 </div>
-                <div className="text-center">
-                  <div className="text-3xl font-bold text-blue-600 mb-1">{liveStats.activeCampaigns}</div>
-                  <div className="text-sm text-black">Active Campaigns</div>
+                <div className="text-center p-6 bg-gray-50 rounded-lg border-2 border-gray-200">
+                  <div className="text-4xl font-bold text-black mb-2">{liveStats.activeCampaigns}</div>
+                  <div className="text-sm font-medium text-black">Active Campaigns</div>
+                  <div className="text-xs text-gray-600 mt-1">12 this week</div>
                 </div>
-                <div className="text-center">
-                  <div className="text-3xl font-bold text-purple-600 mb-1">{liveStats.onlineActivists.toLocaleString()}</div>
-                  <div className="text-sm text-black">Online Activists</div>
+                <div className="text-center p-6 bg-gray-50 rounded-lg border-2 border-gray-200">
+                  <div className="text-4xl font-bold text-black mb-2">{liveStats.onlineActivists.toLocaleString()}</div>
+                  <div className="text-sm font-medium text-black">Online Activists</div>
+                  <div className="text-xs text-gray-600 mt-1">1,567 online now</div>
                 </div>
-                <div className="text-center">
-                  <div className="text-3xl font-bold text-orange-600 mb-1">${(liveStats.fundsRaised / 1000000).toFixed(1)}M</div>
-                  <div className="text-sm text-black">Funds Raised</div>
+                <div className="text-center p-6 bg-gray-50 rounded-lg border-2 border-gray-200">
+                  <div className="text-4xl font-bold text-black mb-2">${(liveStats.fundsRaised / 1000000).toFixed(1)}M</div>
+                  <div className="text-sm font-medium text-black">Funds Raised</div>
+                  <div className="text-xs text-gray-600 mt-1">$156K this month</div>
                 </div>
               </div>
             </CardContent>
           </Card>
 
           {/* User Level Progress */}
-          <Card className="mb-6 bg-gradient-to-r from-purple-100 to-pink-100 border-2 border-purple-200">
-            <CardContent className="p-6">
-              <div className="flex items-center justify-between mb-4">
+          <Card className="mb-8 bg-white border-2 border-black">
+            <CardContent className="p-8">
+              <div className="flex items-center justify-between mb-6">
                 <div className="flex items-center">
-                  <div className="text-4xl mr-3">{currentLevel?.badge}</div>
+                  <div className="w-16 h-16 bg-black text-white rounded-full flex items-center justify-center text-2xl mr-4">
+                    {currentLevel?.badge}
+                  </div>
                   <div>
-                    <h3 className="text-xl font-bold text-black">{currentLevel?.title}</h3>
-                    <p className="text-sm text-black">Level {userLevel} Fashion Activist</p>
+                    <h3 className="text-2xl font-bold text-black">{currentLevel?.title}</h3>
+                    <p className="text-lg text-black">Level {userLevel} Fashion Activist</p>
+                    <p className="text-sm text-gray-600">Member since January 2024</p>
                   </div>
                 </div>
                 <div className="text-right">
-                  <div className="text-2xl font-bold text-purple-600">{userXP} XP</div>
+                  <div className="text-3xl font-bold text-black">{userXP} XP</div>
                   <div className="text-sm text-black">{nextLevelXP - userXP} XP to next level</div>
+                  <div className="text-xs text-gray-600 mt-1">Rank #2,341 globally</div>
                 </div>
               </div>
-              <div className="w-full bg-gray-200 rounded-full h-3 mb-2">
+              <div className="w-full bg-gray-200 rounded-full h-4 mb-3">
                 <div 
-                  className="bg-gradient-to-r from-purple-500 to-pink-500 h-3 rounded-full transition-all duration-300" 
+                  className="bg-black h-4 rounded-full" 
                   style={{ width: `${progressToNext}%` }}
                 ></div>
               </div>
-              <p className="text-sm text-black text-center">{progressToNext.toFixed(1)}% to Level {userLevel + 1}</p>
+              <div className="flex justify-between items-center">
+                <p className="text-sm text-black font-medium">{progressToNext.toFixed(1)}% to Level {userLevel + 1}</p>
+                <p className="text-sm text-gray-600">Next reward: Exclusive Badge</p>
+              </div>
             </CardContent>
           </Card>
         </div>
@@ -497,115 +514,143 @@ export default function SocialImpactFashion() {
                     </div>
                   </div>
 
-                  {/* Quick Actions */}
-                  <div className="flex flex-wrap gap-3">
+                  {/* Enhanced Quick Actions */}
+                  <div className="grid grid-cols-2 gap-4">
                     <Dialog open={impactCalculatorOpen} onOpenChange={setImpactCalculatorOpen}>
                       <DialogTrigger asChild>
-                        <Button className="bg-black text-white">
-                          <Calculator className="h-4 w-4 mr-2" />
-                          Calculate Impact
+                        <Button className="bg-black text-white h-16 flex flex-col">
+                          <Calculator className="h-5 w-5 mb-1" />
+                          <span className="text-sm font-medium">Calculate Impact</span>
+                          <span className="text-xs opacity-75">Track your footprint</span>
                         </Button>
                       </DialogTrigger>
                     </Dialog>
 
                     <Dialog open={socialShareOpen} onOpenChange={setSocialShareOpen}>
                       <DialogTrigger asChild>
-                        <Button variant="outline" className="border-black text-black hover:bg-black hover:text-white">
-                          <Share2 className="h-4 w-4 mr-2" />
-                          Share Progress
+                        <Button variant="outline" className="border-black text-black h-16 flex flex-col">
+                          <Share2 className="h-5 w-5 mb-1" />
+                          <span className="text-sm font-medium">Share Progress</span>
+                          <span className="text-xs text-gray-600">Show your impact</span>
                         </Button>
                       </DialogTrigger>
                     </Dialog>
 
-                    <Button variant="outline" className="border-black text-black hover:bg-black hover:text-white">
-                      <DollarSign className="h-4 w-4 mr-2" />
-                      Quick Donate
+                    <Button variant="outline" className="border-black text-black h-16 flex flex-col">
+                      <DollarSign className="h-5 w-5 mb-1" />
+                      <span className="text-sm font-medium">Quick Donate</span>
+                      <span className="text-xs text-gray-600">Support causes</span>
                     </Button>
 
-                    <Button variant="outline" className="border-black text-black hover:bg-black hover:text-white">
-                      <Trophy className="h-4 w-4 mr-2" />
-                      View Rewards
+                    <Button variant="outline" className="border-black text-black h-16 flex flex-col">
+                      <Trophy className="h-5 w-5 mb-1" />
+                      <span className="text-sm font-medium">View Rewards</span>
+                      <span className="text-xs text-gray-600">Unlock achievements</span>
                     </Button>
                   </div>
                 </CardContent>
               </Card>
 
-              {/* Social Causes */}
-              <Card className="border-2 border-gray-200">
+              {/* Enhanced Social Causes */}
+              <Card className="border-2 border-black">
                 <CardHeader>
-                  <CardTitle className="flex items-center text-black">
-                    <Heart className="h-5 w-5 mr-2" />
+                  <CardTitle className="flex items-center text-black text-xl">
+                    <Heart className="h-6 w-6 mr-3" />
                     Social Causes
                   </CardTitle>
+                  <p className="text-sm text-gray-600 mt-2">Join movements making a difference in fashion</p>
                 </CardHeader>
-                <CardContent className="space-y-3">
+                <CardContent className="space-y-4">
                   {socialCauses.map((cause) => (
                     <div
                       key={cause.id}
-                      className={`cursor-pointer p-3 rounded-lg border-2 transition-all ${
+                      className={`cursor-pointer p-4 rounded-lg border-2 ${
                         selectedCause === cause.id 
                           ? 'border-black bg-gray-50' 
-                          : 'border-gray-200 hover:border-gray-300'
+                          : 'border-gray-200'
                       }`}
                       onClick={() => setSelectedCause(cause.id)}
                     >
-                      <div className="flex items-center mb-2">
-                        <cause.icon className="h-4 w-4 mr-2 text-black" />
-                        <Badge className={`${cause.color} text-xs`}>
-                          {cause.trending}
-                        </Badge>
+                      <div className="flex items-center justify-between mb-3">
+                        <div className="flex items-center">
+                          <cause.icon className="h-5 w-5 mr-3 text-black" />
+                          <Badge className="bg-gray-100 text-black text-xs">
+                            {cause.trending}
+                          </Badge>
+                        </div>
+                        {selectedCause === cause.id && (
+                          <CheckCircle className="h-5 w-5 text-black" />
+                        )}
                       </div>
-                      <h4 className="font-medium text-sm mb-1 text-black">{cause.title}</h4>
-                      <p className="text-xs text-black mb-2">{cause.description}</p>
-                      <div className="flex items-center justify-between text-xs">
-                        <span className="text-gray-600">{cause.participants} supporters</span>
-                        <span className="font-medium text-green-600">{cause.impact}</span>
+                      <h4 className="font-medium text-base mb-2 text-black">{cause.title}</h4>
+                      <p className="text-sm text-black mb-3 leading-relaxed">{cause.description}</p>
+                      <div className="flex items-center justify-between">
+                        <span className="text-sm text-gray-600 font-medium">{cause.participants} supporters</span>
+                        <span className="font-medium text-black bg-gray-100 px-2 py-1 rounded text-sm">{cause.impact}</span>
                       </div>
+                      {selectedCause === cause.id && (
+                        <Button className="w-full mt-3 bg-black text-white">
+                          <Users className="h-4 w-4 mr-2" />
+                          Join This Cause
+                        </Button>
+                      )}
                     </div>
                   ))}
                 </CardContent>
               </Card>
             </div>
 
-            {/* Featured Brands */}
-            <Card className="mt-6 border-2 border-gray-200">
+            {/* Enhanced Featured Brands */}
+            <Card className="mt-8 border-2 border-black">
               <CardHeader>
-                <CardTitle className="text-black">Featured Impactful Brands</CardTitle>
+                <CardTitle className="text-black text-xl flex items-center">
+                  <Award className="h-6 w-6 mr-3" />
+                  Featured Impactful Brands
+                </CardTitle>
+                <p className="text-sm text-gray-600 mt-2">Discover brands making a positive difference in fashion</p>
               </CardHeader>
               <CardContent>
-                <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
+                <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
                   {impactfulBrands.map((brand) => (
-                    <div key={brand.id} className="p-4 border-2 border-gray-200 rounded-lg hover:border-black transition-colors">
-                      <div className="flex items-center mb-3">
+                    <div key={brand.id} className="p-6 border-2 border-gray-200 rounded-lg">
+                      <div className="flex items-center mb-4">
                         <img 
                           src={brand.thumbnail} 
                           alt={brand.name}
-                          className="w-12 h-12 rounded-lg mr-3"
+                          className="w-16 h-16 rounded-lg mr-4 border-2 border-gray-200"
                         />
                         <div>
-                          <h4 className="font-medium text-black">{brand.name}</h4>
-                          <div className="flex items-center">
+                          <h4 className="font-bold text-black text-lg">{brand.name}</h4>
+                          <div className="flex items-center mt-1">
                             <div className="flex items-center mr-2">
                               {[...Array(5)].map((_, i) => (
-                                <Star key={i} className={`w-3 h-3 ${i < Math.floor(brand.rating) ? 'text-yellow-400 fill-current' : 'text-gray-300'}`} />
+                                <Star key={i} className={`w-4 h-4 ${i < Math.floor(brand.rating) ? 'text-black fill-current' : 'text-gray-300'}`} />
                               ))}
                             </div>
-                            <span className="text-sm text-black">{brand.rating}</span>
+                            <span className="text-sm font-medium text-black">{brand.rating} / 5.0</span>
                           </div>
+                          <div className="text-xs text-gray-600 mt-1">2,341 reviews</div>
                         </div>
                       </div>
-                      <p className="text-sm text-black mb-2">{brand.cause}</p>
-                      <p className="text-sm text-green-600 mb-3">{brand.impact}</p>
-                      <div className="flex flex-wrap gap-1 mb-3">
+                      <p className="text-sm font-medium text-black mb-2">{brand.cause}</p>
+                      <p className="text-sm text-gray-700 mb-4 leading-relaxed">{brand.impact}</p>
+                      <div className="flex flex-wrap gap-2 mb-4">
                         {brand.certifications.map((cert, index) => (
-                          <Badge key={index} variant="outline" className="text-xs border-black text-black">
+                          <Badge key={index} className="text-xs bg-gray-100 text-black border border-gray-300">
                             {cert}
                           </Badge>
                         ))}
                       </div>
-                      <Button size="sm" className="w-full bg-black text-white">
-                        Shop Now
-                      </Button>
+                      <div className="space-y-2">
+                        <Button className="w-full bg-black text-white">
+                          <ExternalLink className="h-4 w-4 mr-2" />
+                          Shop Now
+                        </Button>
+                        <Button variant="outline" className="w-full border-black text-black">
+                          <Heart className="h-4 w-4 mr-2" />
+                          Learn More
+                        </Button>
+                      </div>
                     </div>
                   ))}
                 </div>
@@ -616,27 +661,45 @@ export default function SocialImpactFashion() {
           {/* Activism Tools Tab */}
           <TabsContent value="activism" className="mt-6">
             <div className="grid grid-cols-1 lg:grid-cols-2 gap-6">
-              {/* Virtual Activism Tools */}
-              <Card className="border-2 border-gray-200">
+              {/* Enhanced Virtual Activism Tools */}
+              <Card className="border-2 border-black">
                 <CardHeader>
-                  <CardTitle className="text-black">Virtual Activism Tools</CardTitle>
-                  <p className="text-sm text-black">Create change from anywhere with our digital activism platform</p>
+                  <CardTitle className="text-black text-xl flex items-center">
+                    <Zap className="h-6 w-6 mr-3" />
+                    Virtual Activism Tools
+                  </CardTitle>
+                  <p className="text-sm text-gray-600 mt-2">Create change from anywhere with our digital activism platform</p>
                 </CardHeader>
-                <CardContent className="space-y-4">
+                <CardContent className="space-y-6">
                   {virtualActivismTools.map((tool) => (
-                    <div key={tool.id} className="p-4 border-2 border-gray-200 rounded-lg hover:border-black transition-colors">
+                    <div key={tool.id} className="p-6 border-2 border-gray-200 rounded-lg">
                       <div className="flex items-start">
-                        <tool.icon className="h-6 w-6 mr-3 mt-1 text-black" />
+                        <div className="w-12 h-12 bg-gray-100 rounded-lg flex items-center justify-center mr-4">
+                          <tool.icon className="h-6 w-6 text-black" />
+                        </div>
                         <div className="flex-1">
-                          <h4 className="font-medium text-black mb-1">{tool.name}</h4>
-                          <p className="text-sm text-black mb-2">{tool.description}</p>
-                          <div className="flex items-center justify-between text-xs mb-3">
-                            <span className="text-green-600">{tool.usage}</span>
-                            <span className="text-blue-600">{tool.impact}</span>
+                          <h4 className="font-bold text-black mb-2 text-lg">{tool.name}</h4>
+                          <p className="text-sm text-black mb-4 leading-relaxed">{tool.description}</p>
+                          <div className="grid grid-cols-2 gap-4 mb-4">
+                            <div className="bg-gray-50 p-3 rounded-lg">
+                              <div className="text-xs text-gray-600 mb-1">Usage</div>
+                              <div className="font-medium text-black">{tool.usage}</div>
+                            </div>
+                            <div className="bg-gray-50 p-3 rounded-lg">
+                              <div className="text-xs text-gray-600 mb-1">Impact</div>
+                              <div className="font-medium text-black">{tool.impact}</div>
+                            </div>
                           </div>
-                          <Button size="sm" className="bg-black text-white">
-                            Launch Tool
-                          </Button>
+                          <div className="flex gap-3">
+                            <Button className="bg-black text-white">
+                              <ExternalLink className="h-4 w-4 mr-2" />
+                              Launch Tool
+                            </Button>
+                            <Button variant="outline" className="border-black text-black">
+                              <Info className="h-4 w-4 mr-2" />
+                              Learn More
+                            </Button>
+                          </div>
                         </div>
                       </div>
                     </div>
@@ -644,86 +707,125 @@ export default function SocialImpactFashion() {
                 </CardContent>
               </Card>
 
-              {/* Quick Actions Studio */}
-              <Card className="border-2 border-gray-200">
+              {/* Enhanced Quick Actions Studio */}
+              <Card className="border-2 border-black">
                 <CardHeader>
-                  <CardTitle className="text-black">Quick Impact Actions</CardTitle>
-                  <p className="text-sm text-black">Take immediate action for positive change</p>
+                  <CardTitle className="text-black text-xl flex items-center">
+                    <Target className="h-6 w-6 mr-3" />
+                    Quick Impact Actions
+                  </CardTitle>
+                  <p className="text-sm text-gray-600 mt-2">Take immediate action for positive change</p>
                 </CardHeader>
-                <CardContent className="space-y-4">
+                <CardContent className="space-y-6">
                   {/* Social Media Campaign Builder */}
-                  <div className="p-4 bg-blue-50 rounded-lg border-2 border-blue-200">
-                    <h4 className="font-medium text-black mb-2 flex items-center">
-                      <Camera className="h-4 w-4 mr-2" />
+                  <div className="p-6 bg-gray-50 rounded-lg border-2 border-gray-200">
+                    <h4 className="font-bold text-black mb-3 flex items-center text-lg">
+                      <Camera className="h-5 w-5 mr-3" />
                       Create Social Campaign
                     </h4>
-                    <p className="text-sm text-black mb-3">Generate engaging posts about sustainable fashion</p>
-                    <div className="space-y-2">
-                      <Select>
-                        <SelectTrigger className="border-black">
-                          <SelectValue placeholder="Choose campaign type" />
-                        </SelectTrigger>
-                        <SelectContent>
-                          <SelectItem value="awareness">Awareness Campaign</SelectItem>
-                          <SelectItem value="action">Call to Action</SelectItem>
-                          <SelectItem value="brand">Brand Spotlight</SelectItem>
-                        </SelectContent>
-                      </Select>
-                      <Button className="w-full bg-black text-white">
-                        Generate Campaign
-                      </Button>
+                    <p className="text-sm text-black mb-4 leading-relaxed">Generate engaging posts about sustainable fashion</p>
+                    <div className="space-y-3">
+                      <div>
+                        <Label className="text-black font-medium mb-2 block">Campaign Type</Label>
+                        <Select>
+                          <SelectTrigger className="border-black">
+                            <SelectValue placeholder="Choose campaign type" />
+                          </SelectTrigger>
+                          <SelectContent>
+                            <SelectItem value="awareness">Awareness Campaign</SelectItem>
+                            <SelectItem value="action">Call to Action</SelectItem>
+                            <SelectItem value="brand">Brand Spotlight</SelectItem>
+                          </SelectContent>
+                        </Select>
+                      </div>
+                      <div className="flex gap-3">
+                        <Button className="flex-1 bg-black text-white">
+                          <Wand2 className="h-4 w-4 mr-2" />
+                          Generate Campaign
+                        </Button>
+                        <Button variant="outline" className="border-black text-black">
+                          <Eye className="h-4 w-4 mr-2" />
+                          Preview
+                        </Button>
+                      </div>
                     </div>
                   </div>
 
                   {/* Petition Starter */}
-                  <div className="p-4 bg-green-50 rounded-lg border-2 border-green-200">
-                    <h4 className="font-medium text-black mb-2 flex items-center">
-                      <MessageSquare className="h-4 w-4 mr-2" />
+                  <div className="p-6 bg-gray-50 rounded-lg border-2 border-gray-200">
+                    <h4 className="font-bold text-black mb-3 flex items-center text-lg">
+                      <MessageSquare className="h-5 w-5 mr-3" />
                       Start a Petition
                     </h4>
-                    <p className="text-sm text-black mb-3">Rally support for fashion industry changes</p>
-                    <div className="space-y-2">
-                      <Input 
-                        placeholder="Petition title" 
-                        className="border-black"
-                      />
-                      <Textarea 
-                        placeholder="Describe the change you want to see..." 
-                        className="border-black"
-                      />
-                      <Button className="w-full bg-black text-white">
-                        Create Petition
-                      </Button>
+                    <p className="text-sm text-black mb-4 leading-relaxed">Rally support for fashion industry changes</p>
+                    <div className="space-y-3">
+                      <div>
+                        <Label className="text-black font-medium mb-2 block">Petition Title</Label>
+                        <Input 
+                          placeholder="e.g., Ban Fast Fashion Waste in NYC" 
+                          className="border-black"
+                        />
+                      </div>
+                      <div>
+                        <Label className="text-black font-medium mb-2 block">Description</Label>
+                        <Textarea 
+                          placeholder="Describe the change you want to see..." 
+                          className="border-black h-24"
+                        />
+                      </div>
+                      <div className="flex gap-3">
+                        <Button className="flex-1 bg-black text-white">
+                          <FileText className="h-4 w-4 mr-2" />
+                          Create Petition
+                        </Button>
+                        <Button variant="outline" className="border-black text-black">
+                          <Save className="h-4 w-4 mr-2" />
+                          Save Draft
+                        </Button>
+                      </div>
                     </div>
                   </div>
 
                   {/* Brand Rating Tool */}
-                  <div className="p-4 bg-purple-50 rounded-lg border-2 border-purple-200">
-                    <h4 className="font-medium text-black mb-2 flex items-center">
-                      <Star className="h-4 w-4 mr-2" />
+                  <div className="p-6 bg-gray-50 rounded-lg border-2 border-gray-200">
+                    <h4 className="font-bold text-black mb-3 flex items-center text-lg">
+                      <Star className="h-5 w-5 mr-3" />
                       Rate a Fashion Brand
                     </h4>
-                    <p className="text-sm text-black mb-3">Help others make informed sustainable choices</p>
-                    <div className="space-y-2">
-                      <Input 
-                        placeholder="Brand name" 
-                        className="border-black"
-                      />
-                      <Select>
-                        <SelectTrigger className="border-black">
-                          <SelectValue placeholder="Sustainability rating" />
-                        </SelectTrigger>
-                        <SelectContent>
-                          <SelectItem value="5">Excellent (5 stars)</SelectItem>
-                          <SelectItem value="4">Good (4 stars)</SelectItem>
-                          <SelectItem value="3">Average (3 stars)</SelectItem>
-                          <SelectItem value="2">Poor (2 stars)</SelectItem>
-                          <SelectItem value="1">Very Poor (1 star)</SelectItem>
-                        </SelectContent>
-                      </Select>
-                      <Button className="w-full bg-black text-white">
-                        Submit Rating
-                      </Button>
+                    <p className="text-sm text-black mb-4 leading-relaxed">Help others make informed sustainable choices</p>
+                    <div className="space-y-3">
+                      <div>
+                        <Label className="text-black font-medium mb-2 block">Brand Name</Label>
+                        <Input 
+                          placeholder="e.g., Patagonia, H&M, Zara" 
+                          className="border-black"
+                        />
+                      </div>
+                      <div>
+                        <Label className="text-black font-medium mb-2 block">Sustainability Rating</Label>
+                        <Select>
+                          <SelectTrigger className="border-black">
+                            <SelectValue placeholder="Rate sustainability practices" />
+                          </SelectTrigger>
+                          <SelectContent>
+                            <SelectItem value="5">Excellent (5 stars) - Leading sustainability</SelectItem>
+                            <SelectItem value="4">Good (4 stars) - Strong efforts</SelectItem>
+                            <SelectItem value="3">Average (3 stars) - Some initiatives</SelectItem>
+                            <SelectItem value="2">Poor (2 stars) - Limited efforts</SelectItem>
+                            <SelectItem value="1">Very Poor (1 star) - No visible efforts</SelectItem>
+                          </SelectContent>
+                        </Select>
+                      </div>
+                      <div className="flex gap-3">
+                        <Button className="flex-1 bg-black text-white">
+                          <Star className="h-4 w-4 mr-2" />
+                          Submit Rating
+                        </Button>
+                        <Button variant="outline" className="border-black text-black">
+                          <Search className="h-4 w-4 mr-2" />
+                          Find Brand
+                        </Button>
+                      </div>
                     </div>
                   </div>
                 </CardContent>
@@ -794,45 +896,60 @@ export default function SocialImpactFashion() {
                   </CardTitle>
                   <p className="text-sm text-black">Join worldwide movements for fashion change</p>
                 </CardHeader>
-                <CardContent className="space-y-4">
+                <CardContent className="space-y-6">
                   {activeCampaigns.map((campaign) => (
-                    <div key={campaign.id} className="p-4 border-2 border-gray-200 rounded-lg hover:border-black transition-colors">
-                      <div className="flex items-start justify-between mb-2">
-                        <h4 className="font-medium text-black">{campaign.title}</h4>
-                        <Badge className={`${
-                          campaign.difficulty === 'Easy' ? 'bg-green-100 text-green-700' :
-                          campaign.difficulty === 'Medium' ? 'bg-yellow-100 text-yellow-700' :
-                          'bg-red-100 text-red-700'
-                        }`}>
+                    <div key={campaign.id} className="p-6 border-2 border-gray-200 rounded-lg">
+                      <div className="flex items-start justify-between mb-4">
+                        <h4 className="font-bold text-black text-lg">{campaign.title}</h4>
+                        <Badge className="bg-gray-100 text-black">
                           +{campaign.reward} XP
                         </Badge>
                       </div>
-                      <p className="text-sm text-black mb-2">{campaign.organizer}</p>
-                      <p className="text-sm text-black mb-3">{campaign.goal}</p>
+                      <p className="text-sm font-medium text-black mb-2">Organized by {campaign.organizer}</p>
+                      <p className="text-sm text-black mb-4 leading-relaxed">{campaign.goal}</p>
                       
-                      <div className="space-y-2 mb-3">
+                      <div className="space-y-3 mb-4">
                         <div className="flex items-center justify-between text-sm">
-                          <span className="text-black">Progress</span>
-                          <span className="font-medium text-black">{campaign.progress}%</span>
+                          <span className="text-black font-medium">Campaign Progress</span>
+                          <span className="font-bold text-black">{campaign.progress}%</span>
                         </div>
-                        <Progress value={campaign.progress} className="h-2" />
+                        <Progress value={campaign.progress} className="h-3" />
+                        <div className="text-xs text-gray-600">Target reached: {campaign.progress}% of goal</div>
                       </div>
 
-                      <div className="text-sm text-black mb-3">
-                        <div className="flex items-center mb-1">
-                          <Calendar className="h-3 w-3 mr-1" />
-                          {new Date(campaign.startDate).toLocaleDateString()} - {new Date(campaign.endDate).toLocaleDateString()}
+                      <div className="bg-gray-50 p-4 rounded-lg mb-4">
+                        <div className="grid grid-cols-2 gap-4 text-sm">
+                          <div className="flex items-center">
+                            <Calendar className="h-4 w-4 mr-2 text-black" />
+                            <div>
+                              <div className="font-medium text-black">Duration</div>
+                              <div className="text-gray-600">{new Date(campaign.startDate).toLocaleDateString()} - {new Date(campaign.endDate).toLocaleDateString()}</div>
+                            </div>
+                          </div>
+                          <div className="flex items-center">
+                            <Users className="h-4 w-4 mr-2 text-black" />
+                            <div>
+                              <div className="font-medium text-black">Participants</div>
+                              <div className="text-gray-600">{campaign.participants} joined</div>
+                            </div>
+                          </div>
                         </div>
-                        <div className="flex items-center mb-1">
-                          <Users className="h-3 w-3 mr-1" />
-                          {campaign.participants} participants
+                        <div className="mt-3 pt-3 border-t border-gray-200">
+                          <div className="font-medium text-black mb-1">Campaign Hashtag</div>
+                          <div className="text-black bg-white px-3 py-1 rounded border inline-block">{campaign.hashtag}</div>
                         </div>
-                        <div className="font-medium text-blue-600">{campaign.hashtag}</div>
                       </div>
 
-                      <Button size="sm" className="w-full bg-black text-white">
-                        Join Campaign
-                      </Button>
+                      <div className="flex gap-3">
+                        <Button className="flex-1 bg-black text-white">
+                          <Users className="h-4 w-4 mr-2" />
+                          Join Campaign
+                        </Button>
+                        <Button variant="outline" className="border-black text-black">
+                          <Share2 className="h-4 w-4 mr-2" />
+                          Share
+                        </Button>
+                      </div>
                     </div>
                   ))}
                 </CardContent>
