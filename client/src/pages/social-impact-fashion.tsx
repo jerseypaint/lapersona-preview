@@ -81,8 +81,10 @@ export default function SocialImpactFashion() {
   const [campaignGeneratorOpen, setCampaignGeneratorOpen] = useState(false);
   const [campaignPreviewOpen, setCampaignPreviewOpen] = useState(false);
   const [acceptChallengeOpen, setAcceptChallengeOpen] = useState(false);
+  const [joinCampaignOpen, setJoinCampaignOpen] = useState(false);
   const [donationAmount, setDonationAmount] = useState("");
   const [selectedChallenge, setSelectedChallenge] = useState<any>(null);
+  const [selectedCampaign, setSelectedCampaign] = useState<any>(null);
   const [selectedCauseDetails, setSelectedCauseDetails] = useState<any>(null);
   const [campaignForm, setCampaignForm] = useState({
     type: "",
@@ -105,6 +107,17 @@ export default function SocialImpactFashion() {
     shareProgress: false,
     notifications: true,
     publicProfile: false
+  });
+  const [campaignJoinForm, setCampaignJoinForm] = useState({
+    participationLevel: "",
+    skills: "",
+    availability: "",
+    motivation: "",
+    teamPreference: "",
+    communicationStyle: "",
+    shareUpdates: true,
+    mentorshipInterest: false,
+    leadershipRole: false
   });
   const [joinCauseForm, setJoinCauseForm] = useState({
     participationLevel: "",
@@ -411,6 +424,35 @@ export default function SocialImpactFashion() {
     });
     setAcceptChallengeOpen(false);
     setSelectedChallenge(null);
+  };
+
+  const joinCampaign = (campaign: any) => {
+    setSelectedCampaign(campaign);
+    setJoinCampaignOpen(true);
+  };
+
+  const handleJoinCampaign = () => {
+    if (!selectedCampaign) return;
+
+    // Reset campaign form
+    setCampaignJoinForm({
+      participationLevel: "",
+      skills: "",
+      availability: "",
+      motivation: "",
+      teamPreference: "",
+      communicationStyle: "",
+      shareUpdates: true,
+      mentorshipInterest: false,
+      leadershipRole: false
+    });
+
+    toast({
+      title: "Campaign Joined!",
+      description: `Welcome to "${selectedCampaign.title}"! You'll receive updates and coordination details soon.`,
+    });
+    setJoinCampaignOpen(false);
+    setSelectedCampaign(null);
   };
 
   const joinCause = (cause: any) => {
@@ -1116,7 +1158,10 @@ export default function SocialImpactFashion() {
                       </div>
 
                       <div className="flex gap-3">
-                        <Button className="flex-1 bg-black text-white">
+                        <Button 
+                          className="flex-1 bg-black text-white"
+                          onClick={() => joinCampaign(campaign)}
+                        >
                           <Users className="h-4 w-4 mr-2" />
                           Join Campaign
                         </Button>
@@ -2311,6 +2356,304 @@ export default function SocialImpactFashion() {
                   <div className="p-3 bg-gray-50 rounded border">
                     <div className="font-bold text-black text-lg">4.8★</div>
                     <div className="text-gray-600">Avg Rating</div>
+                  </div>
+                </div>
+              </div>
+            )}
+          </DialogContent>
+        </Dialog>
+
+        {/* Join Campaign Modal */}
+        <Dialog open={joinCampaignOpen} onOpenChange={setJoinCampaignOpen}>
+          <DialogContent className="max-w-4xl max-h-[90vh] overflow-y-auto">
+            <DialogHeader>
+              <DialogTitle className="text-black text-2xl flex items-center">
+                <Users className="h-6 w-6 mr-3" />
+                Join Campaign: {selectedCampaign?.title}
+              </DialogTitle>
+            </DialogHeader>
+            {selectedCampaign && (
+              <div className="space-y-6">
+                {/* Campaign Overview */}
+                <div className="p-6 bg-gray-50 rounded-lg border-2 border-gray-200">
+                  <h3 className="font-bold text-black text-lg mb-3">{selectedCampaign.title}</h3>
+                  <p className="text-sm font-medium text-black mb-2">Organized by {selectedCampaign.organizer}</p>
+                  <p className="text-black mb-4 leading-relaxed">{selectedCampaign.goal}</p>
+                  
+                  <div className="grid grid-cols-2 md:grid-cols-4 gap-4 text-sm">
+                    <div className="bg-white p-3 rounded border">
+                      <div className="font-medium text-black">Progress</div>
+                      <div className="text-black font-bold">{selectedCampaign.progress}%</div>
+                      <div className="text-xs text-gray-600">of target reached</div>
+                    </div>
+                    <div className="bg-white p-3 rounded border">
+                      <div className="font-medium text-black">Participants</div>
+                      <div className="text-black font-bold">{selectedCampaign.participants.toLocaleString()}</div>
+                      <div className="text-xs text-gray-600">currently joined</div>
+                    </div>
+                    <div className="bg-white p-3 rounded border">
+                      <div className="font-medium text-black">Reward</div>
+                      <div className="text-black font-bold">+{selectedCampaign.reward} XP</div>
+                      <div className="text-xs text-gray-600">for participation</div>
+                    </div>
+                    <div className="bg-white p-3 rounded border">
+                      <div className="font-medium text-black">Duration</div>
+                      <div className="text-gray-600 text-xs">
+                        {new Date(selectedCampaign.startDate).toLocaleDateString()} - {new Date(selectedCampaign.endDate).toLocaleDateString()}
+                      </div>
+                    </div>
+                  </div>
+
+                  <div className="mt-4 p-3 bg-blue-50 rounded border">
+                    <div className="font-medium text-black mb-1">Campaign Hashtag</div>
+                    <div className="text-black bg-white px-3 py-1 rounded border inline-block">{selectedCampaign.hashtag}</div>
+                  </div>
+                </div>
+
+                {/* Participation Form */}
+                <div className="space-y-6">
+                  <h4 className="text-lg font-bold text-black">Customize Your Participation</h4>
+                  
+                  {/* Participation Level */}
+                  <div className="space-y-3">
+                    <Label className="text-black font-bold text-lg">Participation Level</Label>
+                    <Select value={campaignJoinForm.participationLevel} onValueChange={(value) => setCampaignJoinForm({...campaignJoinForm, participationLevel: value})}>
+                      <SelectTrigger className="border-black">
+                        <SelectValue placeholder="Choose your commitment level" />
+                      </SelectTrigger>
+                      <SelectContent>
+                        <SelectItem value="supporter">Supporter - Share and advocate</SelectItem>
+                        <SelectItem value="contributor">Contributor - Active content creation</SelectItem>
+                        <SelectItem value="organizer">Local Organizer - Lead initiatives</SelectItem>
+                        <SelectItem value="coordinator">Regional Coordinator - Manage teams</SelectItem>
+                        <SelectItem value="ambassador">Campaign Ambassador - Full commitment</SelectItem>
+                      </SelectContent>
+                    </Select>
+                    <p className="text-xs text-gray-600">This determines your role and responsibilities in the campaign</p>
+                  </div>
+
+                  {/* Skills & Expertise */}
+                  <div className="space-y-3">
+                    <Label className="text-black font-bold text-lg">Skills You Can Contribute</Label>
+                    <Textarea 
+                      placeholder="Share your relevant skills, experience, or expertise that could help the campaign..."
+                      className="border-black h-20"
+                      value={campaignJoinForm.skills}
+                      onChange={(e) => setCampaignJoinForm({...campaignJoinForm, skills: e.target.value})}
+                    />
+                    <p className="text-xs text-gray-600">Examples: Social media expertise, design skills, community organizing, writing, etc.</p>
+                  </div>
+
+                  {/* Availability */}
+                  <div className="space-y-3">
+                    <Label className="text-black font-bold text-lg">Time Availability</Label>
+                    <Select value={campaignJoinForm.availability} onValueChange={(value) => setCampaignJoinForm({...campaignJoinForm, availability: value})}>
+                      <SelectTrigger className="border-black">
+                        <SelectValue placeholder="Select your availability" />
+                      </SelectTrigger>
+                      <SelectContent>
+                        <SelectItem value="minimal">1-2 hours per week - Minimal involvement</SelectItem>
+                        <SelectItem value="moderate">3-5 hours per week - Regular participation</SelectItem>
+                        <SelectItem value="significant">6-10 hours per week - Active contributor</SelectItem>
+                        <SelectItem value="extensive">10+ hours per week - Heavy involvement</SelectItem>
+                        <SelectItem value="flexible">Flexible schedule - Event-based participation</SelectItem>
+                      </SelectContent>
+                    </Select>
+                  </div>
+
+                  {/* Personal Motivation */}
+                  <div className="space-y-3">
+                    <Label className="text-black font-bold text-lg">Why This Campaign Matters to You</Label>
+                    <Textarea 
+                      placeholder="Share your personal connection to this cause and what motivates you to join..."
+                      className="border-black h-24"
+                      value={campaignJoinForm.motivation}
+                      onChange={(e) => setCampaignJoinForm({...campaignJoinForm, motivation: e.target.value})}
+                    />
+                  </div>
+
+                  {/* Team Preferences */}
+                  <div className="space-y-3">
+                    <Label className="text-black font-bold text-lg">Team Collaboration Preference</Label>
+                    <Select value={campaignJoinForm.teamPreference} onValueChange={(value) => setCampaignJoinForm({...campaignJoinForm, teamPreference: value})}>
+                      <SelectTrigger className="border-black">
+                        <SelectValue placeholder="Choose your work style" />
+                      </SelectTrigger>
+                      <SelectContent>
+                        <SelectItem value="independent">Independent Worker - Self-directed tasks</SelectItem>
+                        <SelectItem value="small-team">Small Team - 3-5 people collaborations</SelectItem>
+                        <SelectItem value="large-team">Large Team - Community-wide projects</SelectItem>
+                        <SelectItem value="mentorship">Mentorship - Guide newcomers</SelectItem>
+                        <SelectItem value="hybrid">Hybrid - Mix of independent and team work</SelectItem>
+                      </SelectContent>
+                    </Select>
+                  </div>
+
+                  {/* Communication Style */}
+                  <div className="space-y-3">
+                    <Label className="text-black font-bold text-lg">Preferred Communication</Label>
+                    <Select value={campaignJoinForm.communicationStyle} onValueChange={(value) => setCampaignJoinForm({...campaignJoinForm, communicationStyle: value})}>
+                      <SelectTrigger className="border-black">
+                        <SelectValue placeholder="Select communication preference" />
+                      </SelectTrigger>
+                      <SelectContent>
+                        <SelectItem value="email">Email Updates - Weekly summaries</SelectItem>
+                        <SelectItem value="discord">Discord - Real-time chat community</SelectItem>
+                        <SelectItem value="slack">Slack - Professional team communication</SelectItem>
+                        <SelectItem value="whatsapp">WhatsApp - Mobile group updates</SelectItem>
+                        <SelectItem value="mixed">Mixed Channels - All communication types</SelectItem>
+                      </SelectContent>
+                    </Select>
+                  </div>
+
+                  {/* Participation Settings */}
+                  <div className="space-y-4">
+                    <Label className="text-black font-bold text-lg">Participation Settings</Label>
+                    
+                    <div className="space-y-4">
+                      <div className="flex items-center justify-between p-4 border border-gray-200 rounded-lg">
+                        <div>
+                          <div className="font-medium text-black">Share Campaign Updates</div>
+                          <div className="text-sm text-gray-600">Let others see your campaign contributions</div>
+                        </div>
+                        <input
+                          type="checkbox"
+                          checked={campaignJoinForm.shareUpdates}
+                          onChange={(e) => setCampaignJoinForm({...campaignJoinForm, shareUpdates: e.target.checked})}
+                          className="h-4 w-4"
+                        />
+                      </div>
+
+                      <div className="flex items-center justify-between p-4 border border-gray-200 rounded-lg">
+                        <div>
+                          <div className="font-medium text-black">Mentorship Interest</div>
+                          <div className="text-sm text-gray-600">Help guide new campaign participants</div>
+                        </div>
+                        <input
+                          type="checkbox"
+                          checked={campaignJoinForm.mentorshipInterest}
+                          onChange={(e) => setCampaignJoinForm({...campaignJoinForm, mentorshipInterest: e.target.checked})}
+                          className="h-4 w-4"
+                        />
+                      </div>
+
+                      <div className="flex items-center justify-between p-4 border border-gray-200 rounded-lg">
+                        <div>
+                          <div className="font-medium text-black">Leadership Role Interest</div>
+                          <div className="text-sm text-gray-600">Open to taking on leadership responsibilities</div>
+                        </div>
+                        <input
+                          type="checkbox"
+                          checked={campaignJoinForm.leadershipRole}
+                          onChange={(e) => setCampaignJoinForm({...campaignJoinForm, leadershipRole: e.target.checked})}
+                          className="h-4 w-4"
+                        />
+                      </div>
+                    </div>
+                  </div>
+
+                  {/* Campaign Benefits */}
+                  <div className="p-6 bg-green-50 rounded-lg border border-green-200">
+                    <h4 className="font-bold text-black mb-3 flex items-center">
+                      <Trophy className="h-5 w-5 mr-2" />
+                      What You'll Gain from This Campaign
+                    </h4>
+                    <div className="grid grid-cols-1 md:grid-cols-2 gap-4 text-sm">
+                      <div>
+                        <div className="font-medium text-black mb-1">Skills & Experience</div>
+                        <ul className="text-gray-700 space-y-1">
+                          <li>• Campaign strategy and planning</li>
+                          <li>• Social media advocacy techniques</li>
+                          <li>• Community organizing skills</li>
+                          <li>• Impact measurement methods</li>
+                        </ul>
+                      </div>
+                      <div>
+                        <div className="font-medium text-black mb-1">Network & Recognition</div>
+                        <ul className="text-gray-700 space-y-1">
+                          <li>• Connect with like-minded activists</li>
+                          <li>• Digital badges and certificates</li>
+                          <li>• Leadership development opportunities</li>
+                          <li>• Portfolio of social impact work</li>
+                        </ul>
+                      </div>
+                    </div>
+                  </div>
+
+                  {/* Campaign Guidelines */}
+                  <div className="p-6 bg-blue-50 rounded-lg border border-blue-200">
+                    <h4 className="font-bold text-black mb-3 flex items-center">
+                      <Info className="h-5 w-5 mr-2" />
+                      Campaign Participation Guidelines
+                    </h4>
+                    <ul className="text-sm text-black space-y-2">
+                      <li>• Commit to respectful and constructive engagement</li>
+                      <li>• Use official campaign materials and hashtags</li>
+                      <li>• Share authentic stories and experiences</li>
+                      <li>• Support fellow participants and organizers</li>
+                      <li>• Track and report your contributions when possible</li>
+                      <li>• Stay updated with campaign communications</li>
+                    </ul>
+                  </div>
+
+                  {/* Expected Impact */}
+                  <div className="p-6 bg-purple-50 rounded-lg border border-purple-200">
+                    <h4 className="font-bold text-black mb-3 flex items-center">
+                      <Target className="h-5 w-5 mr-2" />
+                      Expected Campaign Impact
+                    </h4>
+                    <div className="grid grid-cols-1 md:grid-cols-3 gap-4 text-sm">
+                      <div className="text-center">
+                        <div className="text-2xl font-bold text-purple-600 mb-1">500K+</div>
+                        <div className="text-black">People Reached</div>
+                      </div>
+                      <div className="text-center">
+                        <div className="text-2xl font-bold text-purple-600 mb-1">15</div>
+                        <div className="text-black">Media Outlets</div>
+                      </div>
+                      <div className="text-center">
+                        <div className="text-2xl font-bold text-purple-600 mb-1">$2M+</div>
+                        <div className="text-black">Impact Value</div>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+
+                {/* Action Buttons */}
+                <div className="flex gap-4 pt-4 border-t border-gray-200">
+                  <Button 
+                    className="flex-1 bg-black text-white"
+                    onClick={handleJoinCampaign}
+                  >
+                    <Users className="h-4 w-4 mr-2" />
+                    Join Campaign & Start Contributing
+                  </Button>
+                  <Button 
+                    variant="outline" 
+                    className="border-black text-black"
+                    onClick={() => setJoinCampaignOpen(false)}
+                  >
+                    Cancel
+                  </Button>
+                </div>
+
+                {/* Campaign Quick Stats */}
+                <div className="grid grid-cols-4 gap-4 text-center text-sm">
+                  <div className="p-3 bg-gray-50 rounded border">
+                    <div className="font-bold text-black text-lg">{selectedCampaign.participants.toLocaleString()}</div>
+                    <div className="text-gray-600">Total Joined</div>
+                  </div>
+                  <div className="p-3 bg-gray-50 rounded border">
+                    <div className="font-bold text-black text-lg">4.9★</div>
+                    <div className="text-gray-600">Campaign Rating</div>
+                  </div>
+                  <div className="p-3 bg-gray-50 rounded border">
+                    <div className="font-bold text-black text-lg">{selectedCampaign.progress}%</div>
+                    <div className="text-gray-600">Goal Progress</div>
+                  </div>
+                  <div className="p-3 bg-gray-50 rounded border">
+                    <div className="font-bold text-black text-lg">+{selectedCampaign.reward}</div>
+                    <div className="text-gray-600">XP Reward</div>
                   </div>
                 </div>
               </div>
