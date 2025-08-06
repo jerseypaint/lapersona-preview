@@ -713,7 +713,7 @@ export default function INeedIt() {
             <div className="flex items-center justify-between">
               <div className="flex items-center space-x-6">
                 <div className="text-center">
-                  <div className="text-2xl font-bold">£4.1B</div>
+                  <div className="text-2xl font-bold">$5.1B</div>
                   <div className="text-sm opacity-90">Annual Sales</div>
                 </div>
                 <div className="text-center">
@@ -762,7 +762,7 @@ export default function INeedIt() {
                 <div className="flex items-center space-x-6 text-sm">
                   <span className="flex items-center gap-2 bg-green-600/20 px-3 py-1 rounded-full">
                     <DollarSign className="w-4 h-4" />
-                    £847K earned today
+                    $1.06M earned today
                   </span>
                   <span className="flex items-center gap-2 bg-blue-600/20 px-3 py-1 rounded-full">
                     <Users className="w-4 h-4" />
@@ -974,7 +974,7 @@ export default function INeedIt() {
                             <div className="flex items-center justify-between text-xs">
                               <div>
                                 <span className="text-green-700 font-medium">Creator Earnings:</span>
-                                <span className="text-green-800 font-bold ml-1">£{Math.floor(outfit.totalValue * 0.16)}</span>
+                                <span className="text-green-800 font-bold ml-1">${Math.floor(outfit.totalValue * 0.16)}</span>
                               </div>
                               <Badge className="bg-green-500 text-white px-1 py-0.5 text-xs">
                                 {Math.floor(Math.random() * 13 + 7)}-16% commission
@@ -1129,44 +1129,69 @@ export default function INeedIt() {
               </button>
             </div>
             
-            <div className="space-y-3">
-              <div className="flex items-center space-x-3 text-sm">
-                <div className="w-8 h-8 bg-gradient-to-r from-green-400 to-emerald-500 rounded-full flex items-center justify-center">
-                  <span className="text-white text-xs font-medium">KK</span>
+            <div className="space-y-4">
+              <div className="flex items-center justify-between p-3 bg-gray-50 border border-gray-200">
+                <div className="flex items-center space-x-3">
+                  <div className="w-10 h-10 bg-black flex items-center justify-center">
+                    <span className="text-white text-xs font-medium">KK</span>
+                  </div>
+                  <div className="flex-1">
+                    <p className="text-black font-medium text-sm">@kimkardashian</p>
+                    <p className="text-gray-600 text-xs">3 minutes ago</p>
+                  </div>
                 </div>
-                <div className="flex-1">
-                  <p className="text-black font-medium">@kimkardashian earned £2,847</p>
-                  <p className="text-gray-500 text-xs">3 minutes ago • 16% commission</p>
-                </div>
-              </div>
-              
-              <div className="flex items-center space-x-3 text-sm">
-                <div className="w-8 h-8 bg-gradient-to-r from-blue-400 to-cyan-500 rounded-full flex items-center justify-center">
-                  <span className="text-white text-xs font-medium">KJ</span>
-                </div>
-                <div className="flex-1">
-                  <p className="text-black font-medium">@kyliejenner earned £1,423</p>
-                  <p className="text-gray-500 text-xs">1 minute ago • 18% commission</p>
+                <div className="text-right">
+                  <p className="text-black font-black text-lg">$3,547</p>
+                  <p className="text-gray-500 text-xs">16% commission</p>
                 </div>
               </div>
               
-              <div className="flex items-center space-x-3 text-sm">
-                <div className="w-8 h-8 bg-gradient-to-r from-purple-400 to-pink-500 rounded-full flex items-center justify-center">
-                  <span className="text-white text-xs font-medium">AG</span>
+              <div className="flex items-center justify-between p-3 bg-gray-50 border border-gray-200">
+                <div className="flex items-center space-x-3">
+                  <div className="w-10 h-10 bg-black flex items-center justify-center">
+                    <span className="text-white text-xs font-medium">KJ</span>
+                  </div>
+                  <div className="flex-1">
+                    <p className="text-black font-medium text-sm">@kyliejenner</p>
+                    <p className="text-gray-600 text-xs">1 minute ago</p>
+                  </div>
                 </div>
-                <div className="flex-1">
-                  <p className="text-black font-medium">@arianagrande earned £892</p>
-                  <p className="text-gray-500 text-xs">5 minutes ago • 14% commission</p>
+                <div className="text-right">
+                  <p className="text-black font-black text-lg">$1,773</p>
+                  <p className="text-gray-500 text-xs">18% commission</p>
+                </div>
+              </div>
+              
+              <div className="flex items-center justify-between p-3 bg-gray-50 border border-gray-200">
+                <div className="flex items-center space-x-3">
+                  <div className="w-10 h-10 bg-black flex items-center justify-center">
+                    <span className="text-white text-xs font-medium">AG</span>
+                  </div>
+                  <div className="flex-1">
+                    <p className="text-black font-medium text-sm">@arianagrande</p>
+                    <p className="text-gray-600 text-xs">5 minutes ago</p>
+                  </div>
+                </div>
+                <div className="text-right">
+                  <p className="text-black font-black text-lg">$1,112</p>
+                  <p className="text-gray-500 text-xs">14% commission</p>
                 </div>
               </div>
             </div>
             
-            <div className="pt-3 border-t border-gray-200">
-              <div className="flex items-center justify-between text-xs text-gray-500">
-                <span>£847K earned today</span>
-                <div className="flex items-center space-x-1">
+            <div className="pt-4 border-t border-gray-200">
+              <div className="flex items-center justify-between mb-3">
+                <div className="text-center">
+                  <div className="text-lg font-black text-black">$1.06M</div>
+                  <div className="text-xs text-gray-500">Earned Today</div>
+                </div>
+                <div className="text-center">
+                  <div className="text-lg font-black text-black">2,847</div>
+                  <div className="text-xs text-gray-500">Active Creators</div>
+                </div>
+                <div className="flex items-center space-x-2">
                   <div className="w-2 h-2 bg-green-500 rounded-full animate-pulse"></div>
-                  <span>Live Tracking</span>
+                  <span className="text-xs text-gray-500">Live Tracking</span>
                 </div>
               </div>
               <div className="mt-2">
@@ -2738,7 +2763,7 @@ export default function INeedIt() {
                             <div className="text-sm text-gray-600">Active Creators</div>
                           </div>
                           <div className="text-center p-4 bg-gray-50 border border-gray-200">
-                            <div className="text-2xl font-bold text-black">£847K</div>
+                            <div className="text-2xl font-bold text-black">$1.06M</div>
                             <div className="text-sm text-gray-600">Daily Earnings</div>
                           </div>
                           <div className="text-center p-4 bg-gray-50 border border-gray-200">
@@ -2848,19 +2873,19 @@ export default function INeedIt() {
                           <h4 className="font-medium text-black mb-3">Top Performer Bonuses</h4>
                           <div className="grid grid-cols-4 gap-4 text-center">
                             <div className="bg-green-50 p-3 border border-green-200">
-                              <div className="text-lg font-medium text-black">£10K</div>
+                              <div className="text-lg font-medium text-black">$12.5K</div>
                               <div className="text-xs text-gray-600">Monthly Top Seller</div>
                             </div>
                             <div className="bg-blue-50 p-3 border border-blue-200">
-                              <div className="text-lg font-medium text-black">£5K</div>
+                              <div className="text-lg font-medium text-black">$6.2K</div>
                               <div className="text-xs text-gray-600">Most Viral Content</div>
                             </div>
                             <div className="bg-purple-50 p-3 border border-purple-200">
-                              <div className="text-lg font-medium text-black">£3K</div>
+                              <div className="text-lg font-medium text-black">$3.7K</div>
                               <div className="text-xs text-gray-600">Best Engagement</div>
                             </div>
                             <div className="bg-orange-50 p-3 border border-orange-200">
-                              <div className="text-lg font-medium text-black">£2K</div>
+                              <div className="text-lg font-medium text-black">$2.5K</div>
                               <div className="text-xs text-gray-600">Innovation Award</div>
                             </div>
                           </div>
@@ -3027,21 +3052,21 @@ export default function INeedIt() {
                             {
                               name: '@fashionista_emma',
                               followers: '247K',
-                              earnings: '£24K/month',
+                              earnings: '$30K/month',
                               specialty: 'Luxury Handbags',
                               story: 'Went from part-time blogger to full-time luxury influencer in 8 months. Emma\'s handbag reviews generate consistent 18% commission rates.'
                             },
                             {
                               name: '@style_maven_alex',
                               followers: '184K',
-                              earnings: '£18K/month',
+                              earnings: '$22.5K/month',
                               specialty: 'Sustainable Fashion',
                               story: 'Built a sustainable fashion empire focusing on ethical brands. Alex\'s authentic approach drives 94% audience trust and repeat purchases.'
                             },
                             {
                               name: '@luxury_lifestyle_maya',
                               followers: '892K',
-                              earnings: '£67K/month',
+                              earnings: '$83.7K/month',
                               specialty: 'Celebrity Style Recreation',
                               story: 'Specializes in recreating celebrity outfits at various price points. Maya\'s content reaches millions and drives premium brand partnerships.'
                             }
@@ -3314,7 +3339,7 @@ export default function INeedIt() {
                             <div className="text-sm text-gray-600">Verified Creators</div>
                           </div>
                           <div className="text-center p-4 bg-gray-50 border border-gray-200">
-                            <div className="text-2xl font-bold text-black">£2.4B</div>
+                            <div className="text-2xl font-bold text-black">$3.0B</div>
                             <div className="text-sm text-gray-600">Generated Sales</div>
                           </div>
                           <div className="text-center p-4 bg-gray-50 border border-gray-200">
@@ -3439,7 +3464,7 @@ export default function INeedIt() {
                           <div className="grid grid-cols-3 gap-4">
                             <div className="text-center p-4 bg-gray-50 border border-gray-200">
                               <h5 className="font-medium text-black mb-2">Starter</h5>
-                              <div className="text-lg font-bold text-black mb-2">£5K/month</div>
+                              <div className="text-lg font-bold text-black mb-2">$6.2K/month</div>
                               <ul className="text-xs text-gray-600 space-y-1">
                                 <li>• Up to 10 creators</li>
                                 <li>• Basic analytics</li>
@@ -3448,7 +3473,7 @@ export default function INeedIt() {
                             </div>
                             <div className="text-center p-4 bg-blue-50 border border-blue-200">
                               <h5 className="font-medium text-black mb-2">Professional</h5>
-                              <div className="text-lg font-bold text-black mb-2">£15K/month</div>
+                              <div className="text-lg font-bold text-black mb-2">$18.7K/month</div>
                               <ul className="text-xs text-gray-600 space-y-1">
                                 <li>• Up to 50 creators</li>
                                 <li>• Advanced analytics</li>
@@ -3479,11 +3504,11 @@ export default function INeedIt() {
                             <h4 className="font-medium text-black mb-3">Creator Categories</h4>
                             <div className="grid grid-cols-3 gap-4">
                               {[
-                                { category: 'Nano Creators', range: '1K-10K', count: '1,247', rate: '£50-200' },
-                                { category: 'Micro Creators', range: '10K-100K', count: '847', rate: '£200-1K' },
-                                { category: 'Macro Creators', range: '100K-1M', count: '247', rate: '£1K-10K' },
-                                { category: 'Mega Creators', range: '1M+', count: '47', rate: '£10K+' },
-                                { category: 'Celebrity Tier', range: '5M+', count: '12', rate: '£50K+' },
+                                { category: 'Nano Creators', range: '1K-10K', count: '1,247', rate: '$62-250' },
+                                { category: 'Micro Creators', range: '10K-100K', count: '847', rate: '$250-1.2K' },
+                                { category: 'Macro Creators', range: '100K-1M', count: '247', rate: '$1.2K-12.5K' },
+                                { category: 'Mega Creators', range: '1M+', count: '47', rate: '$12.5K+' },
+                                { category: 'Celebrity Tier', range: '5M+', count: '12', rate: '$62.5K+' },
                                 { category: 'Fashion Icons', range: 'Variable', count: '8', rate: 'Custom' }
                               ].map((tier, index) => (
                                 <div key={index} className="bg-gray-50 p-3 border border-gray-200 text-center">
@@ -3605,7 +3630,7 @@ export default function INeedIt() {
                             <div className="text-xs text-green-600 mt-1">+24.3% YoY growth</div>
                           </div>
                           <div className="text-center p-4 bg-gray-50 border border-gray-200">
-                            <div className="text-2xl font-bold text-black">£2.4B</div>
+                            <div className="text-2xl font-bold text-black">$3.0B</div>
                             <div className="text-sm text-gray-600">Total Sales Generated</div>
                             <div className="text-xs text-green-600 mt-1">+47% growth</div>
                           </div>
@@ -3619,7 +3644,7 @@ export default function INeedIt() {
                               { metric: 'Engagement Rate', value: '8.4%', change: '+12%' },
                               { metric: 'Click-Through Rate', value: '4.7%', change: '+24%' },
                               { metric: 'Conversion Rate', value: '2.8%', change: '+31%' },
-                              { metric: 'Cost Per Acquisition', value: '£24', change: '-15%' }
+                              { metric: 'Cost Per Acquisition', value: '$30', change: '-15%' }
                             ].map((metric, index) => (
                               <div key={index} className="flex items-center justify-between p-3 bg-gray-50 border border-gray-200">
                                 <span className="font-medium text-black">{metric.metric}</span>
@@ -4965,12 +4990,12 @@ export default function INeedIt() {
                         
                         <div className="grid grid-cols-4 gap-4 mb-6">
                           <div className="bg-green-50 border border-green-200 p-4 text-center">
-                            <div className="text-2xl font-black text-green-600">£2,847</div>
+                            <div className="text-2xl font-black text-green-600">$3,547</div>
                             <div className="text-sm text-gray-600">Today's Earnings</div>
                             <div className="text-xs text-green-600 mt-1">+18% vs yesterday</div>
                           </div>
                           <div className="bg-blue-50 border border-blue-200 p-4 text-center">
-                            <div className="text-2xl font-black text-blue-600">£14,392</div>
+                            <div className="text-2xl font-black text-blue-600">$17,940</div>
                             <div className="text-sm text-gray-600">This Month</div>
                             <div className="text-xs text-blue-600 mt-1">+47% vs last month</div>
                           </div>
