@@ -167,6 +167,7 @@ export default function WatchParties() {
   const [showPartyModal, setShowPartyModal] = useState(false);
   const [showAnalyticsModal, setShowAnalyticsModal] = useState(false);
   const [showLoadMoreModal, setShowLoadMoreModal] = useState(false);
+  const [showAdvancedFiltersModal, setShowAdvancedFiltersModal] = useState(false);
   const [selectedParty, setSelectedParty] = useState<WatchParty | null>(null);
   const [loadMoreCategory, setLoadMoreCategory] = useState<string>('');
   const [isFullscreen, setIsFullscreen] = useState(false);
@@ -1472,7 +1473,12 @@ export default function WatchParties() {
                   </SelectContent>
                 </Select>
 
-                <Button variant="outline" size="sm" className="border-black text-black">
+                <Button 
+                  variant="outline" 
+                  size="sm" 
+                  className="border-black text-black"
+                  onClick={() => setShowAdvancedFiltersModal(true)}
+                >
                   <Filter className="h-4 w-4" />
                 </Button>
               </div>
