@@ -91,6 +91,11 @@ export default function LiveFashionShows() {
   const [focusMode, setFocusMode] = useState("auto");
   const [cameraAngle, setCameraAngle] = useState("front");
   const [detailTracker, setDetailTracker] = useState("garment");
+  const [liveStreamModalOpen, setLiveStreamModalOpen] = useState(false);
+  const [streamQuality, setStreamQuality] = useState("1080p");
+  const [audioTrack, setAudioTrack] = useState("english");
+  const [chatEnabled, setChatEnabled] = useState(true);
+  const [notificationsEnabled, setNotificationsEnabled] = useState(true);
   const { toast } = useToast();
   
   // Chat messages simulation
@@ -306,6 +311,18 @@ export default function LiveFashionShows() {
       description: `Now viewing detailed shots with ${zoomLevel[0]}% zoom and ${focusMode} focus`,
     });
     setCloseUpModalOpen(false);
+  };
+
+  const handleLiveStreamClick = () => {
+    setLiveStreamModalOpen(true);
+  };
+
+  const optimizeLiveStream = () => {
+    toast({
+      title: "Live Stream Optimized!",
+      description: `Streaming in ${streamQuality} with ${audioTrack} audio track. Experience enhanced!`,
+    });
+    setLiveStreamModalOpen(false);
   };
 
   return (
@@ -537,7 +554,10 @@ export default function LiveFashionShows() {
                 {/* Enhanced Live Indicator */}
                 {currentShow?.status === "live" && (
                   <div className="absolute top-4 left-4">
-                    <Badge className="bg-gradient-to-r from-red-600 to-red-500 text-white animate-pulse px-4 py-2 text-sm">
+                    <Badge 
+                      className="bg-gradient-to-r from-red-600 to-red-500 text-white animate-pulse px-4 py-2 text-sm cursor-pointer hover:from-red-700 hover:to-red-600 transition-colors"
+                      onClick={handleLiveStreamClick}
+                    >
                       <div className="w-3 h-3 bg-white rounded-full mr-2 animate-ping"></div>
                       🔴 LIVE
                     </Badge>
@@ -1074,6 +1094,391 @@ export default function LiveFashionShows() {
             </CardContent>
           </Card>
         </div>
+
+        {/* Live Stream Control Modal */}
+        <Dialog open={liveStreamModalOpen} onOpenChange={setLiveStreamModalOpen}>
+          <DialogContent className="max-w-6xl max-h-[95vh] overflow-y-auto">
+            <DialogHeader>
+              <DialogTitle className="text-black text-2xl flex items-center">
+                <div className="w-4 h-4 bg-red-500 rounded-full mr-3 animate-pulse"></div>
+                Live Fashion Show Control Center
+              </DialogTitle>
+            </DialogHeader>
+            
+            <div className="space-y-6">
+              {/* Live Stream Preview */}
+              <div className="relative bg-black rounded-lg overflow-hidden">
+                <div className="aspect-video bg-gradient-to-br from-gray-900 to-black flex items-center justify-center">
+                  <div className="text-center text-white">
+                    <div className="w-32 h-32 bg-gradient-to-br from-red-600 to-red-700 rounded-full flex items-center justify-center mx-auto mb-4 border-4 border-red-500 animate-pulse">
+                      <div className="text-4xl">🔴</div>
+                    </div>
+                    <h3 className="text-2xl font-bold mb-2">LIVE: {currentShow?.title}</h3>
+                    <p className="text-gray-300 mb-4">Ultra HD Fashion Show Streaming</p>
+                    <div className="text-sm text-gray-400">
+                      Quality: {streamQuality} | Audio: {audioTrack} | Viewers: {currentShow?.viewers.toLocaleString()}
+                    </div>
+                  </div>
+                </div>
+                
+                {/* Live Overlay Elements */}
+                <div className="absolute top-4 left-4 bg-red-600 text-white px-4 py-2 rounded-full text-sm font-bold flex items-center">
+                  <div className="w-3 h-3 bg-white rounded-full mr-2 animate-ping"></div>
+                  LIVE BROADCAST
+                </div>
+                
+                <div className="absolute top-4 right-4 bg-black/80 text-white px-3 py-1 rounded-full text-sm">
+                  <Clock className="h-4 w-4 inline mr-1" />
+                  {formatTime(currentPlayTime)} / {formatTime(totalDuration)}
+                </div>
+                
+                <div className="absolute bottom-4 left-4 bg-black/80 text-white px-4 py-2 rounded-lg">
+                  <div className="text-sm font-medium">{currentShow?.designer} - {currentShow?.season}</div>
+                  <div className="text-xs text-gray-300">{currentShow?.location}</div>
+                </div>
+                
+                <div className="absolute bottom-4 right-4 flex items-center space-x-2">
+                  <Button size="sm" variant="secondary" className="bg-black/70 text-white border-white/30">
+                    <Volume2 className="h-4 w-4" />
+                  </Button>
+                  <Button size="sm" variant="secondary" className="bg-black/70 text-white border-white/30">
+                    <Settings className="h-4 w-4" />
+                  </Button>
+                  <Button size="sm" variant="secondary" className="bg-black/70 text-white border-white/30">
+                    <Fullscreen className="h-4 w-4" />
+                  </Button>
+                </div>
+              </div>
+
+              {/* Stream Configuration */}
+              <div className="grid grid-cols-1 md:grid-cols-4 gap-6">
+                {/* Video Quality */}
+                <div className="space-y-3">
+                  <Label className="text-black font-bold text-lg">Video Quality</Label>
+                  <Select value={streamQuality} onValueChange={setStreamQuality}>
+                    <SelectTrigger className="border-black">
+                      <SelectValue placeholder="Select quality" />
+                    </SelectTrigger>
+                    <SelectContent>
+                      <SelectItem value="4k">4K Ultra HD (3840x2160)</SelectItem>
+                      <SelectItem value="1440p">1440p QHD (2560x1440)</SelectItem>
+                      <SelectItem value="1080p">1080p Full HD (1920x1080)</SelectItem>
+                      <SelectItem value="720p">720p HD (1280x720)</SelectItem>
+                      <SelectItem value="480p">480p SD (854x480)</SelectItem>
+                      <SelectItem value="auto">Auto (Adaptive)</SelectItem>
+                    </SelectContent>
+                  </Select>
+                  <p className="text-xs text-gray-600">Higher quality requires faster internet connection</p>
+                </div>
+
+                {/* Audio Track */}
+                <div className="space-y-3">
+                  <Label className="text-black font-bold text-lg">Audio Track</Label>
+                  <Select value={audioTrack} onValueChange={setAudioTrack}>
+                    <SelectTrigger className="border-black">
+                      <SelectValue placeholder="Select audio" />
+                    </SelectTrigger>
+                    <SelectContent>
+                      <SelectItem value="english">English Commentary</SelectItem>
+                      <SelectItem value="french">French Commentary</SelectItem>
+                      <SelectItem value="italian">Italian Commentary</SelectItem>
+                      <SelectItem value="spanish">Spanish Commentary</SelectItem>
+                      <SelectItem value="mandarin">Mandarin Commentary</SelectItem>
+                      <SelectItem value="runway">Runway Audio Only</SelectItem>
+                      <SelectItem value="music">Music Only</SelectItem>
+                      <SelectItem value="silent">Silent Stream</SelectItem>
+                    </SelectContent>
+                  </Select>
+                  <p className="text-xs text-gray-600">Professional fashion commentary available</p>
+                </div>
+
+                {/* Stream Mode */}
+                <div className="space-y-3">
+                  <Label className="text-black font-bold text-lg">Stream Mode</Label>
+                  <Select defaultValue="live">
+                    <SelectTrigger className="border-black">
+                      <SelectValue placeholder="Select mode" />
+                    </SelectTrigger>
+                    <SelectContent>
+                      <SelectItem value="live">Live Broadcast</SelectItem>
+                      <SelectItem value="replay">Instant Replay</SelectItem>
+                      <SelectItem value="vr">VR Experience</SelectItem>
+                      <SelectItem value="360">360° View</SelectItem>
+                      <SelectItem value="backstage">Backstage Feed</SelectItem>
+                      <SelectItem value="multi">Multi-Camera</SelectItem>
+                    </SelectContent>
+                  </Select>
+                  <p className="text-xs text-gray-600">Choose your viewing experience</p>
+                </div>
+
+                {/* Device Optimization */}
+                <div className="space-y-3">
+                  <Label className="text-black font-bold text-lg">Device Mode</Label>
+                  <Select defaultValue="desktop">
+                    <SelectTrigger className="border-black">
+                      <SelectValue placeholder="Optimize for" />
+                    </SelectTrigger>
+                    <SelectContent>
+                      <SelectItem value="desktop">Desktop/Laptop</SelectItem>
+                      <SelectItem value="tablet">Tablet</SelectItem>
+                      <SelectItem value="mobile">Mobile Phone</SelectItem>
+                      <SelectItem value="tv">Smart TV</SelectItem>
+                      <SelectItem value="vr">VR Headset</SelectItem>
+                      <SelectItem value="auto">Auto Detect</SelectItem>
+                    </SelectContent>
+                  </Select>
+                  <p className="text-xs text-gray-600">Optimizes streaming for your device</p>
+                </div>
+              </div>
+
+              {/* Live Analytics Dashboard */}
+              <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
+                {/* Real-time Statistics */}
+                <div className="p-6 bg-gray-50 rounded-lg border border-gray-200">
+                  <h4 className="font-bold text-black mb-4 flex items-center">
+                    <BarChart3 className="h-5 w-5 mr-2" />
+                    Live Stream Analytics
+                  </h4>
+                  <div className="space-y-4">
+                    <div className="flex justify-between items-center">
+                      <span className="text-gray-600">Current Viewers:</span>
+                      <span className="font-bold text-black text-lg">{currentShow?.viewers.toLocaleString()}</span>
+                    </div>
+                    <div className="flex justify-between items-center">
+                      <span className="text-gray-600">Peak Viewers:</span>
+                      <span className="font-bold text-black">147,892</span>
+                    </div>
+                    <div className="flex justify-between items-center">
+                      <span className="text-gray-600">Countries:</span>
+                      <span className="font-bold text-black">43</span>
+                    </div>
+                    <div className="flex justify-between items-center">
+                      <span className="text-gray-600">Chat Messages:</span>
+                      <span className="font-bold text-black">28,156</span>
+                    </div>
+                    <div className="flex justify-between items-center">
+                      <span className="text-gray-600">Stream Quality:</span>
+                      <span className="font-bold text-green-600">Excellent</span>
+                    </div>
+                    <div className="flex justify-between items-center">
+                      <span className="text-gray-600">Uptime:</span>
+                      <span className="font-bold text-black">23:47</span>
+                    </div>
+                  </div>
+                </div>
+
+                {/* Technical Specifications */}
+                <div className="p-6 bg-blue-50 rounded-lg border border-blue-200">
+                  <h4 className="font-bold text-black mb-4 flex items-center">
+                    <Settings className="h-5 w-5 mr-2" />
+                    Technical Specifications
+                  </h4>
+                  <div className="space-y-3 text-sm">
+                    <div className="flex justify-between">
+                      <span className="text-gray-600">Resolution:</span>
+                      <span className="font-medium text-black">{streamQuality === "4k" ? "4K Ultra HD" : streamQuality}</span>
+                    </div>
+                    <div className="flex justify-between">
+                      <span className="text-gray-600">Bitrate:</span>
+                      <span className="font-medium text-black">15 Mbps</span>
+                    </div>
+                    <div className="flex justify-between">
+                      <span className="text-gray-600">Frame Rate:</span>
+                      <span className="font-medium text-black">60 FPS</span>
+                    </div>
+                    <div className="flex justify-between">
+                      <span className="text-gray-600">Audio Quality:</span>
+                      <span className="font-medium text-black">320 kbps</span>
+                    </div>
+                    <div className="flex justify-between">
+                      <span className="text-gray-600">Latency:</span>
+                      <span className="font-medium text-black">2.3 seconds</span>
+                    </div>
+                    <div className="flex justify-between">
+                      <span className="text-gray-600">CDN Nodes:</span>
+                      <span className="font-medium text-black">47 global</span>
+                    </div>
+                    <div className="flex justify-between">
+                      <span className="text-gray-600">Protocol:</span>
+                      <span className="font-medium text-black">HLS/DASH</span>
+                    </div>
+                  </div>
+                </div>
+              </div>
+
+              {/* Interactive Features */}
+              <div className="space-y-4">
+                <Label className="text-black font-bold text-lg">Interactive Features</Label>
+                
+                <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
+                  <div className="flex items-center justify-between p-4 border border-gray-200 rounded-lg">
+                    <div>
+                      <div className="font-medium text-black">Live Chat</div>
+                      <div className="text-sm text-gray-600">Real-time viewer interaction and comments</div>
+                    </div>
+                    <input 
+                      type="checkbox" 
+                      checked={chatEnabled} 
+                      onChange={(e) => setChatEnabled(e.target.checked)}
+                      className="h-4 w-4" 
+                    />
+                  </div>
+
+                  <div className="flex items-center justify-between p-4 border border-gray-200 rounded-lg">
+                    <div>
+                      <div className="font-medium text-black">Push Notifications</div>
+                      <div className="text-sm text-gray-600">Alerts for key moments and highlights</div>
+                    </div>
+                    <input 
+                      type="checkbox" 
+                      checked={notificationsEnabled} 
+                      onChange={(e) => setNotificationsEnabled(e.target.checked)}
+                      className="h-4 w-4" 
+                    />
+                  </div>
+
+                  <div className="flex items-center justify-between p-4 border border-gray-200 rounded-lg">
+                    <div>
+                      <div className="font-medium text-black">Shopping Integration</div>
+                      <div className="text-sm text-gray-600">Click-to-purchase runway items instantly</div>
+                    </div>
+                    <input type="checkbox" defaultChecked className="h-4 w-4" />
+                  </div>
+
+                  <div className="flex items-center justify-between p-4 border border-gray-200 rounded-lg">
+                    <div>
+                      <div className="font-medium text-black">Social Sharing</div>
+                      <div className="text-sm text-gray-600">Share moments to social media platforms</div>
+                    </div>
+                    <input type="checkbox" defaultChecked className="h-4 w-4" />
+                  </div>
+
+                  <div className="flex items-center justify-between p-4 border border-gray-200 rounded-lg">
+                    <div>
+                      <div className="font-medium text-black">AI Style Analysis</div>
+                      <div className="text-sm text-gray-600">Real-time fashion and trend insights</div>
+                    </div>
+                    <input type="checkbox" defaultChecked className="h-4 w-4" />
+                  </div>
+
+                  <div className="flex items-center justify-between p-4 border border-gray-200 rounded-lg">
+                    <div>
+                      <div className="font-medium text-black">Multi-Language Subtitles</div>
+                      <div className="text-sm text-gray-600">Automatic subtitles in 12 languages</div>
+                    </div>
+                    <input type="checkbox" className="h-4 w-4" />
+                  </div>
+                </div>
+              </div>
+
+              {/* Connection Quality */}
+              <div className="p-6 bg-green-50 rounded-lg border border-green-200">
+                <h4 className="font-bold text-black mb-4 flex items-center">
+                  <Wifi className="h-5 w-5 mr-2" />
+                  Connection & Performance Status
+                </h4>
+                <div className="grid grid-cols-2 md:grid-cols-4 gap-4 text-center">
+                  <div>
+                    <div className="text-2xl font-bold text-green-600 mb-1">98%</div>
+                    <div className="text-sm text-black">Stream Quality</div>
+                  </div>
+                  <div>
+                    <div className="text-2xl font-bold text-green-600 mb-1">45 ms</div>
+                    <div className="text-sm text-black">Ping</div>
+                  </div>
+                  <div>
+                    <div className="text-2xl font-bold text-green-600 mb-1">67 Mbps</div>
+                    <div className="text-sm text-black">Download</div>
+                  </div>
+                  <div>
+                    <div className="text-2xl font-bold text-green-600 mb-1">12 Mbps</div>
+                    <div className="text-sm text-black">Upload</div>
+                  </div>
+                </div>
+              </div>
+
+              {/* Global Viewer Map */}
+              <div className="p-6 bg-purple-50 rounded-lg border border-purple-200">
+                <h4 className="font-bold text-black mb-4 flex items-center">
+                  <Globe className="h-5 w-5 mr-2" />
+                  Global Audience Distribution
+                </h4>
+                <div className="grid grid-cols-3 md:grid-cols-6 gap-4 text-center text-sm">
+                  <div>
+                    <div className="font-bold text-purple-600">🇺🇸 23.4%</div>
+                    <div className="text-black">United States</div>
+                  </div>
+                  <div>
+                    <div className="font-bold text-purple-600">🇬🇧 18.7%</div>
+                    <div className="text-black">United Kingdom</div>
+                  </div>
+                  <div>
+                    <div className="font-bold text-purple-600">🇫🇷 15.2%</div>
+                    <div className="text-black">France</div>
+                  </div>
+                  <div>
+                    <div className="font-bold text-purple-600">🇮🇹 12.8%</div>
+                    <div className="text-black">Italy</div>
+                  </div>
+                  <div>
+                    <div className="font-bold text-purple-600">🇯🇵 11.3%</div>
+                    <div className="text-black">Japan</div>
+                  </div>
+                  <div>
+                    <div className="font-bold text-purple-600">🌍 18.6%</div>
+                    <div className="text-black">Other</div>
+                  </div>
+                </div>
+              </div>
+
+              {/* Stream Controls */}
+              <div className="flex gap-4 pt-4 border-t border-gray-200">
+                <Button 
+                  className="flex-1 bg-red-600 text-white hover:bg-red-700"
+                  onClick={optimizeLiveStream}
+                >
+                  <div className="w-4 h-4 bg-white rounded-full mr-2 animate-pulse"></div>
+                  Optimize Live Stream ({streamQuality})
+                </Button>
+                <Button 
+                  variant="outline" 
+                  className="border-black text-black"
+                  onClick={() => setLiveStreamModalOpen(false)}
+                >
+                  Close
+                </Button>
+                <Button variant="outline" className="border-black text-black">
+                  <Download className="h-4 w-4 mr-2" />
+                  Download Stream
+                </Button>
+                <Button variant="outline" className="border-black text-black">
+                  <Share2 className="h-4 w-4 mr-2" />
+                  Share Live Stream
+                </Button>
+              </div>
+
+              {/* Live Stream Stats */}
+              <div className="grid grid-cols-4 gap-4 text-center text-sm">
+                <div className="p-3 bg-gray-50 rounded border">
+                  <div className="font-bold text-black text-lg">ULTRA HD</div>
+                  <div className="text-gray-600">Stream Quality</div>
+                </div>
+                <div className="p-3 bg-gray-50 rounded border">
+                  <div className="font-bold text-black text-lg">GLOBAL</div>
+                  <div className="text-gray-600">43 Countries</div>
+                </div>
+                <div className="p-3 bg-gray-50 rounded border">
+                  <div className="font-bold text-black text-lg">REAL-TIME</div>
+                  <div className="text-gray-600">Live Broadcast</div>
+                </div>
+                <div className="p-3 bg-gray-50 rounded border">
+                  <div className="font-bold text-black text-lg">24/7</div>
+                  <div className="text-gray-600">Always On</div>
+                </div>
+              </div>
+            </div>
+          </DialogContent>
+        </Dialog>
 
         {/* Close-up Camera Modal */}
         <Dialog open={closeUpModalOpen} onOpenChange={setCloseUpModalOpen}>
