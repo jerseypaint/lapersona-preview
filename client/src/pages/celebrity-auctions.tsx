@@ -11,6 +11,7 @@ import { Tabs, TabsContent, TabsList, TabsTrigger } from '@/components/ui/tabs';
 import { Dialog, DialogContent, DialogHeader, DialogTitle, DialogTrigger } from '@/components/ui/dialog';
 import { Progress } from '@/components/ui/progress';
 import { Avatar, AvatarFallback, AvatarImage } from '@/components/ui/avatar';
+import { Switch } from '@/components/ui/switch';
 import { 
   Crown, Gavel, Star, Clock, Eye, Heart, Share, TrendingUp, Flame,
   Camera, Video, Sparkles, Gift, Timer, DollarSign, Users, Zap,
@@ -1242,6 +1243,695 @@ export default function CelebrityAuctions() {
                       Live Auction Stream
                     </Button>
                   </DialogTrigger>
+                  <DialogContent className="max-w-7xl bg-white border-2 border-black">
+                    <DialogHeader>
+                      <DialogTitle className="text-2xl font-bold text-black flex items-center">
+                        <Radio className="h-6 w-6 mr-3 text-red-500" />
+                        Live Celebrity Auction Stream
+                        <Badge className="ml-auto bg-red-100 text-red-800">🔴 LIVE</Badge>
+                      </DialogTitle>
+                    </DialogHeader>
+                    
+                    <div className="space-y-6">
+                      <Tabs defaultValue="stream" className="w-full">
+                        <TabsList className="grid w-full grid-cols-6 bg-white border-2 border-black">
+                          <TabsTrigger value="stream" className="text-black data-[state=active]:bg-black data-[state=active]:text-white">
+                            Live Stream
+                          </TabsTrigger>
+                          <TabsTrigger value="auction-room" className="text-black data-[state=active]:bg-black data-[state=active]:text-white">
+                            Auction Room
+                          </TabsTrigger>
+                          <TabsTrigger value="bidding" className="text-black data-[state=active]:bg-black data-[state=active]:text-white">
+                            Live Bidding
+                          </TabsTrigger>
+                          <TabsTrigger value="chat" className="text-black data-[state=active]:bg-black data-[state=active]:text-white">
+                            Live Chat
+                          </TabsTrigger>
+                          <TabsTrigger value="schedule" className="text-black data-[state=active]:bg-black data-[state=active]:text-white">
+                            Schedule
+                          </TabsTrigger>
+                          <TabsTrigger value="history" className="text-black data-[state=active]:bg-black data-[state=active]:text-white">
+                            Live History
+                          </TabsTrigger>
+                        </TabsList>
+
+                        {/* Live Stream Tab */}
+                        <TabsContent value="stream" className="space-y-6">
+                          <div className="grid grid-cols-3 gap-6">
+                            {/* Main Video Stream */}
+                            <div className="col-span-2 space-y-4">
+                              <div className="aspect-video bg-black rounded-lg flex items-center justify-center relative overflow-hidden">
+                                <div className="absolute top-4 left-4 flex items-center space-x-3">
+                                  <div className="w-4 h-4 bg-red-500 rounded-full animate-pulse"></div>
+                                  <span className="text-white font-bold">LIVE</span>
+                                  <span className="text-white">{liveViewers.toLocaleString()} viewers</span>
+                                  <Badge className="bg-red-600 text-white">HD</Badge>
+                                </div>
+                                
+                                <div className="text-center text-white">
+                                  <Play className="h-20 w-20 mx-auto mb-4 opacity-70" />
+                                  <p className="text-2xl font-bold">Celebrity Auction Studio</p>
+                                  <p className="text-gray-300">Broadcasting live from Beverly Hills</p>
+                                  <p className="text-sm text-gray-400 mt-2">Next: Rihanna's Met Gala Collection</p>
+                                </div>
+
+                                <div className="absolute bottom-4 right-4 flex space-x-2">
+                                  <Button size="sm" className="bg-black/50 text-white border-white">
+                                    <Volume2 className="h-4 w-4" />
+                                  </Button>
+                                  <Button size="sm" className="bg-black/50 text-white border-white">
+                                    <Settings className="h-4 w-4" />
+                                  </Button>
+                                  <Button size="sm" className="bg-black/50 text-white border-white">
+                                    <Maximize2 className="h-4 w-4" />
+                                  </Button>
+                                </div>
+
+                                <div className="absolute bottom-4 left-4 text-white text-sm">
+                                  <div className="flex items-center space-x-2">
+                                    <div className="w-2 h-2 bg-green-500 rounded-full"></div>
+                                    <span>Audio: Clear • Video: 1080p</span>
+                                  </div>
+                                </div>
+                              </div>
+
+                              {/* Stream Controls */}
+                              <Card className="border-2 border-black">
+                                <CardContent className="p-4">
+                                  <div className="flex items-center justify-between mb-4">
+                                    <h3 className="text-lg font-bold text-black">Stream Controls</h3>
+                                    <div className="flex items-center space-x-2">
+                                      <Button size="sm" variant="outline" className="border-black text-black">
+                                        <Camera className="h-4 w-4 mr-2" />
+                                        Multi-Angle
+                                      </Button>
+                                      <Button size="sm" variant="outline" className="border-black text-black">
+                                        <Mic className="h-4 w-4 mr-2" />
+                                        Audio Only
+                                      </Button>
+                                    </div>
+                                  </div>
+                                  <div className="grid grid-cols-4 gap-3">
+                                    <Button variant="outline" className="border-black text-black">
+                                      <Eye className="h-4 w-4 mr-2" />
+                                      Close-up View
+                                    </Button>
+                                    <Button variant="outline" className="border-black text-black">
+                                      <Users className="h-4 w-4 mr-2" />
+                                      Audience View
+                                    </Button>
+                                    <Button variant="outline" className="border-black text-black">
+                                      <Zap className="h-4 w-4 mr-2" />
+                                      Backstage
+                                    </Button>
+                                    <Button variant="outline" className="border-black text-black">
+                                      <Star className="h-4 w-4 mr-2" />
+                                      Celebrity Cam
+                                    </Button>
+                                  </div>
+                                </CardContent>
+                              </Card>
+                            </div>
+
+                            {/* Live Stats & Current Item */}
+                            <div className="space-y-4">
+                              {/* Current Auction Item */}
+                              <Card className="border-2 border-black">
+                                <CardHeader>
+                                  <CardTitle className="text-black flex items-center">
+                                    <Gavel className="h-5 w-5 mr-2" />
+                                    Now Live
+                                  </CardTitle>
+                                </CardHeader>
+                                <CardContent className="space-y-4">
+                                  <div className="aspect-square bg-gray-100 rounded-lg overflow-hidden">
+                                    <img 
+                                      src="https://images.unsplash.com/photo-1595777457583-95e059d581b8?w=300&h=300&fit=crop" 
+                                      alt="Current auction item" 
+                                      className="w-full h-full object-cover"
+                                    />
+                                  </div>
+                                  <div>
+                                    <h4 className="font-bold text-black">Versace Met Gala Gown</h4>
+                                    <p className="text-sm text-gray-600">Owned by Bella Hadid</p>
+                                    <div className="mt-2">
+                                      <p className="text-2xl font-bold text-green-600">${liveBidAmount || '52,750'}</p>
+                                      <p className="text-sm text-gray-600">Current Bid</p>
+                                    </div>
+                                  </div>
+                                  <div className="space-y-2">
+                                    <div className="flex justify-between text-sm">
+                                      <span className="text-gray-600">Time Left:</span>
+                                      <span className="text-black font-medium">00:03:42</span>
+                                    </div>
+                                    <div className="flex justify-between text-sm">
+                                      <span className="text-gray-600">Total Bids:</span>
+                                      <span className="text-black font-medium">127</span>
+                                    </div>
+                                    <div className="flex justify-between text-sm">
+                                      <span className="text-gray-600">Watching:</span>
+                                      <span className="text-black font-medium">2,847</span>
+                                    </div>
+                                  </div>
+                                  <Button className="w-full bg-black text-white">
+                                    <Gavel className="h-4 w-4 mr-2" />
+                                    Place Bid - $53,000
+                                  </Button>
+                                </CardContent>
+                              </Card>
+
+                              {/* Live Bidders */}
+                              <Card className="border-2 border-black">
+                                <CardHeader>
+                                  <CardTitle className="text-black flex items-center">
+                                    <Users className="h-5 w-5 mr-2" />
+                                    Active Bidders
+                                  </CardTitle>
+                                </CardHeader>
+                                <CardContent className="space-y-3">
+                                  {[
+                                    { name: 'StyleCollector', bid: '$52,750', status: 'leading' },
+                                    { name: 'FashionElite', bid: '$52,000', status: 'active' },
+                                    { name: 'LuxuryHunter', bid: '$51,500', status: 'active' },
+                                    { name: 'CelebFan92', bid: '$51,000', status: 'watching' }
+                                  ].map((bidder, index) => (
+                                    <div key={index} className="flex items-center justify-between p-2 rounded border border-gray-200">
+                                      <div className="flex items-center space-x-2">
+                                        <div className={`w-3 h-3 rounded-full ${
+                                          bidder.status === 'leading' ? 'bg-green-500' : 
+                                          bidder.status === 'active' ? 'bg-blue-500' : 'bg-gray-400'
+                                        }`}></div>
+                                        <span className="text-sm font-medium text-black">{bidder.name}</span>
+                                      </div>
+                                      <span className="text-sm text-gray-600">{bidder.bid}</span>
+                                    </div>
+                                  ))}
+                                </CardContent>
+                              </Card>
+                            </div>
+                          </div>
+                        </TabsContent>
+
+                        {/* Auction Room Tab */}
+                        <TabsContent value="auction-room" className="space-y-6">
+                          <div className="grid grid-cols-4 gap-6">
+                            <Card className="border-2 border-black">
+                              <CardContent className="p-4 text-center">
+                                <div className="text-3xl font-bold text-black">847</div>
+                                <div className="text-sm text-gray-600">Live Participants</div>
+                                <div className="text-green-600 text-sm font-medium">↑ 23 joining/min</div>
+                              </CardContent>
+                            </Card>
+                            <Card className="border-2 border-black">
+                              <CardContent className="p-4 text-center">
+                                <div className="text-3xl font-bold text-black">$2.4M</div>
+                                <div className="text-sm text-gray-600">Session Total</div>
+                                <div className="text-blue-600 text-sm font-medium">↑ $45K/min</div>
+                              </CardContent>
+                            </Card>
+                            <Card className="border-2 border-black">
+                              <CardContent className="p-4 text-center">
+                                <div className="text-3xl font-bold text-black">12</div>
+                                <div className="text-sm text-gray-600">Items Sold</div>
+                                <div className="text-purple-600 text-sm font-medium">3 remaining</div>
+                              </CardContent>
+                            </Card>
+                            <Card className="border-2 border-black">
+                              <CardContent className="p-4 text-center">
+                                <div className="text-3xl font-bold text-black">98.5%</div>
+                                <div className="text-sm text-gray-600">Sale Rate</div>
+                                <div className="text-green-600 text-sm font-medium">Above average</div>
+                              </CardContent>
+                            </Card>
+                          </div>
+
+                          <div className="grid grid-cols-2 gap-6">
+                            {/* Auction House Information */}
+                            <Card className="border-2 border-black">
+                              <CardHeader>
+                                <CardTitle className="text-black">Live Auction Details</CardTitle>
+                              </CardHeader>
+                              <CardContent className="space-y-4">
+                                <div>
+                                  <h4 className="font-bold text-black mb-2">Celebrity Fashion Gala 2024</h4>
+                                  <p className="text-sm text-gray-600 mb-4">Featuring authenticated pieces from A-list celebrities, with all proceeds supporting fashion education initiatives.</p>
+                                  
+                                  <div className="space-y-2 text-sm">
+                                    <div className="flex justify-between">
+                                      <span className="text-gray-600">Auctioneer:</span>
+                                      <span className="text-black font-medium">Sarah Mitchell</span>
+                                    </div>
+                                    <div className="flex justify-between">
+                                      <span className="text-gray-600">Location:</span>
+                                      <span className="text-black">Beverly Hills Auction House</span>
+                                    </div>
+                                    <div className="flex justify-between">
+                                      <span className="text-gray-600">Started:</span>
+                                      <span className="text-black">8:00 PM PST</span>
+                                    </div>
+                                    <div className="flex justify-between">
+                                      <span className="text-gray-600">Estimated End:</span>
+                                      <span className="text-black">11:30 PM PST</span>
+                                    </div>
+                                  </div>
+                                </div>
+                              </CardContent>
+                            </Card>
+
+                            {/* Room Rules & Guidelines */}
+                            <Card className="border-2 border-black">
+                              <CardHeader>
+                                <CardTitle className="text-black">Auction Room Guidelines</CardTitle>
+                              </CardHeader>
+                              <CardContent>
+                                <div className="space-y-3 text-sm">
+                                  <div className="p-3 border border-blue-200 rounded bg-blue-50">
+                                    <h5 className="font-medium text-blue-800 mb-1">Bidding Rules</h5>
+                                    <ul className="text-blue-700 space-y-1">
+                                      <li>• Minimum bid increments: $250</li>
+                                      <li>• Auto-bid limits: Up to $100,000</li>
+                                      <li>• Payment due within 24 hours</li>
+                                    </ul>
+                                  </div>
+                                  
+                                  <div className="p-3 border border-green-200 rounded bg-green-50">
+                                    <h5 className="font-medium text-green-800 mb-1">Authentication</h5>
+                                    <ul className="text-green-700 space-y-1">
+                                      <li>• All items certified by brand experts</li>
+                                      <li>• Condition reports available</li>
+                                      <li>• Provenance documentation included</li>
+                                    </ul>
+                                  </div>
+                                  
+                                  <div className="p-3 border border-purple-200 rounded bg-purple-50">
+                                    <h5 className="font-medium text-purple-800 mb-1">Shipping & Handling</h5>
+                                    <ul className="text-purple-700 space-y-1">
+                                      <li>• Worldwide shipping available</li>
+                                      <li>• Insurance included in final price</li>
+                                      <li>• White-glove delivery for $10K+ items</li>
+                                    </ul>
+                                  </div>
+                                </div>
+                              </CardContent>
+                            </Card>
+                          </div>
+                        </TabsContent>
+
+                        {/* Live Bidding Tab */}
+                        <TabsContent value="bidding" className="space-y-6">
+                          <div className="grid grid-cols-3 gap-6">
+                            {/* Quick Bid Panel */}
+                            <Card className="border-2 border-black">
+                              <CardHeader>
+                                <CardTitle className="text-black">Quick Bidding</CardTitle>
+                              </CardHeader>
+                              <CardContent className="space-y-4">
+                                <div className="grid grid-cols-2 gap-2">
+                                  {['$53,000', '$54,000', '$55,000', '$60,000'].map((amount) => (
+                                    <Button 
+                                      key={amount} 
+                                      variant="outline" 
+                                      className="border-2 border-black text-black"
+                                      onClick={() => setLiveBidAmount(amount)}
+                                    >
+                                      {amount}
+                                    </Button>
+                                  ))}
+                                </div>
+                                <div className="space-y-2">
+                                  <Label className="text-black">Custom Bid Amount</Label>
+                                  <Input
+                                    placeholder="Enter amount..."
+                                    value={liveBidAmount}
+                                    onChange={(e) => setLiveBidAmount(e.target.value)}
+                                    className="border-2 border-black"
+                                  />
+                                </div>
+                                <Button className="w-full bg-black text-white">
+                                  <Gavel className="h-4 w-4 mr-2" />
+                                  Place Bid
+                                </Button>
+                              </CardContent>
+                            </Card>
+
+                            {/* Auto-Bid Settings */}
+                            <Card className="border-2 border-black">
+                              <CardHeader>
+                                <CardTitle className="text-black">Auto-Bid Settings</CardTitle>
+                              </CardHeader>
+                              <CardContent className="space-y-4">
+                                <div className="flex items-center justify-between">
+                                  <Label className="text-black">Enable Auto-Bid</Label>
+                                  <Switch 
+                                    checked={autobidEnabled} 
+                                    onCheckedChange={setAutobidEnabled}
+                                  />
+                                </div>
+                                {autobidEnabled && (
+                                  <div className="space-y-3">
+                                    <div>
+                                      <Label className="text-black">Maximum Bid</Label>
+                                      <Input
+                                        placeholder="$100,000"
+                                        className="border-2 border-black mt-1"
+                                      />
+                                    </div>
+                                    <div>
+                                      <Label className="text-black">Bid Increment</Label>
+                                      <Select>
+                                        <SelectTrigger className="border-2 border-black">
+                                          <SelectValue placeholder="$250" />
+                                        </SelectTrigger>
+                                        <SelectContent>
+                                          <SelectItem value="250">$250</SelectItem>
+                                          <SelectItem value="500">$500</SelectItem>
+                                          <SelectItem value="1000">$1,000</SelectItem>
+                                          <SelectItem value="2500">$2,500</SelectItem>
+                                        </SelectContent>
+                                      </Select>
+                                    </div>
+                                  </div>
+                                )}
+                              </CardContent>
+                            </Card>
+
+                            {/* Bid History */}
+                            <Card className="border-2 border-black">
+                              <CardHeader>
+                                <CardTitle className="text-black">Recent Bids</CardTitle>
+                              </CardHeader>
+                              <CardContent>
+                                <div className="space-y-3 max-h-64 overflow-y-auto">
+                                  {[
+                                    { bidder: 'StyleCollector', amount: '$52,750', time: '2s ago', winning: true },
+                                    { bidder: 'FashionElite', amount: '$52,000', time: '15s ago', winning: false },
+                                    { bidder: 'LuxuryHunter', amount: '$51,500', time: '45s ago', winning: false },
+                                    { bidder: 'CelebFan92', amount: '$51,000', time: '1m ago', winning: false },
+                                    { bidder: 'StyleIcon', amount: '$50,500', time: '2m ago', winning: false }
+                                  ].map((bid, index) => (
+                                    <div key={index} className="flex items-center justify-between p-2 rounded border border-gray-200">
+                                      <div>
+                                        <p className="text-sm font-medium text-black">{bid.bidder}</p>
+                                        <p className="text-xs text-gray-600">{bid.time}</p>
+                                      </div>
+                                      <div className="text-right">
+                                        <p className={`text-sm font-bold ${bid.winning ? 'text-green-600' : 'text-black'}`}>
+                                          {bid.amount}
+                                        </p>
+                                        {bid.winning && (
+                                          <Badge className="bg-green-100 text-green-800 text-xs">Leading</Badge>
+                                        )}
+                                      </div>
+                                    </div>
+                                  ))}
+                                </div>
+                              </CardContent>
+                            </Card>
+                          </div>
+                        </TabsContent>
+
+                        {/* Live Chat Tab */}
+                        <TabsContent value="chat" className="space-y-6">
+                          <div className="grid grid-cols-4 gap-6">
+                            {/* Main Chat */}
+                            <div className="col-span-3">
+                              <Card className="border-2 border-black h-96">
+                                <CardHeader>
+                                  <CardTitle className="text-black flex items-center">
+                                    <MessageCircle className="h-5 w-5 mr-2" />
+                                    Live Chat ({liveViewers.toLocaleString()} participants)
+                                  </CardTitle>
+                                </CardHeader>
+                                <CardContent className="flex flex-col h-80">
+                                  <div className="flex-1 space-y-2 overflow-y-auto mb-4">
+                                    {[
+                                      { user: 'FashionLover', message: 'This gown is absolutely stunning!', time: '2s', type: 'chat' },
+                                      { user: 'StyleExpert', message: 'Placed bid for $52,750', time: '5s', type: 'bid' },
+                                      { user: 'CelebWatcher', message: 'Bella looked amazing in this at the Met Gala', time: '12s', type: 'chat' },
+                                      { user: 'AuctionMod', message: 'Remember to authenticate before bidding', time: '25s', type: 'mod' },
+                                      { user: 'VintageCollector', message: 'What\'s the condition report?', time: '30s', type: 'chat' },
+                                      { user: 'FashionGuru', message: 'Bidding is heating up! 🔥', time: '45s', type: 'chat' }
+                                    ].map((msg, index) => (
+                                      <div key={index} className={`p-2 rounded text-sm ${
+                                        msg.type === 'bid' ? 'bg-green-50 border border-green-200' :
+                                        msg.type === 'mod' ? 'bg-blue-50 border border-blue-200' :
+                                        'bg-gray-50 border border-gray-200'
+                                      }`}>
+                                        <div className="flex items-center justify-between mb-1">
+                                          <span className={`font-medium ${
+                                            msg.type === 'bid' ? 'text-green-800' :
+                                            msg.type === 'mod' ? 'text-blue-800' :
+                                            'text-black'
+                                          }`}>{msg.user}</span>
+                                          <span className="text-xs text-gray-500">{msg.time}</span>
+                                        </div>
+                                        <p className="text-gray-700">{msg.message}</p>
+                                      </div>
+                                    ))}
+                                  </div>
+                                  <div className="flex space-x-2">
+                                    <Input
+                                      placeholder="Type your message..."
+                                      value={liveChatMessage}
+                                      onChange={(e) => setLiveChatMessage(e.target.value)}
+                                      className="border-2 border-black"
+                                    />
+                                    <Button className="bg-black text-white">
+                                      <Send className="h-4 w-4" />
+                                    </Button>
+                                  </div>
+                                </CardContent>
+                              </Card>
+                            </div>
+
+                            {/* Chat Statistics */}
+                            <div className="space-y-4">
+                              <Card className="border-2 border-black">
+                                <CardHeader>
+                                  <CardTitle className="text-black text-sm">Chat Stats</CardTitle>
+                                </CardHeader>
+                                <CardContent className="space-y-3">
+                                  <div className="text-center">
+                                    <div className="text-2xl font-bold text-black">2.4K</div>
+                                    <div className="text-xs text-gray-600">Messages/hour</div>
+                                  </div>
+                                  <div className="text-center">
+                                    <div className="text-2xl font-bold text-black">847</div>
+                                    <div className="text-xs text-gray-600">Active chatters</div>
+                                  </div>
+                                  <div className="text-center">
+                                    <div className="text-2xl font-bold text-black">96%</div>
+                                    <div className="text-xs text-gray-600">Positive sentiment</div>
+                                  </div>
+                                </CardContent>
+                              </Card>
+
+                              <Card className="border-2 border-black">
+                                <CardHeader>
+                                  <CardTitle className="text-black text-sm">Top Chatters</CardTitle>
+                                </CardHeader>
+                                <CardContent className="space-y-2">
+                                  {[
+                                    { name: 'FashionGuru', messages: 47 },
+                                    { name: 'StyleExpert', messages: 39 },
+                                    { name: 'CelebWatcher', messages: 31 },
+                                    { name: 'VintageCollector', messages: 28 }
+                                  ].map((chatter, index) => (
+                                    <div key={index} className="flex justify-between text-xs">
+                                      <span className="text-black font-medium">{chatter.name}</span>
+                                      <span className="text-gray-600">{chatter.messages}</span>
+                                    </div>
+                                  ))}
+                                </CardContent>
+                              </Card>
+                            </div>
+                          </div>
+                        </TabsContent>
+
+                        {/* Schedule Tab */}
+                        <TabsContent value="schedule" className="space-y-6">
+                          <div className="grid grid-cols-2 gap-6">
+                            <Card className="border-2 border-black">
+                              <CardHeader>
+                                <CardTitle className="text-black">Today's Schedule</CardTitle>
+                              </CardHeader>
+                              <CardContent>
+                                <div className="space-y-4">
+                                  {[
+                                    { time: '8:00 PM', item: 'Bella Hadid Met Gala Collection', status: 'live', price: '$52,750' },
+                                    { time: '8:30 PM', item: 'Rihanna Red Carpet Ensembles', status: 'next', price: '$75,000 est.' },
+                                    { time: '9:15 PM', item: 'Kim Kardashian Vintage Pieces', status: 'upcoming', price: '$45,000 est.' },
+                                    { time: '10:00 PM', item: 'Taylor Swift Concert Outfits', status: 'upcoming', price: '$30,000 est.' },
+                                    { time: '10:45 PM', item: 'Zendaya Fashion Week Collection', status: 'upcoming', price: '$60,000 est.' }
+                                  ].map((item, index) => (
+                                    <div key={index} className={`p-3 rounded border-2 ${
+                                      item.status === 'live' ? 'border-red-500 bg-red-50' :
+                                      item.status === 'next' ? 'border-blue-500 bg-blue-50' :
+                                      'border-gray-200 bg-gray-50'
+                                    }`}>
+                                      <div className="flex items-center justify-between">
+                                        <div>
+                                          <p className="font-medium text-black">{item.item}</p>
+                                          <p className="text-sm text-gray-600">{item.time}</p>
+                                        </div>
+                                        <div className="text-right">
+                                          <p className="text-sm font-bold text-black">{item.price}</p>
+                                          <Badge className={`text-xs ${
+                                            item.status === 'live' ? 'bg-red-100 text-red-800' :
+                                            item.status === 'next' ? 'bg-blue-100 text-blue-800' :
+                                            'bg-gray-100 text-gray-800'
+                                          }`}>
+                                            {item.status === 'live' ? 'LIVE NOW' : 
+                                             item.status === 'next' ? 'UP NEXT' : 'UPCOMING'}
+                                          </Badge>
+                                        </div>
+                                      </div>
+                                    </div>
+                                  ))}
+                                </div>
+                              </CardContent>
+                            </Card>
+
+                            <Card className="border-2 border-black">
+                              <CardHeader>
+                                <CardTitle className="text-black">Upcoming Auctions</CardTitle>
+                              </CardHeader>
+                              <CardContent>
+                                <div className="space-y-4">
+                                  {[
+                                    { date: 'Tomorrow', title: 'Designer Shoe Extravaganza', items: 45, preview: '6:00 PM PST' },
+                                    { date: 'This Weekend', title: 'Vintage Couture Collection', items: 78, preview: 'Saturday 2:00 PM' },
+                                    { date: 'Next Week', title: 'Red Carpet Jewelry Auction', items: 32, preview: 'Monday 7:00 PM' },
+                                    { date: 'Dec 15', title: 'Holiday Gala Fashion Event', items: 120, preview: 'Dec 14 5:00 PM' }
+                                  ].map((auction, index) => (
+                                    <div key={index} className="p-3 border border-gray-200 rounded">
+                                      <h4 className="font-medium text-black">{auction.title}</h4>
+                                      <div className="mt-2 space-y-1 text-sm">
+                                        <div className="flex justify-between">
+                                          <span className="text-gray-600">Date:</span>
+                                          <span className="text-black">{auction.date}</span>
+                                        </div>
+                                        <div className="flex justify-between">
+                                          <span className="text-gray-600">Items:</span>
+                                          <span className="text-black">{auction.items}</span>
+                                        </div>
+                                        <div className="flex justify-between">
+                                          <span className="text-gray-600">Preview:</span>
+                                          <span className="text-black">{auction.preview}</span>
+                                        </div>
+                                      </div>
+                                      <Button size="sm" variant="outline" className="w-full mt-2 border-black text-black">
+                                        Set Reminder
+                                      </Button>
+                                    </div>
+                                  ))}
+                                </div>
+                              </CardContent>
+                            </Card>
+                          </div>
+                        </TabsContent>
+
+                        {/* Live History Tab */}
+                        <TabsContent value="history" className="space-y-6">
+                          <div className="grid grid-cols-2 gap-6">
+                            <Card className="border-2 border-black">
+                              <CardHeader>
+                                <CardTitle className="text-black">Items Sold Today</CardTitle>
+                              </CardHeader>
+                              <CardContent>
+                                <div className="space-y-3 max-h-80 overflow-y-auto">
+                                  {[
+                                    { item: 'Chanel Vintage Handbag', seller: 'Rihanna', price: '$45,600', time: '45 min ago' },
+                                    { item: 'Versace Red Carpet Gown', seller: 'Lady Gaga', price: '$38,200', time: '1h 12m ago' },
+                                    { item: 'Louboutin Crystal Heels', seller: 'Kim K', price: '$12,800', time: '1h 45m ago' },
+                                    { item: 'Hermès Birkin Bag', seller: 'Jennifer Lopez', price: '$67,500', time: '2h 15m ago' },
+                                    { item: 'Tom Ford Evening Suit', seller: 'Ryan Gosling', price: '$28,900', time: '2h 30m ago' }
+                                  ].map((sale, index) => (
+                                    <div key={index} className="p-3 border border-gray-200 rounded">
+                                      <div className="flex justify-between items-start">
+                                        <div>
+                                          <h4 className="font-medium text-black">{sale.item}</h4>
+                                          <p className="text-sm text-gray-600">by {sale.seller}</p>
+                                          <p className="text-xs text-gray-500">{sale.time}</p>
+                                        </div>
+                                        <div className="text-right">
+                                          <p className="font-bold text-green-600">{sale.price}</p>
+                                          <Badge className="bg-green-100 text-green-800 text-xs">SOLD</Badge>
+                                        </div>
+                                      </div>
+                                    </div>
+                                  ))}
+                                </div>
+                              </CardContent>
+                            </Card>
+
+                            <Card className="border-2 border-black">
+                              <CardHeader>
+                                <CardTitle className="text-black">Session Statistics</CardTitle>
+                              </CardHeader>
+                              <CardContent className="space-y-4">
+                                <div className="grid grid-cols-2 gap-4">
+                                  <div className="text-center p-3 border border-gray-200 rounded">
+                                    <div className="text-2xl font-bold text-black">$2.4M</div>
+                                    <div className="text-sm text-gray-600">Total Sales</div>
+                                  </div>
+                                  <div className="text-center p-3 border border-gray-200 rounded">
+                                    <div className="text-2xl font-bold text-black">12</div>
+                                    <div className="text-sm text-gray-600">Items Sold</div>
+                                  </div>
+                                  <div className="text-center p-3 border border-gray-200 rounded">
+                                    <div className="text-2xl font-bold text-black">$200K</div>
+                                    <div className="text-sm text-gray-600">Avg. Sale Price</div>
+                                  </div>
+                                  <div className="text-center p-3 border border-gray-200 rounded">
+                                    <div className="text-2xl font-bold text-black">98.5%</div>
+                                    <div className="text-sm text-gray-600">Sale Success</div>
+                                  </div>
+                                </div>
+
+                                <div className="space-y-3">
+                                  <h4 className="font-medium text-black">Top Performers</h4>
+                                  {[
+                                    { category: 'Designer Gowns', revenue: '$890K', count: 4 },
+                                    { category: 'Luxury Accessories', revenue: '$670K', count: 5 },
+                                    { category: 'Designer Shoes', revenue: '$450K', count: 3 }
+                                  ].map((perf, index) => (
+                                    <div key={index} className="flex justify-between text-sm">
+                                      <span className="text-black">{perf.category}</span>
+                                      <div className="text-right">
+                                        <div className="text-black font-medium">{perf.revenue}</div>
+                                        <div className="text-gray-600">{perf.count} items</div>
+                                      </div>
+                                    </div>
+                                  ))}
+                                </div>
+                              </CardContent>
+                            </Card>
+                          </div>
+                        </TabsContent>
+                      </Tabs>
+
+                      <div className="flex justify-between items-center pt-4 border-t-2 border-black">
+                        <div className="flex items-center space-x-4">
+                          <div className="text-sm text-gray-600">Live since: 8:00 PM PST</div>
+                          <Badge variant="outline" className="border-red-500 text-red-600">🔴 BROADCASTING</Badge>
+                        </div>
+                        <div className="flex space-x-3">
+                          <Button variant="outline" onClick={() => setShowLiveStreamModal(false)} className="border-black text-black">
+                            Leave Stream
+                          </Button>
+                          <Button className="bg-black text-white">
+                            <Share2 className="h-4 w-4 mr-2" />
+                            Share Stream
+                          </Button>
+                          <Button className="bg-black text-white">
+                            <Bell className="h-4 w-4 mr-2" />
+                            Set Alerts
+                          </Button>
+                        </div>
+                      </div>
+                    </div>
+                  </DialogContent>
                 </Dialog>
               </div>
             </div>
@@ -1528,98 +2218,539 @@ export default function CelebrityAuctions() {
               </div>
             </TabsContent>
 
-            {/* Market Analytics Modal */}
+            {/* Comprehensive Market Analytics Modal */}
             <Dialog open={showAnalyticsModal} onOpenChange={setShowAnalyticsModal}>
-              <DialogContent className="max-w-6xl bg-white border-2 border-black">
+              <DialogContent className="max-w-7xl bg-white border-2 border-black">
                 <DialogHeader>
                   <DialogTitle className="text-2xl font-bold text-black flex items-center">
                     <BarChart3 className="h-6 w-6 mr-3" />
-                    Market Analytics Dashboard
+                    Advanced Market Analytics Dashboard
+                    <Badge className="ml-auto bg-blue-100 text-blue-800">Real-Time Analytics</Badge>
                   </DialogTitle>
                 </DialogHeader>
                 
                 <div className="space-y-6">
-                  {/* Market Overview Cards */}
-                  <div className="grid grid-cols-4 gap-4">
-                    <Card className="border-2 border-black">
-                      <CardContent className="p-4 text-center">
-                        <div className="text-2xl font-bold text-black">$2.4M</div>
-                        <div className="text-sm text-gray-600">Total Sales (24h)</div>
-                        <div className="text-green-600 text-sm font-medium">+18.2%</div>
-                      </CardContent>
-                    </Card>
-                    <Card className="border-2 border-black">
-                      <CardContent className="p-4 text-center">
-                        <div className="text-2xl font-bold text-black">847</div>
-                        <div className="text-sm text-gray-600">Active Auctions</div>
-                        <div className="text-blue-600 text-sm font-medium">+12.5%</div>
-                      </CardContent>
-                    </Card>
-                    <Card className="border-2 border-black">
-                      <CardContent className="p-4 text-center">
-                        <div className="text-2xl font-bold text-black">$8,640</div>
-                        <div className="text-sm text-gray-600">Average Sale Price</div>
-                        <div className="text-green-600 text-sm font-medium">+5.8%</div>
-                      </CardContent>
-                    </Card>
-                    <Card className="border-2 border-black">
-                      <CardContent className="p-4 text-center">
-                        <div className="text-2xl font-bold text-black">42.3K</div>
-                        <div className="text-sm text-gray-600">Total Bidders</div>
-                        <div className="text-green-600 text-sm font-medium">+23.1%</div>
-                      </CardContent>
-                    </Card>
+                  <Tabs defaultValue="overview" className="w-full">
+                    <TabsList className="grid w-full grid-cols-6 bg-white border-2 border-black">
+                      <TabsTrigger value="overview" className="text-black data-[state=active]:bg-black data-[state=active]:text-white">
+                        Overview
+                      </TabsTrigger>
+                      <TabsTrigger value="price-trends" className="text-black data-[state=active]:bg-black data-[state=active]:text-white">
+                        Price Trends
+                      </TabsTrigger>
+                      <TabsTrigger value="celebrity-stats" className="text-black data-[state=active]:bg-black data-[state=active]:text-white">
+                        Celebrity Stats
+                      </TabsTrigger>
+                      <TabsTrigger value="bidding-patterns" className="text-black data-[state=active]:bg-black data-[state=active]:text-white">
+                        Bidding Patterns
+                      </TabsTrigger>
+                      <TabsTrigger value="ai-predictions" className="text-black data-[state=active]:bg-black data-[state=active]:text-white">
+                        AI Predictions
+                      </TabsTrigger>
+                      <TabsTrigger value="market-insights" className="text-black data-[state=active]:bg-black data-[state=active]:text-white">
+                        Market Insights
+                      </TabsTrigger>
+                    </TabsList>
+
+                    {/* Overview Tab */}
+                    <TabsContent value="overview" className="space-y-6">
+                      <div className="grid grid-cols-5 gap-4">
+                        <Card className="border-2 border-black">
+                          <CardContent className="p-4 text-center">
+                            <div className="text-2xl font-bold text-black">$2.4M</div>
+                            <div className="text-sm text-gray-600">Total Sales (24h)</div>
+                            <div className="text-green-600 text-sm font-medium">↑ 18.2%</div>
+                          </CardContent>
+                        </Card>
+                        <Card className="border-2 border-black">
+                          <CardContent className="p-4 text-center">
+                            <div className="text-2xl font-bold text-black">847</div>
+                            <div className="text-sm text-gray-600">Active Auctions</div>
+                            <div className="text-blue-600 text-sm font-medium">↑ 12.5%</div>
+                          </CardContent>
+                        </Card>
+                        <Card className="border-2 border-black">
+                          <CardContent className="p-4 text-center">
+                            <div className="text-2xl font-bold text-black">$8,640</div>
+                            <div className="text-sm text-gray-600">Average Sale Price</div>
+                            <div className="text-green-600 text-sm font-medium">↑ 5.8%</div>
+                          </CardContent>
+                        </Card>
+                        <Card className="border-2 border-black">
+                          <CardContent className="p-4 text-center">
+                            <div className="text-2xl font-bold text-black">42.3K</div>
+                            <div className="text-sm text-gray-600">Total Bidders</div>
+                            <div className="text-green-600 text-sm font-medium">↑ 23.1%</div>
+                          </CardContent>
+                        </Card>
+                        <Card className="border-2 border-black">
+                          <CardContent className="p-4 text-center">
+                            <div className="text-2xl font-bold text-black">96.4%</div>
+                            <div className="text-sm text-gray-600">Success Rate</div>
+                            <div className="text-green-600 text-sm font-medium">↑ 1.8%</div>
+                          </CardContent>
+                        </Card>
+                      </div>
+
+                      <div className="grid grid-cols-2 gap-6">
+                        {/* Category Performance */}
+                        <Card className="border-2 border-black">
+                          <CardHeader>
+                            <CardTitle className="text-black">Category Performance (Last 30 Days)</CardTitle>
+                          </CardHeader>
+                          <CardContent>
+                            <div className="space-y-4">
+                              {[
+                                { name: 'Designer Clothing', sales: '$890K', growth: '+24%', items: 234, percentage: 85 },
+                                { name: 'Luxury Accessories', sales: '$670K', growth: '+18%', items: 189, percentage: 65 },
+                                { name: 'Jewelry & Watches', sales: '$520K', growth: '+31%', items: 156, percentage: 50 },
+                                { name: 'Footwear', sales: '$340K', growth: '+15%', items: 98, percentage: 35 }
+                              ].map((category) => (
+                                <div key={category.name} className="space-y-2">
+                                  <div className="flex items-center justify-between">
+                                    <span className="font-medium text-black">{category.name}</span>
+                                    <div className="text-right">
+                                      <span className="font-bold text-black">{category.sales}</span>
+                                      <span className="text-green-600 text-sm ml-2">{category.growth}</span>
+                                    </div>
+                                  </div>
+                                  <div className="w-full bg-gray-200 rounded-full h-2">
+                                    <div 
+                                      className="bg-black h-2 rounded-full" 
+                                      style={{ width: `${category.percentage}%` }}
+                                    ></div>
+                                  </div>
+                                  <div className="text-xs text-gray-600">{category.items} items sold</div>
+                                </div>
+                              ))}
+                            </div>
+                          </CardContent>
+                        </Card>
+
+                        {/* Platform Performance */}
+                        <Card className="border-2 border-black">
+                          <CardHeader>
+                            <CardTitle className="text-black">Platform Performance Metrics</CardTitle>
+                          </CardHeader>
+                          <CardContent>
+                            <div className="space-y-4">
+                              <div className="space-y-3">
+                                <div className="flex justify-between">
+                                  <span className="text-gray-600">Daily Active Users:</span>
+                                  <span className="font-bold text-black">127K</span>
+                                </div>
+                                <div className="flex justify-between">
+                                  <span className="text-gray-600">Average Session Time:</span>
+                                  <span className="font-bold text-black">18.4 min</span>
+                                </div>
+                                <div className="flex justify-between">
+                                  <span className="text-gray-600">Mobile Usage:</span>
+                                  <span className="font-bold text-black">72.8%</span>
+                                </div>
+                                <div className="flex justify-between">
+                                  <span className="text-gray-600">Conversion Rate:</span>
+                                  <span className="font-bold text-black">8.7%</span>
+                                </div>
+                                <div className="flex justify-between">
+                                  <span className="text-gray-600">Repeat Buyers:</span>
+                                  <span className="font-bold text-black">64.3%</span>
+                                </div>
+                              </div>
+                            </div>
+                          </CardContent>
+                        </Card>
+                      </div>
+                    </TabsContent>
+
+                    {/* Price Trends Tab */}
+                    <TabsContent value="price-trends" className="space-y-6">
+                      <div className="grid grid-cols-2 gap-6">
+                        <Card className="border-2 border-black">
+                          <CardHeader>
+                            <CardTitle className="text-black">Price Movement Analysis (90 Days)</CardTitle>
+                          </CardHeader>
+                          <CardContent>
+                            <div className="space-y-4">
+                              {[
+                                { category: 'Vintage Chanel', change: '+47.2%', avgPrice: '$12,450', trend: 'up', volume: 234 },
+                                { category: 'Hermès Collection', change: '+23.8%', avgPrice: '$28,900', trend: 'up', volume: 189 },
+                                { category: 'Designer Sneakers', change: '+18.4%', avgPrice: '$2,340', trend: 'up', volume: 456 },
+                                { category: 'Luxury Watches', change: '+15.7%', avgPrice: '$45,600', trend: 'up', volume: 87 },
+                                { category: 'Contemporary Art', change: '-8.3%', avgPrice: '$15,800', trend: 'down', volume: 67 }
+                              ].map((item, index) => (
+                                <div key={index} className="flex items-center justify-between p-3 border border-gray-200 rounded">
+                                  <div className="flex items-center space-x-3">
+                                    <div className={`w-3 h-3 rounded-full ${item.trend === 'up' ? 'bg-green-500' : 'bg-red-500'}`}></div>
+                                    <div>
+                                      <p className="font-medium text-black">{item.category}</p>
+                                      <p className="text-sm text-gray-600">Avg. Price: {item.avgPrice} • {item.volume} sales</p>
+                                    </div>
+                                  </div>
+                                  <div className={`font-bold ${item.trend === 'up' ? 'text-green-600' : 'text-red-600'}`}>
+                                    {item.change}
+                                  </div>
+                                </div>
+                              ))}
+                            </div>
+                          </CardContent>
+                        </Card>
+
+                        <Card className="border-2 border-black">
+                          <CardHeader>
+                            <CardTitle className="text-black">Market Trends by Time Period</CardTitle>
+                          </CardHeader>
+                          <CardContent>
+                            <div className="space-y-4">
+                              <div className="p-4 border-2 border-green-200 rounded-lg bg-green-50">
+                                <h4 className="font-bold text-green-800 mb-2">Weekly Trend</h4>
+                                <p className="text-sm text-green-700 mb-2">Fashion items are 23% higher on weekends</p>
+                                <div className="text-xs text-green-600">Peak activity: Saturday 2-6 PM</div>
+                              </div>
+                              
+                              <div className="p-4 border-2 border-blue-200 rounded-lg bg-blue-50">
+                                <h4 className="font-bold text-blue-800 mb-2">Monthly Pattern</h4>
+                                <p className="text-sm text-blue-700 mb-2">Holiday seasons drive 340% increase in luxury sales</p>
+                                <div className="text-xs text-blue-600">December is consistently highest performing month</div>
+                              </div>
+                              
+                              <div className="p-4 border-2 border-purple-200 rounded-lg bg-purple-50">
+                                <h4 className="font-bold text-purple-800 mb-2">Seasonal Impact</h4>
+                                <p className="text-sm text-purple-700 mb-2">Awards season drives 280% surge in red carpet fashion</p>
+                                <div className="text-xs text-purple-600">Fashion Week periods show 190% increase</div>
+                              </div>
+                            </div>
+                          </CardContent>
+                        </Card>
+                      </div>
+                    </TabsContent>
+
+                    {/* Celebrity Stats Tab */}
+                    <TabsContent value="celebrity-stats" className="space-y-6">
+                      <div className="grid grid-cols-3 gap-6">
+                        <Card className="border-2 border-black">
+                          <CardHeader>
+                            <CardTitle className="text-black">Top Celebrity Performers (30 Days)</CardTitle>
+                          </CardHeader>
+                          <CardContent>
+                            <div className="space-y-4">
+                              {[
+                                { name: 'Rihanna', revenue: '$420K', items: 23, avgPrice: '$18,260', growth: '+34%' },
+                                { name: 'Kim Kardashian', revenue: '$380K', items: 31, avgPrice: '$12,258', growth: '+28%' },
+                                { name: 'Bella Hadid', revenue: '$340K', items: 19, avgPrice: '$17,894', growth: '+42%' },
+                                { name: 'Zendaya', revenue: '$290K', items: 15, avgPrice: '$19,333', growth: '+55%' },
+                                { name: 'Taylor Swift', revenue: '$265K', items: 12, avgPrice: '$22,083', growth: '+67%' }
+                              ].map((celeb, index) => (
+                                <div key={index} className="flex items-center justify-between p-3 border border-gray-200 rounded">
+                                  <div>
+                                    <p className="font-medium text-black">{celeb.name}</p>
+                                    <p className="text-sm text-gray-600">{celeb.items} items • Avg {celeb.avgPrice}</p>
+                                  </div>
+                                  <div className="text-right">
+                                    <p className="font-bold text-black">{celeb.revenue}</p>
+                                    <p className="text-green-600 text-sm">{celeb.growth}</p>
+                                  </div>
+                                </div>
+                              ))}
+                            </div>
+                          </CardContent>
+                        </Card>
+
+                        <Card className="border-2 border-black">
+                          <CardHeader>
+                            <CardTitle className="text-black">Celebrity Impact Analysis</CardTitle>
+                          </CardHeader>
+                          <CardContent>
+                            <div className="space-y-4">
+                              <div className="space-y-3">
+                                <div className="flex justify-between">
+                                  <span className="text-gray-600">A-List Celebrity Premium:</span>
+                                  <span className="font-bold text-black">340%</span>
+                                </div>
+                                <div className="flex justify-between">
+                                  <span className="text-gray-600">Red Carpet Impact:</span>
+                                  <span className="font-bold text-black">280%</span>
+                                </div>
+                                <div className="flex justify-between">
+                                  <span className="text-gray-600">Social Media Boost:</span>
+                                  <span className="font-bold text-black">167%</span>
+                                </div>
+                                <div className="flex justify-between">
+                                  <span className="text-gray-600">Music Video Appearance:</span>
+                                  <span className="font-bold text-black">145%</span>
+                                </div>
+                                <div className="flex justify-between">
+                                  <span className="text-gray-600">Magazine Cover Effect:</span>
+                                  <span className="font-bold text-black">123%</span>
+                                </div>
+                              </div>
+                            </div>
+                          </CardContent>
+                        </Card>
+
+                        <Card className="border-2 border-black">
+                          <CardHeader>
+                            <CardTitle className="text-black">Celebrity Category Preference</CardTitle>
+                          </CardHeader>
+                          <CardContent>
+                            <div className="space-y-4">
+                              {[
+                                { category: 'Designer Dresses', percentage: 78, celebrities: 'Zendaya, Bella Hadid' },
+                                { category: 'Luxury Handbags', percentage: 65, celebrities: 'Kim K, Rihanna' },
+                                { category: 'Jewelry Collection', percentage: 58, celebrities: 'Taylor Swift, Rihanna' },
+                                { category: 'Sneaker Drops', percentage: 42, celebrities: 'A$AP Rocky, Travis Scott' },
+                                { category: 'Vintage Pieces', percentage: 35, celebrities: 'Emma Stone, Saoirse' }
+                              ].map((pref, index) => (
+                                <div key={index} className="space-y-2">
+                                  <div className="flex justify-between items-center">
+                                    <span className="text-sm font-medium text-black">{pref.category}</span>
+                                    <span className="text-xs text-gray-600">{pref.percentage}%</span>
+                                  </div>
+                                  <div className="w-full bg-gray-200 rounded-full h-1.5">
+                                    <div 
+                                      className="bg-black h-1.5 rounded-full" 
+                                      style={{ width: `${pref.percentage}%` }}
+                                    ></div>
+                                  </div>
+                                  <div className="text-xs text-gray-500">{pref.celebrities}</div>
+                                </div>
+                              ))}
+                            </div>
+                          </CardContent>
+                        </Card>
+                      </div>
+                    </TabsContent>
+
+                    {/* Bidding Patterns Tab */}
+                    <TabsContent value="bidding-patterns" className="space-y-6">
+                      <div className="grid grid-cols-2 gap-6">
+                        <Card className="border-2 border-black">
+                          <CardHeader>
+                            <CardTitle className="text-black">Bidding Behavior Analytics</CardTitle>
+                          </CardHeader>
+                          <CardContent>
+                            <div className="space-y-4">
+                              <div className="space-y-3">
+                                <div className="flex justify-between">
+                                  <span className="text-gray-600">Average Bids per Auction:</span>
+                                  <span className="font-bold text-black">12.4</span>
+                                </div>
+                                <div className="flex justify-between">
+                                  <span className="text-gray-600">Last-Minute Bidding:</span>
+                                  <span className="font-bold text-black">67.8%</span>
+                                </div>
+                                <div className="flex justify-between">
+                                  <span className="text-gray-600">Auto-Bid Usage:</span>
+                                  <span className="font-bold text-black">34.2%</span>
+                                </div>
+                                <div className="flex justify-between">
+                                  <span className="text-gray-600">Winning Margin:</span>
+                                  <span className="font-bold text-black">18.7%</span>
+                                </div>
+                                <div className="flex justify-between">
+                                  <span className="text-gray-600">Reserve Price Met:</span>
+                                  <span className="font-bold text-black">94.1%</span>
+                                </div>
+                              </div>
+                            </div>
+                          </CardContent>
+                        </Card>
+
+                        <Card className="border-2 border-black">
+                          <CardHeader>
+                            <CardTitle className="text-black">Optimal Bidding Times</CardTitle>
+                          </CardHeader>
+                          <CardContent>
+                            <div className="space-y-4">
+                              <div className="p-3 border border-green-200 rounded bg-green-50">
+                                <h4 className="font-medium text-green-800 mb-1">Peak Activity</h4>
+                                <p className="text-sm text-green-700">Sunday evenings 7-9 PM EST see highest bidding activity</p>
+                                <div className="text-xs text-green-600 mt-1">23% more bids than average</div>
+                              </div>
+                              
+                              <div className="p-3 border border-blue-200 rounded bg-blue-50">
+                                <h4 className="font-medium text-blue-800 mb-1">Strategic Window</h4>
+                                <p className="text-sm text-blue-700">Tuesday-Thursday mornings have 15% fewer competing bids</p>
+                                <div className="text-xs text-blue-600 mt-1">Optimal for strategic positioning</div>
+                              </div>
+                              
+                              <div className="p-3 border border-orange-200 rounded bg-orange-50">
+                                <h4 className="font-medium text-orange-800 mb-1">Final Rush</h4>
+                                <p className="text-sm text-orange-700">78% of final bids occur in last 10 minutes</p>
+                                <div className="text-xs text-orange-600 mt-1">Price increases average 47% in final hour</div>
+                              </div>
+                            </div>
+                          </CardContent>
+                        </Card>
+                      </div>
+                    </TabsContent>
+
+                    {/* AI Predictions Tab */}
+                    <TabsContent value="ai-predictions" className="space-y-6">
+                      <div className="grid grid-cols-2 gap-6">
+                        <Card className="border-2 border-black">
+                          <CardHeader>
+                            <CardTitle className="text-black">AI Price Predictions (Next 30 Days)</CardTitle>
+                          </CardHeader>
+                          <CardContent>
+                            <div className="space-y-4">
+                              {[
+                                { item: 'Hermès Birkin Collection', prediction: '+15-22%', confidence: 94, driver: 'Supply scarcity' },
+                                { item: 'Vintage Chanel Suits', prediction: '+8-15%', confidence: 89, driver: 'Fashion cycle return' },
+                                { item: 'Limited Sneaker Drops', prediction: '+5-12%', confidence: 87, driver: 'Celebrity collaborations' },
+                                { item: 'Designer Jewelry', prediction: '+3-8%', confidence: 82, driver: 'Awards season boost' },
+                                { item: 'Contemporary Pieces', prediction: '-2-5%', confidence: 76, driver: 'Market saturation' }
+                              ].map((forecast, index) => (
+                                <div key={index} className="p-4 border-2 border-gray-200 rounded-lg">
+                                  <div className="flex justify-between items-start mb-2">
+                                    <h4 className="font-medium text-black">{forecast.item}</h4>
+                                    <Badge className={`${
+                                      forecast.prediction.startsWith('+') ? 'bg-green-100 text-green-800' : 'bg-red-100 text-red-800'
+                                    }`}>
+                                      {forecast.prediction}
+                                    </Badge>
+                                  </div>
+                                  <div className="space-y-1">
+                                    <div className="flex justify-between text-sm">
+                                      <span className="text-gray-600">AI Confidence:</span>
+                                      <span className="text-black font-medium">{forecast.confidence}%</span>
+                                    </div>
+                                    <div className="flex justify-between text-sm">
+                                      <span className="text-gray-600">Key Driver:</span>
+                                      <span className="text-black">{forecast.driver}</span>
+                                    </div>
+                                  </div>
+                                </div>
+                              ))}
+                            </div>
+                          </CardContent>
+                        </Card>
+
+                        <Card className="border-2 border-black">
+                          <CardHeader>
+                            <CardTitle className="text-black">Market Opportunities</CardTitle>
+                          </CardHeader>
+                          <CardContent>
+                            <div className="space-y-4">
+                              <div className="p-4 border-2 border-green-200 rounded-lg bg-green-50">
+                                <div className="flex items-center justify-between mb-2">
+                                  <h4 className="font-bold text-green-800">High Growth Potential</h4>
+                                  <Badge className="bg-green-200 text-green-800">AI Score: 92%</Badge>
+                                </div>
+                                <p className="text-sm text-green-700 mb-2">90s fashion revival showing strong momentum across all categories</p>
+                                <div className="text-xs text-green-600">Expected 25-40% appreciation over next quarter</div>
+                              </div>
+                              
+                              <div className="p-4 border-2 border-blue-200 rounded-lg bg-blue-50">
+                                <div className="flex items-center justify-between mb-2">
+                                  <h4 className="font-bold text-blue-800">Emerging Trend</h4>
+                                  <Badge className="bg-blue-200 text-blue-800">AI Score: 87%</Badge>
+                                </div>
+                                <p className="text-sm text-blue-700 mb-2">Sustainable fashion from celebrity collections gaining significant traction</p>
+                                <div className="text-xs text-blue-600">15-30% growth as eco-consciousness rises</div>
+                              </div>
+                              
+                              <div className="p-4 border-2 border-yellow-200 rounded-lg bg-yellow-50">
+                                <div className="flex items-center justify-between mb-2">
+                                  <h4 className="font-bold text-yellow-800">Caution Zone</h4>
+                                  <Badge className="bg-yellow-200 text-yellow-800">AI Score: 79%</Badge>
+                                </div>
+                                <p className="text-sm text-yellow-700 mb-2">Luxury handbag market showing signs of overvaluation</p>
+                                <div className="text-xs text-yellow-600">Consider strategic profit-taking on premium positions</div>
+                              </div>
+                            </div>
+                          </CardContent>
+                        </Card>
+                      </div>
+                    </TabsContent>
+
+                    {/* Market Insights Tab */}
+                    <TabsContent value="market-insights" className="space-y-6">
+                      <div className="grid grid-cols-2 gap-6">
+                        <Card className="border-2 border-black">
+                          <CardHeader>
+                            <CardTitle className="text-black">Market Intelligence Reports</CardTitle>
+                          </CardHeader>
+                          <CardContent>
+                            <div className="space-y-4">
+                              <div className="p-4 border-2 border-gray-200 rounded-lg">
+                                <h4 className="font-bold text-black mb-2">Celebrity Influence Impact</h4>
+                                <p className="text-sm text-gray-700 mb-2">Items worn by A-list celebrities at major events see average 340% price increase within 48 hours.</p>
+                                <div className="text-xs text-gray-600">Analysis based on 15,000+ celebrity fashion moments</div>
+                              </div>
+                              
+                              <div className="p-4 border-2 border-gray-200 rounded-lg">
+                                <h4 className="font-bold text-black mb-2">Social Media Correlation</h4>
+                                <p className="text-sm text-gray-700 mb-2">Fashion items with 100K+ social mentions achieve 67% higher final sale prices.</p>
+                                <div className="text-xs text-gray-600">Instagram drives 45% more engagement than other platforms</div>
+                              </div>
+                              
+                              <div className="p-4 border-2 border-gray-200 rounded-lg">
+                                <h4 className="font-bold text-black mb-2">Timing Optimization</h4>
+                                <p className="text-sm text-gray-700 mb-2">Auctions ending Sunday evenings see 23% higher participation rates.</p>
+                                <div className="text-xs text-gray-600">Peak bidding activity occurs in final 10 minutes</div>
+                              </div>
+                            </div>
+                          </CardContent>
+                        </Card>
+
+                        <Card className="border-2 border-black">
+                          <CardHeader>
+                            <CardTitle className="text-black">Strategic Recommendations</CardTitle>
+                          </CardHeader>
+                          <CardContent>
+                            <div className="space-y-4">
+                              <div className="p-4 border-l-4 border-green-500 bg-green-50">
+                                <h4 className="font-bold text-green-800 mb-1">Immediate Actions</h4>
+                                <ul className="text-sm text-green-700 space-y-1">
+                                  <li>• Focus on 90s/Y2K fashion acquisitions</li>
+                                  <li>• Strengthen emerging celebrity partnerships</li>
+                                  <li>• Expand authentication to jewelry market</li>
+                                </ul>
+                              </div>
+                              
+                              <div className="p-4 border-l-4 border-blue-500 bg-blue-50">
+                                <h4 className="font-bold text-blue-800 mb-1">Growth Opportunities</h4>
+                                <ul className="text-sm text-blue-700 space-y-1">
+                                  <li>• Develop sustainable fashion vertical</li>
+                                  <li>• Launch celebrity incubator program</li>
+                                  <li>• Expand to European luxury markets</li>
+                                </ul>
+                              </div>
+                              
+                              <div className="p-4 border-l-4 border-purple-500 bg-purple-50">
+                                <h4 className="font-bold text-purple-800 mb-1">Innovation Focus</h4>
+                                <ul className="text-sm text-purple-700 space-y-1">
+                                  <li>• AR try-on experiences for auctions</li>
+                                  <li>• Blockchain authenticity certificates</li>
+                                  <li>• AI-powered style recommendations</li>
+                                </ul>
+                              </div>
+                            </div>
+                          </CardContent>
+                        </Card>
+                      </div>
+                    </TabsContent>
+                  </Tabs>
+
+                  <div className="flex justify-between items-center pt-4 border-t-2 border-black">
+                    <div className="flex items-center space-x-4">
+                      <div className="text-sm text-gray-600">Last updated: {new Date().toLocaleString()}</div>
+                      <Badge variant="outline" className="border-green-500 text-green-600">Live Analytics</Badge>
+                    </div>
+                    <div className="flex space-x-3">
+                      <Button variant="outline" onClick={() => setShowAnalyticsModal(false)} className="border-black text-black">
+                        Close
+                      </Button>
+                      <Button className="bg-black text-white">
+                        <Download className="h-4 w-4 mr-2" />
+                        Export Analytics
+                      </Button>
+                      <Button className="bg-black text-white">
+                        <Bell className="h-4 w-4 mr-2" />
+                        Set Alerts
+                      </Button>
+                    </div>
                   </div>
-
-                  {/* Category Performance */}
-                  <Card className="border-2 border-black">
-                    <CardHeader>
-                      <CardTitle className="text-black">Category Performance</CardTitle>
-                    </CardHeader>
-                    <CardContent>
-                      <div className="space-y-3">
-                        {[
-                          { name: 'Designer Clothing', sales: '$890K', growth: '+24%', items: 234 },
-                          { name: 'Luxury Accessories', sales: '$670K', growth: '+18%', items: 189 },
-                          { name: 'Jewelry & Watches', sales: '$520K', growth: '+31%', items: 156 },
-                          { name: 'Footwear', sales: '$340K', growth: '+15%', items: 98 }
-                        ].map((category) => (
-                          <div key={category.name} className="flex items-center justify-between p-3 border border-gray-200 rounded">
-                            <div>
-                              <p className="font-medium text-black">{category.name}</p>
-                              <p className="text-sm text-gray-600">{category.items} items sold</p>
-                            </div>
-                            <div className="text-right">
-                              <p className="font-bold text-black">{category.sales}</p>
-                              <p className="text-green-600 text-sm">{category.growth}</p>
-                            </div>
-                          </div>
-                        ))}
-                      </div>
-                    </CardContent>
-                  </Card>
-
-                  {/* Top Celebrity Performers */}
-                  <Card className="border-2 border-black">
-                    <CardHeader>
-                      <CardTitle className="text-black">Top Celebrity Performers (30 Days)</CardTitle>
-                    </CardHeader>
-                    <CardContent>
-                      <div className="grid grid-cols-3 gap-4">
-                        {[
-                          { name: 'Rihanna', revenue: '$420K', items: 23, avgPrice: '$18,260' },
-                          { name: 'Kim Kardashian', revenue: '$380K', items: 31, avgPrice: '$12,258' },
-                          { name: 'Bella Hadid', revenue: '$340K', items: 19, avgPrice: '$17,894' }
-                        ].map((celeb) => (
-                          <div key={celeb.name} className="p-4 border-2 border-gray-200 rounded-lg text-center">
-                            <p className="font-bold text-black">{celeb.name}</p>
-                            <p className="text-lg font-bold text-green-600">{celeb.revenue}</p>
-                            <p className="text-sm text-gray-600">{celeb.items} items • Avg {celeb.avgPrice}</p>
-                          </div>
-                        ))}
-                      </div>
-                    </CardContent>
-                  </Card>
                 </div>
               </DialogContent>
             </Dialog>
@@ -2583,7 +3714,7 @@ export default function CelebrityAuctions() {
                                 </div>
                                 <div className="flex justify-between">
                                   <span className="text-gray-600">Condition adjustment:</span>
-                                  <span className="text-black">+{selectedItem.condition === 'Excellent' ? '20' : selectedItem.condition === 'Good' ? '10' : '0'}%</span>
+                                  <span className="text-black">+{selectedItem.condition === 'excellent' ? '20' : selectedItem.condition === 'good' ? '10' : '0'}%</span>
                                 </div>
                               </div>
                             </div>
