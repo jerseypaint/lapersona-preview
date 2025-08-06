@@ -156,6 +156,8 @@ export default function INeedIt() {
   const [similarityActiveTab, setSimilarityActiveTab] = useState('overview');
   const [autoRefreshActiveTab, setAutoRefreshActiveTab] = useState('overview');
   const [earningsActiveTab, setEarningsActiveTab] = useState('overview');
+  const [showSaveSettingsModal, setShowSaveSettingsModal] = useState(false);
+  const [saveSettingsTab, setSaveSettingsTab] = useState('overview');
 
   const { data: outfits, isLoading } = useQuery({
     queryKey: ['/api/celebrity-outfits/search'],
@@ -1937,7 +1939,10 @@ export default function INeedIt() {
                           </div>
 
                           <div className="flex space-x-3 pt-4">
-                            <Button className="bg-black text-white px-6 py-2">
+                            <Button 
+                              onClick={() => setShowSaveSettingsModal(true)}
+                              className="bg-black text-white px-6 py-2"
+                            >
                               Save Settings
                             </Button>
                             <Button className="bg-white text-black border border-gray-300 px-6 py-2">
@@ -15182,6 +15187,610 @@ export default function INeedIt() {
                       </div>
                     </div>
                   )}
+                </div>
+              </div>
+            </div>
+          </div>
+        )}
+
+        {/* Save Settings Modal */}
+        {showSaveSettingsModal && (
+          <div className="fixed inset-0 z-50 bg-black/50 flex items-center justify-center p-4">
+            <div className="bg-white max-w-6xl w-full max-h-[90vh] overflow-y-auto border border-gray-300">
+              <div className="border-b border-gray-200 p-6">
+                <div className="flex items-center justify-between">
+                  <div className="flex items-center space-x-4">
+                    <Save className="w-8 h-8 text-black" />
+                    <div>
+                      <h2 className="text-2xl font-bold text-black">Save Settings</h2>
+                      <p className="text-sm text-gray-600">Configure and save your celebrity outfit scanner preferences</p>
+                    </div>
+                  </div>
+                  <button 
+                    onClick={() => setShowSaveSettingsModal(false)}
+                    className="text-gray-500 hover:text-black p-2"
+                  >
+                    ×
+                  </button>
+                </div>
+              </div>
+
+              <div className="flex">
+                <div className="w-64 border-r border-gray-200 bg-gray-50">
+                  <div className="p-4 space-y-2">
+                    <button
+                      onClick={() => setSaveSettingsTab('overview')}
+                      className={`w-full text-left px-3 py-2 text-sm border border-gray-300 ${
+                        saveSettingsTab === 'overview' ? 'bg-black text-white' : 'bg-white text-black'
+                      }`}
+                    >
+                      <Save className="w-4 h-4 inline mr-2" />
+                      Save Overview
+                    </button>
+                    <button
+                      onClick={() => setSaveSettingsTab('preferences')}
+                      className={`w-full text-left px-3 py-2 text-sm border border-gray-300 ${
+                        saveSettingsTab === 'preferences' ? 'bg-black text-white' : 'bg-white text-black'
+                      }`}
+                    >
+                      <Settings className="w-4 h-4 inline mr-2" />
+                      User Preferences
+                    </button>
+                    <button
+                      onClick={() => setSaveSettingsTab('scanner')}
+                      className={`w-full text-left px-3 py-2 text-sm border border-gray-300 ${
+                        saveSettingsTab === 'scanner' ? 'bg-black text-white' : 'bg-white text-black'
+                      }`}
+                    >
+                      <Scan className="w-4 h-4 inline mr-2" />
+                      Scanner Settings
+                    </button>
+                    <button
+                      onClick={() => setSaveSettingsTab('monetization')}
+                      className={`w-full text-left px-3 py-2 text-sm border border-gray-300 ${
+                        saveSettingsTab === 'monetization' ? 'bg-black text-white' : 'bg-white text-black'
+                      }`}
+                    >
+                      <DollarSign className="w-4 h-4 inline mr-2" />
+                      Monetization
+                    </button>
+                    <button
+                      onClick={() => setSaveSettingsTab('backup')}
+                      className={`w-full text-left px-3 py-2 text-sm border border-gray-300 ${
+                        saveSettingsTab === 'backup' ? 'bg-black text-white' : 'bg-white text-black'
+                      }`}
+                    >
+                      <Database className="w-4 h-4 inline mr-2" />
+                      Backup & Restore
+                    </button>
+                    <button
+                      onClick={() => setSaveSettingsTab('export')}
+                      className={`w-full text-left px-3 py-2 text-sm border border-gray-300 ${
+                        saveSettingsTab === 'export' ? 'bg-black text-white' : 'bg-white text-black'
+                      }`}
+                    >
+                      <Download className="w-4 h-4 inline mr-2" />
+                      Export & Share
+                    </button>
+                  </div>
+                </div>
+
+                <div className="flex-1 p-6">
+                  {saveSettingsTab === 'overview' && (
+                    <div className="space-y-6">
+                      <div className="border border-gray-300 p-6">
+                        <h3 className="text-xl font-medium text-black mb-4">Settings Save Overview</h3>
+                        <p className="text-gray-700 mb-6 leading-relaxed">
+                          Save your current configuration to preserve your personalized celebrity outfit scanner experience. 
+                          All settings will be automatically synchronized across devices and backed up securely.
+                        </p>
+                        
+                        <div className="grid grid-cols-3 gap-4 mb-6">
+                          <div className="text-center p-4 bg-gray-50 border border-gray-200">
+                            <div className="text-2xl font-bold text-black">47</div>
+                            <div className="text-sm text-gray-600">Custom Preferences</div>
+                          </div>
+                          <div className="text-center p-4 bg-gray-50 border border-gray-200">
+                            <div className="text-2xl font-bold text-black">12</div>
+                            <div className="text-sm text-gray-600">Scanner Configurations</div>
+                          </div>
+                          <div className="text-center p-4 bg-gray-50 border border-gray-200">
+                            <div className="text-2xl font-bold text-black">8</div>
+                            <div className="text-sm text-gray-600">Commission Settings</div>
+                          </div>
+                        </div>
+
+                        <div className="bg-green-50 border border-green-200 p-4">
+                          <h4 className="font-medium text-black mb-3">Ready to Save</h4>
+                          <div className="space-y-2 text-sm">
+                            <div className="flex justify-between">
+                              <span className="text-gray-600">Scan Quality:</span>
+                              <span className="text-black font-medium">Ultra High (99.9%)</span>
+                            </div>
+                            <div className="flex justify-between">
+                              <span className="text-gray-600">Processing Speed:</span>
+                              <span className="text-black font-medium">Real-time</span>
+                            </div>
+                            <div className="flex justify-between">
+                              <span className="text-gray-600">Commission Rate:</span>
+                              <span className="text-green-600 font-medium">12-18%</span>
+                            </div>
+                            <div className="flex justify-between">
+                              <span className="text-gray-600">Auto-Backup:</span>
+                              <span className="text-black font-medium">Enabled</span>
+                            </div>
+                          </div>
+                        </div>
+                      </div>
+                    </div>
+                  )}
+
+                  {saveSettingsTab === 'preferences' && (
+                    <div className="space-y-6">
+                      <div className="border border-gray-300 p-6">
+                        <h3 className="text-xl font-medium text-black mb-4">User Preferences</h3>
+                        <div className="grid grid-cols-2 gap-6">
+                          <div className="space-y-4">
+                            <div className="border border-gray-200 p-4">
+                              <h4 className="font-medium text-black mb-3">Display Settings</h4>
+                              <div className="space-y-3">
+                                <div className="flex items-center justify-between">
+                                  <span className="text-sm text-gray-600">Theme Mode</span>
+                                  <select className="border border-gray-300 px-3 py-1 text-sm bg-white text-black">
+                                    <option>Dark Mode</option>
+                                    <option>Light Mode</option>
+                                    <option>Auto</option>
+                                  </select>
+                                </div>
+                                <div className="flex items-center justify-between">
+                                  <span className="text-sm text-gray-600">Grid Layout</span>
+                                  <select className="border border-gray-300 px-3 py-1 text-sm bg-white text-black">
+                                    <option>3 Columns</option>
+                                    <option>4 Columns</option>
+                                    <option>5 Columns</option>
+                                  </select>
+                                </div>
+                                <div className="flex items-center justify-between">
+                                  <span className="text-sm text-gray-600">Animation Speed</span>
+                                  <select className="border border-gray-300 px-3 py-1 text-sm bg-white text-black">
+                                    <option>Fast</option>
+                                    <option>Normal</option>
+                                    <option>Slow</option>
+                                  </select>
+                                </div>
+                              </div>
+                            </div>
+                          </div>
+                          <div className="space-y-4">
+                            <div className="border border-gray-200 p-4">
+                              <h4 className="font-medium text-black mb-3">Notification Settings</h4>
+                              <div className="space-y-3">
+                                <div className="flex items-center justify-between">
+                                  <span className="text-sm text-gray-600">Email Alerts</span>
+                                  <input type="checkbox" className="w-4 h-4" defaultChecked />
+                                </div>
+                                <div className="flex items-center justify-between">
+                                  <span className="text-sm text-gray-600">Push Notifications</span>
+                                  <input type="checkbox" className="w-4 h-4" defaultChecked />
+                                </div>
+                                <div className="flex items-center justify-between">
+                                  <span className="text-sm text-gray-600">Sound Effects</span>
+                                  <input type="checkbox" className="w-4 h-4" />
+                                </div>
+                                <div className="flex items-center justify-between">
+                                  <span className="text-sm text-gray-600">Weekly Reports</span>
+                                  <input type="checkbox" className="w-4 h-4" defaultChecked />
+                                </div>
+                              </div>
+                            </div>
+                          </div>
+                        </div>
+                        <div className="bg-blue-50 border border-blue-200 p-4 mt-6">
+                          <h4 className="font-medium text-black mb-2">Privacy & Security</h4>
+                          <div className="grid grid-cols-2 gap-4 text-sm">
+                            <div className="space-y-2">
+                              <div className="flex items-center justify-between">
+                                <span className="text-gray-600">Data Analytics:</span>
+                                <span className="text-green-600 font-medium">Enabled</span>
+                              </div>
+                              <div className="flex items-center justify-between">
+                                <span className="text-gray-600">Usage Tracking:</span>
+                                <span className="text-green-600 font-medium">Anonymous</span>
+                              </div>
+                            </div>
+                            <div className="space-y-2">
+                              <div className="flex items-center justify-between">
+                                <span className="text-gray-600">Two-Factor Auth:</span>
+                                <span className="text-green-600 font-medium">Active</span>
+                              </div>
+                              <div className="flex items-center justify-between">
+                                <span className="text-gray-600">Auto-Logout:</span>
+                                <span className="text-black font-medium">30 minutes</span>
+                              </div>
+                            </div>
+                          </div>
+                        </div>
+                      </div>
+                    </div>
+                  )}
+
+                  {saveSettingsTab === 'scanner' && (
+                    <div className="space-y-6">
+                      <div className="border border-gray-300 p-6">
+                        <h3 className="text-xl font-medium text-black mb-4">Scanner Configuration</h3>
+                        <div className="grid grid-cols-2 gap-6">
+                          <div className="space-y-4">
+                            <div className="border border-gray-200 p-4">
+                              <h4 className="font-medium text-black mb-3">Detection Settings</h4>
+                              <div className="space-y-3">
+                                <div>
+                                  <label className="text-sm text-gray-600 mb-1 block">Scan Quality</label>
+                                  <select className="w-full border border-gray-300 px-3 py-2 text-sm bg-white text-black">
+                                    <option selected>Ultra High (99.9%)</option>
+                                    <option>High (99.5%)</option>
+                                    <option>Standard (97%)</option>
+                                  </select>
+                                </div>
+                                <div>
+                                  <label className="text-sm text-gray-600 mb-1 block">Processing Speed</label>
+                                  <select className="w-full border border-gray-300 px-3 py-2 text-sm bg-white text-black">
+                                    <option selected>Real-time</option>
+                                    <option>Fast (2-3 seconds)</option>
+                                    <option>Detailed (5-10 seconds)</option>
+                                  </select>
+                                </div>
+                                <div>
+                                  <label className="text-sm text-gray-600 mb-1 block">Confidence Threshold</label>
+                                  <select className="w-full border border-gray-300 px-3 py-2 text-sm bg-white text-black">
+                                    <option>95% Minimum</option>
+                                    <option selected>90% Minimum</option>
+                                    <option>85% Minimum</option>
+                                  </select>
+                                </div>
+                              </div>
+                            </div>
+                          </div>
+                          <div className="space-y-4">
+                            <div className="border border-gray-200 p-4">
+                              <h4 className="font-medium text-black mb-3">AI Enhancement</h4>
+                              <div className="space-y-3">
+                                <div className="flex items-center justify-between">
+                                  <span className="text-sm text-gray-600">Smart Recognition</span>
+                                  <input type="checkbox" className="w-4 h-4" defaultChecked />
+                                </div>
+                                <div className="flex items-center justify-between">
+                                  <span className="text-sm text-gray-600">Deep Learning Mode</span>
+                                  <input type="checkbox" className="w-4 h-4" defaultChecked />
+                                </div>
+                                <div className="flex items-center justify-between">
+                                  <span className="text-sm text-gray-600">Auto-Categorization</span>
+                                  <input type="checkbox" className="w-4 h-4" defaultChecked />
+                                </div>
+                                <div className="flex items-center justify-between">
+                                  <span className="text-sm text-gray-600">Brand Detection</span>
+                                  <input type="checkbox" className="w-4 h-4" defaultChecked />
+                                </div>
+                                <div className="flex items-center justify-between">
+                                  <span className="text-sm text-gray-600">Price Estimation</span>
+                                  <input type="checkbox" className="w-4 h-4" defaultChecked />
+                                </div>
+                              </div>
+                            </div>
+                          </div>
+                        </div>
+                        <div className="bg-purple-50 border border-purple-200 p-4 mt-6">
+                          <h4 className="font-medium text-black mb-3">Advanced Configuration</h4>
+                          <div className="grid grid-cols-3 gap-4 text-sm">
+                            <div className="space-y-2">
+                              <div className="flex justify-between">
+                                <span className="text-gray-600">Neural Networks:</span>
+                                <span className="text-black font-medium">847 Active</span>
+                              </div>
+                              <div className="flex justify-between">
+                                <span className="text-gray-600">Pattern Database:</span>
+                                <span className="text-purple-600 font-medium">2.8M Items</span>
+                              </div>
+                            </div>
+                            <div className="space-y-2">
+                              <div className="flex justify-between">
+                                <span className="text-gray-600">Processing Cores:</span>
+                                <span className="text-black font-medium">64 GPU</span>
+                              </div>
+                              <div className="flex justify-between">
+                                <span className="text-gray-600">Memory Cache:</span>
+                                <span className="text-green-600 font-medium">847 GB</span>
+                              </div>
+                            </div>
+                            <div className="space-y-2">
+                              <div className="flex justify-between">
+                                <span className="text-gray-600">API Response:</span>
+                                <span className="text-black font-medium">&lt;100ms</span>
+                              </div>
+                              <div className="flex justify-between">
+                                <span className="text-gray-600">Uptime:</span>
+                                <span className="text-green-600 font-medium">99.99%</span>
+                              </div>
+                            </div>
+                          </div>
+                        </div>
+                      </div>
+                    </div>
+                  )}
+
+                  {saveSettingsTab === 'monetization' && (
+                    <div className="space-y-6">
+                      <div className="border border-gray-300 p-6">
+                        <h3 className="text-xl font-medium text-black mb-4">Monetization Settings</h3>
+                        <div className="grid grid-cols-2 gap-6">
+                          <div className="space-y-4">
+                            <div className="border border-gray-200 p-4">
+                              <h4 className="font-medium text-black mb-3">Commission Structure</h4>
+                              <div className="space-y-3">
+                                <div>
+                                  <label className="text-sm text-gray-600 mb-1 block">Default Commission Rate</label>
+                                  <select className="w-full border border-gray-300 px-3 py-2 text-sm bg-white text-black">
+                                    <option>12% Basic Rate</option>
+                                    <option selected>15% Standard Rate</option>
+                                    <option>18% Premium Rate</option>
+                                  </select>
+                                </div>
+                                <div>
+                                  <label className="text-sm text-gray-600 mb-1 block">Luxury Brand Bonus</label>
+                                  <select className="w-full border border-gray-300 px-3 py-2 text-sm bg-white text-black">
+                                    <option>+2% Bonus</option>
+                                    <option selected>+3% Bonus</option>
+                                    <option>+5% Bonus</option>
+                                  </select>
+                                </div>
+                                <div>
+                                  <label className="text-sm text-gray-600 mb-1 block">Payout Threshold</label>
+                                  <select className="w-full border border-gray-300 px-3 py-2 text-sm bg-white text-black">
+                                    <option>$50</option>
+                                    <option selected>$100</option>
+                                    <option>$200</option>
+                                  </select>
+                                </div>
+                              </div>
+                            </div>
+                          </div>
+                          <div className="space-y-4">
+                            <div className="border border-gray-200 p-4">
+                              <h4 className="font-medium text-black mb-3">Partner Programs</h4>
+                              <div className="space-y-3">
+                                <div className="flex items-center justify-between">
+                                  <span className="text-sm text-gray-600">Luxury Brands</span>
+                                  <input type="checkbox" className="w-4 h-4" defaultChecked />
+                                </div>
+                                <div className="flex items-center justify-between">
+                                  <span className="text-sm text-gray-600">Fast Fashion</span>
+                                  <input type="checkbox" className="w-4 h-4" defaultChecked />
+                                </div>
+                                <div className="flex items-center justify-between">
+                                  <span className="text-sm text-gray-600">Accessories</span>
+                                  <input type="checkbox" className="w-4 h-4" defaultChecked />
+                                </div>
+                                <div className="flex items-center justify-between">
+                                  <span className="text-sm text-gray-600">Beauty Products</span>
+                                  <input type="checkbox" className="w-4 h-4" />
+                                </div>
+                                <div className="flex items-center justify-between">
+                                  <span className="text-sm text-gray-600">Home & Lifestyle</span>
+                                  <input type="checkbox" className="w-4 h-4" />
+                                </div>
+                              </div>
+                            </div>
+                          </div>
+                        </div>
+                        <div className="grid grid-cols-3 gap-4 mt-6">
+                          <div className="bg-gray-50 p-4 border border-gray-200">
+                            <div className="text-sm text-gray-600 mb-1">Active Partners</div>
+                            <div className="text-lg font-medium text-black">847</div>
+                          </div>
+                          <div className="bg-gray-50 p-4 border border-gray-200">
+                            <div className="text-sm text-gray-600 mb-1">Monthly Revenue</div>
+                            <div className="text-lg font-medium text-green-600">$12,400</div>
+                          </div>
+                          <div className="bg-gray-50 p-4 border border-gray-200">
+                            <div className="text-sm text-gray-600 mb-1">Conversion Rate</div>
+                            <div className="text-lg font-medium text-black">18.7%</div>
+                          </div>
+                        </div>
+                      </div>
+                    </div>
+                  )}
+
+                  {saveSettingsTab === 'backup' && (
+                    <div className="space-y-6">
+                      <div className="border border-gray-300 p-6">
+                        <h3 className="text-xl font-medium text-black mb-4">Backup & Restore</h3>
+                        <div className="grid grid-cols-2 gap-6">
+                          <div className="space-y-4">
+                            <div className="border border-gray-200 p-4">
+                              <h4 className="font-medium text-black mb-3">Automatic Backup</h4>
+                              <div className="space-y-3">
+                                <div>
+                                  <label className="text-sm text-gray-600 mb-1 block">Backup Frequency</label>
+                                  <select className="w-full border border-gray-300 px-3 py-2 text-sm bg-white text-black">
+                                    <option>Every Hour</option>
+                                    <option selected>Daily</option>
+                                    <option>Weekly</option>
+                                  </select>
+                                </div>
+                                <div>
+                                  <label className="text-sm text-gray-600 mb-1 block">Retention Period</label>
+                                  <select className="w-full border border-gray-300 px-3 py-2 text-sm bg-white text-black">
+                                    <option>7 Days</option>
+                                    <option selected>30 Days</option>
+                                    <option>90 Days</option>
+                                  </select>
+                                </div>
+                                <div className="flex items-center justify-between">
+                                  <span className="text-sm text-gray-600">Cloud Sync</span>
+                                  <input type="checkbox" className="w-4 h-4" defaultChecked />
+                                </div>
+                                <div className="flex items-center justify-between">
+                                  <span className="text-sm text-gray-600">Encryption</span>
+                                  <input type="checkbox" className="w-4 h-4" defaultChecked />
+                                </div>
+                              </div>
+                            </div>
+                          </div>
+                          <div className="space-y-4">
+                            <div className="border border-gray-200 p-4">
+                              <h4 className="font-medium text-black mb-3">Recent Backups</h4>
+                              <div className="space-y-2 text-sm">
+                                <div className="flex justify-between items-center p-2 bg-gray-50 border border-gray-200">
+                                  <span className="text-gray-600">Today, 2:30 AM</span>
+                                  <span className="text-green-600 font-medium">Complete</span>
+                                </div>
+                                <div className="flex justify-between items-center p-2 bg-gray-50 border border-gray-200">
+                                  <span className="text-gray-600">Yesterday, 2:30 AM</span>
+                                  <span className="text-green-600 font-medium">Complete</span>
+                                </div>
+                                <div className="flex justify-between items-center p-2 bg-gray-50 border border-gray-200">
+                                  <span className="text-gray-600">2 days ago, 2:30 AM</span>
+                                  <span className="text-green-600 font-medium">Complete</span>
+                                </div>
+                                <div className="flex justify-between items-center p-2 bg-gray-50 border border-gray-200">
+                                  <span className="text-gray-600">3 days ago, 2:30 AM</span>
+                                  <span className="text-green-600 font-medium">Complete</span>
+                                </div>
+                              </div>
+                            </div>
+                          </div>
+                        </div>
+                        <div className="bg-yellow-50 border border-yellow-200 p-4 mt-6">
+                          <h4 className="font-medium text-black mb-3">Backup Statistics</h4>
+                          <div className="grid grid-cols-4 gap-4 text-sm">
+                            <div className="text-center">
+                              <div className="text-lg font-bold text-black">847</div>
+                              <div className="text-gray-600">Total Backups</div>
+                            </div>
+                            <div className="text-center">
+                              <div className="text-lg font-bold text-black">2.4 GB</div>
+                              <div className="text-gray-600">Storage Used</div>
+                            </div>
+                            <div className="text-center">
+                              <div className="text-lg font-bold text-green-600">100%</div>
+                              <div className="text-gray-600">Success Rate</div>
+                            </div>
+                            <div className="text-center">
+                              <div className="text-lg font-bold text-black">0</div>
+                              <div className="text-gray-600">Failed Backups</div>
+                            </div>
+                          </div>
+                        </div>
+                      </div>
+                    </div>
+                  )}
+
+                  {saveSettingsTab === 'export' && (
+                    <div className="space-y-6">
+                      <div className="border border-gray-300 p-6">
+                        <h3 className="text-xl font-medium text-black mb-4">Export & Share Settings</h3>
+                        <div className="grid grid-cols-2 gap-6">
+                          <div className="space-y-4">
+                            <div className="border border-gray-200 p-4">
+                              <h4 className="font-medium text-black mb-3">Export Options</h4>
+                              <div className="space-y-3">
+                                <div>
+                                  <label className="text-sm text-gray-600 mb-1 block">Export Format</label>
+                                  <select className="w-full border border-gray-300 px-3 py-2 text-sm bg-white text-black">
+                                    <option selected>JSON Configuration</option>
+                                    <option>XML Settings</option>
+                                    <option>CSV Data</option>
+                                  </select>
+                                </div>
+                                <div>
+                                  <label className="text-sm text-gray-600 mb-1 block">Include Data</label>
+                                  <div className="space-y-2">
+                                    <div className="flex items-center">
+                                      <input type="checkbox" className="w-4 h-4 mr-2" defaultChecked />
+                                      <span className="text-sm text-black">User Preferences</span>
+                                    </div>
+                                    <div className="flex items-center">
+                                      <input type="checkbox" className="w-4 h-4 mr-2" defaultChecked />
+                                      <span className="text-sm text-black">Scanner Settings</span>
+                                    </div>
+                                    <div className="flex items-center">
+                                      <input type="checkbox" className="w-4 h-4 mr-2" />
+                                      <span className="text-sm text-black">Commission Data</span>
+                                    </div>
+                                    <div className="flex items-center">
+                                      <input type="checkbox" className="w-4 h-4 mr-2" />
+                                      <span className="text-sm text-black">Historical Analytics</span>
+                                    </div>
+                                  </div>
+                                </div>
+                              </div>
+                            </div>
+                          </div>
+                          <div className="space-y-4">
+                            <div className="border border-gray-200 p-4">
+                              <h4 className="font-medium text-black mb-3">Share Configuration</h4>
+                              <div className="space-y-3">
+                                <div>
+                                  <label className="text-sm text-gray-600 mb-1 block">Share with Team</label>
+                                  <select className="w-full border border-gray-300 px-3 py-2 text-sm bg-white text-black">
+                                    <option>Private Only</option>
+                                    <option selected>Team Members</option>
+                                    <option>Organization</option>
+                                  </select>
+                                </div>
+                                <div>
+                                  <label className="text-sm text-gray-600 mb-1 block">Access Level</label>
+                                  <select className="w-full border border-gray-300 px-3 py-2 text-sm bg-white text-black">
+                                    <option>View Only</option>
+                                    <option selected>Edit & Copy</option>
+                                    <option>Full Admin</option>
+                                  </select>
+                                </div>
+                                <div className="flex items-center justify-between">
+                                  <span className="text-sm text-gray-600">Password Protect</span>
+                                  <input type="checkbox" className="w-4 h-4" defaultChecked />
+                                </div>
+                                <div className="flex items-center justify-between">
+                                  <span className="text-sm text-gray-600">Expiration Date</span>
+                                  <input type="checkbox" className="w-4 h-4" />
+                                </div>
+                              </div>
+                            </div>
+                          </div>
+                        </div>
+                        <div className="flex space-x-4 mt-6">
+                          <Button className="bg-blue-600 text-white px-6 py-2">
+                            <Download className="w-4 h-4 mr-2" />
+                            Export Settings
+                          </Button>
+                          <Button className="bg-green-600 text-white px-6 py-2">
+                            <Share className="w-4 h-4 mr-2" />
+                            Share Configuration
+                          </Button>
+                          <Button className="bg-gray-600 text-white px-6 py-2">
+                            <Copy className="w-4 h-4 mr-2" />
+                            Copy Link
+                          </Button>
+                        </div>
+                      </div>
+                    </div>
+                  )}
+
+                  <div className="border-t border-gray-200 pt-6 mt-6">
+                    <div className="flex space-x-3">
+                      <Button className="bg-black text-white px-6 py-2">
+                        <Save className="w-4 h-4 mr-2" />
+                        Save All Settings
+                      </Button>
+                      <Button className="bg-green-600 text-white px-6 py-2">
+                        <CheckCircle className="w-4 h-4 mr-2" />
+                        Apply & Close
+                      </Button>
+                      <Button className="bg-white text-black border border-gray-300 px-6 py-2">
+                        <RotateCcw className="w-4 h-4 mr-2" />
+                        Reset to Default
+                      </Button>
+                    </div>
+                  </div>
                 </div>
               </div>
             </div>
