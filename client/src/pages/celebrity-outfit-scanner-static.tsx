@@ -152,6 +152,7 @@ export default function INeedIt() {
   const [generateLinkTab, setGenerateLinkTab] = useState('overview');
   const [showViewProductModal, setShowViewProductModal] = useState(false);
   const [viewProductTab, setViewProductTab] = useState('overview');
+  const [selectedProduct, setSelectedProduct] = useState('hermes');
   const [similarityActiveTab, setSimilarityActiveTab] = useState('overview');
   const [autoRefreshActiveTab, setAutoRefreshActiveTab] = useState('overview');
   const [earningsActiveTab, setEarningsActiveTab] = useState('overview');
@@ -1825,7 +1826,10 @@ export default function INeedIt() {
                               </Button>
                               <Button 
                                 className="bg-white text-black border border-gray-300 px-4 py-2 text-xs"
-                                onClick={() => setShowViewProductModal(true)}
+                                onClick={() => {
+                                  setSelectedProduct('bottega');
+                                  setShowViewProductModal(true);
+                                }}
                               >
                                 View Product
                               </Button>
@@ -14498,37 +14502,75 @@ export default function INeedIt() {
                             </div>
                           </div>
                           <div className="space-y-4">
-                            <div>
-                              <h3 className="text-2xl font-bold text-black">Hermès Kelly Bag</h3>
-                              <p className="text-gray-600">Luxury Handbag Collection</p>
-                            </div>
-                            <div className="space-y-2">
-                              <div className="flex justify-between">
-                                <span className="text-gray-600">Brand:</span>
-                                <span className="text-black font-medium">Hermès</span>
-                              </div>
-                              <div className="flex justify-between">
-                                <span className="text-gray-600">Category:</span>
-                                <span className="text-black font-medium">Luxury Handbags</span>
-                              </div>
-                              <div className="flex justify-between">
-                                <span className="text-gray-600">Material:</span>
-                                <span className="text-black font-medium">Epsom Leather</span>
-                              </div>
-                              <div className="flex justify-between">
-                                <span className="text-gray-600">Color:</span>
-                                <span className="text-black font-medium">Black</span>
-                              </div>
-                              <div className="flex justify-between">
-                                <span className="text-gray-600">Size:</span>
-                                <span className="text-black font-medium">28cm</span>
-                              </div>
-                            </div>
-                            <div className="border-t border-gray-200 pt-4">
-                              <div className="text-3xl font-bold text-black mb-2">$8,400</div>
-                              <div className="text-sm text-gray-600">Retail Price</div>
-                              <div className="text-lg font-medium text-green-600 mt-2">$1,512 Commission (18%)</div>
-                            </div>
+                            {selectedProduct === 'hermes' ? (
+                              <>
+                                <div>
+                                  <h3 className="text-2xl font-bold text-black">Hermès Kelly Bag</h3>
+                                  <p className="text-gray-600">Luxury Handbag Collection</p>
+                                </div>
+                                <div className="space-y-2">
+                                  <div className="flex justify-between">
+                                    <span className="text-gray-600">Brand:</span>
+                                    <span className="text-black font-medium">Hermès</span>
+                                  </div>
+                                  <div className="flex justify-between">
+                                    <span className="text-gray-600">Category:</span>
+                                    <span className="text-black font-medium">Luxury Handbags</span>
+                                  </div>
+                                  <div className="flex justify-between">
+                                    <span className="text-gray-600">Material:</span>
+                                    <span className="text-black font-medium">Epsom Leather</span>
+                                  </div>
+                                  <div className="flex justify-between">
+                                    <span className="text-gray-600">Color:</span>
+                                    <span className="text-black font-medium">Black</span>
+                                  </div>
+                                  <div className="flex justify-between">
+                                    <span className="text-gray-600">Size:</span>
+                                    <span className="text-black font-medium">28cm</span>
+                                  </div>
+                                </div>
+                                <div className="border-t border-gray-200 pt-4">
+                                  <div className="text-3xl font-bold text-black mb-2">$8,400</div>
+                                  <div className="text-sm text-gray-600">Retail Price</div>
+                                  <div className="text-lg font-medium text-green-600 mt-2">$1,512 Commission (18%)</div>
+                                </div>
+                              </>
+                            ) : (
+                              <>
+                                <div>
+                                  <h3 className="text-2xl font-bold text-black">Bottega Veneta Shoes</h3>
+                                  <p className="text-gray-600">Luxury Footwear Collection</p>
+                                </div>
+                                <div className="space-y-2">
+                                  <div className="flex justify-between">
+                                    <span className="text-gray-600">Brand:</span>
+                                    <span className="text-black font-medium">Bottega Veneta</span>
+                                  </div>
+                                  <div className="flex justify-between">
+                                    <span className="text-gray-600">Category:</span>
+                                    <span className="text-black font-medium">Designer Shoes</span>
+                                  </div>
+                                  <div className="flex justify-between">
+                                    <span className="text-gray-600">Material:</span>
+                                    <span className="text-black font-medium">Intrecciato Leather</span>
+                                  </div>
+                                  <div className="flex justify-between">
+                                    <span className="text-gray-600">Color:</span>
+                                    <span className="text-black font-medium">Nero (Black)</span>
+                                  </div>
+                                  <div className="flex justify-between">
+                                    <span className="text-gray-600">Size Range:</span>
+                                    <span className="text-black font-medium">35-42 EU</span>
+                                  </div>
+                                </div>
+                                <div className="border-t border-gray-200 pt-4">
+                                  <div className="text-3xl font-bold text-black mb-2">$1,200</div>
+                                  <div className="text-sm text-gray-600">Retail Price</div>
+                                  <div className="text-lg font-medium text-blue-600 mt-2">$180 Commission (15%)</div>
+                                </div>
+                              </>
+                            )}
                           </div>
                         </div>
                       </div>
@@ -14541,68 +14583,142 @@ export default function INeedIt() {
                         <h3 className="text-xl font-medium text-black mb-4">Detailed Specifications</h3>
                         <div className="grid grid-cols-2 gap-8">
                           <div className="space-y-4">
-                            <div>
-                              <h4 className="font-medium text-black mb-2">Construction Details</h4>
-                              <div className="space-y-2 text-sm">
-                                <div className="flex justify-between">
-                                  <span className="text-gray-600">Material:</span>
-                                  <span className="text-black">Epsom Leather</span>
+                            {selectedProduct === 'hermes' ? (
+                              <>
+                                <div>
+                                  <h4 className="font-medium text-black mb-2">Construction Details</h4>
+                                  <div className="space-y-2 text-sm">
+                                    <div className="flex justify-between">
+                                      <span className="text-gray-600">Material:</span>
+                                      <span className="text-black">Epsom Leather</span>
+                                    </div>
+                                    <div className="flex justify-between">
+                                      <span className="text-gray-600">Hardware:</span>
+                                      <span className="text-black">Palladium-plated</span>
+                                    </div>
+                                    <div className="flex justify-between">
+                                      <span className="text-gray-600">Lining:</span>
+                                      <span className="text-black">Chevre Leather</span>
+                                    </div>
+                                    <div className="flex justify-between">
+                                      <span className="text-gray-600">Closure:</span>
+                                      <span className="text-black">Turn-lock flap</span>
+                                    </div>
+                                  </div>
                                 </div>
-                                <div className="flex justify-between">
-                                  <span className="text-gray-600">Hardware:</span>
-                                  <span className="text-black">Palladium-plated</span>
+                                <div>
+                                  <h4 className="font-medium text-black mb-2">Dimensions</h4>
+                                  <div className="space-y-2 text-sm">
+                                    <div className="flex justify-between">
+                                      <span className="text-gray-600">Length:</span>
+                                      <span className="text-black">28cm</span>
+                                    </div>
+                                    <div className="flex justify-between">
+                                      <span className="text-gray-600">Height:</span>
+                                      <span className="text-black">22cm</span>
+                                    </div>
+                                    <div className="flex justify-between">
+                                      <span className="text-gray-600">Depth:</span>
+                                      <span className="text-black">10cm</span>
+                                    </div>
+                                    <div className="flex justify-between">
+                                      <span className="text-gray-600">Handle Drop:</span>
+                                      <span className="text-black">10cm</span>
+                                    </div>
+                                  </div>
                                 </div>
-                                <div className="flex justify-between">
-                                  <span className="text-gray-600">Lining:</span>
-                                  <span className="text-black">Chevre Leather</span>
+                              </>
+                            ) : (
+                              <>
+                                <div>
+                                  <h4 className="font-medium text-black mb-2">Construction Details</h4>
+                                  <div className="space-y-2 text-sm">
+                                    <div className="flex justify-between">
+                                      <span className="text-gray-600">Material:</span>
+                                      <span className="text-black">Intrecciato Nappa Leather</span>
+                                    </div>
+                                    <div className="flex justify-between">
+                                      <span className="text-gray-600">Sole:</span>
+                                      <span className="text-black">Rubber outsole</span>
+                                    </div>
+                                    <div className="flex justify-between">
+                                      <span className="text-gray-600">Lining:</span>
+                                      <span className="text-black">Leather interior</span>
+                                    </div>
+                                    <div className="flex justify-between">
+                                      <span className="text-gray-600">Closure:</span>
+                                      <span className="text-black">Slip-on design</span>
+                                    </div>
+                                  </div>
                                 </div>
-                                <div className="flex justify-between">
-                                  <span className="text-gray-600">Closure:</span>
-                                  <span className="text-black">Turn-lock flap</span>
+                                <div>
+                                  <h4 className="font-medium text-black mb-2">Sizing Details</h4>
+                                  <div className="space-y-2 text-sm">
+                                    <div className="flex justify-between">
+                                      <span className="text-gray-600">Heel Height:</span>
+                                      <span className="text-black">10mm</span>
+                                    </div>
+                                    <div className="flex justify-between">
+                                      <span className="text-gray-600">Platform:</span>
+                                      <span className="text-black">5mm</span>
+                                    </div>
+                                    <div className="flex justify-between">
+                                      <span className="text-gray-600">Width:</span>
+                                      <span className="text-black">Regular (B)</span>
+                                    </div>
+                                    <div className="flex justify-between">
+                                      <span className="text-gray-600">Fit:</span>
+                                      <span className="text-black">True to size</span>
+                                    </div>
+                                  </div>
                                 </div>
-                              </div>
-                            </div>
-                            <div>
-                              <h4 className="font-medium text-black mb-2">Dimensions</h4>
-                              <div className="space-y-2 text-sm">
-                                <div className="flex justify-between">
-                                  <span className="text-gray-600">Length:</span>
-                                  <span className="text-black">28cm</span>
-                                </div>
-                                <div className="flex justify-between">
-                                  <span className="text-gray-600">Height:</span>
-                                  <span className="text-black">22cm</span>
-                                </div>
-                                <div className="flex justify-between">
-                                  <span className="text-gray-600">Depth:</span>
-                                  <span className="text-black">10cm</span>
-                                </div>
-                                <div className="flex justify-between">
-                                  <span className="text-gray-600">Handle Drop:</span>
-                                  <span className="text-black">10cm</span>
-                                </div>
-                              </div>
-                            </div>
+                              </>
+                            )}
                           </div>
                           <div className="space-y-4">
-                            <div>
-                              <h4 className="font-medium text-black mb-2">Features</h4>
-                              <div className="space-y-1 text-sm text-black">
-                                <div>• Iconic Kelly bag silhouette</div>
-                                <div>• Single top handle</div>
-                                <div>• Removable shoulder strap</div>
-                                <div>• Interior zippered pocket</div>
-                                <div>• Protective feet on base</div>
-                                <div>• Hermès signature lock and key</div>
-                              </div>
-                            </div>
-                            <div className="bg-yellow-50 border border-yellow-200 p-4">
-                              <h4 className="font-medium text-black mb-2">Authenticity Guarantee</h4>
-                              <div className="text-sm text-gray-700">
-                                Every Hermès bag comes with authenticity verification through our 
-                                advanced AI authentication system with 99.9% accuracy.
-                              </div>
-                            </div>
+                            {selectedProduct === 'hermes' ? (
+                              <>
+                                <div>
+                                  <h4 className="font-medium text-black mb-2">Features</h4>
+                                  <div className="space-y-1 text-sm text-black">
+                                    <div>• Iconic Kelly bag silhouette</div>
+                                    <div>• Single top handle</div>
+                                    <div>• Removable shoulder strap</div>
+                                    <div>• Interior zippered pocket</div>
+                                    <div>• Protective feet on base</div>
+                                    <div>• Hermès signature lock and key</div>
+                                  </div>
+                                </div>
+                                <div className="bg-yellow-50 border border-yellow-200 p-4">
+                                  <h4 className="font-medium text-black mb-2">Authenticity Guarantee</h4>
+                                  <div className="text-sm text-gray-700">
+                                    Every Hermès bag comes with authenticity verification through our 
+                                    advanced AI authentication system with 99.9% accuracy.
+                                  </div>
+                                </div>
+                              </>
+                            ) : (
+                              <>
+                                <div>
+                                  <h4 className="font-medium text-black mb-2">Features</h4>
+                                  <div className="space-y-1 text-sm text-black">
+                                    <div>• Signature Intrecciato weave</div>
+                                    <div>• Handcrafted construction</div>
+                                    <div>• Cushioned leather insole</div>
+                                    <div>• Flexible rubber sole</div>
+                                    <div>• Sustainable nappa leather</div>
+                                    <div>• Bottega Veneta logo debossed</div>
+                                  </div>
+                                </div>
+                                <div className="bg-blue-50 border border-blue-200 p-4">
+                                  <h4 className="font-medium text-black mb-2">Craft Excellence</h4>
+                                  <div className="text-sm text-gray-700">
+                                    Each Bottega Veneta shoe is handcrafted by master artisans using 
+                                    the signature Intrecciato technique, ensuring unparalleled quality and comfort.
+                                  </div>
+                                </div>
+                              </>
+                            )}
                           </div>
                         </div>
                       </div>
@@ -14617,52 +14733,109 @@ export default function INeedIt() {
                           <div className="bg-green-50 border border-green-200 p-4">
                             <h4 className="font-medium text-black mb-3">Current Pricing</h4>
                             <div className="space-y-2 text-sm">
-                              <div className="flex justify-between">
-                                <span className="text-gray-600">Retail Price:</span>
-                                <span className="text-black font-medium">$8,400</span>
-                              </div>
-                              <div className="flex justify-between">
-                                <span className="text-gray-600">Market Value:</span>
-                                <span className="text-green-600 font-medium">$8,900</span>
-                              </div>
-                              <div className="flex justify-between">
-                                <span className="text-gray-600">Commission:</span>
-                                <span className="text-black font-medium">$1,512 (18%)</span>
-                              </div>
+                              {selectedProduct === 'hermes' ? (
+                                <>
+                                  <div className="flex justify-between">
+                                    <span className="text-gray-600">Retail Price:</span>
+                                    <span className="text-black font-medium">$8,400</span>
+                                  </div>
+                                  <div className="flex justify-between">
+                                    <span className="text-gray-600">Market Value:</span>
+                                    <span className="text-green-600 font-medium">$8,900</span>
+                                  </div>
+                                  <div className="flex justify-between">
+                                    <span className="text-gray-600">Commission:</span>
+                                    <span className="text-black font-medium">$1,512 (18%)</span>
+                                  </div>
+                                </>
+                              ) : (
+                                <>
+                                  <div className="flex justify-between">
+                                    <span className="text-gray-600">Retail Price:</span>
+                                    <span className="text-black font-medium">$1,200</span>
+                                  </div>
+                                  <div className="flex justify-between">
+                                    <span className="text-gray-600">Market Value:</span>
+                                    <span className="text-green-600 font-medium">$1,280</span>
+                                  </div>
+                                  <div className="flex justify-between">
+                                    <span className="text-gray-600">Commission:</span>
+                                    <span className="text-black font-medium">$180 (15%)</span>
+                                  </div>
+                                </>
+                              )}
                             </div>
                           </div>
                           <div className="bg-blue-50 border border-blue-200 p-4">
                             <h4 className="font-medium text-black mb-3">Price History</h4>
                             <div className="space-y-2 text-sm">
-                              <div className="flex justify-between">
-                                <span className="text-gray-600">6 Months Ago:</span>
-                                <span className="text-black">$7,800</span>
-                              </div>
-                              <div className="flex justify-between">
-                                <span className="text-gray-600">1 Year Ago:</span>
-                                <span className="text-black">$7,200</span>
-                              </div>
-                              <div className="flex justify-between">
-                                <span className="text-gray-600">Price Trend:</span>
-                                <span className="text-green-600 font-medium">+16.7%</span>
-                              </div>
+                              {selectedProduct === 'hermes' ? (
+                                <>
+                                  <div className="flex justify-between">
+                                    <span className="text-gray-600">6 Months Ago:</span>
+                                    <span className="text-black">$7,800</span>
+                                  </div>
+                                  <div className="flex justify-between">
+                                    <span className="text-gray-600">1 Year Ago:</span>
+                                    <span className="text-black">$7,200</span>
+                                  </div>
+                                  <div className="flex justify-between">
+                                    <span className="text-gray-600">Price Trend:</span>
+                                    <span className="text-green-600 font-medium">+16.7%</span>
+                                  </div>
+                                </>
+                              ) : (
+                                <>
+                                  <div className="flex justify-between">
+                                    <span className="text-gray-600">6 Months Ago:</span>
+                                    <span className="text-black">$1,150</span>
+                                  </div>
+                                  <div className="flex justify-between">
+                                    <span className="text-gray-600">1 Year Ago:</span>
+                                    <span className="text-black">$1,100</span>
+                                  </div>
+                                  <div className="flex justify-between">
+                                    <span className="text-gray-600">Price Trend:</span>
+                                    <span className="text-green-600 font-medium">+9.1%</span>
+                                  </div>
+                                </>
+                              )}
                             </div>
                           </div>
                           <div className="bg-purple-50 border border-purple-200 p-4">
                             <h4 className="font-medium text-black mb-3">Investment Value</h4>
                             <div className="space-y-2 text-sm">
-                              <div className="flex justify-between">
-                                <span className="text-gray-600">Resale Value:</span>
-                                <span className="text-purple-600 font-medium">$9,400</span>
-                              </div>
-                              <div className="flex justify-between">
-                                <span className="text-gray-600">Appreciation:</span>
-                                <span className="text-black">+12% annually</span>
-                              </div>
-                              <div className="flex justify-between">
-                                <span className="text-gray-600">ROI Potential:</span>
-                                <span className="text-black font-medium">High</span>
-                              </div>
+                              {selectedProduct === 'hermes' ? (
+                                <>
+                                  <div className="flex justify-between">
+                                    <span className="text-gray-600">Resale Value:</span>
+                                    <span className="text-purple-600 font-medium">$9,400</span>
+                                  </div>
+                                  <div className="flex justify-between">
+                                    <span className="text-gray-600">Appreciation:</span>
+                                    <span className="text-black">+12% annually</span>
+                                  </div>
+                                  <div className="flex justify-between">
+                                    <span className="text-gray-600">ROI Potential:</span>
+                                    <span className="text-black font-medium">High</span>
+                                  </div>
+                                </>
+                              ) : (
+                                <>
+                                  <div className="flex justify-between">
+                                    <span className="text-gray-600">Resale Value:</span>
+                                    <span className="text-purple-600 font-medium">$980</span>
+                                  </div>
+                                  <div className="flex justify-between">
+                                    <span className="text-gray-600">Depreciation:</span>
+                                    <span className="text-red-600">-18% typically</span>
+                                  </div>
+                                  <div className="flex justify-between">
+                                    <span className="text-gray-600">ROI Potential:</span>
+                                    <span className="text-black font-medium">Moderate</span>
+                                  </div>
+                                </>
+                              )}
                             </div>
                           </div>
                         </div>
@@ -14690,18 +14863,37 @@ export default function INeedIt() {
                             <div className="bg-blue-50 border border-blue-200 p-4">
                               <h4 className="font-medium text-black mb-3">Retailer Network</h4>
                               <div className="space-y-2 text-sm">
-                                <div className="flex justify-between">
-                                  <span className="text-gray-600">Hermès Boutiques:</span>
-                                  <span className="text-green-600">Available</span>
-                                </div>
-                                <div className="flex justify-between">
-                                  <span className="text-gray-600">Authorized Dealers:</span>
-                                  <span className="text-green-600">3 locations</span>
-                                </div>
-                                <div className="flex justify-between">
-                                  <span className="text-gray-600">Online Availability:</span>
-                                  <span className="text-green-600">Yes</span>
-                                </div>
+                                {selectedProduct === 'hermes' ? (
+                                  <>
+                                    <div className="flex justify-between">
+                                      <span className="text-gray-600">Hermès Boutiques:</span>
+                                      <span className="text-green-600">Available</span>
+                                    </div>
+                                    <div className="flex justify-between">
+                                      <span className="text-gray-600">Authorized Dealers:</span>
+                                      <span className="text-green-600">3 locations</span>
+                                    </div>
+                                    <div className="flex justify-between">
+                                      <span className="text-gray-600">Online Availability:</span>
+                                      <span className="text-green-600">Yes</span>
+                                    </div>
+                                  </>
+                                ) : (
+                                  <>
+                                    <div className="flex justify-between">
+                                      <span className="text-gray-600">Bottega Veneta Stores:</span>
+                                      <span className="text-green-600">In Stock</span>
+                                    </div>
+                                    <div className="flex justify-between">
+                                      <span className="text-gray-600">Department Stores:</span>
+                                      <span className="text-green-600">5 locations</span>
+                                    </div>
+                                    <div className="flex justify-between">
+                                      <span className="text-gray-600">Online Availability:</span>
+                                      <span className="text-green-600">Limited Stock</span>
+                                    </div>
+                                  </>
+                                )}
                               </div>
                             </div>
                           </div>
@@ -14754,30 +14946,68 @@ export default function INeedIt() {
                           <div className="bg-green-50 border border-green-200 p-4">
                             <h4 className="font-medium text-black mb-3">Trend Score</h4>
                             <div className="text-center">
-                              <div className="text-4xl font-bold text-green-600">94</div>
-                              <div className="text-sm text-gray-600">Very High Demand</div>
+                              {selectedProduct === 'hermes' ? (
+                                <>
+                                  <div className="text-4xl font-bold text-green-600">94</div>
+                                  <div className="text-sm text-gray-600">Very High Demand</div>
+                                </>
+                              ) : (
+                                <>
+                                  <div className="text-4xl font-bold text-blue-600">78</div>
+                                  <div className="text-sm text-gray-600">High Demand</div>
+                                </>
+                              )}
                             </div>
                             <div className="mt-3 space-y-1 text-xs">
-                              <div>• Celebrity influence: +40%</div>
-                              <div>• Social media buzz: +35%</div>
-                              <div>• Investment appeal: +19%</div>
+                              {selectedProduct === 'hermes' ? (
+                                <>
+                                  <div>• Celebrity influence: +40%</div>
+                                  <div>• Social media buzz: +35%</div>
+                                  <div>• Investment appeal: +19%</div>
+                                </>
+                              ) : (
+                                <>
+                                  <div>• Fashion week impact: +25%</div>
+                                  <div>• Comfort rating: +30%</div>
+                                  <div>• Style versatility: +23%</div>
+                                </>
+                              )}
                             </div>
                           </div>
                           <div className="bg-blue-50 border border-blue-200 p-4">
                             <h4 className="font-medium text-black mb-3">Market Performance</h4>
                             <div className="space-y-2 text-sm">
-                              <div className="flex justify-between">
-                                <span className="text-gray-600">Search Volume:</span>
-                                <span className="text-blue-600 font-medium">+147%</span>
-                              </div>
-                              <div className="flex justify-between">
-                                <span className="text-gray-600">Social Mentions:</span>
-                                <span className="text-black">8,472/week</span>
-                              </div>
-                              <div className="flex justify-between">
-                                <span className="text-gray-600">Conversion Rate:</span>
-                                <span className="text-black">18.7%</span>
-                              </div>
+                              {selectedProduct === 'hermes' ? (
+                                <>
+                                  <div className="flex justify-between">
+                                    <span className="text-gray-600">Search Volume:</span>
+                                    <span className="text-blue-600 font-medium">+147%</span>
+                                  </div>
+                                  <div className="flex justify-between">
+                                    <span className="text-gray-600">Social Mentions:</span>
+                                    <span className="text-black">8,472/week</span>
+                                  </div>
+                                  <div className="flex justify-between">
+                                    <span className="text-gray-600">Conversion Rate:</span>
+                                    <span className="text-black">18.7%</span>
+                                  </div>
+                                </>
+                              ) : (
+                                <>
+                                  <div className="flex justify-between">
+                                    <span className="text-gray-600">Search Volume:</span>
+                                    <span className="text-blue-600 font-medium">+89%</span>
+                                  </div>
+                                  <div className="flex justify-between">
+                                    <span className="text-gray-600">Social Mentions:</span>
+                                    <span className="text-black">4,273/week</span>
+                                  </div>
+                                  <div className="flex justify-between">
+                                    <span className="text-gray-600">Conversion Rate:</span>
+                                    <span className="text-black">15.2%</span>
+                                  </div>
+                                </>
+                              )}
                             </div>
                           </div>
                           <div className="bg-purple-50 border border-purple-200 p-4">
@@ -14811,27 +15041,55 @@ export default function INeedIt() {
                             <div className="bg-blue-50 border border-blue-200 p-4">
                               <h4 className="font-medium text-black mb-3">Similar Products</h4>
                               <div className="space-y-3">
-                                <div className="flex items-center space-x-3">
-                                  <div className="w-12 h-12 bg-gray-200 border border-gray-300"></div>
-                                  <div>
-                                    <div className="font-medium text-black text-sm">Hermès Birkin 30</div>
-                                    <div className="text-xs text-gray-600">$12,400 • 97% match</div>
-                                  </div>
-                                </div>
-                                <div className="flex items-center space-x-3">
-                                  <div className="w-12 h-12 bg-gray-200 border border-gray-300"></div>
-                                  <div>
-                                    <div className="font-medium text-black text-sm">Hermès Constance 24</div>
-                                    <div className="text-xs text-gray-600">$9,200 • 89% match</div>
-                                  </div>
-                                </div>
-                                <div className="flex items-center space-x-3">
-                                  <div className="w-12 h-12 bg-gray-200 border border-gray-300"></div>
-                                  <div>
-                                    <div className="font-medium text-black text-sm">Hermès Lindy 30</div>
-                                    <div className="text-xs text-gray-600">$7,800 • 84% match</div>
-                                  </div>
-                                </div>
+                                {selectedProduct === 'hermes' ? (
+                                  <>
+                                    <div className="flex items-center space-x-3">
+                                      <div className="w-12 h-12 bg-gray-200 border border-gray-300"></div>
+                                      <div>
+                                        <div className="font-medium text-black text-sm">Hermès Birkin 30</div>
+                                        <div className="text-xs text-gray-600">$12,400 • 97% match</div>
+                                      </div>
+                                    </div>
+                                    <div className="flex items-center space-x-3">
+                                      <div className="w-12 h-12 bg-gray-200 border border-gray-300"></div>
+                                      <div>
+                                        <div className="font-medium text-black text-sm">Hermès Constance 24</div>
+                                        <div className="text-xs text-gray-600">$9,200 • 89% match</div>
+                                      </div>
+                                    </div>
+                                    <div className="flex items-center space-x-3">
+                                      <div className="w-12 h-12 bg-gray-200 border border-gray-300"></div>
+                                      <div>
+                                        <div className="font-medium text-black text-sm">Hermès Lindy 30</div>
+                                        <div className="text-xs text-gray-600">$7,800 • 84% match</div>
+                                      </div>
+                                    </div>
+                                  </>
+                                ) : (
+                                  <>
+                                    <div className="flex items-center space-x-3">
+                                      <div className="w-12 h-12 bg-gray-200 border border-gray-300"></div>
+                                      <div>
+                                        <div className="font-medium text-black text-sm">Bottega Veneta The Tire</div>
+                                        <div className="text-xs text-gray-600">$1,450 • 93% match</div>
+                                      </div>
+                                    </div>
+                                    <div className="flex items-center space-x-3">
+                                      <div className="w-12 h-12 bg-gray-200 border border-gray-300"></div>
+                                      <div>
+                                        <div className="font-medium text-black text-sm">Bottega Veneta Lido</div>
+                                        <div className="text-xs text-gray-600">$950 • 87% match</div>
+                                      </div>
+                                    </div>
+                                    <div className="flex items-center space-x-3">
+                                      <div className="w-12 h-12 bg-gray-200 border border-gray-300"></div>
+                                      <div>
+                                        <div className="font-medium text-black text-sm">Bottega Veneta Storm</div>
+                                        <div className="text-xs text-gray-600">$1,590 • 81% match</div>
+                                      </div>
+                                    </div>
+                                  </>
+                                )}
                               </div>
                             </div>
                           </div>
