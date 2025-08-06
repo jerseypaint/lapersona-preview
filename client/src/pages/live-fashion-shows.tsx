@@ -66,7 +66,17 @@ import {
   Smartphone,
   Tablet,
   Info,
-  X
+  X,
+  Folder,
+  Copy,
+  CheckCircle,
+  CreditCard,
+  Truck,
+  Shield,
+  Package,
+  Tv,
+  Wifi,
+  BarChart3
 } from "lucide-react";
 
 export default function LiveFashionShows() {
@@ -96,6 +106,13 @@ export default function LiveFashionShows() {
   const [audioTrack, setAudioTrack] = useState("english");
   const [chatEnabled, setChatEnabled] = useState(true);
   const [notificationsEnabled, setNotificationsEnabled] = useState(true);
+  const [saveShowModalOpen, setSaveShowModalOpen] = useState(false);
+  const [shareModalOpen, setShareModalOpen] = useState(false);
+  const [downloadModalOpen, setDownloadModalOpen] = useState(false);
+  const [shopLookModalOpen, setShopLookModalOpen] = useState(false);
+  const [selectedCollection, setSelectedCollection] = useState("favorites");
+  const [downloadFormat, setDownloadFormat] = useState("mp4");
+  const [downloadQuality, setDownloadQuality] = useState("1080p");
   const { toast } = useToast();
   
   // Chat messages simulation
@@ -323,6 +340,53 @@ export default function LiveFashionShows() {
       description: `Streaming in ${streamQuality} with ${audioTrack} audio track. Experience enhanced!`,
     });
     setLiveStreamModalOpen(false);
+  };
+
+  const handleSaveShow = () => {
+    setSaveShowModalOpen(true);
+  };
+
+  const handleShareShow = () => {
+    setShareModalOpen(true);
+  };
+
+  const handleDownloadShow = () => {
+    setDownloadModalOpen(true);
+  };
+
+  const handleShopLook = () => {
+    setShopLookModalOpen(true);
+  };
+
+  const saveToCollection = () => {
+    toast({
+      title: "Show Saved Successfully!",
+      description: `${currentShow?.title} has been saved to your ${selectedCollection} collection`,
+    });
+    setSaveShowModalOpen(false);
+  };
+
+  const shareToSocial = (platform: string) => {
+    toast({
+      title: "Shared Successfully!",
+      description: `${currentShow?.title} has been shared to ${platform}`,
+    });
+    setShareModalOpen(false);
+  };
+
+  const startDownload = () => {
+    toast({
+      title: "Download Started!",
+      description: `Downloading ${currentShow?.title} in ${downloadQuality} ${downloadFormat.toUpperCase()} format`,
+    });
+    setDownloadModalOpen(false);
+  };
+
+  const addToCart = (item: string) => {
+    toast({
+      title: "Added to Cart!",
+      description: `${item} has been added to your shopping cart`,
+    });
   };
 
   return (
@@ -694,15 +758,30 @@ export default function LiveFashionShows() {
                   </div>
                   
                   <div className="flex flex-col space-y-2">
-                    <Button variant="outline" size="sm" className="border-gray-300 text-black hover:bg-gray-100">
+                    <Button 
+                      variant="outline" 
+                      size="sm" 
+                      className="border-gray-300 text-black hover:bg-gray-100"
+                      onClick={handleSaveShow}
+                    >
                       <Heart className="h-4 w-4 mr-2" />
                       Save Show
                     </Button>
-                    <Button variant="outline" size="sm" className="border-gray-300 text-black hover:bg-gray-100">
+                    <Button 
+                      variant="outline" 
+                      size="sm" 
+                      className="border-gray-300 text-black hover:bg-gray-100"
+                      onClick={handleShareShow}
+                    >
                       <Share2 className="h-4 w-4 mr-2" />
                       Share
                     </Button>
-                    <Button variant="outline" size="sm" className="border-gray-300 text-black hover:bg-gray-100">
+                    <Button 
+                      variant="outline" 
+                      size="sm" 
+                      className="border-gray-300 text-black hover:bg-gray-100"
+                      onClick={handleDownloadShow}
+                    >
                       <Download className="h-4 w-4 mr-2" />
                       Download
                     </Button>
@@ -710,7 +789,7 @@ export default function LiveFashionShows() {
                       variant="outline" 
                       size="sm" 
                       className="border-gray-300 text-black hover:bg-gray-100"
-                      onClick={() => setShowShoppableOutfits(!showShoppableOutfits)}
+                      onClick={handleShopLook}
                     >
                       <ShoppingBag className="h-4 w-4 mr-2" />
                       Shop Look
@@ -1858,6 +1937,892 @@ export default function LiveFashionShows() {
                   <div className="font-bold text-black text-lg">500% MAX</div>
                   <div className="text-gray-600">Zoom Level</div>
                 </div>
+              </div>
+            </div>
+          </DialogContent>
+        </Dialog>
+
+        {/* Save Show Modal */}
+        <Dialog open={saveShowModalOpen} onOpenChange={setSaveShowModalOpen}>
+          <DialogContent className="max-w-4xl max-h-[95vh] overflow-y-auto">
+            <DialogHeader>
+              <DialogTitle className="text-black text-2xl flex items-center">
+                <Heart className="h-6 w-6 mr-3" />
+                Save Fashion Show to Collection
+              </DialogTitle>
+            </DialogHeader>
+            
+            <div className="space-y-6">
+              {/* Show Preview */}
+              <div className="bg-gray-50 rounded-lg p-6 border border-gray-200">
+                <div className="flex items-center space-x-4">
+                  <img
+                    src="/api/placeholder/120/160"
+                    alt={currentShow?.title}
+                    className="w-24 h-32 object-cover rounded"
+                  />
+                  <div className="flex-1">
+                    <h3 className="text-xl font-bold text-black mb-2">{currentShow?.title}</h3>
+                    <p className="text-gray-600 mb-1">{currentShow?.designer} - {currentShow?.season}</p>
+                    <p className="text-gray-600 mb-1">{currentShow?.location}</p>
+                    <div className="flex items-center text-sm text-gray-500">
+                      <Clock className="h-4 w-4 mr-1" />
+                      {currentShow?.duration} | {currentShow?.viewers.toLocaleString()} viewers
+                    </div>
+                  </div>
+                  <div className="text-right">
+                    <div className="flex items-center text-yellow-600 mb-2">
+                      <Star className="h-5 w-5 mr-1 fill-current" />
+                      <span className="font-bold">{currentShow?.rating}/5.0</span>
+                    </div>
+                    <Badge className="bg-red-600 text-white">LIVE</Badge>
+                  </div>
+                </div>
+              </div>
+
+              {/* Collection Selection */}
+              <div className="space-y-4">
+                <Label className="text-black font-bold text-lg">Choose Collection</Label>
+                <Select value={selectedCollection} onValueChange={setSelectedCollection}>
+                  <SelectTrigger className="border-black">
+                    <SelectValue placeholder="Select collection" />
+                  </SelectTrigger>
+                  <SelectContent>
+                    <SelectItem value="favorites">⭐ Favorites</SelectItem>
+                    <SelectItem value="runway">🚶‍♀️ Runway Shows</SelectItem>
+                    <SelectItem value="luxury">💎 Luxury Collections</SelectItem>
+                    <SelectItem value="backstage">🎭 Backstage Access</SelectItem>
+                    <SelectItem value="inspiration">💡 Style Inspiration</SelectItem>
+                    <SelectItem value="watchlater">⏰ Watch Later</SelectItem>
+                    <SelectItem value="shoppable">🛍️ Shoppable Looks</SelectItem>
+                    <SelectItem value="trending">🔥 Trending Now</SelectItem>
+                  </SelectContent>
+                </Select>
+              </div>
+
+              {/* Collection Stats */}
+              <div className="grid grid-cols-2 md:grid-cols-4 gap-4">
+                <div className="p-4 bg-white rounded-lg border border-gray-200 text-center">
+                  <Heart className="h-8 w-8 mx-auto mb-2 text-red-600" />
+                  <div className="font-bold text-black text-lg">47</div>
+                  <div className="text-sm text-gray-600">Favorites</div>
+                </div>
+                <div className="p-4 bg-white rounded-lg border border-gray-200 text-center">
+                  <Eye className="h-8 w-8 mx-auto mb-2 text-blue-600" />
+                  <div className="font-bold text-black text-lg">23</div>
+                  <div className="text-sm text-gray-600">Runway Shows</div>
+                </div>
+                <div className="p-4 bg-white rounded-lg border border-gray-200 text-center">
+                  <ShoppingBag className="h-8 w-8 mx-auto mb-2 text-green-600" />
+                  <div className="font-bold text-black text-lg">156</div>
+                  <div className="text-sm text-gray-600">Shoppable Items</div>
+                </div>
+                <div className="p-4 bg-white rounded-lg border border-gray-200 text-center">
+                  <Clock className="h-8 w-8 mx-auto mb-2 text-purple-600" />
+                  <div className="font-bold text-black text-lg">12h</div>
+                  <div className="text-sm text-gray-600">Total Watch Time</div>
+                </div>
+              </div>
+
+              {/* Save Options */}
+              <div className="space-y-4">
+                <Label className="text-black font-bold text-lg">Save Options</Label>
+                <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
+                  <div className="flex items-center justify-between p-4 border border-gray-200 rounded-lg">
+                    <div>
+                      <div className="font-medium text-black">Save Full Show</div>
+                      <div className="text-sm text-gray-600">Complete runway show with audio</div>
+                    </div>
+                    <input type="checkbox" defaultChecked className="h-4 w-4" />
+                  </div>
+
+                  <div className="flex items-center justify-between p-4 border border-gray-200 rounded-lg">
+                    <div>
+                      <div className="font-medium text-black">Save Highlights Only</div>
+                      <div className="text-sm text-gray-600">Key moments and standout looks</div>
+                    </div>
+                    <input type="checkbox" className="h-4 w-4" />
+                  </div>
+
+                  <div className="flex items-center justify-between p-4 border border-gray-200 rounded-lg">
+                    <div>
+                      <div className="font-medium text-black">Include Shopping Links</div>
+                      <div className="text-sm text-gray-600">Save purchase options for runway items</div>
+                    </div>
+                    <input type="checkbox" defaultChecked className="h-4 w-4" />
+                  </div>
+
+                  <div className="flex items-center justify-between p-4 border border-gray-200 rounded-lg">
+                    <div>
+                      <div className="font-medium text-black">Notification Alerts</div>
+                      <div className="text-sm text-gray-600">Get notified of similar shows</div>
+                    </div>
+                    <input type="checkbox" defaultChecked className="h-4 w-4" />
+                  </div>
+                </div>
+              </div>
+
+              {/* Action Buttons */}
+              <div className="flex gap-4 pt-4 border-t border-gray-200">
+                <Button 
+                  className="flex-1 bg-red-600 text-white hover:bg-red-700"
+                  onClick={saveToCollection}
+                >
+                  <Heart className="h-4 w-4 mr-2" />
+                  Save to {selectedCollection.charAt(0).toUpperCase() + selectedCollection.slice(1)}
+                </Button>
+                <Button 
+                  variant="outline" 
+                  className="border-black text-black"
+                  onClick={() => setSaveShowModalOpen(false)}
+                >
+                  Cancel
+                </Button>
+                <Button variant="outline" className="border-black text-black">
+                  <Folder className="h-4 w-4 mr-2" />
+                  Create New Collection
+                </Button>
+              </div>
+            </div>
+          </DialogContent>
+        </Dialog>
+
+        {/* Share Show Modal */}
+        <Dialog open={shareModalOpen} onOpenChange={setShareModalOpen}>
+          <DialogContent className="max-w-4xl max-h-[95vh] overflow-y-auto">
+            <DialogHeader>
+              <DialogTitle className="text-black text-2xl flex items-center">
+                <Share2 className="h-6 w-6 mr-3" />
+                Share Fashion Show Experience
+              </DialogTitle>
+            </DialogHeader>
+            
+            <div className="space-y-6">
+              {/* Show Preview */}
+              <div className="bg-gray-50 rounded-lg p-6 border border-gray-200">
+                <div className="flex items-center space-x-4">
+                  <img
+                    src="/api/placeholder/120/160"
+                    alt={currentShow?.title}
+                    className="w-24 h-32 object-cover rounded"
+                  />
+                  <div className="flex-1">
+                    <h3 className="text-xl font-bold text-black mb-2">{currentShow?.title}</h3>
+                    <p className="text-gray-600 mb-1">{currentShow?.designer} - {currentShow?.season}</p>
+                    <div className="text-sm text-gray-500">
+                      Now streaming live with {currentShow?.viewers.toLocaleString()} viewers
+                    </div>
+                  </div>
+                </div>
+              </div>
+
+              {/* Social Media Platforms */}
+              <div className="space-y-4">
+                <Label className="text-black font-bold text-lg">Share to Social Media</Label>
+                <div className="grid grid-cols-2 md:grid-cols-4 gap-4">
+                  <Button 
+                    variant="outline" 
+                    className="h-20 flex-col space-y-2 border-gray-300 hover:bg-blue-50"
+                    onClick={() => shareToSocial("Instagram")}
+                  >
+                    <div className="w-8 h-8 bg-gradient-to-br from-purple-600 to-pink-600 rounded-lg flex items-center justify-center">
+                      <span className="text-white text-sm font-bold">IG</span>
+                    </div>
+                    <span className="text-black text-sm">Instagram</span>
+                  </Button>
+
+                  <Button 
+                    variant="outline" 
+                    className="h-20 flex-col space-y-2 border-gray-300 hover:bg-blue-50"
+                    onClick={() => shareToSocial("TikTok")}
+                  >
+                    <div className="w-8 h-8 bg-black rounded-lg flex items-center justify-center">
+                      <span className="text-white text-sm font-bold">TT</span>
+                    </div>
+                    <span className="text-black text-sm">TikTok</span>
+                  </Button>
+
+                  <Button 
+                    variant="outline" 
+                    className="h-20 flex-col space-y-2 border-gray-300 hover:bg-blue-50"
+                    onClick={() => shareToSocial("Twitter")}
+                  >
+                    <div className="w-8 h-8 bg-blue-500 rounded-lg flex items-center justify-center">
+                      <span className="text-white text-sm font-bold">X</span>
+                    </div>
+                    <span className="text-black text-sm">Twitter/X</span>
+                  </Button>
+
+                  <Button 
+                    variant="outline" 
+                    className="h-20 flex-col space-y-2 border-gray-300 hover:bg-blue-50"
+                    onClick={() => shareToSocial("Facebook")}
+                  >
+                    <div className="w-8 h-8 bg-blue-600 rounded-lg flex items-center justify-center">
+                      <span className="text-white text-sm font-bold">FB</span>
+                    </div>
+                    <span className="text-black text-sm">Facebook</span>
+                  </Button>
+
+                  <Button 
+                    variant="outline" 
+                    className="h-20 flex-col space-y-2 border-gray-300 hover:bg-blue-50"
+                    onClick={() => shareToSocial("LinkedIn")}
+                  >
+                    <div className="w-8 h-8 bg-blue-700 rounded-lg flex items-center justify-center">
+                      <span className="text-white text-sm font-bold">LI</span>
+                    </div>
+                    <span className="text-black text-sm">LinkedIn</span>
+                  </Button>
+
+                  <Button 
+                    variant="outline" 
+                    className="h-20 flex-col space-y-2 border-gray-300 hover:bg-blue-50"
+                    onClick={() => shareToSocial("Pinterest")}
+                  >
+                    <div className="w-8 h-8 bg-red-600 rounded-lg flex items-center justify-center">
+                      <span className="text-white text-sm font-bold">P</span>
+                    </div>
+                    <span className="text-black text-sm">Pinterest</span>
+                  </Button>
+
+                  <Button 
+                    variant="outline" 
+                    className="h-20 flex-col space-y-2 border-gray-300 hover:bg-blue-50"
+                    onClick={() => shareToSocial("YouTube")}
+                  >
+                    <div className="w-8 h-8 bg-red-600 rounded-lg flex items-center justify-center">
+                      <span className="text-white text-sm font-bold">YT</span>
+                    </div>
+                    <span className="text-black text-sm">YouTube</span>
+                  </Button>
+
+                  <Button 
+                    variant="outline" 
+                    className="h-20 flex-col space-y-2 border-gray-300 hover:bg-blue-50"
+                    onClick={() => shareToSocial("WhatsApp")}
+                  >
+                    <div className="w-8 h-8 bg-green-600 rounded-lg flex items-center justify-center">
+                      <span className="text-white text-sm font-bold">WA</span>
+                    </div>
+                    <span className="text-black text-sm">WhatsApp</span>
+                  </Button>
+                </div>
+              </div>
+
+              {/* Share Link */}
+              <div className="space-y-4">
+                <Label className="text-black font-bold text-lg">Direct Share Link</Label>
+                <div className="flex space-x-2">
+                  <Input 
+                    value={`https://fashionsense.com/live/${currentShow?.id}`}
+                    readOnly
+                    className="flex-1 bg-gray-50 border-gray-300 text-black"
+                  />
+                  <Button 
+                    variant="outline" 
+                    className="border-gray-300 text-black"
+                    onClick={() => {
+                      navigator.clipboard.writeText(`https://fashionsense.com/live/${currentShow?.id}`);
+                      toast({
+                        title: "Link Copied!",
+                        description: "Share link has been copied to clipboard",
+                      });
+                    }}
+                  >
+                    <Copy className="h-4 w-4 mr-2" />
+                    Copy
+                  </Button>
+                </div>
+              </div>
+
+              {/* QR Code Sharing */}
+              <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
+                <div className="space-y-4">
+                  <Label className="text-black font-bold text-lg">QR Code Sharing</Label>
+                  <div className="bg-white p-6 rounded-lg border border-gray-200 text-center">
+                    <div className="w-32 h-32 bg-gray-200 mx-auto mb-4 rounded-lg flex items-center justify-center">
+                      <span className="text-gray-600 text-sm">QR Code</span>
+                    </div>
+                    <p className="text-sm text-gray-600">Scan to watch live show</p>
+                  </div>
+                </div>
+
+                <div className="space-y-4">
+                  <Label className="text-black font-bold text-lg">Share Statistics</Label>
+                  <div className="space-y-3">
+                    <div className="flex justify-between items-center p-3 bg-gray-50 rounded border">
+                      <span className="text-gray-600">Total Shares:</span>
+                      <span className="font-bold text-black">2,847</span>
+                    </div>
+                    <div className="flex justify-between items-center p-3 bg-gray-50 rounded border">
+                      <span className="text-gray-600">Your Shares:</span>
+                      <span className="font-bold text-black">12</span>
+                    </div>
+                    <div className="flex justify-between items-center p-3 bg-gray-50 rounded border">
+                      <span className="text-gray-600">Engagement Rate:</span>
+                      <span className="font-bold text-green-600">94.2%</span>
+                    </div>
+                  </div>
+                </div>
+              </div>
+
+              {/* Share Options */}
+              <div className="space-y-4">
+                <Label className="text-black font-bold text-lg">Share Options</Label>
+                <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
+                  <div className="flex items-center justify-between p-4 border border-gray-200 rounded-lg">
+                    <div>
+                      <div className="font-medium text-black">Include Timestamp</div>
+                      <div className="text-sm text-gray-600">Share current moment in the show</div>
+                    </div>
+                    <input type="checkbox" defaultChecked className="h-4 w-4" />
+                  </div>
+
+                  <div className="flex items-center justify-between p-4 border border-gray-200 rounded-lg">
+                    <div>
+                      <div className="font-medium text-black">Add Personal Note</div>
+                      <div className="text-sm text-gray-600">Include your comment with the share</div>
+                    </div>
+                    <input type="checkbox" className="h-4 w-4" />
+                  </div>
+
+                  <div className="flex items-center justify-between p-4 border border-gray-200 rounded-lg">
+                    <div>
+                      <div className="font-medium text-black">Shopping Integration</div>
+                      <div className="text-sm text-gray-600">Include purchase links for runway items</div>
+                    </div>
+                    <input type="checkbox" defaultChecked className="h-4 w-4" />
+                  </div>
+
+                  <div className="flex items-center justify-between p-4 border border-gray-200 rounded-lg">
+                    <div>
+                      <div className="font-medium text-black">Auto-Generate Caption</div>
+                      <div className="text-sm text-gray-600">AI creates engaging caption text</div>
+                    </div>
+                    <input type="checkbox" defaultChecked className="h-4 w-4" />
+                  </div>
+                </div>
+              </div>
+
+              {/* Action Buttons */}
+              <div className="flex gap-4 pt-4 border-t border-gray-200">
+                <Button 
+                  className="flex-1 bg-blue-600 text-white hover:bg-blue-700"
+                  onClick={() => shareToSocial("Multiple Platforms")}
+                >
+                  <Share2 className="h-4 w-4 mr-2" />
+                  Share to Selected Platforms
+                </Button>
+                <Button 
+                  variant="outline" 
+                  className="border-black text-black"
+                  onClick={() => setShareModalOpen(false)}
+                >
+                  Cancel
+                </Button>
+                <Button variant="outline" className="border-black text-black">
+                  <Settings className="h-4 w-4 mr-2" />
+                  Advanced Options
+                </Button>
+              </div>
+            </div>
+          </DialogContent>
+        </Dialog>
+
+        {/* Download Show Modal */}
+        <Dialog open={downloadModalOpen} onOpenChange={setDownloadModalOpen}>
+          <DialogContent className="max-w-4xl max-h-[95vh] overflow-y-auto">
+            <DialogHeader>
+              <DialogTitle className="text-black text-2xl flex items-center">
+                <Download className="h-6 w-6 mr-3" />
+                Download Fashion Show Content
+              </DialogTitle>
+            </DialogHeader>
+            
+            <div className="space-y-6">
+              {/* Show Preview */}
+              <div className="bg-gray-50 rounded-lg p-6 border border-gray-200">
+                <div className="flex items-center space-x-4">
+                  <img
+                    src="/api/placeholder/120/160"
+                    alt={currentShow?.title}
+                    className="w-24 h-32 object-cover rounded"
+                  />
+                  <div className="flex-1">
+                    <h3 className="text-xl font-bold text-black mb-2">{currentShow?.title}</h3>
+                    <p className="text-gray-600 mb-1">{currentShow?.designer} - {currentShow?.season}</p>
+                    <div className="text-sm text-gray-500">
+                      Duration: {currentShow?.duration} | Size: ~2.4 GB (4K)
+                    </div>
+                  </div>
+                  <div className="text-right">
+                    <Badge className="bg-green-600 text-white mb-2">DOWNLOADABLE</Badge>
+                    <div className="text-sm text-gray-600">Premium Content</div>
+                  </div>
+                </div>
+              </div>
+
+              {/* Download Format Selection */}
+              <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
+                <div className="space-y-4">
+                  <Label className="text-black font-bold text-lg">Video Format</Label>
+                  <Select value={downloadFormat} onValueChange={setDownloadFormat}>
+                    <SelectTrigger className="border-black">
+                      <SelectValue placeholder="Select format" />
+                    </SelectTrigger>
+                    <SelectContent>
+                      <SelectItem value="mp4">MP4 (Universal)</SelectItem>
+                      <SelectItem value="mov">MOV (Apple/Pro)</SelectItem>
+                      <SelectItem value="avi">AVI (Windows)</SelectItem>
+                      <SelectItem value="mkv">MKV (High Quality)</SelectItem>
+                      <SelectItem value="webm">WebM (Web Optimized)</SelectItem>
+                      <SelectItem value="m4v">M4V (iTunes Compatible)</SelectItem>
+                    </SelectContent>
+                  </Select>
+                </div>
+
+                <div className="space-y-4">
+                  <Label className="text-black font-bold text-lg">Video Quality</Label>
+                  <Select value={downloadQuality} onValueChange={setDownloadQuality}>
+                    <SelectTrigger className="border-black">
+                      <SelectValue placeholder="Select quality" />
+                    </SelectTrigger>
+                    <SelectContent>
+                      <SelectItem value="4k">4K Ultra HD (3840x2160) - 2.4 GB</SelectItem>
+                      <SelectItem value="1440p">1440p QHD (2560x1440) - 1.6 GB</SelectItem>
+                      <SelectItem value="1080p">1080p Full HD (1920x1080) - 1.2 GB</SelectItem>
+                      <SelectItem value="720p">720p HD (1280x720) - 800 MB</SelectItem>
+                      <SelectItem value="480p">480p SD (854x480) - 500 MB</SelectItem>
+                    </SelectContent>
+                  </Select>
+                </div>
+              </div>
+
+              {/* Download Content Options */}
+              <div className="space-y-4">
+                <Label className="text-black font-bold text-lg">Content to Download</Label>
+                <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
+                  <div className="flex items-center justify-between p-4 border border-gray-200 rounded-lg">
+                    <div>
+                      <div className="font-medium text-black">Complete Runway Show</div>
+                      <div className="text-sm text-gray-600">Full show from start to finish</div>
+                    </div>
+                    <input type="checkbox" defaultChecked className="h-4 w-4" />
+                  </div>
+
+                  <div className="flex items-center justify-between p-4 border border-gray-200 rounded-lg">
+                    <div>
+                      <div className="font-medium text-black">Backstage Footage</div>
+                      <div className="text-sm text-gray-600">Behind-the-scenes exclusive content</div>
+                    </div>
+                    <input type="checkbox" className="h-4 w-4" />
+                  </div>
+
+                  <div className="flex items-center justify-between p-4 border border-gray-200 rounded-lg">
+                    <div>
+                      <div className="font-medium text-black">Designer Interviews</div>
+                      <div className="text-sm text-gray-600">Pre and post-show conversations</div>
+                    </div>
+                    <input type="checkbox" className="h-4 w-4" />
+                  </div>
+
+                  <div className="flex items-center justify-between p-4 border border-gray-200 rounded-lg">
+                    <div>
+                      <div className="font-medium text-black">Look Book Gallery</div>
+                      <div className="text-sm text-gray-600">High-resolution outfit photos</div>
+                    </div>
+                    <input type="checkbox" defaultChecked className="h-4 w-4" />
+                  </div>
+
+                  <div className="flex items-center justify-between p-4 border border-gray-200 rounded-lg">
+                    <div>
+                      <div className="font-medium text-black">Audio Commentary</div>
+                      <div className="text-sm text-gray-600">Fashion expert analysis track</div>
+                    </div>
+                    <input type="checkbox" className="h-4 w-4" />
+                  </div>
+
+                  <div className="flex items-center justify-between p-4 border border-gray-200 rounded-lg">
+                    <div>
+                      <div className="font-medium text-black">Subtitles & Captions</div>
+                      <div className="text-sm text-gray-600">Multi-language subtitle files</div>
+                    </div>
+                    <input type="checkbox" defaultChecked className="h-4 w-4" />
+                  </div>
+                </div>
+              </div>
+
+              {/* Download Info */}
+              <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
+                <div className="p-6 bg-blue-50 rounded-lg border border-blue-200">
+                  <h4 className="font-bold text-black mb-4 flex items-center">
+                    <Info className="h-5 w-5 mr-2" />
+                    Download Information
+                  </h4>
+                  <div className="space-y-3 text-sm">
+                    <div className="flex justify-between">
+                      <span className="text-gray-600">Estimated Size:</span>
+                      <span className="font-medium text-black">2.4 GB</span>
+                    </div>
+                    <div className="flex justify-between">
+                      <span className="text-gray-600">Download Time:</span>
+                      <span className="font-medium text-black">3-8 minutes</span>
+                    </div>
+                    <div className="flex justify-between">
+                      <span className="text-gray-600">Format:</span>
+                      <span className="font-medium text-black">{downloadFormat.toUpperCase()}</span>
+                    </div>
+                    <div className="flex justify-between">
+                      <span className="text-gray-600">Quality:</span>
+                      <span className="font-medium text-black">{downloadQuality}</span>
+                    </div>
+                    <div className="flex justify-between">
+                      <span className="text-gray-600">License:</span>
+                      <span className="font-medium text-black">Personal Use</span>
+                    </div>
+                  </div>
+                </div>
+
+                <div className="p-6 bg-green-50 rounded-lg border border-green-200">
+                  <h4 className="font-bold text-black mb-4 flex items-center">
+                    <CheckCircle className="h-5 w-5 mr-2" />
+                    Premium Benefits
+                  </h4>
+                  <div className="space-y-2 text-sm">
+                    <div className="flex items-center text-green-700">
+                      <CheckCircle className="h-4 w-4 mr-2" />
+                      Unlimited downloads
+                    </div>
+                    <div className="flex items-center text-green-700">
+                      <CheckCircle className="h-4 w-4 mr-2" />
+                      4K Ultra HD quality
+                    </div>
+                    <div className="flex items-center text-green-700">
+                      <CheckCircle className="h-4 w-4 mr-2" />
+                      Offline viewing
+                    </div>
+                    <div className="flex items-center text-green-700">
+                      <CheckCircle className="h-4 w-4 mr-2" />
+                      Commercial license available
+                    </div>
+                    <div className="flex items-center text-green-700">
+                      <CheckCircle className="h-4 w-4 mr-2" />
+                      Priority download servers
+                    </div>
+                  </div>
+                </div>
+              </div>
+
+              {/* Device Compatibility */}
+              <div className="space-y-4">
+                <Label className="text-black font-bold text-lg">Device Compatibility</Label>
+                <div className="grid grid-cols-2 md:grid-cols-4 gap-4 text-center">
+                  <div className="p-4 bg-gray-50 rounded-lg border border-gray-200">
+                    <Monitor className="h-8 w-8 mx-auto mb-2 text-gray-600" />
+                    <div className="font-medium text-black text-sm">Desktop</div>
+                    <div className="text-xs text-green-600">✓ Compatible</div>
+                  </div>
+                  <div className="p-4 bg-gray-50 rounded-lg border border-gray-200">
+                    <Tablet className="h-8 w-8 mx-auto mb-2 text-gray-600" />
+                    <div className="font-medium text-black text-sm">Tablet</div>
+                    <div className="text-xs text-green-600">✓ Compatible</div>
+                  </div>
+                  <div className="p-4 bg-gray-50 rounded-lg border border-gray-200">
+                    <Smartphone className="h-8 w-8 mx-auto mb-2 text-gray-600" />
+                    <div className="font-medium text-black text-sm">Mobile</div>
+                    <div className="text-xs text-green-600">✓ Compatible</div>
+                  </div>
+                  <div className="p-4 bg-gray-50 rounded-lg border border-gray-200">
+                    <Tv className="h-8 w-8 mx-auto mb-2 text-gray-600" />
+                    <div className="font-medium text-black text-sm">Smart TV</div>
+                    <div className="text-xs text-green-600">✓ Compatible</div>
+                  </div>
+                </div>
+              </div>
+
+              {/* Action Buttons */}
+              <div className="flex gap-4 pt-4 border-t border-gray-200">
+                <Button 
+                  className="flex-1 bg-green-600 text-white hover:bg-green-700"
+                  onClick={startDownload}
+                >
+                  <Download className="h-4 w-4 mr-2" />
+                  Start Download ({downloadQuality} {downloadFormat.toUpperCase()})
+                </Button>
+                <Button 
+                  variant="outline" 
+                  className="border-black text-black"
+                  onClick={() => setDownloadModalOpen(false)}
+                >
+                  Cancel
+                </Button>
+                <Button variant="outline" className="border-black text-black">
+                  <Settings className="h-4 w-4 mr-2" />
+                  Advanced Settings
+                </Button>
+              </div>
+            </div>
+          </DialogContent>
+        </Dialog>
+
+        {/* Shop Look Modal */}
+        <Dialog open={shopLookModalOpen} onOpenChange={setShopLookModalOpen}>
+          <DialogContent className="max-w-6xl max-h-[95vh] overflow-y-auto">
+            <DialogHeader>
+              <DialogTitle className="text-black text-2xl flex items-center">
+                <ShoppingBag className="h-6 w-6 mr-3" />
+                Shop the Runway Look - Live Fashion Commerce
+              </DialogTitle>
+            </DialogHeader>
+            
+            <div className="space-y-6">
+              {/* Current Look Preview */}
+              <div className="bg-gray-50 rounded-lg p-6 border border-gray-200">
+                <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
+                  <div className="text-center">
+                    <img
+                      src="/api/placeholder/300/400"
+                      alt="Current Look"
+                      className="w-full h-64 object-cover rounded-lg mx-auto mb-4"
+                    />
+                    <div className="text-sm text-gray-600">Current Model: Look 12</div>
+                  </div>
+                  <div className="md:col-span-2">
+                    <h3 className="text-xl font-bold text-black mb-4">Evening Couture Collection</h3>
+                    <div className="grid grid-cols-2 gap-4 mb-4">
+                      <div>
+                        <div className="text-sm font-medium text-gray-700">Designer</div>
+                        <div className="text-black font-bold">{currentShow?.designer}</div>
+                      </div>
+                      <div>
+                        <div className="text-sm font-medium text-gray-700">Season</div>
+                        <div className="text-black font-bold">{currentShow?.season}</div>
+                      </div>
+                      <div>
+                        <div className="text-sm font-medium text-gray-700">Collection</div>
+                        <div className="text-black font-bold">Haute Couture</div>
+                      </div>
+                      <div>
+                        <div className="text-sm font-medium text-gray-700">Availability</div>
+                        <div className="text-green-600 font-bold">In Stock</div>
+                      </div>
+                    </div>
+                    <div className="flex items-center space-x-4 mb-4">
+                      <Badge className="bg-red-600 text-white">LIVE RUNWAY</Badge>
+                      <Badge className="bg-green-600 text-white">SHOPPABLE</Badge>
+                      <Badge className="bg-blue-600 text-white">LIMITED EDITION</Badge>
+                    </div>
+                    <p className="text-gray-600 text-sm">
+                      This stunning evening gown features hand-beaded embellishments, silk chiffon construction, 
+                      and a dramatic train. Available for immediate purchase in limited quantities.
+                    </p>
+                  </div>
+                </div>
+              </div>
+
+              {/* Shoppable Items Grid */}
+              <div className="space-y-4">
+                <Label className="text-black font-bold text-lg">Runway Items Available for Purchase</Label>
+                <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+                  {[
+                    { name: "Evening Gown", price: "$8,500", brand: "Chanel", status: "Available" },
+                    { name: "Diamond Necklace", price: "$15,000", brand: "Cartier", status: "Limited" },
+                    { name: "Silk Clutch", price: "$1,200", brand: "Hermès", status: "Available" },
+                    { name: "Designer Heels", price: "$950", brand: "Louboutin", status: "Pre-Order" },
+                    { name: "Pearl Earrings", price: "$2,800", brand: "Mikimoto", status: "Available" },
+                    { name: "Luxury Watch", price: "$12,000", brand: "Rolex", status: "Waitlist" }
+                  ].map((item, index) => (
+                    <div key={index} className="bg-white rounded-lg border border-gray-200 overflow-hidden">
+                      <img
+                        src="/api/placeholder/200/250"
+                        alt={item.name}
+                        className="w-full h-32 object-cover"
+                      />
+                      <div className="p-4">
+                        <h4 className="font-semibold text-black mb-1">{item.name}</h4>
+                        <p className="text-sm text-gray-600 mb-2">{item.brand}</p>
+                        <div className="flex items-center justify-between mb-3">
+                          <span className="text-lg font-bold text-black">{item.price}</span>
+                          <Badge 
+                            className={
+                              item.status === "Available" ? "bg-green-600 text-white" :
+                              item.status === "Limited" ? "bg-orange-600 text-white" :
+                              item.status === "Pre-Order" ? "bg-blue-600 text-white" :
+                              "bg-gray-600 text-white"
+                            }
+                          >
+                            {item.status}
+                          </Badge>
+                        </div>
+                        <div className="flex space-x-2">
+                          <Button 
+                            size="sm" 
+                            className="flex-1 bg-black text-white hover:bg-gray-800"
+                            onClick={() => addToCart(item.name)}
+                          >
+                            Add to Cart
+                          </Button>
+                          <Button 
+                            size="sm" 
+                            variant="outline" 
+                            className="border-gray-300 text-black"
+                          >
+                            <Heart className="h-4 w-4" />
+                          </Button>
+                        </div>
+                      </div>
+                    </div>
+                  ))}
+                </div>
+              </div>
+
+              {/* Complete Look Options */}
+              <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
+                <div className="p-6 bg-blue-50 rounded-lg border border-blue-200">
+                  <h4 className="font-bold text-black mb-4 flex items-center">
+                    <Package className="h-5 w-5 mr-2" />
+                    Complete Look Bundle
+                  </h4>
+                  <div className="space-y-3">
+                    <div className="flex justify-between items-center">
+                      <span className="text-gray-600">6 Items Included:</span>
+                      <span className="font-bold text-black">$28,450</span>
+                    </div>
+                    <div className="flex justify-between items-center">
+                      <span className="text-gray-600">Bundle Discount:</span>
+                      <span className="font-bold text-green-600">-$2,500 (8.8%)</span>
+                    </div>
+                    <div className="border-t pt-2">
+                      <div className="flex justify-between items-center">
+                        <span className="font-medium text-gray-700">Bundle Total:</span>
+                        <span className="font-bold text-black text-lg">$25,950</span>
+                      </div>
+                    </div>
+                    <Button className="w-full bg-blue-600 text-white hover:bg-blue-700">
+                      <ShoppingBag className="h-4 w-4 mr-2" />
+                      Buy Complete Look
+                    </Button>
+                  </div>
+                </div>
+
+                <div className="p-6 bg-purple-50 rounded-lg border border-purple-200">
+                  <h4 className="font-bold text-black mb-4 flex items-center">
+                    <Sparkles className="h-5 w-5 mr-2" />
+                    Styling Services
+                  </h4>
+                  <div className="space-y-3 text-sm">
+                    <div className="flex items-center text-purple-700">
+                      <CheckCircle className="h-4 w-4 mr-2" />
+                      Personal stylist consultation
+                    </div>
+                    <div className="flex items-center text-purple-700">
+                      <CheckCircle className="h-4 w-4 mr-2" />
+                      Size and fit recommendations
+                    </div>
+                    <div className="flex items-center text-purple-700">
+                      <CheckCircle className="h-4 w-4 mr-2" />
+                      Alternative item suggestions
+                    </div>
+                    <div className="flex items-center text-purple-700">
+                      <CheckCircle className="h-4 w-4 mr-2" />
+                      Wardrobe coordination tips
+                    </div>
+                    <Button className="w-full bg-purple-600 text-white hover:bg-purple-700 mt-3">
+                      <Users className="h-4 w-4 mr-2" />
+                      Book Styling Session
+                    </Button>
+                  </div>
+                </div>
+              </div>
+
+              {/* Shopping Features */}
+              <div className="space-y-4">
+                <Label className="text-black font-bold text-lg">Shopping Features</Label>
+                <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
+                  <div className="flex items-center justify-between p-4 border border-gray-200 rounded-lg">
+                    <div>
+                      <div className="font-medium text-black">Virtual Try-On</div>
+                      <div className="text-sm text-gray-600">AR preview of items on your body</div>
+                    </div>
+                    <Button size="sm" variant="outline" className="border-gray-300 text-black">
+                      Try Now
+                    </Button>
+                  </div>
+
+                  <div className="flex items-center justify-between p-4 border border-gray-200 rounded-lg">
+                    <div>
+                      <div className="font-medium text-black">Size Consultation</div>
+                      <div className="text-sm text-gray-600">Expert fitting and size advice</div>
+                    </div>
+                    <Button size="sm" variant="outline" className="border-gray-300 text-black">
+                      Get Help
+                    </Button>
+                  </div>
+
+                  <div className="flex items-center justify-between p-4 border border-gray-200 rounded-lg">
+                    <div>
+                      <div className="font-medium text-black">Express Shipping</div>
+                      <div className="text-sm text-gray-600">Next-day delivery available</div>
+                    </div>
+                    <input type="checkbox" defaultChecked className="h-4 w-4" />
+                  </div>
+
+                  <div className="flex items-center justify-between p-4 border border-gray-200 rounded-lg">
+                    <div>
+                      <div className="font-medium text-black">Price Alerts</div>
+                      <div className="text-sm text-gray-600">Notify when prices drop</div>
+                    </div>
+                    <input type="checkbox" className="h-4 w-4" />
+                  </div>
+                </div>
+              </div>
+
+              {/* Payment & Shipping Info */}
+              <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
+                <div className="p-4 bg-gray-50 rounded-lg border border-gray-200 text-center">
+                  <CreditCard className="h-8 w-8 mx-auto mb-2 text-gray-600" />
+                  <div className="font-medium text-black text-sm">Secure Payment</div>
+                  <div className="text-xs text-gray-600">256-bit SSL encryption</div>
+                </div>
+                <div className="p-4 bg-gray-50 rounded-lg border border-gray-200 text-center">
+                  <Truck className="h-8 w-8 mx-auto mb-2 text-gray-600" />
+                  <div className="font-medium text-black text-sm">Fast Shipping</div>
+                  <div className="text-xs text-gray-600">24-48 hour delivery</div>
+                </div>
+                <div className="p-4 bg-gray-50 rounded-lg border border-gray-200 text-center">
+                  <Shield className="h-8 w-8 mx-auto mb-2 text-gray-600" />
+                  <div className="font-medium text-black text-sm">Authenticity</div>
+                  <div className="text-xs text-gray-600">100% guaranteed authentic</div>
+                </div>
+              </div>
+
+              {/* Action Buttons */}
+              <div className="flex gap-4 pt-4 border-t border-gray-200">
+                <Button 
+                  className="flex-1 bg-black text-white hover:bg-gray-800"
+                  onClick={() => {
+                    toast({
+                      title: "Shopping Cart Updated!",
+                      description: "Continue shopping or proceed to checkout",
+                    });
+                    setShopLookModalOpen(false);
+                  }}
+                >
+                  <ShoppingBag className="h-4 w-4 mr-2" />
+                  Continue Shopping Live Show
+                </Button>
+                <Button 
+                  variant="outline" 
+                  className="border-black text-black"
+                  onClick={() => setShopLookModalOpen(false)}
+                >
+                  Close
+                </Button>
+                <Button className="bg-green-600 text-white hover:bg-green-700">
+                  <CreditCard className="h-4 w-4 mr-2" />
+                  Checkout Now
+                </Button>
               </div>
             </div>
           </DialogContent>
