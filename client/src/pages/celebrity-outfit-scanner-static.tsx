@@ -1171,7 +1171,7 @@ export default function INeedIt() {
               </div>
               <div className="mt-2">
                 <Button 
-                  className="w-full bg-green-500 text-white py-1 text-xs rounded-none"
+                  className="w-full bg-black text-white py-1 text-xs rounded-none"
                   onClick={() => setShowEarningsModal(true)}
                 >
                   Start Earning Today
