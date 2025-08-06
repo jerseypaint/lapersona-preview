@@ -131,9 +131,9 @@ export default function INeedIt() {
   const [showBrandPartnerModal, setShowBrandPartnerModal] = useState(false);
   const [partnerActiveTab, setPartnerActiveTab] = useState('overview');
   const [showSimilarityModal, setShowSimilarityModal] = useState(false);
-  const [similarityActiveTab, setSimilarityActiveTab] = useState('matching');
+  const [similarityTab, setSimilarityTab] = useState('overview');
   const [showAutoRefreshModal, setShowAutoRefreshModal] = useState(false);
-  const [autoRefreshActiveTab, setAutoRefreshActiveTab] = useState('settings');
+  const [autoRefreshTab, setAutoRefreshTab] = useState('overview');
   const [showEarningsModal, setShowEarningsModal] = useState(false);
   const [showSetupModal, setShowSetupModal] = useState(false);
   const [setupTab, setSetupTab] = useState('account');
@@ -10228,6 +10228,1914 @@ export default function INeedIt() {
                           <Button className="bg-white text-black border border-gray-300 px-6 py-3">
                             <Cog className="w-4 h-4 mr-2" />
                             Configure Settings
+                          </Button>
+                        </div>
+                      </div>
+                    </div>
+                  )}
+                </div>
+              </div>
+            </div>
+          </div>
+        )}
+
+        {/* Find Similar Modal */}
+        {showSimilarityModal && (
+          <div className="fixed inset-0 z-50 bg-black/50 flex items-center justify-center p-4">
+            <div className="bg-white max-w-6xl w-full max-h-[90vh] overflow-y-auto border border-gray-300">
+              <div className="border-b border-gray-200 p-4">
+                <div className="flex items-center justify-between">
+                  <div className="flex items-center space-x-3">
+                    <div className="w-8 h-8 bg-blue-600 flex items-center justify-center">
+                      <Zap className="w-5 h-5 text-white" />
+                    </div>
+                    <div>
+                      <h2 className="text-xl font-medium text-black">AI-Powered Style Similarity Engine</h2>
+                      <p className="text-sm text-gray-600">Discover similar outfits with 99.7% accuracy using advanced pattern recognition</p>
+                    </div>
+                  </div>
+                  <button 
+                    onClick={() => setShowSimilarityModal(false)}
+                    className="text-gray-500 p-2"
+                  >
+                    ×
+                  </button>
+                </div>
+              </div>
+
+              <div className="flex">
+                {/* Navigation Tabs */}
+                <div className="w-64 border-r border-gray-200 bg-gray-50">
+                  <div className="p-4 space-y-2">
+                    <button
+                      onClick={() => setSimilarityTab('overview')}
+                      className={`w-full text-left px-3 py-2 text-sm border border-gray-300 ${
+                        similarityTab === 'overview' ? 'bg-black text-white' : 'bg-white text-black'
+                      }`}
+                    >
+                      <Zap className="w-4 h-4 inline mr-2" />
+                      System Overview
+                    </button>
+                    <button
+                      onClick={() => setSimilarityTab('algorithm')}
+                      className={`w-full text-left px-3 py-2 text-sm border border-gray-300 ${
+                        similarityTab === 'algorithm' ? 'bg-black text-white' : 'bg-white text-black'
+                      }`}
+                    >
+                      <Cpu className="w-4 h-4 inline mr-2" />
+                      AI Algorithm
+                    </button>
+                    <button
+                      onClick={() => setSimilarityTab('matching')}
+                      className={`w-full text-left px-3 py-2 text-sm border border-gray-300 ${
+                        similarityTab === 'matching' ? 'bg-black text-white' : 'bg-white text-black'
+                      }`}
+                    >
+                      <Search className="w-4 h-4 inline mr-2" />
+                      Pattern Matching
+                    </button>
+                    <button
+                      onClick={() => setSimilarityTab('results')}
+                      className={`w-full text-left px-3 py-2 text-sm border border-gray-300 ${
+                        similarityTab === 'results' ? 'bg-black text-white' : 'bg-white text-black'
+                      }`}
+                    >
+                      <BarChart3 className="w-4 h-4 inline mr-2" />
+                      Similar Results
+                    </button>
+                    <button
+                      onClick={() => setSimilarityTab('analytics')}
+                      className={`w-full text-left px-3 py-2 text-sm border border-gray-300 ${
+                        similarityTab === 'analytics' ? 'bg-black text-white' : 'bg-white text-black'
+                      }`}
+                    >
+                      <Activity className="w-4 h-4 inline mr-2" />
+                      Performance Analytics
+                    </button>
+                    <button
+                      onClick={() => setSimilarityTab('settings')}
+                      className={`w-full text-left px-3 py-2 text-sm border border-gray-300 ${
+                        similarityTab === 'settings' ? 'bg-black text-white' : 'bg-white text-black'
+                      }`}
+                    >
+                      <Cog className="w-4 h-4 inline mr-2" />
+                      Configuration
+                    </button>
+                  </div>
+                </div>
+
+                {/* Main Content */}
+                <div className="flex-1 p-6">
+                  {similarityTab === 'overview' && (
+                    <div className="space-y-6">
+                      <div className="border border-gray-300 p-6">
+                        <h3 className="text-xl font-medium text-black mb-4">Style Similarity Engine Overview</h3>
+                        <p className="text-gray-700 mb-6 leading-relaxed">
+                          Revolutionary AI-powered similarity detection that analyzes visual patterns, style elements, color palettes, and fashion DNA to find outfit matches with 99.7% accuracy across 847M+ celebrity looks.
+                        </p>
+                        
+                        <div className="grid grid-cols-3 gap-6 mb-6">
+                          <div className="bg-blue-50 border border-blue-200 p-4 text-center">
+                            <div className="text-3xl font-black text-blue-600">99.7%</div>
+                            <div className="text-sm text-gray-600">Similarity Accuracy</div>
+                            <div className="text-xs text-blue-600 mt-1">Industry Leading</div>
+                          </div>
+                          <div className="bg-green-50 border border-green-200 p-4 text-center">
+                            <div className="text-3xl font-black text-green-600">847M</div>
+                            <div className="text-sm text-gray-600">Analyzed Outfits</div>
+                            <div className="text-xs text-green-600 mt-1">Global Database</div>
+                          </div>
+                          <div className="bg-purple-50 border border-purple-200 p-4 text-center">
+                            <div className="text-3xl font-black text-purple-600">2.8s</div>
+                            <div className="text-sm text-gray-600">Processing Time</div>
+                            <div className="text-xs text-purple-600 mt-1">Real-time Search</div>
+                          </div>
+                        </div>
+
+                        <div className="border border-gray-200 p-4 mb-6">
+                          <h4 className="font-medium text-black mb-3">Core Similarity Features</h4>
+                          <div className="grid grid-cols-2 gap-4">
+                            <div className="space-y-3">
+                              <div className="flex items-center space-x-3 p-3 bg-gray-50 border border-gray-200">
+                                <div className="w-8 h-8 bg-blue-600 flex items-center justify-center">
+                                  <Eye className="w-4 h-4 text-white" />
+                                </div>
+                                <div>
+                                  <div className="font-medium text-black">Visual Pattern Recognition</div>
+                                  <div className="text-sm text-gray-600">Fabric, texture, silhouette analysis</div>
+                                </div>
+                              </div>
+                              <div className="flex items-center space-x-3 p-3 bg-gray-50 border border-gray-200">
+                                <div className="w-8 h-8 bg-green-600 flex items-center justify-center">
+                                  <Palette className="w-4 h-4 text-white" />
+                                </div>
+                                <div>
+                                  <div className="font-medium text-black">Color Palette Matching</div>
+                                  <div className="text-sm text-gray-600">Advanced color theory algorithms</div>
+                                </div>
+                              </div>
+                              <div className="flex items-center space-x-3 p-3 bg-gray-50 border border-gray-200">
+                                <div className="w-8 h-8 bg-purple-600 flex items-center justify-center">
+                                  <Dna className="w-4 h-4 text-white" />
+                                </div>
+                                <div>
+                                  <div className="font-medium text-black">Fashion DNA Analysis</div>
+                                  <div className="text-sm text-gray-600">Genetic-level style profiling</div>
+                                </div>
+                              </div>
+                            </div>
+                            <div className="space-y-3">
+                              <div className="flex items-center space-x-3 p-3 bg-gray-50 border border-gray-200">
+                                <div className="w-8 h-8 bg-orange-600 flex items-center justify-center">
+                                  <Sparkles className="w-4 h-4 text-white" />
+                                </div>
+                                <div>
+                                  <div className="font-medium text-black">Style Element Detection</div>
+                                  <div className="text-sm text-gray-600">Cuts, shapes, design details</div>
+                                </div>
+                              </div>
+                              <div className="flex items-center space-x-3 p-3 bg-gray-50 border border-gray-200">
+                                <div className="w-8 h-8 bg-red-600 flex items-center justify-center">
+                                  <Zap className="w-4 h-4 text-white" />
+                                </div>
+                                <div>
+                                  <div className="font-medium text-black">Real-time Processing</div>
+                                  <div className="text-sm text-gray-600">Instant similarity scoring</div>
+                                </div>
+                              </div>
+                              <div className="flex items-center space-x-3 p-3 bg-gray-50 border border-gray-200">
+                                <div className="w-8 h-8 bg-indigo-600 flex items-center justify-center">
+                                  <Target className="w-4 h-4 text-white" />
+                                </div>
+                                <div>
+                                  <div className="font-medium text-black">Precision Ranking</div>
+                                  <div className="text-sm text-gray-600">AI-powered similarity scores</div>
+                                </div>
+                              </div>
+                            </div>
+                          </div>
+                        </div>
+
+                        <div className="border border-gray-200 p-4">
+                          <h4 className="font-medium text-black mb-3">Current Performance Metrics</h4>
+                          <div className="grid grid-cols-4 gap-4">
+                            <div className="text-center p-3 bg-gray-50 border border-gray-200">
+                              <div className="text-lg font-black text-black">14,847</div>
+                              <div className="text-sm text-gray-600">Matches Found</div>
+                            </div>
+                            <div className="text-center p-3 bg-gray-50 border border-gray-200">
+                              <div className="text-lg font-black text-black">96.4%</div>
+                              <div className="text-sm text-gray-600">User Satisfaction</div>
+                            </div>
+                            <div className="text-center p-3 bg-gray-50 border border-gray-200">
+                              <div className="text-lg font-black text-black">$18,247</div>
+                              <div className="text-sm text-gray-600">Revenue Generated</div>
+                            </div>
+                            <div className="text-center p-3 bg-gray-50 border border-gray-200">
+                              <div className="text-lg font-black text-black">1.8s</div>
+                              <div className="text-sm text-gray-600">Avg Search Time</div>
+                            </div>
+                          </div>
+                        </div>
+                      </div>
+                    </div>
+                  )}
+
+                  {similarityTab === 'algorithm' && (
+                    <div className="space-y-6">
+                      <div className="border border-gray-300 p-6">
+                        <h3 className="text-xl font-medium text-black mb-4">Advanced AI Algorithm Architecture</h3>
+                        <p className="text-gray-700 mb-6 leading-relaxed">
+                          Multi-layered neural network architecture combining computer vision, deep learning, and fashion-specific algorithms to achieve unprecedented similarity detection accuracy.
+                        </p>
+                        
+                        <div className="grid grid-cols-3 gap-6 mb-6">
+                          <div className="bg-green-50 border border-green-200 p-4 text-center">
+                            <div className="text-2xl font-black text-green-600">847</div>
+                            <div className="text-sm text-gray-600">Neural Networks</div>
+                            <div className="text-xs text-green-600 mt-1">Active Processing</div>
+                          </div>
+                          <div className="bg-blue-50 border border-blue-200 p-4 text-center">
+                            <div className="text-2xl font-black text-blue-600">2.4TB</div>
+                            <div className="text-sm text-gray-600">Training Data</div>
+                            <div className="text-xs text-blue-600 mt-1">Fashion Images</div>
+                          </div>
+                          <div className="bg-purple-50 border border-purple-200 p-4 text-center">
+                            <div className="text-2xl font-black text-purple-600">94.7%</div>
+                            <div className="text-sm text-gray-600">Model Accuracy</div>
+                            <div className="text-xs text-purple-600 mt-1">Validated Score</div>
+                          </div>
+                        </div>
+
+                        <div className="border border-gray-200 p-4 mb-6">
+                          <h4 className="font-medium text-black mb-3">Algorithm Components</h4>
+                          <div className="grid grid-cols-2 gap-6">
+                            <div className="space-y-3">
+                              <div className="border border-blue-200 bg-blue-50 p-4">
+                                <div className="flex items-center space-x-3 mb-3">
+                                  <Cpu className="w-6 h-6 text-blue-600" />
+                                  <h5 className="font-medium text-black">Convolutional Neural Network</h5>
+                                </div>
+                                <p className="text-sm text-gray-600 mb-4">Deep CNN architecture for visual feature extraction and pattern recognition</p>
+                                <div className="space-y-2 text-xs">
+                                  <div className="flex justify-between">
+                                    <span className="text-black">Layers</span>
+                                    <span className="text-blue-600">127 deep</span>
+                                  </div>
+                                  <div className="flex justify-between">
+                                    <span className="text-black">Parameters</span>
+                                    <span className="text-blue-600">847M</span>
+                                  </div>
+                                  <div className="flex justify-between">
+                                    <span className="text-black">Training Images</span>
+                                    <span className="text-blue-600">2.4M</span>
+                                  </div>
+                                </div>
+                              </div>
+
+                              <div className="border border-green-200 bg-green-50 p-4">
+                                <div className="flex items-center space-x-3 mb-3">
+                                  <Brain className="w-6 h-6 text-green-600" />
+                                  <h5 className="font-medium text-black">Style Recognition Engine</h5>
+                                </div>
+                                <p className="text-sm text-gray-600 mb-4">Specialized neural network trained on fashion-specific patterns and style elements</p>
+                                <div className="space-y-2 text-xs">
+                                  <div className="flex justify-between">
+                                    <span className="text-black">Style Categories</span>
+                                    <span className="text-green-600">2,847</span>
+                                  </div>
+                                  <div className="flex justify-between">
+                                    <span className="text-black">Recognition Speed</span>
+                                    <span className="text-green-600">0.8s</span>
+                                  </div>
+                                  <div className="flex justify-between">
+                                    <span className="text-black">Accuracy Rate</span>
+                                    <span className="text-green-600">98.4%</span>
+                                  </div>
+                                </div>
+                              </div>
+                            </div>
+
+                            <div className="space-y-3">
+                              <div className="border border-purple-200 bg-purple-50 p-4">
+                                <div className="flex items-center space-x-3 mb-3">
+                                  <Dna className="w-6 h-6 text-purple-600" />
+                                  <h5 className="font-medium text-black">Fashion DNA Sequencer</h5>
+                                </div>
+                                <p className="text-sm text-gray-600 mb-4">Genetic-level style analysis extracting fundamental fashion DNA patterns</p>
+                                <div className="space-y-2 text-xs">
+                                  <div className="flex justify-between">
+                                    <span className="text-black">DNA Markers</span>
+                                    <span className="text-purple-600">847,392</span>
+                                  </div>
+                                  <div className="flex justify-between">
+                                    <span className="text-black">Sequence Depth</span>
+                                    <span className="text-purple-600">99.9%</span>
+                                  </div>
+                                  <div className="flex justify-between">
+                                    <span className="text-black">Matching Precision</span>
+                                    <span className="text-purple-600">97.8%</span>
+                                  </div>
+                                </div>
+                              </div>
+
+                              <div className="border border-orange-200 bg-orange-50 p-4">
+                                <div className="flex items-center space-x-3 mb-3">
+                                  <Sparkles className="w-6 h-6 text-orange-600" />
+                                  <h5 className="font-medium text-black">Similarity Scoring Algorithm</h5>
+                                </div>
+                                <p className="text-sm text-gray-600 mb-4">Advanced mathematical models for computing comprehensive similarity scores</p>
+                                <div className="space-y-2 text-xs">
+                                  <div className="flex justify-between">
+                                    <span className="text-black">Scoring Factors</span>
+                                    <span className="text-orange-600">127</span>
+                                  </div>
+                                  <div className="flex justify-between">
+                                    <span className="text-black">Weight Optimization</span>
+                                    <span className="text-orange-600">Dynamic</span>
+                                  </div>
+                                  <div className="flex justify-between">
+                                    <span className="text-black">Score Range</span>
+                                    <span className="text-orange-600">0-100%</span>
+                                  </div>
+                                </div>
+                              </div>
+                            </div>
+                          </div>
+                        </div>
+
+                        <div className="flex space-x-4">
+                          <Button className="bg-blue-600 text-white px-6 py-3 flex-1">
+                            <Cpu className="w-4 h-4 mr-2" />
+                            Optimize Algorithm
+                          </Button>
+                          <Button className="bg-white text-black border border-gray-300 px-6 py-3">
+                            <Download className="w-4 h-4 mr-2" />
+                            Export Model
+                          </Button>
+                        </div>
+                      </div>
+                    </div>
+                  )}
+
+                  {similarityTab === 'matching' && (
+                    <div className="space-y-6">
+                      <div className="border border-gray-300 p-6">
+                        <h3 className="text-xl font-medium text-black mb-4">Advanced Pattern Matching System</h3>
+                        <p className="text-gray-700 mb-6 leading-relaxed">
+                          Sophisticated pattern recognition engine that analyzes visual elements, design features, and style characteristics to identify similar fashion items with extraordinary precision.
+                        </p>
+                        
+                        <div className="grid grid-cols-4 gap-4 mb-6">
+                          <div className="bg-blue-50 border border-blue-200 p-4 text-center">
+                            <div className="text-2xl font-black text-blue-600">847K</div>
+                            <div className="text-sm text-gray-600">Patterns Analyzed</div>
+                            <div className="text-xs text-blue-600 mt-1">Daily</div>
+                          </div>
+                          <div className="bg-green-50 border border-green-200 p-4 text-center">
+                            <div className="text-2xl font-black text-green-600">99.2%</div>
+                            <div className="text-sm text-gray-600">Match Precision</div>
+                            <div className="text-xs text-green-600 mt-1">Validated</div>
+                          </div>
+                          <div className="bg-purple-50 border border-purple-200 p-4 text-center">
+                            <div className="text-2xl font-black text-purple-600">2.1s</div>
+                            <div className="text-sm text-gray-600">Processing Time</div>
+                            <div className="text-xs text-purple-600 mt-1">Average</div>
+                          </div>
+                          <div className="bg-orange-50 border border-orange-200 p-4 text-center">
+                            <div className="text-2xl font-black text-orange-600">14M</div>
+                            <div className="text-sm text-gray-600">Items Database</div>
+                            <div className="text-xs text-orange-600 mt-1">Searchable</div>
+                          </div>
+                        </div>
+
+                        <div className="border border-gray-200 p-4 mb-6">
+                          <h4 className="font-medium text-black mb-3">Pattern Recognition Categories</h4>
+                          <div className="grid grid-cols-3 gap-4">
+                            <div className="space-y-3">
+                              <div className="border border-gray-200 p-3">
+                                <h5 className="font-medium text-black mb-2">Visual Patterns</h5>
+                                <div className="space-y-2 text-sm">
+                                  <div className="flex justify-between">
+                                    <span className="text-black">Fabric Texture</span>
+                                    <span className="text-green-600">96.7%</span>
+                                  </div>
+                                  <div className="flex justify-between">
+                                    <span className="text-black">Print Designs</span>
+                                    <span className="text-blue-600">94.3%</span>
+                                  </div>
+                                  <div className="flex justify-between">
+                                    <span className="text-black">Surface Details</span>
+                                    <span className="text-purple-600">91.8%</span>
+                                  </div>
+                                  <div className="flex justify-between">
+                                    <span className="text-black">Embellishments</span>
+                                    <span className="text-orange-600">89.4%</span>
+                                  </div>
+                                </div>
+                              </div>
+                            </div>
+                            <div className="space-y-3">
+                              <div className="border border-gray-200 p-3">
+                                <h5 className="font-medium text-black mb-2">Structural Elements</h5>
+                                <div className="space-y-2 text-sm">
+                                  <div className="flex justify-between">
+                                    <span className="text-black">Silhouette Shape</span>
+                                    <span className="text-green-600">98.1%</span>
+                                  </div>
+                                  <div className="flex justify-between">
+                                    <span className="text-black">Cut & Fit</span>
+                                    <span className="text-blue-600">95.6%</span>
+                                  </div>
+                                  <div className="flex justify-between">
+                                    <span className="text-black">Proportions</span>
+                                    <span className="text-purple-600">92.7%</span>
+                                  </div>
+                                  <div className="flex justify-between">
+                                    <span className="text-black">Construction</span>
+                                    <span className="text-orange-600">88.9%</span>
+                                  </div>
+                                </div>
+                              </div>
+                            </div>
+                            <div className="space-y-3">
+                              <div className="border border-gray-200 p-3">
+                                <h5 className="font-medium text-black mb-2">Style Details</h5>
+                                <div className="space-y-2 text-sm">
+                                  <div className="flex justify-between">
+                                    <span className="text-black">Design Elements</span>
+                                    <span className="text-green-600">97.4%</span>
+                                  </div>
+                                  <div className="flex justify-between">
+                                    <span className="text-black">Hardware</span>
+                                    <span className="text-blue-600">93.2%</span>
+                                  </div>
+                                  <div className="flex justify-between">
+                                    <span className="text-black">Finishing</span>
+                                    <span className="text-purple-600">90.8%</span>
+                                  </div>
+                                  <div className="flex justify-between">
+                                    <span className="text-black">Brand Signatures</span>
+                                    <span className="text-orange-600">94.7%</span>
+                                  </div>
+                                </div>
+                              </div>
+                            </div>
+                          </div>
+                        </div>
+
+                        <div className="border border-gray-200 p-4 mb-6">
+                          <h4 className="font-medium text-black mb-3">Matching Algorithm Settings</h4>
+                          <div className="grid grid-cols-2 gap-6">
+                            <div>
+                              <label className="block text-sm font-medium text-black mb-2">Similarity Threshold (%)</label>
+                              <Input 
+                                type="number"
+                                placeholder="85"
+                                className="bg-white border-gray-300 text-black"
+                              />
+                            </div>
+                            <div>
+                              <label className="block text-sm font-medium text-black mb-2">Pattern Weight Priority</label>
+                              <Select>
+                                <SelectTrigger className="bg-white border-gray-300 text-black">
+                                  <SelectValue placeholder="Select priority" />
+                                </SelectTrigger>
+                                <SelectContent>
+                                  <SelectItem value="visual">Visual Patterns (Primary)</SelectItem>
+                                  <SelectItem value="structural">Structural Elements</SelectItem>
+                                  <SelectItem value="color">Color Matching</SelectItem>
+                                  <SelectItem value="balanced">Balanced Approach</SelectItem>
+                                </SelectContent>
+                              </Select>
+                            </div>
+                            <div>
+                              <label className="block text-sm font-medium text-black mb-2">Maximum Results</label>
+                              <Input 
+                                type="number"
+                                placeholder="50"
+                                className="bg-white border-gray-300 text-black"
+                              />
+                            </div>
+                            <div>
+                              <label className="block text-sm font-medium text-black mb-2">Search Scope</label>
+                              <Select>
+                                <SelectTrigger className="bg-white border-gray-300 text-black">
+                                  <SelectValue placeholder="Select scope" />
+                                </SelectTrigger>
+                                <SelectContent>
+                                  <SelectItem value="all">All Categories</SelectItem>
+                                  <SelectItem value="similar">Similar Categories Only</SelectItem>
+                                  <SelectItem value="same">Same Category</SelectItem>
+                                  <SelectItem value="brand">Same Brand</SelectItem>
+                                </SelectContent>
+                              </Select>
+                            </div>
+                          </div>
+                        </div>
+
+                        <div className="flex space-x-4">
+                          <Button className="bg-green-600 text-white px-6 py-3 flex-1">
+                            <Search className="w-4 h-4 mr-2" />
+                            Start Pattern Search
+                          </Button>
+                          <Button className="bg-white text-black border border-gray-300 px-6 py-3">
+                            <Cog className="w-4 h-4 mr-2" />
+                            Configure Patterns
+                          </Button>
+                        </div>
+                      </div>
+                    </div>
+                  )}
+
+                  {similarityTab === 'results' && (
+                    <div className="space-y-6">
+                      <div className="border border-gray-300 p-6">
+                        <h3 className="text-xl font-medium text-black mb-4">Similar Style Results</h3>
+                        <p className="text-gray-700 mb-6 leading-relaxed">
+                          Discover outfits with similar style elements, visual patterns, and fashion DNA. Results are ranked by AI-computed similarity scores and user engagement metrics.
+                        </p>
+                        
+                        <div className="border border-gray-200 p-4 mb-6">
+                          <h4 className="font-medium text-black mb-3">Top Similar Matches</h4>
+                          <div className="space-y-4">
+                            {[
+                              {
+                                celebrity: 'Zendaya',
+                                outfit: 'Versace Metallic Gown',
+                                similarity: '97.4%',
+                                value: '$8,450',
+                                engagement: '2.4M',
+                                elements: ['Silhouette', 'Metallic Fabric', 'Cut Details']
+                              },
+                              {
+                                celebrity: 'Blake Lively',
+                                outfit: 'Brandon Maxwell Dress',
+                                similarity: '94.8%',
+                                value: '$6,200',
+                                engagement: '1.8M',
+                                elements: ['Color Palette', 'Draping', 'Neckline']
+                              },
+                              {
+                                celebrity: 'Emma Stone',
+                                outfit: 'Louis Vuitton Ensemble',
+                                similarity: '92.3%',
+                                value: '$12,800',
+                                engagement: '3.1M',
+                                elements: ['Print Pattern', 'Proportions', 'Styling']
+                              },
+                              {
+                                celebrity: 'Margot Robbie',
+                                outfit: 'Chanel Couture Look',
+                                similarity: '89.7%',
+                                value: '$15,400',
+                                engagement: '2.7M',
+                                elements: ['Texture', 'Embellishments', 'Color']
+                              }
+                            ].map((result, index) => (
+                              <div key={index} className="border border-gray-200 p-4 bg-gray-50">
+                                <div className="flex items-center justify-between mb-3">
+                                  <div>
+                                    <h5 className="font-medium text-black">{result.celebrity}</h5>
+                                    <p className="text-sm text-gray-600">{result.outfit}</p>
+                                  </div>
+                                  <div className="text-right">
+                                    <div className="text-lg font-black text-green-600">{result.similarity}</div>
+                                    <div className="text-sm text-gray-600">Similarity</div>
+                                  </div>
+                                </div>
+                                <div className="grid grid-cols-3 gap-4 mb-3">
+                                  <div>
+                                    <div className="text-sm text-gray-600">Total Value</div>
+                                    <div className="font-medium text-black">{result.value}</div>
+                                  </div>
+                                  <div>
+                                    <div className="text-sm text-gray-600">Engagement</div>
+                                    <div className="font-medium text-blue-600">{result.engagement}</div>
+                                  </div>
+                                  <div>
+                                    <div className="text-sm text-gray-600">Matching Elements</div>
+                                    <div className="font-medium text-purple-600">{result.elements.length}</div>
+                                  </div>
+                                </div>
+                                <div className="flex flex-wrap gap-2 mb-3">
+                                  {result.elements.map((element, i) => (
+                                    <span key={i} className="text-xs bg-blue-50 text-blue-600 px-2 py-1 border border-blue-200">
+                                      {element}
+                                    </span>
+                                  ))}
+                                </div>
+                                <div className="flex space-x-2">
+                                  <Button className="bg-black text-white px-4 py-2 text-sm flex-1">
+                                    View Details
+                                  </Button>
+                                  <Button className="bg-white text-black border border-gray-300 px-4 py-2 text-sm">
+                                    Shop Similar
+                                  </Button>
+                                </div>
+                              </div>
+                            ))}
+                          </div>
+                        </div>
+
+                        <div className="grid grid-cols-2 gap-6 mb-6">
+                          <div className="border border-gray-200 p-4">
+                            <h4 className="font-medium text-black mb-3">Match Quality Distribution</h4>
+                            <div className="space-y-3">
+                              <div className="flex justify-between items-center">
+                                <span className="text-sm text-black">95-100% Similarity</span>
+                                <span className="text-green-600 font-medium">12 matches</span>
+                              </div>
+                              <div className="flex justify-between items-center">
+                                <span className="text-sm text-black">90-94% Similarity</span>
+                                <span className="text-blue-600 font-medium">28 matches</span>
+                              </div>
+                              <div className="flex justify-between items-center">
+                                <span className="text-sm text-black">85-89% Similarity</span>
+                                <span className="text-purple-600 font-medium">47 matches</span>
+                              </div>
+                              <div className="flex justify-between items-center">
+                                <span className="text-sm text-black">80-84% Similarity</span>
+                                <span className="text-orange-600 font-medium">63 matches</span>
+                              </div>
+                            </div>
+                          </div>
+
+                          <div className="border border-gray-200 p-4">
+                            <h4 className="font-medium text-black mb-3">Search Performance</h4>
+                            <div className="space-y-3">
+                              <div className="flex justify-between items-center">
+                                <span className="text-sm text-black">Total Matches Found</span>
+                                <span className="text-green-600 font-medium">150</span>
+                              </div>
+                              <div className="flex justify-between items-center">
+                                <span className="text-sm text-black">Processing Time</span>
+                                <span className="text-blue-600 font-medium">2.1s</span>
+                              </div>
+                              <div className="flex justify-between items-center">
+                                <span className="text-sm text-black">Database Coverage</span>
+                                <span className="text-purple-600 font-medium">847M items</span>
+                              </div>
+                              <div className="flex justify-between items-center">
+                                <span className="text-sm text-black">Confidence Score</span>
+                                <span className="text-orange-600 font-medium">94.7%</span>
+                              </div>
+                            </div>
+                          </div>
+                        </div>
+
+                        <div className="flex space-x-4">
+                          <Button className="bg-blue-600 text-white px-6 py-3 flex-1">
+                            <Eye className="w-4 h-4 mr-2" />
+                            View All Results
+                          </Button>
+                          <Button className="bg-white text-black border border-gray-300 px-6 py-3">
+                            <Download className="w-4 h-4 mr-2" />
+                            Export Results
+                          </Button>
+                        </div>
+                      </div>
+                    </div>
+                  )}
+
+                  {similarityTab === 'analytics' && (
+                    <div className="space-y-6">
+                      <div className="border border-gray-300 p-6">
+                        <h3 className="text-xl font-medium text-black mb-4">Performance Analytics Dashboard</h3>
+                        <p className="text-gray-700 mb-6 leading-relaxed">
+                          Comprehensive analytics on similarity search performance, user engagement, and algorithm optimization metrics to continuously improve matching accuracy.
+                        </p>
+                        
+                        <div className="grid grid-cols-4 gap-4 mb-6">
+                          <div className="bg-green-50 border border-green-200 p-4 text-center">
+                            <div className="text-2xl font-black text-green-600">94.7%</div>
+                            <div className="text-sm text-gray-600">Overall Accuracy</div>
+                            <div className="text-xs text-green-600 mt-1">+2.4% this week</div>
+                          </div>
+                          <div className="bg-blue-50 border border-blue-200 p-4 text-center">
+                            <div className="text-2xl font-black text-blue-600">847K</div>
+                            <div className="text-sm text-gray-600">Searches Today</div>
+                            <div className="text-xs text-blue-600 mt-1">+18% growth</div>
+                          </div>
+                          <div className="bg-purple-50 border border-purple-200 p-4 text-center">
+                            <div className="text-2xl font-black text-purple-600">$28K</div>
+                            <div className="text-sm text-gray-600">Revenue Generated</div>
+                            <div className="text-xs text-purple-600 mt-1">Monthly</div>
+                          </div>
+                          <div className="bg-orange-50 border border-orange-200 p-4 text-center">
+                            <div className="text-2xl font-black text-orange-600">1.8s</div>
+                            <div className="text-sm text-gray-600">Avg Response Time</div>
+                            <div className="text-xs text-orange-600 mt-1">Optimized</div>
+                          </div>
+                        </div>
+
+                        <div className="border border-gray-200 p-4 mb-6">
+                          <h4 className="font-medium text-black mb-3">Search Performance Metrics</h4>
+                          <div className="grid grid-cols-2 gap-6">
+                            <div className="space-y-3">
+                              <div className="border border-gray-200 p-3">
+                                <h5 className="font-medium text-black mb-2">User Engagement</h5>
+                                <div className="space-y-2 text-sm">
+                                  <div className="flex justify-between">
+                                    <span className="text-black">Click-through Rate</span>
+                                    <span className="text-green-600">84.7%</span>
+                                  </div>
+                                  <div className="flex justify-between">
+                                    <span className="text-black">Time on Results</span>
+                                    <span className="text-blue-600">4.2 min</span>
+                                  </div>
+                                  <div className="flex justify-between">
+                                    <span className="text-black">User Satisfaction</span>
+                                    <span className="text-purple-600">96.4%</span>
+                                  </div>
+                                  <div className="flex justify-between">
+                                    <span className="text-black">Return Searches</span>
+                                    <span className="text-orange-600">67.3%</span>
+                                  </div>
+                                </div>
+                              </div>
+
+                              <div className="border border-gray-200 p-3">
+                                <h5 className="font-medium text-black mb-2">Algorithm Performance</h5>
+                                <div className="space-y-2 text-sm">
+                                  <div className="flex justify-between">
+                                    <span className="text-black">Pattern Recognition</span>
+                                    <span className="text-green-600">97.4%</span>
+                                  </div>
+                                  <div className="flex justify-between">
+                                    <span className="text-black">Color Matching</span>
+                                    <span className="text-blue-600">95.8%</span>
+                                  </div>
+                                  <div className="flex justify-between">
+                                    <span className="text-black">Style Classification</span>
+                                    <span className="text-purple-600">93.2%</span>
+                                  </div>
+                                  <div className="flex justify-between">
+                                    <span className="text-black">Brand Recognition</span>
+                                    <span className="text-orange-600">91.6%</span>
+                                  </div>
+                                </div>
+                              </div>
+                            </div>
+
+                            <div className="space-y-3">
+                              <div className="border border-gray-200 p-3">
+                                <h5 className="font-medium text-black mb-2">System Efficiency</h5>
+                                <div className="space-y-2 text-sm">
+                                  <div className="flex justify-between">
+                                    <span className="text-black">CPU Usage</span>
+                                    <span className="text-green-600">67%</span>
+                                  </div>
+                                  <div className="flex justify-between">
+                                    <span className="text-black">Memory Usage</span>
+                                    <span className="text-blue-600">72%</span>
+                                  </div>
+                                  <div className="flex justify-between">
+                                    <span className="text-black">Cache Hit Rate</span>
+                                    <span className="text-purple-600">94.3%</span>
+                                  </div>
+                                  <div className="flex justify-between">
+                                    <span className="text-black">Uptime</span>
+                                    <span className="text-orange-600">99.98%</span>
+                                  </div>
+                                </div>
+                              </div>
+
+                              <div className="border border-gray-200 p-3">
+                                <h5 className="font-medium text-black mb-2">Revenue Impact</h5>
+                                <div className="space-y-2 text-sm">
+                                  <div className="flex justify-between">
+                                    <span className="text-black">Conversions</span>
+                                    <span className="text-green-600">2,847</span>
+                                  </div>
+                                  <div className="flex justify-between">
+                                    <span className="text-black">Avg Order Value</span>
+                                    <span className="text-blue-600">$284</span>
+                                  </div>
+                                  <div className="flex justify-between">
+                                    <span className="text-black">Commission Rate</span>
+                                    <span className="text-purple-600">12.4%</span>
+                                  </div>
+                                  <div className="flex justify-between">
+                                    <span className="text-black">Monthly Growth</span>
+                                    <span className="text-orange-600">+23.7%</span>
+                                  </div>
+                                </div>
+                              </div>
+                            </div>
+                          </div>
+                        </div>
+
+                        <div className="flex space-x-4">
+                          <Button className="bg-green-600 text-white px-6 py-3 flex-1">
+                            <BarChart3 className="w-4 h-4 mr-2" />
+                            Generate Report
+                          </Button>
+                          <Button className="bg-white text-black border border-gray-300 px-6 py-3">
+                            <Download className="w-4 h-4 mr-2" />
+                            Export Analytics
+                          </Button>
+                        </div>
+                      </div>
+                    </div>
+                  )}
+
+                  {similarityTab === 'settings' && (
+                    <div className="space-y-6">
+                      <div className="border border-gray-300 p-6">
+                        <h3 className="text-xl font-medium text-black mb-4">Similarity Search Configuration</h3>
+                        <p className="text-gray-700 mb-6 leading-relaxed">
+                          Configure advanced settings for the similarity search engine to optimize performance and customize search behavior for different use cases.
+                        </p>
+                        
+                        <div className="border border-gray-200 p-4 mb-6">
+                          <h4 className="font-medium text-black mb-3">Search Parameters</h4>
+                          <div className="grid grid-cols-2 gap-6">
+                            <div>
+                              <label className="block text-sm font-medium text-black mb-2">Default Similarity Threshold (%)</label>
+                              <Input 
+                                type="number"
+                                placeholder="80"
+                                className="bg-white border-gray-300 text-black"
+                              />
+                            </div>
+                            <div>
+                              <label className="block text-sm font-medium text-black mb-2">Maximum Search Results</label>
+                              <Input 
+                                type="number"
+                                placeholder="100"
+                                className="bg-white border-gray-300 text-black"
+                              />
+                            </div>
+                            <div>
+                              <label className="block text-sm font-medium text-black mb-2">Search Timeout (seconds)</label>
+                              <Input 
+                                type="number"
+                                placeholder="30"
+                                className="bg-white border-gray-300 text-black"
+                              />
+                            </div>
+                            <div>
+                              <label className="block text-sm font-medium text-black mb-2">Cache Duration (hours)</label>
+                              <Input 
+                                type="number"
+                                placeholder="24"
+                                className="bg-white border-gray-300 text-black"
+                              />
+                            </div>
+                          </div>
+                        </div>
+
+                        <div className="border border-gray-200 p-4 mb-6">
+                          <h4 className="font-medium text-black mb-3">Algorithm Weights</h4>
+                          <div className="space-y-4">
+                            <div>
+                              <label className="block text-sm font-medium text-black mb-2">Visual Pattern Weight (%)</label>
+                              <Input 
+                                type="number"
+                                placeholder="35"
+                                className="bg-white border-gray-300 text-black"
+                              />
+                            </div>
+                            <div>
+                              <label className="block text-sm font-medium text-black mb-2">Color Matching Weight (%)</label>
+                              <Input 
+                                type="number"
+                                placeholder="25"
+                                className="bg-white border-gray-300 text-black"
+                              />
+                            </div>
+                            <div>
+                              <label className="block text-sm font-medium text-black mb-2">Style Element Weight (%)</label>
+                              <Input 
+                                type="number"
+                                placeholder="25"
+                                className="bg-white border-gray-300 text-black"
+                              />
+                            </div>
+                            <div>
+                              <label className="block text-sm font-medium text-black mb-2">Brand Similarity Weight (%)</label>
+                              <Input 
+                                type="number"
+                                placeholder="15"
+                                className="bg-white border-gray-300 text-black"
+                              />
+                            </div>
+                          </div>
+                        </div>
+
+                        <div className="border border-gray-200 p-4 mb-6">
+                          <h4 className="font-medium text-black mb-3">Feature Toggles</h4>
+                          <div className="space-y-3">
+                            <div className="flex items-center justify-between p-3 bg-gray-50 border border-gray-200">
+                              <div>
+                                <div className="font-medium text-black">Real-time Learning</div>
+                                <div className="text-sm text-gray-600">Continuously improve algorithm based on user feedback</div>
+                              </div>
+                              <div className="w-12 h-6 bg-green-500 rounded-full"></div>
+                            </div>
+                            <div className="flex items-center justify-between p-3 bg-gray-50 border border-gray-200">
+                              <div>
+                                <div className="font-medium text-black">Cross-Brand Matching</div>
+                                <div className="text-sm text-gray-600">Include similar items from different brands</div>
+                              </div>
+                              <div className="w-12 h-6 bg-green-500 rounded-full"></div>
+                            </div>
+                            <div className="flex items-center justify-between p-3 border border-gray-200">
+                              <div>
+                                <div className="font-medium text-black">Price Range Filtering</div>
+                                <div className="text-sm text-gray-600">Filter results by price similarity</div>
+                              </div>
+                              <div className="w-12 h-6 bg-gray-300 rounded-full"></div>
+                            </div>
+                            <div className="flex items-center justify-between p-3 border border-gray-200">
+                              <div>
+                                <div className="font-medium text-black">Celebrity Preference</div>
+                                <div className="text-sm text-gray-600">Prioritize same celebrity outfits</div>
+                              </div>
+                              <div className="w-12 h-6 bg-gray-300 rounded-full"></div>
+                            </div>
+                          </div>
+                        </div>
+
+                        <div className="flex space-x-4">
+                          <Button className="bg-black text-white px-6 py-3 flex-1">
+                            <Cog className="w-4 h-4 mr-2" />
+                            Save Configuration
+                          </Button>
+                          <Button className="bg-white text-black border border-gray-300 px-6 py-3">
+                            <Archive className="w-4 h-4 mr-2" />
+                            Reset to Defaults
+                          </Button>
+                        </div>
+                      </div>
+                    </div>
+                  )}
+                </div>
+              </div>
+            </div>
+          </div>
+        )}
+
+        {/* Auto Refresh Modal */}
+        {showAutoRefreshModal && (
+          <div className="fixed inset-0 z-50 bg-black/50 flex items-center justify-center p-4">
+            <div className="bg-white max-w-6xl w-full max-h-[90vh] overflow-y-auto border border-gray-300">
+              <div className="border-b border-gray-200 p-4">
+                <div className="flex items-center justify-between">
+                  <div className="flex items-center space-x-3">
+                    <div className="w-8 h-8 bg-green-600 flex items-center justify-center">
+                      <Play className="w-5 h-5 text-white" />
+                    </div>
+                    <div>
+                      <h2 className="text-xl font-medium text-black">Intelligent Auto-Refresh System</h2>
+                      <p className="text-sm text-gray-600">Real-time content updates with AI-powered refresh optimization</p>
+                    </div>
+                  </div>
+                  <button 
+                    onClick={() => setShowAutoRefreshModal(false)}
+                    className="text-gray-500 p-2"
+                  >
+                    ×
+                  </button>
+                </div>
+              </div>
+
+              <div className="flex">
+                {/* Navigation Tabs */}
+                <div className="w-64 border-r border-gray-200 bg-gray-50">
+                  <div className="p-4 space-y-2">
+                    <button
+                      onClick={() => setAutoRefreshTab('overview')}
+                      className={`w-full text-left px-3 py-2 text-sm border border-gray-300 ${
+                        autoRefreshTab === 'overview' ? 'bg-black text-white' : 'bg-white text-black'
+                      }`}
+                    >
+                      <Play className="w-4 h-4 inline mr-2" />
+                      System Overview
+                    </button>
+                    <button
+                      onClick={() => setAutoRefreshTab('scheduling')}
+                      className={`w-full text-left px-3 py-2 text-sm border border-gray-300 ${
+                        autoRefreshTab === 'scheduling' ? 'bg-black text-white' : 'bg-white text-black'
+                      }`}
+                    >
+                      <Clock className="w-4 h-4 inline mr-2" />
+                      Smart Scheduling
+                    </button>
+                    <button
+                      onClick={() => setAutoRefreshTab('intelligence')}
+                      className={`w-full text-left px-3 py-2 text-sm border border-gray-300 ${
+                        autoRefreshTab === 'intelligence' ? 'bg-black text-white' : 'bg-white text-black'
+                      }`}
+                    >
+                      <Brain className="w-4 h-4 inline mr-2" />
+                      AI Intelligence
+                    </button>
+                    <button
+                      onClick={() => setAutoRefreshTab('monitoring')}
+                      className={`w-full text-left px-3 py-2 text-sm border border-gray-300 ${
+                        autoRefreshTab === 'monitoring' ? 'bg-black text-white' : 'bg-white text-black'
+                      }`}
+                    >
+                      <Activity className="w-4 h-4 inline mr-2" />
+                      Real-time Monitoring
+                    </button>
+                    <button
+                      onClick={() => setAutoRefreshTab('performance')}
+                      className={`w-full text-left px-3 py-2 text-sm border border-gray-300 ${
+                        autoRefreshTab === 'performance' ? 'bg-black text-white' : 'bg-white text-black'
+                      }`}
+                    >
+                      <BarChart3 className="w-4 h-4 inline mr-2" />
+                      Performance Metrics
+                    </button>
+                    <button
+                      onClick={() => setAutoRefreshTab('configuration')}
+                      className={`w-full text-left px-3 py-2 text-sm border border-gray-300 ${
+                        autoRefreshTab === 'configuration' ? 'bg-black text-white' : 'bg-white text-black'
+                      }`}
+                    >
+                      <Cog className="w-4 h-4 inline mr-2" />
+                      Configuration
+                    </button>
+                  </div>
+                </div>
+
+                {/* Main Content */}
+                <div className="flex-1 p-6">
+                  {autoRefreshTab === 'overview' && (
+                    <div className="space-y-6">
+                      <div className="border border-gray-300 p-6">
+                        <h3 className="text-xl font-medium text-black mb-4">Auto-Refresh System Overview</h3>
+                        <p className="text-gray-700 mb-6 leading-relaxed">
+                          Intelligent auto-refresh system that uses AI to determine optimal refresh intervals based on content velocity, user engagement patterns, and trending detection with 94.8% efficiency.
+                        </p>
+                        
+                        <div className="grid grid-cols-3 gap-6 mb-6">
+                          <div className="bg-green-50 border border-green-200 p-4 text-center">
+                            <div className="text-3xl font-black text-green-600">94.8%</div>
+                            <div className="text-sm text-gray-600">Refresh Efficiency</div>
+                            <div className="text-xs text-green-600 mt-1">AI Optimized</div>
+                          </div>
+                          <div className="bg-blue-50 border border-blue-200 p-4 text-center">
+                            <div className="text-3xl font-black text-blue-600">847ms</div>
+                            <div className="text-sm text-gray-600">Avg Update Speed</div>
+                            <div className="text-xs text-blue-600 mt-1">Real-time</div>
+                          </div>
+                          <div className="bg-purple-50 border border-purple-200 p-4 text-center">
+                            <div className="text-3xl font-black text-purple-600">2.4M</div>
+                            <div className="text-sm text-gray-600">Updates Today</div>
+                            <div className="text-xs text-purple-600 mt-1">Live Tracking</div>
+                          </div>
+                        </div>
+
+                        <div className="border border-gray-200 p-4 mb-6">
+                          <h4 className="font-medium text-black mb-3">Refresh System Capabilities</h4>
+                          <div className="grid grid-cols-2 gap-4">
+                            <div className="space-y-3">
+                              <div className="flex items-center space-x-3 p-3 bg-gray-50 border border-gray-200">
+                                <div className="w-8 h-8 bg-green-600 flex items-center justify-center">
+                                  <Clock className="w-4 h-4 text-white" />
+                                </div>
+                                <div>
+                                  <div className="font-medium text-black">Smart Timing</div>
+                                  <div className="text-sm text-gray-600">AI-predicted optimal refresh intervals</div>
+                                </div>
+                              </div>
+                              <div className="flex items-center space-x-3 p-3 bg-gray-50 border border-gray-200">
+                                <div className="w-8 h-8 bg-blue-600 flex items-center justify-center">
+                                  <Zap className="w-4 h-4 text-white" />
+                                </div>
+                                <div>
+                                  <div className="font-medium text-black">Instant Updates</div>
+                                  <div className="text-sm text-gray-600">Real-time content synchronization</div>
+                                </div>
+                              </div>
+                              <div className="flex items-center space-x-3 p-3 bg-gray-50 border border-gray-200">
+                                <div className="w-8 h-8 bg-purple-600 flex items-center justify-center">
+                                  <TrendingUp className="w-4 h-4 text-white" />
+                                </div>
+                                <div>
+                                  <div className="font-medium text-black">Trend Detection</div>
+                                  <div className="text-sm text-gray-600">Automatic trending content prioritization</div>
+                                </div>
+                              </div>
+                            </div>
+                            <div className="space-y-3">
+                              <div className="flex items-center space-x-3 p-3 bg-gray-50 border border-gray-200">
+                                <div className="w-8 h-8 bg-orange-600 flex items-center justify-center">
+                                  <Brain className="w-4 h-4 text-white" />
+                                </div>
+                                <div>
+                                  <div className="font-medium text-black">Intelligent Filtering</div>
+                                  <div className="text-sm text-gray-600">AI-powered content relevance scoring</div>
+                                </div>
+                              </div>
+                              <div className="flex items-center space-x-3 p-3 bg-gray-50 border border-gray-200">
+                                <div className="w-8 h-8 bg-red-600 flex items-center justify-center">
+                                  <Activity className="w-4 h-4 text-white" />
+                                </div>
+                                <div>
+                                  <div className="font-medium text-black">Performance Monitoring</div>
+                                  <div className="text-sm text-gray-600">Real-time system health tracking</div>
+                                </div>
+                              </div>
+                              <div className="flex items-center space-x-3 p-3 bg-gray-50 border border-gray-200">
+                                <div className="w-8 h-8 bg-indigo-600 flex items-center justify-center">
+                                  <Settings className="w-4 h-4 text-white" />
+                                </div>
+                                <div>
+                                  <div className="font-medium text-black">Adaptive Configuration</div>
+                                  <div className="text-sm text-gray-600">Self-optimizing refresh parameters</div>
+                                </div>
+                              </div>
+                            </div>
+                          </div>
+                        </div>
+
+                        <div className="border border-gray-200 p-4">
+                          <h4 className="font-medium text-black mb-3">Current System Status</h4>
+                          <div className="grid grid-cols-4 gap-4">
+                            <div className="text-center p-3 bg-gray-50 border border-gray-200">
+                              <div className="text-lg font-black text-black">Active</div>
+                              <div className="text-sm text-gray-600">System Status</div>
+                            </div>
+                            <div className="text-center p-3 bg-gray-50 border border-gray-200">
+                              <div className="text-lg font-black text-black">30s</div>
+                              <div className="text-sm text-gray-600">Refresh Interval</div>
+                            </div>
+                            <div className="text-center p-3 bg-gray-50 border border-gray-200">
+                              <div className="text-lg font-black text-black">847</div>
+                              <div className="text-sm text-gray-600">Active Feeds</div>
+                            </div>
+                            <div className="text-center p-3 bg-gray-50 border border-gray-200">
+                              <div className="text-lg font-black text-black">99.8%</div>
+                              <div className="text-sm text-gray-600">Uptime</div>
+                            </div>
+                          </div>
+                        </div>
+                      </div>
+                    </div>
+                  )}
+
+                  {autoRefreshTab === 'scheduling' && (
+                    <div className="space-y-6">
+                      <div className="border border-gray-300 p-6">
+                        <h3 className="text-xl font-medium text-black mb-4">Smart Scheduling Engine</h3>
+                        <p className="text-gray-700 mb-6 leading-relaxed">
+                          AI-powered scheduling system that optimizes refresh timing based on content velocity, user activity patterns, and engagement metrics to maximize relevance and minimize resource usage.
+                        </p>
+                        
+                        <div className="grid grid-cols-3 gap-6 mb-6">
+                          <div className="bg-blue-50 border border-blue-200 p-4 text-center">
+                            <div className="text-2xl font-black text-blue-600">847</div>
+                            <div className="text-sm text-gray-600">Scheduled Jobs</div>
+                            <div className="text-xs text-blue-600 mt-1">Active</div>
+                          </div>
+                          <div className="bg-green-50 border border-green-200 p-4 text-center">
+                            <div className="text-2xl font-black text-green-600">96.4%</div>
+                            <div className="text-sm text-gray-600">Schedule Accuracy</div>
+                            <div className="text-xs text-green-600 mt-1">Optimized</div>
+                          </div>
+                          <div className="bg-purple-50 border border-purple-200 p-4 text-center">
+                            <div className="text-2xl font-black text-purple-600">2.8s</div>
+                            <div className="text-sm text-gray-600">Avg Execution Time</div>
+                            <div className="text-xs text-purple-600 mt-1">Efficient</div>
+                          </div>
+                        </div>
+
+                        <div className="border border-gray-200 p-4 mb-6">
+                          <h4 className="font-medium text-black mb-3">Scheduling Configuration</h4>
+                          <div className="grid grid-cols-2 gap-6">
+                            <div>
+                              <label className="block text-sm font-medium text-black mb-2">Base Refresh Interval (seconds)</label>
+                              <Input 
+                                type="number"
+                                placeholder="30"
+                                className="bg-white border-gray-300 text-black"
+                              />
+                            </div>
+                            <div>
+                              <label className="block text-sm font-medium text-black mb-2">Peak Hours Multiplier</label>
+                              <Select>
+                                <SelectTrigger className="bg-white border-gray-300 text-black">
+                                  <SelectValue placeholder="Select multiplier" />
+                                </SelectTrigger>
+                                <SelectContent>
+                                  <SelectItem value="0.5">0.5x (Faster)</SelectItem>
+                                  <SelectItem value="1">1x (Normal)</SelectItem>
+                                  <SelectItem value="2">2x (Slower)</SelectItem>
+                                  <SelectItem value="adaptive">Adaptive</SelectItem>
+                                </SelectContent>
+                              </Select>
+                            </div>
+                            <div>
+                              <label className="block text-sm font-medium text-black mb-2">Trending Content Priority</label>
+                              <Select>
+                                <SelectTrigger className="bg-white border-gray-300 text-black">
+                                  <SelectValue placeholder="Select priority" />
+                                </SelectTrigger>
+                                <SelectContent>
+                                  <SelectItem value="high">High Priority</SelectItem>
+                                  <SelectItem value="medium">Medium Priority</SelectItem>
+                                  <SelectItem value="low">Low Priority</SelectItem>
+                                  <SelectItem value="auto">Auto-detect</SelectItem>
+                                </SelectContent>
+                              </Select>
+                            </div>
+                            <div>
+                              <label className="block text-sm font-medium text-black mb-2">Off-peak Interval (seconds)</label>
+                              <Input 
+                                type="number"
+                                placeholder="120"
+                                className="bg-white border-gray-300 text-black"
+                              />
+                            </div>
+                          </div>
+                        </div>
+
+                        <div className="border border-gray-200 p-4 mb-6">
+                          <h4 className="font-medium text-black mb-3">Schedule Performance</h4>
+                          <div className="space-y-3">
+                            {[
+                              { time: '9:00 AM - 12:00 PM', type: 'Peak Hours', interval: '15s', performance: '98.4%', color: 'green' },
+                              { time: '12:00 PM - 2:00 PM', type: 'Lunch Peak', interval: '20s', performance: '97.1%', color: 'blue' },
+                              { time: '2:00 PM - 6:00 PM', type: 'Afternoon', interval: '30s', performance: '95.8%', color: 'purple' },
+                              { time: '6:00 PM - 10:00 PM', type: 'Evening Peak', interval: '10s', performance: '99.2%', color: 'orange' },
+                              { time: '10:00 PM - 9:00 AM', type: 'Off-peak', interval: '120s', performance: '94.7%', color: 'gray' }
+                            ].map((schedule, index) => (
+                              <div key={index} className="flex items-center justify-between p-3 bg-gray-50 border border-gray-200">
+                                <div className="flex items-center space-x-4">
+                                  <span className="text-sm font-medium text-black">{schedule.time}</span>
+                                  <span className={`text-xs px-2 py-1 border ${
+                                    schedule.color === 'green' ? 'bg-green-50 text-green-600 border-green-200' :
+                                    schedule.color === 'blue' ? 'bg-blue-50 text-blue-600 border-blue-200' :
+                                    schedule.color === 'purple' ? 'bg-purple-50 text-purple-600 border-purple-200' :
+                                    schedule.color === 'orange' ? 'bg-orange-50 text-orange-600 border-orange-200' :
+                                    'bg-gray-50 text-gray-600 border-gray-200'
+                                  }`}>
+                                    {schedule.type}
+                                  </span>
+                                </div>
+                                <div className="flex items-center space-x-4 text-sm">
+                                  <span className="text-gray-600">Interval: {schedule.interval}</span>
+                                  <span className={`font-medium ${
+                                    schedule.color === 'green' ? 'text-green-600' :
+                                    schedule.color === 'blue' ? 'text-blue-600' :
+                                    schedule.color === 'purple' ? 'text-purple-600' :
+                                    schedule.color === 'orange' ? 'text-orange-600' :
+                                    'text-gray-600'
+                                  }`}>
+                                    {schedule.performance}
+                                  </span>
+                                </div>
+                              </div>
+                            ))}
+                          </div>
+                        </div>
+
+                        <div className="flex space-x-4">
+                          <Button className="bg-blue-600 text-white px-6 py-3 flex-1">
+                            <Clock className="w-4 h-4 mr-2" />
+                            Optimize Schedule
+                          </Button>
+                          <Button className="bg-white text-black border border-gray-300 px-6 py-3">
+                            <Download className="w-4 h-4 mr-2" />
+                            Export Schedule
+                          </Button>
+                        </div>
+                      </div>
+                    </div>
+                  )}
+
+                  {autoRefreshTab === 'intelligence' && (
+                    <div className="space-y-6">
+                      <div className="border border-gray-300 p-6">
+                        <h3 className="text-xl font-medium text-black mb-4">AI Intelligence Engine</h3>
+                        <p className="text-gray-700 mb-6 leading-relaxed">
+                          Advanced machine learning algorithms that analyze content patterns, user behavior, and engagement metrics to predict optimal refresh timing and content prioritization.
+                        </p>
+                        
+                        <div className="grid grid-cols-3 gap-6 mb-6">
+                          <div className="bg-purple-50 border border-purple-200 p-4 text-center">
+                            <div className="text-2xl font-black text-purple-600">847</div>
+                            <div className="text-sm text-gray-600">AI Models</div>
+                            <div className="text-xs text-purple-600 mt-1">Active</div>
+                          </div>
+                          <div className="bg-green-50 border border-green-200 p-4 text-center">
+                            <div className="text-2xl font-black text-green-600">96.8%</div>
+                            <div className="text-sm text-gray-600">Prediction Accuracy</div>
+                            <div className="text-xs text-green-600 mt-1">Validated</div>
+                          </div>
+                          <div className="bg-blue-50 border border-blue-200 p-4 text-center">
+                            <div className="text-2xl font-black text-blue-600">2.4TB</div>
+                            <div className="text-sm text-gray-600">Training Data</div>
+                            <div className="text-xs text-blue-600 mt-1">Processed</div>
+                          </div>
+                        </div>
+
+                        <div className="border border-gray-200 p-4 mb-6">
+                          <h4 className="font-medium text-black mb-3">AI Intelligence Components</h4>
+                          <div className="grid grid-cols-2 gap-6">
+                            <div className="space-y-3">
+                              <div className="border border-blue-200 bg-blue-50 p-4">
+                                <div className="flex items-center space-x-3 mb-3">
+                                  <Brain className="w-6 h-6 text-blue-600" />
+                                  <h5 className="font-medium text-black">Content Velocity Predictor</h5>
+                                </div>
+                                <p className="text-sm text-gray-600 mb-4">Predicts when new content will be available based on historical patterns and celebrity activity</p>
+                                <div className="space-y-2 text-xs">
+                                  <div className="flex justify-between">
+                                    <span className="text-black">Prediction Horizon</span>
+                                    <span className="text-blue-600">24 hours</span>
+                                  </div>
+                                  <div className="flex justify-between">
+                                    <span className="text-black">Accuracy Rate</span>
+                                    <span className="text-blue-600">94.7%</span>
+                                  </div>
+                                  <div className="flex justify-between">
+                                    <span className="text-black">Update Frequency</span>
+                                    <span className="text-blue-600">Real-time</span>
+                                  </div>
+                                </div>
+                              </div>
+
+                              <div className="border border-green-200 bg-green-50 p-4">
+                                <div className="flex items-center space-x-3 mb-3">
+                                  <TrendingUp className="w-6 h-6 text-green-600" />
+                                  <h5 className="font-medium text-black">Trend Detection Engine</h5>
+                                </div>
+                                <p className="text-sm text-gray-600 mb-4">Identifies emerging trends and viral content to prioritize refresh scheduling</p>
+                                <div className="space-y-2 text-xs">
+                                  <div className="flex justify-between">
+                                    <span className="text-black">Trends Detected</span>
+                                    <span className="text-green-600">2,847</span>
+                                  </div>
+                                  <div className="flex justify-between">
+                                    <span className="text-black">Detection Speed</span>
+                                    <span className="text-green-600">1.2s</span>
+                                  </div>
+                                  <div className="flex justify-between">
+                                    <span className="text-black">Viral Prediction</span>
+                                    <span className="text-green-600">91.8%</span>
+                                  </div>
+                                </div>
+                              </div>
+                            </div>
+
+                            <div className="space-y-3">
+                              <div className="border border-purple-200 bg-purple-50 p-4">
+                                <div className="flex items-center space-x-3 mb-3">
+                                  <Users className="w-6 h-6 text-purple-600" />
+                                  <h5 className="font-medium text-black">User Behavior Analyzer</h5>
+                                </div>
+                                <p className="text-sm text-gray-600 mb-4">Analyzes user engagement patterns to optimize refresh timing for maximum interaction</p>
+                                <div className="space-y-2 text-xs">
+                                  <div className="flex justify-between">
+                                    <span className="text-black">User Sessions</span>
+                                    <span className="text-purple-600">847K daily</span>
+                                  </div>
+                                  <div className="flex justify-between">
+                                    <span className="text-black">Engagement Lift</span>
+                                    <span className="text-purple-600">+67%</span>
+                                  </div>
+                                  <div className="flex justify-between">
+                                    <span className="text-black">Retention Rate</span>
+                                    <span className="text-purple-600">94.3%</span>
+                                  </div>
+                                </div>
+                              </div>
+
+                              <div className="border border-orange-200 bg-orange-50 p-4">
+                                <div className="flex items-center space-x-3 mb-3">
+                                  <Zap className="w-6 h-6 text-orange-600" />
+                                  <h5 className="font-medium text-black">Performance Optimizer</h5>
+                                </div>
+                                <p className="text-sm text-gray-600 mb-4">Continuously optimizes refresh parameters based on system performance and user feedback</p>
+                                <div className="space-y-2 text-xs">
+                                  <div className="flex justify-between">
+                                    <span className="text-black">Optimization Cycles</span>
+                                    <span className="text-orange-600">24/7</span>
+                                  </div>
+                                  <div className="flex justify-between">
+                                    <span className="text-black">Performance Gain</span>
+                                    <span className="text-orange-600">+34%</span>
+                                  </div>
+                                  <div className="flex justify-between">
+                                    <span className="text-black">Resource Efficiency</span>
+                                    <span className="text-orange-600">97.2%</span>
+                                  </div>
+                                </div>
+                              </div>
+                            </div>
+                          </div>
+                        </div>
+
+                        <div className="border border-gray-200 p-4 mb-6">
+                          <h4 className="font-medium text-black mb-3">Learning & Adaptation</h4>
+                          <div className="space-y-3">
+                            <div className="flex items-center justify-between p-3 bg-gray-50 border border-gray-200">
+                              <div>
+                                <div className="font-medium text-black">Continuous Learning</div>
+                                <div className="text-sm text-gray-600">AI models learn from every refresh cycle to improve predictions</div>
+                              </div>
+                              <div className="w-12 h-6 bg-green-500 rounded-full"></div>
+                            </div>
+                            <div className="flex items-center justify-between p-3 bg-gray-50 border border-gray-200">
+                              <div>
+                                <div className="font-medium text-black">A/B Testing Integration</div>
+                                <div className="text-sm text-gray-600">Automatically tests different refresh strategies</div>
+                              </div>
+                              <div className="w-12 h-6 bg-green-500 rounded-full"></div>
+                            </div>
+                            <div className="flex items-center justify-between p-3 border border-gray-200">
+                              <div>
+                                <div className="font-medium text-black">Feedback Loop Optimization</div>
+                                <div className="text-sm text-gray-600">Incorporates user feedback to refine algorithms</div>
+                              </div>
+                              <div className="w-12 h-6 bg-gray-300 rounded-full"></div>
+                            </div>
+                          </div>
+                        </div>
+
+                        <div className="flex space-x-4">
+                          <Button className="bg-purple-600 text-white px-6 py-3 flex-1">
+                            <Brain className="w-4 h-4 mr-2" />
+                            Train AI Models
+                          </Button>
+                          <Button className="bg-white text-black border border-gray-300 px-6 py-3">
+                            <Download className="w-4 h-4 mr-2" />
+                            Export Intelligence
+                          </Button>
+                        </div>
+                      </div>
+                    </div>
+                  )}
+
+                  {autoRefreshTab === 'monitoring' && (
+                    <div className="space-y-6">
+                      <div className="border border-gray-300 p-6">
+                        <h3 className="text-xl font-medium text-black mb-4">Real-time System Monitoring</h3>
+                        <p className="text-gray-700 mb-6 leading-relaxed">
+                          Comprehensive monitoring dashboard tracking all aspects of the auto-refresh system including performance metrics, error rates, and system health indicators.
+                        </p>
+                        
+                        <div className="grid grid-cols-4 gap-4 mb-6">
+                          <div className="bg-green-50 border border-green-200 p-4 text-center">
+                            <div className="text-2xl font-black text-green-600">99.8%</div>
+                            <div className="text-sm text-gray-600">System Uptime</div>
+                            <div className="text-xs text-green-600 mt-1">30 days</div>
+                          </div>
+                          <div className="bg-blue-50 border border-blue-200 p-4 text-center">
+                            <div className="text-2xl font-black text-blue-600">847ms</div>
+                            <div className="text-sm text-gray-600">Avg Response Time</div>
+                            <div className="text-xs text-blue-600 mt-1">Optimized</div>
+                          </div>
+                          <div className="bg-purple-50 border border-purple-200 p-4 text-center">
+                            <div className="text-2xl font-black text-purple-600">0.02%</div>
+                            <div className="text-sm text-gray-600">Error Rate</div>
+                            <div className="text-xs text-purple-600 mt-1">Minimal</div>
+                          </div>
+                          <div className="bg-orange-50 border border-orange-200 p-4 text-center">
+                            <div className="text-2xl font-black text-orange-600">2.4M</div>
+                            <div className="text-sm text-gray-600">Requests Handled</div>
+                            <div className="text-xs text-orange-600 mt-1">Today</div>
+                          </div>
+                        </div>
+
+                        <div className="border border-gray-200 p-4 mb-6">
+                          <h4 className="font-medium text-black mb-3">Live System Status</h4>
+                          <div className="space-y-3">
+                            {[
+                              { component: 'Content Fetcher', status: 'Healthy', load: '67%', lastUpdate: '2s ago' },
+                              { component: 'AI Intelligence Engine', status: 'Healthy', load: '72%', lastUpdate: '1s ago' },
+                              { component: 'Trend Detection System', status: 'Healthy', load: '58%', lastUpdate: '3s ago' },
+                              { component: 'Database Connections', status: 'Healthy', load: '43%', lastUpdate: '1s ago' },
+                              { component: 'Cache Management', status: 'Warning', load: '89%', lastUpdate: '5s ago' },
+                              { component: 'API Rate Limiters', status: 'Healthy', load: '34%', lastUpdate: '2s ago' }
+                            ].map((component, index) => (
+                              <div key={index} className="flex items-center justify-between p-3 bg-gray-50 border border-gray-200">
+                                <div className="flex items-center space-x-4">
+                                  <span className="text-sm font-medium text-black">{component.component}</span>
+                                  <span className={`text-xs px-2 py-1 border ${
+                                    component.status === 'Healthy' ? 'bg-green-50 text-green-600 border-green-200' :
+                                    component.status === 'Warning' ? 'bg-orange-50 text-orange-600 border-orange-200' :
+                                    'bg-red-50 text-red-600 border-red-200'
+                                  }`}>
+                                    {component.status}
+                                  </span>
+                                </div>
+                                <div className="flex items-center space-x-4 text-sm">
+                                  <span className="text-gray-600">Load: {component.load}</span>
+                                  <span className="text-gray-500">{component.lastUpdate}</span>
+                                </div>
+                              </div>
+                            ))}
+                          </div>
+                        </div>
+
+                        <div className="grid grid-cols-2 gap-6 mb-6">
+                          <div className="border border-gray-200 p-4">
+                            <h4 className="font-medium text-black mb-3">Performance Metrics</h4>
+                            <div className="space-y-3">
+                              <div className="flex justify-between items-center">
+                                <span className="text-sm text-black">Successful Refreshes</span>
+                                <span className="text-green-600 font-medium">2,847,392</span>
+                              </div>
+                              <div className="flex justify-between items-center">
+                                <span className="text-sm text-black">Failed Refreshes</span>
+                                <span className="text-red-600 font-medium">847</span>
+                              </div>
+                              <div className="flex justify-between items-center">
+                                <span className="text-sm text-black">Avg Processing Time</span>
+                                <span className="text-blue-600 font-medium">1.2s</span>
+                              </div>
+                              <div className="flex justify-between items-center">
+                                <span className="text-sm text-black">Queue Length</span>
+                                <span className="text-purple-600 font-medium">23</span>
+                              </div>
+                              <div className="flex justify-between items-center">
+                                <span className="text-sm text-black">Memory Usage</span>
+                                <span className="text-orange-600 font-medium">67%</span>
+                              </div>
+                            </div>
+                          </div>
+
+                          <div className="border border-gray-200 p-4">
+                            <h4 className="font-medium text-black mb-3">Alert Configuration</h4>
+                            <div className="space-y-3">
+                              <div className="flex items-center justify-between">
+                                <div>
+                                  <div className="text-sm font-medium text-black">High Error Rate Alert</div>
+                                  <div className="text-xs text-gray-600">Trigger when error rate &gt; 1%</div>
+                                </div>
+                                <div className="w-8 h-4 bg-green-500 rounded-full"></div>
+                              </div>
+                              <div className="flex items-center justify-between">
+                                <div>
+                                  <div className="text-sm font-medium text-black">Performance Degradation</div>
+                                  <div className="text-xs text-gray-600">Trigger when response time &gt; 5s</div>
+                                </div>
+                                <div className="w-8 h-4 bg-green-500 rounded-full"></div>
+                              </div>
+                              <div className="flex items-center justify-between">
+                                <div>
+                                  <div className="text-sm font-medium text-black">System Overload</div>
+                                  <div className="text-xs text-gray-600">Trigger when load &gt; 90%</div>
+                                </div>
+                                <div className="w-8 h-4 bg-green-500 rounded-full"></div>
+                              </div>
+                            </div>
+                          </div>
+                        </div>
+
+                        <div className="flex space-x-4">
+                          <Button className="bg-green-600 text-white px-6 py-3 flex-1">
+                            <Activity className="w-4 h-4 mr-2" />
+                            View Live Dashboard
+                          </Button>
+                          <Button className="bg-white text-black border border-gray-300 px-6 py-3">
+                            <Download className="w-4 h-4 mr-2" />
+                            Export Logs
+                          </Button>
+                        </div>
+                      </div>
+                    </div>
+                  )}
+
+                  {autoRefreshTab === 'performance' && (
+                    <div className="space-y-6">
+                      <div className="border border-gray-300 p-6">
+                        <h3 className="text-xl font-medium text-black mb-4">Performance Analytics Dashboard</h3>
+                        <p className="text-gray-700 mb-6 leading-relaxed">
+                          Comprehensive performance analytics tracking system efficiency, user engagement impact, and revenue generation from the auto-refresh system.
+                        </p>
+                        
+                        <div className="grid grid-cols-4 gap-4 mb-6">
+                          <div className="bg-green-50 border border-green-200 p-4 text-center">
+                            <div className="text-2xl font-black text-green-600">+47%</div>
+                            <div className="text-sm text-gray-600">Engagement Increase</div>
+                            <div className="text-xs text-green-600 mt-1">vs Manual</div>
+                          </div>
+                          <div className="bg-blue-50 border border-blue-200 p-4 text-center">
+                            <div className="text-2xl font-black text-blue-600">$18K</div>
+                            <div className="text-sm text-gray-600">Revenue Generated</div>
+                            <div className="text-xs text-blue-600 mt-1">Monthly</div>
+                          </div>
+                          <div className="bg-purple-50 border border-purple-200 p-4 text-center">
+                            <div className="text-2xl font-black text-purple-600">94.8%</div>
+                            <div className="text-sm text-gray-600">User Satisfaction</div>
+                            <div className="text-xs text-purple-600 mt-1">Rating</div>
+                          </div>
+                          <div className="bg-orange-50 border border-orange-200 p-4 text-center">
+                            <div className="text-2xl font-black text-orange-600">-67%</div>
+                            <div className="text-sm text-gray-600">Resource Usage</div>
+                            <div className="text-xs text-orange-600 mt-1">Optimized</div>
+                          </div>
+                        </div>
+
+                        <div className="border border-gray-200 p-4 mb-6">
+                          <h4 className="font-medium text-black mb-3">Historical Performance Trends</h4>
+                          <div className="grid grid-cols-2 gap-6">
+                            <div className="space-y-3">
+                              <div className="border border-gray-200 p-3">
+                                <h5 className="font-medium text-black mb-2">Last 30 Days Performance</h5>
+                                <div className="space-y-2 text-sm">
+                                  <div className="flex justify-between">
+                                    <span className="text-black">Total Refreshes</span>
+                                    <span className="text-green-600">2.4M</span>
+                                  </div>
+                                  <div className="flex justify-between">
+                                    <span className="text-black">Success Rate</span>
+                                    <span className="text-blue-600">99.97%</span>
+                                  </div>
+                                  <div className="flex justify-between">
+                                    <span className="text-black">Avg Response Time</span>
+                                    <span className="text-purple-600">847ms</span>
+                                  </div>
+                                  <div className="flex justify-between">
+                                    <span className="text-black">User Engagement</span>
+                                    <span className="text-orange-600">+34.7%</span>
+                                  </div>
+                                </div>
+                              </div>
+
+                              <div className="border border-gray-200 p-3">
+                                <h5 className="font-medium text-black mb-2">Resource Optimization</h5>
+                                <div className="space-y-2 text-sm">
+                                  <div className="flex justify-between">
+                                    <span className="text-black">CPU Efficiency</span>
+                                    <span className="text-green-600">+28%</span>
+                                  </div>
+                                  <div className="flex justify-between">
+                                    <span className="text-black">Memory Usage</span>
+                                    <span className="text-blue-600">-45%</span>
+                                  </div>
+                                  <div className="flex justify-between">
+                                    <span className="text-black">Network Calls</span>
+                                    <span className="text-purple-600">-67%</span>
+                                  </div>
+                                  <div className="flex justify-between">
+                                    <span className="text-black">Cache Hit Rate</span>
+                                    <span className="text-orange-600">94.3%</span>
+                                  </div>
+                                </div>
+                              </div>
+                            </div>
+
+                            <div className="space-y-3">
+                              <div className="border border-gray-200 p-3">
+                                <h5 className="font-medium text-black mb-2">Business Impact</h5>
+                                <div className="space-y-2 text-sm">
+                                  <div className="flex justify-between">
+                                    <span className="text-black">Revenue Growth</span>
+                                    <span className="text-green-600">+$18,247</span>
+                                  </div>
+                                  <div className="flex justify-between">
+                                    <span className="text-black">User Retention</span>
+                                    <span className="text-blue-600">+23.4%</span>
+                                  </div>
+                                  <div className="flex justify-between">
+                                    <span className="text-black">Session Duration</span>
+                                    <span className="text-purple-600">+47.8%</span>
+                                  </div>
+                                  <div className="flex justify-between">
+                                    <span className="text-black">Conversion Rate</span>
+                                    <span className="text-orange-600">+12.7%</span>
+                                  </div>
+                                </div>
+                              </div>
+
+                              <div className="border border-gray-200 p-3">
+                                <h5 className="font-medium text-black mb-2">Quality Metrics</h5>
+                                <div className="space-y-2 text-sm">
+                                  <div className="flex justify-between">
+                                    <span className="text-black">Content Freshness</span>
+                                    <span className="text-green-600">98.4%</span>
+                                  </div>
+                                  <div className="flex justify-between">
+                                    <span className="text-black">Relevance Score</span>
+                                    <span className="text-blue-600">94.7%</span>
+                                  </div>
+                                  <div className="flex justify-between">
+                                    <span className="text-black">User Feedback</span>
+                                    <span className="text-purple-600">4.8/5</span>
+                                  </div>
+                                  <div className="flex justify-between">
+                                    <span className="text-black">Error Recovery</span>
+                                    <span className="text-orange-600">99.2%</span>
+                                  </div>
+                                </div>
+                              </div>
+                            </div>
+                          </div>
+                        </div>
+
+                        <div className="border border-gray-200 p-4 mb-6">
+                          <h4 className="font-medium text-black mb-3">Performance Benchmarks</h4>
+                          <div className="space-y-3">
+                            {[
+                              { metric: 'Content Discovery Speed', current: '2.1s', target: '2.0s', status: 'Good' },
+                              { metric: 'Trend Detection Accuracy', current: '94.7%', target: '95.0%', status: 'Good' },
+                              { metric: 'User Engagement Rate', current: '67.4%', target: '65.0%', status: 'Excellent' },
+                              { metric: 'System Resource Usage', current: '67%', target: '70%', status: 'Excellent' },
+                              { metric: 'Error Rate', current: '0.03%', target: '0.05%', status: 'Excellent' }
+                            ].map((benchmark, index) => (
+                              <div key={index} className="flex items-center justify-between p-3 bg-gray-50 border border-gray-200">
+                                <div>
+                                  <span className="text-sm font-medium text-black">{benchmark.metric}</span>
+                                </div>
+                                <div className="flex items-center space-x-4">
+                                  <span className="text-sm text-gray-600">Current: {benchmark.current}</span>
+                                  <span className="text-sm text-gray-600">Target: {benchmark.target}</span>
+                                  <span className={`text-xs px-2 py-1 border ${
+                                    benchmark.status === 'Excellent' ? 'bg-green-50 text-green-600 border-green-200' :
+                                    benchmark.status === 'Good' ? 'bg-blue-50 text-blue-600 border-blue-200' :
+                                    'bg-orange-50 text-orange-600 border-orange-200'
+                                  }`}>
+                                    {benchmark.status}
+                                  </span>
+                                </div>
+                              </div>
+                            ))}
+                          </div>
+                        </div>
+
+                        <div className="flex space-x-4">
+                          <Button className="bg-blue-600 text-white px-6 py-3 flex-1">
+                            <BarChart3 className="w-4 h-4 mr-2" />
+                            Generate Performance Report
+                          </Button>
+                          <Button className="bg-white text-black border border-gray-300 px-6 py-3">
+                            <Download className="w-4 h-4 mr-2" />
+                            Export Metrics
+                          </Button>
+                        </div>
+                      </div>
+                    </div>
+                  )}
+
+                  {autoRefreshTab === 'configuration' && (
+                    <div className="space-y-6">
+                      <div className="border border-gray-300 p-6">
+                        <h3 className="text-xl font-medium text-black mb-4">Auto-Refresh Configuration</h3>
+                        <p className="text-gray-700 mb-6 leading-relaxed">
+                          Configure all aspects of the auto-refresh system including timing, priorities, filtering rules, and performance optimization settings.
+                        </p>
+                        
+                        <div className="border border-gray-200 p-4 mb-6">
+                          <h4 className="font-medium text-black mb-3">General Settings</h4>
+                          <div className="grid grid-cols-2 gap-6">
+                            <div>
+                              <label className="block text-sm font-medium text-black mb-2">Auto-Refresh Mode</label>
+                              <Select>
+                                <SelectTrigger className="bg-white border-gray-300 text-black">
+                                  <SelectValue placeholder="Select mode" />
+                                </SelectTrigger>
+                                <SelectContent>
+                                  <SelectItem value="intelligent">Intelligent (AI-powered)</SelectItem>
+                                  <SelectItem value="scheduled">Scheduled Intervals</SelectItem>
+                                  <SelectItem value="manual">Manual Only</SelectItem>
+                                  <SelectItem value="hybrid">Hybrid Mode</SelectItem>
+                                </SelectContent>
+                              </Select>
+                            </div>
+                            <div>
+                              <label className="block text-sm font-medium text-black mb-2">Default Refresh Interval (seconds)</label>
+                              <Input 
+                                type="number"
+                                placeholder="30"
+                                className="bg-white border-gray-300 text-black"
+                              />
+                            </div>
+                            <div>
+                              <label className="block text-sm font-medium text-black mb-2">Maximum Concurrent Refreshes</label>
+                              <Input 
+                                type="number"
+                                placeholder="10"
+                                className="bg-white border-gray-300 text-black"
+                              />
+                            </div>
+                            <div>
+                              <label className="block text-sm font-medium text-black mb-2">Retry Attempts on Failure</label>
+                              <Input 
+                                type="number"
+                                placeholder="3"
+                                className="bg-white border-gray-300 text-black"
+                              />
+                            </div>
+                          </div>
+                        </div>
+
+                        <div className="border border-gray-200 p-4 mb-6">
+                          <h4 className="font-medium text-black mb-3">Content Filtering Rules</h4>
+                          <div className="space-y-4">
+                            <div>
+                              <label className="block text-sm font-medium text-black mb-2">Minimum Engagement Threshold</label>
+                              <Input 
+                                type="number"
+                                placeholder="1000"
+                                className="bg-white border-gray-300 text-black"
+                              />
+                            </div>
+                            <div>
+                              <label className="block text-sm font-medium text-black mb-2">Celebrity Priority List</label>
+                              <textarea 
+                                placeholder="Enter celebrity names (one per line)"
+                                className="w-full h-24 p-3 bg-white border border-gray-300 text-black resize-none"
+                              />
+                            </div>
+                            <div>
+                              <label className="block text-sm font-medium text-black mb-2">Excluded Keywords</label>
+                              <Input 
+                                placeholder="Enter keywords separated by commas"
+                                className="bg-white border-gray-300 text-black"
+                              />
+                            </div>
+                          </div>
+                        </div>
+
+                        <div className="border border-gray-200 p-4 mb-6">
+                          <h4 className="font-medium text-black mb-3">Performance Optimization</h4>
+                          <div className="grid grid-cols-2 gap-6">
+                            <div>
+                              <label className="block text-sm font-medium text-black mb-2">Cache Duration (minutes)</label>
+                              <Input 
+                                type="number"
+                                placeholder="15"
+                                className="bg-white border-gray-300 text-black"
+                              />
+                            </div>
+                            <div>
+                              <label className="block text-sm font-medium text-black mb-2">Request Timeout (seconds)</label>
+                              <Input 
+                                type="number"
+                                placeholder="30"
+                                className="bg-white border-gray-300 text-black"
+                              />
+                            </div>
+                            <div>
+                              <label className="block text-sm font-medium text-black mb-2">Rate Limit (requests/minute)</label>
+                              <Input 
+                                type="number"
+                                placeholder="60"
+                                className="bg-white border-gray-300 text-black"
+                              />
+                            </div>
+                            <div>
+                              <label className="block text-sm font-medium text-black mb-2">Memory Limit (MB)</label>
+                              <Input 
+                                type="number"
+                                placeholder="512"
+                                className="bg-white border-gray-300 text-black"
+                              />
+                            </div>
+                          </div>
+                        </div>
+
+                        <div className="border border-gray-200 p-4 mb-6">
+                          <h4 className="font-medium text-black mb-3">Feature Toggles</h4>
+                          <div className="space-y-3">
+                            <div className="flex items-center justify-between p-3 bg-gray-50 border border-gray-200">
+                              <div>
+                                <div className="font-medium text-black">AI-Powered Optimization</div>
+                                <div className="text-sm text-gray-600">Use machine learning for optimal refresh timing</div>
+                              </div>
+                              <div className="w-12 h-6 bg-green-500 rounded-full"></div>
+                            </div>
+                            <div className="flex items-center justify-between p-3 bg-gray-50 border border-gray-200">
+                              <div>
+                                <div className="font-medium text-black">Trend Detection</div>
+                                <div className="text-sm text-gray-600">Automatically detect and prioritize trending content</div>
+                              </div>
+                              <div className="w-12 h-6 bg-green-500 rounded-full"></div>
+                            </div>
+                            <div className="flex items-center justify-between p-3 border border-gray-200">
+                              <div>
+                                <div className="font-medium text-black">Real-time Notifications</div>
+                                <div className="text-sm text-gray-600">Send notifications for new content</div>
+                              </div>
+                              <div className="w-12 h-6 bg-gray-300 rounded-full"></div>
+                            </div>
+                            <div className="flex items-center justify-between p-3 border border-gray-200">
+                              <div>
+                                <div className="font-medium text-black">Debug Logging</div>
+                                <div className="text-sm text-gray-600">Enable detailed logging for troubleshooting</div>
+                              </div>
+                              <div className="w-12 h-6 bg-gray-300 rounded-full"></div>
+                            </div>
+                          </div>
+                        </div>
+
+                        <div className="flex space-x-4">
+                          <Button className="bg-black text-white px-6 py-3 flex-1">
+                            <Cog className="w-4 h-4 mr-2" />
+                            Save Configuration
+                          </Button>
+                          <Button className="bg-white text-black border border-gray-300 px-6 py-3">
+                            <Archive className="w-4 h-4 mr-2" />
+                            Reset to Defaults
                           </Button>
                         </div>
                       </div>
