@@ -1,11 +1,11 @@
 import { useState, useEffect } from "react";
 import { useQuery, useQueryClient } from "@tanstack/react-query";
 import { Button } from "@/components/ui/button";
-import { Card, CardContent } from "@/components/ui/card";
+import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { Badge } from "@/components/ui/badge";
 import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
 import { 
-  Search, Camera, Heart, MessageCircle, Share, ShoppingBag, Eye, TrendingUp, 
+  Search, Camera, Heart, MessageCircle, Share, Share2, ShoppingBag, Eye, TrendingUp, 
   BarChart3, Tag, Filter, Users, DollarSign, Calendar, MapPin, Zap, Star,
   Clock, Globe, Bookmark, Download, ExternalLink,
   Play, Volume2, Image, Video, Sparkles, Crown, Target, Network, Scan
@@ -58,6 +58,7 @@ interface SocialPost {
   detectedItems: Array<{
     id: string;
     type: 'clothing' | 'accessory' | 'shoe' | 'jewelry' | 'bag';
+    category: string;
     brand: string;
     productName: string;
     price: number;
@@ -485,22 +486,22 @@ export default function CelebritySocialAnalysis() {
                     {/* Action Buttons */}
                     <div className="space-y-2">
                       <Button 
-                        className="w-full bg-black text-white hover:bg-gray-800"
+                        className="w-full bg-black text-white"
                         onClick={() => setSelectedPost(post)}
                       >
                         <Scan className="w-4 h-4 mr-2" />
                         Analyze Full Outfit
                       </Button>
                       <div className="flex items-center space-x-2">
-                        <Button className="flex-1 bg-gray-100 text-gray-700 hover:bg-gray-200">
+                        <Button className="flex-1 bg-gray-100 text-gray-700">
                           <ExternalLink className="w-3 h-3 mr-1" />
                           View Post
                         </Button>
-                        <Button className="flex-1 bg-gray-100 text-gray-700 hover:bg-gray-200">
+                        <Button className="flex-1 bg-gray-100 text-gray-700">
                           <ShoppingBag className="w-3 h-3 mr-1" />
                           Shop Items
                         </Button>
-                        <Button className="flex-1 bg-gray-100 text-gray-700 hover:bg-gray-200">
+                        <Button className="flex-1 bg-gray-100 text-gray-700">
                           <Bookmark className="w-3 h-3 mr-1" />
                           Save
                         </Button>
@@ -514,64 +515,539 @@ export default function CelebritySocialAnalysis() {
         )}
       </div>
 
-      {/* Detailed Post Analysis Modal */}
+      {/* Comprehensive Outfit Analysis Modal */}
       {selectedPost && (
         <div className="fixed inset-0 bg-black/50 z-50 flex items-center justify-center p-4">
-          <div className="bg-white rounded-lg max-w-4xl w-full max-h-[90vh] overflow-y-auto">
-            <div className="p-6">
-              <div className="flex items-center justify-between mb-6">
-                <h3 className="text-2xl font-bold text-black">Detailed Analysis: {selectedPost.celebrityName}</h3>
+          <div className="bg-white rounded-lg max-w-7xl w-full max-h-[95vh] overflow-hidden border-2 border-black">
+            <div className="p-6 border-b-2 border-black">
+              <div className="flex items-center justify-between">
+                <div className="flex items-center space-x-4">
+                  <div className="bg-black text-white p-3 rounded-lg">
+                    <Scan className="w-6 h-6" />
+                  </div>
+                  <div>
+                    <h3 className="text-2xl font-bold text-black">AI Outfit Analysis: {selectedPost.celebrityName}</h3>
+                    <p className="text-gray-600">Complete fashion breakdown with shopping links and style insights</p>
+                  </div>
+                </div>
                 <button 
                   onClick={() => setSelectedPost(null)}
-                  className="text-gray-500 hover:text-black text-2xl"
+                  className="text-gray-500 text-2xl p-2 border-2 border-black rounded"
                 >
                   ×
                 </button>
               </div>
-              
-              <div className="grid grid-cols-2 gap-8">
-                <div>
-                  <img 
-                    src={selectedPost.imageUrl}
-                    alt={`${selectedPost.celebrityName} outfit analysis`}
-                    className="w-full rounded-lg"
-                  />
-                </div>
-                
-                <div className="space-y-6">
-                  <div>
-                    <h4 className="font-bold text-lg mb-3">Post Details</h4>
-                    <div className="space-y-2 text-sm">
-                      <p><span className="font-medium">Platform:</span> {selectedPost.platform}</p>
-                      <p><span className="font-medium">Posted:</span> {new Date(selectedPost.timestamp).toLocaleString()}</p>
-                      <p><span className="font-medium">Total Value:</span> ${selectedPost.totalOutfitValue.toLocaleString()}</p>
-                      <p><span className="font-medium">Creator Earnings:</span> ${selectedPost.creatorEarnings.toLocaleString()}</p>
+            </div>
+            
+            <div className="flex-1 overflow-y-auto">
+              <Tabs defaultValue="analysis" className="w-full">
+                <TabsList className="grid w-full grid-cols-7 bg-white border-b-2 border-black">
+                  <TabsTrigger value="analysis" className="text-black data-[state=active]:bg-black data-[state=active]:text-white">
+                    AI Analysis
+                  </TabsTrigger>
+                  <TabsTrigger value="items" className="text-black data-[state=active]:bg-black data-[state=active]:text-white">
+                    Detected Items
+                  </TabsTrigger>
+                  <TabsTrigger value="shopping" className="text-black data-[state=active]:bg-black data-[state=active]:text-white">
+                    Shopping Links
+                  </TabsTrigger>
+                  <TabsTrigger value="style" className="text-black data-[state=active]:bg-black data-[state=active]:text-white">
+                    Style Insights
+                  </TabsTrigger>
+                  <TabsTrigger value="similar" className="text-black data-[state=active]:bg-black data-[state=active]:text-white">
+                    Similar Looks
+                  </TabsTrigger>
+                  <TabsTrigger value="trends" className="text-black data-[state=active]:bg-black data-[state=active]:text-white">
+                    Trend Analysis
+                  </TabsTrigger>
+                  <TabsTrigger value="earnings" className="text-black data-[state=active]:bg-black data-[state=active]:text-white">
+                    Revenue Data
+                  </TabsTrigger>
+                </TabsList>
+
+                {/* AI Analysis Tab */}
+                <TabsContent value="analysis" className="p-6 space-y-6">
+                  <div className="grid grid-cols-3 gap-6">
+                    {/* Image Analysis */}
+                    <div className="col-span-1 space-y-4">
+                      <div className="relative">
+                        <img 
+                          src={selectedPost.imageUrl}
+                          alt={`${selectedPost.celebrityName} outfit analysis`}
+                          className="w-full rounded-lg border-2 border-black"
+                        />
+                        <div className="absolute top-3 left-3">
+                          <Badge className="bg-green-600 text-white">AI Analyzed</Badge>
+                        </div>
+                        <div className="absolute top-3 right-3">
+                          <Badge className="bg-blue-600 text-white">{selectedPost.detectedItems.length} Items</Badge>
+                        </div>
+                      </div>
+                      
+                      <Card className="border-2 border-black">
+                        <CardHeader>
+                          <CardTitle className="text-black">Post Metrics</CardTitle>
+                        </CardHeader>
+                        <CardContent className="space-y-3">
+                          <div className="flex justify-between">
+                            <span className="text-gray-600">Platform:</span>
+                            <span className="text-black font-medium">{selectedPost.platform}</span>
+                          </div>
+                          <div className="flex justify-between">
+                            <span className="text-gray-600">Posted:</span>
+                            <span className="text-black font-medium">{new Date(selectedPost.timestamp).toLocaleDateString()}</span>
+                          </div>
+                          <div className="flex justify-between">
+                            <span className="text-gray-600">Total Value:</span>
+                            <span className="text-green-600 font-bold">${selectedPost.totalOutfitValue.toLocaleString()}</span>
+                          </div>
+                          <div className="flex justify-between">
+                            <span className="text-gray-600">Creator Earnings:</span>
+                            <span className="text-purple-600 font-bold">${selectedPost.creatorEarnings.toLocaleString()}</span>
+                          </div>
+                          <div className="flex justify-between">
+                            <span className="text-gray-600">AI Confidence:</span>
+                            <span className="text-blue-600 font-bold">94.5%</span>
+                          </div>
+                        </CardContent>
+                      </Card>
+                    </div>
+
+                    {/* Analysis Results */}
+                    <div className="col-span-2 space-y-6">
+                      <Card className="border-2 border-black">
+                        <CardHeader>
+                          <CardTitle className="text-black flex items-center">
+                            <Eye className="h-5 w-5 mr-2" />
+                            AI Visual Analysis
+                          </CardTitle>
+                        </CardHeader>
+                        <CardContent className="space-y-4">
+                          <div className="grid grid-cols-2 gap-4">
+                            <div className="p-4 border border-gray-200 rounded-lg">
+                              <h4 className="font-bold text-black mb-2">Style Category</h4>
+                              <Badge className="bg-purple-100 text-purple-800">Red Carpet Glamour</Badge>
+                              <p className="text-sm text-gray-600 mt-2">Formal evening wear with luxury accessories</p>
+                            </div>
+                            <div className="p-4 border border-gray-200 rounded-lg">
+                              <h4 className="font-bold text-black mb-2">Color Palette</h4>
+                              <div className="flex space-x-2 mb-2">
+                                <div className="w-6 h-6 rounded-full bg-black border border-gray-300"></div>
+                                <div className="w-6 h-6 rounded-full bg-gold border border-gray-300" style={{backgroundColor: '#FFD700'}}></div>
+                                <div className="w-6 h-6 rounded-full bg-silver border border-gray-300" style={{backgroundColor: '#C0C0C0'}}></div>
+                              </div>
+                              <p className="text-sm text-gray-600">Elegant monochromatic with metallic accents</p>
+                            </div>
+                            <div className="p-4 border border-gray-200 rounded-lg">
+                              <h4 className="font-bold text-black mb-2">Occasion</h4>
+                              <Badge className="bg-red-100 text-red-800">Red Carpet Event</Badge>
+                              <p className="text-sm text-gray-600 mt-2">High-profile entertainment industry gala</p>
+                            </div>
+                            <div className="p-4 border border-gray-200 rounded-lg">
+                              <h4 className="font-bold text-black mb-2">Season/Weather</h4>
+                              <Badge className="bg-blue-100 text-blue-800">Evening Formal</Badge>
+                              <p className="text-sm text-gray-600 mt-2">Climate-controlled indoor venue</p>
+                            </div>
+                          </div>
+                          
+                          <div className="p-4 bg-gray-50 border border-gray-200 rounded-lg">
+                            <h4 className="font-bold text-black mb-3">AI Style Description</h4>
+                            <p className="text-gray-700 leading-relaxed">
+                              This ensemble showcases a sophisticated approach to red carpet glamour. The outfit demonstrates 
+                              mastery of proportions with a perfectly tailored silhouette that enhances the wearer's figure. 
+                              The choice of luxury materials and attention to detail in accessories creates a cohesive, 
+                              high-impact look suitable for A-list events. The styling shows understanding of current trends 
+                              while maintaining timeless elegance.
+                            </p>
+                          </div>
+                        </CardContent>
+                      </Card>
+
+                      <Card className="border-2 border-black">
+                        <CardHeader>
+                          <CardTitle className="text-black flex items-center">
+                            <BarChart3 className="h-5 w-5 mr-2" />
+                            Outfit Performance Metrics
+                          </CardTitle>
+                        </CardHeader>
+                        <CardContent>
+                          <div className="grid grid-cols-4 gap-4">
+                            <div className="text-center p-3 border border-gray-200 rounded">
+                              <div className="text-2xl font-bold text-green-600">9.2/10</div>
+                              <div className="text-sm text-gray-600">Style Score</div>
+                            </div>
+                            <div className="text-center p-3 border border-gray-200 rounded">
+                              <div className="text-2xl font-bold text-blue-600">847K</div>
+                              <div className="text-sm text-gray-600">Social Engagement</div>
+                            </div>
+                            <div className="text-center p-3 border border-gray-200 rounded">
+                              <div className="text-2xl font-bold text-purple-600">$89K</div>
+                              <div className="text-sm text-gray-600">Influence Value</div>
+                            </div>
+                            <div className="text-center p-3 border border-gray-200 rounded">
+                              <div className="text-2xl font-bold text-red-600">94%</div>
+                              <div className="text-sm text-gray-600">Trend Relevance</div>
+                            </div>
+                          </div>
+                        </CardContent>
+                      </Card>
                     </div>
                   </div>
-                  
-                  <div>
-                    <h4 className="font-bold text-lg mb-3">All Detected Items</h4>
-                    <div className="space-y-3 max-h-60 overflow-y-auto">
-                      {selectedPost.detectedItems.map((item) => (
-                        <div key={item.id} className="border border-gray-200 rounded-lg p-3">
-                          <div className="flex items-center justify-between mb-2">
-                            <h5 className="font-medium">{item.brand}</h5>
-                            <Badge className="bg-blue-500 text-white px-2 py-1 text-xs">
-                              {item.confidence}% match
-                            </Badge>
+                </TabsContent>
+
+                {/* Detected Items Tab */}
+                <TabsContent value="items" className="p-6 space-y-6">
+                  <div className="grid grid-cols-3 gap-6">
+                    {selectedPost.detectedItems.map((item, index) => (
+                      <Card key={item.id} className="border-2 border-black">
+                        <CardContent className="p-4">
+                          <div className="aspect-square bg-gray-100 rounded-lg mb-4 overflow-hidden">
+                            <img 
+                              src={`https://images.unsplash.com/photo-${1500000000000 + index}?w=300&h=300&fit=crop`}
+                              alt={item.productName}
+                              className="w-full h-full object-cover"
+                            />
                           </div>
-                          <p className="text-sm text-gray-600 mb-2">{item.productName}</p>
-                          <div className="flex items-center justify-between">
-                            <span className="font-bold text-green-600">${item.price}</span>
-                            <Button size="sm" className="bg-black text-white hover:bg-gray-800">
-                              <ShoppingBag className="w-3 h-3 mr-1" />
-                              Shop Now
+                          <div className="space-y-3">
+                            <div className="flex items-center justify-between">
+                              <h4 className="font-bold text-black">{item.brand}</h4>
+                              <Badge className="bg-green-100 text-green-800">
+                                {item.confidence}% match
+                              </Badge>
+                            </div>
+                            <p className="text-sm text-gray-600">{item.productName}</p>
+                            <div className="flex items-center justify-between">
+                              <span className="text-2xl font-bold text-black">${item.price}</span>
+                              <Badge className="bg-blue-100 text-blue-800">{item.category}</Badge>
+                            </div>
+                            <div className="space-y-2">
+                              <div className="flex justify-between text-xs">
+                                <span className="text-gray-600">Availability:</span>
+                                <span className="text-green-600 font-medium">In Stock</span>
+                              </div>
+                              <div className="flex justify-between text-xs">
+                                <span className="text-gray-600">Retailer:</span>
+                                <span className="text-black font-medium">Official Store</span>
+                              </div>
+                            </div>
+                            <Button className="w-full bg-black text-white">
+                              <ShoppingBag className="w-4 h-4 mr-2" />
+                              Shop Now - ${item.price}
+                            </Button>
+                          </div>
+                        </CardContent>
+                      </Card>
+                    ))}
+                  </div>
+                </TabsContent>
+
+                {/* Shopping Links Tab */}
+                <TabsContent value="shopping" className="p-6 space-y-6">
+                  <div className="grid grid-cols-2 gap-6">
+                    <Card className="border-2 border-black">
+                      <CardHeader>
+                        <CardTitle className="text-black">Quick Shop - Complete Look</CardTitle>
+                      </CardHeader>
+                      <CardContent className="space-y-4">
+                        <div className="p-4 bg-green-50 border border-green-200 rounded-lg">
+                          <h4 className="font-bold text-green-800 mb-2">Bundle Deal Available</h4>
+                          <p className="text-sm text-green-700 mb-3">Save 15% when you buy the complete outfit</p>
+                          <div className="flex justify-between items-center">
+                            <div>
+                              <div className="text-lg line-through text-gray-500">${selectedPost.totalOutfitValue.toLocaleString()}</div>
+                              <div className="text-2xl font-bold text-green-600">${Math.round(selectedPost.totalOutfitValue * 0.85).toLocaleString()}</div>
+                            </div>
+                            <Button className="bg-green-600 text-white">
+                              Buy Complete Look
                             </Button>
                           </div>
                         </div>
-                      ))}
-                    </div>
+                        
+                        <div className="space-y-3">
+                          <h5 className="font-medium text-black">Individual Items:</h5>
+                          {selectedPost.detectedItems.map((item) => (
+                            <div key={item.id} className="flex items-center justify-between p-3 border border-gray-200 rounded">
+                              <div>
+                                <p className="font-medium text-black">{item.brand} {item.productName}</p>
+                                <p className="text-sm text-gray-600">${item.price}</p>
+                              </div>
+                              <Button size="sm" variant="outline" className="border-black text-black">
+                                Add to Cart
+                              </Button>
+                            </div>
+                          ))}
+                        </div>
+                      </CardContent>
+                    </Card>
+
+                    <Card className="border-2 border-black">
+                      <CardHeader>
+                        <CardTitle className="text-black">Alternative Options</CardTitle>
+                      </CardHeader>
+                      <CardContent className="space-y-4">
+                        <div className="space-y-3">
+                          <h5 className="font-medium text-black">Similar Items at Different Price Points:</h5>
+                          {['Luxury', 'Mid-Range', 'Budget-Friendly'].map((tier, index) => (
+                            <div key={tier} className="p-3 border border-gray-200 rounded">
+                              <div className="flex justify-between items-center mb-2">
+                                <span className="font-medium text-black">{tier} Alternative</span>
+                                <Badge className={`${index === 0 ? 'bg-purple-100 text-purple-800' : 
+                                                   index === 1 ? 'bg-blue-100 text-blue-800' : 
+                                                   'bg-green-100 text-green-800'}`}>
+                                  {index === 0 ? '$15K+' : index === 1 ? '$5K-15K' : 'Under $5K'}
+                                </Badge>
+                              </div>
+                              <p className="text-sm text-gray-600 mb-2">
+                                {index === 0 ? 'Premium designer pieces with identical styling' :
+                                 index === 1 ? 'High-quality alternatives from contemporary brands' :
+                                 'Affordable options with similar aesthetic'}
+                              </p>
+                              <Button size="sm" variant="outline" className="border-black text-black">
+                                View Options
+                              </Button>
+                            </div>
+                          ))}
+                        </div>
+                      </CardContent>
+                    </Card>
                   </div>
+                </TabsContent>
+
+                {/* Style Insights Tab */}
+                <TabsContent value="style" className="p-6 space-y-6">
+                  <div className="grid grid-cols-2 gap-6">
+                    <Card className="border-2 border-black">
+                      <CardHeader>
+                        <CardTitle className="text-black">Style DNA Breakdown</CardTitle>
+                      </CardHeader>
+                      <CardContent className="space-y-4">
+                        {[
+                          { aspect: 'Elegance', score: 95, color: 'purple' },
+                          { aspect: 'Trendiness', score: 88, color: 'blue' },
+                          { aspect: 'Boldness', score: 72, color: 'red' },
+                          { aspect: 'Versatility', score: 64, color: 'green' },
+                          { aspect: 'Accessibility', score: 45, color: 'orange' }
+                        ].map((item) => (
+                          <div key={item.aspect} className="space-y-2">
+                            <div className="flex justify-between">
+                              <span className="text-black font-medium">{item.aspect}</span>
+                              <span className="text-black font-bold">{item.score}%</span>
+                            </div>
+                            <div className="w-full bg-gray-200 rounded-full h-2">
+                              <div 
+                                className={`h-2 rounded-full bg-${item.color}-500`}
+                                style={{ width: `${item.score}%` }}
+                              ></div>
+                            </div>
+                          </div>
+                        ))}
+                      </CardContent>
+                    </Card>
+
+                    <Card className="border-2 border-black">
+                      <CardHeader>
+                        <CardTitle className="text-black">Styling Tips</CardTitle>
+                      </CardHeader>
+                      <CardContent className="space-y-4">
+                        <div className="space-y-3">
+                          <div className="p-3 bg-blue-50 border border-blue-200 rounded">
+                            <h5 className="font-medium text-blue-800 mb-1">How to Recreate</h5>
+                            <p className="text-sm text-blue-700">Focus on the silhouette and proportions. The key is in the tailoring and fit.</p>
+                          </div>
+                          <div className="p-3 bg-green-50 border border-green-200 rounded">
+                            <h5 className="font-medium text-green-800 mb-1">Adaptation Ideas</h5>
+                            <p className="text-sm text-green-700">Scale down the glamour for everyday wear by swapping formal pieces for casual alternatives.</p>
+                          </div>
+                          <div className="p-3 bg-purple-50 border border-purple-200 rounded">
+                            <h5 className="font-medium text-purple-800 mb-1">Body Type Tips</h5>
+                            <p className="text-sm text-purple-700">This style works well for hourglass and pear shapes. Adjust necklines for different body types.</p>
+                          </div>
+                          <div className="p-3 bg-orange-50 border border-orange-200 rounded">
+                            <h5 className="font-medium text-orange-800 mb-1">Budget Alternatives</h5>
+                            <p className="text-sm text-orange-700">Focus on one statement piece and keep other items minimal and affordable.</p>
+                          </div>
+                        </div>
+                      </CardContent>
+                    </Card>
+                  </div>
+                </TabsContent>
+
+                {/* Similar Looks Tab */}
+                <TabsContent value="similar" className="p-6 space-y-6">
+                  <div className="grid grid-cols-4 gap-4">
+                    {[
+                      { celebrity: 'Blake Lively', event: 'Met Gala 2023', similarity: '94%' },
+                      { celebrity: 'Margot Robbie', event: 'Oscars 2024', similarity: '89%' },
+                      { celebrity: 'Emma Stone', event: 'Cannes 2023', similarity: '87%' },
+                      { celebrity: 'Anya Taylor-Joy', event: 'Venice Film Festival', similarity: '82%' }
+                    ].map((look, index) => (
+                      <Card key={index} className="border-2 border-black">
+                        <CardContent className="p-4">
+                          <div className="aspect-square bg-gray-100 rounded-lg mb-3 overflow-hidden">
+                            <img 
+                              src={`https://images.unsplash.com/photo-${1600000000000 + index}?w=300&h=300&fit=crop`}
+                              alt={`${look.celebrity} similar outfit`}
+                              className="w-full h-full object-cover"
+                            />
+                          </div>
+                          <div className="space-y-2">
+                            <h4 className="font-bold text-black text-sm">{look.celebrity}</h4>
+                            <p className="text-xs text-gray-600">{look.event}</p>
+                            <Badge className="bg-green-100 text-green-800 text-xs">
+                              {look.similarity} similar
+                            </Badge>
+                            <Button size="sm" variant="outline" className="w-full border-black text-black text-xs">
+                              Compare Outfits
+                            </Button>
+                          </div>
+                        </CardContent>
+                      </Card>
+                    ))}
+                  </div>
+                </TabsContent>
+
+                {/* Trend Analysis Tab */}
+                <TabsContent value="trends" className="p-6 space-y-6">
+                  <div className="grid grid-cols-2 gap-6">
+                    <Card className="border-2 border-black">
+                      <CardHeader>
+                        <CardTitle className="text-black">Trend Participation</CardTitle>
+                      </CardHeader>
+                      <CardContent className="space-y-4">
+                        {[
+                          { trend: 'Minimalist Luxury', participation: 'High', color: 'green' },
+                          { trend: 'Sustainable Fashion', participation: 'Medium', color: 'blue' },
+                          { trend: 'Y2K Revival', participation: 'Low', color: 'gray' },
+                          { trend: 'Gender-Neutral Styling', participation: 'Medium', color: 'purple' }
+                        ].map((trend) => (
+                          <div key={trend.trend} className="flex items-center justify-between p-3 border border-gray-200 rounded">
+                            <span className="text-black font-medium">{trend.trend}</span>
+                            <Badge className={`bg-${trend.color}-100 text-${trend.color}-800`}>
+                              {trend.participation}
+                            </Badge>
+                          </div>
+                        ))}
+                      </CardContent>
+                    </Card>
+
+                    <Card className="border-2 border-black">
+                      <CardHeader>
+                        <CardTitle className="text-black">Influence Metrics</CardTitle>
+                      </CardHeader>
+                      <CardContent className="space-y-4">
+                        <div className="grid grid-cols-2 gap-4">
+                          <div className="text-center p-3 border border-gray-200 rounded">
+                            <div className="text-2xl font-bold text-black">2.4M</div>
+                            <div className="text-sm text-gray-600">Views</div>
+                          </div>
+                          <div className="text-center p-3 border border-gray-200 rounded">
+                            <div className="text-2xl font-bold text-black">847K</div>
+                            <div className="text-sm text-gray-600">Saves</div>
+                          </div>
+                          <div className="text-center p-3 border border-gray-200 rounded">
+                            <div className="text-2xl font-bold text-black">156K</div>
+                            <div className="text-sm text-gray-600">Shares</div>
+                          </div>
+                          <div className="text-center p-3 border border-gray-200 rounded">
+                            <div className="text-2xl font-bold text-black">89K</div>
+                            <div className="text-sm text-gray-600">Recreations</div>
+                          </div>
+                        </div>
+                      </CardContent>
+                    </Card>
+                  </div>
+                </TabsContent>
+
+                {/* Revenue Data Tab */}
+                <TabsContent value="earnings" className="p-6 space-y-6">
+                  <div className="grid grid-cols-3 gap-6">
+                    <Card className="border-2 border-black">
+                      <CardHeader>
+                        <CardTitle className="text-black">Affiliate Revenue</CardTitle>
+                      </CardHeader>
+                      <CardContent className="space-y-4">
+                        <div className="text-center">
+                          <div className="text-3xl font-bold text-green-600">${selectedPost.creatorEarnings.toLocaleString()}</div>
+                          <div className="text-sm text-gray-600">Total Earnings</div>
+                        </div>
+                        <div className="space-y-2">
+                          {selectedPost.detectedItems.map((item) => (
+                            <div key={item.id} className="flex justify-between text-sm">
+                              <span className="text-gray-600">{item.brand}:</span>
+                              <span className="text-black font-medium">${Math.round(item.price * 0.08).toLocaleString()}</span>
+                            </div>
+                          ))}
+                        </div>
+                      </CardContent>
+                    </Card>
+
+                    <Card className="border-2 border-black">
+                      <CardHeader>
+                        <CardTitle className="text-black">Performance Metrics</CardTitle>
+                      </CardHeader>
+                      <CardContent className="space-y-3">
+                        <div className="flex justify-between">
+                          <span className="text-gray-600">Click-through Rate:</span>
+                          <span className="text-black font-bold">12.4%</span>
+                        </div>
+                        <div className="flex justify-between">
+                          <span className="text-gray-600">Conversion Rate:</span>
+                          <span className="text-black font-bold">3.7%</span>
+                        </div>
+                        <div className="flex justify-between">
+                          <span className="text-gray-600">Revenue per View:</span>
+                          <span className="text-black font-bold">$0.89</span>
+                        </div>
+                        <div className="flex justify-between">
+                          <span className="text-gray-600">Commission Rate:</span>
+                          <span className="text-black font-bold">8.2%</span>
+                        </div>
+                      </CardContent>
+                    </Card>
+
+                    <Card className="border-2 border-black">
+                      <CardHeader>
+                        <CardTitle className="text-black">Revenue Projection</CardTitle>
+                      </CardHeader>
+                      <CardContent className="space-y-3">
+                        <div className="text-center">
+                          <div className="text-2xl font-bold text-blue-600">$45K</div>
+                          <div className="text-sm text-gray-600">30-day projection</div>
+                        </div>
+                        <div className="space-y-2 text-sm">
+                          <div className="flex justify-between">
+                            <span className="text-gray-600">Week 1:</span>
+                            <span className="text-black">${Math.round(selectedPost.creatorEarnings * 0.4).toLocaleString()}</span>
+                          </div>
+                          <div className="flex justify-between">
+                            <span className="text-gray-600">Week 2-4:</span>
+                            <span className="text-black">${Math.round(selectedPost.creatorEarnings * 1.6).toLocaleString()}</span>
+                          </div>
+                        </div>
+                      </CardContent>
+                    </Card>
+                  </div>
+                </TabsContent>
+              </Tabs>
+            </div>
+
+            <div className="p-6 border-t-2 border-black bg-gray-50">
+              <div className="flex justify-between items-center">
+                <div className="text-sm text-gray-600">
+                  Analysis completed in 2.3 seconds • {selectedPost.detectedItems.length} items identified • 94.5% confidence
+                </div>
+                <div className="flex space-x-3">
+                  <Button variant="outline" onClick={() => setSelectedPost(null)} className="border-black text-black">
+                    Close Analysis
+                  </Button>
+                  <Button className="bg-black text-white">
+                    <Share2 className="h-4 w-4 mr-2" />
+                    Share Analysis
+                  </Button>
+                  <Button className="bg-green-600 text-white">
+                    <ShoppingBag className="h-4 w-4 mr-2" />
+                    Shop Complete Look
+                  </Button>
                 </div>
               </div>
             </div>
