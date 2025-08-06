@@ -515,37 +515,37 @@ export default function SocialImpactFashion() {
                   </div>
 
                   {/* Enhanced Quick Actions */}
-                  <div className="grid grid-cols-2 gap-4">
+                  <div className="grid grid-cols-2 gap-6">
                     <Dialog open={impactCalculatorOpen} onOpenChange={setImpactCalculatorOpen}>
                       <DialogTrigger asChild>
-                        <Button className="bg-black text-white h-16 flex flex-col">
-                          <Calculator className="h-5 w-5 mb-1" />
-                          <span className="text-sm font-medium">Calculate Impact</span>
-                          <span className="text-xs opacity-75">Track your footprint</span>
+                        <Button className="bg-black text-white h-20 flex flex-col items-center justify-center space-y-1 p-4">
+                          <Calculator className="h-6 w-6" />
+                          <span className="text-sm font-medium text-center">Calculate Impact</span>
+                          <span className="text-xs opacity-75 text-center">Track your footprint</span>
                         </Button>
                       </DialogTrigger>
                     </Dialog>
 
                     <Dialog open={socialShareOpen} onOpenChange={setSocialShareOpen}>
                       <DialogTrigger asChild>
-                        <Button variant="outline" className="border-black text-black h-16 flex flex-col">
-                          <Share2 className="h-5 w-5 mb-1" />
-                          <span className="text-sm font-medium">Share Progress</span>
-                          <span className="text-xs text-gray-600">Show your impact</span>
+                        <Button variant="outline" className="border-black text-black h-20 flex flex-col items-center justify-center space-y-1 p-4">
+                          <Share2 className="h-6 w-6" />
+                          <span className="text-sm font-medium text-center">Share Progress</span>
+                          <span className="text-xs text-gray-600 text-center">Show your impact</span>
                         </Button>
                       </DialogTrigger>
                     </Dialog>
 
-                    <Button variant="outline" className="border-black text-black h-16 flex flex-col">
-                      <DollarSign className="h-5 w-5 mb-1" />
-                      <span className="text-sm font-medium">Quick Donate</span>
-                      <span className="text-xs text-gray-600">Support causes</span>
+                    <Button variant="outline" className="border-black text-black h-20 flex flex-col items-center justify-center space-y-1 p-4">
+                      <DollarSign className="h-6 w-6" />
+                      <span className="text-sm font-medium text-center">Quick Donate</span>
+                      <span className="text-xs text-gray-600 text-center">Support causes</span>
                     </Button>
 
-                    <Button variant="outline" className="border-black text-black h-16 flex flex-col">
-                      <Trophy className="h-5 w-5 mb-1" />
-                      <span className="text-sm font-medium">View Rewards</span>
-                      <span className="text-xs text-gray-600">Unlock achievements</span>
+                    <Button variant="outline" className="border-black text-black h-20 flex flex-col items-center justify-center space-y-1 p-4">
+                      <Trophy className="h-6 w-6" />
+                      <span className="text-sm font-medium text-center">View Rewards</span>
+                      <span className="text-xs text-gray-600 text-center">Unlock achievements</span>
                     </Button>
                   </div>
                 </CardContent>
