@@ -118,6 +118,10 @@ export default function INeedIt() {
   const [fashionDNA, setFashionDNA] = useState(false);
   const [deepLearning, setDeepLearning] = useState(false);
   const [marketIntelligence, setMarketIntelligence] = useState(false);
+  const [showScanningModal, setShowScanningModal] = useState(false);
+  const [scanningProgress, setScanningProgress] = useState(0);
+  const [scanningPhase, setScanningPhase] = useState('preparing');
+  const [activeTab, setActiveTab] = useState('scanner');
 
   const { data: outfits, isLoading } = useQuery({
     queryKey: ['/api/celebrity-outfits/search'],
@@ -165,7 +169,10 @@ export default function INeedIt() {
           </div>
           
           <div className="mt-16">
-            <button className="bg-white text-black px-12 py-4 font-medium tracking-widest uppercase hover:bg-gray-100 transition-colors duration-300">
+            <button 
+              onClick={() => setShowScanningModal(true)}
+              className="bg-white text-black px-12 py-4 font-medium tracking-widest uppercase"
+            >
               Start Scanning
             </button>
           </div>
@@ -1282,6 +1289,575 @@ export default function INeedIt() {
                 <Button size="sm" variant="outline" className="border-white text-white hover:bg-white hover:text-purple-600 rounded-none">
                   <Gift className="w-4 h-4" />
                 </Button>
+              </div>
+            </div>
+          </div>
+        )}
+
+        {/* Advanced Celebrity Fashion Scanner Modal */}
+        {showScanningModal && (
+          <div className="fixed inset-0 z-50 bg-black/50 flex items-center justify-center p-4">
+            <div className="bg-white max-w-6xl w-full max-h-[90vh] overflow-y-auto border border-gray-300">
+              <div className="border-b border-gray-200 p-4">
+                <div className="flex items-center justify-between">
+                  <div className="flex items-center space-x-3">
+                    <div className="w-8 h-8 bg-black flex items-center justify-center">
+                      <Scan className="w-5 h-5 text-white" />
+                    </div>
+                    <div>
+                      <h2 className="text-xl font-medium text-black">Celebrity Fashion Scanner</h2>
+                      <p className="text-sm text-gray-600">AI-powered celebrity outfit recognition and shopping platform</p>
+                    </div>
+                  </div>
+                  <button 
+                    onClick={() => setShowScanningModal(false)}
+                    className="text-gray-500 hover:text-black p-2"
+                  >
+                    ×
+                  </button>
+                </div>
+              </div>
+
+              <div className="flex">
+                {/* Navigation Tabs */}
+                <div className="w-64 border-r border-gray-200 bg-gray-50">
+                  <div className="p-4 space-y-2">
+                    <button
+                      onClick={() => setActiveTab('scanner')}
+                      className={`w-full text-left px-3 py-2 text-sm border border-gray-300 ${
+                        activeTab === 'scanner' ? 'bg-black text-white' : 'bg-white text-black'
+                      }`}
+                    >
+                      <Scan className="w-4 h-4 inline mr-2" />
+                      Live Scanner
+                    </button>
+                    <button
+                      onClick={() => setActiveTab('analysis')}
+                      className={`w-full text-left px-3 py-2 text-sm border border-gray-300 ${
+                        activeTab === 'analysis' ? 'bg-black text-white' : 'bg-white text-black'
+                      }`}
+                    >
+                      <Brain className="w-4 h-4 inline mr-2" />
+                      AI Analysis
+                    </button>
+                    <button
+                      onClick={() => setActiveTab('database')}
+                      className={`w-full text-left px-3 py-2 text-sm border border-gray-300 ${
+                        activeTab === 'database' ? 'bg-black text-white' : 'bg-white text-black'
+                      }`}
+                    >
+                      <Database className="w-4 h-4 inline mr-2" />
+                      Celebrity Database
+                    </button>
+                    <button
+                      onClick={() => setActiveTab('results')}
+                      className={`w-full text-left px-3 py-2 text-sm border border-gray-300 ${
+                        activeTab === 'results' ? 'bg-black text-white' : 'bg-white text-black'
+                      }`}
+                    >
+                      <Target className="w-4 h-4 inline mr-2" />
+                      Scan Results
+                    </button>
+                    <button
+                      onClick={() => setActiveTab('shopping')}
+                      className={`w-full text-left px-3 py-2 text-sm border border-gray-300 ${
+                        activeTab === 'shopping' ? 'bg-black text-white' : 'bg-white text-black'
+                      }`}
+                    >
+                      <ShoppingBag className="w-4 h-4 inline mr-2" />
+                      Shopping Links
+                    </button>
+                    <button
+                      onClick={() => setActiveTab('settings')}
+                      className={`w-full text-left px-3 py-2 text-sm border border-gray-300 ${
+                        activeTab === 'settings' ? 'bg-black text-white' : 'bg-white text-black'
+                      }`}
+                    >
+                      <Settings className="w-4 h-4 inline mr-2" />
+                      Scanner Settings
+                    </button>
+                  </div>
+                </div>
+
+                {/* Main Content */}
+                <div className="flex-1 p-6">
+                  {activeTab === 'scanner' && (
+                    <div className="space-y-6">
+                      <div className="border border-gray-300 bg-gray-50 p-6">
+                        <h3 className="text-lg font-medium text-black mb-4">Upload Celebrity Image</h3>
+                        <div className="border-2 border-dashed border-gray-300 p-8 text-center">
+                          <Camera className="w-16 h-16 text-gray-400 mx-auto mb-4" />
+                          <p className="text-gray-600 mb-4">Drop an image here or click to browse</p>
+                          <input type="file" accept="image/*" className="hidden" id="image-upload" />
+                          <label htmlFor="image-upload" className="bg-black text-white px-6 py-2 text-sm cursor-pointer">
+                            Select Image
+                          </label>
+                        </div>
+                      </div>
+
+                      <div className="grid grid-cols-2 gap-6">
+                        <div className="border border-gray-300 p-4">
+                          <h4 className="font-medium text-black mb-3">Scan Progress</h4>
+                          <div className="space-y-3">
+                            <div className="flex justify-between text-sm">
+                              <span className="text-gray-600">Image Processing</span>
+                              <span className="text-black">100%</span>
+                            </div>
+                            <div className="w-full bg-gray-200 h-2">
+                              <div className="bg-black h-2 w-full"></div>
+                            </div>
+                            <div className="flex justify-between text-sm">
+                              <span className="text-gray-600">Celebrity Recognition</span>
+                              <span className="text-black">87%</span>
+                            </div>
+                            <div className="w-full bg-gray-200 h-2">
+                              <div className="bg-black h-2 w-4/5"></div>
+                            </div>
+                            <div className="flex justify-between text-sm">
+                              <span className="text-gray-600">Outfit Analysis</span>
+                              <span className="text-black">94%</span>
+                            </div>
+                            <div className="w-full bg-gray-200 h-2">
+                              <div className="bg-black h-2 w-11/12"></div>
+                            </div>
+                          </div>
+                        </div>
+
+                        <div className="border border-gray-300 p-4">
+                          <h4 className="font-medium text-black mb-3">Live Statistics</h4>
+                          <div className="space-y-3 text-sm">
+                            <div className="flex justify-between">
+                              <span className="text-gray-600">Images Scanned Today</span>
+                              <span className="text-black font-medium">2,847</span>
+                            </div>
+                            <div className="flex justify-between">
+                              <span className="text-gray-600">Celebrities Identified</span>
+                              <span className="text-black font-medium">847</span>
+                            </div>
+                            <div className="flex justify-between">
+                              <span className="text-gray-600">Outfits Catalogued</span>
+                              <span className="text-black font-medium">14,739</span>
+                            </div>
+                            <div className="flex justify-between">
+                              <span className="text-gray-600">Shopping Links Generated</span>
+                              <span className="text-black font-medium">67,294</span>
+                            </div>
+                            <div className="flex justify-between">
+                              <span className="text-gray-600">Accuracy Rate</span>
+                              <span className="text-green-600 font-medium">99.7%</span>
+                            </div>
+                          </div>
+                        </div>
+                      </div>
+                    </div>
+                  )}
+
+                  {activeTab === 'analysis' && (
+                    <div className="space-y-6">
+                      <div className="border border-gray-300 p-6">
+                        <h3 className="text-lg font-medium text-black mb-4">AI Fashion Analysis Engine</h3>
+                        <div className="grid grid-cols-3 gap-4">
+                          <div className="bg-gray-50 p-4 border border-gray-200">
+                            <div className="flex items-center space-x-3 mb-3">
+                              <Brain className="w-5 h-5 text-black" />
+                              <h4 className="font-medium text-black">Neural Network</h4>
+                            </div>
+                            <div className="space-y-2 text-sm">
+                              <div className="flex justify-between">
+                                <span className="text-gray-600">Processing Layers</span>
+                                <span className="text-black">847</span>
+                              </div>
+                              <div className="flex justify-between">
+                                <span className="text-gray-600">Pattern Recognition</span>
+                                <span className="text-black">99.94%</span>
+                              </div>
+                              <div className="flex justify-between">
+                                <span className="text-gray-600">Style Classification</span>
+                                <span className="text-black">Active</span>
+                              </div>
+                            </div>
+                          </div>
+
+                          <div className="bg-gray-50 p-4 border border-gray-200">
+                            <div className="flex items-center space-x-3 mb-3">
+                              <Atom className="w-5 h-5 text-black" />
+                              <h4 className="font-medium text-black">Quantum Analysis</h4>
+                            </div>
+                            <div className="space-y-2 text-sm">
+                              <div className="flex justify-between">
+                                <span className="text-gray-600">Quantum States</span>
+                                <span className="text-black">2,847</span>
+                              </div>
+                              <div className="flex justify-between">
+                                <span className="text-gray-600">Entanglement Level</span>
+                                <span className="text-black">99.97%</span>
+                              </div>
+                              <div className="flex justify-between">
+                                <span className="text-gray-600">Coherence Time</span>
+                                <span className="text-black">847ms</span>
+                              </div>
+                            </div>
+                          </div>
+
+                          <div className="bg-gray-50 p-4 border border-gray-200">
+                            <div className="flex items-center space-x-3 mb-3">
+                              <Dna className="w-5 h-5 text-black" />
+                              <h4 className="font-medium text-black">Fashion DNA</h4>
+                            </div>
+                            <div className="space-y-2 text-sm">
+                              <div className="flex justify-between">
+                                <span className="text-gray-600">DNA Strands</span>
+                                <span className="text-black">14,739</span>
+                              </div>
+                              <div className="flex justify-between">
+                                <span className="text-gray-600">Sequence Match</span>
+                                <span className="text-black">99.99%</span>
+                              </div>
+                              <div className="flex justify-between">
+                                <span className="text-gray-600">Style Genome</span>
+                                <span className="text-black">Complete</span>
+                              </div>
+                            </div>
+                          </div>
+                        </div>
+                      </div>
+
+                      <div className="border border-gray-300 p-6">
+                        <h3 className="text-lg font-medium text-black mb-4">Analysis Results</h3>
+                        <div className="space-y-4">
+                          <div className="bg-green-50 border border-green-200 p-4">
+                            <div className="flex items-center space-x-3">
+                              <div className="w-8 h-8 bg-green-500 flex items-center justify-center">
+                                <span className="text-white text-xs font-medium">KK</span>
+                              </div>
+                              <div className="flex-1">
+                                <h4 className="font-medium text-black">Kim Kardashian Identified</h4>
+                                <p className="text-sm text-gray-600">Confidence: 99.7% • Location: Beverly Hills • Date: Today</p>
+                              </div>
+                              <Badge className="bg-green-500 text-white px-2 py-1 text-xs">Verified</Badge>
+                            </div>
+                          </div>
+
+                          <div className="bg-blue-50 border border-blue-200 p-4">
+                            <div className="flex items-center space-x-3">
+                              <Tag className="w-6 h-6 text-blue-600" />
+                              <div className="flex-1">
+                                <h4 className="font-medium text-black">5 Fashion Items Detected</h4>
+                                <p className="text-sm text-gray-600">Hermès bag, Bottega Veneta shoes, custom blazer, and 2 accessories</p>
+                              </div>
+                              <Badge className="bg-blue-500 text-white px-2 py-1 text-xs">Complete</Badge>
+                            </div>
+                          </div>
+
+                          <div className="bg-purple-50 border border-purple-200 p-4">
+                            <div className="flex items-center space-x-3">
+                              <DollarSign className="w-6 h-6 text-purple-600" />
+                              <div className="flex-1">
+                                <h4 className="font-medium text-black">Total Outfit Value: $12,847</h4>
+                                <p className="text-sm text-gray-600">Shopping links available for all items with affiliate commission tracking</p>
+                              </div>
+                              <Badge className="bg-purple-500 text-white px-2 py-1 text-xs">Premium</Badge>
+                            </div>
+                          </div>
+                        </div>
+                      </div>
+                    </div>
+                  )}
+
+                  {activeTab === 'database' && (
+                    <div className="space-y-6">
+                      <div className="border border-gray-300 p-6">
+                        <h3 className="text-lg font-medium text-black mb-4">Celebrity Fashion Database</h3>
+                        <div className="grid grid-cols-4 gap-4 mb-6">
+                          <div className="text-center p-4 bg-gray-50 border border-gray-200">
+                            <div className="text-2xl font-medium text-black">2,847</div>
+                            <div className="text-sm text-gray-600">Celebrities Tracked</div>
+                          </div>
+                          <div className="text-center p-4 bg-gray-50 border border-gray-200">
+                            <div className="text-2xl font-medium text-black">847K</div>
+                            <div className="text-sm text-gray-600">Outfits Catalogued</div>
+                          </div>
+                          <div className="text-center p-4 bg-gray-50 border border-gray-200">
+                            <div className="text-2xl font-medium text-black">14.7M</div>
+                            <div className="text-sm text-gray-600">Fashion Items</div>
+                          </div>
+                          <div className="text-center p-4 bg-gray-50 border border-gray-200">
+                            <div className="text-2xl font-medium text-black">$2.4B</div>
+                            <div className="text-sm text-gray-600">Total Value Tracked</div>
+                          </div>
+                        </div>
+
+                        <div className="space-y-3">
+                          <h4 className="font-medium text-black">Most Scanned Celebrities This Week</h4>
+                          <div className="space-y-2">
+                            {[
+                              { name: 'Kim Kardashian', scans: 2847, trend: '+12%' },
+                              { name: 'Kylie Jenner', scans: 2134, trend: '+8%' },
+                              { name: 'Ariana Grande', scans: 1876, trend: '+15%' },
+                              { name: 'Taylor Swift', scans: 1654, trend: '+3%' },
+                              { name: 'Zendaya', scans: 1432, trend: '+22%' }
+                            ].map((celebrity, index) => (
+                              <div key={index} className="flex items-center justify-between p-3 bg-gray-50 border border-gray-200">
+                                <div className="flex items-center space-x-3">
+                                  <span className="text-sm font-medium text-gray-500">#{index + 1}</span>
+                                  <span className="font-medium text-black">{celebrity.name}</span>
+                                </div>
+                                <div className="flex items-center space-x-3 text-sm">
+                                  <span className="text-gray-600">{celebrity.scans.toLocaleString()} scans</span>
+                                  <Badge className="bg-green-100 text-green-800 px-2 py-1 text-xs">{celebrity.trend}</Badge>
+                                </div>
+                              </div>
+                            ))}
+                          </div>
+                        </div>
+                      </div>
+                    </div>
+                  )}
+
+                  {activeTab === 'results' && (
+                    <div className="space-y-6">
+                      <div className="border border-gray-300 p-6">
+                        <h3 className="text-lg font-medium text-black mb-4">Latest Scan Results</h3>
+                        <div className="space-y-4">
+                          <div className="border border-gray-200 p-4">
+                            <div className="flex items-start space-x-4">
+                              <div className="w-20 h-20 bg-gray-200 border border-gray-300"></div>
+                              <div className="flex-1">
+                                <div className="flex items-center justify-between mb-2">
+                                  <h4 className="font-medium text-black">Kim Kardashian - Beverly Hills Outfit</h4>
+                                  <Badge className="bg-green-100 text-green-800 px-2 py-1 text-xs">99.7% Match</Badge>
+                                </div>
+                                <p className="text-sm text-gray-600 mb-3">Luxury casual ensemble featuring Hermès and Bottega Veneta pieces</p>
+                                <div className="grid grid-cols-2 gap-4 text-xs">
+                                  <div>
+                                    <span className="text-gray-500">Total Value:</span>
+                                    <span className="text-black font-medium ml-2">$12,847</span>
+                                  </div>
+                                  <div>
+                                    <span className="text-gray-500">Items Detected:</span>
+                                    <span className="text-black font-medium ml-2">5</span>
+                                  </div>
+                                  <div>
+                                    <span className="text-gray-500">Shopping Links:</span>
+                                    <span className="text-black font-medium ml-2">Available</span>
+                                  </div>
+                                  <div>
+                                    <span className="text-gray-500">Commission Rate:</span>
+                                    <span className="text-green-600 font-medium ml-2">12-18%</span>
+                                  </div>
+                                </div>
+                              </div>
+                            </div>
+                          </div>
+
+                          <div className="border border-gray-200 p-4">
+                            <div className="flex items-start space-x-4">
+                              <div className="w-20 h-20 bg-gray-200 border border-gray-300"></div>
+                              <div className="flex-1">
+                                <div className="flex items-center justify-between mb-2">
+                                  <h4 className="font-medium text-black">Kylie Jenner - Fashion Week Look</h4>
+                                  <Badge className="bg-green-100 text-green-800 px-2 py-1 text-xs">98.9% Match</Badge>
+                                </div>
+                                <p className="text-sm text-gray-600 mb-3">Designer evening wear with statement accessories and luxury footwear</p>
+                                <div className="grid grid-cols-2 gap-4 text-xs">
+                                  <div>
+                                    <span className="text-gray-500">Total Value:</span>
+                                    <span className="text-black font-medium ml-2">$8,432</span>
+                                  </div>
+                                  <div>
+                                    <span className="text-gray-500">Items Detected:</span>
+                                    <span className="text-black font-medium ml-2">4</span>
+                                  </div>
+                                  <div>
+                                    <span className="text-gray-500">Shopping Links:</span>
+                                    <span className="text-black font-medium ml-2">Available</span>
+                                  </div>
+                                  <div>
+                                    <span className="text-gray-500">Commission Rate:</span>
+                                    <span className="text-green-600 font-medium ml-2">15-20%</span>
+                                  </div>
+                                </div>
+                              </div>
+                            </div>
+                          </div>
+                        </div>
+                      </div>
+                    </div>
+                  )}
+
+                  {activeTab === 'shopping' && (
+                    <div className="space-y-6">
+                      <div className="border border-gray-300 p-6">
+                        <h3 className="text-lg font-medium text-black mb-4">Shoppable Links & Commission Tracking</h3>
+                        <div className="space-y-4">
+                          <div className="bg-green-50 border border-green-200 p-4">
+                            <div className="flex items-center justify-between mb-3">
+                              <h4 className="font-medium text-black">Hermès Kelly Bag</h4>
+                              <Badge className="bg-green-500 text-white px-2 py-1 text-xs">18% Commission</Badge>
+                            </div>
+                            <div className="grid grid-cols-3 gap-4 text-sm">
+                              <div>
+                                <span className="text-gray-600">Retail Price:</span>
+                                <span className="text-black font-medium ml-2">$8,400</span>
+                              </div>
+                              <div>
+                                <span className="text-gray-600">Your Earnings:</span>
+                                <span className="text-green-600 font-medium ml-2">$1,512</span>
+                              </div>
+                              <div>
+                                <span className="text-gray-600">Availability:</span>
+                                <span className="text-black font-medium ml-2">In Stock</span>
+                              </div>
+                            </div>
+                            <div className="flex space-x-2 mt-3">
+                              <Button className="bg-black text-white px-4 py-2 text-xs">
+                                Generate Link
+                              </Button>
+                              <Button className="bg-white text-black border border-gray-300 px-4 py-2 text-xs">
+                                View Product
+                              </Button>
+                            </div>
+                          </div>
+
+                          <div className="bg-blue-50 border border-blue-200 p-4">
+                            <div className="flex items-center justify-between mb-3">
+                              <h4 className="font-medium text-black">Bottega Veneta Shoes</h4>
+                              <Badge className="bg-blue-500 text-white px-2 py-1 text-xs">15% Commission</Badge>
+                            </div>
+                            <div className="grid grid-cols-3 gap-4 text-sm">
+                              <div>
+                                <span className="text-gray-600">Retail Price:</span>
+                                <span className="text-black font-medium ml-2">$1,200</span>
+                              </div>
+                              <div>
+                                <span className="text-gray-600">Your Earnings:</span>
+                                <span className="text-blue-600 font-medium ml-2">$180</span>
+                              </div>
+                              <div>
+                                <span className="text-gray-600">Availability:</span>
+                                <span className="text-black font-medium ml-2">Limited Stock</span>
+                              </div>
+                            </div>
+                            <div className="flex space-x-2 mt-3">
+                              <Button className="bg-black text-white px-4 py-2 text-xs">
+                                Generate Link
+                              </Button>
+                              <Button className="bg-white text-black border border-gray-300 px-4 py-2 text-xs">
+                                View Product
+                              </Button>
+                            </div>
+                          </div>
+
+                          <div className="border border-gray-300 p-4">
+                            <h4 className="font-medium text-black mb-3">Commission Summary</h4>
+                            <div className="grid grid-cols-4 gap-4 text-center">
+                              <div className="bg-gray-50 p-3 border border-gray-200">
+                                <div className="text-lg font-medium text-black">$2,847</div>
+                                <div className="text-xs text-gray-600">Today's Earnings</div>
+                              </div>
+                              <div className="bg-gray-50 p-3 border border-gray-200">
+                                <div className="text-lg font-medium text-black">$18,432</div>
+                                <div className="text-xs text-gray-600">This Week</div>
+                              </div>
+                              <div className="bg-gray-50 p-3 border border-gray-200">
+                                <div className="text-lg font-medium text-black">147</div>
+                                <div className="text-xs text-gray-600">Links Generated</div>
+                              </div>
+                              <div className="bg-gray-50 p-3 border border-gray-200">
+                                <div className="text-lg font-medium text-black">18.7%</div>
+                                <div className="text-xs text-gray-600">Avg Commission</div>
+                              </div>
+                            </div>
+                          </div>
+                        </div>
+                      </div>
+                    </div>
+                  )}
+
+                  {activeTab === 'settings' && (
+                    <div className="space-y-6">
+                      <div className="border border-gray-300 p-6">
+                        <h3 className="text-lg font-medium text-black mb-4">Scanner Configuration</h3>
+                        <div className="space-y-4">
+                          <div className="grid grid-cols-2 gap-6">
+                            <div>
+                              <h4 className="font-medium text-black mb-3">Recognition Settings</h4>
+                              <div className="space-y-3">
+                                <div className="flex items-center justify-between">
+                                  <span className="text-sm text-gray-600">Auto-Detection</span>
+                                  <div className="w-12 h-6 bg-black rounded-full relative">
+                                    <div className="w-5 h-5 bg-white rounded-full absolute top-0.5 right-0.5"></div>
+                                  </div>
+                                </div>
+                                <div className="flex items-center justify-between">
+                                  <span className="text-sm text-gray-600">Celebrity Priority</span>
+                                  <div className="w-12 h-6 bg-gray-300 rounded-full relative">
+                                    <div className="w-5 h-5 bg-white rounded-full absolute top-0.5 left-0.5"></div>
+                                  </div>
+                                </div>
+                                <div className="flex items-center justify-between">
+                                  <span className="text-sm text-gray-600">Brand Recognition</span>
+                                  <div className="w-12 h-6 bg-black rounded-full relative">
+                                    <div className="w-5 h-5 bg-white rounded-full absolute top-0.5 right-0.5"></div>
+                                  </div>
+                                </div>
+                              </div>
+                            </div>
+
+                            <div>
+                              <h4 className="font-medium text-black mb-3">Performance Settings</h4>
+                              <div className="space-y-3">
+                                <div>
+                                  <label className="text-sm text-gray-600 mb-1 block">Scan Quality</label>
+                                  <select className="w-full border border-gray-300 px-3 py-2 text-sm bg-white text-black">
+                                    <option>Ultra High (99.9%)</option>
+                                    <option>High (99.5%)</option>
+                                    <option>Standard (97%)</option>
+                                  </select>
+                                </div>
+                                <div>
+                                  <label className="text-sm text-gray-600 mb-1 block">Processing Speed</label>
+                                  <select className="w-full border border-gray-300 px-3 py-2 text-sm bg-white text-black">
+                                    <option>Real-time</option>
+                                    <option>Fast (2-3 seconds)</option>
+                                    <option>Detailed (5-10 seconds)</option>
+                                  </select>
+                                </div>
+                              </div>
+                            </div>
+                          </div>
+
+                          <div className="border-t border-gray-200 pt-4">
+                            <h4 className="font-medium text-black mb-3">Commission & Monetization</h4>
+                            <div className="grid grid-cols-3 gap-4">
+                              <div className="bg-gray-50 p-4 border border-gray-200">
+                                <div className="text-sm text-gray-600 mb-1">Commission Rate</div>
+                                <div className="text-lg font-medium text-black">12-18%</div>
+                              </div>
+                              <div className="bg-gray-50 p-4 border border-gray-200">
+                                <div className="text-sm text-gray-600 mb-1">Partner Programs</div>
+                                <div className="text-lg font-medium text-black">847 Active</div>
+                              </div>
+                              <div className="bg-gray-50 p-4 border border-gray-200">
+                                <div className="text-sm text-gray-600 mb-1">Payout Threshold</div>
+                                <div className="text-lg font-medium text-black">$100</div>
+                              </div>
+                            </div>
+                          </div>
+
+                          <div className="flex space-x-3 pt-4">
+                            <Button className="bg-black text-white px-6 py-2">
+                              Save Settings
+                            </Button>
+                            <Button className="bg-white text-black border border-gray-300 px-6 py-2">
+                              Reset to Default
+                            </Button>
+                          </div>
+                        </div>
+                      </div>
+                    </div>
+                  )}
+                </div>
               </div>
             </div>
           </div>
