@@ -158,6 +158,8 @@ export default function INeedIt() {
   const [earningsActiveTab, setEarningsActiveTab] = useState('overview');
   const [showSaveSettingsModal, setShowSaveSettingsModal] = useState(false);
   const [saveSettingsTab, setSaveSettingsTab] = useState('overview');
+  const [showResetDefaultModal, setShowResetDefaultModal] = useState(false);
+  const [resetDefaultTab, setResetDefaultTab] = useState('overview');
 
   const { data: outfits, isLoading } = useQuery({
     queryKey: ['/api/celebrity-outfits/search'],
@@ -1945,7 +1947,10 @@ export default function INeedIt() {
                             >
                               Save Settings
                             </Button>
-                            <Button className="bg-white text-black border border-gray-300 px-6 py-2">
+                            <Button 
+                              onClick={() => setShowResetDefaultModal(true)}
+                              className="bg-white text-black border border-gray-300 px-6 py-2"
+                            >
                               Reset to Default
                             </Button>
                           </div>
@@ -15788,6 +15793,623 @@ export default function INeedIt() {
                       <Button className="bg-white text-black border border-gray-300 px-6 py-2">
                         <RotateCcw className="w-4 h-4 mr-2" />
                         Reset to Default
+                      </Button>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        )}
+
+        {/* Reset to Default Modal */}
+        {showResetDefaultModal && (
+          <div className="fixed inset-0 z-50 bg-black/50 flex items-center justify-center p-4">
+            <div className="bg-white max-w-6xl w-full max-h-[90vh] overflow-y-auto border border-gray-300">
+              <div className="border-b border-gray-200 p-6">
+                <div className="flex items-center justify-between">
+                  <div className="flex items-center space-x-4">
+                    <RotateCcw className="w-8 h-8 text-black" />
+                    <div>
+                      <h2 className="text-2xl font-bold text-black">Reset to Default Settings</h2>
+                      <p className="text-sm text-gray-600">Restore celebrity outfit scanner to factory defaults with comprehensive options</p>
+                    </div>
+                  </div>
+                  <button 
+                    onClick={() => setShowResetDefaultModal(false)}
+                    className="text-gray-500 hover:text-black p-2"
+                  >
+                    ×
+                  </button>
+                </div>
+              </div>
+
+              <div className="flex">
+                <div className="w-64 border-r border-gray-200 bg-gray-50">
+                  <div className="p-4 space-y-2">
+                    <button
+                      onClick={() => setResetDefaultTab('overview')}
+                      className={`w-full text-left px-3 py-2 text-sm border border-gray-300 ${
+                        resetDefaultTab === 'overview' ? 'bg-black text-white' : 'bg-white text-black'
+                      }`}
+                    >
+                      <RotateCcw className="w-4 h-4 inline mr-2" />
+                      Reset Overview
+                    </button>
+                    <button
+                      onClick={() => setResetDefaultTab('scanner')}
+                      className={`w-full text-left px-3 py-2 text-sm border border-gray-300 ${
+                        resetDefaultTab === 'scanner' ? 'bg-black text-white' : 'bg-white text-black'
+                      }`}
+                    >
+                      <Scan className="w-4 h-4 inline mr-2" />
+                      Scanner Defaults
+                    </button>
+                    <button
+                      onClick={() => setResetDefaultTab('preferences')}
+                      className={`w-full text-left px-3 py-2 text-sm border border-gray-300 ${
+                        resetDefaultTab === 'preferences' ? 'bg-black text-white' : 'bg-white text-black'
+                      }`}
+                    >
+                      <Settings className="w-4 h-4 inline mr-2" />
+                      User Preferences
+                    </button>
+                    <button
+                      onClick={() => setResetDefaultTab('monetization')}
+                      className={`w-full text-left px-3 py-2 text-sm border border-gray-300 ${
+                        resetDefaultTab === 'monetization' ? 'bg-black text-white' : 'bg-white text-black'
+                      }`}
+                    >
+                      <DollarSign className="w-4 h-4 inline mr-2" />
+                      Revenue Settings
+                    </button>
+                    <button
+                      onClick={() => setResetDefaultTab('data')}
+                      className={`w-full text-left px-3 py-2 text-sm border border-gray-300 ${
+                        resetDefaultTab === 'data' ? 'bg-black text-white' : 'bg-white text-black'
+                      }`}
+                    >
+                      <Database className="w-4 h-4 inline mr-2" />
+                      Data Management
+                    </button>
+                    <button
+                      onClick={() => setResetDefaultTab('advanced')}
+                      className={`w-full text-left px-3 py-2 text-sm border border-gray-300 ${
+                        resetDefaultTab === 'advanced' ? 'bg-black text-white' : 'bg-white text-black'
+                      }`}
+                    >
+                      <Cog className="w-4 h-4 inline mr-2" />
+                      Advanced Options
+                    </button>
+                  </div>
+                </div>
+
+                <div className="flex-1 p-6">
+                  {resetDefaultTab === 'overview' && (
+                    <div className="space-y-6">
+                      <div className="border border-gray-300 p-6">
+                        <h3 className="text-xl font-medium text-black mb-4">Reset Overview</h3>
+                        <p className="text-gray-700 mb-6 leading-relaxed">
+                          Restore your celebrity outfit scanner to factory default settings. This will reset all configurations 
+                          to their original state, optimized for maximum performance and accuracy. Choose specific categories 
+                          to reset or perform a complete system restoration.
+                        </p>
+                        
+                        <div className="grid grid-cols-3 gap-4 mb-6">
+                          <div className="text-center p-4 bg-red-50 border border-red-200">
+                            <div className="text-2xl font-bold text-black">47</div>
+                            <div className="text-sm text-gray-600">Settings to Reset</div>
+                          </div>
+                          <div className="text-center p-4 bg-yellow-50 border border-yellow-200">
+                            <div className="text-2xl font-bold text-black">12</div>
+                            <div className="text-sm text-gray-600">Backup Points Available</div>
+                          </div>
+                          <div className="text-center p-4 bg-blue-50 border border-blue-200">
+                            <div className="text-2xl font-bold text-black">2.4 GB</div>
+                            <div className="text-sm text-gray-600">Data to Preserve</div>
+                          </div>
+                        </div>
+
+                        <div className="bg-orange-50 border border-orange-200 p-4">
+                          <h4 className="font-medium text-black mb-3">Reset Impact Analysis</h4>
+                          <div className="space-y-2 text-sm">
+                            <div className="flex justify-between">
+                              <span className="text-gray-600">Scan Quality Settings:</span>
+                              <span className="text-red-600 font-medium">Will Reset to Standard (97%)</span>
+                            </div>
+                            <div className="flex justify-between">
+                              <span className="text-gray-600">Custom Preferences:</span>
+                              <span className="text-red-600 font-medium">47 items will be cleared</span>
+                            </div>
+                            <div className="flex justify-between">
+                              <span className="text-gray-600">Commission Settings:</span>
+                              <span className="text-red-600 font-medium">Will Reset to Basic Rate (12%)</span>
+                            </div>
+                            <div className="flex justify-between">
+                              <span className="text-gray-600">User Data:</span>
+                              <span className="text-green-600 font-medium">Will be Preserved</span>
+                            </div>
+                          </div>
+                        </div>
+
+                        <div className="bg-blue-50 border border-blue-200 p-4 mt-4">
+                          <h4 className="font-medium text-black mb-3">Recommended Default Configuration</h4>
+                          <div className="grid grid-cols-2 gap-4 text-sm">
+                            <div className="space-y-2">
+                              <div className="flex justify-between">
+                                <span className="text-gray-600">Scan Quality:</span>
+                                <span className="text-black font-medium">Ultra High (99.9%)</span>
+                              </div>
+                              <div className="flex justify-between">
+                                <span className="text-gray-600">Processing Speed:</span>
+                                <span className="text-black font-medium">Real-time</span>
+                              </div>
+                              <div className="flex justify-between">
+                                <span className="text-gray-600">AI Enhancement:</span>
+                                <span className="text-black font-medium">Enabled</span>
+                              </div>
+                            </div>
+                            <div className="space-y-2">
+                              <div className="flex justify-between">
+                                <span className="text-gray-600">Commission Rate:</span>
+                                <span className="text-green-600 font-medium">15% (Optimal)</span>
+                              </div>
+                              <div className="flex justify-between">
+                                <span className="text-gray-600">Auto-Backup:</span>
+                                <span className="text-black font-medium">Daily</span>
+                              </div>
+                              <div className="flex justify-between">
+                                <span className="text-gray-600">Notifications:</span>
+                                <span className="text-black font-medium">Essential Only</span>
+                              </div>
+                            </div>
+                          </div>
+                        </div>
+                      </div>
+                    </div>
+                  )}
+
+                  {resetDefaultTab === 'scanner' && (
+                    <div className="space-y-6">
+                      <div className="border border-gray-300 p-6">
+                        <h3 className="text-xl font-medium text-black mb-4">Scanner Default Settings</h3>
+                        <div className="grid grid-cols-2 gap-6">
+                          <div className="space-y-4">
+                            <div className="border border-gray-200 p-4">
+                              <h4 className="font-medium text-black mb-3">Detection Configuration</h4>
+                              <div className="space-y-3">
+                                <div className="flex items-center justify-between">
+                                  <span className="text-sm text-gray-600">Reset Scan Quality</span>
+                                  <input type="checkbox" className="w-4 h-4" defaultChecked />
+                                </div>
+                                <div className="flex items-center justify-between">
+                                  <span className="text-sm text-gray-600">Reset Processing Speed</span>
+                                  <input type="checkbox" className="w-4 h-4" defaultChecked />
+                                </div>
+                                <div className="flex items-center justify-between">
+                                  <span className="text-sm text-gray-600">Reset Confidence Threshold</span>
+                                  <input type="checkbox" className="w-4 h-4" defaultChecked />
+                                </div>
+                                <div className="flex items-center justify-between">
+                                  <span className="text-sm text-gray-600">Reset AI Enhancement</span>
+                                  <input type="checkbox" className="w-4 h-4" defaultChecked />
+                                </div>
+                              </div>
+                            </div>
+                          </div>
+                          <div className="space-y-4">
+                            <div className="border border-gray-200 p-4">
+                              <h4 className="font-medium text-black mb-3">Default Values</h4>
+                              <div className="space-y-3 text-sm">
+                                <div className="flex justify-between">
+                                  <span className="text-gray-600">Scan Quality:</span>
+                                  <span className="text-blue-600 font-medium">Ultra High (99.9%)</span>
+                                </div>
+                                <div className="flex justify-between">
+                                  <span className="text-gray-600">Processing Speed:</span>
+                                  <span className="text-blue-600 font-medium">Real-time</span>
+                                </div>
+                                <div className="flex justify-between">
+                                  <span className="text-gray-600">Confidence Threshold:</span>
+                                  <span className="text-blue-600 font-medium">90% Minimum</span>
+                                </div>
+                                <div className="flex justify-between">
+                                  <span className="text-gray-600">Deep Learning:</span>
+                                  <span className="text-blue-600 font-medium">Enabled</span>
+                                </div>
+                                <div className="flex justify-between">
+                                  <span className="text-gray-600">Brand Detection:</span>
+                                  <span className="text-blue-600 font-medium">Enabled</span>
+                                </div>
+                              </div>
+                            </div>
+                          </div>
+                        </div>
+                        <div className="bg-green-50 border border-green-200 p-4 mt-6">
+                          <h4 className="font-medium text-black mb-3">Neural Network Reset</h4>
+                          <div className="grid grid-cols-3 gap-4 text-sm">
+                            <div className="space-y-2">
+                              <div className="flex justify-between">
+                                <span className="text-gray-600">Active Networks:</span>
+                                <span className="text-black font-medium">847 → 1,247</span>
+                              </div>
+                              <div className="flex justify-between">
+                                <span className="text-gray-600">Pattern Database:</span>
+                                <span className="text-green-600 font-medium">Updated</span>
+                              </div>
+                            </div>
+                            <div className="space-y-2">
+                              <div className="flex justify-between">
+                                <span className="text-gray-600">Learning Models:</span>
+                                <span className="text-black font-medium">Latest v4.7</span>
+                              </div>
+                              <div className="flex justify-between">
+                                <span className="text-gray-600">Cache Memory:</span>
+                                <span className="text-green-600 font-medium">Optimized</span>
+                              </div>
+                            </div>
+                            <div className="space-y-2">
+                              <div className="flex justify-between">
+                                <span className="text-gray-600">Response Time:</span>
+                                <span className="text-black font-medium">&lt;50ms</span>
+                              </div>
+                              <div className="flex justify-between">
+                                <span className="text-gray-600">Accuracy Rate:</span>
+                                <span className="text-green-600 font-medium">99.97%</span>
+                              </div>
+                            </div>
+                          </div>
+                        </div>
+                      </div>
+                    </div>
+                  )}
+
+                  {resetDefaultTab === 'preferences' && (
+                    <div className="space-y-6">
+                      <div className="border border-gray-300 p-6">
+                        <h3 className="text-xl font-medium text-black mb-4">User Preferences Reset</h3>
+                        <div className="grid grid-cols-2 gap-6">
+                          <div className="space-y-4">
+                            <div className="border border-gray-200 p-4">
+                              <h4 className="font-medium text-black mb-3">Display Settings Reset</h4>
+                              <div className="space-y-3">
+                                <div className="flex items-center justify-between">
+                                  <span className="text-sm text-gray-600">Reset Theme Mode</span>
+                                  <input type="checkbox" className="w-4 h-4" defaultChecked />
+                                </div>
+                                <div className="flex items-center justify-between">
+                                  <span className="text-sm text-gray-600">Reset Grid Layout</span>
+                                  <input type="checkbox" className="w-4 h-4" defaultChecked />
+                                </div>
+                                <div className="flex items-center justify-between">
+                                  <span className="text-sm text-gray-600">Reset Animation Speed</span>
+                                  <input type="checkbox" className="w-4 h-4" />
+                                </div>
+                                <div className="flex items-center justify-between">
+                                  <span className="text-sm text-gray-600">Reset Color Scheme</span>
+                                  <input type="checkbox" className="w-4 h-4" defaultChecked />
+                                </div>
+                              </div>
+                            </div>
+                          </div>
+                          <div className="space-y-4">
+                            <div className="border border-gray-200 p-4">
+                              <h4 className="font-medium text-black mb-3">Notification Reset</h4>
+                              <div className="space-y-3">
+                                <div className="flex items-center justify-between">
+                                  <span className="text-sm text-gray-600">Reset Email Alerts</span>
+                                  <input type="checkbox" className="w-4 h-4" defaultChecked />
+                                </div>
+                                <div className="flex items-center justify-between">
+                                  <span className="text-sm text-gray-600">Reset Push Notifications</span>
+                                  <input type="checkbox" className="w-4 h-4" defaultChecked />
+                                </div>
+                                <div className="flex items-center justify-between">
+                                  <span className="text-sm text-gray-600">Reset Sound Effects</span>
+                                  <input type="checkbox" className="w-4 h-4" />
+                                </div>
+                                <div className="flex items-center justify-between">
+                                  <span className="text-sm text-gray-600">Reset Weekly Reports</span>
+                                  <input type="checkbox" className="w-4 h-4" defaultChecked />
+                                </div>
+                              </div>
+                            </div>
+                          </div>
+                        </div>
+                        <div className="bg-purple-50 border border-purple-200 p-4 mt-6">
+                          <h4 className="font-medium text-black mb-3">Default Preference Values</h4>
+                          <div className="grid grid-cols-3 gap-4 text-sm">
+                            <div className="space-y-2">
+                              <div className="flex justify-between">
+                                <span className="text-gray-600">Theme Mode:</span>
+                                <span className="text-purple-600 font-medium">Light Mode</span>
+                              </div>
+                              <div className="flex justify-between">
+                                <span className="text-gray-600">Grid Layout:</span>
+                                <span className="text-purple-600 font-medium">4 Columns</span>
+                              </div>
+                              <div className="flex justify-between">
+                                <span className="text-gray-600">Language:</span>
+                                <span className="text-purple-600 font-medium">English (US)</span>
+                              </div>
+                            </div>
+                            <div className="space-y-2">
+                              <div className="flex justify-between">
+                                <span className="text-gray-600">Email Alerts:</span>
+                                <span className="text-purple-600 font-medium">Essential Only</span>
+                              </div>
+                              <div className="flex justify-between">
+                                <span className="text-gray-600">Push Notifications:</span>
+                                <span className="text-purple-600 font-medium">Enabled</span>
+                              </div>
+                              <div className="flex justify-between">
+                                <span className="text-gray-600">Sound Effects:</span>
+                                <span className="text-purple-600 font-medium">Disabled</span>
+                              </div>
+                            </div>
+                            <div className="space-y-2">
+                              <div className="flex justify-between">
+                                <span className="text-gray-600">Auto-Save:</span>
+                                <span className="text-purple-600 font-medium">Every 5 minutes</span>
+                              </div>
+                              <div className="flex justify-between">
+                                <span className="text-gray-600">Privacy Mode:</span>
+                                <span className="text-purple-600 font-medium">Standard</span>
+                              </div>
+                              <div className="flex justify-between">
+                                <span className="text-gray-600">Data Analytics:</span>
+                                <span className="text-purple-600 font-medium">Anonymous</span>
+                              </div>
+                            </div>
+                          </div>
+                        </div>
+                      </div>
+                    </div>
+                  )}
+
+                  {resetDefaultTab === 'monetization' && (
+                    <div className="space-y-6">
+                      <div className="border border-gray-300 p-6">
+                        <h3 className="text-xl font-medium text-black mb-4">Revenue Settings Reset</h3>
+                        <div className="grid grid-cols-2 gap-6">
+                          <div className="space-y-4">
+                            <div className="border border-gray-200 p-4">
+                              <h4 className="font-medium text-black mb-3">Commission Structure Reset</h4>
+                              <div className="space-y-3">
+                                <div className="flex items-center justify-between">
+                                  <span className="text-sm text-gray-600">Reset Commission Rates</span>
+                                  <input type="checkbox" className="w-4 h-4" defaultChecked />
+                                </div>
+                                <div className="flex items-center justify-between">
+                                  <span className="text-sm text-gray-600">Reset Partner Programs</span>
+                                  <input type="checkbox" className="w-4 h-4" defaultChecked />
+                                </div>
+                                <div className="flex items-center justify-between">
+                                  <span className="text-sm text-gray-600">Reset Payout Thresholds</span>
+                                  <input type="checkbox" className="w-4 h-4" defaultChecked />
+                                </div>
+                                <div className="flex items-center justify-between">
+                                  <span className="text-sm text-gray-600">Reset Bonus Structure</span>
+                                  <input type="checkbox" className="w-4 h-4" />
+                                </div>
+                              </div>
+                            </div>
+                          </div>
+                          <div className="space-y-4">
+                            <div className="border border-gray-200 p-4">
+                              <h4 className="font-medium text-black mb-3">Default Revenue Settings</h4>
+                              <div className="space-y-3 text-sm">
+                                <div className="flex justify-between">
+                                  <span className="text-gray-600">Base Commission Rate:</span>
+                                  <span className="text-green-600 font-medium">15% (Standard)</span>
+                                </div>
+                                <div className="flex justify-between">
+                                  <span className="text-gray-600">Luxury Bonus:</span>
+                                  <span className="text-green-600 font-medium">+3% Premium</span>
+                                </div>
+                                <div className="flex justify-between">
+                                  <span className="text-gray-600">Payout Threshold:</span>
+                                  <span className="text-green-600 font-medium">$100 USD</span>
+                                </div>
+                                <div className="flex justify-between">
+                                  <span className="text-gray-600">Payment Schedule:</span>
+                                  <span className="text-green-600 font-medium">Monthly</span>
+                                </div>
+                                <div className="flex justify-between">
+                                  <span className="text-gray-600">Auto-Optimization:</span>
+                                  <span className="text-green-600 font-medium">Enabled</span>
+                                </div>
+                              </div>
+                            </div>
+                          </div>
+                        </div>
+                        <div className="grid grid-cols-3 gap-4 mt-6">
+                          <div className="bg-gray-50 p-4 border border-gray-200">
+                            <div className="text-sm text-gray-600 mb-1">Default Partners</div>
+                            <div className="text-lg font-medium text-black">247 Brands</div>
+                          </div>
+                          <div className="bg-gray-50 p-4 border border-gray-200">
+                            <div className="text-sm text-gray-600 mb-1">Expected Revenue</div>
+                            <div className="text-lg font-medium text-green-600">$8,400/month</div>
+                          </div>
+                          <div className="bg-gray-50 p-4 border border-gray-200">
+                            <div className="text-sm text-gray-600 mb-1">Conversion Rate</div>
+                            <div className="text-lg font-medium text-black">15.2%</div>
+                          </div>
+                        </div>
+                      </div>
+                    </div>
+                  )}
+
+                  {resetDefaultTab === 'data' && (
+                    <div className="space-y-6">
+                      <div className="border border-gray-300 p-6">
+                        <h3 className="text-xl font-medium text-black mb-4">Data Management Reset</h3>
+                        <div className="grid grid-cols-2 gap-6">
+                          <div className="space-y-4">
+                            <div className="border border-gray-200 p-4">
+                              <h4 className="font-medium text-black mb-3">Cache & Storage Reset</h4>
+                              <div className="space-y-3">
+                                <div className="flex items-center justify-between">
+                                  <span className="text-sm text-gray-600">Clear Cache Memory</span>
+                                  <input type="checkbox" className="w-4 h-4" defaultChecked />
+                                </div>
+                                <div className="flex items-center justify-between">
+                                  <span className="text-sm text-gray-600">Reset Database Indexes</span>
+                                  <input type="checkbox" className="w-4 h-4" defaultChecked />
+                                </div>
+                                <div className="flex items-center justify-between">
+                                  <span className="text-sm text-gray-600">Clear Temporary Files</span>
+                                  <input type="checkbox" className="w-4 h-4" defaultChecked />
+                                </div>
+                                <div className="flex items-center justify-between">
+                                  <span className="text-sm text-gray-600">Reset Log Files</span>
+                                  <input type="checkbox" className="w-4 h-4" />
+                                </div>
+                              </div>
+                            </div>
+                          </div>
+                          <div className="space-y-4">
+                            <div className="border border-gray-200 p-4">
+                              <h4 className="font-medium text-black mb-3">Data Preservation</h4>
+                              <div className="space-y-3">
+                                <div className="flex items-center justify-between">
+                                  <span className="text-sm text-gray-600">Preserve User Data</span>
+                                  <input type="checkbox" className="w-4 h-4" defaultChecked />
+                                </div>
+                                <div className="flex items-center justify-between">
+                                  <span className="text-sm text-gray-600">Preserve Analytics</span>
+                                  <input type="checkbox" className="w-4 h-4" defaultChecked />
+                                </div>
+                                <div className="flex items-center justify-between">
+                                  <span className="text-sm text-gray-600">Preserve Commission History</span>
+                                  <input type="checkbox" className="w-4 h-4" defaultChecked />
+                                </div>
+                                <div className="flex items-center justify-between">
+                                  <span className="text-sm text-gray-600">Preserve Backup Files</span>
+                                  <input type="checkbox" className="w-4 h-4" defaultChecked />
+                                </div>
+                              </div>
+                            </div>
+                          </div>
+                        </div>
+                        <div className="bg-yellow-50 border border-yellow-200 p-4 mt-6">
+                          <h4 className="font-medium text-black mb-3">Data Reset Statistics</h4>
+                          <div className="grid grid-cols-4 gap-4 text-sm">
+                            <div className="text-center">
+                              <div className="text-lg font-bold text-black">2.4 GB</div>
+                              <div className="text-gray-600">Cache to Clear</div>
+                            </div>
+                            <div className="text-center">
+                              <div className="text-lg font-bold text-black">847K</div>
+                              <div className="text-gray-600">Index Entries</div>
+                            </div>
+                            <div className="text-center">
+                              <div className="text-lg font-bold text-green-600">847 MB</div>
+                              <div className="text-gray-600">Data Preserved</div>
+                            </div>
+                            <div className="text-center">
+                              <div className="text-lg font-bold text-black">47</div>
+                              <div className="text-gray-600">Backup Points</div>
+                            </div>
+                          </div>
+                        </div>
+                      </div>
+                    </div>
+                  )}
+
+                  {resetDefaultTab === 'advanced' && (
+                    <div className="space-y-6">
+                      <div className="border border-gray-300 p-6">
+                        <h3 className="text-xl font-medium text-black mb-4">Advanced Reset Options</h3>
+                        <div className="grid grid-cols-2 gap-6">
+                          <div className="space-y-4">
+                            <div className="border border-gray-200 p-4">
+                              <h4 className="font-medium text-black mb-3">System Configuration</h4>
+                              <div className="space-y-3">
+                                <div>
+                                  <label className="text-sm text-gray-600 mb-1 block">Reset Level</label>
+                                  <select className="w-full border border-gray-300 px-3 py-2 text-sm bg-white text-black">
+                                    <option>Soft Reset (Settings Only)</option>
+                                    <option selected>Standard Reset (Recommended)</option>
+                                    <option>Hard Reset (Complete Restoration)</option>
+                                  </select>
+                                </div>
+                                <div>
+                                  <label className="text-sm text-gray-600 mb-1 block">Backup Before Reset</label>
+                                  <select className="w-full border border-gray-300 px-3 py-2 text-sm bg-white text-black">
+                                    <option selected>Yes, Create Full Backup</option>
+                                    <option>Yes, Settings Only</option>
+                                    <option>No Backup Required</option>
+                                  </select>
+                                </div>
+                                <div>
+                                  <label className="text-sm text-gray-600 mb-1 block">Reset Schedule</label>
+                                  <select className="w-full border border-gray-300 px-3 py-2 text-sm bg-white text-black">
+                                    <option selected>Immediate</option>
+                                    <option>During Maintenance Window</option>
+                                    <option>Schedule for Later</option>
+                                  </select>
+                                </div>
+                              </div>
+                            </div>
+                          </div>
+                          <div className="space-y-4">
+                            <div className="border border-gray-200 p-4">
+                              <h4 className="font-medium text-black mb-3">Post-Reset Actions</h4>
+                              <div className="space-y-3">
+                                <div className="flex items-center justify-between">
+                                  <span className="text-sm text-gray-600">Auto-Configure AI Models</span>
+                                  <input type="checkbox" className="w-4 h-4" defaultChecked />
+                                </div>
+                                <div className="flex items-center justify-between">
+                                  <span className="text-sm text-gray-600">Rebuild Search Indexes</span>
+                                  <input type="checkbox" className="w-4 h-4" defaultChecked />
+                                </div>
+                                <div className="flex items-center justify-between">
+                                  <span className="text-sm text-gray-600">Optimize Performance</span>
+                                  <input type="checkbox" className="w-4 h-4" defaultChecked />
+                                </div>
+                                <div className="flex items-center justify-between">
+                                  <span className="text-sm text-gray-600">Send Completion Report</span>
+                                  <input type="checkbox" className="w-4 h-4" defaultChecked />
+                                </div>
+                              </div>
+                            </div>
+                          </div>
+                        </div>
+                        <div className="bg-red-50 border border-red-200 p-4 mt-6">
+                          <h4 className="font-medium text-black mb-3">⚠️ Important Reset Warnings</h4>
+                          <div className="space-y-2 text-sm text-gray-700">
+                            <p>• This action will reset 47 customized settings to their factory defaults</p>
+                            <p>• All personalized configurations will be replaced with optimized standard settings</p>
+                            <p>• Commission structures will revert to 15% base rate with standard partner programs</p>
+                            <p>• User data, analytics, and transaction history will be preserved unless specifically selected</p>
+                            <p>• The reset process typically takes 2-5 minutes depending on selected options</p>
+                            <p>• A full system backup will be created before any changes are made</p>
+                          </div>
+                        </div>
+                      </div>
+                    </div>
+                  )}
+
+                  <div className="border-t border-gray-200 pt-6 mt-6">
+                    <div className="flex space-x-3">
+                      <Button className="bg-red-600 text-white px-6 py-2">
+                        <RotateCcw className="w-4 h-4 mr-2" />
+                        Reset Selected Settings
+                      </Button>
+                      <Button className="bg-orange-600 text-white px-6 py-2">
+                        <RefreshCw className="w-4 h-4 mr-2" />
+                        Complete Factory Reset
+                      </Button>
+                      <Button className="bg-blue-600 text-white px-6 py-2">
+                        <Save className="w-4 h-4 mr-2" />
+                        Backup Before Reset
+                      </Button>
+                      <Button className="bg-white text-black border border-gray-300 px-6 py-2">
+                        <History className="w-4 h-4 mr-2" />
+                        Cancel Reset
                       </Button>
                     </div>
                   </div>
