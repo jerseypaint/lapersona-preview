@@ -980,7 +980,7 @@ export default function FashionPodcasts() {
           <div className="mb-8">
             <div className="flex items-center justify-between mb-6">
               <div>
-                <h1 className="text-4xl font-bold bg-gradient-to-r from-blue-600 via-purple-600 to-pink-600 bg-clip-text text-transparent mb-2">
+                <h1 className="text-4xl font-bold text-black mb-2">
                   Fashion Podcast Studio
                 </h1>
                 <p className="text-lg text-black">Discover exclusive fashion podcasts, interviews, and audio content from industry leaders and innovators</p>
