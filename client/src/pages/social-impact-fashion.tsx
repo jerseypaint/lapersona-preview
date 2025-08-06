@@ -80,6 +80,7 @@ export default function SocialImpactFashion() {
   const [joinCauseModalOpen, setJoinCauseModalOpen] = useState(false);
   const [campaignGeneratorOpen, setCampaignGeneratorOpen] = useState(false);
   const [campaignPreviewOpen, setCampaignPreviewOpen] = useState(false);
+  const [acceptChallengeOpen, setAcceptChallengeOpen] = useState(false);
   const [donationAmount, setDonationAmount] = useState("");
   const [selectedChallenge, setSelectedChallenge] = useState<any>(null);
   const [selectedCauseDetails, setSelectedCauseDetails] = useState<any>(null);
@@ -96,6 +97,15 @@ export default function SocialImpactFashion() {
     duration: ""
   });
   const [generatedCampaign, setGeneratedCampaign] = useState<any>(null);
+  const [challengeForm, setChallengeForm] = useState({
+    motivation: "",
+    timeline: "",
+    strategy: "",
+    accountability: "",
+    shareProgress: false,
+    notifications: true,
+    publicProfile: false
+  });
   const [joinCauseForm, setJoinCauseForm] = useState({
     participationLevel: "",
     commitmentType: "",
@@ -378,11 +388,29 @@ export default function SocialImpactFashion() {
 
   const joinChallenge = (challenge: any) => {
     setSelectedChallenge(challenge);
-    setChallengeModalOpen(true);
+    setAcceptChallengeOpen(true);
+  };
+
+  const handleAcceptChallenge = () => {
+    if (!selectedChallenge) return;
+
+    // Reset challenge form
+    setChallengeForm({
+      motivation: "",
+      timeline: "",
+      strategy: "",
+      accountability: "",
+      shareProgress: false,
+      notifications: true,
+      publicProfile: false
+    });
+
     toast({
       title: "Challenge Accepted!",
-      description: `You've joined "${challenge.title}". Start making impact!`,
+      description: `You've successfully joined "${selectedChallenge.title}". Your journey starts now!`,
     });
+    setAcceptChallengeOpen(false);
+    setSelectedChallenge(null);
   };
 
   const joinCause = (cause: any) => {
@@ -2054,6 +2082,236 @@ export default function SocialImpactFashion() {
                   >
                     Close
                   </Button>
+                </div>
+              </div>
+            )}
+          </DialogContent>
+        </Dialog>
+
+        {/* Accept Challenge Modal */}
+        <Dialog open={acceptChallengeOpen} onOpenChange={setAcceptChallengeOpen}>
+          <DialogContent className="max-w-3xl max-h-[90vh] overflow-y-auto">
+            <DialogHeader>
+              <DialogTitle className="text-black text-2xl flex items-center">
+                <Trophy className="h-6 w-6 mr-3" />
+                Accept Challenge: {selectedChallenge?.title}
+              </DialogTitle>
+            </DialogHeader>
+            {selectedChallenge && (
+              <div className="space-y-6">
+                {/* Challenge Overview */}
+                <div className="p-6 bg-gray-50 rounded-lg border-2 border-gray-200">
+                  <h3 className="font-bold text-black text-lg mb-3">{selectedChallenge.title}</h3>
+                  <p className="text-black mb-4 leading-relaxed">{selectedChallenge.description}</p>
+                  
+                  <div className="grid grid-cols-2 md:grid-cols-4 gap-4 text-sm">
+                    <div className="bg-white p-3 rounded border">
+                      <div className="font-medium text-black">Difficulty</div>
+                      <Badge className={`mt-1 ${
+                        selectedChallenge.difficulty === 'Easy' ? 'bg-green-100 text-green-700' :
+                        selectedChallenge.difficulty === 'Medium' ? 'bg-yellow-100 text-yellow-700' :
+                        'bg-red-100 text-red-700'
+                      }`}>
+                        {selectedChallenge.difficulty}
+                      </Badge>
+                    </div>
+                    <div className="bg-white p-3 rounded border">
+                      <div className="font-medium text-black">Reward</div>
+                      <div className="text-black font-bold">+{selectedChallenge.xp} XP</div>
+                    </div>
+                    <div className="bg-white p-3 rounded border">
+                      <div className="font-medium text-black">Time Estimate</div>
+                      <div className="text-gray-600">{selectedChallenge.timeEstimate}</div>
+                    </div>
+                    <div className="bg-white p-3 rounded border">
+                      <div className="font-medium text-black">Category</div>
+                      <div className="text-gray-600">{selectedChallenge.category}</div>
+                    </div>
+                  </div>
+                </div>
+
+                {/* Challenge Planning Form */}
+                <div className="space-y-6">
+                  <h4 className="text-lg font-bold text-black">Plan Your Challenge Approach</h4>
+                  
+                  {/* Personal Motivation */}
+                  <div className="space-y-3">
+                    <Label className="text-black font-bold text-lg">What Motivates You?</Label>
+                    <Textarea 
+                      placeholder="Share why this challenge matters to you and what impact you hope to make..."
+                      className="border-black h-24"
+                      value={challengeForm.motivation}
+                      onChange={(e) => setChallengeForm({...challengeForm, motivation: e.target.value})}
+                    />
+                    <p className="text-xs text-gray-600">This helps us personalize your challenge experience</p>
+                  </div>
+
+                  {/* Timeline Preference */}
+                  <div className="space-y-3">
+                    <Label className="text-black font-bold text-lg">Preferred Timeline</Label>
+                    <Select value={challengeForm.timeline} onValueChange={(value) => setChallengeForm({...challengeForm, timeline: value})}>
+                      <SelectTrigger className="border-black">
+                        <SelectValue placeholder="Choose your timeline" />
+                      </SelectTrigger>
+                      <SelectContent>
+                        <SelectItem value="asap">Start Immediately</SelectItem>
+                        <SelectItem value="this-week">This Week</SelectItem>
+                        <SelectItem value="next-week">Next Week</SelectItem>
+                        <SelectItem value="flexible">Flexible Schedule</SelectItem>
+                        <SelectItem value="weekend">Weekends Only</SelectItem>
+                      </SelectContent>
+                    </Select>
+                  </div>
+
+                  {/* Challenge Strategy */}
+                  <div className="space-y-3">
+                    <Label className="text-black font-bold text-lg">Your Strategy</Label>
+                    <Textarea 
+                      placeholder="Describe your plan to complete this challenge successfully..."
+                      className="border-black h-20"
+                      value={challengeForm.strategy}
+                      onChange={(e) => setChallengeForm({...challengeForm, strategy: e.target.value})}
+                    />
+                  </div>
+
+                  {/* Accountability Partner */}
+                  <div className="space-y-3">
+                    <Label className="text-black font-bold text-lg">Accountability Support</Label>
+                    <Select value={challengeForm.accountability} onValueChange={(value) => setChallengeForm({...challengeForm, accountability: value})}>
+                      <SelectTrigger className="border-black">
+                        <SelectValue placeholder="Choose accountability option" />
+                      </SelectTrigger>
+                      <SelectContent>
+                        <SelectItem value="solo">Go Solo - Self-motivated</SelectItem>
+                        <SelectItem value="friend">Invite a Friend</SelectItem>
+                        <SelectItem value="community">Join Community Group</SelectItem>
+                        <SelectItem value="mentor">Request a Mentor</SelectItem>
+                        <SelectItem value="buddy">Find Challenge Buddy</SelectItem>
+                      </SelectContent>
+                    </Select>
+                  </div>
+
+                  {/* Privacy and Sharing Settings */}
+                  <div className="space-y-4">
+                    <Label className="text-black font-bold text-lg">Privacy & Sharing Settings</Label>
+                    
+                    <div className="space-y-4">
+                      <div className="flex items-center justify-between p-4 border border-gray-200 rounded-lg">
+                        <div>
+                          <div className="font-medium text-black">Share Progress Updates</div>
+                          <div className="text-sm text-gray-600">Let others see your challenge progress</div>
+                        </div>
+                        <input
+                          type="checkbox"
+                          checked={challengeForm.shareProgress}
+                          onChange={(e) => setChallengeForm({...challengeForm, shareProgress: e.target.checked})}
+                          className="h-4 w-4"
+                        />
+                      </div>
+
+                      <div className="flex items-center justify-between p-4 border border-gray-200 rounded-lg">
+                        <div>
+                          <div className="font-medium text-black">Challenge Notifications</div>
+                          <div className="text-sm text-gray-600">Receive reminders and encouragement</div>
+                        </div>
+                        <input
+                          type="checkbox"
+                          checked={challengeForm.notifications}
+                          onChange={(e) => setChallengeForm({...challengeForm, notifications: e.target.checked})}
+                          className="h-4 w-4"
+                        />
+                      </div>
+
+                      <div className="flex items-center justify-between p-4 border border-gray-200 rounded-lg">
+                        <div>
+                          <div className="font-medium text-black">Public Challenge Profile</div>
+                          <div className="text-sm text-gray-600">Show on public leaderboards</div>
+                        </div>
+                        <input
+                          type="checkbox"
+                          checked={challengeForm.publicProfile}
+                          onChange={(e) => setChallengeForm({...challengeForm, publicProfile: e.target.checked})}
+                          className="h-4 w-4"
+                        />
+                      </div>
+                    </div>
+                  </div>
+
+                  {/* Challenge Guidelines */}
+                  <div className="p-6 bg-blue-50 rounded-lg border border-blue-200">
+                    <h4 className="font-bold text-black mb-3 flex items-center">
+                      <Info className="h-5 w-5 mr-2" />
+                      Challenge Guidelines & Tips
+                    </h4>
+                    <ul className="text-sm text-black space-y-2">
+                      <li>• Document your progress with photos and reflections</li>
+                      <li>• Share updates in the community for support and encouragement</li>
+                      <li>• Use the challenge hashtag when posting on social media</li>
+                      <li>• Track your impact metrics to see real-world change</li>
+                      <li>• Celebrate milestones and learn from any setbacks</li>
+                      <li>• Connect with others taking the same challenge</li>
+                    </ul>
+                  </div>
+
+                  {/* Expected Outcomes */}
+                  <div className="p-6 bg-green-50 rounded-lg border border-green-200">
+                    <h4 className="font-bold text-black mb-3 flex items-center">
+                      <Target className="h-5 w-5 mr-2" />
+                      What You'll Achieve
+                    </h4>
+                    <div className="grid grid-cols-1 md:grid-cols-2 gap-4 text-sm">
+                      <div>
+                        <div className="font-medium text-black mb-1">Personal Growth</div>
+                        <ul className="text-gray-700 space-y-1">
+                          <li>• Develop sustainable fashion habits</li>
+                          <li>• Increase environmental awareness</li>
+                          <li>• Build confidence in making ethical choices</li>
+                        </ul>
+                      </div>
+                      <div>
+                        <div className="font-medium text-black mb-1">Community Impact</div>
+                        <ul className="text-gray-700 space-y-1">
+                          <li>• Inspire others through your actions</li>
+                          <li>• Contribute to measurable change</li>
+                          <li>• Join a movement of conscious consumers</li>
+                        </ul>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+
+                {/* Action Buttons */}
+                <div className="flex gap-4 pt-4 border-t border-gray-200">
+                  <Button 
+                    className="flex-1 bg-black text-white"
+                    onClick={handleAcceptChallenge}
+                  >
+                    <Trophy className="h-4 w-4 mr-2" />
+                    Accept Challenge & Start Journey
+                  </Button>
+                  <Button 
+                    variant="outline" 
+                    className="border-black text-black"
+                    onClick={() => setAcceptChallengeOpen(false)}
+                  >
+                    Cancel
+                  </Button>
+                </div>
+
+                {/* Quick Challenge Stats */}
+                <div className="grid grid-cols-3 gap-4 text-center text-sm">
+                  <div className="p-3 bg-gray-50 rounded border">
+                    <div className="font-bold text-black text-lg">1,247</div>
+                    <div className="text-gray-600">Others Joined</div>
+                  </div>
+                  <div className="p-3 bg-gray-50 rounded border">
+                    <div className="font-bold text-black text-lg">89%</div>
+                    <div className="text-gray-600">Success Rate</div>
+                  </div>
+                  <div className="p-3 bg-gray-50 rounded border">
+                    <div className="font-bold text-black text-lg">4.8★</div>
+                    <div className="text-gray-600">Avg Rating</div>
+                  </div>
                 </div>
               </div>
             )}
