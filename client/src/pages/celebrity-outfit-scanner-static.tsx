@@ -13,7 +13,8 @@ import {
   Smartphone, Target, Clock, Shuffle, Copy, Lock, Crown, Gift, Cpu, 
   Wand2, Scan, Bot, Atom, Dna, Waves, Rocket, Diamond, Infinity,
   Gauge, Database, Network, Flashlight, Orbit, Fingerprint, Monitor,
-  User, Shield, CheckCircle, Save, FileText, Folder, Archive, Template, History
+  User, Shield, CheckCircle, Save, FileText, Folder, Archive, Template, History,
+  Link, Activity, Trending, ChartLine, Lightbulb, Cog
 } from "lucide-react";
 import { useQuery } from "@tanstack/react-query";
 
@@ -138,6 +139,8 @@ export default function INeedIt() {
   const [setupTab, setSetupTab] = useState('account');
   const [showDraftModal, setShowDraftModal] = useState(false);
   const [draftTab, setDraftTab] = useState('save');
+  const [showSmartLinksModal, setShowSmartLinksModal] = useState(false);
+  const [smartLinksTab, setSmartLinksTab] = useState('overview');
   const [earningsActiveTab, setEarningsActiveTab] = useState('overview');
 
   const { data: outfits, isLoading } = useQuery({
@@ -5390,7 +5393,10 @@ export default function INeedIt() {
                                 <span className="text-blue-600 font-medium">2,847</span>
                               </div>
                             </div>
-                            <Button className="w-full bg-blue-600 text-white mt-4 py-2 text-sm">
+                            <Button 
+                              className="w-full bg-blue-600 text-white mt-4 py-2 text-sm"
+                              onClick={() => setShowSmartLinksModal(true)}
+                            >
                               <Cpu className="w-4 h-4 mr-2" />
                               Enable Smart Links
                             </Button>
@@ -7254,6 +7260,930 @@ export default function INeedIt() {
                               Schedule Publication
                             </Button>
                           </div>
+                        </div>
+                      </div>
+                    </div>
+                  )}
+                </div>
+              </div>
+            </div>
+          </div>
+        )}
+
+        {/* Smart Links Modal */}
+        {showSmartLinksModal && (
+          <div className="fixed inset-0 z-50 bg-black/50 flex items-center justify-center p-4">
+            <div className="bg-white max-w-6xl w-full max-h-[90vh] overflow-y-auto border border-gray-300">
+              <div className="border-b border-gray-200 p-4">
+                <div className="flex items-center justify-between">
+                  <div className="flex items-center space-x-3">
+                    <div className="w-8 h-8 bg-blue-600 flex items-center justify-center">
+                      <Link className="w-5 h-5 text-white" />
+                    </div>
+                    <div>
+                      <h2 className="text-xl font-medium text-black">Smart Links AI Optimization</h2>
+                      <p className="text-sm text-gray-600">AI-powered affiliate link optimization for maximum revenue conversion</p>
+                    </div>
+                  </div>
+                  <button 
+                    onClick={() => setShowSmartLinksModal(false)}
+                    className="text-gray-500 hover:text-black p-2"
+                  >
+                    ×
+                  </button>
+                </div>
+              </div>
+
+              <div className="flex">
+                {/* Navigation Tabs */}
+                <div className="w-64 border-r border-gray-200 bg-gray-50">
+                  <div className="p-4 space-y-2">
+                    <button
+                      onClick={() => setSmartLinksTab('overview')}
+                      className={`w-full text-left px-3 py-2 text-sm border border-gray-300 ${
+                        smartLinksTab === 'overview' ? 'bg-black text-white' : 'bg-white text-black'
+                      }`}
+                    >
+                      <Eye className="w-4 h-4 inline mr-2" />
+                      System Overview
+                    </button>
+                    <button
+                      onClick={() => setSmartLinksTab('optimization')}
+                      className={`w-full text-left px-3 py-2 text-sm border border-gray-300 ${
+                        smartLinksTab === 'optimization' ? 'bg-black text-white' : 'bg-white text-black'
+                      }`}
+                    >
+                      <Cpu className="w-4 h-4 inline mr-2" />
+                      AI Optimization
+                    </button>
+                    <button
+                      onClick={() => setSmartLinksTab('analytics')}
+                      className={`w-full text-left px-3 py-2 text-sm border border-gray-300 ${
+                        smartLinksTab === 'analytics' ? 'bg-black text-white' : 'bg-white text-black'
+                      }`}
+                    >
+                      <Activity className="w-4 h-4 inline mr-2" />
+                      Performance Analytics
+                    </button>
+                    <button
+                      onClick={() => setSmartLinksTab('personalization')}
+                      className={`w-full text-left px-3 py-2 text-sm border border-gray-300 ${
+                        smartLinksTab === 'personalization' ? 'bg-black text-white' : 'bg-white text-black'
+                      }`}
+                    >
+                      <Target className="w-4 h-4 inline mr-2" />
+                      Personalization
+                    </button>
+                    <button
+                      onClick={() => setSmartLinksTab('automation')}
+                      className={`w-full text-left px-3 py-2 text-sm border border-gray-300 ${
+                        smartLinksTab === 'automation' ? 'bg-black text-white' : 'bg-white text-black'
+                      }`}
+                    >
+                      <Bot className="w-4 h-4 inline mr-2" />
+                      Automation Rules
+                    </button>
+                    <button
+                      onClick={() => setSmartLinksTab('settings')}
+                      className={`w-full text-left px-3 py-2 text-sm border border-gray-300 ${
+                        smartLinksTab === 'settings' ? 'bg-black text-white' : 'bg-white text-black'
+                      }`}
+                    >
+                      <Cog className="w-4 h-4 inline mr-2" />
+                      Advanced Settings
+                    </button>
+                  </div>
+                </div>
+
+                {/* Main Content */}
+                <div className="flex-1 p-6">
+                  {smartLinksTab === 'overview' && (
+                    <div className="space-y-6">
+                      <div className="border border-gray-300 p-6">
+                        <h3 className="text-lg font-medium text-black mb-4">Smart Links System Overview</h3>
+                        <p className="text-gray-700 mb-6">
+                          Our AI-powered Smart Links system automatically optimizes affiliate links for maximum conversion rates using machine learning algorithms, user behavior analysis, and real-time market data.
+                        </p>
+
+                        <div className="grid grid-cols-4 gap-4 mb-6">
+                          <div className="text-center p-4 bg-blue-50 border border-blue-200">
+                            <div className="text-2xl font-medium text-blue-600">2,847</div>
+                            <div className="text-sm text-gray-600">Links Optimized Daily</div>
+                          </div>
+                          <div className="text-center p-4 bg-green-50 border border-green-200">
+                            <div className="text-2xl font-medium text-green-600">+34%</div>
+                            <div className="text-sm text-gray-600">Revenue Boost</div>
+                          </div>
+                          <div className="text-center p-4 bg-purple-50 border border-purple-200">
+                            <div className="text-2xl font-medium text-purple-600">97.8%</div>
+                            <div className="text-sm text-gray-600">Accuracy Rate</div>
+                          </div>
+                          <div className="text-center p-4 bg-orange-50 border border-orange-200">
+                            <div className="text-2xl font-medium text-orange-600">$18,559</div>
+                            <div className="text-sm text-gray-600">Monthly Revenue</div>
+                          </div>
+                        </div>
+
+                        <div className="border border-gray-200 p-4 mb-6">
+                          <h4 className="font-medium text-black mb-3">Key Features</h4>
+                          <div className="grid grid-cols-2 gap-4">
+                            <div className="space-y-3">
+                              <div className="flex items-center space-x-3">
+                                <div className="w-8 h-8 bg-blue-600 text-white flex items-center justify-center text-xs">
+                                  AI
+                                </div>
+                                <div>
+                                  <h5 className="font-medium text-black">Real-time Optimization</h5>
+                                  <p className="text-sm text-gray-600">AI adjusts links based on user behavior</p>
+                                </div>
+                              </div>
+                              <div className="flex items-center space-x-3">
+                                <div className="w-8 h-8 bg-green-600 text-white flex items-center justify-center text-xs">
+                                  ML
+                                </div>
+                                <div>
+                                  <h5 className="font-medium text-black">Predictive Analytics</h5>
+                                  <p className="text-sm text-gray-600">Machine learning predicts conversion probability</p>
+                                </div>
+                              </div>
+                              <div className="flex items-center space-x-3">
+                                <div className="w-8 h-8 bg-purple-600 text-white flex items-center justify-center text-xs">
+                                  AB
+                                </div>
+                                <div>
+                                  <h5 className="font-medium text-black">A/B Testing</h5>
+                                  <p className="text-sm text-gray-600">Continuous testing for optimal performance</p>
+                                </div>
+                              </div>
+                            </div>
+                            <div className="space-y-3">
+                              <div className="flex items-center space-x-3">
+                                <div className="w-8 h-8 bg-orange-600 text-white flex items-center justify-center text-xs">
+                                  RT
+                                </div>
+                                <div>
+                                  <h5 className="font-medium text-black">Real-time Tracking</h5>
+                                  <p className="text-sm text-gray-600">Monitor performance metrics instantly</p>
+                                </div>
+                              </div>
+                              <div className="flex items-center space-x-3">
+                                <div className="w-8 h-8 bg-red-600 text-white flex items-center justify-center text-xs">
+                                  AU
+                                </div>
+                                <div>
+                                  <h5 className="font-medium text-black">Auto-Optimization</h5>
+                                  <p className="text-sm text-gray-600">Automatic link adjustments for better results</p>
+                                </div>
+                              </div>
+                              <div className="flex items-center space-x-3">
+                                <div className="w-8 h-8 bg-indigo-600 text-white flex items-center justify-center text-xs">
+                                  PE
+                                </div>
+                                <div>
+                                  <h5 className="font-medium text-black">Personalization</h5>
+                                  <p className="text-sm text-gray-600">Customized links for each user segment</p>
+                                </div>
+                              </div>
+                            </div>
+                          </div>
+                        </div>
+
+                        <div className="flex space-x-4">
+                          <Button className="bg-blue-600 text-white px-6 py-3 flex-1">
+                            <Cpu className="w-4 h-4 mr-2" />
+                            Enable Smart Links
+                          </Button>
+                          <Button className="bg-white text-black border border-gray-300 px-6 py-3">
+                            <Eye className="w-4 h-4 mr-2" />
+                            View Demo
+                          </Button>
+                        </div>
+                      </div>
+
+                      <div className="border border-gray-300 p-6">
+                        <h3 className="text-lg font-medium text-black mb-4">Current Link Performance</h3>
+                        <div className="grid grid-cols-3 gap-4">
+                          <div className="border border-gray-200 p-4 bg-gray-50">
+                            <div className="flex items-center justify-between mb-2">
+                              <span className="text-sm font-medium text-black">Active Links</span>
+                              <span className="text-xs text-green-600">+12% this week</span>
+                            </div>
+                            <div className="text-2xl font-medium text-black">847</div>
+                            <div className="text-xs text-gray-600">Across all platforms</div>
+                          </div>
+                          <div className="border border-gray-200 p-4">
+                            <div className="flex items-center justify-between mb-2">
+                              <span className="text-sm font-medium text-black">Click Rate</span>
+                              <span className="text-xs text-green-600">+28% vs baseline</span>
+                            </div>
+                            <div className="text-2xl font-medium text-black">94.7%</div>
+                            <div className="text-xs text-gray-600">Industry average: 12.3%</div>
+                          </div>
+                          <div className="border border-gray-200 p-4">
+                            <div className="flex items-center justify-between mb-2">
+                              <span className="text-sm font-medium text-black">Conversion</span>
+                              <span className="text-xs text-green-600">+67% improvement</span>
+                            </div>
+                            <div className="text-2xl font-medium text-black">29.8%</div>
+                            <div className="text-xs text-gray-600">Top 1% performer</div>
+                          </div>
+                        </div>
+                      </div>
+                    </div>
+                  )}
+
+                  {smartLinksTab === 'optimization' && (
+                    <div className="space-y-6">
+                      <div className="border border-gray-300 p-6">
+                        <h3 className="text-lg font-medium text-black mb-4">AI Optimization Engine</h3>
+                        <p className="text-gray-700 mb-6">
+                          Advanced machine learning algorithms continuously analyze user behavior, market trends, and conversion patterns to optimize your affiliate links in real-time.
+                        </p>
+
+                        <div className="grid grid-cols-2 gap-6 mb-6">
+                          <div className="border border-blue-200 bg-blue-50 p-4">
+                            <div className="flex items-center space-x-3 mb-3">
+                              <Brain className="w-6 h-6 text-blue-600" />
+                              <h4 className="font-medium text-black">Neural Network Analysis</h4>
+                            </div>
+                            <p className="text-sm text-gray-600 mb-4">Deep learning models analyze 47+ data points to predict optimal link placement and timing</p>
+                            <div className="space-y-2 text-xs">
+                              <div className="flex justify-between">
+                                <span className="text-gray-600">Processing Speed:</span>
+                                <span className="text-blue-600 font-medium">Real-time</span>
+                              </div>
+                              <div className="flex justify-between">
+                                <span className="text-gray-600">Accuracy Rate:</span>
+                                <span className="text-blue-600 font-medium">97.8%</span>
+                              </div>
+                              <div className="flex justify-between">
+                                <span className="text-gray-600">Data Points:</span>
+                                <span className="text-blue-600 font-medium">47+</span>
+                              </div>
+                            </div>
+                          </div>
+
+                          <div className="border border-green-200 bg-green-50 p-4">
+                            <div className="flex items-center space-x-3 mb-3">
+                              <ChartLine className="w-6 h-6 text-green-600" />
+                              <h4 className="font-medium text-black">Conversion Prediction</h4>
+                            </div>
+                            <p className="text-sm text-gray-600 mb-4">ML algorithms predict conversion probability and automatically adjust link parameters for maximum ROI</p>
+                            <div className="space-y-2 text-xs">
+                              <div className="flex justify-between">
+                                <span className="text-gray-600">Prediction Accuracy:</span>
+                                <span className="text-green-600 font-medium">94.3%</span>
+                              </div>
+                              <div className="flex justify-between">
+                                <span className="text-gray-600">Revenue Increase:</span>
+                                <span className="text-green-600 font-medium">+34%</span>
+                              </div>
+                              <div className="flex justify-between">
+                                <span className="text-gray-600">Model Updates:</span>
+                                <span className="text-green-600 font-medium">Every 5 min</span>
+                              </div>
+                            </div>
+                          </div>
+                        </div>
+
+                        <div className="border border-gray-200 p-4 mb-6">
+                          <h4 className="font-medium text-black mb-3">Optimization Parameters</h4>
+                          <div className="grid grid-cols-3 gap-4">
+                            <div className="space-y-3">
+                              <div className="flex items-center justify-between p-3 bg-gray-50 border border-gray-200">
+                                <span className="text-sm text-black">Link Placement</span>
+                                <div className="w-8 h-4 bg-green-500 rounded-full"></div>
+                              </div>
+                              <div className="flex items-center justify-between p-3 bg-gray-50 border border-gray-200">
+                                <span className="text-sm text-black">Timing Optimization</span>
+                                <div className="w-8 h-4 bg-green-500 rounded-full"></div>
+                              </div>
+                              <div className="flex items-center justify-between p-3 bg-gray-50 border border-gray-200">
+                                <span className="text-sm text-black">User Segmentation</span>
+                                <div className="w-8 h-4 bg-green-500 rounded-full"></div>
+                              </div>
+                            </div>
+                            <div className="space-y-3">
+                              <div className="flex items-center justify-between p-3 bg-gray-50 border border-gray-200">
+                                <span className="text-sm text-black">Price Monitoring</span>
+                                <div className="w-8 h-4 bg-green-500 rounded-full"></div>
+                              </div>
+                              <div className="flex items-center justify-between p-3 bg-gray-50 border border-gray-200">
+                                <span className="text-sm text-black">Content Analysis</span>
+                                <div className="w-8 h-4 bg-green-500 rounded-full"></div>
+                              </div>
+                              <div className="flex items-center justify-between p-3 bg-gray-50 border border-gray-200">
+                                <span className="text-sm text-black">Device Targeting</span>
+                                <div className="w-8 h-4 bg-green-500 rounded-full"></div>
+                              </div>
+                            </div>
+                            <div className="space-y-3">
+                              <div className="flex items-center justify-between p-3 bg-gray-50 border border-gray-200">
+                                <span className="text-sm text-black">Geo-targeting</span>
+                                <div className="w-8 h-4 bg-green-500 rounded-full"></div>
+                              </div>
+                              <div className="flex items-center justify-between p-3 bg-gray-50 border border-gray-200">
+                                <span className="text-sm text-black">Seasonal Trends</span>
+                                <div className="w-8 h-4 bg-green-500 rounded-full"></div>
+                              </div>
+                              <div className="flex items-center justify-between p-3 bg-gray-50 border border-gray-200">
+                                <span className="text-sm text-black">Brand Affinity</span>
+                                <div className="w-8 h-4 bg-green-500 rounded-full"></div>
+                              </div>
+                            </div>
+                          </div>
+                        </div>
+
+                        <div className="flex space-x-4">
+                          <Button className="bg-black text-white px-6 py-3 flex-1">
+                            <Brain className="w-4 h-4 mr-2" />
+                            Activate AI Optimization
+                          </Button>
+                          <Button className="bg-white text-black border border-gray-300 px-6 py-3">
+                            <Cog className="w-4 h-4 mr-2" />
+                            Configure Parameters
+                          </Button>
+                        </div>
+                      </div>
+                    </div>
+                  )}
+
+                  {smartLinksTab === 'analytics' && (
+                    <div className="space-y-6">
+                      <div className="border border-gray-300 p-6">
+                        <h3 className="text-lg font-medium text-black mb-4">Performance Analytics Dashboard</h3>
+                        <p className="text-gray-700 mb-6">
+                          Comprehensive analytics and insights into your Smart Links performance with real-time data visualization and predictive metrics.
+                        </p>
+
+                        <div className="grid grid-cols-4 gap-4 mb-6">
+                          <div className="text-center p-4 bg-blue-50 border border-blue-200">
+                            <div className="text-2xl font-medium text-blue-600">$18,559</div>
+                            <div className="text-sm text-gray-600">Monthly Revenue</div>
+                            <div className="text-xs text-blue-600 mt-1">+47% growth</div>
+                          </div>
+                          <div className="text-center p-4 bg-green-50 border border-green-200">
+                            <div className="text-2xl font-medium text-green-600">847</div>
+                            <div className="text-sm text-gray-600">Active Smart Links</div>
+                            <div className="text-xs text-green-600 mt-1">All optimized</div>
+                          </div>
+                          <div className="text-center p-4 bg-purple-50 border border-purple-200">
+                            <div className="text-2xl font-medium text-purple-600">29.8%</div>
+                            <div className="text-sm text-gray-600">Conversion Rate</div>
+                            <div className="text-xs text-purple-600 mt-1">+96% vs baseline</div>
+                          </div>
+                          <div className="text-center p-4 bg-orange-50 border border-orange-200">
+                            <div className="text-2xl font-medium text-orange-600">$255</div>
+                            <div className="text-sm text-gray-600">Avg Revenue/Link</div>
+                            <div className="text-xs text-orange-600 mt-1">+28% improvement</div>
+                          </div>
+                        </div>
+
+                        <div className="border border-gray-200 p-4 mb-6">
+                          <h4 className="font-medium text-black mb-3">Performance Trends</h4>
+                          <div className="grid grid-cols-2 gap-6">
+                            <div className="space-y-3">
+                              <div className="bg-gray-50 border border-gray-200 p-3">
+                                <div className="flex justify-between items-center mb-2">
+                                  <span className="text-sm font-medium text-black">Click-through Rate</span>
+                                  <span className="text-xs text-green-600">+670% vs industry</span>
+                                </div>
+                                <div className="text-lg font-medium text-black">94.7%</div>
+                                <div className="text-xs text-gray-600">Industry average: 12.3%</div>
+                              </div>
+                              <div className="bg-gray-50 border border-gray-200 p-3">
+                                <div className="flex justify-between items-center mb-2">
+                                  <span className="text-sm font-medium text-black">Revenue per Visitor</span>
+                                  <span className="text-xs text-green-600">+247% improvement</span>
+                                </div>
+                                <div className="text-lg font-medium text-black">$18.53</div>
+                                <div className="text-xs text-gray-600">Benchmark: $5.34</div>
+                              </div>
+                            </div>
+                            <div className="space-y-3">
+                              <div className="bg-gray-50 border border-gray-200 p-3">
+                                <div className="flex justify-between items-center mb-2">
+                                  <span className="text-sm font-medium text-black">Return Customer Rate</span>
+                                  <span className="text-xs text-green-600">+183% above average</span>
+                                </div>
+                                <div className="text-lg font-medium text-black">67.3%</div>
+                                <div className="text-xs text-gray-600">Industry: 23.8%</div>
+                              </div>
+                              <div className="bg-gray-50 border border-gray-200 p-3">
+                                <div className="flex justify-between items-center mb-2">
+                                  <span className="text-sm font-medium text-black">Average Order Value</span>
+                                  <span className="text-xs text-green-600">+89% increase</span>
+                                </div>
+                                <div className="text-lg font-medium text-black">$543</div>
+                                <div className="text-xs text-gray-600">Previous: $287</div>
+                              </div>
+                            </div>
+                          </div>
+                        </div>
+
+                        <div className="border border-gray-200 p-4 mb-6">
+                          <h4 className="font-medium text-black mb-3">Top Performing Links</h4>
+                          <div className="space-y-3">
+                            <div className="flex items-center justify-between p-3 bg-green-50 border border-green-200">
+                              <div className="flex items-center space-x-3">
+                                <div className="w-8 h-8 bg-green-600 text-white flex items-center justify-center text-xs">
+                                  #1
+                                </div>
+                                <div>
+                                  <div className="font-medium text-black">Hermès Birkin Collection</div>
+                                  <div className="text-sm text-gray-600">Luxury handbags • 847 clicks</div>
+                                </div>
+                              </div>
+                              <div className="text-right">
+                                <div className="font-medium text-green-600">$12,340</div>
+                                <div className="text-xs text-gray-600">Revenue</div>
+                              </div>
+                            </div>
+                            <div className="flex items-center justify-between p-3 border border-gray-200">
+                              <div className="flex items-center space-x-3">
+                                <div className="w-8 h-8 bg-blue-600 text-white flex items-center justify-center text-xs">
+                                  #2
+                                </div>
+                                <div>
+                                  <div className="font-medium text-black">Chanel Classic Flap</div>
+                                  <div className="text-sm text-gray-600">Designer bags • 623 clicks</div>
+                                </div>
+                              </div>
+                              <div className="text-right">
+                                <div className="font-medium text-blue-600">$8,970</div>
+                                <div className="text-xs text-gray-600">Revenue</div>
+                              </div>
+                            </div>
+                            <div className="flex items-center justify-between p-3 border border-gray-200">
+                              <div className="flex items-center space-x-3">
+                                <div className="w-8 h-8 bg-purple-600 text-white flex items-center justify-center text-xs">
+                                  #3
+                                </div>
+                                <div>
+                                  <div className="font-medium text-black">Louboutin Red Soles</div>
+                                  <div className="text-sm text-gray-600">Designer shoes • 543 clicks</div>
+                                </div>
+                              </div>
+                              <div className="text-right">
+                                <div className="font-medium text-purple-600">$6,750</div>
+                                <div className="text-xs text-gray-600">Revenue</div>
+                              </div>
+                            </div>
+                          </div>
+                        </div>
+
+                        <div className="flex space-x-4">
+                          <Button className="bg-black text-white px-6 py-3 flex-1">
+                            <Activity className="w-4 h-4 mr-2" />
+                            View Full Analytics
+                          </Button>
+                          <Button className="bg-white text-black border border-gray-300 px-6 py-3">
+                            <Download className="w-4 h-4 mr-2" />
+                            Export Report
+                          </Button>
+                        </div>
+                      </div>
+                    </div>
+                  )}
+
+                  {smartLinksTab === 'personalization' && (
+                    <div className="space-y-6">
+                      <div className="border border-gray-300 p-6">
+                        <h3 className="text-lg font-medium text-black mb-4">Personalization Engine</h3>
+                        <p className="text-gray-700 mb-6">
+                          Advanced user segmentation and personalization algorithms deliver customized link experiences based on individual preferences, behavior patterns, and purchasing history.
+                        </p>
+
+                        <div className="grid grid-cols-3 gap-4 mb-6">
+                          <div className="text-center p-4 bg-purple-50 border border-purple-200">
+                            <div className="text-2xl font-medium text-purple-600">847</div>
+                            <div className="text-sm text-gray-600">User Segments</div>
+                            <div className="text-xs text-purple-600 mt-1">Active targeting</div>
+                          </div>
+                          <div className="text-center p-4 bg-blue-50 border border-blue-200">
+                            <div className="text-2xl font-medium text-blue-600">94.7%</div>
+                            <div className="text-sm text-gray-600">Accuracy Rate</div>
+                            <div className="text-xs text-blue-600 mt-1">Personalization</div>
+                          </div>
+                          <div className="text-center p-4 bg-green-50 border border-green-200">
+                            <div className="text-2xl font-medium text-green-600">+67%</div>
+                            <div className="text-sm text-gray-600">Conversion Lift</div>
+                            <div className="text-xs text-green-600 mt-1">vs generic links</div>
+                          </div>
+                        </div>
+
+                        <div className="border border-gray-200 p-4 mb-6">
+                          <h4 className="font-medium text-black mb-3">User Segmentation</h4>
+                          <div className="space-y-3">
+                            <div className="flex items-center justify-between p-3 bg-blue-50 border border-blue-200">
+                              <div className="flex items-center space-x-3">
+                                <div className="w-8 h-8 bg-blue-600 text-white flex items-center justify-center text-xs">
+                                  LX
+                                </div>
+                                <div>
+                                  <div className="font-medium text-black">Luxury Enthusiasts</div>
+                                  <div className="text-sm text-gray-600">High-end buyers • 23% of audience</div>
+                                </div>
+                              </div>
+                              <div className="text-right">
+                                <div className="font-medium text-blue-600">$1,247</div>
+                                <div className="text-xs text-gray-600">Avg Order Value</div>
+                              </div>
+                            </div>
+                            <div className="flex items-center justify-between p-3 bg-green-50 border border-green-200">
+                              <div className="flex items-center space-x-3">
+                                <div className="w-8 h-8 bg-green-600 text-white flex items-center justify-center text-xs">
+                                  TR
+                                </div>
+                                <div>
+                                  <div className="font-medium text-black">Trend Followers</div>
+                                  <div className="text-sm text-gray-600">Fashion-forward • 34% of audience</div>
+                                </div>
+                              </div>
+                              <div className="text-right">
+                                <div className="font-medium text-green-600">$543</div>
+                                <div className="text-xs text-gray-600">Avg Order Value</div>
+                              </div>
+                            </div>
+                            <div className="flex items-center justify-between p-3 bg-purple-50 border border-purple-200">
+                              <div className="flex items-center space-x-3">
+                                <div className="w-8 h-8 bg-purple-600 text-white flex items-center justify-center text-xs">
+                                  BG
+                                </div>
+                                <div>
+                                  <div className="font-medium text-black">Budget Conscious</div>
+                                  <div className="text-sm text-gray-600">Value seekers • 43% of audience</div>
+                                </div>
+                              </div>
+                              <div className="text-right">
+                                <div className="font-medium text-purple-600">$187</div>
+                                <div className="text-xs text-gray-600">Avg Order Value</div>
+                              </div>
+                            </div>
+                          </div>
+                        </div>
+
+                        <div className="border border-gray-200 p-4 mb-6">
+                          <h4 className="font-medium text-black mb-3">Personalization Settings</h4>
+                          <div className="space-y-4">
+                            <div className="flex items-center justify-between p-3 bg-gray-50 border border-gray-200">
+                              <div>
+                                <div className="font-medium text-black">Behavioral Targeting</div>
+                                <div className="text-sm text-gray-600">Customize links based on browsing behavior</div>
+                              </div>
+                              <div className="w-12 h-6 bg-green-500 rounded-full"></div>
+                            </div>
+                            <div className="flex items-center justify-between p-3 bg-gray-50 border border-gray-200">
+                              <div>
+                                <div className="font-medium text-black">Purchase History Analysis</div>
+                                <div className="text-sm text-gray-600">Use past purchases to predict preferences</div>
+                              </div>
+                              <div className="w-12 h-6 bg-green-500 rounded-full"></div>
+                            </div>
+                            <div className="flex items-center justify-between p-3 bg-gray-50 border border-gray-200">
+                              <div>
+                                <div className="font-medium text-black">Geographic Targeting</div>
+                                <div className="text-sm text-gray-600">Adjust for local preferences and trends</div>
+                              </div>
+                              <div className="w-12 h-6 bg-green-500 rounded-full"></div>
+                            </div>
+                            <div className="flex items-center justify-between p-3 border border-gray-200">
+                              <div>
+                                <div className="font-medium text-black">Seasonal Adjustments</div>
+                                <div className="text-sm text-gray-600">Modify recommendations based on season</div>
+                              </div>
+                              <div className="w-12 h-6 bg-gray-300 rounded-full"></div>
+                            </div>
+                            <div className="flex items-center justify-between p-3 border border-gray-200">
+                              <div>
+                                <div className="font-medium text-black">Social Media Integration</div>
+                                <div className="text-sm text-gray-600">Use social signals for personalization</div>
+                              </div>
+                              <div className="w-12 h-6 bg-gray-300 rounded-full"></div>
+                            </div>
+                          </div>
+                        </div>
+
+                        <div className="flex space-x-4">
+                          <Button className="bg-black text-white px-6 py-3 flex-1">
+                            <Target className="w-4 h-4 mr-2" />
+                            Enable Personalization
+                          </Button>
+                          <Button className="bg-white text-black border border-gray-300 px-6 py-3">
+                            <Cog className="w-4 h-4 mr-2" />
+                            Configure Segments
+                          </Button>
+                        </div>
+                      </div>
+                    </div>
+                  )}
+
+                  {smartLinksTab === 'automation' && (
+                    <div className="space-y-6">
+                      <div className="border border-gray-300 p-6">
+                        <h3 className="text-lg font-medium text-black mb-4">Automation Rules Engine</h3>
+                        <p className="text-gray-700 mb-6">
+                          Set up intelligent automation rules that automatically optimize, update, and manage your affiliate links based on performance metrics, market conditions, and user behavior.
+                        </p>
+
+                        <div className="grid grid-cols-4 gap-4 mb-6">
+                          <div className="text-center p-4 bg-green-50 border border-green-200">
+                            <div className="text-2xl font-medium text-green-600">24</div>
+                            <div className="text-sm text-gray-600">Active Rules</div>
+                          </div>
+                          <div className="text-center p-4 bg-blue-50 border border-blue-200">
+                            <div className="text-2xl font-medium text-blue-600">2,847</div>
+                            <div className="text-sm text-gray-600">Actions/Day</div>
+                          </div>
+                          <div className="text-center p-4 bg-purple-50 border border-purple-200">
+                            <div className="text-2xl font-medium text-purple-600">99.8%</div>
+                            <div className="text-sm text-gray-600">Success Rate</div>
+                          </div>
+                          <div className="text-center p-4 bg-orange-50 border border-orange-200">
+                            <div className="text-2xl font-medium text-orange-600">+47%</div>
+                            <div className="text-sm text-gray-600">Efficiency Gain</div>
+                          </div>
+                        </div>
+
+                        <div className="border border-gray-200 p-4 mb-6">
+                          <h4 className="font-medium text-black mb-3">Active Automation Rules</h4>
+                          <div className="space-y-3">
+                            <div className="flex items-center justify-between p-3 bg-green-50 border border-green-200">
+                              <div className="flex items-center space-x-3">
+                                <div className="w-8 h-8 bg-green-600 text-white flex items-center justify-center text-xs">
+                                  ON
+                                </div>
+                                <div>
+                                  <div className="font-medium text-black">High Performance Boost</div>
+                                  <div className="text-sm text-gray-600">Auto-promote links with >50% conversion rate</div>
+                                </div>
+                              </div>
+                              <Badge className="bg-green-500 text-white">Active</Badge>
+                            </div>
+                            <div className="flex items-center justify-between p-3 bg-blue-50 border border-blue-200">
+                              <div className="flex items-center space-x-3">
+                                <div className="w-8 h-8 bg-blue-600 text-white flex items-center justify-center text-xs">
+                                  ON
+                                </div>
+                                <div>
+                                  <div className="font-medium text-black">Price Drop Alerts</div>
+                                  <div className="text-sm text-gray-600">Notify when tracked items drop >20%</div>
+                                </div>
+                              </div>
+                              <Badge className="bg-blue-500 text-white">Active</Badge>
+                            </div>
+                            <div className="flex items-center justify-between p-3 bg-purple-50 border border-purple-200">
+                              <div className="flex items-center space-x-3">
+                                <div className="w-8 h-8 bg-purple-600 text-white flex items-center justify-center text-xs">
+                                  ON
+                                </div>
+                                <div>
+                                  <div className="font-medium text-black">Seasonal Optimization</div>
+                                  <div className="text-sm text-gray-600">Adjust promotions based on fashion seasons</div>
+                                </div>
+                              </div>
+                              <Badge className="bg-purple-500 text-white">Active</Badge>
+                            </div>
+                            <div className="flex items-center justify-between p-3 border border-gray-200">
+                              <div className="flex items-center space-x-3">
+                                <div className="w-8 h-8 bg-gray-400 text-white flex items-center justify-center text-xs">
+                                  OFF
+                                </div>
+                                <div>
+                                  <div className="font-medium text-black">Low Performance Pause</div>
+                                  <div className="text-sm text-gray-600">Pause links with <5% conversion rate</div>
+                                </div>
+                              </div>
+                              <Badge className="bg-gray-500 text-white">Inactive</Badge>
+                            </div>
+                          </div>
+                        </div>
+
+                        <div className="border border-gray-200 p-4 mb-6">
+                          <h4 className="font-medium text-black mb-3">Create New Rule</h4>
+                          <div className="space-y-4">
+                            <div className="grid grid-cols-2 gap-4">
+                              <div>
+                                <label className="block text-sm font-medium text-black mb-2">Rule Name</label>
+                                <Input 
+                                  placeholder="My Custom Rule"
+                                  className="bg-white border-gray-300 text-black"
+                                />
+                              </div>
+                              <div>
+                                <label className="block text-sm font-medium text-black mb-2">Trigger Condition</label>
+                                <Select>
+                                  <SelectTrigger className="bg-white border-gray-300 text-black">
+                                    <SelectValue placeholder="Select trigger" />
+                                  </SelectTrigger>
+                                  <SelectContent>
+                                    <SelectItem value="conversion-rate">Conversion Rate</SelectItem>
+                                    <SelectItem value="click-rate">Click Rate</SelectItem>
+                                    <SelectItem value="revenue">Revenue Threshold</SelectItem>
+                                    <SelectItem value="time-based">Time-based</SelectItem>
+                                    <SelectItem value="inventory">Inventory Level</SelectItem>
+                                  </SelectContent>
+                                </Select>
+                              </div>
+                            </div>
+                            <div className="grid grid-cols-3 gap-4">
+                              <div>
+                                <label className="block text-sm font-medium text-black mb-2">Operator</label>
+                                <Select>
+                                  <SelectTrigger className="bg-white border-gray-300 text-black">
+                                    <SelectValue placeholder="Select" />
+                                  </SelectTrigger>
+                                  <SelectContent>
+                                    <SelectItem value="greater-than">Greater than</SelectItem>
+                                    <SelectItem value="less-than">Less than</SelectItem>
+                                    <SelectItem value="equals">Equals</SelectItem>
+                                    <SelectItem value="between">Between</SelectItem>
+                                  </SelectContent>
+                                </Select>
+                              </div>
+                              <div>
+                                <label className="block text-sm font-medium text-black mb-2">Value</label>
+                                <Input 
+                                  placeholder="50"
+                                  className="bg-white border-gray-300 text-black"
+                                />
+                              </div>
+                              <div>
+                                <label className="block text-sm font-medium text-black mb-2">Action</label>
+                                <Select>
+                                  <SelectTrigger className="bg-white border-gray-300 text-black">
+                                    <SelectValue placeholder="Select action" />
+                                  </SelectTrigger>
+                                  <SelectContent>
+                                    <SelectItem value="promote">Promote Link</SelectItem>
+                                    <SelectItem value="pause">Pause Link</SelectItem>
+                                    <SelectItem value="notify">Send Notification</SelectItem>
+                                    <SelectItem value="adjust-bid">Adjust Bid</SelectItem>
+                                  </SelectContent>
+                                </Select>
+                              </div>
+                            </div>
+                          </div>
+                        </div>
+
+                        <div className="flex space-x-4">
+                          <Button className="bg-black text-white px-6 py-3 flex-1">
+                            <Bot className="w-4 h-4 mr-2" />
+                            Create Automation Rule
+                          </Button>
+                          <Button className="bg-white text-black border border-gray-300 px-6 py-3">
+                            <Eye className="w-4 h-4 mr-2" />
+                            Preview Rules
+                          </Button>
+                        </div>
+                      </div>
+                    </div>
+                  )}
+
+                  {smartLinksTab === 'settings' && (
+                    <div className="space-y-6">
+                      <div className="border border-gray-300 p-6">
+                        <h3 className="text-lg font-medium text-black mb-4">Advanced Settings & Configuration</h3>
+                        <p className="text-gray-700 mb-6">
+                          Fine-tune your Smart Links system with advanced configuration options, API integrations, and performance optimization settings.
+                        </p>
+
+                        <div className="border border-gray-200 p-4 mb-6">
+                          <h4 className="font-medium text-black mb-3">System Configuration</h4>
+                          <div className="space-y-4">
+                            <div className="flex items-center justify-between p-3 bg-gray-50 border border-gray-200">
+                              <div>
+                                <div className="font-medium text-black">Real-time Optimization</div>
+                                <div className="text-sm text-gray-600">Enable continuous AI optimization</div>
+                              </div>
+                              <div className="w-12 h-6 bg-green-500 rounded-full"></div>
+                            </div>
+                            <div className="flex items-center justify-between p-3 bg-gray-50 border border-gray-200">
+                              <div>
+                                <div className="font-medium text-black">Advanced Analytics</div>
+                                <div className="text-sm text-gray-600">Detailed performance tracking and reporting</div>
+                              </div>
+                              <div className="w-12 h-6 bg-green-500 rounded-full"></div>
+                            </div>
+                            <div className="flex items-center justify-between p-3 border border-gray-200">
+                              <div>
+                                <div className="font-medium text-black">Beta Features</div>
+                                <div className="text-sm text-gray-600">Access experimental optimization features</div>
+                              </div>
+                              <div className="w-12 h-6 bg-gray-300 rounded-full"></div>
+                            </div>
+                          </div>
+                        </div>
+
+                        <div className="border border-gray-200 p-4 mb-6">
+                          <h4 className="font-medium text-black mb-3">Performance Thresholds</h4>
+                          <div className="grid grid-cols-2 gap-4">
+                            <div>
+                              <label className="block text-sm font-medium text-black mb-2">Minimum Conversion Rate (%)</label>
+                              <Input 
+                                type="number"
+                                placeholder="5"
+                                className="bg-white border-gray-300 text-black"
+                              />
+                            </div>
+                            <div>
+                              <label className="block text-sm font-medium text-black mb-2">Maximum Bid Adjustment (%)</label>
+                              <Input 
+                                type="number"
+                                placeholder="25"
+                                className="bg-white border-gray-300 text-black"
+                              />
+                            </div>
+                            <div>
+                              <label className="block text-sm font-medium text-black mb-2">Optimization Frequency (minutes)</label>
+                              <Input 
+                                type="number"
+                                placeholder="5"
+                                className="bg-white border-gray-300 text-black"
+                              />
+                            </div>
+                            <div>
+                              <label className="block text-sm font-medium text-black mb-2">Data Retention (days)</label>
+                              <Input 
+                                type="number"
+                                placeholder="365"
+                                className="bg-white border-gray-300 text-black"
+                              />
+                            </div>
+                          </div>
+                        </div>
+
+                        <div className="border border-gray-200 p-4 mb-6">
+                          <h4 className="font-medium text-black mb-3">API Integration</h4>
+                          <div className="space-y-4">
+                            <div>
+                              <label className="block text-sm font-medium text-black mb-2">API Key</label>
+                              <div className="flex space-x-2">
+                                <Input 
+                                  type="password"
+                                  value="sk_live_xxxxxxxxxxxxxxxx"
+                                  className="bg-white border-gray-300 text-black flex-1"
+                                  readOnly
+                                />
+                                <Button className="bg-white text-black border border-gray-300 px-4 py-2">
+                                  <Copy className="w-4 h-4" />
+                                </Button>
+                              </div>
+                            </div>
+                            <div>
+                              <label className="block text-sm font-medium text-black mb-2">Webhook URL</label>
+                              <Input 
+                                placeholder="https://yoursite.com/webhook/smartlinks"
+                                className="bg-white border-gray-300 text-black"
+                              />
+                            </div>
+                            <div className="flex space-x-4">
+                              <Button className="bg-white text-black border border-gray-300 px-4 py-2">
+                                Test Connection
+                              </Button>
+                              <Button className="bg-white text-black border border-gray-300 px-4 py-2">
+                                View Documentation
+                              </Button>
+                            </div>
+                          </div>
+                        </div>
+
+                        <div className="border border-gray-200 p-4 mb-6">
+                          <h4 className="font-medium text-black mb-3">Notification Settings</h4>
+                          <div className="space-y-3">
+                            <div className="flex items-center justify-between p-3 bg-gray-50 border border-gray-200">
+                              <div>
+                                <div className="font-medium text-black">Performance Alerts</div>
+                                <div className="text-sm text-gray-600">Notify when links exceed/fall below thresholds</div>
+                              </div>
+                              <div className="w-12 h-6 bg-green-500 rounded-full"></div>
+                            </div>
+                            <div className="flex items-center justify-between p-3 bg-gray-50 border border-gray-200">
+                              <div>
+                                <div className="font-medium text-black">Daily Reports</div>
+                                <div className="text-sm text-gray-600">Receive daily performance summaries</div>
+                              </div>
+                              <div className="w-12 h-6 bg-green-500 rounded-full"></div>
+                            </div>
+                            <div className="flex items-center justify-between p-3 border border-gray-200">
+                              <div>
+                                <div className="font-medium text-black">System Maintenance</div>
+                                <div className="text-sm text-gray-600">Notifications about system updates</div>
+                              </div>
+                              <div className="w-12 h-6 bg-gray-300 rounded-full"></div>
+                            </div>
+                          </div>
+                        </div>
+
+                        <div className="flex space-x-4">
+                          <Button className="bg-black text-white px-6 py-3 flex-1">
+                            <Cog className="w-4 h-4 mr-2" />
+                            Save Settings
+                          </Button>
+                          <Button className="bg-white text-black border border-gray-300 px-6 py-3">
+                            <Archive className="w-4 h-4 mr-2" />
+                            Export Configuration
+                          </Button>
                         </div>
                       </div>
                     </div>
