@@ -14,7 +14,8 @@ import {
   Wand2, Scan, Bot, Atom, Dna, Waves, Rocket, Diamond, Infinity,
   Gauge, Database, Network, Flashlight, Orbit, Fingerprint, Monitor,
   User, Shield, CheckCircle, Save, FileText, Folder, Archive, Layout, History,
-  Link, Activity, BarChart, ChartLine, Lightbulb, Cog, PieChart, Calculator
+  Link, Activity, BarChart, ChartLine, Lightbulb, Cog, PieChart, Calculator,
+  Wrench, Trophy, Megaphone, Handshake, RotateCcw, RefreshCw, FileTemplate
 } from "lucide-react";
 import { useQuery } from "@tanstack/react-query";
 
@@ -147,6 +148,12 @@ export default function INeedIt() {
   const [targetingTab, setTargetingTab] = useState('overview');
   const [showOptimizationModal, setShowOptimizationModal] = useState(false);
   const [optimizationTab, setOptimizationTab] = useState('overview');
+  const [showGenerateLinkModal, setShowGenerateLinkModal] = useState(false);
+  const [generateLinkTab, setGenerateLinkTab] = useState('overview');
+  const [showViewProductModal, setShowViewProductModal] = useState(false);
+  const [viewProductTab, setViewProductTab] = useState('overview');
+  const [similarityActiveTab, setSimilarityActiveTab] = useState('overview');
+  const [autoRefreshActiveTab, setAutoRefreshActiveTab] = useState('overview');
   const [earningsActiveTab, setEarningsActiveTab] = useState('overview');
 
   const { data: outfits, isLoading } = useQuery({
@@ -1775,10 +1782,16 @@ export default function INeedIt() {
                               </div>
                             </div>
                             <div className="flex space-x-2 mt-3">
-                              <Button className="bg-black text-white px-4 py-2 text-xs">
+                              <Button 
+                                className="bg-black text-white px-4 py-2 text-xs"
+                                onClick={() => setShowGenerateLinkModal(true)}
+                              >
                                 Generate Link
                               </Button>
-                              <Button className="bg-white text-black border border-gray-300 px-4 py-2 text-xs">
+                              <Button 
+                                className="bg-white text-black border border-gray-300 px-4 py-2 text-xs"
+                                onClick={() => setShowViewProductModal(true)}
+                              >
                                 View Product
                               </Button>
                             </div>
@@ -1804,10 +1817,16 @@ export default function INeedIt() {
                               </div>
                             </div>
                             <div className="flex space-x-2 mt-3">
-                              <Button className="bg-black text-white px-4 py-2 text-xs">
+                              <Button 
+                                className="bg-black text-white px-4 py-2 text-xs"
+                                onClick={() => setShowGenerateLinkModal(true)}
+                              >
                                 Generate Link
                               </Button>
-                              <Button className="bg-white text-black border border-gray-300 px-4 py-2 text-xs">
+                              <Button 
+                                className="bg-white text-black border border-gray-300 px-4 py-2 text-xs"
+                                onClick={() => setShowViewProductModal(true)}
+                              >
                                 View Product
                               </Button>
                             </div>
@@ -13902,6 +13921,956 @@ export default function INeedIt() {
                             <Calendar className="w-4 h-4 mr-2" />
                             Schedule Deployment
                           </Button>
+                        </div>
+                      </div>
+                    </div>
+                  )}
+                </div>
+              </div>
+            </div>
+          </div>
+        )}
+
+        {/* Generate Link Modal */}
+        {showGenerateLinkModal && (
+          <div className="fixed inset-0 z-50 bg-black/50 flex items-center justify-center p-4">
+            <div className="bg-white max-w-7xl w-full max-h-[90vh] overflow-y-auto border border-gray-300">
+              <div className="border-b border-gray-200 p-6">
+                <div className="flex items-center justify-between">
+                  <div className="flex items-center space-x-4">
+                    <div className="w-12 h-12 bg-black flex items-center justify-center">
+                      <Link className="w-6 h-6 text-white" />
+                    </div>
+                    <div>
+                      <h2 className="text-2xl font-bold text-black">Generate Affiliate Link</h2>
+                      <p className="text-sm text-gray-600">Advanced link generation with commission optimization and tracking</p>
+                    </div>
+                  </div>
+                  <button 
+                    onClick={() => setShowGenerateLinkModal(false)}
+                    className="text-gray-500 text-2xl"
+                  >
+                    ×
+                  </button>
+                </div>
+              </div>
+
+              <div className="flex">
+                <div className="w-72 border-r border-gray-200 bg-gray-50">
+                  <div className="p-4 space-y-2">
+                    <button
+                      onClick={() => setGenerateLinkTab('overview')}
+                      className={`w-full text-left px-3 py-2 text-sm border border-gray-300 ${
+                        generateLinkTab === 'overview' ? 'bg-black text-white' : 'bg-white text-black'
+                      }`}
+                    >
+                      <Link className="w-4 h-4 inline mr-2" />
+                      Link Generation
+                    </button>
+                    <button
+                      onClick={() => setGenerateLinkTab('optimization')}
+                      className={`w-full text-left px-3 py-2 text-sm border border-gray-300 ${
+                        generateLinkTab === 'optimization' ? 'bg-black text-white' : 'bg-white text-black'
+                      }`}
+                    >
+                      <Zap className="w-4 h-4 inline mr-2" />
+                      Commission Optimization
+                    </button>
+                    <button
+                      onClick={() => setGenerateLinkTab('tracking')}
+                      className={`w-full text-left px-3 py-2 text-sm border border-gray-300 ${
+                        generateLinkTab === 'tracking' ? 'bg-black text-white' : 'bg-white text-black'
+                      }`}
+                    >
+                      <BarChart className="w-4 h-4 inline mr-2" />
+                      Performance Tracking
+                    </button>
+                    <button
+                      onClick={() => setGenerateLinkTab('customization')}
+                      className={`w-full text-left px-3 py-2 text-sm border border-gray-300 ${
+                        generateLinkTab === 'customization' ? 'bg-black text-white' : 'bg-white text-black'
+                      }`}
+                    >
+                      <Settings className="w-4 h-4 inline mr-2" />
+                      Link Customization
+                    </button>
+                    <button
+                      onClick={() => setGenerateLinkTab('analytics')}
+                      className={`w-full text-left px-3 py-2 text-sm border border-gray-300 ${
+                        generateLinkTab === 'analytics' ? 'bg-black text-white' : 'bg-white text-black'
+                      }`}
+                    >
+                      <TrendingUp className="w-4 h-4 inline mr-2" />
+                      Revenue Analytics
+                    </button>
+                    <button
+                      onClick={() => setGenerateLinkTab('automation')}
+                      className={`w-full text-left px-3 py-2 text-sm border border-gray-300 ${
+                        generateLinkTab === 'automation' ? 'bg-black text-white' : 'bg-white text-black'
+                      }`}
+                    >
+                      <Bot className="w-4 h-4 inline mr-2" />
+                      Link Automation
+                    </button>
+                  </div>
+                </div>
+
+                <div className="flex-1 p-6">
+                  {generateLinkTab === 'overview' && (
+                    <div className="space-y-6">
+                      <div className="border border-gray-300 p-6">
+                        <h3 className="text-xl font-medium text-black mb-4">Generate Affiliate Link</h3>
+                        <div className="grid grid-cols-2 gap-6">
+                          <div className="space-y-4">
+                            <div>
+                              <label className="block text-sm font-medium text-black mb-2">Product</label>
+                              <div className="border border-gray-300 p-3 bg-gray-50">
+                                <div className="font-medium text-black">Hermès Kelly Bag</div>
+                                <div className="text-sm text-gray-600">Luxury Handbag • $8,400</div>
+                              </div>
+                            </div>
+                            <div>
+                              <label className="block text-sm font-medium text-black mb-2">Commission Rate</label>
+                              <select className="w-full border border-gray-300 px-3 py-2 bg-white text-black">
+                                <option>18% Standard Rate</option>
+                                <option>20% Premium Rate</option>
+                                <option>15% Basic Rate</option>
+                              </select>
+                            </div>
+                            <div>
+                              <label className="block text-sm font-medium text-black mb-2">Campaign Tag</label>
+                              <input 
+                                type="text" 
+                                placeholder="celebrity-outfit-scanner" 
+                                className="w-full border border-gray-300 px-3 py-2 bg-white text-black"
+                              />
+                            </div>
+                          </div>
+                          <div className="space-y-4">
+                            <div className="bg-gray-50 border border-gray-200 p-4">
+                              <h4 className="font-medium text-black mb-3">Link Preview</h4>
+                              <div className="bg-white border border-gray-300 p-3 font-mono text-sm break-all text-black">
+                                https://ineedit.co/link/hermes-kelly-bag?ref=celebrity&comm=18&track=847392
+                              </div>
+                            </div>
+                            <div className="grid grid-cols-2 gap-4 text-sm">
+                              <div className="text-center p-3 bg-green-50 border border-green-200">
+                                <div className="text-lg font-bold text-black">$1,512</div>
+                                <div className="text-gray-600">Potential Earnings</div>
+                              </div>
+                              <div className="text-center p-3 bg-blue-50 border border-blue-200">
+                                <div className="text-lg font-bold text-black">847</div>
+                                <div className="text-gray-600">Campaign ID</div>
+                              </div>
+                            </div>
+                            <Button className="w-full bg-black text-white py-3">
+                              <Copy className="w-4 h-4 mr-2" />
+                              Generate & Copy Link
+                            </Button>
+                          </div>
+                        </div>
+                      </div>
+                    </div>
+                  )}
+
+                  {generateLinkTab === 'optimization' && (
+                    <div className="space-y-6">
+                      <div className="border border-gray-300 p-6">
+                        <h3 className="text-xl font-medium text-black mb-4">Commission Optimization</h3>
+                        <div className="grid grid-cols-3 gap-6">
+                          <div className="bg-green-50 border border-green-200 p-4">
+                            <div className="flex items-center space-x-3 mb-3">
+                              <Zap className="w-6 h-6 text-green-600" />
+                              <h4 className="font-medium text-black">Smart Rate Selection</h4>
+                            </div>
+                            <div className="space-y-2 text-sm">
+                              <div className="flex justify-between">
+                                <span className="text-gray-600">Current Rate:</span>
+                                <span className="text-black font-medium">18%</span>
+                              </div>
+                              <div className="flex justify-between">
+                                <span className="text-gray-600">Optimal Rate:</span>
+                                <span className="text-green-600 font-medium">20%</span>
+                              </div>
+                              <div className="flex justify-between">
+                                <span className="text-gray-600">Boost Potential:</span>
+                                <span className="text-black font-medium">+$336</span>
+                              </div>
+                            </div>
+                          </div>
+                          <div className="bg-blue-50 border border-blue-200 p-4">
+                            <div className="flex items-center space-x-3 mb-3">
+                              <Target className="w-6 h-6 text-blue-600" />
+                              <h4 className="font-medium text-black">Audience Targeting</h4>
+                            </div>
+                            <div className="space-y-2 text-sm">
+                              <div className="flex justify-between">
+                                <span className="text-gray-600">Match Score:</span>
+                                <span className="text-black font-medium">97.8%</span>
+                              </div>
+                              <div className="flex justify-between">
+                                <span className="text-gray-600">Conversion Rate:</span>
+                                <span className="text-blue-600 font-medium">14.7%</span>
+                              </div>
+                              <div className="flex justify-between">
+                                <span className="text-gray-600">CTR:</span>
+                                <span className="text-black font-medium">8.4%</span>
+                              </div>
+                            </div>
+                          </div>
+                          <div className="bg-purple-50 border border-purple-200 p-4">
+                            <div className="flex items-center space-x-3 mb-3">
+                              <Brain className="w-6 h-6 text-purple-600" />
+                              <h4 className="font-medium text-black">AI Recommendations</h4>
+                            </div>
+                            <div className="space-y-2 text-sm">
+                              <div className="flex justify-between">
+                                <span className="text-gray-600">Best Time:</span>
+                                <span className="text-black font-medium">2-4 PM</span>
+                              </div>
+                              <div className="flex justify-between">
+                                <span className="text-gray-600">Platform:</span>
+                                <span className="text-purple-600 font-medium">Instagram</span>
+                              </div>
+                              <div className="flex justify-between">
+                                <span className="text-gray-600">Expected ROI:</span>
+                                <span className="text-black font-medium">847%</span>
+                              </div>
+                            </div>
+                          </div>
+                        </div>
+                      </div>
+                    </div>
+                  )}
+
+                  {generateLinkTab === 'tracking' && (
+                    <div className="space-y-6">
+                      <div className="border border-gray-300 p-6">
+                        <h3 className="text-xl font-medium text-black mb-4">Performance Tracking</h3>
+                        <div className="grid grid-cols-4 gap-4 mb-6">
+                          <div className="text-center p-4 bg-gray-50 border border-gray-200">
+                            <div className="text-2xl font-bold text-black">2,847</div>
+                            <div className="text-sm text-gray-600">Total Clicks</div>
+                          </div>
+                          <div className="text-center p-4 bg-gray-50 border border-gray-200">
+                            <div className="text-2xl font-bold text-black">18.7%</div>
+                            <div className="text-sm text-gray-600">Conversion Rate</div>
+                          </div>
+                          <div className="text-center p-4 bg-gray-50 border border-gray-200">
+                            <div className="text-2xl font-bold text-black">$14,732</div>
+                            <div className="text-sm text-gray-600">Total Revenue</div>
+                          </div>
+                          <div className="text-center p-4 bg-gray-50 border border-gray-200">
+                            <div className="text-2xl font-bold text-black">$2,652</div>
+                            <div className="text-sm text-gray-600">Your Earnings</div>
+                          </div>
+                        </div>
+                        <div className="bg-gray-50 border border-gray-200 p-4">
+                          <h4 className="font-medium text-black mb-3">Real-Time Analytics</h4>
+                          <div className="space-y-3">
+                            <div className="flex justify-between items-center">
+                              <span className="text-gray-600">Live Traffic:</span>
+                              <div className="flex items-center space-x-2">
+                                <div className="w-2 h-2 bg-green-500 rounded-full"></div>
+                                <span className="text-black font-medium">147 active users</span>
+                              </div>
+                            </div>
+                            <div className="flex justify-between items-center">
+                              <span className="text-gray-600">Conversion Queue:</span>
+                              <span className="text-black font-medium">23 pending purchases</span>
+                            </div>
+                            <div className="flex justify-between items-center">
+                              <span className="text-gray-600">Revenue Stream:</span>
+                              <span className="text-green-600 font-medium">+$2,847/hour</span>
+                            </div>
+                          </div>
+                        </div>
+                      </div>
+                    </div>
+                  )}
+
+                  {generateLinkTab === 'customization' && (
+                    <div className="space-y-6">
+                      <div className="border border-gray-300 p-6">
+                        <h3 className="text-xl font-medium text-black mb-4">Link Customization</h3>
+                        <div className="grid grid-cols-2 gap-6">
+                          <div className="space-y-4">
+                            <div>
+                              <label className="block text-sm font-medium text-black mb-2">Custom Domain</label>
+                              <select className="w-full border border-gray-300 px-3 py-2 bg-white text-black">
+                                <option>ineedit.co (Default)</option>
+                                <option>shop.ineedit.co</option>
+                                <option>celebrity.ineedit.co</option>
+                                <option>Custom Domain</option>
+                              </select>
+                            </div>
+                            <div>
+                              <label className="block text-sm font-medium text-black mb-2">UTM Parameters</label>
+                              <div className="space-y-2">
+                                <input 
+                                  placeholder="utm_source" 
+                                  className="w-full border border-gray-300 px-3 py-2 bg-white text-black text-sm"
+                                />
+                                <input 
+                                  placeholder="utm_medium" 
+                                  className="w-full border border-gray-300 px-3 py-2 bg-white text-black text-sm"
+                                />
+                                <input 
+                                  placeholder="utm_campaign" 
+                                  className="w-full border border-gray-300 px-3 py-2 bg-white text-black text-sm"
+                                />
+                              </div>
+                            </div>
+                          </div>
+                          <div className="space-y-4">
+                            <div>
+                              <label className="block text-sm font-medium text-black mb-2">Link Appearance</label>
+                              <div className="space-y-3">
+                                <div className="flex items-center space-x-3">
+                                  <input type="checkbox" className="w-4 h-4" />
+                                  <span className="text-sm text-black">Branded Link</span>
+                                </div>
+                                <div className="flex items-center space-x-3">
+                                  <input type="checkbox" className="w-4 h-4" />
+                                  <span className="text-sm text-black">Short URL</span>
+                                </div>
+                                <div className="flex items-center space-x-3">
+                                  <input type="checkbox" className="w-4 h-4" />
+                                  <span className="text-sm text-black">QR Code Generation</span>
+                                </div>
+                              </div>
+                            </div>
+                            <div className="bg-blue-50 border border-blue-200 p-4">
+                              <h4 className="font-medium text-black mb-2">Link Statistics</h4>
+                              <div className="text-sm space-y-1">
+                                <div className="flex justify-between">
+                                  <span className="text-gray-600">Character Count:</span>
+                                  <span className="text-black">84/255</span>
+                                </div>
+                                <div className="flex justify-between">
+                                  <span className="text-gray-600">Mobile Friendly:</span>
+                                  <span className="text-green-600">Yes</span>
+                                </div>
+                                <div className="flex justify-between">
+                                  <span className="text-gray-600">Social Optimized:</span>
+                                  <span className="text-green-600">Yes</span>
+                                </div>
+                              </div>
+                            </div>
+                          </div>
+                        </div>
+                      </div>
+                    </div>
+                  )}
+
+                  {generateLinkTab === 'analytics' && (
+                    <div className="space-y-6">
+                      <div className="border border-gray-300 p-6">
+                        <h3 className="text-xl font-medium text-black mb-4">Revenue Analytics</h3>
+                        <div className="grid grid-cols-3 gap-6">
+                          <div className="bg-green-50 border border-green-200 p-4">
+                            <h4 className="font-medium text-black mb-3">Today's Performance</h4>
+                            <div className="space-y-2 text-sm">
+                              <div className="flex justify-between">
+                                <span className="text-gray-600">Revenue:</span>
+                                <span className="text-green-600 font-medium">$2,847</span>
+                              </div>
+                              <div className="flex justify-between">
+                                <span className="text-gray-600">Clicks:</span>
+                                <span className="text-black font-medium">1,247</span>
+                              </div>
+                              <div className="flex justify-between">
+                                <span className="text-gray-600">Conversions:</span>
+                                <span className="text-black font-medium">147</span>
+                              </div>
+                              <div className="flex justify-between">
+                                <span className="text-gray-600">Avg. Commission:</span>
+                                <span className="text-black font-medium">18.7%</span>
+                              </div>
+                            </div>
+                          </div>
+                          <div className="bg-blue-50 border border-blue-200 p-4">
+                            <h4 className="font-medium text-black mb-3">Weekly Trends</h4>
+                            <div className="space-y-2 text-sm">
+                              <div className="flex justify-between">
+                                <span className="text-gray-600">Growth Rate:</span>
+                                <span className="text-green-600 font-medium">+47%</span>
+                              </div>
+                              <div className="flex justify-between">
+                                <span className="text-gray-600">Best Day:</span>
+                                <span className="text-black font-medium">Thursday</span>
+                              </div>
+                              <div className="flex justify-between">
+                                <span className="text-gray-600">Peak Hour:</span>
+                                <span className="text-black font-medium">2-4 PM</span>
+                              </div>
+                              <div className="flex justify-between">
+                                <span className="text-gray-600">Total Revenue:</span>
+                                <span className="text-blue-600 font-medium">$18,432</span>
+                              </div>
+                            </div>
+                          </div>
+                          <div className="bg-purple-50 border border-purple-200 p-4">
+                            <h4 className="font-medium text-black mb-3">Projections</h4>
+                            <div className="space-y-2 text-sm">
+                              <div className="flex justify-between">
+                                <span className="text-gray-600">Monthly Est.:</span>
+                                <span className="text-purple-600 font-medium">$84,700</span>
+                              </div>
+                              <div className="flex justify-between">
+                                <span className="text-gray-600">Annual Est.:</span>
+                                <span className="text-black font-medium">$1.2M</span>
+                              </div>
+                              <div className="flex justify-between">
+                                <span className="text-gray-600">ROI:</span>
+                                <span className="text-black font-medium">847%</span>
+                              </div>
+                              <div className="flex justify-between">
+                                <span className="text-gray-600">Confidence:</span>
+                                <span className="text-green-600 font-medium">97.8%</span>
+                              </div>
+                            </div>
+                          </div>
+                        </div>
+                      </div>
+                    </div>
+                  )}
+
+                  {generateLinkTab === 'automation' && (
+                    <div className="space-y-6">
+                      <div className="border border-gray-300 p-6">
+                        <h3 className="text-xl font-medium text-black mb-4">Link Automation</h3>
+                        <div className="grid grid-cols-2 gap-6">
+                          <div className="space-y-4">
+                            <div className="bg-gray-50 border border-gray-200 p-4">
+                              <h4 className="font-medium text-black mb-3">Auto-Generation Rules</h4>
+                              <div className="space-y-3">
+                                <div className="flex items-center space-x-3">
+                                  <input type="checkbox" className="w-4 h-4" checked />
+                                  <span className="text-sm text-black">Celebrity outfit detection</span>
+                                </div>
+                                <div className="flex items-center space-x-3">
+                                  <input type="checkbox" className="w-4 h-4" checked />
+                                  <span className="text-sm text-black">High-value product identification</span>
+                                </div>
+                                <div className="flex items-center space-x-3">
+                                  <input type="checkbox" className="w-4 h-4" />
+                                  <span className="text-sm text-black">Trend-based link creation</span>
+                                </div>
+                                <div className="flex items-center space-x-3">
+                                  <input type="checkbox" className="w-4 h-4" checked />
+                                  <span className="text-sm text-black">Commission optimization</span>
+                                </div>
+                              </div>
+                            </div>
+                          </div>
+                          <div className="space-y-4">
+                            <div className="bg-blue-50 border border-blue-200 p-4">
+                              <h4 className="font-medium text-black mb-3">Performance Metrics</h4>
+                              <div className="space-y-2 text-sm">
+                                <div className="flex justify-between">
+                                  <span className="text-gray-600">Auto-Generated Links:</span>
+                                  <span className="text-black font-medium">2,847</span>
+                                </div>
+                                <div className="flex justify-between">
+                                  <span className="text-gray-600">Success Rate:</span>
+                                  <span className="text-blue-600 font-medium">94.7%</span>
+                                </div>
+                                <div className="flex justify-between">
+                                  <span className="text-gray-600">Avg. Response Time:</span>
+                                  <span className="text-black font-medium">847ms</span>
+                                </div>
+                                <div className="flex justify-between">
+                                  <span className="text-gray-600">Total Revenue:</span>
+                                  <span className="text-green-600 font-medium">$147,392</span>
+                                </div>
+                              </div>
+                            </div>
+                          </div>
+                        </div>
+                      </div>
+                    </div>
+                  )}
+                </div>
+              </div>
+            </div>
+          </div>
+        )}
+
+        {/* View Product Modal */}
+        {showViewProductModal && (
+          <div className="fixed inset-0 z-50 bg-black/50 flex items-center justify-center p-4">
+            <div className="bg-white max-w-7xl w-full max-h-[90vh] overflow-y-auto border border-gray-300">
+              <div className="border-b border-gray-200 p-6">
+                <div className="flex items-center justify-between">
+                  <div className="flex items-center space-x-4">
+                    <div className="w-12 h-12 bg-black flex items-center justify-center">
+                      <Eye className="w-6 h-6 text-white" />
+                    </div>
+                    <div>
+                      <h2 className="text-2xl font-bold text-black">Product Details</h2>
+                      <p className="text-sm text-gray-600">Comprehensive product analysis and shopping intelligence</p>
+                    </div>
+                  </div>
+                  <button 
+                    onClick={() => setShowViewProductModal(false)}
+                    className="text-gray-500 text-2xl"
+                  >
+                    ×
+                  </button>
+                </div>
+              </div>
+
+              <div className="flex">
+                <div className="w-72 border-r border-gray-200 bg-gray-50">
+                  <div className="p-4 space-y-2">
+                    <button
+                      onClick={() => setViewProductTab('overview')}
+                      className={`w-full text-left px-3 py-2 text-sm border border-gray-300 ${
+                        viewProductTab === 'overview' ? 'bg-black text-white' : 'bg-white text-black'
+                      }`}
+                    >
+                      <Eye className="w-4 h-4 inline mr-2" />
+                      Product Overview
+                    </button>
+                    <button
+                      onClick={() => setViewProductTab('details')}
+                      className={`w-full text-left px-3 py-2 text-sm border border-gray-300 ${
+                        viewProductTab === 'details' ? 'bg-black text-white' : 'bg-white text-black'
+                      }`}
+                    >
+                      <FileText className="w-4 h-4 inline mr-2" />
+                      Detailed Specs
+                    </button>
+                    <button
+                      onClick={() => setViewProductTab('pricing')}
+                      className={`w-full text-left px-3 py-2 text-sm border border-gray-300 ${
+                        viewProductTab === 'pricing' ? 'bg-black text-white' : 'bg-white text-black'
+                      }`}
+                    >
+                      <DollarSign className="w-4 h-4 inline mr-2" />
+                      Pricing Analysis
+                    </button>
+                    <button
+                      onClick={() => setViewProductTab('availability')}
+                      className={`w-full text-left px-3 py-2 text-sm border border-gray-300 ${
+                        viewProductTab === 'availability' ? 'bg-black text-white' : 'bg-white text-black'
+                      }`}
+                    >
+                      <Shield className="w-4 h-4 inline mr-2" />
+                      Availability & Stock
+                    </button>
+                    <button
+                      onClick={() => setViewProductTab('trends')}
+                      className={`w-full text-left px-3 py-2 text-sm border border-gray-300 ${
+                        viewProductTab === 'trends' ? 'bg-black text-white' : 'bg-white text-black'
+                      }`}
+                    >
+                      <TrendingUp className="w-4 h-4 inline mr-2" />
+                      Market Trends
+                    </button>
+                    <button
+                      onClick={() => setViewProductTab('recommendations')}
+                      className={`w-full text-left px-3 py-2 text-sm border border-gray-300 ${
+                        viewProductTab === 'recommendations' ? 'bg-black text-white' : 'bg-white text-black'
+                      }`}
+                    >
+                      <Sparkles className="w-4 h-4 inline mr-2" />
+                      AI Recommendations
+                    </button>
+                  </div>
+                </div>
+
+                <div className="flex-1 p-6">
+                  {viewProductTab === 'overview' && (
+                    <div className="space-y-6">
+                      <div className="border border-gray-300 p-6">
+                        <div className="grid grid-cols-2 gap-8">
+                          <div>
+                            <div className="bg-gray-100 h-64 border border-gray-200 flex items-center justify-center">
+                              <span className="text-gray-500">Product Image Placeholder</span>
+                            </div>
+                            <div className="mt-4 grid grid-cols-4 gap-2">
+                              <div className="bg-gray-100 h-16 border border-gray-200"></div>
+                              <div className="bg-gray-100 h-16 border border-gray-200"></div>
+                              <div className="bg-gray-100 h-16 border border-gray-200"></div>
+                              <div className="bg-gray-100 h-16 border border-gray-200"></div>
+                            </div>
+                          </div>
+                          <div className="space-y-4">
+                            <div>
+                              <h3 className="text-2xl font-bold text-black">Hermès Kelly Bag</h3>
+                              <p className="text-gray-600">Luxury Handbag Collection</p>
+                            </div>
+                            <div className="space-y-2">
+                              <div className="flex justify-between">
+                                <span className="text-gray-600">Brand:</span>
+                                <span className="text-black font-medium">Hermès</span>
+                              </div>
+                              <div className="flex justify-between">
+                                <span className="text-gray-600">Category:</span>
+                                <span className="text-black font-medium">Luxury Handbags</span>
+                              </div>
+                              <div className="flex justify-between">
+                                <span className="text-gray-600">Material:</span>
+                                <span className="text-black font-medium">Epsom Leather</span>
+                              </div>
+                              <div className="flex justify-between">
+                                <span className="text-gray-600">Color:</span>
+                                <span className="text-black font-medium">Black</span>
+                              </div>
+                              <div className="flex justify-between">
+                                <span className="text-gray-600">Size:</span>
+                                <span className="text-black font-medium">28cm</span>
+                              </div>
+                            </div>
+                            <div className="border-t border-gray-200 pt-4">
+                              <div className="text-3xl font-bold text-black mb-2">$8,400</div>
+                              <div className="text-sm text-gray-600">Retail Price</div>
+                              <div className="text-lg font-medium text-green-600 mt-2">$1,512 Commission (18%)</div>
+                            </div>
+                          </div>
+                        </div>
+                      </div>
+                    </div>
+                  )}
+
+                  {viewProductTab === 'details' && (
+                    <div className="space-y-6">
+                      <div className="border border-gray-300 p-6">
+                        <h3 className="text-xl font-medium text-black mb-4">Detailed Specifications</h3>
+                        <div className="grid grid-cols-2 gap-8">
+                          <div className="space-y-4">
+                            <div>
+                              <h4 className="font-medium text-black mb-2">Construction Details</h4>
+                              <div className="space-y-2 text-sm">
+                                <div className="flex justify-between">
+                                  <span className="text-gray-600">Material:</span>
+                                  <span className="text-black">Epsom Leather</span>
+                                </div>
+                                <div className="flex justify-between">
+                                  <span className="text-gray-600">Hardware:</span>
+                                  <span className="text-black">Palladium-plated</span>
+                                </div>
+                                <div className="flex justify-between">
+                                  <span className="text-gray-600">Lining:</span>
+                                  <span className="text-black">Chevre Leather</span>
+                                </div>
+                                <div className="flex justify-between">
+                                  <span className="text-gray-600">Closure:</span>
+                                  <span className="text-black">Turn-lock flap</span>
+                                </div>
+                              </div>
+                            </div>
+                            <div>
+                              <h4 className="font-medium text-black mb-2">Dimensions</h4>
+                              <div className="space-y-2 text-sm">
+                                <div className="flex justify-between">
+                                  <span className="text-gray-600">Length:</span>
+                                  <span className="text-black">28cm</span>
+                                </div>
+                                <div className="flex justify-between">
+                                  <span className="text-gray-600">Height:</span>
+                                  <span className="text-black">22cm</span>
+                                </div>
+                                <div className="flex justify-between">
+                                  <span className="text-gray-600">Depth:</span>
+                                  <span className="text-black">10cm</span>
+                                </div>
+                                <div className="flex justify-between">
+                                  <span className="text-gray-600">Handle Drop:</span>
+                                  <span className="text-black">10cm</span>
+                                </div>
+                              </div>
+                            </div>
+                          </div>
+                          <div className="space-y-4">
+                            <div>
+                              <h4 className="font-medium text-black mb-2">Features</h4>
+                              <div className="space-y-1 text-sm text-black">
+                                <div>• Iconic Kelly bag silhouette</div>
+                                <div>• Single top handle</div>
+                                <div>• Removable shoulder strap</div>
+                                <div>• Interior zippered pocket</div>
+                                <div>• Protective feet on base</div>
+                                <div>• Hermès signature lock and key</div>
+                              </div>
+                            </div>
+                            <div className="bg-yellow-50 border border-yellow-200 p-4">
+                              <h4 className="font-medium text-black mb-2">Authenticity Guarantee</h4>
+                              <div className="text-sm text-gray-700">
+                                Every Hermès bag comes with authenticity verification through our 
+                                advanced AI authentication system with 99.9% accuracy.
+                              </div>
+                            </div>
+                          </div>
+                        </div>
+                      </div>
+                    </div>
+                  )}
+
+                  {viewProductTab === 'pricing' && (
+                    <div className="space-y-6">
+                      <div className="border border-gray-300 p-6">
+                        <h3 className="text-xl font-medium text-black mb-4">Pricing Analysis</h3>
+                        <div className="grid grid-cols-3 gap-6">
+                          <div className="bg-green-50 border border-green-200 p-4">
+                            <h4 className="font-medium text-black mb-3">Current Pricing</h4>
+                            <div className="space-y-2 text-sm">
+                              <div className="flex justify-between">
+                                <span className="text-gray-600">Retail Price:</span>
+                                <span className="text-black font-medium">$8,400</span>
+                              </div>
+                              <div className="flex justify-between">
+                                <span className="text-gray-600">Market Value:</span>
+                                <span className="text-green-600 font-medium">$8,900</span>
+                              </div>
+                              <div className="flex justify-between">
+                                <span className="text-gray-600">Commission:</span>
+                                <span className="text-black font-medium">$1,512 (18%)</span>
+                              </div>
+                            </div>
+                          </div>
+                          <div className="bg-blue-50 border border-blue-200 p-4">
+                            <h4 className="font-medium text-black mb-3">Price History</h4>
+                            <div className="space-y-2 text-sm">
+                              <div className="flex justify-between">
+                                <span className="text-gray-600">6 Months Ago:</span>
+                                <span className="text-black">$7,800</span>
+                              </div>
+                              <div className="flex justify-between">
+                                <span className="text-gray-600">1 Year Ago:</span>
+                                <span className="text-black">$7,200</span>
+                              </div>
+                              <div className="flex justify-between">
+                                <span className="text-gray-600">Price Trend:</span>
+                                <span className="text-green-600 font-medium">+16.7%</span>
+                              </div>
+                            </div>
+                          </div>
+                          <div className="bg-purple-50 border border-purple-200 p-4">
+                            <h4 className="font-medium text-black mb-3">Investment Value</h4>
+                            <div className="space-y-2 text-sm">
+                              <div className="flex justify-between">
+                                <span className="text-gray-600">Resale Value:</span>
+                                <span className="text-purple-600 font-medium">$9,400</span>
+                              </div>
+                              <div className="flex justify-between">
+                                <span className="text-gray-600">Appreciation:</span>
+                                <span className="text-black">+12% annually</span>
+                              </div>
+                              <div className="flex justify-between">
+                                <span className="text-gray-600">ROI Potential:</span>
+                                <span className="text-black font-medium">High</span>
+                              </div>
+                            </div>
+                          </div>
+                        </div>
+                      </div>
+                    </div>
+                  )}
+
+                  {viewProductTab === 'availability' && (
+                    <div className="space-y-6">
+                      <div className="border border-gray-300 p-6">
+                        <h3 className="text-xl font-medium text-black mb-4">Availability & Stock Status</h3>
+                        <div className="grid grid-cols-2 gap-6">
+                          <div className="space-y-4">
+                            <div className="bg-green-50 border border-green-200 p-4">
+                              <div className="flex items-center space-x-3 mb-3">
+                                <div className="w-3 h-3 bg-green-500 rounded-full"></div>
+                                <h4 className="font-medium text-black">In Stock</h4>
+                              </div>
+                              <div className="text-sm space-y-1">
+                                <div>Available for immediate shipping</div>
+                                <div>Estimated delivery: 2-3 business days</div>
+                                <div>Last updated: 2 minutes ago</div>
+                              </div>
+                            </div>
+                            <div className="bg-blue-50 border border-blue-200 p-4">
+                              <h4 className="font-medium text-black mb-3">Retailer Network</h4>
+                              <div className="space-y-2 text-sm">
+                                <div className="flex justify-between">
+                                  <span className="text-gray-600">Hermès Boutiques:</span>
+                                  <span className="text-green-600">Available</span>
+                                </div>
+                                <div className="flex justify-between">
+                                  <span className="text-gray-600">Authorized Dealers:</span>
+                                  <span className="text-green-600">3 locations</span>
+                                </div>
+                                <div className="flex justify-between">
+                                  <span className="text-gray-600">Online Availability:</span>
+                                  <span className="text-green-600">Yes</span>
+                                </div>
+                              </div>
+                            </div>
+                          </div>
+                          <div className="space-y-4">
+                            <div className="bg-yellow-50 border border-yellow-200 p-4">
+                              <h4 className="font-medium text-black mb-3">Stock Alerts</h4>
+                              <div className="space-y-3">
+                                <div className="flex items-center space-x-3">
+                                  <input type="checkbox" className="w-4 h-4" />
+                                  <span className="text-sm text-black">Low stock notification</span>
+                                </div>
+                                <div className="flex items-center space-x-3">
+                                  <input type="checkbox" className="w-4 h-4" />
+                                  <span className="text-sm text-black">Price change alerts</span>
+                                </div>
+                                <div className="flex items-center space-x-3">
+                                  <input type="checkbox" className="w-4 h-4" />
+                                  <span className="text-sm text-black">Back in stock notifications</span>
+                                </div>
+                              </div>
+                            </div>
+                            <div className="bg-gray-50 border border-gray-200 p-4">
+                              <h4 className="font-medium text-black mb-3">Inventory Analytics</h4>
+                              <div className="space-y-2 text-sm">
+                                <div className="flex justify-between">
+                                  <span className="text-gray-600">Stock Level:</span>
+                                  <span className="text-green-600 font-medium">High</span>
+                                </div>
+                                <div className="flex justify-between">
+                                  <span className="text-gray-600">Demand Score:</span>
+                                  <span className="text-black font-medium">94/100</span>
+                                </div>
+                                <div className="flex justify-between">
+                                  <span className="text-gray-600">Restock Frequency:</span>
+                                  <span className="text-black">Monthly</span>
+                                </div>
+                              </div>
+                            </div>
+                          </div>
+                        </div>
+                      </div>
+                    </div>
+                  )}
+
+                  {viewProductTab === 'trends' && (
+                    <div className="space-y-6">
+                      <div className="border border-gray-300 p-6">
+                        <h3 className="text-xl font-medium text-black mb-4">Market Trends & Analytics</h3>
+                        <div className="grid grid-cols-3 gap-6">
+                          <div className="bg-green-50 border border-green-200 p-4">
+                            <h4 className="font-medium text-black mb-3">Trend Score</h4>
+                            <div className="text-center">
+                              <div className="text-4xl font-bold text-green-600">94</div>
+                              <div className="text-sm text-gray-600">Very High Demand</div>
+                            </div>
+                            <div className="mt-3 space-y-1 text-xs">
+                              <div>• Celebrity influence: +40%</div>
+                              <div>• Social media buzz: +35%</div>
+                              <div>• Investment appeal: +19%</div>
+                            </div>
+                          </div>
+                          <div className="bg-blue-50 border border-blue-200 p-4">
+                            <h4 className="font-medium text-black mb-3">Market Performance</h4>
+                            <div className="space-y-2 text-sm">
+                              <div className="flex justify-between">
+                                <span className="text-gray-600">Search Volume:</span>
+                                <span className="text-blue-600 font-medium">+147%</span>
+                              </div>
+                              <div className="flex justify-between">
+                                <span className="text-gray-600">Social Mentions:</span>
+                                <span className="text-black">8,472/week</span>
+                              </div>
+                              <div className="flex justify-between">
+                                <span className="text-gray-600">Conversion Rate:</span>
+                                <span className="text-black">18.7%</span>
+                              </div>
+                            </div>
+                          </div>
+                          <div className="bg-purple-50 border border-purple-200 p-4">
+                            <h4 className="font-medium text-black mb-3">Future Outlook</h4>
+                            <div className="space-y-2 text-sm">
+                              <div className="flex justify-between">
+                                <span className="text-gray-600">3-Month Trend:</span>
+                                <span className="text-green-600 font-medium">Rising</span>
+                              </div>
+                              <div className="flex justify-between">
+                                <span className="text-gray-600">Seasonal Impact:</span>
+                                <span className="text-black">Low</span>
+                              </div>
+                              <div className="flex justify-between">
+                                <span className="text-gray-600">Investment Grade:</span>
+                                <span className="text-purple-600 font-medium">A+</span>
+                              </div>
+                            </div>
+                          </div>
+                        </div>
+                      </div>
+                    </div>
+                  )}
+
+                  {viewProductTab === 'recommendations' && (
+                    <div className="space-y-6">
+                      <div className="border border-gray-300 p-6">
+                        <h3 className="text-xl font-medium text-black mb-4">AI Recommendations</h3>
+                        <div className="grid grid-cols-2 gap-6">
+                          <div className="space-y-4">
+                            <div className="bg-blue-50 border border-blue-200 p-4">
+                              <h4 className="font-medium text-black mb-3">Similar Products</h4>
+                              <div className="space-y-3">
+                                <div className="flex items-center space-x-3">
+                                  <div className="w-12 h-12 bg-gray-200 border border-gray-300"></div>
+                                  <div>
+                                    <div className="font-medium text-black text-sm">Hermès Birkin 30</div>
+                                    <div className="text-xs text-gray-600">$12,400 • 97% match</div>
+                                  </div>
+                                </div>
+                                <div className="flex items-center space-x-3">
+                                  <div className="w-12 h-12 bg-gray-200 border border-gray-300"></div>
+                                  <div>
+                                    <div className="font-medium text-black text-sm">Hermès Constance 24</div>
+                                    <div className="text-xs text-gray-600">$9,200 • 89% match</div>
+                                  </div>
+                                </div>
+                                <div className="flex items-center space-x-3">
+                                  <div className="w-12 h-12 bg-gray-200 border border-gray-300"></div>
+                                  <div>
+                                    <div className="font-medium text-black text-sm">Hermès Lindy 30</div>
+                                    <div className="text-xs text-gray-600">$7,800 • 84% match</div>
+                                  </div>
+                                </div>
+                              </div>
+                            </div>
+                          </div>
+                          <div className="space-y-4">
+                            <div className="bg-green-50 border border-green-200 p-4">
+                              <h4 className="font-medium text-black mb-3">Cross-Sell Opportunities</h4>
+                              <div className="space-y-3">
+                                <div className="flex items-center space-x-3">
+                                  <div className="w-12 h-12 bg-gray-200 border border-gray-300"></div>
+                                  <div>
+                                    <div className="font-medium text-black text-sm">Hermès Twilly</div>
+                                    <div className="text-xs text-gray-600">$210 • Perfect complement</div>
+                                  </div>
+                                </div>
+                                <div className="flex items-center space-x-3">
+                                  <div className="w-12 h-12 bg-gray-200 border border-gray-300"></div>
+                                  <div>
+                                    <div className="font-medium text-black text-sm">Hermès Oran Sandals</div>
+                                    <div className="text-xs text-gray-600">$760 • Style match</div>
+                                  </div>
+                                </div>
+                                <div className="flex items-center space-x-3">
+                                  <div className="w-12 h-12 bg-gray-200 border border-gray-300"></div>
+                                  <div>
+                                    <div className="font-medium text-black text-sm">Hermès Belt</div>
+                                    <div className="text-xs text-gray-600">$1,150 • Brand synergy</div>
+                                  </div>
+                                </div>
+                              </div>
+                            </div>
+                          </div>
+                        </div>
+                        <div className="bg-yellow-50 border border-yellow-200 p-4 mt-6">
+                          <h4 className="font-medium text-black mb-2">AI Insights</h4>
+                          <div className="text-sm text-gray-700">
+                            Based on celebrity outfit analysis and trend data, this bag has a 94% likelihood 
+                            of maintaining strong demand. Recommended for high-value customers with luxury 
+                            preferences. Best selling times: Thursday-Sunday, 2-6 PM.
+                          </div>
                         </div>
                       </div>
                     </div>
