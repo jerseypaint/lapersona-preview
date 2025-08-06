@@ -1104,40 +1104,45 @@ export default function FashionPodcasts() {
                 <div className="lg:col-span-1 space-y-6">
                   {/* Categories */}
                   <Card className="border-2 border-gray-200">
-                    <CardHeader>
-                      <CardTitle className="text-black flex items-center">
+                    <CardHeader className="pb-3">
+                      <CardTitle className="text-black flex items-center text-lg">
                         <Grid className="h-5 w-5 mr-2" />
                         Categories
                       </CardTitle>
                     </CardHeader>
-                    <CardContent className="space-y-2">
+                    <CardContent className="space-y-1 pt-0">
                       {categories.map((category) => {
                         const IconComponent = category.icon;
+                        const isSelected = selectedCategory === category.id;
                         return (
                           <button
                             key={category.id}
                             onClick={() => setSelectedCategory(category.id)}
-                            className={`w-full flex items-center justify-between p-3 rounded-lg transition-colors ${
-                              selectedCategory === category.id
-                                ? 'bg-black text-white'
-                                : 'hover:bg-gray-100 text-black'
+                            className={`w-full flex items-center justify-between p-3 rounded-lg transition-all duration-200 group ${
+                              isSelected
+                                ? 'bg-black text-white border border-black'
+                                : 'text-black border border-transparent hover:bg-gray-50 hover:border-gray-200'
                             }`}
                           >
-                            <div className="flex items-center">
-                              <IconComponent className="h-4 w-4 mr-3" />
-                              <span className="text-sm">{category.label}</span>
+                            <div className="flex items-center flex-1 min-w-0">
+                              <IconComponent className={`h-4 w-4 mr-3 flex-shrink-0 ${
+                                isSelected ? 'text-white' : 'text-gray-600'
+                              }`} />
+                              <span className="text-sm font-medium truncate">{category.label}</span>
                             </div>
-                            <div className="flex flex-col items-end">
-                              <Badge variant="outline" className={`text-xs mb-1 ${
-                                selectedCategory === category.id ? 'border-white text-white' : 'border-black text-black'
+                            <div className="flex flex-col items-end ml-2 flex-shrink-0">
+                              <div className={`text-xs font-bold px-2 py-1 rounded-md mb-1 ${
+                                isSelected 
+                                  ? 'bg-white text-black' 
+                                  : 'bg-gray-100 text-gray-700'
                               }`}>
-                                {category.count.toLocaleString()}
-                              </Badge>
-                              <span className={`text-xs ${
-                                selectedCategory === category.id ? 'text-green-300' : 'text-green-600'
+                                {category.count.toLocaleString()}+
+                              </div>
+                              <div className={`text-xs font-medium ${
+                                isSelected ? 'text-green-300' : 'text-green-600'
                               }`}>
                                 {category.trend}
-                              </span>
+                              </div>
                             </div>
                           </button>
                         );
