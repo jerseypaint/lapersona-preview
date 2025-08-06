@@ -1,6 +1,6 @@
 import { useState } from "react";
 import { Link, useLocation } from "wouter";
-import { Search, Heart, Bell, ShoppingBag, User, Menu, ChevronDown, Crown, LogOut } from "lucide-react";
+import { Search, Heart, Bell, ShoppingBag, User, Menu, ChevronDown, Crown, LogOut, Mail, Lock, Eye, EyeOff, Facebook, Twitter, Instagram, Github, Google, Apple, Shield, CheckCircle, AlertCircle, Smartphone, Key, Settings, UserPlus, LogIn } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Badge } from "@/components/ui/badge";
@@ -21,6 +21,10 @@ interface HeaderProps {
 export default function Header({ onSearch }: HeaderProps) {
   const [searchQuery, setSearchQuery] = useState("");
   const [isMenuOpen, setIsMenuOpen] = useState(false);
+  const [showAuthModal, setShowAuthModal] = useState(false);
+  const [authActiveTab, setAuthActiveTab] = useState('signin');
+  const [showPassword, setShowPassword] = useState(false);
+  const [showConfirmPassword, setShowConfirmPassword] = useState(false);
   const [location] = useLocation();
   // Temporarily disable auth to fix infinite loop
   const user = null;
@@ -216,11 +220,26 @@ export default function Header({ onSearch }: HeaderProps) {
                 </>
               ) : (
                 <div className="flex items-center space-x-2">
-                  <Button variant="outline" size="sm" className="text-white bg-black border-2 border-white font-medium" asChild>
-                    <a href="/api/login">Sign In</a>
+                  <Button 
+                    variant="outline" 
+                    size="sm" 
+                    className="text-white bg-black border-2 border-white font-medium"
+                    onClick={() => {
+                      setAuthActiveTab('signin');
+                      setShowAuthModal(true);
+                    }}
+                  >
+                    Sign In
                   </Button>
-                  <Button size="sm" className="bg-white text-black border border-gray-300" asChild>
-                    <a href="/api/login">Sign Up</a>
+                  <Button 
+                    size="sm" 
+                    className="bg-white text-black border border-gray-300"
+                    onClick={() => {
+                      setAuthActiveTab('signup');
+                      setShowAuthModal(true);
+                    }}
+                  >
+                    Sign Up
                   </Button>
                 </div>
               )}
@@ -409,6 +428,659 @@ export default function Header({ onSearch }: HeaderProps) {
                 ))}
               </div>
             ))}
+          </div>
+        </div>
+      )}
+
+      {/* Authentication Modal */}
+      {showAuthModal && (
+        <div className="fixed inset-0 z-50 bg-black/50 flex items-center justify-center p-4">
+          <div className="bg-white max-w-6xl w-full max-h-[90vh] overflow-y-auto border border-gray-300">
+            <div className="border-b border-gray-200 p-6">
+              <div className="flex items-center justify-between">
+                <div className="flex items-center space-x-4">
+                  <div className="w-12 h-12 bg-black flex items-center justify-center">
+                    <Shield className="w-6 h-6 text-white" />
+                  </div>
+                  <div>
+                    <h2 className="text-2xl font-black tracking-tighter text-black">Secure Authentication</h2>
+                    <p className="text-sm text-gray-600">Access your LAPERSONA fashion platform account</p>
+                  </div>
+                </div>
+                <button 
+                  onClick={() => setShowAuthModal(false)}
+                  className="text-gray-500 p-2"
+                >
+                  ×
+                </button>
+              </div>
+            </div>
+
+            <div className="flex">
+              {/* Navigation Tabs */}
+              <div className="w-64 border-r border-gray-200 bg-gray-50">
+                <div className="p-4 space-y-2">
+                  <button
+                    onClick={() => setAuthActiveTab('signin')}
+                    className={`w-full text-left px-3 py-2 text-sm border border-gray-300 ${
+                      authActiveTab === 'signin' ? 'bg-black text-white' : 'bg-white text-black'
+                    }`}
+                  >
+                    <LogIn className="w-4 h-4 inline mr-2" />
+                    Sign In
+                  </button>
+                  <button
+                    onClick={() => setAuthActiveTab('signup')}
+                    className={`w-full text-left px-3 py-2 text-sm border border-gray-300 ${
+                      authActiveTab === 'signup' ? 'bg-black text-white' : 'bg-white text-black'
+                    }`}
+                  >
+                    <UserPlus className="w-4 h-4 inline mr-2" />
+                    Sign Up
+                  </button>
+                  <button
+                    onClick={() => setAuthActiveTab('social')}
+                    className={`w-full text-left px-3 py-2 text-sm border border-gray-300 ${
+                      authActiveTab === 'social' ? 'bg-black text-white' : 'bg-white text-black'
+                    }`}
+                  >
+                    <User className="w-4 h-4 inline mr-2" />
+                    Social Login
+                  </button>
+                  <button
+                    onClick={() => setAuthActiveTab('security')}
+                    className={`w-full text-left px-3 py-2 text-sm border border-gray-300 ${
+                      authActiveTab === 'security' ? 'bg-black text-white' : 'bg-white text-black'
+                    }`}
+                  >
+                    <Shield className="w-4 h-4 inline mr-2" />
+                    Security Features
+                  </button>
+                  <button
+                    onClick={() => setAuthActiveTab('recovery')}
+                    className={`w-full text-left px-3 py-2 text-sm border border-gray-300 ${
+                      authActiveTab === 'recovery' ? 'bg-black text-white' : 'bg-white text-black'
+                    }`}
+                  >
+                    <Key className="w-4 h-4 inline mr-2" />
+                    Account Recovery
+                  </button>
+                  <button
+                    onClick={() => setAuthActiveTab('settings')}
+                    className={`w-full text-left px-3 py-2 text-sm border border-gray-300 ${
+                      authActiveTab === 'settings' ? 'bg-black text-white' : 'bg-white text-black'
+                    }`}
+                  >
+                    <Settings className="w-4 h-4 inline mr-2" />
+                    Account Settings
+                  </button>
+                </div>
+              </div>
+
+              {/* Main Content */}
+              <div className="flex-1 p-6">
+                {authActiveTab === 'signin' && (
+                  <div className="space-y-6">
+                    <div className="border border-gray-300 p-6">
+                      <h3 className="text-xl font-medium text-black mb-4">Sign In to LAPERSONA</h3>
+                      <p className="text-gray-700 mb-6 leading-relaxed">
+                        Access your personalized fashion dashboard, saved outfits, and exclusive creator features.
+                      </p>
+                      
+                      <form className="space-y-4">
+                        <div>
+                          <label className="block text-sm font-medium text-black mb-2">Email Address</label>
+                          <div className="relative">
+                            <Mail className="absolute left-3 top-1/2 transform -translate-y-1/2 text-gray-400 w-4 h-4" />
+                            <input 
+                              type="email" 
+                              className="w-full pl-10 pr-3 py-2 border border-gray-300 text-black bg-white" 
+                              placeholder="your@email.com"
+                            />
+                          </div>
+                        </div>
+                        
+                        <div>
+                          <label className="block text-sm font-medium text-black mb-2">Password</label>
+                          <div className="relative">
+                            <Lock className="absolute left-3 top-1/2 transform -translate-y-1/2 text-gray-400 w-4 h-4" />
+                            <input 
+                              type={showPassword ? "text" : "password"}
+                              className="w-full pl-10 pr-10 py-2 border border-gray-300 text-black bg-white" 
+                              placeholder="Enter your password"
+                            />
+                            <button
+                              type="button"
+                              onClick={() => setShowPassword(!showPassword)}
+                              className="absolute right-3 top-1/2 transform -translate-y-1/2 text-gray-400"
+                            >
+                              {showPassword ? <EyeOff className="w-4 h-4" /> : <Eye className="w-4 h-4" />}
+                            </button>
+                          </div>
+                        </div>
+
+                        <div className="flex items-center justify-between">
+                          <label className="flex items-center space-x-2">
+                            <input type="checkbox" className="border border-gray-300" />
+                            <span className="text-sm text-black">Remember me</span>
+                          </label>
+                          <button type="button" className="text-sm text-blue-600 border-b border-blue-600">
+                            Forgot password?
+                          </button>
+                        </div>
+
+                        <Button className="w-full bg-black text-white py-3">
+                          <LogIn className="w-4 h-4 mr-2" />
+                          Sign In to Account
+                        </Button>
+                      </form>
+
+                      <div className="mt-6 pt-6 border-t border-gray-200">
+                        <p className="text-center text-sm text-gray-600 mb-4">Quick Sign In Options</p>
+                        <div className="grid grid-cols-2 gap-3">
+                          <Button className="bg-blue-600 text-white">
+                            <Facebook className="w-4 h-4 mr-2" />
+                            Facebook
+                          </Button>
+                          <Button className="bg-red-600 text-white">
+                            <Google className="w-4 h-4 mr-2" />
+                            Google
+                          </Button>
+                        </div>
+                      </div>
+                    </div>
+                  </div>
+                )}
+
+                {authActiveTab === 'signup' && (
+                  <div className="space-y-6">
+                    <div className="border border-gray-300 p-6">
+                      <h3 className="text-xl font-medium text-black mb-4">Create Your LAPERSONA Account</h3>
+                      <p className="text-gray-700 mb-6 leading-relaxed">
+                        Join the premier fashion platform and unlock exclusive creator tools, AI styling, and personalized recommendations.
+                      </p>
+                      
+                      <form className="space-y-4">
+                        <div className="grid grid-cols-2 gap-4">
+                          <div>
+                            <label className="block text-sm font-medium text-black mb-2">First Name</label>
+                            <input 
+                              type="text" 
+                              className="w-full px-3 py-2 border border-gray-300 text-black bg-white" 
+                              placeholder="First name"
+                            />
+                          </div>
+                          <div>
+                            <label className="block text-sm font-medium text-black mb-2">Last Name</label>
+                            <input 
+                              type="text" 
+                              className="w-full px-3 py-2 border border-gray-300 text-black bg-white" 
+                              placeholder="Last name"
+                            />
+                          </div>
+                        </div>
+                        
+                        <div>
+                          <label className="block text-sm font-medium text-black mb-2">Email Address</label>
+                          <div className="relative">
+                            <Mail className="absolute left-3 top-1/2 transform -translate-y-1/2 text-gray-400 w-4 h-4" />
+                            <input 
+                              type="email" 
+                              className="w-full pl-10 pr-3 py-2 border border-gray-300 text-black bg-white" 
+                              placeholder="your@email.com"
+                            />
+                          </div>
+                        </div>
+                        
+                        <div>
+                          <label className="block text-sm font-medium text-black mb-2">Password</label>
+                          <div className="relative">
+                            <Lock className="absolute left-3 top-1/2 transform -translate-y-1/2 text-gray-400 w-4 h-4" />
+                            <input 
+                              type={showPassword ? "text" : "password"}
+                              className="w-full pl-10 pr-10 py-2 border border-gray-300 text-black bg-white" 
+                              placeholder="Create a strong password"
+                            />
+                            <button
+                              type="button"
+                              onClick={() => setShowPassword(!showPassword)}
+                              className="absolute right-3 top-1/2 transform -translate-y-1/2 text-gray-400"
+                            >
+                              {showPassword ? <EyeOff className="w-4 h-4" /> : <Eye className="w-4 h-4" />}
+                            </button>
+                          </div>
+                        </div>
+
+                        <div>
+                          <label className="block text-sm font-medium text-black mb-2">Confirm Password</label>
+                          <div className="relative">
+                            <Lock className="absolute left-3 top-1/2 transform -translate-y-1/2 text-gray-400 w-4 h-4" />
+                            <input 
+                              type={showConfirmPassword ? "text" : "password"}
+                              className="w-full pl-10 pr-10 py-2 border border-gray-300 text-black bg-white" 
+                              placeholder="Confirm your password"
+                            />
+                            <button
+                              type="button"
+                              onClick={() => setShowConfirmPassword(!showConfirmPassword)}
+                              className="absolute right-3 top-1/2 transform -translate-y-1/2 text-gray-400"
+                            >
+                              {showConfirmPassword ? <EyeOff className="w-4 h-4" /> : <Eye className="w-4 h-4" />}
+                            </button>
+                          </div>
+                        </div>
+
+                        <div>
+                          <label className="block text-sm font-medium text-black mb-2">Account Type</label>
+                          <div className="grid grid-cols-3 gap-3">
+                            <label className="flex items-center space-x-2 p-3 border border-gray-300 cursor-pointer">
+                              <input type="radio" name="accountType" value="personal" className="border border-gray-300" defaultChecked />
+                              <span className="text-sm text-black">Personal</span>
+                            </label>
+                            <label className="flex items-center space-x-2 p-3 border border-gray-300 cursor-pointer">
+                              <input type="radio" name="accountType" value="creator" className="border border-gray-300" />
+                              <span className="text-sm text-black">Creator</span>
+                            </label>
+                            <label className="flex items-center space-x-2 p-3 border border-gray-300 cursor-pointer">
+                              <input type="radio" name="accountType" value="brand" className="border border-gray-300" />
+                              <span className="text-sm text-black">Brand</span>
+                            </label>
+                          </div>
+                        </div>
+
+                        <div className="border border-gray-200 p-4">
+                          <h4 className="font-medium text-black mb-3">Account Benefits</h4>
+                          <div className="space-y-2">
+                            <div className="flex items-center space-x-2">
+                              <CheckCircle className="w-4 h-4 text-green-600" />
+                              <span className="text-sm text-black">AI-powered personal styling assistant</span>
+                            </div>
+                            <div className="flex items-center space-x-2">
+                              <CheckCircle className="w-4 h-4 text-green-600" />
+                              <span className="text-sm text-black">Celebrity outfit scanner and matching</span>
+                            </div>
+                            <div className="flex items-center space-x-2">
+                              <CheckCircle className="w-4 h-4 text-green-600" />
+                              <span className="text-sm text-black">Personalized fashion recommendations</span>
+                            </div>
+                            <div className="flex items-center space-x-2">
+                              <CheckCircle className="w-4 h-4 text-green-600" />
+                              <span className="text-sm text-black">Creator monetization tools</span>
+                            </div>
+                          </div>
+                        </div>
+
+                        <div className="space-y-3">
+                          <label className="flex items-center space-x-2">
+                            <input type="checkbox" className="border border-gray-300" />
+                            <span className="text-sm text-black">I agree to the Terms of Service and Privacy Policy</span>
+                          </label>
+                          <label className="flex items-center space-x-2">
+                            <input type="checkbox" className="border border-gray-300" />
+                            <span className="text-sm text-black">Subscribe to fashion updates and trend alerts</span>
+                          </label>
+                        </div>
+
+                        <Button className="w-full bg-black text-white py-3">
+                          <UserPlus className="w-4 h-4 mr-2" />
+                          Create Account
+                        </Button>
+                      </form>
+                    </div>
+                  </div>
+                )}
+
+                {authActiveTab === 'social' && (
+                  <div className="space-y-6">
+                    <div className="border border-gray-300 p-6">
+                      <h3 className="text-xl font-medium text-black mb-4">Social Login Options</h3>
+                      <p className="text-gray-700 mb-6 leading-relaxed">
+                        Connect with your existing social accounts for quick and secure access to LAPERSONA.
+                      </p>
+                      
+                      <div className="space-y-4">
+                        <Button className="w-full bg-blue-600 text-white py-3 justify-start">
+                          <Facebook className="w-5 h-5 mr-3" />
+                          Continue with Facebook
+                        </Button>
+                        <Button className="w-full bg-red-600 text-white py-3 justify-start">
+                          <Google className="w-5 h-5 mr-3" />
+                          Continue with Google
+                        </Button>
+                        <Button className="w-full bg-gray-800 text-white py-3 justify-start">
+                          <Apple className="w-5 h-5 mr-3" />
+                          Continue with Apple
+                        </Button>
+                        <Button className="w-full bg-gray-900 text-white py-3 justify-start">
+                          <Github className="w-5 h-5 mr-3" />
+                          Continue with GitHub
+                        </Button>
+                        <Button className="w-full bg-sky-500 text-white py-3 justify-start">
+                          <Twitter className="w-5 h-5 mr-3" />
+                          Continue with Twitter
+                        </Button>
+                        <Button className="w-full bg-pink-600 text-white py-3 justify-start">
+                          <Instagram className="w-5 h-5 mr-3" />
+                          Continue with Instagram
+                        </Button>
+                      </div>
+
+                      <div className="mt-6 pt-6 border-t border-gray-200">
+                        <h4 className="font-medium text-black mb-3">Why Choose Social Login?</h4>
+                        <div className="space-y-2">
+                          <div className="flex items-center space-x-2">
+                            <CheckCircle className="w-4 h-4 text-green-600" />
+                            <span className="text-sm text-black">Faster account setup and login</span>
+                          </div>
+                          <div className="flex items-center space-x-2">
+                            <CheckCircle className="w-4 h-4 text-green-600" />
+                            <span className="text-sm text-black">No need to remember passwords</span>
+                          </div>
+                          <div className="flex items-center space-x-2">
+                            <CheckCircle className="w-4 h-4 text-green-600" />
+                            <span className="text-sm text-black">Enhanced security with OAuth</span>
+                          </div>
+                          <div className="flex items-center space-x-2">
+                            <CheckCircle className="w-4 h-4 text-green-600" />
+                            <span className="text-sm text-black">Connect with fashion friends</span>
+                          </div>
+                        </div>
+                      </div>
+                    </div>
+                  </div>
+                )}
+
+                {authActiveTab === 'security' && (
+                  <div className="space-y-6">
+                    <div className="border border-gray-300 p-6">
+                      <h3 className="text-xl font-medium text-black mb-4">Advanced Security Features</h3>
+                      <p className="text-gray-700 mb-6 leading-relaxed">
+                        LAPERSONA employs industry-leading security measures to protect your account and personal information.
+                      </p>
+                      
+                      <div className="space-y-6">
+                        <div className="border border-gray-200 p-4">
+                          <h4 className="font-medium text-black mb-3">Two-Factor Authentication (2FA)</h4>
+                          <div className="space-y-3">
+                            <div className="flex items-center justify-between p-3 bg-gray-50 border border-gray-200">
+                              <div className="flex items-center space-x-3">
+                                <Smartphone className="w-5 h-5 text-blue-600" />
+                                <div>
+                                  <h5 className="font-medium text-black">SMS Authentication</h5>
+                                  <p className="text-sm text-gray-600">Receive codes via text message</p>
+                                </div>
+                              </div>
+                              <Button className="bg-blue-600 text-white px-4 py-2 text-sm">
+                                Enable SMS
+                              </Button>
+                            </div>
+                            <div className="flex items-center justify-between p-3 bg-gray-50 border border-gray-200">
+                              <div className="flex items-center space-x-3">
+                                <Key className="w-5 h-5 text-green-600" />
+                                <div>
+                                  <h5 className="font-medium text-black">Authenticator App</h5>
+                                  <p className="text-sm text-gray-600">Use Google Authenticator or similar</p>
+                                </div>
+                              </div>
+                              <Button className="bg-green-600 text-white px-4 py-2 text-sm">
+                                Setup App
+                              </Button>
+                            </div>
+                          </div>
+                        </div>
+
+                        <div className="border border-gray-200 p-4">
+                          <h4 className="font-medium text-black mb-3">Security Monitoring</h4>
+                          <div className="space-y-3">
+                            <div className="flex items-center justify-between p-3 bg-gray-50 border border-gray-200">
+                              <span className="text-black">Login notifications</span>
+                              <span className="text-green-600 font-medium">Enabled</span>
+                            </div>
+                            <div className="flex items-center justify-between p-3 bg-gray-50 border border-gray-200">
+                              <span className="text-black">Suspicious activity alerts</span>
+                              <span className="text-green-600 font-medium">Enabled</span>
+                            </div>
+                            <div className="flex items-center justify-between p-3 bg-gray-50 border border-gray-200">
+                              <span className="text-black">Device management</span>
+                              <span className="text-green-600 font-medium">Active</span>
+                            </div>
+                          </div>
+                        </div>
+
+                        <div className="border border-gray-200 p-4">
+                          <h4 className="font-medium text-black mb-3">Data Protection</h4>
+                          <div className="space-y-2">
+                            <div className="flex items-center space-x-2">
+                              <CheckCircle className="w-4 h-4 text-green-600" />
+                              <span className="text-sm text-black">256-bit SSL encryption</span>
+                            </div>
+                            <div className="flex items-center space-x-2">
+                              <CheckCircle className="w-4 h-4 text-green-600" />
+                              <span className="text-sm text-black">GDPR compliant data handling</span>
+                            </div>
+                            <div className="flex items-center space-x-2">
+                              <CheckCircle className="w-4 h-4 text-green-600" />
+                              <span className="text-sm text-black">Regular security audits</span>
+                            </div>
+                            <div className="flex items-center space-x-2">
+                              <CheckCircle className="w-4 h-4 text-green-600" />
+                              <span className="text-sm text-black">Zero-knowledge architecture</span>
+                            </div>
+                          </div>
+                        </div>
+                      </div>
+                    </div>
+                  </div>
+                )}
+
+                {authActiveTab === 'recovery' && (
+                  <div className="space-y-6">
+                    <div className="border border-gray-300 p-6">
+                      <h3 className="text-xl font-medium text-black mb-4">Account Recovery Options</h3>
+                      <p className="text-gray-700 mb-6 leading-relaxed">
+                        Multiple recovery methods ensure you never lose access to your LAPERSONA account and fashion data.
+                      </p>
+                      
+                      <div className="space-y-6">
+                        <div className="border border-gray-200 p-4">
+                          <h4 className="font-medium text-black mb-3">Password Recovery</h4>
+                          <form className="space-y-4">
+                            <div>
+                              <label className="block text-sm font-medium text-black mb-2">Enter your email address</label>
+                              <div className="relative">
+                                <Mail className="absolute left-3 top-1/2 transform -translate-y-1/2 text-gray-400 w-4 h-4" />
+                                <input 
+                                  type="email" 
+                                  className="w-full pl-10 pr-3 py-2 border border-gray-300 text-black bg-white" 
+                                  placeholder="your@email.com"
+                                />
+                              </div>
+                            </div>
+                            <Button className="bg-blue-600 text-white px-6 py-2">
+                              Send Recovery Email
+                            </Button>
+                          </form>
+                        </div>
+
+                        <div className="border border-gray-200 p-4">
+                          <h4 className="font-medium text-black mb-3">Security Questions</h4>
+                          <div className="space-y-3">
+                            <div>
+                              <label className="block text-sm text-black mb-1">What was your first fashion brand purchase?</label>
+                              <input type="text" className="w-full px-3 py-2 border border-gray-300 text-black bg-white" placeholder="Enter your answer" />
+                            </div>
+                            <div>
+                              <label className="block text-sm text-black mb-1">What's your favorite fashion designer?</label>
+                              <input type="text" className="w-full px-3 py-2 border border-gray-300 text-black bg-white" placeholder="Enter your answer" />
+                            </div>
+                            <Button className="bg-green-600 text-white px-6 py-2">
+                              Verify Answers
+                            </Button>
+                          </div>
+                        </div>
+
+                        <div className="border border-gray-200 p-4">
+                          <h4 className="font-medium text-black mb-3">Backup Codes</h4>
+                          <p className="text-sm text-gray-600 mb-3">
+                            Use these one-time backup codes if you lose access to your 2FA device.
+                          </p>
+                          <div className="grid grid-cols-2 gap-2 font-mono text-sm bg-gray-50 p-4 border border-gray-200">
+                            <span className="text-black">1A2B-3C4D-5E6F</span>
+                            <span className="text-black">7G8H-9I0J-1K2L</span>
+                            <span className="text-black">3M4N-5O6P-7Q8R</span>
+                            <span className="text-black">9S0T-1U2V-3W4X</span>
+                          </div>
+                          <Button className="bg-gray-600 text-white px-6 py-2 mt-3">
+                            Generate New Codes
+                          </Button>
+                        </div>
+
+                        <div className="border border-gray-200 p-4">
+                          <h4 className="font-medium text-black mb-3">Account Recovery Tips</h4>
+                          <div className="space-y-2">
+                            <div className="flex items-center space-x-2">
+                              <AlertCircle className="w-4 h-4 text-orange-600" />
+                              <span className="text-sm text-black">Keep your recovery email updated</span>
+                            </div>
+                            <div className="flex items-center space-x-2">
+                              <AlertCircle className="w-4 h-4 text-orange-600" />
+                              <span className="text-sm text-black">Store backup codes securely</span>
+                            </div>
+                            <div className="flex items-center space-x-2">
+                              <AlertCircle className="w-4 h-4 text-orange-600" />
+                              <span className="text-sm text-black">Enable multiple 2FA methods</span>
+                            </div>
+                          </div>
+                        </div>
+                      </div>
+                    </div>
+                  </div>
+                )}
+
+                {authActiveTab === 'settings' && (
+                  <div className="space-y-6">
+                    <div className="border border-gray-300 p-6">
+                      <h3 className="text-xl font-medium text-black mb-4">Account Settings & Preferences</h3>
+                      <p className="text-gray-700 mb-6 leading-relaxed">
+                        Customize your LAPERSONA experience with personalized settings and privacy controls.
+                      </p>
+                      
+                      <div className="space-y-6">
+                        <div className="border border-gray-200 p-4">
+                          <h4 className="font-medium text-black mb-3">Personal Information</h4>
+                          <form className="space-y-4">
+                            <div className="grid grid-cols-2 gap-4">
+                              <div>
+                                <label className="block text-sm font-medium text-black mb-2">Display Name</label>
+                                <input 
+                                  type="text" 
+                                  className="w-full px-3 py-2 border border-gray-300 text-black bg-white" 
+                                  placeholder="Your display name"
+                                />
+                              </div>
+                              <div>
+                                <label className="block text-sm font-medium text-black mb-2">Fashion Style</label>
+                                <select className="w-full px-3 py-2 border border-gray-300 text-black bg-white">
+                                  <option>Casual</option>
+                                  <option>Business</option>
+                                  <option>Streetwear</option>
+                                  <option>Luxury</option>
+                                  <option>Bohemian</option>
+                                  <option>Minimalist</option>
+                                </select>
+                              </div>
+                            </div>
+                            <div>
+                              <label className="block text-sm font-medium text-black mb-2">Bio</label>
+                              <textarea 
+                                rows={3} 
+                                className="w-full px-3 py-2 border border-gray-300 text-black bg-white" 
+                                placeholder="Tell us about your fashion journey..."
+                              ></textarea>
+                            </div>
+                          </form>
+                        </div>
+
+                        <div className="border border-gray-200 p-4">
+                          <h4 className="font-medium text-black mb-3">Privacy Settings</h4>
+                          <div className="space-y-3">
+                            <div className="flex items-center justify-between">
+                              <span className="text-black">Profile visibility</span>
+                              <select className="px-3 py-1 border border-gray-300 text-black bg-white text-sm">
+                                <option>Public</option>
+                                <option>Friends Only</option>
+                                <option>Private</option>
+                              </select>
+                            </div>
+                            <div className="flex items-center justify-between">
+                              <span className="text-black">Show outfit history</span>
+                              <input type="checkbox" className="border border-gray-300" defaultChecked />
+                            </div>
+                            <div className="flex items-center justify-between">
+                              <span className="text-black">Allow outfit recommendations</span>
+                              <input type="checkbox" className="border border-gray-300" defaultChecked />
+                            </div>
+                            <div className="flex items-center justify-between">
+                              <span className="text-black">Share analytics data</span>
+                              <input type="checkbox" className="border border-gray-300" />
+                            </div>
+                          </div>
+                        </div>
+
+                        <div className="border border-gray-200 p-4">
+                          <h4 className="font-medium text-black mb-3">Notification Preferences</h4>
+                          <div className="space-y-3">
+                            <div className="flex items-center justify-between">
+                              <span className="text-black">New outfit alerts</span>
+                              <input type="checkbox" className="border border-gray-300" defaultChecked />
+                            </div>
+                            <div className="flex items-center justify-between">
+                              <span className="text-black">Trend notifications</span>
+                              <input type="checkbox" className="border border-gray-300" defaultChecked />
+                            </div>
+                            <div className="flex items-center justify-between">
+                              <span className="text-black">Creator updates</span>
+                              <input type="checkbox" className="border border-gray-300" />
+                            </div>
+                            <div className="flex items-center justify-between">
+                              <span className="text-black">Marketing emails</span>
+                              <input type="checkbox" className="border border-gray-300" />
+                            </div>
+                          </div>
+                        </div>
+
+                        <div className="border border-gray-200 p-4">
+                          <h4 className="font-medium text-black mb-3">AI Preferences</h4>
+                          <div className="space-y-3">
+                            <div className="flex items-center justify-between">
+                              <span className="text-black">Personalized recommendations</span>
+                              <input type="checkbox" className="border border-gray-300" defaultChecked />
+                            </div>
+                            <div className="flex items-center justify-between">
+                              <span className="text-black">Style analysis</span>
+                              <input type="checkbox" className="border border-gray-300" defaultChecked />
+                            </div>
+                            <div className="flex items-center justify-between">
+                              <span className="text-black">Trend predictions</span>
+                              <input type="checkbox" className="border border-gray-300" defaultChecked />
+                            </div>
+                          </div>
+                        </div>
+
+                        <div className="flex space-x-3">
+                          <Button className="bg-black text-white px-6 py-3">
+                            Save Settings
+                          </Button>
+                          <Button className="bg-white text-black border border-gray-300 px-6 py-3">
+                            Reset to Defaults
+                          </Button>
+                        </div>
+                      </div>
+                    </div>
+                  </div>
+                )}
+              </div>
+            </div>
           </div>
         </div>
       )}
