@@ -26,7 +26,7 @@ import {
   Database, Server, Cloud, Wifi, Signal, Battery, BluetoothIcon,
   Layers, Grid, List, Hash, AtSign, UserPlus, UserMinus, UserCheck,
   BellOff, LockIcon, Unlock, Key, ShieldCheck, AlertTriangle,
-  Info, HelpCircle, BookOpen, FileText,
+  Info, HelpCircle, BookOpen, FileText, Send,
   Image, FileImage, Film, FileVideo, Folder, File, Save, Printer
 } from 'lucide-react';
 
@@ -223,6 +223,10 @@ export default function CelebrityAuctions() {
   const [recentSales, setRecentSales] = useState(89);
   const [enableNotifications, setEnableNotifications] = useState(false);
   const [autobidEnabled, setAutobidEnabled] = useState(false);
+  const [showLiveAuctionModal, setShowLiveAuctionModal] = useState(false);
+  const [selectedLiveAuction, setSelectedLiveAuction] = useState<any>(null);
+  const [liveChatMessage, setLiveChatMessage] = useState('');
+  const [liveBidAmount, setLiveBidAmount] = useState('');
   
   const { toast } = useToast();
 
@@ -1410,7 +1414,14 @@ export default function CelebrityAuctions() {
                             </div>
                           </div>
                           <p className="text-black font-medium mb-3">{auction.title}</p>
-                          <Button size="lg" className="w-full bg-black text-white py-3">
+                          <Button 
+                            size="lg" 
+                            className="w-full bg-black text-white py-3"
+                            onClick={() => {
+                              setSelectedLiveAuction(auction);
+                              setShowLiveAuctionModal(true);
+                            }}
+                          >
                             <Play className="h-4 w-4 mr-2" />
                             Join Live Auction
                           </Button>
@@ -1763,6 +1774,382 @@ export default function CelebrityAuctions() {
                         </div>
                       </CardContent>
                     </Card>
+                  </div>
+                </div>
+              </DialogContent>
+            </Dialog>
+
+            {/* Comprehensive Live Auction Modal */}
+            <Dialog open={showLiveAuctionModal} onOpenChange={setShowLiveAuctionModal}>
+              <DialogContent className="max-w-7xl bg-white border-2 border-black">
+                <DialogHeader>
+                  <DialogTitle className="text-2xl font-bold text-black flex items-center">
+                    <Radio className="h-6 w-6 mr-3 text-red-500" />
+                    Live Auction Room - {selectedLiveAuction?.title}
+                    <div className="flex items-center ml-auto space-x-2">
+                      <div className="w-3 h-3 bg-red-500 rounded-full animate-pulse"></div>
+                      <span className="text-red-600 font-medium">LIVE</span>
+                      <span className="text-gray-600">{selectedLiveAuction?.viewers?.toLocaleString()} viewers</span>
+                    </div>
+                  </DialogTitle>
+                </DialogHeader>
+                
+                <div className="grid grid-cols-4 gap-6 h-[600px]">
+                  {/* Main Video Stream */}
+                  <div className="col-span-2 space-y-4">
+                    <div className="aspect-video bg-black rounded-lg flex items-center justify-center relative">
+                      {/* Live Stream Video Player */}
+                      <div className="absolute top-4 left-4 flex items-center space-x-3">
+                        <div className="flex items-center space-x-2 bg-red-600 px-3 py-1 rounded-full">
+                          <div className="w-2 h-2 bg-white rounded-full animate-pulse"></div>
+                          <span className="text-white text-sm font-bold">LIVE</span>
+                        </div>
+                        <div className="bg-black bg-opacity-60 px-3 py-1 rounded-full text-white text-sm">
+                          {selectedLiveAuction?.viewers?.toLocaleString()} watching
+                        </div>
+                      </div>
+                      
+                      <div className="text-center text-white">
+                        <Play className="h-16 w-16 mx-auto mb-3 opacity-80" />
+                        <p className="text-lg font-bold">{selectedLiveAuction?.host?.name || 'Auction Host'}</p>
+                        <p className="text-gray-300">Live from Beverly Hills Auction House</p>
+                      </div>
+
+                      {/* Stream Controls */}
+                      <div className="absolute bottom-4 right-4 flex space-x-2">
+                        <Button size="sm" variant="outline" className="border-white text-white bg-black bg-opacity-40">
+                          <Volume2 className="h-4 w-4" />
+                        </Button>
+                        <Button size="sm" variant="outline" className="border-white text-white bg-black bg-opacity-40">
+                          <Settings className="h-4 w-4" />
+                        </Button>
+                        <Button size="sm" variant="outline" className="border-white text-white bg-black bg-opacity-40">
+                          <Maximize2 className="h-4 w-4" />
+                        </Button>
+                      </div>
+                    </div>
+
+                    {/* Current Item on Auction */}
+                    <Card className="border-2 border-black">
+                      <CardHeader className="pb-2">
+                        <CardTitle className="text-black flex items-center justify-between">
+                          <span>Now Auctioning</span>
+                          <Badge className="bg-green-100 text-green-800">Lot #47</Badge>
+                        </CardTitle>
+                      </CardHeader>
+                      <CardContent>
+                        <div className="flex items-center space-x-4">
+                          <img 
+                            src="https://images.unsplash.com/photo-1566479179817-c75d2e8b8b7c?w=100&h=100&fit=crop" 
+                            alt="" 
+                            className="w-20 h-20 object-cover rounded border-2 border-black" 
+                          />
+                          <div className="flex-1">
+                            <h3 className="text-lg font-bold text-black">Versace Met Gala Gown 2023</h3>
+                            <p className="text-gray-600">Worn by Bella Hadid at Met Gala</p>
+                            <p className="text-sm text-gray-500">Authenticated by Versace • Size 2 • Excellent Condition</p>
+                          </div>
+                          <div className="text-right">
+                            <p className="text-2xl font-bold text-green-600">$45,250</p>
+                            <p className="text-sm text-gray-600">Current Bid</p>
+                            <p className="text-sm text-red-600 font-medium">Ending in 02:47</p>
+                          </div>
+                        </div>
+                      </CardContent>
+                    </Card>
+
+                    {/* Live Bidding Panel */}
+                    <Card className="border-2 border-black">
+                      <CardHeader className="pb-2">
+                        <CardTitle className="text-black">Place Your Bid</CardTitle>
+                      </CardHeader>
+                      <CardContent>
+                        <div className="flex space-x-4 mb-4">
+                          <div className="flex-1">
+                            <Input 
+                              type="number" 
+                              value={liveBidAmount} 
+                              onChange={(e) => setLiveBidAmount(e.target.value)}
+                              placeholder="Minimum: $46,000"
+                              className="border-2 border-black h-12 text-lg"
+                            />
+                          </div>
+                          <Button 
+                            className="bg-black text-white px-8 h-12 text-lg"
+                            onClick={() => {
+                              if (liveBidAmount) {
+                                toast({
+                                  title: "Bid Placed!",
+                                  description: `Your bid of $${parseInt(liveBidAmount).toLocaleString()} has been placed.`,
+                                });
+                                setLiveBidAmount('');
+                              }
+                            }}
+                          >
+                            <Gavel className="h-5 w-5 mr-2" />
+                            Place Bid
+                          </Button>
+                        </div>
+                        
+                        {/* Quick Bid Buttons */}
+                        <div className="grid grid-cols-3 gap-2">
+                          <Button 
+                            variant="outline" 
+                            className="border-black text-black"
+                            onClick={() => setLiveBidAmount('46000')}
+                          >
+                            $46,000
+                          </Button>
+                          <Button 
+                            variant="outline" 
+                            className="border-black text-black"
+                            onClick={() => setLiveBidAmount('50000')}
+                          >
+                            $50,000
+                          </Button>
+                          <Button 
+                            variant="outline" 
+                            className="border-black text-black"
+                            onClick={() => setLiveBidAmount('55000')}
+                          >
+                            $55,000
+                          </Button>
+                        </div>
+                      </CardContent>
+                    </Card>
+                  </div>
+
+                  {/* Auction Details Panel */}
+                  <div className="space-y-4">
+                    {/* Auction Information */}
+                    <Card className="border-2 border-black">
+                      <CardHeader className="pb-2">
+                        <CardTitle className="text-black text-lg">Auction Details</CardTitle>
+                      </CardHeader>
+                      <CardContent className="space-y-3">
+                        <div className="flex justify-between">
+                          <span className="text-gray-600">Starting Bid:</span>
+                          <span className="font-medium text-black">$25,000</span>
+                        </div>
+                        <div className="flex justify-between">
+                          <span className="text-gray-600">Reserve Price:</span>
+                          <span className="font-medium text-black">Met</span>
+                        </div>
+                        <div className="flex justify-between">
+                          <span className="text-gray-600">Estimate:</span>
+                          <span className="font-medium text-black">$40K - $60K</span>
+                        </div>
+                        <div className="flex justify-between">
+                          <span className="text-gray-600">Bidding Increment:</span>
+                          <span className="font-medium text-black">$1,000</span>
+                        </div>
+                        <div className="flex justify-between">
+                          <span className="text-gray-600">Total Bids:</span>
+                          <span className="font-medium text-black">23</span>
+                        </div>
+                        <div className="flex justify-between">
+                          <span className="text-gray-600">Time Remaining:</span>
+                          <span className="font-medium text-red-600">02:47</span>
+                        </div>
+                      </CardContent>
+                    </Card>
+
+                    {/* Condition Report */}
+                    <Card className="border-2 border-black">
+                      <CardHeader className="pb-2">
+                        <CardTitle className="text-black text-lg">Condition Report</CardTitle>
+                      </CardHeader>
+                      <CardContent>
+                        <div className="space-y-2">
+                          <div className="flex items-center space-x-2">
+                            <div className="w-3 h-3 bg-green-500 rounded-full"></div>
+                            <span className="text-sm text-black">Excellent Overall Condition</span>
+                          </div>
+                          <div className="flex items-center space-x-2">
+                            <div className="w-3 h-3 bg-green-500 rounded-full"></div>
+                            <span className="text-sm text-black">No visible wear or damage</span>
+                          </div>
+                          <div className="flex items-center space-x-2">
+                            <div className="w-3 h-3 bg-yellow-500 rounded-full"></div>
+                            <span className="text-sm text-black">Minor alteration (tailored)</span>
+                          </div>
+                          <div className="flex items-center space-x-2">
+                            <div className="w-3 h-3 bg-green-500 rounded-full"></div>
+                            <span className="text-sm text-black">All original accessories included</span>
+                          </div>
+                        </div>
+                        <Button variant="outline" className="w-full mt-3 border-black text-black">
+                          <FileText className="h-4 w-4 mr-2" />
+                          View Full Report
+                        </Button>
+                      </CardContent>
+                    </Card>
+
+                    {/* Bidding History */}
+                    <Card className="border-2 border-black">
+                      <CardHeader className="pb-2">
+                        <CardTitle className="text-black text-lg">Live Bidding Activity</CardTitle>
+                      </CardHeader>
+                      <CardContent>
+                        <div className="space-y-2 max-h-32 overflow-y-auto">
+                          {[
+                            { bidder: 'FashionCollector47', amount: '$45,250', time: '2 seconds ago' },
+                            { bidder: 'Anonymous Bidder', amount: '$44,250', time: '15 seconds ago' },
+                            { bidder: 'VintageVogue', amount: '$43,250', time: '32 seconds ago' },
+                            { bidder: 'CoutureFan', amount: '$42,250', time: '1 minute ago' },
+                            { bidder: 'Anonymous Bidder', amount: '$41,250', time: '1 minute ago' }
+                          ].map((bid, index) => (
+                            <div key={index} className="flex justify-between items-center text-sm">
+                              <span className="text-black truncate">{bid.bidder}</span>
+                              <div className="text-right">
+                                <div className="font-medium text-black">{bid.amount}</div>
+                                <div className="text-gray-500 text-xs">{bid.time}</div>
+                              </div>
+                            </div>
+                          ))}
+                        </div>
+                      </CardContent>
+                    </Card>
+                  </div>
+
+                  {/* Live Chat & Community */}
+                  <div className="space-y-4">
+                    {/* Live Chat */}
+                    <Card className="border-2 border-black">
+                      <CardHeader className="pb-2">
+                        <CardTitle className="text-black text-lg flex items-center">
+                          <MessageCircle className="h-4 w-4 mr-2" />
+                          Live Chat
+                          <Badge variant="outline" className="ml-auto border-black text-black">
+                            847 active
+                          </Badge>
+                        </CardTitle>
+                      </CardHeader>
+                      <CardContent>
+                        <div className="space-y-2 text-sm max-h-40 overflow-y-auto mb-3">
+                          <div className="text-black"><span className="font-medium text-blue-600">FashionExpert:</span> This piece is iconic!</div>
+                          <div className="text-black"><span className="font-medium text-purple-600">VersaceLover:</span> Bella looked stunning in this</div>
+                          <div className="text-black"><span className="font-medium text-green-600">BidderPro:</span> Price going up fast! 📈</div>
+                          <div className="text-black"><span className="font-medium text-orange-600">MetGalaFan:</span> Historical piece</div>
+                          <div className="text-black"><span className="font-medium text-pink-600">CoutureCrazy:</span> Worth every penny</div>
+                          <div className="text-black"><span className="font-medium text-red-600">AuctionKing:</span> Competition is fierce!</div>
+                        </div>
+                        <div className="flex space-x-2">
+                          <Input 
+                            placeholder="Type a message..."
+                            value={liveChatMessage}
+                            onChange={(e) => setLiveChatMessage(e.target.value)}
+                            className="text-sm border-black"
+                            onKeyPress={(e) => {
+                              if (e.key === 'Enter' && liveChatMessage.trim()) {
+                                toast({
+                                  title: "Message Sent",
+                                  description: "Your message has been posted to the live chat.",
+                                });
+                                setLiveChatMessage('');
+                              }
+                            }}
+                          />
+                          <Button 
+                            size="sm" 
+                            className="bg-black text-white"
+                            onClick={() => {
+                              if (liveChatMessage.trim()) {
+                                toast({
+                                  title: "Message Sent",
+                                  description: "Your message has been posted to the live chat.",
+                                });
+                                setLiveChatMessage('');
+                              }
+                            }}
+                          >
+                            <Send className="h-4 w-4" />
+                          </Button>
+                        </div>
+                      </CardContent>
+                    </Card>
+
+                    {/* Active Bidders */}
+                    <Card className="border-2 border-black">
+                      <CardHeader className="pb-2">
+                        <CardTitle className="text-black text-lg">Active Bidders</CardTitle>
+                      </CardHeader>
+                      <CardContent>
+                        <div className="space-y-2">
+                          {[
+                            { name: 'FashionCollector47', status: 'Leading', badge: 'VIP' },
+                            { name: 'Anonymous Bidder', status: 'Active', badge: 'Premium' },
+                            { name: 'VintageVogue', status: 'Watching', badge: 'Regular' },
+                            { name: 'CoutureFan', status: 'Active', badge: 'VIP' }
+                          ].map((bidder, index) => (
+                            <div key={index} className="flex items-center justify-between text-sm">
+                              <div className="flex items-center space-x-2">
+                                <div className="w-6 h-6 bg-gray-300 rounded-full flex items-center justify-center">
+                                  <span className="text-xs font-bold text-black">
+                                    {bidder.name.charAt(0)}
+                                  </span>
+                                </div>
+                                <span className="text-black truncate">{bidder.name}</span>
+                              </div>
+                              <div className="flex items-center space-x-1">
+                                <Badge className={`text-xs ${
+                                  bidder.status === 'Leading' ? 'bg-green-100 text-green-800' :
+                                  bidder.status === 'Active' ? 'bg-blue-100 text-blue-800' :
+                                  'bg-gray-100 text-gray-800'
+                                }`}>
+                                  {bidder.status}
+                                </Badge>
+                              </div>
+                            </div>
+                          ))}
+                        </div>
+                      </CardContent>
+                    </Card>
+
+                    {/* Quick Actions */}
+                    <Card className="border-2 border-black">
+                      <CardHeader className="pb-2">
+                        <CardTitle className="text-black text-lg">Quick Actions</CardTitle>
+                      </CardHeader>
+                      <CardContent className="space-y-2">
+                        <Button variant="outline" className="w-full border-black text-black justify-start">
+                          <Heart className="h-4 w-4 mr-2" />
+                          Add to Watchlist
+                        </Button>
+                        <Button variant="outline" className="w-full border-black text-black justify-start">
+                          <Share2 className="h-4 w-4 mr-2" />
+                          Share Stream
+                        </Button>
+                        <Button variant="outline" className="w-full border-black text-black justify-start">
+                          <Bell className="h-4 w-4 mr-2" />
+                          Notify When Ending
+                        </Button>
+                        <Button variant="outline" className="w-full border-black text-black justify-start">
+                          <Camera className="h-4 w-4 mr-2" />
+                          Request Close-up
+                        </Button>
+                      </CardContent>
+                    </Card>
+                  </div>
+                </div>
+
+                {/* Modal Footer */}
+                <div className="flex justify-between items-center pt-4 border-t-2 border-black">
+                  <div className="flex items-center space-x-4">
+                    <div className="flex items-center space-x-2">
+                      <div className="w-3 h-3 bg-green-500 rounded-full"></div>
+                      <span className="text-sm text-black">Connection: Excellent</span>
+                    </div>
+                    <div className="text-sm text-gray-600">Quality: HD</div>
+                  </div>
+                  <div className="flex space-x-3">
+                    <Button variant="outline" onClick={() => setShowLiveAuctionModal(false)} className="border-black text-black">
+                      Leave Auction
+                    </Button>
+                    <Button className="bg-black text-white">
+                      <Settings className="h-4 w-4 mr-2" />
+                      Auction Settings
+                    </Button>
                   </div>
                 </div>
               </DialogContent>
