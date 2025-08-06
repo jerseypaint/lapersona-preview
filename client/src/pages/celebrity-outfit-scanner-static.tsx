@@ -162,6 +162,8 @@ export default function INeedIt() {
   const [resetDefaultTab, setResetDefaultTab] = useState('overview');
   const [showStyleMatchModal, setShowStyleMatchModal] = useState(false);
   const [styleMatchTab, setStyleMatchTab] = useState('overview');
+  const [showPerfectMatchModal, setShowPerfectMatchModal] = useState(false);
+  const [perfectMatchTab, setPerfectMatchTab] = useState('overview');
 
   const { data: outfits, isLoading } = useQuery({
     queryKey: ['/api/celebrity-outfits/search'],
@@ -17105,7 +17107,10 @@ export default function INeedIt() {
 
                   <div className="border-t border-gray-200 pt-6 mt-6">
                     <div className="flex space-x-3">
-                      <Button className="bg-purple-600 text-white px-6 py-2">
+                      <Button 
+                        onClick={() => setShowPerfectMatchModal(true)}
+                        className="bg-purple-600 text-white px-6 py-2"
+                      >
                         <Star className="w-4 h-4 mr-2" />
                         Find My Perfect Match
                       </Button>
@@ -17120,6 +17125,720 @@ export default function INeedIt() {
                       <Button className="bg-white text-black border border-gray-300 px-6 py-2">
                         <Settings className="w-4 h-4 mr-2" />
                         Update Preferences
+                      </Button>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        )}
+
+        {/* Perfect Match Modal */}
+        {showPerfectMatchModal && (
+          <div className="fixed inset-0 z-50 bg-black/50 flex items-center justify-center p-4">
+            <div className="bg-white max-w-6xl w-full max-h-[90vh] overflow-y-auto border border-gray-300">
+              <div className="border-b border-gray-200 p-6">
+                <div className="flex items-center justify-between">
+                  <div className="flex items-center space-x-4">
+                    <Star className="w-8 h-8 text-black" />
+                    <div>
+                      <h2 className="text-2xl font-bold text-black">Perfect Match Discovery Engine</h2>
+                      <p className="text-sm text-gray-600">AI-powered celebrity style matching with personalized recommendations and shopping integration</p>
+                    </div>
+                  </div>
+                  <button 
+                    onClick={() => setShowPerfectMatchModal(false)}
+                    className="text-gray-500 hover:text-black p-2"
+                  >
+                    ×
+                  </button>
+                </div>
+              </div>
+
+              <div className="flex">
+                <div className="w-64 border-r border-gray-200 bg-gray-50">
+                  <div className="p-4 space-y-2">
+                    <button
+                      onClick={() => setPerfectMatchTab('overview')}
+                      className={`w-full text-left px-3 py-2 text-sm border border-gray-300 ${
+                        perfectMatchTab === 'overview' ? 'bg-black text-white' : 'bg-white text-black'
+                      }`}
+                    >
+                      <Star className="w-4 h-4 inline mr-2" />
+                      Match Discovery
+                    </button>
+                    <button
+                      onClick={() => setPerfectMatchTab('analysis')}
+                      className={`w-full text-left px-3 py-2 text-sm border border-gray-300 ${
+                        perfectMatchTab === 'analysis' ? 'bg-black text-white' : 'bg-white text-black'
+                      }`}
+                    >
+                      <Brain className="w-4 h-4 inline mr-2" />
+                      AI Style Analysis
+                    </button>
+                    <button
+                      onClick={() => setPerfectMatchTab('personalization')}
+                      className={`w-full text-left px-3 py-2 text-sm border border-gray-300 ${
+                        perfectMatchTab === 'personalization' ? 'bg-black text-white' : 'bg-white text-black'
+                      }`}
+                    >
+                      <User className="w-4 h-4 inline mr-2" />
+                      Personal Profile
+                    </button>
+                    <button
+                      onClick={() => setPerfectMatchTab('recommendations')}
+                      className={`w-full text-left px-3 py-2 text-sm border border-gray-300 ${
+                        perfectMatchTab === 'recommendations' ? 'bg-black text-white' : 'bg-white text-black'
+                      }`}
+                    >
+                      <Sparkles className="w-4 h-4 inline mr-2" />
+                      Smart Matches
+                    </button>
+                    <button
+                      onClick={() => setPerfectMatchTab('shopping')}
+                      className={`w-full text-left px-3 py-2 text-sm border border-gray-300 ${
+                        perfectMatchTab === 'shopping' ? 'bg-black text-white' : 'bg-white text-black'
+                      }`}
+                    >
+                      <ShoppingBag className="w-4 h-4 inline mr-2" />
+                      Shopping Engine
+                    </button>
+                    <button
+                      onClick={() => setPerfectMatchTab('results')}
+                      className={`w-full text-left px-3 py-2 text-sm border border-gray-300 ${
+                        perfectMatchTab === 'results' ? 'bg-black text-white' : 'bg-white text-black'
+                      }`}
+                    >
+                      <Target className="w-4 h-4 inline mr-2" />
+                      Match Results
+                    </button>
+                  </div>
+                </div>
+
+                <div className="flex-1 p-6">
+                  {perfectMatchTab === 'overview' && (
+                    <div className="space-y-6">
+                      <div className="border border-gray-300 p-6">
+                        <h3 className="text-xl font-medium text-black mb-4">Perfect Match Discovery</h3>
+                        <p className="text-gray-700 mb-6 leading-relaxed">
+                          Our Perfect Match Discovery Engine analyzes thousands of celebrity outfits to find your ideal style 
+                          companions. Using advanced AI algorithms, we match you with celebrity looks based on your personal 
+                          style preferences, body type, lifestyle, and budget requirements for the ultimate fashion discovery experience.
+                        </p>
+                        
+                        <div className="grid grid-cols-3 gap-4 mb-6">
+                          <div className="text-center p-4 bg-purple-50 border border-purple-200">
+                            <div className="text-2xl font-bold text-black">2.4M+</div>
+                            <div className="text-sm text-gray-600">Celebrity Outfits Analyzed</div>
+                          </div>
+                          <div className="text-center p-4 bg-blue-50 border border-blue-200">
+                            <div className="text-2xl font-bold text-black">98.7%</div>
+                            <div className="text-sm text-gray-600">Match Satisfaction Rate</div>
+                          </div>
+                          <div className="text-center p-4 bg-green-50 border border-green-200">
+                            <div className="text-2xl font-bold text-black">847K</div>
+                            <div className="text-sm text-gray-600">Perfect Matches Found</div>
+                          </div>
+                        </div>
+
+                        <div className="bg-gradient-to-r from-purple-50 to-pink-50 border border-purple-200 p-4">
+                          <h4 className="font-medium text-black mb-3">Current Discovery Status</h4>
+                          <div className="space-y-2 text-sm">
+                            <div className="flex justify-between">
+                              <span className="text-gray-600">Active Scan Phase:</span>
+                              <span className="text-purple-600 font-medium">Deep Style Analysis (Phase 3/4)</span>
+                            </div>
+                            <div className="flex justify-between">
+                              <span className="text-gray-600">Celebrities Scanned:</span>
+                              <span className="text-blue-600 font-medium">1,247 profiles analyzed</span>
+                            </div>
+                            <div className="flex justify-between">
+                              <span className="text-gray-600">Potential Matches:</span>
+                              <span className="text-green-600 font-medium">89 high-confidence matches</span>
+                            </div>
+                            <div className="flex justify-between">
+                              <span className="text-gray-600">Perfect Match Score:</span>
+                              <span className="text-red-600 font-medium">94.7% compatibility found</span>
+                            </div>
+                          </div>
+                        </div>
+
+                        <div className="bg-yellow-50 border border-yellow-200 p-4 mt-4">
+                          <h4 className="font-medium text-black mb-3">AI Discovery Insights</h4>
+                          <div className="grid grid-cols-2 gap-4 text-sm">
+                            <div className="space-y-2">
+                              <div className="flex justify-between">
+                                <span className="text-gray-600">Style Categories Explored:</span>
+                                <span className="text-black font-medium">47 unique styles</span>
+                              </div>
+                              <div className="flex justify-between">
+                                <span className="text-gray-600">Brand Compatibility:</span>
+                                <span className="text-black font-medium">89% luxury alignment</span>
+                              </div>
+                              <div className="flex justify-between">
+                                <span className="text-gray-600">Color Harmony Analysis:</span>
+                                <span className="text-black font-medium">Perfect neutral match</span>
+                              </div>
+                            </div>
+                            <div className="space-y-2">
+                              <div className="flex justify-between">
+                                <span className="text-gray-600">Lifestyle Compatibility:</span>
+                                <span className="text-green-600 font-medium">Excellent (92%)</span>
+                              </div>
+                              <div className="flex justify-between">
+                                <span className="text-gray-600">Budget Alignment:</span>
+                                <span className="text-blue-600 font-medium">Premium accessible</span>
+                              </div>
+                              <div className="flex justify-between">
+                                <span className="text-gray-600">Trend Factor:</span>
+                                <span className="text-purple-600 font-medium">Timeless + Modern</span>
+                              </div>
+                            </div>
+                          </div>
+                        </div>
+                      </div>
+                    </div>
+                  )}
+
+                  {perfectMatchTab === 'analysis' && (
+                    <div className="space-y-6">
+                      <div className="border border-gray-300 p-6">
+                        <h3 className="text-xl font-medium text-black mb-4">AI Style Analysis Engine</h3>
+                        <div className="grid grid-cols-2 gap-6">
+                          <div className="space-y-4">
+                            <div className="border border-gray-200 p-4">
+                              <h4 className="font-medium text-black mb-3">Visual Pattern Recognition</h4>
+                              <div className="space-y-3 text-sm">
+                                <div className="flex justify-between">
+                                  <span className="text-gray-600">Dominant Color Profile:</span>
+                                  <span className="text-black font-medium">Neutral Sophisticated</span>
+                                </div>
+                                <div className="flex justify-between">
+                                  <span className="text-gray-600">Silhouette Analysis:</span>
+                                  <span className="text-black font-medium">Structured Elegance</span>
+                                </div>
+                                <div className="flex justify-between">
+                                  <span className="text-gray-600">Texture Preference:</span>
+                                  <span className="text-black font-medium">Luxury Materials</span>
+                                </div>
+                                <div className="flex justify-between">
+                                  <span className="text-gray-600">Pattern Recognition:</span>
+                                  <span className="text-black font-medium">Minimal Geometry</span>
+                                </div>
+                                <div className="flex justify-between">
+                                  <span className="text-gray-600">Brand DNA Match:</span>
+                                  <span className="text-green-600 font-medium">High-End Designer</span>
+                                </div>
+                              </div>
+                            </div>
+                          </div>
+                          <div className="space-y-4">
+                            <div className="border border-gray-200 p-4">
+                              <h4 className="font-medium text-black mb-3">Celebrity Style Mapping</h4>
+                              <div className="space-y-3 text-sm">
+                                <div className="flex justify-between">
+                                  <span className="text-gray-600">Primary Match:</span>
+                                  <span className="text-purple-600 font-medium">Kim Kardashian (94.7%)</span>
+                                </div>
+                                <div className="flex justify-between">
+                                  <span className="text-gray-600">Secondary Match:</span>
+                                  <span className="text-blue-600 font-medium">Rosie Huntington (89.3%)</span>
+                                </div>
+                                <div className="flex justify-between">
+                                  <span className="text-gray-600">Alternative Style:</span>
+                                  <span className="text-green-600 font-medium">Hailey Bieber (87.1%)</span>
+                                </div>
+                                <div className="flex justify-between">
+                                  <span className="text-gray-600">Emerging Match:</span>
+                                  <span className="text-orange-600 font-medium">Gigi Hadid (85.8%)</span>
+                                </div>
+                                <div className="flex justify-between">
+                                  <span className="text-gray-600">Luxury Inspiration:</span>
+                                  <span className="text-red-600 font-medium">Gwyneth Paltrow (83.2%)</span>
+                                </div>
+                              </div>
+                            </div>
+                          </div>
+                        </div>
+                        <div className="bg-indigo-50 border border-indigo-200 p-4 mt-6">
+                          <h4 className="font-medium text-black mb-3">Deep Learning Analysis</h4>
+                          <div className="grid grid-cols-3 gap-4 text-sm">
+                            <div className="space-y-2">
+                              <div className="flex justify-between">
+                                <span className="text-gray-600">Neural Networks:</span>
+                                <span className="text-indigo-600 font-medium">847 active models</span>
+                              </div>
+                              <div className="flex justify-between">
+                                <span className="text-gray-600">Pattern Database:</span>
+                                <span className="text-purple-600 font-medium">2.4M style vectors</span>
+                              </div>
+                            </div>
+                            <div className="space-y-2">
+                              <div className="flex justify-between">
+                                <span className="text-gray-600">Processing Speed:</span>
+                                <span className="text-green-600 font-medium">Real-time analysis</span>
+                              </div>
+                              <div className="flex justify-between">
+                                <span className="text-gray-600">Accuracy Rate:</span>
+                                <span className="text-blue-600 font-medium">98.97% precision</span>
+                              </div>
+                            </div>
+                            <div className="space-y-2">
+                              <div className="flex justify-between">
+                                <span className="text-gray-600">Learning Mode:</span>
+                                <span className="text-orange-600 font-medium">Adaptive AI</span>
+                              </div>
+                              <div className="flex justify-between">
+                                <span className="text-gray-600">Update Frequency:</span>
+                                <span className="text-gray-600 font-medium">Continuous</span>
+                              </div>
+                            </div>
+                          </div>
+                        </div>
+                      </div>
+                    </div>
+                  )}
+
+                  {perfectMatchTab === 'personalization' && (
+                    <div className="space-y-6">
+                      <div className="border border-gray-300 p-6">
+                        <h3 className="text-xl font-medium text-black mb-4">Personal Style Profile</h3>
+                        <div className="grid grid-cols-2 gap-6">
+                          <div className="space-y-4">
+                            <div className="border border-gray-200 p-4">
+                              <h4 className="font-medium text-black mb-3">Style Preferences</h4>
+                              <div className="space-y-3">
+                                <div>
+                                  <label className="text-sm text-gray-600 mb-1 block">Preferred Style Category</label>
+                                  <select className="w-full border border-gray-300 px-3 py-2 text-sm bg-white text-black">
+                                    <option>Luxury Minimalist (Current)</option>
+                                    <option>Bohemian Chic</option>
+                                    <option>Street Style Urban</option>
+                                    <option>Classic Professional</option>
+                                    <option>Avant-Garde Fashion</option>
+                                  </select>
+                                </div>
+                                <div>
+                                  <label className="text-sm text-gray-600 mb-1 block">Lifestyle Category</label>
+                                  <select className="w-full border border-gray-300 px-3 py-2 text-sm bg-white text-black">
+                                    <option>Urban Professional</option>
+                                    <option>Creative Entrepreneur</option>
+                                    <option>Social Influencer</option>
+                                    <option>Luxury Traveler</option>
+                                    <option>Business Executive</option>
+                                  </select>
+                                </div>
+                                <div>
+                                  <label className="text-sm text-gray-600 mb-1 block">Budget Range (USD)</label>
+                                  <select className="w-full border border-gray-300 px-3 py-2 text-sm bg-white text-black">
+                                    <option>Ultra Luxury ($2,000+)</option>
+                                    <option>Premium ($500-2,000)</option>
+                                    <option>Accessible Luxury ($200-500)</option>
+                                    <option>Designer Conscious ($100-200)</option>
+                                  </select>
+                                </div>
+                              </div>
+                            </div>
+                          </div>
+                          <div className="space-y-4">
+                            <div className="border border-gray-200 p-4">
+                              <h4 className="font-medium text-black mb-3">Personal Attributes</h4>
+                              <div className="space-y-3">
+                                <div className="flex items-center justify-between">
+                                  <span className="text-sm text-gray-600">Prioritize Sustainable Brands</span>
+                                  <input type="checkbox" className="w-4 h-4" defaultChecked />
+                                </div>
+                                <div className="flex items-center justify-between">
+                                  <span className="text-sm text-gray-600">Include Vintage/Consignment</span>
+                                  <input type="checkbox" className="w-4 h-4" />
+                                </div>
+                                <div className="flex items-center justify-between">
+                                  <span className="text-sm text-gray-600">Focus on Investment Pieces</span>
+                                  <input type="checkbox" className="w-4 h-4" defaultChecked />
+                                </div>
+                                <div className="flex items-center justify-between">
+                                  <span className="text-sm text-gray-600">Include Emerging Designers</span>
+                                  <input type="checkbox" className="w-4 h-4" defaultChecked />
+                                </div>
+                                <div className="flex items-center justify-between">
+                                  <span className="text-sm text-gray-600">Seasonal Updates Only</span>
+                                  <input type="checkbox" className="w-4 h-4" />
+                                </div>
+                              </div>
+                            </div>
+                          </div>
+                        </div>
+                        <div className="bg-pink-50 border border-pink-200 p-4 mt-6">
+                          <h4 className="font-medium text-black mb-3">AI-Generated Style DNA</h4>
+                          <div className="grid grid-cols-3 gap-4 text-sm">
+                            <div className="space-y-2">
+                              <div className="flex justify-between">
+                                <span className="text-gray-600">Sophistication Level:</span>
+                                <span className="text-pink-600 font-medium">Ultra High (97%)</span>
+                              </div>
+                              <div className="flex justify-between">
+                                <span className="text-gray-600">Risk-Taking Index:</span>
+                                <span className="text-blue-600 font-medium">Calculated (73%)</span>
+                              </div>
+                            </div>
+                            <div className="space-y-2">
+                              <div className="flex justify-between">
+                                <span className="text-gray-600">Trend Adaptation:</span>
+                                <span className="text-green-600 font-medium">Selective (84%)</span>
+                              </div>
+                              <div className="flex justify-between">
+                                <span className="text-gray-600">Classic Preference:</span>
+                                <span className="text-purple-600 font-medium">Strong (91%)</span>
+                              </div>
+                            </div>
+                            <div className="space-y-2">
+                              <div className="flex justify-between">
+                                <span className="text-gray-600">Luxury Affinity:</span>
+                                <span className="text-red-600 font-medium">Premium (94%)</span>
+                              </div>
+                              <div className="flex justify-between">
+                                <span className="text-gray-600">Innovation Score:</span>
+                                <span className="text-orange-600 font-medium">Moderate (67%)</span>
+                              </div>
+                            </div>
+                          </div>
+                        </div>
+                      </div>
+                    </div>
+                  )}
+
+                  {perfectMatchTab === 'recommendations' && (
+                    <div className="space-y-6">
+                      <div className="border border-gray-300 p-6">
+                        <h3 className="text-xl font-medium text-black mb-4">Smart Match Recommendations</h3>
+                        <div className="grid grid-cols-3 gap-4 mb-6">
+                          <div className="border border-gray-200 p-4">
+                            <h4 className="font-medium text-black mb-3 text-center">Perfect Matches</h4>
+                            <div className="space-y-3">
+                              <div className="text-center p-3 bg-purple-50 border border-purple-200">
+                                <div className="font-medium text-black text-sm">Kim Kardashian</div>
+                                <div className="text-xs text-purple-600">94.7% compatibility</div>
+                                <div className="text-xs text-gray-600 mt-1">Luxury Minimalist Style</div>
+                              </div>
+                              <div className="text-center p-3 bg-blue-50 border border-blue-200">
+                                <div className="font-medium text-black text-sm">Rosie Huntington</div>
+                                <div className="text-xs text-blue-600">89.3% compatibility</div>
+                                <div className="text-xs text-gray-600 mt-1">Effortless Elegance</div>
+                              </div>
+                              <div className="text-center p-3 bg-green-50 border border-green-200">
+                                <div className="font-medium text-black text-sm">Hailey Bieber</div>
+                                <div className="text-xs text-green-600">87.1% compatibility</div>
+                                <div className="text-xs text-gray-600 mt-1">Modern Classic</div>
+                              </div>
+                            </div>
+                          </div>
+                          <div className="border border-gray-200 p-4">
+                            <h4 className="font-medium text-black mb-3 text-center">Style Categories</h4>
+                            <div className="space-y-3 text-sm">
+                              <div className="flex justify-between">
+                                <span className="text-gray-600">Evening Wear:</span>
+                                <span className="text-black font-medium">97 matches</span>
+                              </div>
+                              <div className="flex justify-between">
+                                <span className="text-gray-600">Casual Luxury:</span>
+                                <span className="text-black font-medium">124 matches</span>
+                              </div>
+                              <div className="flex justify-between">
+                                <span className="text-gray-600">Professional:</span>
+                                <span className="text-black font-medium">89 matches</span>
+                              </div>
+                              <div className="flex justify-between">
+                                <span className="text-gray-600">Street Style:</span>
+                                <span className="text-black font-medium">156 matches</span>
+                              </div>
+                              <div className="flex justify-between">
+                                <span className="text-gray-600">Red Carpet:</span>
+                                <span className="text-black font-medium">47 matches</span>
+                              </div>
+                              <div className="flex justify-between">
+                                <span className="text-gray-600">Vacation Luxe:</span>
+                                <span className="text-black font-medium">78 matches</span>
+                              </div>
+                            </div>
+                          </div>
+                          <div className="border border-gray-200 p-4">
+                            <h4 className="font-medium text-black mb-3 text-center">Trending Matches</h4>
+                            <div className="space-y-3 text-sm">
+                              <div className="flex justify-between">
+                                <span className="text-gray-600">Oversized Blazers:</span>
+                                <span className="text-orange-600 font-medium">+47% trend</span>
+                              </div>
+                              <div className="flex justify-between">
+                                <span className="text-gray-600">Structured Bags:</span>
+                                <span className="text-red-600 font-medium">+38% trend</span>
+                              </div>
+                              <div className="flex justify-between">
+                                <span className="text-gray-600">Neutral Palettes:</span>
+                                <span className="text-green-600 font-medium">+29% trend</span>
+                              </div>
+                              <div className="flex justify-between">
+                                <span className="text-gray-600">Minimal Jewelry:</span>
+                                <span className="text-blue-600 font-medium">+24% trend</span>
+                              </div>
+                              <div className="flex justify-between">
+                                <span className="text-gray-600">Luxury Knitwear:</span>
+                                <span className="text-purple-600 font-medium">+31% trend</span>
+                              </div>
+                              <div className="flex justify-between">
+                                <span className="text-gray-600">Statement Coats:</span>
+                                <span className="text-indigo-600 font-medium">+26% trend</span>
+                              </div>
+                            </div>
+                          </div>
+                        </div>
+                        <div className="bg-gray-50 border border-gray-200 p-4">
+                          <h4 className="font-medium text-black mb-3">Personalized Outfit Recommendations</h4>
+                          <div className="grid grid-cols-2 gap-4 text-sm">
+                            <div className="space-y-2">
+                              <div className="font-medium text-gray-700">Power Meeting Look</div>
+                              <p className="text-gray-600">Tailored blazer + silk blouse + structured trousers + pointed loafers + minimalist jewelry</p>
+                              <div className="text-xs text-purple-600">96% match • $3,247 total • Kim K inspired</div>
+                            </div>
+                            <div className="space-y-2">
+                              <div className="font-medium text-gray-700">Effortless Weekend</div>
+                              <p className="text-gray-600">Cashmere sweater + wide-leg denim + structured bag + luxury sneakers + delicate accessories</p>
+                              <div className="text-xs text-blue-600">91% match • $1,847 total • Hailey B inspired</div>
+                            </div>
+                          </div>
+                        </div>
+                      </div>
+                    </div>
+                  )}
+
+                  {perfectMatchTab === 'shopping' && (
+                    <div className="space-y-6">
+                      <div className="border border-gray-300 p-6">
+                        <h3 className="text-xl font-medium text-black mb-4">AI Shopping Engine</h3>
+                        <div className="grid grid-cols-2 gap-6">
+                          <div className="space-y-4">
+                            <div className="border border-gray-200 p-4">
+                              <h4 className="font-medium text-black mb-3">Priority Purchases</h4>
+                              <div className="space-y-4">
+                                <div className="flex items-center space-x-3 p-3 bg-purple-50">
+                                  <div className="w-12 h-12 bg-gray-300"></div>
+                                  <div className="flex-1">
+                                    <div className="font-medium text-black text-sm">Bottega Veneta Mini Jodie</div>
+                                    <div className="text-xs text-gray-600">Butter Calf Leather, Multiple Colors</div>
+                                    <div className="text-sm font-medium text-purple-600">$2,390 • Perfect Match (97%)</div>
+                                  </div>
+                                  <Button className="bg-black text-white px-3 py-1 text-xs">
+                                    Buy Now
+                                  </Button>
+                                </div>
+                                <div className="flex items-center space-x-3 p-3 bg-blue-50">
+                                  <div className="w-12 h-12 bg-gray-300"></div>
+                                  <div className="flex-1">
+                                    <div className="font-medium text-black text-sm">The Row Oversized Blazer</div>
+                                    <div className="text-xs text-gray-600">Wool Blend, Neutral Tones</div>
+                                    <div className="text-sm font-medium text-blue-600">$2,890 • Trending Match (94%)</div>
+                                  </div>
+                                  <Button className="bg-black text-white px-3 py-1 text-xs">
+                                    Buy Now
+                                  </Button>
+                                </div>
+                                <div className="flex items-center space-x-3 p-3 bg-green-50">
+                                  <div className="w-12 h-12 bg-gray-300"></div>
+                                  <div className="flex-1">
+                                    <div className="font-medium text-black text-sm">Toteme Cashmere Knit</div>
+                                    <div className="text-xs text-gray-600">Luxury Blend, Perfect Fit</div>
+                                    <div className="text-sm font-medium text-green-600">$780 • Style Match (92%)</div>
+                                  </div>
+                                  <Button className="bg-black text-white px-3 py-1 text-xs">
+                                    Buy Now
+                                  </Button>
+                                </div>
+                              </div>
+                            </div>
+                          </div>
+                          <div className="space-y-4">
+                            <div className="border border-gray-200 p-4">
+                              <h4 className="font-medium text-black mb-3">Smart Shopping Analytics</h4>
+                              <div className="space-y-3 text-sm">
+                                <div className="flex justify-between">
+                                  <span className="text-gray-600">Total Cart Value:</span>
+                                  <span className="text-green-600 font-medium">$6,060</span>
+                                </div>
+                                <div className="flex justify-between">
+                                  <span className="text-gray-600">Your Commission:</span>
+                                  <span className="text-green-600 font-medium">$909 (15%)</span>
+                                </div>
+                                <div className="flex justify-between">
+                                  <span className="text-gray-600">Style Match Score:</span>
+                                  <span className="text-purple-600 font-medium">94.3% Average</span>
+                                </div>
+                                <div className="flex justify-between">
+                                  <span className="text-gray-600">Availability Status:</span>
+                                  <span className="text-green-600 font-medium">All In Stock</span>
+                                </div>
+                                <div className="flex justify-between">
+                                  <span className="text-gray-600">Price Drop Alerts:</span>
+                                  <span className="text-blue-600 font-medium">3 items monitored</span>
+                                </div>
+                                <div className="flex justify-between">
+                                  <span className="text-gray-600">Express Shipping:</span>
+                                  <span className="text-black font-medium">2-day delivery</span>
+                                </div>
+                              </div>
+                            </div>
+                          </div>
+                        </div>
+                        <div className="bg-indigo-50 border border-indigo-200 p-4 mt-6">
+                          <h4 className="font-medium text-black mb-3">AI Shopping Intelligence</h4>
+                          <div className="grid grid-cols-3 gap-4 text-sm">
+                            <div className="space-y-2">
+                              <div className="flex justify-between">
+                                <span className="text-gray-600">Price Optimization:</span>
+                                <span className="text-indigo-600 font-medium">Active</span>
+                              </div>
+                              <div className="flex justify-between">
+                                <span className="text-gray-600">Inventory Tracking:</span>
+                                <span className="text-green-600 font-medium">Real-time</span>
+                              </div>
+                            </div>
+                            <div className="space-y-2">
+                              <div className="flex justify-between">
+                                <span className="text-gray-600">Size Recommendations:</span>
+                                <span className="text-purple-600 font-medium">AI-Powered</span>
+                              </div>
+                              <div className="flex justify-between">
+                                <span className="text-gray-600">Return Policy:</span>
+                                <span className="text-blue-600 font-medium">Extended</span>
+                              </div>
+                            </div>
+                            <div className="space-y-2">
+                              <div className="flex justify-between">
+                                <span className="text-gray-600">Style Insurance:</span>
+                                <span className="text-orange-600 font-medium">Included</span>
+                              </div>
+                              <div className="flex justify-between">
+                                <span className="text-gray-600">Personal Stylist:</span>
+                                <span className="text-red-600 font-medium">Available</span>
+                              </div>
+                            </div>
+                          </div>
+                        </div>
+                      </div>
+                    </div>
+                  )}
+
+                  {perfectMatchTab === 'results' && (
+                    <div className="space-y-6">
+                      <div className="border border-gray-300 p-6">
+                        <h3 className="text-xl font-medium text-black mb-4">Perfect Match Results</h3>
+                        <div className="grid grid-cols-2 gap-6">
+                          <div className="space-y-4">
+                            <div className="border border-gray-200 p-4">
+                              <h4 className="font-medium text-black mb-3">Match Summary</h4>
+                              <div className="space-y-4">
+                                <div className="text-center">
+                                  <div className="text-4xl font-bold text-purple-600 mb-2">94.7%</div>
+                                  <div className="text-lg font-medium text-black">Perfect Match Score</div>
+                                  <div className="text-sm text-gray-600">Kim Kardashian Style DNA</div>
+                                </div>
+                                <div className="grid grid-cols-2 gap-3 text-sm">
+                                  <div className="text-center p-2 bg-blue-50 border border-blue-200">
+                                    <div className="font-bold text-black">89</div>
+                                    <div className="text-gray-600">Outfits Matched</div>
+                                  </div>
+                                  <div className="text-center p-2 bg-green-50 border border-green-200">
+                                    <div className="font-bold text-black">247</div>
+                                    <div className="text-gray-600">Items Available</div>
+                                  </div>
+                                </div>
+                              </div>
+                            </div>
+                          </div>
+                          <div className="space-y-4">
+                            <div className="border border-gray-200 p-4">
+                              <h4 className="font-medium text-black mb-3">Style Breakdown</h4>
+                              <div className="space-y-3 text-sm">
+                                <div className="flex items-center justify-between">
+                                  <span className="text-gray-600">Color Compatibility</span>
+                                  <div className="flex items-center space-x-2">
+                                    <div className="w-16 bg-gray-200 rounded-full h-2">
+                                      <div className="bg-purple-500 h-2 rounded-full" style={{width: '97%'}}></div>
+                                    </div>
+                                    <span className="text-xs font-medium text-purple-600">97%</span>
+                                  </div>
+                                </div>
+                                <div className="flex items-center justify-between">
+                                  <span className="text-gray-600">Silhouette Match</span>
+                                  <div className="flex items-center space-x-2">
+                                    <div className="w-16 bg-gray-200 rounded-full h-2">
+                                      <div className="bg-blue-500 h-2 rounded-full" style={{width: '94%'}}></div>
+                                    </div>
+                                    <span className="text-xs font-medium text-blue-600">94%</span>
+                                  </div>
+                                </div>
+                                <div className="flex items-center justify-between">
+                                  <span className="text-gray-600">Brand Affinity</span>
+                                  <div className="flex items-center space-x-2">
+                                    <div className="w-16 bg-gray-200 rounded-full h-2">
+                                      <div className="bg-green-500 h-2 rounded-full" style={{width: '92%'}}></div>
+                                    </div>
+                                    <span className="text-xs font-medium text-green-600">92%</span>
+                                  </div>
+                                </div>
+                                <div className="flex items-center justify-between">
+                                  <span className="text-gray-600">Lifestyle Fit</span>
+                                  <div className="flex items-center space-x-2">
+                                    <div className="w-16 bg-gray-200 rounded-full h-2">
+                                      <div className="bg-orange-500 h-2 rounded-full" style={{width: '91%'}}></div>
+                                    </div>
+                                    <span className="text-xs font-medium text-orange-600">91%</span>
+                                  </div>
+                                </div>
+                              </div>
+                            </div>
+                          </div>
+                        </div>
+                        <div className="bg-gradient-to-r from-purple-50 to-pink-50 border border-purple-200 p-4 mt-6">
+                          <h4 className="font-medium text-black mb-3">Recommended Action Plan</h4>
+                          <div className="grid grid-cols-3 gap-4 text-sm">
+                            <div className="space-y-2">
+                              <div className="font-medium text-gray-700">Immediate Purchases</div>
+                              <p className="text-gray-600">3 key pieces for instant style transformation</p>
+                              <div className="text-xs text-purple-600">$6,060 investment • 97% match confidence</div>
+                            </div>
+                            <div className="space-y-2">
+                              <div className="font-medium text-gray-700">Seasonal Updates</div>
+                              <p className="text-gray-600">4 trending items to keep current</p>
+                              <div className="text-xs text-blue-600">$2,840 value • 89% trend alignment</div>
+                            </div>
+                            <div className="space-y-2">
+                              <div className="font-medium text-gray-700">Future Wishlist</div>
+                              <p className="text-gray-600">8 aspirational pieces for style evolution</p>
+                              <div className="text-xs text-green-600">$12,470 portfolio • 94% future relevance</div>
+                            </div>
+                          </div>
+                        </div>
+                      </div>
+                    </div>
+                  )}
+
+                  <div className="border-t border-gray-200 pt-6 mt-6">
+                    <div className="flex space-x-3">
+                      <Button className="bg-purple-600 text-white px-6 py-2">
+                        <Star className="w-4 h-4 mr-2" />
+                        Activate Perfect Match
+                      </Button>
+                      <Button className="bg-blue-600 text-white px-6 py-2">
+                        <ShoppingBag className="w-4 h-4 mr-2" />
+                        Start Shopping Journey
+                      </Button>
+                      <Button className="bg-green-600 text-white px-6 py-2">
+                        <Heart className="w-4 h-4 mr-2" />
+                        Save Match Profile
+                      </Button>
+                      <Button className="bg-white text-black border border-gray-300 px-6 py-2">
+                        <User className="w-4 h-4 mr-2" />
+                        Refine Preferences
                       </Button>
                     </div>
                   </div>
