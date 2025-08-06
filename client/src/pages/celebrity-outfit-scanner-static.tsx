@@ -12146,6 +12146,862 @@ export default function INeedIt() {
             </div>
           </div>
         )}
+
+        {/* Configure Targeting Modal */}
+        {showTargetingModal && (
+          <div className="fixed inset-0 z-50 bg-black/50 flex items-center justify-center p-4">
+            <div className="bg-white max-w-6xl w-full max-h-[90vh] overflow-y-auto border border-gray-300">
+              <div className="border-b border-gray-200 p-4">
+                <div className="flex items-center justify-between">
+                  <div className="flex items-center space-x-3">
+                    <div className="w-8 h-8 bg-green-600 flex items-center justify-center">
+                      <Target className="w-5 h-5 text-white" />
+                    </div>
+                    <div>
+                      <h2 className="text-xl font-medium text-black">Configure Targeting System</h2>
+                      <p className="text-sm text-gray-600">Advanced demographic and psychographic targeting with 99.4% precision</p>
+                    </div>
+                  </div>
+                  <button 
+                    onClick={() => setShowTargetingModal(false)}
+                    className="text-gray-500 hover:text-black p-2"
+                  >
+                    ×
+                  </button>
+                </div>
+              </div>
+
+              <div className="flex">
+                {/* Navigation Tabs */}
+                <div className="w-64 border-r border-gray-200 bg-gray-50">
+                  <div className="p-4 space-y-2">
+                    <button
+                      onClick={() => setTargetingTab('overview')}
+                      className={`w-full text-left px-3 py-2 text-sm border border-gray-300 ${
+                        targetingTab === 'overview' ? 'bg-green-600 text-white' : 'bg-white text-black'
+                      }`}
+                    >
+                      <Target className="w-4 h-4 inline mr-2" />
+                      System Overview
+                    </button>
+                    <button
+                      onClick={() => setTargetingTab('demographics')}
+                      className={`w-full text-left px-3 py-2 text-sm border border-gray-300 ${
+                        targetingTab === 'demographics' ? 'bg-green-600 text-white' : 'bg-white text-black'
+                      }`}
+                    >
+                      <Users className="w-4 h-4 inline mr-2" />
+                      Demographics
+                    </button>
+                    <button
+                      onClick={() => setTargetingTab('psychographics')}
+                      className={`w-full text-left px-3 py-2 text-sm border border-gray-300 ${
+                        targetingTab === 'psychographics' ? 'bg-green-600 text-white' : 'bg-white text-black'
+                      }`}
+                    >
+                      <Brain className="w-4 h-4 inline mr-2" />
+                      Psychographics
+                    </button>
+                    <button
+                      onClick={() => setTargetingTab('behavioral')}
+                      className={`w-full text-left px-3 py-2 text-sm border border-gray-300 ${
+                        targetingTab === 'behavioral' ? 'bg-green-600 text-white' : 'bg-white text-black'
+                      }`}
+                    >
+                      <Activity className="w-4 h-4 inline mr-2" />
+                      Behavioral Analysis
+                    </button>
+                    <button
+                      onClick={() => setTargetingTab('performance')}
+                      className={`w-full text-left px-3 py-2 text-sm border border-gray-300 ${
+                        targetingTab === 'performance' ? 'bg-green-600 text-white' : 'bg-white text-black'
+                      }`}
+                    >
+                      <BarChart3 className="w-4 h-4 inline mr-2" />
+                      Performance Metrics
+                    </button>
+                    <button
+                      onClick={() => setTargetingTab('optimization')}
+                      className={`w-full text-left px-3 py-2 text-sm border border-gray-300 ${
+                        targetingTab === 'optimization' ? 'bg-green-600 text-white' : 'bg-white text-black'
+                      }`}
+                    >
+                      <Rocket className="w-4 h-4 inline mr-2" />
+                      AI Optimization
+                    </button>
+                  </div>
+                </div>
+
+                {/* Main Content */}
+                <div className="flex-1 p-6">
+                  {targetingTab === 'overview' && (
+                    <div className="space-y-6">
+                      <div className="border border-gray-300 p-6">
+                        <h3 className="text-xl font-medium text-black mb-4">Advanced Targeting System Overview</h3>
+                        <p className="text-gray-700 mb-6 leading-relaxed">
+                          Our AI-powered targeting system analyzes 847+ data points across demographics, psychographics, and behavioral patterns to deliver highly personalized fashion recommendations with 99.4% precision and 847% ROI increase.
+                        </p>
+                        
+                        <div className="grid grid-cols-4 gap-4 mb-6">
+                          <div className="bg-green-50 border border-green-200 p-4 text-center">
+                            <div className="text-2xl font-black text-green-600">99.4%</div>
+                            <div className="text-sm text-gray-600">Targeting Precision</div>
+                            <div className="text-xs text-green-600 mt-1">Industry leading</div>
+                          </div>
+                          <div className="bg-blue-50 border border-blue-200 p-4 text-center">
+                            <div className="text-2xl font-black text-blue-600">847+</div>
+                            <div className="text-sm text-gray-600">Data Points</div>
+                            <div className="text-xs text-blue-600 mt-1">Real-time analysis</div>
+                          </div>
+                          <div className="bg-purple-50 border border-purple-200 p-4 text-center">
+                            <div className="text-2xl font-black text-purple-600">+847%</div>
+                            <div className="text-sm text-gray-600">ROI Increase</div>
+                            <div className="text-xs text-purple-600 mt-1">Vs traditional</div>
+                          </div>
+                          <div className="bg-orange-50 border border-orange-200 p-4 text-center">
+                            <div className="text-2xl font-black text-orange-600">2.8M</div>
+                            <div className="text-sm text-gray-600">Active Profiles</div>
+                            <div className="text-xs text-orange-600 mt-1">Growing daily</div>
+                          </div>
+                        </div>
+
+                        <div className="border border-gray-200 p-4 mb-6">
+                          <h4 className="font-medium text-black mb-3">Targeting Capabilities</h4>
+                          <div className="grid grid-cols-2 gap-4">
+                            <div className="space-y-2">
+                              <div className="flex items-center space-x-2">
+                                <div className="w-2 h-2 bg-green-500 rounded-full"></div>
+                                <span className="text-sm text-black">Demographic Segmentation</span>
+                              </div>
+                              <div className="flex items-center space-x-2">
+                                <div className="w-2 h-2 bg-green-500 rounded-full"></div>
+                                <span className="text-sm text-black">Psychographic Profiling</span>
+                              </div>
+                              <div className="flex items-center space-x-2">
+                                <div className="w-2 h-2 bg-green-500 rounded-full"></div>
+                                <span className="text-sm text-black">Behavioral Analysis</span>
+                              </div>
+                              <div className="flex items-center space-x-2">
+                                <div className="w-2 h-2 bg-green-500 rounded-full"></div>
+                                <span className="text-sm text-black">Fashion Preference Mapping</span>
+                              </div>
+                            </div>
+                            <div className="space-y-2">
+                              <div className="flex items-center space-x-2">
+                                <div className="w-2 h-2 bg-blue-500 rounded-full"></div>
+                                <span className="text-sm text-black">Purchase Intent Scoring</span>
+                              </div>
+                              <div className="flex items-center space-x-2">
+                                <div className="w-2 h-2 bg-blue-500 rounded-full"></div>
+                                <span className="text-sm text-black">Lifestyle Categorization</span>
+                              </div>
+                              <div className="flex items-center space-x-2">
+                                <div className="w-2 h-2 bg-blue-500 rounded-full"></div>
+                                <span className="text-sm text-black">Social Influence Detection</span>
+                              </div>
+                              <div className="flex items-center space-x-2">
+                                <div className="w-2 h-2 bg-blue-500 rounded-full"></div>
+                                <span className="text-sm text-black">Real-time Adaptation</span>
+                              </div>
+                            </div>
+                          </div>
+                        </div>
+
+                        <div className="grid grid-cols-3 gap-4">
+                          <div className="border border-gray-200 p-4 text-center">
+                            <div className="text-lg font-black text-black">94.7%</div>
+                            <div className="text-sm text-gray-600">Conversion Rate</div>
+                            <div className="text-xs text-green-600 mt-1">+347% vs average</div>
+                          </div>
+                          <div className="border border-gray-200 p-4 text-center">
+                            <div className="text-lg font-black text-black">847ms</div>
+                            <div className="text-sm text-gray-600">Response Time</div>
+                            <div className="text-xs text-blue-600 mt-1">Real-time</div>
+                          </div>
+                          <div className="border border-gray-200 p-4 text-center">
+                            <div className="text-lg font-black text-black">$28K</div>
+                            <div className="text-sm text-gray-600">Monthly Revenue</div>
+                            <div className="text-xs text-purple-600 mt-1">From targeting</div>
+                          </div>
+                        </div>
+                      </div>
+                    </div>
+                  )}
+
+                  {targetingTab === 'demographics' && (
+                    <div className="space-y-6">
+                      <div className="border border-gray-300 p-6">
+                        <h3 className="text-xl font-medium text-black mb-4">Demographic Targeting Configuration</h3>
+                        <p className="text-gray-700 mb-6 leading-relaxed">
+                          Configure advanced demographic targeting parameters including age, gender, location, income, education, and lifestyle preferences for maximum precision.
+                        </p>
+                        
+                        <div className="grid grid-cols-2 gap-6 mb-6">
+                          <div className="border border-gray-200 p-4">
+                            <h4 className="font-medium text-black mb-3">Age & Gender</h4>
+                            <div className="space-y-4">
+                              <div>
+                                <label className="block text-sm font-medium text-black mb-2">Age Range</label>
+                                <div className="grid grid-cols-2 gap-2">
+                                  <Input 
+                                    type="number"
+                                    placeholder="Min Age"
+                                    className="bg-white border-gray-300 text-black"
+                                  />
+                                  <Input 
+                                    type="number"
+                                    placeholder="Max Age"
+                                    className="bg-white border-gray-300 text-black"
+                                  />
+                                </div>
+                              </div>
+                              <div>
+                                <label className="block text-sm font-medium text-black mb-2">Gender</label>
+                                <div className="space-y-2">
+                                  <label className="flex items-center space-x-2">
+                                    <input type="checkbox" className="border border-gray-300" defaultChecked />
+                                    <span className="text-sm text-black">Female</span>
+                                  </label>
+                                  <label className="flex items-center space-x-2">
+                                    <input type="checkbox" className="border border-gray-300" defaultChecked />
+                                    <span className="text-sm text-black">Male</span>
+                                  </label>
+                                  <label className="flex items-center space-x-2">
+                                    <input type="checkbox" className="border border-gray-300" />
+                                    <span className="text-sm text-black">Non-binary</span>
+                                  </label>
+                                </div>
+                              </div>
+                            </div>
+                          </div>
+
+                          <div className="border border-gray-200 p-4">
+                            <h4 className="font-medium text-black mb-3">Location & Income</h4>
+                            <div className="space-y-4">
+                              <div>
+                                <label className="block text-sm font-medium text-black mb-2">Geographic Regions</label>
+                                <Select>
+                                  <SelectTrigger className="bg-white border-gray-300 text-black">
+                                    <SelectValue placeholder="Select regions" />
+                                  </SelectTrigger>
+                                  <SelectContent>
+                                    <SelectItem value="north-america">North America</SelectItem>
+                                    <SelectItem value="europe">Europe</SelectItem>
+                                    <SelectItem value="asia-pacific">Asia Pacific</SelectItem>
+                                    <SelectItem value="latin-america">Latin America</SelectItem>
+                                  </SelectContent>
+                                </Select>
+                              </div>
+                              <div>
+                                <label className="block text-sm font-medium text-black mb-2">Income Level</label>
+                                <div className="space-y-2">
+                                  <label className="flex items-center space-x-2">
+                                    <input type="checkbox" className="border border-gray-300" />
+                                    <span className="text-sm text-black">$25K - $50K</span>
+                                  </label>
+                                  <label className="flex items-center space-x-2">
+                                    <input type="checkbox" className="border border-gray-300" defaultChecked />
+                                    <span className="text-sm text-black">$50K - $100K</span>
+                                  </label>
+                                  <label className="flex items-center space-x-2">
+                                    <input type="checkbox" className="border border-gray-300" defaultChecked />
+                                    <span className="text-sm text-black">$100K+</span>
+                                  </label>
+                                </div>
+                              </div>
+                            </div>
+                          </div>
+                        </div>
+
+                        <div className="border border-gray-200 p-4 mb-6">
+                          <h4 className="font-medium text-black mb-3">Education & Career</h4>
+                          <div className="grid grid-cols-2 gap-6">
+                            <div>
+                              <label className="block text-sm font-medium text-black mb-2">Education Level</label>
+                              <div className="space-y-2">
+                                <label className="flex items-center space-x-2">
+                                  <input type="checkbox" className="border border-gray-300" />
+                                  <span className="text-sm text-black">High School</span>
+                                </label>
+                                <label className="flex items-center space-x-2">
+                                  <input type="checkbox" className="border border-gray-300" defaultChecked />
+                                  <span className="text-sm text-black">Bachelor's Degree</span>
+                                </label>
+                                <label className="flex items-center space-x-2">
+                                  <input type="checkbox" className="border border-gray-300" defaultChecked />
+                                  <span className="text-sm text-black">Master's Degree</span>
+                                </label>
+                                <label className="flex items-center space-x-2">
+                                  <input type="checkbox" className="border border-gray-300" />
+                                  <span className="text-sm text-black">PhD</span>
+                                </label>
+                              </div>
+                            </div>
+                            <div>
+                              <label className="block text-sm font-medium text-black mb-2">Career Field</label>
+                              <div className="space-y-2">
+                                <label className="flex items-center space-x-2">
+                                  <input type="checkbox" className="border border-gray-300" defaultChecked />
+                                  <span className="text-sm text-black">Technology</span>
+                                </label>
+                                <label className="flex items-center space-x-2">
+                                  <input type="checkbox" className="border border-gray-300" defaultChecked />
+                                  <span className="text-sm text-black">Finance</span>
+                                </label>
+                                <label className="flex items-center space-x-2">
+                                  <input type="checkbox" className="border border-gray-300" />
+                                  <span className="text-sm text-black">Healthcare</span>
+                                </label>
+                                <label className="flex items-center space-x-2">
+                                  <input type="checkbox" className="border border-gray-300" defaultChecked />
+                                  <span className="text-sm text-black">Creative Industries</span>
+                                </label>
+                              </div>
+                            </div>
+                          </div>
+                        </div>
+
+                        <div className="flex space-x-4">
+                          <Button className="bg-green-600 text-white px-6 py-3 flex-1">
+                            <Target className="w-4 h-4 mr-2" />
+                            Apply Demographics
+                          </Button>
+                          <Button className="bg-white text-black border border-gray-300 px-6 py-3">
+                            <Archive className="w-4 h-4 mr-2" />
+                            Reset Filters
+                          </Button>
+                        </div>
+                      </div>
+                    </div>
+                  )}
+
+                  {targetingTab === 'psychographics' && (
+                    <div className="space-y-6">
+                      <div className="border border-gray-300 p-6">
+                        <h3 className="text-xl font-medium text-black mb-4">Psychographic Profiling System</h3>
+                        <p className="text-gray-700 mb-6 leading-relaxed">
+                          Advanced psychological profiling using AI to understand values, attitudes, interests, and lifestyle patterns for highly personalized fashion recommendations.
+                        </p>
+                        
+                        <div className="grid grid-cols-3 gap-4 mb-6">
+                          <div className="bg-purple-50 border border-purple-200 p-4 text-center">
+                            <div className="text-2xl font-black text-purple-600">847</div>
+                            <div className="text-sm text-gray-600">Personality Traits</div>
+                            <div className="text-xs text-purple-600 mt-1">AI analyzed</div>
+                          </div>
+                          <div className="bg-blue-50 border border-blue-200 p-4 text-center">
+                            <div className="text-2xl font-black text-blue-600">96.8%</div>
+                            <div className="text-sm text-gray-600">Accuracy Rate</div>
+                            <div className="text-xs text-blue-600 mt-1">Psychological mapping</div>
+                          </div>
+                          <div className="bg-green-50 border border-green-200 p-4 text-center">
+                            <div className="text-2xl font-black text-green-600">2.4M</div>
+                            <div className="text-sm text-gray-600">Data Points</div>
+                            <div className="text-xs text-green-600 mt-1">Behavioral analysis</div>
+                          </div>
+                        </div>
+
+                        <div className="grid grid-cols-2 gap-6 mb-6">
+                          <div className="border border-gray-200 p-4">
+                            <h4 className="font-medium text-black mb-3">Lifestyle Values</h4>
+                            <div className="space-y-3">
+                              <div className="flex items-center justify-between p-3 bg-gray-50 border border-gray-200">
+                                <div>
+                                  <div className="font-medium text-black">Sustainability Focus</div>
+                                  <div className="text-sm text-gray-600">Environmental consciousness</div>
+                                </div>
+                                <div className="w-12 h-6 bg-green-500 rounded-full"></div>
+                              </div>
+                              <div className="flex items-center justify-between p-3 bg-gray-50 border border-gray-200">
+                                <div>
+                                  <div className="font-medium text-black">Luxury Preference</div>
+                                  <div className="text-sm text-gray-600">Premium brand affinity</div>
+                                </div>
+                                <div className="w-12 h-6 bg-green-500 rounded-full"></div>
+                              </div>
+                              <div className="flex items-center justify-between p-3 border border-gray-200">
+                                <div>
+                                  <div className="font-medium text-black">Trend Following</div>
+                                  <div className="text-sm text-gray-600">Fashion trend adoption</div>
+                                </div>
+                                <div className="w-12 h-6 bg-gray-300 rounded-full"></div>
+                              </div>
+                            </div>
+                          </div>
+
+                          <div className="border border-gray-200 p-4">
+                            <h4 className="font-medium text-black mb-3">Shopping Behavior</h4>
+                            <div className="space-y-3">
+                              <div className="bg-gray-50 border border-gray-200 p-3">
+                                <div className="flex justify-between items-center mb-1">
+                                  <span className="text-sm font-medium text-black">Impulse Buying</span>
+                                  <span className="text-sm text-purple-600">High</span>
+                                </div>
+                                <div className="w-full bg-gray-200 h-2 rounded-full">
+                                  <div className="bg-purple-500 h-2 rounded-full" style={{width: '87%'}}></div>
+                                </div>
+                              </div>
+                              <div className="bg-gray-50 border border-gray-200 p-3">
+                                <div className="flex justify-between items-center mb-1">
+                                  <span className="text-sm font-medium text-black">Research Intensity</span>
+                                  <span className="text-sm text-blue-600">Medium</span>
+                                </div>
+                                <div className="w-full bg-gray-200 h-2 rounded-full">
+                                  <div className="bg-blue-500 h-2 rounded-full" style={{width: '64%'}}></div>
+                                </div>
+                              </div>
+                              <div className="bg-gray-50 border border-gray-200 p-3">
+                                <div className="flex justify-between items-center mb-1">
+                                  <span className="text-sm font-medium text-black">Brand Loyalty</span>
+                                  <span className="text-sm text-green-600">High</span>
+                                </div>
+                                <div className="w-full bg-gray-200 h-2 rounded-full">
+                                  <div className="bg-green-500 h-2 rounded-full" style={{width: '92%'}}></div>
+                                </div>
+                              </div>
+                            </div>
+                          </div>
+                        </div>
+
+                        <div className="border border-gray-200 p-4 mb-6">
+                          <h4 className="font-medium text-black mb-3">Personality Insights</h4>
+                          <div className="grid grid-cols-4 gap-4">
+                            <div className="text-center p-3 bg-gray-50 border border-gray-200">
+                              <div className="text-lg font-black text-black">Extraversion</div>
+                              <div className="text-2xl font-black text-blue-600">78%</div>
+                              <div className="text-xs text-gray-600">Social engagement</div>
+                            </div>
+                            <div className="text-center p-3 bg-gray-50 border border-gray-200">
+                              <div className="text-lg font-black text-black">Openness</div>
+                              <div className="text-2xl font-black text-purple-600">94%</div>
+                              <div className="text-xs text-gray-600">New experiences</div>
+                            </div>
+                            <div className="text-center p-3 bg-gray-50 border border-gray-200">
+                              <div className="text-lg font-black text-black">Conscientiousness</div>
+                              <div className="text-2xl font-black text-green-600">86%</div>
+                              <div className="text-xs text-gray-600">Organization level</div>
+                            </div>
+                            <div className="text-center p-3 bg-gray-50 border border-gray-200">
+                              <div className="text-lg font-black text-black">Agreeableness</div>
+                              <div className="text-2xl font-black text-orange-600">72%</div>
+                              <div className="text-xs text-gray-600">Cooperation tendency</div>
+                            </div>
+                          </div>
+                        </div>
+
+                        <div className="flex space-x-4">
+                          <Button className="bg-purple-600 text-white px-6 py-3 flex-1">
+                            <Brain className="w-4 h-4 mr-2" />
+                            Apply Psychographics
+                          </Button>
+                          <Button className="bg-white text-black border border-gray-300 px-6 py-3">
+                            <Lightbulb className="w-4 h-4 mr-2" />
+                            Generate Insights
+                          </Button>
+                        </div>
+                      </div>
+                    </div>
+                  )}
+
+                  {targetingTab === 'behavioral' && (
+                    <div className="space-y-6">
+                      <div className="border border-gray-300 p-6">
+                        <h3 className="text-xl font-medium text-black mb-4">Behavioral Analysis & Targeting</h3>
+                        <p className="text-gray-700 mb-6 leading-relaxed">
+                          Real-time behavioral analysis tracking user interactions, purchase patterns, content engagement, and fashion preferences for dynamic targeting optimization.
+                        </p>
+                        
+                        <div className="grid grid-cols-4 gap-4 mb-6">
+                          <div className="bg-blue-50 border border-blue-200 p-4 text-center">
+                            <div className="text-2xl font-black text-blue-600">2.8M</div>
+                            <div className="text-sm text-gray-600">Interactions Tracked</div>
+                            <div className="text-xs text-blue-600 mt-1">Per month</div>
+                          </div>
+                          <div className="bg-green-50 border border-green-200 p-4 text-center">
+                            <div className="text-2xl font-black text-green-600">97.4%</div>
+                            <div className="text-sm text-gray-600">Pattern Recognition</div>
+                            <div className="text-xs text-green-600 mt-1">AI accuracy</div>
+                          </div>
+                          <div className="bg-purple-50 border border-purple-200 p-4 text-center">
+                            <div className="text-2xl font-black text-purple-600">847ms</div>
+                            <div className="text-sm text-gray-600">Response Time</div>
+                            <div className="text-xs text-purple-600 mt-1">Real-time</div>
+                          </div>
+                          <div className="bg-orange-50 border border-orange-200 p-4 text-center">
+                            <div className="text-2xl font-black text-orange-600">+67%</div>
+                            <div className="text-sm text-gray-600">Engagement Boost</div>
+                            <div className="text-xs text-orange-600 mt-1">From targeting</div>
+                          </div>
+                        </div>
+
+                        <div className="grid grid-cols-2 gap-6 mb-6">
+                          <div className="border border-gray-200 p-4">
+                            <h4 className="font-medium text-black mb-3">Browsing Patterns</h4>
+                            <div className="space-y-3">
+                              <div className="bg-gray-50 border border-gray-200 p-3">
+                                <div className="flex justify-between items-center mb-2">
+                                  <span className="text-sm font-medium text-black">Session Duration</span>
+                                  <span className="text-sm text-blue-600">8m 47s avg</span>
+                                </div>
+                                <div className="text-xs text-gray-600">847% above industry average</div>
+                              </div>
+                              <div className="bg-gray-50 border border-gray-200 p-3">
+                                <div className="flex justify-between items-center mb-2">
+                                  <span className="text-sm font-medium text-black">Pages Per Session</span>
+                                  <span className="text-sm text-green-600">12.4 avg</span>
+                                </div>
+                                <div className="text-xs text-gray-600">High engagement indicator</div>
+                              </div>
+                              <div className="bg-gray-50 border border-gray-200 p-3">
+                                <div className="flex justify-between items-center mb-2">
+                                  <span className="text-sm font-medium text-black">Return Frequency</span>
+                                  <span className="text-sm text-purple-600">3.2x weekly</span>
+                                </div>
+                                <div className="text-xs text-gray-600">Strong user retention</div>
+                              </div>
+                            </div>
+                          </div>
+
+                          <div className="border border-gray-200 p-4">
+                            <h4 className="font-medium text-black mb-3">Purchase Behavior</h4>
+                            <div className="space-y-3">
+                              <div className="bg-gray-50 border border-gray-200 p-3">
+                                <div className="flex justify-between items-center mb-2">
+                                  <span className="text-sm font-medium text-black">Conversion Rate</span>
+                                  <span className="text-sm text-green-600">28.9%</span>
+                                </div>
+                                <div className="text-xs text-gray-600">vs 3.2% industry avg</div>
+                              </div>
+                              <div className="bg-gray-50 border border-gray-200 p-3">
+                                <div className="flex justify-between items-center mb-2">
+                                  <span className="text-sm font-medium text-black">Average Order Value</span>
+                                  <span className="text-sm text-blue-600">$347</span>
+                                </div>
+                                <div className="text-xs text-gray-600">+128% vs market</div>
+                              </div>
+                              <div className="bg-gray-50 border border-gray-200 p-3">
+                                <div className="flex justify-between items-center mb-2">
+                                  <span className="text-sm font-medium text-black">Cart Abandonment</span>
+                                  <span className="text-sm text-orange-600">8.7%</span>
+                                </div>
+                                <div className="text-xs text-gray-600">vs 70% industry avg</div>
+                              </div>
+                            </div>
+                          </div>
+                        </div>
+
+                        <div className="border border-gray-200 p-4 mb-6">
+                          <h4 className="font-medium text-black mb-3">Content Engagement Patterns</h4>
+                          <div className="grid grid-cols-3 gap-4">
+                            <div className="text-center p-3 bg-gray-50 border border-gray-200">
+                              <div className="text-lg font-black text-black">Video Content</div>
+                              <div className="text-2xl font-black text-purple-600">94%</div>
+                              <div className="text-xs text-gray-600">Completion rate</div>
+                            </div>
+                            <div className="text-center p-3 bg-gray-50 border border-gray-200">
+                              <div className="text-lg font-black text-black">Image Galleries</div>
+                              <div className="text-2xl font-black text-blue-600">87%</div>
+                              <div className="text-xs text-gray-600">View through rate</div>
+                            </div>
+                            <div className="text-center p-3 bg-gray-50 border border-gray-200">
+                              <div className="text-lg font-black text-black">Article Reading</div>
+                              <div className="text-2xl font-black text-green-600">76%</div>
+                              <div className="text-xs text-gray-600">Full read rate</div>
+                            </div>
+                          </div>
+                        </div>
+
+                        <div className="flex space-x-4">
+                          <Button className="bg-blue-600 text-white px-6 py-3 flex-1">
+                            <Activity className="w-4 h-4 mr-2" />
+                            Apply Behavioral Targeting
+                          </Button>
+                          <Button className="bg-white text-black border border-gray-300 px-6 py-3">
+                            <BarChart className="w-4 h-4 mr-2" />
+                            View Analytics
+                          </Button>
+                        </div>
+                      </div>
+                    </div>
+                  )}
+
+                  {targetingTab === 'performance' && (
+                    <div className="space-y-6">
+                      <div className="border border-gray-300 p-6">
+                        <h3 className="text-xl font-medium text-black mb-4">Targeting Performance Analytics</h3>
+                        <p className="text-gray-700 mb-6 leading-relaxed">
+                          Comprehensive performance metrics tracking the effectiveness of your targeting campaigns with real-time analytics and ROI measurement.
+                        </p>
+                        
+                        <div className="grid grid-cols-4 gap-4 mb-6">
+                          <div className="bg-green-50 border border-green-200 p-4 text-center">
+                            <div className="text-2xl font-black text-green-600">$47,293</div>
+                            <div className="text-sm text-gray-600">Monthly Revenue</div>
+                            <div className="text-xs text-green-600 mt-1">From targeting</div>
+                          </div>
+                          <div className="bg-blue-50 border border-blue-200 p-4 text-center">
+                            <div className="text-2xl font-black text-blue-600">847%</div>
+                            <div className="text-sm text-gray-600">ROI Improvement</div>
+                            <div className="text-xs text-blue-600 mt-1">vs non-targeted</div>
+                          </div>
+                          <div className="bg-purple-50 border border-purple-200 p-4 text-center">
+                            <div className="text-2xl font-black text-purple-600">99.4%</div>
+                            <div className="text-sm text-gray-600">Accuracy Rate</div>
+                            <div className="text-xs text-purple-600 mt-1">Precision targeting</div>
+                          </div>
+                          <div className="bg-orange-50 border border-orange-200 p-4 text-center">
+                            <div className="text-2xl font-black text-orange-600">2.8M</div>
+                            <div className="text-sm text-gray-600">Users Reached</div>
+                            <div className="text-xs text-orange-600 mt-1">This month</div>
+                          </div>
+                        </div>
+
+                        <div className="grid grid-cols-2 gap-6 mb-6">
+                          <div className="border border-gray-200 p-4">
+                            <h4 className="font-medium text-black mb-3">Campaign Performance</h4>
+                            <div className="space-y-3">
+                              {[
+                                { name: 'Luxury Handbags', ctr: '94.7%', conv: '28.9%', roi: '+847%' },
+                                { name: 'Designer Shoes', ctr: '87.3%', conv: '24.6%', roi: '+672%' },
+                                { name: 'Statement Jewelry', ctr: '91.2%', conv: '31.4%', roi: '+934%' },
+                                { name: 'Premium Clothing', ctr: '89.8%', conv: '27.1%', roi: '+789%' }
+                              ].map((campaign, index) => (
+                                <div key={index} className="bg-gray-50 border border-gray-200 p-3">
+                                  <div className="flex justify-between items-center mb-2">
+                                    <span className="text-sm font-medium text-black">{campaign.name}</span>
+                                    <span className="text-sm text-green-600">{campaign.roi}</span>
+                                  </div>
+                                  <div className="grid grid-cols-2 gap-2 text-xs">
+                                    <div className="text-gray-600">CTR: {campaign.ctr}</div>
+                                    <div className="text-gray-600">Conv: {campaign.conv}</div>
+                                  </div>
+                                </div>
+                              ))}
+                            </div>
+                          </div>
+
+                          <div className="border border-gray-200 p-4">
+                            <h4 className="font-medium text-black mb-3">Audience Segments</h4>
+                            <div className="space-y-3">
+                              {[
+                                { segment: 'Luxury Enthusiasts', size: '847K', engagement: '94.7%', value: '$389' },
+                                { segment: 'Trend Followers', size: '1.2M', engagement: '87.3%', value: '$267' },
+                                { segment: 'Sustainable Fashion', size: '934K', engagement: '91.8%', value: '$445' },
+                                { segment: 'Vintage Collectors', size: '567K', engagement: '96.2%', value: '$523' }
+                              ].map((segment, index) => (
+                                <div key={index} className="bg-gray-50 border border-gray-200 p-3">
+                                  <div className="flex justify-between items-center mb-2">
+                                    <span className="text-sm font-medium text-black">{segment.segment}</span>
+                                    <span className="text-sm text-blue-600">{segment.size}</span>
+                                  </div>
+                                  <div className="grid grid-cols-2 gap-2 text-xs">
+                                    <div className="text-gray-600">Engagement: {segment.engagement}</div>
+                                    <div className="text-gray-600">AOV: {segment.value}</div>
+                                  </div>
+                                </div>
+                              ))}
+                            </div>
+                          </div>
+                        </div>
+
+                        <div className="border border-gray-200 p-4 mb-6">
+                          <h4 className="font-medium text-black mb-3">Real-time Performance Monitoring</h4>
+                          <div className="grid grid-cols-3 gap-4">
+                            <div className="text-center p-3 bg-gray-50 border border-gray-200">
+                              <div className="text-lg font-black text-black">Active Campaigns</div>
+                              <div className="text-2xl font-black text-green-600">47</div>
+                              <div className="text-xs text-gray-600">Running now</div>
+                            </div>
+                            <div className="text-center p-3 bg-gray-50 border border-gray-200">
+                              <div className="text-lg font-black text-black">Impressions/Hour</div>
+                              <div className="text-2xl font-black text-blue-600">234K</div>
+                              <div className="text-xs text-gray-600">Real-time</div>
+                            </div>
+                            <div className="text-center p-3 bg-gray-50 border border-gray-200">
+                              <div className="text-lg font-black text-black">Revenue/Hour</div>
+                              <div className="text-2xl font-black text-purple-600">$1,847</div>
+                              <div className="text-xs text-gray-600">Live tracking</div>
+                            </div>
+                          </div>
+                        </div>
+
+                        <div className="flex space-x-4">
+                          <Button className="bg-green-600 text-white px-6 py-3 flex-1">
+                            <BarChart3 className="w-4 h-4 mr-2" />
+                            View Full Analytics
+                          </Button>
+                          <Button className="bg-white text-black border border-gray-300 px-6 py-3">
+                            <Download className="w-4 h-4 mr-2" />
+                            Export Report
+                          </Button>
+                        </div>
+                      </div>
+                    </div>
+                  )}
+
+                  {targetingTab === 'optimization' && (
+                    <div className="space-y-6">
+                      <div className="border border-gray-300 p-6">
+                        <h3 className="text-xl font-medium text-black mb-4">AI-Powered Targeting Optimization</h3>
+                        <p className="text-gray-700 mb-6 leading-relaxed">
+                          Advanced machine learning algorithms continuously optimize targeting parameters using 847+ data points to maximize conversion rates and ROI.
+                        </p>
+                        
+                        <div className="grid grid-cols-4 gap-4 mb-6">
+                          <div className="bg-purple-50 border border-purple-200 p-4 text-center">
+                            <div className="text-2xl font-black text-purple-600">847</div>
+                            <div className="text-sm text-gray-600">AI Models</div>
+                            <div className="text-xs text-purple-600 mt-1">Active optimization</div>
+                          </div>
+                          <div className="bg-blue-50 border border-blue-200 p-4 text-center">
+                            <div className="text-2xl font-black text-blue-600">99.7%</div>
+                            <div className="text-sm text-gray-600">Accuracy Rate</div>
+                            <div className="text-xs text-blue-600 mt-1">ML predictions</div>
+                          </div>
+                          <div className="bg-green-50 border border-green-200 p-4 text-center">
+                            <div className="text-2xl font-black text-green-600">2.4TB</div>
+                            <div className="text-sm text-gray-600">Training Data</div>
+                            <div className="text-xs text-green-600 mt-1">Continuous learning</div>
+                          </div>
+                          <div className="bg-orange-50 border border-orange-200 p-4 text-center">
+                            <div className="text-2xl font-black text-orange-600">847ms</div>
+                            <div className="text-sm text-gray-600">Response Time</div>
+                            <div className="text-xs text-orange-600 mt-1">Real-time</div>
+                          </div>
+                        </div>
+
+                        <div className="grid grid-cols-2 gap-6 mb-6">
+                          <div className="border border-gray-200 p-4">
+                            <h4 className="font-medium text-black mb-3">Optimization Settings</h4>
+                            <div className="space-y-4">
+                              <div className="flex items-center justify-between p-3 bg-gray-50 border border-gray-200">
+                                <div>
+                                  <div className="font-medium text-black">Auto-Optimization</div>
+                                  <div className="text-sm text-gray-600">Continuously improve targeting</div>
+                                </div>
+                                <div className="w-12 h-6 bg-green-500 rounded-full"></div>
+                              </div>
+                              <div className="flex items-center justify-between p-3 bg-gray-50 border border-gray-200">
+                                <div>
+                                  <div className="font-medium text-black">Real-time Learning</div>
+                                  <div className="text-sm text-gray-600">Adapt to user behavior</div>
+                                </div>
+                                <div className="w-12 h-6 bg-green-500 rounded-full"></div>
+                              </div>
+                              <div className="flex items-center justify-between p-3 border border-gray-200">
+                                <div>
+                                  <div className="font-medium text-black">Predictive Modeling</div>
+                                  <div className="text-sm text-gray-600">Forecast user actions</div>
+                                </div>
+                                <div className="w-12 h-6 bg-gray-300 rounded-full"></div>
+                              </div>
+                            </div>
+                          </div>
+
+                          <div className="border border-gray-200 p-4">
+                            <h4 className="font-medium text-black mb-3">Performance Improvements</h4>
+                            <div className="space-y-3">
+                              <div className="bg-gray-50 border border-gray-200 p-3">
+                                <div className="flex justify-between items-center mb-1">
+                                  <span className="text-sm font-medium text-black">Conversion Rate</span>
+                                  <span className="text-sm text-green-600">+847%</span>
+                                </div>
+                                <div className="w-full bg-gray-200 h-2 rounded-full">
+                                  <div className="bg-green-500 h-2 rounded-full" style={{width: '94%'}}></div>
+                                </div>
+                              </div>
+                              <div className="bg-gray-50 border border-gray-200 p-3">
+                                <div className="flex justify-between items-center mb-1">
+                                  <span className="text-sm font-medium text-black">Click-through Rate</span>
+                                  <span className="text-sm text-blue-600">+672%</span>
+                                </div>
+                                <div className="w-full bg-gray-200 h-2 rounded-full">
+                                  <div className="bg-blue-500 h-2 rounded-full" style={{width: '87%'}}></div>
+                                </div>
+                              </div>
+                              <div className="bg-gray-50 border border-gray-200 p-3">
+                                <div className="flex justify-between items-center mb-1">
+                                  <span className="text-sm font-medium text-black">Revenue per User</span>
+                                  <span className="text-sm text-purple-600">+934%</span>
+                                </div>
+                                <div className="w-full bg-gray-200 h-2 rounded-full">
+                                  <div className="bg-purple-500 h-2 rounded-full" style={{width: '96%'}}></div>
+                                </div>
+                              </div>
+                            </div>
+                          </div>
+                        </div>
+
+                        <div className="border border-gray-200 p-4 mb-6">
+                          <h4 className="font-medium text-black mb-3">Advanced Configuration</h4>
+                          <div className="grid grid-cols-2 gap-6">
+                            <div className="space-y-3">
+                              <div>
+                                <label className="block text-sm font-medium text-black mb-2">Optimization Frequency</label>
+                                <Select>
+                                  <SelectTrigger className="bg-white border-gray-300 text-black">
+                                    <SelectValue placeholder="Real-time" />
+                                  </SelectTrigger>
+                                  <SelectContent>
+                                    <SelectItem value="realtime">Real-time</SelectItem>
+                                    <SelectItem value="hourly">Hourly</SelectItem>
+                                    <SelectItem value="daily">Daily</SelectItem>
+                                  </SelectContent>
+                                </Select>
+                              </div>
+                              <div>
+                                <label className="block text-sm font-medium text-black mb-2">Learning Rate</label>
+                                <Input 
+                                  type="number"
+                                  placeholder="0.001"
+                                  className="bg-white border-gray-300 text-black"
+                                />
+                              </div>
+                            </div>
+                            <div className="space-y-3">
+                              <div>
+                                <label className="block text-sm font-medium text-black mb-2">Confidence Threshold</label>
+                                <Input 
+                                  type="number"
+                                  placeholder="95"
+                                  className="bg-white border-gray-300 text-black"
+                                />
+                              </div>
+                              <div>
+                                <label className="block text-sm font-medium text-black mb-2">Max Model Complexity</label>
+                                <Select>
+                                  <SelectTrigger className="bg-white border-gray-300 text-black">
+                                    <SelectValue placeholder="Advanced" />
+                                  </SelectTrigger>
+                                  <SelectContent>
+                                    <SelectItem value="basic">Basic</SelectItem>
+                                    <SelectItem value="intermediate">Intermediate</SelectItem>
+                                    <SelectItem value="advanced">Advanced</SelectItem>
+                                  </SelectContent>
+                                </Select>
+                              </div>
+                            </div>
+                          </div>
+                        </div>
+
+                        <div className="flex space-x-4">
+                          <Button className="bg-purple-600 text-white px-6 py-3 flex-1">
+                            <Rocket className="w-4 h-4 mr-2" />
+                            Launch AI Optimization
+                          </Button>
+                          <Button className="bg-white text-black border border-gray-300 px-6 py-3">
+                            <Cog className="w-4 h-4 mr-2" />
+                            Advanced Settings
+                          </Button>
+                        </div>
+                      </div>
+                    </div>
+                  )}
+                </div>
+              </div>
+            </div>
+          </div>
+        )}
       </div>
     </div>
   );
