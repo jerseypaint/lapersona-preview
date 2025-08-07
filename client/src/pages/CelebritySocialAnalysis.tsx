@@ -188,7 +188,7 @@ export default function CelebritySocialAnalysis() {
   // Map celebrity names to actual photos
   const getCelebrityImage = (celebrityName: string): string => {
     const celebrityImages: { [key: string]: string } = {
-      'Beyoncé': 'https://images.unsplash.com/photo-1559839734-2b71ea197ec2?w=400&h=600&fit=crop',
+      'Beyoncé': '/attached_assets/Beyonce-GettyImages-1463286085_1754581088679.jpg',
       'Justin Bieber': 'https://images.unsplash.com/photo-1614852206758-488deeea6b31?w=400&h=600&fit=crop',
       'Lady Gaga': 'https://images.unsplash.com/photo-1596993100471-c3905dafa78e?w=400&h=600&fit=crop',
       'The Weeknd': 'https://images.unsplash.com/photo-1542190891-2093d38760f2?w=400&h=600&fit=crop',
