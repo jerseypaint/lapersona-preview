@@ -40,7 +40,7 @@ export default function Header({ onSearch }: HeaderProps) {
   };
 
   const navigationCategories = {
-    "AI & Tech": [
+    "AI": [
       { name: "AI Styling Assistant", path: "/ai-styling" },
       { name: "Future Trends", path: "/future-trends" },
       { name: "Story Commerce", path: "/story-commerce" },
