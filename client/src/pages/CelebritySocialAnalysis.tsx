@@ -122,6 +122,7 @@ export default function CelebritySocialAnalysis() {
   const [studentVerificationModal, setStudentVerificationModal] = useState<SocialPost | null>(null);
   const [promoApplyModal, setPromoApplyModal] = useState<SocialPost | null>(null);
   const [referralSendModal, setReferralSendModal] = useState<SocialPost | null>(null);
+  const [completePurchaseModal, setCompletePurchaseModal] = useState<SocialPost | null>(null);
   const [analysisMode, setAnalysisMode] = useState<"grid" | "detailed">("grid");
   const [isScanning, setIsScanning] = useState(false);
   const [showScanModal, setShowScanModal] = useState(false);
@@ -5799,7 +5800,10 @@ export default function CelebritySocialAnalysis() {
                           </div>
 
                           <div className="space-y-3 pt-4 border-t border-gray-200">
-                            <Button className="w-full bg-green-600 text-white text-lg py-4">
+                            <Button 
+                              className="w-full bg-green-600 text-white text-lg py-4"
+                              onClick={() => setCompletePurchaseModal(cartModalPost)}
+                            >
                               <CreditCard className="w-5 h-5 mr-2" />
                               Complete Purchase
                             </Button>
@@ -25775,6 +25779,1162 @@ export default FashionSenseEmbed;`}
                             <BarChart className="w-4 h-4 mr-2" />
                             View Detailed Analytics
                           </Button>
+                        </div>
+                      </CardContent>
+                    </Card>
+                  </div>
+                </TabsContent>
+              </Tabs>
+            </div>
+          </div>
+        </div>
+      )}
+
+      {/* Complete Purchase Modal */}
+      {completePurchaseModal && (
+        <div className="fixed inset-0 bg-black bg-opacity-50 flex items-center justify-center z-50 p-4">
+          <div className="bg-white rounded-lg shadow-xl max-w-7xl w-full max-h-[90vh] overflow-hidden">
+            <div className="flex items-center justify-between p-6 border-b border-gray-200">
+              <div className="flex items-center space-x-4">
+                <CreditCard className="w-6 h-6 text-green-500" />
+                <div>
+                  <h2 className="text-2xl font-bold text-black">Purchase Completion Center</h2>
+                  <p className="text-gray-600">Secure checkout and order management</p>
+                </div>
+              </div>
+              <Button 
+                variant="outline" 
+                size="sm" 
+                onClick={() => setCompletePurchaseModal(null)}
+                className="border-black text-black"
+              >
+                ✕
+              </Button>
+            </div>
+            
+            <div className="h-[75vh] overflow-y-auto">
+              <Tabs defaultValue="payment-processing" className="w-full">
+                <TabsList className="grid w-full grid-cols-6 bg-gray-100 p-1 m-4">
+                  <TabsTrigger value="payment-processing" className="text-black data-[state=active]:bg-white data-[state=active]:text-black">
+                    Payment Processing
+                  </TabsTrigger>
+                  <TabsTrigger value="order-confirmation" className="text-black data-[state=active]:bg-white data-[state=active]:text-black">
+                    Order Confirmation
+                  </TabsTrigger>
+                  <TabsTrigger value="delivery-tracking" className="text-black data-[state=active]:bg-white data-[state=active]:text-black">
+                    Delivery Tracking
+                  </TabsTrigger>
+                  <TabsTrigger value="purchase-protection" className="text-black data-[state=active]:bg-white data-[state=active]:text-black">
+                    Purchase Protection
+                  </TabsTrigger>
+                  <TabsTrigger value="style-rewards" className="text-black data-[state=active]:bg-white data-[state=active]:text-black">
+                    Style Rewards
+                  </TabsTrigger>
+                  <TabsTrigger value="post-purchase-services" className="text-black data-[state=active]:bg-white data-[state=active]:text-black">
+                    Post-Purchase Services
+                  </TabsTrigger>
+                </TabsList>
+
+                {/* Payment Processing Tab */}
+                <TabsContent value="payment-processing" className="p-6 space-y-6">
+                  <div className="grid grid-cols-2 gap-6">
+                    <Card className="border-2 border-black">
+                      <CardHeader>
+                        <CardTitle className="text-black flex items-center">
+                          <CreditCard className="w-5 h-5 mr-2" />
+                          Secure Payment Gateway
+                        </CardTitle>
+                      </CardHeader>
+                      <CardContent className="space-y-4">
+                        <div className="space-y-4">
+                          <div className="p-4 bg-green-50 border border-green-200 rounded-lg">
+                            <h5 className="font-medium text-green-800 mb-3">Payment Method</h5>
+                            <div className="space-y-3">
+                              <div className="flex items-center justify-between p-3 border border-green-300 rounded bg-white">
+                                <div className="flex items-center space-x-3">
+                                  <div className="w-8 h-6 bg-blue-600 rounded text-white text-xs flex items-center justify-center font-bold">
+                                    VISA
+                                  </div>
+                                  <div>
+                                    <p className="font-medium text-green-800">•••• •••• •••• 3456</p>
+                                    <p className="text-xs text-green-700">Expires 08/27</p>
+                                  </div>
+                                </div>
+                                <Badge className="bg-green-100 text-green-800">Primary</Badge>
+                              </div>
+
+                              <div className="space-y-2">
+                                <label className="text-sm font-medium text-green-700">CVV Code</label>
+                                <input 
+                                  type="password" 
+                                  placeholder="123"
+                                  maxLength={3}
+                                  className="w-20 p-2 border border-green-300 rounded text-black text-center"
+                                />
+                              </div>
+
+                              <div className="space-y-2">
+                                <label className="text-sm font-medium text-green-700">Billing Address</label>
+                                <div className="p-2 bg-white border border-green-300 rounded text-sm">
+                                  <p className="text-green-800 font-medium">Sarah Johnson</p>
+                                  <p className="text-green-700">123 Fashion Avenue</p>
+                                  <p className="text-green-700">New York, NY 10001</p>
+                                </div>
+                              </div>
+
+                              <Button className="w-full bg-green-600 text-white">
+                                <Shield className="w-4 h-4 mr-2" />
+                                Process Secure Payment
+                              </Button>
+                            </div>
+                          </div>
+
+                          <div className="space-y-3">
+                            <h5 className="font-medium text-black">Alternative Payment Methods</h5>
+                            <div className="grid grid-cols-2 gap-3">
+                              <Button variant="outline" className="border-purple-500 text-purple-600 justify-start">
+                                <div className="w-5 h-5 bg-purple-600 rounded mr-2"></div>
+                                PayPal
+                              </Button>
+                              <Button variant="outline" className="border-black text-black justify-start">
+                                <div className="w-5 h-5 bg-black rounded mr-2"></div>
+                                Apple Pay
+                              </Button>
+                              <Button variant="outline" className="border-blue-500 text-blue-600 justify-start">
+                                <div className="w-5 h-5 bg-blue-500 rounded mr-2"></div>
+                                Google Pay
+                              </Button>
+                              <Button variant="outline" className="border-green-500 text-green-600 justify-start">
+                                <div className="w-5 h-5 bg-green-500 rounded mr-2"></div>
+                                Klarna
+                              </Button>
+                            </div>
+                          </div>
+                        </div>
+                      </CardContent>
+                    </Card>
+
+                    <Card className="border-2 border-black">
+                      <CardHeader>
+                        <CardTitle className="text-black">Transaction Security</CardTitle>
+                      </CardHeader>
+                      <CardContent className="space-y-4">
+                        <div className="space-y-4">
+                          <div className="p-4 bg-blue-50 border border-blue-200 rounded-lg">
+                            <h5 className="font-medium text-blue-800 mb-3">Payment Verification</h5>
+                            <div className="space-y-3">
+                              <div className="flex items-center justify-between">
+                                <div className="flex items-center space-x-2">
+                                  <CheckCircle className="w-4 h-4 text-green-600" />
+                                  <span className="text-sm text-blue-700">SSL Encryption</span>
+                                </div>
+                                <Badge className="bg-green-100 text-green-800 text-xs">Verified</Badge>
+                              </div>
+                              <div className="flex items-center justify-between">
+                                <div className="flex items-center space-x-2">
+                                  <CheckCircle className="w-4 h-4 text-green-600" />
+                                  <span className="text-sm text-blue-700">PCI Compliance</span>
+                                </div>
+                                <Badge className="bg-green-100 text-green-800 text-xs">Certified</Badge>
+                              </div>
+                              <div className="flex items-center justify-between">
+                                <div className="flex items-center space-x-2">
+                                  <CheckCircle className="w-4 h-4 text-green-600" />
+                                  <span className="text-sm text-blue-700">Fraud Detection</span>
+                                </div>
+                                <Badge className="bg-green-100 text-green-800 text-xs">Active</Badge>
+                              </div>
+                              <div className="flex items-center justify-between">
+                                <div className="flex items-center space-x-2">
+                                  <CheckCircle className="w-4 h-4 text-green-600" />
+                                  <span className="text-sm text-blue-700">3D Secure</span>
+                                </div>
+                                <Badge className="bg-green-100 text-green-800 text-xs">Enabled</Badge>
+                              </div>
+                            </div>
+                          </div>
+
+                          <div className="p-3 bg-orange-50 border border-orange-200 rounded">
+                            <h5 className="font-medium text-orange-800 mb-2">Payment Summary</h5>
+                            <div className="space-y-1 text-sm">
+                              <div className="flex justify-between">
+                                <span className="text-orange-700">Items Total:</span>
+                                <span className="text-orange-800 font-medium">${completePurchaseModal.totalOutfitValue.toLocaleString()}</span>
+                              </div>
+                              <div className="flex justify-between">
+                                <span className="text-orange-700">Taxes:</span>
+                                <span className="text-orange-800 font-medium">${Math.round(completePurchaseModal.totalOutfitValue * 0.08)}</span>
+                              </div>
+                              <div className="flex justify-between">
+                                <span className="text-orange-700">Shipping:</span>
+                                <span className="text-green-600 font-medium">FREE</span>
+                              </div>
+                              <div className="flex justify-between text-lg font-bold border-t border-orange-300 pt-1">
+                                <span className="text-orange-800">Total Charge:</span>
+                                <span className="text-orange-800">
+                                  ${(completePurchaseModal.totalOutfitValue + Math.round(completePurchaseModal.totalOutfitValue * 0.08)).toLocaleString()}
+                                </span>
+                              </div>
+                            </div>
+                          </div>
+
+                          <div className="p-3 bg-purple-50 border border-purple-200 rounded">
+                            <h5 className="font-medium text-purple-800 mb-2">Transaction Timeline</h5>
+                            <div className="space-y-2 text-sm">
+                              <div className="flex items-center space-x-2">
+                                <div className="w-2 h-2 bg-green-500 rounded-full"></div>
+                                <span className="text-purple-700">Payment Authorization: 5-10 seconds</span>
+                              </div>
+                              <div className="flex items-center space-x-2">
+                                <div className="w-2 h-2 bg-blue-500 rounded-full"></div>
+                                <span className="text-purple-700">Order Processing: 1-2 minutes</span>
+                              </div>
+                              <div className="flex items-center space-x-2">
+                                <div className="w-2 h-2 bg-orange-500 rounded-full"></div>
+                                <span className="text-purple-700">Email Confirmation: Immediate</span>
+                              </div>
+                            </div>
+                          </div>
+
+                          <div className="p-3 bg-gray-50 border border-gray-200 rounded">
+                            <div className="flex items-center space-x-2 text-sm text-gray-600">
+                              <Shield className="w-4 h-4" />
+                              <span>Your payment information is never stored on our servers</span>
+                            </div>
+                          </div>
+                        </div>
+                      </CardContent>
+                    </Card>
+                  </div>
+                </TabsContent>
+
+                {/* Order Confirmation Tab */}
+                <TabsContent value="order-confirmation" className="p-6 space-y-6">
+                  <div className="grid grid-cols-2 gap-6">
+                    <Card className="border-2 border-black">
+                      <CardHeader>
+                        <CardTitle className="text-black flex items-center">
+                          <CheckCircle className="w-5 h-5 mr-2" />
+                          Order Details
+                        </CardTitle>
+                      </CardHeader>
+                      <CardContent className="space-y-4">
+                        <div className="space-y-4">
+                          <div className="p-4 bg-green-50 border border-green-200 rounded-lg">
+                            <h5 className="font-medium text-green-800 mb-3">Order Confirmation</h5>
+                            <div className="space-y-3">
+                              <div className="text-center p-3 bg-white border border-green-300 rounded">
+                                <CheckCircle className="w-12 h-12 text-green-600 mx-auto mb-2" />
+                                <h3 className="text-lg font-bold text-green-800">Order Confirmed!</h3>
+                                <p className="text-sm text-green-700">Order #LP-{Date.now().toString().slice(-8)}</p>
+                              </div>
+
+                              <div className="space-y-2 text-sm">
+                                <div className="flex justify-between">
+                                  <span className="text-green-700">Order Date:</span>
+                                  <span className="text-green-800 font-medium">{new Date().toLocaleDateString()}</span>
+                                </div>
+                                <div className="flex justify-between">
+                                  <span className="text-green-700">Celebrity Look:</span>
+                                  <span className="text-green-800 font-medium">{completePurchaseModal.celebrityName}</span>
+                                </div>
+                                <div className="flex justify-between">
+                                  <span className="text-green-700">Items Count:</span>
+                                  <span className="text-green-800 font-medium">{completePurchaseModal.detectedItems.length} items</span>
+                                </div>
+                                <div className="flex justify-between">
+                                  <span className="text-green-700">Payment Method:</span>
+                                  <span className="text-green-800 font-medium">Visa •••• 3456</span>
+                                </div>
+                              </div>
+
+                              <Button className="w-full bg-green-600 text-white">
+                                <Download className="w-4 h-4 mr-2" />
+                                Download Receipt
+                              </Button>
+                            </div>
+                          </div>
+
+                          <div className="space-y-3">
+                            <h5 className="font-medium text-black">Order Items</h5>
+                            <div className="max-h-64 overflow-y-auto space-y-3">
+                              {completePurchaseModal.detectedItems.map((item, index) => (
+                                <div key={item.id} className="p-3 border border-gray-200 rounded">
+                                  <div className="flex items-center space-x-3">
+                                    <div className="w-12 h-12 bg-gray-100 rounded overflow-hidden">
+                                      <img 
+                                        src={`https://images.unsplash.com/photo-${1500000000000 + index}?w=100&h=100&fit=crop`}
+                                        alt={item.productName}
+                                        className="w-full h-full object-cover"
+                                      />
+                                    </div>
+                                    <div className="flex-1">
+                                      <p className="font-medium text-black text-sm">{item.brand}</p>
+                                      <p className="text-xs text-gray-600">{item.productName}</p>
+                                      <p className="text-xs text-gray-500">Size: M • Qty: 1</p>
+                                    </div>
+                                    <span className="font-medium text-black">${item.price}</span>
+                                  </div>
+                                </div>
+                              ))}
+                            </div>
+                          </div>
+                        </div>
+                      </CardContent>
+                    </Card>
+
+                    <Card className="border-2 border-black">
+                      <CardHeader>
+                        <CardTitle className="text-black">Next Steps</CardTitle>
+                      </CardHeader>
+                      <CardContent className="space-y-4">
+                        <div className="space-y-4">
+                          <div className="p-4 bg-blue-50 border border-blue-200 rounded-lg">
+                            <h5 className="font-medium text-blue-800 mb-3">What Happens Next</h5>
+                            <div className="space-y-3">
+                              {[
+                                {
+                                  step: 1,
+                                  title: 'Order Processing',
+                                  description: 'Your order is being prepared for shipment',
+                                  time: 'Within 2 hours',
+                                  status: 'pending'
+                                },
+                                {
+                                  step: 2,
+                                  title: 'Quality Check',
+                                  description: 'Items are inspected for quality and authenticity',
+                                  time: '4-6 hours',
+                                  status: 'upcoming'
+                                },
+                                {
+                                  step: 3,
+                                  title: 'Packaging',
+                                  description: 'Careful packaging with style-conscious presentation',
+                                  time: '6-8 hours',
+                                  status: 'upcoming'
+                                },
+                                {
+                                  step: 4,
+                                  title: 'Shipping',
+                                  description: 'Handed over to delivery partner',
+                                  time: '12-24 hours',
+                                  status: 'upcoming'
+                                }
+                              ].map((step, index) => (
+                                <div key={index} className="flex items-start space-x-3">
+                                  <div className={`w-6 h-6 rounded-full flex items-center justify-center text-xs font-bold ${
+                                    step.status === 'pending' ? 'bg-orange-100 text-orange-800' : 'bg-gray-100 text-gray-600'
+                                  }`}>
+                                    {step.step}
+                                  </div>
+                                  <div className="flex-1">
+                                    <p className="font-medium text-blue-800 text-sm">{step.title}</p>
+                                    <p className="text-xs text-blue-700 mb-1">{step.description}</p>
+                                    <p className="text-xs text-blue-600">{step.time}</p>
+                                  </div>
+                                </div>
+                              ))}
+                            </div>
+                          </div>
+
+                          <div className="p-3 bg-purple-50 border border-purple-200 rounded">
+                            <h5 className="font-medium text-purple-800 mb-2">Email Notifications</h5>
+                            <ul className="text-sm text-purple-700 space-y-1">
+                              <li>• Order confirmation (sent immediately)</li>
+                              <li>• Shipping notification (when dispatched)</li>
+                              <li>• Delivery updates (tracking included)</li>
+                              <li>• Style tips for your new items</li>
+                            </ul>
+                          </div>
+
+                          <div className="space-y-2">
+                            <h5 className="font-medium text-black">Customer Service</h5>
+                            <div className="grid grid-cols-2 gap-2">
+                              <Button variant="outline" size="sm" className="border-blue-500 text-blue-600">
+                                <MessageCircle className="w-3 h-3 mr-1" />
+                                Live Chat
+                              </Button>
+                              <Button variant="outline" size="sm" className="border-green-500 text-green-600">
+                                <Phone className="w-3 h-3 mr-1" />
+                                Call Support
+                              </Button>
+                            </div>
+                          </div>
+
+                          <div className="p-3 bg-yellow-50 border border-yellow-200 rounded">
+                            <h5 className="font-medium text-yellow-800 mb-2">Pro Styling Tip</h5>
+                            <p className="text-sm text-yellow-700">
+                              Want to recreate {completePurchaseModal.celebrityName}'s exact look? Check our styling guide that comes with your order!
+                            </p>
+                          </div>
+                        </div>
+                      </CardContent>
+                    </Card>
+                  </div>
+                </TabsContent>
+
+                {/* Delivery Tracking Tab */}
+                <TabsContent value="delivery-tracking" className="p-6 space-y-6">
+                  <div className="grid grid-cols-2 gap-6">
+                    <Card className="border-2 border-black">
+                      <CardHeader>
+                        <CardTitle className="text-black flex items-center">
+                          <Truck className="w-5 h-5 mr-2" />
+                          Shipment Tracking
+                        </CardTitle>
+                      </CardHeader>
+                      <CardContent className="space-y-4">
+                        <div className="space-y-4">
+                          <div className="p-4 bg-orange-50 border border-orange-200 rounded-lg">
+                            <h5 className="font-medium text-orange-800 mb-3">Shipping Information</h5>
+                            <div className="space-y-3">
+                              <div className="p-3 bg-white border border-orange-300 rounded">
+                                <div className="flex items-center justify-between mb-2">
+                                  <span className="font-medium text-orange-800">Tracking Number:</span>
+                                  <Button size="sm" variant="outline" className="border-orange-500 text-orange-600">
+                                    <Copy className="w-3 h-3 mr-1" />
+                                    Copy
+                                  </Button>
+                                </div>
+                                <code className="text-sm bg-orange-100 px-2 py-1 rounded text-orange-800 font-mono">
+                                  LP{Date.now().toString().slice(-10)}
+                                </code>
+                              </div>
+
+                              <div className="grid grid-cols-2 gap-3 text-sm">
+                                <div className="p-2 bg-white border border-orange-300 rounded">
+                                  <p className="text-orange-700">Carrier:</p>
+                                  <p className="font-medium text-orange-800">FedEx Express</p>
+                                </div>
+                                <div className="p-2 bg-white border border-orange-300 rounded">
+                                  <p className="text-orange-700">Service:</p>
+                                  <p className="font-medium text-orange-800">2-Day Delivery</p>
+                                </div>
+                                <div className="p-2 bg-white border border-orange-300 rounded">
+                                  <p className="text-orange-700">Est. Delivery:</p>
+                                  <p className="font-medium text-orange-800">Mar 15, 2024</p>
+                                </div>
+                                <div className="p-2 bg-white border border-orange-300 rounded">
+                                  <p className="text-orange-700">Delivery Time:</p>
+                                  <p className="font-medium text-orange-800">By 6:00 PM</p>
+                                </div>
+                              </div>
+                            </div>
+                          </div>
+
+                          <div className="space-y-3">
+                            <h5 className="font-medium text-black">Delivery Timeline</h5>
+                            <div className="space-y-3">
+                              {[
+                                {
+                                  status: 'Order Confirmed',
+                                  time: 'Mar 12, 2:30 PM',
+                                  description: 'Payment processed successfully',
+                                  completed: true
+                                },
+                                {
+                                  status: 'Processing',
+                                  time: 'Mar 12, 4:15 PM',
+                                  description: 'Items picked and quality checked',
+                                  completed: true
+                                },
+                                {
+                                  status: 'Shipped',
+                                  time: 'Mar 13, 9:00 AM',
+                                  description: 'Package handed to carrier',
+                                  completed: true
+                                },
+                                {
+                                  status: 'In Transit',
+                                  time: 'Mar 14, 11:30 AM',
+                                  description: 'Package is on the way to you',
+                                  completed: false,
+                                  current: true
+                                },
+                                {
+                                  status: 'Out for Delivery',
+                                  time: 'Expected: Mar 15, 8:00 AM',
+                                  description: 'Package will be delivered today',
+                                  completed: false
+                                },
+                                {
+                                  status: 'Delivered',
+                                  time: 'Expected: Mar 15, by 6:00 PM',
+                                  description: 'Package delivered to your address',
+                                  completed: false
+                                }
+                              ].map((item, index) => (
+                                <div key={index} className="flex items-start space-x-3">
+                                  <div className={`w-4 h-4 rounded-full mt-1 ${
+                                    item.completed ? 'bg-green-500' : item.current ? 'bg-orange-500' : 'bg-gray-300'
+                                  }`}></div>
+                                  <div className="flex-1">
+                                    <div className="flex items-center justify-between">
+                                      <p className={`font-medium text-sm ${
+                                        item.completed ? 'text-green-800' : item.current ? 'text-orange-800' : 'text-gray-600'
+                                      }`}>
+                                        {item.status}
+                                      </p>
+                                      <span className="text-xs text-gray-500">{item.time}</span>
+                                    </div>
+                                    <p className="text-xs text-gray-600 mt-1">{item.description}</p>
+                                  </div>
+                                </div>
+                              ))}
+                            </div>
+                          </div>
+                        </div>
+                      </CardContent>
+                    </Card>
+
+                    <Card className="border-2 border-black">
+                      <CardHeader>
+                        <CardTitle className="text-black">Delivery Options</CardTitle>
+                      </CardHeader>
+                      <CardContent className="space-y-4">
+                        <div className="space-y-4">
+                          <div className="p-4 bg-blue-50 border border-blue-200 rounded-lg">
+                            <h5 className="font-medium text-blue-800 mb-3">Delivery Preferences</h5>
+                            <div className="space-y-3">
+                              <div className="p-3 bg-white border border-blue-300 rounded">
+                                <h6 className="font-medium text-blue-800 mb-2">Current Address</h6>
+                                <div className="text-sm text-blue-700">
+                                  <p>Sarah Johnson</p>
+                                  <p>123 Fashion Avenue, Apt 4B</p>
+                                  <p>New York, NY 10001</p>
+                                </div>
+                                <Button size="sm" variant="outline" className="border-blue-500 text-blue-600 mt-2">
+                                  <Edit className="w-3 h-3 mr-1" />
+                                  Change Address
+                                </Button>
+                              </div>
+
+                              <div className="space-y-2">
+                                <h6 className="font-medium text-blue-800">Special Instructions</h6>
+                                <div className="space-y-2">
+                                  <label className="flex items-center space-x-2">
+                                    <input type="checkbox" className="text-blue-600" defaultChecked />
+                                    <span className="text-sm text-blue-700">Leave package at door</span>
+                                  </label>
+                                  <label className="flex items-center space-x-2">
+                                    <input type="checkbox" className="text-blue-600" />
+                                    <span className="text-sm text-blue-700">Require signature</span>
+                                  </label>
+                                  <label className="flex items-center space-x-2">
+                                    <input type="checkbox" className="text-blue-600" />
+                                    <span className="text-sm text-blue-700">Call before delivery</span>
+                                  </label>
+                                </div>
+                              </div>
+                            </div>
+                          </div>
+
+                          <div className="p-3 bg-green-50 border border-green-200 rounded">
+                            <h5 className="font-medium text-green-800 mb-2">Live Tracking</h5>
+                            <div className="space-y-2">
+                              <div className="flex items-center justify-between text-sm">
+                                <span className="text-green-700">Real-time Updates:</span>
+                                <Badge className="bg-green-100 text-green-800 text-xs">Active</Badge>
+                              </div>
+                              <div className="flex items-center justify-between text-sm">
+                                <span className="text-green-700">SMS Notifications:</span>
+                                <Badge className="bg-green-100 text-green-800 text-xs">Enabled</Badge>
+                              </div>
+                              <div className="flex items-center justify-between text-sm">
+                                <span className="text-green-700">Email Updates:</span>
+                                <Badge className="bg-green-100 text-green-800 text-xs">Enabled</Badge>
+                              </div>
+                            </div>
+                          </div>
+
+                          <div className="space-y-3">
+                            <h5 className="font-medium text-black">Carrier Services</h5>
+                            <div className="space-y-2">
+                              <Button variant="outline" size="sm" className="w-full border-purple-500 text-purple-600 justify-start">
+                                <MapPin className="w-4 h-4 mr-2" />
+                                Track on FedEx Website
+                              </Button>
+                              <Button variant="outline" size="sm" className="w-full border-blue-500 text-blue-600 justify-start">
+                                <Clock className="w-4 h-4 mr-2" />
+                                Schedule Delivery Time
+                              </Button>
+                              <Button variant="outline" size="sm" className="w-full border-orange-500 text-orange-600 justify-start">
+                                <MessageCircle className="w-4 h-4 mr-2" />
+                                Contact Delivery Driver
+                              </Button>
+                            </div>
+                          </div>
+
+                          <div className="p-3 bg-yellow-50 border border-yellow-200 rounded">
+                            <h5 className="font-medium text-yellow-800 mb-2">Delivery Insurance</h5>
+                            <p className="text-sm text-yellow-700 mb-2">
+                              Your order is fully insured for ${completePurchaseModal.totalOutfitValue.toLocaleString()} against loss or damage.
+                            </p>
+                            <div className="flex items-center space-x-2 text-xs text-yellow-600">
+                              <Shield className="w-3 h-3" />
+                              <span>Coverage includes theft, damage, and loss</span>
+                            </div>
+                          </div>
+                        </div>
+                      </CardContent>
+                    </Card>
+                  </div>
+                </TabsContent>
+
+                {/* Purchase Protection Tab */}
+                <TabsContent value="purchase-protection" className="p-6 space-y-6">
+                  <div className="grid grid-cols-2 gap-6">
+                    <Card className="border-2 border-black">
+                      <CardHeader>
+                        <CardTitle className="text-black flex items-center">
+                          <Shield className="w-5 h-5 mr-2" />
+                          Buyer Protection
+                        </CardTitle>
+                      </CardHeader>
+                      <CardContent className="space-y-4">
+                        <div className="space-y-4">
+                          <div className="p-4 bg-green-50 border border-green-200 rounded-lg">
+                            <h5 className="font-medium text-green-800 mb-3">Coverage Overview</h5>
+                            <div className="space-y-3">
+                              {[
+                                {
+                                  title: 'Authenticity Guarantee',
+                                  description: '100% authentic designer items or full refund',
+                                  coverage: 'Full Value',
+                                  icon: <CheckCircle className="w-4 h-4 text-green-600" />
+                                },
+                                {
+                                  title: 'Quality Protection',
+                                  description: 'Items must match description and photos',
+                                  coverage: 'Full Refund',
+                                  icon: <Star className="w-4 h-4 text-green-600" />
+                                },
+                                {
+                                  title: 'Damage Protection',
+                                  description: 'Coverage for shipping damage or defects',
+                                  coverage: 'Replacement',
+                                  icon: <Shield className="w-4 h-4 text-green-600" />
+                                },
+                                {
+                                  title: 'Fit Guarantee',
+                                  description: 'Size exchange within 30 days',
+                                  coverage: 'Free Exchange',
+                                  icon: <RefreshCw className="w-4 h-4 text-green-600" />
+                                }
+                              ].map((protection, index) => (
+                                <div key={index} className="p-3 bg-white border border-green-300 rounded">
+                                  <div className="flex items-start space-x-3">
+                                    {protection.icon}
+                                    <div className="flex-1">
+                                      <div className="flex items-center justify-between">
+                                        <h6 className="font-medium text-green-800">{protection.title}</h6>
+                                        <Badge className="bg-green-100 text-green-800 text-xs">{protection.coverage}</Badge>
+                                      </div>
+                                      <p className="text-sm text-green-700 mt-1">{protection.description}</p>
+                                    </div>
+                                  </div>
+                                </div>
+                              ))}
+
+                              <Button className="w-full bg-green-600 text-white">
+                                <FileText className="w-4 h-4 mr-2" />
+                                View Full Protection Policy
+                              </Button>
+                            </div>
+                          </div>
+
+                          <div className="space-y-3">
+                            <h5 className="font-medium text-black">Claims Process</h5>
+                            <div className="space-y-2">
+                              <div className="p-2 border border-gray-200 rounded">
+                                <div className="flex items-center space-x-2">
+                                  <span className="w-6 h-6 bg-blue-500 text-white rounded-full text-xs flex items-center justify-center font-bold">1</span>
+                                  <span className="text-sm font-medium text-black">Report Issue</span>
+                                </div>
+                                <p className="text-xs text-gray-600 ml-8">Contact support within 48 hours of delivery</p>
+                              </div>
+                              <div className="p-2 border border-gray-200 rounded">
+                                <div className="flex items-center space-x-2">
+                                  <span className="w-6 h-6 bg-blue-500 text-white rounded-full text-xs flex items-center justify-center font-bold">2</span>
+                                  <span className="text-sm font-medium text-black">Documentation</span>
+                                </div>
+                                <p className="text-xs text-gray-600 ml-8">Provide photos and detailed description</p>
+                              </div>
+                              <div className="p-2 border border-gray-200 rounded">
+                                <div className="flex items-center space-x-2">
+                                  <span className="w-6 h-6 bg-blue-500 text-white rounded-full text-xs flex items-center justify-center font-bold">3</span>
+                                  <span className="text-sm font-medium text-black">Resolution</span>
+                                </div>
+                                <p className="text-xs text-gray-600 ml-8">Get refund, replacement, or exchange</p>
+                              </div>
+                            </div>
+                          </div>
+                        </div>
+                      </CardContent>
+                    </Card>
+
+                    <Card className="border-2 border-black">
+                      <CardHeader>
+                        <CardTitle className="text-black">Returns & Exchanges</CardTitle>
+                      </CardHeader>
+                      <CardContent className="space-y-4">
+                        <div className="space-y-4">
+                          <div className="p-4 bg-blue-50 border border-blue-200 rounded-lg">
+                            <h5 className="font-medium text-blue-800 mb-3">Return Policy</h5>
+                            <div className="space-y-3">
+                              <div className="p-3 bg-white border border-blue-300 rounded">
+                                <h6 className="font-medium text-blue-800 mb-2">30-Day Return Window</h6>
+                                <ul className="text-sm text-blue-700 space-y-1">
+                                  <li>• Items must be unworn with tags attached</li>
+                                  <li>• Original packaging required</li>
+                                  <li>• Free return shipping label provided</li>
+                                  <li>• Refund processed within 5-7 business days</li>
+                                </ul>
+                              </div>
+
+                              <div className="grid grid-cols-2 gap-2">
+                                <Button size="sm" variant="outline" className="border-blue-500 text-blue-600">
+                                  <RotateCcw className="w-3 h-3 mr-1" />
+                                  Start Return
+                                </Button>
+                                <Button size="sm" variant="outline" className="border-purple-500 text-purple-600">
+                                  <RefreshCw className="w-3 h-3 mr-1" />
+                                  Exchange Size
+                                </Button>
+                              </div>
+                            </div>
+                          </div>
+
+                          <div className="p-3 bg-orange-50 border border-orange-200 rounded">
+                            <h5 className="font-medium text-orange-800 mb-2">Warranty Coverage</h5>
+                            <div className="space-y-2 text-sm">
+                              <div className="flex justify-between">
+                                <span className="text-orange-700">Manufacturing Defects:</span>
+                                <span className="text-orange-800 font-medium">1 Year</span>
+                              </div>
+                              <div className="flex justify-between">
+                                <span className="text-orange-700">Hardware Issues:</span>
+                                <span className="text-orange-800 font-medium">6 Months</span>
+                              </div>
+                              <div className="flex justify-between">
+                                <span className="text-orange-700">Color Fading:</span>
+                                <span className="text-orange-800 font-medium">90 Days</span>
+                              </div>
+                            </div>
+                          </div>
+
+                          <div className="space-y-3">
+                            <h5 className="font-medium text-black">Support Options</h5>
+                            <div className="grid grid-cols-2 gap-3">
+                              <Button variant="outline" size="sm" className="border-green-500 text-green-600 justify-start">
+                                <MessageCircle className="w-3 h-3 mr-2" />
+                                Live Chat
+                              </Button>
+                              <Button variant="outline" size="sm" className="border-blue-500 text-blue-600 justify-start">
+                                <Phone className="w-3 h-3 mr-2" />
+                                Call Support
+                              </Button>
+                              <Button variant="outline" size="sm" className="border-purple-500 text-purple-600 justify-start">
+                                <Mail className="w-3 h-3 mr-2" />
+                                Email Help
+                              </Button>
+                              <Button variant="outline" size="sm" className="border-orange-500 text-orange-600 justify-start">
+                                <Video className="w-3 h-3 mr-2" />
+                                Video Call
+                              </Button>
+                            </div>
+                          </div>
+
+                          <div className="p-3 bg-purple-50 border border-purple-200 rounded">
+                            <h5 className="font-medium text-purple-800 mb-2">VIP Support Benefits</h5>
+                            <ul className="text-sm text-purple-700 space-y-1">
+                              <li>• Priority customer service queue</li>
+                              <li>• Dedicated fashion consultant</li>
+                              <li>• Free styling advice</li>
+                              <li>• Extended return window (45 days)</li>
+                              <li>• Free rush replacements</li>
+                            </ul>
+                          </div>
+
+                          <div className="p-3 bg-gray-50 border border-gray-200 rounded">
+                            <div className="flex items-center space-x-2 text-sm text-gray-600">
+                              <CheckCircle className="w-4 h-4" />
+                              <span>Customer satisfaction guaranteed or your money back</span>
+                            </div>
+                          </div>
+                        </div>
+                      </CardContent>
+                    </Card>
+                  </div>
+                </TabsContent>
+
+                {/* Style Rewards Tab */}
+                <TabsContent value="style-rewards" className="p-6 space-y-6">
+                  <div className="grid grid-cols-2 gap-6">
+                    <Card className="border-2 border-black">
+                      <CardHeader>
+                        <CardTitle className="text-black flex items-center">
+                          <Trophy className="w-5 h-5 mr-2" />
+                          Loyalty Program
+                        </CardTitle>
+                      </CardHeader>
+                      <CardContent className="space-y-4">
+                        <div className="space-y-4">
+                          <div className="p-4 bg-purple-50 border border-purple-200 rounded-lg">
+                            <h5 className="font-medium text-purple-800 mb-3">Style Points Earned</h5>
+                            <div className="text-center p-3 bg-white border border-purple-300 rounded">
+                              <div className="text-3xl font-bold text-purple-800 mb-1">
+                                +{Math.round(completePurchaseModal.totalOutfitValue * 0.05)}
+                              </div>
+                              <p className="text-sm text-purple-700">Style Points</p>
+                              <p className="text-xs text-purple-600 mt-1">
+                                From this purchase (5% of order value)
+                              </p>
+                            </div>
+
+                            <div className="mt-3 space-y-2">
+                              <div className="flex justify-between text-sm">
+                                <span className="text-purple-700">Current Balance:</span>
+                                <span className="text-purple-800 font-medium">1,247 points</span>
+                              </div>
+                              <div className="flex justify-between text-sm">
+                                <span className="text-purple-700">After This Order:</span>
+                                <span className="text-purple-800 font-bold">
+                                  {1247 + Math.round(completePurchaseModal.totalOutfitValue * 0.05)} points
+                                </span>
+                              </div>
+                              <div className="w-full bg-purple-200 rounded-full h-2">
+                                <div className="bg-purple-600 h-2 rounded-full" style={{ width: '68%' }}></div>
+                              </div>
+                              <p className="text-xs text-purple-600">
+                                {2500 - (1247 + Math.round(completePurchaseModal.totalOutfitValue * 0.05))} points until Gold status
+                              </p>
+                            </div>
+                          </div>
+
+                          <div className="space-y-3">
+                            <h5 className="font-medium text-black">Membership Tiers</h5>
+                            <div className="space-y-2">
+                              {[
+                                { tier: 'Bronze', points: '0-999', benefits: '2% cashback', current: false },
+                                { tier: 'Silver', points: '1,000-2,499', benefits: '5% cashback', current: true },
+                                { tier: 'Gold', points: '2,500-4,999', benefits: '8% cashback', current: false },
+                                { tier: 'Platinum', points: '5,000+', benefits: '12% cashback', current: false }
+                              ].map((tier, index) => (
+                                <div key={index} className={`p-3 border rounded ${
+                                  tier.current ? 'border-purple-300 bg-purple-50' : 'border-gray-200'
+                                }`}>
+                                  <div className="flex items-center justify-between">
+                                    <div>
+                                      <p className={`font-medium ${tier.current ? 'text-purple-800' : 'text-black'}`}>
+                                        {tier.tier}
+                                      </p>
+                                      <p className="text-xs text-gray-600">{tier.points} points</p>
+                                    </div>
+                                    <div className="text-right">
+                                      <p className={`text-sm font-medium ${tier.current ? 'text-purple-700' : 'text-gray-600'}`}>
+                                        {tier.benefits}
+                                      </p>
+                                      {tier.current && <Badge className="bg-purple-100 text-purple-800 text-xs mt-1">Current</Badge>}
+                                    </div>
+                                  </div>
+                                </div>
+                              ))}
+                            </div>
+                          </div>
+                        </div>
+                      </CardContent>
+                    </Card>
+
+                    <Card className="border-2 border-black">
+                      <CardHeader>
+                        <CardTitle className="text-black">Rewards & Benefits</CardTitle>
+                      </CardHeader>
+                      <CardContent className="space-y-4">
+                        <div className="space-y-4">
+                          <div className="p-4 bg-yellow-50 border border-yellow-200 rounded-lg">
+                            <h5 className="font-medium text-yellow-800 mb-3">Available Rewards</h5>
+                            <div className="space-y-3">
+                              {[
+                                {
+                                  reward: '$10 Style Credit',
+                                  cost: '500 points',
+                                  description: 'Use on any future purchase',
+                                  available: true
+                                },
+                                {
+                                  reward: '$25 Style Credit',
+                                  cost: '1,200 points',
+                                  description: 'Perfect for accessory shopping',
+                                  available: true
+                                },
+                                {
+                                  reward: 'Free Shipping (1 Year)',
+                                  cost: '2,000 points',
+                                  description: 'Free shipping on all orders',
+                                  available: false
+                                },
+                                {
+                                  reward: 'Personal Stylist Session',
+                                  cost: '3,500 points',
+                                  description: '1-hour virtual styling session',
+                                  available: false
+                                }
+                              ].map((reward, index) => (
+                                <div key={index} className={`p-3 border rounded ${
+                                  reward.available ? 'border-yellow-300 bg-white' : 'border-gray-300 bg-gray-50'
+                                }`}>
+                                  <div className="flex items-center justify-between">
+                                    <div>
+                                      <p className={`font-medium text-sm ${
+                                        reward.available ? 'text-yellow-800' : 'text-gray-500'
+                                      }`}>
+                                        {reward.reward}
+                                      </p>
+                                      <p className="text-xs text-gray-600">{reward.description}</p>
+                                    </div>
+                                    <div className="text-right">
+                                      <p className={`text-sm font-bold ${
+                                        reward.available ? 'text-yellow-700' : 'text-gray-400'
+                                      }`}>
+                                        {reward.cost}
+                                      </p>
+                                      <Button 
+                                        size="sm" 
+                                        variant="outline" 
+                                        className={`mt-1 text-xs ${
+                                          reward.available 
+                                            ? 'border-yellow-500 text-yellow-600' 
+                                            : 'border-gray-300 text-gray-400'
+                                        }`}
+                                        disabled={!reward.available}
+                                      >
+                                        {reward.available ? 'Redeem' : 'Locked'}
+                                      </Button>
+                                    </div>
+                                  </div>
+                                </div>
+                              ))}
+                            </div>
+                          </div>
+
+                          <div className="p-3 bg-green-50 border border-green-200 rounded">
+                            <h5 className="font-medium text-green-800 mb-2">Bonus Opportunities</h5>
+                            <ul className="text-sm text-green-700 space-y-1">
+                              <li>• Double points on celebrity-inspired purchases</li>
+                              <li>• 500 bonus points for product reviews</li>
+                              <li>• Birthday bonus: 1,000 points</li>
+                              <li>• Social sharing: 100 points per share</li>
+                              <li>• Friend referrals: 2,000 points each</li>
+                            </ul>
+                          </div>
+
+                          <div className="space-y-2">
+                            <h5 className="font-medium text-black">Special Perks</h5>
+                            <div className="grid grid-cols-2 gap-2">
+                              <div className="p-2 text-center border border-blue-200 bg-blue-50 rounded">
+                                <Crown className="w-4 h-4 text-blue-600 mx-auto mb-1" />
+                                <p className="text-xs font-medium text-blue-800">VIP Access</p>
+                                <p className="text-xs text-blue-700">Early Sale Access</p>
+                              </div>
+                              <div className="p-2 text-center border border-purple-200 bg-purple-50 rounded">
+                                <Gift className="w-4 h-4 text-purple-600 mx-auto mb-1" />
+                                <p className="text-xs font-medium text-purple-800">Birthday Gift</p>
+                                <p className="text-xs text-purple-700">Special Surprise</p>
+                              </div>
+                            </div>
+                          </div>
+
+                          <div className="p-3 bg-blue-50 border border-blue-200 rounded">
+                            <h5 className="font-medium text-blue-800 mb-2">Points Expiry</h5>
+                            <p className="text-sm text-blue-700">
+                              Your points never expire as long as you make a purchase at least once every 12 months.
+                            </p>
+                          </div>
+                        </div>
+                      </CardContent>
+                    </Card>
+                  </div>
+                </TabsContent>
+
+                {/* Post-Purchase Services Tab */}
+                <TabsContent value="post-purchase-services" className="p-6 space-y-6">
+                  <div className="grid grid-cols-2 gap-6">
+                    <Card className="border-2 border-black">
+                      <CardHeader>
+                        <CardTitle className="text-black flex items-center">
+                          <Users className="w-5 h-5 mr-2" />
+                          Styling Services
+                        </CardTitle>
+                      </CardHeader>
+                      <CardContent className="space-y-4">
+                        <div className="space-y-4">
+                          <div className="p-4 bg-pink-50 border border-pink-200 rounded-lg">
+                            <h5 className="font-medium text-pink-800 mb-3">Personal Styling</h5>
+                            <div className="space-y-3">
+                              <div className="p-3 bg-white border border-pink-300 rounded">
+                                <h6 className="font-medium text-pink-800 mb-2">Complimentary Services</h6>
+                                <ul className="text-sm text-pink-700 space-y-1">
+                                  <li>• Celebrity look breakdown guide</li>
+                                  <li>• Styling tips for your body type</li>
+                                  <li>• Mix & match suggestions</li>
+                                  <li>• Care instructions for each item</li>
+                                </ul>
+                              </div>
+
+                              <div className="grid grid-cols-2 gap-2">
+                                <Button size="sm" className="bg-pink-600 text-white">
+                                  <User className="w-3 h-3 mr-1" />
+                                  Book Stylist
+                                </Button>
+                                <Button size="sm" variant="outline" className="border-pink-500 text-pink-600">
+                                  <FileText className="w-3 h-3 mr-1" />
+                                  Style Guide
+                                </Button>
+                              </div>
+                            </div>
+                          </div>
+
+                          <div className="space-y-3">
+                            <h5 className="font-medium text-black">Premium Services</h5>
+                            <div className="space-y-2">
+                              {[
+                                {
+                                  service: 'Virtual Try-On Session',
+                                  price: '$25',
+                                  description: '30-min video call with stylist',
+                                  popular: true
+                                },
+                                {
+                                  service: 'Complete Wardrobe Audit',
+                                  price: '$75',
+                                  description: 'Full closet analysis & recommendations',
+                                  popular: false
+                                },
+                                {
+                                  service: 'Celebrity Look Recreation',
+                                  price: '$50',
+                                  description: 'Expert recreation of any celebrity outfit',
+                                  popular: true
+                                },
+                                {
+                                  service: 'Personal Shopping Service',
+                                  price: '$100',
+                                  description: 'Curated selection based on your style',
+                                  popular: false
+                                }
+                              ].map((service, index) => (
+                                <div key={index} className="p-3 border border-gray-200 rounded">
+                                  <div className="flex items-center justify-between">
+                                    <div>
+                                      <div className="flex items-center space-x-2">
+                                        <p className="font-medium text-black text-sm">{service.service}</p>
+                                        {service.popular && <Badge className="bg-orange-100 text-orange-800 text-xs">Popular</Badge>}
+                                      </div>
+                                      <p className="text-xs text-gray-600">{service.description}</p>
+                                    </div>
+                                    <div className="text-right">
+                                      <p className="font-bold text-green-600">{service.price}</p>
+                                      <Button size="sm" variant="outline" className="border-gray-300 text-gray-700 text-xs mt-1">
+                                        Book Now
+                                      </Button>
+                                    </div>
+                                  </div>
+                                </div>
+                              ))}
+                            </div>
+                          </div>
+                        </div>
+                      </CardContent>
+                    </Card>
+
+                    <Card className="border-2 border-black">
+                      <CardHeader>
+                        <CardTitle className="text-black">Additional Services</CardTitle>
+                      </CardHeader>
+                      <CardContent className="space-y-4">
+                        <div className="space-y-4">
+                          <div className="p-4 bg-blue-50 border border-blue-200 rounded-lg">
+                            <h5 className="font-medium text-blue-800 mb-3">Care & Maintenance</h5>
+                            <div className="space-y-3">
+                              <div className="p-3 bg-white border border-blue-300 rounded">
+                                <h6 className="font-medium text-blue-800 mb-2">Professional Services</h6>
+                                <div className="grid grid-cols-2 gap-3">
+                                  {[
+                                    { service: 'Dry Cleaning', price: '$15-25' },
+                                    { service: 'Alterations', price: '$20-50' },
+                                    { service: 'Shoe Repair', price: '$25-40' },
+                                    { service: 'Leather Care', price: '$30-60' }
+                                  ].map((service, index) => (
+                                    <div key={index} className="p-2 border border-blue-200 rounded text-center">
+                                      <p className="text-sm font-medium text-blue-800">{service.service}</p>
+                                      <p className="text-xs text-blue-700">{service.price}</p>
+                                    </div>
+                                  ))}
+                                </div>
+                              </div>
+
+                              <Button size="sm" className="w-full bg-blue-600 text-white">
+                                <Scissors className="w-4 h-4 mr-2" />
+                                Schedule Service
+                              </Button>
+                            </div>
+                          </div>
+
+                          <div className="p-3 bg-green-50 border border-green-200 rounded">
+                            <h5 className="font-medium text-green-800 mb-2">Sustainability Program</h5>
+                            <ul className="text-sm text-green-700 space-y-1">
+                              <li>• Clothing recycling program</li>
+                              <li>• Eco-friendly packaging</li>
+                              <li>• Carbon-neutral shipping</li>
+                              <li>• Donation matching for old clothes</li>
+                            </ul>
+                          </div>
+
+                          <div className="space-y-3">
+                            <h5 className="font-medium text-black">Concierge Services</h5>
+                            <div className="grid grid-cols-2 gap-3">
+                              <Button variant="outline" size="sm" className="border-purple-500 text-purple-600 justify-start">
+                                <Calendar className="w-3 h-3 mr-2" />
+                                Event Styling
+                              </Button>
+                              <Button variant="outline" size="sm" className="border-orange-500 text-orange-600 justify-start">
+                                <Camera className="w-3 h-3 mr-2" />
+                                Photo Shoots
+                              </Button>
+                              <Button variant="outline" size="sm" className="border-red-500 text-red-600 justify-start">
+                                <Truck className="w-3 h-3 mr-2" />
+                                Rush Delivery
+                              </Button>
+                              <Button variant="outline" size="sm" className="border-teal-500 text-teal-600 justify-start">
+                                <Gift className="w-3 h-3 mr-2" />
+                                Gift Wrapping
+                              </Button>
+                            </div>
+                          </div>
+
+                          <div className="p-3 bg-purple-50 border border-purple-200 rounded">
+                            <h5 className="font-medium text-purple-800 mb-2">Exclusive Member Benefits</h5>
+                            <ul className="text-sm text-purple-700 space-y-1">
+                              <li>• First access to new celebrity collaborations</li>
+                              <li>• Invitations to fashion events</li>
+                              <li>• Monthly style newsletter</li>
+                              <li>• Exclusive member-only sales</li>
+                              <li>• VIP customer support line</li>
+                            </ul>
+                          </div>
+
+                          <div className="p-3 bg-yellow-50 border border-yellow-200 rounded">
+                            <h5 className="font-medium text-yellow-800 mb-2">Feedback & Reviews</h5>
+                            <p className="text-sm text-yellow-700 mb-2">
+                              Share your experience and help other fashion lovers!
+                            </p>
+                            <Button size="sm" variant="outline" className="w-full border-yellow-500 text-yellow-600">
+                              <Star className="w-3 h-3 mr-2" />
+                              Leave Review
+                            </Button>
+                          </div>
                         </div>
                       </CardContent>
                     </Card>
