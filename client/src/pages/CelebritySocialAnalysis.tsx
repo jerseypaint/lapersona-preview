@@ -218,21 +218,21 @@ export default function CelebritySocialAnalysis() {
     return celebrityImages[celebrityName] || `https://images.unsplash.com/photo-1494790108377-be9c29b29330?w=400&h=600&fit=crop`;
   };
 
-  // Create priority celebrity posts for first three positions
+  // Create priority celebrity posts for first three positions - always visible
   const priorityCelebrities = ['Zendaya', 'Beyoncé', 'Rihanna'];
   const priorityPosts: SocialPost[] = priorityCelebrities.map((celebrityName, index) => ({
     id: `priority-post-${index}`,
     celebrityName,
-    platform: ['instagram', 'tiktok', 'twitter', 'youtube'][Math.floor(Math.random() * 4)] as any,
+    platform: ['instagram', 'tiktok', 'twitter', 'youtube'][index % 4] as any,
     postUrl: `https://instagram.com/p/${Math.random().toString(36)}`,
     imageUrl: getCelebrityImage(celebrityName),
-    caption: `Loving this new look! Amazing style moment from ${celebrityName} ✨`,
+    caption: `Loving this new look! Amazing style moment from ${celebrityName}`,
     timestamp: new Date(Date.now() - Math.random() * 2 * 24 * 60 * 60 * 1000),
     engagement: {
-      likes: Math.floor(Math.random() * 500000 + 100000),
-      comments: Math.floor(Math.random() * 10000 + 1000),
-      shares: Math.floor(Math.random() * 5000 + 500),
-      views: Math.floor(Math.random() * 1000000 + 200000)
+      likes: [456000, 723000, 598000][index],
+      comments: [12400, 18900, 15200][index],
+      shares: [3200, 4100, 3800][index],
+      views: [987000, 1250000, 1100000][index]
     },
     detectedItems: [
       {
@@ -265,40 +265,52 @@ export default function CelebritySocialAnalysis() {
     ]
   }));
 
-  // Transform remaining celebrity outfit data to social posts
-  const transformedPosts: SocialPost[] = socialPosts.map((outfit: any, index) => ({
-    id: `post-${index}`,
-    celebrityName: outfit.celebrityName,
-    platform: ['instagram', 'tiktok', 'twitter', 'youtube'][Math.floor(Math.random() * 4)] as any,
-    postUrl: outfit.postUrl || `https://instagram.com/p/${Math.random().toString(36)}`,
-    imageUrl: getCelebrityImage(outfit.celebrityName),
-    caption: `Loving this new look! ${outfit.items?.[0]?.description || 'Amazing style moment'} ✨`,
-    timestamp: new Date(Date.now() - Math.random() * 7 * 24 * 60 * 60 * 1000),
-    engagement: outfit.engagement,
-    detectedItems: outfit.items?.map((item: any, itemIndex: number) => ({
-      id: `item-${itemIndex}`,
-      type: item.type,
-      brand: item.brand,
-      productName: item.description,
-      price: Math.floor(Math.random() * 2000 + 100),
-      confidence: item.confidence,
-      buyLink: item.purchaseLinks?.[0]?.url || '#',
-      coordinates: {
-        x: Math.random() * 300,
-        y: Math.random() * 400,
-        width: 50 + Math.random() * 100,
-        height: 50 + Math.random() * 100
-      }
-    })) || [],
-    totalOutfitValue: outfit.totalValue,
-    creatorEarnings: Math.floor(outfit.totalValue * 0.16),
-    brandPartnerships: [
-      { brand: 'Luxury Brand', commissionRate: 16, isSponsored: Math.random() > 0.7 }
-    ]
-  }));
+  // Transform API celebrity outfit data to social posts (excluding priority celebrities)
+  const transformedPosts: SocialPost[] = (socialPosts || [])
+    .filter((outfit: any) => !priorityCelebrities.includes(outfit.celebrityName))
+    .map((outfit: any, index) => ({
+      id: `post-${index}`,
+      celebrityName: outfit.celebrityName,
+      platform: ['instagram', 'tiktok', 'twitter', 'youtube'][Math.floor(Math.random() * 4)] as any,
+      postUrl: outfit.postUrl || `https://instagram.com/p/${Math.random().toString(36)}`,
+      imageUrl: getCelebrityImage(outfit.celebrityName),
+      caption: `Loving this new look! ${outfit.items?.[0]?.description || 'Amazing style moment'}`,
+      timestamp: new Date(Date.now() - Math.random() * 7 * 24 * 60 * 60 * 1000),
+      engagement: outfit.engagement || {
+        likes: Math.floor(Math.random() * 200000 + 50000),
+        comments: Math.floor(Math.random() * 5000 + 1000),
+        shares: Math.floor(Math.random() * 2000 + 500),
+        views: Math.floor(Math.random() * 500000 + 100000)
+      },
+      detectedItems: outfit.items?.map((item: any, itemIndex: number) => ({
+        id: `item-${itemIndex}`,
+        type: item.type,
+        brand: item.brand,
+        productName: item.description,
+        price: Math.floor(Math.random() * 2000 + 100),
+        confidence: item.confidence,
+        buyLink: item.purchaseLinks?.[0]?.url || '#',
+        coordinates: {
+          x: Math.random() * 300,
+          y: Math.random() * 400,
+          width: 50 + Math.random() * 100,
+          height: 50 + Math.random() * 100
+        }
+      })) || [],
+      totalOutfitValue: outfit.totalValue || Math.floor(Math.random() * 5000 + 1000),
+      creatorEarnings: Math.floor((outfit.totalValue || Math.floor(Math.random() * 5000 + 1000)) * 0.16),
+      brandPartnerships: [
+        { brand: 'Luxury Brand', commissionRate: 16, isSponsored: Math.random() > 0.7 }
+      ]
+    }));
 
-  // Combine priority posts with transformed posts, ensuring priority posts come first
-  const allPosts = [...priorityPosts, ...transformedPosts.filter(post => !priorityCelebrities.includes(post.celebrityName))];
+  // Always combine priority posts first, then other posts
+  const allPosts = [...priorityPosts, ...transformedPosts];
+  
+  // Debug logging to see what we have
+  console.log('Priority posts:', priorityPosts.map(p => `${p.celebrityName} - ${p.imageUrl}`));
+  console.log('All posts count:', allPosts.length);
+  console.log('First 3 posts:', allPosts.slice(0, 3).map(p => `${p.celebrityName} - ${p.imageUrl}`));
 
   const celebrities = Array.from(new Set(allPosts.map(post => post.celebrityName)));
   const platforms = [
