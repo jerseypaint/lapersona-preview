@@ -11,7 +11,8 @@ import {
   Play, Volume2, Image, Video, Sparkles, Crown, Target, Network, Scan,
   Bell, Plus, ThumbsUp, Repeat, Send, Link, Copy, Flag,
   FolderPlus, Archive, BookOpen, Settings, Trash2, PlusCircle,
-  ShoppingCart, Truck, CreditCard, Shield, FileText, ArrowLeft
+  ShoppingCart, Truck, CreditCard, Shield, FileText, ArrowLeft,
+  User, Leaf, Recycle, RotateCcw, CheckCircle, Award, Package
 } from "lucide-react";
 import { 
   SiInstagram, SiTiktok, SiX, SiYoutube, SiFacebook, 
@@ -95,6 +96,7 @@ export default function CelebritySocialAnalysis() {
   const [shareModalPost, setShareModalPost] = useState<SocialPost | null>(null);
   const [cartModalPost, setCartModalPost] = useState<SocialPost | null>(null);
   const [quickViewModalPost, setQuickViewModalPost] = useState<SocialPost | null>(null);
+  const [productDetailsModal, setProductDetailsModal] = useState<{post: SocialPost, itemIndex: number, tier: string} | null>(null);
   const [analysisMode, setAnalysisMode] = useState<"grid" | "detailed">("grid");
   const [isScanning, setIsScanning] = useState(false);
   const [showScanModal, setShowScanModal] = useState(false);
@@ -3025,7 +3027,12 @@ export default function CelebritySocialAnalysis() {
                                       {95 - tierIndex * 5}% similar
                                     </Badge>
                                   </div>
-                                  <Button size="sm" variant="outline" className="w-full border-black text-black text-xs">
+                                  <Button 
+                                    size="sm" 
+                                    variant="outline" 
+                                    className="w-full border-black text-black text-xs"
+                                    onClick={() => setProductDetailsModal({post: shoppingModalPost, itemIndex: index, tier})}
+                                  >
                                     View Details
                                   </Button>
                                 </div>
@@ -6353,6 +6360,795 @@ export default function CelebritySocialAnalysis() {
                     </Card>
                   </div>
                 </TabsContent>
+              </Tabs>
+            </div>
+          </div>
+        </div>
+      )}
+
+      {/* Product Details Modal */}
+      {productDetailsModal && (
+        <div className="fixed inset-0 bg-black bg-opacity-50 flex items-center justify-center z-50 p-4">
+          <div className="bg-white rounded-lg shadow-xl max-w-6xl w-full max-h-[90vh] overflow-hidden">
+            <div className="flex items-center justify-between p-6 border-b border-gray-200">
+              <div className="flex items-center space-x-4">
+                <ShoppingBag className="w-6 h-6 text-blue-500" />
+                <div>
+                  <h2 className="text-2xl font-bold text-black">Product Details</h2>
+                  <p className="text-gray-600">
+                    {productDetailsModal.tier} alternative from {productDetailsModal.post.celebrityName}'s look
+                  </p>
+                </div>
+              </div>
+              <Button 
+                variant="outline" 
+                size="sm" 
+                onClick={() => setProductDetailsModal(null)}
+                className="border-black text-black"
+              >
+                ✕
+              </Button>
+            </div>
+            
+            <div className="h-[70vh] overflow-y-auto">
+              <Tabs defaultValue="overview" className="w-full">
+                <TabsList className="grid w-full grid-cols-6 bg-gray-100 p-1 m-4">
+                  <TabsTrigger value="overview" className="text-black data-[state=active]:bg-white data-[state=active]:text-black">
+                    Overview
+                  </TabsTrigger>
+                  <TabsTrigger value="specifications" className="text-black data-[state=active]:bg-white data-[state=active]:text-black">
+                    Specifications
+                  </TabsTrigger>
+                  <TabsTrigger value="sizing" className="text-black data-[state=active]:bg-white data-[state=active]:text-black">
+                    Sizing & Fit
+                  </TabsTrigger>
+                  <TabsTrigger value="reviews" className="text-black data-[state=active]:bg-white data-[state=active]:text-black">
+                    Customer Reviews
+                  </TabsTrigger>
+                  <TabsTrigger value="styling" className="text-black data-[state=active]:bg-white data-[state=active]:text-black">
+                    Styling Guide
+                  </TabsTrigger>
+                  <TabsTrigger value="purchase" className="text-black data-[state=active]:bg-white data-[state=active]:text-black">
+                    Purchase Options
+                  </TabsTrigger>
+                </TabsList>
+
+                {(() => {
+                  const originalItem = productDetailsModal.post.detectedItems[productDetailsModal.itemIndex];
+                  const tierIndex = ['Premium Tier', 'Mid-Range Options', 'Budget-Friendly'].indexOf(productDetailsModal.tier);
+                  const priceMultiplier = tierIndex === 0 ? 2 : tierIndex === 1 ? 0.6 : 0.3;
+                  const adjustedPrice = Math.round(originalItem.price * priceMultiplier);
+                  const brandType = tierIndex === 0 ? 'Premium Designer' : tierIndex === 1 ? 'Contemporary' : 'Accessible';
+                  const brandName = tierIndex === 0 ? 'Luxury Brand' : tierIndex === 1 ? 'Mid-Tier Brand' : 'Affordable Brand';
+
+                  return (
+                    <>
+                      {/* Overview Tab */}
+                      <TabsContent value="overview" className="p-6 space-y-6">
+                        <div className="grid grid-cols-2 gap-6">
+                          <Card className="border-2 border-black">
+                            <CardHeader>
+                              <CardTitle className="text-black flex items-center">
+                                <Star className="w-5 h-5 mr-2" />
+                                Product Information
+                              </CardTitle>
+                            </CardHeader>
+                            <CardContent className="space-y-4">
+                              <div className="aspect-square bg-gray-100 rounded-lg overflow-hidden">
+                                <img 
+                                  src={`https://images.unsplash.com/photo-${1500000000000 + productDetailsModal.itemIndex + tierIndex * 100}?w=400&h=400&fit=crop`}
+                                  alt={`${brandType} ${originalItem.productName}`}
+                                  className="w-full h-full object-cover"
+                                />
+                              </div>
+                              <div className="space-y-3">
+                                <div>
+                                  <h4 className="text-2xl font-bold text-black">{brandType} {originalItem.productName}</h4>
+                                  <p className="text-lg text-gray-600">{brandName}</p>
+                                  <Badge className="bg-blue-100 text-blue-800 mt-2">{originalItem.category}</Badge>
+                                </div>
+                                <div className="flex items-center justify-between">
+                                  <span className="text-3xl font-bold text-black">${adjustedPrice}</span>
+                                  <div className="flex items-center space-x-2">
+                                    <Badge className="bg-green-100 text-green-800">{95 - tierIndex * 5}% similar</Badge>
+                                    <Badge className="bg-purple-100 text-purple-800">In Stock</Badge>
+                                  </div>
+                                </div>
+                                <div className="grid grid-cols-2 gap-3">
+                                  <Button 
+                                    className="bg-black text-white"
+                                    onClick={() => setCartModalPost(productDetailsModal.post)}
+                                  >
+                                    <ShoppingCart className="w-4 h-4 mr-2" />
+                                    Add to Cart
+                                  </Button>
+                                  <Button 
+                                    variant="outline" 
+                                    className="border-black text-black"
+                                    onClick={() => setWishlistModalPost(productDetailsModal.post)}
+                                  >
+                                    <Heart className="w-4 h-4 mr-2" />
+                                    Save
+                                  </Button>
+                                </div>
+                              </div>
+                            </CardContent>
+                          </Card>
+
+                          <Card className="border-2 border-black">
+                            <CardHeader>
+                              <CardTitle className="text-black">Celebrity Inspiration</CardTitle>
+                            </CardHeader>
+                            <CardContent className="space-y-4">
+                              <div className="aspect-video bg-gray-100 rounded-lg overflow-hidden">
+                                <img 
+                                  src={productDetailsModal.post.imageUrl}
+                                  alt={`${productDetailsModal.post.celebrityName}'s outfit`}
+                                  className="w-full h-full object-cover"
+                                />
+                              </div>
+                              <div className="space-y-3">
+                                <div className="text-center">
+                                  <h5 className="text-xl font-bold text-black">As seen on {productDetailsModal.post.celebrityName}</h5>
+                                  <p className="text-gray-600">From {productDetailsModal.post.platform} • {productDetailsModal.post.timestamp.toLocaleDateString()}</p>
+                                </div>
+                                <div className="grid grid-cols-3 gap-4 text-center">
+                                  <div className="p-3 border border-gray-200 rounded">
+                                    <Heart className="w-5 h-5 mx-auto mb-2 text-red-500" />
+                                    <p className="text-sm text-gray-600">Likes</p>
+                                    <p className="font-bold text-black">{productDetailsModal.post.engagement.likes.toLocaleString()}</p>
+                                  </div>
+                                  <div className="p-3 border border-gray-200 rounded">
+                                    <MessageCircle className="w-5 h-5 mx-auto mb-2 text-blue-500" />
+                                    <p className="text-sm text-gray-600">Comments</p>
+                                    <p className="font-bold text-black">{productDetailsModal.post.engagement.comments.toLocaleString()}</p>
+                                  </div>
+                                  <div className="p-3 border border-gray-200 rounded">
+                                    <Share2 className="w-5 h-5 mx-auto mb-2 text-green-500" />
+                                    <p className="text-sm text-gray-600">Shares</p>
+                                    <p className="font-bold text-black">{productDetailsModal.post.engagement.shares.toLocaleString()}</p>
+                                  </div>
+                                </div>
+                                <div className="p-3 bg-yellow-50 border border-yellow-200 rounded">
+                                  <h6 className="font-medium text-yellow-800 mb-2">Celebrity Style Match</h6>
+                                  <p className="text-sm text-yellow-700">This {productDetailsModal.tier.toLowerCase()} alternative captures the essence of {productDetailsModal.post.celebrityName}'s original look at a {tierIndex === 0 ? 'luxury' : tierIndex === 1 ? 'mid-range' : 'budget-friendly'} price point.</p>
+                                </div>
+                              </div>
+                            </CardContent>
+                          </Card>
+                        </div>
+                      </TabsContent>
+
+                      {/* Specifications Tab */}
+                      <TabsContent value="specifications" className="p-6 space-y-6">
+                        <div className="grid grid-cols-2 gap-6">
+                          <Card className="border-2 border-black">
+                            <CardHeader>
+                              <CardTitle className="text-black">Product Details</CardTitle>
+                            </CardHeader>
+                            <CardContent className="space-y-4">
+                              <div className="space-y-3">
+                                <div className="grid grid-cols-2 gap-4">
+                                  <div>
+                                    <label className="block text-sm font-medium text-black mb-1">Material</label>
+                                    <p className="text-gray-700">
+                                      {originalItem.category === 'Dress' ? 'Premium silk blend with cotton lining' :
+                                       originalItem.category === 'Shoes' ? 'Genuine leather upper with rubber sole' :
+                                       originalItem.category === 'Bag' ? 'High-quality vegan leather with gold hardware' :
+                                       originalItem.category === 'Jacket' ? 'Wool blend with polyester lining' :
+                                       'Premium fabric blend with comfort features'}
+                                    </p>
+                                  </div>
+                                  <div>
+                                    <label className="block text-sm font-medium text-black mb-1">Care Instructions</label>
+                                    <p className="text-gray-700">
+                                      {originalItem.category === 'Dress' ? 'Dry clean only, hang to dry' :
+                                       originalItem.category === 'Shoes' ? 'Wipe clean with damp cloth' :
+                                       originalItem.category === 'Bag' ? 'Spot clean only, avoid water exposure' :
+                                       originalItem.category === 'Jacket' ? 'Professional dry cleaning recommended' :
+                                       'Machine washable, tumble dry low'}
+                                    </p>
+                                  </div>
+                                  <div>
+                                    <label className="block text-sm font-medium text-black mb-1">Country of Origin</label>
+                                    <p className="text-gray-700">{tierIndex === 0 ? 'Made in Italy' : tierIndex === 1 ? 'Made in Portugal' : 'Made in Vietnam'}</p>
+                                  </div>
+                                  <div>
+                                    <label className="block text-sm font-medium text-black mb-1">Brand Heritage</label>
+                                    <p className="text-gray-700">
+                                      {tierIndex === 0 ? 'Luxury fashion house established 1950' :
+                                       tierIndex === 1 ? 'Contemporary brand founded 2010' :
+                                       'Modern accessible fashion since 2018'}
+                                    </p>
+                                  </div>
+                                </div>
+
+                                <div className="border-t border-gray-200 pt-4">
+                                  <h5 className="font-medium text-black mb-3">Key Features</h5>
+                                  <div className="grid grid-cols-2 gap-2">
+                                    {[
+                                      'Premium construction',
+                                      'Attention to detail',
+                                      'Versatile styling',
+                                      'Quality materials',
+                                      'Comfortable fit',
+                                      'Timeless design',
+                                      'Easy care',
+                                      'Durable construction'
+                                    ].map((feature, index) => (
+                                      <div key={index} className="flex items-center space-x-2">
+                                        <CheckCircle className="w-4 h-4 text-green-500" />
+                                        <span className="text-sm text-gray-700">{feature}</span>
+                                      </div>
+                                    ))}
+                                  </div>
+                                </div>
+                              </div>
+                            </CardContent>
+                          </Card>
+
+                          <Card className="border-2 border-black">
+                            <CardHeader>
+                              <CardTitle className="text-black">Technical Specifications</CardTitle>
+                            </CardHeader>
+                            <CardContent className="space-y-4">
+                              <div className="space-y-4">
+                                <div>
+                                  <h5 className="font-medium text-black mb-3">Measurements (Size M)</h5>
+                                  <div className="grid grid-cols-2 gap-3 text-sm">
+                                    {(originalItem.category === 'Dress' ? 
+                                      [
+                                        { label: 'Length', value: '38 inches' },
+                                        { label: 'Bust', value: '36 inches' },
+                                        { label: 'Waist', value: '28 inches' },
+                                        { label: 'Hips', value: '38 inches' }
+                                      ] :
+                                     originalItem.category === 'Shoes' ?
+                                      [
+                                        { label: 'Heel Height', value: '3.5 inches' },
+                                        { label: 'Platform', value: '0.5 inches' },
+                                        { label: 'Toe Shape', value: 'Pointed' },
+                                        { label: 'Closure', value: 'Buckle strap' }
+                                      ] :
+                                     originalItem.category === 'Bag' ?
+                                      [
+                                        { label: 'Width', value: '12 inches' },
+                                        { label: 'Height', value: '8 inches' },
+                                        { label: 'Depth', value: '4 inches' },
+                                        { label: 'Strap Drop', value: '22 inches' }
+                                      ] :
+                                      [
+                                        { label: 'Chest', value: '40 inches' },
+                                        { label: 'Length', value: '26 inches' },
+                                        { label: 'Sleeve', value: '25 inches' },
+                                        { label: 'Shoulder', value: '18 inches' }
+                                      ]
+                                    ).map((measurement) => (
+                                      <div key={measurement.label} className="flex justify-between">
+                                        <span className="text-gray-600">{measurement.label}:</span>
+                                        <span className="text-black font-medium">{measurement.value}</span>
+                                      </div>
+                                    ))}
+                                  </div>
+                                </div>
+
+                                <div>
+                                  <h5 className="font-medium text-black mb-3">Available Colors</h5>
+                                  <div className="flex space-x-2">
+                                    {['bg-black', 'bg-gray-400', 'bg-white', 'bg-red-500', 'bg-blue-500', 'bg-green-500'].map((color, index) => (
+                                      <div key={index} className={`w-8 h-8 rounded-full ${color} border-2 border-gray-300 cursor-pointer ${color === 'bg-white' ? 'border-gray-400' : ''}`}></div>
+                                    ))}
+                                  </div>
+                                </div>
+
+                                <div>
+                                  <h5 className="font-medium text-black mb-3">Sustainability</h5>
+                                  <div className="space-y-2">
+                                    <div className="flex items-center space-x-2">
+                                      <Leaf className="w-4 h-4 text-green-500" />
+                                      <span className="text-sm text-gray-700">Eco-friendly materials</span>
+                                    </div>
+                                    <div className="flex items-center space-x-2">
+                                      <Recycle className="w-4 h-4 text-green-500" />
+                                      <span className="text-sm text-gray-700">Sustainable production</span>
+                                    </div>
+                                    <div className="flex items-center space-x-2">
+                                      <Shield className="w-4 h-4 text-green-500" />
+                                      <span className="text-sm text-gray-700">Ethical sourcing</span>
+                                    </div>
+                                  </div>
+                                </div>
+                              </div>
+                            </CardContent>
+                          </Card>
+                        </div>
+                      </TabsContent>
+
+                      {/* Sizing & Fit Tab */}
+                      <TabsContent value="sizing" className="p-6 space-y-6">
+                        <div className="grid grid-cols-2 gap-6">
+                          <Card className="border-2 border-black">
+                            <CardHeader>
+                              <CardTitle className="text-black">Size Guide</CardTitle>
+                            </CardHeader>
+                            <CardContent className="space-y-4">
+                              <div className="overflow-x-auto">
+                                <table className="w-full text-sm">
+                                  <thead>
+                                    <tr className="border-b border-gray-200">
+                                      <th className="text-left p-2 text-black">Size</th>
+                                      <th className="text-left p-2 text-black">US</th>
+                                      <th className="text-left p-2 text-black">EU</th>
+                                      <th className="text-left p-2 text-black">UK</th>
+                                    </tr>
+                                  </thead>
+                                  <tbody>
+                                    {(originalItem.category === 'Shoes' ? [
+                                      { size: '5', us: '5', eu: '35', uk: '2.5' },
+                                      { size: '6', us: '6', eu: '36', uk: '3.5' },
+                                      { size: '7', us: '7', eu: '37', uk: '4.5' },
+                                      { size: '8', us: '8', eu: '38', uk: '5.5' },
+                                      { size: '9', us: '9', eu: '39', uk: '6.5' }
+                                    ] : [
+                                      { size: 'XS', us: '0-2', eu: '32-34', uk: '4-6' },
+                                      { size: 'S', us: '4-6', eu: '36-38', uk: '8-10' },
+                                      { size: 'M', us: '8-10', eu: '40-42', uk: '12-14' },
+                                      { size: 'L', us: '12-14', eu: '44-46', uk: '16-18' },
+                                      { size: 'XL', us: '16-18', eu: '48-50', uk: '20-22' }
+                                    ]).map((sizeInfo) => (
+                                      <tr key={sizeInfo.size} className="border-b border-gray-100">
+                                        <td className="p-2 font-medium text-black">{sizeInfo.size}</td>
+                                        <td className="p-2 text-gray-600">{sizeInfo.us}</td>
+                                        <td className="p-2 text-gray-600">{sizeInfo.eu}</td>
+                                        <td className="p-2 text-gray-600">{sizeInfo.uk}</td>
+                                      </tr>
+                                    ))}
+                                  </tbody>
+                                </table>
+                              </div>
+
+                              <div className="p-3 bg-blue-50 border border-blue-200 rounded">
+                                <h6 className="font-medium text-blue-800 mb-2">Fit Recommendation</h6>
+                                <p className="text-sm text-blue-700">
+                                  Based on customer feedback, this item runs true to size. We recommend ordering your usual size.
+                                </p>
+                              </div>
+                            </CardContent>
+                          </Card>
+
+                          <Card className="border-2 border-black">
+                            <CardHeader>
+                              <CardTitle className="text-black">Fit & Styling</CardTitle>
+                            </CardHeader>
+                            <CardContent className="space-y-4">
+                              <div className="space-y-4">
+                                <div>
+                                  <h5 className="font-medium text-black mb-3">Fit Analysis</h5>
+                                  <div className="grid grid-cols-2 gap-3">
+                                    <div className="p-3 border border-gray-200 rounded text-center">
+                                      <p className="text-sm font-medium text-black">Fit Type</p>
+                                      <p className="text-lg font-bold text-black">
+                                        {originalItem.category === 'Dress' ? 'Fitted' :
+                                         originalItem.category === 'Shoes' ? 'True to Size' :
+                                         originalItem.category === 'Bag' ? 'Spacious' :
+                                         'Regular'}
+                                      </p>
+                                    </div>
+                                    <div className="p-3 border border-gray-200 rounded text-center">
+                                      <p className="text-sm font-medium text-black">Length</p>
+                                      <p className="text-lg font-bold text-black">
+                                        {originalItem.category === 'Dress' ? 'Midi' :
+                                         originalItem.category === 'Jacket' ? 'Regular' :
+                                         'Standard'}
+                                      </p>
+                                    </div>
+                                  </div>
+                                </div>
+
+                                <div>
+                                  <h5 className="font-medium text-black mb-3">Body Type Recommendations</h5>
+                                  <div className="space-y-2">
+                                    {[
+                                      { type: 'Hourglass', rating: 5, note: 'Perfect fit, accentuates curves beautifully' },
+                                      { type: 'Pear', rating: 4, note: 'Great choice, balances proportions well' },
+                                      { type: 'Apple', rating: 4, note: 'Flattering silhouette, creates defined waist' },
+                                      { type: 'Rectangle', rating: 3, note: 'Good fit, consider adding a belt for shape' }
+                                    ].map((rec) => (
+                                      <div key={rec.type} className="flex items-center justify-between p-2 border border-gray-200 rounded">
+                                        <div>
+                                          <p className="font-medium text-black text-sm">{rec.type}</p>
+                                          <p className="text-xs text-gray-600">{rec.note}</p>
+                                        </div>
+                                        <div className="flex">
+                                          {Array.from({length: 5}, (_, index) => (
+                                            <Star key={index} className={`w-4 h-4 ${index < rec.rating ? 'text-yellow-400 fill-current' : 'text-gray-300'}`} />
+                                          ))}
+                                        </div>
+                                      </div>
+                                    ))}
+                                  </div>
+                                </div>
+
+                                <div className="p-3 bg-green-50 border border-green-200 rounded">
+                                  <h6 className="font-medium text-green-800 mb-2">Style Tip</h6>
+                                  <p className="text-sm text-green-700">
+                                    {originalItem.category === 'Dress' ? 'Pair with statement accessories for evening or keep minimal for day wear.' :
+                                     originalItem.category === 'Shoes' ? 'Perfect for both professional and casual settings.' :
+                                     originalItem.category === 'Bag' ? 'Versatile enough for day to night transitions.' :
+                                     'Layer over basics or wear as a statement piece.'}
+                                  </p>
+                                </div>
+                              </div>
+                            </CardContent>
+                          </Card>
+                        </div>
+                      </TabsContent>
+
+                      {/* Customer Reviews Tab */}
+                      <TabsContent value="reviews" className="p-6 space-y-6">
+                        <div className="grid grid-cols-2 gap-6">
+                          <Card className="border-2 border-black">
+                            <CardHeader>
+                              <CardTitle className="text-black flex items-center">
+                                <Star className="w-5 h-5 mr-2" />
+                                Customer Rating Summary
+                              </CardTitle>
+                            </CardHeader>
+                            <CardContent className="space-y-4">
+                              <div className="text-center pb-4 border-b border-gray-200">
+                                <div className="flex items-center justify-center space-x-2 mb-2">
+                                  <div className="flex text-yellow-400">
+                                    {Array.from({length: 5}, (_, index) => (
+                                      <Star key={index} className="w-6 h-6 fill-current" />
+                                    ))}
+                                  </div>
+                                  <span className="text-2xl font-bold text-black">4.7</span>
+                                </div>
+                                <p className="text-gray-600">Based on 284 verified reviews</p>
+                              </div>
+
+                              <div className="space-y-3">
+                                {[5, 4, 3, 2, 1].map((rating) => (
+                                  <div key={rating} className="flex items-center space-x-3">
+                                    <span className="text-sm text-gray-600 w-8">{rating}★</span>
+                                    <div className="flex-1 bg-gray-200 rounded-full h-2">
+                                      <div 
+                                        className="bg-yellow-400 h-2 rounded-full" 
+                                        style={{ width: `${rating === 5 ? 68 : rating === 4 ? 22 : rating === 3 ? 7 : rating === 2 ? 2 : 1}%` }}
+                                      ></div>
+                                    </div>
+                                    <span className="text-sm text-gray-500 w-8">
+                                      {rating === 5 ? '193' : rating === 4 ? '62' : rating === 3 ? '20' : rating === 2 ? '6' : '3'}
+                                    </span>
+                                  </div>
+                                ))}
+                              </div>
+
+                              <div className="grid grid-cols-3 gap-3 mt-4 pt-4 border-t border-gray-200">
+                                <div className="text-center p-3 bg-green-50 border border-green-200 rounded">
+                                  <p className="font-medium text-green-800">Quality</p>
+                                  <div className="flex justify-center mt-1">
+                                    {Array.from({length: 5}, (_, index) => (
+                                      <Star key={index} className="w-3 h-3 text-yellow-400 fill-current" />
+                                    ))}
+                                  </div>
+                                </div>
+                                <div className="text-center p-3 bg-blue-50 border border-blue-200 rounded">
+                                  <p className="font-medium text-blue-800">Fit</p>
+                                  <div className="flex justify-center mt-1">
+                                    {Array.from({length: 4}, (_, index) => (
+                                      <Star key={index} className="w-3 h-3 text-yellow-400 fill-current" />
+                                    ))}
+                                    <Star className="w-3 h-3 text-gray-300" />
+                                  </div>
+                                </div>
+                                <div className="text-center p-3 bg-purple-50 border border-purple-200 rounded">
+                                  <p className="font-medium text-purple-800">Value</p>
+                                  <div className="flex justify-center mt-1">
+                                    {Array.from({length: 4}, (_, index) => (
+                                      <Star key={index} className="w-3 h-3 text-yellow-400 fill-current" />
+                                    ))}
+                                    <Star className="w-3 h-3 text-gray-300" />
+                                  </div>
+                                </div>
+                              </div>
+                            </CardContent>
+                          </Card>
+
+                          <Card className="border-2 border-black">
+                            <CardHeader>
+                              <CardTitle className="text-black">Recent Reviews</CardTitle>
+                            </CardHeader>
+                            <CardContent className="space-y-4 max-h-96 overflow-y-auto">
+                              {Array.from({length: 6}, (_, reviewIndex) => (
+                                <div key={reviewIndex} className="p-4 border border-gray-200 rounded">
+                                  <div className="flex items-center justify-between mb-3">
+                                    <div className="flex items-center space-x-3">
+                                      <div className="w-10 h-10 bg-gray-300 rounded-full flex items-center justify-center">
+                                        <User className="w-5 h-5 text-gray-600" />
+                                      </div>
+                                      <div>
+                                        <p className="font-medium text-black">Verified Buyer</p>
+                                        <div className="flex text-yellow-400">
+                                          {Array.from({length: 5}, (_, starIndex) => (
+                                            <Star key={starIndex} className="w-3 h-3 fill-current" />
+                                          ))}
+                                        </div>
+                                      </div>
+                                    </div>
+                                    <span className="text-xs text-gray-500">{reviewIndex + 1} days ago</span>
+                                  </div>
+                                  <p className="text-sm text-gray-700 mb-3">
+                                    {reviewIndex === 0 ? "Absolutely love this piece! The quality exceeded my expectations and it fits exactly like the celebrity photo. Worth every penny." :
+                                     reviewIndex === 1 ? "Perfect addition to my wardrobe. The material feels premium and the color is exactly as shown. Fast shipping too!" :
+                                     reviewIndex === 2 ? "Great alternative to the designer version. You really can't tell the difference and I've gotten so many compliments." :
+                                     reviewIndex === 3 ? "Fits true to size and the construction is solid. This brand consistently delivers quality at this price point." :
+                                     reviewIndex === 4 ? "Exactly what I was looking for! Matches the celebrity look perfectly and arrived quickly. Highly recommend." :
+                                     "Beautiful piece that photographs well and feels luxurious. The attention to detail is impressive for the price."}
+                                  </p>
+                                  <div className="flex items-center space-x-4 text-xs text-gray-600">
+                                    <span>Size: M</span>
+                                    <span>Color: Black</span>
+                                    <span className="text-green-600">✓ Verified Purchase</span>
+                                  </div>
+                                  <div className="flex items-center space-x-2 mt-2">
+                                    <Button size="sm" variant="outline" className="border-gray-300 text-gray-600 text-xs">
+                                      Helpful
+                                    </Button>
+                                    <span className="text-xs text-gray-500">{Math.floor(Math.random() * 15) + 1} people found this helpful</span>
+                                  </div>
+                                </div>
+                              ))}
+                            </CardContent>
+                          </Card>
+                        </div>
+                      </TabsContent>
+
+                      {/* Styling Guide Tab */}
+                      <TabsContent value="styling" className="p-6 space-y-6">
+                        <div className="grid grid-cols-2 gap-6">
+                          <Card className="border-2 border-black">
+                            <CardHeader>
+                              <CardTitle className="text-black flex items-center">
+                                <Sparkles className="w-5 h-5 mr-2" />
+                                Celebrity Styling Inspiration
+                              </CardTitle>
+                            </CardHeader>
+                            <CardContent className="space-y-4">
+                              <div className="p-4 bg-purple-50 border border-purple-200 rounded-lg">
+                                <h5 className="font-medium text-purple-800 mb-3">How {productDetailsModal.post.celebrityName} Styled It</h5>
+                                <div className="space-y-2 text-sm">
+                                  <p className="text-purple-700">• Kept accessories minimal to let the piece be the focal point</p>
+                                  <p className="text-purple-700">• Paired with neutral tones to create a cohesive look</p>
+                                  <p className="text-purple-700">• Added structured elements for a polished finish</p>
+                                  <p className="text-purple-700">• Chose complementary colors for a sophisticated palette</p>
+                                  <p className="text-purple-700">• Maintained clean lines throughout the entire outfit</p>
+                                </div>
+                              </div>
+
+                              <div className="space-y-3">
+                                <h5 className="font-medium text-black">Style It For Different Occasions</h5>
+                                <div className="grid gap-3">
+                                  {[
+                                    { occasion: 'Work & Professional', styling: 'Pair with tailored pieces and classic accessories for workplace sophistication' },
+                                    { occasion: 'Date Night', styling: 'Add statement jewelry and elegant heels for romantic evening appeal' },
+                                    { occasion: 'Weekend Casual', styling: 'Style with relaxed pieces and comfortable footwear for effortless chic' },
+                                    { occasion: 'Special Events', styling: 'Elevate with luxe accessories and dramatic makeup for memorable occasions' }
+                                  ].map((guide) => (
+                                    <div key={guide.occasion} className="p-3 border border-gray-200 rounded">
+                                      <p className="font-medium text-black text-sm mb-1">{guide.occasion}</p>
+                                      <p className="text-xs text-gray-600">{guide.styling}</p>
+                                    </div>
+                                  ))}
+                                </div>
+                              </div>
+                            </CardContent>
+                          </Card>
+
+                          <Card className="border-2 border-black">
+                            <CardHeader>
+                              <CardTitle className="text-black">Complete the Look</CardTitle>
+                            </CardHeader>
+                            <CardContent className="space-y-4">
+                              <div className="p-3 bg-orange-50 border border-orange-200 rounded">
+                                <h5 className="font-medium text-orange-800 mb-2">Recommended Accessories</h5>
+                                <p className="text-sm text-orange-700">Curated pieces that complement this item perfectly</p>
+                              </div>
+
+                              <div className="space-y-3">
+                                {[
+                                  { category: 'Jewelry', item: 'Delicate Gold Chain', price: 125, match: 95 },
+                                  { category: 'Shoes', item: 'Classic Pointed Pumps', price: 245, match: 92 },
+                                  { category: 'Bag', item: 'Structured Mini Bag', price: 180, match: 90 },
+                                  { category: 'Outerwear', item: 'Tailored Blazer', price: 320, match: 88 }
+                                ].map((accessory, index) => (
+                                  <div key={index} className="flex items-center justify-between p-3 border border-gray-200 rounded">
+                                    <div className="flex items-center space-x-3">
+                                      <div className="w-12 h-12 bg-gray-100 rounded overflow-hidden">
+                                        <img 
+                                          src={`https://images.unsplash.com/photo-${1550000000000 + index * 150}?w=100&h=100&fit=crop`}
+                                          alt={accessory.item}
+                                          className="w-full h-full object-cover"
+                                        />
+                                      </div>
+                                      <div>
+                                        <p className="font-medium text-black text-sm">{accessory.item}</p>
+                                        <p className="text-xs text-gray-600">{accessory.category}</p>
+                                        <div className="flex items-center space-x-2 mt-1">
+                                          <span className="text-sm font-bold text-black">${accessory.price}</span>
+                                          <Badge className="bg-green-100 text-green-800 text-xs">{accessory.match}% match</Badge>
+                                        </div>
+                                      </div>
+                                    </div>
+                                    <Button size="sm" variant="outline" className="border-black text-black text-xs">
+                                      Add
+                                    </Button>
+                                  </div>
+                                ))}
+                              </div>
+
+                              <div className="pt-4 border-t border-gray-200">
+                                <div className="flex items-center justify-between mb-3">
+                                  <span className="font-medium text-black">Complete Look Total:</span>
+                                  <span className="text-xl font-bold text-black">${adjustedPrice + 870}</span>
+                                </div>
+                                <Button className="w-full bg-green-600 text-white">
+                                  <ShoppingCart className="w-4 h-4 mr-2" />
+                                  Add All to Cart
+                                </Button>
+                              </div>
+                            </CardContent>
+                          </Card>
+                        </div>
+                      </TabsContent>
+
+                      {/* Purchase Options Tab */}
+                      <TabsContent value="purchase" className="p-6 space-y-6">
+                        <div className="grid grid-cols-2 gap-6">
+                          <Card className="border-2 border-black">
+                            <CardHeader>
+                              <CardTitle className="text-black flex items-center">
+                                <CreditCard className="w-5 h-5 mr-2" />
+                                Purchase Options
+                              </CardTitle>
+                            </CardHeader>
+                            <CardContent className="space-y-4">
+                              <div className="space-y-4">
+                                <div className="p-4 border-2 border-black rounded-lg">
+                                  <div className="flex items-center justify-between mb-3">
+                                    <span className="text-xl font-bold text-black">${adjustedPrice}</span>
+                                    <Badge className="bg-green-100 text-green-800">In Stock</Badge>
+                                  </div>
+                                  <div className="space-y-3">
+                                    <div>
+                                      <label className="block text-sm font-medium text-black mb-2">Size</label>
+                                      <select className="w-full p-2 border border-gray-300 rounded text-black">
+                                        <option>Select size</option>
+                                        <option>XS</option>
+                                        <option>S</option>
+                                        <option>M</option>
+                                        <option>L</option>
+                                        <option>XL</option>
+                                      </select>
+                                    </div>
+                                    <div>
+                                      <label className="block text-sm font-medium text-black mb-2">Color</label>
+                                      <div className="flex space-x-2">
+                                        {['bg-black', 'bg-gray-400', 'bg-white', 'bg-red-500', 'bg-blue-500'].map((color, index) => (
+                                          <button
+                                            key={index}
+                                            className={`w-8 h-8 rounded-full ${color} border-2 border-gray-300 ${color === 'bg-white' ? 'border-gray-400' : ''}`}
+                                          ></button>
+                                        ))}
+                                      </div>
+                                    </div>
+                                    <div>
+                                      <label className="block text-sm font-medium text-black mb-2">Quantity</label>
+                                      <select className="w-full p-2 border border-gray-300 rounded text-black">
+                                        <option>1</option>
+                                        <option>2</option>
+                                        <option>3</option>
+                                        <option>4</option>
+                                        <option>5</option>
+                                      </select>
+                                    </div>
+                                  </div>
+                                </div>
+
+                                <div className="grid grid-cols-2 gap-3">
+                                  <Button 
+                                    className="bg-black text-white"
+                                    onClick={() => setCartModalPost(productDetailsModal.post)}
+                                  >
+                                    <ShoppingCart className="w-4 h-4 mr-2" />
+                                    Add to Cart
+                                  </Button>
+                                  <Button 
+                                    variant="outline" 
+                                    className="border-black text-black"
+                                    onClick={() => setWishlistModalPost(productDetailsModal.post)}
+                                  >
+                                    <Heart className="w-4 h-4 mr-2" />
+                                    Save
+                                  </Button>
+                                </div>
+
+                                <Button className="w-full bg-blue-600 text-white">
+                                  <CreditCard className="w-4 h-4 mr-2" />
+                                  Buy Now
+                                </Button>
+                              </div>
+                            </CardContent>
+                          </Card>
+
+                          <Card className="border-2 border-black">
+                            <CardHeader>
+                              <CardTitle className="text-black">Shipping & Returns</CardTitle>
+                            </CardHeader>
+                            <CardContent className="space-y-4">
+                              <div className="space-y-4">
+                                <div className="p-3 bg-green-50 border border-green-200 rounded">
+                                  <div className="flex items-center space-x-2 mb-2">
+                                    <Truck className="w-4 h-4 text-green-600" />
+                                    <span className="font-medium text-green-800">Free Shipping</span>
+                                  </div>
+                                  <p className="text-sm text-green-700">On orders over $75. Standard delivery 3-5 business days.</p>
+                                </div>
+
+                                <div className="space-y-3">
+                                  <div className="flex items-center justify-between p-3 border border-gray-200 rounded">
+                                    <div className="flex items-center space-x-2">
+                                      <Truck className="w-4 h-4 text-blue-500" />
+                                      <span className="text-sm text-black">Standard Shipping</span>
+                                    </div>
+                                    <span className="font-medium text-black">Free</span>
+                                  </div>
+                                  <div className="flex items-center justify-between p-3 border border-gray-200 rounded">
+                                    <div className="flex items-center space-x-2">
+                                      <Clock className="w-4 h-4 text-orange-500" />
+                                      <span className="text-sm text-black">Express Shipping</span>
+                                    </div>
+                                    <span className="font-medium text-black">$15</span>
+                                  </div>
+                                  <div className="flex items-center justify-between p-3 border border-gray-200 rounded">
+                                    <div className="flex items-center space-x-2">
+                                      <Star className="w-4 h-4 text-purple-500" />
+                                      <span className="text-sm text-black">Next Day Delivery</span>
+                                    </div>
+                                    <span className="font-medium text-black">$25</span>
+                                  </div>
+                                </div>
+
+                                <div className="p-3 bg-blue-50 border border-blue-200 rounded">
+                                  <div className="flex items-center space-x-2 mb-2">
+                                    <RotateCcw className="w-4 h-4 text-blue-600" />
+                                    <span className="font-medium text-blue-800">Easy Returns</span>
+                                  </div>
+                                  <p className="text-sm text-blue-700">30-day return policy. Free return shipping on exchanges.</p>
+                                </div>
+
+                                <div className="space-y-2 pt-2 border-t border-gray-200">
+                                  <div className="flex items-center space-x-2">
+                                    <Shield className="w-4 h-4 text-green-500" />
+                                    <span className="text-sm text-gray-700">Secure payment processing</span>
+                                  </div>
+                                  <div className="flex items-center space-x-2">
+                                    <CheckCircle className="w-4 h-4 text-green-500" />
+                                    <span className="text-sm text-gray-700">Authenticity guaranteed</span>
+                                  </div>
+                                  <div className="flex items-center space-x-2">
+                                    <Award className="w-4 h-4 text-green-500" />
+                                    <span className="text-sm text-gray-700">Customer satisfaction promise</span>
+                                  </div>
+                                </div>
+                              </div>
+                            </CardContent>
+                          </Card>
+                        </div>
+                      </TabsContent>
+                    </>
+                  );
+                })()}
               </Tabs>
             </div>
           </div>
