@@ -97,6 +97,7 @@ export default function CelebritySocialAnalysis() {
   const [cartModalPost, setCartModalPost] = useState<SocialPost | null>(null);
   const [quickViewModalPost, setQuickViewModalPost] = useState<SocialPost | null>(null);
   const [productDetailsModal, setProductDetailsModal] = useState<{post: SocialPost, itemIndex: number, tier: string} | null>(null);
+  const [templateModal, setTemplateModal] = useState<{post: SocialPost, template: any} | null>(null);
   const [analysisMode, setAnalysisMode] = useState<"grid" | "detailed">("grid");
   const [isScanning, setIsScanning] = useState(false);
   const [showScanModal, setShowScanModal] = useState(false);
@@ -4116,7 +4117,12 @@ export default function CelebritySocialAnalysis() {
                             <div key={temp.title} className={`p-4 border rounded-lg ${temp.color}`}>
                               <div className="flex items-center justify-between mb-2">
                                 <h5 className="font-medium text-black">{temp.title}</h5>
-                                <Button size="sm" variant="outline" className="border-black text-black text-xs">
+                                <Button 
+                                  size="sm" 
+                                  variant="outline" 
+                                  className="border-black text-black text-xs"
+                                  onClick={() => setTemplateModal({post: shareModalPost, template: temp})}
+                                >
                                   Use Template
                                 </Button>
                               </div>
@@ -7149,6 +7155,1011 @@ export default function CelebritySocialAnalysis() {
                     </>
                   );
                 })()}
+              </Tabs>
+            </div>
+          </div>
+        </div>
+      )}
+
+      {/* Template Usage Modal */}
+      {templateModal && (
+        <div className="fixed inset-0 bg-black bg-opacity-50 flex items-center justify-center z-50 p-4">
+          <div className="bg-white rounded-lg shadow-xl max-w-6xl w-full max-h-[90vh] overflow-hidden">
+            <div className="flex items-center justify-between p-6 border-b border-gray-200">
+              <div className="flex items-center space-x-4">
+                <Copy className="w-6 h-6 text-blue-500" />
+                <div>
+                  <h2 className="text-2xl font-bold text-black">Use Content Template</h2>
+                  <p className="text-gray-600">
+                    {templateModal.template.title} • {templateModal.post.celebrityName}'s Look
+                  </p>
+                </div>
+              </div>
+              <Button 
+                variant="outline" 
+                size="sm" 
+                onClick={() => setTemplateModal(null)}
+                className="border-black text-black"
+              >
+                ✕
+              </Button>
+            </div>
+            
+            <div className="h-[70vh] overflow-y-auto">
+              <Tabs defaultValue="preview" className="w-full">
+                <TabsList className="grid w-full grid-cols-6 bg-gray-100 p-1 m-4">
+                  <TabsTrigger value="preview" className="text-black data-[state=active]:bg-white data-[state=active]:text-black">
+                    Template Preview
+                  </TabsTrigger>
+                  <TabsTrigger value="customize" className="text-black data-[state=active]:bg-white data-[state=active]:text-black">
+                    Customize Content
+                  </TabsTrigger>
+                  <TabsTrigger value="platforms" className="text-black data-[state=active]:bg-white data-[state=active]:text-black">
+                    Platform Specific
+                  </TabsTrigger>
+                  <TabsTrigger value="schedule" className="text-black data-[state=active]:bg-white data-[state=active]:text-black">
+                    Schedule & Timing
+                  </TabsTrigger>
+                  <TabsTrigger value="analytics" className="text-black data-[state=active]:bg-white data-[state=active]:text-black">
+                    Performance Insights
+                  </TabsTrigger>
+                  <TabsTrigger value="variations" className="text-black data-[state=active]:bg-white data-[state=active]:text-black">
+                    Template Variations
+                  </TabsTrigger>
+                </TabsList>
+
+                {/* Template Preview Tab */}
+                <TabsContent value="preview" className="p-6 space-y-6">
+                  <div className="grid grid-cols-2 gap-6">
+                    <Card className="border-2 border-black">
+                      <CardHeader>
+                        <CardTitle className="text-black flex items-center">
+                          <Eye className="w-5 h-5 mr-2" />
+                          Live Preview
+                        </CardTitle>
+                      </CardHeader>
+                      <CardContent className="space-y-4">
+                        <div className="bg-gray-50 p-4 rounded-lg border-2 border-dashed border-gray-300">
+                          <div className="aspect-square bg-white rounded-lg overflow-hidden mb-4 border">
+                            <img 
+                              src={templateModal.post.imageUrl}
+                              alt={`${templateModal.post.celebrityName}'s outfit preview`}
+                              className="w-full h-full object-cover"
+                            />
+                            <div className="absolute inset-0 bg-gradient-to-t from-black/50 to-transparent flex items-end">
+                              <div className="p-4 w-full">
+                                <div className="bg-white/90 backdrop-blur-sm rounded-lg p-3">
+                                  <p className="text-sm font-medium text-black mb-1">
+                                    {templateModal.template.title.toLowerCase().includes('story') ? '🔥 Get the look!' : 
+                                     templateModal.template.title.toLowerCase().includes('casual') ? '✨ Recreate this vibe' :
+                                     templateModal.template.title.toLowerCase().includes('professional') ? '👔 Business chic inspiration' :
+                                     '⭐ Celebrity style alert!'}
+                                  </p>
+                                  <p className="text-xs text-gray-600">
+                                    Total look: ${templateModal.post.totalOutfitValue.toLocaleString()}
+                                  </p>
+                                </div>
+                              </div>
+                            </div>
+                          </div>
+                          
+                          <div className="space-y-3">
+                            <div className="bg-white p-3 rounded border">
+                              <h5 className="font-medium text-black mb-2">Generated Caption:</h5>
+                              <p className="text-sm text-gray-700">{templateModal.template.template}</p>
+                            </div>
+                            
+                            <div className="grid grid-cols-2 gap-3">
+                              <div className="text-center p-3 bg-blue-50 border border-blue-200 rounded">
+                                <p className="text-lg font-bold text-blue-800">
+                                  {Math.floor(Math.random() * 2000) + 500}
+                                </p>
+                                <p className="text-xs text-blue-600">Predicted Likes</p>
+                              </div>
+                              <div className="text-center p-3 bg-green-50 border border-green-200 rounded">
+                                <p className="text-lg font-bold text-green-800">
+                                  {Math.floor(Math.random() * 200) + 50}
+                                </p>
+                                <p className="text-xs text-green-600">Expected Shares</p>
+                              </div>
+                            </div>
+                          </div>
+                        </div>
+                        
+                        <div className="grid grid-cols-2 gap-3">
+                          <Button className="bg-blue-600 text-white">
+                            <Play className="w-4 h-4 mr-2" />
+                            Post Now
+                          </Button>
+                          <Button variant="outline" className="border-black text-black">
+                            <Calendar className="w-4 h-4 mr-2" />
+                            Schedule
+                          </Button>
+                        </div>
+                      </CardContent>
+                    </Card>
+
+                    <Card className="border-2 border-black">
+                      <CardHeader>
+                        <CardTitle className="text-black">Template Details</CardTitle>
+                      </CardHeader>
+                      <CardContent className="space-y-4">
+                        <div className="space-y-4">
+                          <div className="p-3 bg-purple-50 border border-purple-200 rounded">
+                            <h5 className="font-medium text-purple-800 mb-2">Template Information</h5>
+                            <div className="space-y-2 text-sm">
+                              <div className="flex justify-between">
+                                <span className="text-gray-600">Type:</span>
+                                <span className="font-medium text-black">{templateModal.template.title}</span>
+                              </div>
+                              <div className="flex justify-between">
+                                <span className="text-gray-600">Best for:</span>
+                                <span className="font-medium text-black">
+                                  {templateModal.template.title.toLowerCase().includes('story') ? 'Instagram Stories' : 
+                                   templateModal.template.title.toLowerCase().includes('casual') ? 'Daily Posts' :
+                                   templateModal.template.title.toLowerCase().includes('professional') ? 'LinkedIn/Business' :
+                                   'All Platforms'}
+                                </span>
+                              </div>
+                              <div className="flex justify-between">
+                                <span className="text-gray-600">Engagement Rate:</span>
+                                <span className="font-medium text-green-600">
+                                  {Math.floor(Math.random() * 5) + 6}%
+                                </span>
+                              </div>
+                              <div className="flex justify-between">
+                                <span className="text-gray-600">Success Score:</span>
+                                <div className="flex items-center space-x-1">
+                                  {Array.from({length: 5}, (_, index) => (
+                                    <Star key={index} className={`w-3 h-3 ${index < 4 ? 'text-yellow-400 fill-current' : 'text-gray-300'}`} />
+                                  ))}
+                                </div>
+                              </div>
+                            </div>
+                          </div>
+
+                          <div>
+                            <h5 className="font-medium text-black mb-3">Template Features</h5>
+                            <div className="space-y-2">
+                              {[
+                                'Auto-generated captions',
+                                'Hashtag recommendations',
+                                'Engagement optimization',
+                                'Multi-platform formatting',
+                                'Call-to-action inclusion',
+                                'Brand mention automation'
+                              ].map((feature, index) => (
+                                <div key={index} className="flex items-center space-x-2">
+                                  <CheckCircle className="w-4 h-4 text-green-500" />
+                                  <span className="text-sm text-gray-700">{feature}</span>
+                                </div>
+                              ))}
+                            </div>
+                          </div>
+
+                          <div className="p-3 bg-yellow-50 border border-yellow-200 rounded">
+                            <h6 className="font-medium text-yellow-800 mb-2">Pro Tip</h6>
+                            <p className="text-sm text-yellow-700">
+                              This template performs 23% better when posted between 7-9 PM EST. Consider adding a personal touch to increase authenticity.
+                            </p>
+                          </div>
+                        </div>
+                      </CardContent>
+                    </Card>
+                  </div>
+                </TabsContent>
+
+                {/* Customize Content Tab */}
+                <TabsContent value="customize" className="p-6 space-y-6">
+                  <div className="grid grid-cols-2 gap-6">
+                    <Card className="border-2 border-black">
+                      <CardHeader>
+                        <CardTitle className="text-black flex items-center">
+                          <Settings className="w-5 h-5 mr-2" />
+                          Content Customization
+                        </CardTitle>
+                      </CardHeader>
+                      <CardContent className="space-y-4">
+                        <div className="space-y-4">
+                          <div>
+                            <label className="block text-sm font-medium text-black mb-2">Custom Caption</label>
+                            <textarea 
+                              defaultValue={templateModal.template.template}
+                              rows={4}
+                              className="w-full p-3 border border-gray-300 rounded-lg text-black resize-none"
+                              placeholder="Edit your caption here..."
+                            />
+                            <p className="text-xs text-gray-500 mt-1">Characters: 142/280</p>
+                          </div>
+
+                          <div>
+                            <label className="block text-sm font-medium text-black mb-2">Hashtags</label>
+                            <input 
+                              type="text" 
+                              defaultValue="#OOTD #CelebrityStyle #Fashion #StyleInspo #Designer"
+                              className="w-full p-3 border border-gray-300 rounded-lg text-black"
+                              placeholder="Add your hashtags..."
+                            />
+                            <div className="flex items-center justify-between mt-1">
+                              <p className="text-xs text-gray-500">5 hashtags added</p>
+                              <Button size="sm" variant="outline" className="border-gray-300 text-gray-600 text-xs">
+                                Suggest More
+                              </Button>
+                            </div>
+                          </div>
+
+                          <div>
+                            <label className="block text-sm font-medium text-black mb-2">Call to Action</label>
+                            <select className="w-full p-3 border border-gray-300 rounded-lg text-black">
+                              <option>Shop the look ➤</option>
+                              <option>Get similar styles ➤</option>
+                              <option>Recreate this outfit ➤</option>
+                              <option>Find alternatives ➤</option>
+                              <option>Style inspiration ➤</option>
+                              <option>Custom CTA...</option>
+                            </select>
+                          </div>
+
+                          <div>
+                            <label className="block text-sm font-medium text-black mb-2">Tone & Voice</label>
+                            <div className="grid grid-cols-2 gap-2">
+                              {['Casual', 'Professional', 'Trendy', 'Inspirational', 'Informative', 'Playful'].map((tone) => (
+                                <button
+                                  key={tone}
+                                  className={`p-2 text-xs border rounded ${tone === 'Trendy' ? 'bg-blue-100 border-blue-300 text-blue-800' : 'border-gray-300 text-gray-700'}`}
+                                >
+                                  {tone}
+                                </button>
+                              ))}
+                            </div>
+                          </div>
+                        </div>
+                      </CardContent>
+                    </Card>
+
+                    <Card className="border-2 border-black">
+                      <CardHeader>
+                        <CardTitle className="text-black">Visual Customization</CardTitle>
+                      </CardHeader>
+                      <CardContent className="space-y-4">
+                        <div className="space-y-4">
+                          <div>
+                            <h5 className="font-medium text-black mb-3">Image Overlays</h5>
+                            <div className="space-y-3">
+                              <div className="flex items-center justify-between">
+                                <span className="text-sm text-black">Price tags on items</span>
+                                <div className="w-12 h-6 bg-green-600 rounded-full p-1">
+                                  <div className="w-4 h-4 bg-white rounded-full ml-auto"></div>
+                                </div>
+                              </div>
+                              <div className="flex items-center justify-between">
+                                <span className="text-sm text-black">Brand watermarks</span>
+                                <div className="w-12 h-6 bg-green-600 rounded-full p-1">
+                                  <div className="w-4 h-4 bg-white rounded-full ml-auto"></div>
+                                </div>
+                              </div>
+                              <div className="flex items-center justify-between">
+                                <span className="text-sm text-black">Celebrity credit</span>
+                                <div className="w-12 h-6 bg-green-600 rounded-full p-1">
+                                  <div className="w-4 h-4 bg-white rounded-full ml-auto"></div>
+                                </div>
+                              </div>
+                              <div className="flex items-center justify-between">
+                                <span className="text-sm text-black">Your username</span>
+                                <div className="w-12 h-6 bg-gray-300 rounded-full p-1">
+                                  <div className="w-4 h-4 bg-white rounded-full"></div>
+                                </div>
+                              </div>
+                            </div>
+                          </div>
+
+                          <div>
+                            <h5 className="font-medium text-black mb-3">Layout Options</h5>
+                            <div className="grid grid-cols-2 gap-3">
+                              <div className="p-3 border-2 border-blue-500 rounded cursor-pointer bg-blue-50">
+                                <div className="w-full h-16 bg-gray-300 rounded mb-2"></div>
+                                <p className="text-xs text-center text-black">Single Image</p>
+                              </div>
+                              <div className="p-3 border border-gray-300 rounded cursor-pointer">
+                                <div className="grid grid-cols-2 gap-1 h-16 mb-2">
+                                  <div className="bg-gray-300 rounded"></div>
+                                  <div className="bg-gray-300 rounded"></div>
+                                  <div className="bg-gray-300 rounded"></div>
+                                  <div className="bg-gray-300 rounded"></div>
+                                </div>
+                                <p className="text-xs text-center text-black">Collage</p>
+                              </div>
+                              <div className="p-3 border border-gray-300 rounded cursor-pointer">
+                                <div className="w-full h-16 bg-gradient-to-r from-gray-300 to-gray-200 rounded mb-2"></div>
+                                <p className="text-xs text-center text-black">Carousel</p>
+                              </div>
+                              <div className="p-3 border border-gray-300 rounded cursor-pointer">
+                                <div className="w-full h-16 bg-gray-300 rounded-full mb-2"></div>
+                                <p className="text-xs text-center text-black">Story Format</p>
+                              </div>
+                            </div>
+                          </div>
+
+                          <div>
+                            <h5 className="font-medium text-black mb-3">Color Theme</h5>
+                            <div className="flex space-x-2">
+                              {[
+                                { name: 'Classic', colors: ['bg-black', 'bg-white'] },
+                                { name: 'Vibrant', colors: ['bg-pink-500', 'bg-purple-500'] },
+                                { name: 'Earth', colors: ['bg-amber-600', 'bg-green-600'] },
+                                { name: 'Ocean', colors: ['bg-blue-500', 'bg-teal-500'] }
+                              ].map((theme, index) => (
+                                <div key={theme.name} className={`p-2 border rounded cursor-pointer ${index === 0 ? 'border-blue-500 bg-blue-50' : 'border-gray-300'}`}>
+                                  <div className="flex space-x-1 mb-1">
+                                    {theme.colors.map((color, colorIndex) => (
+                                      <div key={colorIndex} className={`w-4 h-4 rounded ${color} ${color === 'bg-white' ? 'border border-gray-300' : ''}`}></div>
+                                    ))}
+                                  </div>
+                                  <p className="text-xs text-center text-black">{theme.name}</p>
+                                </div>
+                              ))}
+                            </div>
+                          </div>
+                        </div>
+                      </CardContent>
+                    </Card>
+                  </div>
+                </TabsContent>
+
+                {/* Platform Specific Tab */}
+                <TabsContent value="platforms" className="p-6 space-y-6">
+                  <div className="grid grid-cols-2 gap-6">
+                    <Card className="border-2 border-black">
+                      <CardHeader>
+                        <CardTitle className="text-black flex items-center">
+                          <Globe className="w-5 h-5 mr-2" />
+                          Platform Optimization
+                        </CardTitle>
+                      </CardHeader>
+                      <CardContent className="space-y-4">
+                        <div className="space-y-4">
+                          {[
+                            {
+                              platform: 'Instagram',
+                              icon: <SiInstagram className="w-6 h-6 text-pink-600" />,
+                              format: 'Square (1:1)',
+                              bestTime: '7:30 PM EST',
+                              hashtagsLimit: 30,
+                              captionLimit: 2200,
+                              engagement: '4.2%'
+                            },
+                            {
+                              platform: 'TikTok',
+                              icon: <SiTiktok className="w-6 h-6 text-black" />,
+                              format: 'Vertical (9:16)',
+                              bestTime: '6:00 PM EST',
+                              hashtagsLimit: 100,
+                              captionLimit: 300,
+                              engagement: '8.1%'
+                            },
+                            {
+                              platform: 'Pinterest',
+                              icon: <SiPinterest className="w-6 h-6 text-red-600" />,
+                              format: 'Vertical (2:3)',
+                              bestTime: '8:00 PM EST',
+                              hashtagsLimit: 20,
+                              captionLimit: 500,
+                              engagement: '2.8%'
+                            },
+                            {
+                              platform: 'Facebook',
+                              icon: <SiFacebook className="w-6 h-6 text-blue-600" />,
+                              format: 'Landscape (16:9)',
+                              bestTime: '1:00 PM EST',
+                              hashtagsLimit: 10,
+                              captionLimit: 63206,
+                              engagement: '1.9%'
+                            }
+                          ].map((plat) => (
+                            <div key={plat.platform} className="p-4 border border-gray-200 rounded-lg">
+                              <div className="flex items-center justify-between mb-3">
+                                <div className="flex items-center space-x-3">
+                                  {plat.icon}
+                                  <div>
+                                    <h5 className="font-medium text-black">{plat.platform}</h5>
+                                    <p className="text-xs text-gray-600">Avg. engagement: {plat.engagement}</p>
+                                  </div>
+                                </div>
+                                <Button size="sm" variant="outline" className="border-black text-black text-xs">
+                                  Optimize
+                                </Button>
+                              </div>
+                              
+                              <div className="grid grid-cols-2 gap-3 text-sm">
+                                <div>
+                                  <p className="text-gray-600 text-xs">Format:</p>
+                                  <p className="font-medium text-black">{plat.format}</p>
+                                </div>
+                                <div>
+                                  <p className="text-gray-600 text-xs">Best time:</p>
+                                  <p className="font-medium text-black">{plat.bestTime}</p>
+                                </div>
+                                <div>
+                                  <p className="text-gray-600 text-xs">Hashtags:</p>
+                                  <p className="font-medium text-black">Max {plat.hashtagsLimit}</p>
+                                </div>
+                                <div>
+                                  <p className="text-gray-600 text-xs">Caption:</p>
+                                  <p className="font-medium text-black">{plat.captionLimit > 1000 ? 'No limit' : `${plat.captionLimit} chars`}</p>
+                                </div>
+                              </div>
+                            </div>
+                          ))}
+                        </div>
+                      </CardContent>
+                    </Card>
+
+                    <Card className="border-2 border-black">
+                      <CardHeader>
+                        <CardTitle className="text-black">Cross-Platform Strategy</CardTitle>
+                      </CardHeader>
+                      <CardContent className="space-y-4">
+                        <div className="space-y-4">
+                          <div className="p-3 bg-blue-50 border border-blue-200 rounded">
+                            <h5 className="font-medium text-blue-800 mb-2">Recommended Posting Order</h5>
+                            <div className="space-y-2">
+                              <div className="flex items-center justify-between">
+                                <div className="flex items-center space-x-2">
+                                  <span className="w-6 h-6 bg-blue-600 text-white rounded-full flex items-center justify-center text-xs">1</span>
+                                  <SiInstagram className="w-4 h-4 text-pink-600" />
+                                  <span className="text-sm text-black">Instagram</span>
+                                </div>
+                                <span className="text-xs text-gray-600">First (highest engagement)</span>
+                              </div>
+                              <div className="flex items-center justify-between">
+                                <div className="flex items-center space-x-2">
+                                  <span className="w-6 h-6 bg-blue-600 text-white rounded-full flex items-center justify-center text-xs">2</span>
+                                  <SiTiktok className="w-4 h-4 text-black" />
+                                  <span className="text-sm text-black">TikTok</span>
+                                </div>
+                                <span className="text-xs text-gray-600">+30 min delay</span>
+                              </div>
+                              <div className="flex items-center justify-between">
+                                <div className="flex items-center space-x-2">
+                                  <span className="w-6 h-6 bg-blue-600 text-white rounded-full flex items-center justify-center text-xs">3</span>
+                                  <SiPinterest className="w-4 h-4 text-red-600" />
+                                  <span className="text-sm text-black">Pinterest</span>
+                                </div>
+                                <span className="text-xs text-gray-600">+1 hour delay</span>
+                              </div>
+                              <div className="flex items-center justify-between">
+                                <div className="flex items-center space-x-2">
+                                  <span className="w-6 h-6 bg-blue-600 text-white rounded-full flex items-center justify-center text-xs">4</span>
+                                  <SiFacebook className="w-4 h-4 text-blue-600" />
+                                  <span className="text-sm text-black">Facebook</span>
+                                </div>
+                                <span className="text-xs text-gray-600">+2 hours delay</span>
+                              </div>
+                            </div>
+                          </div>
+
+                          <div>
+                            <h5 className="font-medium text-black mb-3">Platform Variations</h5>
+                            <div className="space-y-3">
+                              <div className="p-3 border border-gray-200 rounded">
+                                <div className="flex items-center justify-between mb-2">
+                                  <span className="text-sm font-medium text-black">Instagram Stories</span>
+                                  <Badge className="bg-green-100 text-green-800 text-xs">Auto-adapt</Badge>
+                                </div>
+                                <p className="text-xs text-gray-600">Vertical format with price stickers and swipe-up link</p>
+                              </div>
+                              <div className="p-3 border border-gray-200 rounded">
+                                <div className="flex items-center justify-between mb-2">
+                                  <span className="text-sm font-medium text-black">TikTok Video</span>
+                                  <Badge className="bg-yellow-100 text-yellow-800 text-xs">Requires edit</Badge>
+                                </div>
+                                <p className="text-xs text-gray-600">15-30s video with trending audio and text overlay</p>
+                              </div>
+                              <div className="p-3 border border-gray-200 rounded">
+                                <div className="flex items-center justify-between mb-2">
+                                  <span className="text-sm font-medium text-black">Pinterest Pin</span>
+                                  <Badge className="bg-green-100 text-green-800 text-xs">Auto-adapt</Badge>
+                                </div>
+                                <p className="text-xs text-gray-600">Rich pin with product details and shopping links</p>
+                              </div>
+                            </div>
+                          </div>
+
+                          <Button className="w-full bg-blue-600 text-white">
+                            <Zap className="w-4 h-4 mr-2" />
+                            Auto-Post to All Platforms
+                          </Button>
+                        </div>
+                      </CardContent>
+                    </Card>
+                  </div>
+                </TabsContent>
+
+                {/* Schedule & Timing Tab */}
+                <TabsContent value="schedule" className="p-6 space-y-6">
+                  <div className="grid grid-cols-2 gap-6">
+                    <Card className="border-2 border-black">
+                      <CardHeader>
+                        <CardTitle className="text-black flex items-center">
+                          <Calendar className="w-5 h-5 mr-2" />
+                          Smart Scheduling
+                        </CardTitle>
+                      </CardHeader>
+                      <CardContent className="space-y-4">
+                        <div className="space-y-4">
+                          <div className="p-3 bg-green-50 border border-green-200 rounded">
+                            <h5 className="font-medium text-green-800 mb-2">Optimal Posting Times</h5>
+                            <div className="space-y-2">
+                              <div className="flex items-center justify-between">
+                                <span className="text-sm text-black">Today (Monday)</span>
+                                <span className="text-sm font-medium text-green-800">7:30 PM EST</span>
+                              </div>
+                              <div className="flex items-center justify-between">
+                                <span className="text-sm text-black">This Week</span>
+                                <span className="text-sm font-medium text-green-800">Wed 8:00 PM EST</span>
+                              </div>
+                              <div className="flex items-center justify-between">
+                                <span className="text-sm text-black">Peak Day</span>
+                                <span className="text-sm font-medium text-green-800">Fri 7:00 PM EST</span>
+                              </div>
+                            </div>
+                          </div>
+
+                          <div>
+                            <label className="block text-sm font-medium text-black mb-2">Schedule Date & Time</label>
+                            <div className="grid grid-cols-2 gap-3">
+                              <input 
+                                type="date" 
+                                className="p-3 border border-gray-300 rounded-lg text-black"
+                                defaultValue={new Date().toISOString().split('T')[0]}
+                              />
+                              <input 
+                                type="time" 
+                                className="p-3 border border-gray-300 rounded-lg text-black"
+                                defaultValue="19:30"
+                              />
+                            </div>
+                          </div>
+
+                          <div>
+                            <label className="block text-sm font-medium text-black mb-2">Posting Frequency</label>
+                            <select className="w-full p-3 border border-gray-300 rounded-lg text-black">
+                              <option>Post once</option>
+                              <option>Daily for 1 week</option>
+                              <option>Weekly for 1 month</option>
+                              <option>Custom schedule</option>
+                            </select>
+                          </div>
+
+                          <div>
+                            <h5 className="font-medium text-black mb-3">Time Zone Settings</h5>
+                            <select className="w-full p-3 border border-gray-300 rounded-lg text-black">
+                              <option>Eastern Time (EST)</option>
+                              <option>Pacific Time (PST)</option>
+                              <option>Central Time (CST)</option>
+                              <option>Mountain Time (MST)</option>
+                              <option>GMT (London)</option>
+                              <option>CET (Berlin)</option>
+                            </select>
+                          </div>
+
+                          <div>
+                            <h5 className="font-medium text-black mb-3">Auto-Repost Options</h5>
+                            <div className="space-y-2">
+                              <div className="flex items-center space-x-2">
+                                <input type="checkbox" id="repost-stories" className="text-black" />
+                                <label htmlFor="repost-stories" className="text-sm text-black">Repost to Stories after 24h</label>
+                              </div>
+                              <div className="flex items-center space-x-2">
+                                <input type="checkbox" id="cross-post" className="text-black" />
+                                <label htmlFor="cross-post" className="text-sm text-black">Cross-post to other platforms</label>
+                              </div>
+                              <div className="flex items-center space-x-2">
+                                <input type="checkbox" id="peak-reminder" className="text-black" />
+                                <label htmlFor="peak-reminder" className="text-sm text-black">Remind me during peak times</label>
+                              </div>
+                            </div>
+                          </div>
+                        </div>
+                      </CardContent>
+                    </Card>
+
+                    <Card className="border-2 border-black">
+                      <CardHeader>
+                        <CardTitle className="text-black">Content Calendar</CardTitle>
+                      </CardHeader>
+                      <CardContent className="space-y-4">
+                        <div className="space-y-4">
+                          <div className="p-3 bg-blue-50 border border-blue-200 rounded">
+                            <h5 className="font-medium text-blue-800 mb-3">This Week's Schedule</h5>
+                            <div className="space-y-2">
+                              {[
+                                { day: 'Monday', content: 'Celebrity outfit analysis', status: 'posted' },
+                                { day: 'Tuesday', content: 'Style inspiration', status: 'scheduled' },
+                                { day: 'Wednesday', content: 'Budget alternatives', status: 'draft' },
+                                { day: 'Thursday', content: 'Trending looks', status: 'idea' },
+                                { day: 'Friday', content: 'Weekend styling', status: 'idea' }
+                              ].map((item) => (
+                                <div key={item.day} className="flex items-center justify-between">
+                                  <div>
+                                    <p className="text-sm font-medium text-black">{item.day}</p>
+                                    <p className="text-xs text-gray-600">{item.content}</p>
+                                  </div>
+                                  <Badge className={
+                                    item.status === 'posted' ? 'bg-green-100 text-green-800' :
+                                    item.status === 'scheduled' ? 'bg-blue-100 text-blue-800' :
+                                    item.status === 'draft' ? 'bg-yellow-100 text-yellow-800' :
+                                    'bg-gray-100 text-gray-800'
+                                  }>
+                                    {item.status}
+                                  </Badge>
+                                </div>
+                              ))}
+                            </div>
+                          </div>
+
+                          <div>
+                            <h5 className="font-medium text-black mb-3">Engagement Predictions</h5>
+                            <div className="space-y-3">
+                              <div className="grid grid-cols-3 gap-3">
+                                <div className="text-center p-3 bg-purple-50 border border-purple-200 rounded">
+                                  <p className="text-lg font-bold text-purple-800">2.4K</p>
+                                  <p className="text-xs text-purple-600">Expected Likes</p>
+                                </div>
+                                <div className="text-center p-3 bg-orange-50 border border-orange-200 rounded">
+                                  <p className="text-lg font-bold text-orange-800">340</p>
+                                  <p className="text-xs text-orange-600">Expected Comments</p>
+                                </div>
+                                <div className="text-center p-3 bg-teal-50 border border-teal-200 rounded">
+                                  <p className="text-lg font-bold text-teal-800">180</p>
+                                  <p className="text-xs text-teal-600">Expected Shares</p>
+                                </div>
+                              </div>
+                              
+                              <div className="p-3 bg-gray-50 border border-gray-200 rounded">
+                                <h6 className="font-medium text-black mb-2">Optimal Windows</h6>
+                                <div className="space-y-1 text-sm">
+                                  <p className="text-gray-700">• Peak: 7:00-9:00 PM EST (40% higher engagement)</p>
+                                  <p className="text-gray-700">• Good: 12:00-2:00 PM EST (standard engagement)</p>
+                                  <p className="text-gray-700">• Avoid: 10:00 PM-6:00 AM EST (low activity)</p>
+                                </div>
+                              </div>
+                            </div>
+                          </div>
+
+                          <Button className="w-full bg-green-600 text-white">
+                            <Calendar className="w-4 h-4 mr-2" />
+                            Schedule for Optimal Time
+                          </Button>
+                        </div>
+                      </CardContent>
+                    </Card>
+                  </div>
+                </TabsContent>
+
+                {/* Performance Insights Tab */}
+                <TabsContent value="analytics" className="p-6 space-y-6">
+                  <div className="grid grid-cols-2 gap-6">
+                    <Card className="border-2 border-black">
+                      <CardHeader>
+                        <CardTitle className="text-black flex items-center">
+                          <BarChart3 className="w-5 h-5 mr-2" />
+                          Template Performance
+                        </CardTitle>
+                      </CardHeader>
+                      <CardContent className="space-y-4">
+                        <div className="space-y-4">
+                          <div className="grid grid-cols-2 gap-4">
+                            <div className="text-center p-3 border border-gray-200 rounded">
+                              <span className="text-2xl font-bold text-black">4.2%</span>
+                              <p className="text-sm text-gray-600">Avg Engagement</p>
+                            </div>
+                            <div className="text-center p-3 border border-gray-200 rounded">
+                              <span className="text-2xl font-bold text-black">1.8K</span>
+                              <p className="text-sm text-gray-600">Uses This Month</p>
+                            </div>
+                          </div>
+
+                          <div>
+                            <h6 className="font-medium text-black mb-2">Success Metrics</h6>
+                            <div className="space-y-3">
+                              {[
+                                { metric: 'Engagement Rate', value: '4.2%', trend: '+12%', color: 'text-green-600' },
+                                { metric: 'Click-through Rate', value: '2.8%', trend: '+8%', color: 'text-green-600' },
+                                { metric: 'Share Rate', value: '1.3%', trend: '+5%', color: 'text-green-600' },
+                                { metric: 'Save Rate', value: '3.1%', trend: '-2%', color: 'text-red-600' }
+                              ].map((item) => (
+                                <div key={item.metric} className="flex items-center justify-between">
+                                  <span className="text-sm text-black">{item.metric}</span>
+                                  <div className="flex items-center space-x-2">
+                                    <span className="font-medium text-black">{item.value}</span>
+                                    <span className={`text-xs ${item.color}`}>{item.trend}</span>
+                                  </div>
+                                </div>
+                              ))}
+                            </div>
+                          </div>
+
+                          <div>
+                            <h6 className="font-medium text-black mb-2">Platform Breakdown</h6>
+                            <div className="space-y-2">
+                              {[
+                                { platform: 'Instagram', engagement: '5.1%', color: 'bg-pink-500' },
+                                { platform: 'TikTok', engagement: '7.8%', color: 'bg-black' },
+                                { platform: 'Pinterest', engagement: '2.4%', color: 'bg-red-500' },
+                                { platform: 'Facebook', engagement: '1.9%', color: 'bg-blue-500' }
+                              ].map((plat) => (
+                                <div key={plat.platform} className="flex items-center justify-between">
+                                  <div className="flex items-center space-x-2">
+                                    <div className={`w-3 h-3 rounded ${plat.color}`}></div>
+                                    <span className="text-sm text-black">{plat.platform}</span>
+                                  </div>
+                                  <span className="text-sm font-medium text-black">{plat.engagement}</span>
+                                </div>
+                              ))}
+                            </div>
+                          </div>
+
+                          <div className="p-3 bg-yellow-50 border border-yellow-200 rounded">
+                            <h6 className="font-medium text-yellow-800 mb-2">Optimization Tip</h6>
+                            <p className="text-sm text-yellow-700">
+                              This template performs 23% better with fashion influencer content. Consider tagging relevant creators.
+                            </p>
+                          </div>
+                        </div>
+                      </CardContent>
+                    </Card>
+
+                    <Card className="border-2 border-black">
+                      <CardHeader>
+                        <CardTitle className="text-black">Audience Analytics</CardTitle>
+                      </CardHeader>
+                      <CardContent className="space-y-4">
+                        <div className="space-y-4">
+                          <div>
+                            <h6 className="font-medium text-black mb-2">Demographics</h6>
+                            <div className="space-y-3">
+                              <div>
+                                <div className="flex items-center justify-between mb-1">
+                                  <span className="text-sm text-black">Age 18-24</span>
+                                  <span className="text-sm text-gray-600">32%</span>
+                                </div>
+                                <div className="w-full bg-gray-200 rounded-full h-2">
+                                  <div className="bg-blue-500 h-2 rounded-full" style={{ width: '32%' }}></div>
+                                </div>
+                              </div>
+                              <div>
+                                <div className="flex items-center justify-between mb-1">
+                                  <span className="text-sm text-black">Age 25-34</span>
+                                  <span className="text-sm text-gray-600">45%</span>
+                                </div>
+                                <div className="w-full bg-gray-200 rounded-full h-2">
+                                  <div className="bg-purple-500 h-2 rounded-full" style={{ width: '45%' }}></div>
+                                </div>
+                              </div>
+                              <div>
+                                <div className="flex items-center justify-between mb-1">
+                                  <span className="text-sm text-black">Age 35+</span>
+                                  <span className="text-sm text-gray-600">23%</span>
+                                </div>
+                                <div className="w-full bg-gray-200 rounded-full h-2">
+                                  <div className="bg-green-500 h-2 rounded-full" style={{ width: '23%' }}></div>
+                                </div>
+                              </div>
+                            </div>
+                          </div>
+
+                          <div>
+                            <h6 className="font-medium text-black mb-2">Interest Categories</h6>
+                            <div className="space-y-2">
+                              {[
+                                { category: 'Fashion & Style', percentage: 89 },
+                                { category: 'Celebrity Culture', percentage: 76 },
+                                { category: 'Shopping', percentage: 68 },
+                                { category: 'Beauty', percentage: 54 },
+                                { category: 'Lifestyle', percentage: 43 }
+                              ].map((interest) => (
+                                <div key={interest.category} className="flex items-center justify-between">
+                                  <span className="text-sm text-black">{interest.category}</span>
+                                  <span className="text-sm font-medium text-black">{interest.percentage}%</span>
+                                </div>
+                              ))}
+                            </div>
+                          </div>
+
+                          <div>
+                            <h6 className="font-medium text-black mb-2">Peak Activity Hours</h6>
+                            <div className="grid grid-cols-3 gap-2">
+                              {[
+                                { time: '12-2PM', activity: 'High' },
+                                { time: '6-8PM', activity: 'Peak' },
+                                { time: '9-11PM', activity: 'Good' }
+                              ].map((slot) => (
+                                <div key={slot.time} className="text-center p-2 border border-gray-200 rounded">
+                                  <p className="text-xs font-medium text-black">{slot.time}</p>
+                                  <p className={`text-xs ${
+                                    slot.activity === 'Peak' ? 'text-green-600' :
+                                    slot.activity === 'High' ? 'text-orange-600' : 'text-blue-600'
+                                  }`}>{slot.activity}</p>
+                                </div>
+                              ))}
+                            </div>
+                          </div>
+
+                          <div className="p-3 bg-green-50 border border-green-200 rounded">
+                            <h6 className="font-medium text-green-800 mb-2">Engagement Boost</h6>
+                            <p className="text-sm text-green-700">
+                              Posts using this template get 34% more engagement from your target audience.
+                            </p>
+                          </div>
+
+                          <Button className="w-full bg-purple-600 text-white">
+                            <Target className="w-4 h-4 mr-2" />
+                            View Full Analytics
+                          </Button>
+                        </div>
+                      </CardContent>
+                    </Card>
+                  </div>
+                </TabsContent>
+
+                {/* Template Variations Tab */}
+                <TabsContent value="variations" className="p-6 space-y-6">
+                  <div className="grid grid-cols-2 gap-6">
+                    <Card className="border-2 border-black">
+                      <CardHeader>
+                        <CardTitle className="text-black flex items-center">
+                          <Sparkles className="w-5 h-5 mr-2" />
+                          Alternative Templates
+                        </CardTitle>
+                      </CardHeader>
+                      <CardContent className="space-y-4">
+                        <div className="space-y-4">
+                          {[
+                            {
+                              name: 'Casual Influencer',
+                              description: 'Relaxed, friend-to-friend tone',
+                              engagement: '4.8%',
+                              template: `Just spotted ${templateModal.post.celebrityName} in this gorgeous look! 😍 The whole outfit is giving major vibes and I'm here for it!`,
+                              color: 'bg-pink-50 border-pink-200'
+                            },
+                            {
+                              name: 'Professional Curator',
+                              description: 'Expert fashion analysis',
+                              engagement: '3.9%',
+                              template: `Fashion Analysis: ${templateModal.post.celebrityName}'s impeccable styling demonstrates the power of strategic layering and color coordination.`,
+                              color: 'bg-blue-50 border-blue-200'
+                            },
+                            {
+                              name: 'Budget-Conscious',
+                              description: 'Focus on affordable alternatives',
+                              engagement: '5.2%',
+                              template: `Love ${templateModal.post.celebrityName}'s style but not the price tag? Here's how to recreate this look for less than $200!`,
+                              color: 'bg-green-50 border-green-200'
+                            },
+                            {
+                              name: 'Trending Hype',
+                              description: 'Social media optimized',
+                              engagement: '6.1%',
+                              template: `STOP SCROLLING! 🛑 ${templateModal.post.celebrityName} just dropped the outfit of the year and we need to discuss...`,
+                              color: 'bg-purple-50 border-purple-200'
+                            }
+                          ].map((variation, index) => (
+                            <div key={variation.name} className={`p-4 border rounded-lg ${variation.color}`}>
+                              <div className="flex items-center justify-between mb-2">
+                                <div>
+                                  <h5 className="font-medium text-black">{variation.name}</h5>
+                                  <p className="text-xs text-gray-600">{variation.description}</p>
+                                </div>
+                                <div className="text-right">
+                                  <p className="text-sm font-bold text-green-600">{variation.engagement}</p>
+                                  <p className="text-xs text-gray-500">avg engagement</p>
+                                </div>
+                              </div>
+                              <p className="text-xs text-gray-700 bg-white p-2 rounded border mb-3">
+                                {variation.template}
+                              </p>
+                              <Button size="sm" variant="outline" className="w-full border-black text-black text-xs">
+                                Use This Variation
+                              </Button>
+                            </div>
+                          ))}
+                        </div>
+                      </CardContent>
+                    </Card>
+
+                    <Card className="border-2 border-black">
+                      <CardHeader>
+                        <CardTitle className="text-black">Custom Template Builder</CardTitle>
+                      </CardHeader>
+                      <CardContent className="space-y-4">
+                        <div className="space-y-4">
+                          <div>
+                            <label className="block text-sm font-medium text-black mb-2">Template Name</label>
+                            <input 
+                              type="text" 
+                              placeholder="My Custom Template"
+                              className="w-full p-3 border border-gray-300 rounded-lg text-black"
+                            />
+                          </div>
+
+                          <div>
+                            <label className="block text-sm font-medium text-black mb-2">Template Structure</label>
+                            <div className="space-y-2">
+                              <div className="flex items-center space-x-2">
+                                <input type="checkbox" id="hook" className="text-black" defaultChecked />
+                                <label htmlFor="hook" className="text-sm text-black">Opening hook</label>
+                              </div>
+                              <div className="flex items-center space-x-2">
+                                <input type="checkbox" id="celebrity-mention" className="text-black" defaultChecked />
+                                <label htmlFor="celebrity-mention" className="text-sm text-black">Celebrity mention</label>
+                              </div>
+                              <div className="flex items-center space-x-2">
+                                <input type="checkbox" id="outfit-description" className="text-black" defaultChecked />
+                                <label htmlFor="outfit-description" className="text-sm text-black">Outfit description</label>
+                              </div>
+                              <div className="flex items-center space-x-2">
+                                <input type="checkbox" id="price-mention" className="text-black" />
+                                <label htmlFor="price-mention" className="text-sm text-black">Price mention</label>
+                              </div>
+                              <div className="flex items-center space-x-2">
+                                <input type="checkbox" id="call-to-action" className="text-black" defaultChecked />
+                                <label htmlFor="call-to-action" className="text-sm text-black">Call to action</label>
+                              </div>
+                              <div className="flex items-center space-x-2">
+                                <input type="checkbox" id="hashtags" className="text-black" defaultChecked />
+                                <label htmlFor="hashtags" className="text-sm text-black">Hashtags</label>
+                              </div>
+                            </div>
+                          </div>
+
+                          <div>
+                            <label className="block text-sm font-medium text-black mb-2">Custom Template</label>
+                            <textarea 
+                              rows={4}
+                              className="w-full p-3 border border-gray-300 rounded-lg text-black resize-none"
+                              placeholder="Create your custom template using variables like {celebrity_name}, {outfit_value}, {item_count}..."
+                            />
+                          </div>
+
+                          <div>
+                            <label className="block text-sm font-medium text-black mb-2">Variables Available</label>
+                            <div className="grid grid-cols-2 gap-2">
+                              {[
+                                '{celebrity_name}',
+                                '{outfit_value}',
+                                '{item_count}',
+                                '{platform}',
+                                '{occasion}',
+                                '{brand_names}'
+                              ].map((variable) => (
+                                <button
+                                  key={variable}
+                                  className="p-2 text-xs bg-gray-100 border border-gray-300 rounded text-black"
+                                >
+                                  {variable}
+                                </button>
+                              ))}
+                            </div>
+                          </div>
+
+                          <div className="pt-4 border-t border-gray-200">
+                            <div className="grid grid-cols-2 gap-3">
+                              <Button variant="outline" className="border-black text-black">
+                                <Bookmark className="w-4 h-4 mr-2" />
+                                Save Template
+                              </Button>
+                              <Button className="bg-purple-600 text-white">
+                                <Play className="w-4 h-4 mr-2" />
+                                Test Template
+                              </Button>
+                            </div>
+                          </div>
+                        </div>
+                      </CardContent>
+                    </Card>
+                  </div>
+                </TabsContent>
               </Tabs>
             </div>
           </div>
