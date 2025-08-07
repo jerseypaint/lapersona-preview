@@ -18,7 +18,8 @@ import {
   Tablet, Monitor, Ruler, Brain, Save, Scissors, RotateCw, Palette,
   MessageCircle, Percent, Gift, Coins, TrendingDown, History, 
   CheckSquare, Layers, Calculator, GraduationCap, Building2, 
-  UserCheck, FileCheck, Ticket
+  UserCheck, FileCheck, Ticket, Mail, Trophy, Medal, 
+  UserPlus
 } from "lucide-react";
 import { 
   SiInstagram, SiTiktok, SiX, SiYoutube, SiFacebook, 
@@ -120,6 +121,7 @@ export default function CelebritySocialAnalysis() {
   const [qualifyingItemsModal, setQualifyingItemsModal] = useState<SocialPost | null>(null);
   const [studentVerificationModal, setStudentVerificationModal] = useState<SocialPost | null>(null);
   const [promoApplyModal, setPromoApplyModal] = useState<SocialPost | null>(null);
+  const [referralSendModal, setReferralSendModal] = useState<SocialPost | null>(null);
   const [analysisMode, setAnalysisMode] = useState<"grid" | "detailed">("grid");
   const [isScanning, setIsScanning] = useState(false);
   const [showScanModal, setShowScanModal] = useState(false);
@@ -5648,7 +5650,11 @@ export default function CelebritySocialAnalysis() {
                                   placeholder="Friend's email"
                                   className="flex-1 p-2 border border-gray-300 rounded text-black text-sm"
                                 />
-                                <Button size="sm" className="bg-pink-600 text-white">
+                                <Button 
+                                  size="sm" 
+                                  className="bg-pink-600 text-white"
+                                  onClick={() => setReferralSendModal(cartModalPost)}
+                                >
                                   Send
                                 </Button>
                               </div>
@@ -23672,6 +23678,2103 @@ export default FashionSenseEmbed;`}
                               ))}
                             </div>
                           </div>
+                        </div>
+                      </CardContent>
+                    </Card>
+                  </div>
+                </TabsContent>
+              </Tabs>
+            </div>
+          </div>
+        </div>
+      )}
+
+      {/* Referral System Modal */}
+      {referralSendModal && (
+        <div className="fixed inset-0 bg-black bg-opacity-50 flex items-center justify-center z-50 p-4">
+          <div className="bg-white rounded-lg shadow-xl max-w-7xl w-full max-h-[90vh] overflow-hidden">
+            <div className="flex items-center justify-between p-6 border-b border-gray-200">
+              <div className="flex items-center space-x-4">
+                <Mail className="w-6 h-6 text-pink-500" />
+                <div>
+                  <h2 className="text-2xl font-bold text-black">Referral System Dashboard</h2>
+                  <p className="text-gray-600">Share fashion and earn rewards together</p>
+                </div>
+              </div>
+              <Button 
+                variant="outline" 
+                size="sm" 
+                onClick={() => setReferralSendModal(null)}
+                className="border-black text-black"
+              >
+                ✕
+              </Button>
+            </div>
+            
+            <div className="h-[75vh] overflow-y-auto">
+              <Tabs defaultValue="send-referral" className="w-full">
+                <TabsList className="grid w-full grid-cols-6 bg-gray-100 p-1 m-4">
+                  <TabsTrigger value="send-referral" className="text-black data-[state=active]:bg-white data-[state=active]:text-black">
+                    Send Referral
+                  </TabsTrigger>
+                  <TabsTrigger value="referral-rewards" className="text-black data-[state=active]:bg-white data-[state=active]:text-black">
+                    Referral Rewards
+                  </TabsTrigger>
+                  <TabsTrigger value="social-sharing" className="text-black data-[state=active]:bg-white data-[state=active]:text-black">
+                    Social Sharing
+                  </TabsTrigger>
+                  <TabsTrigger value="friend-activity" className="text-black data-[state=active]:bg-white data-[state=active]:text-black">
+                    Friend Activity
+                  </TabsTrigger>
+                  <TabsTrigger value="bonus-campaigns" className="text-black data-[state=active]:bg-white data-[state=active]:text-black">
+                    Bonus Campaigns
+                  </TabsTrigger>
+                  <TabsTrigger value="leaderboard" className="text-black data-[state=active]:bg-white data-[state=active]:text-black">
+                    Leaderboard
+                  </TabsTrigger>
+                </TabsList>
+
+                {/* Send Referral Tab */}
+                <TabsContent value="send-referral" className="p-6 space-y-6">
+                  <div className="grid grid-cols-2 gap-6">
+                    <Card className="border-2 border-black">
+                      <CardHeader>
+                        <CardTitle className="text-black flex items-center">
+                          <Mail className="w-5 h-5 mr-2" />
+                          Send Personal Invitation
+                        </CardTitle>
+                      </CardHeader>
+                      <CardContent className="space-y-4">
+                        <div className="space-y-4">
+                          <div className="p-4 bg-pink-50 border border-pink-200 rounded-lg">
+                            <h5 className="font-medium text-pink-800 mb-3">Your Referral Code</h5>
+                            <div className="text-center p-3 bg-pink-100 rounded mb-3">
+                              <p className="text-2xl font-bold text-pink-800">STYLE25-USER</p>
+                              <p className="text-sm text-pink-600">Both you and friend get $25 off</p>
+                            </div>
+                            <div className="flex space-x-2">
+                              <Button size="sm" className="flex-1 bg-pink-600 text-white">
+                                <Copy className="w-4 h-4 mr-2" />
+                                Copy Code
+                              </Button>
+                              <Button size="sm" variant="outline" className="flex-1 border-pink-500 text-pink-600">
+                                <Share2 className="w-4 h-4 mr-2" />
+                                Share Link
+                              </Button>
+                            </div>
+                          </div>
+
+                          <div className="space-y-3">
+                            <h5 className="font-medium text-black">Send Direct Invitation</h5>
+                            <div className="space-y-3">
+                              <div>
+                                <label className="block text-sm font-medium text-black mb-2">Friend's Email</label>
+                                <input 
+                                  type="email" 
+                                  placeholder="Enter your friend's email"
+                                  className="w-full p-3 border border-gray-300 rounded text-black"
+                                />
+                              </div>
+                              <div>
+                                <label className="block text-sm font-medium text-black mb-2">Personal Message (Optional)</label>
+                                <textarea 
+                                  placeholder="Add a personal note about this amazing fashion find..."
+                                  className="w-full p-3 border border-gray-300 rounded text-black h-20"
+                                />
+                              </div>
+                              <Button className="w-full bg-pink-600 text-white">
+                                <Mail className="w-4 h-4 mr-2" />
+                                Send Invitation
+                              </Button>
+                            </div>
+                          </div>
+                        </div>
+                      </CardContent>
+                    </Card>
+
+                    <Card className="border-2 border-black">
+                      <CardHeader>
+                        <CardTitle className="text-black">Batch Invitation System</CardTitle>
+                      </CardHeader>
+                      <CardContent className="space-y-4">
+                        <div className="space-y-4">
+                          <div className="p-4 bg-blue-50 border border-blue-200 rounded-lg">
+                            <h5 className="font-medium text-blue-800 mb-3">Import Contacts</h5>
+                            <div className="space-y-3">
+                              <div className="grid grid-cols-2 gap-3">
+                                <Button size="sm" variant="outline" className="border-blue-500 text-blue-600">
+                                  <Users className="w-4 h-4 mr-2" />
+                                  Gmail Contacts
+                                </Button>
+                                <Button size="sm" variant="outline" className="border-green-500 text-green-600">
+                                  <Phone className="w-4 h-4 mr-2" />
+                                  Phone Contacts
+                                </Button>
+                              </div>
+                              <div className="text-center">
+                                <Button size="sm" variant="outline" className="border-gray-500 text-gray-600">
+                                  <Upload className="w-4 h-4 mr-2" />
+                                  Upload CSV File
+                                </Button>
+                              </div>
+                            </div>
+                          </div>
+
+                          <div className="space-y-3">
+                            <h5 className="font-medium text-black">Quick Invitations</h5>
+                            <div className="space-y-2">
+                              <div className="flex items-center justify-between p-2 border border-gray-200 rounded">
+                                <div className="flex items-center space-x-2">
+                                  <input type="checkbox" className="text-pink-600" />
+                                  <span className="text-sm text-black">sarah.fashion@email.com</span>
+                                </div>
+                                <Badge className="bg-green-100 text-green-800 text-xs">Fashion Lover</Badge>
+                              </div>
+                              <div className="flex items-center justify-between p-2 border border-gray-200 rounded">
+                                <div className="flex items-center space-x-2">
+                                  <input type="checkbox" className="text-pink-600" />
+                                  <span className="text-sm text-black">emily.style@email.com</span>
+                                </div>
+                                <Badge className="bg-blue-100 text-blue-800 text-xs">Style Influencer</Badge>
+                              </div>
+                              <div className="flex items-center justify-between p-2 border border-gray-200 rounded">
+                                <div className="flex items-center space-x-2">
+                                  <input type="checkbox" className="text-pink-600" />
+                                  <span className="text-sm text-black">alex.trends@email.com</span>
+                                </div>
+                                <Badge className="bg-purple-100 text-purple-800 text-xs">Trend Setter</Badge>
+                              </div>
+                            </div>
+                            <Button size="sm" className="w-full bg-blue-600 text-white">
+                              Send to Selected (3)
+                            </Button>
+                          </div>
+
+                          <div className="p-3 bg-yellow-50 border border-yellow-200 rounded">
+                            <h5 className="font-medium text-yellow-800 mb-2">Smart Suggestions</h5>
+                            <p className="text-sm text-yellow-700 mb-2">
+                              Based on your fashion interests, we recommend inviting:
+                            </p>
+                            <ul className="text-xs text-yellow-700 space-y-1">
+                              <li>• Friends who follow fashion accounts</li>
+                              <li>• People who shop online frequently</li>
+                              <li>• Social media style enthusiasts</li>
+                            </ul>
+                          </div>
+                        </div>
+                      </CardContent>
+                    </Card>
+                  </div>
+                </TabsContent>
+
+                {/* Referral Rewards Tab */}
+                <TabsContent value="referral-rewards" className="p-6 space-y-6">
+                  <div className="grid grid-cols-2 gap-6">
+                    <Card className="border-2 border-black">
+                      <CardHeader>
+                        <CardTitle className="text-black flex items-center">
+                          <Gift className="w-5 h-5 mr-2" />
+                          Your Referral Statistics
+                        </CardTitle>
+                      </CardHeader>
+                      <CardContent className="space-y-4">
+                        <div className="space-y-4">
+                          <div className="p-4 bg-green-50 border border-green-200 rounded-lg">
+                            <h5 className="font-medium text-green-800 mb-3">Current Earnings</h5>
+                            <div className="grid grid-cols-2 gap-4">
+                              <div className="text-center">
+                                <p className="text-3xl font-bold text-green-800">$175</p>
+                                <p className="text-sm text-green-600">Total Earned</p>
+                              </div>
+                              <div className="text-center">
+                                <p className="text-3xl font-bold text-green-800">7</p>
+                                <p className="text-sm text-green-600">Friends Referred</p>
+                              </div>
+                            </div>
+                          </div>
+
+                          <div className="space-y-3">
+                            <h5 className="font-medium text-black">Reward Breakdown</h5>
+                            <div className="space-y-2">
+                              {[
+                                { type: 'Friend Registration', amount: 25, count: 7, total: 175 },
+                                { type: 'Friend First Purchase', amount: 10, count: 5, total: 50 },
+                                { type: 'Milestone Bonus', amount: 50, count: 1, total: 50 },
+                                { type: 'VIP Referral Bonus', amount: 25, count: 2, total: 50 }
+                              ].map((reward, index) => (
+                                <div key={index} className="flex items-center justify-between p-3 border border-gray-200 rounded">
+                                  <div>
+                                    <p className="font-medium text-black text-sm">{reward.type}</p>
+                                    <p className="text-xs text-gray-600">${reward.amount} each × {reward.count}</p>
+                                  </div>
+                                  <span className="font-bold text-green-600">${reward.total}</span>
+                                </div>
+                              ))}
+                            </div>
+                          </div>
+
+                          <div className="pt-3 border-t border-gray-200">
+                            <div className="flex items-center justify-between">
+                              <span className="font-medium text-black">Available to Cash Out:</span>
+                              <span className="text-xl font-bold text-green-600">$325</span>
+                            </div>
+                            <Button className="w-full mt-3 bg-green-600 text-white">
+                              <DollarSign className="w-4 h-4 mr-2" />
+                              Cash Out Rewards
+                            </Button>
+                          </div>
+                        </div>
+                      </CardContent>
+                    </Card>
+
+                    <Card className="border-2 border-black">
+                      <CardHeader>
+                        <CardTitle className="text-black">Reward Tiers & Benefits</CardTitle>
+                      </CardHeader>
+                      <CardContent className="space-y-4">
+                        <div className="space-y-4">
+                          {[
+                            {
+                              tier: 'Style Starter',
+                              referrals: '1-2',
+                              bonus: '$25',
+                              benefits: ['Basic referral rewards', 'Welcome bonus'],
+                              current: false,
+                              color: 'blue'
+                            },
+                            {
+                              tier: 'Fashion Friend',
+                              referrals: '3-9',
+                              bonus: '$35',
+                              benefits: ['Increased rewards', 'Monthly style tips', 'Priority support'],
+                              current: true,
+                              color: 'green'
+                            },
+                            {
+                              tier: 'Style Ambassador',
+                              referrals: '10-24',
+                              bonus: '$50',
+                              benefits: ['Premium rewards', 'Exclusive previews', 'VIP customer service'],
+                              current: false,
+                              color: 'purple'
+                            },
+                            {
+                              tier: 'Fashion Influencer',
+                              referrals: '25+',
+                              bonus: '$75',
+                              benefits: ['Maximum rewards', 'Brand partnerships', 'Celebrity event invites'],
+                              current: false,
+                              color: 'pink'
+                            }
+                          ].map((tier, index) => (
+                            <div key={index} className={`p-3 bg-${tier.color}-50 border border-${tier.color}-200 rounded-lg ${tier.current ? 'ring-2 ring-' + tier.color + '-400' : ''}`}>
+                              <div className="flex items-center justify-between mb-2">
+                                <div className="flex items-center space-x-2">
+                                  <Award className={`w-4 h-4 text-${tier.color}-600`} />
+                                  <h6 className={`font-medium text-${tier.color}-800`}>{tier.tier}</h6>
+                                  {tier.current && <Badge className="bg-green-100 text-green-800 text-xs">Current</Badge>}
+                                </div>
+                                <div className="text-right">
+                                  <p className={`text-sm font-bold text-${tier.color}-800`}>{tier.bonus}/referral</p>
+                                  <p className={`text-xs text-${tier.color}-600`}>{tier.referrals} friends</p>
+                                </div>
+                              </div>
+                              <ul className={`text-xs text-${tier.color}-700 space-y-1`}>
+                                {tier.benefits.map((benefit, benefitIndex) => (
+                                  <li key={benefitIndex}>• {benefit}</li>
+                                ))}
+                              </ul>
+                            </div>
+                          ))}
+
+                          <div className="p-3 bg-yellow-50 border border-yellow-200 rounded">
+                            <h5 className="font-medium text-yellow-800 mb-2">Next Tier Progress</h5>
+                            <div className="space-y-2">
+                              <div className="flex justify-between items-center">
+                                <span className="text-yellow-700 text-sm">Style Ambassador</span>
+                                <span className="text-yellow-800 font-medium">7/10 referrals</span>
+                              </div>
+                              <div className="w-full bg-yellow-200 rounded-full h-2">
+                                <div className="bg-yellow-600 h-2 rounded-full" style={{ width: '70%' }}></div>
+                              </div>
+                              <p className="text-xs text-yellow-700">3 more friends needed for $50/referral tier</p>
+                            </div>
+                          </div>
+                        </div>
+                      </CardContent>
+                    </Card>
+                  </div>
+                </TabsContent>
+
+                {/* Social Sharing Tab */}
+                <TabsContent value="social-sharing" className="p-6 space-y-6">
+                  <div className="grid grid-cols-2 gap-6">
+                    <Card className="border-2 border-black">
+                      <CardHeader>
+                        <CardTitle className="text-black flex items-center">
+                          <Share2 className="w-5 h-5 mr-2" />
+                          Social Media Sharing
+                        </CardTitle>
+                      </CardHeader>
+                      <CardContent className="space-y-4">
+                        <div className="space-y-4">
+                          <div className="p-4 bg-purple-50 border border-purple-200 rounded-lg">
+                            <h5 className="font-medium text-purple-800 mb-3">Share This Look</h5>
+                            <div className="aspect-video bg-gray-100 rounded mb-3 overflow-hidden">
+                              <img 
+                                src={referralSendModal.imageUrl}
+                                alt={`${referralSendModal.celebrityName}'s fashion look`}
+                                className="w-full h-full object-cover"
+                              />
+                            </div>
+                            <p className="text-sm text-purple-700 mb-3">
+                              "Just found this amazing {referralSendModal.celebrityName} look! Get $25 off with my referral code STYLE25-USER"
+                            </p>
+                            <div className="grid grid-cols-2 gap-3">
+                              <Button size="sm" className="bg-blue-600 text-white">
+                                <Share2 className="w-4 h-4 mr-2" />
+                                Facebook
+                              </Button>
+                              <Button size="sm" className="bg-pink-600 text-white">
+                                <Share2 className="w-4 h-4 mr-2" />
+                                Instagram
+                              </Button>
+                              <Button size="sm" className="bg-black text-white">
+                                <Share2 className="w-4 h-4 mr-2" />
+                                TikTok
+                              </Button>
+                              <Button size="sm" className="bg-blue-500 text-white">
+                                <Share2 className="w-4 h-4 mr-2" />
+                                Twitter
+                              </Button>
+                            </div>
+                          </div>
+
+                          <div className="space-y-3">
+                            <h5 className="font-medium text-black">Custom Share Messages</h5>
+                            <div className="space-y-2">
+                              {[
+                                "Get the celebrity look for less! Use my code for $25 off",
+                                "Found the perfect outfit inspired by {celebrity}. Join me!",
+                                "Fashion lovers unite! $25 discount waiting for you",
+                                "Style meets savings - check out this amazing platform"
+                              ].map((message, index) => (
+                                <div key={index} className="p-2 border border-gray-200 rounded">
+                                  <p className="text-sm text-black mb-2">{message.replace('{celebrity}', referralSendModal.celebrityName)}</p>
+                                  <div className="flex space-x-2">
+                                    <Button size="sm" variant="outline" className="border-gray-300 text-gray-700 text-xs">
+                                      <Copy className="w-3 h-3 mr-1" />
+                                      Copy
+                                    </Button>
+                                    <Button size="sm" variant="outline" className="border-gray-300 text-gray-700 text-xs">
+                                      <Share2 className="w-3 h-3 mr-1" />
+                                      Share
+                                    </Button>
+                                  </div>
+                                </div>
+                              ))}
+                            </div>
+                          </div>
+                        </div>
+                      </CardContent>
+                    </Card>
+
+                    <Card className="border-2 border-black">
+                      <CardHeader>
+                        <CardTitle className="text-black">Viral Campaigns</CardTitle>
+                      </CardHeader>
+                      <CardContent className="space-y-4">
+                        <div className="space-y-4">
+                          <div className="p-4 bg-orange-50 border border-orange-200 rounded-lg">
+                            <h5 className="font-medium text-orange-800 mb-3">Create Shareable Content</h5>
+                            <div className="space-y-3">
+                              <div className="p-3 bg-white border border-orange-200 rounded">
+                                <div className="flex items-center justify-between mb-2">
+                                  <span className="font-medium text-orange-800">Style Story Generator</span>
+                                  <Badge className="bg-orange-100 text-orange-800 text-xs">New</Badge>
+                                </div>
+                                <p className="text-sm text-orange-700 mb-2">
+                                  AI-powered posts about your fashion journey
+                                </p>
+                                <Button size="sm" className="w-full bg-orange-600 text-white">
+                                  <Wand2 className="w-4 h-4 mr-2" />
+                                  Generate Story
+                                </Button>
+                              </div>
+
+                              <div className="p-3 bg-white border border-orange-200 rounded">
+                                <div className="flex items-center justify-between mb-2">
+                                  <span className="font-medium text-orange-800">Outfit Collage Maker</span>
+                                  <Badge className="bg-orange-100 text-orange-800 text-xs">Popular</Badge>
+                                </div>
+                                <p className="text-sm text-orange-700 mb-2">
+                                  Create before/after style transformations
+                                </p>
+                                <Button size="sm" className="w-full bg-orange-600 text-white">
+                                  <Image className="w-4 h-4 mr-2" />
+                                  Create Collage
+                                </Button>
+                              </div>
+
+                              <div className="p-3 bg-white border border-orange-200 rounded">
+                                <div className="flex items-center justify-between mb-2">
+                                  <span className="font-medium text-orange-800">Fashion Challenge</span>
+                                  <Badge className="bg-red-100 text-red-800 text-xs">Trending</Badge>
+                                </div>
+                                <p className="text-sm text-orange-700 mb-2">
+                                  Start or join viral fashion challenges
+                                </p>
+                                <Button size="sm" className="w-full bg-orange-600 text-white">
+                                  <TrendingUp className="w-4 h-4 mr-2" />
+                                  Join Challenge
+                                </Button>
+                              </div>
+                            </div>
+                          </div>
+
+                          <div className="p-3 bg-green-50 border border-green-200 rounded">
+                            <h5 className="font-medium text-green-800 mb-2">Sharing Performance</h5>
+                            <div className="space-y-2 text-sm">
+                              <div className="flex justify-between">
+                                <span className="text-green-700">This Week:</span>
+                                <span className="text-green-800 font-medium">23 shares</span>
+                              </div>
+                              <div className="flex justify-between">
+                                <span className="text-green-700">New Sign-ups:</span>
+                                <span className="text-green-800 font-medium">3 friends</span>
+                              </div>
+                              <div className="flex justify-between">
+                                <span className="text-green-700">Engagement Rate:</span>
+                                <span className="text-green-800 font-medium">12.4%</span>
+                              </div>
+                            </div>
+                          </div>
+
+                          <div className="space-y-2">
+                            <h5 className="font-medium text-black">Best Performing Posts</h5>
+                            <div className="space-y-1">
+                              {[
+                                { platform: 'Instagram', likes: 147, shares: 23, signups: 2 },
+                                { platform: 'TikTok', likes: 89, shares: 15, signups: 1 },
+                                { platform: 'Facebook', likes: 56, shares: 8, signups: 0 }
+                              ].map((post, index) => (
+                                <div key={index} className="flex items-center justify-between p-2 border border-gray-200 rounded text-sm">
+                                  <span className="font-medium text-black">{post.platform}</span>
+                                  <div className="flex space-x-3 text-xs text-gray-600">
+                                    <span>{post.likes} likes</span>
+                                    <span>{post.shares} shares</span>
+                                    <span className="text-green-600 font-medium">{post.signups} signups</span>
+                                  </div>
+                                </div>
+                              ))}
+                            </div>
+                          </div>
+                        </div>
+                      </CardContent>
+                    </Card>
+                  </div>
+                </TabsContent>
+
+                {/* Friend Activity Tab */}
+                <TabsContent value="friend-activity" className="p-6 space-y-6">
+                  <div className="grid grid-cols-2 gap-6">
+                    <Card className="border-2 border-black">
+                      <CardHeader>
+                        <CardTitle className="text-black flex items-center">
+                          <Users className="w-5 h-5 mr-2" />
+                          Your Referral Network
+                        </CardTitle>
+                      </CardHeader>
+                      <CardContent className="space-y-4">
+                        <div className="space-y-4">
+                          {[
+                            {
+                              name: 'Sarah M.',
+                              email: 'sarah.f@email.com',
+                              joined: '2024-03-10',
+                              status: 'Active',
+                              purchases: 3,
+                              spent: 487,
+                              earned: 25
+                            },
+                            {
+                              name: 'Emily R.',
+                              email: 'emily.style@email.com',
+                              joined: '2024-03-08',
+                              status: 'Active',
+                              purchases: 5,
+                              spent: 892,
+                              earned: 35
+                            },
+                            {
+                              name: 'Alex T.',
+                              email: 'alex.trends@email.com',
+                              joined: '2024-03-05',
+                              status: 'VIP',
+                              purchases: 8,
+                              spent: 1247,
+                              earned: 50
+                            },
+                            {
+                              name: 'Jessica L.',
+                              email: 'jess.fashion@email.com',
+                              joined: '2024-03-01',
+                              status: 'Pending',
+                              purchases: 0,
+                              spent: 0,
+                              earned: 0
+                            }
+                          ].map((friend, index) => (
+                            <div key={index} className="p-4 border border-gray-200 rounded-lg">
+                              <div className="flex items-center justify-between mb-3">
+                                <div className="flex items-center space-x-3">
+                                  <div className="w-10 h-10 bg-pink-100 rounded-full flex items-center justify-center">
+                                    <User className="w-5 h-5 text-pink-600" />
+                                  </div>
+                                  <div>
+                                    <p className="font-medium text-black">{friend.name}</p>
+                                    <p className="text-xs text-gray-600">{friend.email}</p>
+                                  </div>
+                                </div>
+                                <Badge className={`text-xs ${
+                                  friend.status === 'Active' ? 'bg-green-100 text-green-800' :
+                                  friend.status === 'VIP' ? 'bg-purple-100 text-purple-800' :
+                                  'bg-yellow-100 text-yellow-800'
+                                }`}>
+                                  {friend.status}
+                                </Badge>
+                              </div>
+                              
+                              <div className="grid grid-cols-3 gap-4 text-center text-sm">
+                                <div>
+                                  <p className="text-gray-600">Purchases</p>
+                                  <p className="font-bold text-black">{friend.purchases}</p>
+                                </div>
+                                <div>
+                                  <p className="text-gray-600">Total Spent</p>
+                                  <p className="font-bold text-black">${friend.spent}</p>
+                                </div>
+                                <div>
+                                  <p className="text-gray-600">You Earned</p>
+                                  <p className="font-bold text-green-600">${friend.earned}</p>
+                                </div>
+                              </div>
+                              
+                              <div className="flex items-center justify-between mt-3 pt-3 border-t border-gray-200">
+                                <span className="text-xs text-gray-600">Joined: {friend.joined}</span>
+                                <Button size="sm" variant="outline" className="border-gray-300 text-gray-700 text-xs">
+                                  <MessageCircle className="w-3 h-3 mr-1" />
+                                  Message
+                                </Button>
+                              </div>
+                            </div>
+                          ))}
+
+                          <div className="pt-3 border-t border-gray-200 text-center">
+                            <p className="text-sm text-gray-600 mb-2">Total Network Value</p>
+                            <p className="text-2xl font-bold text-black">$2,626</p>
+                            <p className="text-sm text-green-600">You've earned $110 from these friends</p>
+                          </div>
+                        </div>
+                      </CardContent>
+                    </Card>
+
+                    <Card className="border-2 border-black">
+                      <CardHeader>
+                        <CardTitle className="text-black">Recent Activity</CardTitle>
+                      </CardHeader>
+                      <CardContent className="space-y-4">
+                        <div className="space-y-4">
+                          <div className="max-h-96 overflow-y-auto space-y-3">
+                            {[
+                              {
+                                type: 'purchase',
+                                friend: 'Sarah M.',
+                                action: 'made a purchase',
+                                amount: 145,
+                                earned: 10,
+                                time: '2 hours ago',
+                                icon: <ShoppingBag className="w-4 h-4 text-green-600" />
+                              },
+                              {
+                                type: 'signup',
+                                friend: 'Mike Chen',
+                                action: 'signed up',
+                                amount: 0,
+                                earned: 25,
+                                time: '1 day ago',
+                                icon: <UserPlus className="w-4 h-4 text-blue-600" />
+                              },
+                              {
+                                type: 'purchase',
+                                friend: 'Emily R.',
+                                action: 'bought celebrity look',
+                                amount: 287,
+                                earned: 15,
+                                time: '2 days ago',
+                                icon: <ShoppingBag className="w-4 h-4 text-green-600" />
+                              },
+                              {
+                                type: 'milestone',
+                                friend: 'Alex T.',
+                                action: 'reached VIP status',
+                                amount: 0,
+                                earned: 50,
+                                time: '3 days ago',
+                                icon: <Award className="w-4 h-4 text-purple-600" />
+                              },
+                              {
+                                type: 'share',
+                                friend: 'Jessica L.',
+                                action: 'shared on Instagram',
+                                amount: 0,
+                                earned: 0,
+                                time: '4 days ago',
+                                icon: <Share2 className="w-4 h-4 text-pink-600" />
+                              }
+                            ].map((activity, index) => (
+                              <div key={index} className="flex items-center space-x-3 p-3 border border-gray-200 rounded">
+                                <div className="flex-shrink-0">
+                                  {activity.icon}
+                                </div>
+                                <div className="flex-1">
+                                  <p className="text-sm font-medium text-black">
+                                    {activity.friend} {activity.action}
+                                  </p>
+                                  <div className="flex items-center justify-between">
+                                    <span className="text-xs text-gray-600">{activity.time}</span>
+                                    {activity.earned > 0 && (
+                                      <span className="text-xs font-medium text-green-600">+${activity.earned}</span>
+                                    )}
+                                  </div>
+                                </div>
+                              </div>
+                            ))}
+                          </div>
+
+                          <div className="p-3 bg-blue-50 border border-blue-200 rounded">
+                            <h5 className="font-medium text-blue-800 mb-2">Activity Insights</h5>
+                            <div className="space-y-2 text-sm">
+                              <div className="flex justify-between">
+                                <span className="text-blue-700">Most Active Friend:</span>
+                                <span className="text-blue-800 font-medium">Emily R.</span>
+                              </div>
+                              <div className="flex justify-between">
+                                <span className="text-blue-700">Avg. Friend Spending:</span>
+                                <span className="text-blue-800 font-medium">$656</span>
+                              </div>
+                              <div className="flex justify-between">
+                                <span className="text-blue-700">Conversion Rate:</span>
+                                <span className="text-blue-800 font-medium">87.5%</span>
+                              </div>
+                            </div>
+                          </div>
+
+                          <div className="p-3 bg-yellow-50 border border-yellow-200 rounded">
+                            <h5 className="font-medium text-yellow-800 mb-2">Engagement Opportunities</h5>
+                            <ul className="text-sm text-yellow-700 space-y-1">
+                              <li>• Jessica hasn't made her first purchase yet</li>
+                              <li>• Sarah might be interested in new arrivals</li>
+                              <li>• Alex is close to Fashion Influencer tier</li>
+                            </ul>
+                            <Button size="sm" className="w-full mt-2 bg-yellow-600 text-white">
+                              <Target className="w-4 h-4 mr-2" />
+                              Send Personalized Messages
+                            </Button>
+                          </div>
+                        </div>
+                      </CardContent>
+                    </Card>
+                  </div>
+                </TabsContent>
+
+                {/* Bonus Campaigns Tab */}
+                <TabsContent value="bonus-campaigns" className="p-6 space-y-6">
+                  <div className="grid grid-cols-2 gap-6">
+                    <Card className="border-2 border-black">
+                      <CardHeader>
+                        <CardTitle className="text-black flex items-center">
+                          <Zap className="w-5 h-5 mr-2" />
+                          Active Bonus Campaigns
+                        </CardTitle>
+                      </CardHeader>
+                      <CardContent className="space-y-4">
+                        <div className="space-y-4">
+                          {[
+                            {
+                              title: 'Spring Fashion Frenzy',
+                              description: 'Refer 3 friends during March and get $100 bonus',
+                              progress: 2,
+                              target: 3,
+                              reward: 100,
+                              expires: '7 days',
+                              color: 'green'
+                            },
+                            {
+                              title: 'Celebrity Style Challenge',
+                              description: 'Friends who buy celebrity looks earn you double rewards',
+                              progress: 5,
+                              target: 10,
+                              reward: 150,
+                              expires: '14 days',
+                              color: 'purple'
+                            },
+                            {
+                              title: 'Social Media Superstar',
+                              description: 'Get 50 shares on social media for exclusive bonus',
+                              progress: 23,
+                              target: 50,
+                              reward: 75,
+                              expires: '21 days',
+                              color: 'pink'
+                            }
+                          ].map((campaign, index) => (
+                            <div key={index} className={`p-4 bg-${campaign.color}-50 border border-${campaign.color}-200 rounded-lg`}>
+                              <div className="flex items-center justify-between mb-3">
+                                <h5 className={`font-medium text-${campaign.color}-800`}>{campaign.title}</h5>
+                                <Badge className={`bg-${campaign.color}-100 text-${campaign.color}-800 text-xs`}>
+                                  ${campaign.reward} bonus
+                                </Badge>
+                              </div>
+                              
+                              <p className={`text-sm text-${campaign.color}-700 mb-3`}>{campaign.description}</p>
+                              
+                              <div className="space-y-2">
+                                <div className="flex justify-between items-center">
+                                  <span className={`text-${campaign.color}-700 text-sm`}>Progress:</span>
+                                  <span className={`text-${campaign.color}-800 font-medium`}>
+                                    {campaign.progress}/{campaign.target}
+                                  </span>
+                                </div>
+                                <div className={`w-full bg-${campaign.color}-200 rounded-full h-2`}>
+                                  <div 
+                                    className={`bg-${campaign.color}-600 h-2 rounded-full`} 
+                                    style={{ width: `${(campaign.progress / campaign.target) * 100}%` }}
+                                  ></div>
+                                </div>
+                                <div className="flex justify-between items-center">
+                                  <span className={`text-xs text-${campaign.color}-600`}>
+                                    Expires in {campaign.expires}
+                                  </span>
+                                  <Button size="sm" className={`bg-${campaign.color}-600 text-white text-xs`}>
+                                    Boost Campaign
+                                  </Button>
+                                </div>
+                              </div>
+                            </div>
+                          ))}
+
+                          <div className="p-3 bg-orange-50 border border-orange-200 rounded">
+                            <h5 className="font-medium text-orange-800 mb-2">Upcoming Campaigns</h5>
+                            <div className="space-y-2">
+                              <div className="flex items-center justify-between text-sm">
+                                <span className="text-orange-700">Easter Fashion Hunt</span>
+                                <span className="text-orange-800 font-medium">March 25</span>
+                              </div>
+                              <div className="flex items-center justify-between text-sm">
+                                <span className="text-orange-700">Summer Style Preview</span>
+                                <span className="text-orange-800 font-medium">April 1</span>
+                              </div>
+                            </div>
+                          </div>
+                        </div>
+                      </CardContent>
+                    </Card>
+
+                    <Card className="border-2 border-black">
+                      <CardHeader>
+                        <CardTitle className="text-black">Campaign Performance</CardTitle>
+                      </CardHeader>
+                      <CardContent className="space-y-4">
+                        <div className="space-y-4">
+                          <div className="p-4 bg-blue-50 border border-blue-200 rounded-lg">
+                            <h5 className="font-medium text-blue-800 mb-3">Campaign Analytics</h5>
+                            <div className="grid grid-cols-2 gap-4">
+                              <div className="text-center">
+                                <p className="text-2xl font-bold text-blue-800">12</p>
+                                <p className="text-sm text-blue-600">Campaigns Completed</p>
+                              </div>
+                              <div className="text-center">
+                                <p className="text-2xl font-bold text-blue-800">$450</p>
+                                <p className="text-sm text-blue-600">Bonus Earnings</p>
+                              </div>
+                            </div>
+                          </div>
+
+                          <div className="space-y-3">
+                            <h5 className="font-medium text-black">Recent Campaign Results</h5>
+                            <div className="space-y-2">
+                              {[
+                                {
+                                  name: 'Valentine Style Week',
+                                  completed: '2024-02-20',
+                                  earned: 150,
+                                  status: 'Completed'
+                                },
+                                {
+                                  name: 'Winter Fashion Finale',
+                                  completed: '2024-02-10',
+                                  earned: 100,
+                                  status: 'Completed'
+                                },
+                                {
+                                  name: 'New Year New Style',
+                                  completed: '2024-01-15',
+                                  earned: 200,
+                                  status: 'Completed'
+                                }
+                              ].map((result, index) => (
+                                <div key={index} className="flex items-center justify-between p-2 border border-gray-200 rounded">
+                                  <div>
+                                    <p className="font-medium text-black text-sm">{result.name}</p>
+                                    <p className="text-xs text-gray-600">{result.completed}</p>
+                                  </div>
+                                  <div className="text-right">
+                                    <p className="font-bold text-green-600">${result.earned}</p>
+                                    <Badge className="bg-green-100 text-green-800 text-xs">
+                                      {result.status}
+                                    </Badge>
+                                  </div>
+                                </div>
+                              ))}
+                            </div>
+                          </div>
+
+                          <div className="p-3 bg-purple-50 border border-purple-200 rounded">
+                            <h5 className="font-medium text-purple-800 mb-2">Personal Campaign Ideas</h5>
+                            <p className="text-sm text-purple-700 mb-3">
+                              Create your own referral challenges and earn extra rewards
+                            </p>
+                            <div className="space-y-2">
+                              <Button size="sm" className="w-full bg-purple-600 text-white">
+                                <Plus className="w-4 h-4 mr-2" />
+                                Create Custom Challenge
+                              </Button>
+                              <Button size="sm" variant="outline" className="w-full border-purple-500 text-purple-600">
+                                <TrendingUp className="w-4 h-4 mr-2" />
+                                View Challenge Templates
+                              </Button>
+                            </div>
+                          </div>
+
+                          <div className="p-3 bg-yellow-50 border border-yellow-200 rounded">
+                            <h5 className="font-medium text-yellow-800 mb-2">Success Tips</h5>
+                            <ul className="text-sm text-yellow-700 space-y-1">
+                              <li>• Share campaigns on social media for maximum reach</li>
+                              <li>• Message friends personally about time-sensitive bonuses</li>
+                              <li>• Focus on campaigns that match your network's interests</li>
+                              <li>• Track progress daily to stay on target</li>
+                            </ul>
+                          </div>
+                        </div>
+                      </CardContent>
+                    </Card>
+                  </div>
+                </TabsContent>
+
+                {/* Leaderboard Tab */}
+                <TabsContent value="leaderboard" className="p-6 space-y-6">
+                  <div className="grid grid-cols-2 gap-6">
+                    <Card className="border-2 border-black">
+                      <CardHeader>
+                        <CardTitle className="text-black flex items-center">
+                          <Trophy className="w-5 h-5 mr-2" />
+                          Global Referral Champions
+                        </CardTitle>
+                      </CardHeader>
+                      <CardContent className="space-y-4">
+                        <div className="space-y-4">
+                          <div className="p-4 bg-gradient-to-r from-yellow-50 to-orange-50 border border-yellow-200 rounded-lg">
+                            <h5 className="font-medium text-yellow-800 mb-3">Your Ranking</h5>
+                            <div className="flex items-center justify-between">
+                              <div className="flex items-center space-x-3">
+                                <div className="w-12 h-12 bg-yellow-100 rounded-full flex items-center justify-center">
+                                  <span className="text-lg font-bold text-yellow-800">#47</span>
+                                </div>
+                                <div>
+                                  <p className="font-medium text-yellow-800">You</p>
+                                  <p className="text-sm text-yellow-700">7 referrals • $175 earned</p>
+                                </div>
+                              </div>
+                              <Badge className="bg-yellow-100 text-yellow-800">
+                                Fashion Friend
+                              </Badge>
+                            </div>
+                          </div>
+
+                          <div className="space-y-3">
+                            <h5 className="font-medium text-black">Top 10 Champions</h5>
+                            <div className="space-y-2">
+                              {[
+                                { rank: 1, name: 'StyleMaven2024', referrals: 127, earned: 3175, tier: 'Fashion Influencer', avatar: '👑' },
+                                { rank: 2, name: 'TrendSetter_Pro', referrals: 98, earned: 2450, tier: 'Style Ambassador', avatar: '🌟' },
+                                { rank: 3, name: 'FashionGuru_NY', referrals: 89, earned: 2225, tier: 'Style Ambassador', avatar: '💎' },
+                                { rank: 4, name: 'StyleInfluencer', referrals: 76, earned: 1900, tier: 'Style Ambassador', avatar: '✨' },
+                                { rank: 5, name: 'CelebStyleHunter', referrals: 68, earned: 1700, tier: 'Style Ambassador', avatar: '🎯' },
+                                { rank: 6, name: 'FashionNetworker', referrals: 61, earned: 1525, tier: 'Style Ambassador', avatar: '🔥' },
+                                { rank: 7, name: 'StyleShareQueen', referrals: 55, earned: 1375, tier: 'Style Ambassador', avatar: '💫' },
+                                { rank: 8, name: 'TrendSpotter_LA', referrals: 49, earned: 1225, tier: 'Style Ambassador', avatar: '🌊' },
+                                { rank: 9, name: 'FashionConnector', referrals: 43, earned: 1075, tier: 'Style Ambassador', avatar: '⚡' },
+                                { rank: 10, name: 'StyleCommunity', referrals: 38, earned: 950, tier: 'Style Ambassador', avatar: '🚀' }
+                              ].map((leader, index) => (
+                                <div key={index} className={`flex items-center justify-between p-3 border rounded-lg ${
+                                  leader.rank <= 3 ? 'border-yellow-300 bg-yellow-50' : 'border-gray-200'
+                                }`}>
+                                  <div className="flex items-center space-x-3">
+                                    <div className={`w-8 h-8 rounded-full flex items-center justify-center ${
+                                      leader.rank === 1 ? 'bg-yellow-100' :
+                                      leader.rank === 2 ? 'bg-gray-100' :
+                                      leader.rank === 3 ? 'bg-orange-100' : 'bg-blue-100'
+                                    }`}>
+                                      <span className="text-sm">{leader.avatar}</span>
+                                    </div>
+                                    <div>
+                                      <div className="flex items-center space-x-2">
+                                        <span className={`text-sm font-bold ${
+                                          leader.rank <= 3 ? 'text-yellow-800' : 'text-black'
+                                        }`}>
+                                          #{leader.rank}
+                                        </span>
+                                        <span className="text-sm font-medium text-black">{leader.name}</span>
+                                      </div>
+                                      <p className="text-xs text-gray-600">
+                                        {leader.referrals} referrals • ${leader.earned.toLocaleString()}
+                                      </p>
+                                    </div>
+                                  </div>
+                                  <Badge className={`text-xs ${
+                                    leader.tier === 'Fashion Influencer' ? 'bg-purple-100 text-purple-800' :
+                                    'bg-blue-100 text-blue-800'
+                                  }`}>
+                                    {leader.tier === 'Fashion Influencer' ? 'Influencer' : 'Ambassador'}
+                                  </Badge>
+                                </div>
+                              ))}
+                            </div>
+                          </div>
+
+                          <div className="p-3 bg-green-50 border border-green-200 rounded">
+                            <h5 className="font-medium text-green-800 mb-2">Climb the Rankings</h5>
+                            <p className="text-sm text-green-700 mb-2">
+                              You need 13 more referrals to reach #30
+                            </p>
+                            <div className="w-full bg-green-200 rounded-full h-2">
+                              <div className="bg-green-600 h-2 rounded-full" style={{ width: '35%' }}></div>
+                            </div>
+                          </div>
+                        </div>
+                      </CardContent>
+                    </Card>
+
+                    <Card className="border-2 border-black">
+                      <CardHeader>
+                        <CardTitle className="text-black">Leaderboard Rewards</CardTitle>
+                      </CardHeader>
+                      <CardContent className="space-y-4">
+                        <div className="space-y-4">
+                          <div className="p-4 bg-purple-50 border border-purple-200 rounded-lg">
+                            <h5 className="font-medium text-purple-800 mb-3">Monthly Prizes</h5>
+                            <div className="space-y-3">
+                              <div className="flex items-center justify-between p-2 border border-purple-200 rounded bg-white">
+                                <div className="flex items-center space-x-2">
+                                  <Trophy className="w-4 h-4 text-yellow-500" />
+                                  <span className="text-sm font-medium text-purple-800">1st Place</span>
+                                </div>
+                                <span className="text-sm font-bold text-purple-800">$500 + VIP Status</span>
+                              </div>
+                              <div className="flex items-center justify-between p-2 border border-purple-200 rounded bg-white">
+                                <div className="flex items-center space-x-2">
+                                  <Award className="w-4 h-4 text-gray-500" />
+                                  <span className="text-sm font-medium text-purple-800">2nd Place</span>
+                                </div>
+                                <span className="text-sm font-bold text-purple-800">$300 + Premium Access</span>
+                              </div>
+                              <div className="flex items-center justify-between p-2 border border-purple-200 rounded bg-white">
+                                <div className="flex items-center space-x-2">
+                                  <Medal className="w-4 h-4 text-orange-500" />
+                                  <span className="text-sm font-medium text-purple-800">3rd Place</span>
+                                </div>
+                                <span className="text-sm font-bold text-purple-800">$200 + Style Credits</span>
+                              </div>
+                              <div className="flex items-center justify-between p-2 border border-purple-200 rounded bg-white">
+                                <div className="flex items-center space-x-2">
+                                  <Star className="w-4 h-4 text-blue-500" />
+                                  <span className="text-sm font-medium text-purple-800">Top 10</span>
+                                </div>
+                                <span className="text-sm font-bold text-purple-800">$100 Bonus</span>
+                              </div>
+                            </div>
+                          </div>
+
+                          <div className="space-y-3">
+                            <h5 className="font-medium text-black">Achievement Badges</h5>
+                            <div className="grid grid-cols-2 gap-3">
+                              {[
+                                { name: 'First Referral', icon: '🎯', earned: true },
+                                { name: 'Social Sharer', icon: '📱', earned: true },
+                                { name: 'Network Builder', icon: '🌐', earned: true },
+                                { name: 'Style Ambassador', icon: '👗', earned: false },
+                                { name: 'Viral Sensation', icon: '🔥', earned: false },
+                                { name: 'Fashion Influencer', icon: '✨', earned: false }
+                              ].map((badge, index) => (
+                                <div key={index} className={`p-2 border rounded text-center ${
+                                  badge.earned ? 'border-green-300 bg-green-50' : 'border-gray-200 bg-gray-50'
+                                }`}>
+                                  <div className="text-lg mb-1">{badge.icon}</div>
+                                  <p className={`text-xs font-medium ${
+                                    badge.earned ? 'text-green-800' : 'text-gray-600'
+                                  }`}>
+                                    {badge.name}
+                                  </p>
+                                </div>
+                              ))}
+                            </div>
+                          </div>
+
+                          <div className="p-3 bg-blue-50 border border-blue-200 rounded">
+                            <h5 className="font-medium text-blue-800 mb-2">Competition Stats</h5>
+                            <div className="space-y-2 text-sm">
+                              <div className="flex justify-between">
+                                <span className="text-blue-700">This Month Rank:</span>
+                                <span className="text-blue-800 font-medium">#47 of 1,247</span>
+                              </div>
+                              <div className="flex justify-between">
+                                <span className="text-blue-700">Points to Next Tier:</span>
+                                <span className="text-blue-800 font-medium">75 points</span>
+                              </div>
+                              <div className="flex justify-between">
+                                <span className="text-blue-700">Best Month:</span>
+                                <span className="text-blue-800 font-medium">#23 (February)</span>
+                              </div>
+                            </div>
+                          </div>
+
+                          <div className="p-3 bg-orange-50 border border-orange-200 rounded">
+                            <h5 className="font-medium text-orange-800 mb-2">Special Competitions</h5>
+                            <div className="space-y-2">
+                              <div className="flex items-center justify-between text-sm">
+                                <span className="text-orange-700">Spring Fashion Race</span>
+                                <Badge className="bg-orange-100 text-orange-800 text-xs">Active</Badge>
+                              </div>
+                              <div className="flex items-center justify-between text-sm">
+                                <span className="text-orange-700">Celebrity Look Challenge</span>
+                                <Badge className="bg-gray-100 text-gray-800 text-xs">Starting Soon</Badge>
+                              </div>
+                            </div>
+                          </div>
+
+                          <div className="pt-3 border-t border-gray-200">
+                            <Button className="w-full bg-purple-600 text-white">
+                              <Target className="w-4 h-4 mr-2" />
+                              View Full Leaderboard
+                            </Button>
+                          </div>
+                        </div>
+                      </CardContent>
+                    </Card>
+                  </div>
+                </TabsContent>
+              </Tabs>
+            </div>
+          </div>
+        </div>
+      )}
+
+      {/* Referral Send Modal */}
+      {referralSendModal && (
+        <div className="fixed inset-0 bg-black bg-opacity-50 flex items-center justify-center z-50 p-4">
+          <div className="bg-white rounded-lg shadow-xl max-w-7xl w-full max-h-[90vh] overflow-hidden">
+            <div className="flex items-center justify-between p-6 border-b border-gray-200">
+              <div className="flex items-center space-x-4">
+                <Share2 className="w-6 h-6 text-pink-500" />
+                <div>
+                  <h2 className="text-2xl font-bold text-black">Referral Invitation Center</h2>
+                  <p className="text-gray-600">Share the style and earn rewards together</p>
+                </div>
+              </div>
+              <Button 
+                variant="outline" 
+                size="sm" 
+                onClick={() => setReferralSendModal(null)}
+                className="border-black text-black"
+              >
+                ✕
+              </Button>
+            </div>
+            
+            <div className="h-[75vh] overflow-y-auto">
+              <Tabs defaultValue="send-invitation" className="w-full">
+                <TabsList className="grid w-full grid-cols-6 bg-gray-100 p-1 m-4">
+                  <TabsTrigger value="send-invitation" className="text-black data-[state=active]:bg-white data-[state=active]:text-black">
+                    Send Invitation
+                  </TabsTrigger>
+                  <TabsTrigger value="invitation-templates" className="text-black data-[state=active]:bg-white data-[state=active]:text-black">
+                    Invitation Templates
+                  </TabsTrigger>
+                  <TabsTrigger value="referral-tracking" className="text-black data-[state=active]:bg-white data-[state=active]:text-black">
+                    Referral Tracking
+                  </TabsTrigger>
+                  <TabsTrigger value="rewards-calculator" className="text-black data-[state=active]:bg-white data-[state=active]:text-black">
+                    Rewards Calculator
+                  </TabsTrigger>
+                  <TabsTrigger value="social-sharing" className="text-black data-[state=active]:bg-white data-[state=active]:text-black">
+                    Social Sharing
+                  </TabsTrigger>
+                  <TabsTrigger value="analytics-insights" className="text-black data-[state=active]:bg-white data-[state=active]:text-black">
+                    Analytics & Insights
+                  </TabsTrigger>
+                </TabsList>
+
+                {/* Send Invitation Tab */}
+                <TabsContent value="send-invitation" className="p-6 space-y-6">
+                  <div className="grid grid-cols-2 gap-6">
+                    <Card className="border-2 border-black">
+                      <CardHeader>
+                        <CardTitle className="text-black flex items-center">
+                          <MessageCircle className="w-5 h-5 mr-2" />
+                          Send Personal Invitation
+                        </CardTitle>
+                      </CardHeader>
+                      <CardContent className="space-y-4">
+                        <div className="space-y-4">
+                          <div className="p-4 bg-pink-50 border border-pink-200 rounded-lg">
+                            <h5 className="font-medium text-pink-800 mb-3">Invite Your Friends</h5>
+                            <div className="space-y-3">
+                              <div className="space-y-2">
+                                <label className="text-sm font-medium text-pink-700">Friend's Email</label>
+                                <input 
+                                  type="email" 
+                                  placeholder="Enter friend's email address"
+                                  className="w-full p-3 border border-pink-300 rounded text-black"
+                                />
+                              </div>
+                              
+                              <div className="space-y-2">
+                                <label className="text-sm font-medium text-pink-700">Personal Message</label>
+                                <textarea 
+                                  placeholder="Add a personal note (optional)"
+                                  rows={3}
+                                  className="w-full p-3 border border-pink-300 rounded text-black resize-none"
+                                ></textarea>
+                              </div>
+
+                              <div className="space-y-2">
+                                <label className="text-sm font-medium text-pink-700">Referral Code</label>
+                                <div className="flex space-x-2">
+                                  <input 
+                                    type="text" 
+                                    value="FRIEND25"
+                                    readOnly
+                                    className="flex-1 p-3 border border-pink-300 rounded text-black bg-pink-50 font-mono"
+                                  />
+                                  <Button size="sm" variant="outline" className="border-pink-500 text-pink-600">
+                                    <Copy className="w-4 h-4" />
+                                  </Button>
+                                </div>
+                              </div>
+
+                              <Button className="w-full bg-pink-600 text-white">
+                                <Send className="w-4 h-4 mr-2" />
+                                Send Invitation
+                              </Button>
+                            </div>
+                          </div>
+
+                          <div className="space-y-3">
+                            <h5 className="font-medium text-black">Quick Send Options</h5>
+                            <div className="grid grid-cols-2 gap-3">
+                              <Button variant="outline" className="border-blue-500 text-blue-600 justify-start">
+                                <MessageCircle className="w-4 h-4 mr-2" />
+                                Text Message
+                              </Button>
+                              <Button variant="outline" className="border-green-500 text-green-600 justify-start">
+                                <MessageCircle className="w-4 h-4 mr-2" />
+                                WhatsApp
+                              </Button>
+                              <Button variant="outline" className="border-purple-500 text-purple-600 justify-start">
+                                <Share2 className="w-4 h-4 mr-2" />
+                                Instagram DM
+                              </Button>
+                              <Button variant="outline" className="border-red-500 text-red-600 justify-start">
+                                <Share2 className="w-4 h-4 mr-2" />
+                                Snapchat
+                              </Button>
+                            </div>
+                          </div>
+                        </div>
+                      </CardContent>
+                    </Card>
+
+                    <Card className="border-2 border-black">
+                      <CardHeader>
+                        <CardTitle className="text-black">Invitation Preview</CardTitle>
+                      </CardHeader>
+                      <CardContent className="space-y-4">
+                        <div className="space-y-4">
+                          <div className="p-4 bg-gray-50 border border-gray-200 rounded-lg">
+                            <h5 className="font-medium text-black mb-3">Email Preview</h5>
+                            <div className="bg-white border border-gray-300 rounded p-4 text-sm">
+                              <div className="text-center mb-4">
+                                <div className="w-12 h-12 bg-pink-100 rounded-full flex items-center justify-center mx-auto mb-2">
+                                  <Heart className="w-6 h-6 text-pink-600" />
+                                </div>
+                                <h3 className="font-bold text-lg text-black">You're Invited to LAPERSONA!</h3>
+                              </div>
+                              
+                              <p className="text-gray-700 mb-3">
+                                Hi there! Your friend invited you to join LAPERSONA, the ultimate fashion discovery platform where you can shop celebrity looks instantly.
+                              </p>
+                              
+                              <div className="p-3 bg-pink-50 border border-pink-200 rounded mb-3">
+                                <p className="font-medium text-pink-800">Special Offer Just for You!</p>
+                                <p className="text-pink-700 text-sm">Use code <strong>FRIEND25</strong> and get $25 off your first order</p>
+                              </div>
+                              
+                              <p className="text-gray-700 mb-3">
+                                Plus, your friend will also get $25 when you make your first purchase. It's a win-win!
+                              </p>
+                              
+                              <div className="text-center">
+                                <Button className="bg-pink-600 text-white">
+                                  Join LAPERSONA
+                                </Button>
+                              </div>
+                            </div>
+                          </div>
+
+                          <div className="p-3 bg-blue-50 border border-blue-200 rounded">
+                            <h5 className="font-medium text-blue-800 mb-2">Delivery Stats</h5>
+                            <div className="space-y-1 text-sm">
+                              <div className="flex justify-between">
+                                <span className="text-blue-700">Average Open Rate:</span>
+                                <span className="text-blue-800 font-medium">87%</span>
+                              </div>
+                              <div className="flex justify-between">
+                                <span className="text-blue-700">Click-through Rate:</span>
+                                <span className="text-blue-800 font-medium">34%</span>
+                              </div>
+                              <div className="flex justify-between">
+                                <span className="text-blue-700">Conversion Rate:</span>
+                                <span className="text-blue-800 font-medium">12%</span>
+                              </div>
+                            </div>
+                          </div>
+
+                          <div className="p-3 bg-green-50 border border-green-200 rounded">
+                            <h5 className="font-medium text-green-800 mb-2">Referral Benefits</h5>
+                            <ul className="text-sm text-green-700 space-y-1">
+                              <li>• Friend gets $25 off first order</li>
+                              <li>• You get $25 when they purchase</li>
+                              <li>• Both earn Style Points</li>
+                              <li>• Access to exclusive member events</li>
+                              <li>• Priority customer support</li>
+                            </ul>
+                          </div>
+                        </div>
+                      </CardContent>
+                    </Card>
+                  </div>
+                </TabsContent>
+
+                {/* Invitation Templates Tab */}
+                <TabsContent value="invitation-templates" className="p-6 space-y-6">
+                  <div className="grid grid-cols-2 gap-6">
+                    <Card className="border-2 border-black">
+                      <CardHeader>
+                        <CardTitle className="text-black flex items-center">
+                          <FileText className="w-5 h-5 mr-2" />
+                          Message Templates
+                        </CardTitle>
+                      </CardHeader>
+                      <CardContent className="space-y-4">
+                        <div className="space-y-4">
+                          {[
+                            {
+                              name: 'Fashion Enthusiast',
+                              category: 'Casual',
+                              message: `Hey! 👋 I found this amazing app called LAPERSONA where you can shop celebrity outfits instantly! Use my code FRIEND25 for $25 off your first order. You'll love it!`,
+                              engagement: '94%'
+                            },
+                            {
+                              name: 'Style Curator',
+                              category: 'Professional',
+                              message: `I wanted to share LAPERSONA with you - it's a fashion discovery platform that uses AI to identify celebrity outfits so you can shop their exact looks. Use code FRIEND25 for $25 off!`,
+                              engagement: '87%'
+                            },
+                            {
+                              name: 'BFF Mode',
+                              category: 'Personal',
+                              message: `OMG you NEED to check out LAPERSONA! It's like having a personal stylist who knows exactly what celebrities are wearing. Use my code FRIEND25 and we both get $25! 💕`,
+                              engagement: '91%'
+                            },
+                            {
+                              name: 'Deal Hunter',
+                              category: 'Savings',
+                              message: `Found an amazing deal for you! LAPERSONA lets you shop celebrity looks + use my code FRIEND25 for $25 off. We both save money and look amazing! 🛍️`,
+                              engagement: '89%'
+                            }
+                          ].map((template, index) => (
+                            <div key={index} className="p-4 border border-gray-200 rounded-lg">
+                              <div className="flex items-center justify-between mb-2">
+                                <div className="flex items-center space-x-2">
+                                  <h5 className="font-medium text-black">{template.name}</h5>
+                                  <Badge className="bg-purple-100 text-purple-800 text-xs">
+                                    {template.category}
+                                  </Badge>
+                                </div>
+                                <Badge className="bg-green-100 text-green-800 text-xs">
+                                  {template.engagement} success
+                                </Badge>
+                              </div>
+                              <p className="text-sm text-gray-700 mb-3 line-clamp-3">{template.message}</p>
+                              <div className="flex space-x-2">
+                                <Button size="sm" variant="outline" className="border-gray-300 text-gray-700 flex-1">
+                                  <Eye className="w-3 h-3 mr-1" />
+                                  Preview
+                                </Button>
+                                <Button size="sm" className="bg-purple-600 text-white flex-1">
+                                  <Copy className="w-3 h-3 mr-1" />
+                                  Use Template
+                                </Button>
+                              </div>
+                            </div>
+                          ))}
+                        </div>
+                      </CardContent>
+                    </Card>
+
+                    <Card className="border-2 border-black">
+                      <CardHeader>
+                        <CardTitle className="text-black">Template Customization</CardTitle>
+                      </CardHeader>
+                      <CardContent className="space-y-4">
+                        <div className="space-y-4">
+                          <div className="p-4 bg-orange-50 border border-orange-200 rounded-lg">
+                            <h5 className="font-medium text-orange-800 mb-3">Create Custom Template</h5>
+                            <div className="space-y-3">
+                              <div className="space-y-2">
+                                <label className="text-sm font-medium text-orange-700">Template Name</label>
+                                <input 
+                                  type="text" 
+                                  placeholder="My Custom Template"
+                                  className="w-full p-2 border border-orange-300 rounded text-black"
+                                />
+                              </div>
+                              
+                              <div className="space-y-2">
+                                <label className="text-sm font-medium text-orange-700">Category</label>
+                                <select className="w-full p-2 border border-orange-300 rounded text-black">
+                                  <option>Casual</option>
+                                  <option>Professional</option>
+                                  <option>Personal</option>
+                                  <option>Savings</option>
+                                  <option>Trending</option>
+                                </select>
+                              </div>
+                              
+                              <div className="space-y-2">
+                                <label className="text-sm font-medium text-orange-700">Message Template</label>
+                                <textarea 
+                                  placeholder="Write your custom invitation message..."
+                                  rows={4}
+                                  className="w-full p-2 border border-orange-300 rounded text-black resize-none"
+                                ></textarea>
+                              </div>
+                              
+                              <Button size="sm" className="w-full bg-orange-600 text-white">
+                                <Plus className="w-4 h-4 mr-2" />
+                                Save Template
+                              </Button>
+                            </div>
+                          </div>
+
+                          <div className="space-y-3">
+                            <h5 className="font-medium text-black">Template Variables</h5>
+                            <div className="space-y-2">
+                              {[
+                                { variable: '{FRIEND_NAME}', description: 'Recipient\'s name' },
+                                { variable: '{YOUR_NAME}', description: 'Your name' },
+                                { variable: '{REFERRAL_CODE}', description: 'Your referral code' },
+                                { variable: '{REWARD_AMOUNT}', description: 'Reward amount ($25)' },
+                                { variable: '{CELEBRITY_LOOK}', description: 'Featured celebrity look' }
+                              ].map((item, index) => (
+                                <div key={index} className="flex items-center justify-between p-2 border border-gray-200 rounded">
+                                  <div>
+                                    <code className="text-sm font-mono bg-gray-100 px-2 py-1 rounded text-purple-600">
+                                      {item.variable}
+                                    </code>
+                                  </div>
+                                  <span className="text-sm text-gray-600">{item.description}</span>
+                                </div>
+                              ))}
+                            </div>
+                          </div>
+
+                          <div className="p-3 bg-blue-50 border border-blue-200 rounded">
+                            <h5 className="font-medium text-blue-800 mb-2">Template Tips</h5>
+                            <ul className="text-sm text-blue-700 space-y-1">
+                              <li>• Keep messages personal and authentic</li>
+                              <li>• Mention specific benefits clearly</li>
+                              <li>• Use emojis sparingly for engagement</li>
+                              <li>• Test different templates to see what works</li>
+                              <li>• Update templates based on performance</li>
+                            </ul>
+                          </div>
+                        </div>
+                      </CardContent>
+                    </Card>
+                  </div>
+                </TabsContent>
+
+                {/* Referral Tracking Tab */}
+                <TabsContent value="referral-tracking" className="p-6 space-y-6">
+                  <div className="grid grid-cols-2 gap-6">
+                    <Card className="border-2 border-black">
+                      <CardHeader>
+                        <CardTitle className="text-black flex items-center">
+                          <BarChart className="w-5 h-5 mr-2" />
+                          Referral Performance
+                        </CardTitle>
+                      </CardHeader>
+                      <CardContent className="space-y-4">
+                        <div className="space-y-4">
+                          <div className="p-4 bg-green-50 border border-green-200 rounded-lg">
+                            <h5 className="font-medium text-green-800 mb-3">Overall Stats</h5>
+                            <div className="grid grid-cols-2 gap-4">
+                              <div className="text-center">
+                                <p className="text-2xl font-bold text-green-800">7</p>
+                                <p className="text-sm text-green-700">Friends Referred</p>
+                              </div>
+                              <div className="text-center">
+                                <p className="text-2xl font-bold text-green-800">5</p>
+                                <p className="text-sm text-green-700">Successful Signups</p>
+                              </div>
+                              <div className="text-center">
+                                <p className="text-2xl font-bold text-green-800">$175</p>
+                                <p className="text-sm text-green-700">Total Earned</p>
+                              </div>
+                              <div className="text-center">
+                                <p className="text-2xl font-bold text-green-800">71%</p>
+                                <p className="text-sm text-green-700">Conversion Rate</p>
+                              </div>
+                            </div>
+                          </div>
+
+                          <div className="space-y-3">
+                            <h5 className="font-medium text-black">Recent Referrals</h5>
+                            <div className="space-y-3">
+                              {[
+                                {
+                                  email: 'sarah.j@email.com',
+                                  date: '2024-03-10',
+                                  status: 'Active',
+                                  reward: '$25',
+                                  statusColor: 'green'
+                                },
+                                {
+                                  email: 'mike.chen@email.com',
+                                  date: '2024-03-08',
+                                  status: 'Pending',
+                                  reward: 'Pending',
+                                  statusColor: 'yellow'
+                                },
+                                {
+                                  email: 'alex.rivera@email.com',
+                                  date: '2024-03-05',
+                                  status: 'Active',
+                                  reward: '$25',
+                                  statusColor: 'green'
+                                },
+                                {
+                                  email: 'emma.davis@email.com',
+                                  date: '2024-03-02',
+                                  status: 'Expired',
+                                  reward: '$0',
+                                  statusColor: 'red'
+                                }
+                              ].map((referral, index) => (
+                                <div key={index} className="p-3 border border-gray-200 rounded">
+                                  <div className="flex items-center justify-between">
+                                    <div>
+                                      <p className="font-medium text-black">{referral.email}</p>
+                                      <p className="text-xs text-gray-600">Sent: {referral.date}</p>
+                                    </div>
+                                    <div className="text-right">
+                                      <Badge className={`bg-${referral.statusColor}-100 text-${referral.statusColor}-800 text-xs mb-1`}>
+                                        {referral.status}
+                                      </Badge>
+                                      <p className="text-sm font-medium text-black">{referral.reward}</p>
+                                    </div>
+                                  </div>
+                                </div>
+                              ))}
+                            </div>
+                          </div>
+                        </div>
+                      </CardContent>
+                    </Card>
+
+                    <Card className="border-2 border-black">
+                      <CardHeader>
+                        <CardTitle className="text-black">Earnings Timeline</CardTitle>
+                      </CardHeader>
+                      <CardContent className="space-y-4">
+                        <div className="space-y-4">
+                          <div className="p-4 bg-purple-50 border border-purple-200 rounded-lg">
+                            <h5 className="font-medium text-purple-800 mb-3">Monthly Breakdown</h5>
+                            <div className="space-y-3">
+                              {[
+                                { month: 'March 2024', referrals: 3, earnings: '$75', growth: '+50%' },
+                                { month: 'February 2024', referrals: 2, earnings: '$50', growth: '+25%' },
+                                { month: 'January 2024', referrals: 2, earnings: '$50', growth: 'New' }
+                              ].map((month, index) => (
+                                <div key={index} className="flex items-center justify-between p-2 border border-purple-200 rounded">
+                                  <div>
+                                    <p className="font-medium text-purple-800">{month.month}</p>
+                                    <p className="text-sm text-purple-700">{month.referrals} successful referrals</p>
+                                  </div>
+                                  <div className="text-right">
+                                    <p className="font-bold text-purple-800">{month.earnings}</p>
+                                    <Badge className="bg-green-100 text-green-800 text-xs">
+                                      {month.growth}
+                                    </Badge>
+                                  </div>
+                                </div>
+                              ))}
+                            </div>
+                          </div>
+
+                          <div className="p-3 bg-orange-50 border border-orange-200 rounded">
+                            <h5 className="font-medium text-orange-800 mb-2">Pending Rewards</h5>
+                            <div className="space-y-2">
+                              <div className="flex items-center justify-between text-sm">
+                                <span className="text-orange-700">mike.chen@email.com:</span>
+                                <span className="text-orange-800 font-medium">$25 (waiting for first purchase)</span>
+                              </div>
+                              <div className="w-full bg-orange-200 rounded-full h-2">
+                                <div className="bg-orange-600 h-2 rounded-full" style={{ width: '60%' }}></div>
+                              </div>
+                              <p className="text-xs text-orange-600">Account created, 7 days left to make first purchase</p>
+                            </div>
+                          </div>
+
+                          <div className="space-y-3">
+                            <h5 className="font-medium text-black">Referral Milestones</h5>
+                            <div className="space-y-2">
+                              {[
+                                { milestone: '5 Referrals', reward: 'Bonus $10', achieved: true },
+                                { milestone: '10 Referrals', reward: 'VIP Status', achieved: false },
+                                { milestone: '25 Referrals', reward: '$100 Bonus', achieved: false },
+                                { milestone: '50 Referrals', reward: 'Exclusive Events', achieved: false }
+                              ].map((milestone, index) => (
+                                <div key={index} className={`p-2 border rounded ${
+                                  milestone.achieved ? 'border-green-200 bg-green-50' : 'border-gray-200'
+                                }`}>
+                                  <div className="flex items-center justify-between">
+                                    <span className={`text-sm font-medium ${
+                                      milestone.achieved ? 'text-green-800' : 'text-black'
+                                    }`}>
+                                      {milestone.milestone}
+                                    </span>
+                                    <div className="flex items-center space-x-2">
+                                      <span className={`text-xs ${
+                                        milestone.achieved ? 'text-green-700' : 'text-gray-600'
+                                      }`}>
+                                        {milestone.reward}
+                                      </span>
+                                      {milestone.achieved && <CheckCircle className="w-4 h-4 text-green-600" />}
+                                    </div>
+                                  </div>
+                                </div>
+                              ))}
+                            </div>
+                          </div>
+                        </div>
+                      </CardContent>
+                    </Card>
+                  </div>
+                </TabsContent>
+
+                {/* Rewards Calculator Tab */}
+                <TabsContent value="rewards-calculator" className="p-6 space-y-6">
+                  <div className="grid grid-cols-2 gap-6">
+                    <Card className="border-2 border-black">
+                      <CardHeader>
+                        <CardTitle className="text-black flex items-center">
+                          <Calculator className="w-5 h-5 mr-2" />
+                          Earnings Calculator
+                        </CardTitle>
+                      </CardHeader>
+                      <CardContent className="space-y-4">
+                        <div className="space-y-4">
+                          <div className="p-4 bg-blue-50 border border-blue-200 rounded-lg">
+                            <h5 className="font-medium text-blue-800 mb-3">Calculate Your Potential</h5>
+                            <div className="space-y-3">
+                              <div className="space-y-2">
+                                <label className="text-sm font-medium text-blue-700">Number of Friends to Invite</label>
+                                <input 
+                                  type="number" 
+                                  defaultValue="10"
+                                  min="1"
+                                  max="100"
+                                  className="w-full p-2 border border-blue-300 rounded text-black"
+                                />
+                              </div>
+                              
+                              <div className="space-y-2">
+                                <label className="text-sm font-medium text-blue-700">Expected Conversion Rate</label>
+                                <select className="w-full p-2 border border-blue-300 rounded text-black">
+                                  <option>Conservative (50%)</option>
+                                  <option>Average (70%)</option>
+                                  <option>Optimistic (90%)</option>
+                                </select>
+                              </div>
+                              
+                              <div className="pt-3 border-t border-blue-300">
+                                <div className="space-y-2">
+                                  <div className="flex justify-between">
+                                    <span className="text-blue-700">Friends Invited:</span>
+                                    <span className="text-blue-800 font-medium">10</span>
+                                  </div>
+                                  <div className="flex justify-between">
+                                    <span className="text-blue-700">Expected Signups:</span>
+                                    <span className="text-blue-800 font-medium">7 (70%)</span>
+                                  </div>
+                                  <div className="flex justify-between">
+                                    <span className="text-blue-700">Base Rewards:</span>
+                                    <span className="text-blue-800 font-medium">$175</span>
+                                  </div>
+                                  <div className="flex justify-between">
+                                    <span className="text-blue-700">Bonus Rewards:</span>
+                                    <span className="text-blue-800 font-medium">$10</span>
+                                  </div>
+                                  <div className="flex justify-between text-lg font-bold border-t border-blue-400 pt-2">
+                                    <span className="text-blue-800">Total Earnings:</span>
+                                    <span className="text-blue-800">$185</span>
+                                  </div>
+                                </div>
+                              </div>
+                            </div>
+                          </div>
+
+                          <div className="space-y-3">
+                            <h5 className="font-medium text-black">Reward Breakdown</h5>
+                            <div className="space-y-2">
+                              {[
+                                { type: 'Referral Bonus', amount: '$25', description: 'Per successful referral' },
+                                { type: 'Milestone Bonus', amount: '$10', description: 'At 5 referrals' },
+                                { type: 'VIP Bonus', amount: '$50', description: 'At 10 referrals' },
+                                { type: 'Loyalty Bonus', amount: '5%', description: 'Of friend\'s purchases' }
+                              ].map((reward, index) => (
+                                <div key={index} className="flex items-center justify-between p-2 border border-gray-200 rounded">
+                                  <div>
+                                    <p className="font-medium text-black text-sm">{reward.type}</p>
+                                    <p className="text-xs text-gray-600">{reward.description}</p>
+                                  </div>
+                                  <span className="font-bold text-green-600">{reward.amount}</span>
+                                </div>
+                              ))}
+                            </div>
+                          </div>
+                        </div>
+                      </CardContent>
+                    </Card>
+
+                    <Card className="border-2 border-black">
+                      <CardHeader>
+                        <CardTitle className="text-black">Optimization Tips</CardTitle>
+                      </CardHeader>
+                      <CardContent className="space-y-4">
+                        <div className="space-y-4">
+                          <div className="p-4 bg-yellow-50 border border-yellow-200 rounded-lg">
+                            <h5 className="font-medium text-yellow-800 mb-3">Maximize Your Success</h5>
+                            <div className="space-y-3">
+                              {[
+                                {
+                                  tip: 'Target Fashion Enthusiasts',
+                                  impact: '+25% conversion',
+                                  icon: <Target className="w-4 h-4 text-yellow-600" />
+                                },
+                                {
+                                  tip: 'Share Celebrity Looks They Love',
+                                  impact: '+30% engagement',
+                                  icon: <Heart className="w-4 h-4 text-yellow-600" />
+                                },
+                                {
+                                  tip: 'Time Invites with Sales',
+                                  impact: '+40% signup rate',
+                                  icon: <Clock className="w-4 h-4 text-yellow-600" />
+                                },
+                                {
+                                  tip: 'Follow Up Within 3 Days',
+                                  impact: '+20% completion',
+                                  icon: <RefreshCw className="w-4 h-4 text-yellow-600" />
+                                }
+                              ].map((tip, index) => (
+                                <div key={index} className="flex items-center space-x-3 p-2 bg-white border border-yellow-200 rounded">
+                                  {tip.icon}
+                                  <div className="flex-1">
+                                    <p className="text-sm font-medium text-yellow-800">{tip.tip}</p>
+                                    <p className="text-xs text-yellow-600">{tip.impact}</p>
+                                  </div>
+                                </div>
+                              ))}
+                            </div>
+                          </div>
+
+                          <div className="p-3 bg-green-50 border border-green-200 rounded">
+                            <h5 className="font-medium text-green-800 mb-2">Success Stories</h5>
+                            <div className="space-y-2">
+                              <div className="text-sm">
+                                <p className="text-green-700 font-medium">"I earned $500 in my first month!"</p>
+                                <p className="text-green-600 text-xs">- Sarah M., Fashion Blogger</p>
+                              </div>
+                              <div className="text-sm">
+                                <p className="text-green-700 font-medium">"My friends love the platform, easy referrals!"</p>
+                                <p className="text-green-600 text-xs">- Mike C., Style Influencer</p>
+                              </div>
+                            </div>
+                          </div>
+
+                          <div className="space-y-3">
+                            <h5 className="font-medium text-black">Referral Goals</h5>
+                            <div className="space-y-2">
+                              <div className="p-2 border border-gray-200 rounded">
+                                <div className="flex justify-between items-center mb-1">
+                                  <span className="text-sm font-medium text-black">Weekly Goal</span>
+                                  <span className="text-sm text-green-600">2/3</span>
+                                </div>
+                                <div className="w-full bg-gray-200 rounded-full h-2">
+                                  <div className="bg-green-600 h-2 rounded-full" style={{ width: '67%' }}></div>
+                                </div>
+                              </div>
+                              <div className="p-2 border border-gray-200 rounded">
+                                <div className="flex justify-between items-center mb-1">
+                                  <span className="text-sm font-medium text-black">Monthly Goal</span>
+                                  <span className="text-sm text-blue-600">7/10</span>
+                                </div>
+                                <div className="w-full bg-gray-200 rounded-full h-2">
+                                  <div className="bg-blue-600 h-2 rounded-full" style={{ width: '70%' }}></div>
+                                </div>
+                              </div>
+                            </div>
+                          </div>
+
+                          <Button className="w-full bg-purple-600 text-white">
+                            <TrendingUp className="w-4 h-4 mr-2" />
+                            Set Personal Goals
+                          </Button>
+                        </div>
+                      </CardContent>
+                    </Card>
+                  </div>
+                </TabsContent>
+
+                {/* Social Sharing Tab */}
+                <TabsContent value="social-sharing" className="p-6 space-y-6">
+                  <div className="grid grid-cols-2 gap-6">
+                    <Card className="border-2 border-black">
+                      <CardHeader>
+                        <CardTitle className="text-black flex items-center">
+                          <Share2 className="w-5 h-5 mr-2" />
+                          Social Media Campaigns
+                        </CardTitle>
+                      </CardHeader>
+                      <CardContent className="space-y-4">
+                        <div className="space-y-4">
+                          <div className="p-4 bg-gradient-to-r from-pink-50 to-purple-50 border border-pink-200 rounded-lg">
+                            <h5 className="font-medium text-pink-800 mb-3">Instagram Story Template</h5>
+                            <div className="aspect-[9/16] bg-gradient-to-b from-pink-100 to-purple-100 rounded-lg p-4 flex flex-col justify-between text-center">
+                              <div>
+                                <h3 className="font-bold text-lg text-pink-800">LAPERSONA</h3>
+                                <p className="text-sm text-pink-700">Shop Celebrity Looks Instantly</p>
+                              </div>
+                              <div className="bg-white/80 rounded-lg p-3">
+                                <p className="font-bold text-pink-800">Use My Code:</p>
+                                <p className="text-xl font-mono text-pink-600">FRIEND25</p>
+                                <p className="text-xs text-pink-700">$25 OFF First Order</p>
+                              </div>
+                              <div className="flex justify-center space-x-4">
+                                <Button size="sm" className="bg-pink-600 text-white">
+                                  <Download className="w-3 h-3 mr-1" />
+                                  Download
+                                </Button>
+                                <Button size="sm" variant="outline" className="border-pink-500 text-pink-600">
+                                  <Share2 className="w-3 h-3 mr-1" />
+                                  Share
+                                </Button>
+                              </div>
+                            </div>
+                          </div>
+
+                          <div className="space-y-3">
+                            <h5 className="font-medium text-black">Platform Templates</h5>
+                            <div className="grid grid-cols-2 gap-3">
+                              {[
+                                { platform: 'Instagram', color: 'pink', posts: '12 templates' },
+                                { platform: 'TikTok', color: 'red', posts: '8 templates' },
+                                { platform: 'Twitter', color: 'blue', posts: '15 templates' },
+                                { platform: 'Snapchat', color: 'yellow', posts: '6 templates' }
+                              ].map((platform, index) => (
+                                <div key={index} className={`p-3 bg-${platform.color}-50 border border-${platform.color}-200 rounded`}>
+                                  <h6 className={`font-medium text-${platform.color}-800`}>{platform.platform}</h6>
+                                  <p className={`text-xs text-${platform.color}-700`}>{platform.posts}</p>
+                                  <Button size="sm" className={`mt-2 w-full bg-${platform.color}-600 text-white text-xs`}>
+                                    View Templates
+                                  </Button>
+                                </div>
+                              ))}
+                            </div>
+                          </div>
+                        </div>
+                      </CardContent>
+                    </Card>
+
+                    <Card className="border-2 border-black">
+                      <CardHeader>
+                        <CardTitle className="text-black">Content Calendar</CardTitle>
+                      </CardHeader>
+                      <CardContent className="space-y-4">
+                        <div className="space-y-4">
+                          <div className="p-4 bg-orange-50 border border-orange-200 rounded-lg">
+                            <h5 className="font-medium text-orange-800 mb-3">Suggested Posting Schedule</h5>
+                            <div className="space-y-3">
+                              {[
+                                {
+                                  day: 'Monday',
+                                  content: 'Celebrity Look Feature',
+                                  platform: 'Instagram',
+                                  time: '12:00 PM',
+                                  engagement: 'High'
+                                },
+                                {
+                                  day: 'Wednesday',
+                                  content: 'Referral Code Share',
+                                  platform: 'Stories',
+                                  time: '6:00 PM',
+                                  engagement: 'Medium'
+                                },
+                                {
+                                  day: 'Friday',
+                                  content: 'Weekend Style Inspo',
+                                  platform: 'TikTok',
+                                  time: '3:00 PM',
+                                  engagement: 'High'
+                                },
+                                {
+                                  day: 'Sunday',
+                                  content: 'Week Recap + Code',
+                                  platform: 'Twitter',
+                                  time: '7:00 PM',
+                                  engagement: 'Medium'
+                                }
+                              ].map((post, index) => (
+                                <div key={index} className="flex items-center justify-between p-2 bg-white border border-orange-200 rounded">
+                                  <div>
+                                    <p className="font-medium text-orange-800 text-sm">{post.day}</p>
+                                    <p className="text-xs text-orange-700">{post.content}</p>
+                                  </div>
+                                  <div className="text-right">
+                                    <Badge className="bg-orange-100 text-orange-800 text-xs mb-1">
+                                      {post.platform}
+                                    </Badge>
+                                    <p className="text-xs text-orange-600">{post.time}</p>
+                                  </div>
+                                </div>
+                              ))}
+                            </div>
+                          </div>
+
+                          <div className="p-3 bg-purple-50 border border-purple-200 rounded">
+                            <h5 className="font-medium text-purple-800 mb-2">Viral Content Ideas</h5>
+                            <ul className="text-sm text-purple-700 space-y-1">
+                              <li>• "Get the look" transformation videos</li>
+                              <li>• Celebrity style comparisons</li>
+                              <li>• Before/after outfit recreations</li>
+                              <li>• Budget vs luxury comparisons</li>
+                              <li>• Fashion challenge with friends</li>
+                            </ul>
+                          </div>
+
+                          <div className="space-y-2">
+                            <h5 className="font-medium text-black">Performance Tracking</h5>
+                            <div className="space-y-1">
+                              <div className="flex justify-between text-sm">
+                                <span className="text-gray-600">Avg. Engagement Rate:</span>
+                                <span className="text-green-600 font-medium">8.4%</span>
+                              </div>
+                              <div className="flex justify-between text-sm">
+                                <span className="text-gray-600">Best Performing Platform:</span>
+                                <span className="text-blue-600 font-medium">Instagram Stories</span>
+                              </div>
+                              <div className="flex justify-between text-sm">
+                                <span className="text-gray-600">Referrals from Social:</span>
+                                <span className="text-purple-600 font-medium">43%</span>
+                              </div>
+                            </div>
+                          </div>
+
+                          <Button variant="outline" className="w-full border-purple-500 text-purple-600">
+                            <Calendar className="w-4 h-4 mr-2" />
+                            Schedule Posts
+                          </Button>
+                        </div>
+                      </CardContent>
+                    </Card>
+                  </div>
+                </TabsContent>
+
+                {/* Analytics & Insights Tab */}
+                <TabsContent value="analytics-insights" className="p-6 space-y-6">
+                  <div className="grid grid-cols-2 gap-6">
+                    <Card className="border-2 border-black">
+                      <CardHeader>
+                        <CardTitle className="text-black flex items-center">
+                          <TrendingUp className="w-5 h-5 mr-2" />
+                          Performance Analytics
+                        </CardTitle>
+                      </CardHeader>
+                      <CardContent className="space-y-4">
+                        <div className="space-y-4">
+                          <div className="p-4 bg-blue-50 border border-blue-200 rounded-lg">
+                            <h5 className="font-medium text-blue-800 mb-3">Referral Funnel Analysis</h5>
+                            <div className="space-y-3">
+                              {[
+                                { stage: 'Invitations Sent', count: 15, percentage: 100, color: 'blue' },
+                                { stage: 'Emails Opened', count: 12, percentage: 80, color: 'green' },
+                                { stage: 'Links Clicked', count: 9, percentage: 60, color: 'yellow' },
+                                { stage: 'Accounts Created', count: 7, percentage: 47, color: 'orange' },
+                                { stage: 'First Purchase', count: 5, percentage: 33, color: 'purple' }
+                              ].map((stage, index) => (
+                                <div key={index} className="space-y-1">
+                                  <div className="flex justify-between items-center">
+                                    <span className="text-sm font-medium text-black">{stage.stage}</span>
+                                    <span className="text-sm text-gray-600">{stage.count} ({stage.percentage}%)</span>
+                                  </div>
+                                  <div className="w-full bg-gray-200 rounded-full h-2">
+                                    <div 
+                                      className={`bg-${stage.color}-600 h-2 rounded-full`}
+                                      style={{ width: `${stage.percentage}%` }}
+                                    ></div>
+                                  </div>
+                                </div>
+                              ))}
+                            </div>
+                          </div>
+
+                          <div className="space-y-3">
+                            <h5 className="font-medium text-black">Channel Performance</h5>
+                            <div className="space-y-2">
+                              {[
+                                { channel: 'Email', referrals: 5, rate: '71%', color: 'blue' },
+                                { channel: 'WhatsApp', referrals: 3, rate: '85%', color: 'green' },
+                                { channel: 'Instagram DM', referrals: 2, rate: '67%', color: 'pink' },
+                                { channel: 'Text Message', referrals: 2, rate: '50%', color: 'purple' }
+                              ].map((channel, index) => (
+                                <div key={index} className="flex items-center justify-between p-2 border border-gray-200 rounded">
+                                  <div className="flex items-center space-x-2">
+                                    <div className={`w-3 h-3 bg-${channel.color}-500 rounded-full`}></div>
+                                    <span className="text-sm font-medium text-black">{channel.channel}</span>
+                                  </div>
+                                  <div className="text-right">
+                                    <p className="text-sm font-bold text-black">{channel.referrals}</p>
+                                    <p className="text-xs text-gray-600">{channel.rate} success</p>
+                                  </div>
+                                </div>
+                              ))}
+                            </div>
+                          </div>
+                        </div>
+                      </CardContent>
+                    </Card>
+
+                    <Card className="border-2 border-black">
+                      <CardHeader>
+                        <CardTitle className="text-black">Insights & Recommendations</CardTitle>
+                      </CardHeader>
+                      <CardContent className="space-y-4">
+                        <div className="space-y-4">
+                          <div className="p-4 bg-green-50 border border-green-200 rounded-lg">
+                            <h5 className="font-medium text-green-800 mb-3">Key Insights</h5>
+                            <div className="space-y-2">
+                              {[
+                                {
+                                  insight: 'WhatsApp has highest conversion rate',
+                                  action: 'Focus on personal messaging',
+                                  icon: <MessageCircle className="w-4 h-4 text-green-600" />
+                                },
+                                {
+                                  insight: 'Friday invites perform 40% better',
+                                  action: 'Time your invitations strategically',
+                                  icon: <Clock className="w-4 h-4 text-green-600" />
+                                },
+                                {
+                                  insight: 'Fashion enthusiasts convert faster',
+                                  action: 'Target style-conscious friends',
+                                  icon: <Target className="w-4 h-4 text-green-600" />
+                                }
+                              ].map((item, index) => (
+                                <div key={index} className="flex items-start space-x-3 p-2 bg-white border border-green-200 rounded">
+                                  {item.icon}
+                                  <div>
+                                    <p className="text-sm font-medium text-green-800">{item.insight}</p>
+                                    <p className="text-xs text-green-700">{item.action}</p>
+                                  </div>
+                                </div>
+                              ))}
+                            </div>
+                          </div>
+
+                          <div className="p-3 bg-yellow-50 border border-yellow-200 rounded">
+                            <h5 className="font-medium text-yellow-800 mb-2">Optimization Opportunities</h5>
+                            <div className="space-y-2">
+                              <div className="flex items-center justify-between text-sm">
+                                <span className="text-yellow-700">Improve email open rate:</span>
+                                <span className="text-yellow-800 font-medium">+15% potential</span>
+                              </div>
+                              <div className="flex items-center justify-between text-sm">
+                                <span className="text-yellow-700">Follow up on pending invites:</span>
+                                <span className="text-yellow-800 font-medium">+2 conversions</span>
+                              </div>
+                              <div className="flex items-center justify-between text-sm">
+                                <span className="text-yellow-700">Seasonal targeting:</span>
+                                <span className="text-yellow-800 font-medium">+25% success</span>
+                              </div>
+                            </div>
+                          </div>
+
+                          <div className="space-y-3">
+                            <h5 className="font-medium text-black">Benchmarks</h5>
+                            <div className="space-y-2">
+                              <div className="p-2 border border-gray-200 rounded">
+                                <div className="flex justify-between items-center">
+                                  <span className="text-sm text-black">Your Performance</span>
+                                  <Badge className="bg-green-100 text-green-800 text-xs">Above Average</Badge>
+                                </div>
+                                <div className="flex items-center space-x-2 mt-1">
+                                  <span className="text-xs text-gray-600">Conversion Rate: 71%</span>
+                                  <span className="text-xs text-gray-400">vs</span>
+                                  <span className="text-xs text-gray-600">Platform Avg: 58%</span>
+                                </div>
+                              </div>
+                              <div className="p-2 border border-gray-200 rounded">
+                                <div className="flex justify-between items-center">
+                                  <span className="text-sm text-black">Monthly Earnings</span>
+                                  <Badge className="bg-blue-100 text-blue-800 text-xs">Top 25%</Badge>
+                                </div>
+                                <div className="flex items-center space-x-2 mt-1">
+                                  <span className="text-xs text-gray-600">$75/month</span>
+                                  <span className="text-xs text-gray-400">vs</span>
+                                  <span className="text-xs text-gray-600">Top Earners: $150+</span>
+                                </div>
+                              </div>
+                            </div>
+                          </div>
+
+                          <Button className="w-full bg-blue-600 text-white">
+                            <BarChart className="w-4 h-4 mr-2" />
+                            View Detailed Analytics
+                          </Button>
                         </div>
                       </CardContent>
                     </Card>
