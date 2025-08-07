@@ -14,6 +14,7 @@ import {
 } from "@/components/ui/dropdown-menu";
 import { useAuth } from "@/hooks/useAuth";
 
+
 interface HeaderProps {
   onSearch?: (query: string) => void;
 }
@@ -1103,8 +1104,15 @@ export default function Header({ onSearch }: HeaderProps) {
                           <h4 className="font-medium text-black mb-4">Connect Your Wallets</h4>
                           <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
                             <Button className="w-full bg-orange-600 text-white py-4 justify-start">
-                              <div className="w-8 h-8 bg-orange-700 rounded mr-3 flex items-center justify-center">
-                                <Wallet className="w-5 h-5" />
+                              <div className="w-8 h-8 bg-white rounded mr-3 flex items-center justify-center">
+                                <svg className="w-5 h-5" viewBox="0 0 24 24" fill="#F6851B">
+                                  <path d="M22.56 0L13.67 6.55l1.64-3.91L22.56 0z" fill="#E2761B"/>
+                                  <path d="M1.44 0l8.8 6.63-1.55-4L1.44 0zM19.22 17.38l-2.38 3.64 5.08 1.4 1.46-4.92-4.16-.12zM.68 17.5l1.46 4.92 5.08-1.4-2.38-3.64L.68 17.5z" fill="#E4761B"/>
+                                  <path d="M6.9 10.51l-1.38 2.09 5.04.22-.17-5.42-3.49 3.11zM17.1 10.51l-3.57-3.19-.11 5.5 5.04-.22-1.36-2.09zM7.22 21.02l3.04-1.49L7.58 17.5l-2.36 3.52zM13.74 19.53l3.04 1.49L14.42 17.5l-2.68 2.03z" fill="#F6851B"/>
+                                  <path d="M16.78 21.02l-3.04-1.49.24 2.01-.03.85 2.83-1.37zM7.22 21.02l2.83 1.37-.02-.85.24-2.01-3.05 1.49z" fill="#C0AD9E"/>
+                                  <path d="M10.13 15.63l-2.52-.74.78-3.58 1.74 4.32zM13.87 15.63l1.74-4.32.79 3.58-2.53.74z" fill="#161616"/>
+                                  <path d="M7.22 21.02l.37-3.64-2.75.08 2.38 3.56zM16.41 17.38l.37 3.64 2.38-3.56-2.75-.08z" fill="#763D16"/>
+                                </svg>
                               </div>
                               <div className="text-left">
                                 <div className="font-medium">MetaMask</div>
@@ -1112,8 +1120,10 @@ export default function Header({ onSearch }: HeaderProps) {
                               </div>
                             </Button>
                             <Button className="w-full bg-blue-600 text-white py-4 justify-start">
-                              <div className="w-8 h-8 bg-blue-700 rounded mr-3 flex items-center justify-center">
-                                <Wallet className="w-5 h-5" />
+                              <div className="w-8 h-8 bg-white rounded mr-3 flex items-center justify-center">
+                                <svg className="w-5 h-5" viewBox="0 0 24 24" fill="#0052FF">
+                                  <path d="M12 24C5.373 24 0 18.627 0 12S5.373 0 12 0s12 5.373 12 12-5.373 12-12 12zm5.343-12.5a3.5 3.5 0 11-7 0 3.5 3.5 0 017 0z"/>
+                                </svg>
                               </div>
                               <div className="text-left">
                                 <div className="font-medium">Coinbase Wallet</div>
@@ -1121,8 +1131,10 @@ export default function Header({ onSearch }: HeaderProps) {
                               </div>
                             </Button>
                             <Button className="w-full bg-purple-600 text-white py-4 justify-start">
-                              <div className="w-8 h-8 bg-purple-700 rounded mr-3 flex items-center justify-center">
-                                <Wallet className="w-5 h-5" />
+                              <div className="w-8 h-8 bg-white rounded mr-3 flex items-center justify-center">
+                                <svg className="w-5 h-5" viewBox="0 0 24 24" fill="#3B99FC">
+                                  <path d="M5.15 6.85A6.5 6.5 0 0118.85 6.85L17.44 8.26A4.5 4.5 0 006.56 8.26L5.15 6.85zM2.73 4.42L1.32 3.01A10.5 10.5 0 0122.68 3.01L21.27 4.42A8.5 8.5 0 002.73 4.42zM12 12L7.76 16.24L6.35 14.83L12 9.17L17.65 14.83L16.24 16.24L12 12z"/>
+                                </svg>
                               </div>
                               <div className="text-left">
                                 <div className="font-medium">WalletConnect</div>
@@ -1130,8 +1142,12 @@ export default function Header({ onSearch }: HeaderProps) {
                               </div>
                             </Button>
                             <Button className="w-full bg-teal-600 text-white py-4 justify-start">
-                              <div className="w-8 h-8 bg-teal-700 rounded mr-3 flex items-center justify-center">
-                                <Wallet className="w-5 h-5" />
+                              <div className="w-8 h-8 bg-white rounded mr-3 flex items-center justify-center">
+                                <svg className="w-5 h-5" viewBox="0 0 24 24" fill="#0500FF">
+                                  <path d="M12 0L3 6v6c0 5.55 3.84 10.74 9 12 5.16-1.26 9-6.45 9-12V6l-9-6z"/>
+                                  <path d="M12 2.5l6 4v4.5c0 3.6-2.4 7.2-6 8.5-3.6-1.3-6-4.9-6-8.5V6.5l6-4z" fill="white"/>
+                                  <path d="M12 4.5l4 2.7v3.8c0 2.4-1.6 4.8-4 5.7-2.4-.9-4-3.3-4-5.7V7.2l4-2.7z" fill="#0500FF"/>
+                                </svg>
                               </div>
                               <div className="text-left">
                                 <div className="font-medium">Trust Wallet</div>
@@ -1147,8 +1163,15 @@ export default function Header({ onSearch }: HeaderProps) {
                           <div className="space-y-3">
                             <div className="flex items-center justify-between p-4 bg-green-50 border border-green-200">
                               <div className="flex items-center space-x-3">
-                                <div className="w-10 h-10 bg-orange-600 rounded flex items-center justify-center">
-                                  <Wallet className="w-5 h-5 text-white" />
+                                <div className="w-10 h-10 bg-white rounded flex items-center justify-center">
+                                  <svg className="w-6 h-6" viewBox="0 0 24 24" fill="#F6851B">
+                                    <path d="M22.56 0L13.67 6.55l1.64-3.91L22.56 0z" fill="#E2761B"/>
+                                    <path d="M1.44 0l8.8 6.63-1.55-4L1.44 0zM19.22 17.38l-2.38 3.64 5.08 1.4 1.46-4.92-4.16-.12zM.68 17.5l1.46 4.92 5.08-1.4-2.38-3.64L.68 17.5z" fill="#E4761B"/>
+                                    <path d="M6.9 10.51l-1.38 2.09 5.04.22-.17-5.42-3.49 3.11zM17.1 10.51l-3.57-3.19-.11 5.5 5.04-.22-1.36-2.09zM7.22 21.02l3.04-1.49L7.58 17.5l-2.36 3.52zM13.74 19.53l3.04 1.49L14.42 17.5l-2.68 2.03z" fill="#F6851B"/>
+                                    <path d="M16.78 21.02l-3.04-1.49.24 2.01-.03.85 2.83-1.37zM7.22 21.02l2.83 1.37-.02-.85.24-2.01-3.05 1.49z" fill="#C0AD9E"/>
+                                    <path d="M10.13 15.63l-2.52-.74.78-3.58 1.74 4.32zM13.87 15.63l1.74-4.32.79 3.58-2.53.74z" fill="#161616"/>
+                                    <path d="M7.22 21.02l.37-3.64-2.75.08 2.38 3.56zM16.41 17.38l.37 3.64 2.38-3.56-2.75-.08z" fill="#763D16"/>
+                                  </svg>
                                 </div>
                                 <div>
                                   <h5 className="font-medium text-black">MetaMask Wallet</h5>
@@ -1162,8 +1185,10 @@ export default function Header({ onSearch }: HeaderProps) {
                             </div>
                             <div className="flex items-center justify-between p-4 bg-gray-50 border border-gray-200">
                               <div className="flex items-center space-x-3">
-                                <div className="w-10 h-10 bg-blue-600 rounded flex items-center justify-center">
-                                  <Wallet className="w-5 h-5 text-white" />
+                                <div className="w-10 h-10 bg-white rounded flex items-center justify-center">
+                                  <svg className="w-6 h-6" viewBox="0 0 24 24" fill="#0052FF">
+                                    <path d="M12 24C5.373 24 0 18.627 0 12S5.373 0 12 0s12 5.373 12 12-5.373 12-12 12zm5.343-12.5a3.5 3.5 0 11-7 0 3.5 3.5 0 017 0z"/>
+                                  </svg>
                                 </div>
                                 <div>
                                   <h5 className="font-medium text-black">Coinbase Wallet</h5>
