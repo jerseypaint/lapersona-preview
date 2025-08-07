@@ -91,6 +91,7 @@ export default function CelebritySocialAnalysis() {
   const [viewPostModal, setViewPostModal] = useState<SocialPost | null>(null);
   const [saveModalPost, setSaveModalPost] = useState<SocialPost | null>(null);
   const [wishlistModalPost, setWishlistModalPost] = useState<SocialPost | null>(null);
+  const [shareModalPost, setShareModalPost] = useState<SocialPost | null>(null);
   const [analysisMode, setAnalysisMode] = useState<"grid" | "detailed">("grid");
   const [isScanning, setIsScanning] = useState(false);
   const [showScanModal, setShowScanModal] = useState(false);
@@ -2868,7 +2869,11 @@ export default function CelebritySocialAnalysis() {
                               <Heart className="w-4 h-4 mr-2" />
                               Add to Wishlist
                             </Button>
-                            <Button variant="outline" className="border-black text-black">
+                            <Button 
+                              variant="outline" 
+                              className="border-black text-black"
+                              onClick={() => setShareModalPost(shoppingModalPost)}
+                            >
                               <Share2 className="w-4 h-4 mr-2" />
                               Share Look
                             </Button>
@@ -3948,6 +3953,864 @@ export default function CelebritySocialAnalysis() {
                                 </div>
                               ))}
                             </div>
+                          </div>
+                        </div>
+                      </CardContent>
+                    </Card>
+                  </div>
+                </TabsContent>
+              </Tabs>
+            </div>
+          </div>
+        </div>
+      )}
+
+      {/* Share Look Modal */}
+      {shareModalPost && (
+        <div className="fixed inset-0 bg-black bg-opacity-50 flex items-center justify-center z-50 p-4">
+          <div className="bg-white rounded-lg shadow-xl max-w-6xl w-full max-h-[90vh] overflow-hidden">
+            <div className="flex items-center justify-between p-6 border-b border-gray-200">
+              <div className="flex items-center space-x-4">
+                <Share2 className="w-6 h-6 text-blue-500" />
+                <div>
+                  <h2 className="text-2xl font-bold text-black">Share Look</h2>
+                  <p className="text-gray-600">Share {shareModalPost.celebrityName}'s style with the world</p>
+                </div>
+              </div>
+              <Button 
+                variant="outline" 
+                size="sm" 
+                onClick={() => setShareModalPost(null)}
+                className="border-black text-black"
+              >
+                ✕
+              </Button>
+            </div>
+            
+            <div className="h-[70vh] overflow-y-auto">
+              <Tabs defaultValue="share-options" className="w-full">
+                <TabsList className="grid w-full grid-cols-6 bg-gray-100 p-1 m-4">
+                  <TabsTrigger value="share-options" className="text-black data-[state=active]:bg-white data-[state=active]:text-black">
+                    Share Options
+                  </TabsTrigger>
+                  <TabsTrigger value="social-media" className="text-black data-[state=active]:bg-white data-[state=active]:text-black">
+                    Social Media
+                  </TabsTrigger>
+                  <TabsTrigger value="customization" className="text-black data-[state=active]:bg-white data-[state=active]:text-black">
+                    Customization
+                  </TabsTrigger>
+                  <TabsTrigger value="privacy" className="text-black data-[state=active]:bg-white data-[state=active]:text-black">
+                    Privacy
+                  </TabsTrigger>
+                  <TabsTrigger value="analytics" className="text-black data-[state=active]:bg-white data-[state=active]:text-black">
+                    Analytics
+                  </TabsTrigger>
+                  <TabsTrigger value="community" className="text-black data-[state=active]:bg-white data-[state=active]:text-black">
+                    Community
+                  </TabsTrigger>
+                </TabsList>
+
+                {/* Share Options Tab */}
+                <TabsContent value="share-options" className="p-6 space-y-6">
+                  <div className="grid grid-cols-2 gap-6">
+                    <Card className="border-2 border-black">
+                      <CardHeader>
+                        <CardTitle className="text-black flex items-center">
+                          <ExternalLink className="w-5 h-5 mr-2" />
+                          Quick Share
+                        </CardTitle>
+                      </CardHeader>
+                      <CardContent className="space-y-4">
+                        <div className="aspect-video bg-gray-100 rounded-lg overflow-hidden">
+                          <img 
+                            src={shareModalPost.imageUrl} 
+                            alt={`${shareModalPost.celebrityName}'s outfit`}
+                            className="w-full h-full object-cover"
+                          />
+                        </div>
+                        <div className="space-y-3">
+                          <div className="p-4 bg-blue-50 border border-blue-200 rounded-lg">
+                            <h5 className="font-medium text-blue-800 mb-2">Share Link</h5>
+                            <div className="flex space-x-2">
+                              <input 
+                                type="text" 
+                                value={`https://fashionsense.com/look/${shareModalPost.id}`}
+                                readOnly
+                                className="flex-1 p-2 border border-gray-300 rounded text-black bg-white"
+                              />
+                              <Button size="sm" variant="outline" className="border-black text-black">
+                                <Copy className="w-4 h-4" />
+                              </Button>
+                            </div>
+                          </div>
+                          <div className="grid grid-cols-2 gap-3">
+                            <Button className="bg-black text-white">
+                              <Share2 className="w-4 h-4 mr-2" />
+                              Share Now
+                            </Button>
+                            <Button variant="outline" className="border-black text-black">
+                              <Download className="w-4 h-4 mr-2" />
+                              Download Image
+                            </Button>
+                          </div>
+                          <div className="text-sm text-gray-600 space-y-1">
+                            <p>Look from {shareModalPost.celebrityName} on {shareModalPost.platform}</p>
+                            <p>Total value: ${shareModalPost.totalOutfitValue.toLocaleString()}</p>
+                            <p>{shareModalPost.detectedItems.length} items detected</p>
+                          </div>
+                        </div>
+                      </CardContent>
+                    </Card>
+
+                    <Card className="border-2 border-black">
+                      <CardHeader>
+                        <CardTitle className="text-black">Share Templates</CardTitle>
+                      </CardHeader>
+                      <CardContent className="space-y-4">
+                        <div className="space-y-3">
+                          {[
+                            { 
+                              title: 'Style Inspiration', 
+                              desc: 'Perfect for casual sharing',
+                              template: `Love this look from ${shareModalPost.celebrityName}! 💕 Get the look ➤ [link]`,
+                              color: 'bg-pink-50 border-pink-200'
+                            },
+                            { 
+                              title: 'Shopping Guide', 
+                              desc: 'For fashion-focused posts',
+                              template: `${shareModalPost.celebrityName}'s $${shareModalPost.totalOutfitValue.toLocaleString()} outfit breakdown. Shop similar items ➤ [link]`,
+                              color: 'bg-purple-50 border-purple-200'
+                            },
+                            { 
+                              title: 'Style Analysis', 
+                              desc: 'Detailed fashion breakdown',
+                              template: `Fashion analysis: ${shareModalPost.celebrityName}'s ${shareModalPost.detectedItems.length}-piece look. Full breakdown ➤ [link]`,
+                              color: 'bg-blue-50 border-blue-200'
+                            },
+                            { 
+                              title: 'Outfit Goals', 
+                              desc: 'Aspirational content',
+                              template: `Outfit goals! ${shareModalPost.celebrityName} serving looks 🔥 Recreate this style ➤ [link]`,
+                              color: 'bg-orange-50 border-orange-200'
+                            }
+                          ].map((temp) => (
+                            <div key={temp.title} className={`p-4 border rounded-lg ${temp.color}`}>
+                              <div className="flex items-center justify-between mb-2">
+                                <h5 className="font-medium text-black">{temp.title}</h5>
+                                <Button size="sm" variant="outline" className="border-black text-black text-xs">
+                                  Use Template
+                                </Button>
+                              </div>
+                              <p className="text-xs text-gray-600 mb-2">{temp.desc}</p>
+                              <p className="text-xs text-gray-700 bg-white p-2 rounded border">{temp.template}</p>
+                            </div>
+                          ))}
+                        </div>
+                      </CardContent>
+                    </Card>
+                  </div>
+                </TabsContent>
+
+                {/* Social Media Tab */}
+                <TabsContent value="social-media" className="p-6 space-y-6">
+                  <div className="grid grid-cols-2 gap-6">
+                    <Card className="border-2 border-black">
+                      <CardHeader>
+                        <CardTitle className="text-black">Social Platforms</CardTitle>
+                      </CardHeader>
+                      <CardContent className="space-y-4">
+                        <div className="grid grid-cols-2 gap-4">
+                          <Button className="bg-blue-600 text-white p-4 h-auto flex-col">
+                            <SiFacebook className="w-8 h-8 mb-2" />
+                            <span className="font-medium">Facebook</span>
+                            <span className="text-xs opacity-80">12.3K followers</span>
+                          </Button>
+                          <Button className="bg-pink-600 text-white p-4 h-auto flex-col">
+                            <SiInstagram className="w-8 h-8 mb-2" />
+                            <span className="font-medium">Instagram</span>
+                            <span className="text-xs opacity-80">8.7K followers</span>
+                          </Button>
+                          <Button className="bg-black text-white p-4 h-auto flex-col">
+                            <SiX className="w-8 h-8 mb-2" />
+                            <span className="font-medium">X (Twitter)</span>
+                            <span className="text-xs opacity-80">5.2K followers</span>
+                          </Button>
+                          <Button className="bg-black text-white p-4 h-auto flex-col">
+                            <SiTiktok className="w-8 h-8 mb-2" />
+                            <span className="font-medium">TikTok</span>
+                            <span className="text-xs opacity-80">15.8K followers</span>
+                          </Button>
+                          <Button className="bg-red-600 text-white p-4 h-auto flex-col">
+                            <SiPinterest className="w-8 h-8 mb-2" />
+                            <span className="font-medium">Pinterest</span>
+                            <span className="text-xs opacity-80">3.1K followers</span>
+                          </Button>
+                          <Button className="bg-red-600 text-white p-4 h-auto flex-col">
+                            <SiYoutube className="w-8 h-8 mb-2" />
+                            <span className="font-medium">YouTube</span>
+                            <span className="text-xs opacity-80">890 subscribers</span>
+                          </Button>
+                        </div>
+                      </CardContent>
+                    </Card>
+
+                    <Card className="border-2 border-black">
+                      <CardHeader>
+                        <CardTitle className="text-black">Platform Optimization</CardTitle>
+                      </CardHeader>
+                      <CardContent className="space-y-4">
+                        <div className="space-y-4">
+                          {[
+                            {
+                              platform: 'Instagram',
+                              icon: <SiInstagram className="w-5 h-5 text-pink-600" />,
+                              tips: ['Use 3-5 relevant hashtags', 'Tag brands for better reach', 'Post during 7-9pm for best engagement'],
+                              bestTime: '7:30 PM',
+                              hashtagsRec: '#OOTD #CelebrityStyle #Fashion'
+                            },
+                            {
+                              platform: 'TikTok',
+                              icon: <SiTiktok className="w-5 h-5 text-black" />,
+                              tips: ['Keep text overlay minimal', 'Add trending audio', 'Use vertical format'],
+                              bestTime: '6:00 PM',
+                              hashtagsRec: '#StyleInspo #OOTD #Fashion'
+                            },
+                            {
+                              platform: 'Pinterest',
+                              icon: <SiPinterest className="w-5 h-5 text-red-600" />,
+                              tips: ['Add detailed descriptions', 'Use rich pins', 'Create themed boards'],
+                              bestTime: '8:00 PM',
+                              hashtagsRec: '#FashionInspiration #StyleGuide'
+                            }
+                          ].map((plat) => (
+                            <div key={plat.platform} className="p-4 border border-gray-200 rounded-lg">
+                              <div className="flex items-center justify-between mb-3">
+                                <div className="flex items-center space-x-2">
+                                  {plat.icon}
+                                  <h5 className="font-medium text-black">{plat.platform}</h5>
+                                </div>
+                                <div className="text-right">
+                                  <p className="text-xs text-gray-600">Best time:</p>
+                                  <p className="text-sm font-medium text-black">{plat.bestTime}</p>
+                                </div>
+                              </div>
+                              <div className="space-y-2">
+                                <p className="text-xs text-gray-600">Recommended hashtags:</p>
+                                <p className="text-sm text-blue-600 bg-blue-50 p-2 rounded">{plat.hashtagsRec}</p>
+                                <div className="space-y-1">
+                                  {plat.tips.map((tip, idx) => (
+                                    <p key={idx} className="text-xs text-gray-700">• {tip}</p>
+                                  ))}
+                                </div>
+                              </div>
+                            </div>
+                          ))}
+                        </div>
+                      </CardContent>
+                    </Card>
+                  </div>
+                </TabsContent>
+
+                {/* Customization Tab */}
+                <TabsContent value="customization" className="p-6 space-y-6">
+                  <div className="grid grid-cols-2 gap-6">
+                    <Card className="border-2 border-black">
+                      <CardHeader>
+                        <CardTitle className="text-black">Visual Customization</CardTitle>
+                      </CardHeader>
+                      <CardContent className="space-y-4">
+                        <div className="space-y-4">
+                          <div>
+                            <h5 className="font-medium text-black mb-3">Image Overlays</h5>
+                            <div className="space-y-3">
+                              <div className="flex items-center justify-between">
+                                <span className="text-sm text-black">Price tags on items</span>
+                                <div className="w-12 h-6 bg-green-600 rounded-full p-1">
+                                  <div className="w-4 h-4 bg-white rounded-full ml-auto"></div>
+                                </div>
+                              </div>
+                              <div className="flex items-center justify-between">
+                                <span className="text-sm text-black">Brand watermarks</span>
+                                <div className="w-12 h-6 bg-green-600 rounded-full p-1">
+                                  <div className="w-4 h-4 bg-white rounded-full ml-auto"></div>
+                                </div>
+                              </div>
+                              <div className="flex items-center justify-between">
+                                <span className="text-sm text-black">Your username</span>
+                                <div className="w-12 h-6 bg-gray-300 rounded-full p-1">
+                                  <div className="w-4 h-4 bg-white rounded-full"></div>
+                                </div>
+                              </div>
+                              <div className="flex items-center justify-between">
+                                <span className="text-sm text-black">Platform logo</span>
+                                <div className="w-12 h-6 bg-gray-300 rounded-full p-1">
+                                  <div className="w-4 h-4 bg-white rounded-full"></div>
+                                </div>
+                              </div>
+                            </div>
+                          </div>
+
+                          <div>
+                            <h5 className="font-medium text-black mb-3">Color Theme</h5>
+                            <div className="grid grid-cols-4 gap-2">
+                              {['bg-black', 'bg-white border', 'bg-pink-100', 'bg-blue-100'].map((theme, idx) => (
+                                <div key={idx} className={`w-12 h-8 rounded cursor-pointer ${theme} ${idx === 0 ? 'ring-2 ring-blue-500' : ''}`}></div>
+                              ))}
+                            </div>
+                          </div>
+
+                          <div>
+                            <h5 className="font-medium text-black mb-3">Layout Style</h5>
+                            <div className="space-y-2">
+                              <div className="flex items-center space-x-2">
+                                <input type="radio" name="layout" id="collage" className="text-black" />
+                                <label htmlFor="collage" className="text-sm text-black">Collage view</label>
+                              </div>
+                              <div className="flex items-center space-x-2">
+                                <input type="radio" name="layout" id="single" className="text-black" />
+                                <label htmlFor="single" className="text-sm text-black">Single image</label>
+                              </div>
+                              <div className="flex items-center space-x-2">
+                                <input type="radio" name="layout" id="carousel" className="text-black" />
+                                <label htmlFor="carousel" className="text-sm text-black">Carousel format</label>
+                              </div>
+                              <div className="flex items-center space-x-2">
+                                <input type="radio" name="layout" id="story" className="text-black" />
+                                <label htmlFor="story" className="text-sm text-black">Story format</label>
+                              </div>
+                            </div>
+                          </div>
+                        </div>
+                      </CardContent>
+                    </Card>
+
+                    <Card className="border-2 border-black">
+                      <CardHeader>
+                        <CardTitle className="text-black">Content Customization</CardTitle>
+                      </CardHeader>
+                      <CardContent className="space-y-4">
+                        <div className="space-y-4">
+                          <div>
+                            <label className="block text-sm font-medium text-black mb-2">Custom Caption</label>
+                            <textarea 
+                              placeholder={`Obsessed with ${shareModalPost.celebrityName}'s style! ✨ Check out this $${shareModalPost.totalOutfitValue.toLocaleString()} look...`}
+                              rows={4}
+                              className="w-full p-3 border border-gray-300 rounded-lg text-black"
+                            />
+                          </div>
+
+                          <div>
+                            <label className="block text-sm font-medium text-black mb-2">Hashtags</label>
+                            <input 
+                              type="text" 
+                              placeholder="#OOTD #CelebrityStyle #Fashion #StyleInspo #Designer"
+                              className="w-full p-3 border border-gray-300 rounded-lg text-black"
+                            />
+                          </div>
+
+                          <div>
+                            <label className="block text-sm font-medium text-black mb-2">Call to Action</label>
+                            <select className="w-full p-3 border border-gray-300 rounded-lg text-black">
+                              <option>Shop the look ➤</option>
+                              <option>Get similar styles ➤</option>
+                              <option>Recreate this outfit ➤</option>
+                              <option>Find alternatives ➤</option>
+                              <option>Style inspiration ➤</option>
+                            </select>
+                          </div>
+
+                          <div>
+                            <h5 className="font-medium text-black mb-3">Include Information</h5>
+                            <div className="space-y-2">
+                              <div className="flex items-center space-x-2">
+                                <input type="checkbox" id="prices" className="text-black" />
+                                <label htmlFor="prices" className="text-sm text-black">Item prices</label>
+                              </div>
+                              <div className="flex items-center space-x-2">
+                                <input type="checkbox" id="brands" className="text-black" />
+                                <label htmlFor="brands" className="text-sm text-black">Brand names</label>
+                              </div>
+                              <div className="flex items-center space-x-2">
+                                <input type="checkbox" id="total-value" className="text-black" />
+                                <label htmlFor="total-value" className="text-sm text-black">Total outfit value</label>
+                              </div>
+                              <div className="flex items-center space-x-2">
+                                <input type="checkbox" id="occasion" className="text-black" />
+                                <label htmlFor="occasion" className="text-sm text-black">Event/occasion</label>
+                              </div>
+                              <div className="flex items-center space-x-2">
+                                <input type="checkbox" id="alternatives" className="text-black" />
+                                <label htmlFor="alternatives" className="text-sm text-black">Budget alternatives</label>
+                              </div>
+                            </div>
+                          </div>
+                        </div>
+                      </CardContent>
+                    </Card>
+                  </div>
+                </TabsContent>
+
+                {/* Privacy Tab */}
+                <TabsContent value="privacy" className="p-6 space-y-6">
+                  <div className="grid grid-cols-2 gap-6">
+                    <Card className="border-2 border-black">
+                      <CardHeader>
+                        <CardTitle className="text-black flex items-center">
+                          <Settings className="w-5 h-5 mr-2" />
+                          Privacy Controls
+                        </CardTitle>
+                      </CardHeader>
+                      <CardContent className="space-y-4">
+                        <div className="space-y-4">
+                          <div className="p-4 bg-yellow-50 border border-yellow-200 rounded-lg">
+                            <h5 className="font-medium text-yellow-800 mb-2">Sharing Permissions</h5>
+                            <div className="space-y-2">
+                              <div className="flex items-center space-x-2">
+                                <input type="radio" name="permission" id="public-share" className="text-black" />
+                                <label htmlFor="public-share" className="text-sm text-black">Public - Anyone can share</label>
+                              </div>
+                              <div className="flex items-center space-x-2">
+                                <input type="radio" name="permission" id="followers-share" className="text-black" />
+                                <label htmlFor="followers-share" className="text-sm text-black">Followers only</label>
+                              </div>
+                              <div className="flex items-center space-x-2">
+                                <input type="radio" name="permission" id="private-share" className="text-black" />
+                                <label htmlFor="private-share" className="text-sm text-black">Private - Direct shares only</label>
+                              </div>
+                            </div>
+                          </div>
+
+                          <div>
+                            <h5 className="font-medium text-black mb-3">Content Protection</h5>
+                            <div className="space-y-2">
+                              <div className="flex items-center justify-between">
+                                <span className="text-sm text-black">Prevent screenshots</span>
+                                <div className="w-12 h-6 bg-gray-300 rounded-full p-1">
+                                  <div className="w-4 h-4 bg-white rounded-full"></div>
+                                </div>
+                              </div>
+                              <div className="flex items-center justify-between">
+                                <span className="text-sm text-black">Watermark protection</span>
+                                <div className="w-12 h-6 bg-green-600 rounded-full p-1">
+                                  <div className="w-4 h-4 bg-white rounded-full ml-auto"></div>
+                                </div>
+                              </div>
+                              <div className="flex items-center justify-between">
+                                <span className="text-sm text-black">Disable right-click</span>
+                                <div className="w-12 h-6 bg-gray-300 rounded-full p-1">
+                                  <div className="w-4 h-4 bg-white rounded-full"></div>
+                                </div>
+                              </div>
+                              <div className="flex items-center justify-between">
+                                <span className="text-sm text-black">Expiring shares (24h)</span>
+                                <div className="w-12 h-6 bg-gray-300 rounded-full p-1">
+                                  <div className="w-4 h-4 bg-white rounded-full"></div>
+                                </div>
+                              </div>
+                            </div>
+                          </div>
+
+                          <div>
+                            <h5 className="font-medium text-black mb-3">Attribution Settings</h5>
+                            <div className="space-y-2">
+                              <div className="flex items-center space-x-2">
+                                <input type="checkbox" id="credit-celebrity" className="text-black" />
+                                <label htmlFor="credit-celebrity" className="text-sm text-black">Credit celebrity</label>
+                              </div>
+                              <div className="flex items-center space-x-2">
+                                <input type="checkbox" id="credit-brands" className="text-black" />
+                                <label htmlFor="credit-brands" className="text-sm text-black">Credit all brands</label>
+                              </div>
+                              <div className="flex items-center space-x-2">
+                                <input type="checkbox" id="credit-platform" className="text-black" />
+                                <label htmlFor="credit-platform" className="text-sm text-black">Credit FashionSense</label>
+                              </div>
+                              <div className="flex items-center space-x-2">
+                                <input type="checkbox" id="original-source" className="text-black" />
+                                <label htmlFor="original-source" className="text-sm text-black">Link to original post</label>
+                              </div>
+                            </div>
+                          </div>
+                        </div>
+                      </CardContent>
+                    </Card>
+
+                    <Card className="border-2 border-black">
+                      <CardHeader>
+                        <CardTitle className="text-black">Audience Control</CardTitle>
+                      </CardHeader>
+                      <CardContent className="space-y-4">
+                        <div className="space-y-4">
+                          <div>
+                            <h5 className="font-medium text-black mb-3">Target Audience</h5>
+                            <div className="space-y-2">
+                              <div className="flex items-center space-x-2">
+                                <input type="checkbox" id="fashion-enthusiasts" className="text-black" />
+                                <label htmlFor="fashion-enthusiasts" className="text-sm text-black">Fashion enthusiasts</label>
+                              </div>
+                              <div className="flex items-center space-x-2">
+                                <input type="checkbox" id="celebrity-fans" className="text-black" />
+                                <label htmlFor="celebrity-fans" className="text-sm text-black">Celebrity fans</label>
+                              </div>
+                              <div className="flex items-center space-x-2">
+                                <input type="checkbox" id="style-seekers" className="text-black" />
+                                <label htmlFor="style-seekers" className="text-sm text-black">Style seekers</label>
+                              </div>
+                              <div className="flex items-center space-x-2">
+                                <input type="checkbox" id="bargain-hunters" className="text-black" />
+                                <label htmlFor="bargain-hunters" className="text-sm text-black">Bargain hunters</label>
+                              </div>
+                            </div>
+                          </div>
+
+                          <div>
+                            <h5 className="font-medium text-black mb-3">Age Restrictions</h5>
+                            <div className="space-y-2">
+                              <div className="flex items-center space-x-2">
+                                <input type="radio" name="age" id="all-ages" className="text-black" />
+                                <label htmlFor="all-ages" className="text-sm text-black">All ages</label>
+                              </div>
+                              <div className="flex items-center space-x-2">
+                                <input type="radio" name="age" id="teens-plus" className="text-black" />
+                                <label htmlFor="teens-plus" className="text-sm text-black">13+ only</label>
+                              </div>
+                              <div className="flex items-center space-x-2">
+                                <input type="radio" name="age" id="adults-only" className="text-black" />
+                                <label htmlFor="adults-only" className="text-sm text-black">18+ only</label>
+                              </div>
+                            </div>
+                          </div>
+
+                          <div>
+                            <h5 className="font-medium text-black mb-3">Geographic Restrictions</h5>
+                            <div className="space-y-3">
+                              <div className="flex items-center justify-between">
+                                <span className="text-sm text-black">Global sharing</span>
+                                <div className="w-12 h-6 bg-green-600 rounded-full p-1">
+                                  <div className="w-4 h-4 bg-white rounded-full ml-auto"></div>
+                                </div>
+                              </div>
+                              <div>
+                                <label className="block text-sm text-black mb-2">Exclude regions:</label>
+                                <select className="w-full p-2 border border-gray-300 rounded text-black">
+                                  <option>No restrictions</option>
+                                  <option>Exclude specific countries</option>
+                                  <option>Include only selected regions</option>
+                                </select>
+                              </div>
+                            </div>
+                          </div>
+
+                          <div className="pt-4 border-t border-gray-200">
+                            <Button className="w-full bg-black text-white">
+                              <Settings className="w-4 h-4 mr-2" />
+                              Save Privacy Settings
+                            </Button>
+                          </div>
+                        </div>
+                      </CardContent>
+                    </Card>
+                  </div>
+                </TabsContent>
+
+                {/* Analytics Tab */}
+                <TabsContent value="analytics" className="p-6 space-y-6">
+                  <div className="grid grid-cols-2 gap-6">
+                    <Card className="border-2 border-black">
+                      <CardHeader>
+                        <CardTitle className="text-black flex items-center">
+                          <BarChart3 className="w-5 h-5 mr-2" />
+                          Share Performance
+                        </CardTitle>
+                      </CardHeader>
+                      <CardContent className="space-y-4">
+                        <div className="space-y-4">
+                          <div className="grid grid-cols-3 gap-4">
+                            <div className="text-center p-3 border border-gray-200 rounded">
+                              <span className="text-2xl font-bold text-black">2.4K</span>
+                              <p className="text-sm text-gray-600">Total Shares</p>
+                            </div>
+                            <div className="text-center p-3 border border-gray-200 rounded">
+                              <span className="text-2xl font-bold text-black">18.7K</span>
+                              <p className="text-sm text-gray-600">Total Views</p>
+                            </div>
+                            <div className="text-center p-3 border border-gray-200 rounded">
+                              <span className="text-2xl font-bold text-black">7.8%</span>
+                              <p className="text-sm text-gray-600">Engagement</p>
+                            </div>
+                          </div>
+
+                          <div>
+                            <h6 className="font-medium text-black mb-2">Platform Breakdown</h6>
+                            <div className="space-y-2">
+                              {[
+                                { platform: 'Instagram', shares: 890, color: 'bg-pink-500', percentage: 37 },
+                                { platform: 'TikTok', shares: 720, color: 'bg-black', percentage: 30 },
+                                { platform: 'Pinterest', shares: 480, color: 'bg-red-500', percentage: 20 },
+                                { platform: 'Facebook', shares: 310, color: 'bg-blue-500', percentage: 13 }
+                              ].map((plat) => (
+                                <div key={plat.platform} className="flex items-center justify-between">
+                                  <div className="flex items-center space-x-2">
+                                    <div className={`w-3 h-3 rounded ${plat.color}`}></div>
+                                    <span className="text-sm text-black">{plat.platform}</span>
+                                  </div>
+                                  <div className="flex items-center space-x-2">
+                                    <div className="w-20 h-2 bg-gray-200 rounded">
+                                      <div 
+                                        className={`h-full rounded ${plat.color}`} 
+                                        style={{ width: `${plat.percentage}%` }}
+                                      ></div>
+                                    </div>
+                                    <span className="text-sm text-gray-600 w-12">{plat.shares}</span>
+                                  </div>
+                                </div>
+                              ))}
+                            </div>
+                          </div>
+
+                          <div>
+                            <h6 className="font-medium text-black mb-2">Engagement Timeline</h6>
+                            <div className="space-y-1">
+                              {[
+                                { time: 'First hour', engagements: 234 },
+                                { time: 'First day', engagements: 1456 },
+                                { time: 'First week', engagements: 3789 },
+                                { time: 'Total', engagements: 7234 }
+                              ].map((stat) => (
+                                <div key={stat.time} className="flex items-center justify-between text-sm">
+                                  <span className="text-gray-600">{stat.time}:</span>
+                                  <span className="font-medium text-black">{stat.engagements.toLocaleString()}</span>
+                                </div>
+                              ))}
+                            </div>
+                          </div>
+                        </div>
+                      </CardContent>
+                    </Card>
+
+                    <Card className="border-2 border-black">
+                      <CardHeader>
+                        <CardTitle className="text-black">Audience Insights</CardTitle>
+                      </CardHeader>
+                      <CardContent className="space-y-4">
+                        <div className="space-y-4">
+                          <div>
+                            <h6 className="font-medium text-black mb-2">Demographics</h6>
+                            <div className="space-y-3">
+                              <div>
+                                <div className="flex justify-between text-sm mb-1">
+                                  <span className="text-gray-600">18-24 years</span>
+                                  <span className="text-black font-medium">32%</span>
+                                </div>
+                                <div className="w-full h-2 bg-gray-200 rounded">
+                                  <div className="h-full bg-purple-500 rounded" style={{ width: '32%' }}></div>
+                                </div>
+                              </div>
+                              <div>
+                                <div className="flex justify-between text-sm mb-1">
+                                  <span className="text-gray-600">25-34 years</span>
+                                  <span className="text-black font-medium">28%</span>
+                                </div>
+                                <div className="w-full h-2 bg-gray-200 rounded">
+                                  <div className="h-full bg-blue-500 rounded" style={{ width: '28%' }}></div>
+                                </div>
+                              </div>
+                              <div>
+                                <div className="flex justify-between text-sm mb-1">
+                                  <span className="text-gray-600">35-44 years</span>
+                                  <span className="text-black font-medium">24%</span>
+                                </div>
+                                <div className="w-full h-2 bg-gray-200 rounded">
+                                  <div className="h-full bg-green-500 rounded" style={{ width: '24%' }}></div>
+                                </div>
+                              </div>
+                              <div>
+                                <div className="flex justify-between text-sm mb-1">
+                                  <span className="text-gray-600">45+ years</span>
+                                  <span className="text-black font-medium">16%</span>
+                                </div>
+                                <div className="w-full h-2 bg-gray-200 rounded">
+                                  <div className="h-full bg-orange-500 rounded" style={{ width: '16%' }}></div>
+                                </div>
+                              </div>
+                            </div>
+                          </div>
+
+                          <div>
+                            <h6 className="font-medium text-black mb-2">Top Locations</h6>
+                            <div className="space-y-2">
+                              {[
+                                { location: 'United States', percentage: 34 },
+                                { location: 'United Kingdom', percentage: 18 },
+                                { location: 'Canada', percentage: 12 },
+                                { location: 'Australia', percentage: 10 },
+                                { location: 'Germany', percentage: 8 }
+                              ].map((loc) => (
+                                <div key={loc.location} className="flex items-center justify-between">
+                                  <span className="text-sm text-black">{loc.location}</span>
+                                  <span className="text-sm font-medium text-gray-600">{loc.percentage}%</span>
+                                </div>
+                              ))}
+                            </div>
+                          </div>
+
+                          <div>
+                            <h6 className="font-medium text-black mb-2">Interest Categories</h6>
+                            <div className="flex flex-wrap gap-2">
+                              {['Fashion', 'Celebrity Style', 'Luxury Brands', 'Street Style', 'Designer Fashion', 'Accessories'].map((interest) => (
+                                <Badge key={interest} className="bg-gray-100 text-gray-800 text-xs">{interest}</Badge>
+                              ))}
+                            </div>
+                          </div>
+
+                          <div className="pt-4 border-t border-gray-200">
+                            <Button className="w-full bg-black text-white">
+                              <BarChart3 className="w-4 h-4 mr-2" />
+                              View Detailed Analytics
+                            </Button>
+                          </div>
+                        </div>
+                      </CardContent>
+                    </Card>
+                  </div>
+                </TabsContent>
+
+                {/* Community Tab */}
+                <TabsContent value="community" className="p-6 space-y-6">
+                  <div className="grid grid-cols-2 gap-6">
+                    <Card className="border-2 border-black">
+                      <CardHeader>
+                        <CardTitle className="text-black flex items-center">
+                          <Users className="w-5 h-5 mr-2" />
+                          Community Features
+                        </CardTitle>
+                      </CardHeader>
+                      <CardContent className="space-y-4">
+                        <div className="space-y-4">
+                          <div className="p-4 bg-green-50 border border-green-200 rounded-lg">
+                            <h5 className="font-medium text-green-800 mb-2">Style Challenges</h5>
+                            <p className="text-sm text-green-700 mb-3">Start a community challenge based on this look</p>
+                            <Button size="sm" className="bg-green-600 text-white">
+                              <PlusCircle className="w-4 h-4 mr-2" />
+                              Create Challenge
+                            </Button>
+                          </div>
+
+                          <div className="space-y-3">
+                            <h5 className="font-medium text-black">Community Actions</h5>
+                            <div className="space-y-2">
+                              <div className="flex items-center justify-between">
+                                <span className="text-sm text-black">Allow recreations</span>
+                                <div className="w-12 h-6 bg-green-600 rounded-full p-1">
+                                  <div className="w-4 h-4 bg-white rounded-full ml-auto"></div>
+                                </div>
+                              </div>
+                              <div className="flex items-center justify-between">
+                                <span className="text-sm text-black">Enable style variations</span>
+                                <div className="w-12 h-6 bg-green-600 rounded-full p-1">
+                                  <div className="w-4 h-4 bg-white rounded-full ml-auto"></div>
+                                </div>
+                              </div>
+                              <div className="flex items-center justify-between">
+                                <span className="text-sm text-black">Accept budget alternatives</span>
+                                <div className="w-12 h-6 bg-green-600 rounded-full p-1">
+                                  <div className="w-4 h-4 bg-white rounded-full ml-auto"></div>
+                                </div>
+                              </div>
+                              <div className="flex items-center justify-between">
+                                <span className="text-sm text-black">Allow comments</span>
+                                <div className="w-12 h-6 bg-gray-300 rounded-full p-1">
+                                  <div className="w-4 h-4 bg-white rounded-full"></div>
+                                </div>
+                              </div>
+                            </div>
+                          </div>
+
+                          <div className="space-y-3">
+                            <h5 className="font-medium text-black">Collaboration</h5>
+                            <div className="space-y-2">
+                              <Button size="sm" variant="outline" className="w-full border-black text-black">
+                                <Users className="w-4 h-4 mr-2" />
+                                Invite Friends to Recreate
+                              </Button>
+                              <Button size="sm" variant="outline" className="w-full border-black text-black">
+                                <Share2 className="w-4 h-4 mr-2" />
+                                Share to Style Groups
+                              </Button>
+                              <Button size="sm" variant="outline" className="w-full border-black text-black">
+                                <Star className="w-4 h-4 mr-2" />
+                                Feature in Newsletter
+                              </Button>
+                            </div>
+                          </div>
+                        </div>
+                      </CardContent>
+                    </Card>
+
+                    <Card className="border-2 border-black">
+                      <CardHeader>
+                        <CardTitle className="text-black">Community Engagement</CardTitle>
+                      </CardHeader>
+                      <CardContent className="space-y-4">
+                        <div className="space-y-4">
+                          <div>
+                            <h6 className="font-medium text-black mb-2">Recent Community Posts</h6>
+                            <div className="space-y-3">
+                              {[
+                                { user: '@styleseeker_23', action: 'recreated this look', time: '2 hours ago' },
+                                { user: '@fashionista_ny', action: 'shared budget alternatives', time: '4 hours ago' },
+                                { user: '@trendhunter_la', action: 'created a variation', time: '6 hours ago' },
+                                { user: '@style_maven', action: 'added to their collection', time: '8 hours ago' }
+                              ].map((activity, index) => (
+                                <div key={index} className="p-3 border border-gray-200 rounded">
+                                  <div className="flex items-center justify-between">
+                                    <div>
+                                      <p className="font-medium text-black text-sm">{activity.user}</p>
+                                      <p className="text-xs text-gray-600">{activity.action}</p>
+                                    </div>
+                                    <span className="text-xs text-gray-500">{activity.time}</span>
+                                  </div>
+                                </div>
+                              ))}
+                            </div>
+                          </div>
+
+                          <div>
+                            <h6 className="font-medium text-black mb-2">Trending Hashtags</h6>
+                            <div className="flex flex-wrap gap-2">
+                              {[`#${shareModalPost.celebrityName}Style`, '#OOTD', '#CelebrityFashion', '#StyleInspiration', '#FashionGoals', '#Designer'].map((tag) => (
+                                <Badge key={tag} className="bg-blue-100 text-blue-800 text-xs">{tag}</Badge>
+                              ))}
+                            </div>
+                          </div>
+
+                          <div>
+                            <h6 className="font-medium text-black mb-2">Style Groups</h6>
+                            <div className="space-y-2">
+                              {[
+                                { name: 'Celebrity Style Icons', members: '12.3K' },
+                                { name: 'Luxury Fashion Lovers', members: '8.7K' },
+                                { name: 'Red Carpet Recreation', members: '5.2K' },
+                                { name: 'Designer Dupes & Finds', members: '15.8K' }
+                              ].map((group) => (
+                                <div key={group.name} className="flex items-center justify-between p-2 border border-gray-200 rounded">
+                                  <div>
+                                    <p className="text-sm font-medium text-black">{group.name}</p>
+                                    <p className="text-xs text-gray-600">{group.members} members</p>
+                                  </div>
+                                  <Button size="sm" variant="outline" className="border-black text-black text-xs">
+                                    Share
+                                  </Button>
+                                </div>
+                              ))}
+                            </div>
+                          </div>
+
+                          <div className="pt-4 border-t border-gray-200">
+                            <Button className="w-full bg-black text-white">
+                              <Users className="w-4 h-4 mr-2" />
+                              View All Community Activity
+                            </Button>
                           </div>
                         </div>
                       </CardContent>
