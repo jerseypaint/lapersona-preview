@@ -197,7 +197,7 @@ export default function CelebritySocialAnalysis() {
       'Taylor Swift': 'https://images.unsplash.com/photo-1544883892-86542e0f93d5?w=400&h=600&fit=crop',
       'Kanye West': 'https://images.unsplash.com/photo-1585305806594-e8dc6b968e06?w=400&h=600&fit=crop',
       'Drake': 'https://images.unsplash.com/photo-1559839914-17aae19cec71?w=400&h=600&fit=crop',
-      'Rihanna': 'https://images.unsplash.com/photo-1516726817505-f5ed825624d8?w=400&h=600&fit=crop',
+      'Rihanna': '/attached_assets/rihanna-nordstrom-fenty-2024-billboard-1548_1754581351024.webp',
       'Nicki Minaj': 'https://images.unsplash.com/photo-1596993100471-c3905dafa78e?w=400&h=600&fit=crop',
       'Post Malone': 'https://images.unsplash.com/photo-1614852206758-488deeea6b31?w=400&h=600&fit=crop',
       'Travis Scott': 'https://images.unsplash.com/photo-1542190891-2093d38760f2?w=400&h=600&fit=crop',
