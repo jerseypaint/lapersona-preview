@@ -190,7 +190,7 @@ export default function CelebritySocialAnalysis() {
     const celebrityImages: { [key: string]: string } = {
       'Beyoncé': '/attached_assets/Beyonce-GettyImages-1463286085_1754581088679.jpg',
       'Justin Bieber': 'https://images.unsplash.com/photo-1614852206758-488deeea6b31?w=400&h=600&fit=crop',
-      'Lady Gaga': 'https://images.unsplash.com/photo-1596993100471-c3905dafa78e?w=400&h=600&fit=crop',
+      'Lady Gaga': '/attached_assets/00-tout-lady-gaga_1754582064947.webp',
       'The Weeknd': 'https://images.unsplash.com/photo-1542190891-2093d38760f2?w=400&h=600&fit=crop',
       'Ariana Grande': 'https://images.unsplash.com/photo-1516726817505-f5ed825624d8?w=400&h=600&fit=crop',
       'Billie Eilish': 'https://images.unsplash.com/photo-1612810806695-30f7a8258391?w=400&h=600&fit=crop',
@@ -219,30 +219,30 @@ export default function CelebritySocialAnalysis() {
     return celebrityImages[celebrityName] || `https://images.unsplash.com/photo-1494790108377-be9c29b29330?w=400&h=600&fit=crop`;
   };
 
-  // Create priority celebrity posts for first five positions - always visible
-  const priorityCelebrities = ['Zendaya', 'Beyoncé', 'Rihanna', 'Cristiano Ronaldo', 'Hailey Bieber'];
+  // Create priority celebrity posts for first six positions - always visible
+  const priorityCelebrities = ['Zendaya', 'Beyoncé', 'Rihanna', 'Cristiano Ronaldo', 'Hailey Bieber', 'Lady Gaga'];
   const priorityPosts: SocialPost[] = priorityCelebrities.map((celebrityName, index) => ({
     id: `priority-post-${index}`,
     celebrityName,
-    platform: ['instagram', 'tiktok', 'twitter', 'youtube', 'instagram'][index] as any,
+    platform: ['instagram', 'tiktok', 'twitter', 'youtube', 'instagram', 'tiktok'][index] as any,
     postUrl: `https://instagram.com/p/${Math.random().toString(36)}`,
     imageUrl: getCelebrityImage(celebrityName),
     caption: `Loving this new look! Amazing style moment from ${celebrityName}`,
     timestamp: new Date(Date.now() - Math.random() * 2 * 24 * 60 * 60 * 1000),
     engagement: {
-      likes: [456000, 723000, 598000, 892000, 654000][index],
-      comments: [12400, 18900, 15200, 28500, 16700][index],
-      shares: [3200, 4100, 3800, 5600, 4800][index],
-      views: [987000, 1250000, 1100000, 1850000, 1320000][index]
+      likes: [456000, 723000, 598000, 892000, 654000, 789000][index],
+      comments: [12400, 18900, 15200, 28500, 16700, 21300][index],
+      shares: [3200, 4100, 3800, 5600, 4800, 5900][index],
+      views: [987000, 1250000, 1100000, 1850000, 1320000, 1560000][index]
     },
     detectedItems: [
       {
         id: `priority-item-${index}-1`,
         type: 'clothing' as any,
         category: 'Designer',
-        brand: ['Versace', 'Balenciaga', 'Fenty', 'Tom Ford', 'Chanel'][index],
-        productName: ['Silk Evening Dress', 'Oversized Blazer', 'Statement Coat', 'Luxury Overcoat', 'Tweed Jacket'][index],
-        price: [2500, 1800, 3200, 4200, 3800][index],
+        brand: ['Versace', 'Balenciaga', 'Fenty', 'Tom Ford', 'Chanel', 'Valentino'][index],
+        productName: ['Silk Evening Dress', 'Oversized Blazer', 'Statement Coat', 'Luxury Overcoat', 'Tweed Jacket', 'Ball Gown'][index],
+        price: [2500, 1800, 3200, 4200, 3800, 6500][index],
         confidence: 95,
         buyLink: '#',
         coordinates: { x: 150, y: 200, width: 100, height: 150 }
@@ -251,18 +251,18 @@ export default function CelebritySocialAnalysis() {
         id: `priority-item-${index}-2`,
         type: 'accessory' as any,
         category: 'Luxury',
-        brand: ['Cartier', 'Saint Laurent', 'Hermès', 'Brioni', 'Bottega Veneta'][index],
-        productName: ['Diamond Necklace', 'Leather Bag', 'Silk Scarf', 'Luxury Belt', 'Pouch Bag'][index],
-        price: [8500, 2200, 650, 850, 1200][index],
+        brand: ['Cartier', 'Saint Laurent', 'Hermès', 'Brioni', 'Bottega Veneta', 'Tiffany & Co'][index],
+        productName: ['Diamond Necklace', 'Leather Bag', 'Silk Scarf', 'Luxury Belt', 'Pouch Bag', 'Statement Earrings'][index],
+        price: [8500, 2200, 650, 850, 1200, 4800][index],
         confidence: 92,
         buyLink: '#',
         coordinates: { x: 200, y: 100, width: 80, height: 80 }
       }
     ],
-    totalOutfitValue: [11000, 4000, 3850, 5050, 5000][index],
-    creatorEarnings: Math.floor([11000, 4000, 3850, 5050, 5000][index] * 0.16),
+    totalOutfitValue: [11000, 4000, 3850, 5050, 5000, 11300][index],
+    creatorEarnings: Math.floor([11000, 4000, 3850, 5050, 5000, 11300][index] * 0.16),
     brandPartnerships: [
-      { brand: ['Versace', 'Balenciaga', 'Fenty', 'Tom Ford', 'Chanel'][index], commissionRate: 16, isSponsored: true }
+      { brand: ['Versace', 'Balenciaga', 'Fenty', 'Tom Ford', 'Chanel', 'Valentino'][index], commissionRate: 16, isSponsored: true }
     ]
   }));
 
