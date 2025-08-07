@@ -12,7 +12,9 @@ import {
   Bell, Plus, ThumbsUp, Repeat, Send, Link, Copy, Flag,
   FolderPlus, Archive, BookOpen, Settings, Trash2, PlusCircle,
   ShoppingCart, Truck, CreditCard, Shield, FileText, ArrowLeft,
-  User, Leaf, Recycle, RotateCcw, CheckCircle, Award, Package
+  User, Leaf, Recycle, RotateCcw, CheckCircle, Award, Package,
+  Link2, QrCode, Upload, Wand2, Code, Key, RefreshCw, Pause,
+  ShieldX, AlertTriangle, Scale, Type, EyeOff, Phone
 } from "lucide-react";
 import { 
   SiInstagram, SiTiktok, SiX, SiYoutube, SiFacebook, 
@@ -101,6 +103,7 @@ export default function CelebritySocialAnalysis() {
   const [reportModal, setReportModal] = useState<SocialPost | null>(null);
   const [hideModal, setHideModal] = useState<SocialPost | null>(null);
   const [blockModal, setBlockModal] = useState<SocialPost | null>(null);
+  const [copyLinkModal, setCopyLinkModal] = useState<SocialPost | null>(null);
   const [analysisMode, setAnalysisMode] = useState<"grid" | "detailed">("grid");
   const [isScanning, setIsScanning] = useState(false);
   const [showScanModal, setShowScanModal] = useState(false);
@@ -1976,7 +1979,10 @@ export default function CelebritySocialAnalysis() {
                                 <Copy className="w-4 h-4" />
                               </Button>
                             </div>
-                            <Button className="w-full bg-black text-white">
+                            <Button 
+                              className="w-full bg-black text-white"
+                              onClick={() => setCopyLinkModal(viewPostModal)}
+                            >
                               <Link className="w-4 h-4 mr-2" />
                               Copy Link
                             </Button>
@@ -11302,6 +11308,957 @@ export default function CelebritySocialAnalysis() {
                       <ShieldX className="w-5 h-5 mr-2" />
                       Block {blockModal.celebrityName}
                     </Button>
+                  </div>
+                </TabsContent>
+              </Tabs>
+            </div>
+          </div>
+        </div>
+      )}
+
+      {/* Copy Link Modal */}
+      {copyLinkModal && (
+        <div className="fixed inset-0 bg-black bg-opacity-50 flex items-center justify-center z-50 p-4">
+          <div className="bg-white rounded-lg shadow-xl max-w-6xl w-full max-h-[90vh] overflow-hidden">
+            <div className="flex items-center justify-between p-6 border-b border-gray-200">
+              <div className="flex items-center space-x-4">
+                <Link2 className="w-6 h-6 text-blue-500" />
+                <div>
+                  <h2 className="text-2xl font-bold text-black">Share {copyLinkModal.celebrityName}'s Post</h2>
+                  <p className="text-gray-600">
+                    Advanced link sharing with analytics, customization, and security features
+                  </p>
+                </div>
+              </div>
+              <Button 
+                variant="outline" 
+                size="sm" 
+                onClick={() => setCopyLinkModal(null)}
+                className="border-black text-black"
+              >
+                ✕
+              </Button>
+            </div>
+            
+            <div className="h-[70vh] overflow-y-auto">
+              <Tabs defaultValue="basic-sharing" className="w-full">
+                <TabsList className="grid w-full grid-cols-6 bg-gray-100 p-1 m-4">
+                  <TabsTrigger value="basic-sharing" className="text-black data-[state=active]:bg-white data-[state=active]:text-black">
+                    Basic Sharing
+                  </TabsTrigger>
+                  <TabsTrigger value="custom-links" className="text-black data-[state=active]:bg-white data-[state=active]:text-black">
+                    Custom Links
+                  </TabsTrigger>
+                  <TabsTrigger value="social-platforms" className="text-black data-[state=active]:bg-white data-[state=active]:text-black">
+                    Social Platforms
+                  </TabsTrigger>
+                  <TabsTrigger value="embed-codes" className="text-black data-[state=active]:bg-white data-[state=active]:text-black">
+                    Embed & API
+                  </TabsTrigger>
+                  <TabsTrigger value="analytics" className="text-black data-[state=active]:bg-white data-[state=active]:text-black">
+                    Link Analytics
+                  </TabsTrigger>
+                  <TabsTrigger value="security" className="text-black data-[state=active]:bg-white data-[state=active]:text-black">
+                    Privacy & Security
+                  </TabsTrigger>
+                </TabsList>
+
+                {/* Basic Sharing Tab */}
+                <TabsContent value="basic-sharing" className="p-6 space-y-6">
+                  <div className="grid grid-cols-2 gap-6">
+                    <Card className="border-2 border-black">
+                      <CardHeader>
+                        <CardTitle className="text-black flex items-center">
+                          <Copy className="w-5 h-5 mr-2" />
+                          Quick Copy Links
+                        </CardTitle>
+                      </CardHeader>
+                      <CardContent className="space-y-4">
+                        <div className="space-y-3">
+                          <div>
+                            <label className="block text-sm font-medium text-black mb-1">Standard Link</label>
+                            <div className="flex space-x-2">
+                              <input 
+                                type="text" 
+                                value={`https://fashionsense.com/post/${copyLinkModal.id}`}
+                                readOnly
+                                className="flex-1 p-2 border border-gray-300 rounded text-sm bg-gray-50"
+                              />
+                              <Button size="sm" className="bg-blue-600 text-white px-4">
+                                <Copy className="w-4 h-4 mr-1" />
+                                Copy
+                              </Button>
+                            </div>
+                          </div>
+
+                          <div>
+                            <label className="block text-sm font-medium text-black mb-1">Short Link</label>
+                            <div className="flex space-x-2">
+                              <input 
+                                type="text" 
+                                value={`https://fash.ly/${copyLinkModal.id.substring(0, 8)}`}
+                                readOnly
+                                className="flex-1 p-2 border border-gray-300 rounded text-sm bg-gray-50"
+                              />
+                              <Button size="sm" className="bg-green-600 text-white px-4">
+                                <Copy className="w-4 h-4 mr-1" />
+                                Copy
+                              </Button>
+                            </div>
+                          </div>
+
+                          <div>
+                            <label className="block text-sm font-medium text-black mb-1">QR Code Link</label>
+                            <div className="flex items-center space-x-3">
+                              <div className="w-20 h-20 bg-gray-200 rounded border-2 border-gray-300 flex items-center justify-center">
+                                <QrCode className="w-8 h-8 text-gray-400" />
+                              </div>
+                              <div className="flex-1">
+                                <p className="text-sm text-gray-600 mb-2">Scannable QR code for mobile sharing</p>
+                                <div className="flex space-x-2">
+                                  <Button size="sm" variant="outline" className="border-black text-black">
+                                    <Download className="w-4 h-4 mr-1" />
+                                    Download PNG
+                                  </Button>
+                                  <Button size="sm" variant="outline" className="border-black text-black">
+                                    <Share2 className="w-4 h-4 mr-1" />
+                                    Share QR
+                                  </Button>
+                                </div>
+                              </div>
+                            </div>
+                          </div>
+                        </div>
+                      </CardContent>
+                    </Card>
+
+                    <Card className="border-2 border-black">
+                      <CardHeader>
+                        <CardTitle className="text-black">Post Preview</CardTitle>
+                      </CardHeader>
+                      <CardContent className="space-y-4">
+                        <div className="space-y-4">
+                          <div className="border border-gray-300 rounded-lg overflow-hidden">
+                            <img 
+                              src={copyLinkModal.imageUrl}
+                              alt={`${copyLinkModal.celebrityName} post preview`}
+                              className="w-full h-48 object-cover"
+                            />
+                            <div className="p-3">
+                              <h4 className="font-bold text-black mb-1">{copyLinkModal.celebrityName}</h4>
+                              <p className="text-sm text-gray-600 mb-2">
+                                {copyLinkModal.platform} • {new Date(copyLinkModal.timestamp).toLocaleDateString()}
+                              </p>
+                              <div className="flex items-center space-x-4 text-sm text-gray-500">
+                                <div className="flex items-center space-x-1">
+                                  <Heart className="w-4 h-4" />
+                                  <span>{(copyLinkModal.engagement.likes / 1000).toFixed(1)}K</span>
+                                </div>
+                                <div className="flex items-center space-x-1">
+                                  <MessageCircle className="w-4 h-4" />
+                                  <span>{(copyLinkModal.engagement.comments / 1000).toFixed(1)}K</span>
+                                </div>
+                                <div className="flex items-center space-x-1">
+                                  <Share2 className="w-4 h-4" />
+                                  <span>{(copyLinkModal.engagement.shares / 1000).toFixed(1)}K</span>
+                                </div>
+                              </div>
+                            </div>
+                          </div>
+
+                          <div className="p-3 bg-blue-50 border border-blue-200 rounded">
+                            <h6 className="font-medium text-blue-800 mb-2">Share Settings</h6>
+                            <div className="space-y-2">
+                              <label className="flex items-center space-x-2">
+                                <input type="checkbox" defaultChecked className="text-black" />
+                                <span className="text-sm text-blue-700">Include preview image</span>
+                              </label>
+                              <label className="flex items-center space-x-2">
+                                <input type="checkbox" defaultChecked className="text-black" />
+                                <span className="text-sm text-blue-700">Show engagement metrics</span>
+                              </label>
+                              <label className="flex items-center space-x-2">
+                                <input type="checkbox" className="text-black" />
+                                <span className="text-sm text-blue-700">Add attribution link</span>
+                              </label>
+                            </div>
+                          </div>
+                        </div>
+                      </CardContent>
+                    </Card>
+                  </div>
+                </TabsContent>
+
+                {/* Custom Links Tab */}
+                <TabsContent value="custom-links" className="p-6 space-y-6">
+                  <div className="grid grid-cols-2 gap-6">
+                    <Card className="border-2 border-black">
+                      <CardHeader>
+                        <CardTitle className="text-black flex items-center">
+                          <Settings className="w-5 h-5 mr-2" />
+                          Link Customization
+                        </CardTitle>
+                      </CardHeader>
+                      <CardContent className="space-y-4">
+                        <div className="space-y-4">
+                          <div>
+                            <label className="block text-sm font-medium text-black mb-2">Custom Slug</label>
+                            <div className="flex items-center space-x-2">
+                              <span className="text-sm text-gray-600">fashionsense.com/</span>
+                              <input 
+                                type="text" 
+                                placeholder="custom-slug-here"
+                                className="flex-1 p-2 border border-gray-300 rounded text-sm"
+                              />
+                            </div>
+                            <p className="text-xs text-gray-500 mt-1">Create a memorable, branded link</p>
+                          </div>
+
+                          <div>
+                            <label className="block text-sm font-medium text-black mb-2">Campaign Tags</label>
+                            <input 
+                              type="text" 
+                              placeholder="e.g., summer-2024, red-carpet"
+                              className="w-full p-2 border border-gray-300 rounded text-sm"
+                            />
+                            <p className="text-xs text-gray-500 mt-1">Track performance with UTM parameters</p>
+                          </div>
+
+                          <div>
+                            <label className="block text-sm font-medium text-black mb-2">Expiration Date</label>
+                            <select className="w-full p-2 border border-gray-300 rounded text-sm">
+                              <option>Never expires</option>
+                              <option>24 hours</option>
+                              <option>7 days</option>
+                              <option>30 days</option>
+                              <option>Custom date</option>
+                            </select>
+                          </div>
+
+                          <div>
+                            <label className="block text-sm font-medium text-black mb-2">Access Control</label>
+                            <div className="space-y-2">
+                              <label className="flex items-center space-x-2">
+                                <input type="radio" name="access" defaultChecked />
+                                <span className="text-sm text-gray-700">Public (anyone can access)</span>
+                              </label>
+                              <label className="flex items-center space-x-2">
+                                <input type="radio" name="access" />
+                                <span className="text-sm text-gray-700">Password protected</span>
+                              </label>
+                              <label className="flex items-center space-x-2">
+                                <input type="radio" name="access" />
+                                <span className="text-sm text-gray-700">Registered users only</span>
+                              </label>
+                            </div>
+                          </div>
+                        </div>
+                      </CardContent>
+                    </Card>
+
+                    <Card className="border-2 border-black">
+                      <CardHeader>
+                        <CardTitle className="text-black">Link Preview Options</CardTitle>
+                      </CardHeader>
+                      <CardContent className="space-y-4">
+                        <div className="space-y-4">
+                          <div>
+                            <label className="block text-sm font-medium text-black mb-2">Custom Title</label>
+                            <input 
+                              type="text" 
+                              defaultValue={`${copyLinkModal.celebrityName}'s Latest Look`}
+                              className="w-full p-2 border border-gray-300 rounded text-sm"
+                            />
+                          </div>
+
+                          <div>
+                            <label className="block text-sm font-medium text-black mb-2">Custom Description</label>
+                            <textarea 
+                              placeholder="Add a custom description for social media previews..."
+                              className="w-full p-2 border border-gray-300 rounded text-sm h-20 resize-none"
+                            />
+                          </div>
+
+                          <div>
+                            <label className="block text-sm font-medium text-black mb-2">Preview Image</label>
+                            <div className="flex space-x-3">
+                              <div className="flex-1">
+                                <select className="w-full p-2 border border-gray-300 rounded text-sm">
+                                  <option>Original post image</option>
+                                  <option>Custom thumbnail</option>
+                                  <option>Logo overlay</option>
+                                  <option>Collage view</option>
+                                </select>
+                              </div>
+                              <Button size="sm" variant="outline" className="border-black text-black">
+                                <Upload className="w-4 h-4 mr-1" />
+                                Upload
+                              </Button>
+                            </div>
+                          </div>
+
+                          <div className="p-3 bg-gray-50 border border-gray-300 rounded">
+                            <h6 className="font-medium text-black mb-2">Preview Example</h6>
+                            <div className="space-y-2">
+                              <div className="font-medium text-sm text-blue-600">
+                                {copyLinkModal.celebrityName}'s Latest Look | FashionSense
+                              </div>
+                              <div className="text-sm text-gray-600">
+                                Discover the complete outfit breakdown, shopping links, and style inspiration from this celebrity look.
+                              </div>
+                              <div className="text-xs text-green-600">
+                                fashionsense.com
+                              </div>
+                            </div>
+                          </div>
+
+                          <Button className="w-full bg-purple-600 text-white">
+                            <Wand2 className="w-4 h-4 mr-2" />
+                            Generate Custom Link
+                          </Button>
+                        </div>
+                      </CardContent>
+                    </Card>
+                  </div>
+                </TabsContent>
+
+                {/* Social Platforms Tab */}
+                <TabsContent value="social-platforms" className="p-6 space-y-6">
+                  <div className="grid grid-cols-3 gap-6">
+                    <Card className="border-2 border-black">
+                      <CardHeader>
+                        <CardTitle className="text-black flex items-center">
+                          <Share2 className="w-5 h-5 mr-2" />
+                          Direct Platform Sharing
+                        </CardTitle>
+                      </CardHeader>
+                      <CardContent className="space-y-4">
+                        <div className="space-y-3">
+                          {[
+                            { platform: 'Instagram Stories', icon: '📷', color: 'from-purple-400 to-pink-400', users: '2.4B' },
+                            { platform: 'TikTok', icon: '🎵', color: 'from-black to-gray-800', users: '1.7B' },
+                            { platform: 'Twitter/X', icon: '🐦', color: 'from-blue-400 to-blue-600', users: '550M' },
+                            { platform: 'Facebook', icon: '👥', color: 'from-blue-600 to-blue-700', users: '3.0B' },
+                            { platform: 'Pinterest', icon: '📌', color: 'from-red-500 to-red-600', users: '450M' },
+                            { platform: 'LinkedIn', icon: '💼', color: 'from-blue-700 to-blue-800', users: '900M' }
+                          ].map((social) => (
+                            <div key={social.platform} className="flex items-center justify-between p-3 border border-gray-200 rounded">
+                              <div className="flex items-center space-x-3">
+                                <div className={`w-10 h-10 bg-gradient-to-r ${social.color} rounded-full flex items-center justify-center text-white text-lg`}>
+                                  {social.icon}
+                                </div>
+                                <div>
+                                  <p className="font-medium text-black text-sm">{social.platform}</p>
+                                  <p className="text-xs text-gray-600">{social.users} users</p>
+                                </div>
+                              </div>
+                              <Button size="sm" className="bg-black text-white">
+                                Share
+                              </Button>
+                            </div>
+                          ))}
+                        </div>
+                      </CardContent>
+                    </Card>
+
+                    <Card className="border-2 border-black">
+                      <CardHeader>
+                        <CardTitle className="text-black">Platform Optimization</CardTitle>
+                      </CardHeader>
+                      <CardContent className="space-y-4">
+                        <div className="space-y-4">
+                          <div>
+                            <h5 className="font-medium text-black mb-3">Content Formatting</h5>
+                            <div className="space-y-2">
+                              <label className="flex items-center space-x-2">
+                                <input type="checkbox" defaultChecked className="text-black" />
+                                <span className="text-sm text-gray-700">Auto-add hashtags</span>
+                              </label>
+                              <label className="flex items-center space-x-2">
+                                <input type="checkbox" defaultChecked className="text-black" />
+                                <span className="text-sm text-gray-700">Optimize image sizes</span>
+                              </label>
+                              <label className="flex items-center space-x-2">
+                                <input type="checkbox" className="text-black" />
+                                <span className="text-sm text-gray-700">Add platform watermarks</span>
+                              </label>
+                              <label className="flex items-center space-x-2">
+                                <input type="checkbox" className="text-black" />
+                                <span className="text-sm text-gray-700">Include shopping tags</span>
+                              </label>
+                            </div>
+                          </div>
+
+                          <div>
+                            <h5 className="font-medium text-black mb-3">Scheduling Options</h5>
+                            <div className="space-y-2">
+                              <select className="w-full p-2 border border-gray-300 rounded text-sm">
+                                <option>Share immediately</option>
+                                <option>Schedule for optimal time</option>
+                                <option>Custom schedule</option>
+                                <option>Save as draft</option>
+                              </select>
+                              <div className="flex space-x-2">
+                                <input type="date" className="flex-1 p-2 border border-gray-300 rounded text-sm" />
+                                <input type="time" className="flex-1 p-2 border border-gray-300 rounded text-sm" />
+                              </div>
+                            </div>
+                          </div>
+
+                          <div className="p-3 bg-green-50 border border-green-200 rounded">
+                            <h6 className="font-medium text-green-800 mb-2">Best Times to Post</h6>
+                            <div className="space-y-1 text-sm text-green-700">
+                              <p>• Instagram: 6-8 PM weekdays</p>
+                              <p>• TikTok: 6-9 AM, 7-9 PM</p>
+                              <p>• Twitter: 9 AM, 12-3 PM</p>
+                              <p>• Pinterest: 8-11 PM</p>
+                            </div>
+                          </div>
+                        </div>
+                      </CardContent>
+                    </Card>
+
+                    <Card className="border-2 border-black">
+                      <CardHeader>
+                        <CardTitle className="text-black">Cross-Platform Campaign</CardTitle>
+                      </CardHeader>
+                      <CardContent className="space-y-4">
+                        <div className="space-y-4">
+                          <div>
+                            <h5 className="font-medium text-black mb-3">Multi-Platform Strategy</h5>
+                            <div className="space-y-2">
+                              <div className="p-3 bg-blue-50 border border-blue-200 rounded">
+                                <h6 className="font-medium text-blue-800 mb-1">Coordinated Campaign</h6>
+                                <p className="text-sm text-blue-700">Share across all platforms with optimized content for each</p>
+                                <div className="mt-2">
+                                  <Button size="sm" className="bg-blue-600 text-white">
+                                    <Zap className="w-4 h-4 mr-1" />
+                                    Launch Campaign
+                                  </Button>
+                                </div>
+                              </div>
+
+                              <div className="p-3 bg-purple-50 border border-purple-200 rounded">
+                                <h6 className="font-medium text-purple-800 mb-1">Sequential Rollout</h6>
+                                <p className="text-sm text-purple-700">Staggered posting across platforms for maximum reach</p>
+                                <div className="mt-2">
+                                  <Button size="sm" variant="outline" className="border-purple-300 text-purple-700">
+                                    <Calendar className="w-4 h-4 mr-1" />
+                                    Schedule Rollout
+                                  </Button>
+                                </div>
+                              </div>
+                            </div>
+                          </div>
+
+                          <div>
+                            <h5 className="font-medium text-black mb-3">Platform Performance</h5>
+                            <div className="space-y-2">
+                              <div className="flex justify-between text-sm">
+                                <span className="text-gray-600">Expected reach:</span>
+                                <span className="text-black">847K users</span>
+                              </div>
+                              <div className="flex justify-between text-sm">
+                                <span className="text-gray-600">Engagement rate:</span>
+                                <span className="text-green-600">4.2%</span>
+                              </div>
+                              <div className="flex justify-between text-sm">
+                                <span className="text-gray-600">Best performing:</span>
+                                <span className="text-purple-600">Instagram</span>
+                              </div>
+                            </div>
+                          </div>
+
+                          <div>
+                            <h5 className="font-medium text-black mb-3">Content Variations</h5>
+                            <div className="space-y-2">
+                              <Button size="sm" variant="outline" className="w-full border-black text-black">
+                                <Image className="w-4 h-4 mr-2" />
+                                Generate Platform Previews
+                              </Button>
+                              <Button size="sm" variant="outline" className="w-full border-black text-black">
+                                <Type className="w-4 h-4 mr-2" />
+                                Customize Captions
+                              </Button>
+                            </div>
+                          </div>
+                        </div>
+                      </CardContent>
+                    </Card>
+                  </div>
+                </TabsContent>
+
+                {/* Embed & API Tab */}
+                <TabsContent value="embed-codes" className="p-6 space-y-6">
+                  <div className="grid grid-cols-2 gap-6">
+                    <Card className="border-2 border-black">
+                      <CardHeader>
+                        <CardTitle className="text-black flex items-center">
+                          <Code className="w-5 h-5 mr-2" />
+                          Embed Code Generator
+                        </CardTitle>
+                      </CardHeader>
+                      <CardContent className="space-y-4">
+                        <div className="space-y-4">
+                          <div>
+                            <h5 className="font-medium text-black mb-3">Embed Options</h5>
+                            <div className="space-y-2">
+                              <label className="flex items-center space-x-2">
+                                <input type="checkbox" defaultChecked className="text-black" />
+                                <span className="text-sm text-gray-700">Show engagement metrics</span>
+                              </label>
+                              <label className="flex items-center space-x-2">
+                                <input type="checkbox" defaultChecked className="text-black" />
+                                <span className="text-sm text-gray-700">Include shopping links</span>
+                              </label>
+                              <label className="flex items-center space-x-2">
+                                <input type="checkbox" className="text-black" />
+                                <span className="text-sm text-gray-700">Auto-play videos</span>
+                              </label>
+                              <label className="flex items-center space-x-2">
+                                <input type="checkbox" className="text-black" />
+                                <span className="text-sm text-gray-700">Show related posts</span>
+                              </label>
+                            </div>
+                          </div>
+
+                          <div>
+                            <h5 className="font-medium text-black mb-3">Embed Size</h5>
+                            <div className="grid grid-cols-2 gap-2">
+                              <button className="p-2 border border-gray-300 rounded text-sm hover:bg-gray-50">
+                                Small (300×400)
+                              </button>
+                              <button className="p-2 border border-gray-300 rounded text-sm hover:bg-gray-50">
+                                Medium (400×600)
+                              </button>
+                              <button className="p-2 border border-gray-300 rounded text-sm hover:bg-gray-50">
+                                Large (500×750)
+                              </button>
+                              <button className="p-2 border border-gray-300 rounded text-sm hover:bg-gray-50">
+                                Responsive
+                              </button>
+                            </div>
+                          </div>
+
+                          <div>
+                            <h5 className="font-medium text-black mb-2">Generated Code</h5>
+                            <textarea 
+                              value={`<iframe src="https://fashionsense.com/embed/post/${copyLinkModal.id}?metrics=true&shopping=true" width="400" height="600" frameborder="0" scrolling="no"></iframe>`}
+                              readOnly
+                              className="w-full p-3 border border-gray-300 rounded text-xs h-24 resize-none bg-gray-50 font-mono"
+                            />
+                            <div className="flex space-x-2 mt-2">
+                              <Button size="sm" className="bg-blue-600 text-white flex-1">
+                                <Copy className="w-4 h-4 mr-1" />
+                                Copy Code
+                              </Button>
+                              <Button size="sm" variant="outline" className="border-black text-black">
+                                <Eye className="w-4 h-4 mr-1" />
+                                Preview
+                              </Button>
+                            </div>
+                          </div>
+                        </div>
+                      </CardContent>
+                    </Card>
+
+                    <Card className="border-2 border-black">
+                      <CardHeader>
+                        <CardTitle className="text-black">API Integration</CardTitle>
+                      </CardHeader>
+                      <CardContent className="space-y-4">
+                        <div className="space-y-4">
+                          <div>
+                            <h5 className="font-medium text-black mb-3">API Endpoints</h5>
+                            <div className="space-y-3">
+                              <div className="p-3 bg-gray-50 border border-gray-300 rounded">
+                                <div className="flex items-center justify-between mb-2">
+                                  <code className="text-sm font-mono text-blue-600">GET /api/posts/{copyLinkModal.id}</code>
+                                  <Badge className="bg-green-100 text-green-800">JSON</Badge>
+                                </div>
+                                <p className="text-xs text-gray-600">Retrieve post data and metadata</p>
+                              </div>
+
+                              <div className="p-3 bg-gray-50 border border-gray-300 rounded">
+                                <div className="flex items-center justify-between mb-2">
+                                  <code className="text-sm font-mono text-blue-600">GET /api/outfits/{copyLinkModal.id}</code>
+                                  <Badge className="bg-blue-100 text-blue-800">JSON</Badge>
+                                </div>
+                                <p className="text-xs text-gray-600">Get detailed outfit breakdown and shopping links</p>
+                              </div>
+
+                              <div className="p-3 bg-gray-50 border border-gray-300 rounded">
+                                <div className="flex items-center justify-between mb-2">
+                                  <code className="text-sm font-mono text-blue-600">GET /api/analytics/{copyLinkModal.id}</code>
+                                  <Badge className="bg-purple-100 text-purple-800">JSON</Badge>
+                                </div>
+                                <p className="text-xs text-gray-600">Access engagement and performance metrics</p>
+                              </div>
+                            </div>
+                          </div>
+
+                          <div>
+                            <h5 className="font-medium text-black mb-3">API Authentication</h5>
+                            <div className="space-y-2">
+                              <input 
+                                type="text" 
+                                placeholder="Your API key"
+                                className="w-full p-2 border border-gray-300 rounded text-sm"
+                              />
+                              <div className="flex space-x-2">
+                                <Button size="sm" variant="outline" className="border-green-300 text-green-700">
+                                  <Key className="w-4 h-4 mr-1" />
+                                  Generate Key
+                                </Button>
+                                <Button size="sm" variant="outline" className="border-blue-300 text-blue-700">
+                                  <FileText className="w-4 h-4 mr-1" />
+                                  View Docs
+                                </Button>
+                              </div>
+                            </div>
+                          </div>
+
+                          <div>
+                            <h5 className="font-medium text-black mb-3">Webhook Setup</h5>
+                            <div className="space-y-2">
+                              <input 
+                                type="url" 
+                                placeholder="https://your-site.com/webhook"
+                                className="w-full p-2 border border-gray-300 rounded text-sm"
+                              />
+                              <div className="space-y-1">
+                                <label className="flex items-center space-x-2">
+                                  <input type="checkbox" className="text-black" />
+                                  <span className="text-sm text-gray-700">Engagement updates</span>
+                                </label>
+                                <label className="flex items-center space-x-2">
+                                  <input type="checkbox" className="text-black" />
+                                  <span className="text-sm text-gray-700">New comments</span>
+                                </label>
+                                <label className="flex items-center space-x-2">
+                                  <input type="checkbox" className="text-black" />
+                                  <span className="text-sm text-gray-700">Price changes</span>
+                                </label>
+                              </div>
+                            </div>
+                          </div>
+                        </div>
+                      </CardContent>
+                    </Card>
+                  </div>
+                </TabsContent>
+
+                {/* Link Analytics Tab */}
+                <TabsContent value="analytics" className="p-6 space-y-6">
+                  <div className="grid grid-cols-3 gap-6">
+                    <Card className="border-2 border-black">
+                      <CardHeader>
+                        <CardTitle className="text-black flex items-center">
+                          <BarChart3 className="w-5 h-5 mr-2" />
+                          Link Performance
+                        </CardTitle>
+                      </CardHeader>
+                      <CardContent className="space-y-4">
+                        <div className="space-y-4">
+                          <div className="grid grid-cols-2 gap-3">
+                            <div className="text-center p-3 bg-blue-50 border border-blue-200 rounded">
+                              <div className="text-lg font-bold text-blue-800">{Math.floor(Math.random() * 10000) + 5000}</div>
+                              <div className="text-xs text-blue-600">Total Clicks</div>
+                            </div>
+                            <div className="text-center p-3 bg-green-50 border border-green-200 rounded">
+                              <div className="text-lg font-bold text-green-800">{Math.floor(Math.random() * 5000) + 2000}</div>
+                              <div className="text-xs text-green-600">Unique Visitors</div>
+                            </div>
+                            <div className="text-center p-3 bg-purple-50 border border-purple-200 rounded">
+                              <div className="text-lg font-bold text-purple-800">{Math.floor(Math.random() * 20) + 60}%</div>
+                              <div className="text-xs text-purple-600">Engagement Rate</div>
+                            </div>
+                            <div className="text-center p-3 bg-orange-50 border border-orange-200 rounded">
+                              <div className="text-lg font-bold text-orange-800">{Math.floor(Math.random() * 10) + 15}%</div>
+                              <div className="text-xs text-orange-600">Conversion Rate</div>
+                            </div>
+                          </div>
+
+                          <div>
+                            <h5 className="font-medium text-black mb-3">Traffic Sources</h5>
+                            <div className="space-y-2">
+                              <div className="flex justify-between text-sm">
+                                <span className="text-gray-600">Instagram:</span>
+                                <span className="text-black">{Math.floor(Math.random() * 30) + 40}%</span>
+                              </div>
+                              <div className="flex justify-between text-sm">
+                                <span className="text-gray-600">TikTok:</span>
+                                <span className="text-black">{Math.floor(Math.random() * 20) + 25}%</span>
+                              </div>
+                              <div className="flex justify-between text-sm">
+                                <span className="text-gray-600">Direct:</span>
+                                <span className="text-black">{Math.floor(Math.random() * 15) + 15}%</span>
+                              </div>
+                              <div className="flex justify-between text-sm">
+                                <span className="text-gray-600">Other:</span>
+                                <span className="text-black">{Math.floor(Math.random() * 10) + 10}%</span>
+                              </div>
+                            </div>
+                          </div>
+                        </div>
+                      </CardContent>
+                    </Card>
+
+                    <Card className="border-2 border-black">
+                      <CardHeader>
+                        <CardTitle className="text-black">Geographic Distribution</CardTitle>
+                      </CardHeader>
+                      <CardContent className="space-y-4">
+                        <div className="space-y-4">
+                          <div>
+                            <h5 className="font-medium text-black mb-3">Top Countries</h5>
+                            <div className="space-y-3">
+                              {[
+                                { country: 'United States', flag: '🇺🇸', percentage: Math.floor(Math.random() * 20) + 35 },
+                                { country: 'United Kingdom', flag: '🇬🇧', percentage: Math.floor(Math.random() * 10) + 15 },
+                                { country: 'Canada', flag: '🇨🇦', percentage: Math.floor(Math.random() * 8) + 10 },
+                                { country: 'Australia', flag: '🇦🇺', percentage: Math.floor(Math.random() * 6) + 8 },
+                                { country: 'Germany', flag: '🇩🇪', percentage: Math.floor(Math.random() * 5) + 6 }
+                              ].map((location) => (
+                                <div key={location.country} className="flex items-center justify-between">
+                                  <div className="flex items-center space-x-2">
+                                    <span className="text-lg">{location.flag}</span>
+                                    <span className="text-sm text-gray-700">{location.country}</span>
+                                  </div>
+                                  <span className="text-sm font-medium text-black">{location.percentage}%</span>
+                                </div>
+                              ))}
+                            </div>
+                          </div>
+
+                          <div>
+                            <h5 className="font-medium text-black mb-3">Device Breakdown</h5>
+                            <div className="space-y-2">
+                              <div className="flex justify-between text-sm">
+                                <span className="text-gray-600">Mobile:</span>
+                                <span className="text-black">{Math.floor(Math.random() * 15) + 70}%</span>
+                              </div>
+                              <div className="flex justify-between text-sm">
+                                <span className="text-gray-600">Desktop:</span>
+                                <span className="text-black">{Math.floor(Math.random() * 10) + 20}%</span>
+                              </div>
+                              <div className="flex justify-between text-sm">
+                                <span className="text-gray-600">Tablet:</span>
+                                <span className="text-black">{Math.floor(Math.random() * 5) + 5}%</span>
+                              </div>
+                            </div>
+                          </div>
+                        </div>
+                      </CardContent>
+                    </Card>
+
+                    <Card className="border-2 border-black">
+                      <CardHeader>
+                        <CardTitle className="text-black">Time-Based Analytics</CardTitle>
+                      </CardHeader>
+                      <CardContent className="space-y-4">
+                        <div className="space-y-4">
+                          <div>
+                            <h5 className="font-medium text-black mb-3">Peak Activity Hours</h5>
+                            <div className="space-y-2">
+                              <div className="flex justify-between text-sm">
+                                <span className="text-gray-600">9:00 AM:</span>
+                                <span className="text-black">{Math.floor(Math.random() * 200) + 100} clicks</span>
+                              </div>
+                              <div className="flex justify-between text-sm">
+                                <span className="text-gray-600">1:00 PM:</span>
+                                <span className="text-black">{Math.floor(Math.random() * 300) + 200} clicks</span>
+                              </div>
+                              <div className="flex justify-between text-sm">
+                                <span className="text-gray-600">6:00 PM:</span>
+                                <span className="text-black">{Math.floor(Math.random() * 400) + 300} clicks</span>
+                              </div>
+                              <div className="flex justify-between text-sm">
+                                <span className="text-gray-600">9:00 PM:</span>
+                                <span className="text-black">{Math.floor(Math.random() * 250) + 150} clicks</span>
+                              </div>
+                            </div>
+                          </div>
+
+                          <div>
+                            <h5 className="font-medium text-black mb-3">Weekly Trends</h5>
+                            <div className="space-y-2">
+                              {['Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday', 'Sunday'].map((day) => (
+                                <div key={day} className="flex justify-between text-sm">
+                                  <span className="text-gray-600">{day}:</span>
+                                  <span className="text-black">{Math.floor(Math.random() * 1000) + 500} clicks</span>
+                                </div>
+                              ))}
+                            </div>
+                          </div>
+
+                          <div className="space-y-2">
+                            <Button size="sm" variant="outline" className="w-full border-black text-black">
+                              <Download className="w-4 h-4 mr-2" />
+                              Export Report
+                            </Button>
+                            <Button size="sm" variant="outline" className="w-full border-blue-300 text-blue-700">
+                              <RefreshCw className="w-4 h-4 mr-2" />
+                              Refresh Data
+                            </Button>
+                          </div>
+                        </div>
+                      </CardContent>
+                    </Card>
+                  </div>
+                </TabsContent>
+
+                {/* Privacy & Security Tab */}
+                <TabsContent value="security" className="p-6 space-y-6">
+                  <div className="grid grid-cols-2 gap-6">
+                    <Card className="border-2 border-black">
+                      <CardHeader>
+                        <CardTitle className="text-black flex items-center">
+                          <Shield className="w-5 h-5 mr-2" />
+                          Link Security Settings
+                        </CardTitle>
+                      </CardHeader>
+                      <CardContent className="space-y-4">
+                        <div className="space-y-4">
+                          <div>
+                            <h5 className="font-medium text-black mb-3">Access Controls</h5>
+                            <div className="space-y-2">
+                              <label className="flex items-center space-x-2">
+                                <input type="checkbox" className="text-black" />
+                                <span className="text-sm text-gray-700">Password protection</span>
+                              </label>
+                              <label className="flex items-center space-x-2">
+                                <input type="checkbox" className="text-black" />
+                                <span className="text-sm text-gray-700">Geographic restrictions</span>
+                              </label>
+                              <label className="flex items-center space-x-2">
+                                <input type="checkbox" className="text-black" />
+                                <span className="text-sm text-gray-700">Time-based access limits</span>
+                              </label>
+                              <label className="flex items-center space-x-2">
+                                <input type="checkbox" className="text-black" />
+                                <span className="text-sm text-gray-700">IP address filtering</span>
+                              </label>
+                            </div>
+                          </div>
+
+                          <div>
+                            <h5 className="font-medium text-black mb-3">Privacy Options</h5>
+                            <div className="space-y-2">
+                              <label className="flex items-center space-x-2">
+                                <input type="checkbox" defaultChecked className="text-black" />
+                                <span className="text-sm text-gray-700">Hide from search engines</span>
+                              </label>
+                              <label className="flex items-center space-x-2">
+                                <input type="checkbox" className="text-black" />
+                                <span className="text-sm text-gray-700">Disable right-click protection</span>
+                              </label>
+                              <label className="flex items-center space-x-2">
+                                <input type="checkbox" className="text-black" />
+                                <span className="text-sm text-gray-700">Anonymous viewing mode</span>
+                              </label>
+                              <label className="flex items-center space-x-2">
+                                <input type="checkbox" className="text-black" />
+                                <span className="text-sm text-gray-700">GDPR compliance mode</span>
+                              </label>
+                            </div>
+                          </div>
+
+                          <div>
+                            <h5 className="font-medium text-black mb-3">Data Protection</h5>
+                            <div className="space-y-2">
+                              <div className="p-3 bg-green-50 border border-green-200 rounded">
+                                <h6 className="font-medium text-green-800 mb-1">SSL Encryption</h6>
+                                <p className="text-sm text-green-700">All data transmitted securely with 256-bit encryption</p>
+                              </div>
+                              <div className="p-3 bg-blue-50 border border-blue-200 rounded">
+                                <h6 className="font-medium text-blue-800 mb-1">Data Retention</h6>
+                                <p className="text-sm text-blue-700">Analytics data stored for 90 days maximum</p>
+                              </div>
+                            </div>
+                          </div>
+                        </div>
+                      </CardContent>
+                    </Card>
+
+                    <Card className="border-2 border-black">
+                      <CardHeader>
+                        <CardTitle className="text-black">Link Management</CardTitle>
+                      </CardHeader>
+                      <CardContent className="space-y-4">
+                        <div className="space-y-4">
+                          <div>
+                            <h5 className="font-medium text-black mb-3">Link Status</h5>
+                            <div className="space-y-3">
+                              <div className="flex items-center justify-between p-3 bg-green-50 border border-green-200 rounded">
+                                <div className="flex items-center space-x-2">
+                                  <div className="w-3 h-3 bg-green-500 rounded-full"></div>
+                                  <span className="text-sm font-medium text-green-800">Active</span>
+                                </div>
+                                <Badge className="bg-green-100 text-green-800">Live</Badge>
+                              </div>
+                              
+                              <div className="space-y-2 text-sm">
+                                <div className="flex justify-between">
+                                  <span className="text-gray-600">Created:</span>
+                                  <span className="text-black">{new Date().toLocaleDateString()}</span>
+                                </div>
+                                <div className="flex justify-between">
+                                  <span className="text-gray-600">Last accessed:</span>
+                                  <span className="text-black">{Math.floor(Math.random() * 60)} minutes ago</span>
+                                </div>
+                                <div className="flex justify-between">
+                                  <span className="text-gray-600">Expires:</span>
+                                  <span className="text-black">Never</span>
+                                </div>
+                              </div>
+                            </div>
+                          </div>
+
+                          <div>
+                            <h5 className="font-medium text-black mb-3">Quick Actions</h5>
+                            <div className="space-y-2">
+                              <Button size="sm" variant="outline" className="w-full border-orange-300 text-orange-700">
+                                <Pause className="w-4 h-4 mr-2" />
+                                Temporarily Disable
+                              </Button>
+                              <Button size="sm" variant="outline" className="w-full border-blue-300 text-blue-700">
+                                <RefreshCw className="w-4 h-4 mr-2" />
+                                Regenerate Link
+                              </Button>
+                              <Button size="sm" variant="outline" className="w-full border-red-300 text-red-700">
+                                <Trash2 className="w-4 h-4 mr-2" />
+                                Delete Link
+                              </Button>
+                            </div>
+                          </div>
+
+                          <div>
+                            <h5 className="font-medium text-black mb-3">Security Alerts</h5>
+                            <div className="space-y-2">
+                              <div className="p-2 bg-yellow-50 border border-yellow-200 rounded">
+                                <div className="flex items-center space-x-2">
+                                  <AlertTriangle className="w-4 h-4 text-yellow-600" />
+                                  <span className="text-sm text-yellow-800">Unusual activity detected</span>
+                                </div>
+                                <p className="text-xs text-yellow-700 mt-1">High click rate from unknown sources</p>
+                              </div>
+                              
+                              <div className="flex space-x-2">
+                                <Button size="sm" variant="outline" className="border-yellow-300 text-yellow-700 flex-1">
+                                  <Eye className="w-4 h-4 mr-1" />
+                                  Investigate
+                                </Button>
+                                <Button size="sm" variant="outline" className="border-red-300 text-red-700 flex-1">
+                                  <ShieldX className="w-4 h-4 mr-1" />
+                                  Block
+                                </Button>
+                              </div>
+                            </div>
+                          </div>
+                        </div>
+                      </CardContent>
+                    </Card>
                   </div>
                 </TabsContent>
               </Tabs>
