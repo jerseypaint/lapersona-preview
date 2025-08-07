@@ -5,7 +5,7 @@ import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { Badge } from "@/components/ui/badge";
 import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
 import { 
-  Search, Camera, Heart, MessageCircle, Share, Share2, ShoppingBag, Eye, TrendingUp, 
+  Search, Camera, Heart, Share, Share2, ShoppingBag, Eye, TrendingUp, 
   BarChart3, Tag, Filter, Users, DollarSign, Calendar, MapPin, Zap, Star,
   Clock, Globe, Bookmark, Download, ExternalLink,
   Play, Volume2, Image, Video, Sparkles, Crown, Target, Network, Scan,
@@ -15,7 +15,8 @@ import {
   User, Leaf, Recycle, RotateCcw, CheckCircle, Award, Package,
   Link2, QrCode, Upload, Wand2, Code, Key, RefreshCw, Pause,
   ShieldX, AlertTriangle, Scale, Type, EyeOff, Phone, Smartphone,
-  Tablet, Monitor
+  Tablet, Monitor, Ruler, Brain, Save, Scissors, RotateCw, Palette,
+  MessageCircle
 } from "lucide-react";
 import { 
   SiInstagram, SiTiktok, SiX, SiYoutube, SiFacebook, 
@@ -112,6 +113,7 @@ export default function CelebritySocialAnalysis() {
   const [shareModal, setShareModal] = useState<SocialPost | null>(null);
   const [saveModal, setSaveModal] = useState<SocialPost | null>(null);
   const [purchaseModal, setPurchaseModal] = useState<SocialPost | null>(null);
+  const [sizeGuideModal, setSizeGuideModal] = useState<SocialPost | null>(null);
   const [analysisMode, setAnalysisMode] = useState<"grid" | "detailed">("grid");
   const [isScanning, setIsScanning] = useState(false);
   const [showScanModal, setShowScanModal] = useState(false);
@@ -5157,7 +5159,11 @@ export default function CelebritySocialAnalysis() {
                                 className="p-2 border border-gray-300 rounded text-black text-sm"
                               />
                             </div>
-                            <Button size="sm" className="w-full bg-blue-600 text-white">
+                            <Button 
+                              size="sm" 
+                              className="w-full bg-blue-600 text-white"
+                              onClick={() => setSizeGuideModal(cartModalPost)}
+                            >
                               Get My Size
                             </Button>
                           </div>
@@ -18408,6 +18414,1002 @@ export default FashionSenseEmbed;`}
                           <div className="flex items-center justify-center space-x-2 text-sm text-gray-600">
                             <Shield className="w-4 h-4" />
                             <span>Secure 256-bit SSL encryption</span>
+                          </div>
+                        </div>
+                      </CardContent>
+                    </Card>
+                  </div>
+                </TabsContent>
+              </Tabs>
+            </div>
+          </div>
+        </div>
+      )}
+
+      {/* Size Guide Modal */}
+      {sizeGuideModal && (
+        <div className="fixed inset-0 bg-black bg-opacity-50 flex items-center justify-center z-50 p-4">
+          <div className="bg-white rounded-lg shadow-xl max-w-7xl w-full max-h-[90vh] overflow-hidden">
+            <div className="flex items-center justify-between p-6 border-b border-gray-200">
+              <div className="flex items-center space-x-4">
+                <Ruler className="w-6 h-6 text-blue-500" />
+                <div>
+                  <h2 className="text-2xl font-bold text-black">Smart Size Guide</h2>
+                  <p className="text-gray-600">AI-powered size recommendations for {sizeGuideModal.celebrityName}'s look</p>
+                </div>
+              </div>
+              <Button 
+                variant="outline" 
+                size="sm" 
+                onClick={() => setSizeGuideModal(null)}
+                className="border-black text-black"
+              >
+                ✕
+              </Button>
+            </div>
+            
+            <div className="h-[75vh] overflow-y-auto">
+              <Tabs defaultValue="measurements" className="w-full">
+                <TabsList className="grid w-full grid-cols-6 bg-gray-100 p-1 m-4">
+                  <TabsTrigger value="measurements" className="text-black data-[state=active]:bg-white data-[state=active]:text-black">
+                    Body Measurements
+                  </TabsTrigger>
+                  <TabsTrigger value="ai-sizing" className="text-black data-[state=active]:bg-white data-[state=active]:text-black">
+                    AI Sizing
+                  </TabsTrigger>
+                  <TabsTrigger value="item-fit" className="text-black data-[state=active]:bg-white data-[state=active]:text-black">
+                    Item Fit Guide
+                  </TabsTrigger>
+                  <TabsTrigger value="virtual-try" className="text-black data-[state=active]:bg-white data-[state=active]:text-black">
+                    Virtual Try-On
+                  </TabsTrigger>
+                  <TabsTrigger value="reviews" className="text-black data-[state=active]:bg-white data-[state=active]:text-black">
+                    Size Reviews
+                  </TabsTrigger>
+                  <TabsTrigger value="fit-analytics" className="text-black data-[state=active]:bg-white data-[state=active]:text-black">
+                    Fit Analytics
+                  </TabsTrigger>
+                </TabsList>
+
+                {/* Body Measurements Tab */}
+                <TabsContent value="measurements" className="p-6 space-y-6">
+                  <div className="grid grid-cols-2 gap-6">
+                    <Card className="border-2 border-black">
+                      <CardHeader>
+                        <CardTitle className="text-black flex items-center">
+                          <User className="w-5 h-5 mr-2" />
+                          Personal Measurements
+                        </CardTitle>
+                      </CardHeader>
+                      <CardContent className="space-y-4">
+                        <div className="aspect-square bg-gradient-to-br from-blue-50 to-purple-50 rounded-lg p-6 flex items-center justify-center">
+                          <div className="text-center">
+                            <div className="w-32 h-48 mx-auto bg-blue-100 rounded-lg flex items-center justify-center mb-4">
+                              <User className="w-16 h-16 text-blue-500" />
+                            </div>
+                            <p className="text-sm text-gray-600 mb-4">Upload a photo for AI body analysis</p>
+                            <Button size="sm" className="bg-blue-600 text-white">
+                              <Camera className="w-4 h-4 mr-2" />
+                              Take Photo
+                            </Button>
+                          </div>
+                        </div>
+                        
+                        <div className="space-y-4">
+                          <div className="grid grid-cols-2 gap-3">
+                            <div>
+                              <label className="block text-sm font-medium text-black mb-1">Height</label>
+                              <div className="flex space-x-2">
+                                <input 
+                                  type="number" 
+                                  placeholder="5"
+                                  className="w-16 p-2 border border-gray-300 rounded text-black text-sm"
+                                />
+                                <span className="self-center text-sm text-gray-500">ft</span>
+                                <input 
+                                  type="number" 
+                                  placeholder="6"
+                                  className="w-16 p-2 border border-gray-300 rounded text-black text-sm"
+                                />
+                                <span className="self-center text-sm text-gray-500">in</span>
+                              </div>
+                            </div>
+                            <div>
+                              <label className="block text-sm font-medium text-black mb-1">Weight</label>
+                              <div className="flex space-x-2">
+                                <input 
+                                  type="number" 
+                                  placeholder="130"
+                                  className="flex-1 p-2 border border-gray-300 rounded text-black text-sm"
+                                />
+                                <span className="self-center text-sm text-gray-500">lbs</span>
+                              </div>
+                            </div>
+                          </div>
+
+                          <div className="grid grid-cols-3 gap-3">
+                            <div>
+                              <label className="block text-sm font-medium text-black mb-1">Bust</label>
+                              <div className="flex space-x-2">
+                                <input 
+                                  type="number" 
+                                  placeholder="34"
+                                  className="w-16 p-2 border border-gray-300 rounded text-black text-sm"
+                                />
+                                <span className="self-center text-sm text-gray-500">in</span>
+                              </div>
+                            </div>
+                            <div>
+                              <label className="block text-sm font-medium text-black mb-1">Waist</label>
+                              <div className="flex space-x-2">
+                                <input 
+                                  type="number" 
+                                  placeholder="26"
+                                  className="w-16 p-2 border border-gray-300 rounded text-black text-sm"
+                                />
+                                <span className="self-center text-sm text-gray-500">in</span>
+                              </div>
+                            </div>
+                            <div>
+                              <label className="block text-sm font-medium text-black mb-1">Hips</label>
+                              <div className="flex space-x-2">
+                                <input 
+                                  type="number" 
+                                  placeholder="36"
+                                  className="w-16 p-2 border border-gray-300 rounded text-black text-sm"
+                                />
+                                <span className="self-center text-sm text-gray-500">in</span>
+                              </div>
+                            </div>
+                          </div>
+
+                          <div className="pt-4 border-t border-gray-200">
+                            <h5 className="font-medium text-black mb-3">Additional Measurements</h5>
+                            <div className="grid grid-cols-2 gap-3">
+                              <div>
+                                <label className="block text-sm text-gray-600 mb-1">Shoulder Width</label>
+                                <input type="number" placeholder="16" className="w-full p-2 border border-gray-300 rounded text-black text-sm" />
+                              </div>
+                              <div>
+                                <label className="block text-sm text-gray-600 mb-1">Arm Length</label>
+                                <input type="number" placeholder="24" className="w-full p-2 border border-gray-300 rounded text-black text-sm" />
+                              </div>
+                              <div>
+                                <label className="block text-sm text-gray-600 mb-1">Torso Length</label>
+                                <input type="number" placeholder="26" className="w-full p-2 border border-gray-300 rounded text-black text-sm" />
+                              </div>
+                              <div>
+                                <label className="block text-sm text-gray-600 mb-1">Inseam</label>
+                                <input type="number" placeholder="30" className="w-full p-2 border border-gray-300 rounded text-black text-sm" />
+                              </div>
+                            </div>
+                          </div>
+
+                          <Button className="w-full bg-black text-white">
+                            <Save className="w-4 h-4 mr-2" />
+                            Save My Measurements
+                          </Button>
+                        </div>
+                      </CardContent>
+                    </Card>
+
+                    <Card className="border-2 border-black">
+                      <CardHeader>
+                        <CardTitle className="text-black">Celebrity Reference</CardTitle>
+                      </CardHeader>
+                      <CardContent className="space-y-4">
+                        <div className="text-center">
+                          <img 
+                            src={sizeGuideModal.imageUrl} 
+                            alt={sizeGuideModal.celebrityName}
+                            className="w-32 h-40 object-cover rounded-lg mx-auto mb-4"
+                          />
+                          <h4 className="font-medium text-black">{sizeGuideModal.celebrityName}</h4>
+                          <p className="text-sm text-gray-600">Reference measurements</p>
+                        </div>
+
+                        <div className="space-y-3">
+                          <div className="p-3 bg-blue-50 border border-blue-200 rounded">
+                            <h5 className="font-medium text-blue-800 mb-2">Celebrity Stats</h5>
+                            <div className="grid grid-cols-2 gap-2 text-sm">
+                              <div>Height: 5'10"</div>
+                              <div>Weight: 130 lbs</div>
+                              <div>Bust: 34"</div>
+                              <div>Waist: 24"</div>
+                              <div>Hips: 35"</div>
+                              <div>Dress Size: 4</div>
+                            </div>
+                          </div>
+
+                          <div className="space-y-2">
+                            <h5 className="font-medium text-black">Size Comparison</h5>
+                            {sizeGuideModal.detectedItems.slice(0, 3).map((item, index) => (
+                              <div key={item.id} className="flex items-center justify-between p-2 bg-gray-50 rounded">
+                                <span className="text-sm text-black">{item.brand} {item.productName}</span>
+                                <Badge className="bg-green-100 text-green-800 text-xs">Size 4</Badge>
+                              </div>
+                            ))}
+                          </div>
+
+                          <div className="p-3 bg-yellow-50 border border-yellow-200 rounded">
+                            <h5 className="font-medium text-yellow-800 mb-1">Size Match Analysis</h5>
+                            <p className="text-sm text-yellow-700">
+                              Based on your measurements, you're <strong>87% similar</strong> to {sizeGuideModal.celebrityName}'s body type.
+                            </p>
+                          </div>
+                        </div>
+                      </CardContent>
+                    </Card>
+                  </div>
+                </TabsContent>
+
+                {/* AI Sizing Tab */}
+                <TabsContent value="ai-sizing" className="p-6 space-y-6">
+                  <div className="grid grid-cols-2 gap-6">
+                    <Card className="border-2 border-black">
+                      <CardHeader>
+                        <CardTitle className="text-black flex items-center">
+                          <Brain className="w-5 h-5 mr-2" />
+                          AI Size Recommendations
+                        </CardTitle>
+                      </CardHeader>
+                      <CardContent className="space-y-4">
+                        <div className="p-4 bg-gradient-to-r from-purple-50 to-blue-50 border border-purple-200 rounded-lg">
+                          <div className="flex items-center justify-between mb-3">
+                            <h5 className="font-medium text-purple-800">AI Analysis Complete</h5>
+                            <Badge className="bg-purple-600 text-white">98% Accuracy</Badge>
+                          </div>
+                          <p className="text-sm text-purple-700 mb-3">
+                            Our AI analyzed 50,000+ similar body types and style preferences to recommend your perfect sizes.
+                          </p>
+                          <div className="flex items-center space-x-2">
+                            <div className="w-8 h-8 bg-purple-600 rounded-full flex items-center justify-center">
+                              <Sparkles className="w-4 h-4 text-white" />
+                            </div>
+                            <span className="text-sm font-medium text-purple-800">Confidence Score: 98%</span>
+                          </div>
+                        </div>
+
+                        <div className="space-y-3">
+                          {sizeGuideModal.detectedItems.map((item, index) => (
+                            <div key={item.id} className="p-4 border border-gray-200 rounded-lg">
+                              <div className="flex items-center justify-between mb-3">
+                                <h6 className="font-medium text-black">{item.brand}</h6>
+                                <Badge className="bg-green-100 text-green-800">Perfect Match</Badge>
+                              </div>
+                              
+                              <div className="grid grid-cols-2 gap-4 mb-3">
+                                <div>
+                                  <span className="text-sm text-gray-600">Recommended Size:</span>
+                                  <div className="text-lg font-bold text-black">Medium</div>
+                                </div>
+                                <div>
+                                  <span className="text-sm text-gray-600">Fit Confidence:</span>
+                                  <div className="text-lg font-bold text-green-600">96%</div>
+                                </div>
+                              </div>
+
+                              <div className="space-y-2">
+                                <div className="flex items-center justify-between text-sm">
+                                  <span className="text-gray-600">Length:</span>
+                                  <span className="text-black">Perfect</span>
+                                </div>
+                                <div className="flex items-center justify-between text-sm">
+                                  <span className="text-gray-600">Bust/Chest:</span>
+                                  <span className="text-black">Comfortable</span>
+                                </div>
+                                <div className="flex items-center justify-between text-sm">
+                                  <span className="text-gray-600">Waist:</span>
+                                  <span className="text-black">True to Size</span>
+                                </div>
+                              </div>
+
+                              <div className="mt-3 p-2 bg-blue-50 border border-blue-200 rounded text-xs">
+                                <strong className="text-blue-800">AI Insight:</strong> 
+                                <span className="text-blue-700"> Based on your body type, this item will fit similar to your favorite medium-sized pieces.</span>
+                              </div>
+                            </div>
+                          ))}
+                        </div>
+                      </CardContent>
+                    </Card>
+
+                    <Card className="border-2 border-black">
+                      <CardHeader>
+                        <CardTitle className="text-black">Size Alternatives</CardTitle>
+                      </CardHeader>
+                      <CardContent className="space-y-4">
+                        <div className="space-y-4">
+                          <div className="p-4 bg-green-50 border border-green-200 rounded-lg">
+                            <h5 className="font-medium text-green-800 mb-3">Primary Recommendation</h5>
+                            <div className="text-center">
+                              <div className="text-4xl font-bold text-green-600 mb-2">M</div>
+                              <p className="text-sm text-green-700">Medium - Best Overall Fit</p>
+                              <div className="mt-3 grid grid-cols-3 gap-2 text-xs">
+                                <div className="text-center">
+                                  <div className="font-medium text-green-800">Length</div>
+                                  <div className="text-green-600">Perfect</div>
+                                </div>
+                                <div className="text-center">
+                                  <div className="font-medium text-green-800">Comfort</div>
+                                  <div className="text-green-600">Optimal</div>
+                                </div>
+                                <div className="text-center">
+                                  <div className="font-medium text-green-800">Style</div>
+                                  <div className="text-green-600">Ideal</div>
+                                </div>
+                              </div>
+                            </div>
+                          </div>
+
+                          <div className="space-y-3">
+                            <h5 className="font-medium text-black">Alternative Options</h5>
+                            
+                            <div className="p-3 border border-gray-200 rounded">
+                              <div className="flex items-center justify-between mb-2">
+                                <span className="font-medium text-black">Small</span>
+                                <Badge className="bg-yellow-100 text-yellow-800">Tight Fit</Badge>
+                              </div>
+                              <div className="text-xs text-gray-600 space-y-1">
+                                <div>✓ More fitted look</div>
+                                <div>⚠️ May be restrictive in arms</div>
+                                <div>⚠️ Shorter length</div>
+                              </div>
+                            </div>
+
+                            <div className="p-3 border border-gray-200 rounded">
+                              <div className="flex items-center justify-between mb-2">
+                                <span className="font-medium text-black">Large</span>
+                                <Badge className="bg-blue-100 text-blue-800">Relaxed Fit</Badge>
+                              </div>
+                              <div className="text-xs text-gray-600 space-y-1">
+                                <div>✓ More room for layering</div>
+                                <div>✓ Comfortable fit</div>
+                                <div>⚠️ May be loose around waist</div>
+                              </div>
+                            </div>
+                          </div>
+
+                          <div className="p-3 bg-purple-50 border border-purple-200 rounded">
+                            <h5 className="font-medium text-purple-800 mb-2">Custom Recommendations</h5>
+                            <div className="space-y-2 text-sm">
+                              <div className="flex items-center space-x-2">
+                                <Scissors className="w-4 h-4 text-purple-600" />
+                                <span className="text-purple-700">Consider tailoring the sleeves</span>
+                              </div>
+                              <div className="flex items-center space-x-2">
+                                <Star className="w-4 h-4 text-purple-600" />
+                                <span className="text-purple-700">This brand runs true to size</span>
+                              </div>
+                              <div className="flex items-center space-x-2">
+                                <TrendingUp className="w-4 h-4 text-purple-600" />
+                                <span className="text-purple-700">Size up if you prefer loose fit</span>
+                              </div>
+                            </div>
+                          </div>
+                        </div>
+                      </CardContent>
+                    </Card>
+                  </div>
+                </TabsContent>
+
+                {/* Item Fit Guide Tab */}
+                <TabsContent value="item-fit" className="p-6 space-y-6">
+                  <div className="grid grid-cols-2 gap-6">
+                    <Card className="border-2 border-black">
+                      <CardHeader>
+                        <CardTitle className="text-black flex items-center">
+                          <Ruler className="w-5 h-5 mr-2" />
+                          Detailed Item Measurements
+                        </CardTitle>
+                      </CardHeader>
+                      <CardContent className="space-y-4">
+                        <div className="space-y-4">
+                          {sizeGuideModal.detectedItems.map((item, index) => (
+                            <div key={item.id} className="p-4 border-2 border-gray-200 rounded-lg">
+                              <div className="flex items-center space-x-3 mb-4">
+                                <img 
+                                  src={item.imageUrl} 
+                                  alt={item.productName}
+                                  className="w-16 h-16 object-cover rounded"
+                                />
+                                <div>
+                                  <h6 className="font-medium text-black">{item.brand} {item.productName}</h6>
+                                  <p className="text-sm text-gray-600">${item.price}</p>
+                                </div>
+                              </div>
+
+                              <div className="space-y-3">
+                                <div>
+                                  <h6 className="font-medium text-black mb-2">Size Chart (Medium)</h6>
+                                  <div className="grid grid-cols-2 gap-3 text-sm">
+                                    <div className="flex justify-between">
+                                      <span className="text-gray-600">Chest/Bust:</span>
+                                      <span className="text-black font-medium">36"</span>
+                                    </div>
+                                    <div className="flex justify-between">
+                                      <span className="text-gray-600">Waist:</span>
+                                      <span className="text-black font-medium">28"</span>
+                                    </div>
+                                    <div className="flex justify-between">
+                                      <span className="text-gray-600">Length:</span>
+                                      <span className="text-black font-medium">25"</span>
+                                    </div>
+                                    <div className="flex justify-between">
+                                      <span className="text-gray-600">Sleeve:</span>
+                                      <span className="text-black font-medium">24"</span>
+                                    </div>
+                                  </div>
+                                </div>
+
+                                <div className="p-3 bg-blue-50 border border-blue-200 rounded">
+                                  <h6 className="font-medium text-blue-800 mb-2">Fit Analysis</h6>
+                                  <div className="space-y-1 text-xs">
+                                    <div className="flex items-center justify-between">
+                                      <span className="text-blue-700">Bust Fit:</span>
+                                      <Badge className="bg-green-100 text-green-800 text-xs">Perfect</Badge>
+                                    </div>
+                                    <div className="flex items-center justify-between">
+                                      <span className="text-blue-700">Waist Fit:</span>
+                                      <Badge className="bg-green-100 text-green-800 text-xs">Comfortable</Badge>
+                                    </div>
+                                    <div className="flex items-center justify-between">
+                                      <span className="text-blue-700">Length:</span>
+                                      <Badge className="bg-yellow-100 text-yellow-800 text-xs">May be short</Badge>
+                                    </div>
+                                  </div>
+                                </div>
+                              </div>
+                            </div>
+                          ))}
+                        </div>
+                      </CardContent>
+                    </Card>
+
+                    <Card className="border-2 border-black">
+                      <CardHeader>
+                        <CardTitle className="text-black">Brand Size Guide</CardTitle>
+                      </CardHeader>
+                      <CardContent className="space-y-4">
+                        <div className="space-y-4">
+                          <div className="p-4 bg-gray-50 border border-gray-200 rounded">
+                            <h5 className="font-medium text-black mb-3">International Size Conversion</h5>
+                            <div className="overflow-x-auto">
+                              <table className="w-full text-sm">
+                                <thead>
+                                  <tr className="border-b border-gray-300">
+                                    <th className="text-left p-2 text-black">US</th>
+                                    <th className="text-left p-2 text-black">UK</th>
+                                    <th className="text-left p-2 text-black">EU</th>
+                                    <th className="text-left p-2 text-black">IT</th>
+                                    <th className="text-left p-2 text-black">FR</th>
+                                  </tr>
+                                </thead>
+                                <tbody>
+                                  <tr className="bg-blue-50 border border-blue-200">
+                                    <td className="p-2 font-medium text-black">M (8-10)</td>
+                                    <td className="p-2 text-gray-600">12-14</td>
+                                    <td className="p-2 text-gray-600">40-42</td>
+                                    <td className="p-2 text-gray-600">44-46</td>
+                                    <td className="p-2 text-gray-600">40-42</td>
+                                  </tr>
+                                </tbody>
+                              </table>
+                            </div>
+                          </div>
+
+                          <div className="space-y-3">
+                            <h5 className="font-medium text-black">Brand-Specific Notes</h5>
+                            {['Zara', 'H&M', 'ASOS'].map((brand, index) => (
+                              <div key={brand} className="p-3 border border-gray-200 rounded">
+                                <div className="flex items-center justify-between mb-2">
+                                  <h6 className="font-medium text-black">{brand}</h6>
+                                  <Badge className={`text-xs ${
+                                    index === 0 ? 'bg-green-100 text-green-800' : 
+                                    index === 1 ? 'bg-yellow-100 text-yellow-800' : 
+                                    'bg-red-100 text-red-800'
+                                  }`}>
+                                    {index === 0 ? 'True to Size' : index === 1 ? 'Runs Small' : 'Runs Large'}
+                                  </Badge>
+                                </div>
+                                <p className="text-xs text-gray-600">
+                                  {index === 0 ? 'Consistent sizing across all categories.' :
+                                   index === 1 ? 'Consider sizing up, especially in tops.' :
+                                   'Consider sizing down for better fit.'}
+                                </p>
+                              </div>
+                            ))}
+                          </div>
+
+                          <div className="p-3 bg-purple-50 border border-purple-200 rounded">
+                            <h5 className="font-medium text-purple-800 mb-2">Fit Tips</h5>
+                            <ul className="text-sm text-purple-700 space-y-1">
+                              <li>• Check fabric composition for stretch</li>
+                              <li>• Read customer reviews for fit insights</li>
+                              <li>• Consider your preferred fit style</li>
+                              <li>• Factor in shrinkage for natural fabrics</li>
+                            </ul>
+                          </div>
+                        </div>
+                      </CardContent>
+                    </Card>
+                  </div>
+                </TabsContent>
+
+                {/* Virtual Try-On Tab */}
+                <TabsContent value="virtual-try" className="p-6 space-y-6">
+                  <div className="grid grid-cols-2 gap-6">
+                    <Card className="border-2 border-black">
+                      <CardHeader>
+                        <CardTitle className="text-black flex items-center">
+                          <Monitor className="w-5 h-5 mr-2" />
+                          Virtual Try-On Studio
+                        </CardTitle>
+                      </CardHeader>
+                      <CardContent className="space-y-4">
+                        <div className="aspect-[3/4] bg-gradient-to-br from-blue-50 to-purple-50 rounded-lg border-2 border-dashed border-gray-300 flex items-center justify-center">
+                          <div className="text-center">
+                            <Camera className="w-12 h-12 text-gray-400 mx-auto mb-4" />
+                            <h5 className="font-medium text-black mb-2">Start Virtual Try-On</h5>
+                            <p className="text-sm text-gray-600 mb-4">
+                              Take a photo or upload an image to see how the items look on you
+                            </p>
+                            <div className="space-y-2">
+                              <Button className="bg-blue-600 text-white">
+                                <Camera className="w-4 h-4 mr-2" />
+                                Use Camera
+                              </Button>
+                              <Button variant="outline" className="border-black text-black">
+                                <Upload className="w-4 h-4 mr-2" />
+                                Upload Photo
+                              </Button>
+                            </div>
+                          </div>
+                        </div>
+
+                        <div className="space-y-3">
+                          <h5 className="font-medium text-black">Try-On Features</h5>
+                          <div className="grid grid-cols-2 gap-3">
+                            <div className="p-3 border border-gray-200 rounded text-center">
+                              <Sparkles className="w-6 h-6 text-purple-500 mx-auto mb-2" />
+                              <div className="text-sm font-medium text-black">AR Overlay</div>
+                              <div className="text-xs text-gray-600">Real-time fitting</div>
+                            </div>
+                            <div className="p-3 border border-gray-200 rounded text-center">
+                              <RotateCw className="w-6 h-6 text-blue-500 mx-auto mb-2" />
+                              <div className="text-sm font-medium text-black">360° View</div>
+                              <div className="text-xs text-gray-600">All angles</div>
+                            </div>
+                            <div className="p-3 border border-gray-200 rounded text-center">
+                              <Palette className="w-6 h-6 text-green-500 mx-auto mb-2" />
+                              <div className="text-sm font-medium text-black">Color Options</div>
+                              <div className="text-xs text-gray-600">Try different shades</div>
+                            </div>
+                            <div className="p-3 border border-gray-200 rounded text-center">
+                              <Share2 className="w-6 h-6 text-orange-500 mx-auto mb-2" />
+                              <div className="text-sm font-medium text-black">Share Look</div>
+                              <div className="text-xs text-gray-600">Get feedback</div>
+                            </div>
+                          </div>
+                        </div>
+                      </CardContent>
+                    </Card>
+
+                    <Card className="border-2 border-black">
+                      <CardHeader>
+                        <CardTitle className="text-black">Outfit Combinations</CardTitle>
+                      </CardHeader>
+                      <CardContent className="space-y-4">
+                        <div className="space-y-3">
+                          <h5 className="font-medium text-black">Complete Look Options</h5>
+                          {[1, 2, 3].map((combo) => (
+                            <div key={combo} className="p-3 border border-gray-200 rounded">
+                              <div className="flex items-center space-x-3 mb-2">
+                                <div className="w-12 h-12 bg-gray-200 rounded flex items-center justify-center">
+                                  <Shirt className="w-6 h-6 text-gray-500" />
+                                </div>
+                                <div>
+                                  <h6 className="font-medium text-black text-sm">Combination {combo}</h6>
+                                  <p className="text-xs text-gray-600">{sizeGuideModal.detectedItems.length} items • ${Math.round(sizeGuideModal.totalOutfitValue * 0.8)}</p>
+                                </div>
+                              </div>
+                              <div className="grid grid-cols-2 gap-2">
+                                <Button size="sm" variant="outline" className="border-black text-black text-xs">
+                                  <Eye className="w-3 h-3 mr-1" />
+                                  Try On
+                                </Button>
+                                <Button size="sm" variant="outline" className="border-black text-black text-xs">
+                                  <Save className="w-3 h-3 mr-1" />
+                                  Save Look
+                                </Button>
+                              </div>
+                            </div>
+                          ))}
+                        </div>
+
+                        <div className="p-3 bg-yellow-50 border border-yellow-200 rounded">
+                          <h5 className="font-medium text-yellow-800 mb-2">Style Tips</h5>
+                          <ul className="text-sm text-yellow-700 space-y-1">
+                            <li>• This outfit works best with neutral accessories</li>
+                            <li>• Consider adding a statement necklace</li>
+                            <li>• Perfect for daytime events</li>
+                            <li>• Can be dressed up with heels</li>
+                          </ul>
+                        </div>
+
+                        <div className="space-y-2">
+                          <h5 className="font-medium text-black">Size Preview</h5>
+                          <div className="p-3 bg-green-50 border border-green-200 rounded">
+                            <div className="flex items-center justify-between mb-2">
+                              <span className="text-sm font-medium text-green-800">Recommended Sizes</span>
+                              <Badge className="bg-green-600 text-white text-xs">Perfect Match</Badge>
+                            </div>
+                            <div className="space-y-1 text-xs">
+                              {sizeGuideModal.detectedItems.slice(0, 3).map((item, index) => (
+                                <div key={item.id} className="flex justify-between">
+                                  <span className="text-green-700">{item.productName}:</span>
+                                  <span className="text-green-800 font-medium">Medium</span>
+                                </div>
+                              ))}
+                            </div>
+                          </div>
+                        </div>
+                      </CardContent>
+                    </Card>
+                  </div>
+                </TabsContent>
+
+                {/* Size Reviews Tab */}
+                <TabsContent value="reviews" className="p-6 space-y-6">
+                  <div className="grid grid-cols-2 gap-6">
+                    <Card className="border-2 border-black">
+                      <CardHeader>
+                        <CardTitle className="text-black flex items-center">
+                          <MessageCircle className="w-5 h-5 mr-2" />
+                          Customer Size Reviews
+                        </CardTitle>
+                      </CardHeader>
+                      <CardContent className="space-y-4 max-h-96 overflow-y-auto">
+                        <div className="space-y-4">
+                          {[
+                            { 
+                              name: 'Sarah M.', 
+                              size: 'Medium', 
+                              rating: 5, 
+                              stats: '5\'6", 130lbs', 
+                              review: 'Perfect fit! The Medium was exactly what I expected. Length is great and not too tight around the waist.',
+                              helpful: 23,
+                              fit: 'True to Size'
+                            },
+                            { 
+                              name: 'Jessica L.', 
+                              size: 'Medium', 
+                              rating: 4, 
+                              stats: '5\'4", 125lbs', 
+                              review: 'Good fit overall. Maybe slightly long in the arms but nothing major. Would recommend this size.',
+                              helpful: 18,
+                              fit: 'True to Size'
+                            },
+                            { 
+                              name: 'Amanda R.', 
+                              size: 'Small', 
+                              rating: 3, 
+                              stats: '5\'7", 135lbs', 
+                              review: 'I usually wear Medium but tried Small. Too tight across the chest. Should have stuck with my usual size.',
+                              helpful: 15,
+                              fit: 'Runs Small'
+                            },
+                            { 
+                              name: 'Maria K.', 
+                              size: 'Medium', 
+                              rating: 5, 
+                              stats: '5\'5", 128lbs', 
+                              review: 'Love this piece! The fit is comfortable and flattering. Exactly as shown on the model.',
+                              helpful: 31,
+                              fit: 'True to Size'
+                            }
+                          ].map((review, index) => (
+                            <div key={index} className="p-4 border border-gray-200 rounded-lg">
+                              <div className="flex items-center justify-between mb-2">
+                                <div className="flex items-center space-x-2">
+                                  <h6 className="font-medium text-black">{review.name}</h6>
+                                  <Badge className={`text-xs ${
+                                    review.fit === 'True to Size' ? 'bg-green-100 text-green-800' : 
+                                    review.fit === 'Runs Small' ? 'bg-yellow-100 text-yellow-800' :
+                                    'bg-red-100 text-red-800'
+                                  }`}>
+                                    {review.fit}
+                                  </Badge>
+                                </div>
+                                <div className="flex items-center space-x-1">
+                                  {[...Array(5)].map((_, i) => (
+                                    <Star 
+                                      key={i} 
+                                      className={`w-3 h-3 ${i < review.rating ? 'fill-yellow-400 text-yellow-400' : 'text-gray-300'}`} 
+                                    />
+                                  ))}
+                                </div>
+                              </div>
+                              
+                              <div className="mb-2">
+                                <span className="text-xs text-gray-600">Purchased: </span>
+                                <span className="text-xs font-medium text-black">Size {review.size}</span>
+                                <span className="text-xs text-gray-600 ml-2">({review.stats})</span>
+                              </div>
+                              
+                              <p className="text-sm text-gray-700 mb-3">{review.review}</p>
+                              
+                              <div className="flex items-center justify-between text-xs">
+                                <button className="flex items-center space-x-1 text-gray-600">
+                                  <ThumbsUp className="w-3 h-3" />
+                                  <span>Helpful ({review.helpful})</span>
+                                </button>
+                                <span className="text-gray-500">Verified Purchase</span>
+                              </div>
+                            </div>
+                          ))}
+                        </div>
+                      </CardContent>
+                    </Card>
+
+                    <Card className="border-2 border-black">
+                      <CardHeader>
+                        <CardTitle className="text-black">Size Statistics</CardTitle>
+                      </CardHeader>
+                      <CardContent className="space-y-4">
+                        <div className="space-y-4">
+                          <div className="p-4 bg-green-50 border border-green-200 rounded-lg">
+                            <h5 className="font-medium text-green-800 mb-3">Overall Fit Rating</h5>
+                            <div className="text-center mb-4">
+                              <div className="text-4xl font-bold text-green-600">4.3</div>
+                              <div className="flex items-center justify-center space-x-1 mb-1">
+                                {[...Array(5)].map((_, i) => (
+                                  <Star 
+                                    key={i} 
+                                    className={`w-4 h-4 ${i < 4 ? 'fill-yellow-400 text-yellow-400' : 'text-gray-300'}`} 
+                                  />
+                                ))}
+                              </div>
+                              <p className="text-sm text-green-700">Based on 147 reviews</p>
+                            </div>
+                          </div>
+
+                          <div>
+                            <h5 className="font-medium text-black mb-3">Size Distribution</h5>
+                            <div className="space-y-3">
+                              {[
+                                { size: 'Small', percentage: 25, count: 37 },
+                                { size: 'Medium', percentage: 68, count: 100 },
+                                { size: 'Large', percentage: 7, count: 10 }
+                              ].map((stat) => (
+                                <div key={stat.size} className="space-y-1">
+                                  <div className="flex items-center justify-between">
+                                    <span className="text-sm font-medium text-black">{stat.size}</span>
+                                    <span className="text-sm text-gray-600">{stat.count} reviews</span>
+                                  </div>
+                                  <div className="w-full bg-gray-200 rounded-full h-2">
+                                    <div 
+                                      className="bg-blue-600 h-2 rounded-full" 
+                                      style={{ width: `${stat.percentage}%` }}
+                                    ></div>
+                                  </div>
+                                  <div className="text-xs text-gray-500">{stat.percentage}%</div>
+                                </div>
+                              ))}
+                            </div>
+                          </div>
+
+                          <div>
+                            <h5 className="font-medium text-black mb-3">Fit Feedback</h5>
+                            <div className="space-y-2">
+                              {[
+                                { label: 'True to Size', percentage: 78, color: 'green' },
+                                { label: 'Runs Small', percentage: 15, color: 'yellow' },
+                                { label: 'Runs Large', percentage: 7, color: 'red' }
+                              ].map((feedback) => (
+                                <div key={feedback.label} className="flex items-center justify-between">
+                                  <span className="text-sm text-black">{feedback.label}</span>
+                                  <div className="flex items-center space-x-2">
+                                    <div className="w-16 h-2 bg-gray-200 rounded">
+                                      <div 
+                                        className={`h-full rounded ${
+                                          feedback.color === 'green' ? 'bg-green-500' :
+                                          feedback.color === 'yellow' ? 'bg-yellow-500' :
+                                          'bg-red-500'
+                                        }`}
+                                        style={{ width: `${feedback.percentage}%` }}
+                                      ></div>
+                                    </div>
+                                    <span className="text-xs text-gray-600">{feedback.percentage}%</span>
+                                  </div>
+                                </div>
+                              ))}
+                            </div>
+                          </div>
+
+                          <div className="p-3 bg-blue-50 border border-blue-200 rounded">
+                            <h5 className="font-medium text-blue-800 mb-2">Most Common Body Types</h5>
+                            <div className="space-y-1 text-sm text-blue-700">
+                              <div className="flex justify-between">
+                                <span>5'4" - 5'7", 125-135lbs</span>
+                                <span className="font-medium">Medium</span>
+                              </div>
+                              <div className="flex justify-between">
+                                <span>5'2" - 5'5", 115-125lbs</span>
+                                <span className="font-medium">Small</span>
+                              </div>
+                              <div className="flex justify-between">
+                                <span>5'7" - 5'10", 135-145lbs</span>
+                                <span className="font-medium">Medium/Large</span>
+                              </div>
+                            </div>
+                          </div>
+                        </div>
+                      </CardContent>
+                    </Card>
+                  </div>
+                </TabsContent>
+
+                {/* Fit Analytics Tab */}
+                <TabsContent value="fit-analytics" className="p-6 space-y-6">
+                  <div className="grid grid-cols-2 gap-6">
+                    <Card className="border-2 border-black">
+                      <CardHeader>
+                        <CardTitle className="text-black flex items-center">
+                          <BarChart3 className="w-5 h-5 mr-2" />
+                          Personal Fit Analytics
+                        </CardTitle>
+                      </CardHeader>
+                      <CardContent className="space-y-4">
+                        <div className="space-y-4">
+                          <div className="p-4 bg-gradient-to-r from-purple-50 to-blue-50 border border-purple-200 rounded-lg">
+                            <h5 className="font-medium text-purple-800 mb-3">Your Fit Profile</h5>
+                            <div className="grid grid-cols-2 gap-4">
+                              <div className="text-center">
+                                <div className="text-2xl font-bold text-purple-600">89%</div>
+                                <p className="text-sm text-purple-700">Fit Accuracy</p>
+                              </div>
+                              <div className="text-center">
+                                <div className="text-2xl font-bold text-blue-600">24</div>
+                                <p className="text-sm text-blue-700">Items Analyzed</p>
+                              </div>
+                            </div>
+                          </div>
+
+                          <div>
+                            <h5 className="font-medium text-black mb-3">Size Consistency Analysis</h5>
+                            <div className="space-y-3">
+                              <div className="p-3 border border-gray-200 rounded">
+                                <div className="flex items-center justify-between mb-2">
+                                  <span className="text-sm font-medium text-black">Tops</span>
+                                  <Badge className="bg-green-100 text-green-800 text-xs">Consistent</Badge>
+                                </div>
+                                <div className="text-xs text-gray-600">
+                                  Medium across 87% of brands • Perfect fit score: 4.2/5
+                                </div>
+                              </div>
+
+                              <div className="p-3 border border-gray-200 rounded">
+                                <div className="flex items-center justify-between mb-2">
+                                  <span className="text-sm font-medium text-black">Dresses</span>
+                                  <Badge className="bg-yellow-100 text-yellow-800 text-xs">Variable</Badge>
+                                </div>
+                                <div className="text-xs text-gray-600">
+                                  Medium/Large depending on brand • Fit score: 3.8/5
+                                </div>
+                              </div>
+
+                              <div className="p-3 border border-gray-200 rounded">
+                                <div className="flex items-center justify-between mb-2">
+                                  <span className="text-sm font-medium text-black">Bottoms</span>
+                                  <Badge className="bg-green-100 text-green-800 text-xs">Consistent</Badge>
+                                </div>
+                                <div className="text-xs text-gray-600">
+                                  Size 8 across most brands • Perfect fit score: 4.5/5
+                                </div>
+                              </div>
+                            </div>
+                          </div>
+
+                          <div>
+                            <h5 className="font-medium text-black mb-3">Fit Preferences</h5>
+                            <div className="space-y-2">
+                              <div className="flex items-center justify-between">
+                                <span className="text-sm text-gray-700">Preferred Fit Style</span>
+                                <span className="text-sm font-medium text-black">Fitted</span>
+                              </div>
+                              <div className="flex items-center justify-between">
+                                <span className="text-sm text-gray-700">Length Preference</span>
+                                <span className="text-sm font-medium text-black">Regular</span>
+                              </div>
+                              <div className="flex items-center justify-between">
+                                <span className="text-sm text-gray-700">Comfort Priority</span>
+                                <span className="text-sm font-medium text-black">High</span>
+                              </div>
+                            </div>
+                          </div>
+                        </div>
+                      </CardContent>
+                    </Card>
+
+                    <Card className="border-2 border-black">
+                      <CardHeader>
+                        <CardTitle className="text-black">Size Recommendations</CardTitle>
+                      </CardHeader>
+                      <CardContent className="space-y-4">
+                        <div className="space-y-4">
+                          <div className="p-4 bg-green-50 border border-green-200 rounded-lg">
+                            <h5 className="font-medium text-green-800 mb-3">Smart Recommendations</h5>
+                            <div className="space-y-3">
+                              {sizeGuideModal.detectedItems.map((item, index) => (
+                                <div key={item.id} className="p-3 bg-white border border-green-300 rounded">
+                                  <div className="flex items-center justify-between mb-2">
+                                    <h6 className="font-medium text-black text-sm">{item.brand}</h6>
+                                    <Badge className="bg-green-600 text-white text-xs">
+                                      {index % 2 === 0 ? 'Medium' : 'Size 8'}
+                                    </Badge>
+                                  </div>
+                                  <div className="flex items-center justify-between text-xs">
+                                    <span className="text-gray-600">Confidence:</span>
+                                    <span className="font-medium text-green-700">{95 - (index * 3)}%</span>
+                                  </div>
+                                  <div className="mt-2 text-xs text-green-700">
+                                    Based on your fit history with similar items
+                                  </div>
+                                </div>
+                              ))}
+                            </div>
+                          </div>
+
+                          <div>
+                            <h5 className="font-medium text-black mb-3">Fit Predictions</h5>
+                            <div className="space-y-3">
+                              <div className="p-3 border border-gray-200 rounded">
+                                <h6 className="font-medium text-black text-sm mb-2">Length Analysis</h6>
+                                <div className="space-y-1 text-xs">
+                                  <div className="flex justify-between">
+                                    <span className="text-gray-600">Tops:</span>
+                                    <span className="text-black">Perfect length</span>
+                                  </div>
+                                  <div className="flex justify-between">
+                                    <span className="text-gray-600">Dresses:</span>
+                                    <span className="text-yellow-600">May be slightly short</span>
+                                  </div>
+                                  <div className="flex justify-between">
+                                    <span className="text-gray-600">Sleeves:</span>
+                                    <span className="text-black">Ideal fit</span>
+                                  </div>
+                                </div>
+                              </div>
+
+                              <div className="p-3 border border-gray-200 rounded">
+                                <h6 className="font-medium text-black text-sm mb-2">Comfort Analysis</h6>
+                                <div className="space-y-1 text-xs">
+                                  <div className="flex justify-between">
+                                    <span className="text-gray-600">Shoulder Room:</span>
+                                    <span className="text-green-600">Comfortable</span>
+                                  </div>
+                                  <div className="flex justify-between">
+                                    <span className="text-gray-600">Waist Fit:</span>
+                                    <span className="text-green-600">Perfect</span>
+                                  </div>
+                                  <div className="flex justify-between">
+                                    <span className="text-gray-600">Movement:</span>
+                                    <span className="text-green-600">Unrestricted</span>
+                                  </div>
+                                </div>
+                              </div>
+                            </div>
+                          </div>
+
+                          <div className="p-3 bg-blue-50 border border-blue-200 rounded">
+                            <h5 className="font-medium text-blue-800 mb-2">Future Suggestions</h5>
+                            <ul className="text-sm text-blue-700 space-y-1">
+                              <li>• Consider petite sizes for better length</li>
+                              <li>• Try tailored fit styles for this body type</li>
+                              <li>• Size up in structured pieces</li>
+                              <li>• Stick with Medium for casual wear</li>
+                            </ul>
                           </div>
                         </div>
                       </CardContent>
