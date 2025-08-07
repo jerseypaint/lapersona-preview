@@ -99,6 +99,7 @@ export default function CelebritySocialAnalysis() {
   const [productDetailsModal, setProductDetailsModal] = useState<{post: SocialPost, itemIndex: number, tier: string} | null>(null);
   const [templateModal, setTemplateModal] = useState<{post: SocialPost, template: any} | null>(null);
   const [reportModal, setReportModal] = useState<SocialPost | null>(null);
+  const [hideModal, setHideModal] = useState<SocialPost | null>(null);
   const [analysisMode, setAnalysisMode] = useState<"grid" | "detailed">("grid");
   const [isScanning, setIsScanning] = useState(false);
   const [showScanModal, setShowScanModal] = useState(false);
@@ -2098,7 +2099,12 @@ export default function CelebritySocialAnalysis() {
                               <Flag className="w-4 h-4 mr-2" />
                               Report Post
                             </Button>
-                            <Button size="sm" variant="outline" className="w-full border-gray-300 text-gray-600">
+                            <Button 
+                              size="sm" 
+                              variant="outline" 
+                              className="w-full border-gray-300 text-gray-600"
+                              onClick={() => setHideModal(saveModalPost)}
+                            >
                               <Eye className="w-4 h-4 mr-2" />
                               Hide from Feed
                             </Button>
@@ -9141,6 +9147,1099 @@ export default function CelebritySocialAnalysis() {
                         </div>
                       </CardContent>
                     </Card>
+                  </div>
+                </TabsContent>
+              </Tabs>
+            </div>
+          </div>
+        </div>
+      )}
+
+      {/* Hide from Feed Modal */}
+      {hideModal && (
+        <div className="fixed inset-0 bg-black bg-opacity-50 flex items-center justify-center z-50 p-4">
+          <div className="bg-white rounded-lg shadow-xl max-w-6xl w-full max-h-[90vh] overflow-hidden">
+            <div className="flex items-center justify-between p-6 border-b border-gray-200">
+              <div className="flex items-center space-x-4">
+                <EyeOff className="w-6 h-6 text-blue-500" />
+                <div>
+                  <h2 className="text-2xl font-bold text-black">Hide Content from Feed</h2>
+                  <p className="text-gray-600">
+                    Customize your feed experience by hiding specific content or users
+                  </p>
+                </div>
+              </div>
+              <Button 
+                variant="outline" 
+                size="sm" 
+                onClick={() => setHideModal(null)}
+                className="border-black text-black"
+              >
+                ✕
+              </Button>
+            </div>
+            
+            <div className="h-[70vh] overflow-y-auto">
+              <Tabs defaultValue="hide-options" className="w-full">
+                <TabsList className="grid w-full grid-cols-6 bg-gray-100 p-1 m-4">
+                  <TabsTrigger value="hide-options" className="text-black data-[state=active]:bg-white data-[state=active]:text-black">
+                    Hide Options
+                  </TabsTrigger>
+                  <TabsTrigger value="duration" className="text-black data-[state=active]:bg-white data-[state=active]:text-black">
+                    Duration & Timing
+                  </TabsTrigger>
+                  <TabsTrigger value="preferences" className="text-black data-[state=active]:bg-white data-[state=active]:text-black">
+                    Content Preferences
+                  </TabsTrigger>
+                  <TabsTrigger value="algorithms" className="text-black data-[state=active]:bg-white data-[state=active]:text-black">
+                    Algorithm Control
+                  </TabsTrigger>
+                  <TabsTrigger value="history" className="text-black data-[state=active]:bg-white data-[state=active]:text-black">
+                    Hidden History
+                  </TabsTrigger>
+                  <TabsTrigger value="recommendations" className="text-black data-[state=active]:bg-white data-[state=active]:text-black">
+                    Feed Optimization
+                  </TabsTrigger>
+                </TabsList>
+
+                {/* Hide Options Tab */}
+                <TabsContent value="hide-options" className="p-6 space-y-6">
+                  <div className="grid grid-cols-2 gap-6">
+                    <Card className="border-2 border-black">
+                      <CardHeader>
+                        <CardTitle className="text-black flex items-center">
+                          <Settings className="w-5 h-5 mr-2" />
+                          Quick Hide Actions
+                        </CardTitle>
+                      </CardHeader>
+                      <CardContent className="space-y-4">
+                        <div className="space-y-3">
+                          <div className="p-4 border border-gray-300 rounded-lg">
+                            <div className="flex items-start space-x-3">
+                              <input type="radio" name="hide-action" className="mt-1" id="hide-post" />
+                              <div className="flex-1">
+                                <label htmlFor="hide-post" className="font-medium text-black cursor-pointer">
+                                  Hide this specific post
+                                </label>
+                                <p className="text-sm text-gray-600 mt-1">
+                                  Hide only this post from {hideModal.celebrityName}
+                                </p>
+                                <div className="mt-2 p-2 bg-gray-50 rounded text-xs text-gray-500">
+                                  Effect: This post will not appear in your feed anymore
+                                </div>
+                              </div>
+                            </div>
+                          </div>
+
+                          <div className="p-4 border border-gray-300 rounded-lg">
+                            <div className="flex items-start space-x-3">
+                              <input type="radio" name="hide-action" className="mt-1" id="hide-similar" />
+                              <div className="flex-1">
+                                <label htmlFor="hide-similar" className="font-medium text-black cursor-pointer">
+                                  Hide similar content
+                                </label>
+                                <p className="text-sm text-gray-600 mt-1">
+                                  Hide posts with similar style, brands, or themes
+                                </p>
+                                <div className="mt-2 p-2 bg-yellow-50 rounded text-xs text-yellow-700">
+                                  Effect: AI will learn to hide similar fashion styles
+                                </div>
+                              </div>
+                            </div>
+                          </div>
+
+                          <div className="p-4 border border-gray-300 rounded-lg">
+                            <div className="flex items-start space-x-3">
+                              <input type="radio" name="hide-action" className="mt-1" id="hide-celebrity" />
+                              <div className="flex-1">
+                                <label htmlFor="hide-celebrity" className="font-medium text-black cursor-pointer">
+                                  Hide all posts from {hideModal.celebrityName}
+                                </label>
+                                <p className="text-sm text-gray-600 mt-1">
+                                  Hide all future posts from this celebrity
+                                </p>
+                                <div className="mt-2 p-2 bg-red-50 rounded text-xs text-red-700">
+                                  Effect: Complete removal from your feed
+                                </div>
+                              </div>
+                            </div>
+                          </div>
+
+                          <div className="p-4 border border-gray-300 rounded-lg">
+                            <div className="flex items-start space-x-3">
+                              <input type="radio" name="hide-action" className="mt-1" id="hide-platform" />
+                              <div className="flex-1">
+                                <label htmlFor="hide-platform" className="font-medium text-black cursor-pointer">
+                                  Hide posts from {hideModal.platform}
+                                </label>
+                                <p className="text-sm text-gray-600 mt-1">
+                                  Hide all content from this social media platform
+                                </p>
+                                <div className="mt-2 p-2 bg-orange-50 rounded text-xs text-orange-700">
+                                  Effect: Platform-wide content filtering
+                                </div>
+                              </div>
+                            </div>
+                          </div>
+
+                          <div className="p-4 border border-gray-300 rounded-lg">
+                            <div className="flex items-start space-x-3">
+                              <input type="radio" name="hide-action" className="mt-1" id="hide-brands" />
+                              <div className="flex-1">
+                                <label htmlFor="hide-brands" className="font-medium text-black cursor-pointer">
+                                  Hide specific brands in this post
+                                </label>
+                                <p className="text-sm text-gray-600 mt-1">
+                                  Hide posts featuring certain fashion brands
+                                </p>
+                                <div className="mt-2 p-2 bg-blue-50 rounded text-xs text-blue-700">
+                                  Effect: Brand-specific content filtering
+                                </div>
+                              </div>
+                            </div>
+                          </div>
+                        </div>
+                      </CardContent>
+                    </Card>
+
+                    <Card className="border-2 border-black">
+                      <CardHeader>
+                        <CardTitle className="text-black">Content Preview</CardTitle>
+                      </CardHeader>
+                      <CardContent className="space-y-4">
+                        <div className="space-y-4">
+                          <div className="border border-gray-300 rounded-lg overflow-hidden relative">
+                            <img 
+                              src={hideModal.imageUrl}
+                              alt={`${hideModal.celebrityName}'s post to hide`}
+                              className="w-full h-64 object-cover opacity-75"
+                            />
+                            <div className="absolute inset-0 bg-gray-900 bg-opacity-20 flex items-center justify-center">
+                              <div className="bg-white px-4 py-2 rounded-lg shadow">
+                                <p className="text-black font-medium">Content to be hidden</p>
+                              </div>
+                            </div>
+                            <div className="p-3 bg-gray-50">
+                              <div className="flex items-center justify-between mb-2">
+                                <span className="font-medium text-black">{hideModal.celebrityName}</span>
+                                <span className="text-sm text-gray-600">{hideModal.platform}</span>
+                              </div>
+                              <p className="text-sm text-gray-700 mb-2">{hideModal.caption}</p>
+                              <div className="text-xs text-gray-500">
+                                {new Date(hideModal.timestamp).toLocaleString()}
+                              </div>
+                            </div>
+                          </div>
+
+                          <div className="space-y-3">
+                            <div className="p-3 bg-blue-50 border border-blue-200 rounded">
+                              <h6 className="font-medium text-blue-800 mb-2">Hide Impact Preview</h6>
+                              <div className="space-y-1 text-sm text-blue-700">
+                                <p>• This action will immediately hide the content</p>
+                                <p>• Similar content detection may take 24-48 hours</p>
+                                <p>• You can reverse this action anytime</p>
+                                <p>• Your feed will be refreshed automatically</p>
+                              </div>
+                            </div>
+
+                            <div className="grid grid-cols-2 gap-3 text-sm">
+                              <div className="text-center p-3 bg-green-50 border border-green-200 rounded">
+                                <p className="font-medium text-green-800">Posts Hidden</p>
+                                <p className="text-lg font-bold text-green-600">{Math.floor(Math.random() * 50) + 10}</p>
+                              </div>
+                              <div className="text-center p-3 bg-purple-50 border border-purple-200 rounded">
+                                <p className="font-medium text-purple-800">Feed Quality</p>
+                                <p className="text-lg font-bold text-purple-600">{Math.floor(Math.random() * 20) + 80}%</p>
+                              </div>
+                            </div>
+
+                            <div className="p-3 bg-yellow-50 border border-yellow-200 rounded">
+                              <h6 className="font-medium text-yellow-800 mb-2">Alternative Actions</h6>
+                              <div className="space-y-2">
+                                <Button size="sm" variant="outline" className="w-full border-yellow-300 text-yellow-700">
+                                  <ThumbsDown className="w-4 h-4 mr-2" />
+                                  Not Interested
+                                </Button>
+                                <Button size="sm" variant="outline" className="w-full border-yellow-300 text-yellow-700">
+                                  <Minus className="w-4 h-4 mr-2" />
+                                  Show Less Like This
+                                </Button>
+                              </div>
+                            </div>
+                          </div>
+                        </div>
+                      </CardContent>
+                    </Card>
+                  </div>
+                </TabsContent>
+
+                {/* Duration & Timing Tab */}
+                <TabsContent value="duration" className="p-6 space-y-6">
+                  <div className="grid grid-cols-2 gap-6">
+                    <Card className="border-2 border-black">
+                      <CardHeader>
+                        <CardTitle className="text-black flex items-center">
+                          <Clock className="w-5 h-5 mr-2" />
+                          Hide Duration Settings
+                        </CardTitle>
+                      </CardHeader>
+                      <CardContent className="space-y-4">
+                        <div className="space-y-4">
+                          <div>
+                            <h5 className="font-medium text-black mb-3">How long should this be hidden?</h5>
+                            <div className="space-y-3">
+                              <label className="flex items-center space-x-2">
+                                <input type="radio" name="duration" defaultChecked className="text-black" />
+                                <span className="text-sm text-gray-700">Permanently (until I unhide)</span>
+                              </label>
+                              <label className="flex items-center space-x-2">
+                                <input type="radio" name="duration" className="text-black" />
+                                <span className="text-sm text-gray-700">For 1 week</span>
+                              </label>
+                              <label className="flex items-center space-x-2">
+                                <input type="radio" name="duration" className="text-black" />
+                                <span className="text-sm text-gray-700">For 1 month</span>
+                              </label>
+                              <label className="flex items-center space-x-2">
+                                <input type="radio" name="duration" className="text-black" />
+                                <span className="text-sm text-gray-700">For 3 months</span>
+                              </label>
+                              <label className="flex items-center space-x-2">
+                                <input type="radio" name="duration" className="text-black" />
+                                <span className="text-sm text-gray-700">Custom duration</span>
+                              </label>
+                            </div>
+                          </div>
+
+                          <div>
+                            <h5 className="font-medium text-black mb-3">Custom Duration</h5>
+                            <div className="grid grid-cols-2 gap-3">
+                              <div>
+                                <label className="block text-sm font-medium text-black mb-1">Start Date</label>
+                                <input 
+                                  type="date" 
+                                  className="w-full p-2 border border-gray-300 rounded text-sm"
+                                  defaultValue={new Date().toISOString().split('T')[0]}
+                                />
+                              </div>
+                              <div>
+                                <label className="block text-sm font-medium text-black mb-1">End Date</label>
+                                <input 
+                                  type="date" 
+                                  className="w-full p-2 border border-gray-300 rounded text-sm"
+                                />
+                              </div>
+                            </div>
+                          </div>
+
+                          <div>
+                            <h5 className="font-medium text-black mb-3">Time-based Rules</h5>
+                            <div className="space-y-2">
+                              <label className="flex items-center space-x-2">
+                                <input type="checkbox" className="text-black" />
+                                <span className="text-sm text-gray-700">Hide during work hours (9AM-5PM)</span>
+                              </label>
+                              <label className="flex items-center space-x-2">
+                                <input type="checkbox" className="text-black" />
+                                <span className="text-sm text-gray-700">Hide on weekends</span>
+                              </label>
+                              <label className="flex items-center space-x-2">
+                                <input type="checkbox" className="text-black" />
+                                <span className="text-sm text-gray-700">Hide during evening hours (6PM-11PM)</span>
+                              </label>
+                              <label className="flex items-center space-x-2">
+                                <input type="checkbox" className="text-black" />
+                                <span className="text-sm text-gray-700">Hide on specific days of the week</span>
+                              </label>
+                            </div>
+                          </div>
+
+                          <div>
+                            <h5 className="font-medium text-black mb-3">Auto-Expiry Settings</h5>
+                            <div className="space-y-2">
+                              <label className="flex items-center space-x-2">
+                                <input type="checkbox" defaultChecked className="text-black" />
+                                <span className="text-sm text-gray-700">Send notification when hide expires</span>
+                              </label>
+                              <label className="flex items-center space-x-2">
+                                <input type="checkbox" className="text-black" />
+                                <span className="text-sm text-gray-700">Auto-renew hide period</span>
+                              </label>
+                              <label className="flex items-center space-x-2">
+                                <input type="checkbox" className="text-black" />
+                                <span className="text-sm text-gray-700">Ask for confirmation before unhiding</span>
+                              </label>
+                            </div>
+                          </div>
+                        </div>
+                      </CardContent>
+                    </Card>
+
+                    <Card className="border-2 border-black">
+                      <CardHeader>
+                        <CardTitle className="text-black">Schedule Management</CardTitle>
+                      </CardHeader>
+                      <CardContent className="space-y-4">
+                        <div className="space-y-4">
+                          <div>
+                            <h5 className="font-medium text-black mb-3">Active Hide Schedules</h5>
+                            <div className="space-y-3">
+                              {[
+                                { content: 'Shopping posts during work', duration: 'Mon-Fri, 9AM-5PM', active: true },
+                                { content: 'Party outfits on weekends', duration: 'Sat-Sun, All day', active: false },
+                                { content: 'Luxury brands after 8PM', duration: 'Daily, 8PM-11PM', active: true },
+                                { content: 'Red carpet looks', duration: 'Temporarily, 2 weeks', active: true }
+                              ].map((schedule, index) => (
+                                <div key={index} className="p-3 border border-gray-200 rounded">
+                                  <div className="flex items-center justify-between mb-2">
+                                    <span className="font-medium text-black text-sm">{schedule.content}</span>
+                                    <Badge className={schedule.active ? 'bg-green-100 text-green-800' : 'bg-gray-100 text-gray-600'}>
+                                      {schedule.active ? 'Active' : 'Paused'}
+                                    </Badge>
+                                  </div>
+                                  <div className="flex justify-between items-center">
+                                    <span className="text-xs text-gray-600">{schedule.duration}</span>
+                                    <div className="flex space-x-1">
+                                      <Button size="sm" variant="outline" className="border-gray-300 text-gray-600 px-2 py-1 text-xs">
+                                        Edit
+                                      </Button>
+                                      <Button size="sm" variant="outline" className="border-red-300 text-red-600 px-2 py-1 text-xs">
+                                        Delete
+                                      </Button>
+                                    </div>
+                                  </div>
+                                </div>
+                              ))}
+                            </div>
+                          </div>
+
+                          <div className="p-3 bg-purple-50 border border-purple-200 rounded">
+                            <h6 className="font-medium text-purple-800 mb-2">Smart Scheduling</h6>
+                            <p className="text-sm text-purple-700 mb-3">
+                              AI can learn your preferences and automatically suggest hide schedules.
+                            </p>
+                            <div className="space-y-2">
+                              <div className="flex justify-between text-sm">
+                                <span className="text-purple-600">Work productivity mode:</span>
+                                <span className="font-medium text-purple-800">Enabled</span>
+                              </div>
+                              <div className="flex justify-between text-sm">
+                                <span className="text-purple-600">Weekend relaxation:</span>
+                                <span className="font-medium text-purple-800">Active</span>
+                              </div>
+                              <div className="flex justify-between text-sm">
+                                <span className="text-purple-600">Focus time detection:</span>
+                                <span className="font-medium text-purple-800">Learning</span>
+                              </div>
+                            </div>
+                          </div>
+
+                          <Button className="w-full bg-blue-600 text-white">
+                            <Calendar className="w-4 h-4 mr-2" />
+                            Create New Schedule
+                          </Button>
+                        </div>
+                      </CardContent>
+                    </Card>
+                  </div>
+                </TabsContent>
+
+                {/* Content Preferences Tab */}
+                <TabsContent value="preferences" className="p-6 space-y-6">
+                  <div className="grid grid-cols-2 gap-6">
+                    <Card className="border-2 border-black">
+                      <CardHeader>
+                        <CardTitle className="text-black flex items-center">
+                          <Filter className="w-5 h-5 mr-2" />
+                          Content Filtering Preferences
+                        </CardTitle>
+                      </CardHeader>
+                      <CardContent className="space-y-4">
+                        <div className="space-y-4">
+                          <div>
+                            <h5 className="font-medium text-black mb-3">Fashion Categories to Hide</h5>
+                            <div className="grid grid-cols-2 gap-2">
+                              {[
+                                'Formal Wear', 'Casual Outfits', 'Party Dresses', 'Work Attire',
+                                'Sportswear', 'Luxury Items', 'Vintage Pieces', 'Accessories',
+                                'Shoes', 'Jewelry', 'Bags', 'Swimwear'
+                              ].map((category) => (
+                                <label key={category} className="flex items-center space-x-2 text-sm">
+                                  <input type="checkbox" className="text-black" />
+                                  <span className="text-gray-700">{category}</span>
+                                </label>
+                              ))}
+                            </div>
+                          </div>
+
+                          <div>
+                            <h5 className="font-medium text-black mb-3">Price Range Filters</h5>
+                            <div className="space-y-2">
+                              <label className="flex items-center space-x-2">
+                                <input type="checkbox" className="text-black" />
+                                <span className="text-sm text-gray-700">Hide luxury items ($1,000+)</span>
+                              </label>
+                              <label className="flex items-center space-x-2">
+                                <input type="checkbox" className="text-black" />
+                                <span className="text-sm text-gray-700">Hide budget items (Under $50)</span>
+                              </label>
+                              <label className="flex items-center space-x-2">
+                                <input type="checkbox" className="text-black" />
+                                <span className="text-sm text-gray-700">Hide mid-range items ($100-$500)</span>
+                              </label>
+                            </div>
+                            <div className="mt-3">
+                              <label className="block text-sm font-medium text-black mb-2">Custom Price Range</label>
+                              <div className="grid grid-cols-2 gap-2">
+                                <input 
+                                  type="number" 
+                                  placeholder="Min $"
+                                  className="w-full p-2 border border-gray-300 rounded text-sm"
+                                />
+                                <input 
+                                  type="number" 
+                                  placeholder="Max $"
+                                  className="w-full p-2 border border-gray-300 rounded text-sm"
+                                />
+                              </div>
+                            </div>
+                          </div>
+
+                          <div>
+                            <h5 className="font-medium text-black mb-3">Color Preferences</h5>
+                            <div className="grid grid-cols-4 gap-2">
+                              {[
+                                { color: 'bg-black', name: 'Black' },
+                                { color: 'bg-white border', name: 'White' },
+                                { color: 'bg-red-500', name: 'Red' },
+                                { color: 'bg-blue-500', name: 'Blue' },
+                                { color: 'bg-green-500', name: 'Green' },
+                                { color: 'bg-yellow-500', name: 'Yellow' },
+                                { color: 'bg-purple-500', name: 'Purple' },
+                                { color: 'bg-pink-500', name: 'Pink' }
+                              ].map((color) => (
+                                <label key={color.name} className="flex flex-col items-center space-y-1 text-xs cursor-pointer">
+                                  <input type="checkbox" className="text-black" />
+                                  <div className={`w-6 h-6 rounded ${color.color}`}></div>
+                                  <span className="text-gray-700">{color.name}</span>
+                                </label>
+                              ))}
+                            </div>
+                            <p className="text-xs text-gray-500 mt-2">Hide posts featuring selected colors</p>
+                          </div>
+                        </div>
+                      </CardContent>
+                    </Card>
+
+                    <Card className="border-2 border-black">
+                      <CardHeader>
+                        <CardTitle className="text-black">Advanced Filters</CardTitle>
+                      </CardHeader>
+                      <CardContent className="space-y-4">
+                        <div className="space-y-4">
+                          <div>
+                            <h5 className="font-medium text-black mb-3">Brand Exclusions</h5>
+                            <div className="space-y-2">
+                              <input 
+                                type="text" 
+                                placeholder="Search brands to hide..."
+                                className="w-full p-2 border border-gray-300 rounded text-sm"
+                              />
+                              <div className="space-y-1">
+                                {['Chanel', 'Gucci', 'Louis Vuitton', 'Prada', 'Hermès'].map((brand) => (
+                                  <label key={brand} className="flex items-center space-x-2 text-sm">
+                                    <input type="checkbox" className="text-black" />
+                                    <span className="text-gray-700">{brand}</span>
+                                  </label>
+                                ))}
+                              </div>
+                            </div>
+                          </div>
+
+                          <div>
+                            <h5 className="font-medium text-black mb-3">Occasion-based Filtering</h5>
+                            <div className="space-y-2">
+                              <label className="flex items-center space-x-2">
+                                <input type="checkbox" className="text-black" />
+                                <span className="text-sm text-gray-700">Hide red carpet looks</span>
+                              </label>
+                              <label className="flex items-center space-x-2">
+                                <input type="checkbox" className="text-black" />
+                                <span className="text-sm text-gray-700">Hide casual street style</span>
+                              </label>
+                              <label className="flex items-center space-x-2">
+                                <input type="checkbox" className="text-black" />
+                                <span className="text-sm text-gray-700">Hide workout gear</span>
+                              </label>
+                              <label className="flex items-center space-x-2">
+                                <input type="checkbox" className="text-black" />
+                                <span className="text-sm text-gray-700">Hide vacation outfits</span>
+                              </label>
+                              <label className="flex items-center space-x-2">
+                                <input type="checkbox" className="text-black" />
+                                <span className="text-sm text-gray-700">Hide business attire</span>
+                              </label>
+                            </div>
+                          </div>
+
+                          <div>
+                            <h5 className="font-medium text-black mb-3">Seasonal Preferences</h5>
+                            <div className="grid grid-cols-2 gap-2">
+                              <label className="flex items-center space-x-2">
+                                <input type="checkbox" className="text-black" />
+                                <span className="text-sm text-gray-700">Spring/Summer</span>
+                              </label>
+                              <label className="flex items-center space-x-2">
+                                <input type="checkbox" className="text-black" />
+                                <span className="text-sm text-gray-700">Fall/Winter</span>
+                              </label>
+                              <label className="flex items-center space-x-2">
+                                <input type="checkbox" className="text-black" />
+                                <span className="text-sm text-gray-700">Holiday themed</span>
+                              </label>
+                              <label className="flex items-center space-x-2">
+                                <input type="checkbox" className="text-black" />
+                                <span className="text-sm text-gray-700">Resort wear</span>
+                              </label>
+                            </div>
+                          </div>
+
+                          <div className="p-3 bg-green-50 border border-green-200 rounded">
+                            <h6 className="font-medium text-green-800 mb-2">AI Learning</h6>
+                            <p className="text-sm text-green-700 mb-2">
+                              Your preferences help our AI improve content recommendations.
+                            </p>
+                            <div className="text-xs text-green-600">
+                              <p>• Learning accuracy: 87%</p>
+                              <p>• Preferences applied: 12</p>
+                              <p>• Feed improvement: +23%</p>
+                            </div>
+                          </div>
+                        </div>
+                      </CardContent>
+                    </Card>
+                  </div>
+                </TabsContent>
+
+                {/* Algorithm Control Tab */}
+                <TabsContent value="algorithms" className="p-6 space-y-6">
+                  <div className="grid grid-cols-2 gap-6">
+                    <Card className="border-2 border-black">
+                      <CardHeader>
+                        <CardTitle className="text-black flex items-center">
+                          <Zap className="w-5 h-5 mr-2" />
+                          Feed Algorithm Settings
+                        </CardTitle>
+                      </CardHeader>
+                      <CardContent className="space-y-4">
+                        <div className="space-y-4">
+                          <div>
+                            <h5 className="font-medium text-black mb-3">Algorithm Transparency</h5>
+                            <div className="space-y-3">
+                              <div className="p-3 bg-blue-50 border border-blue-200 rounded">
+                                <h6 className="font-medium text-blue-800">Current Algorithm Focus</h6>
+                                <div className="mt-2 space-y-1 text-sm text-blue-700">
+                                  <div className="flex justify-between">
+                                    <span>Engagement-based:</span>
+                                    <span>40%</span>
+                                  </div>
+                                  <div className="flex justify-between">
+                                    <span>Interest matching:</span>
+                                    <span>35%</span>
+                                  </div>
+                                  <div className="flex justify-between">
+                                    <span>Trending content:</span>
+                                    <span>25%</span>
+                                  </div>
+                                </div>
+                              </div>
+
+                              <div>
+                                <h6 className="font-medium text-black mb-2">Algorithm Customization</h6>
+                                <div className="space-y-3">
+                                  <div>
+                                    <label className="block text-sm text-gray-700 mb-1">
+                                      Personal Interest Weight
+                                    </label>
+                                    <div className="flex items-center space-x-2">
+                                      <span className="text-xs text-gray-500">Low</span>
+                                      <div className="flex-1 bg-gray-200 rounded-full h-2">
+                                        <div className="bg-blue-600 h-2 rounded-full" style={{width: '70%'}}></div>
+                                      </div>
+                                      <span className="text-xs text-gray-500">High</span>
+                                    </div>
+                                  </div>
+                                  <div>
+                                    <label className="block text-sm text-gray-700 mb-1">
+                                      Trending Content Weight
+                                    </label>
+                                    <div className="flex items-center space-x-2">
+                                      <span className="text-xs text-gray-500">Low</span>
+                                      <div className="flex-1 bg-gray-200 rounded-full h-2">
+                                        <div className="bg-green-600 h-2 rounded-full" style={{width: '40%'}}></div>
+                                      </div>
+                                      <span className="text-xs text-gray-500">High</span>
+                                    </div>
+                                  </div>
+                                  <div>
+                                    <label className="block text-sm text-gray-700 mb-1">
+                                      Diversity Factor
+                                    </label>
+                                    <div className="flex items-center space-x-2">
+                                      <span className="text-xs text-gray-500">Low</span>
+                                      <div className="flex-1 bg-gray-200 rounded-full h-2">
+                                        <div className="bg-purple-600 h-2 rounded-full" style={{width: '60%'}}></div>
+                                      </div>
+                                      <span className="text-xs text-gray-500">High</span>
+                                    </div>
+                                  </div>
+                                </div>
+                              </div>
+                            </div>
+                          </div>
+
+                          <div>
+                            <h5 className="font-medium text-black mb-3">Content Prioritization</h5>
+                            <div className="space-y-2">
+                              <label className="flex items-center space-x-2">
+                                <input type="checkbox" defaultChecked className="text-black" />
+                                <span className="text-sm text-gray-700">Prioritize recent posts</span>
+                              </label>
+                              <label className="flex items-center space-x-2">
+                                <input type="checkbox" className="text-black" />
+                                <span className="text-sm text-gray-700">Prioritize high engagement content</span>
+                              </label>
+                              <label className="flex items-center space-x-2">
+                                <input type="checkbox" defaultChecked className="text-black" />
+                                <span className="text-sm text-gray-700">Prioritize followed celebrities</span>
+                              </label>
+                              <label className="flex items-center space-x-2">
+                                <input type="checkbox" className="text-black" />
+                                <span className="text-sm text-gray-700">Prioritize saved brands</span>
+                              </label>
+                            </div>
+                          </div>
+                        </div>
+                      </CardContent>
+                    </Card>
+
+                    <Card className="border-2 border-black">
+                      <CardHeader>
+                        <CardTitle className="text-black">Feed Intelligence</CardTitle>
+                      </CardHeader>
+                      <CardContent className="space-y-4">
+                        <div className="space-y-4">
+                          <div>
+                            <h5 className="font-medium text-black mb-3">Smart Hide Recommendations</h5>
+                            <div className="space-y-3">
+                              {[
+                                {
+                                  suggestion: 'Hide workout gear during work hours',
+                                  reason: 'Based on your low engagement with fitness content weekdays 9-5',
+                                  confidence: 89
+                                },
+                                {
+                                  suggestion: 'Hide luxury items over $2000',
+                                  reason: 'You rarely interact with very high-end fashion posts',
+                                  confidence: 76
+                                },
+                                {
+                                  suggestion: 'Hide party dresses on Mondays',
+                                  reason: 'Your engagement with party content is lowest on Mondays',
+                                  confidence: 82
+                                }
+                              ].map((rec, index) => (
+                                <div key={index} className="p-3 border border-gray-200 rounded">
+                                  <div className="flex items-center justify-between mb-2">
+                                    <span className="font-medium text-black text-sm">{rec.suggestion}</span>
+                                    <div className="flex items-center space-x-2">
+                                      <Badge className="bg-blue-100 text-blue-800 text-xs">
+                                        {rec.confidence}% confident
+                                      </Badge>
+                                      <Button size="sm" variant="outline" className="border-green-300 text-green-700 px-2 py-1 text-xs">
+                                        Apply
+                                      </Button>
+                                    </div>
+                                  </div>
+                                  <p className="text-xs text-gray-600">{rec.reason}</p>
+                                </div>
+                              ))}
+                            </div>
+                          </div>
+
+                          <div className="p-3 bg-orange-50 border border-orange-200 rounded">
+                            <h6 className="font-medium text-orange-800 mb-2">Learning Progress</h6>
+                            <div className="space-y-2">
+                              <div className="flex justify-between text-sm">
+                                <span className="text-orange-600">Style preferences:</span>
+                                <span className="font-medium text-orange-800">78% learned</span>
+                              </div>
+                              <div className="flex justify-between text-sm">
+                                <span className="text-orange-600">Brand preferences:</span>
+                                <span className="font-medium text-orange-800">65% learned</span>
+                              </div>
+                              <div className="flex justify-between text-sm">
+                                <span className="text-orange-600">Time patterns:</span>
+                                <span className="font-medium text-orange-800">91% learned</span>
+                              </div>
+                              <div className="flex justify-between text-sm">
+                                <span className="text-orange-600">Content types:</span>
+                                <span className="font-medium text-orange-800">84% learned</span>
+                              </div>
+                            </div>
+                          </div>
+
+                          <Button className="w-full bg-purple-600 text-white">
+                            <Brain className="w-4 h-4 mr-2" />
+                            Reset AI Learning
+                          </Button>
+
+                          <div className="space-y-2">
+                            <Button size="sm" variant="outline" className="w-full border-black text-black">
+                              <Download className="w-4 h-4 mr-2" />
+                              Export Algorithm Data
+                            </Button>
+                            <Button size="sm" variant="outline" className="w-full border-black text-black">
+                              <Upload className="w-4 h-4 mr-2" />
+                              Import Preferences
+                            </Button>
+                          </div>
+                        </div>
+                      </CardContent>
+                    </Card>
+                  </div>
+                </TabsContent>
+
+                {/* Hidden History Tab */}
+                <TabsContent value="history" className="p-6 space-y-6">
+                  <div className="grid grid-cols-2 gap-6">
+                    <Card className="border-2 border-black">
+                      <CardHeader>
+                        <CardTitle className="text-black flex items-center">
+                          <History className="w-5 h-5 mr-2" />
+                          Recently Hidden Content
+                        </CardTitle>
+                      </CardHeader>
+                      <CardContent className="space-y-4">
+                        <div className="space-y-3">
+                          {[
+                            {
+                              celebrity: 'Kim Kardashian',
+                              action: 'Hidden all posts',
+                              date: '2024-02-10',
+                              reason: 'User request',
+                              active: true
+                            },
+                            {
+                              celebrity: 'Taylor Swift',
+                              action: 'Hidden specific post',
+                              date: '2024-02-08',
+                              reason: 'Not interested',
+                              active: true
+                            },
+                            {
+                              celebrity: 'Rihanna',
+                              action: 'Hidden brand content',
+                              date: '2024-02-05',
+                              reason: 'Price range filter',
+                              active: false
+                            },
+                            {
+                              celebrity: 'Zendaya',
+                              action: 'Hidden similar content',
+                              date: '2024-02-03',
+                              reason: 'Style preference',
+                              active: true
+                            },
+                            {
+                              celebrity: 'Beyoncé',
+                              action: 'Hidden platform content',
+                              date: '2024-02-01',
+                              reason: 'Time-based rule',
+                              active: true
+                            }
+                          ].map((item, index) => (
+                            <div key={index} className="p-3 border border-gray-200 rounded">
+                              <div className="flex items-center justify-between mb-2">
+                                <div>
+                                  <p className="font-medium text-black text-sm">{item.celebrity}</p>
+                                  <p className="text-xs text-gray-600">{item.action} • {item.date}</p>
+                                </div>
+                                <div className="flex items-center space-x-2">
+                                  <Badge className={item.active ? 'bg-red-100 text-red-800' : 'bg-gray-100 text-gray-600'}>
+                                    {item.active ? 'Hidden' : 'Expired'}
+                                  </Badge>
+                                  <Button size="sm" variant="outline" className="border-blue-300 text-blue-700 px-2 py-1 text-xs">
+                                    {item.active ? 'Unhide' : 'Restore'}
+                                  </Button>
+                                </div>
+                              </div>
+                              <p className="text-xs text-gray-500">{item.reason}</p>
+                            </div>
+                          ))}
+                        </div>
+
+                        <div className="pt-3 border-t border-gray-200">
+                          <Button className="w-full bg-gray-600 text-white">
+                            <Archive className="w-4 h-4 mr-2" />
+                            View All Hidden Content
+                          </Button>
+                        </div>
+                      </CardContent>
+                    </Card>
+
+                    <Card className="border-2 border-black">
+                      <CardHeader>
+                        <CardTitle className="text-black">Hide Statistics</CardTitle>
+                      </CardHeader>
+                      <CardContent className="space-y-4">
+                        <div className="space-y-4">
+                          <div className="grid grid-cols-2 gap-3">
+                            <div className="text-center p-3 bg-red-50 border border-red-200 rounded">
+                              <p className="text-lg font-bold text-red-800">{Math.floor(Math.random() * 100) + 50}</p>
+                              <p className="text-xs text-red-600">Items Hidden</p>
+                            </div>
+                            <div className="text-center p-3 bg-blue-50 border border-blue-200 rounded">
+                              <p className="text-lg font-bold text-blue-800">{Math.floor(Math.random() * 20) + 10}</p>
+                              <p className="text-xs text-blue-600">Celebrities Blocked</p>
+                            </div>
+                            <div className="text-center p-3 bg-green-50 border border-green-200 rounded">
+                              <p className="text-lg font-bold text-green-800">{Math.floor(Math.random() * 30) + 20}%</p>
+                              <p className="text-xs text-green-600">Feed Quality</p>
+                            </div>
+                            <div className="text-center p-3 bg-purple-50 border border-purple-200 rounded">
+                              <p className="text-lg font-bold text-purple-800">{Math.floor(Math.random() * 10) + 5}</p>
+                              <p className="text-xs text-purple-600">Rules Active</p>
+                            </div>
+                          </div>
+
+                          <div>
+                            <h5 className="font-medium text-black mb-3">Hide Patterns</h5>
+                            <div className="space-y-2">
+                              <div className="flex justify-between text-sm">
+                                <span className="text-gray-600">Most hidden category:</span>
+                                <span className="text-black">Luxury items</span>
+                              </div>
+                              <div className="flex justify-between text-sm">
+                                <span className="text-gray-600">Peak hide time:</span>
+                                <span className="text-black">9-10 AM</span>
+                              </div>
+                              <div className="flex justify-between text-sm">
+                                <span className="text-gray-600">Most hidden platform:</span>
+                                <span className="text-black">Instagram</span>
+                              </div>
+                              <div className="flex justify-between text-sm">
+                                <span className="text-gray-600">Average hide duration:</span>
+                                <span className="text-black">2.5 weeks</span>
+                              </div>
+                            </div>
+                          </div>
+
+                          <div className="p-3 bg-yellow-50 border border-yellow-200 rounded">
+                            <h6 className="font-medium text-yellow-800 mb-2">Weekly Summary</h6>
+                            <div className="space-y-1 text-sm text-yellow-700">
+                              <p>• Hidden {Math.floor(Math.random() * 20) + 10} posts this week</p>
+                              <p>• Unhidden {Math.floor(Math.random() * 5) + 2} posts</p>
+                              <p>• {Math.floor(Math.random() * 3) + 1} new hide rules created</p>
+                              <p>• Feed satisfaction: {Math.floor(Math.random() * 20) + 80}%</p>
+                            </div>
+                          </div>
+
+                          <div className="space-y-2">
+                            <Button size="sm" variant="outline" className="w-full border-red-300 text-red-700">
+                              <Trash2 className="w-4 h-4 mr-2" />
+                              Clear Hide History
+                            </Button>
+                            <Button size="sm" variant="outline" className="w-full border-green-300 text-green-700">
+                              <RefreshCw className="w-4 h-4 mr-2" />
+                              Unhide All Content
+                            </Button>
+                          </div>
+                        </div>
+                      </CardContent>
+                    </Card>
+                  </div>
+                </TabsContent>
+
+                {/* Feed Optimization Tab */}
+                <TabsContent value="recommendations" className="p-6 space-y-6">
+                  <div className="grid grid-cols-2 gap-6">
+                    <Card className="border-2 border-black">
+                      <CardHeader>
+                        <CardTitle className="text-black flex items-center">
+                          <Target className="w-5 h-5 mr-2" />
+                          Feed Optimization Recommendations
+                        </CardTitle>
+                      </CardHeader>
+                      <CardContent className="space-y-4">
+                        <div className="space-y-4">
+                          <div className="p-3 bg-blue-50 border border-blue-200 rounded">
+                            <h6 className="font-medium text-blue-800 mb-2">Current Feed Health Score</h6>
+                            <div className="flex items-center justify-between">
+                              <span className="text-3xl font-bold text-blue-600">87</span>
+                              <div className="text-right">
+                                <p className="text-sm text-blue-700">Excellent</p>
+                                <p className="text-xs text-blue-600">+5 from last week</p>
+                              </div>
+                            </div>
+                          </div>
+
+                          <div>
+                            <h5 className="font-medium text-black mb-3">Recommended Actions</h5>
+                            <div className="space-y-3">
+                              {[
+                                {
+                                  action: 'Hide workout posts during work hours',
+                                  impact: 'High',
+                                  effort: 'Low',
+                                  description: 'You skip 90% of fitness content between 9-5 PM'
+                                },
+                                {
+                                  action: 'Reduce luxury brand exposure by 30%',
+                                  impact: 'Medium',
+                                  effort: 'Low',
+                                  description: 'Your engagement with high-end items has decreased'
+                                },
+                                {
+                                  action: 'Hide weekend party content on weekdays',
+                                  impact: 'Medium',
+                                  effort: 'Low',
+                                  description: 'Party outfits get 70% less engagement on weekdays'
+                                },
+                                {
+                                  action: 'Filter seasonal content out of season',
+                                  impact: 'Low',
+                                  effort: 'Medium',
+                                  description: 'Winter coats in summer get minimal interaction'
+                                }
+                              ].map((rec, index) => (
+                                <div key={index} className="p-3 border border-gray-200 rounded">
+                                  <div className="flex items-center justify-between mb-2">
+                                    <span className="font-medium text-black text-sm">{rec.action}</span>
+                                    <div className="flex space-x-1">
+                                      <Badge className={
+                                        rec.impact === 'High' ? 'bg-red-100 text-red-800' :
+                                        rec.impact === 'Medium' ? 'bg-yellow-100 text-yellow-800' :
+                                        'bg-green-100 text-green-800'
+                                      }>
+                                        {rec.impact} Impact
+                                      </Badge>
+                                      <Button size="sm" variant="outline" className="border-blue-300 text-blue-700 px-2 py-1 text-xs">
+                                        Apply
+                                      </Button>
+                                    </div>
+                                  </div>
+                                  <p className="text-xs text-gray-600">{rec.description}</p>
+                                </div>
+                              ))}
+                            </div>
+                          </div>
+
+                          <Button className="w-full bg-green-600 text-white">
+                            <Sparkles className="w-4 h-4 mr-2" />
+                            Apply All Recommendations
+                          </Button>
+                        </div>
+                      </CardContent>
+                    </Card>
+
+                    <Card className="border-2 border-black">
+                      <CardHeader>
+                        <CardTitle className="text-black">Personalization Insights</CardTitle>
+                      </CardHeader>
+                      <CardContent className="space-y-4">
+                        <div className="space-y-4">
+                          <div>
+                            <h5 className="font-medium text-black mb-3">Your Content DNA</h5>
+                            <div className="space-y-3">
+                              <div className="p-3 bg-purple-50 border border-purple-200 rounded">
+                                <h6 className="font-medium text-purple-800 mb-2">Style Preferences</h6>
+                                <div className="space-y-1 text-sm">
+                                  <div className="flex justify-between">
+                                    <span className="text-purple-600">Minimalist:</span>
+                                    <span className="text-purple-800">65%</span>
+                                  </div>
+                                  <div className="flex justify-between">
+                                    <span className="text-purple-600">Classic:</span>
+                                    <span className="text-purple-800">45%</span>
+                                  </div>
+                                  <div className="flex justify-between">
+                                    <span className="text-purple-600">Edgy:</span>
+                                    <span className="text-purple-800">25%</span>
+                                  </div>
+                                  <div className="flex justify-between">
+                                    <span className="text-purple-600">Romantic:</span>
+                                    <span className="text-purple-800">15%</span>
+                                  </div>
+                                </div>
+                              </div>
+
+                              <div className="p-3 bg-orange-50 border border-orange-200 rounded">
+                                <h6 className="font-medium text-orange-800 mb-2">Engagement Patterns</h6>
+                                <div className="space-y-1 text-sm">
+                                  <div className="flex justify-between">
+                                    <span className="text-orange-600">Peak activity:</span>
+                                    <span className="text-orange-800">7-9 PM</span>
+                                  </div>
+                                  <div className="flex justify-between">
+                                    <span className="text-orange-600">Favorite day:</span>
+                                    <span className="text-orange-800">Thursday</span>
+                                  </div>
+                                  <div className="flex justify-between">
+                                    <span className="text-orange-600">Avg. session:</span>
+                                    <span className="text-orange-800">23 min</span>
+                                  </div>
+                                  <div className="flex justify-between">
+                                    <span className="text-orange-600">Save rate:</span>
+                                    <span className="text-orange-800">31%</span>
+                                  </div>
+                                </div>
+                              </div>
+                            </div>
+                          </div>
+
+                          <div>
+                            <h5 className="font-medium text-black mb-3">Feed Customization Tips</h5>
+                            <div className="space-y-2 text-sm text-gray-700">
+                              <div className="flex items-start space-x-2">
+                                <div className="w-2 h-2 bg-blue-500 rounded-full mt-1.5"></div>
+                                <p>Use time-based hiding to reduce distractions during work hours</p>
+                              </div>
+                              <div className="flex items-start space-x-2">
+                                <div className="w-2 h-2 bg-green-500 rounded-full mt-1.5"></div>
+                                <p>Hide high-priced items to reduce impulse buying temptations</p>
+                              </div>
+                              <div className="flex items-start space-x-2">
+                                <div className="w-2 h-2 bg-purple-500 rounded-full mt-1.5"></div>
+                                <p>Filter out-of-season content to stay current and relevant</p>
+                              </div>
+                              <div className="flex items-start space-x-2">
+                                <div className="w-2 h-2 bg-orange-500 rounded-full mt-1.5"></div>
+                                <p>Use brand filtering to discover new designers you might like</p>
+                              </div>
+                            </div>
+                          </div>
+
+                          <div className="space-y-2">
+                            <Button size="sm" variant="outline" className="w-full border-black text-black">
+                              <BarChart3 className="w-4 h-4 mr-2" />
+                              View Detailed Analytics
+                            </Button>
+                            <Button size="sm" variant="outline" className="w-full border-black text-black">
+                              <Share2 className="w-4 h-4 mr-2" />
+                              Export Preferences
+                            </Button>
+                          </div>
+                        </div>
+                      </CardContent>
+                    </Card>
+                  </div>
+
+                  <div className="flex justify-center pt-4">
+                    <Button className="bg-red-600 text-white px-8 py-3">
+                      <EyeOff className="w-5 h-5 mr-2" />
+                      Apply Hide Settings
+                    </Button>
                   </div>
                 </TabsContent>
               </Tabs>
