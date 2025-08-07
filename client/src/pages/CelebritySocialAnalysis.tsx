@@ -8,7 +8,8 @@ import {
   Search, Camera, Heart, MessageCircle, Share, Share2, ShoppingBag, Eye, TrendingUp, 
   BarChart3, Tag, Filter, Users, DollarSign, Calendar, MapPin, Zap, Star,
   Clock, Globe, Bookmark, Download, ExternalLink,
-  Play, Volume2, Image, Video, Sparkles, Crown, Target, Network, Scan
+  Play, Volume2, Image, Video, Sparkles, Crown, Target, Network, Scan,
+  Bell, Plus
 } from "lucide-react";
 import { 
   SiInstagram, SiTiktok, SiX, SiYoutube, SiFacebook, 
@@ -85,6 +86,7 @@ export default function CelebritySocialAnalysis() {
   const [selectedCelebrity, setSelectedCelebrity] = useState<string>("all");
   const [searchQuery, setSearchQuery] = useState("");
   const [selectedPost, setSelectedPost] = useState<SocialPost | null>(null);
+  const [shoppingModalPost, setShoppingModalPost] = useState<SocialPost | null>(null);
   const [analysisMode, setAnalysisMode] = useState<"grid" | "detailed">("grid");
   const [isScanning, setIsScanning] = useState(false);
   const [showScanModal, setShowScanModal] = useState(false);
@@ -590,7 +592,10 @@ export default function CelebritySocialAnalysis() {
                           <ExternalLink className="w-3 h-3 mr-1" />
                           View Post
                         </Button>
-                        <Button className="flex-1 bg-gray-100 text-gray-700">
+                        <Button 
+                          className="flex-1 bg-gray-100 text-gray-700"
+                          onClick={() => setShoppingModalPost(post)}
+                        >
                           <ShoppingBag className="w-3 h-3 mr-1" />
                           Shop Items
                         </Button>
@@ -1422,6 +1427,493 @@ export default function CelebritySocialAnalysis() {
                   </div>
                 </div>
               )}
+            </div>
+          </div>
+        </div>
+      )}
+
+      {/* Comprehensive Shop Items Modal */}
+      {shoppingModalPost && (
+        <div className="fixed inset-0 bg-black/50 z-50 flex items-center justify-center p-4">
+          <div className="bg-white rounded-lg max-w-7xl w-full max-h-[95vh] overflow-hidden border-2 border-black">
+            <div className="p-6 border-b-2 border-black">
+              <div className="flex items-center justify-between">
+                <div className="flex items-center space-x-4">
+                  <div className="bg-black text-white p-3 rounded-lg">
+                    <ShoppingBag className="w-6 h-6" />
+                  </div>
+                  <div>
+                    <h3 className="text-2xl font-bold text-black">Shop {shoppingModalPost.celebrityName}'s Look</h3>
+                    <p className="text-gray-600">Complete outfit breakdown with shopping options and style alternatives</p>
+                  </div>
+                </div>
+                <button 
+                  onClick={() => setShoppingModalPost(null)}
+                  className="text-gray-500 text-2xl p-2 border-2 border-black rounded"
+                >
+                  ×
+                </button>
+              </div>
+            </div>
+            
+            <div className="flex-1 overflow-y-auto">
+              <Tabs defaultValue="complete" className="w-full">
+                <TabsList className="grid w-full grid-cols-6 bg-white border-b-2 border-black">
+                  <TabsTrigger value="complete" className="text-black data-[state=active]:bg-black data-[state=active]:text-white">
+                    Complete Look
+                  </TabsTrigger>
+                  <TabsTrigger value="individual" className="text-black data-[state=active]:bg-black data-[state=active]:text-white">
+                    Individual Items
+                  </TabsTrigger>
+                  <TabsTrigger value="alternatives" className="text-black data-[state=active]:bg-black data-[state=active]:text-white">
+                    Alternatives
+                  </TabsTrigger>
+                  <TabsTrigger value="styling" className="text-black data-[state=active]:bg-black data-[state=active]:text-white">
+                    Styling Guide
+                  </TabsTrigger>
+                  <TabsTrigger value="sizes" className="text-black data-[state=active]:bg-black data-[state=active]:text-white">
+                    Size Guide
+                  </TabsTrigger>
+                  <TabsTrigger value="wishlist" className="text-black data-[state=active]:bg-black data-[state=active]:text-white">
+                    Wishlist
+                  </TabsTrigger>
+                </TabsList>
+
+                {/* Complete Look Tab */}
+                <TabsContent value="complete" className="p-6 space-y-6">
+                  <div className="grid grid-cols-2 gap-8">
+                    {/* Outfit Image */}
+                    <div className="space-y-4">
+                      <div className="relative">
+                        <img 
+                          src={shoppingModalPost.imageUrl}
+                          alt={`${shoppingModalPost.celebrityName} complete outfit`}
+                          className="w-full rounded-lg border-2 border-black object-cover"
+                        />
+                        <div className="absolute top-3 left-3">
+                          <Badge className="bg-green-600 text-white">Complete Look Available</Badge>
+                        </div>
+                        <div className="absolute top-3 right-3">
+                          <Badge className="bg-blue-600 text-white">{shoppingModalPost.detectedItems.length} Pieces</Badge>
+                        </div>
+                      </div>
+
+                      <Card className="border-2 border-black">
+                        <CardHeader>
+                          <CardTitle className="text-black">Outfit Details</CardTitle>
+                        </CardHeader>
+                        <CardContent className="space-y-3">
+                          <div className="flex justify-between">
+                            <span className="text-gray-600">Celebrity:</span>
+                            <span className="text-black font-medium">{shoppingModalPost.celebrityName}</span>
+                          </div>
+                          <div className="flex justify-between">
+                            <span className="text-gray-600">Event:</span>
+                            <span className="text-black font-medium">Red Carpet Event</span>
+                          </div>
+                          <div className="flex justify-between">
+                            <span className="text-gray-600">Season:</span>
+                            <span className="text-black font-medium">Fall/Winter 2024</span>
+                          </div>
+                          <div className="flex justify-between">
+                            <span className="text-gray-600">Style Category:</span>
+                            <span className="text-black font-medium">Formal Evening</span>
+                          </div>
+                        </CardContent>
+                      </Card>
+                    </div>
+
+                    {/* Shopping Options */}
+                    <div className="space-y-6">
+                      <Card className="border-2 border-black">
+                        <CardHeader>
+                          <CardTitle className="text-black">Bundle Pricing</CardTitle>
+                        </CardHeader>
+                        <CardContent className="space-y-4">
+                          <div className="p-4 bg-green-50 border border-green-200 rounded-lg">
+                            <div className="flex items-center justify-between mb-3">
+                              <h4 className="font-bold text-green-800">Complete Look Bundle</h4>
+                              <Badge className="bg-green-600 text-white">Save 20%</Badge>
+                            </div>
+                            <div className="space-y-2">
+                              <div className="flex justify-between">
+                                <span className="text-green-700">Individual Items Total:</span>
+                                <span className="line-through text-gray-500">${shoppingModalPost.totalOutfitValue.toLocaleString()}</span>
+                              </div>
+                              <div className="flex justify-between">
+                                <span className="text-green-700 font-bold">Bundle Price:</span>
+                                <span className="text-2xl font-bold text-green-600">${Math.round(shoppingModalPost.totalOutfitValue * 0.8).toLocaleString()}</span>
+                              </div>
+                              <div className="flex justify-between text-sm">
+                                <span className="text-green-700">Your Savings:</span>
+                                <span className="text-green-600 font-medium">${Math.round(shoppingModalPost.totalOutfitValue * 0.2).toLocaleString()}</span>
+                              </div>
+                            </div>
+                            <Button className="w-full mt-4 bg-green-600 text-white">
+                              <ShoppingBag className="w-4 h-4 mr-2" />
+                              Buy Complete Look - ${Math.round(shoppingModalPost.totalOutfitValue * 0.8).toLocaleString()}
+                            </Button>
+                          </div>
+
+                          <div className="grid grid-cols-2 gap-3">
+                            <Button variant="outline" className="border-black text-black">
+                              <Heart className="w-4 h-4 mr-2" />
+                              Add to Wishlist
+                            </Button>
+                            <Button variant="outline" className="border-black text-black">
+                              <Share2 className="w-4 h-4 mr-2" />
+                              Share Look
+                            </Button>
+                          </div>
+                        </CardContent>
+                      </Card>
+
+                      <Card className="border-2 border-black">
+                        <CardHeader>
+                          <CardTitle className="text-black">Payment Options</CardTitle>
+                        </CardHeader>
+                        <CardContent className="space-y-3">
+                          <div className="p-3 border border-gray-200 rounded">
+                            <div className="flex items-center justify-between">
+                              <span className="text-black font-medium">Pay in 4 installments</span>
+                              <Badge className="bg-blue-100 text-blue-800">0% APR</Badge>
+                            </div>
+                            <p className="text-sm text-gray-600 mt-1">
+                              ${Math.round(shoppingModalPost.totalOutfitValue * 0.8 / 4).toLocaleString()} × 4 payments
+                            </p>
+                          </div>
+                          <div className="p-3 border border-gray-200 rounded">
+                            <div className="flex items-center justify-between">
+                              <span className="text-black font-medium">Rent the Look</span>
+                              <Badge className="bg-purple-100 text-purple-800">7 Days</Badge>
+                            </div>
+                            <p className="text-sm text-gray-600 mt-1">
+                              ${Math.round(shoppingModalPost.totalOutfitValue * 0.15).toLocaleString()} rental fee
+                            </p>
+                          </div>
+                          <div className="p-3 border border-gray-200 rounded">
+                            <div className="flex items-center justify-between">
+                              <span className="text-black font-medium">Try Before You Buy</span>
+                              <Badge className="bg-orange-100 text-orange-800">3 Days</Badge>
+                            </div>
+                            <p className="text-sm text-gray-600 mt-1">
+                              Free returns within 3 days
+                            </p>
+                          </div>
+                        </CardContent>
+                      </Card>
+                    </div>
+                  </div>
+                </TabsContent>
+
+                {/* Individual Items Tab */}
+                <TabsContent value="individual" className="p-6 space-y-6">
+                  <div className="grid grid-cols-2 gap-6">
+                    {shoppingModalPost.detectedItems.map((item, index) => (
+                      <Card key={item.id} className="border-2 border-black">
+                        <CardContent className="p-4">
+                          <div className="grid grid-cols-3 gap-4">
+                            <div className="aspect-square bg-gray-100 rounded-lg overflow-hidden">
+                              <img 
+                                src={`https://images.unsplash.com/photo-${1500000000000 + index}?w=300&h=300&fit=crop`}
+                                alt={item.productName}
+                                className="w-full h-full object-cover"
+                              />
+                            </div>
+                            <div className="col-span-2 space-y-3">
+                              <div>
+                                <h4 className="font-bold text-black">{item.brand}</h4>
+                                <p className="text-sm text-gray-600">{item.productName}</p>
+                              </div>
+                              <div className="flex items-center justify-between">
+                                <span className="text-2xl font-bold text-black">${item.price}</span>
+                                <Badge className="bg-blue-100 text-blue-800">{item.confidence}% match</Badge>
+                              </div>
+                              <div className="space-y-2">
+                                <div className="flex justify-between text-sm">
+                                  <span className="text-gray-600">Stock:</span>
+                                  <span className="text-green-600 font-medium">In Stock</span>
+                                </div>
+                                <div className="flex justify-between text-sm">
+                                  <span className="text-gray-600">Sizes:</span>
+                                  <span className="text-black font-medium">XS - XL</span>
+                                </div>
+                                <div className="flex justify-between text-sm">
+                                  <span className="text-gray-600">Material:</span>
+                                  <span className="text-black font-medium">Premium Cotton</span>
+                                </div>
+                              </div>
+                              <div className="grid grid-cols-2 gap-2">
+                                <Button size="sm" className="bg-black text-white">
+                                  Add to Cart
+                                </Button>
+                                <Button size="sm" variant="outline" className="border-black text-black">
+                                  Quick View
+                                </Button>
+                              </div>
+                            </div>
+                          </div>
+                        </CardContent>
+                      </Card>
+                    ))}
+                  </div>
+                </TabsContent>
+
+                {/* Alternatives Tab */}
+                <TabsContent value="alternatives" className="p-6 space-y-6">
+                  <div className="space-y-6">
+                    {['Luxury', 'Mid-Range', 'Budget-Friendly'].map((tier, tierIndex) => (
+                      <Card key={tier} className="border-2 border-black">
+                        <CardHeader>
+                          <CardTitle className="text-black flex items-center justify-between">
+                            <span>{tier} Alternatives</span>
+                            <Badge className={`${tierIndex === 0 ? 'bg-purple-100 text-purple-800' : 
+                                               tierIndex === 1 ? 'bg-blue-100 text-blue-800' : 
+                                               'bg-green-100 text-green-800'}`}>
+                              {tierIndex === 0 ? '$10K-20K' : tierIndex === 1 ? '$3K-10K' : 'Under $3K'}
+                            </Badge>
+                          </CardTitle>
+                        </CardHeader>
+                        <CardContent>
+                          <div className="grid grid-cols-4 gap-4">
+                            {shoppingModalPost.detectedItems.map((item, index) => (
+                              <div key={`${tier}-${index}`} className="space-y-3">
+                                <div className="aspect-square bg-gray-100 rounded-lg overflow-hidden">
+                                  <img 
+                                    src={`https://images.unsplash.com/photo-${1500000000000 + index + tierIndex * 100}?w=200&h=200&fit=crop`}
+                                    alt={`${tier} alternative to ${item.productName}`}
+                                    className="w-full h-full object-cover"
+                                  />
+                                </div>
+                                <div className="space-y-1">
+                                  <h5 className="font-medium text-black text-sm">
+                                    {tierIndex === 0 ? 'Premium Designer' : tierIndex === 1 ? 'Contemporary' : 'Accessible'} {item.productName}
+                                  </h5>
+                                  <p className="text-xs text-gray-600">
+                                    {tierIndex === 0 ? 'Luxury Brand' : tierIndex === 1 ? 'Mid-Tier Brand' : 'Affordable Brand'}
+                                  </p>
+                                  <div className="flex items-center justify-between">
+                                    <span className="font-bold text-black">
+                                      ${tierIndex === 0 ? Math.round(item.price * 2) : tierIndex === 1 ? Math.round(item.price * 0.6) : Math.round(item.price * 0.3)}
+                                    </span>
+                                    <Badge className="bg-gray-100 text-gray-800 text-xs">
+                                      {95 - tierIndex * 5}% similar
+                                    </Badge>
+                                  </div>
+                                  <Button size="sm" variant="outline" className="w-full border-black text-black text-xs">
+                                    View Details
+                                  </Button>
+                                </div>
+                              </div>
+                            ))}
+                          </div>
+                        </CardContent>
+                      </Card>
+                    ))}
+                  </div>
+                </TabsContent>
+
+                {/* Styling Guide Tab */}
+                <TabsContent value="styling" className="p-6 space-y-6">
+                  <div className="grid grid-cols-2 gap-6">
+                    <Card className="border-2 border-black">
+                      <CardHeader>
+                        <CardTitle className="text-black">How to Style This Look</CardTitle>
+                      </CardHeader>
+                      <CardContent className="space-y-4">
+                        <div className="space-y-3">
+                          <div className="p-3 bg-blue-50 border border-blue-200 rounded">
+                            <h5 className="font-medium text-blue-800 mb-1">For Formal Events</h5>
+                            <p className="text-sm text-blue-700">Keep accessories minimal and focus on the silhouette. Add statement jewelry for extra glamour.</p>
+                          </div>
+                          <div className="p-3 bg-green-50 border border-green-200 rounded">
+                            <h5 className="font-medium text-green-800 mb-1">Casual Adaptation</h5>
+                            <p className="text-sm text-green-700">Swap formal pieces for relaxed alternatives while maintaining the overall aesthetic and proportions.</p>
+                          </div>
+                          <div className="p-3 bg-purple-50 border border-purple-200 rounded">
+                            <h5 className="font-medium text-purple-800 mb-1">Seasonal Adjustments</h5>
+                            <p className="text-sm text-purple-700">Layer with appropriate outerwear for different seasons while preserving the core look.</p>
+                          </div>
+                          <div className="p-3 bg-orange-50 border border-orange-200 rounded">
+                            <h5 className="font-medium text-orange-800 mb-1">Color Variations</h5>
+                            <p className="text-sm text-orange-700">Try different color palettes while maintaining the same silhouette and styling approach.</p>
+                          </div>
+                        </div>
+                      </CardContent>
+                    </Card>
+
+                    <Card className="border-2 border-black">
+                      <CardHeader>
+                        <CardTitle className="text-black">Body Type Guide</CardTitle>
+                      </CardHeader>
+                      <CardContent className="space-y-4">
+                        {[
+                          { type: 'Hourglass', advice: 'This silhouette perfectly accentuates your natural curves. Focus on fitted waistlines.' },
+                          { type: 'Pear Shape', advice: 'Draw attention upward with statement tops and keep bottoms sleek and fitted.' },
+                          { type: 'Apple Shape', advice: 'Choose pieces that create a defined waistline and elongate your torso.' },
+                          { type: 'Rectangle', advice: 'Add volume and structure to create curves and define your waistline.' },
+                          { type: 'Inverted Triangle', advice: 'Balance broad shoulders with wider bottoms and hip-enhancing details.' }
+                        ].map((guide) => (
+                          <div key={guide.type} className="p-3 border border-gray-200 rounded">
+                            <h5 className="font-medium text-black mb-1">{guide.type}</h5>
+                            <p className="text-sm text-gray-700">{guide.advice}</p>
+                          </div>
+                        ))}
+                      </CardContent>
+                    </Card>
+                  </div>
+                </TabsContent>
+
+                {/* Size Guide Tab */}
+                <TabsContent value="sizes" className="p-6 space-y-6">
+                  <div className="grid grid-cols-2 gap-6">
+                    <Card className="border-2 border-black">
+                      <CardHeader>
+                        <CardTitle className="text-black">Size Chart</CardTitle>
+                      </CardHeader>
+                      <CardContent>
+                        <div className="overflow-x-auto">
+                          <table className="w-full text-sm">
+                            <thead>
+                              <tr className="border-b border-gray-200">
+                                <th className="text-left p-2 text-black">Size</th>
+                                <th className="text-left p-2 text-black">Bust</th>
+                                <th className="text-left p-2 text-black">Waist</th>
+                                <th className="text-left p-2 text-black">Hips</th>
+                              </tr>
+                            </thead>
+                            <tbody>
+                              {[
+                                { size: 'XS', bust: '32"', waist: '24"', hips: '34"' },
+                                { size: 'S', bust: '34"', waist: '26"', hips: '36"' },
+                                { size: 'M', bust: '36"', waist: '28"', hips: '38"' },
+                                { size: 'L', bust: '38"', waist: '30"', hips: '40"' },
+                                { size: 'XL', bust: '40"', waist: '32"', hips: '42"' }
+                              ].map((measurement) => (
+                                <tr key={measurement.size} className="border-b border-gray-100">
+                                  <td className="p-2 font-medium text-black">{measurement.size}</td>
+                                  <td className="p-2 text-gray-600">{measurement.bust}</td>
+                                  <td className="p-2 text-gray-600">{measurement.waist}</td>
+                                  <td className="p-2 text-gray-600">{measurement.hips}</td>
+                                </tr>
+                              ))}
+                            </tbody>
+                          </table>
+                        </div>
+                      </CardContent>
+                    </Card>
+
+                    <Card className="border-2 border-black">
+                      <CardHeader>
+                        <CardTitle className="text-black">Fit Recommendations</CardTitle>
+                      </CardHeader>
+                      <CardContent className="space-y-4">
+                        {shoppingModalPost.detectedItems.map((item, index) => (
+                          <div key={item.id} className="p-3 border border-gray-200 rounded">
+                            <h5 className="font-medium text-black mb-2">{item.brand} {item.productName}</h5>
+                            <div className="space-y-2">
+                              <div className="flex justify-between text-sm">
+                                <span className="text-gray-600">Recommended Size:</span>
+                                <span className="text-black font-medium">Medium</span>
+                              </div>
+                              <div className="flex justify-between text-sm">
+                                <span className="text-gray-600">Fit:</span>
+                                <span className="text-black font-medium">True to Size</span>
+                              </div>
+                              <div className="flex justify-between text-sm">
+                                <span className="text-gray-600">Length:</span>
+                                <span className="text-black font-medium">Regular</span>
+                              </div>
+                              <div className="mt-2">
+                                <p className="text-xs text-gray-600">
+                                  Based on your measurements and customer reviews
+                                </p>
+                              </div>
+                            </div>
+                          </div>
+                        ))}
+                      </CardContent>
+                    </Card>
+                  </div>
+                </TabsContent>
+
+                {/* Wishlist Tab */}
+                <TabsContent value="wishlist" className="p-6 space-y-6">
+                  <div className="grid grid-cols-2 gap-6">
+                    <Card className="border-2 border-black">
+                      <CardHeader>
+                        <CardTitle className="text-black">Save to Wishlist</CardTitle>
+                      </CardHeader>
+                      <CardContent className="space-y-4">
+                        <div className="space-y-3">
+                          <Button className="w-full bg-black text-white">
+                            <Heart className="w-4 h-4 mr-2" />
+                            Save Complete Look
+                          </Button>
+                          <div className="grid grid-cols-2 gap-2">
+                            <Button variant="outline" className="border-black text-black">
+                              <Bell className="w-4 h-4 mr-2" />
+                              Price Alerts
+                            </Button>
+                            <Button variant="outline" className="border-black text-black">
+                              <Eye className="w-4 h-4 mr-2" />
+                              Stock Alerts
+                            </Button>
+                          </div>
+                        </div>
+
+                        <div className="space-y-3">
+                          <h5 className="font-medium text-black">Individual Items:</h5>
+                          {shoppingModalPost.detectedItems.map((item) => (
+                            <div key={item.id} className="flex items-center justify-between p-3 border border-gray-200 rounded">
+                              <div>
+                                <p className="font-medium text-black">{item.brand}</p>
+                                <p className="text-sm text-gray-600">{item.productName}</p>
+                              </div>
+                              <Button size="sm" variant="outline" className="border-black text-black">
+                                <Heart className="w-3 h-3 mr-1" />
+                                Save
+                              </Button>
+                            </div>
+                          ))}
+                        </div>
+                      </CardContent>
+                    </Card>
+
+                    <Card className="border-2 border-black">
+                      <CardHeader>
+                        <CardTitle className="text-black">Your Wishlists</CardTitle>
+                      </CardHeader>
+                      <CardContent className="space-y-4">
+                        <div className="space-y-3">
+                          {[
+                            { name: 'Red Carpet Looks', items: 24, created: '2 weeks ago' },
+                            { name: 'Casual Inspiration', items: 18, created: '1 month ago' },
+                            { name: 'Work Wardrobe', items: 12, created: '3 weeks ago' },
+                            { name: 'Special Occasions', items: 31, created: '1 week ago' }
+                          ].map((wishlist) => (
+                            <div key={wishlist.name} className="p-3 border border-gray-200 rounded">
+                              <div className="flex items-center justify-between mb-2">
+                                <h5 className="font-medium text-black">{wishlist.name}</h5>
+                                <Badge className="bg-gray-100 text-gray-800">{wishlist.items} items</Badge>
+                              </div>
+                              <p className="text-sm text-gray-600 mb-2">Created {wishlist.created}</p>
+                              <Button size="sm" variant="outline" className="border-black text-black">
+                                Add to This List
+                              </Button>
+                            </div>
+                          ))}
+                        </div>
+                        
+                        <Button variant="outline" className="w-full border-black text-black">
+                          <Plus className="w-4 h-4 mr-2" />
+                          Create New Wishlist
+                        </Button>
+                      </CardContent>
+                    </Card>
+                  </div>
+                </TabsContent>
+              </Tabs>
             </div>
           </div>
         </div>
