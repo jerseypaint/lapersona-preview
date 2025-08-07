@@ -205,7 +205,7 @@ export default function CelebritySocialAnalysis() {
       'Dua Lipa': 'https://images.unsplash.com/photo-1544883892-86542e0f93d5?w=400&h=600&fit=crop',
       'Bella Hadid': 'https://images.unsplash.com/photo-1492633423870-43d1cd2775eb?w=400&h=600&fit=crop',
       'Kendall Jenner': 'https://images.unsplash.com/photo-1514315384763-ba401779410f?w=400&h=600&fit=crop',
-      'Zendaya': 'https://images.unsplash.com/photo-1524504388940-b1c1722653e1?w=400&h=600&fit=crop',
+      'Zendaya': '/attached_assets/zendaya-at-the-2024-green-carpet-fashion-awards-held-at-1-news-photo-1709812784_1754580908650.jpg',
       'Gigi Hadid': 'https://images.unsplash.com/photo-1534528741775-53994a69daeb?w=400&h=600&fit=crop',
       'Hailey Bieber': 'https://images.unsplash.com/photo-1488426862026-3ee34a7d66df?w=400&h=600&fit=crop',
       'Emma Stone': 'https://images.unsplash.com/photo-1502823403499-6ccfcf4fb453?w=400&h=600&fit=crop',
@@ -306,11 +306,6 @@ export default function CelebritySocialAnalysis() {
 
   // Always combine priority posts first, then other posts
   const allPosts = [...priorityPosts, ...transformedPosts];
-  
-  // Debug logging to see what we have
-  console.log('Priority posts:', priorityPosts.map(p => `${p.celebrityName} - ${p.imageUrl}`));
-  console.log('All posts count:', allPosts.length);
-  console.log('First 3 posts:', allPosts.slice(0, 3).map(p => `${p.celebrityName} - ${p.imageUrl}`));
 
   const celebrities = Array.from(new Set(allPosts.map(post => post.celebrityName)));
   const platforms = [
