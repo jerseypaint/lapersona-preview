@@ -198,6 +198,7 @@ export default function CelebritySocialAnalysis() {
       'Kanye West': 'https://images.unsplash.com/photo-1585305806594-e8dc6b968e06?w=400&h=600&fit=crop',
       'Drake': 'https://images.unsplash.com/photo-1559839914-17aae19cec71?w=400&h=600&fit=crop',
       'Rihanna': '/attached_assets/rihanna-nordstrom-fenty-2024-billboard-1548_1754581351024.webp',
+      'Cristiano Ronaldo': '/attached_assets/Cristiano-Ronaldo-fashion-campaign_1754581562778.webp',
       'Nicki Minaj': 'https://images.unsplash.com/photo-1596993100471-c3905dafa78e?w=400&h=600&fit=crop',
       'Post Malone': 'https://images.unsplash.com/photo-1614852206758-488deeea6b31?w=400&h=600&fit=crop',
       'Travis Scott': 'https://images.unsplash.com/photo-1542190891-2093d38760f2?w=400&h=600&fit=crop',
@@ -218,8 +219,8 @@ export default function CelebritySocialAnalysis() {
     return celebrityImages[celebrityName] || `https://images.unsplash.com/photo-1494790108377-be9c29b29330?w=400&h=600&fit=crop`;
   };
 
-  // Create priority celebrity posts for first three positions - always visible
-  const priorityCelebrities = ['Zendaya', 'Beyoncé', 'Rihanna'];
+  // Create priority celebrity posts for first four positions - always visible
+  const priorityCelebrities = ['Zendaya', 'Beyoncé', 'Rihanna', 'Cristiano Ronaldo'];
   const priorityPosts: SocialPost[] = priorityCelebrities.map((celebrityName, index) => ({
     id: `priority-post-${index}`,
     celebrityName,
@@ -229,19 +230,19 @@ export default function CelebritySocialAnalysis() {
     caption: `Loving this new look! Amazing style moment from ${celebrityName}`,
     timestamp: new Date(Date.now() - Math.random() * 2 * 24 * 60 * 60 * 1000),
     engagement: {
-      likes: [456000, 723000, 598000][index],
-      comments: [12400, 18900, 15200][index],
-      shares: [3200, 4100, 3800][index],
-      views: [987000, 1250000, 1100000][index]
+      likes: [456000, 723000, 598000, 892000][index],
+      comments: [12400, 18900, 15200, 28500][index],
+      shares: [3200, 4100, 3800, 5600][index],
+      views: [987000, 1250000, 1100000, 1850000][index]
     },
     detectedItems: [
       {
         id: `priority-item-${index}-1`,
         type: 'clothing' as any,
         category: 'Designer',
-        brand: ['Versace', 'Balenciaga', 'Fenty'][index],
-        productName: ['Silk Evening Dress', 'Oversized Blazer', 'Statement Coat'][index],
-        price: [2500, 1800, 3200][index],
+        brand: ['Versace', 'Balenciaga', 'Fenty', 'Tom Ford'][index],
+        productName: ['Silk Evening Dress', 'Oversized Blazer', 'Statement Coat', 'Luxury Overcoat'][index],
+        price: [2500, 1800, 3200, 4200][index],
         confidence: 95,
         buyLink: '#',
         coordinates: { x: 150, y: 200, width: 100, height: 150 }
@@ -250,18 +251,18 @@ export default function CelebritySocialAnalysis() {
         id: `priority-item-${index}-2`,
         type: 'accessory' as any,
         category: 'Luxury',
-        brand: ['Cartier', 'Saint Laurent', 'Hermès'][index],
-        productName: ['Diamond Necklace', 'Leather Bag', 'Silk Scarf'][index],
-        price: [8500, 2200, 650][index],
+        brand: ['Cartier', 'Saint Laurent', 'Hermès', 'Brioni'][index],
+        productName: ['Diamond Necklace', 'Leather Bag', 'Silk Scarf', 'Luxury Belt'][index],
+        price: [8500, 2200, 650, 850][index],
         confidence: 92,
         buyLink: '#',
         coordinates: { x: 200, y: 100, width: 80, height: 80 }
       }
     ],
-    totalOutfitValue: [11000, 4000, 3850][index],
-    creatorEarnings: Math.floor([11000, 4000, 3850][index] * 0.16),
+    totalOutfitValue: [11000, 4000, 3850, 5050][index],
+    creatorEarnings: Math.floor([11000, 4000, 3850, 5050][index] * 0.16),
     brandPartnerships: [
-      { brand: ['Versace', 'Balenciaga', 'Fenty'][index], commissionRate: 16, isSponsored: true }
+      { brand: ['Versace', 'Balenciaga', 'Fenty', 'Tom Ford'][index], commissionRate: 16, isSponsored: true }
     ]
   }));
 
@@ -509,7 +510,7 @@ export default function CelebritySocialAnalysis() {
                         <p className="text-gray-500 text-sm">{new Date(post.timestamp).toLocaleDateString()}</p>
                       </div>
                       <div className="text-right">
-                        <div className="text-lg font-bold text-green-600">${post.totalOutfitValue.toLocaleString()}</div>
+                        <div className="text-lg font-bold text-green-600">${(post.totalOutfitValue || 0).toLocaleString()}</div>
                         <div className="text-xs text-gray-500">{post.detectedItems.length} items</div>
                       </div>
                     </div>
@@ -565,7 +566,7 @@ export default function CelebritySocialAnalysis() {
                       <div className="flex items-center justify-between">
                         <div>
                           <p className="text-green-700 font-medium text-sm">Creator Earnings</p>
-                          <p className="text-green-800 font-bold">${post.creatorEarnings.toLocaleString()}</p>
+                          <p className="text-green-800 font-bold">${(post.creatorEarnings || 0).toLocaleString()}</p>
                         </div>
                         <Badge className="bg-green-500 text-white px-2 py-1 text-xs">
                           16% commission
