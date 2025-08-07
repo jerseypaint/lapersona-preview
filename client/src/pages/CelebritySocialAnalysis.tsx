@@ -307,8 +307,8 @@ export default function CelebritySocialAnalysis() {
       ]
     }));
 
-  // Always combine priority posts first, then other posts
-  const allPosts = [...priorityPosts, ...transformedPosts];
+  // Use only priority posts (9 posts maximum) - no additional posts
+  const allPosts = priorityPosts;
 
   const celebrities = Array.from(new Set(allPosts.map(post => post.celebrityName)));
   const platforms = [
