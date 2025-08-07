@@ -272,7 +272,7 @@ export default function Header({ onSearch }: HeaderProps) {
               >
                 <span className="flex items-center gap-2">
                   THE STORE
-                  <Badge className="bg-red-500 text-white text-[10px] px-1.5 py-0.5 ml-1">NEW</Badge>
+                  <Badge className="bg-white text-black text-[10px] px-1.5 py-0.5 ml-1 border border-black">NEW</Badge>
                 </span>
               </Button>
             </Link>
@@ -306,7 +306,7 @@ export default function Header({ onSearch }: HeaderProps) {
             
             <DropdownMenu>
               <DropdownMenuTrigger className="flex items-center space-x-1 text-sm font-medium text-gray-700 focus:outline-none tracking-wide">
-                <span>FASHION EDUCATION</span>
+                <span>FASHION EDU</span>
                 <ChevronDown className="h-3 w-3" />
               </DropdownMenuTrigger>
               <DropdownMenuContent className="w-64 bg-white border border-black/10 shadow-lg">
