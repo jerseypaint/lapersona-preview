@@ -10,7 +10,8 @@ import {
   Clock, Globe, Bookmark, Download, ExternalLink,
   Play, Volume2, Image, Video, Sparkles, Crown, Target, Network, Scan,
   Bell, Plus, ThumbsUp, Repeat, Send, Link, Copy, Flag,
-  FolderPlus, Archive, BookOpen, Settings, Trash2, PlusCircle
+  FolderPlus, Archive, BookOpen, Settings, Trash2, PlusCircle,
+  ShoppingCart, Truck, CreditCard, Shield, FileText, ArrowLeft
 } from "lucide-react";
 import { 
   SiInstagram, SiTiktok, SiX, SiYoutube, SiFacebook, 
@@ -92,6 +93,7 @@ export default function CelebritySocialAnalysis() {
   const [saveModalPost, setSaveModalPost] = useState<SocialPost | null>(null);
   const [wishlistModalPost, setWishlistModalPost] = useState<SocialPost | null>(null);
   const [shareModalPost, setShareModalPost] = useState<SocialPost | null>(null);
+  const [cartModalPost, setCartModalPost] = useState<SocialPost | null>(null);
   const [analysisMode, setAnalysisMode] = useState<"grid" | "detailed">("grid");
   const [isScanning, setIsScanning] = useState(false);
   const [showScanModal, setShowScanModal] = useState(false);
@@ -2957,7 +2959,11 @@ export default function CelebritySocialAnalysis() {
                                 </div>
                               </div>
                               <div className="grid grid-cols-2 gap-2">
-                                <Button size="sm" className="bg-black text-white">
+                                <Button 
+                                  size="sm" 
+                                  className="bg-black text-white"
+                                  onClick={() => setCartModalPost(shoppingModalPost)}
+                                >
                                   Add to Cart
                                 </Button>
                                 <Button size="sm" variant="outline" className="border-black text-black">
@@ -4811,6 +4817,889 @@ export default function CelebritySocialAnalysis() {
                               <Users className="w-4 h-4 mr-2" />
                               View All Community Activity
                             </Button>
+                          </div>
+                        </div>
+                      </CardContent>
+                    </Card>
+                  </div>
+                </TabsContent>
+              </Tabs>
+            </div>
+          </div>
+        </div>
+      )}
+
+      {/* Add to Cart Modal */}
+      {cartModalPost && (
+        <div className="fixed inset-0 bg-black bg-opacity-50 flex items-center justify-center z-50 p-4">
+          <div className="bg-white rounded-lg shadow-xl max-w-6xl w-full max-h-[90vh] overflow-hidden">
+            <div className="flex items-center justify-between p-6 border-b border-gray-200">
+              <div className="flex items-center space-x-4">
+                <ShoppingCart className="w-6 h-6 text-green-500" />
+                <div>
+                  <h2 className="text-2xl font-bold text-black">Add to Cart</h2>
+                  <p className="text-gray-600">Purchase items from {cartModalPost.celebrityName}'s look</p>
+                </div>
+              </div>
+              <Button 
+                variant="outline" 
+                size="sm" 
+                onClick={() => setCartModalPost(null)}
+                className="border-black text-black"
+              >
+                ✕
+              </Button>
+            </div>
+            
+            <div className="h-[70vh] overflow-y-auto">
+              <Tabs defaultValue="cart-items" className="w-full">
+                <TabsList className="grid w-full grid-cols-6 bg-gray-100 p-1 m-4">
+                  <TabsTrigger value="cart-items" className="text-black data-[state=active]:bg-white data-[state=active]:text-black">
+                    Cart Items
+                  </TabsTrigger>
+                  <TabsTrigger value="sizing" className="text-black data-[state=active]:bg-white data-[state=active]:text-black">
+                    Sizing & Fit
+                  </TabsTrigger>
+                  <TabsTrigger value="shipping" className="text-black data-[state=active]:bg-white data-[state=active]:text-black">
+                    Shipping & Delivery
+                  </TabsTrigger>
+                  <TabsTrigger value="payment" className="text-black data-[state=active]:bg-white data-[state=active]:text-black">
+                    Payment Options
+                  </TabsTrigger>
+                  <TabsTrigger value="promotions" className="text-black data-[state=active]:bg-white data-[state=active]:text-black">
+                    Promotions & Deals
+                  </TabsTrigger>
+                  <TabsTrigger value="summary" className="text-black data-[state=active]:bg-white data-[state=active]:text-black">
+                    Order Summary
+                  </TabsTrigger>
+                </TabsList>
+
+                {/* Cart Items Tab */}
+                <TabsContent value="cart-items" className="p-6 space-y-6">
+                  <div className="grid grid-cols-2 gap-6">
+                    <Card className="border-2 border-black">
+                      <CardHeader>
+                        <CardTitle className="text-black flex items-center">
+                          <ShoppingBag className="w-5 h-5 mr-2" />
+                          Selected Items
+                        </CardTitle>
+                      </CardHeader>
+                      <CardContent className="space-y-4">
+                        <div className="max-h-96 overflow-y-auto space-y-4">
+                          {cartModalPost.detectedItems.map((item, index) => (
+                            <div key={item.id} className="p-4 border border-gray-200 rounded-lg">
+                              <div className="flex items-start space-x-4">
+                                <div className="w-20 h-20 bg-gray-100 rounded-lg overflow-hidden">
+                                  <img 
+                                    src={`https://images.unsplash.com/photo-${1500000000000 + index}?w=200&h=200&fit=crop`}
+                                    alt={item.productName}
+                                    className="w-full h-full object-cover"
+                                  />
+                                </div>
+                                <div className="flex-1">
+                                  <h5 className="font-medium text-black">{item.brand}</h5>
+                                  <p className="text-sm text-gray-600 mb-2">{item.productName}</p>
+                                  <div className="flex items-center justify-between">
+                                    <span className="text-lg font-bold text-black">${item.price}</span>
+                                    <Badge className="bg-blue-100 text-blue-800">{item.confidence}% match</Badge>
+                                  </div>
+                                  <div className="grid grid-cols-2 gap-2 mt-3">
+                                    <div>
+                                      <label className="block text-xs text-gray-600 mb-1">Size</label>
+                                      <select className="w-full p-2 border border-gray-300 rounded text-black text-sm">
+                                        <option>XS</option>
+                                        <option>S</option>
+                                        <option selected>M</option>
+                                        <option>L</option>
+                                        <option>XL</option>
+                                      </select>
+                                    </div>
+                                    <div>
+                                      <label className="block text-xs text-gray-600 mb-1">Quantity</label>
+                                      <div className="flex items-center space-x-2">
+                                        <Button size="sm" variant="outline" className="h-8 w-8 p-0 border-black">
+                                          -
+                                        </Button>
+                                        <span className="text-sm font-medium text-black w-8 text-center">1</span>
+                                        <Button size="sm" variant="outline" className="h-8 w-8 p-0 border-black">
+                                          +
+                                        </Button>
+                                      </div>
+                                    </div>
+                                  </div>
+                                  <Button size="sm" variant="outline" className="w-full mt-3 border-red-500 text-red-500">
+                                    Remove from Cart
+                                  </Button>
+                                </div>
+                              </div>
+                            </div>
+                          ))}
+                        </div>
+                      </CardContent>
+                    </Card>
+
+                    <Card className="border-2 border-black">
+                      <CardHeader>
+                        <CardTitle className="text-black">Cart Summary</CardTitle>
+                      </CardHeader>
+                      <CardContent className="space-y-4">
+                        <div className="space-y-3">
+                          <div className="flex justify-between text-sm">
+                            <span className="text-gray-600">Items ({cartModalPost.detectedItems.length})</span>
+                            <span className="text-black font-medium">${cartModalPost.totalOutfitValue.toLocaleString()}</span>
+                          </div>
+                          <div className="flex justify-between text-sm">
+                            <span className="text-gray-600">Estimated Shipping</span>
+                            <span className="text-green-600 font-medium">FREE</span>
+                          </div>
+                          <div className="flex justify-between text-sm">
+                            <span className="text-gray-600">Estimated Tax</span>
+                            <span className="text-black font-medium">${Math.round(cartModalPost.totalOutfitValue * 0.08)}</span>
+                          </div>
+                          <div className="border-t border-gray-200 pt-3">
+                            <div className="flex justify-between">
+                              <span className="text-lg font-bold text-black">Total</span>
+                              <span className="text-xl font-bold text-black">
+                                ${(cartModalPost.totalOutfitValue + Math.round(cartModalPost.totalOutfitValue * 0.08)).toLocaleString()}
+                              </span>
+                            </div>
+                          </div>
+                        </div>
+
+                        <div className="space-y-3 pt-4 border-t border-gray-200">
+                          <h5 className="font-medium text-black">Shipping Options</h5>
+                          <div className="space-y-2">
+                            <div className="flex items-center space-x-2">
+                              <input type="radio" name="shipping" id="standard" className="text-black" />
+                              <label htmlFor="standard" className="text-sm text-black">Standard (5-7 days) - FREE</label>
+                            </div>
+                            <div className="flex items-center space-x-2">
+                              <input type="radio" name="shipping" id="express" className="text-black" />
+                              <label htmlFor="express" className="text-sm text-black">Express (2-3 days) - $12.99</label>
+                            </div>
+                            <div className="flex items-center space-x-2">
+                              <input type="radio" name="shipping" id="overnight" className="text-black" />
+                              <label htmlFor="overnight" className="text-sm text-black">Overnight - $29.99</label>
+                            </div>
+                          </div>
+                        </div>
+
+                        <div className="space-y-2 pt-4">
+                          <Button className="w-full bg-black text-white">
+                            <ShoppingCart className="w-4 h-4 mr-2" />
+                            Add All to Cart
+                          </Button>
+                          <Button variant="outline" className="w-full border-black text-black">
+                            <Eye className="w-4 h-4 mr-2" />
+                            Continue Shopping
+                          </Button>
+                        </div>
+                      </CardContent>
+                    </Card>
+                  </div>
+                </TabsContent>
+
+                {/* Sizing & Fit Tab */}
+                <TabsContent value="sizing" className="p-6 space-y-6">
+                  <div className="grid grid-cols-2 gap-6">
+                    <Card className="border-2 border-black">
+                      <CardHeader>
+                        <CardTitle className="text-black">Size Guide</CardTitle>
+                      </CardHeader>
+                      <CardContent className="space-y-4">
+                        <div className="overflow-x-auto">
+                          <table className="w-full text-sm">
+                            <thead>
+                              <tr className="border-b border-gray-200">
+                                <th className="text-left p-2 text-black">Size</th>
+                                <th className="text-left p-2 text-black">US</th>
+                                <th className="text-left p-2 text-black">EU</th>
+                                <th className="text-left p-2 text-black">UK</th>
+                                <th className="text-left p-2 text-black">Bust</th>
+                              </tr>
+                            </thead>
+                            <tbody>
+                              {[
+                                { size: 'XS', us: '0-2', eu: '32-34', uk: '4-6', bust: '32-33"' },
+                                { size: 'S', us: '4-6', eu: '36-38', uk: '8-10', bust: '34-35"' },
+                                { size: 'M', us: '8-10', eu: '40-42', uk: '12-14', bust: '36-37"' },
+                                { size: 'L', us: '12-14', eu: '44-46', uk: '16-18', bust: '38-40"' },
+                                { size: 'XL', us: '16-18', eu: '48-50', uk: '20-22', bust: '42-44"' }
+                              ].map((measurement) => (
+                                <tr key={measurement.size} className="border-b border-gray-100">
+                                  <td className="p-2 font-medium text-black">{measurement.size}</td>
+                                  <td className="p-2 text-gray-600">{measurement.us}</td>
+                                  <td className="p-2 text-gray-600">{measurement.eu}</td>
+                                  <td className="p-2 text-gray-600">{measurement.uk}</td>
+                                  <td className="p-2 text-gray-600">{measurement.bust}</td>
+                                </tr>
+                              ))}
+                            </tbody>
+                          </table>
+                        </div>
+                      </CardContent>
+                    </Card>
+
+                    <Card className="border-2 border-black">
+                      <CardHeader>
+                        <CardTitle className="text-black">Fit Recommendations</CardTitle>
+                      </CardHeader>
+                      <CardContent className="space-y-4">
+                        <div className="p-4 bg-blue-50 border border-blue-200 rounded-lg">
+                          <h5 className="font-medium text-blue-800 mb-2">Personal Fit Assistant</h5>
+                          <p className="text-sm text-blue-700 mb-3">Get personalized size recommendations based on your measurements</p>
+                          <div className="space-y-2">
+                            <div className="grid grid-cols-2 gap-2">
+                              <input 
+                                type="number" 
+                                placeholder="Height (inches)"
+                                className="p-2 border border-gray-300 rounded text-black text-sm"
+                              />
+                              <input 
+                                type="number" 
+                                placeholder="Weight (lbs)"
+                                className="p-2 border border-gray-300 rounded text-black text-sm"
+                              />
+                            </div>
+                            <div className="grid grid-cols-3 gap-2">
+                              <input 
+                                type="number" 
+                                placeholder="Bust"
+                                className="p-2 border border-gray-300 rounded text-black text-sm"
+                              />
+                              <input 
+                                type="number" 
+                                placeholder="Waist"
+                                className="p-2 border border-gray-300 rounded text-black text-sm"
+                              />
+                              <input 
+                                type="number" 
+                                placeholder="Hips"
+                                className="p-2 border border-gray-300 rounded text-black text-sm"
+                              />
+                            </div>
+                            <Button size="sm" className="w-full bg-blue-600 text-white">
+                              Get My Size
+                            </Button>
+                          </div>
+                        </div>
+
+                        <div className="space-y-3">
+                          {cartModalPost.detectedItems.map((item, index) => (
+                            <div key={item.id} className="p-3 border border-gray-200 rounded">
+                              <div className="flex items-center justify-between mb-2">
+                                <h5 className="font-medium text-black text-sm">{item.brand} {item.productName}</h5>
+                                <Badge className="bg-green-100 text-green-800 text-xs">Perfect Fit</Badge>
+                              </div>
+                              <div className="space-y-2 text-xs">
+                                <div className="flex justify-between">
+                                  <span className="text-gray-600">Recommended Size:</span>
+                                  <span className="text-black font-medium">Medium</span>
+                                </div>
+                                <div className="flex justify-between">
+                                  <span className="text-gray-600">Fit Type:</span>
+                                  <span className="text-black font-medium">True to Size</span>
+                                </div>
+                                <div className="flex justify-between">
+                                  <span className="text-gray-600">Customer Rating:</span>
+                                  <span className="text-yellow-600 font-medium">4.8/5 (Runs True)</span>
+                                </div>
+                              </div>
+                            </div>
+                          ))}
+                        </div>
+
+                        <div className="p-4 bg-yellow-50 border border-yellow-200 rounded-lg">
+                          <h5 className="font-medium text-yellow-800 mb-2">Fit Guarantee</h5>
+                          <p className="text-sm text-yellow-700">
+                            Free exchanges within 30 days if the size doesn't fit perfectly. We'll cover return shipping costs.
+                          </p>
+                        </div>
+                      </CardContent>
+                    </Card>
+                  </div>
+                </TabsContent>
+
+                {/* Shipping & Delivery Tab */}
+                <TabsContent value="shipping" className="p-6 space-y-6">
+                  <div className="grid grid-cols-2 gap-6">
+                    <Card className="border-2 border-black">
+                      <CardHeader>
+                        <CardTitle className="text-black flex items-center">
+                          <Truck className="w-5 h-5 mr-2" />
+                          Delivery Options
+                        </CardTitle>
+                      </CardHeader>
+                      <CardContent className="space-y-4">
+                        <div className="space-y-4">
+                          <div className="p-4 border-2 border-green-500 rounded-lg bg-green-50">
+                            <div className="flex items-center justify-between mb-2">
+                              <div className="flex items-center space-x-2">
+                                <input type="radio" name="delivery" id="standard-free" className="text-green-600" defaultChecked />
+                                <label htmlFor="standard-free" className="font-medium text-green-800">Standard Shipping</label>
+                              </div>
+                              <Badge className="bg-green-600 text-white">FREE</Badge>
+                            </div>
+                            <p className="text-sm text-green-700 ml-6">5-7 business days • Free on orders over $50</p>
+                          </div>
+
+                          <div className="p-4 border border-gray-200 rounded-lg">
+                            <div className="flex items-center justify-between mb-2">
+                              <div className="flex items-center space-x-2">
+                                <input type="radio" name="delivery" id="express-shipping" className="text-black" />
+                                <label htmlFor="express-shipping" className="font-medium text-black">Express Shipping</label>
+                              </div>
+                              <span className="font-bold text-black">$12.99</span>
+                            </div>
+                            <p className="text-sm text-gray-600 ml-6">2-3 business days • Signature required</p>
+                          </div>
+
+                          <div className="p-4 border border-gray-200 rounded-lg">
+                            <div className="flex items-center justify-between mb-2">
+                              <div className="flex items-center space-x-2">
+                                <input type="radio" name="delivery" id="overnight" className="text-black" />
+                                <label htmlFor="overnight" className="font-medium text-black">Overnight Delivery</label>
+                              </div>
+                              <span className="font-bold text-black">$29.99</span>
+                            </div>
+                            <p className="text-sm text-gray-600 ml-6">Next business day by 3 PM • Orders before 2 PM EST</p>
+                          </div>
+
+                          <div className="p-4 border border-gray-200 rounded-lg">
+                            <div className="flex items-center justify-between mb-2">
+                              <div className="flex items-center space-x-2">
+                                <input type="radio" name="delivery" id="pickup" className="text-black" />
+                                <label htmlFor="pickup" className="font-medium text-black">Store Pickup</label>
+                              </div>
+                              <Badge className="bg-blue-100 text-blue-800">FREE</Badge>
+                            </div>
+                            <p className="text-sm text-gray-600 ml-6">Ready in 2-4 hours • 15 locations available</p>
+                          </div>
+                        </div>
+
+                        <div className="pt-4 border-t border-gray-200">
+                          <div className="p-3 bg-blue-50 border border-blue-200 rounded">
+                            <h5 className="font-medium text-blue-800 mb-1">Estimated Delivery</h5>
+                            <p className="text-sm text-blue-700">
+                              Your order will arrive between <strong>March 15-22, 2024</strong>
+                            </p>
+                          </div>
+                        </div>
+                      </CardContent>
+                    </Card>
+
+                    <Card className="border-2 border-black">
+                      <CardHeader>
+                        <CardTitle className="text-black">Shipping Address</CardTitle>
+                      </CardHeader>
+                      <CardContent className="space-y-4">
+                        <div className="space-y-3">
+                          <div className="grid grid-cols-2 gap-3">
+                            <div>
+                              <label className="block text-sm font-medium text-black mb-1">First Name</label>
+                              <input 
+                                type="text" 
+                                placeholder="Enter first name"
+                                className="w-full p-3 border border-gray-300 rounded text-black"
+                              />
+                            </div>
+                            <div>
+                              <label className="block text-sm font-medium text-black mb-1">Last Name</label>
+                              <input 
+                                type="text" 
+                                placeholder="Enter last name"
+                                className="w-full p-3 border border-gray-300 rounded text-black"
+                              />
+                            </div>
+                          </div>
+
+                          <div>
+                            <label className="block text-sm font-medium text-black mb-1">Address Line 1</label>
+                            <input 
+                              type="text" 
+                              placeholder="Street address"
+                              className="w-full p-3 border border-gray-300 rounded text-black"
+                            />
+                          </div>
+
+                          <div>
+                            <label className="block text-sm font-medium text-black mb-1">Address Line 2 (Optional)</label>
+                            <input 
+                              type="text" 
+                              placeholder="Apartment, suite, etc."
+                              className="w-full p-3 border border-gray-300 rounded text-black"
+                            />
+                          </div>
+
+                          <div className="grid grid-cols-2 gap-3">
+                            <div>
+                              <label className="block text-sm font-medium text-black mb-1">City</label>
+                              <input 
+                                type="text" 
+                                placeholder="City"
+                                className="w-full p-3 border border-gray-300 rounded text-black"
+                              />
+                            </div>
+                            <div>
+                              <label className="block text-sm font-medium text-black mb-1">State</label>
+                              <select className="w-full p-3 border border-gray-300 rounded text-black">
+                                <option>Select State</option>
+                                <option>California</option>
+                                <option>New York</option>
+                                <option>Texas</option>
+                                <option>Florida</option>
+                              </select>
+                            </div>
+                          </div>
+
+                          <div className="grid grid-cols-2 gap-3">
+                            <div>
+                              <label className="block text-sm font-medium text-black mb-1">ZIP Code</label>
+                              <input 
+                                type="text" 
+                                placeholder="12345"
+                                className="w-full p-3 border border-gray-300 rounded text-black"
+                              />
+                            </div>
+                            <div>
+                              <label className="block text-sm font-medium text-black mb-1">Phone</label>
+                              <input 
+                                type="tel" 
+                                placeholder="(555) 123-4567"
+                                className="w-full p-3 border border-gray-300 rounded text-black"
+                              />
+                            </div>
+                          </div>
+
+                          <div className="flex items-center space-x-2 pt-3">
+                            <input type="checkbox" id="save-address" className="text-black" />
+                            <label htmlFor="save-address" className="text-sm text-black">Save this address for future orders</label>
+                          </div>
+                        </div>
+                      </CardContent>
+                    </Card>
+                  </div>
+                </TabsContent>
+
+                {/* Payment Options Tab */}
+                <TabsContent value="payment" className="p-6 space-y-6">
+                  <div className="grid grid-cols-2 gap-6">
+                    <Card className="border-2 border-black">
+                      <CardHeader>
+                        <CardTitle className="text-black flex items-center">
+                          <CreditCard className="w-5 h-5 mr-2" />
+                          Payment Methods
+                        </CardTitle>
+                      </CardHeader>
+                      <CardContent className="space-y-4">
+                        <div className="space-y-4">
+                          <div className="p-4 border-2 border-blue-500 rounded-lg bg-blue-50">
+                            <div className="flex items-center space-x-2 mb-3">
+                              <input type="radio" name="payment" id="credit-card" className="text-blue-600" defaultChecked />
+                              <label htmlFor="credit-card" className="font-medium text-blue-800">Credit/Debit Card</label>
+                            </div>
+                            <div className="space-y-3 ml-6">
+                              <div>
+                                <label className="block text-sm font-medium text-black mb-1">Card Number</label>
+                                <input 
+                                  type="text" 
+                                  placeholder="1234 5678 9012 3456"
+                                  className="w-full p-3 border border-gray-300 rounded text-black"
+                                />
+                              </div>
+                              <div className="grid grid-cols-2 gap-3">
+                                <div>
+                                  <label className="block text-sm font-medium text-black mb-1">Expiry</label>
+                                  <input 
+                                    type="text" 
+                                    placeholder="MM/YY"
+                                    className="w-full p-3 border border-gray-300 rounded text-black"
+                                  />
+                                </div>
+                                <div>
+                                  <label className="block text-sm font-medium text-black mb-1">CVV</label>
+                                  <input 
+                                    type="text" 
+                                    placeholder="123"
+                                    className="w-full p-3 border border-gray-300 rounded text-black"
+                                  />
+                                </div>
+                              </div>
+                            </div>
+                          </div>
+
+                          <div className="p-4 border border-gray-200 rounded-lg">
+                            <div className="flex items-center justify-between mb-2">
+                              <div className="flex items-center space-x-2">
+                                <input type="radio" name="payment" id="paypal" className="text-black" />
+                                <label htmlFor="paypal" className="font-medium text-black">PayPal</label>
+                              </div>
+                              <img src="https://www.paypalobjects.com/webstatic/mktg/Logo/pp-logo-100px.png" alt="PayPal" className="h-6" />
+                            </div>
+                            <p className="text-sm text-gray-600 ml-6">Pay securely with your PayPal account</p>
+                          </div>
+
+                          <div className="p-4 border border-gray-200 rounded-lg">
+                            <div className="flex items-center justify-between mb-2">
+                              <div className="flex items-center space-x-2">
+                                <input type="radio" name="payment" id="apple-pay" className="text-black" />
+                                <label htmlFor="apple-pay" className="font-medium text-black">Apple Pay</label>
+                              </div>
+                              <div className="text-2xl">🍎</div>
+                            </div>
+                            <p className="text-sm text-gray-600 ml-6">Touch ID or Face ID required</p>
+                          </div>
+
+                          <div className="p-4 border border-gray-200 rounded-lg">
+                            <div className="flex items-center justify-between mb-2">
+                              <div className="flex items-center space-x-2">
+                                <input type="radio" name="payment" id="afterpay" className="text-black" />
+                                <label htmlFor="afterpay" className="font-medium text-black">Buy Now, Pay Later</label>
+                              </div>
+                              <Badge className="bg-purple-100 text-purple-800">Afterpay</Badge>
+                            </div>
+                            <p className="text-sm text-gray-600 ml-6">4 interest-free payments • No fees when paid on time</p>
+                          </div>
+                        </div>
+                      </CardContent>
+                    </Card>
+
+                    <Card className="border-2 border-black">
+                      <CardHeader>
+                        <CardTitle className="text-black">Billing Information</CardTitle>
+                      </CardHeader>
+                      <CardContent className="space-y-4">
+                        <div className="p-3 bg-gray-50 border border-gray-200 rounded">
+                          <div className="flex items-center space-x-2">
+                            <input type="checkbox" id="same-as-shipping" className="text-black" defaultChecked />
+                            <label htmlFor="same-as-shipping" className="text-sm font-medium text-black">Same as shipping address</label>
+                          </div>
+                        </div>
+
+                        <div className="space-y-3">
+                          <div>
+                            <label className="block text-sm font-medium text-black mb-1">Name on Card</label>
+                            <input 
+                              type="text" 
+                              placeholder="Full name as on card"
+                              className="w-full p-3 border border-gray-300 rounded text-black"
+                            />
+                          </div>
+
+                          <div>
+                            <label className="block text-sm font-medium text-black mb-1">Billing Address</label>
+                            <input 
+                              type="text" 
+                              placeholder="Street address"
+                              className="w-full p-3 border border-gray-300 rounded text-black"
+                            />
+                          </div>
+
+                          <div className="grid grid-cols-2 gap-3">
+                            <div>
+                              <label className="block text-sm font-medium text-black mb-1">City</label>
+                              <input 
+                                type="text" 
+                                placeholder="City"
+                                className="w-full p-3 border border-gray-300 rounded text-black"
+                              />
+                            </div>
+                            <div>
+                              <label className="block text-sm font-medium text-black mb-1">ZIP Code</label>
+                              <input 
+                                type="text" 
+                                placeholder="12345"
+                                className="w-full p-3 border border-gray-300 rounded text-black"
+                              />
+                            </div>
+                          </div>
+                        </div>
+
+                        <div className="pt-4 border-t border-gray-200">
+                          <h5 className="font-medium text-black mb-3">Security Features</h5>
+                          <div className="space-y-2">
+                            <div className="flex items-center space-x-2">
+                              <Shield className="w-4 h-4 text-green-600" />
+                              <span className="text-sm text-gray-700">256-bit SSL encryption</span>
+                            </div>
+                            <div className="flex items-center space-x-2">
+                              <Shield className="w-4 h-4 text-green-600" />
+                              <span className="text-sm text-gray-700">PCI DSS compliant</span>
+                            </div>
+                            <div className="flex items-center space-x-2">
+                              <Shield className="w-4 h-4 text-green-600" />
+                              <span className="text-sm text-gray-700">Fraud protection</span>
+                            </div>
+                          </div>
+                        </div>
+                      </CardContent>
+                    </Card>
+                  </div>
+                </TabsContent>
+
+                {/* Promotions & Deals Tab */}
+                <TabsContent value="promotions" className="p-6 space-y-6">
+                  <div className="grid grid-cols-2 gap-6">
+                    <Card className="border-2 border-black">
+                      <CardHeader>
+                        <CardTitle className="text-black flex items-center">
+                          <Tag className="w-5 h-5 mr-2" />
+                          Available Promotions
+                        </CardTitle>
+                      </CardHeader>
+                      <CardContent className="space-y-4">
+                        <div className="space-y-4">
+                          <div className="p-4 bg-green-50 border-2 border-green-500 rounded-lg">
+                            <div className="flex items-center justify-between mb-2">
+                              <h5 className="font-medium text-green-800">Free Shipping</h5>
+                              <Badge className="bg-green-600 text-white">ACTIVE</Badge>
+                            </div>
+                            <p className="text-sm text-green-700">Free standard shipping on orders over $50</p>
+                          </div>
+
+                          <div className="p-4 bg-purple-50 border border-purple-200 rounded-lg">
+                            <div className="flex items-center justify-between mb-2">
+                              <h5 className="font-medium text-purple-800">First-Time Buyer</h5>
+                              <Badge className="bg-purple-100 text-purple-800">15% OFF</Badge>
+                            </div>
+                            <p className="text-sm text-purple-700 mb-3">Get 15% off your first order • Code: WELCOME15</p>
+                            <Button size="sm" className="bg-purple-600 text-white">
+                              Apply Code
+                            </Button>
+                          </div>
+
+                          <div className="p-4 bg-blue-50 border border-blue-200 rounded-lg">
+                            <div className="flex items-center justify-between mb-2">
+                              <h5 className="font-medium text-blue-800">Celebrity Style Bundle</h5>
+                              <Badge className="bg-blue-100 text-blue-800">20% OFF</Badge>
+                            </div>
+                            <p className="text-sm text-blue-700 mb-3">Buy the complete look and save 20% • Minimum 3 items</p>
+                            <Button size="sm" variant="outline" className="border-blue-500 text-blue-600">
+                              Qualifying Items: {cartModalPost.detectedItems.length}/3
+                            </Button>
+                          </div>
+
+                          <div className="p-4 bg-orange-50 border border-orange-200 rounded-lg">
+                            <div className="flex items-center justify-between mb-2">
+                              <h5 className="font-medium text-orange-800">Student Discount</h5>
+                              <Badge className="bg-orange-100 text-orange-800">10% OFF</Badge>
+                            </div>
+                            <p className="text-sm text-orange-700 mb-3">Verify your student status for 10% off</p>
+                            <Button size="sm" variant="outline" className="border-orange-500 text-orange-600">
+                              Verify Student Status
+                            </Button>
+                          </div>
+                        </div>
+                      </CardContent>
+                    </Card>
+
+                    <Card className="border-2 border-black">
+                      <CardHeader>
+                        <CardTitle className="text-black">Promo Code</CardTitle>
+                      </CardHeader>
+                      <CardContent className="space-y-4">
+                        <div className="space-y-3">
+                          <div className="flex space-x-2">
+                            <input 
+                              type="text" 
+                              placeholder="Enter promo code"
+                              className="flex-1 p-3 border border-gray-300 rounded text-black"
+                            />
+                            <Button className="bg-black text-white">
+                              Apply
+                            </Button>
+                          </div>
+
+                          <div className="space-y-3 pt-4 border-t border-gray-200">
+                            <h5 className="font-medium text-black">Loyalty Program</h5>
+                            <div className="p-3 bg-yellow-50 border border-yellow-200 rounded">
+                              <div className="flex items-center justify-between mb-2">
+                                <span className="font-medium text-yellow-800">Style Points Earned</span>
+                                <span className="text-yellow-800 font-bold">
+                                  +{Math.round(cartModalPost.totalOutfitValue * 0.05)} points
+                                </span>
+                              </div>
+                              <div className="w-full bg-yellow-200 rounded-full h-2">
+                                <div className="bg-yellow-600 h-2 rounded-full" style={{ width: '65%' }}></div>
+                              </div>
+                              <p className="text-xs text-yellow-700 mt-1">
+                                235 more points until your next $25 reward
+                              </p>
+                            </div>
+                          </div>
+
+                          <div className="space-y-3 pt-4 border-t border-gray-200">
+                            <h5 className="font-medium text-black">Referral Program</h5>
+                            <div className="p-3 bg-pink-50 border border-pink-200 rounded">
+                              <p className="text-sm text-pink-800 mb-3">
+                                Refer a friend and you both get $25 off your next order
+                              </p>
+                              <div className="flex space-x-2">
+                                <input 
+                                  type="email" 
+                                  placeholder="Friend's email"
+                                  className="flex-1 p-2 border border-gray-300 rounded text-black text-sm"
+                                />
+                                <Button size="sm" className="bg-pink-600 text-white">
+                                  Send
+                                </Button>
+                              </div>
+                            </div>
+                          </div>
+
+                          <div className="space-y-3 pt-4 border-t border-gray-200">
+                            <h5 className="font-medium text-black">Upcoming Sales</h5>
+                            <div className="space-y-2">
+                              <div className="flex items-center justify-between text-sm">
+                                <span className="text-gray-600">Spring Sale</span>
+                                <span className="font-medium text-black">March 20 (30% off)</span>
+                              </div>
+                              <div className="flex items-center justify-between text-sm">
+                                <span className="text-gray-600">Weekend Flash Sale</span>
+                                <span className="font-medium text-black">This Saturday (25% off)</span>
+                              </div>
+                              <div className="flex items-center justify-between text-sm">
+                                <span className="text-gray-600">Celebrity Collab Launch</span>
+                                <span className="font-medium text-black">March 25 (40% off)</span>
+                              </div>
+                            </div>
+                          </div>
+                        </div>
+                      </CardContent>
+                    </Card>
+                  </div>
+                </TabsContent>
+
+                {/* Order Summary Tab */}
+                <TabsContent value="summary" className="p-6 space-y-6">
+                  <div className="grid grid-cols-2 gap-6">
+                    <Card className="border-2 border-black">
+                      <CardHeader>
+                        <CardTitle className="text-black flex items-center">
+                          <FileText className="w-5 h-5 mr-2" />
+                          Order Details
+                        </CardTitle>
+                      </CardHeader>
+                      <CardContent className="space-y-4">
+                        <div className="space-y-4">
+                          <div className="p-3 bg-gray-50 border border-gray-200 rounded">
+                            <h5 className="font-medium text-black mb-2">
+                              Inspired by {cartModalPost.celebrityName}'s Look
+                            </h5>
+                            <p className="text-sm text-gray-600">
+                              From {cartModalPost.platform} • {cartModalPost.detectedItems.length} items
+                            </p>
+                          </div>
+
+                          <div className="space-y-3">
+                            {cartModalPost.detectedItems.map((item, index) => (
+                              <div key={item.id} className="flex items-center justify-between p-3 border border-gray-200 rounded">
+                                <div className="flex items-center space-x-3">
+                                  <div className="w-12 h-12 bg-gray-100 rounded overflow-hidden">
+                                    <img 
+                                      src={`https://images.unsplash.com/photo-${1500000000000 + index}?w=100&h=100&fit=crop`}
+                                      alt={item.productName}
+                                      className="w-full h-full object-cover"
+                                    />
+                                  </div>
+                                  <div>
+                                    <p className="font-medium text-black text-sm">{item.brand}</p>
+                                    <p className="text-xs text-gray-600">{item.productName}</p>
+                                    <p className="text-xs text-gray-500">Size: M • Qty: 1</p>
+                                  </div>
+                                </div>
+                                <span className="font-medium text-black">${item.price}</span>
+                              </div>
+                            ))}
+                          </div>
+
+                          <div className="pt-4 border-t border-gray-200">
+                            <div className="space-y-2 text-sm">
+                              <div className="flex justify-between">
+                                <span className="text-gray-600">Subtotal</span>
+                                <span className="text-black">${cartModalPost.totalOutfitValue.toLocaleString()}</span>
+                              </div>
+                              <div className="flex justify-between">
+                                <span className="text-gray-600">Shipping</span>
+                                <span className="text-green-600 font-medium">FREE</span>
+                              </div>
+                              <div className="flex justify-between">
+                                <span className="text-gray-600">Tax</span>
+                                <span className="text-black">${Math.round(cartModalPost.totalOutfitValue * 0.08)}</span>
+                              </div>
+                              <div className="flex justify-between text-lg font-bold border-t border-gray-200 pt-2">
+                                <span className="text-black">Total</span>
+                                <span className="text-black">
+                                  ${(cartModalPost.totalOutfitValue + Math.round(cartModalPost.totalOutfitValue * 0.08)).toLocaleString()}
+                                </span>
+                              </div>
+                            </div>
+                          </div>
+                        </div>
+                      </CardContent>
+                    </Card>
+
+                    <Card className="border-2 border-black">
+                      <CardHeader>
+                        <CardTitle className="text-black">Complete Purchase</CardTitle>
+                      </CardHeader>
+                      <CardContent className="space-y-4">
+                        <div className="space-y-4">
+                          <div className="p-4 bg-green-50 border border-green-200 rounded-lg">
+                            <h5 className="font-medium text-green-800 mb-2">Order Confirmation</h5>
+                            <div className="space-y-2 text-sm">
+                              <div className="flex justify-between">
+                                <span className="text-green-700">Delivery Method:</span>
+                                <span className="text-green-800 font-medium">Standard Shipping</span>
+                              </div>
+                              <div className="flex justify-between">
+                                <span className="text-green-700">Payment Method:</span>
+                                <span className="text-green-800 font-medium">Credit Card ending in 3456</span>
+                              </div>
+                              <div className="flex justify-between">
+                                <span className="text-green-700">Estimated Delivery:</span>
+                                <span className="text-green-800 font-medium">March 15-22, 2024</span>
+                              </div>
+                            </div>
+                          </div>
+
+                          <div className="space-y-3">
+                            <div className="flex items-center space-x-2">
+                              <input type="checkbox" id="terms" className="text-black" />
+                              <label htmlFor="terms" className="text-sm text-black">
+                                I agree to the <a href="#" className="text-blue-600 underline">Terms & Conditions</a>
+                              </label>
+                            </div>
+                            <div className="flex items-center space-x-2">
+                              <input type="checkbox" id="newsletter" className="text-black" />
+                              <label htmlFor="newsletter" className="text-sm text-black">
+                                Subscribe to style updates and exclusive offers
+                              </label>
+                            </div>
+                            <div className="flex items-center space-x-2">
+                              <input type="checkbox" id="celebrity-updates" className="text-black" />
+                              <label htmlFor="celebrity-updates" className="text-sm text-black">
+                                Get notified when {cartModalPost.celebrityName} wears new looks
+                              </label>
+                            </div>
+                          </div>
+
+                          <div className="space-y-3 pt-4 border-t border-gray-200">
+                            <Button className="w-full bg-green-600 text-white text-lg py-4">
+                              <CreditCard className="w-5 h-5 mr-2" />
+                              Complete Purchase
+                            </Button>
+                            <Button variant="outline" className="w-full border-black text-black">
+                              <ArrowLeft className="w-4 h-4 mr-2" />
+                              Continue Shopping
+                            </Button>
+                          </div>
+
+                          <div className="pt-4 border-t border-gray-200">
+                            <div className="flex items-center space-x-2 text-sm text-gray-600">
+                              <Shield className="w-4 h-4" />
+                              <span>Secure checkout protected by SSL encryption</span>
+                            </div>
                           </div>
                         </div>
                       </CardContent>
