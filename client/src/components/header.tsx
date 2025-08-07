@@ -62,7 +62,7 @@ export default function Header({ onSearch }: HeaderProps) {
       { name: "Revenue Dashboard", path: "/revenue-dashboard" },
       { name: "Platform Guide", path: "/guide" },
     ],
-    "Fashion Tools": [
+    "Studio": [
       { name: "Creative Director Portfolio", path: "/creative-director-portfolio" },
       { name: "Virtual Closet", path: "/virtual-closet" },
       { name: "3D Studio", path: "/3d-fashion-studio" },
