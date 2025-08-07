@@ -54,6 +54,7 @@ export default function LuxuryMarketplace() {
   const [selectedBrands, setSelectedBrands] = useState<string[]>([]);
   const [showFilters, setShowFilters] = useState(false);
   const [visualSearchModal, setVisualSearchModal] = useState(false);
+  const [styleQuizModal, setStyleQuizModal] = useState(false);
   const { toast } = useToast();
 
   // Fetch products
@@ -580,7 +581,10 @@ export default function LuxuryMarketplace() {
                     <Camera className="w-4 h-4" />
                     Visual Search
                   </button>
-                  <button className="px-4 py-2 border border-black/20 hover:border-black hover:bg-black hover:text-white transition-all text-sm flex items-center gap-2">
+                  <button 
+                    className="px-4 py-2 border border-black/20 text-sm flex items-center gap-2"
+                    onClick={() => setStyleQuizModal(true)}
+                  >
                     <Shuffle className="w-4 h-4" />
                     Style Quiz
                   </button>
@@ -2362,6 +2366,1151 @@ export default function LuxuryMarketplace() {
                                 <span className="text-sm text-green-700">Share search data for trend analysis</span>
                               </label>
                             </div>
+                          </div>
+                        </div>
+                      </CardContent>
+                    </Card>
+                  </div>
+                </TabsContent>
+              </Tabs>
+            </div>
+          </div>
+        </div>
+      )}
+
+      {/* Style Quiz Modal */}
+      {styleQuizModal && (
+        <div className="fixed inset-0 bg-black bg-opacity-50 flex items-center justify-center z-50 p-4">
+          <div className="bg-white rounded-lg shadow-xl max-w-7xl w-full max-h-[90vh] overflow-hidden">
+            <div className="flex items-center justify-between p-6 border-b border-gray-200">
+              <div className="flex items-center space-x-4">
+                <Shuffle className="w-6 h-6 text-purple-500" />
+                <div>
+                  <h2 className="text-2xl font-bold text-black">Style Quiz Intelligence</h2>
+                  <p className="text-gray-600">Discover your unique style DNA with AI-powered personalized analysis</p>
+                </div>
+              </div>
+              <Button 
+                variant="outline" 
+                size="sm" 
+                onClick={() => setStyleQuizModal(false)}
+                className="border-black text-black"
+              >
+                ✕
+              </Button>
+            </div>
+            
+            <div className="h-[75vh] overflow-y-auto">
+              <Tabs defaultValue="personality-analysis" className="w-full">
+                <TabsList className="grid w-full grid-cols-6 bg-gray-100 p-1 m-4">
+                  <TabsTrigger value="personality-analysis" className="text-black data-[state=active]:bg-white data-[state=active]:text-black">
+                    Style DNA
+                  </TabsTrigger>
+                  <TabsTrigger value="preference-mapping" className="text-black data-[state=active]:bg-white data-[state=active]:text-black">
+                    Preferences
+                  </TabsTrigger>
+                  <TabsTrigger value="lifestyle-assessment" className="text-black data-[state=active]:bg-white data-[state=active]:text-black">
+                    Lifestyle
+                  </TabsTrigger>
+                  <TabsTrigger value="color-analysis" className="text-black data-[state=active]:bg-white data-[state=active]:text-black">
+                    Color Profile
+                  </TabsTrigger>
+                  <TabsTrigger value="body-confidence" className="text-black data-[state=active]:bg-white data-[state=active]:text-black">
+                    Body Confidence
+                  </TabsTrigger>
+                  <TabsTrigger value="results-recommendations" className="text-black data-[state=active]:bg-white data-[state=active]:text-black">
+                    Results
+                  </TabsTrigger>
+                </TabsList>
+
+                {/* Style DNA Tab */}
+                <TabsContent value="personality-analysis" className="p-6 space-y-6">
+                  <div className="grid grid-cols-2 gap-6">
+                    <Card className="border-2 border-black">
+                      <CardContent className="p-6">
+                        <h3 className="text-lg font-semibold text-black mb-4 flex items-center">
+                          <FlaskConical className="w-5 h-5 mr-2 text-purple-500" />
+                          Style Personality Assessment
+                        </h3>
+                        
+                        <div className="space-y-4">
+                          <div className="p-4 bg-purple-50 border border-purple-200 rounded">
+                            <h4 className="font-medium text-purple-800 mb-3">Core Style Archetype</h4>
+                            <div className="space-y-3">
+                              {[
+                                {
+                                  archetype: 'Classic Minimalist',
+                                  description: 'Clean lines, neutral colors, timeless pieces',
+                                  percentage: 35,
+                                  traits: ['Sophisticated', 'Understated', 'Quality-focused']
+                                },
+                                {
+                                  archetype: 'Creative Bohemian',
+                                  description: 'Artistic flair, mixed patterns, unique textures',
+                                  percentage: 25,
+                                  traits: ['Expressive', 'Free-spirited', 'Artistic']
+                                },
+                                {
+                                  archetype: 'Modern Trendsetter',
+                                  description: 'Fashion-forward, bold choices, statement pieces',
+                                  percentage: 20,
+                                  traits: ['Confident', 'Experimental', 'Trend-aware']
+                                },
+                                {
+                                  archetype: 'Refined Elegance',
+                                  description: 'Polished looks, luxury fabrics, feminine details',
+                                  percentage: 20,
+                                  traits: ['Graceful', 'Polished', 'Traditional']
+                                }
+                              ].map((style, index) => (
+                                <div key={index} className="p-3 bg-white border border-purple-300 rounded">
+                                  <div className="flex items-center justify-between mb-2">
+                                    <h5 className="font-medium text-purple-800">{style.archetype}</h5>
+                                    <span className="text-purple-800 font-bold">{style.percentage}%</span>
+                                  </div>
+                                  <p className="text-xs text-purple-700 mb-2">{style.description}</p>
+                                  <div className="w-full bg-purple-200 rounded-full h-2 mb-2">
+                                    <div 
+                                      className="bg-purple-600 h-2 rounded-full" 
+                                      style={{ width: `${style.percentage}%` }}
+                                    ></div>
+                                  </div>
+                                  <div className="flex flex-wrap gap-1">
+                                    {style.traits.map((trait, i) => (
+                                      <Badge key={i} className="bg-purple-100 text-purple-800 text-xs">{trait}</Badge>
+                                    ))}
+                                  </div>
+                                </div>
+                              ))}
+                            </div>
+                          </div>
+
+                          <div className="p-3 bg-blue-50 border border-blue-200 rounded">
+                            <h4 className="font-medium text-blue-800 mb-2">Quiz Progress</h4>
+                            <div className="space-y-2">
+                              {[
+                                { section: 'Style Preferences', completed: true, score: '8/8' },
+                                { section: 'Lifestyle Questions', completed: true, score: '6/6' },
+                                { section: 'Color Preferences', completed: false, score: '3/7' },
+                                { section: 'Body Shape Analysis', completed: false, score: '0/5' }
+                              ].map((section, index) => (
+                                <div key={index} className="flex items-center justify-between p-2 bg-white border border-blue-300 rounded">
+                                  <span className="text-blue-700 text-sm">{section.section}</span>
+                                  <div className="flex items-center space-x-2">
+                                    <span className="text-blue-800 font-medium text-sm">{section.score}</span>
+                                    <div className={`w-2 h-2 rounded-full ${
+                                      section.completed ? 'bg-green-500' : 'bg-gray-300'
+                                    }`} />
+                                  </div>
+                                </div>
+                              ))}
+                            </div>
+                          </div>
+                        </div>
+                      </CardContent>
+                    </Card>
+
+                    <Card className="border-2 border-black">
+                      <CardContent className="p-6">
+                        <h3 className="text-lg font-semibold text-black mb-4 flex items-center">
+                          <Users className="w-5 h-5 mr-2 text-green-500" />
+                          Celebrity Style Matches
+                        </h3>
+                        
+                        <div className="space-y-4">
+                          {[
+                            {
+                              celebrity: 'Zendaya',
+                              match: '94%',
+                              style: 'Bold & Experimental',
+                              description: 'Fearless fashion choices with artistic flair',
+                              image: '👑',
+                              signature: 'Statement pieces, color blocking, avant-garde'
+                            },
+                            {
+                              celebrity: 'Hailey Bieber',
+                              match: '89%',
+                              style: 'Effortless Chic',
+                              description: 'Minimalist approach with modern edge',
+                              image: '✨',
+                              signature: 'Neutral tones, sleek silhouettes, casual luxury'
+                            },
+                            {
+                              celebrity: 'Blake Lively',
+                              match: '76%',
+                              style: 'Classic Elegance',
+                              description: 'Timeless sophistication with feminine touches',
+                              image: '🌹',
+                              signature: 'Tailored pieces, rich fabrics, vintage inspired'
+                            }
+                          ].map((match, index) => (
+                            <div key={index} className="p-4 border border-green-200 rounded bg-green-50">
+                              <div className="flex items-center justify-between mb-3">
+                                <div className="flex items-center space-x-3">
+                                  <div className="text-2xl">{match.image}</div>
+                                  <div>
+                                    <h4 className="font-medium text-green-800">{match.celebrity}</h4>
+                                    <p className="text-sm text-green-600">{match.style}</p>
+                                  </div>
+                                </div>
+                                <Badge className="bg-green-100 text-green-800">{match.match} Match</Badge>
+                              </div>
+                              <p className="text-xs text-green-700 mb-2">{match.description}</p>
+                              <p className="text-xs text-green-600 italic">{match.signature}</p>
+                              
+                              <div className="flex space-x-2 mt-3">
+                                <Button size="sm" className="flex-1 bg-green-600 text-white text-xs">
+                                  <Eye className="w-3 h-3 mr-1" />
+                                  View Style Guide
+                                </Button>
+                                <Button size="sm" variant="outline" className="border-green-500 text-green-600 text-xs">
+                                  <ShoppingBag className="w-3 h-3 mr-1" />
+                                  Shop Look
+                                </Button>
+                              </div>
+                            </div>
+                          ))}
+
+                          <div className="p-3 bg-yellow-50 border border-yellow-200 rounded">
+                            <h4 className="font-medium text-yellow-800 mb-2">Style Evolution Insights</h4>
+                            <ul className="text-sm text-yellow-700 space-y-1">
+                              <li>• Your style has become 23% more minimalist over time</li>
+                              <li>• Strong preference for neutral color palettes</li>
+                              <li>• Investment in quality over quantity approach</li>
+                              <li>• Emerging interest in sustainable fashion</li>
+                            </ul>
+                          </div>
+                        </div>
+                      </CardContent>
+                    </Card>
+                  </div>
+                </TabsContent>
+
+                {/* Preferences Tab */}
+                <TabsContent value="preference-mapping" className="p-6 space-y-6">
+                  <div className="grid grid-cols-2 gap-6">
+                    <Card className="border-2 border-black">
+                      <CardContent className="p-6">
+                        <h3 className="text-lg font-semibold text-black mb-4 flex items-center">
+                          <Heart className="w-5 h-5 mr-2 text-red-500" />
+                          Fashion Preferences Quiz
+                        </h3>
+                        
+                        <div className="space-y-4">
+                          <div className="p-4 bg-red-50 border border-red-200 rounded">
+                            <h4 className="font-medium text-red-800 mb-3">Current Question</h4>
+                            <div className="space-y-3">
+                              <div className="p-3 bg-white border border-red-300 rounded">
+                                <h5 className="font-medium text-red-800 mb-3">
+                                  What's your ideal weekend outfit?
+                                </h5>
+                                <div className="space-y-2">
+                                  {[
+                                    'Oversized sweater and tailored trousers',
+                                    'Flowing maxi dress with statement accessories',
+                                    'Structured blazer with designer jeans',
+                                    'Casual jumpsuit with sneakers',
+                                    'Vintage band tee and leather jacket'
+                                  ].map((option, index) => (
+                                    <label key={index} className="flex items-center space-x-3 p-2 bg-gray-50 rounded cursor-pointer">
+                                      <input type="radio" name="weekend-outfit" className="text-red-600" />
+                                      <span className="text-sm text-gray-800">{option}</span>
+                                    </label>
+                                  ))}
+                                </div>
+                              </div>
+
+                              <div className="grid grid-cols-2 gap-3">
+                                <Button variant="outline" className="border-red-500 text-red-600 text-sm">
+                                  <ArrowUpRight className="w-4 h-4 mr-1" />
+                                  Previous
+                                </Button>
+                                <Button className="bg-red-600 text-white text-sm">
+                                  Next Question
+                                  <ArrowUpRight className="w-4 h-4 ml-1" />
+                                </Button>
+                              </div>
+                            </div>
+                          </div>
+
+                          <div className="p-3 bg-orange-50 border border-orange-200 rounded">
+                            <h4 className="font-medium text-orange-800 mb-2">Quiz Categories</h4>
+                            <div className="grid grid-cols-2 gap-2">
+                              {[
+                                { category: 'Silhouettes', completed: true },
+                                { category: 'Textures', completed: true },
+                                { category: 'Patterns', completed: false },
+                                { category: 'Occasions', completed: false },
+                                { category: 'Accessories', completed: false },
+                                { category: 'Seasonal', completed: false }
+                              ].map((cat, index) => (
+                                <div key={index} className={`p-2 rounded text-center text-xs ${
+                                  cat.completed 
+                                    ? 'bg-green-100 text-green-800' 
+                                    : 'bg-orange-100 text-orange-800'
+                                }`}>
+                                  <div className="flex items-center justify-center space-x-1">
+                                    <span>{cat.category}</span>
+                                    {cat.completed && <span>✓</span>}
+                                  </div>
+                                </div>
+                              ))}
+                            </div>
+                          </div>
+                        </div>
+                      </CardContent>
+                    </Card>
+
+                    <Card className="border-2 border-black">
+                      <CardContent className="p-6">
+                        <h3 className="text-lg font-semibold text-black mb-4">Preference Insights</h3>
+                        
+                        <div className="space-y-4">
+                          <div className="p-4 bg-blue-50 border border-blue-200 rounded">
+                            <h4 className="font-medium text-blue-800 mb-3">Style Tendencies</h4>
+                            <div className="space-y-3">
+                              {[
+                                {
+                                  preference: 'Comfort Level',
+                                  current: 'High Priority',
+                                  percentage: 85,
+                                  insight: 'You prefer pieces that feel as good as they look'
+                                },
+                                {
+                                  preference: 'Color Boldness',
+                                  current: 'Moderate',
+                                  percentage: 45,
+                                  insight: 'Neutral base with occasional color pops'
+                                },
+                                {
+                                  preference: 'Pattern Mixing',
+                                  current: 'Conservative',
+                                  percentage: 25,
+                                  insight: 'Prefer solid colors and simple patterns'
+                                },
+                                {
+                                  preference: 'Trend Following',
+                                  current: 'Selective',
+                                  percentage: 60,
+                                  insight: 'Adopt trends that align with personal style'
+                                }
+                              ].map((pref, index) => (
+                                <div key={index} className="p-3 bg-white border border-blue-300 rounded">
+                                  <div className="flex items-center justify-between mb-2">
+                                    <h5 className="font-medium text-blue-800">{pref.preference}</h5>
+                                    <span className="text-blue-800 font-bold">{pref.current}</span>
+                                  </div>
+                                  <div className="w-full bg-blue-200 rounded-full h-2 mb-1">
+                                    <div 
+                                      className="bg-blue-600 h-2 rounded-full" 
+                                      style={{ width: `${pref.percentage}%` }}
+                                    ></div>
+                                  </div>
+                                  <p className="text-xs text-blue-700">{pref.insight}</p>
+                                </div>
+                              ))}
+                            </div>
+                          </div>
+
+                          <div className="p-3 bg-purple-50 border border-purple-200 rounded">
+                            <h4 className="font-medium text-purple-800 mb-2">Shopping Behavior</h4>
+                            <div className="space-y-2 text-sm">
+                              <div className="flex justify-between">
+                                <span className="text-purple-700">Budget Focus:</span>
+                                <span className="text-purple-800 font-medium">Quality Investment</span>
+                              </div>
+                              <div className="flex justify-between">
+                                <span className="text-purple-700">Purchase Frequency:</span>
+                                <span className="text-purple-800 font-medium">Curated Selection</span>
+                              </div>
+                              <div className="flex justify-between">
+                                <span className="text-purple-700">Brand Loyalty:</span>
+                                <span className="text-purple-800 font-medium">Moderate</span>
+                              </div>
+                              <div className="flex justify-between">
+                                <span className="text-purple-700">Sustainability:</span>
+                                <span className="text-purple-800 font-medium">Important Factor</span>
+                              </div>
+                            </div>
+                          </div>
+
+                          <div className="p-3 bg-green-50 border border-green-200 rounded">
+                            <h4 className="font-medium text-green-800 mb-2">Personalized Recommendations</h4>
+                            <div className="space-y-1 text-sm">
+                              <div className="flex items-center space-x-2">
+                                <Sparkles className="w-3 h-3 text-green-600" />
+                                <span className="text-green-700">Focus on timeless, versatile pieces</span>
+                              </div>
+                              <div className="flex items-center space-x-2">
+                                <Sparkles className="w-3 h-3 text-green-600" />
+                                <span className="text-green-700">Build capsule wardrobe with neutral base</span>
+                              </div>
+                              <div className="flex items-center space-x-2">
+                                <Sparkles className="w-3 h-3 text-green-600" />
+                                <span className="text-green-700">Add texture through fabric choices</span>
+                              </div>
+                              <div className="flex items-center space-x-2">
+                                <Sparkles className="w-3 h-3 text-green-600" />
+                                <span className="text-green-700">Invest in quality accessories</span>
+                              </div>
+                            </div>
+                          </div>
+                        </div>
+                      </CardContent>
+                    </Card>
+                  </div>
+                </TabsContent>
+
+                {/* Lifestyle Tab */}
+                <TabsContent value="lifestyle-assessment" className="p-6 space-y-6">
+                  <div className="grid grid-cols-2 gap-6">
+                    <Card className="border-2 border-black">
+                      <CardContent className="p-6">
+                        <h3 className="text-lg font-semibold text-black mb-4 flex items-center">
+                          <Activity className="w-5 h-5 mr-2 text-orange-500" />
+                          Lifestyle Analysis
+                        </h3>
+                        
+                        <div className="space-y-4">
+                          <div className="p-4 bg-orange-50 border border-orange-200 rounded">
+                            <h4 className="font-medium text-orange-800 mb-3">Daily Activities</h4>
+                            <div className="space-y-3">
+                              {[
+                                {
+                                  activity: 'Professional Work',
+                                  time: '8 hours/day',
+                                  style: 'Business Professional',
+                                  needs: ['Structured pieces', 'Quality fabrics', 'Wrinkle-resistant']
+                                },
+                                {
+                                  activity: 'Social Events',
+                                  time: '2-3 evenings/week',
+                                  style: 'Smart Casual',
+                                  needs: ['Versatile pieces', 'Day-to-night', 'Comfortable heels']
+                                },
+                                {
+                                  activity: 'Weekend Leisure',
+                                  time: '2 days/week',
+                                  style: 'Relaxed Chic',
+                                  needs: ['Comfortable fits', 'Easy care', 'Athleisure options']
+                                },
+                                {
+                                  activity: 'Travel',
+                                  time: '1-2 times/month',
+                                  style: 'Travel Smart',
+                                  needs: ['Packable items', 'Mix & match', 'Multi-climate']
+                                }
+                              ].map((lifestyle, index) => (
+                                <div key={index} className="p-3 bg-white border border-orange-300 rounded">
+                                  <div className="flex items-center justify-between mb-2">
+                                    <h5 className="font-medium text-orange-800">{lifestyle.activity}</h5>
+                                    <div className="text-right">
+                                      <p className="text-orange-800 font-bold text-sm">{lifestyle.time}</p>
+                                      <p className="text-orange-600 text-xs">{lifestyle.style}</p>
+                                    </div>
+                                  </div>
+                                  <div className="flex flex-wrap gap-1 mt-2">
+                                    {lifestyle.needs.map((need, i) => (
+                                      <Badge key={i} className="bg-orange-100 text-orange-800 text-xs">{need}</Badge>
+                                    ))}
+                                  </div>
+                                </div>
+                              ))}
+                            </div>
+                          </div>
+
+                          <div className="p-3 bg-teal-50 border border-teal-200 rounded">
+                            <h4 className="font-medium text-teal-800 mb-2">Climate & Location</h4>
+                            <div className="space-y-2 text-sm">
+                              <div className="flex justify-between">
+                                <span className="text-teal-700">Primary Location:</span>
+                                <span className="text-teal-800 font-medium">Urban Metropolitan</span>
+                              </div>
+                              <div className="flex justify-between">
+                                <span className="text-teal-700">Climate:</span>
+                                <span className="text-teal-800 font-medium">Four Seasons</span>
+                              </div>
+                              <div className="flex justify-between">
+                                <span className="text-teal-700">Transportation:</span>
+                                <span className="text-teal-800 font-medium">Walking + Public Transit</span>
+                              </div>
+                              <div className="flex justify-between">
+                                <span className="text-teal-700">Storage Space:</span>
+                                <span className="text-teal-800 font-medium">Moderate</span>
+                              </div>
+                            </div>
+                          </div>
+                        </div>
+                      </CardContent>
+                    </Card>
+
+                    <Card className="border-2 border-black">
+                      <CardContent className="p-6">
+                        <h3 className="text-lg font-semibold text-black mb-4">Wardrobe Optimization</h3>
+                        
+                        <div className="space-y-4">
+                          <div className="p-4 bg-indigo-50 border border-indigo-200 rounded">
+                            <h4 className="font-medium text-indigo-800 mb-3">Wardrobe Analysis</h4>
+                            <div className="space-y-3">
+                              <div className="grid grid-cols-2 gap-3">
+                                <div className="text-center p-3 bg-white border border-indigo-300 rounded">
+                                  <p className="text-2xl font-bold text-indigo-800">89</p>
+                                  <p className="text-xs text-indigo-600">Total Pieces</p>
+                                </div>
+                                <div className="text-center p-3 bg-white border border-indigo-300 rounded">
+                                  <p className="text-2xl font-bold text-indigo-800">67%</p>
+                                  <p className="text-xs text-indigo-600">Utilization Rate</p>
+                                </div>
+                                <div className="text-center p-3 bg-white border border-indigo-300 rounded">
+                                  <p className="text-2xl font-bold text-indigo-800">23</p>
+                                  <p className="text-xs text-indigo-600">Outfit Combos</p>
+                                </div>
+                                <div className="text-center p-3 bg-white border border-indigo-300 rounded">
+                                  <p className="text-2xl font-bold text-indigo-800">12</p>
+                                  <p className="text-xs text-indigo-600">Gap Items</p>
+                                </div>
+                              </div>
+
+                              <div className="pt-3 border-t border-indigo-300">
+                                <h5 className="font-medium text-indigo-800 mb-2">Category Breakdown</h5>
+                                <div className="space-y-1">
+                                  {[
+                                    { category: 'Tops', count: 24, utilization: 78 },
+                                    { category: 'Bottoms', count: 18, utilization: 85 },
+                                    { category: 'Outerwear', count: 12, utilization: 45 },
+                                    { category: 'Dresses', count: 15, utilization: 60 },
+                                    { category: 'Shoes', count: 20, utilization: 40 }
+                                  ].map((cat, index) => (
+                                    <div key={index} className="flex items-center justify-between">
+                                      <span className="text-sm text-indigo-700">{cat.category} ({cat.count})</span>
+                                      <div className="flex items-center space-x-2">
+                                        <div className="w-16 bg-indigo-200 rounded-full h-2">
+                                          <div 
+                                            className="bg-indigo-600 h-2 rounded-full" 
+                                            style={{ width: `${cat.utilization}%` }}
+                                          ></div>
+                                        </div>
+                                        <span className="text-sm text-indigo-800 font-medium">{cat.utilization}%</span>
+                                      </div>
+                                    </div>
+                                  ))}
+                                </div>
+                              </div>
+                            </div>
+                          </div>
+
+                          <div className="p-3 bg-yellow-50 border border-yellow-200 rounded">
+                            <h4 className="font-medium text-yellow-800 mb-2">Optimization Recommendations</h4>
+                            <div className="space-y-2">
+                              {[
+                                {
+                                  type: 'Add',
+                                  item: 'Structured blazer in navy',
+                                  reason: 'Increase professional outfit options',
+                                  priority: 'High'
+                                },
+                                {
+                                  type: 'Replace',
+                                  item: '3 rarely-worn graphic tees',
+                                  reason: 'Low utilization, style evolution',
+                                  priority: 'Medium'
+                                },
+                                {
+                                  type: 'Add',
+                                  item: 'Versatile midi dress',
+                                  reason: 'Bridge casual-formal occasions',
+                                  priority: 'High'
+                                }
+                              ].map((rec, index) => (
+                                <div key={index} className="flex items-center justify-between p-2 bg-white border border-yellow-300 rounded">
+                                  <div>
+                                    <div className="flex items-center space-x-2">
+                                      <Badge className={`text-xs ${
+                                        rec.type === 'Add' ? 'bg-green-100 text-green-800' : 'bg-orange-100 text-orange-800'
+                                      }`}>
+                                        {rec.type}
+                                      </Badge>
+                                      <span className="text-sm font-medium text-yellow-800">{rec.item}</span>
+                                    </div>
+                                    <p className="text-xs text-yellow-700">{rec.reason}</p>
+                                  </div>
+                                  <Badge className={`text-xs ${
+                                    rec.priority === 'High' ? 'bg-red-100 text-red-800' : 'bg-blue-100 text-blue-800'
+                                  }`}>
+                                    {rec.priority}
+                                  </Badge>
+                                </div>
+                              ))}
+                            </div>
+                            <Button size="sm" className="w-full mt-2 bg-yellow-600 text-white text-xs">
+                              <ShoppingBag className="w-3 h-3 mr-1" />
+                              Shop Recommended Items
+                            </Button>
+                          </div>
+                        </div>
+                      </CardContent>
+                    </Card>
+                  </div>
+                </TabsContent>
+
+                {/* Color Profile Tab */}
+                <TabsContent value="color-analysis" className="p-6 space-y-6">
+                  <div className="grid grid-cols-2 gap-6">
+                    <Card className="border-2 border-black">
+                      <CardContent className="p-6">
+                        <h3 className="text-lg font-semibold text-black mb-4 flex items-center">
+                          <Palette className="w-5 h-5 mr-2 text-pink-500" />
+                          Personal Color Analysis
+                        </h3>
+                        
+                        <div className="space-y-4">
+                          <div className="p-4 bg-pink-50 border border-pink-200 rounded">
+                            <h4 className="font-medium text-pink-800 mb-3">Color Season Analysis</h4>
+                            <div className="space-y-3">
+                              <div className="text-center p-4 bg-white border-2 border-pink-300 rounded">
+                                <h5 className="text-xl font-bold text-pink-800 mb-2">Deep Autumn</h5>
+                                <p className="text-sm text-pink-700 mb-3">Warm undertones with rich, deep coloring</p>
+                                <div className="flex justify-center space-x-2 mb-3">
+                                  {['#8B4513', '#654321', '#2F4F2F', '#800000', '#DAA520'].map((color, index) => (
+                                    <div 
+                                      key={index}
+                                      className="w-8 h-8 rounded-full border-2 border-pink-400"
+                                      style={{ backgroundColor: color }}
+                                    />
+                                  ))}
+                                </div>
+                                <Badge className="bg-pink-100 text-pink-800">94% Confidence</Badge>
+                              </div>
+
+                              <div className="grid grid-cols-2 gap-3">
+                                <div className="p-3 bg-white border border-pink-300 rounded">
+                                  <h6 className="font-medium text-pink-800 mb-2">Best Colors</h6>
+                                  <div className="grid grid-cols-3 gap-1">
+                                    {['#8B4513', '#654321', '#2F4F2F', '#800000', '#B8860B', '#556B2F'].map((color, index) => (
+                                      <div 
+                                        key={index}
+                                        className="w-6 h-6 rounded border border-pink-300"
+                                        style={{ backgroundColor: color }}
+                                      />
+                                    ))}
+                                  </div>
+                                </div>
+                                <div className="p-3 bg-white border border-pink-300 rounded">
+                                  <h6 className="font-medium text-pink-800 mb-2">Avoid Colors</h6>
+                                  <div className="grid grid-cols-3 gap-1">
+                                    {['#FFB6C1', '#87CEEB', '#DDA0DD', '#F0E68C', '#98FB98', '#F5DEB3'].map((color, index) => (
+                                      <div 
+                                        key={index}
+                                        className="w-6 h-6 rounded border border-pink-300 opacity-50"
+                                        style={{ backgroundColor: color }}
+                                      />
+                                    ))}
+                                  </div>
+                                </div>
+                              </div>
+                            </div>
+                          </div>
+
+                          <div className="p-3 bg-orange-50 border border-orange-200 rounded">
+                            <h4 className="font-medium text-orange-800 mb-2">Undertone Analysis</h4>
+                            <div className="space-y-2 text-sm">
+                              <div className="flex justify-between">
+                                <span className="text-orange-700">Skin Undertone:</span>
+                                <span className="text-orange-800 font-medium">Warm Golden</span>
+                              </div>
+                              <div className="flex justify-between">
+                                <span className="text-orange-700">Hair Color Base:</span>
+                                <span className="text-orange-800 font-medium">Rich Brown</span>
+                              </div>
+                              <div className="flex justify-between">
+                                <span className="text-orange-700">Eye Color:</span>
+                                <span className="text-orange-800 font-medium">Deep Brown</span>
+                              </div>
+                              <div className="flex justify-between">
+                                <span className="text-orange-700">Contrast Level:</span>
+                                <span className="text-orange-800 font-medium">Medium-High</span>
+                              </div>
+                            </div>
+                          </div>
+                        </div>
+                      </CardContent>
+                    </Card>
+
+                    <Card className="border-2 border-black">
+                      <CardContent className="p-6">
+                        <h3 className="text-lg font-semibold text-black mb-4">Color Psychology & Impact</h3>
+                        
+                        <div className="space-y-4">
+                          <div className="p-4 bg-blue-50 border border-blue-200 rounded">
+                            <h4 className="font-medium text-blue-800 mb-3">Color Psychology Profile</h4>
+                            <div className="space-y-3">
+                              {[
+                                {
+                                  color: 'Deep Forest Green',
+                                  hex: '#2F4F2F',
+                                  psychology: 'Confidence & Stability',
+                                  occasion: 'Professional meetings, leadership roles',
+                                  effect: 'Projects authority and trustworthiness'
+                                },
+                                {
+                                  color: 'Rich Burgundy',
+                                  hex: '#800000',
+                                  psychology: 'Sophistication & Power',
+                                  occasion: 'Evening events, important presentations',
+                                  effect: 'Creates memorable, refined impression'
+                                },
+                                {
+                                  color: 'Warm Camel',
+                                  hex: '#C19A6B',
+                                  psychology: 'Approachability & Warmth',
+                                  occasion: 'Casual meetings, creative environments',
+                                  effect: 'Encourages open communication'
+                                }
+                              ].map((colorData, index) => (
+                                <div key={index} className="p-3 bg-white border border-blue-300 rounded">
+                                  <div className="flex items-center space-x-3 mb-2">
+                                    <div 
+                                      className="w-6 h-6 rounded-full border border-blue-400"
+                                      style={{ backgroundColor: colorData.hex }}
+                                    />
+                                    <div>
+                                      <h5 className="font-medium text-blue-800">{colorData.color}</h5>
+                                      <p className="text-blue-600 text-xs">{colorData.psychology}</p>
+                                    </div>
+                                  </div>
+                                  <p className="text-xs text-blue-700 mb-1"><strong>Best for:</strong> {colorData.occasion}</p>
+                                  <p className="text-xs text-blue-600 italic">{colorData.effect}</p>
+                                </div>
+                              ))}
+                            </div>
+                          </div>
+
+                          <div className="p-3 bg-green-50 border border-green-200 rounded">
+                            <h4 className="font-medium text-green-800 mb-2">Seasonal Color Recommendations</h4>
+                            <div className="space-y-2">
+                              {[
+                                { season: 'Spring', colors: ['Forest Green', 'Rust Orange', 'Golden Brown'] },
+                                { season: 'Summer', colors: ['Navy Blue', 'Cream White', 'Soft Camel'] },
+                                { season: 'Fall', colors: ['Deep Burgundy', 'Rich Cognac', 'Olive Green'] },
+                                { season: 'Winter', colors: ['Charcoal Gray', 'Deep Plum', 'Warm Black'] }
+                              ].map((season, index) => (
+                                <div key={index} className="flex items-center justify-between p-2 bg-white border border-green-300 rounded">
+                                  <span className="text-green-700 font-medium text-sm">{season.season}</span>
+                                  <div className="flex items-center space-x-1">
+                                    {season.colors.map((color, i) => (
+                                      <span key={i} className="text-xs bg-green-100 text-green-800 px-2 py-1 rounded">
+                                        {color}
+                                      </span>
+                                    ))}
+                                  </div>
+                                </div>
+                              ))}
+                            </div>
+                          </div>
+
+                          <div className="p-3 bg-purple-50 border border-purple-200 rounded">
+                            <h4 className="font-medium text-purple-800 mb-2">Color Combination Guide</h4>
+                            <div className="space-y-2 text-sm">
+                              <div className="flex justify-between">
+                                <span className="text-purple-700">Monochromatic:</span>
+                                <span className="text-purple-800 font-medium">Different shades of same color</span>
+                              </div>
+                              <div className="flex justify-between">
+                                <span className="text-purple-700">Complementary:</span>
+                                <span className="text-purple-800 font-medium">Opposite colors on wheel</span>
+                              </div>
+                              <div className="flex justify-between">
+                                <span className="text-purple-700">Analogous:</span>
+                                <span className="text-purple-800 font-medium">Adjacent colors</span>
+                              </div>
+                              <div className="flex justify-between">
+                                <span className="text-purple-700">Your Best:</span>
+                                <span className="text-purple-800 font-medium">Warm earth tones</span>
+                              </div>
+                            </div>
+                            
+                            <Button size="sm" className="w-full mt-2 bg-purple-600 text-white text-xs">
+                              <Palette className="w-3 h-3 mr-1" />
+                              Generate Color Palette
+                            </Button>
+                          </div>
+                        </div>
+                      </CardContent>
+                    </Card>
+                  </div>
+                </TabsContent>
+
+                {/* Body Confidence Tab */}
+                <TabsContent value="body-confidence" className="p-6 space-y-6">
+                  <div className="grid grid-cols-2 gap-6">
+                    <Card className="border-2 border-black">
+                      <CardContent className="p-6">
+                        <h3 className="text-lg font-semibold text-black mb-4 flex items-center">
+                          <Crown className="w-5 h-5 mr-2 text-gold-500" />
+                          Body Confidence & Fit
+                        </h3>
+                        
+                        <div className="space-y-4">
+                          <div className="p-4 bg-yellow-50 border border-yellow-200 rounded">
+                            <h4 className="font-medium text-yellow-800 mb-3">Silhouette Analysis</h4>
+                            <div className="space-y-3">
+                              <div className="text-center p-3 bg-white border border-yellow-300 rounded">
+                                <h5 className="font-medium text-yellow-800 mb-2">Your Body Type</h5>
+                                <div className="space-y-2">
+                                  <div className="w-16 h-20 mx-auto bg-yellow-100 border-2 border-yellow-400 rounded-lg flex items-center justify-center">
+                                    <span className="text-yellow-800 font-bold">H</span>
+                                  </div>
+                                  <p className="text-sm text-yellow-700">Rectangle/Athletic</p>
+                                  <p className="text-xs text-yellow-600">Balanced proportions with minimal waist definition</p>
+                                </div>
+                              </div>
+
+                              <div className="grid grid-cols-2 gap-3">
+                                <div className="p-2 bg-white border border-yellow-300 rounded">
+                                  <h6 className="font-medium text-yellow-800 text-xs mb-1">Measurements</h6>
+                                  <div className="space-y-1 text-xs">
+                                    <div className="flex justify-between">
+                                      <span className="text-yellow-700">Bust:</span>
+                                      <span className="text-yellow-800">36"</span>
+                                    </div>
+                                    <div className="flex justify-between">
+                                      <span className="text-yellow-700">Waist:</span>
+                                      <span className="text-yellow-800">32"</span>
+                                    </div>
+                                    <div className="flex justify-between">
+                                      <span className="text-yellow-700">Hips:</span>
+                                      <span className="text-yellow-800">37"</span>
+                                    </div>
+                                  </div>
+                                </div>
+                                <div className="p-2 bg-white border border-yellow-300 rounded">
+                                  <h6 className="font-medium text-yellow-800 text-xs mb-1">Proportions</h6>
+                                  <div className="space-y-1 text-xs">
+                                    <div className="flex justify-between">
+                                      <span className="text-yellow-700">Shoulders:</span>
+                                      <span className="text-yellow-800">Balanced</span>
+                                    </div>
+                                    <div className="flex justify-between">
+                                      <span className="text-yellow-700">Waist:</span>
+                                      <span className="text-yellow-800">Straight</span>
+                                    </div>
+                                    <div className="flex justify-between">
+                                      <span className="text-yellow-700">Torso:</span>
+                                      <span className="text-yellow-800">Long</span>
+                                    </div>
+                                  </div>
+                                </div>
+                              </div>
+                            </div>
+                          </div>
+
+                          <div className="p-3 bg-green-50 border border-green-200 rounded">
+                            <h4 className="font-medium text-green-800 mb-2">Flattering Silhouettes</h4>
+                            <div className="space-y-2">
+                              {[
+                                { style: 'A-line dresses', effect: 'Creates waist definition' },
+                                { style: 'Belted coats', effect: 'Adds curves and structure' },
+                                { style: 'High-waisted bottoms', effect: 'Elongates legs' },
+                                { style: 'Wrap tops', effect: 'Creates feminine silhouette' }
+                              ].map((style, index) => (
+                                <div key={index} className="flex items-center justify-between p-2 bg-white border border-green-300 rounded">
+                                  <span className="text-green-700 font-medium text-sm">{style.style}</span>
+                                  <span className="text-green-600 text-xs">{style.effect}</span>
+                                </div>
+                              ))}
+                            </div>
+                          </div>
+                        </div>
+                      </CardContent>
+                    </Card>
+
+                    <Card className="border-2 border-black">
+                      <CardContent className="p-6">
+                        <h3 className="text-lg font-semibold text-black mb-4">Styling Strategies</h3>
+                        
+                        <div className="space-y-4">
+                          <div className="p-4 bg-blue-50 border border-blue-200 rounded">
+                            <h4 className="font-medium text-blue-800 mb-3">Enhancement Techniques</h4>
+                            <div className="space-y-3">
+                              {[
+                                {
+                                  technique: 'Create Curves',
+                                  methods: ['Belted pieces', 'Peplum tops', 'Layered accessories'],
+                                  goal: 'Add definition to straight silhouette'
+                                },
+                                {
+                                  technique: 'Elongate Figure',
+                                  methods: ['Vertical lines', 'High-low hemlines', 'Pointed-toe shoes'],
+                                  goal: 'Create length and flow'
+                                },
+                                {
+                                  technique: 'Add Visual Interest',
+                                  methods: ['Textured fabrics', 'Strategic patterns', 'Statement jewelry'],
+                                  goal: 'Create focal points and dimension'
+                                }
+                              ].map((strategy, index) => (
+                                <div key={index} className="p-3 bg-white border border-blue-300 rounded">
+                                  <h5 className="font-medium text-blue-800 mb-1">{strategy.technique}</h5>
+                                  <p className="text-xs text-blue-700 mb-2">{strategy.goal}</p>
+                                  <div className="flex flex-wrap gap-1">
+                                    {strategy.methods.map((method, i) => (
+                                      <Badge key={i} className="bg-blue-100 text-blue-800 text-xs">{method}</Badge>
+                                    ))}
+                                  </div>
+                                </div>
+                              ))}
+                            </div>
+                          </div>
+
+                          <div className="p-3 bg-red-50 border border-red-200 rounded">
+                            <h4 className="font-medium text-red-800 mb-2">Fit Guidelines</h4>
+                            <div className="space-y-2 text-sm">
+                              <div className="flex justify-between">
+                                <span className="text-red-700">Tops:</span>
+                                <span className="text-red-800 font-medium">Fitted through torso</span>
+                              </div>
+                              <div className="flex justify-between">
+                                <span className="text-red-700">Bottoms:</span>
+                                <span className="text-red-800 font-medium">High or mid-rise</span>
+                              </div>
+                              <div className="flex justify-between">
+                                <span className="text-red-700">Dresses:</span>
+                                <span className="text-red-800 font-medium">Defined waistline</span>
+                              </div>
+                              <div className="flex justify-between">
+                                <span className="text-red-700">Jackets:</span>
+                                <span className="text-red-800 font-medium">Tailored, not boxy</span>
+                              </div>
+                            </div>
+                          </div>
+
+                          <div className="p-3 bg-purple-50 border border-purple-200 rounded">
+                            <h4 className="font-medium text-purple-800 mb-2">Confidence Boosters</h4>
+                            <ul className="text-sm text-purple-700 space-y-1">
+                              <li>• Focus on fit over size - tailoring makes everything better</li>
+                              <li>• Use accessories to define your waist</li>
+                              <li>• Choose fabrics that feel good against your skin</li>
+                              <li>• Remember: confidence is your best accessory</li>
+                            </ul>
+                            
+                            <Button size="sm" className="w-full mt-3 bg-purple-600 text-white text-xs">
+                              <Heart className="w-3 h-3 mr-1" />
+                              Book Personal Styling Session
+                            </Button>
+                          </div>
+
+                          <div className="p-3 bg-gray-50 border border-gray-200 rounded">
+                            <h4 className="font-medium text-gray-800 mb-2">Size & Fit Tools</h4>
+                            <div className="grid grid-cols-2 gap-2">
+                              <Button size="sm" variant="outline" className="border-gray-300 text-gray-700 text-xs">
+                                <Search className="w-3 h-3 mr-1" />
+                                Size Calculator
+                              </Button>
+                              <Button size="sm" variant="outline" className="border-gray-300 text-gray-700 text-xs">
+                                <Camera className="w-3 h-3 mr-1" />
+                                Virtual Try-On
+                              </Button>
+                              <Button size="sm" variant="outline" className="border-gray-300 text-gray-700 text-xs">
+                                <Activity className="w-3 h-3 mr-1" />
+                                Fit Predictor
+                              </Button>
+                              <Button size="sm" variant="outline" className="border-gray-300 text-gray-700 text-xs">
+                                <Users className="w-3 h-3 mr-1" />
+                                Style Community
+                              </Button>
+                            </div>
+                          </div>
+                        </div>
+                      </CardContent>
+                    </Card>
+                  </div>
+                </TabsContent>
+
+                {/* Results Tab */}
+                <TabsContent value="results-recommendations" className="p-6 space-y-6">
+                  <div className="grid grid-cols-2 gap-6">
+                    <Card className="border-2 border-black">
+                      <CardContent className="p-6">
+                        <h3 className="text-lg font-semibold text-black mb-4 flex items-center">
+                          <Star className="w-5 h-5 mr-2 text-gold-500" />
+                          Your Style Profile Results
+                        </h3>
+                        
+                        <div className="space-y-4">
+                          <div className="p-4 bg-gradient-to-r from-purple-50 to-pink-50 border border-purple-200 rounded">
+                            <h4 className="font-medium text-purple-800 mb-3 text-center">Complete Style Analysis</h4>
+                            <div className="text-center mb-4">
+                              <div className="w-20 h-20 mx-auto bg-gradient-to-br from-purple-400 to-pink-400 rounded-full flex items-center justify-center mb-3">
+                                <span className="text-2xl font-bold text-white">A+</span>
+                              </div>
+                              <h5 className="text-lg font-bold text-purple-800">Style IQ: 156</h5>
+                              <p className="text-sm text-purple-600">Sophisticated & Confident</p>
+                            </div>
+                            
+                            <div className="grid grid-cols-2 gap-3 mb-4">
+                              <div className="text-center p-2 bg-white border border-purple-300 rounded">
+                                <p className="text-lg font-bold text-purple-800">94%</p>
+                                <p className="text-xs text-purple-600">Style Consistency</p>
+                              </div>
+                              <div className="text-center p-2 bg-white border border-purple-300 rounded">
+                                <p className="text-lg font-bold text-purple-800">89%</p>
+                                <p className="text-xs text-purple-600">Trend Awareness</p>
+                              </div>
+                              <div className="text-center p-2 bg-white border border-purple-300 rounded">
+                                <p className="text-lg font-bold text-purple-800">76%</p>
+                                <p className="text-xs text-purple-600">Color Confidence</p>
+                              </div>
+                              <div className="text-center p-2 bg-white border border-purple-300 rounded">
+                                <p className="text-lg font-bold text-purple-800">92%</p>
+                                <p className="text-xs text-purple-600">Fit Knowledge</p>
+                              </div>
+                            </div>
+
+                            <div className="space-y-2">
+                              <h6 className="font-medium text-purple-800 text-sm">Key Strengths</h6>
+                              <div className="flex flex-wrap gap-1">
+                                {['Quality Investment', 'Classic Taste', 'Color Harmony', 'Fit Awareness'].map((strength, index) => (
+                                  <Badge key={index} className="bg-green-100 text-green-800 text-xs">{strength}</Badge>
+                                ))}
+                              </div>
+                            </div>
+                          </div>
+
+                          <div className="p-3 bg-blue-50 border border-blue-200 rounded">
+                            <h4 className="font-medium text-blue-800 mb-2">Growth Opportunities</h4>
+                            <div className="space-y-2">
+                              {[
+                                { area: 'Pattern Mixing', current: 25, target: 50, improvement: 'Experiment with subtle patterns' },
+                                { area: 'Trend Integration', current: 60, target: 80, improvement: 'Selective trend adoption' },
+                                { area: 'Accessory Styling', current: 45, target: 70, improvement: 'Statement jewelry & bags' }
+                              ].map((growth, index) => (
+                                <div key={index} className="p-2 bg-white border border-blue-300 rounded">
+                                  <div className="flex items-center justify-between mb-1">
+                                    <span className="text-blue-700 text-sm font-medium">{growth.area}</span>
+                                    <span className="text-blue-800 text-xs">{growth.current}% → {growth.target}%</span>
+                                  </div>
+                                  <div className="w-full bg-blue-200 rounded-full h-1 mb-1">
+                                    <div 
+                                      className="bg-blue-600 h-1 rounded-full" 
+                                      style={{ width: `${growth.current}%` }}
+                                    ></div>
+                                  </div>
+                                  <p className="text-xs text-blue-600">{growth.improvement}</p>
+                                </div>
+                              ))}
+                            </div>
+                          </div>
+                        </div>
+                      </CardContent>
+                    </Card>
+
+                    <Card className="border-2 border-black">
+                      <CardContent className="p-6">
+                        <h3 className="text-lg font-semibold text-black mb-4">Personalized Recommendations</h3>
+                        
+                        <div className="space-y-4">
+                          <div className="p-4 bg-green-50 border border-green-200 rounded">
+                            <h4 className="font-medium text-green-800 mb-3">Shopping Recommendations</h4>
+                            <div className="space-y-3">
+                              {[
+                                {
+                                  item: 'Structured Blazer in Navy',
+                                  priority: 'High',
+                                  price: '$280-450',
+                                  reason: 'Enhances professional wardrobe, perfect for your body type',
+                                  brands: ['Theory', 'Equipment', 'COS']
+                                },
+                                {
+                                  item: 'Midi Dress with Belt',
+                                  priority: 'High',
+                                  price: '$150-300',
+                                  reason: 'Creates waist definition, versatile day-to-night',
+                                  brands: ['& Other Stories', 'Zara', 'Mango']
+                                },
+                                {
+                                  item: 'Statement Gold Jewelry',
+                                  priority: 'Medium',
+                                  price: '$80-200',
+                                  reason: 'Complements warm undertones, adds visual interest',
+                                  brands: ['Monica Vinader', 'Mejuri', 'Gorjana']
+                                }
+                              ].map((rec, index) => (
+                                <div key={index} className="p-3 bg-white border border-green-300 rounded">
+                                  <div className="flex items-start justify-between mb-2">
+                                    <div>
+                                      <h5 className="font-medium text-green-800">{rec.item}</h5>
+                                      <p className="text-green-600 text-xs">{rec.price}</p>
+                                    </div>
+                                    <Badge className={`text-xs ${
+                                      rec.priority === 'High' ? 'bg-red-100 text-red-800' : 'bg-yellow-100 text-yellow-800'
+                                    }`}>
+                                      {rec.priority}
+                                    </Badge>
+                                  </div>
+                                  <p className="text-xs text-green-700 mb-2">{rec.reason}</p>
+                                  <div className="flex flex-wrap gap-1 mb-2">
+                                    {rec.brands.map((brand, i) => (
+                                      <span key={i} className="text-xs bg-green-100 text-green-800 px-2 py-1 rounded">
+                                        {brand}
+                                      </span>
+                                    ))}
+                                  </div>
+                                  <Button size="sm" className="w-full bg-green-600 text-white text-xs">
+                                    <Search className="w-3 h-3 mr-1" />
+                                    Find Similar Items
+                                  </Button>
+                                </div>
+                              ))}
+                            </div>
+                          </div>
+
+                          <div className="p-3 bg-orange-50 border border-orange-200 rounded">
+                            <h4 className="font-medium text-orange-800 mb-2">Style Challenges</h4>
+                            <div className="space-y-2">
+                              {[
+                                { challenge: 'Mix two patterns', difficulty: 'Beginner', reward: '10 Style Points' },
+                                { challenge: 'Wear a bold color', difficulty: 'Intermediate', reward: '15 Style Points' },
+                                { challenge: 'Create 3 outfits from 5 pieces', difficulty: 'Advanced', reward: '25 Style Points' }
+                              ].map((challenge, index) => (
+                                <div key={index} className="flex items-center justify-between p-2 bg-white border border-orange-300 rounded">
+                                  <div>
+                                    <p className="text-orange-800 font-medium text-sm">{challenge.challenge}</p>
+                                    <p className="text-orange-600 text-xs">{challenge.difficulty} • {challenge.reward}</p>
+                                  </div>
+                                  <Button size="sm" variant="outline" className="border-orange-500 text-orange-600 text-xs">
+                                    Accept
+                                  </Button>
+                                </div>
+                              ))}
+                            </div>
+                          </div>
+
+                          <div className="p-3 bg-purple-50 border border-purple-200 rounded">
+                            <h4 className="font-medium text-purple-800 mb-2">Next Steps</h4>
+                            <div className="space-y-2">
+                              <Button size="sm" className="w-full bg-purple-600 text-white text-xs">
+                                <ShoppingBag className="w-3 h-3 mr-1" />
+                                Shop Personalized Recommendations
+                              </Button>
+                              <Button size="sm" variant="outline" className="w-full border-purple-500 text-purple-600 text-xs">
+                                <Users className="w-3 h-3 mr-1" />
+                                Book Styling Session
+                              </Button>
+                              <Button size="sm" variant="outline" className="w-full border-purple-500 text-purple-600 text-xs">
+                                <Share2 className="w-3 h-3 mr-1" />
+                                Share Style Profile
+                              </Button>
+                            </div>
+                          </div>
+
+                          <div className="p-3 bg-gray-50 border border-gray-200 rounded text-center">
+                            <p className="text-sm text-gray-700 mb-2">
+                              Your style profile will be updated based on your shopping behavior and feedback.
+                            </p>
+                            <Button size="sm" variant="outline" className="border-gray-400 text-gray-600 text-xs">
+                              <RefreshCw className="w-3 h-3 mr-1" />
+                              Retake Quiz in 3 Months
+                            </Button>
                           </div>
                         </div>
                       </CardContent>
