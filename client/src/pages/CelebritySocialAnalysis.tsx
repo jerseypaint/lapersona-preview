@@ -107,6 +107,7 @@ export default function CelebritySocialAnalysis() {
   const [copyLinkModal, setCopyLinkModal] = useState<SocialPost | null>(null);
   const [previewModal, setPreviewModal] = useState<SocialPost | null>(null);
   const [copyCodeModal, setCopyCodeModal] = useState<SocialPost | null>(null);
+  const [likePostModal, setLikePostModal] = useState<SocialPost | null>(null);
   const [analysisMode, setAnalysisMode] = useState<"grid" | "detailed">("grid");
   const [isScanning, setIsScanning] = useState(false);
   const [showScanModal, setShowScanModal] = useState(false);
@@ -1600,7 +1601,10 @@ export default function CelebritySocialAnalysis() {
                         </CardHeader>
                         <CardContent className="space-y-3">
                           <div className="grid grid-cols-2 gap-3">
-                            <Button className="bg-red-600 text-white">
+                            <Button 
+                              className="bg-red-600 text-white"
+                              onClick={() => setLikePostModal(viewPostModal)}
+                            >
                               <Heart className="w-4 h-4 mr-2" />
                               Like Post
                             </Button>
@@ -14229,6 +14233,757 @@ export default FashionSenseEmbed;`}
                       </div>
                     </CardContent>
                   </Card>
+                </TabsContent>
+              </Tabs>
+            </div>
+          </div>
+        </div>
+      )}
+
+      {/* Like Post Modal */}
+      {likePostModal && (
+        <div className="fixed inset-0 bg-black bg-opacity-50 flex items-center justify-center z-50 p-4">
+          <div className="bg-white rounded-lg shadow-xl max-w-7xl w-full max-h-[90vh] overflow-hidden">
+            <div className="flex items-center justify-between p-6 border-b border-gray-200">
+              <div className="flex items-center space-x-4">
+                <Heart className="w-6 h-6 text-red-500" />
+                <div>
+                  <h2 className="text-2xl font-bold text-black">Like {likePostModal.celebrityName}'s Post</h2>
+                  <p className="text-gray-600">
+                    Express your appreciation with likes, reactions, and social engagement across platforms
+                  </p>
+                </div>
+              </div>
+              <Button 
+                variant="outline" 
+                size="sm" 
+                onClick={() => setLikePostModal(null)}
+                className="border-black text-black"
+              >
+                ✕
+              </Button>
+            </div>
+            
+            <div className="h-[75vh] overflow-y-auto">
+              <Tabs defaultValue="like-options" className="w-full">
+                <TabsList className="grid w-full grid-cols-6 bg-gray-100 p-1 m-4">
+                  <TabsTrigger value="like-options" className="text-black data-[state=active]:bg-white data-[state=active]:text-black">
+                    Like Options
+                  </TabsTrigger>
+                  <TabsTrigger value="reactions" className="text-black data-[state=active]:bg-white data-[state=active]:text-black">
+                    Reactions
+                  </TabsTrigger>
+                  <TabsTrigger value="engagement" className="text-black data-[state=active]:bg-white data-[state=active]:text-black">
+                    Engagement
+                  </TabsTrigger>
+                  <TabsTrigger value="social-sharing" className="text-black data-[state=active]:bg-white data-[state=active]:text-black">
+                    Social Sharing
+                  </TabsTrigger>
+                  <TabsTrigger value="fan-community" className="text-black data-[state=active]:bg-white data-[state=active]:text-black">
+                    Fan Community
+                  </TabsTrigger>
+                  <TabsTrigger value="activity-tracking" className="text-black data-[state=active]:bg-white data-[state=active]:text-black">
+                    Activity Tracking
+                  </TabsTrigger>
+                </TabsList>
+
+                {/* Like Options Tab */}
+                <TabsContent value="like-options" className="p-6 space-y-6">
+                  <div className="grid grid-cols-2 gap-6">
+                    <Card className="border-2 border-black">
+                      <CardHeader>
+                        <CardTitle className="text-black">Post Preview</CardTitle>
+                      </CardHeader>
+                      <CardContent className="space-y-4">
+                        <div className="relative">
+                          <img 
+                            src={likePostModal.imageUrl}
+                            alt={`${likePostModal.celebrityName} post to like`}
+                            className="w-full rounded-lg border-2 border-black object-cover"
+                            style={{height: '300px'}}
+                          />
+                          <div className="absolute top-3 left-3">
+                            <Badge className="bg-red-500 text-white">Ready to Like</Badge>
+                          </div>
+                          <div className="absolute bottom-3 right-3">
+                            <div className="bg-black/70 text-white px-2 py-1 rounded text-sm">
+                              {new Date(likePostModal.timestamp).toLocaleDateString()}
+                            </div>
+                          </div>
+                        </div>
+
+                        <div className="space-y-3">
+                          <div className="flex items-center justify-between">
+                            <span className="font-medium text-black">Celebrity:</span>
+                            <span className="text-gray-600">{likePostModal.celebrityName}</span>
+                          </div>
+                          <div className="flex items-center justify-between">
+                            <span className="font-medium text-black">Platform:</span>
+                            <span className="text-gray-600 capitalize">{likePostModal.platform}</span>
+                          </div>
+                          <div className="flex items-center justify-between">
+                            <span className="font-medium text-black">Current Likes:</span>
+                            <span className="text-red-500 font-bold">{likePostModal.engagement.likes.toLocaleString()}</span>
+                          </div>
+                          <div className="flex items-center justify-between">
+                            <span className="font-medium text-black">Engagement Rate:</span>
+                            <span className="text-green-600 font-medium">
+                              {((likePostModal.engagement.likes / (likePostModal.engagement.views || 1000000)) * 100).toFixed(2)}%
+                            </span>
+                          </div>
+                        </div>
+                      </CardContent>
+                    </Card>
+
+                    <Card className="border-2 border-black">
+                      <CardHeader>
+                        <CardTitle className="text-black">Like Actions</CardTitle>
+                      </CardHeader>
+                      <CardContent className="space-y-4">
+                        <div className="grid grid-cols-2 gap-3">
+                          <Button className="bg-red-500 text-white">
+                            <Heart className="w-4 h-4 mr-2" />
+                            Like Post
+                          </Button>
+                          <Button className="bg-pink-500 text-white">
+                            <Heart className="w-4 h-4 mr-2 fill-current" />
+                            Double Tap
+                          </Button>
+                          <Button variant="outline" className="border-red-500 text-red-500">
+                            <ThumbsUp className="w-4 h-4 mr-2" />
+                            Super Like
+                          </Button>
+                          <Button variant="outline" className="border-purple-500 text-purple-500">
+                            <Star className="w-4 h-4 mr-2" />
+                            Add to Favorites
+                          </Button>
+                        </div>
+
+                        <div className="space-y-3 pt-4 border-t border-gray-200">
+                          <h5 className="font-medium text-black">Like Settings:</h5>
+                          <div className="space-y-2">
+                            <label className="flex items-center space-x-2 text-sm">
+                              <input type="checkbox" defaultChecked className="rounded" />
+                              <span className="text-gray-700">Show in activity feed</span>
+                            </label>
+                            <label className="flex items-center space-x-2 text-sm">
+                              <input type="checkbox" defaultChecked className="rounded" />
+                              <span className="text-gray-700">Notify celebrity</span>
+                            </label>
+                            <label className="flex items-center space-x-2 text-sm">
+                              <input type="checkbox" className="rounded" />
+                              <span className="text-gray-700">Share to my story</span>
+                            </label>
+                            <label className="flex items-center space-x-2 text-sm">
+                              <input type="checkbox" className="rounded" />
+                              <span className="text-gray-700">Add to liked collection</span>
+                            </label>
+                          </div>
+                        </div>
+
+                        <div className="pt-3 border-t border-gray-200">
+                          <h5 className="font-medium text-black mb-2">Privacy Level:</h5>
+                          <div className="space-y-2">
+                            <label className="flex items-center space-x-2 text-sm">
+                              <input type="radio" name="privacy" defaultChecked className="rounded" />
+                              <span className="text-gray-700">Public like (visible to all)</span>
+                            </label>
+                            <label className="flex items-center space-x-2 text-sm">
+                              <input type="radio" name="privacy" className="rounded" />
+                              <span className="text-gray-700">Friends only</span>
+                            </label>
+                            <label className="flex items-center space-x-2 text-sm">
+                              <input type="radio" name="privacy" className="rounded" />
+                              <span className="text-gray-700">Private like</span>
+                            </label>
+                          </div>
+                        </div>
+                      </CardContent>
+                    </Card>
+                  </div>
+                </TabsContent>
+
+                {/* Reactions Tab */}
+                <TabsContent value="reactions" className="p-6 space-y-6">
+                  <div className="grid grid-cols-3 gap-6">
+                    <Card className="border-2 border-black">
+                      <CardHeader>
+                        <CardTitle className="text-black">Emoji Reactions</CardTitle>
+                      </CardHeader>
+                      <CardContent className="space-y-4">
+                        <div className="grid grid-cols-4 gap-3">
+                          {[
+                            { emoji: '❤️', name: 'Love', count: '2.3M' },
+                            { emoji: '😍', name: 'Heart Eyes', count: '1.8M' },
+                            { emoji: '🔥', name: 'Fire', count: '1.2M' },
+                            { emoji: '✨', name: 'Sparkles', count: '890K' },
+                            { emoji: '👑', name: 'Crown', count: '674K' },
+                            { emoji: '💎', name: 'Diamond', count: '432K' },
+                            { emoji: '🤩', name: 'Star Struck', count: '321K' },
+                            { emoji: '💯', name: 'Perfect', count: '287K' }
+                          ].map((reaction) => (
+                            <button key={reaction.name} className="p-3 border-2 border-gray-300 rounded text-center hover:border-red-500 transition-colors">
+                              <div className="text-2xl mb-1">{reaction.emoji}</div>
+                              <div className="text-xs text-gray-600">{reaction.name}</div>
+                              <div className="text-xs font-medium text-black">{reaction.count}</div>
+                            </button>
+                          ))}
+                        </div>
+
+                        <div className="pt-4 border-t border-gray-200">
+                          <h5 className="font-medium text-black mb-2">Custom Reaction</h5>
+                          <div className="flex space-x-2">
+                            <input 
+                              type="text" 
+                              placeholder="Type your reaction..."
+                              className="flex-1 p-2 border border-gray-300 rounded text-sm"
+                            />
+                            <Button size="sm" className="bg-purple-600 text-white">
+                              <Plus className="w-4 h-4" />
+                            </Button>
+                          </div>
+                        </div>
+                      </CardContent>
+                    </Card>
+
+                    <Card className="border-2 border-black">
+                      <CardHeader>
+                        <CardTitle className="text-black">Reaction Analytics</CardTitle>
+                      </CardHeader>
+                      <CardContent className="space-y-4">
+                        <div className="space-y-3">
+                          <div className="text-center p-3 border border-gray-200 rounded">
+                            <div className="text-2xl font-bold text-black">8.7M</div>
+                            <div className="text-sm text-gray-600">Total Reactions</div>
+                          </div>
+                          <div className="text-center p-3 border border-gray-200 rounded">
+                            <div className="text-2xl font-bold text-black">47</div>
+                            <div className="text-sm text-gray-600">Reaction Types</div>
+                          </div>
+                        </div>
+
+                        <div className="space-y-2">
+                          <h5 className="font-medium text-black">Most Popular:</h5>
+                          {[
+                            { reaction: '❤️ Love', percentage: 34 },
+                            { reaction: '😍 Heart Eyes', percentage: 28 },
+                            { reaction: '🔥 Fire', percentage: 19 },
+                            { reaction: '✨ Sparkles', percentage: 12 }
+                          ].map((item) => (
+                            <div key={item.reaction} className="flex items-center justify-between text-sm">
+                              <span className="text-gray-600">{item.reaction}</span>
+                              <div className="flex items-center space-x-2">
+                                <div className="w-16 bg-gray-200 rounded-full h-2">
+                                  <div 
+                                    className="h-2 rounded-full bg-red-500"
+                                    style={{ width: `${item.percentage}%` }}
+                                  ></div>
+                                </div>
+                                <span className="text-black font-medium">{item.percentage}%</span>
+                              </div>
+                            </div>
+                          ))}
+                        </div>
+                      </CardContent>
+                    </Card>
+
+                    <Card className="border-2 border-black">
+                      <CardHeader>
+                        <CardTitle className="text-black">Trending Reactions</CardTitle>
+                      </CardHeader>
+                      <CardContent className="space-y-4">
+                        <div className="space-y-3">
+                          {[
+                            { emoji: '🤯', name: 'Mind Blown', trend: '+234%', new: true },
+                            { emoji: '👸', name: 'Queen', trend: '+189%', new: false },
+                            { emoji: '💫', name: 'Dizzy', trend: '+156%', new: true },
+                            { emoji: '🎉', name: 'Party', trend: '+134%', new: false },
+                            { emoji: '🌟', name: 'Star', trend: '+98%', new: false }
+                          ].map((trend) => (
+                            <div key={trend.name} className="flex items-center justify-between p-2 border border-gray-200 rounded">
+                              <div className="flex items-center space-x-3">
+                                <span className="text-xl">{trend.emoji}</span>
+                                <div>
+                                  <div className="text-sm font-medium text-black">{trend.name}</div>
+                                  {trend.new && <Badge className="bg-green-500 text-white text-xs">New</Badge>}
+                                </div>
+                              </div>
+                              <div className="text-sm font-bold text-green-600">{trend.trend}</div>
+                            </div>
+                          ))}
+                        </div>
+
+                        <Button className="w-full bg-purple-600 text-white">
+                          <Target className="w-4 h-4 mr-2" />
+                          Set Reaction Alert
+                        </Button>
+                      </CardContent>
+                    </Card>
+                  </div>
+                </TabsContent>
+
+                {/* Engagement Tab */}
+                <TabsContent value="engagement" className="p-6 space-y-6">
+                  <div className="grid grid-cols-2 gap-6">
+                    <Card className="border-2 border-black">
+                      <CardHeader>
+                        <CardTitle className="text-black">Engagement Actions</CardTitle>
+                      </CardHeader>
+                      <CardContent className="space-y-4">
+                        <div className="grid grid-cols-2 gap-3">
+                          <Button className="bg-blue-600 text-white">
+                            <MessageCircle className="w-4 h-4 mr-2" />
+                            Add Comment
+                          </Button>
+                          <Button className="bg-green-600 text-white">
+                            <Share2 className="w-4 h-4 mr-2" />
+                            Share Post
+                          </Button>
+                          <Button variant="outline" className="border-purple-500 text-purple-500">
+                            <Bookmark className="w-4 h-4 mr-2" />
+                            Save to Collection
+                          </Button>
+                          <Button variant="outline" className="border-orange-500 text-orange-500">
+                            <Bell className="w-4 h-4 mr-2" />
+                            Turn on Notifications
+                          </Button>
+                        </div>
+
+                        <div className="space-y-4 pt-4 border-t border-gray-200">
+                          <div>
+                            <label className="block text-sm font-medium text-black mb-2">Quick Comment</label>
+                            <textarea 
+                              placeholder="Write your comment about this amazing outfit..."
+                              className="w-full p-2 border border-gray-300 rounded text-sm h-20 resize-none"
+                            />
+                          </div>
+                          
+                          <div className="flex space-x-2">
+                            <Button size="sm" className="bg-blue-600 text-white">
+                              <Send className="w-4 h-4 mr-1" />
+                              Post Comment
+                            </Button>
+                            <Button size="sm" variant="outline" className="border-black text-black">
+                              <Eye className="w-4 h-4 mr-1" />
+                              Preview
+                            </Button>
+                          </div>
+                        </div>
+
+                        <div className="space-y-3 pt-4 border-t border-gray-200">
+                          <h5 className="font-medium text-black">Comment Templates:</h5>
+                          {[
+                            'Absolutely stunning! 😍',
+                            'This look is everything! 🔥',
+                            'Where is this outfit from?',
+                            'You look amazing! ✨',
+                            'Style goals! 👑'
+                          ].map((template) => (
+                            <button key={template} className="w-full text-left p-2 border border-gray-200 rounded text-sm hover:bg-gray-50">
+                              {template}
+                            </button>
+                          ))}
+                        </div>
+                      </CardContent>
+                    </Card>
+
+                    <Card className="border-2 border-black">
+                      <CardHeader>
+                        <CardTitle className="text-black">Engagement Insights</CardTitle>
+                      </CardHeader>
+                      <CardContent className="space-y-4">
+                        <div className="grid grid-cols-2 gap-3">
+                          <div className="text-center p-3 border border-gray-200 rounded">
+                            <div className="text-2xl font-bold text-black">12.4M</div>
+                            <div className="text-sm text-gray-600">Total Engagements</div>
+                          </div>
+                          <div className="text-center p-3 border border-gray-200 rounded">
+                            <div className="text-2xl font-bold text-black">94.2%</div>
+                            <div className="text-sm text-gray-600">Positive Sentiment</div>
+                          </div>
+                        </div>
+
+                        <div className="space-y-3">
+                          <h5 className="font-medium text-black">Engagement Breakdown:</h5>
+                          <div className="space-y-2">
+                            {[
+                              { type: 'Likes & Reactions', count: '8.7M', color: 'red' },
+                              { type: 'Comments', count: '2.1M', color: 'blue' },
+                              { type: 'Shares', count: '1.2M', color: 'green' },
+                              { type: 'Saves', count: '456K', color: 'purple' }
+                            ].map((item) => (
+                              <div key={item.type} className="flex items-center justify-between">
+                                <div className="flex items-center space-x-2">
+                                  <div className={`w-3 h-3 bg-${item.color}-500 rounded-full`}></div>
+                                  <span className="text-sm text-gray-600">{item.type}</span>
+                                </div>
+                                <span className="text-sm font-medium text-black">{item.count}</span>
+                              </div>
+                            ))}
+                          </div>
+                        </div>
+
+                        <div className="space-y-3 pt-4 border-t border-gray-200">
+                          <h5 className="font-medium text-black">Peak Engagement Times:</h5>
+                          <div className="space-y-2">
+                            {[
+                              { time: '8:00 PM - 10:00 PM', activity: 'Highest', percentage: 34 },
+                              { time: '12:00 PM - 2:00 PM', activity: 'Moderate', percentage: 28 },
+                              { time: '6:00 AM - 8:00 AM', activity: 'Low', percentage: 18 }
+                            ].map((peak) => (
+                              <div key={peak.time} className="flex items-center justify-between text-sm">
+                                <span className="text-gray-600">{peak.time}</span>
+                                <div className="flex items-center space-x-2">
+                                  <span className="text-black">{peak.activity}</span>
+                                  <span className="text-gray-500">({peak.percentage}%)</span>
+                                </div>
+                              </div>
+                            ))}
+                          </div>
+                        </div>
+                      </CardContent>
+                    </Card>
+                  </div>
+                </TabsContent>
+
+                {/* Social Sharing Tab */}
+                <TabsContent value="social-sharing" className="p-6 space-y-6">
+                  <div className="grid grid-cols-3 gap-6">
+                    {[
+                      { platform: 'Instagram', icon: SiInstagram, color: 'pink', followers: '2.3M' },
+                      { platform: 'TikTok', icon: SiTiktok, color: 'black', followers: '1.8M' },
+                      { platform: 'Twitter', icon: SiX, color: 'blue', followers: '1.2M' }
+                    ].map((social) => (
+                      <Card key={social.platform} className="border-2 border-black">
+                        <CardHeader>
+                          <CardTitle className="text-black flex items-center">
+                            <social.icon className="w-5 h-5 mr-2" />
+                            {social.platform}
+                          </CardTitle>
+                        </CardHeader>
+                        <CardContent className="space-y-4">
+                          <div className="text-center">
+                            <div className="text-2xl font-bold text-black">{social.followers}</div>
+                            <div className="text-sm text-gray-600">Your Followers</div>
+                          </div>
+
+                          <div className="space-y-3">
+                            <Button className={`w-full bg-${social.color === 'black' ? 'gray-900' : social.color}-600 text-white`}>
+                              <Share2 className="w-4 h-4 mr-2" />
+                              Share to {social.platform}
+                            </Button>
+                            <Button variant="outline" className="w-full border-black text-black">
+                              <MessageCircle className="w-4 h-4 mr-2" />
+                              Share to Story
+                            </Button>
+                            <Button variant="outline" className="w-full border-black text-black">
+                              <Send className="w-4 h-4 mr-2" />
+                              Send Direct Message
+                            </Button>
+                          </div>
+
+                          <div className="space-y-2 pt-3 border-t border-gray-200">
+                            <h6 className="text-sm font-medium text-black">Share Options:</h6>
+                            <div className="space-y-1">
+                              <label className="flex items-center space-x-2 text-xs">
+                                <input type="checkbox" defaultChecked className="rounded" />
+                                <span className="text-gray-700">Include caption</span>
+                              </label>
+                              <label className="flex items-center space-x-2 text-xs">
+                                <input type="checkbox" className="rounded" />
+                                <span className="text-gray-700">Add your comment</span>
+                              </label>
+                              <label className="flex items-center space-x-2 text-xs">
+                                <input type="checkbox" defaultChecked className="rounded" />
+                                <span className="text-gray-700">Tag celebrity</span>
+                              </label>
+                            </div>
+                          </div>
+                        </CardContent>
+                      </Card>
+                    ))}
+                  </div>
+
+                  <Card className="border-2 border-black">
+                    <CardHeader>
+                      <CardTitle className="text-black">Cross-Platform Campaign</CardTitle>
+                    </CardHeader>
+                    <CardContent className="space-y-4">
+                      <div className="grid grid-cols-4 gap-4">
+                        <div className="text-center p-3 border border-gray-200 rounded">
+                          <div className="text-lg font-bold text-black">5.2M</div>
+                          <div className="text-xs text-gray-600">Total Reach</div>
+                        </div>
+                        <div className="text-center p-3 border border-gray-200 rounded">
+                          <div className="text-lg font-bold text-black">847K</div>
+                          <div className="text-xs text-gray-600">Engagements</div>
+                        </div>
+                        <div className="text-center p-3 border border-gray-200 rounded">
+                          <div className="text-lg font-bold text-black">3.4%</div>
+                          <div className="text-xs text-gray-600">CTR</div>
+                        </div>
+                        <div className="text-center p-3 border border-gray-200 rounded">
+                          <div className="text-lg font-bold text-black">$2.47</div>
+                          <div className="text-xs text-gray-600">CPE</div>
+                        </div>
+                      </div>
+
+                      <div className="flex justify-center space-x-4">
+                        <Button className="bg-purple-600 text-white">
+                          <Target className="w-4 h-4 mr-2" />
+                          Launch Campaign
+                        </Button>
+                        <Button variant="outline" className="border-black text-black">
+                          <BarChart3 className="w-4 h-4 mr-2" />
+                          View Analytics
+                        </Button>
+                        <Button variant="outline" className="border-black text-black">
+                          <Settings className="w-4 h-4 mr-2" />
+                          Campaign Settings
+                        </Button>
+                      </div>
+                    </CardContent>
+                  </Card>
+                </TabsContent>
+
+                {/* Fan Community Tab */}
+                <TabsContent value="fan-community" className="p-6 space-y-6">
+                  <div className="grid grid-cols-2 gap-6">
+                    <Card className="border-2 border-black">
+                      <CardHeader>
+                        <CardTitle className="text-black">Fan Groups & Communities</CardTitle>
+                      </CardHeader>
+                      <CardContent className="space-y-4">
+                        <div className="space-y-3">
+                          {[
+                            { name: 'Style Enthusiasts', members: '234K', activity: 'High', verified: true },
+                            { name: 'Fashion Forward Fans', members: '189K', activity: 'Very High', verified: true },
+                            { name: 'Celebrity Outfit Hunters', members: '156K', activity: 'Moderate', verified: false },
+                            { name: 'Luxury Fashion Club', members: '98K', activity: 'High', verified: true },
+                            { name: 'Red Carpet Reviews', members: '76K', activity: 'Low', verified: false }
+                          ].map((group) => (
+                            <div key={group.name} className="flex items-center justify-between p-3 border border-gray-200 rounded">
+                              <div className="flex items-center space-x-3">
+                                <div className="w-10 h-10 bg-gray-300 rounded-full"></div>
+                                <div>
+                                  <div className="flex items-center space-x-2">
+                                    <h5 className="font-medium text-black text-sm">{group.name}</h5>
+                                    {group.verified && <CheckCircle className="w-4 h-4 text-blue-600" />}
+                                  </div>
+                                  <p className="text-xs text-gray-600">{group.members} members • {group.activity} activity</p>
+                                </div>
+                              </div>
+                              <Button size="sm" variant="outline" className="border-black text-black">
+                                Join
+                              </Button>
+                            </div>
+                          ))}
+                        </div>
+
+                        <Button className="w-full bg-blue-600 text-white">
+                          <Users className="w-4 h-4 mr-2" />
+                          Create Fan Group
+                        </Button>
+                      </CardContent>
+                    </Card>
+
+                    <Card className="border-2 border-black">
+                      <CardHeader>
+                        <CardTitle className="text-black">Community Discussions</CardTitle>
+                      </CardHeader>
+                      <CardContent className="space-y-4">
+                        <div className="space-y-3">
+                          {[
+                            { topic: 'Best red carpet looks this month', replies: 1234, recent: '2h ago', hot: true },
+                            { topic: 'Where to buy similar outfits?', replies: 892, recent: '4h ago', hot: false },
+                            { topic: 'Celebrity style evolution discussion', replies: 756, recent: '6h ago', hot: true },
+                            { topic: 'Fashion trend predictions 2024', replies: 643, recent: '8h ago', hot: false },
+                            { topic: 'Designer vs. affordable alternatives', replies: 521, recent: '12h ago', hot: false }
+                          ].map((discussion) => (
+                            <div key={discussion.topic} className="p-3 border border-gray-200 rounded">
+                              <div className="flex items-start justify-between">
+                                <div className="flex-1">
+                                  <div className="flex items-center space-x-2 mb-1">
+                                    <h5 className="font-medium text-black text-sm">{discussion.topic}</h5>
+                                    {discussion.hot && <Badge className="bg-red-500 text-white text-xs">Hot</Badge>}
+                                  </div>
+                                  <p className="text-xs text-gray-600">
+                                    {discussion.replies} replies • Last activity {discussion.recent}
+                                  </p>
+                                </div>
+                                <Button size="sm" variant="outline" className="border-black text-black ml-2">
+                                  Join
+                                </Button>
+                              </div>
+                            </div>
+                          ))}
+                        </div>
+
+                        <Button className="w-full bg-green-600 text-white">
+                          <MessageCircle className="w-4 h-4 mr-2" />
+                          Start Discussion
+                        </Button>
+                      </CardContent>
+                    </Card>
+                  </div>
+
+                  <Card className="border-2 border-black">
+                    <CardHeader>
+                      <CardTitle className="text-black">Fan Achievements & Badges</CardTitle>
+                    </CardHeader>
+                    <CardContent className="space-y-4">
+                      <div className="grid grid-cols-6 gap-4">
+                        {[
+                          { badge: '👑', name: 'VIP Fan', earned: true, description: 'Top 1% most active fan' },
+                          { badge: '⭐', name: 'Early Supporter', earned: true, description: 'Following since debut' },
+                          { badge: '🔥', name: 'Trendsetter', earned: false, description: 'Share 100 posts' },
+                          { badge: '💎', name: 'Diamond Member', earned: false, description: 'Premium fan status' },
+                          { badge: '🎯', name: 'Influence Master', earned: true, description: '1M+ reach achieved' },
+                          { badge: '🏆', name: 'Champion Fan', earned: false, description: 'Ultimate fan level' }
+                        ].map((achievement) => (
+                          <div key={achievement.name} className={`p-3 border-2 rounded text-center ${achievement.earned ? 'border-yellow-500 bg-yellow-50' : 'border-gray-300'}`}>
+                            <div className={`text-2xl mb-1 ${achievement.earned ? '' : 'grayscale'}`}>{achievement.badge}</div>
+                            <div className="text-xs font-medium text-black">{achievement.name}</div>
+                            <div className="text-xs text-gray-600 mt-1">{achievement.description}</div>
+                          </div>
+                        ))}
+                      </div>
+
+                      <div className="flex justify-center space-x-4">
+                        <Button className="bg-yellow-600 text-white">
+                          <Award className="w-4 h-4 mr-2" />
+                          View All Achievements
+                        </Button>
+                        <Button variant="outline" className="border-black text-black">
+                          <Target className="w-4 h-4 mr-2" />
+                          Achievement Progress
+                        </Button>
+                      </div>
+                    </CardContent>
+                  </Card>
+                </TabsContent>
+
+                {/* Activity Tracking Tab */}
+                <TabsContent value="activity-tracking" className="p-6 space-y-6">
+                  <div className="grid grid-cols-3 gap-6">
+                    <Card className="border-2 border-black">
+                      <CardHeader>
+                        <CardTitle className="text-black">Your Activity Stats</CardTitle>
+                      </CardHeader>
+                      <CardContent className="space-y-4">
+                        <div className="space-y-3">
+                          <div className="text-center p-3 border border-gray-200 rounded">
+                            <div className="text-2xl font-bold text-black">2,347</div>
+                            <div className="text-sm text-gray-600">Posts Liked</div>
+                          </div>
+                          <div className="text-center p-3 border border-gray-200 rounded">
+                            <div className="text-2xl font-bold text-black">892</div>
+                            <div className="text-sm text-gray-600">Comments Made</div>
+                          </div>
+                          <div className="text-center p-3 border border-gray-200 rounded">
+                            <div className="text-2xl font-bold text-black">456</div>
+                            <div className="text-sm text-gray-600">Posts Shared</div>
+                          </div>
+                        </div>
+
+                        <div className="space-y-2 pt-4 border-t border-gray-200">
+                          <h5 className="font-medium text-black">This Week:</h5>
+                          <div className="space-y-1">
+                            <div className="flex justify-between text-sm">
+                              <span className="text-gray-600">Likes given:</span>
+                              <span className="text-black">127</span>
+                            </div>
+                            <div className="flex justify-between text-sm">
+                              <span className="text-gray-600">Comments posted:</span>
+                              <span className="text-black">34</span>
+                            </div>
+                            <div className="flex justify-between text-sm">
+                              <span className="text-gray-600">Hours active:</span>
+                              <span className="text-black">23.4h</span>
+                            </div>
+                          </div>
+                        </div>
+
+                        <Button className="w-full bg-blue-600 text-white">
+                          <BarChart3 className="w-4 h-4 mr-2" />
+                          Detailed Analytics
+                        </Button>
+                      </CardContent>
+                    </Card>
+
+                    <Card className="border-2 border-black">
+                      <CardHeader>
+                        <CardTitle className="text-black">Like History</CardTitle>
+                      </CardHeader>
+                      <CardContent className="space-y-4">
+                        <div className="space-y-3">
+                          {[
+                            { celebrity: 'Zendaya', outfit: 'Red carpet gown', time: '2 hours ago', platform: 'Instagram' },
+                            { celebrity: 'Rihanna', outfit: 'Street style look', time: '6 hours ago', platform: 'TikTok' },
+                            { celebrity: 'Beyoncé', outfit: 'Concert outfit', time: '1 day ago', platform: 'Instagram' },
+                            { celebrity: 'Kim K', outfit: 'Business casual', time: '2 days ago', platform: 'Twitter' },
+                            { celebrity: 'Lady Gaga', outfit: 'Avant-garde look', time: '3 days ago', platform: 'Instagram' }
+                          ].map((like, index) => (
+                            <div key={index} className="flex items-center space-x-3 p-2 border border-gray-200 rounded">
+                              <div className="w-8 h-8 bg-gray-300 rounded"></div>
+                              <div className="flex-1">
+                                <div className="text-sm font-medium text-black">{like.celebrity}</div>
+                                <div className="text-xs text-gray-600">{like.outfit} • {like.time}</div>
+                                <div className="text-xs text-gray-500 capitalize">{like.platform}</div>
+                              </div>
+                              <Heart className="w-4 h-4 text-red-500 fill-current" />
+                            </div>
+                          ))}
+                        </div>
+
+                        <Button variant="outline" className="w-full border-black text-black">
+                          <Clock className="w-4 h-4 mr-2" />
+                          View Full History
+                        </Button>
+                      </CardContent>
+                    </Card>
+
+                    <Card className="border-2 border-black">
+                      <CardHeader>
+                        <CardTitle className="text-black">Preferences & Insights</CardTitle>
+                      </CardHeader>
+                      <CardContent className="space-y-4">
+                        <div className="space-y-3">
+                          <div className="p-3 bg-purple-50 border border-purple-200 rounded">
+                            <h5 className="font-medium text-purple-800 mb-2">Your Favorite Style</h5>
+                            <div className="text-sm text-purple-700">
+                              <div>Red Carpet Glamour (34%)</div>
+                              <div>Street Style Chic (28%)</div>
+                              <div>Minimalist Fashion (19%)</div>
+                            </div>
+                          </div>
+
+                          <div className="p-3 bg-blue-50 border border-blue-200 rounded">
+                            <h5 className="font-medium text-blue-800 mb-2">Most Liked Celebrities</h5>
+                            <div className="text-sm text-blue-700">
+                              <div>1. Zendaya (89 likes)</div>
+                              <div>2. Rihanna (76 likes)</div>
+                              <div>3. Beyoncé (63 likes)</div>
+                            </div>
+                          </div>
+
+                          <div className="p-3 bg-green-50 border border-green-200 rounded">
+                            <h5 className="font-medium text-green-800 mb-2">Peak Activity</h5>
+                            <div className="text-sm text-green-700">
+                              <div>Weekends: 67% more active</div>
+                              <div>Evening: 8-10 PM peak</div>
+                              <div>Fashion weeks: +234% activity</div>
+                            </div>
+                          </div>
+                        </div>
+
+                        <Button className="w-full bg-purple-600 text-white">
+                          <Settings className="w-4 h-4 mr-2" />
+                          Customize Preferences
+                        </Button>
+                      </CardContent>
+                    </Card>
+                  </div>
                 </TabsContent>
               </Tabs>
             </div>
