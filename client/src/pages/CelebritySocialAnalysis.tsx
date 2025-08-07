@@ -90,6 +90,7 @@ export default function CelebritySocialAnalysis() {
   const [shoppingModalPost, setShoppingModalPost] = useState<SocialPost | null>(null);
   const [viewPostModal, setViewPostModal] = useState<SocialPost | null>(null);
   const [saveModalPost, setSaveModalPost] = useState<SocialPost | null>(null);
+  const [wishlistModalPost, setWishlistModalPost] = useState<SocialPost | null>(null);
   const [analysisMode, setAnalysisMode] = useState<"grid" | "detailed">("grid");
   const [isScanning, setIsScanning] = useState(false);
   const [showScanModal, setShowScanModal] = useState(false);
@@ -2859,7 +2860,11 @@ export default function CelebritySocialAnalysis() {
                           </div>
 
                           <div className="grid grid-cols-2 gap-3">
-                            <Button variant="outline" className="border-black text-black">
+                            <Button 
+                              variant="outline" 
+                              className="border-black text-black"
+                              onClick={() => setWishlistModalPost(shoppingModalPost)}
+                            >
                               <Heart className="w-4 h-4 mr-2" />
                               Add to Wishlist
                             </Button>
@@ -3212,6 +3217,739 @@ export default function CelebritySocialAnalysis() {
                           <Plus className="w-4 h-4 mr-2" />
                           Create New Wishlist
                         </Button>
+                      </CardContent>
+                    </Card>
+                  </div>
+                </TabsContent>
+              </Tabs>
+            </div>
+          </div>
+        </div>
+      )}
+
+      {/* Add to Wishlist Modal */}
+      {wishlistModalPost && (
+        <div className="fixed inset-0 bg-black bg-opacity-50 flex items-center justify-center z-50 p-4">
+          <div className="bg-white rounded-lg shadow-xl max-w-6xl w-full max-h-[90vh] overflow-hidden">
+            <div className="flex items-center justify-between p-6 border-b border-gray-200">
+              <div className="flex items-center space-x-4">
+                <Heart className="w-6 h-6 text-red-500" />
+                <div>
+                  <h2 className="text-2xl font-bold text-black">Add to Wishlist</h2>
+                  <p className="text-gray-600">Save items from {wishlistModalPost.celebrityName}'s look</p>
+                </div>
+              </div>
+              <Button 
+                variant="outline" 
+                size="sm" 
+                onClick={() => setWishlistModalPost(null)}
+                className="border-black text-black"
+              >
+                ✕
+              </Button>
+            </div>
+            
+            <div className="h-[70vh] overflow-y-auto">
+              <Tabs defaultValue="save-options" className="w-full">
+                <TabsList className="grid w-full grid-cols-6 bg-gray-100 p-1 m-4">
+                  <TabsTrigger value="save-options" className="text-black data-[state=active]:bg-white data-[state=active]:text-black">
+                    Save Options
+                  </TabsTrigger>
+                  <TabsTrigger value="collections" className="text-black data-[state=active]:bg-white data-[state=active]:text-black">
+                    Collections
+                  </TabsTrigger>
+                  <TabsTrigger value="alerts" className="text-black data-[state=active]:bg-white data-[state=active]:text-black">
+                    Price Alerts
+                  </TabsTrigger>
+                  <TabsTrigger value="preferences" className="text-black data-[state=active]:bg-white data-[state=active]:text-black">
+                    Preferences
+                  </TabsTrigger>
+                  <TabsTrigger value="sharing" className="text-black data-[state=active]:bg-white data-[state=active]:text-black">
+                    Sharing
+                  </TabsTrigger>
+                  <TabsTrigger value="history" className="text-black data-[state=active]:bg-white data-[state=active]:text-black">
+                    Saved History
+                  </TabsTrigger>
+                </TabsList>
+
+                {/* Save Options Tab */}
+                <TabsContent value="save-options" className="p-6 space-y-6">
+                  <div className="grid grid-cols-2 gap-6">
+                    <Card className="border-2 border-black">
+                      <CardHeader>
+                        <CardTitle className="text-black flex items-center">
+                          <ShoppingBag className="w-5 h-5 mr-2" />
+                          Complete Look
+                        </CardTitle>
+                      </CardHeader>
+                      <CardContent className="space-y-4">
+                        <div className="aspect-video bg-gray-100 rounded-lg overflow-hidden">
+                          <img 
+                            src={wishlistModalPost.imageUrl} 
+                            alt={`${wishlistModalPost.celebrityName}'s outfit`}
+                            className="w-full h-full object-cover"
+                          />
+                        </div>
+                        <div className="space-y-3">
+                          <div className="flex items-center justify-between">
+                            <span className="text-black font-medium">Total Look Value</span>
+                            <span className="text-2xl font-bold text-black">${wishlistModalPost.totalOutfitValue.toLocaleString()}</span>
+                          </div>
+                          <div className="grid grid-cols-2 gap-2">
+                            <Button className="bg-black text-white">
+                              <Heart className="w-4 h-4 mr-2" />
+                              Save Complete Look
+                            </Button>
+                            <Button variant="outline" className="border-black text-black">
+                              <Bell className="w-4 h-4 mr-2" />
+                              Price Alert
+                            </Button>
+                          </div>
+                          <div className="text-sm text-gray-600">
+                            <p>{wishlistModalPost.detectedItems.length} items detected in this look</p>
+                            <p>From {wishlistModalPost.celebrityName} on {wishlistModalPost.platform}</p>
+                          </div>
+                        </div>
+                      </CardContent>
+                    </Card>
+
+                    <Card className="border-2 border-black">
+                      <CardHeader>
+                        <CardTitle className="text-black">Individual Items</CardTitle>
+                      </CardHeader>
+                      <CardContent className="space-y-4 max-h-96 overflow-y-auto">
+                        {wishlistModalPost.detectedItems.map((item, index) => (
+                          <div key={item.id} className="flex items-center justify-between p-3 border border-gray-200 rounded">
+                            <div className="flex items-center space-x-3">
+                              <div className="w-12 h-12 bg-gray-100 rounded overflow-hidden">
+                                <img 
+                                  src={`https://images.unsplash.com/photo-${1500000000000 + index}?w=100&h=100&fit=crop`}
+                                  alt={item.productName}
+                                  className="w-full h-full object-cover"
+                                />
+                              </div>
+                              <div>
+                                <p className="font-medium text-black text-sm">{item.brand}</p>
+                                <p className="text-xs text-gray-600">{item.productName}</p>
+                                <p className="text-sm font-bold text-black">${item.price}</p>
+                              </div>
+                            </div>
+                            <div className="flex items-center space-x-2">
+                              <Badge className="bg-blue-100 text-blue-800 text-xs">{item.confidence}%</Badge>
+                              <Button size="sm" variant="outline" className="border-black text-black text-xs">
+                                <Heart className="w-3 h-3 mr-1" />
+                                Save
+                              </Button>
+                            </div>
+                          </div>
+                        ))}
+                      </CardContent>
+                    </Card>
+                  </div>
+                </TabsContent>
+
+                {/* Collections Tab */}
+                <TabsContent value="collections" className="p-6 space-y-6">
+                  <div className="grid grid-cols-2 gap-6">
+                    <Card className="border-2 border-black">
+                      <CardHeader>
+                        <CardTitle className="text-black flex items-center justify-between">
+                          Existing Collections
+                          <Button size="sm" className="bg-black text-white">
+                            <Plus className="w-4 h-4 mr-2" />
+                            New Collection
+                          </Button>
+                        </CardTitle>
+                      </CardHeader>
+                      <CardContent className="space-y-4">
+                        {[
+                          { name: 'Red Carpet Inspiration', items: 47, image: 'red-carpet', updated: '2 days ago' },
+                          { name: 'Casual Street Style', items: 32, image: 'casual', updated: '1 week ago' },
+                          { name: 'Work & Professional', items: 28, image: 'work', updated: '3 days ago' },
+                          { name: 'Evening & Special Events', items: 19, image: 'evening', updated: '5 days ago' },
+                          { name: 'Summer Vacation Looks', items: 15, image: 'summer', updated: '1 week ago' },
+                          { name: 'Designer Investment Pieces', items: 8, image: 'luxury', updated: '4 days ago' }
+                        ].map((collection) => (
+                          <div key={collection.name} className="p-4 border border-gray-200 rounded-lg">
+                            <div className="flex items-center justify-between mb-3">
+                              <h5 className="font-medium text-black">{collection.name}</h5>
+                              <Badge className="bg-gray-100 text-gray-800">{collection.items} items</Badge>
+                            </div>
+                            <div className="flex items-center justify-between">
+                              <span className="text-sm text-gray-600">Updated {collection.updated}</span>
+                              <Button size="sm" variant="outline" className="border-black text-black">
+                                Add to Collection
+                              </Button>
+                            </div>
+                          </div>
+                        ))}
+                      </CardContent>
+                    </Card>
+
+                    <Card className="border-2 border-black">
+                      <CardHeader>
+                        <CardTitle className="text-black">Create New Collection</CardTitle>
+                      </CardHeader>
+                      <CardContent className="space-y-4">
+                        <div className="space-y-3">
+                          <div>
+                            <label className="block text-sm font-medium text-black mb-2">Collection Name</label>
+                            <input 
+                              type="text" 
+                              placeholder="Enter collection name..."
+                              className="w-full p-3 border border-gray-300 rounded-lg text-black"
+                            />
+                          </div>
+                          <div>
+                            <label className="block text-sm font-medium text-black mb-2">Description</label>
+                            <textarea 
+                              placeholder="Describe your collection..."
+                              rows={3}
+                              className="w-full p-3 border border-gray-300 rounded-lg text-black"
+                            />
+                          </div>
+                          <div>
+                            <label className="block text-sm font-medium text-black mb-2">Privacy Settings</label>
+                            <div className="space-y-2">
+                              <div className="flex items-center space-x-2">
+                                <input type="radio" name="privacy" id="private" className="text-black" />
+                                <label htmlFor="private" className="text-sm text-black">Private - Only visible to you</label>
+                              </div>
+                              <div className="flex items-center space-x-2">
+                                <input type="radio" name="privacy" id="public" className="text-black" />
+                                <label htmlFor="public" className="text-sm text-black">Public - Visible to everyone</label>
+                              </div>
+                              <div className="flex items-center space-x-2">
+                                <input type="radio" name="privacy" id="friends" className="text-black" />
+                                <label htmlFor="friends" className="text-sm text-black">Friends Only - Visible to followers</label>
+                              </div>
+                            </div>
+                          </div>
+                          <div className="grid grid-cols-2 gap-3 pt-4">
+                            <Button className="bg-black text-white">
+                              Create Collection
+                            </Button>
+                            <Button variant="outline" className="border-black text-black">
+                              Save & Add Items
+                            </Button>
+                          </div>
+                        </div>
+                      </CardContent>
+                    </Card>
+                  </div>
+                </TabsContent>
+
+                {/* Price Alerts Tab */}
+                <TabsContent value="alerts" className="p-6 space-y-6">
+                  <div className="grid grid-cols-2 gap-6">
+                    <Card className="border-2 border-black">
+                      <CardHeader>
+                        <CardTitle className="text-black flex items-center">
+                          <Bell className="w-5 h-5 mr-2" />
+                          Set Price Alerts
+                        </CardTitle>
+                      </CardHeader>
+                      <CardContent className="space-y-4">
+                        <div className="space-y-4">
+                          <div className="p-4 bg-blue-50 border border-blue-200 rounded-lg">
+                            <h5 className="font-medium text-blue-800 mb-2">Smart Alert Recommendations</h5>
+                            <div className="space-y-3">
+                              <div className="flex items-center justify-between">
+                                <span className="text-sm text-blue-700">Complete Look Alert</span>
+                                <Badge className="bg-blue-100 text-blue-800">15% off</Badge>
+                              </div>
+                              <div className="flex items-center justify-between">
+                                <span className="text-sm text-blue-700">Individual Items</span>
+                                <Badge className="bg-blue-100 text-blue-800">20% off</Badge>
+                              </div>
+                              <div className="flex items-center justify-between">
+                                <span className="text-sm text-blue-700">Seasonal Sale Alert</span>
+                                <Badge className="bg-blue-100 text-blue-800">30% off</Badge>
+                              </div>
+                            </div>
+                          </div>
+
+                          <div className="space-y-3">
+                            <h5 className="font-medium text-black">Custom Alert Settings</h5>
+                            <div className="space-y-2">
+                              <div>
+                                <label className="block text-sm text-black mb-1">Price Drop Percentage</label>
+                                <select className="w-full p-2 border border-gray-300 rounded text-black">
+                                  <option>10% or more</option>
+                                  <option>15% or more</option>
+                                  <option>20% or more</option>
+                                  <option>25% or more</option>
+                                  <option>30% or more</option>
+                                </select>
+                              </div>
+                              <div>
+                                <label className="block text-sm text-black mb-1">Target Price Range</label>
+                                <div className="grid grid-cols-2 gap-2">
+                                  <input type="number" placeholder="Min $" className="p-2 border border-gray-300 rounded text-black" />
+                                  <input type="number" placeholder="Max $" className="p-2 border border-gray-300 rounded text-black" />
+                                </div>
+                              </div>
+                              <div>
+                                <label className="block text-sm text-black mb-1">Alert Frequency</label>
+                                <select className="w-full p-2 border border-gray-300 rounded text-black">
+                                  <option>Immediate</option>
+                                  <option>Daily digest</option>
+                                  <option>Weekly summary</option>
+                                  <option>When major sales start</option>
+                                </select>
+                              </div>
+                            </div>
+                          </div>
+                        </div>
+                      </CardContent>
+                    </Card>
+
+                    <Card className="border-2 border-black">
+                      <CardHeader>
+                        <CardTitle className="text-black">Active Price Alerts</CardTitle>
+                      </CardHeader>
+                      <CardContent className="space-y-4">
+                        <div className="space-y-3">
+                          {wishlistModalPost.detectedItems.slice(0, 4).map((item, index) => (
+                            <div key={item.id} className="p-3 border border-gray-200 rounded">
+                              <div className="flex items-center justify-between mb-2">
+                                <h6 className="font-medium text-black text-sm">{item.brand} {item.productName}</h6>
+                                <Badge className="bg-green-100 text-green-800">Active</Badge>
+                              </div>
+                              <div className="flex items-center justify-between text-sm">
+                                <span className="text-gray-600">Current: ${item.price}</span>
+                                <span className="text-green-600 font-medium">Alert at: ${Math.round(item.price * 0.8)}</span>
+                              </div>
+                              <div className="flex items-center justify-between mt-2">
+                                <span className="text-xs text-gray-500">Created 2 days ago</span>
+                                <Button size="sm" variant="outline" className="border-black text-black text-xs">
+                                  Edit Alert
+                                </Button>
+                              </div>
+                            </div>
+                          ))}
+                        </div>
+
+                        <div className="pt-4 border-t border-gray-200">
+                          <div className="grid grid-cols-2 gap-3">
+                            <Button className="bg-black text-white">
+                              <Bell className="w-4 h-4 mr-2" />
+                              Create Alerts
+                            </Button>
+                            <Button variant="outline" className="border-black text-black">
+                              <Settings className="w-4 h-4 mr-2" />
+                              Manage All
+                            </Button>
+                          </div>
+                        </div>
+                      </CardContent>
+                    </Card>
+                  </div>
+                </TabsContent>
+
+                {/* Preferences Tab */}
+                <TabsContent value="preferences" className="p-6 space-y-6">
+                  <div className="grid grid-cols-2 gap-6">
+                    <Card className="border-2 border-black">
+                      <CardHeader>
+                        <CardTitle className="text-black">Wishlist Preferences</CardTitle>
+                      </CardHeader>
+                      <CardContent className="space-y-4">
+                        <div className="space-y-4">
+                          <div>
+                            <h5 className="font-medium text-black mb-3">Auto-Save Settings</h5>
+                            <div className="space-y-2">
+                              <div className="flex items-center justify-between">
+                                <span className="text-sm text-black">Auto-save similar looks</span>
+                                <div className="w-12 h-6 bg-green-600 rounded-full p-1">
+                                  <div className="w-4 h-4 bg-white rounded-full ml-auto"></div>
+                                </div>
+                              </div>
+                              <div className="flex items-center justify-between">
+                                <span className="text-sm text-black">Save items from followed celebrities</span>
+                                <div className="w-12 h-6 bg-green-600 rounded-full p-1">
+                                  <div className="w-4 h-4 bg-white rounded-full ml-auto"></div>
+                                </div>
+                              </div>
+                              <div className="flex items-center justify-between">
+                                <span className="text-sm text-black">Auto price drop alerts</span>
+                                <div className="w-12 h-6 bg-gray-300 rounded-full p-1">
+                                  <div className="w-4 h-4 bg-white rounded-full"></div>
+                                </div>
+                              </div>
+                            </div>
+                          </div>
+
+                          <div>
+                            <h5 className="font-medium text-black mb-3">Notification Settings</h5>
+                            <div className="space-y-2">
+                              <div className="flex items-center space-x-2">
+                                <input type="checkbox" id="email-alerts" className="text-black" />
+                                <label htmlFor="email-alerts" className="text-sm text-black">Email price alerts</label>
+                              </div>
+                              <div className="flex items-center space-x-2">
+                                <input type="checkbox" id="push-notifications" className="text-black" />
+                                <label htmlFor="push-notifications" className="text-sm text-black">Push notifications</label>
+                              </div>
+                              <div className="flex items-center space-x-2">
+                                <input type="checkbox" id="weekly-digest" className="text-black" />
+                                <label htmlFor="weekly-digest" className="text-sm text-black">Weekly wishlist digest</label>
+                              </div>
+                              <div className="flex items-center space-x-2">
+                                <input type="checkbox" id="restock-alerts" className="text-black" />
+                                <label htmlFor="restock-alerts" className="text-sm text-black">Restock notifications</label>
+                              </div>
+                            </div>
+                          </div>
+
+                          <div>
+                            <h5 className="font-medium text-black mb-3">Size Preferences</h5>
+                            <div className="grid grid-cols-3 gap-2">
+                              <div>
+                                <label className="block text-xs text-black mb-1">Tops</label>
+                                <select className="w-full p-1 text-xs border border-gray-300 rounded text-black">
+                                  <option>XS</option>
+                                  <option>S</option>
+                                  <option>M</option>
+                                  <option>L</option>
+                                  <option>XL</option>
+                                </select>
+                              </div>
+                              <div>
+                                <label className="block text-xs text-black mb-1">Bottoms</label>
+                                <select className="w-full p-1 text-xs border border-gray-300 rounded text-black">
+                                  <option>24</option>
+                                  <option>26</option>
+                                  <option>28</option>
+                                  <option>30</option>
+                                  <option>32</option>
+                                </select>
+                              </div>
+                              <div>
+                                <label className="block text-xs text-black mb-1">Shoes</label>
+                                <select className="w-full p-1 text-xs border border-gray-300 rounded text-black">
+                                  <option>6</option>
+                                  <option>7</option>
+                                  <option>8</option>
+                                  <option>9</option>
+                                  <option>10</option>
+                                </select>
+                              </div>
+                            </div>
+                          </div>
+                        </div>
+                      </CardContent>
+                    </Card>
+
+                    <Card className="border-2 border-black">
+                      <CardHeader>
+                        <CardTitle className="text-black">Budget & Filters</CardTitle>
+                      </CardHeader>
+                      <CardContent className="space-y-4">
+                        <div className="space-y-4">
+                          <div>
+                            <h5 className="font-medium text-black mb-3">Budget Range</h5>
+                            <div className="space-y-3">
+                              <div className="flex items-center justify-between">
+                                <span className="text-sm text-black">Monthly Budget</span>
+                                <span className="text-lg font-bold text-black">$2,500</span>
+                              </div>
+                              <input 
+                                type="range" 
+                                min="100" 
+                                max="10000" 
+                                defaultValue="2500"
+                                className="w-full"
+                              />
+                              <div className="flex justify-between text-xs text-gray-600">
+                                <span>$100</span>
+                                <span>$10,000+</span>
+                              </div>
+                            </div>
+                          </div>
+
+                          <div>
+                            <h5 className="font-medium text-black mb-3">Price Range Preferences</h5>
+                            <div className="space-y-2">
+                              <div className="flex items-center space-x-2">
+                                <input type="checkbox" id="budget-friendly" className="text-black" />
+                                <label htmlFor="budget-friendly" className="text-sm text-black">Budget-Friendly (Under $100)</label>
+                              </div>
+                              <div className="flex items-center space-x-2">
+                                <input type="checkbox" id="mid-range" className="text-black" />
+                                <label htmlFor="mid-range" className="text-sm text-black">Mid-Range ($100-$500)</label>
+                              </div>
+                              <div className="flex items-center space-x-2">
+                                <input type="checkbox" id="luxury" className="text-black" />
+                                <label htmlFor="luxury" className="text-sm text-black">Luxury ($500+)</label>
+                              </div>
+                              <div className="flex items-center space-x-2">
+                                <input type="checkbox" id="designer" className="text-black" />
+                                <label htmlFor="designer" className="text-sm text-black">Designer ($1,000+)</label>
+                              </div>
+                            </div>
+                          </div>
+
+                          <div>
+                            <h5 className="font-medium text-black mb-3">Preferred Brands</h5>
+                            <div className="space-y-2">
+                              {['Zara', 'H&M', 'Chanel', 'Gucci', 'Saint Laurent', 'Reformation'].map((brand) => (
+                                <div key={brand} className="flex items-center space-x-2">
+                                  <input type="checkbox" id={brand} className="text-black" />
+                                  <label htmlFor={brand} className="text-sm text-black">{brand}</label>
+                                </div>
+                              ))}
+                            </div>
+                          </div>
+                        </div>
+                      </CardContent>
+                    </Card>
+                  </div>
+                </TabsContent>
+
+                {/* Sharing Tab */}
+                <TabsContent value="sharing" className="p-6 space-y-6">
+                  <div className="grid grid-cols-2 gap-6">
+                    <Card className="border-2 border-black">
+                      <CardHeader>
+                        <CardTitle className="text-black flex items-center">
+                          <Share2 className="w-5 h-5 mr-2" />
+                          Share Wishlist
+                        </CardTitle>
+                      </CardHeader>
+                      <CardContent className="space-y-4">
+                        <div className="space-y-4">
+                          <div className="p-4 bg-gray-50 border border-gray-200 rounded-lg">
+                            <h5 className="font-medium text-black mb-2">Share This Look</h5>
+                            <p className="text-sm text-gray-600 mb-3">Let your friends see {wishlistModalPost.celebrityName}'s complete outfit</p>
+                            <div className="grid grid-cols-2 gap-3">
+                              <Button size="sm" className="bg-blue-600 text-white">
+                                <SiFacebook className="w-4 h-4 mr-2" />
+                                Facebook
+                              </Button>
+                              <Button size="sm" className="bg-black text-white">
+                                <SiX className="w-4 h-4 mr-2" />
+                                X (Twitter)
+                              </Button>
+                              <Button size="sm" className="bg-pink-600 text-white">
+                                <SiInstagram className="w-4 h-4 mr-2" />
+                                Instagram
+                              </Button>
+                              <Button size="sm" className="bg-red-600 text-white">
+                                <SiPinterest className="w-4 h-4 mr-2" />
+                                Pinterest
+                              </Button>
+                            </div>
+                          </div>
+
+                          <div className="space-y-3">
+                            <h5 className="font-medium text-black">Share Link</h5>
+                            <div className="flex space-x-2">
+                              <input 
+                                type="text" 
+                                value={`https://fashionsense.com/look/${wishlistModalPost.id}`}
+                                readOnly
+                                className="flex-1 p-2 border border-gray-300 rounded text-black bg-gray-50"
+                              />
+                              <Button size="sm" variant="outline" className="border-black text-black">
+                                <Copy className="w-4 h-4" />
+                              </Button>
+                            </div>
+                          </div>
+
+                          <div className="space-y-3">
+                            <h5 className="font-medium text-black">Email to Friends</h5>
+                            <input 
+                              type="email" 
+                              placeholder="Enter email addresses..."
+                              className="w-full p-2 border border-gray-300 rounded text-black"
+                            />
+                            <textarea 
+                              placeholder="Add a personal message..."
+                              rows={2}
+                              className="w-full p-2 border border-gray-300 rounded text-black"
+                            />
+                            <Button className="bg-black text-white">
+                              <Send className="w-4 h-4 mr-2" />
+                              Send Email
+                            </Button>
+                          </div>
+                        </div>
+                      </CardContent>
+                    </Card>
+
+                    <Card className="border-2 border-black">
+                      <CardHeader>
+                        <CardTitle className="text-black">Social Features</CardTitle>
+                      </CardHeader>
+                      <CardContent className="space-y-4">
+                        <div className="space-y-4">
+                          <div className="p-4 bg-purple-50 border border-purple-200 rounded-lg">
+                            <h5 className="font-medium text-purple-800 mb-2">Create Style Board</h5>
+                            <p className="text-sm text-purple-700 mb-3">Turn this look into a shareable style board for your followers</p>
+                            <Button size="sm" className="bg-purple-600 text-white">
+                              <PlusCircle className="w-4 h-4 mr-2" />
+                              Create Board
+                            </Button>
+                          </div>
+
+                          <div className="space-y-3">
+                            <h5 className="font-medium text-black">Privacy Settings</h5>
+                            <div className="space-y-2">
+                              <div className="flex items-center space-x-2">
+                                <input type="radio" name="privacy" id="public-wishlist" className="text-black" />
+                                <label htmlFor="public-wishlist" className="text-sm text-black">Public - Anyone can see</label>
+                              </div>
+                              <div className="flex items-center space-x-2">
+                                <input type="radio" name="privacy" id="followers-only" className="text-black" />
+                                <label htmlFor="followers-only" className="text-sm text-black">Followers Only</label>
+                              </div>
+                              <div className="flex items-center space-x-2">
+                                <input type="radio" name="privacy" id="private-wishlist" className="text-black" />
+                                <label htmlFor="private-wishlist" className="text-sm text-black">Private - Only me</label>
+                              </div>
+                            </div>
+                          </div>
+
+                          <div className="space-y-3">
+                            <h5 className="font-medium text-black">Collaboration</h5>
+                            <div className="space-y-2">
+                              <div className="flex items-center space-x-2">
+                                <input type="checkbox" id="allow-comments" className="text-black" />
+                                <label htmlFor="allow-comments" className="text-sm text-black">Allow comments</label>
+                              </div>
+                              <div className="flex items-center space-x-2">
+                                <input type="checkbox" id="allow-suggestions" className="text-black" />
+                                <label htmlFor="allow-suggestions" className="text-sm text-black">Allow item suggestions</label>
+                              </div>
+                              <div className="flex items-center space-x-2">
+                                <input type="checkbox" id="show-prices" className="text-black" />
+                                <label htmlFor="show-prices" className="text-sm text-black">Show prices publicly</label>
+                              </div>
+                            </div>
+                          </div>
+
+                          <div className="pt-4 border-t border-gray-200">
+                            <Button className="w-full bg-black text-white">
+                              <Share2 className="w-4 h-4 mr-2" />
+                              Save & Share Settings
+                            </Button>
+                          </div>
+                        </div>
+                      </CardContent>
+                    </Card>
+                  </div>
+                </TabsContent>
+
+                {/* Saved History Tab */}
+                <TabsContent value="history" className="p-6 space-y-6">
+                  <div className="grid grid-cols-2 gap-6">
+                    <Card className="border-2 border-black">
+                      <CardHeader>
+                        <CardTitle className="text-black flex items-center justify-between">
+                          Recently Saved
+                          <Badge className="bg-blue-100 text-blue-800">24 items</Badge>
+                        </CardTitle>
+                      </CardHeader>
+                      <CardContent className="space-y-4 max-h-96 overflow-y-auto">
+                        {[
+                          { celebrity: 'Zendaya', look: 'Met Gala 2024', items: 6, saved: '2 hours ago', value: 8200 },
+                          { celebrity: 'Margot Robbie', look: 'Barbie Premiere', items: 4, saved: '1 day ago', value: 3450 },
+                          { celebrity: 'Emma Stone', look: 'Awards Night', items: 5, saved: '3 days ago', value: 5670 },
+                          { celebrity: 'Taylor Swift', look: 'Street Style NYC', items: 3, saved: '1 week ago', value: 2100 },
+                          { celebrity: 'Anya Taylor-Joy', look: 'Fashion Week', items: 7, saved: '2 weeks ago', value: 9800 }
+                        ].map((history, index) => (
+                          <div key={index} className="p-4 border border-gray-200 rounded-lg">
+                            <div className="flex items-center justify-between mb-2">
+                              <h6 className="font-medium text-black">{history.celebrity}</h6>
+                              <Badge className="bg-gray-100 text-gray-800">{history.items} items</Badge>
+                            </div>
+                            <p className="text-sm text-gray-600 mb-2">{history.look}</p>
+                            <div className="flex items-center justify-between">
+                              <div>
+                                <span className="text-sm font-bold text-black">${history.value.toLocaleString()}</span>
+                                <span className="text-xs text-gray-500 ml-2">total value</span>
+                              </div>
+                              <span className="text-xs text-gray-500">{history.saved}</span>
+                            </div>
+                            <div className="grid grid-cols-2 gap-2 mt-3">
+                              <Button size="sm" variant="outline" className="border-black text-black text-xs">
+                                <Eye className="w-3 h-3 mr-1" />
+                                View Look
+                              </Button>
+                              <Button size="sm" variant="outline" className="border-black text-black text-xs">
+                                <Heart className="w-3 h-3 mr-1" />
+                                Re-save
+                              </Button>
+                            </div>
+                          </div>
+                        ))}
+                      </CardContent>
+                    </Card>
+
+                    <Card className="border-2 border-black">
+                      <CardHeader>
+                        <CardTitle className="text-black">Wishlist Analytics</CardTitle>
+                      </CardHeader>
+                      <CardContent className="space-y-4">
+                        <div className="space-y-4">
+                          <div className="p-4 bg-green-50 border border-green-200 rounded-lg">
+                            <h5 className="font-medium text-green-800 mb-2">Savings Achieved</h5>
+                            <div className="flex items-center justify-between">
+                              <span className="text-2xl font-bold text-green-600">$1,247</span>
+                              <Badge className="bg-green-100 text-green-800">23% saved</Badge>
+                            </div>
+                            <p className="text-sm text-green-700 mt-1">From price drops & sales alerts</p>
+                          </div>
+
+                          <div className="grid grid-cols-2 gap-4">
+                            <div className="text-center p-3 border border-gray-200 rounded">
+                              <span className="text-2xl font-bold text-black">127</span>
+                              <p className="text-sm text-gray-600">Total Items Saved</p>
+                            </div>
+                            <div className="text-center p-3 border border-gray-200 rounded">
+                              <span className="text-2xl font-bold text-black">18</span>
+                              <p className="text-sm text-gray-600">Items Purchased</p>
+                            </div>
+                          </div>
+
+                          <div>
+                            <h6 className="font-medium text-black mb-2">Most Saved Categories</h6>
+                            <div className="space-y-2">
+                              {[
+                                { category: 'Dresses', count: 34, percentage: 68 },
+                                { category: 'Shoes', count: 28, percentage: 56 },
+                                { category: 'Bags', count: 22, percentage: 44 },
+                                { category: 'Jewelry', count: 18, percentage: 36 }
+                              ].map((cat) => (
+                                <div key={cat.category} className="flex items-center justify-between">
+                                  <span className="text-sm text-black">{cat.category}</span>
+                                  <div className="flex items-center space-x-2">
+                                    <div className="w-16 h-2 bg-gray-200 rounded">
+                                      <div 
+                                        className="h-full bg-black rounded" 
+                                        style={{ width: `${cat.percentage}%` }}
+                                      ></div>
+                                    </div>
+                                    <span className="text-xs text-gray-600">{cat.count}</span>
+                                  </div>
+                                </div>
+                              ))}
+                            </div>
+                          </div>
+
+                          <div>
+                            <h6 className="font-medium text-black mb-2">Celebrity Inspiration</h6>
+                            <div className="space-y-2">
+                              {['Zendaya', 'Emma Stone', 'Margot Robbie', 'Anya Taylor-Joy'].map((celeb, index) => (
+                                <div key={celeb} className="flex items-center justify-between">
+                                  <span className="text-sm text-black">{celeb}</span>
+                                  <Badge className="bg-gray-100 text-gray-800 text-xs">{[12, 8, 6, 4][index]} looks</Badge>
+                                </div>
+                              ))}
+                            </div>
+                          </div>
+                        </div>
                       </CardContent>
                     </Card>
                   </div>
