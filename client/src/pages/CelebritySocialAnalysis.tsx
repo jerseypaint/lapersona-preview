@@ -218,7 +218,54 @@ export default function CelebritySocialAnalysis() {
     return celebrityImages[celebrityName] || `https://images.unsplash.com/photo-1494790108377-be9c29b29330?w=400&h=600&fit=crop`;
   };
 
-  // Transform celebrity outfit data to social posts
+  // Create priority celebrity posts for first three positions
+  const priorityCelebrities = ['Zendaya', 'Beyoncé', 'Rihanna'];
+  const priorityPosts: SocialPost[] = priorityCelebrities.map((celebrityName, index) => ({
+    id: `priority-post-${index}`,
+    celebrityName,
+    platform: ['instagram', 'tiktok', 'twitter', 'youtube'][Math.floor(Math.random() * 4)] as any,
+    postUrl: `https://instagram.com/p/${Math.random().toString(36)}`,
+    imageUrl: getCelebrityImage(celebrityName),
+    caption: `Loving this new look! Amazing style moment from ${celebrityName} ✨`,
+    timestamp: new Date(Date.now() - Math.random() * 2 * 24 * 60 * 60 * 1000),
+    engagement: {
+      likes: Math.floor(Math.random() * 500000 + 100000),
+      comments: Math.floor(Math.random() * 10000 + 1000),
+      shares: Math.floor(Math.random() * 5000 + 500),
+      views: Math.floor(Math.random() * 1000000 + 200000)
+    },
+    detectedItems: [
+      {
+        id: `priority-item-${index}-1`,
+        type: 'clothing' as any,
+        category: 'Designer',
+        brand: ['Versace', 'Balenciaga', 'Fenty'][index],
+        productName: ['Silk Evening Dress', 'Oversized Blazer', 'Statement Coat'][index],
+        price: [2500, 1800, 3200][index],
+        confidence: 95,
+        buyLink: '#',
+        coordinates: { x: 150, y: 200, width: 100, height: 150 }
+      },
+      {
+        id: `priority-item-${index}-2`,
+        type: 'accessory' as any,
+        category: 'Luxury',
+        brand: ['Cartier', 'Saint Laurent', 'Hermès'][index],
+        productName: ['Diamond Necklace', 'Leather Bag', 'Silk Scarf'][index],
+        price: [8500, 2200, 650][index],
+        confidence: 92,
+        buyLink: '#',
+        coordinates: { x: 200, y: 100, width: 80, height: 80 }
+      }
+    ],
+    totalOutfitValue: [11000, 4000, 3850][index],
+    creatorEarnings: Math.floor([11000, 4000, 3850][index] * 0.16),
+    brandPartnerships: [
+      { brand: ['Versace', 'Balenciaga', 'Fenty'][index], commissionRate: 16, isSponsored: true }
+    ]
+  }));
+
+  // Transform remaining celebrity outfit data to social posts
   const transformedPosts: SocialPost[] = socialPosts.map((outfit: any, index) => ({
     id: `post-${index}`,
     celebrityName: outfit.celebrityName,
@@ -250,7 +297,10 @@ export default function CelebritySocialAnalysis() {
     ]
   }));
 
-  const celebrities = Array.from(new Set(transformedPosts.map(post => post.celebrityName)));
+  // Combine priority posts with transformed posts, ensuring priority posts come first
+  const allPosts = [...priorityPosts, ...transformedPosts.filter(post => !priorityCelebrities.includes(post.celebrityName))];
+
+  const celebrities = Array.from(new Set(allPosts.map(post => post.celebrityName)));
   const platforms = [
     { id: 'all', name: 'All Platforms', icon: Globe },
     { id: 'instagram', name: 'Instagram', icon: SiInstagram },
@@ -259,7 +309,7 @@ export default function CelebritySocialAnalysis() {
     { id: 'youtube', name: 'YouTube', icon: SiYoutube }
   ];
 
-  const filteredPosts = transformedPosts.filter(post => {
+  const filteredPosts = allPosts.filter(post => {
     const platformMatch = selectedPlatform === 'all' || post.platform === selectedPlatform;
     const celebrityMatch = selectedCelebrity === 'all' || post.celebrityName === selectedCelebrity;
     const searchMatch = searchQuery === '' || 
