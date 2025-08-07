@@ -106,6 +106,7 @@ export default function CelebritySocialAnalysis() {
   const [blockModal, setBlockModal] = useState<SocialPost | null>(null);
   const [copyLinkModal, setCopyLinkModal] = useState<SocialPost | null>(null);
   const [previewModal, setPreviewModal] = useState<SocialPost | null>(null);
+  const [copyCodeModal, setCopyCodeModal] = useState<SocialPost | null>(null);
   const [analysisMode, setAnalysisMode] = useState<"grid" | "detailed">("grid");
   const [isScanning, setIsScanning] = useState(false);
   const [showScanModal, setShowScanModal] = useState(false);
@@ -2017,7 +2018,12 @@ export default function CelebritySocialAnalysis() {
                             >
                               Preview
                             </Button>
-                            <Button size="sm" variant="outline" className="border-black text-black">
+                            <Button 
+                              size="sm" 
+                              variant="outline" 
+                              className="border-black text-black"
+                              onClick={() => setCopyCodeModal(viewPostModal)}
+                            >
                               <Copy className="w-4 h-4 mr-1" />
                               Copy Code
                             </Button>
@@ -13279,6 +13285,946 @@ export default function CelebritySocialAnalysis() {
                         <Button variant="outline" className="border-black text-black">
                           <Bell className="w-4 h-4 mr-2" />
                           Set Performance Alerts
+                        </Button>
+                      </div>
+                    </CardContent>
+                  </Card>
+                </TabsContent>
+              </Tabs>
+            </div>
+          </div>
+        </div>
+      )}
+
+      {/* Copy Code Modal */}
+      {copyCodeModal && (
+        <div className="fixed inset-0 bg-black bg-opacity-50 flex items-center justify-center z-50 p-4">
+          <div className="bg-white rounded-lg shadow-xl max-w-7xl w-full max-h-[90vh] overflow-hidden">
+            <div className="flex items-center justify-between p-6 border-b border-gray-200">
+              <div className="flex items-center space-x-4">
+                <Code className="w-6 h-6 text-purple-500" />
+                <div>
+                  <h2 className="text-2xl font-bold text-black">Copy Embed Code for {copyCodeModal.celebrityName}'s Post</h2>
+                  <p className="text-gray-600">
+                    Generate customizable embed codes, API snippets, and integration solutions for multiple platforms
+                  </p>
+                </div>
+              </div>
+              <Button 
+                variant="outline" 
+                size="sm" 
+                onClick={() => setCopyCodeModal(null)}
+                className="border-black text-black"
+              >
+                ✕
+              </Button>
+            </div>
+            
+            <div className="h-[75vh] overflow-y-auto">
+              <Tabs defaultValue="embed-codes" className="w-full">
+                <TabsList className="grid w-full grid-cols-6 bg-gray-100 p-1 m-4">
+                  <TabsTrigger value="embed-codes" className="text-black data-[state=active]:bg-white data-[state=active]:text-black">
+                    Embed Codes
+                  </TabsTrigger>
+                  <TabsTrigger value="api-snippets" className="text-black data-[state=active]:bg-white data-[state=active]:text-black">
+                    API Snippets
+                  </TabsTrigger>
+                  <TabsTrigger value="widgets" className="text-black data-[state=active]:bg-white data-[state=active]:text-black">
+                    Custom Widgets
+                  </TabsTrigger>
+                  <TabsTrigger value="integrations" className="text-black data-[state=active]:bg-white data-[state=active]:text-black">
+                    Integrations
+                  </TabsTrigger>
+                  <TabsTrigger value="code-generator" className="text-black data-[state=active]:bg-white data-[state=active]:text-black">
+                    Code Generator
+                  </TabsTrigger>
+                  <TabsTrigger value="developer-tools" className="text-black data-[state=active]:bg-white data-[state=active]:text-black">
+                    Developer Tools
+                  </TabsTrigger>
+                </TabsList>
+
+                {/* Embed Codes Tab */}
+                <TabsContent value="embed-codes" className="p-6 space-y-6">
+                  <div className="grid grid-cols-2 gap-6">
+                    <Card className="border-2 border-black">
+                      <CardHeader>
+                        <CardTitle className="text-black">Basic Embed Codes</CardTitle>
+                      </CardHeader>
+                      <CardContent className="space-y-4">
+                        <div>
+                          <label className="block text-sm font-medium text-black mb-2">HTML iFrame</label>
+                          <div className="relative">
+                            <textarea 
+                              readOnly
+                              value={`<iframe src="https://fashionsense.com/embed/${copyCodeModal.id}" width="400" height="600" frameborder="0" scrolling="no"></iframe>`}
+                              className="w-full p-3 border border-gray-300 rounded text-xs font-mono h-20 resize-none bg-gray-50"
+                            />
+                            <Button 
+                              size="sm" 
+                              className="absolute top-2 right-2 bg-green-600 text-white"
+                              onClick={() => navigator.clipboard.writeText(`<iframe src="https://fashionsense.com/embed/${copyCodeModal.id}" width="400" height="600" frameborder="0" scrolling="no"></iframe>`)}
+                            >
+                              <Copy className="w-3 h-3" />
+                            </Button>
+                          </div>
+                        </div>
+
+                        <div>
+                          <label className="block text-sm font-medium text-black mb-2">WordPress Shortcode</label>
+                          <div className="relative">
+                            <textarea 
+                              readOnly
+                              value={`[fashionsense_post id="${copyCodeModal.id}" width="400" height="600"]`}
+                              className="w-full p-3 border border-gray-300 rounded text-xs font-mono h-16 resize-none bg-gray-50"
+                            />
+                            <Button 
+                              size="sm" 
+                              className="absolute top-2 right-2 bg-green-600 text-white"
+                              onClick={() => navigator.clipboard.writeText(`[fashionsense_post id="${copyCodeModal.id}" width="400" height="600"]`)}
+                            >
+                              <Copy className="w-3 h-3" />
+                            </Button>
+                          </div>
+                        </div>
+
+                        <div>
+                          <label className="block text-sm font-medium text-black mb-2">React Component</label>
+                          <div className="relative">
+                            <textarea 
+                              readOnly
+                              value={`<FashionSenseEmbed 
+  postId="${copyCodeModal.id}" 
+  width={400} 
+  height={600}
+  showEngagement={true}
+  theme="light"
+/>`}
+                              className="w-full p-3 border border-gray-300 rounded text-xs font-mono h-24 resize-none bg-gray-50"
+                            />
+                            <Button 
+                              size="sm" 
+                              className="absolute top-2 right-2 bg-green-600 text-white"
+                              onClick={() => navigator.clipboard.writeText(`<FashionSenseEmbed postId="${copyCodeModal.id}" width={400} height={600} showEngagement={true} theme="light" />`)}
+                            >
+                              <Copy className="w-3 h-3" />
+                            </Button>
+                          </div>
+                        </div>
+
+                        <div>
+                          <label className="block text-sm font-medium text-black mb-2">JavaScript SDK</label>
+                          <div className="relative">
+                            <textarea 
+                              readOnly
+                              value={`FashionSense.embed('${copyCodeModal.id}', {
+  container: '#fashion-post',
+  width: 400,
+  height: 600,
+  responsive: true
+});`}
+                              className="w-full p-3 border border-gray-300 rounded text-xs font-mono h-24 resize-none bg-gray-50"
+                            />
+                            <Button 
+                              size="sm" 
+                              className="absolute top-2 right-2 bg-green-600 text-white"
+                              onClick={() => navigator.clipboard.writeText(`FashionSense.embed('${copyCodeModal.id}', { container: '#fashion-post', width: 400, height: 600, responsive: true });`)}
+                            >
+                              <Copy className="w-3 h-3" />
+                            </Button>
+                          </div>
+                        </div>
+                      </CardContent>
+                    </Card>
+
+                    <Card className="border-2 border-black">
+                      <CardHeader>
+                        <CardTitle className="text-black">Embed Customization</CardTitle>
+                      </CardHeader>
+                      <CardContent className="space-y-4">
+                        <div className="grid grid-cols-2 gap-3">
+                          <div>
+                            <label className="block text-sm font-medium text-black mb-1">Width</label>
+                            <select className="w-full p-2 border border-gray-300 rounded text-sm">
+                              <option>300px</option>
+                              <option>400px</option>
+                              <option>500px</option>
+                              <option>100%</option>
+                            </select>
+                          </div>
+                          <div>
+                            <label className="block text-sm font-medium text-black mb-1">Height</label>
+                            <select className="w-full p-2 border border-gray-300 rounded text-sm">
+                              <option>400px</option>
+                              <option>500px</option>
+                              <option>600px</option>
+                              <option>Auto</option>
+                            </select>
+                          </div>
+                        </div>
+
+                        <div>
+                          <label className="block text-sm font-medium text-black mb-2">Display Options</label>
+                          <div className="space-y-2">
+                            {[
+                              'Show engagement metrics',
+                              'Show celebrity name',
+                              'Show timestamp',
+                              'Show shopping links',
+                              'Enable responsive design',
+                              'Dark mode compatible'
+                            ].map((option) => (
+                              <label key={option} className="flex items-center space-x-2 text-sm">
+                                <input type="checkbox" defaultChecked className="rounded" />
+                                <span className="text-gray-700">{option}</span>
+                              </label>
+                            ))}
+                          </div>
+                        </div>
+
+                        <div>
+                          <label className="block text-sm font-medium text-black mb-2">Theme</label>
+                          <div className="grid grid-cols-2 gap-2">
+                            <Button size="sm" className="bg-white text-black border border-black">Light</Button>
+                            <Button size="sm" variant="outline" className="border-black text-black">Dark</Button>
+                            <Button size="sm" variant="outline" className="border-black text-black">Auto</Button>
+                            <Button size="sm" variant="outline" className="border-black text-black">Custom</Button>
+                          </div>
+                        </div>
+
+                        <Button className="w-full bg-purple-600 text-white">
+                          <Wand2 className="w-4 h-4 mr-2" />
+                          Generate Custom Embed
+                        </Button>
+                      </CardContent>
+                    </Card>
+                  </div>
+                </TabsContent>
+
+                {/* API Snippets Tab */}
+                <TabsContent value="api-snippets" className="p-6 space-y-6">
+                  <div className="grid grid-cols-2 gap-6">
+                    <Card className="border-2 border-black">
+                      <CardHeader>
+                        <CardTitle className="text-black">REST API Examples</CardTitle>
+                      </CardHeader>
+                      <CardContent className="space-y-4">
+                        <div>
+                          <label className="block text-sm font-medium text-black mb-2">GET Post Data</label>
+                          <div className="relative">
+                            <textarea 
+                              readOnly
+                              value={`curl -X GET "https://api.fashionsense.com/v1/posts/${copyCodeModal.id}" \\
+  -H "Authorization: Bearer YOUR_API_KEY" \\
+  -H "Content-Type: application/json"`}
+                              className="w-full p-3 border border-gray-300 rounded text-xs font-mono h-20 resize-none bg-gray-50"
+                            />
+                            <Button size="sm" className="absolute top-2 right-2 bg-blue-600 text-white">
+                              <Copy className="w-3 h-3" />
+                            </Button>
+                          </div>
+                        </div>
+
+                        <div>
+                          <label className="block text-sm font-medium text-black mb-2">JavaScript Fetch</label>
+                          <div className="relative">
+                            <textarea 
+                              readOnly
+                              value={`fetch('https://api.fashionsense.com/v1/posts/${copyCodeModal.id}', {
+  headers: {
+    'Authorization': 'Bearer YOUR_API_KEY',
+    'Content-Type': 'application/json'
+  }
+})
+.then(response => response.json())
+.then(data => console.log(data));`}
+                              className="w-full p-3 border border-gray-300 rounded text-xs font-mono h-28 resize-none bg-gray-50"
+                            />
+                            <Button size="sm" className="absolute top-2 right-2 bg-blue-600 text-white">
+                              <Copy className="w-3 h-3" />
+                            </Button>
+                          </div>
+                        </div>
+
+                        <div>
+                          <label className="block text-sm font-medium text-black mb-2">Python Requests</label>
+                          <div className="relative">
+                            <textarea 
+                              readOnly
+                              value={`import requests
+
+headers = {
+    'Authorization': 'Bearer YOUR_API_KEY',
+    'Content-Type': 'application/json'
+}
+
+response = requests.get(
+    f'https://api.fashionsense.com/v1/posts/${copyCodeModal.id}',
+    headers=headers
+)
+data = response.json()`}
+                              className="w-full p-3 border border-gray-300 rounded text-xs font-mono h-32 resize-none bg-gray-50"
+                            />
+                            <Button size="sm" className="absolute top-2 right-2 bg-blue-600 text-white">
+                              <Copy className="w-3 h-3" />
+                            </Button>
+                          </div>
+                        </div>
+                      </CardContent>
+                    </Card>
+
+                    <Card className="border-2 border-black">
+                      <CardHeader>
+                        <CardTitle className="text-black">GraphQL Queries</CardTitle>
+                      </CardHeader>
+                      <CardContent className="space-y-4">
+                        <div>
+                          <label className="block text-sm font-medium text-black mb-2">Basic Query</label>
+                          <div className="relative">
+                            <textarea 
+                              readOnly
+                              value={`query GetPost($id: ID!) {
+  post(id: $id) {
+    id
+    celebrityName
+    imageUrl
+    timestamp
+    platform
+    engagement {
+      likes
+      comments
+      shares
+    }
+    detectedItems {
+      name
+      brand
+      price
+      url
+    }
+  }
+}`}
+                              className="w-full p-3 border border-gray-300 rounded text-xs font-mono h-40 resize-none bg-gray-50"
+                            />
+                            <Button size="sm" className="absolute top-2 right-2 bg-green-600 text-white">
+                              <Copy className="w-3 h-3" />
+                            </Button>
+                          </div>
+                        </div>
+
+                        <div>
+                          <label className="block text-sm font-medium text-black mb-2">Variables</label>
+                          <div className="relative">
+                            <textarea 
+                              readOnly
+                              value={`{
+  "id": "${copyCodeModal.id}"
+}`}
+                              className="w-full p-3 border border-gray-300 rounded text-xs font-mono h-16 resize-none bg-gray-50"
+                            />
+                            <Button size="sm" className="absolute top-2 right-2 bg-green-600 text-white">
+                              <Copy className="w-3 h-3" />
+                            </Button>
+                          </div>
+                        </div>
+
+                        <div>
+                          <label className="block text-sm font-medium text-black mb-2">Apollo Client Example</label>
+                          <div className="relative">
+                            <textarea 
+                              readOnly
+                              value={`import { gql, useQuery } from '@apollo/client';
+
+const GET_POST = gql\`
+  query GetPost($id: ID!) {
+    post(id: $id) {
+      id celebrityName imageUrl
+      engagement { likes comments }
+    }
+  }
+\`;
+
+function PostComponent() {
+  const { loading, error, data } = useQuery(GET_POST, {
+    variables: { id: "${copyCodeModal.id}" }
+  });
+}`}
+                              className="w-full p-3 border border-gray-300 rounded text-xs font-mono h-40 resize-none bg-gray-50"
+                            />
+                            <Button size="sm" className="absolute top-2 right-2 bg-green-600 text-white">
+                              <Copy className="w-3 h-3" />
+                            </Button>
+                          </div>
+                        </div>
+                      </CardContent>
+                    </Card>
+                  </div>
+                </TabsContent>
+
+                {/* Custom Widgets Tab */}
+                <TabsContent value="widgets" className="p-6 space-y-6">
+                  <div className="grid grid-cols-3 gap-6">
+                    <Card className="border-2 border-black">
+                      <CardHeader>
+                        <CardTitle className="text-black">Compact Widget</CardTitle>
+                      </CardHeader>
+                      <CardContent className="space-y-3">
+                        <div className="bg-white border-2 border-gray-300 rounded p-3" style={{width: '200px', height: '150px'}}>
+                          <div className="flex items-center space-x-2 mb-2">
+                            <div className="w-6 h-6 bg-gray-300 rounded-full"></div>
+                            <span className="text-xs font-bold">{copyCodeModal.celebrityName}</span>
+                          </div>
+                          <img 
+                            src={copyCodeModal.imageUrl}
+                            alt="Compact widget"
+                            className="w-full h-16 object-cover rounded mb-2"
+                          />
+                          <div className="text-xs text-center">
+                            <span>❤ {Math.floor(copyCodeModal.engagement.likes / 1000)}K</span>
+                            <Button size="sm" className="ml-2 bg-black text-white text-xs px-2 py-1">Shop</Button>
+                          </div>
+                        </div>
+                        <Button size="sm" variant="outline" className="w-full border-black text-black">
+                          <Copy className="w-3 h-3 mr-1" />
+                          Copy Code
+                        </Button>
+                      </CardContent>
+                    </Card>
+
+                    <Card className="border-2 border-black">
+                      <CardHeader>
+                        <CardTitle className="text-black">Card Widget</CardTitle>
+                      </CardHeader>
+                      <CardContent className="space-y-3">
+                        <div className="bg-white border-2 border-gray-300 rounded-lg p-4" style={{width: '250px', height: '200px'}}>
+                          <div className="flex items-center justify-between mb-3">
+                            <div className="flex items-center space-x-2">
+                              <div className="w-8 h-8 bg-gray-300 rounded-full"></div>
+                              <div>
+                                <div className="text-sm font-bold">{copyCodeModal.celebrityName}</div>
+                                <div className="text-xs text-gray-500">{copyCodeModal.platform}</div>
+                              </div>
+                            </div>
+                          </div>
+                          <img 
+                            src={copyCodeModal.imageUrl}
+                            alt="Card widget"
+                            className="w-full h-20 object-cover rounded mb-3"
+                          />
+                          <div className="flex justify-between items-center text-xs">
+                            <div className="flex space-x-2">
+                              <span>♥ {Math.floor(copyCodeModal.engagement.likes / 1000)}K</span>
+                              <span>💬 {Math.floor(copyCodeModal.engagement.comments / 1000)}K</span>
+                            </div>
+                            <Button size="sm" className="bg-black text-white text-xs px-2 py-1">Shop Look</Button>
+                          </div>
+                        </div>
+                        <Button size="sm" variant="outline" className="w-full border-black text-black">
+                          <Copy className="w-3 h-3 mr-1" />
+                          Copy Code
+                        </Button>
+                      </CardContent>
+                    </Card>
+
+                    <Card className="border-2 border-black">
+                      <CardHeader>
+                        <CardTitle className="text-black">Banner Widget</CardTitle>
+                      </CardHeader>
+                      <CardContent className="space-y-3">
+                        <div className="bg-white border-2 border-gray-300 rounded p-2" style={{width: '300px', height: '80px'}}>
+                          <div className="flex items-center space-x-3 h-full">
+                            <img 
+                              src={copyCodeModal.imageUrl}
+                              alt="Banner widget"
+                              className="w-16 h-16 object-cover rounded"
+                            />
+                            <div className="flex-1">
+                              <div className="text-sm font-bold">{copyCodeModal.celebrityName}</div>
+                              <div className="text-xs text-gray-600">Shop this look</div>
+                              <div className="text-xs">
+                                <span>❤ {Math.floor(copyCodeModal.engagement.likes / 1000)}K</span>
+                                <span className="ml-2">💬 {Math.floor(copyCodeModal.engagement.comments / 1000)}K</span>
+                              </div>
+                            </div>
+                            <Button size="sm" className="bg-black text-white text-xs">Shop</Button>
+                          </div>
+                        </div>
+                        <Button size="sm" variant="outline" className="w-full border-black text-black">
+                          <Copy className="w-3 h-3 mr-1" />
+                          Copy Code
+                        </Button>
+                      </CardContent>
+                    </Card>
+                  </div>
+
+                  <Card className="border-2 border-black">
+                    <CardHeader>
+                      <CardTitle className="text-black">Widget Builder</CardTitle>
+                    </CardHeader>
+                    <CardContent className="space-y-4">
+                      <div className="grid grid-cols-4 gap-4">
+                        <div>
+                          <label className="block text-sm font-medium text-black mb-1">Widget Type</label>
+                          <select className="w-full p-2 border border-gray-300 rounded text-sm">
+                            <option>Compact</option>
+                            <option>Card</option>
+                            <option>Banner</option>
+                            <option>Carousel</option>
+                          </select>
+                        </div>
+                        <div>
+                          <label className="block text-sm font-medium text-black mb-1">Color Scheme</label>
+                          <select className="w-full p-2 border border-gray-300 rounded text-sm">
+                            <option>Light</option>
+                            <option>Dark</option>
+                            <option>Brand</option>
+                            <option>Custom</option>
+                          </select>
+                        </div>
+                        <div>
+                          <label className="block text-sm font-medium text-black mb-1">Border Style</label>
+                          <select className="w-full p-2 border border-gray-300 rounded text-sm">
+                            <option>None</option>
+                            <option>Thin</option>
+                            <option>Thick</option>
+                            <option>Rounded</option>
+                          </select>
+                        </div>
+                        <div>
+                          <label className="block text-sm font-medium text-black mb-1">Animation</label>
+                          <select className="w-full p-2 border border-gray-300 rounded text-sm">
+                            <option>None</option>
+                            <option>Fade In</option>
+                            <option>Slide Up</option>
+                            <option>Scale</option>
+                          </select>
+                        </div>
+                      </div>
+
+                      <div className="flex justify-center space-x-4">
+                        <Button className="bg-purple-600 text-white">
+                          <Wand2 className="w-4 h-4 mr-2" />
+                          Generate Widget Code
+                        </Button>
+                        <Button variant="outline" className="border-black text-black">
+                          <Eye className="w-4 h-4 mr-2" />
+                          Preview Widget
+                        </Button>
+                      </div>
+                    </CardContent>
+                  </Card>
+                </TabsContent>
+
+                {/* Integrations Tab */}
+                <TabsContent value="integrations" className="p-6 space-y-6">
+                  <div className="grid grid-cols-3 gap-6">
+                    {[
+                      { name: 'WordPress', icon: '🗜️', code: '[fashionsense_post id="' + copyCodeModal.id + '"]' },
+                      { name: 'Shopify', icon: '🛍️', code: '{% render "fashionsense-embed", post_id: "' + copyCodeModal.id + '" %}' },
+                      { name: 'Wix', icon: '🎨', code: '<div class="fashionsense-embed" data-post="' + copyCodeModal.id + '"></div>' },
+                      { name: 'Squarespace', icon: '📐', code: '<div class="sqs-block-content"><div id="fs-embed-' + copyCodeModal.id + '"></div></div>' },
+                      { name: 'Webflow', icon: '💫', code: '<div fs-post-id="' + copyCodeModal.id + '" class="fashionsense-embed"></div>' },
+                      { name: 'Ghost', icon: '👻', code: '{{#fashionsense_post id="' + copyCodeModal.id + '"}}{{/fashionsense_post}}' }
+                    ].map((platform) => (
+                      <Card key={platform.name} className="border-2 border-black">
+                        <CardHeader>
+                          <CardTitle className="text-black flex items-center">
+                            <span className="text-2xl mr-3">{platform.icon}</span>
+                            {platform.name}
+                          </CardTitle>
+                        </CardHeader>
+                        <CardContent className="space-y-3">
+                          <div className="relative">
+                            <textarea 
+                              readOnly
+                              value={platform.code}
+                              className="w-full p-2 border border-gray-300 rounded text-xs font-mono h-16 resize-none bg-gray-50"
+                            />
+                            <Button 
+                              size="sm" 
+                              className="absolute top-1 right-1 bg-green-600 text-white"
+                              onClick={() => navigator.clipboard.writeText(platform.code)}
+                            >
+                              <Copy className="w-3 h-3" />
+                            </Button>
+                          </div>
+                          <div className="text-xs text-gray-600">
+                            Compatible with {platform.name} themes and plugins
+                          </div>
+                          <Button size="sm" variant="outline" className="w-full border-black text-black">
+                            <ExternalLink className="w-3 h-3 mr-1" />
+                            View Integration Guide
+                          </Button>
+                        </CardContent>
+                      </Card>
+                    ))}
+                  </div>
+
+                  <Card className="border-2 border-black">
+                    <CardHeader>
+                      <CardTitle className="text-black">Custom Integration Builder</CardTitle>
+                    </CardHeader>
+                    <CardContent className="space-y-4">
+                      <div className="grid grid-cols-4 gap-4">
+                        <div>
+                          <label className="block text-sm font-medium text-black mb-1">Platform</label>
+                          <select className="w-full p-2 border border-gray-300 rounded text-sm">
+                            <option>Custom HTML/CSS</option>
+                            <option>React/Vue/Angular</option>
+                            <option>Django/Flask</option>
+                            <option>Ruby on Rails</option>
+                          </select>
+                        </div>
+                        <div>
+                          <label className="block text-sm font-medium text-black mb-1">Data Format</label>
+                          <select className="w-full p-2 border border-gray-300 rounded text-sm">
+                            <option>JSON</option>
+                            <option>XML</option>
+                            <option>GraphQL</option>
+                            <option>RSS</option>
+                          </select>
+                        </div>
+                        <div>
+                          <label className="block text-sm font-medium text-black mb-1">Auth Method</label>
+                          <select className="w-full p-2 border border-gray-300 rounded text-sm">
+                            <option>API Key</option>
+                            <option>OAuth 2.0</option>
+                            <option>JWT Token</option>
+                            <option>Basic Auth</option>
+                          </select>
+                        </div>
+                        <div>
+                          <label className="block text-sm font-medium text-black mb-1">Cache Strategy</label>
+                          <select className="w-full p-2 border border-gray-300 rounded text-sm">
+                            <option>No Cache</option>
+                            <option>5 minutes</option>
+                            <option>1 hour</option>
+                            <option>24 hours</option>
+                          </select>
+                        </div>
+                      </div>
+
+                      <div className="flex justify-center space-x-4">
+                        <Button className="bg-blue-600 text-white">
+                          <Wand2 className="w-4 h-4 mr-2" />
+                          Generate Integration Code
+                        </Button>
+                        <Button variant="outline" className="border-black text-black">
+                          <FileText className="w-4 h-4 mr-2" />
+                          Download Documentation
+                        </Button>
+                      </div>
+                    </CardContent>
+                  </Card>
+                </TabsContent>
+
+                {/* Code Generator Tab */}
+                <TabsContent value="code-generator" className="p-6 space-y-6">
+                  <div className="grid grid-cols-2 gap-6">
+                    <Card className="border-2 border-black">
+                      <CardHeader>
+                        <CardTitle className="text-black">Advanced Code Generator</CardTitle>
+                      </CardHeader>
+                      <CardContent className="space-y-4">
+                        <div className="grid grid-cols-2 gap-3">
+                          <div>
+                            <label className="block text-sm font-medium text-black mb-1">Framework</label>
+                            <select className="w-full p-2 border border-gray-300 rounded text-sm">
+                              <option>Vanilla JavaScript</option>
+                              <option>React</option>
+                              <option>Vue.js</option>
+                              <option>Angular</option>
+                              <option>Svelte</option>
+                            </select>
+                          </div>
+                          <div>
+                            <label className="block text-sm font-medium text-black mb-1">Language</label>
+                            <select className="w-full p-2 border border-gray-300 rounded text-sm">
+                              <option>JavaScript</option>
+                              <option>TypeScript</option>
+                              <option>Python</option>
+                              <option>PHP</option>
+                              <option>Ruby</option>
+                            </select>
+                          </div>
+                        </div>
+
+                        <div>
+                          <label className="block text-sm font-medium text-black mb-2">Features to Include</label>
+                          <div className="grid grid-cols-2 gap-2">
+                            {[
+                              'Lazy loading',
+                              'Error handling',
+                              'Responsive design',
+                              'Accessibility',
+                              'SEO optimization',
+                              'Analytics tracking'
+                            ].map((feature) => (
+                              <label key={feature} className="flex items-center space-x-2 text-sm">
+                                <input type="checkbox" defaultChecked className="rounded" />
+                                <span className="text-gray-700">{feature}</span>
+                              </label>
+                            ))}
+                          </div>
+                        </div>
+
+                        <div>
+                          <label className="block text-sm font-medium text-black mb-2">Output Format</label>
+                          <div className="space-y-2">
+                            {['Single file', 'Component with styles', 'Full project structure', 'NPM package'].map((format) => (
+                              <label key={format} className="flex items-center space-x-2 text-sm">
+                                <input type="radio" name="output" defaultChecked={format === 'Single file'} className="rounded" />
+                                <span className="text-gray-700">{format}</span>
+                              </label>
+                            ))}
+                          </div>
+                        </div>
+
+                        <Button className="w-full bg-green-600 text-white">
+                          <Zap className="w-4 h-4 mr-2" />
+                          Generate Complete Code
+                        </Button>
+                      </CardContent>
+                    </Card>
+
+                    <Card className="border-2 border-black">
+                      <CardHeader>
+                        <CardTitle className="text-black">Generated Code Preview</CardTitle>
+                      </CardHeader>
+                      <CardContent className="space-y-4">
+                        <div className="bg-gray-900 text-green-400 p-4 rounded font-mono text-xs h-64 overflow-y-auto">
+                          {`// React Component Example
+import React, { useState, useEffect } from 'react';
+
+const FashionSenseEmbed = ({ 
+  postId = "${copyCodeModal.id}",
+  width = 400,
+  height = 600,
+  theme = "light" 
+}) => {
+  const [postData, setPostData] = useState(null);
+  const [loading, setLoading] = useState(true);
+
+  useEffect(() => {
+    fetch(\`https://api.fashionsense.com/v1/posts/\${postId}\`)
+      .then(response => response.json())
+      .then(data => {
+        setPostData(data);
+        setLoading(false);
+      });
+  }, [postId]);
+
+  if (loading) return <div>Loading...</div>;
+
+  return (
+    <div className="fashionsense-embed" 
+         style={{ width, height }}>
+      <div className="post-header">
+        <h3>{postData.celebrityName}</h3>
+      </div>
+      <img src={postData.imageUrl} 
+           alt="Celebrity outfit" />
+      <div className="engagement">
+        ❤ {postData.engagement.likes}
+      </div>
+    </div>
+  );
+};
+
+export default FashionSenseEmbed;`}
+                        </div>
+
+                        <div className="flex space-x-2">
+                          <Button size="sm" className="bg-blue-600 text-white flex-1">
+                            <Copy className="w-3 h-3 mr-1" />
+                            Copy Code
+                          </Button>
+                          <Button size="sm" variant="outline" className="border-black text-black flex-1">
+                            <Download className="w-3 h-3 mr-1" />
+                            Download
+                          </Button>
+                        </div>
+                      </CardContent>
+                    </Card>
+                  </div>
+
+                  <Card className="border-2 border-black">
+                    <CardHeader>
+                      <CardTitle className="text-black">Template Library</CardTitle>
+                    </CardHeader>
+                    <CardContent className="space-y-4">
+                      <div className="grid grid-cols-4 gap-4">
+                        {[
+                          { name: 'E-commerce Integration', desc: 'Full shopping cart integration', lang: 'React/PHP' },
+                          { name: 'Blog Post Widget', desc: 'Perfect for fashion blogs', lang: 'WordPress' },
+                          { name: 'Social Media Feed', desc: 'Instagram-style display', lang: 'Vue.js' },
+                          { name: 'Mobile App SDK', desc: 'Native mobile integration', lang: 'React Native' }
+                        ].map((template) => (
+                          <div key={template.name} className="p-3 border border-gray-300 rounded">
+                            <h5 className="font-medium text-black text-sm mb-1">{template.name}</h5>
+                            <p className="text-xs text-gray-600 mb-2">{template.desc}</p>
+                            <Badge className="bg-blue-100 text-blue-800 text-xs">{template.lang}</Badge>
+                            <Button size="sm" variant="outline" className="w-full mt-2 border-black text-black text-xs">
+                              Use Template
+                            </Button>
+                          </div>
+                        ))}
+                      </div>
+                    </CardContent>
+                  </Card>
+                </TabsContent>
+
+                {/* Developer Tools Tab */}
+                <TabsContent value="developer-tools" className="p-6 space-y-6">
+                  <div className="grid grid-cols-3 gap-6">
+                    <Card className="border-2 border-black">
+                      <CardHeader>
+                        <CardTitle className="text-black">Testing Tools</CardTitle>
+                      </CardHeader>
+                      <CardContent className="space-y-4">
+                        <div className="space-y-3">
+                          <Button size="sm" variant="outline" className="w-full border-black text-black">
+                            <Target className="w-4 h-4 mr-2" />
+                            Test Embed Responsiveness
+                          </Button>
+                          <Button size="sm" variant="outline" className="w-full border-black text-black">
+                            <Zap className="w-4 h-4 mr-2" />
+                            Load Performance Test
+                          </Button>
+                          <Button size="sm" variant="outline" className="w-full border-black text-black">
+                            <Shield className="w-4 h-4 mr-2" />
+                            Security Validation
+                          </Button>
+                          <Button size="sm" variant="outline" className="w-full border-black text-black">
+                            <Settings className="w-4 h-4 mr-2" />
+                            Browser Compatibility
+                          </Button>
+                        </div>
+
+                        <div className="pt-3 border-t border-gray-200">
+                          <h5 className="font-medium text-black mb-2">Test Results</h5>
+                          <div className="space-y-2 text-sm">
+                            <div className="flex justify-between">
+                              <span className="text-gray-600">Performance:</span>
+                              <span className="text-green-600">98/100</span>
+                            </div>
+                            <div className="flex justify-between">
+                              <span className="text-gray-600">Accessibility:</span>
+                              <span className="text-green-600">95/100</span>
+                            </div>
+                            <div className="flex justify-between">
+                              <span className="text-gray-600">Security:</span>
+                              <span className="text-green-600">100/100</span>
+                            </div>
+                          </div>
+                        </div>
+                      </CardContent>
+                    </Card>
+
+                    <Card className="border-2 border-black">
+                      <CardHeader>
+                        <CardTitle className="text-black">Debug Console</CardTitle>
+                      </CardHeader>
+                      <CardContent className="space-y-4">
+                        <div className="bg-black text-green-400 p-3 rounded font-mono text-xs h-40 overflow-y-auto">
+                          {`[INFO] Embed loaded successfully
+[DEBUG] Post ID: ${copyCodeModal.id}
+[DEBUG] Celebrity: ${copyCodeModal.celebrityName}
+[DEBUG] Platform: ${copyCodeModal.platform}
+[INFO] Engagement data loaded
+[DEBUG] Likes: ${copyCodeModal.engagement.likes}
+[DEBUG] Comments: ${copyCodeModal.engagement.comments}
+[INFO] Shopping links initialized
+[DEBUG] Items detected: ${copyCodeModal.detectedItems.length}
+[SUCCESS] Embed ready for display`}
+                        </div>
+
+                        <div className="flex space-x-2">
+                          <Button size="sm" variant="outline" className="border-black text-black flex-1">
+                            <RefreshCw className="w-3 h-3 mr-1" />
+                            Clear Log
+                          </Button>
+                          <Button size="sm" variant="outline" className="border-black text-black flex-1">
+                            <Download className="w-3 h-3 mr-1" />
+                            Export Log
+                          </Button>
+                        </div>
+                      </CardContent>
+                    </Card>
+
+                    <Card className="border-2 border-black">
+                      <CardHeader>
+                        <CardTitle className="text-black">API Documentation</CardTitle>
+                      </CardHeader>
+                      <CardContent className="space-y-4">
+                        <div className="space-y-3">
+                          <div className="p-3 bg-blue-50 border border-blue-200 rounded">
+                            <h5 className="font-medium text-blue-800 mb-1">API Endpoint</h5>
+                            <code className="text-xs text-blue-700">GET /v1/posts/{copyCodeModal.id}</code>
+                          </div>
+                          
+                          <div className="p-3 bg-green-50 border border-green-200 rounded">
+                            <h5 className="font-medium text-green-800 mb-1">Response Format</h5>
+                            <code className="text-xs text-green-700">application/json</code>
+                          </div>
+                          
+                          <div className="p-3 bg-purple-50 border border-purple-200 rounded">
+                            <h5 className="font-medium text-purple-800 mb-1">Rate Limits</h5>
+                            <code className="text-xs text-purple-700">1000 req/hour</code>
+                          </div>
+                        </div>
+
+                        <div className="space-y-2">
+                          <Button size="sm" variant="outline" className="w-full border-black text-black">
+                            <FileText className="w-4 h-4 mr-2" />
+                            Full API Docs
+                          </Button>
+                          <Button size="sm" variant="outline" className="w-full border-black text-black">
+                            <Key className="w-4 h-4 mr-2" />
+                            Get API Key
+                          </Button>
+                          <Button size="sm" variant="outline" className="w-full border-black text-black">
+                            <Phone className="w-4 h-4 mr-2" />
+                            Developer Support
+                          </Button>
+                        </div>
+                      </CardContent>
+                    </Card>
+                  </div>
+
+                  <Card className="border-2 border-black">
+                    <CardHeader>
+                      <CardTitle className="text-black">SDK Downloads & Resources</CardTitle>
+                    </CardHeader>
+                    <CardContent className="space-y-4">
+                      <div className="grid grid-cols-4 gap-4">
+                        {[
+                          { name: 'JavaScript SDK', size: '45KB', version: 'v2.1.0' },
+                          { name: 'React Components', size: '78KB', version: 'v1.8.2' },
+                          { name: 'WordPress Plugin', size: '156KB', version: 'v3.0.1' },
+                          { name: 'Mobile SDK', size: '2.1MB', version: 'v1.5.0' }
+                        ].map((sdk) => (
+                          <div key={sdk.name} className="p-3 border border-gray-300 rounded text-center">
+                            <h5 className="font-medium text-black text-sm mb-1">{sdk.name}</h5>
+                            <p className="text-xs text-gray-600 mb-2">{sdk.size} • {sdk.version}</p>
+                            <Button size="sm" className="w-full bg-blue-600 text-white text-xs">
+                              <Download className="w-3 h-3 mr-1" />
+                              Download
+                            </Button>
+                          </div>
+                        ))}
+                      </div>
+
+                      <div className="flex justify-center space-x-4">
+                        <Button className="bg-purple-600 text-white">
+                          <Package className="w-4 h-4 mr-2" />
+                          Download All SDKs
+                        </Button>
+                        <Button variant="outline" className="border-black text-black">
+                          <BookOpen className="w-4 h-4 mr-2" />
+                          Integration Guide
+                        </Button>
+                        <Button variant="outline" className="border-black text-black">
+                          <Users className="w-4 h-4 mr-2" />
+                          Developer Community
                         </Button>
                       </div>
                     </CardContent>
