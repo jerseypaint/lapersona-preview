@@ -102,7 +102,6 @@ export default function Header({ onSearch }: HeaderProps) {
       { name: "Creator Exchange", path: "/brand-creator-marketplace" },
       { name: "Creator Rewards", path: "/creator-rewards-platform" },
       { name: "Wholesale Ordering", path: "/wholesale-ordering" },
-      { name: "Market Intelligence", path: "/market-intelligence" },
       { name: "Ad Dashboard", path: "/advertising-dashboard" },
       { name: "Revenue Optimization", path: "/revenue-optimization" },
     ],
