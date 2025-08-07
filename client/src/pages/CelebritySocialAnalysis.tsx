@@ -110,6 +110,7 @@ export default function CelebritySocialAnalysis() {
   const [likePostModal, setLikePostModal] = useState<SocialPost | null>(null);
   const [commentModal, setCommentModal] = useState<SocialPost | null>(null);
   const [shareModal, setShareModal] = useState<SocialPost | null>(null);
+  const [saveModal, setSaveModal] = useState<SocialPost | null>(null);
   const [analysisMode, setAnalysisMode] = useState<"grid" | "detailed">("grid");
   const [isScanning, setIsScanning] = useState(false);
   const [showScanModal, setShowScanModal] = useState(false);
@@ -1626,7 +1627,11 @@ export default function CelebritySocialAnalysis() {
                               <Share2 className="w-4 h-4 mr-2" />
                               Share
                             </Button>
-                            <Button variant="outline" className="border-black text-black">
+                            <Button 
+                              variant="outline" 
+                              className="border-black text-black"
+                              onClick={() => setSaveModal(viewPostModal)}
+                            >
                               <Bookmark className="w-4 h-4 mr-2" />
                               Save
                             </Button>
@@ -16594,6 +16599,860 @@ export default FashionSenseEmbed;`}
                         <Button className="w-full bg-black text-white">
                           <Shield className="w-4 h-4 mr-2" />
                           Advanced Security
+                        </Button>
+                      </CardContent>
+                    </Card>
+                  </div>
+                </TabsContent>
+              </Tabs>
+            </div>
+          </div>
+        </div>
+      )}
+
+      {/* Save Modal */}
+      {saveModal && (
+        <div className="fixed inset-0 bg-black bg-opacity-50 flex items-center justify-center z-50 p-4">
+          <div className="bg-white rounded-lg shadow-xl max-w-7xl w-full max-h-[90vh] overflow-hidden">
+            <div className="flex items-center justify-between p-6 border-b border-gray-200">
+              <div className="flex items-center space-x-4">
+                <Bookmark className="w-6 h-6 text-blue-500" />
+                <div>
+                  <h2 className="text-2xl font-bold text-black">Save {saveModal.celebrityName}'s Post</h2>
+                  <p className="text-gray-600">
+                    Organize and save celebrity fashion posts to your collections and lists
+                  </p>
+                </div>
+              </div>
+              <Button 
+                variant="outline" 
+                size="sm" 
+                onClick={() => setSaveModal(null)}
+                className="border-black text-black"
+              >
+                ✕
+              </Button>
+            </div>
+            
+            <div className="h-[75vh] overflow-y-auto">
+              <Tabs defaultValue="quick-save" className="w-full">
+                <TabsList className="grid w-full grid-cols-6 bg-gray-100 p-1 m-4">
+                  <TabsTrigger value="quick-save" className="text-black data-[state=active]:bg-white data-[state=active]:text-black">
+                    Quick Save
+                  </TabsTrigger>
+                  <TabsTrigger value="collections" className="text-black data-[state=active]:bg-white data-[state=active]:text-black">
+                    Collections
+                  </TabsTrigger>
+                  <TabsTrigger value="saved-items" className="text-black data-[state=active]:bg-white data-[state=active]:text-black">
+                    Saved Items
+                  </TabsTrigger>
+                  <TabsTrigger value="organization" className="text-black data-[state=active]:bg-white data-[state=active]:text-black">
+                    Organization
+                  </TabsTrigger>
+                  <TabsTrigger value="sync-backup" className="text-black data-[state=active]:bg-white data-[state=active]:text-black">
+                    Sync & Backup
+                  </TabsTrigger>
+                  <TabsTrigger value="advanced-save" className="text-black data-[state=active]:bg-white data-[state=active]:text-black">
+                    Advanced Save
+                  </TabsTrigger>
+                </TabsList>
+
+                {/* Quick Save Tab */}
+                <TabsContent value="quick-save" className="p-6 space-y-6">
+                  <div className="grid grid-cols-2 gap-6">
+                    <Card className="border-2 border-black">
+                      <CardHeader>
+                        <CardTitle className="text-black">Save Preview</CardTitle>
+                      </CardHeader>
+                      <CardContent className="space-y-4">
+                        <div className="relative">
+                          <img 
+                            src={saveModal.imageUrl}
+                            alt={`${saveModal.celebrityName} post to save`}
+                            className="w-full rounded-lg border-2 border-black object-cover"
+                            style={{height: '300px'}}
+                          />
+                          <div className="absolute top-3 left-3">
+                            <Badge className="bg-blue-500 text-white">Ready to Save</Badge>
+                          </div>
+                          <div className="absolute bottom-3 right-3">
+                            <div className="bg-black/70 text-white px-2 py-1 rounded text-sm">
+                              {saveModal.engagement.likes.toLocaleString()} likes
+                            </div>
+                          </div>
+                        </div>
+
+                        <div className="space-y-3">
+                          <div className="flex items-center justify-between">
+                            <span className="font-medium text-black">Celebrity:</span>
+                            <span className="text-gray-600">{saveModal.celebrityName}</span>
+                          </div>
+                          <div className="flex items-center justify-between">
+                            <span className="font-medium text-black">Platform:</span>
+                            <span className="text-gray-600 capitalize">{saveModal.platform}</span>
+                          </div>
+                          <div className="flex items-center justify-between">
+                            <span className="font-medium text-black">Posted:</span>
+                            <span className="text-gray-600">
+                              {saveModal.timestamp.toLocaleDateString()}
+                            </span>
+                          </div>
+                          <div className="flex items-center justify-between">
+                            <span className="font-medium text-black">Engagement:</span>
+                            <span className="text-green-500 font-bold">
+                              {(saveModal.engagement.likes + saveModal.engagement.comments + saveModal.engagement.shares).toLocaleString()}
+                            </span>
+                          </div>
+                        </div>
+
+                        <div className="pt-3 border-t border-gray-200">
+                          <label className="block text-sm font-medium text-black mb-2">Add Note (Optional)</label>
+                          <textarea 
+                            placeholder="Add your thoughts about this outfit..."
+                            className="w-full p-2 border border-gray-300 rounded text-sm h-20 resize-none"
+                          />
+                        </div>
+                      </CardContent>
+                    </Card>
+
+                    <Card className="border-2 border-black">
+                      <CardHeader>
+                        <CardTitle className="text-black">Quick Save Options</CardTitle>
+                      </CardHeader>
+                      <CardContent className="space-y-4">
+                        <div className="space-y-3">
+                          <h5 className="font-medium text-black">Save to Collection:</h5>
+                          <div className="space-y-2">
+                            {[
+                              { name: 'Favorite Outfits', count: 234, color: 'bg-red-500' },
+                              { name: 'Red Carpet Looks', count: 156, color: 'bg-purple-500' },
+                              { name: 'Street Style', count: 89, color: 'bg-blue-500' },
+                              { name: 'Award Show Fashion', count: 67, color: 'bg-green-500' },
+                              { name: 'Vacation Outfits', count: 45, color: 'bg-orange-500' }
+                            ].map((collection) => (
+                              <label key={collection.name} className="flex items-center space-x-3 p-2 border border-gray-200 rounded cursor-pointer hover:bg-gray-50">
+                                <input type="checkbox" className="rounded" />
+                                <div className={`w-4 h-4 rounded ${collection.color}`}></div>
+                                <div className="flex-1">
+                                  <span className="text-sm font-medium text-black">{collection.name}</span>
+                                  <span className="text-xs text-gray-500 ml-2">({collection.count} items)</span>
+                                </div>
+                              </label>
+                            ))}
+                          </div>
+                        </div>
+
+                        <div className="space-y-3 pt-3 border-t border-gray-200">
+                          <h5 className="font-medium text-black">Quick Actions:</h5>
+                          <div className="grid grid-cols-2 gap-2">
+                            <Button size="sm" variant="outline" className="border-green-500 text-green-600">
+                              <Plus className="w-4 h-4 mr-1" />
+                              New Collection
+                            </Button>
+                            <Button size="sm" variant="outline" className="border-blue-500 text-blue-600">
+                              <Star className="w-4 h-4 mr-1" />
+                              Add to Favorites
+                            </Button>
+                            <Button size="sm" variant="outline" className="border-purple-500 text-purple-600">
+                              <Tag className="w-4 h-4 mr-1" />
+                              Add Tags
+                            </Button>
+                            <Button size="sm" variant="outline" className="border-orange-500 text-orange-600">
+                              <Calendar className="w-4 h-4 mr-1" />
+                              Schedule Review
+                            </Button>
+                          </div>
+                        </div>
+
+                        <div className="space-y-2 pt-3 border-t border-gray-200">
+                          <label className="flex items-center space-x-2 text-sm">
+                            <input type="checkbox" defaultChecked className="rounded" />
+                            <span className="text-gray-700">Save outfit details</span>
+                          </label>
+                          <label className="flex items-center space-x-2 text-sm">
+                            <input type="checkbox" defaultChecked className="rounded" />
+                            <span className="text-gray-700">Save engagement data</span>
+                          </label>
+                          <label className="flex items-center space-x-2 text-sm">
+                            <input type="checkbox" className="rounded" />
+                            <span className="text-gray-700">Enable notifications</span>
+                          </label>
+                        </div>
+
+                        <Button className="w-full bg-blue-600 text-white">
+                          <Bookmark className="w-4 h-4 mr-2" />
+                          Save Now
+                        </Button>
+                      </CardContent>
+                    </Card>
+                  </div>
+                </TabsContent>
+
+                {/* Collections Tab */}
+                <TabsContent value="collections" className="p-6 space-y-6">
+                  <div className="grid grid-cols-3 gap-6">
+                    <Card className="border-2 border-black">
+                      <CardHeader>
+                        <CardTitle className="text-black">Your Collections</CardTitle>
+                      </CardHeader>
+                      <CardContent className="space-y-4">
+                        <div className="space-y-3">
+                          {[
+                            { name: 'Favorite Outfits', count: 234, color: 'bg-red-500', description: 'My most loved celebrity looks' },
+                            { name: 'Red Carpet Looks', count: 156, color: 'bg-purple-500', description: 'Glamorous award show fashion' },
+                            { name: 'Street Style', count: 89, color: 'bg-blue-500', description: 'Casual everyday inspiration' },
+                            { name: 'Award Show Fashion', count: 67, color: 'bg-green-500', description: 'High-fashion event looks' },
+                            { name: 'Vacation Outfits', count: 45, color: 'bg-orange-500', description: 'Travel and resort wear' }
+                          ].map((collection) => (
+                            <div key={collection.name} className="p-3 border border-gray-200 rounded">
+                              <div className="flex items-start space-x-3">
+                                <div className={`w-4 h-4 rounded mt-1 ${collection.color}`}></div>
+                                <div className="flex-1">
+                                  <div className="flex justify-between items-start">
+                                    <h5 className="font-medium text-black">{collection.name}</h5>
+                                    <span className="text-sm text-gray-500">{collection.count} items</span>
+                                  </div>
+                                  <p className="text-xs text-gray-600 mt-1">{collection.description}</p>
+                                  <div className="flex items-center space-x-2 mt-2">
+                                    <Button size="sm" variant="outline" className="border-gray-300 text-gray-600 text-xs">
+                                      View
+                                    </Button>
+                                    <Button size="sm" variant="outline" className="border-gray-300 text-gray-600 text-xs">
+                                      Edit
+                                    </Button>
+                                  </div>
+                                </div>
+                              </div>
+                            </div>
+                          ))}
+                        </div>
+
+                        <Button className="w-full bg-green-600 text-white">
+                          <Plus className="w-4 h-4 mr-2" />
+                          Create New Collection
+                        </Button>
+                      </CardContent>
+                    </Card>
+
+                    <Card className="border-2 border-black">
+                      <CardHeader>
+                        <CardTitle className="text-black">Collection Management</CardTitle>
+                      </CardHeader>
+                      <CardContent className="space-y-4">
+                        <div className="space-y-4">
+                          <div>
+                            <h5 className="font-medium text-black mb-3">Create Collection</h5>
+                            <div className="space-y-3">
+                              <input 
+                                type="text" 
+                                placeholder="Collection name"
+                                className="w-full p-2 border border-gray-300 rounded text-sm"
+                              />
+                              <textarea 
+                                placeholder="Description (optional)"
+                                className="w-full p-2 border border-gray-300 rounded text-sm h-16 resize-none"
+                              />
+                              <div>
+                                <label className="block text-sm font-medium text-black mb-2">Color Theme</label>
+                                <div className="flex space-x-2">
+                                  {['bg-red-500', 'bg-blue-500', 'bg-green-500', 'bg-purple-500', 'bg-orange-500', 'bg-pink-500'].map((color) => (
+                                    <button
+                                      key={color}
+                                      className={`w-6 h-6 rounded ${color} border-2 border-gray-300`}
+                                    ></button>
+                                  ))}
+                                </div>
+                              </div>
+                            </div>
+                          </div>
+
+                          <div>
+                            <h5 className="font-medium text-black mb-3">Collection Settings</h5>
+                            <div className="space-y-2">
+                              <label className="flex items-center space-x-2 text-sm">
+                                <input type="checkbox" className="rounded" />
+                                <span className="text-gray-700">Public collection</span>
+                              </label>
+                              <label className="flex items-center space-x-2 text-sm">
+                                <input type="checkbox" defaultChecked className="rounded" />
+                                <span className="text-gray-700">Auto-organize by celebrity</span>
+                              </label>
+                              <label className="flex items-center space-x-2 text-sm">
+                                <input type="checkbox" className="rounded" />
+                                <span className="text-gray-700">Collaborative collection</span>
+                              </label>
+                            </div>
+                          </div>
+                        </div>
+
+                        <Button className="w-full bg-blue-600 text-white">
+                          <FolderPlus className="w-4 h-4 mr-2" />
+                          Create Collection
+                        </Button>
+                      </CardContent>
+                    </Card>
+
+                    <Card className="border-2 border-black">
+                      <CardHeader>
+                        <CardTitle className="text-black">Collection Stats</CardTitle>
+                      </CardHeader>
+                      <CardContent className="space-y-4">
+                        <div className="text-center">
+                          <div className="text-3xl font-bold text-blue-600">591</div>
+                          <div className="text-sm text-gray-600">Total Saved Items</div>
+                        </div>
+
+                        <div className="space-y-3">
+                          <div className="text-center p-3 border border-gray-200 rounded">
+                            <div className="text-lg font-bold text-black">5</div>
+                            <div className="text-sm text-gray-600">Active Collections</div>
+                          </div>
+                          <div className="text-center p-3 border border-gray-200 rounded">
+                            <div className="text-lg font-bold text-black">47</div>
+                            <div className="text-sm text-gray-600">Celebrities Followed</div>
+                          </div>
+                        </div>
+
+                        <div className="space-y-2">
+                          <div className="flex justify-between text-sm">
+                            <span className="text-gray-600">Most saved celebrity:</span>
+                            <span className="text-black">Zendaya (23)</span>
+                          </div>
+                          <div className="flex justify-between text-sm">
+                            <span className="text-gray-600">Most active collection:</span>
+                            <span className="text-black">Favorite Outfits</span>
+                          </div>
+                          <div className="flex justify-between text-sm">
+                            <span className="text-gray-600">Average saves/week:</span>
+                            <span className="text-black">12.4</span>
+                          </div>
+                        </div>
+
+                        <Button className="w-full bg-purple-600 text-white">
+                          <BarChart3 className="w-4 h-4 mr-2" />
+                          View Full Analytics
+                        </Button>
+                      </CardContent>
+                    </Card>
+                  </div>
+                </TabsContent>
+
+                {/* Saved Items Tab */}
+                <TabsContent value="saved-items" className="p-6 space-y-6">
+                  <div className="space-y-6">
+                    <div className="flex items-center justify-between">
+                      <h3 className="text-xl font-bold text-black">Your Saved Items</h3>
+                      <div className="flex items-center space-x-3">
+                        <select className="p-2 border border-gray-300 rounded text-sm">
+                          <option>All Collections</option>
+                          <option>Favorite Outfits</option>
+                          <option>Red Carpet Looks</option>
+                          <option>Street Style</option>
+                        </select>
+                        <select className="p-2 border border-gray-300 rounded text-sm">
+                          <option>Sort by Date</option>
+                          <option>Sort by Celebrity</option>
+                          <option>Sort by Engagement</option>
+                          <option>Sort by Collection</option>
+                        </select>
+                      </div>
+                    </div>
+
+                    <div className="grid grid-cols-4 gap-6">
+                      {[
+                        { celebrity: 'Zendaya', image: 'https://picsum.photos/300/400?random=1', collection: 'Red Carpet Looks', date: '2 days ago', likes: 2345000 },
+                        { celebrity: 'Rihanna', image: 'https://picsum.photos/300/400?random=2', collection: 'Street Style', date: '5 days ago', likes: 1876000 },
+                        { celebrity: 'Lady Gaga', image: 'https://picsum.photos/300/400?random=3', collection: 'Award Show Fashion', date: '1 week ago', likes: 3421000 },
+                        { celebrity: 'Beyoncé', image: 'https://picsum.photos/300/400?random=4', collection: 'Favorite Outfits', date: '1 week ago', likes: 4567000 },
+                        { celebrity: 'Kim Kardashian', image: 'https://picsum.photos/300/400?random=5', collection: 'Street Style', date: '2 weeks ago', likes: 2134000 },
+                        { celebrity: 'Kylie Jenner', image: 'https://picsum.photos/300/400?random=6', collection: 'Vacation Outfits', date: '2 weeks ago', likes: 1789000 },
+                        { celebrity: 'Cristiano Ronaldo', image: 'https://picsum.photos/300/400?random=7', collection: 'Favorite Outfits', date: '3 weeks ago', likes: 5432000 },
+                        { celebrity: 'Justin Bieber', image: 'https://picsum.photos/300/400?random=8', collection: 'Street Style', date: '3 weeks ago', likes: 1456000 }
+                      ].map((item, index) => (
+                        <Card key={index} className="border-2 border-black">
+                          <CardContent className="p-0">
+                            <div className="relative">
+                              <img 
+                                src={item.image}
+                                alt={`${item.celebrity} saved outfit`}
+                                className="w-full h-48 object-cover rounded-t-lg"
+                              />
+                              <div className="absolute top-2 left-2">
+                                <Badge className="bg-blue-500 text-white text-xs">Saved</Badge>
+                              </div>
+                              <div className="absolute top-2 right-2">
+                                <Button size="sm" variant="outline" className="border-white text-white bg-black/50">
+                                  <MoreHorizontal className="w-4 h-4" />
+                                </Button>
+                              </div>
+                              <div className="absolute bottom-2 left-2 right-2">
+                                <div className="bg-black/70 text-white px-2 py-1 rounded text-xs">
+                                  {item.likes.toLocaleString()} likes
+                                </div>
+                              </div>
+                            </div>
+                            <div className="p-3 space-y-2">
+                              <h5 className="font-medium text-black">{item.celebrity}</h5>
+                              <div className="flex items-center justify-between text-xs">
+                                <span className="text-blue-600">{item.collection}</span>
+                                <span className="text-gray-500">{item.date}</span>
+                              </div>
+                              <div className="flex space-x-1 pt-2">
+                                <Button size="sm" variant="outline" className="flex-1 border-gray-300 text-gray-600 text-xs">
+                                  <Eye className="w-3 h-3 mr-1" />
+                                  View
+                                </Button>
+                                <Button size="sm" variant="outline" className="flex-1 border-gray-300 text-gray-600 text-xs">
+                                  <Share2 className="w-3 h-3 mr-1" />
+                                  Share
+                                </Button>
+                              </div>
+                            </div>
+                          </CardContent>
+                        </Card>
+                      ))}
+                    </div>
+
+                    <div className="flex justify-center">
+                      <Button variant="outline" className="border-black text-black">
+                        <ChevronDown className="w-4 h-4 mr-2" />
+                        Load More Items
+                      </Button>
+                    </div>
+                  </div>
+                </TabsContent>
+
+                {/* Organization Tab */}
+                <TabsContent value="organization" className="p-6 space-y-6">
+                  <div className="grid grid-cols-2 gap-6">
+                    <Card className="border-2 border-black">
+                      <CardHeader>
+                        <CardTitle className="text-black">Smart Organization</CardTitle>
+                      </CardHeader>
+                      <CardContent className="space-y-4">
+                        <div className="space-y-4">
+                          <div className="p-3 bg-purple-50 border border-purple-200 rounded">
+                            <h5 className="font-medium text-purple-800 mb-2">AI-Powered Sorting</h5>
+                            <p className="text-sm text-purple-700 mb-3">
+                              Let AI automatically organize your saved items by style, occasion, color, and season.
+                            </p>
+                            <Button size="sm" className="bg-purple-600 text-white">
+                              <Sparkles className="w-4 h-4 mr-2" />
+                              Enable AI Organization
+                            </Button>
+                          </div>
+
+                          <div className="p-3 bg-blue-50 border border-blue-200 rounded">
+                            <h5 className="font-medium text-blue-800 mb-2">Smart Tags</h5>
+                            <p className="text-sm text-blue-700 mb-3">
+                              Automatically tag items with style attributes, brands, colors, and occasions.
+                            </p>
+                            <Button size="sm" className="bg-blue-600 text-white">
+                              <Tag className="w-4 h-4 mr-2" />
+                              Auto-Tag Items
+                            </Button>
+                          </div>
+
+                          <div className="p-3 bg-green-50 border border-green-200 rounded">
+                            <h5 className="font-medium text-green-800 mb-2">Duplicate Detection</h5>
+                            <p className="text-sm text-green-700 mb-3">
+                              Find and manage duplicate or similar outfits across your collections.
+                            </p>
+                            <Button size="sm" className="bg-green-600 text-white">
+                              <Search className="w-4 h-4 mr-2" />
+                              Find Duplicates
+                            </Button>
+                          </div>
+
+                          <div className="p-3 bg-orange-50 border border-orange-200 rounded">
+                            <h5 className="font-medium text-orange-800 mb-2">Collection Health</h5>
+                            <p className="text-sm text-orange-700 mb-3">
+                              Check collection organization and get suggestions for better management.
+                            </p>
+                            <Button size="sm" className="bg-orange-600 text-white">
+                              <Shield className="w-4 h-4 mr-2" />
+                              Check Health
+                            </Button>
+                          </div>
+                        </div>
+                      </CardContent>
+                    </Card>
+
+                    <Card className="border-2 border-black">
+                      <CardHeader>
+                        <CardTitle className="text-black">Organization Tools</CardTitle>
+                      </CardHeader>
+                      <CardContent className="space-y-4">
+                        <div className="space-y-4">
+                          <div>
+                            <h5 className="font-medium text-black mb-3">Bulk Actions</h5>
+                            <div className="space-y-2">
+                              <Button size="sm" variant="outline" className="w-full border-black text-black">
+                                <FolderOpen className="w-4 h-4 mr-2" />
+                                Move Selected Items
+                              </Button>
+                              <Button size="sm" variant="outline" className="w-full border-black text-black">
+                                <Tag className="w-4 h-4 mr-2" />
+                                Bulk Tag Items
+                              </Button>
+                              <Button size="sm" variant="outline" className="w-full border-black text-black">
+                                <Trash2 className="w-4 h-4 mr-2" />
+                                Delete Selected
+                              </Button>
+                            </div>
+                          </div>
+
+                          <div>
+                            <h5 className="font-medium text-black mb-3">Sort & Filter Options</h5>
+                            <div className="space-y-2">
+                              <div className="grid grid-cols-2 gap-2">
+                                <select className="p-2 border border-gray-300 rounded text-sm">
+                                  <option>By Date</option>
+                                  <option>By Celebrity</option>
+                                  <option>By Engagement</option>
+                                  <option>By Collection</option>
+                                </select>
+                                <select className="p-2 border border-gray-300 rounded text-sm">
+                                  <option>Newest First</option>
+                                  <option>Oldest First</option>
+                                  <option>Most Popular</option>
+                                  <option>Least Popular</option>
+                                </select>
+                              </div>
+                            </div>
+                          </div>
+
+                          <div>
+                            <h5 className="font-medium text-black mb-3">Custom Labels</h5>
+                            <div className="space-y-2">
+                              <input 
+                                type="text" 
+                                placeholder="Create custom label..."
+                                className="w-full p-2 border border-gray-300 rounded text-sm"
+                              />
+                              <div className="flex flex-wrap gap-1">
+                                {['Formal', 'Casual', 'Party', 'Work', 'Weekend', 'Vacation'].map((label) => (
+                                  <Badge key={label} className="bg-gray-500 text-white text-xs">
+                                    {label}
+                                  </Badge>
+                                ))}
+                              </div>
+                            </div>
+                          </div>
+                        </div>
+
+                        <Button className="w-full bg-black text-white">
+                          <Settings className="w-4 h-4 mr-2" />
+                          Advanced Organization
+                        </Button>
+                      </CardContent>
+                    </Card>
+                  </div>
+                </TabsContent>
+
+                {/* Sync & Backup Tab */}
+                <TabsContent value="sync-backup" className="p-6 space-y-6">
+                  <div className="grid grid-cols-3 gap-6">
+                    <Card className="border-2 border-black">
+                      <CardHeader>
+                        <CardTitle className="text-black">Cloud Sync</CardTitle>
+                      </CardHeader>
+                      <CardContent className="space-y-4">
+                        <div className="text-center">
+                          <div className="w-16 h-16 bg-green-500 rounded-full flex items-center justify-center mx-auto mb-3">
+                            <Cloud className="w-8 h-8 text-white" />
+                          </div>
+                          <div className="text-lg font-bold text-green-600">Synced</div>
+                          <div className="text-sm text-gray-600">Last sync: 2 minutes ago</div>
+                        </div>
+
+                        <div className="space-y-3">
+                          <div className="p-3 border border-gray-200 rounded">
+                            <div className="flex justify-between items-center">
+                              <span className="text-sm font-medium text-black">Collections:</span>
+                              <span className="text-sm text-green-600">5/5 synced</span>
+                            </div>
+                          </div>
+                          <div className="p-3 border border-gray-200 rounded">
+                            <div className="flex justify-between items-center">
+                              <span className="text-sm font-medium text-black">Saved items:</span>
+                              <span className="text-sm text-green-600">591/591 synced</span>
+                            </div>
+                          </div>
+                          <div className="p-3 border border-gray-200 rounded">
+                            <div className="flex justify-between items-center">
+                              <span className="text-sm font-medium text-black">Settings:</span>
+                              <span className="text-sm text-green-600">Up to date</span>
+                            </div>
+                          </div>
+                        </div>
+
+                        <div className="space-y-2">
+                          <label className="flex items-center space-x-2 text-sm">
+                            <input type="checkbox" defaultChecked className="rounded" />
+                            <span className="text-gray-700">Auto-sync new saves</span>
+                          </label>
+                          <label className="flex items-center space-x-2 text-sm">
+                            <input type="checkbox" defaultChecked className="rounded" />
+                            <span className="text-gray-700">Sync across devices</span>
+                          </label>
+                          <label className="flex items-center space-x-2 text-sm">
+                            <input type="checkbox" className="rounded" />
+                            <span className="text-gray-700">Offline access</span>
+                          </label>
+                        </div>
+
+                        <Button className="w-full bg-blue-600 text-white">
+                          <RefreshCw className="w-4 h-4 mr-2" />
+                          Force Sync Now
+                        </Button>
+                      </CardContent>
+                    </Card>
+
+                    <Card className="border-2 border-black">
+                      <CardHeader>
+                        <CardTitle className="text-black">Backup & Export</CardTitle>
+                      </CardHeader>
+                      <CardContent className="space-y-4">
+                        <div className="space-y-4">
+                          <div className="p-3 bg-blue-50 border border-blue-200 rounded">
+                            <h5 className="font-medium text-blue-800 mb-2">Full Backup</h5>
+                            <p className="text-sm text-blue-700 mb-3">
+                              Create a complete backup of all your collections, saved items, and settings.
+                            </p>
+                            <Button size="sm" className="bg-blue-600 text-white">
+                              <Archive className="w-4 h-4 mr-2" />
+                              Create Backup
+                            </Button>
+                          </div>
+
+                          <div className="p-3 bg-green-50 border border-green-200 rounded">
+                            <h5 className="font-medium text-green-800 mb-2">Export Collections</h5>
+                            <p className="text-sm text-green-700 mb-3">
+                              Export your collections in various formats (PDF, CSV, JSON).
+                            </p>
+                            <Button size="sm" className="bg-green-600 text-white">
+                              <Download className="w-4 h-4 mr-2" />
+                              Export Data
+                            </Button>
+                          </div>
+
+                          <div className="p-3 bg-purple-50 border border-purple-200 rounded">
+                            <h5 className="font-medium text-purple-800 mb-2">Import Collections</h5>
+                            <p className="text-sm text-purple-700 mb-3">
+                              Import saved items from other platforms or previous backups.
+                            </p>
+                            <Button size="sm" className="bg-purple-600 text-white">
+                              <Upload className="w-4 h-4 mr-2" />
+                              Import Data
+                            </Button>
+                          </div>
+                        </div>
+
+                        <div className="pt-3 border-t border-gray-200">
+                          <h5 className="font-medium text-black mb-2">Recent Backups</h5>
+                          <div className="space-y-1 text-sm">
+                            <div className="flex justify-between">
+                              <span className="text-gray-600">Full backup:</span>
+                              <span className="text-black">Yesterday</span>
+                            </div>
+                            <div className="flex justify-between">
+                              <span className="text-gray-600">Collections only:</span>
+                              <span className="text-black">3 days ago</span>
+                            </div>
+                            <div className="flex justify-between">
+                              <span className="text-gray-600">Settings backup:</span>
+                              <span className="text-black">1 week ago</span>
+                            </div>
+                          </div>
+                        </div>
+                      </CardContent>
+                    </Card>
+
+                    <Card className="border-2 border-black">
+                      <CardHeader>
+                        <CardTitle className="text-black">Storage & Limits</CardTitle>
+                      </CardHeader>
+                      <CardContent className="space-y-4">
+                        <div className="text-center">
+                          <div className="text-2xl font-bold text-blue-600">2.4GB</div>
+                          <div className="text-sm text-gray-600">Used of 5GB</div>
+                        </div>
+
+                        <div className="space-y-3">
+                          <div>
+                            <div className="flex justify-between text-sm mb-1">
+                              <span className="text-gray-600">Storage used:</span>
+                              <span className="text-black">48%</span>
+                            </div>
+                            <div className="w-full bg-gray-200 rounded-full h-2">
+                              <div className="bg-blue-500 h-2 rounded-full" style={{ width: '48%' }}></div>
+                            </div>
+                          </div>
+
+                          <div className="space-y-2">
+                            <div className="flex justify-between text-sm">
+                              <span className="text-gray-600">Images & media:</span>
+                              <span className="text-black">1.8GB</span>
+                            </div>
+                            <div className="flex justify-between text-sm">
+                              <span className="text-gray-600">Collections data:</span>
+                              <span className="text-black">0.4GB</span>
+                            </div>
+                            <div className="flex justify-between text-sm">
+                              <span className="text-gray-600">Backup files:</span>
+                              <span className="text-black">0.2GB</span>
+                            </div>
+                          </div>
+                        </div>
+
+                        <div className="space-y-2 pt-3 border-t border-gray-200">
+                          <Button size="sm" variant="outline" className="w-full border-orange-500 text-orange-600">
+                            <Trash2 className="w-4 h-4 mr-2" />
+                            Clean Up Storage
+                          </Button>
+                          <Button size="sm" variant="outline" className="w-full border-green-500 text-green-600">
+                            <Crown className="w-4 h-4 mr-2" />
+                            Upgrade Storage
+                          </Button>
+                        </div>
+
+                        <div className="p-2 bg-yellow-50 border border-yellow-200 rounded text-xs text-yellow-700">
+                          Tip: Clear old backups and optimize images to free up space.
+                        </div>
+                      </CardContent>
+                    </Card>
+                  </div>
+                </TabsContent>
+
+                {/* Advanced Save Tab */}
+                <TabsContent value="advanced-save" className="p-6 space-y-6">
+                  <div className="grid grid-cols-2 gap-6">
+                    <Card className="border-2 border-black">
+                      <CardHeader>
+                        <CardTitle className="text-black">Advanced Save Features</CardTitle>
+                      </CardHeader>
+                      <CardContent className="space-y-4">
+                        <div className="space-y-4">
+                          <div className="p-3 bg-purple-50 border border-purple-200 rounded">
+                            <h5 className="font-medium text-purple-800 mb-2">AI Style Analysis</h5>
+                            <p className="text-sm text-purple-700 mb-3">
+                              Automatically analyze and tag outfits with style attributes, colors, and fashion details.
+                            </p>
+                            <Button size="sm" className="bg-purple-600 text-white">
+                              <Sparkles className="w-4 h-4 mr-2" />
+                              Enable AI Analysis
+                            </Button>
+                          </div>
+
+                          <div className="p-3 bg-green-50 border border-green-200 rounded">
+                            <h5 className="font-medium text-green-800 mb-2">Smart Notifications</h5>
+                            <p className="text-sm text-green-700 mb-3">
+                              Get notified when similar outfits trend or when your saved celebrities post new looks.
+                            </p>
+                            <Button size="sm" className="bg-green-600 text-white">
+                              <Bell className="w-4 h-4 mr-2" />
+                              Setup Notifications
+                            </Button>
+                          </div>
+
+                          <div className="p-3 bg-blue-50 border border-blue-200 rounded">
+                            <h5 className="font-medium text-blue-800 mb-2">Collaboration Mode</h5>
+                            <p className="text-sm text-blue-700 mb-3">
+                              Share collections with friends and collaborate on fashion inspiration boards.
+                            </p>
+                            <Button size="sm" className="bg-blue-600 text-white">
+                              <Users className="w-4 h-4 mr-2" />
+                              Enable Collaboration
+                            </Button>
+                          </div>
+
+                          <div className="p-3 bg-orange-50 border border-orange-200 rounded">
+                            <h5 className="font-medium text-orange-800 mb-2">Shopping Integration</h5>
+                            <p className="text-sm text-orange-700 mb-3">
+                              Automatically find and save shopping links for items in your saved outfits.
+                            </p>
+                            <Button size="sm" className="bg-orange-600 text-white">
+                              <ShoppingBag className="w-4 h-4 mr-2" />
+                              Connect Shopping
+                            </Button>
+                          </div>
+                        </div>
+                      </CardContent>
+                    </Card>
+
+                    <Card className="border-2 border-black">
+                      <CardHeader>
+                        <CardTitle className="text-black">Automation Settings</CardTitle>
+                      </CardHeader>
+                      <CardContent className="space-y-4">
+                        <div className="space-y-4">
+                          <div>
+                            <h5 className="font-medium text-black mb-3">Auto-Save Rules</h5>
+                            <div className="space-y-2">
+                              <label className="flex items-center space-x-2 text-sm">
+                                <input type="checkbox" className="rounded" />
+                                <span className="text-gray-700">Auto-save posts from followed celebrities</span>
+                              </label>
+                              <label className="flex items-center space-x-2 text-sm">
+                                <input type="checkbox" className="rounded" />
+                                <span className="text-gray-700">Auto-save viral fashion posts</span>
+                              </label>
+                              <label className="flex items-center space-x-2 text-sm">
+                                <input type="checkbox" defaultChecked className="rounded" />
+                                <span className="text-gray-700">Auto-organize by style category</span>
+                              </label>
+                            </div>
+                          </div>
+
+                          <div>
+                            <h5 className="font-medium text-black mb-3">Quality Filters</h5>
+                            <div className="space-y-2">
+                              <div className="flex items-center space-x-2">
+                                <label className="text-sm text-gray-700 w-32">Min engagement:</label>
+                                <input type="number" defaultValue="50000" className="flex-1 p-1 border border-gray-300 rounded text-xs" />
+                              </div>
+                              <div className="flex items-center space-x-2">
+                                <label className="text-sm text-gray-700 w-32">Image quality:</label>
+                                <select className="flex-1 p-1 border border-gray-300 rounded text-xs">
+                                  <option>High only</option>
+                                  <option>Medium or higher</option>
+                                  <option>Any quality</option>
+                                </select>
+                              </div>
+                              <div className="flex items-center space-x-2">
+                                <label className="text-sm text-gray-700 w-32">Celebrity tier:</label>
+                                <select className="flex-1 p-1 border border-gray-300 rounded text-xs">
+                                  <option>A-list only</option>
+                                  <option>A-list & B-list</option>
+                                  <option>All celebrities</option>
+                                </select>
+                              </div>
+                            </div>
+                          </div>
+
+                          <div>
+                            <h5 className="font-medium text-black mb-3">Smart Categorization</h5>
+                            <div className="space-y-2">
+                              <label className="flex items-center space-x-2 text-sm">
+                                <input type="checkbox" defaultChecked className="rounded" />
+                                <span className="text-gray-700">Auto-detect occasion type</span>
+                              </label>
+                              <label className="flex items-center space-x-2 text-sm">
+                                <input type="checkbox" defaultChecked className="rounded" />
+                                <span className="text-gray-700">Auto-tag color palette</span>
+                              </label>
+                              <label className="flex items-center space-x-2 text-sm">
+                                <input type="checkbox" className="rounded" />
+                                <span className="text-gray-700">Auto-identify brands</span>
+                              </label>
+                            </div>
+                          </div>
+                        </div>
+
+                        <Button className="w-full bg-black text-white">
+                          <Settings className="w-4 h-4 mr-2" />
+                          Save Automation Settings
                         </Button>
                       </CardContent>
                     </Card>
