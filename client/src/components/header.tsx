@@ -271,7 +271,6 @@ export default function Header({ onSearch }: HeaderProps) {
                 className="bg-black text-white font-medium text-xs px-4 py-2 tracking-wide uppercase"
               >
                 <span className="flex items-center gap-2">
-                  <Crown className="h-4 w-4 text-yellow-400" />
                   THE STORE
                   <Badge className="bg-red-500 text-white text-[10px] px-1.5 py-0.5 ml-1">NEW</Badge>
                 </span>
