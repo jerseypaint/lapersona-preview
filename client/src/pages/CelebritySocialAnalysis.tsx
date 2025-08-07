@@ -14,7 +14,8 @@ import {
   ShoppingCart, Truck, CreditCard, Shield, FileText, ArrowLeft,
   User, Leaf, Recycle, RotateCcw, CheckCircle, Award, Package,
   Link2, QrCode, Upload, Wand2, Code, Key, RefreshCw, Pause,
-  ShieldX, AlertTriangle, Scale, Type, EyeOff, Phone
+  ShieldX, AlertTriangle, Scale, Type, EyeOff, Phone, Smartphone,
+  Tablet, Monitor
 } from "lucide-react";
 import { 
   SiInstagram, SiTiktok, SiX, SiYoutube, SiFacebook, 
@@ -104,6 +105,7 @@ export default function CelebritySocialAnalysis() {
   const [hideModal, setHideModal] = useState<SocialPost | null>(null);
   const [blockModal, setBlockModal] = useState<SocialPost | null>(null);
   const [copyLinkModal, setCopyLinkModal] = useState<SocialPost | null>(null);
+  const [previewModal, setPreviewModal] = useState<SocialPost | null>(null);
   const [analysisMode, setAnalysisMode] = useState<"grid" | "detailed">("grid");
   const [isScanning, setIsScanning] = useState(false);
   const [showScanModal, setShowScanModal] = useState(false);
@@ -2007,7 +2009,12 @@ export default function CelebritySocialAnalysis() {
                           </div>
                           
                           <div className="grid grid-cols-2 gap-3">
-                            <Button size="sm" variant="outline" className="border-black text-black">
+                            <Button 
+                              size="sm" 
+                              variant="outline" 
+                              className="border-black text-black"
+                              onClick={() => setPreviewModal(viewPostModal)}
+                            >
                               Preview
                             </Button>
                             <Button size="sm" variant="outline" className="border-black text-black">
@@ -12260,6 +12267,1022 @@ export default function CelebritySocialAnalysis() {
                       </CardContent>
                     </Card>
                   </div>
+                </TabsContent>
+              </Tabs>
+            </div>
+          </div>
+        </div>
+      )}
+
+      {/* Preview Modal */}
+      {previewModal && (
+        <div className="fixed inset-0 bg-black bg-opacity-50 flex items-center justify-center z-50 p-4">
+          <div className="bg-white rounded-lg shadow-xl max-w-7xl w-full max-h-[90vh] overflow-hidden">
+            <div className="flex items-center justify-between p-6 border-b border-gray-200">
+              <div className="flex items-center space-x-4">
+                <Eye className="w-6 h-6 text-blue-500" />
+                <div>
+                  <h2 className="text-2xl font-bold text-black">Preview {previewModal.celebrityName}'s Post</h2>
+                  <p className="text-gray-600">
+                    Interactive preview with multiple viewing modes, device simulations, and engagement insights
+                  </p>
+                </div>
+              </div>
+              <Button 
+                variant="outline" 
+                size="sm" 
+                onClick={() => setPreviewModal(null)}
+                className="border-black text-black"
+              >
+                ✕
+              </Button>
+            </div>
+            
+            <div className="h-[75vh] overflow-y-auto">
+              <Tabs defaultValue="live-preview" className="w-full">
+                <TabsList className="grid w-full grid-cols-6 bg-gray-100 p-1 m-4">
+                  <TabsTrigger value="live-preview" className="text-black data-[state=active]:bg-white data-[state=active]:text-black">
+                    Live Preview
+                  </TabsTrigger>
+                  <TabsTrigger value="device-views" className="text-black data-[state=active]:bg-white data-[state=active]:text-black">
+                    Device Views
+                  </TabsTrigger>
+                  <TabsTrigger value="embed-preview" className="text-black data-[state=active]:bg-white data-[state=active]:text-black">
+                    Embed Preview
+                  </TabsTrigger>
+                  <TabsTrigger value="social-formats" className="text-black data-[state=active]:bg-white data-[state=active]:text-black">
+                    Social Formats
+                  </TabsTrigger>
+                  <TabsTrigger value="engagement-sim" className="text-black data-[state=active]:bg-white data-[state=active]:text-black">
+                    Engagement Sim
+                  </TabsTrigger>
+                  <TabsTrigger value="analytics-view" className="text-black data-[state=active]:bg-white data-[state=active]:text-black">
+                    Analytics View
+                  </TabsTrigger>
+                </TabsList>
+
+                {/* Live Preview Tab */}
+                <TabsContent value="live-preview" className="p-6 space-y-6">
+                  <div className="grid grid-cols-3 gap-6">
+                    <div className="col-span-2">
+                      <Card className="border-2 border-black">
+                        <CardHeader>
+                          <CardTitle className="text-black flex items-center justify-between">
+                            Full-Size Preview
+                            <div className="flex space-x-2">
+                              <Badge className="bg-green-100 text-green-800">Live</Badge>
+                              <Badge className="bg-blue-100 text-blue-800">Interactive</Badge>
+                            </div>
+                          </CardTitle>
+                        </CardHeader>
+                        <CardContent className="p-0">
+                          <div className="relative bg-white border border-gray-200 rounded-lg overflow-hidden" style={{height: '600px'}}>
+                            <div className="absolute top-4 left-4 right-4 bg-white rounded-lg shadow-lg border-2 border-black p-4">
+                              <div className="flex items-center justify-between mb-3">
+                                <div className="flex items-center space-x-3">
+                                  <div className="w-10 h-10 bg-gray-300 rounded-full flex items-center justify-center">
+                                    <User className="w-6 h-6 text-gray-600" />
+                                  </div>
+                                  <div>
+                                    <h4 className="font-bold text-black">{previewModal.celebrityName}</h4>
+                                    <p className="text-sm text-gray-600">@{previewModal.celebrityName.toLowerCase().replace(' ', '')}</p>
+                                  </div>
+                                </div>
+                                <div className="text-sm text-gray-500">
+                                  {new Date(previewModal.timestamp).toLocaleString()}
+                                </div>
+                              </div>
+
+                              <img 
+                                src={previewModal.imageUrl}
+                                alt={`${previewModal.celebrityName} post preview`}
+                                className="w-full h-80 object-cover rounded-lg mb-3"
+                              />
+
+                              <div className="flex items-center justify-between">
+                                <div className="flex items-center space-x-6">
+                                  <div className="flex items-center space-x-2">
+                                    <Heart className="w-5 h-5 text-red-500" />
+                                    <span className="text-sm font-medium">{(previewModal.engagement.likes / 1000).toFixed(1)}K</span>
+                                  </div>
+                                  <div className="flex items-center space-x-2">
+                                    <MessageCircle className="w-5 h-5 text-blue-500" />
+                                    <span className="text-sm font-medium">{(previewModal.engagement.comments / 1000).toFixed(1)}K</span>
+                                  </div>
+                                  <div className="flex items-center space-x-2">
+                                    <Share2 className="w-5 h-5 text-green-500" />
+                                    <span className="text-sm font-medium">{(previewModal.engagement.shares / 1000).toFixed(1)}K</span>
+                                  </div>
+                                </div>
+                                <Button size="sm" variant="outline" className="border-black text-black">
+                                  <ShoppingBag className="w-4 h-4 mr-1" />
+                                  Shop Look
+                                </Button>
+                              </div>
+                            </div>
+                          </div>
+                        </CardContent>
+                      </Card>
+                    </div>
+
+                    <div className="space-y-4">
+                      <Card className="border-2 border-black">
+                        <CardHeader>
+                          <CardTitle className="text-black">Preview Controls</CardTitle>
+                        </CardHeader>
+                        <CardContent className="space-y-3">
+                          <div>
+                            <label className="block text-sm font-medium text-black mb-2">Theme Mode</label>
+                            <div className="flex space-x-2">
+                              <Button size="sm" className="bg-white text-black border border-black flex-1">Light</Button>
+                              <Button size="sm" variant="outline" className="border-black text-black flex-1">Dark</Button>
+                            </div>
+                          </div>
+
+                          <div>
+                            <label className="block text-sm font-medium text-black mb-2">Zoom Level</label>
+                            <div className="grid grid-cols-3 gap-1">
+                              <Button size="sm" variant="outline" className="border-black text-black text-xs">75%</Button>
+                              <Button size="sm" className="bg-black text-white text-xs">100%</Button>
+                              <Button size="sm" variant="outline" className="border-black text-black text-xs">125%</Button>
+                            </div>
+                          </div>
+
+                          <div>
+                            <label className="block text-sm font-medium text-black mb-2">Layout Options</label>
+                            <div className="space-y-2">
+                              <label className="flex items-center space-x-2">
+                                <input type="checkbox" defaultChecked className="text-black" />
+                                <span className="text-sm text-gray-700">Show engagement</span>
+                              </label>
+                              <label className="flex items-center space-x-2">
+                                <input type="checkbox" defaultChecked className="text-black" />
+                                <span className="text-sm text-gray-700">Show timestamp</span>
+                              </label>
+                              <label className="flex items-center space-x-2">
+                                <input type="checkbox" className="text-black" />
+                                <span className="text-sm text-gray-700">Auto-refresh</span>
+                              </label>
+                            </div>
+                          </div>
+                        </CardContent>
+                      </Card>
+
+                      <Card className="border-2 border-black">
+                        <CardHeader>
+                          <CardTitle className="text-black">Quick Actions</CardTitle>
+                        </CardHeader>
+                        <CardContent className="space-y-2">
+                          <Button size="sm" variant="outline" className="w-full border-black text-black">
+                            <Download className="w-4 h-4 mr-2" />
+                            Save Screenshot
+                          </Button>
+                          <Button size="sm" variant="outline" className="w-full border-black text-black">
+                            <Share2 className="w-4 h-4 mr-2" />
+                            Share Preview
+                          </Button>
+                          <Button size="sm" variant="outline" className="w-full border-black text-black">
+                            <ExternalLink className="w-4 h-4 mr-2" />
+                            Open Original
+                          </Button>
+                        </CardContent>
+                      </Card>
+                    </div>
+                  </div>
+                </TabsContent>
+
+                {/* Device Views Tab */}
+                <TabsContent value="device-views" className="p-6 space-y-6">
+                  <div className="grid grid-cols-4 gap-6">
+                    <Card className="border-2 border-black">
+                      <CardHeader>
+                        <CardTitle className="text-black flex items-center">
+                          <Smartphone className="w-5 h-5 mr-2" />
+                          Mobile View
+                        </CardTitle>
+                      </CardHeader>
+                      <CardContent className="p-2">
+                        <div className="bg-black rounded-2xl p-2" style={{aspectRatio: '9/16'}}>
+                          <div className="bg-white rounded-xl h-full p-2 overflow-hidden">
+                            <div className="flex items-center justify-between mb-2">
+                              <div className="flex items-center space-x-2">
+                                <div className="w-6 h-6 bg-gray-300 rounded-full"></div>
+                                <div>
+                                  <div className="text-xs font-bold">{previewModal.celebrityName}</div>
+                                  <div className="text-xs text-gray-500">2h</div>
+                                </div>
+                              </div>
+                              <button className="text-xs">⋯</button>
+                            </div>
+                            <img 
+                              src={previewModal.imageUrl}
+                              alt="Mobile preview"
+                              className="w-full h-32 object-cover rounded mb-2"
+                            />
+                            <div className="flex items-center justify-between text-xs">
+                              <div className="flex space-x-3">
+                                <span>♥ {Math.floor(previewModal.engagement.likes / 1000)}K</span>
+                                <span>💬 {Math.floor(previewModal.engagement.comments / 1000)}K</span>
+                                <span>↗ {Math.floor(previewModal.engagement.shares / 1000)}K</span>
+                              </div>
+                            </div>
+                          </div>
+                        </div>
+                      </CardContent>
+                    </Card>
+
+                    <Card className="border-2 border-black">
+                      <CardHeader>
+                        <CardTitle className="text-black flex items-center">
+                          <Tablet className="w-5 h-5 mr-2" />
+                          Tablet View
+                        </CardTitle>
+                      </CardHeader>
+                      <CardContent className="p-2">
+                        <div className="bg-black rounded-lg p-2" style={{aspectRatio: '4/3'}}>
+                          <div className="bg-white rounded h-full p-3 overflow-hidden">
+                            <div className="flex items-center justify-between mb-3">
+                              <div className="flex items-center space-x-3">
+                                <div className="w-8 h-8 bg-gray-300 rounded-full"></div>
+                                <div>
+                                  <div className="text-sm font-bold">{previewModal.celebrityName}</div>
+                                  <div className="text-xs text-gray-500">2 hours ago</div>
+                                </div>
+                              </div>
+                            </div>
+                            <img 
+                              src={previewModal.imageUrl}
+                              alt="Tablet preview"
+                              className="w-full h-20 object-cover rounded mb-2"
+                            />
+                            <div className="flex items-center justify-between text-sm">
+                              <div className="flex space-x-4">
+                                <span>❤ {Math.floor(previewModal.engagement.likes / 1000)}K</span>
+                                <span>💬 {Math.floor(previewModal.engagement.comments / 1000)}K</span>
+                              </div>
+                              <Button size="sm" variant="outline" className="border-black text-black text-xs px-2 py-1">
+                                Shop
+                              </Button>
+                            </div>
+                          </div>
+                        </div>
+                      </CardContent>
+                    </Card>
+
+                    <Card className="border-2 border-black">
+                      <CardHeader>
+                        <CardTitle className="text-black flex items-center">
+                          <Monitor className="w-5 h-5 mr-2" />
+                          Desktop View
+                        </CardTitle>
+                      </CardHeader>
+                      <CardContent className="p-2">
+                        <div className="bg-gray-200 rounded p-2" style={{aspectRatio: '16/10'}}>
+                          <div className="bg-white rounded h-full p-2 overflow-hidden">
+                            <div className="flex items-center justify-between mb-2">
+                              <div className="flex items-center space-x-2">
+                                <div className="w-6 h-6 bg-gray-300 rounded-full"></div>
+                                <div className="text-xs font-bold">{previewModal.celebrityName}</div>
+                                <div className="text-xs text-gray-500">• 2h</div>
+                              </div>
+                              <div className="text-xs">⋯</div>
+                            </div>
+                            <img 
+                              src={previewModal.imageUrl}
+                              alt="Desktop preview"
+                              className="w-full h-16 object-cover rounded mb-1"
+                            />
+                            <div className="flex items-center justify-between text-xs">
+                              <div className="flex space-x-2">
+                                <span>👍 {Math.floor(previewModal.engagement.likes / 1000)}K</span>
+                                <span>💬 {Math.floor(previewModal.engagement.comments / 1000)}K</span>
+                                <span>🔄 {Math.floor(previewModal.engagement.shares / 1000)}K</span>
+                              </div>
+                            </div>
+                          </div>
+                        </div>
+                      </CardContent>
+                    </Card>
+
+                    <Card className="border-2 border-black">
+                      <CardHeader>
+                        <CardTitle className="text-black">Device Analytics</CardTitle>
+                      </CardHeader>
+                      <CardContent className="space-y-3">
+                        <div className="text-center">
+                          <div className="text-lg font-bold text-black">72%</div>
+                          <div className="text-xs text-gray-600">Mobile Traffic</div>
+                        </div>
+                        <div className="space-y-2 text-xs">
+                          <div className="flex justify-between">
+                            <span className="text-gray-600">Mobile:</span>
+                            <span className="text-black">72%</span>
+                          </div>
+                          <div className="flex justify-between">
+                            <span className="text-gray-600">Desktop:</span>
+                            <span className="text-black">18%</span>
+                          </div>
+                          <div className="flex justify-between">
+                            <span className="text-gray-600">Tablet:</span>
+                            <span className="text-black">10%</span>
+                          </div>
+                        </div>
+                        <Button size="sm" variant="outline" className="w-full border-black text-black text-xs">
+                          <BarChart3 className="w-3 h-3 mr-1" />
+                          Full Report
+                        </Button>
+                      </CardContent>
+                    </Card>
+                  </div>
+                </TabsContent>
+
+                {/* Embed Preview Tab */}
+                <TabsContent value="embed-preview" className="p-6 space-y-6">
+                  <div className="grid grid-cols-3 gap-6">
+                    <Card className="border-2 border-black">
+                      <CardHeader>
+                        <CardTitle className="text-black">Small Embed (300x400)</CardTitle>
+                      </CardHeader>
+                      <CardContent className="p-2">
+                        <div className="border-2 border-gray-300 rounded p-2" style={{width: '150px', height: '200px', fontSize: '8px'}}>
+                          <div className="flex items-center space-x-1 mb-1">
+                            <div className="w-3 h-3 bg-gray-300 rounded-full"></div>
+                            <div className="font-bold truncate">{previewModal.celebrityName}</div>
+                          </div>
+                          <img 
+                            src={previewModal.imageUrl}
+                            alt="Small embed preview"
+                            className="w-full h-20 object-cover rounded mb-1"
+                          />
+                          <div className="flex items-center justify-between">
+                            <div className="flex space-x-2 text-xs">
+                              <span>♥ {Math.floor(previewModal.engagement.likes / 1000)}K</span>
+                              <span>💬 {Math.floor(previewModal.engagement.comments / 100)}</span>
+                            </div>
+                            <button className="bg-black text-white px-1 rounded text-xs">Shop</button>
+                          </div>
+                        </div>
+                      </CardContent>
+                    </Card>
+
+                    <Card className="border-2 border-black">
+                      <CardHeader>
+                        <CardTitle className="text-black">Medium Embed (400x600)</CardTitle>
+                      </CardHeader>
+                      <CardContent className="p-2">
+                        <div className="border-2 border-gray-300 rounded p-3" style={{width: '200px', height: '300px', fontSize: '10px'}}>
+                          <div className="flex items-center space-x-2 mb-2">
+                            <div className="w-4 h-4 bg-gray-300 rounded-full"></div>
+                            <div>
+                              <div className="font-bold">{previewModal.celebrityName}</div>
+                              <div className="text-gray-500 text-xs">Fashion Inspiration</div>
+                            </div>
+                          </div>
+                          <img 
+                            src={previewModal.imageUrl}
+                            alt="Medium embed preview"
+                            className="w-full h-32 object-cover rounded mb-2"
+                          />
+                          <div className="space-y-1">
+                            <div className="flex items-center justify-between text-xs">
+                              <div className="flex space-x-3">
+                                <span>❤ {Math.floor(previewModal.engagement.likes / 1000)}K</span>
+                                <span>💬 {Math.floor(previewModal.engagement.comments / 1000)}K</span>
+                              </div>
+                            </div>
+                            <Button size="sm" className="w-full bg-black text-white text-xs py-1">
+                              <ShoppingBag className="w-3 h-3 mr-1" />
+                              Shop This Look
+                            </Button>
+                          </div>
+                        </div>
+                      </CardContent>
+                    </Card>
+
+                    <Card className="border-2 border-black">
+                      <CardHeader>
+                        <CardTitle className="text-black">Large Embed (500x750)</CardTitle>
+                      </CardHeader>
+                      <CardContent className="p-2">
+                        <div className="border-2 border-gray-300 rounded p-4" style={{width: '250px', height: '375px', fontSize: '11px'}}>
+                          <div className="flex items-center justify-between mb-3">
+                            <div className="flex items-center space-x-2">
+                              <div className="w-6 h-6 bg-gray-300 rounded-full"></div>
+                              <div>
+                                <div className="font-bold">{previewModal.celebrityName}</div>
+                                <div className="text-gray-500 text-xs">{new Date(previewModal.timestamp).toLocaleDateString()}</div>
+                              </div>
+                            </div>
+                            <div className="text-xs text-gray-500">⋯</div>
+                          </div>
+                          <img 
+                            src={previewModal.imageUrl}
+                            alt="Large embed preview"
+                            className="w-full h-40 object-cover rounded mb-3"
+                          />
+                          <div className="space-y-2">
+                            <div className="flex items-center justify-between text-sm">
+                              <div className="flex space-x-4">
+                                <span>♥ {Math.floor(previewModal.engagement.likes / 1000)}K</span>
+                                <span>💬 {Math.floor(previewModal.engagement.comments / 1000)}K</span>
+                                <span>↗ {Math.floor(previewModal.engagement.shares / 1000)}K</span>
+                              </div>
+                            </div>
+                            <div className="text-xs text-gray-600 mb-2">
+                              Total outfit value: ${previewModal.totalOutfitValue.toLocaleString()}
+                            </div>
+                            <Button className="w-full bg-black text-white text-xs py-2">
+                              <ShoppingBag className="w-3 h-3 mr-2" />
+                              Shop Complete Look - ${previewModal.totalOutfitValue.toLocaleString()}
+                            </Button>
+                          </div>
+                        </div>
+                      </CardContent>
+                    </Card>
+                  </div>
+
+                  <Card className="border-2 border-black">
+                    <CardHeader>
+                      <CardTitle className="text-black">Embed Customization</CardTitle>
+                    </CardHeader>
+                    <CardContent className="space-y-4">
+                      <div className="grid grid-cols-4 gap-4">
+                        <div>
+                          <label className="block text-sm font-medium text-black mb-2">Border Style</label>
+                          <select className="w-full p-2 border border-gray-300 rounded text-sm">
+                            <option>None</option>
+                            <option>Thin Border</option>
+                            <option>Thick Border</option>
+                            <option>Rounded Corners</option>
+                          </select>
+                        </div>
+                        <div>
+                          <label className="block text-sm font-medium text-black mb-2">Color Theme</label>
+                          <select className="w-full p-2 border border-gray-300 rounded text-sm">
+                            <option>Light</option>
+                            <option>Dark</option>
+                            <option>Brand Colors</option>
+                            <option>Custom</option>
+                          </select>
+                        </div>
+                        <div>
+                          <label className="block text-sm font-medium text-black mb-2">Button Style</label>
+                          <select className="w-full p-2 border border-gray-300 rounded text-sm">
+                            <option>Standard</option>
+                            <option>Minimal</option>
+                            <option>Bold</option>
+                            <option>Custom CTA</option>
+                          </select>
+                        </div>
+                        <div>
+                          <label className="block text-sm font-medium text-black mb-2">Layout</label>
+                          <select className="w-full p-2 border border-gray-300 rounded text-sm">
+                            <option>Vertical</option>
+                            <option>Horizontal</option>
+                            <option>Grid</option>
+                            <option>Carousel</option>
+                          </select>
+                        </div>
+                      </div>
+
+                      <div className="flex space-x-4">
+                        <Button className="bg-purple-600 text-white">
+                          <Wand2 className="w-4 h-4 mr-2" />
+                          Generate Custom Embed
+                        </Button>
+                        <Button variant="outline" className="border-black text-black">
+                          <Code className="w-4 h-4 mr-2" />
+                          View Generated Code
+                        </Button>
+                        <Button variant="outline" className="border-black text-black">
+                          <Download className="w-4 h-4 mr-2" />
+                          Export All Sizes
+                        </Button>
+                      </div>
+                    </CardContent>
+                  </Card>
+                </TabsContent>
+
+                {/* Social Formats Tab */}
+                <TabsContent value="social-formats" className="p-6 space-y-6">
+                  <div className="grid grid-cols-3 gap-6">
+                    {[
+                      { platform: 'Instagram', size: 'Square (1080x1080)', color: 'from-purple-400 to-pink-400', icon: '📷' },
+                      { platform: 'Instagram Stories', size: 'Vertical (1080x1920)', color: 'from-purple-600 to-pink-600', icon: '📱' },
+                      { platform: 'TikTok', size: 'Vertical (1080x1920)', color: 'from-black to-gray-800', icon: '🎵' },
+                      { platform: 'Twitter/X', size: 'Horizontal (1200x675)', color: 'from-blue-400 to-blue-600', icon: '🐦' },
+                      { platform: 'Facebook', size: 'Multiple formats', color: 'from-blue-600 to-blue-700', icon: '👥' },
+                      { platform: 'Pinterest', size: 'Pin (1000x1500)', color: 'from-red-500 to-red-600', icon: '📌' }
+                    ].map((format) => (
+                      <Card key={format.platform} className="border-2 border-black">
+                        <CardHeader>
+                          <CardTitle className="text-black flex items-center">
+                            <div className={`w-8 h-8 bg-gradient-to-r ${format.color} rounded-full flex items-center justify-center text-white mr-3`}>
+                              {format.icon}
+                            </div>
+                            {format.platform}
+                          </CardTitle>
+                          <p className="text-sm text-gray-600">{format.size}</p>
+                        </CardHeader>
+                        <CardContent className="space-y-3">
+                          <div className="bg-gray-100 rounded p-2 aspect-square flex items-center justify-center">
+                            <img 
+                              src={previewModal.imageUrl}
+                              alt={`${format.platform} format preview`}
+                              className="w-full h-full object-cover rounded"
+                              style={{
+                                aspectRatio: format.platform.includes('Stories') || format.platform === 'TikTok' 
+                                  ? '9/16' 
+                                  : format.platform === 'Pinterest' 
+                                  ? '2/3' 
+                                  : format.platform === 'Twitter/X' 
+                                  ? '16/9' 
+                                  : '1/1'
+                              }}
+                            />
+                          </div>
+                          
+                          <div className="space-y-2">
+                            <div className="flex justify-between text-sm">
+                              <span className="text-gray-600">Engagement Rate:</span>
+                              <span className="text-green-600">{(Math.random() * 5 + 2).toFixed(1)}%</span>
+                            </div>
+                            <div className="flex justify-between text-sm">
+                              <span className="text-gray-600">Optimal Time:</span>
+                              <span className="text-black">{Math.floor(Math.random() * 12 + 1)}:00 PM</span>
+                            </div>
+                          </div>
+
+                          <div className="flex space-x-2">
+                            <Button size="sm" variant="outline" className="border-black text-black flex-1">
+                              <Eye className="w-3 h-3 mr-1" />
+                              Preview
+                            </Button>
+                            <Button size="sm" variant="outline" className="border-black text-black flex-1">
+                              <Download className="w-3 h-3 mr-1" />
+                              Export
+                            </Button>
+                          </div>
+                        </CardContent>
+                      </Card>
+                    ))}
+                  </div>
+
+                  <Card className="border-2 border-black">
+                    <CardHeader>
+                      <CardTitle className="text-black">Multi-Platform Campaign Preview</CardTitle>
+                    </CardHeader>
+                    <CardContent className="space-y-4">
+                      <div className="grid grid-cols-4 gap-4">
+                        <div className="text-center p-3 bg-purple-50 border border-purple-200 rounded">
+                          <div className="text-lg font-bold text-purple-800">{Math.floor(Math.random() * 500 + 200)}K</div>
+                          <div className="text-xs text-purple-600">Instagram Reach</div>
+                        </div>
+                        <div className="text-center p-3 bg-black text-white rounded">
+                          <div className="text-lg font-bold">{Math.floor(Math.random() * 300 + 150)}K</div>
+                          <div className="text-xs">TikTok Views</div>
+                        </div>
+                        <div className="text-center p-3 bg-blue-50 border border-blue-200 rounded">
+                          <div className="text-lg font-bold text-blue-800">{Math.floor(Math.random() * 100 + 50)}K</div>
+                          <div className="text-xs text-blue-600">Twitter Impressions</div>
+                        </div>
+                        <div className="text-center p-3 bg-red-50 border border-red-200 rounded">
+                          <div className="text-lg font-bold text-red-800">{Math.floor(Math.random() * 80 + 40)}K</div>
+                          <div className="text-xs text-red-600">Pinterest Saves</div>
+                        </div>
+                      </div>
+
+                      <div className="flex justify-center space-x-4">
+                        <Button className="bg-green-600 text-white">
+                          <Zap className="w-4 h-4 mr-2" />
+                          Launch Multi-Platform Campaign
+                        </Button>
+                        <Button variant="outline" className="border-black text-black">
+                          <Calendar className="w-4 h-4 mr-2" />
+                          Schedule Posts
+                        </Button>
+                        <Button variant="outline" className="border-black text-black">
+                          <BarChart3 className="w-4 h-4 mr-2" />
+                          View Analytics Forecast
+                        </Button>
+                      </div>
+                    </CardContent>
+                  </Card>
+                </TabsContent>
+
+                {/* Engagement Simulation Tab */}
+                <TabsContent value="engagement-sim" className="p-6 space-y-6">
+                  <div className="grid grid-cols-2 gap-6">
+                    <Card className="border-2 border-black">
+                      <CardHeader>
+                        <CardTitle className="text-black">Live Engagement Simulator</CardTitle>
+                      </CardHeader>
+                      <CardContent className="space-y-4">
+                        <div className="bg-gray-50 border border-gray-300 rounded p-4">
+                          <div className="flex items-center justify-between mb-4">
+                            <h4 className="font-bold text-black">{previewModal.celebrityName}</h4>
+                            <Badge className="bg-red-100 text-red-800">● LIVE</Badge>
+                          </div>
+                          
+                          <img 
+                            src={previewModal.imageUrl}
+                            alt="Engagement simulation"
+                            className="w-full h-40 object-cover rounded mb-4"
+                          />
+
+                          <div className="space-y-3">
+                            <div className="flex items-center justify-between">
+                              <div className="flex items-center space-x-4">
+                                <div className="flex items-center space-x-1">
+                                  <Heart className="w-5 h-5 text-red-500" />
+                                  <span className="font-medium">{Math.floor(Math.random() * 50000 + previewModal.engagement.likes)}</span>
+                                </div>
+                                <div className="flex items-center space-x-1">
+                                  <MessageCircle className="w-5 h-5 text-blue-500" />
+                                  <span className="font-medium">{Math.floor(Math.random() * 5000 + previewModal.engagement.comments)}</span>
+                                </div>
+                                <div className="flex items-center space-x-1">
+                                  <Share2 className="w-5 h-5 text-green-500" />
+                                  <span className="font-medium">{Math.floor(Math.random() * 2000 + previewModal.engagement.shares)}</span>
+                                </div>
+                              </div>
+                            </div>
+
+                            <div className="space-y-2">
+                              <div className="flex justify-between text-sm">
+                                <span className="text-gray-600">Engagement Rate:</span>
+                                <span className="text-green-600 font-medium">{(Math.random() * 3 + 4).toFixed(2)}%</span>
+                              </div>
+                              <div className="flex justify-between text-sm">
+                                <span className="text-gray-600">Growth Rate:</span>
+                                <span className="text-blue-600 font-medium">+{(Math.random() * 15 + 5).toFixed(1)}%</span>
+                              </div>
+                              <div className="flex justify-between text-sm">
+                                <span className="text-gray-600">Viral Potential:</span>
+                                <span className="text-purple-600 font-medium">{Math.floor(Math.random() * 40 + 60)}%</span>
+                              </div>
+                            </div>
+                          </div>
+                        </div>
+
+                        <div className="space-y-2">
+                          <Button size="sm" className="w-full bg-red-600 text-white">
+                            <Play className="w-4 h-4 mr-2" />
+                            Start Live Simulation
+                          </Button>
+                          <div className="flex space-x-2">
+                            <Button size="sm" variant="outline" className="border-black text-black flex-1">
+                              <RefreshCw className="w-4 h-4 mr-1" />
+                              Reset
+                            </Button>
+                            <Button size="sm" variant="outline" className="border-black text-black flex-1">
+                              <Pause className="w-4 h-4 mr-1" />
+                              Pause
+                            </Button>
+                          </div>
+                        </div>
+                      </CardContent>
+                    </Card>
+
+                    <Card className="border-2 border-black">
+                      <CardHeader>
+                        <CardTitle className="text-black">Engagement Patterns</CardTitle>
+                      </CardHeader>
+                      <CardContent className="space-y-4">
+                        <div className="space-y-4">
+                          <div>
+                            <h5 className="font-medium text-black mb-3">Peak Engagement Times</h5>
+                            <div className="space-y-2">
+                              {[
+                                { time: '9:00 AM', percentage: Math.floor(Math.random() * 20 + 70) },
+                                { time: '1:00 PM', percentage: Math.floor(Math.random() * 25 + 75) },
+                                { time: '6:00 PM', percentage: Math.floor(Math.random() * 30 + 80) },
+                                { time: '9:00 PM', percentage: Math.floor(Math.random() * 25 + 75) }
+                              ].map((time) => (
+                                <div key={time.time} className="flex items-center justify-between">
+                                  <span className="text-sm text-gray-600">{time.time}</span>
+                                  <div className="flex items-center space-x-2">
+                                    <div className="w-20 h-2 bg-gray-200 rounded-full">
+                                      <div 
+                                        className="h-2 bg-blue-500 rounded-full"
+                                        style={{ width: `${time.percentage}%` }}
+                                      ></div>
+                                    </div>
+                                    <span className="text-sm font-medium">{time.percentage}%</span>
+                                  </div>
+                                </div>
+                              ))}
+                            </div>
+                          </div>
+
+                          <div>
+                            <h5 className="font-medium text-black mb-3">Audience Demographics</h5>
+                            <div className="space-y-2 text-sm">
+                              <div className="flex justify-between">
+                                <span className="text-gray-600">Age 18-24:</span>
+                                <span className="text-black">32%</span>
+                              </div>
+                              <div className="flex justify-between">
+                                <span className="text-gray-600">Age 25-34:</span>
+                                <span className="text-black">45%</span>
+                              </div>
+                              <div className="flex justify-between">
+                                <span className="text-gray-600">Age 35+:</span>
+                                <span className="text-black">23%</span>
+                              </div>
+                            </div>
+                          </div>
+
+                          <div>
+                            <h5 className="font-medium text-black mb-3">Interaction Types</h5>
+                            <div className="space-y-2 text-sm">
+                              <div className="flex justify-between">
+                                <span className="text-gray-600">Likes:</span>
+                                <span className="text-red-600">68%</span>
+                              </div>
+                              <div className="flex justify-between">
+                                <span className="text-gray-600">Comments:</span>
+                                <span className="text-blue-600">22%</span>
+                              </div>
+                              <div className="flex justify-between">
+                                <span className="text-gray-600">Shares:</span>
+                                <span className="text-green-600">10%</span>
+                              </div>
+                            </div>
+                          </div>
+                        </div>
+                      </CardContent>
+                    </Card>
+                  </div>
+
+                  <Card className="border-2 border-black">
+                    <CardHeader>
+                      <CardTitle className="text-black">A/B Testing Simulation</CardTitle>
+                    </CardHeader>
+                    <CardContent className="space-y-4">
+                      <div className="grid grid-cols-2 gap-6">
+                        <div className="space-y-3">
+                          <h5 className="font-medium text-black">Version A (Current)</h5>
+                          <div className="p-3 border border-gray-300 rounded">
+                            <img 
+                              src={previewModal.imageUrl}
+                              alt="Version A"
+                              className="w-full h-24 object-cover rounded mb-2"
+                            />
+                            <div className="space-y-1 text-sm">
+                              <div className="flex justify-between">
+                                <span className="text-gray-600">Engagement:</span>
+                                <span className="text-green-600">4.2%</span>
+                              </div>
+                              <div className="flex justify-between">
+                                <span className="text-gray-600">Clicks:</span>
+                                <span className="text-blue-600">1,247</span>
+                              </div>
+                            </div>
+                          </div>
+                        </div>
+
+                        <div className="space-y-3">
+                          <h5 className="font-medium text-black">Version B (Alternative)</h5>
+                          <div className="p-3 border border-gray-300 rounded">
+                            <img 
+                              src={previewModal.imageUrl}
+                              alt="Version B"
+                              className="w-full h-24 object-cover rounded mb-2 brightness-110"
+                            />
+                            <div className="space-y-1 text-sm">
+                              <div className="flex justify-between">
+                                <span className="text-gray-600">Engagement:</span>
+                                <span className="text-green-600">5.1%</span>
+                              </div>
+                              <div className="flex justify-between">
+                                <span className="text-gray-600">Clicks:</span>
+                                <span className="text-blue-600">1,689</span>
+                              </div>
+                            </div>
+                            <Badge className="bg-green-100 text-green-800 mt-2">+21% Better</Badge>
+                          </div>
+                        </div>
+                      </div>
+
+                      <div className="flex justify-center space-x-4">
+                        <Button className="bg-purple-600 text-white">
+                          <Target className="w-4 h-4 mr-2" />
+                          Run A/B Test
+                        </Button>
+                        <Button variant="outline" className="border-black text-black">
+                          <BarChart3 className="w-4 h-4 mr-2" />
+                          View Test Results
+                        </Button>
+                      </div>
+                    </CardContent>
+                  </Card>
+                </TabsContent>
+
+                {/* Analytics View Tab */}
+                <TabsContent value="analytics-view" className="p-6 space-y-6">
+                  <div className="grid grid-cols-4 gap-6">
+                    <Card className="border-2 border-black">
+                      <CardHeader>
+                        <CardTitle className="text-black">Performance Metrics</CardTitle>
+                      </CardHeader>
+                      <CardContent className="space-y-3">
+                        <div className="text-center p-3 bg-blue-50 border border-blue-200 rounded">
+                          <div className="text-2xl font-bold text-blue-800">{Math.floor(Math.random() * 50000 + previewModal.engagement.likes)}</div>
+                          <div className="text-sm text-blue-600">Total Likes</div>
+                        </div>
+                        <div className="text-center p-3 bg-green-50 border border-green-200 rounded">
+                          <div className="text-2xl font-bold text-green-800">{Math.floor(Math.random() * 5000 + previewModal.engagement.comments)}</div>
+                          <div className="text-sm text-green-600">Comments</div>
+                        </div>
+                        <div className="text-center p-3 bg-purple-50 border border-purple-200 rounded">
+                          <div className="text-2xl font-bold text-purple-800">{Math.floor(Math.random() * 2000 + previewModal.engagement.shares)}</div>
+                          <div className="text-sm text-purple-600">Shares</div>
+                        </div>
+                        <div className="text-center p-3 bg-orange-50 border border-orange-200 rounded">
+                          <div className="text-2xl font-bold text-orange-800">{(Math.random() * 2 + 4).toFixed(1)}%</div>
+                          <div className="text-sm text-orange-600">Engagement Rate</div>
+                        </div>
+                      </CardContent>
+                    </Card>
+
+                    <Card className="border-2 border-black">
+                      <CardHeader>
+                        <CardTitle className="text-black">Audience Insights</CardTitle>
+                      </CardHeader>
+                      <CardContent className="space-y-4">
+                        <div>
+                          <h5 className="font-medium text-black mb-3">Top Countries</h5>
+                          <div className="space-y-2">
+                            {[
+                              { country: 'United States', flag: '🇺🇸', percentage: Math.floor(Math.random() * 20 + 35) },
+                              { country: 'United Kingdom', flag: '🇬🇧', percentage: Math.floor(Math.random() * 10 + 15) },
+                              { country: 'Canada', flag: '🇨🇦', percentage: Math.floor(Math.random() * 8 + 10) },
+                              { country: 'Australia', flag: '🇦🇺', percentage: Math.floor(Math.random() * 6 + 8) }
+                            ].map((location) => (
+                              <div key={location.country} className="flex items-center justify-between">
+                                <div className="flex items-center space-x-2">
+                                  <span>{location.flag}</span>
+                                  <span className="text-sm text-gray-700">{location.country}</span>
+                                </div>
+                                <span className="text-sm font-medium">{location.percentage}%</span>
+                              </div>
+                            ))}
+                          </div>
+                        </div>
+
+                        <div>
+                          <h5 className="font-medium text-black mb-3">Gender Split</h5>
+                          <div className="space-y-2">
+                            <div className="flex justify-between text-sm">
+                              <span className="text-gray-600">Female:</span>
+                              <span className="text-pink-600">73%</span>
+                            </div>
+                            <div className="flex justify-between text-sm">
+                              <span className="text-gray-600">Male:</span>
+                              <span className="text-blue-600">25%</span>
+                            </div>
+                            <div className="flex justify-between text-sm">
+                              <span className="text-gray-600">Other:</span>
+                              <span className="text-gray-600">2%</span>
+                            </div>
+                          </div>
+                        </div>
+                      </CardContent>
+                    </Card>
+
+                    <Card className="border-2 border-black">
+                      <CardHeader>
+                        <CardTitle className="text-black">Shopping Analytics</CardTitle>
+                      </CardHeader>
+                      <CardContent className="space-y-4">
+                        <div className="text-center p-3 bg-green-50 border border-green-200 rounded">
+                          <div className="text-xl font-bold text-green-800">${Math.floor(Math.random() * 50000 + 25000)}</div>
+                          <div className="text-sm text-green-600">Sales Generated</div>
+                        </div>
+
+                        <div className="space-y-2">
+                          <div className="flex justify-between text-sm">
+                            <span className="text-gray-600">Click-through rate:</span>
+                            <span className="text-black">{(Math.random() * 5 + 3).toFixed(1)}%</span>
+                          </div>
+                          <div className="flex justify-between text-sm">
+                            <span className="text-gray-600">Conversion rate:</span>
+                            <span className="text-green-600">{(Math.random() * 2 + 1).toFixed(1)}%</span>
+                          </div>
+                          <div className="flex justify-between text-sm">
+                            <span className="text-gray-600">Avg. order value:</span>
+                            <span className="text-black">${Math.floor(Math.random() * 200 + 150)}</span>
+                          </div>
+                        </div>
+
+                        <div>
+                          <h5 className="font-medium text-black mb-2">Top Items</h5>
+                          <div className="space-y-1 text-xs">
+                            <div className="flex justify-between">
+                              <span className="text-gray-600">Shoes:</span>
+                              <span className="text-black">34%</span>
+                            </div>
+                            <div className="flex justify-between">
+                              <span className="text-gray-600">Dress:</span>
+                              <span className="text-black">28%</span>
+                            </div>
+                            <div className="flex justify-between">
+                              <span className="text-gray-600">Accessories:</span>
+                              <span className="text-black">22%</span>
+                            </div>
+                            <div className="flex justify-between">
+                              <span className="text-gray-600">Bag:</span>
+                              <span className="text-black">16%</span>
+                            </div>
+                          </div>
+                        </div>
+                      </CardContent>
+                    </Card>
+
+                    <Card className="border-2 border-black">
+                      <CardHeader>
+                        <CardTitle className="text-black">Trend Analysis</CardTitle>
+                      </CardHeader>
+                      <CardContent className="space-y-4">
+                        <div>
+                          <h5 className="font-medium text-black mb-3">Virality Score</h5>
+                          <div className="text-center p-4 bg-gradient-to-r from-yellow-100 to-orange-100 border border-orange-200 rounded">
+                            <div className="text-3xl font-bold text-orange-800">{Math.floor(Math.random() * 30 + 70)}</div>
+                            <div className="text-sm text-orange-600">Viral Potential</div>
+                            <Badge className="bg-orange-100 text-orange-800 mt-2">High</Badge>
+                          </div>
+                        </div>
+
+                        <div>
+                          <h5 className="font-medium text-black mb-3">Trend Factors</h5>
+                          <div className="space-y-2 text-sm">
+                            <div className="flex justify-between">
+                              <span className="text-gray-600">Celebrity popularity:</span>
+                              <span className="text-green-600">95%</span>
+                            </div>
+                            <div className="flex justify-between">
+                              <span className="text-gray-600">Outfit uniqueness:</span>
+                              <span className="text-blue-600">87%</span>
+                            </div>
+                            <div className="flex justify-between">
+                              <span className="text-gray-600">Timing relevance:</span>
+                              <span className="text-purple-600">92%</span>
+                            </div>
+                            <div className="flex justify-between">
+                              <span className="text-gray-600">Social momentum:</span>
+                              <span className="text-orange-600">78%</span>
+                            </div>
+                          </div>
+                        </div>
+                      </CardContent>
+                    </Card>
+                  </div>
+
+                  <Card className="border-2 border-black">
+                    <CardHeader>
+                      <CardTitle className="text-black">Comprehensive Analytics Dashboard</CardTitle>
+                    </CardHeader>
+                    <CardContent className="space-y-4">
+                      <div className="grid grid-cols-5 gap-4">
+                        <div className="text-center p-3 border border-gray-300 rounded">
+                          <div className="text-lg font-bold text-black">{Math.floor(Math.random() * 1000000 + 500000)}</div>
+                          <div className="text-xs text-gray-600">Total Impressions</div>
+                        </div>
+                        <div className="text-center p-3 border border-gray-300 rounded">
+                          <div className="text-lg font-bold text-black">{Math.floor(Math.random() * 100000 + 50000)}</div>
+                          <div className="text-xs text-gray-600">Unique Reach</div>
+                        </div>
+                        <div className="text-center p-3 border border-gray-300 rounded">
+                          <div className="text-lg font-bold text-black">{Math.floor(Math.random() * 10000 + 5000)}</div>
+                          <div className="text-xs text-gray-600">Profile Visits</div>
+                        </div>
+                        <div className="text-center p-3 border border-gray-300 rounded">
+                          <div className="text-lg font-bold text-black">{Math.floor(Math.random() * 5000 + 2500)}</div>
+                          <div className="text-xs text-gray-600">Website Clicks</div>
+                        </div>
+                        <div className="text-center p-3 border border-gray-300 rounded">
+                          <div className="text-lg font-bold text-black">{Math.floor(Math.random() * 1000 + 500)}</div>
+                          <div className="text-xs text-gray-600">Saves</div>
+                        </div>
+                      </div>
+
+                      <div className="flex justify-center space-x-4">
+                        <Button className="bg-blue-600 text-white">
+                          <Download className="w-4 h-4 mr-2" />
+                          Export Full Report
+                        </Button>
+                        <Button variant="outline" className="border-black text-black">
+                          <BarChart3 className="w-4 h-4 mr-2" />
+                          Advanced Analytics
+                        </Button>
+                        <Button variant="outline" className="border-black text-black">
+                          <Bell className="w-4 h-4 mr-2" />
+                          Set Performance Alerts
+                        </Button>
+                      </div>
+                    </CardContent>
+                  </Card>
                 </TabsContent>
               </Tabs>
             </div>
