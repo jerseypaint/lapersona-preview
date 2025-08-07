@@ -108,6 +108,7 @@ export default function CelebritySocialAnalysis() {
   const [previewModal, setPreviewModal] = useState<SocialPost | null>(null);
   const [copyCodeModal, setCopyCodeModal] = useState<SocialPost | null>(null);
   const [likePostModal, setLikePostModal] = useState<SocialPost | null>(null);
+  const [commentModal, setCommentModal] = useState<SocialPost | null>(null);
   const [analysisMode, setAnalysisMode] = useState<"grid" | "detailed">("grid");
   const [isScanning, setIsScanning] = useState(false);
   const [showScanModal, setShowScanModal] = useState(false);
@@ -1608,7 +1609,11 @@ export default function CelebritySocialAnalysis() {
                               <Heart className="w-4 h-4 mr-2" />
                               Like Post
                             </Button>
-                            <Button variant="outline" className="border-black text-black">
+                            <Button 
+                              variant="outline" 
+                              className="border-black text-black"
+                              onClick={() => setCommentModal(viewPostModal)}
+                            >
                               <MessageCircle className="w-4 h-4 mr-2" />
                               Comment
                             </Button>
@@ -14981,6 +14986,724 @@ export default FashionSenseEmbed;`}
                           <Settings className="w-4 h-4 mr-2" />
                           Customize Preferences
                         </Button>
+                      </CardContent>
+                    </Card>
+                  </div>
+                </TabsContent>
+              </Tabs>
+            </div>
+          </div>
+        </div>
+      )}
+
+      {/* Comment Modal */}
+      {commentModal && (
+        <div className="fixed inset-0 bg-black bg-opacity-50 flex items-center justify-center z-50 p-4">
+          <div className="bg-white rounded-lg shadow-xl max-w-7xl w-full max-h-[90vh] overflow-hidden">
+            <div className="flex items-center justify-between p-6 border-b border-gray-200">
+              <div className="flex items-center space-x-4">
+                <MessageCircle className="w-6 h-6 text-blue-500" />
+                <div>
+                  <h2 className="text-2xl font-bold text-black">Comment on {commentModal.celebrityName}'s Post</h2>
+                  <p className="text-gray-600">
+                    Engage with the community through comments, replies, and threaded discussions
+                  </p>
+                </div>
+              </div>
+              <Button 
+                variant="outline" 
+                size="sm" 
+                onClick={() => setCommentModal(null)}
+                className="border-black text-black"
+              >
+                ✕
+              </Button>
+            </div>
+            
+            <div className="h-[75vh] overflow-y-auto">
+              <Tabs defaultValue="write-comment" className="w-full">
+                <TabsList className="grid w-full grid-cols-6 bg-gray-100 p-1 m-4">
+                  <TabsTrigger value="write-comment" className="text-black data-[state=active]:bg-white data-[state=active]:text-black">
+                    Write Comment
+                  </TabsTrigger>
+                  <TabsTrigger value="comment-templates" className="text-black data-[state=active]:bg-white data-[state=active]:text-black">
+                    Templates
+                  </TabsTrigger>
+                  <TabsTrigger value="comment-threads" className="text-black data-[state=active]:bg-white data-[state=active]:text-black">
+                    Comment Threads
+                  </TabsTrigger>
+                  <TabsTrigger value="moderation" className="text-black data-[state=active]:bg-white data-[state=active]:text-black">
+                    Moderation
+                  </TabsTrigger>
+                  <TabsTrigger value="analytics" className="text-black data-[state=active]:bg-white data-[state=active]:text-black">
+                    Analytics
+                  </TabsTrigger>
+                  <TabsTrigger value="settings" className="text-black data-[state=active]:bg-white data-[state=active]:text-black">
+                    Settings
+                  </TabsTrigger>
+                </TabsList>
+
+                {/* Write Comment Tab */}
+                <TabsContent value="write-comment" className="p-6 space-y-6">
+                  <div className="grid grid-cols-2 gap-6">
+                    <Card className="border-2 border-black">
+                      <CardHeader>
+                        <CardTitle className="text-black">Post Context</CardTitle>
+                      </CardHeader>
+                      <CardContent className="space-y-4">
+                        <div className="relative">
+                          <img 
+                            src={commentModal.imageUrl}
+                            alt={`${commentModal.celebrityName} post to comment on`}
+                            className="w-full rounded-lg border-2 border-black object-cover"
+                            style={{height: '300px'}}
+                          />
+                          <div className="absolute top-3 left-3">
+                            <Badge className="bg-blue-500 text-white">Ready to Comment</Badge>
+                          </div>
+                          <div className="absolute bottom-3 right-3">
+                            <div className="bg-black/70 text-white px-2 py-1 rounded text-sm">
+                              {new Date(commentModal.timestamp).toLocaleDateString()}
+                            </div>
+                          </div>
+                        </div>
+
+                        <div className="space-y-3">
+                          <div className="flex items-center justify-between">
+                            <span className="font-medium text-black">Celebrity:</span>
+                            <span className="text-gray-600">{commentModal.celebrityName}</span>
+                          </div>
+                          <div className="flex items-center justify-between">
+                            <span className="font-medium text-black">Platform:</span>
+                            <span className="text-gray-600 capitalize">{commentModal.platform}</span>
+                          </div>
+                          <div className="flex items-center justify-between">
+                            <span className="font-medium text-black">Current Comments:</span>
+                            <span className="text-blue-500 font-bold">{commentModal.engagement.comments.toLocaleString()}</span>
+                          </div>
+                          <div className="flex items-center justify-between">
+                            <span className="font-medium text-black">Comment Rate:</span>
+                            <span className="text-green-600 font-medium">
+                              {((commentModal.engagement.comments / (commentModal.engagement.views || 1000000)) * 100).toFixed(2)}%
+                            </span>
+                          </div>
+                        </div>
+                      </CardContent>
+                    </Card>
+
+                    <Card className="border-2 border-black">
+                      <CardHeader>
+                        <CardTitle className="text-black">Write Your Comment</CardTitle>
+                      </CardHeader>
+                      <CardContent className="space-y-4">
+                        <div className="space-y-3">
+                          <textarea 
+                            placeholder="What do you think about this outfit? Share your thoughts..."
+                            className="w-full p-3 border-2 border-gray-300 rounded-lg text-sm h-32 resize-none focus:border-blue-500 focus:outline-none"
+                          />
+                          
+                          <div className="flex items-center justify-between text-sm text-gray-500">
+                            <span>0 / 500 characters</span>
+                            <div className="flex items-center space-x-2">
+                              <span>✓ Positive tone</span>
+                              <span>✓ Fashion focused</span>
+                            </div>
+                          </div>
+                        </div>
+
+                        <div className="space-y-3 pt-3 border-t border-gray-200">
+                          <h5 className="font-medium text-black">Comment Features:</h5>
+                          <div className="grid grid-cols-3 gap-2">
+                            <Button size="sm" variant="outline" className="border-gray-300 text-gray-600">
+                              <Users className="w-4 h-4 mr-1" />
+                              Tag Friends
+                            </Button>
+                            <Button size="sm" variant="outline" className="border-gray-300 text-gray-600">
+                              <Link className="w-4 h-4 mr-1" />
+                              Add Link
+                            </Button>
+                            <Button size="sm" variant="outline" className="border-gray-300 text-gray-600">
+                              <Image className="w-4 h-4 mr-1" />
+                              Add Photo
+                            </Button>
+                          </div>
+                        </div>
+
+                        <div className="space-y-3 pt-3 border-t border-gray-200">
+                          <h5 className="font-medium text-black">Privacy & Settings:</h5>
+                          <div className="space-y-2">
+                            <label className="flex items-center space-x-2 text-sm">
+                              <input type="checkbox" defaultChecked className="rounded" />
+                              <span className="text-gray-700">Notify me of replies</span>
+                            </label>
+                            <label className="flex items-center space-x-2 text-sm">
+                              <input type="checkbox" className="rounded" />
+                              <span className="text-gray-700">Pin comment to top</span>
+                            </label>
+                            <label className="flex items-center space-x-2 text-sm">
+                              <input type="checkbox" defaultChecked className="rounded" />
+                              <span className="text-gray-700">Allow reactions on comment</span>
+                            </label>
+                          </div>
+                        </div>
+
+                        <div className="flex space-x-3 pt-4">
+                          <Button className="flex-1 bg-blue-600 text-white">
+                            <Send className="w-4 h-4 mr-2" />
+                            Post Comment
+                          </Button>
+                          <Button variant="outline" className="border-black text-black">
+                            <Eye className="w-4 h-4 mr-2" />
+                            Preview
+                          </Button>
+                        </div>
+                      </CardContent>
+                    </Card>
+                  </div>
+                </TabsContent>
+
+                {/* Comment Templates Tab */}
+                <TabsContent value="comment-templates" className="p-6 space-y-6">
+                  <div className="grid grid-cols-3 gap-6">
+                    <Card className="border-2 border-black">
+                      <CardHeader>
+                        <CardTitle className="text-black">Fashion Praise Templates</CardTitle>
+                      </CardHeader>
+                      <CardContent className="space-y-3">
+                        {[
+                          { template: "Absolutely stunning! This look is perfection! ✨", category: "General Praise" },
+                          { template: "The way this outfit fits is incredible! Goals! 🔥", category: "Fit Appreciation" },
+                          { template: "This color palette is everything! So sophisticated! 🎨", category: "Color Commentary" },
+                          { template: "The styling details here are immaculate! 👌", category: "Styling Focus" },
+                          { template: "This is why [Celebrity] is a fashion icon! 👑", category: "Icon Status" }
+                        ].map((item, index) => (
+                          <button key={index} className="w-full text-left p-3 border border-gray-200 rounded hover:bg-gray-50 transition-colors">
+                            <div className="text-sm text-black mb-1">{item.template}</div>
+                            <div className="text-xs text-gray-500">{item.category}</div>
+                          </button>
+                        ))}
+                        
+                        <Button className="w-full bg-purple-600 text-white">
+                          <Plus className="w-4 h-4 mr-2" />
+                          Create Custom Template
+                        </Button>
+                      </CardContent>
+                    </Card>
+
+                    <Card className="border-2 border-black">
+                      <CardHeader>
+                        <CardTitle className="text-black">Shopping Inquiry Templates</CardTitle>
+                      </CardHeader>
+                      <CardContent className="space-y-3">
+                        {[
+                          { template: "Where is this amazing outfit from? Need details! 🛍️", category: "Source Request" },
+                          { template: "Can you please share the designer info? Love this! ❤️", category: "Designer Inquiry" },
+                          { template: "Is this available to shop? Drop the links please! 🔗", category: "Purchase Request" },
+                          { template: "Any similar styles for a lower budget? Help a girl out! 💸", category: "Budget Alternative" },
+                          { template: "What size are you wearing? Trying to order! 📐", category: "Sizing Question" }
+                        ].map((item, index) => (
+                          <button key={index} className="w-full text-left p-3 border border-gray-200 rounded hover:bg-gray-50 transition-colors">
+                            <div className="text-sm text-black mb-1">{item.template}</div>
+                            <div className="text-xs text-gray-500">{item.category}</div>
+                          </button>
+                        ))}
+                        
+                        <Button className="w-full bg-green-600 text-white">
+                          <ShoppingBag className="w-4 h-4 mr-2" />
+                          Shopping Assistant
+                        </Button>
+                      </CardContent>
+                    </Card>
+
+                    <Card className="border-2 border-black">
+                      <CardHeader>
+                        <CardTitle className="text-black">Engagement Boosters</CardTitle>
+                      </CardHeader>
+                      <CardContent className="space-y-3">
+                        {[
+                          { template: "This or [other outfit]? Help me decide! 🤔", category: "Comparison" },
+                          { template: "Who else is obsessed with this look? Tag below! 👇", category: "Community Engagement" },
+                          { template: "Rate this outfit 1-10! I'm saying solid 10! 🔟", category: "Rating Request" },
+                          { template: "This is giving me major [trend] vibes! Anyone else? 🌟", category: "Trend Connection" },
+                          { template: "Recreating this look ASAP! Who's with me? 💪", category: "Inspiration Action" }
+                        ].map((item, index) => (
+                          <button key={index} className="w-full text-left p-3 border border-gray-200 rounded hover:bg-gray-50 transition-colors">
+                            <div className="text-sm text-black mb-1">{item.template}</div>
+                            <div className="text-xs text-gray-500">{item.category}</div>
+                          </button>
+                        ))}
+                        
+                        <Button className="w-full bg-orange-600 text-white">
+                          <Target className="w-4 h-4 mr-2" />
+                          Viral Comment Generator
+                        </Button>
+                      </CardContent>
+                    </Card>
+                  </div>
+                </TabsContent>
+
+                {/* Comment Threads Tab */}
+                <TabsContent value="comment-threads" className="p-6 space-y-6">
+                  <div className="grid grid-cols-2 gap-6">
+                    <Card className="border-2 border-black">
+                      <CardHeader>
+                        <CardTitle className="text-black">Recent Comments</CardTitle>
+                      </CardHeader>
+                      <CardContent className="space-y-4">
+                        <div className="space-y-4 max-h-96 overflow-y-auto">
+                          {[
+                            { user: '@fashionista_queen', comment: 'This outfit is absolutely divine! The way the colors complement each other is chef\'s kiss!', replies: 23, likes: 156, time: '2m ago', isVerified: true },
+                            { user: '@style_hunter_99', comment: 'Can someone please tell me where I can get those shoes? I\'ve been searching everywhere!', replies: 8, likes: 67, time: '5m ago', isVerified: false },
+                            { user: '@celeb_fashion_daily', comment: 'This is why she\'s the fashion icon of our generation! Every single detail is perfect!', replies: 45, likes: 234, time: '12m ago', isVerified: true },
+                            { user: '@outfit_obsessed', comment: 'I\'m literally taking notes on this styling! The accessories game is too strong!', replies: 12, likes: 89, time: '18m ago', isVerified: false }
+                          ].map((comment, index) => (
+                            <div key={index} className="p-3 border border-gray-200 rounded">
+                              <div className="flex items-start space-x-3">
+                                <div className="w-8 h-8 bg-gray-300 rounded-full flex-shrink-0"></div>
+                                <div className="flex-1 min-w-0">
+                                  <div className="flex items-center space-x-2 mb-1">
+                                    <span className="font-medium text-black text-sm truncate">{comment.user}</span>
+                                    {comment.isVerified && <CheckCircle className="w-4 h-4 text-blue-600 flex-shrink-0" />}
+                                    <span className="text-xs text-gray-500 flex-shrink-0">{comment.time}</span>
+                                  </div>
+                                  <p className="text-sm text-gray-700 mb-2 break-words">{comment.comment}</p>
+                                  <div className="flex items-center space-x-4 text-xs text-gray-500">
+                                    <span className="flex items-center">
+                                      <Heart className="w-3 h-3 mr-1" />
+                                      {comment.likes}
+                                    </span>
+                                    <span className="flex items-center">
+                                      <MessageCircle className="w-3 h-3 mr-1" />
+                                      {comment.replies} replies
+                                    </span>
+                                    <button className="text-blue-600 hover:underline">Reply</button>
+                                  </div>
+                                </div>
+                              </div>
+                            </div>
+                          ))}
+                        </div>
+                        
+                        <Button className="w-full bg-blue-600 text-white">
+                          <RefreshCw className="w-4 h-4 mr-2" />
+                          Load More Comments
+                        </Button>
+                      </CardContent>
+                    </Card>
+
+                    <Card className="border-2 border-black">
+                      <CardHeader>
+                        <CardTitle className="text-black">Thread Management</CardTitle>
+                      </CardHeader>
+                      <CardContent className="space-y-4">
+                        <div className="space-y-3">
+                          <div className="p-3 bg-blue-50 border border-blue-200 rounded">
+                            <h5 className="font-medium text-blue-800 mb-2">Active Threads</h5>
+                            <div className="space-y-2">
+                              <div className="flex justify-between text-sm">
+                                <span className="text-blue-700">Where to buy thread:</span>
+                                <span className="text-blue-800">47 messages</span>
+                              </div>
+                              <div className="flex justify-between text-sm">
+                                <span className="text-blue-700">Styling tips thread:</span>
+                                <span className="text-blue-800">23 messages</span>
+                              </div>
+                              <div className="flex justify-between text-sm">
+                                <span className="text-blue-700">Size recommendations:</span>
+                                <span className="text-blue-800">18 messages</span>
+                              </div>
+                            </div>
+                          </div>
+
+                          <div className="p-3 bg-green-50 border border-green-200 rounded">
+                            <h5 className="font-medium text-green-800 mb-2">Your Activity</h5>
+                            <div className="space-y-2">
+                              <div className="flex justify-between text-sm">
+                                <span className="text-green-700">Comments posted:</span>
+                                <span className="text-green-800">12 today</span>
+                              </div>
+                              <div className="flex justify-between text-sm">
+                                <span className="text-green-700">Replies received:</span>
+                                <span className="text-green-800">34 new</span>
+                              </div>
+                              <div className="flex justify-between text-sm">
+                                <span className="text-green-700">Likes on comments:</span>
+                                <span className="text-green-800">156 total</span>
+                              </div>
+                            </div>
+                          </div>
+
+                          <div className="space-y-2">
+                            <Button className="w-full bg-purple-600 text-white">
+                              <Bell className="w-4 h-4 mr-2" />
+                              Follow Thread
+                            </Button>
+                            <Button variant="outline" className="w-full border-black text-black">
+                              <Flag className="w-4 h-4 mr-2" />
+                              Report Thread
+                            </Button>
+                          </div>
+                        </div>
+                      </CardContent>
+                    </Card>
+                  </div>
+                </TabsContent>
+
+                {/* Moderation Tab */}
+                <TabsContent value="moderation" className="p-6 space-y-6">
+                  <div className="grid grid-cols-3 gap-6">
+                    <Card className="border-2 border-black">
+                      <CardHeader>
+                        <CardTitle className="text-black">Content Guidelines</CardTitle>
+                      </CardHeader>
+                      <CardContent className="space-y-4">
+                        <div className="space-y-3">
+                          <div className="p-3 bg-green-50 border border-green-200 rounded">
+                            <h5 className="font-medium text-green-800 mb-2">✓ Allowed Content</h5>
+                            <ul className="text-sm text-green-700 space-y-1">
+                              <li>• Fashion compliments and appreciation</li>
+                              <li>• Style advice and tips</li>
+                              <li>• Shopping questions and recommendations</li>
+                              <li>• Constructive fashion discussions</li>
+                              <li>• Celebrity outfit analysis</li>
+                            </ul>
+                          </div>
+
+                          <div className="p-3 bg-red-50 border border-red-200 rounded">
+                            <h5 className="font-medium text-red-800 mb-2">✗ Prohibited Content</h5>
+                            <ul className="text-sm text-red-700 space-y-1">
+                              <li>• Personal attacks or harassment</li>
+                              <li>• Spam or repetitive messages</li>
+                              <li>• Off-topic discussions</li>
+                              <li>• Inappropriate or offensive language</li>
+                              <li>• Promotional content without permission</li>
+                            </ul>
+                          </div>
+                        </div>
+
+                        <Button className="w-full bg-blue-600 text-white">
+                          <BookOpen className="w-4 h-4 mr-2" />
+                          Full Community Guidelines
+                        </Button>
+                      </CardContent>
+                    </Card>
+
+                    <Card className="border-2 border-black">
+                      <CardHeader>
+                        <CardTitle className="text-black">AI Content Filter</CardTitle>
+                      </CardHeader>
+                      <CardContent className="space-y-4">
+                        <div className="space-y-3">
+                          <div className="p-3 border border-gray-200 rounded">
+                            <h5 className="font-medium text-black mb-2">Filter Status: Active</h5>
+                            <div className="space-y-2">
+                              <div className="flex justify-between text-sm">
+                                <span className="text-gray-600">Toxicity Detection:</span>
+                                <Badge className="bg-green-500 text-white text-xs">ON</Badge>
+                              </div>
+                              <div className="flex justify-between text-sm">
+                                <span className="text-gray-600">Spam Prevention:</span>
+                                <Badge className="bg-green-500 text-white text-xs">ON</Badge>
+                              </div>
+                              <div className="flex justify-between text-sm">
+                                <span className="text-gray-600">Language Filter:</span>
+                                <Badge className="bg-green-500 text-white text-xs">ON</Badge>
+                              </div>
+                            </div>
+                          </div>
+
+                          <div className="p-3 bg-yellow-50 border border-yellow-200 rounded">
+                            <h5 className="font-medium text-yellow-800 mb-2">Recent Actions</h5>
+                            <div className="text-sm text-yellow-700 space-y-1">
+                              <div>• 12 comments auto-moderated today</div>
+                              <div>• 3 spam messages blocked</div>
+                              <div>• 1 inappropriate comment removed</div>
+                            </div>
+                          </div>
+                        </div>
+
+                        <div className="space-y-2">
+                          <Button className="w-full bg-orange-600 text-white">
+                            <Shield className="w-4 h-4 mr-2" />
+                            Moderation Settings
+                          </Button>
+                          <Button variant="outline" className="w-full border-black text-black">
+                            <Flag className="w-4 h-4 mr-2" />
+                            Report Issue
+                          </Button>
+                        </div>
+                      </CardContent>
+                    </Card>
+
+                    <Card className="border-2 border-black">
+                      <CardHeader>
+                        <CardTitle className="text-black">Community Scores</CardTitle>
+                      </CardHeader>
+                      <CardContent className="space-y-4">
+                        <div className="space-y-3">
+                          <div className="text-center p-3 border border-gray-200 rounded">
+                            <div className="text-2xl font-bold text-green-600">94.2%</div>
+                            <div className="text-sm text-gray-600">Positive Sentiment</div>
+                          </div>
+                          
+                          <div className="space-y-2">
+                            <div className="flex justify-between text-sm">
+                              <span className="text-gray-600">Comment Quality:</span>
+                              <span className="text-black font-medium">Excellent</span>
+                            </div>
+                            <div className="flex justify-between text-sm">
+                              <span className="text-gray-600">Engagement Level:</span>
+                              <span className="text-black font-medium">Very High</span>
+                            </div>
+                            <div className="flex justify-between text-sm">
+                              <span className="text-gray-600">Toxicity Level:</span>
+                              <span className="text-green-600 font-medium">Very Low</span>
+                            </div>
+                          </div>
+
+                          <div className="pt-3 border-t border-gray-200">
+                            <h5 className="font-medium text-black mb-2">Top Contributors</h5>
+                            <div className="space-y-1">
+                              {[
+                                { user: '@fashionista_queen', score: 98 },
+                                { user: '@style_maven_pro', score: 96 },
+                                { user: '@celeb_fashion_daily', score: 94 }
+                              ].map((contributor) => (
+                                <div key={contributor.user} className="flex justify-between text-sm">
+                                  <span className="text-gray-600">{contributor.user}:</span>
+                                  <span className="text-green-600 font-medium">{contributor.score}%</span>
+                                </div>
+                              ))}
+                            </div>
+                          </div>
+                        </div>
+                      </CardContent>
+                    </Card>
+                  </div>
+                </TabsContent>
+
+                {/* Analytics Tab */}
+                <TabsContent value="analytics" className="p-6 space-y-6">
+                  <div className="grid grid-cols-3 gap-6">
+                    <Card className="border-2 border-black">
+                      <CardHeader>
+                        <CardTitle className="text-black">Comment Performance</CardTitle>
+                      </CardHeader>
+                      <CardContent className="space-y-4">
+                        <div className="text-center">
+                          <div className="text-3xl font-bold text-blue-600">{commentModal.engagement.comments.toLocaleString()}</div>
+                          <div className="text-sm text-gray-600">Total Comments</div>
+                        </div>
+                        
+                        <div className="space-y-3">
+                          <div className="text-center p-3 border border-gray-200 rounded">
+                            <div className="text-lg font-bold text-black">23.4K</div>
+                            <div className="text-sm text-gray-600">Comments Today</div>
+                          </div>
+                          <div className="text-center p-3 border border-gray-200 rounded">
+                            <div className="text-lg font-bold text-black">2.8%</div>
+                            <div className="text-sm text-gray-600">Comment Rate</div>
+                          </div>
+                        </div>
+
+                        <div className="space-y-2">
+                          <div className="flex justify-between text-sm">
+                            <span className="text-gray-600">Average length:</span>
+                            <span className="text-black">47 words</span>
+                          </div>
+                          <div className="flex justify-between text-sm">
+                            <span className="text-gray-600">Reply rate:</span>
+                            <span className="text-black">34.2%</span>
+                          </div>
+                          <div className="flex justify-between text-sm">
+                            <span className="text-gray-600">Like per comment:</span>
+                            <span className="text-black">12.4 avg</span>
+                          </div>
+                        </div>
+                      </CardContent>
+                    </Card>
+
+                    <Card className="border-2 border-black">
+                      <CardHeader>
+                        <CardTitle className="text-black">Trending Topics</CardTitle>
+                      </CardHeader>
+                      <CardContent className="space-y-4">
+                        <div className="space-y-3">
+                          {[
+                            { topic: '#WhereToGetIt', mentions: 1247, trend: '+67%' },
+                            { topic: '#OutfitGoals', mentions: 892, trend: '+45%' },
+                            { topic: '#StylingTips', mentions: 634, trend: '+23%' },
+                            { topic: '#FashionIcon', mentions: 521, trend: '+12%' },
+                            { topic: '#BudgetVersion', mentions: 398, trend: '+8%' }
+                          ].map((topic) => (
+                            <div key={topic.topic} className="flex items-center justify-between p-2 border border-gray-200 rounded">
+                              <div>
+                                <span className="font-medium text-black text-sm">{topic.topic}</span>
+                                <div className="text-xs text-gray-600">{topic.mentions} mentions</div>
+                              </div>
+                              <Badge className="bg-green-500 text-white text-xs">{topic.trend}</Badge>
+                            </div>
+                          ))}
+                        </div>
+
+                        <Button className="w-full bg-purple-600 text-white">
+                          <TrendingUp className="w-4 h-4 mr-2" />
+                          Trend Analysis
+                        </Button>
+                      </CardContent>
+                    </Card>
+
+                    <Card className="border-2 border-black">
+                      <CardHeader>
+                        <CardTitle className="text-black">Engagement Insights</CardTitle>
+                      </CardHeader>
+                      <CardContent className="space-y-4">
+                        <div className="space-y-3">
+                          <div className="p-3 bg-blue-50 border border-blue-200 rounded">
+                            <h5 className="font-medium text-blue-800 mb-2">Peak Comment Times</h5>
+                            <div className="text-sm text-blue-700 space-y-1">
+                              <div>• 8:00 PM - 10:00 PM (34%)</div>
+                              <div>• 12:00 PM - 2:00 PM (28%)</div>
+                              <div>• 6:00 AM - 8:00 AM (18%)</div>
+                            </div>
+                          </div>
+
+                          <div className="p-3 bg-green-50 border border-green-200 rounded">
+                            <h5 className="font-medium text-green-800 mb-2">Comment Categories</h5>
+                            <div className="text-sm text-green-700 space-y-1">
+                              <div>• Outfit praise: 52%</div>
+                              <div>• Shopping questions: 28%</div>
+                              <div>• Style advice: 12%</div>
+                              <div>• General support: 8%</div>
+                            </div>
+                          </div>
+                        </div>
+
+                        <Button className="w-full bg-orange-600 text-white">
+                          <BarChart3 className="w-4 h-4 mr-2" />
+                          Detailed Analytics
+                        </Button>
+                      </CardContent>
+                    </Card>
+                  </div>
+                </TabsContent>
+
+                {/* Settings Tab */}
+                <TabsContent value="settings" className="p-6 space-y-6">
+                  <div className="grid grid-cols-2 gap-6">
+                    <Card className="border-2 border-black">
+                      <CardHeader>
+                        <CardTitle className="text-black">Comment Preferences</CardTitle>
+                      </CardHeader>
+                      <CardContent className="space-y-4">
+                        <div className="space-y-4">
+                          <div>
+                            <h5 className="font-medium text-black mb-3">Notification Settings</h5>
+                            <div className="space-y-2">
+                              <label className="flex items-center justify-between">
+                                <span className="text-sm text-gray-700">Reply notifications</span>
+                                <input type="checkbox" defaultChecked className="rounded" />
+                              </label>
+                              <label className="flex items-center justify-between">
+                                <span className="text-sm text-gray-700">Like notifications</span>
+                                <input type="checkbox" defaultChecked className="rounded" />
+                              </label>
+                              <label className="flex items-center justify-between">
+                                <span className="text-sm text-gray-700">Mention notifications</span>
+                                <input type="checkbox" defaultChecked className="rounded" />
+                              </label>
+                              <label className="flex items-center justify-between">
+                                <span className="text-sm text-gray-700">Thread follow notifications</span>
+                                <input type="checkbox" className="rounded" />
+                              </label>
+                            </div>
+                          </div>
+
+                          <div className="pt-4 border-t border-gray-200">
+                            <h5 className="font-medium text-black mb-3">Privacy Controls</h5>
+                            <div className="space-y-2">
+                              <label className="flex items-center justify-between">
+                                <span className="text-sm text-gray-700">Public comments</span>
+                                <input type="checkbox" defaultChecked className="rounded" />
+                              </label>
+                              <label className="flex items-center justify-between">
+                                <span className="text-sm text-gray-700">Allow direct replies</span>
+                                <input type="checkbox" defaultChecked className="rounded" />
+                              </label>
+                              <label className="flex items-center justify-between">
+                                <span className="text-sm text-gray-700">Show online status</span>
+                                <input type="checkbox" className="rounded" />
+                              </label>
+                            </div>
+                          </div>
+
+                          <div className="pt-4 border-t border-gray-200">
+                            <h5 className="font-medium text-black mb-3">Auto-moderation</h5>
+                            <div className="space-y-2">
+                              <label className="flex items-center justify-between">
+                                <span className="text-sm text-gray-700">Filter inappropriate language</span>
+                                <input type="checkbox" defaultChecked className="rounded" />
+                              </label>
+                              <label className="flex items-center justify-between">
+                                <span className="text-sm text-gray-700">Block spam comments</span>
+                                <input type="checkbox" defaultChecked className="rounded" />
+                              </label>
+                              <label className="flex items-center justify-between">
+                                <span className="text-sm text-gray-700">Require approval for links</span>
+                                <input type="checkbox" className="rounded" />
+                              </label>
+                            </div>
+                          </div>
+                        </div>
+                      </CardContent>
+                    </Card>
+
+                    <Card className="border-2 border-black">
+                      <CardHeader>
+                        <CardTitle className="text-black">Advanced Features</CardTitle>
+                      </CardHeader>
+                      <CardContent className="space-y-4">
+                        <div className="space-y-4">
+                          <div className="p-3 bg-purple-50 border border-purple-200 rounded">
+                            <h5 className="font-medium text-purple-800 mb-2">AI Comment Assistant</h5>
+                            <p className="text-sm text-purple-700 mb-3">
+                              Let AI help you write better comments with tone suggestions and engagement optimization.
+                            </p>
+                            <Button size="sm" className="bg-purple-600 text-white">
+                              <Sparkles className="w-4 h-4 mr-2" />
+                              Enable AI Assistant
+                            </Button>
+                          </div>
+
+                          <div className="p-3 bg-blue-50 border border-blue-200 rounded">
+                            <h5 className="font-medium text-blue-800 mb-2">Smart Templates</h5>
+                            <p className="text-sm text-blue-700 mb-3">
+                              Create personalized comment templates based on your writing style and preferences.
+                            </p>
+                            <Button size="sm" className="bg-blue-600 text-white">
+                              <Wand2 className="w-4 h-4 mr-2" />
+                              Generate Templates
+                            </Button>
+                          </div>
+
+                          <div className="p-3 bg-green-50 border border-green-200 rounded">
+                            <h5 className="font-medium text-green-800 mb-2">Comment Scheduler</h5>
+                            <p className="text-sm text-green-700 mb-3">
+                              Schedule comments for optimal engagement times when your audience is most active.
+                            </p>
+                            <Button size="sm" className="bg-green-600 text-white">
+                              <Calendar className="w-4 h-4 mr-2" />
+                              Schedule Comments
+                            </Button>
+                          </div>
+
+                          <div className="pt-3 border-t border-gray-200">
+                            <Button className="w-full bg-black text-white">
+                              <Settings className="w-4 h-4 mr-2" />
+                              Advanced Settings
+                            </Button>
+                          </div>
+                        </div>
                       </CardContent>
                     </Card>
                   </div>
