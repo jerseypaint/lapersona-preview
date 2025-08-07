@@ -74,7 +74,7 @@ export default function Header({ onSearch }: HeaderProps) {
       { name: "Social Impact", path: "/social-impact-fashion" },
       { name: "Fashion Authority", path: "/fashion-authority" },
     ],
-    "Social & Community": [
+    "Social": [
       { name: "Social Feed", path: "/social-feed" },
       { name: "Talent Hub", path: "/talent-hub" },
       { name: "Celebrity Auctions", path: "/celebrity-auctions" },
