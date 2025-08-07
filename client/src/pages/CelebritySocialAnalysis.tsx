@@ -98,6 +98,7 @@ export default function CelebritySocialAnalysis() {
   const [quickViewModalPost, setQuickViewModalPost] = useState<SocialPost | null>(null);
   const [productDetailsModal, setProductDetailsModal] = useState<{post: SocialPost, itemIndex: number, tier: string} | null>(null);
   const [templateModal, setTemplateModal] = useState<{post: SocialPost, template: any} | null>(null);
+  const [reportModal, setReportModal] = useState<SocialPost | null>(null);
   const [analysisMode, setAnalysisMode] = useState<"grid" | "detailed">("grid");
   const [isScanning, setIsScanning] = useState(false);
   const [showScanModal, setShowScanModal] = useState(false);
@@ -2088,7 +2089,12 @@ export default function CelebritySocialAnalysis() {
                         </CardHeader>
                         <CardContent className="space-y-3">
                           <div className="space-y-2">
-                            <Button size="sm" variant="outline" className="w-full border-gray-300 text-gray-600">
+                            <Button 
+                              size="sm" 
+                              variant="outline" 
+                              className="w-full border-gray-300 text-gray-600"
+                              onClick={() => setReportModal(saveModalPost)}
+                            >
                               <Flag className="w-4 h-4 mr-2" />
                               Report Post
                             </Button>
@@ -8155,6 +8161,983 @@ export default function CelebritySocialAnalysis() {
                               </Button>
                             </div>
                           </div>
+                        </div>
+                      </CardContent>
+                    </Card>
+                  </div>
+                </TabsContent>
+              </Tabs>
+            </div>
+          </div>
+        </div>
+      )}
+
+      {/* Report Post Modal */}
+      {reportModal && (
+        <div className="fixed inset-0 bg-black bg-opacity-50 flex items-center justify-center z-50 p-4">
+          <div className="bg-white rounded-lg shadow-xl max-w-6xl w-full max-h-[90vh] overflow-hidden">
+            <div className="flex items-center justify-between p-6 border-b border-gray-200">
+              <div className="flex items-center space-x-4">
+                <Flag className="w-6 h-6 text-red-500" />
+                <div>
+                  <h2 className="text-2xl font-bold text-black">Report Content</h2>
+                  <p className="text-gray-600">
+                    Help us maintain community standards by reporting inappropriate content
+                  </p>
+                </div>
+              </div>
+              <Button 
+                variant="outline" 
+                size="sm" 
+                onClick={() => setReportModal(null)}
+                className="border-black text-black"
+              >
+                ✕
+              </Button>
+            </div>
+            
+            <div className="h-[70vh] overflow-y-auto">
+              <Tabs defaultValue="reason" className="w-full">
+                <TabsList className="grid w-full grid-cols-6 bg-gray-100 p-1 m-4">
+                  <TabsTrigger value="reason" className="text-black data-[state=active]:bg-white data-[state=active]:text-black">
+                    Report Reason
+                  </TabsTrigger>
+                  <TabsTrigger value="details" className="text-black data-[state=active]:bg-white data-[state=active]:text-black">
+                    Additional Details
+                  </TabsTrigger>
+                  <TabsTrigger value="evidence" className="text-black data-[state=active]:bg-white data-[state=active]:text-black">
+                    Evidence & Context
+                  </TabsTrigger>
+                  <TabsTrigger value="impact" className="text-black data-[state=active]:bg-white data-[state=active]:text-black">
+                    Community Impact
+                  </TabsTrigger>
+                  <TabsTrigger value="moderation" className="text-black data-[state=active]:bg-white data-[state=active]:text-black">
+                    Moderation History
+                  </TabsTrigger>
+                  <TabsTrigger value="submit" className="text-black data-[state=active]:bg-white data-[state=active]:text-black">
+                    Submit Report
+                  </TabsTrigger>
+                </TabsList>
+
+                {/* Report Reason Tab */}
+                <TabsContent value="reason" className="p-6 space-y-6">
+                  <div className="grid grid-cols-2 gap-6">
+                    <Card className="border-2 border-black">
+                      <CardHeader>
+                        <CardTitle className="text-black flex items-center">
+                          <AlertTriangle className="w-5 h-5 mr-2" />
+                          Select Report Category
+                        </CardTitle>
+                      </CardHeader>
+                      <CardContent className="space-y-4">
+                        <div className="space-y-3">
+                          {[
+                            {
+                              category: 'Inappropriate Content',
+                              description: 'Content that violates community guidelines',
+                              severity: 'high',
+                              examples: ['Nudity', 'Violence', 'Hate speech']
+                            },
+                            {
+                              category: 'Harassment or Bullying',
+                              description: 'Targeted harassment against individuals',
+                              severity: 'high',
+                              examples: ['Personal attacks', 'Doxxing', 'Threats']
+                            },
+                            {
+                              category: 'Spam or Misleading',
+                              description: 'Fake information or spam content',
+                              severity: 'medium',
+                              examples: ['Fake news', 'Scams', 'Repetitive posts']
+                            },
+                            {
+                              category: 'Copyright Violation',
+                              description: 'Unauthorized use of copyrighted material',
+                              severity: 'medium',
+                              examples: ['Stolen images', 'Pirated content', 'Brand infringement']
+                            },
+                            {
+                              category: 'Privacy Violation',
+                              description: 'Sharing private information without consent',
+                              severity: 'high',
+                              examples: ['Personal photos', 'Private messages', 'Location data']
+                            },
+                            {
+                              category: 'Other Violation',
+                              description: 'Other community guideline violations',
+                              severity: 'low',
+                              examples: ['Off-topic', 'Low quality', 'Terms violation']
+                            }
+                          ].map((reason) => (
+                            <div key={reason.category} className="border border-gray-300 rounded-lg p-4 cursor-pointer hover:bg-gray-50">
+                              <div className="flex items-start space-x-3">
+                                <input 
+                                  type="radio" 
+                                  name="report-reason" 
+                                  className="mt-1"
+                                  id={reason.category.replace(/\s+/g, '-').toLowerCase()}
+                                />
+                                <div className="flex-1">
+                                  <div className="flex items-center justify-between mb-1">
+                                    <label 
+                                      htmlFor={reason.category.replace(/\s+/g, '-').toLowerCase()}
+                                      className="font-medium text-black cursor-pointer"
+                                    >
+                                      {reason.category}
+                                    </label>
+                                    <Badge className={
+                                      reason.severity === 'high' ? 'bg-red-100 text-red-800' :
+                                      reason.severity === 'medium' ? 'bg-yellow-100 text-yellow-800' :
+                                      'bg-gray-100 text-gray-800'
+                                    }>
+                                      {reason.severity} priority
+                                    </Badge>
+                                  </div>
+                                  <p className="text-sm text-gray-600 mb-2">{reason.description}</p>
+                                  <div className="flex flex-wrap gap-1">
+                                    {reason.examples.map((example) => (
+                                      <span key={example} className="text-xs bg-gray-100 px-2 py-1 rounded">
+                                        {example}
+                                      </span>
+                                    ))}
+                                  </div>
+                                </div>
+                              </div>
+                            </div>
+                          ))}
+                        </div>
+                      </CardContent>
+                    </Card>
+
+                    <Card className="border-2 border-black">
+                      <CardHeader>
+                        <CardTitle className="text-black">Content Preview</CardTitle>
+                      </CardHeader>
+                      <CardContent className="space-y-4">
+                        <div className="space-y-4">
+                          <div className="border border-gray-300 rounded-lg overflow-hidden">
+                            <img 
+                              src={reportModal.imageUrl}
+                              alt={`${reportModal.celebrityName}'s reported post`}
+                              className="w-full h-64 object-cover"
+                            />
+                            <div className="p-3 bg-gray-50">
+                              <div className="flex items-center justify-between mb-2">
+                                <span className="font-medium text-black">{reportModal.celebrityName}</span>
+                                <span className="text-sm text-gray-600">{reportModal.platform}</span>
+                              </div>
+                              <p className="text-sm text-gray-700 mb-2">{reportModal.caption}</p>
+                              <div className="text-xs text-gray-500">
+                                {new Date(reportModal.timestamp).toLocaleString()}
+                              </div>
+                            </div>
+                          </div>
+
+                          <div className="p-3 bg-yellow-50 border border-yellow-200 rounded">
+                            <h6 className="font-medium text-yellow-800 mb-2">Reporting Guidelines</h6>
+                            <ul className="text-sm text-yellow-700 space-y-1">
+                              <li>• Be specific about the violation</li>
+                              <li>• Provide clear evidence if possible</li>
+                              <li>• Reports are reviewed within 24 hours</li>
+                              <li>• False reports may result in penalties</li>
+                            </ul>
+                          </div>
+
+                          <div className="grid grid-cols-2 gap-3 text-sm">
+                            <div className="text-center p-3 bg-red-50 border border-red-200 rounded">
+                              <p className="font-medium text-red-800">Reports Today</p>
+                              <p className="text-lg font-bold text-red-600">{Math.floor(Math.random() * 15) + 5}</p>
+                            </div>
+                            <div className="text-center p-3 bg-blue-50 border border-blue-200 rounded">
+                              <p className="font-medium text-blue-800">Response Time</p>
+                              <p className="text-lg font-bold text-blue-600">&lt; 24h</p>
+                            </div>
+                          </div>
+                        </div>
+                      </CardContent>
+                    </Card>
+                  </div>
+                </TabsContent>
+
+                {/* Additional Details Tab */}
+                <TabsContent value="details" className="p-6 space-y-6">
+                  <div className="grid grid-cols-2 gap-6">
+                    <Card className="border-2 border-black">
+                      <CardHeader>
+                        <CardTitle className="text-black flex items-center">
+                          <FileText className="w-5 h-5 mr-2" />
+                          Detailed Description
+                        </CardTitle>
+                      </CardHeader>
+                      <CardContent className="space-y-4">
+                        <div className="space-y-4">
+                          <div>
+                            <label className="block text-sm font-medium text-black mb-2">
+                              Describe the specific violation
+                            </label>
+                            <textarea 
+                              rows={6}
+                              className="w-full p-3 border border-gray-300 rounded-lg text-black resize-none"
+                              placeholder="Please provide a detailed explanation of why you're reporting this content. Be specific about what guidelines were violated and how."
+                            />
+                            <p className="text-xs text-gray-500 mt-1">Minimum 50 characters required</p>
+                          </div>
+
+                          <div>
+                            <label className="block text-sm font-medium text-black mb-2">
+                              When did you first notice this issue?
+                            </label>
+                            <select className="w-full p-3 border border-gray-300 rounded-lg text-black">
+                              <option>Just now</option>
+                              <option>Within the last hour</option>
+                              <option>Earlier today</option>
+                              <option>Yesterday</option>
+                              <option>Several days ago</option>
+                              <option>More than a week ago</option>
+                            </select>
+                          </div>
+
+                          <div>
+                            <label className="block text-sm font-medium text-black mb-2">
+                              How did you encounter this content?
+                            </label>
+                            <div className="space-y-2">
+                              <label className="flex items-center space-x-2">
+                                <input type="radio" name="encounter" className="text-black" />
+                                <span className="text-sm text-gray-700">In my feed</span>
+                              </label>
+                              <label className="flex items-center space-x-2">
+                                <input type="radio" name="encounter" className="text-black" />
+                                <span className="text-sm text-gray-700">Through search</span>
+                              </label>
+                              <label className="flex items-center space-x-2">
+                                <input type="radio" name="encounter" className="text-black" />
+                                <span className="text-sm text-gray-700">Shared by someone</span>
+                              </label>
+                              <label className="flex items-center space-x-2">
+                                <input type="radio" name="encounter" className="text-black" />
+                                <span className="text-sm text-gray-700">Direct link</span>
+                              </label>
+                            </div>
+                          </div>
+
+                          <div>
+                            <h5 className="font-medium text-black mb-3">Additional Context</h5>
+                            <div className="space-y-2">
+                              <label className="flex items-center space-x-2">
+                                <input type="checkbox" className="text-black" />
+                                <span className="text-sm text-gray-700">This is part of a pattern of behavior</span>
+                              </label>
+                              <label className="flex items-center space-x-2">
+                                <input type="checkbox" className="text-black" />
+                                <span className="text-sm text-gray-700">I have reported this user before</span>
+                              </label>
+                              <label className="flex items-center space-x-2">
+                                <input type="checkbox" className="text-black" />
+                                <span className="text-sm text-gray-700">This content targets me personally</span>
+                              </label>
+                              <label className="flex items-center space-x-2">
+                                <input type="checkbox" className="text-black" />
+                                <span className="text-sm text-gray-700">I believe this violates local laws</span>
+                              </label>
+                            </div>
+                          </div>
+                        </div>
+                      </CardContent>
+                    </Card>
+
+                    <Card className="border-2 border-black">
+                      <CardHeader>
+                        <CardTitle className="text-black">Impact Assessment</CardTitle>
+                      </CardHeader>
+                      <CardContent className="space-y-4">
+                        <div className="space-y-4">
+                          <div>
+                            <h5 className="font-medium text-black mb-3">Who is affected?</h5>
+                            <div className="space-y-2">
+                              <label className="flex items-center space-x-2">
+                                <input type="checkbox" className="text-black" />
+                                <span className="text-sm text-gray-700">Just me</span>
+                              </label>
+                              <label className="flex items-center space-x-2">
+                                <input type="checkbox" className="text-black" />
+                                <span className="text-sm text-gray-700">Specific individuals</span>
+                              </label>
+                              <label className="flex items-center space-x-2">
+                                <input type="checkbox" className="text-black" />
+                                <span className="text-sm text-gray-700">A group or community</span>
+                              </label>
+                              <label className="flex items-center space-x-2">
+                                <input type="checkbox" className="text-black" />
+                                <span className="text-sm text-gray-700">The general public</span>
+                              </label>
+                            </div>
+                          </div>
+
+                          <div>
+                            <h5 className="font-medium text-black mb-3">Severity Level</h5>
+                            <div className="space-y-2">
+                              <label className="flex items-center space-x-2">
+                                <input type="radio" name="severity" className="text-black" />
+                                <span className="text-sm text-gray-700">Low - Minor guideline violation</span>
+                              </label>
+                              <label className="flex items-center space-x-2">
+                                <input type="radio" name="severity" className="text-black" />
+                                <span className="text-sm text-gray-700">Medium - Clear policy violation</span>
+                              </label>
+                              <label className="flex items-center space-x-2">
+                                <input type="radio" name="severity" className="text-black" />
+                                <span className="text-sm text-gray-700">High - Serious harm or illegal content</span>
+                              </label>
+                              <label className="flex items-center space-x-2">
+                                <input type="radio" name="severity" className="text-black" />
+                                <span className="text-sm text-gray-700">Critical - Immediate danger or threat</span>
+                              </label>
+                            </div>
+                          </div>
+
+                          <div>
+                            <h5 className="font-medium text-black mb-3">Urgency</h5>
+                            <select className="w-full p-3 border border-gray-300 rounded-lg text-black">
+                              <option>Standard review (24-48 hours)</option>
+                              <option>Priority review (within 12 hours)</option>
+                              <option>Urgent review (within 2 hours)</option>
+                              <option>Emergency review (immediate)</option>
+                            </select>
+                          </div>
+
+                          <div className="p-3 bg-red-50 border border-red-200 rounded">
+                            <h6 className="font-medium text-red-800 mb-2">Emergency Contacts</h6>
+                            <p className="text-sm text-red-700 mb-2">
+                              If this involves immediate danger or illegal activity, contact:
+                            </p>
+                            <div className="space-y-1 text-sm text-red-600">
+                              <p>• Local emergency services: 911</p>
+                              <p>• Platform safety: safety@fashionsense.com</p>
+                              <p>• Legal hotline: 1-800-SAFETY</p>
+                            </div>
+                          </div>
+                        </div>
+                      </CardContent>
+                    </Card>
+                  </div>
+                </TabsContent>
+
+                {/* Evidence & Context Tab */}
+                <TabsContent value="evidence" className="p-6 space-y-6">
+                  <div className="grid grid-cols-2 gap-6">
+                    <Card className="border-2 border-black">
+                      <CardHeader>
+                        <CardTitle className="text-black flex items-center">
+                          <Camera className="w-5 h-5 mr-2" />
+                          Evidence Collection
+                        </CardTitle>
+                      </CardHeader>
+                      <CardContent className="space-y-4">
+                        <div className="space-y-4">
+                          <div>
+                            <h5 className="font-medium text-black mb-3">Screenshot Evidence</h5>
+                            <div className="border-2 border-dashed border-gray-300 rounded-lg p-6 text-center">
+                              <Upload className="w-8 h-8 mx-auto text-gray-400 mb-2" />
+                              <p className="text-sm text-gray-600 mb-2">Upload screenshots or screen recordings</p>
+                              <p className="text-xs text-gray-500 mb-3">Supports: PNG, JPG, GIF, MP4 (max 10MB)</p>
+                              <Button size="sm" variant="outline" className="border-black text-black">
+                                Choose Files
+                              </Button>
+                            </div>
+                          </div>
+
+                          <div>
+                            <h5 className="font-medium text-black mb-3">Related URLs</h5>
+                            <div className="space-y-2">
+                              <input 
+                                type="url" 
+                                placeholder="https://example.com/related-post"
+                                className="w-full p-3 border border-gray-300 rounded-lg text-black"
+                              />
+                              <input 
+                                type="url" 
+                                placeholder="Additional related URL (optional)"
+                                className="w-full p-3 border border-gray-300 rounded-lg text-black"
+                              />
+                            </div>
+                            <p className="text-xs text-gray-500 mt-1">
+                              Include links to related content or evidence
+                            </p>
+                          </div>
+
+                          <div>
+                            <h5 className="font-medium text-black mb-3">Witness Information</h5>
+                            <textarea 
+                              rows={3}
+                              className="w-full p-3 border border-gray-300 rounded-lg text-black resize-none"
+                              placeholder="Names or usernames of people who witnessed this content (optional)"
+                            />
+                            <p className="text-xs text-gray-500 mt-1">
+                              This information will be kept confidential
+                            </p>
+                          </div>
+
+                          <div>
+                            <h5 className="font-medium text-black mb-3">Communication Records</h5>
+                            <div className="space-y-2">
+                              <label className="flex items-center space-x-2">
+                                <input type="checkbox" className="text-black" />
+                                <span className="text-sm text-gray-700">I have direct messages related to this</span>
+                              </label>
+                              <label className="flex items-center space-x-2">
+                                <input type="checkbox" className="text-black" />
+                                <span className="text-sm text-gray-700">I have email correspondence</span>
+                              </label>
+                              <label className="flex items-center space-x-2">
+                                <input type="checkbox" className="text-black" />
+                                <span className="text-sm text-gray-700">I have other platform interactions</span>
+                              </label>
+                            </div>
+                          </div>
+                        </div>
+                      </CardContent>
+                    </Card>
+
+                    <Card className="border-2 border-black">
+                      <CardHeader>
+                        <CardTitle className="text-black">Timeline & Context</CardTitle>
+                      </CardHeader>
+                      <CardContent className="space-y-4">
+                        <div className="space-y-4">
+                          <div>
+                            <h5 className="font-medium text-black mb-3">Timeline of Events</h5>
+                            <div className="space-y-3">
+                              <div className="flex items-start space-x-3">
+                                <div className="w-2 h-2 bg-blue-500 rounded-full mt-2"></div>
+                                <div className="flex-1">
+                                  <input 
+                                    type="text" 
+                                    placeholder="What happened first?"
+                                    className="w-full p-2 border border-gray-300 rounded text-sm"
+                                  />
+                                  <input 
+                                    type="datetime-local" 
+                                    className="w-full p-2 border border-gray-300 rounded text-sm mt-1"
+                                  />
+                                </div>
+                              </div>
+                              <div className="flex items-start space-x-3">
+                                <div className="w-2 h-2 bg-blue-500 rounded-full mt-2"></div>
+                                <div className="flex-1">
+                                  <input 
+                                    type="text" 
+                                    placeholder="What happened next?"
+                                    className="w-full p-2 border border-gray-300 rounded text-sm"
+                                  />
+                                  <input 
+                                    type="datetime-local" 
+                                    className="w-full p-2 border border-gray-300 rounded text-sm mt-1"
+                                  />
+                                </div>
+                              </div>
+                              <Button size="sm" variant="outline" className="border-gray-300 text-gray-600">
+                                <Plus className="w-4 h-4 mr-2" />
+                                Add Event
+                              </Button>
+                            </div>
+                          </div>
+
+                          <div>
+                            <h5 className="font-medium text-black mb-3">Previous Actions Taken</h5>
+                            <div className="space-y-2">
+                              <label className="flex items-center space-x-2">
+                                <input type="checkbox" className="text-black" />
+                                <span className="text-sm text-gray-700">Blocked the user</span>
+                              </label>
+                              <label className="flex items-center space-x-2">
+                                <input type="checkbox" className="text-black" />
+                                <span className="text-sm text-gray-700">Unfollowed the user</span>
+                              </label>
+                              <label className="flex items-center space-x-2">
+                                <input type="checkbox" className="text-black" />
+                                <span className="text-sm text-gray-700">Hid the content</span>
+                              </label>
+                              <label className="flex items-center space-x-2">
+                                <input type="checkbox" className="text-black" />
+                                <span className="text-sm text-gray-700">Reported to other platforms</span>
+                              </label>
+                              <label className="flex items-center space-x-2">
+                                <input type="checkbox" className="text-black" />
+                                <span className="text-sm text-gray-700">Contacted the user directly</span>
+                              </label>
+                            </div>
+                          </div>
+
+                          <div className="p-3 bg-blue-50 border border-blue-200 rounded">
+                            <h6 className="font-medium text-blue-800 mb-2">Content Analysis</h6>
+                            <div className="space-y-1 text-sm text-blue-700">
+                              <p>• Post engagement: {reportModal.engagement.likes} likes, {reportModal.engagement.comments} comments</p>
+                              <p>• Account followers: {Math.floor(Math.random() * 500000) + 100000} followers</p>
+                              <p>• Account age: {Math.floor(Math.random() * 5) + 1} years</p>
+                              <p>• Verified status: {Math.random() > 0.5 ? 'Verified' : 'Not verified'}</p>
+                            </div>
+                          </div>
+                        </div>
+                      </CardContent>
+                    </Card>
+                  </div>
+                </TabsContent>
+
+                {/* Community Impact Tab */}
+                <TabsContent value="impact" className="p-6 space-y-6">
+                  <div className="grid grid-cols-2 gap-6">
+                    <Card className="border-2 border-black">
+                      <CardHeader>
+                        <CardTitle className="text-black flex items-center">
+                          <Users className="w-5 h-5 mr-2" />
+                          Community Response
+                        </CardTitle>
+                      </CardHeader>
+                      <CardContent className="space-y-4">
+                        <div className="space-y-4">
+                          <div>
+                            <h5 className="font-medium text-black mb-3">Public Reaction</h5>
+                            <div className="grid grid-cols-2 gap-3">
+                              <div className="text-center p-3 bg-red-50 border border-red-200 rounded">
+                                <p className="text-lg font-bold text-red-800">{Math.floor(Math.random() * 50) + 10}</p>
+                                <p className="text-xs text-red-600">Negative Comments</p>
+                              </div>
+                              <div className="text-center p-3 bg-yellow-50 border border-yellow-200 rounded">
+                                <p className="text-lg font-bold text-yellow-800">{Math.floor(Math.random() * 20) + 5}</p>
+                                <p className="text-xs text-yellow-600">Reports Received</p>
+                              </div>
+                              <div className="text-center p-3 bg-blue-50 border border-blue-200 rounded">
+                                <p className="text-lg font-bold text-blue-800">{Math.floor(Math.random() * 100) + 50}</p>
+                                <p className="text-xs text-blue-600">Users Blocked</p>
+                              </div>
+                              <div className="text-center p-3 bg-green-50 border border-green-200 rounded">
+                                <p className="text-lg font-bold text-green-800">{Math.floor(Math.random() * 30) + 10}</p>
+                                <p className="text-xs text-green-600">Support Messages</p>
+                              </div>
+                            </div>
+                          </div>
+
+                          <div>
+                            <h5 className="font-medium text-black mb-3">Community Guidelines Violations</h5>
+                            <div className="space-y-2">
+                              <div className="flex items-center justify-between p-2 bg-gray-50 rounded">
+                                <span className="text-sm text-gray-700">Hate Speech Policy</span>
+                                <Badge className="bg-red-100 text-red-800">Possible</Badge>
+                              </div>
+                              <div className="flex items-center justify-between p-2 bg-gray-50 rounded">
+                                <span className="text-sm text-gray-700">Harassment Policy</span>
+                                <Badge className="bg-yellow-100 text-yellow-800">Review</Badge>
+                              </div>
+                              <div className="flex items-center justify-between p-2 bg-gray-50 rounded">
+                                <span className="text-sm text-gray-700">Privacy Policy</span>
+                                <Badge className="bg-green-100 text-green-800">Compliant</Badge>
+                              </div>
+                              <div className="flex items-center justify-between p-2 bg-gray-50 rounded">
+                                <span className="text-sm text-gray-700">Content Policy</span>
+                                <Badge className="bg-red-100 text-red-800">Violation</Badge>
+                              </div>
+                            </div>
+                          </div>
+
+                          <div>
+                            <h5 className="font-medium text-black mb-3">Similar Reports</h5>
+                            <div className="space-y-2">
+                              {[
+                                { user: 'Similar content from this account', count: 12, status: 'pending' },
+                                { user: 'This type of violation', count: 34, status: 'resolved' },
+                                { user: 'Reports about this celebrity', count: 8, status: 'reviewing' }
+                              ].map((report, index) => (
+                                <div key={index} className="flex items-center justify-between p-2 border border-gray-200 rounded">
+                                  <div>
+                                    <p className="text-sm font-medium text-black">{report.user}</p>
+                                    <p className="text-xs text-gray-600">{report.count} reports</p>
+                                  </div>
+                                  <Badge className={
+                                    report.status === 'pending' ? 'bg-yellow-100 text-yellow-800' :
+                                    report.status === 'resolved' ? 'bg-green-100 text-green-800' :
+                                    'bg-blue-100 text-blue-800'
+                                  }>
+                                    {report.status}
+                                  </Badge>
+                                </div>
+                              ))}
+                            </div>
+                          </div>
+                        </div>
+                      </CardContent>
+                    </Card>
+
+                    <Card className="border-2 border-black">
+                      <CardHeader>
+                        <CardTitle className="text-black">Potential Consequences</CardTitle>
+                      </CardHeader>
+                      <CardContent className="space-y-4">
+                        <div className="space-y-4">
+                          <div>
+                            <h5 className="font-medium text-black mb-3">Possible Actions</h5>
+                            <div className="space-y-3">
+                              <div className="p-3 border border-gray-200 rounded">
+                                <h6 className="font-medium text-black mb-1">Content Warning</h6>
+                                <p className="text-sm text-gray-600">Post will be flagged with a content warning</p>
+                                <Badge className="bg-blue-100 text-blue-800 text-xs mt-1">Low Impact</Badge>
+                              </div>
+                              <div className="p-3 border border-gray-200 rounded">
+                                <h6 className="font-medium text-black mb-1">Content Removal</h6>
+                                <p className="text-sm text-gray-600">Post will be completely removed from the platform</p>
+                                <Badge className="bg-orange-100 text-orange-800 text-xs mt-1">Medium Impact</Badge>
+                              </div>
+                              <div className="p-3 border border-gray-200 rounded">
+                                <h6 className="font-medium text-black mb-1">Account Restriction</h6>
+                                <p className="text-sm text-gray-600">User's account may be temporarily restricted</p>
+                                <Badge className="bg-red-100 text-red-800 text-xs mt-1">High Impact</Badge>
+                              </div>
+                              <div className="p-3 border border-gray-200 rounded">
+                                <h6 className="font-medium text-black mb-1">Account Suspension</h6>
+                                <p className="text-sm text-gray-600">User's account may be permanently suspended</p>
+                                <Badge className="bg-purple-100 text-purple-800 text-xs mt-1">Severe Impact</Badge>
+                              </div>
+                            </div>
+                          </div>
+
+                          <div className="p-3 bg-purple-50 border border-purple-200 rounded">
+                            <h6 className="font-medium text-purple-800 mb-2">Community Standards</h6>
+                            <p className="text-sm text-purple-700 mb-2">
+                              Our community relies on reports like yours to maintain a safe environment.
+                            </p>
+                            <div className="space-y-1 text-sm text-purple-600">
+                              <p>• All reports are reviewed by trained moderators</p>
+                              <p>• False reports may result in account penalties</p>
+                              <p>• Reporter identity remains confidential</p>
+                              <p>• Appeals process available for all actions</p>
+                            </div>
+                          </div>
+
+                          <div>
+                            <h5 className="font-medium text-black mb-3">Follow-up Actions</h5>
+                            <div className="space-y-2">
+                              <label className="flex items-center space-x-2">
+                                <input type="checkbox" defaultChecked className="text-black" />
+                                <span className="text-sm text-gray-700">Notify me of the outcome</span>
+                              </label>
+                              <label className="flex items-center space-x-2">
+                                <input type="checkbox" className="text-black" />
+                                <span className="text-sm text-gray-700">Block this user for me</span>
+                              </label>
+                              <label className="flex items-center space-x-2">
+                                <input type="checkbox" className="text-black" />
+                                <span className="text-sm text-gray-700">Hide similar content from my feed</span>
+                              </label>
+                              <label className="flex items-center space-x-2">
+                                <input type="checkbox" className="text-black" />
+                                <span className="text-sm text-gray-700">Subscribe to policy updates</span>
+                              </label>
+                            </div>
+                          </div>
+                        </div>
+                      </CardContent>
+                    </Card>
+                  </div>
+                </TabsContent>
+
+                {/* Moderation History Tab */}
+                <TabsContent value="moderation" className="p-6 space-y-6">
+                  <div className="grid grid-cols-2 gap-6">
+                    <Card className="border-2 border-black">
+                      <CardHeader>
+                        <CardTitle className="text-black flex items-center">
+                          <Shield className="w-5 h-5 mr-2" />
+                          Account History
+                        </CardTitle>
+                      </CardHeader>
+                      <CardContent className="space-y-4">
+                        <div className="space-y-4">
+                          <div className="grid grid-cols-2 gap-3">
+                            <div className="text-center p-3 bg-gray-50 border border-gray-200 rounded">
+                              <p className="text-lg font-bold text-black">{Math.floor(Math.random() * 10) + 2}</p>
+                              <p className="text-xs text-gray-600">Total Reports</p>
+                            </div>
+                            <div className="text-center p-3 bg-red-50 border border-red-200 rounded">
+                              <p className="text-lg font-bold text-red-800">{Math.floor(Math.random() * 5) + 1}</p>
+                              <p className="text-xs text-red-600">Violations Found</p>
+                            </div>
+                          </div>
+
+                          <div>
+                            <h5 className="font-medium text-black mb-3">Recent Reports</h5>
+                            <div className="space-y-3">
+                              {[
+                                { date: '2024-02-10', type: 'Spam Content', status: 'Resolved', action: 'Content Removed' },
+                                { date: '2024-02-05', type: 'Harassment', status: 'Under Review', action: 'Investigating' },
+                                { date: '2024-01-28', type: 'Copyright', status: 'Resolved', action: 'Content Warning' },
+                                { date: '2024-01-15', type: 'Inappropriate', status: 'Dismissed', action: 'No Violation' }
+                              ].map((report, index) => (
+                                <div key={index} className="p-3 border border-gray-200 rounded">
+                                  <div className="flex items-center justify-between mb-2">
+                                    <span className="font-medium text-black text-sm">{report.type}</span>
+                                    <Badge className={
+                                      report.status === 'Resolved' ? 'bg-green-100 text-green-800' :
+                                      report.status === 'Under Review' ? 'bg-yellow-100 text-yellow-800' :
+                                      'bg-gray-100 text-gray-800'
+                                    }>
+                                      {report.status}
+                                    </Badge>
+                                  </div>
+                                  <div className="flex justify-between text-xs text-gray-600">
+                                    <span>{report.date}</span>
+                                    <span>{report.action}</span>
+                                  </div>
+                                </div>
+                              ))}
+                            </div>
+                          </div>
+
+                          <div className="p-3 bg-orange-50 border border-orange-200 rounded">
+                            <h6 className="font-medium text-orange-800 mb-2">Account Standing</h6>
+                            <div className="space-y-1 text-sm text-orange-700">
+                              <p>• Current status: {Math.random() > 0.7 ? 'Warning issued' : 'Good standing'}</p>
+                              <p>• Last violation: {Math.floor(Math.random() * 30) + 10} days ago</p>
+                              <p>• Trust score: {Math.floor(Math.random() * 30) + 70}/100</p>
+                            </div>
+                          </div>
+                        </div>
+                      </CardContent>
+                    </Card>
+
+                    <Card className="border-2 border-black">
+                      <CardHeader>
+                        <CardTitle className="text-black">Platform Statistics</CardTitle>
+                      </CardHeader>
+                      <CardContent className="space-y-4">
+                        <div className="space-y-4">
+                          <div>
+                            <h5 className="font-medium text-black mb-3">Your Reporting Activity</h5>
+                            <div className="space-y-3">
+                              <div className="flex justify-between items-center p-2 bg-gray-50 rounded">
+                                <span className="text-sm text-gray-700">Reports submitted</span>
+                                <span className="font-medium text-black">{Math.floor(Math.random() * 20) + 5}</span>
+                              </div>
+                              <div className="flex justify-between items-center p-2 bg-gray-50 rounded">
+                                <span className="text-sm text-gray-700">Reports resolved</span>
+                                <span className="font-medium text-black">{Math.floor(Math.random() * 15) + 3}</span>
+                              </div>
+                              <div className="flex justify-between items-center p-2 bg-gray-50 rounded">
+                                <span className="text-sm text-gray-700">Accuracy rate</span>
+                                <span className="font-medium text-green-600">{Math.floor(Math.random() * 20) + 80}%</span>
+                              </div>
+                              <div className="flex justify-between items-center p-2 bg-gray-50 rounded">
+                                <span className="text-sm text-gray-700">Community contribution</span>
+                                <Badge className="bg-blue-100 text-blue-800">Trusted Reporter</Badge>
+                              </div>
+                            </div>
+                          </div>
+
+                          <div>
+                            <h5 className="font-medium text-black mb-3">Platform Overview</h5>
+                            <div className="space-y-2">
+                              <div className="flex justify-between text-sm">
+                                <span className="text-gray-600">Reports processed today:</span>
+                                <span className="font-medium text-black">{Math.floor(Math.random() * 500) + 200}</span>
+                              </div>
+                              <div className="flex justify-between text-sm">
+                                <span className="text-gray-600">Average response time:</span>
+                                <span className="font-medium text-black">{Math.floor(Math.random() * 20) + 8} hours</span>
+                              </div>
+                              <div className="flex justify-between text-sm">
+                                <span className="text-gray-600">Content removed today:</span>
+                                <span className="font-medium text-red-600">{Math.floor(Math.random() * 100) + 50}</span>
+                              </div>
+                              <div className="flex justify-between text-sm">
+                                <span className="text-gray-600">Active moderators:</span>
+                                <span className="font-medium text-black">{Math.floor(Math.random() * 50) + 25}</span>
+                              </div>
+                            </div>
+                          </div>
+
+                          <div className="p-3 bg-green-50 border border-green-200 rounded">
+                            <h6 className="font-medium text-green-800 mb-2">Community Impact</h6>
+                            <p className="text-sm text-green-700 mb-2">
+                              Your reports have helped make the community safer for everyone.
+                            </p>
+                            <div className="grid grid-cols-2 gap-2 text-xs">
+                              <div className="text-center">
+                                <p className="font-bold text-green-800">{Math.floor(Math.random() * 1000) + 500}</p>
+                                <p className="text-green-600">Users Protected</p>
+                              </div>
+                              <div className="text-center">
+                                <p className="font-bold text-green-800">{Math.floor(Math.random() * 50) + 20}</p>
+                                <p className="text-green-600">Actions Taken</p>
+                              </div>
+                            </div>
+                          </div>
+
+                          <Button className="w-full bg-blue-600 text-white">
+                            <BarChart3 className="w-4 h-4 mr-2" />
+                            View Full Moderation Dashboard
+                          </Button>
+                        </div>
+                      </CardContent>
+                    </Card>
+                  </div>
+                </TabsContent>
+
+                {/* Submit Report Tab */}
+                <TabsContent value="submit" className="p-6 space-y-6">
+                  <div className="grid grid-cols-2 gap-6">
+                    <Card className="border-2 border-black">
+                      <CardHeader>
+                        <CardTitle className="text-black flex items-center">
+                          <Send className="w-5 h-5 mr-2" />
+                          Review & Submit
+                        </CardTitle>
+                      </CardHeader>
+                      <CardContent className="space-y-4">
+                        <div className="space-y-4">
+                          <div className="p-3 bg-blue-50 border border-blue-200 rounded">
+                            <h6 className="font-medium text-blue-800 mb-2">Report Summary</h6>
+                            <div className="space-y-2 text-sm text-blue-700">
+                              <p><strong>Category:</strong> [Selected category will appear here]</p>
+                              <p><strong>Severity:</strong> [Selected severity level]</p>
+                              <p><strong>Content:</strong> {reportModal.celebrityName}'s post from {reportModal.platform}</p>
+                              <p><strong>Date:</strong> {new Date().toLocaleDateString()}</p>
+                            </div>
+                          </div>
+
+                          <div>
+                            <h5 className="font-medium text-black mb-3">Final Confirmation</h5>
+                            <div className="space-y-3">
+                              <label className="flex items-start space-x-2">
+                                <input type="checkbox" className="mt-1 text-black" required />
+                                <span className="text-sm text-gray-700">
+                                  I confirm that this report is accurate and made in good faith
+                                </span>
+                              </label>
+                              <label className="flex items-start space-x-2">
+                                <input type="checkbox" className="mt-1 text-black" required />
+                                <span className="text-sm text-gray-700">
+                                  I understand that false reports may result in penalties to my account
+                                </span>
+                              </label>
+                              <label className="flex items-start space-x-2">
+                                <input type="checkbox" className="mt-1 text-black" required />
+                                <span className="text-sm text-gray-700">
+                                  I have read and agree to the Community Guidelines and Terms of Service
+                                </span>
+                              </label>
+                              <label className="flex items-start space-x-2">
+                                <input type="checkbox" className="mt-1 text-black" />
+                                <span className="text-sm text-gray-700">
+                                  I would like to receive updates about this report (optional)
+                                </span>
+                              </label>
+                            </div>
+                          </div>
+
+                          <div>
+                            <h5 className="font-medium text-black mb-3">Contact Information</h5>
+                            <div className="space-y-3">
+                              <div>
+                                <label className="block text-sm font-medium text-black mb-1">
+                                  Email (for updates)
+                                </label>
+                                <input 
+                                  type="email" 
+                                  placeholder="your.email@example.com"
+                                  className="w-full p-3 border border-gray-300 rounded-lg text-black"
+                                />
+                                <p className="text-xs text-gray-500 mt-1">Optional - only used for report updates</p>
+                              </div>
+                              <div>
+                                <label className="block text-sm font-medium text-black mb-1">
+                                  Additional Comments
+                                </label>
+                                <textarea 
+                                  rows={3}
+                                  placeholder="Any final comments or context you'd like to add..."
+                                  className="w-full p-3 border border-gray-300 rounded-lg text-black resize-none"
+                                />
+                              </div>
+                            </div>
+                          </div>
+
+                          <div className="pt-4 border-t border-gray-200">
+                            <Button className="w-full bg-red-600 text-white text-lg py-3">
+                              <Send className="w-5 h-5 mr-2" />
+                              Submit Report
+                            </Button>
+                            <p className="text-xs text-gray-500 text-center mt-2">
+                              Report will be reviewed within 24 hours
+                            </p>
+                          </div>
+                        </div>
+                      </CardContent>
+                    </Card>
+
+                    <Card className="border-2 border-black">
+                      <CardHeader>
+                        <CardTitle className="text-black">What Happens Next?</CardTitle>
+                      </CardHeader>
+                      <CardContent className="space-y-4">
+                        <div className="space-y-4">
+                          <div className="space-y-3">
+                            <div className="flex items-start space-x-3">
+                              <div className="w-8 h-8 bg-blue-100 text-blue-800 rounded-full flex items-center justify-center text-sm font-bold">1</div>
+                              <div>
+                                <h6 className="font-medium text-black">Immediate Review</h6>
+                                <p className="text-sm text-gray-600">Your report is logged and prioritized based on severity</p>
+                                <p className="text-xs text-gray-500">Usually within 2 hours</p>
+                              </div>
+                            </div>
+                            <div className="flex items-start space-x-3">
+                              <div className="w-8 h-8 bg-purple-100 text-purple-800 rounded-full flex items-center justify-center text-sm font-bold">2</div>
+                              <div>
+                                <h6 className="font-medium text-black">Content Analysis</h6>
+                                <p className="text-sm text-gray-600">Trained moderators review the content and evidence</p>
+                                <p className="text-xs text-gray-500">Usually within 24 hours</p>
+                              </div>
+                            </div>
+                            <div className="flex items-start space-x-3">
+                              <div className="w-8 h-8 bg-orange-100 text-orange-800 rounded-full flex items-center justify-center text-sm font-bold">3</div>
+                              <div>
+                                <h6 className="font-medium text-black">Decision & Action</h6>
+                                <p className="text-sm text-gray-600">Appropriate action is taken if violation is confirmed</p>
+                                <p className="text-xs text-gray-500">Usually within 48 hours</p>
+                              </div>
+                            </div>
+                            <div className="flex items-start space-x-3">
+                              <div className="w-8 h-8 bg-green-100 text-green-800 rounded-full flex items-center justify-center text-sm font-bold">4</div>
+                              <div>
+                                <h6 className="font-medium text-black">Follow-up</h6>
+                                <p className="text-sm text-gray-600">You'll be notified of the outcome if requested</p>
+                                <p className="text-xs text-gray-500">Within 72 hours of resolution</p>
+                              </div>
+                            </div>
+                          </div>
+
+                          <div className="p-3 bg-yellow-50 border border-yellow-200 rounded">
+                            <h6 className="font-medium text-yellow-800 mb-2">Emergency Reports</h6>
+                            <p className="text-sm text-yellow-700 mb-2">
+                              High-priority reports involving immediate danger are escalated to our emergency response team.
+                            </p>
+                            <div className="text-xs text-yellow-600">
+                              <p>• Response time: Under 30 minutes</p>
+                              <p>• Available 24/7 for critical situations</p>
+                            </div>
+                          </div>
+
+                          <div className="space-y-2">
+                            <h6 className="font-medium text-black">Need Help?</h6>
+                            <div className="space-y-1 text-sm">
+                              <p className="text-gray-600">• Help Center: help.fashionsense.com</p>
+                              <p className="text-gray-600">• Safety Resources: safety.fashionsense.com</p>
+                              <p className="text-gray-600">• Contact Support: support@fashionsense.com</p>
+                            </div>
+                          </div>
+
+                          <Button variant="outline" className="w-full border-black text-black">
+                            <BookOpen className="w-4 h-4 mr-2" />
+                            Read Community Guidelines
+                          </Button>
                         </div>
                       </CardContent>
                     </Card>
