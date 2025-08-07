@@ -1089,10 +1089,10 @@ export default function CelebritySocialAnalysis() {
       )}
 
       {/* Featured Creators Section */}
-      <div className="mt-12 mb-8">
+      <div className="mt-12 mb-8 bg-white p-8 rounded-lg border-2 border-black">
         <div className="flex items-center justify-between mb-6">
           <h2 className="text-2xl font-bold text-black">Featured Fashion Creators</h2>
-          <Button className="bg-purple-600 text-white hover:bg-purple-700">
+          <Button className="bg-black text-white hover:bg-gray-800 border-2 border-black">
             <Users className="w-4 h-4 mr-2" />
             Explore All Creators
           </Button>
@@ -1114,17 +1114,17 @@ export default function CelebritySocialAnalysis() {
               href={`/creator/${creator.username}`}
               className="block"
             >
-              <Card className="bg-gray-50 border-gray-200">
+              <Card className="bg-white border-2 border-black hover:shadow-none">
                 <CardContent className="p-4">
                   <div className="flex items-center space-x-3 mb-3">
-                    <div className="w-12 h-12 rounded-full bg-gradient-to-br from-purple-400 to-pink-400 flex items-center justify-center text-white font-bold">
+                    <div className="w-12 h-12 rounded-full bg-black flex items-center justify-center text-white font-bold">
                       {creator.name.charAt(0)}
                     </div>
                     <div>
                       <div className="flex items-center gap-1">
-                        <h3 className="font-semibold text-sm">{creator.name}</h3>
+                        <h3 className="font-semibold text-sm text-black">{creator.name}</h3>
                         {creator.verified && (
-                          <Badge className="bg-blue-500 text-white px-1 py-0 text-xs">
+                          <Badge className="bg-black text-white px-1 py-0 text-xs">
                             ✓
                           </Badge>
                         )}
@@ -1134,15 +1134,15 @@ export default function CelebritySocialAnalysis() {
                   </div>
                   <div className="flex items-center justify-between">
                     <div>
-                      <p className="text-sm font-medium">{creator.followers}</p>
-                      <p className="text-xs text-gray-500">Followers</p>
+                      <p className="text-sm font-medium text-black">{creator.followers}</p>
+                      <p className="text-xs text-gray-600">Followers</p>
                     </div>
-                    <Badge className="bg-purple-100 text-purple-700 text-xs">
+                    <Badge className="bg-gray-100 text-black border border-black text-xs">
                       {creator.category}
                     </Badge>
                   </div>
                   <Button 
-                    className="w-full mt-3 bg-purple-600 text-white hover:bg-purple-700 text-xs py-1"
+                    className="w-full mt-3 bg-black text-white hover:bg-gray-800 border-2 border-black text-xs py-1"
                     size="sm"
                   >
                     View Profile
