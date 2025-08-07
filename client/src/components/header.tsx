@@ -272,7 +272,7 @@ export default function Header({ onSearch }: HeaderProps) {
               >
                 <span className="flex items-center gap-2">
                   <Crown className="h-4 w-4 text-yellow-400" />
-                  LUXURY MARKETPLACE
+                  THE STORE
                   <Badge className="bg-red-500 text-white text-[10px] px-1.5 py-0.5 ml-1">NEW</Badge>
                 </span>
               </Button>
