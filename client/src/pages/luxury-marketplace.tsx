@@ -14,7 +14,8 @@ import {
   Clock, Shield, Zap, Eye, Tag, Percent, ArrowUpRight, Activity,
   Sparkles, Diamond, Crown, Gem, Camera, Palette, Wand2, Users,
   PlayCircle, Bookmark, Share2, Shuffle, FlaskConical, Lightbulb,
-  MessageCircle, Brain, Shirt, Target, Layers, Gift
+  MessageCircle, Brain, Shirt, Target, Layers, Gift, Sliders,
+  SortAsc, MoreHorizontal, Calendar, DollarSign, Ruler, BadgeCheck
 } from "lucide-react";
 import { apiRequest, queryClient } from "@/lib/queryClient";
 import { useToast } from "@/hooks/use-toast";
@@ -57,6 +58,7 @@ export default function LuxuryMarketplace() {
   const [visualSearchModal, setVisualSearchModal] = useState(false);
   const [styleQuizModal, setStyleQuizModal] = useState(false);
   const [askSophiaModal, setAskSophiaModal] = useState(false);
+  const [filtersModal, setFiltersModal] = useState(false);
   const { toast } = useToast();
 
   // Fetch products
@@ -181,8 +183,8 @@ export default function LuxuryMarketplace() {
                   style={{ borderRadius: '0' }}
                 />
                 <button
-                  onClick={() => setShowFilters(!showFilters)}
-                  className="absolute right-2 top-1/2 transform -translate-y-1/2 px-4 py-2 bg-black text-white text-sm font-medium hover:bg-black/80 transition-colors flex items-center gap-2"
+                  onClick={() => setFiltersModal(true)}
+                  className="absolute right-2 top-1/2 transform -translate-y-1/2 px-4 py-2 bg-black text-white text-sm font-medium flex items-center gap-2"
                 >
                   <Filter className="w-4 h-4" />
                   FILTERS
@@ -4574,6 +4576,1059 @@ export default function LuxuryMarketplace() {
                   </div>
                 </TabsContent>
               </Tabs>
+            </div>
+          </div>
+        </div>
+      )}
+
+      {/* Advanced Filters Modal */}
+      {filtersModal && (
+        <div className="fixed inset-0 bg-black bg-opacity-50 flex items-center justify-center z-50 p-4">
+          <div className="bg-white rounded-lg shadow-xl max-w-7xl w-full max-h-[90vh] overflow-hidden">
+            <div className="flex items-center justify-between p-6 border-b border-gray-200">
+              <div className="flex items-center space-x-4">
+                <Sliders className="w-6 h-6 text-blue-500" />
+                <div>
+                  <h2 className="text-2xl font-bold text-black">Advanced Filters</h2>
+                  <p className="text-gray-600">Refine your search with powerful filtering tools and intelligent recommendations</p>
+                </div>
+              </div>
+              <Button 
+                variant="outline" 
+                size="sm" 
+                onClick={() => setFiltersModal(false)}
+                className="border-black text-black"
+              >
+                ✕
+              </Button>
+            </div>
+            
+            <div className="h-[75vh] overflow-y-auto">
+              <Tabs defaultValue="basic-filters" className="w-full">
+                <TabsList className="grid w-full grid-cols-6 bg-gray-100 p-1 m-4">
+                  <TabsTrigger value="basic-filters" className="text-black data-[state=active]:bg-white data-[state=active]:text-black">
+                    Basic Filters
+                  </TabsTrigger>
+                  <TabsTrigger value="advanced-search" className="text-black data-[state=active]:bg-white data-[state=active]:text-black">
+                    Advanced Search
+                  </TabsTrigger>
+                  <TabsTrigger value="brand-designer" className="text-black data-[state=active]:bg-white data-[state=active]:text-black">
+                    Brand & Designer
+                  </TabsTrigger>
+                  <TabsTrigger value="style-occasion" className="text-black data-[state=active]:bg-white data-[state=active]:text-black">
+                    Style & Occasion
+                  </TabsTrigger>
+                  <TabsTrigger value="price-availability" className="text-black data-[state=active]:bg-white data-[state=active]:text-black">
+                    Price & Availability
+                  </TabsTrigger>
+                  <TabsTrigger value="ai-recommendations" className="text-black data-[state=active]:bg-white data-[state=active]:text-black">
+                    AI Recommendations
+                  </TabsTrigger>
+                </TabsList>
+
+                {/* Basic Filters Tab */}
+                <TabsContent value="basic-filters" className="p-6 space-y-6">
+                  <div className="grid grid-cols-2 gap-6">
+                    <Card className="border-2 border-black">
+                      <CardContent className="p-6">
+                        <h3 className="text-lg font-semibold text-black mb-4 flex items-center">
+                          <Filter className="w-5 h-5 mr-2 text-blue-500" />
+                          Category & Type
+                        </h3>
+                        
+                        <div className="space-y-4">
+                          <div className="p-4 bg-blue-50 border border-blue-200 rounded">
+                            <h4 className="font-medium text-blue-800 mb-3">Main Categories</h4>
+                            <div className="grid grid-cols-2 gap-3">
+                              {[
+                                { category: 'Clothing', count: '847,592', selected: false },
+                                { category: 'Shoes', count: '234,781', selected: true },
+                                { category: 'Bags', count: '156,439', selected: false },
+                                { category: 'Accessories', count: '389,257', selected: false },
+                                { category: 'Jewelry', count: '67,892', selected: false },
+                                { category: 'Watches', count: '23,456', selected: false }
+                              ].map((cat, index) => (
+                                <div key={index} className={`p-3 rounded border cursor-pointer ${
+                                  cat.selected 
+                                    ? 'bg-blue-100 border-blue-400 text-blue-800' 
+                                    : 'bg-white border-blue-300 text-blue-700'
+                                }`}>
+                                  <div className="flex items-center justify-between">
+                                    <span className="text-sm font-medium">{cat.category}</span>
+                                    <span className="text-xs">{cat.count}</span>
+                                  </div>
+                                </div>
+                              ))}
+                            </div>
+                          </div>
+
+                          <div className="p-4 bg-green-50 border border-green-200 rounded">
+                            <h4 className="font-medium text-green-800 mb-3">Subcategories</h4>
+                            <div className="space-y-2">
+                              {[
+                                { sub: 'Sneakers', count: '89,432', active: true },
+                                { sub: 'Heels & Pumps', count: '67,234', active: false },
+                                { sub: 'Boots', count: '45,678', active: false },
+                                { sub: 'Flats', count: '32,437', active: false }
+                              ].map((sub, index) => (
+                                <div key={index} className="flex items-center justify-between p-2 bg-white border border-green-300 rounded">
+                                  <div className="flex items-center space-x-2">
+                                    <input 
+                                      type="checkbox" 
+                                      defaultChecked={sub.active}
+                                      className="w-4 h-4 text-green-600 border-green-300"
+                                    />
+                                    <span className="text-sm text-green-800">{sub.sub}</span>
+                                  </div>
+                                  <span className="text-xs text-green-600">{sub.count}</span>
+                                </div>
+                              ))}
+                            </div>
+                          </div>
+
+                          <div className="p-3 bg-purple-50 border border-purple-200 rounded">
+                            <h4 className="font-medium text-purple-800 mb-2">Size Range</h4>
+                            <div className="grid grid-cols-4 gap-2">
+                              {['XS', 'S', 'M', 'L', 'XL', 'XXL', '0-2', '4-6', '8-10', '12-14', '16+'].map((size, index) => (
+                                <button key={index} className="p-2 text-xs border border-purple-300 rounded bg-white text-purple-800">
+                                  {size}
+                                </button>
+                              ))}
+                            </div>
+                          </div>
+                        </div>
+                      </CardContent>
+                    </Card>
+
+                    <Card className="border-2 border-black">
+                      <CardContent className="p-6">
+                        <h3 className="text-lg font-semibold text-black mb-4">Color & Material</h3>
+                        
+                        <div className="space-y-4">
+                          <div className="p-4 bg-orange-50 border border-orange-200 rounded">
+                            <h4 className="font-medium text-orange-800 mb-3">Color Palette</h4>
+                            <div className="grid grid-cols-6 gap-3">
+                              {[
+                                { color: 'bg-black', name: 'Black', count: '234k' },
+                                { color: 'bg-white border border-gray-300', name: 'White', count: '189k' },
+                                { color: 'bg-blue-600', name: 'Blue', count: '145k' },
+                                { color: 'bg-red-600', name: 'Red', count: '123k' },
+                                { color: 'bg-green-600', name: 'Green', count: '98k' },
+                                { color: 'bg-yellow-500', name: 'Yellow', count: '87k' },
+                                { color: 'bg-purple-600', name: 'Purple', count: '76k' },
+                                { color: 'bg-pink-500', name: 'Pink', count: '65k' },
+                                { color: 'bg-gray-600', name: 'Gray', count: '156k' },
+                                { color: 'bg-brown-600', name: 'Brown', count: '134k' },
+                                { color: 'bg-orange-600', name: 'Orange', count: '54k' },
+                                { color: 'bg-indigo-600', name: 'Navy', count: '167k' }
+                              ].map((color, index) => (
+                                <div key={index} className="text-center">
+                                  <div className={`w-8 h-8 rounded-full ${color.color} mx-auto mb-1 cursor-pointer`}></div>
+                                  <span className="text-xs text-orange-700">{color.name}</span>
+                                  <div className="text-xs text-orange-600">{color.count}</div>
+                                </div>
+                              ))}
+                            </div>
+                          </div>
+
+                          <div className="p-4 bg-yellow-50 border border-yellow-200 rounded">
+                            <h4 className="font-medium text-yellow-800 mb-3">Materials</h4>
+                            <div className="space-y-2">
+                              {[
+                                { material: 'Leather', count: '123,456', premium: true },
+                                { material: 'Cotton', count: '234,567', premium: false },
+                                { material: 'Silk', count: '45,678', premium: true },
+                                { material: 'Wool', count: '78,901', premium: true },
+                                { material: 'Cashmere', count: '12,345', premium: true },
+                                { material: 'Denim', count: '89,012', premium: false }
+                              ].map((mat, index) => (
+                                <div key={index} className="flex items-center justify-between p-2 bg-white border border-yellow-300 rounded">
+                                  <div className="flex items-center space-x-2">
+                                    <input type="checkbox" className="w-4 h-4 text-yellow-600 border-yellow-300" />
+                                    <span className="text-sm text-yellow-800">{mat.material}</span>
+                                    {mat.premium && <Crown className="w-3 h-3 text-yellow-600" />}
+                                  </div>
+                                  <span className="text-xs text-yellow-600">{mat.count}</span>
+                                </div>
+                              ))}
+                            </div>
+                          </div>
+
+                          <div className="p-3 bg-teal-50 border border-teal-200 rounded">
+                            <h4 className="font-medium text-teal-800 mb-2">Condition</h4>
+                            <div className="space-y-2">
+                              {[
+                                { condition: 'New with Tags', selected: true },
+                                { condition: 'New without Tags', selected: false },
+                                { condition: 'Excellent', selected: false },
+                                { condition: 'Very Good', selected: false },
+                                { condition: 'Good', selected: false }
+                              ].map((cond, index) => (
+                                <label key={index} className="flex items-center space-x-2">
+                                  <input 
+                                    type="radio" 
+                                    name="condition" 
+                                    defaultChecked={cond.selected}
+                                    className="w-4 h-4 text-teal-600"
+                                  />
+                                  <span className="text-sm text-teal-800">{cond.condition}</span>
+                                </label>
+                              ))}
+                            </div>
+                          </div>
+                        </div>
+                      </CardContent>
+                    </Card>
+                  </div>
+                </TabsContent>
+
+                {/* Advanced Search Tab */}
+                <TabsContent value="advanced-search" className="p-6 space-y-6">
+                  <div className="grid grid-cols-2 gap-6">
+                    <Card className="border-2 border-black">
+                      <CardContent className="p-6">
+                        <h3 className="text-lg font-semibold text-black mb-4 flex items-center">
+                          <Search className="w-5 h-5 mr-2 text-green-500" />
+                          Smart Search Options
+                        </h3>
+                        
+                        <div className="space-y-4">
+                          <div className="p-4 bg-green-50 border border-green-200 rounded">
+                            <h4 className="font-medium text-green-800 mb-3">Search by Description</h4>
+                            <div className="space-y-3">
+                              <textarea 
+                                placeholder="Describe what you're looking for... e.g., 'black leather jacket with silver zippers, oversized fit, vintage style'"
+                                className="w-full p-3 border border-green-300 rounded text-sm"
+                                rows={3}
+                              />
+                              
+                              <div className="grid grid-cols-2 gap-3">
+                                <button className="p-2 bg-white border border-green-300 rounded text-sm text-green-800">
+                                  <Camera className="w-4 h-4 inline mr-1" />
+                                  Search by Image
+                                </button>
+                                <button className="p-2 bg-white border border-green-300 rounded text-sm text-green-800">
+                                  <Wand2 className="w-4 h-4 inline mr-1" />
+                                  AI Assistant
+                                </button>
+                              </div>
+                            </div>
+                          </div>
+
+                          <div className="p-4 bg-blue-50 border border-blue-200 rounded">
+                            <h4 className="font-medium text-blue-800 mb-3">Similar Items</h4>
+                            <div className="space-y-3">
+                              <input 
+                                type="text" 
+                                placeholder="Enter product URL or item ID"
+                                className="w-full p-2 border border-blue-300 rounded text-sm"
+                              />
+                              
+                              <div className="space-y-2">
+                                <label className="flex items-center space-x-2">
+                                  <input type="checkbox" className="w-4 h-4 text-blue-600" />
+                                  <span className="text-sm text-blue-800">Find similar styles</span>
+                                </label>
+                                <label className="flex items-center space-x-2">
+                                  <input type="checkbox" className="w-4 h-4 text-blue-600" />
+                                  <span className="text-sm text-blue-800">Same brand alternatives</span>
+                                </label>
+                                <label className="flex items-center space-x-2">
+                                  <input type="checkbox" className="w-4 h-4 text-blue-600" />
+                                  <span className="text-sm text-blue-800">Price range variations</span>
+                                </label>
+                              </div>
+                            </div>
+                          </div>
+
+                          <div className="p-3 bg-purple-50 border border-purple-200 rounded">
+                            <h4 className="font-medium text-purple-800 mb-2">Trending Searches</h4>
+                            <div className="space-y-1">
+                              {[
+                                'Oversized blazers women',
+                                'Vintage band t-shirts',
+                                'Chunky gold jewelry',
+                                'Y2K platform shoes',
+                                'Minimalist leather bags'
+                              ].map((trend, index) => (
+                                <button key={index} className="w-full text-left p-2 text-sm text-purple-700 bg-white border border-purple-300 rounded">
+                                  <TrendingUp className="w-3 h-3 inline mr-2" />
+                                  {trend}
+                                </button>
+                              ))}
+                            </div>
+                          </div>
+                        </div>
+                      </CardContent>
+                    </Card>
+
+                    <Card className="border-2 border-black">
+                      <CardContent className="p-6">
+                        <h3 className="text-lg font-semibold text-black mb-4">Filters & Sorting</h3>
+                        
+                        <div className="space-y-4">
+                          <div className="p-4 bg-indigo-50 border border-indigo-200 rounded">
+                            <h4 className="font-medium text-indigo-800 mb-3">Sort Options</h4>
+                            <div className="space-y-2">
+                              {[
+                                { sort: 'Relevance', active: true, icon: Target },
+                                { sort: 'Price: Low to High', active: false, icon: SortAsc },
+                                { sort: 'Price: High to Low', active: false, icon: SortAsc },
+                                { sort: 'Newest First', active: false, icon: Calendar },
+                                { sort: 'Best Selling', active: false, icon: TrendingUp },
+                                { sort: 'Highest Rated', active: false, icon: Star }
+                              ].map((option, index) => (
+                                <label key={index} className="flex items-center justify-between p-2 bg-white border border-indigo-300 rounded">
+                                  <div className="flex items-center space-x-2">
+                                    <input 
+                                      type="radio" 
+                                      name="sort" 
+                                      defaultChecked={option.active}
+                                      className="w-4 h-4 text-indigo-600"
+                                    />
+                                    <option.icon className="w-4 h-4 text-indigo-600" />
+                                    <span className="text-sm text-indigo-800">{option.sort}</span>
+                                  </div>
+                                </label>
+                              ))}
+                            </div>
+                          </div>
+
+                          <div className="p-4 bg-orange-50 border border-orange-200 rounded">
+                            <h4 className="font-medium text-orange-800 mb-3">Display Options</h4>
+                            <div className="space-y-3">
+                              <div className="flex items-center justify-between">
+                                <span className="text-sm text-orange-800">Items per page:</span>
+                                <select className="p-1 border border-orange-300 rounded text-sm">
+                                  <option>24</option>
+                                  <option>48</option>
+                                  <option>96</option>
+                                  <option>All</option>
+                                </select>
+                              </div>
+                              
+                              <div className="space-y-2">
+                                <label className="flex items-center space-x-2">
+                                  <input type="checkbox" className="w-4 h-4 text-orange-600" />
+                                  <span className="text-sm text-orange-800">Show sale prices only</span>
+                                </label>
+                                <label className="flex items-center space-x-2">
+                                  <input type="checkbox" defaultChecked className="w-4 h-4 text-orange-600" />
+                                  <span className="text-sm text-orange-800">Include sold items</span>
+                                </label>
+                                <label className="flex items-center space-x-2">
+                                  <input type="checkbox" className="w-4 h-4 text-orange-600" />
+                                  <span className="text-sm text-orange-800">Hide out of stock</span>
+                                </label>
+                              </div>
+                            </div>
+                          </div>
+
+                          <div className="p-3 bg-pink-50 border border-pink-200 rounded">
+                            <h4 className="font-medium text-pink-800 mb-2">Saved Searches</h4>
+                            <div className="space-y-2">
+                              {[
+                                { name: 'Designer Sneakers Under $300', count: '156 new' },
+                                { name: 'Vintage Chanel Bags', count: '23 new' },
+                                { name: 'Minimalist Jewelry', count: '89 new' }
+                              ].map((saved, index) => (
+                                <div key={index} className="flex items-center justify-between p-2 bg-white border border-pink-300 rounded">
+                                  <span className="text-sm text-pink-800">{saved.name}</span>
+                                  <Badge className="bg-pink-100 text-pink-800 text-xs">{saved.count}</Badge>
+                                </div>
+                              ))}
+                            </div>
+                          </div>
+                        </div>
+                      </CardContent>
+                    </Card>
+                  </div>
+                </TabsContent>
+
+                {/* Brand & Designer Tab */}
+                <TabsContent value="brand-designer" className="p-6 space-y-6">
+                  <div className="grid grid-cols-2 gap-6">
+                    <Card className="border-2 border-black">
+                      <CardContent className="p-6">
+                        <h3 className="text-lg font-semibold text-black mb-4 flex items-center">
+                          <Crown className="w-5 h-5 mr-2 text-purple-500" />
+                          Luxury Brands
+                        </h3>
+                        
+                        <div className="space-y-4">
+                          <div className="p-4 bg-purple-50 border border-purple-200 rounded">
+                            <h4 className="font-medium text-purple-800 mb-3">Ultra Luxury</h4>
+                            <div className="space-y-2">
+                              {[
+                                { brand: 'Hermès', items: '2,456', avg: '$3,200', tier: 'ultra' },
+                                { brand: 'Chanel', items: '8,923', avg: '$2,800', tier: 'ultra' },
+                                { brand: 'Louis Vuitton', items: '12,456', avg: '$2,100', tier: 'ultra' },
+                                { brand: 'Dior', items: '6,789', avg: '$1,900', tier: 'ultra' },
+                                { brand: 'Cartier', items: '1,234', avg: '$4,500', tier: 'ultra' }
+                              ].map((brand, index) => (
+                                <div key={index} className="p-3 bg-white border border-purple-300 rounded">
+                                  <div className="flex items-center justify-between mb-2">
+                                    <div className="flex items-center space-x-2">
+                                      <input type="checkbox" className="w-4 h-4 text-purple-600" />
+                                      <span className="font-medium text-purple-800">{brand.brand}</span>
+                                      <Diamond className="w-3 h-3 text-purple-600" />
+                                    </div>
+                                    <Badge className="bg-purple-100 text-purple-800 text-xs">Ultra Luxury</Badge>
+                                  </div>
+                                  <div className="flex items-center justify-between text-xs text-purple-600">
+                                    <span>{brand.items} items</span>
+                                    <span>Avg: {brand.avg}</span>
+                                  </div>
+                                </div>
+                              ))}
+                            </div>
+                          </div>
+
+                          <div className="p-4 bg-blue-50 border border-blue-200 rounded">
+                            <h4 className="font-medium text-blue-800 mb-3">Contemporary Luxury</h4>
+                            <div className="space-y-2">
+                              {[
+                                { brand: 'Gucci', items: '15,234', avg: '$1,200', selected: true },
+                                { brand: 'Prada', items: '9,876', avg: '$1,100', selected: false },
+                                { brand: 'Bottega Veneta', items: '5,432', avg: '$1,400', selected: false },
+                                { brand: 'Saint Laurent', items: '11,234', avg: '$1,300', selected: true },
+                                { brand: 'Balenciaga', items: '7,890', avg: '$900', selected: false }
+                              ].map((brand, index) => (
+                                <div key={index} className={`p-3 rounded border ${
+                                  brand.selected 
+                                    ? 'bg-blue-100 border-blue-400' 
+                                    : 'bg-white border-blue-300'
+                                }`}>
+                                  <div className="flex items-center justify-between mb-1">
+                                    <div className="flex items-center space-x-2">
+                                      <input 
+                                        type="checkbox" 
+                                        defaultChecked={brand.selected}
+                                        className="w-4 h-4 text-blue-600" 
+                                      />
+                                      <span className="font-medium text-blue-800">{brand.brand}</span>
+                                    </div>
+                                    <span className="text-xs text-blue-600">Avg: {brand.avg}</span>
+                                  </div>
+                                  <span className="text-xs text-blue-600">{brand.items} items available</span>
+                                </div>
+                              ))}
+                            </div>
+                          </div>
+                        </div>
+                      </CardContent>
+                    </Card>
+
+                    <Card className="border-2 border-black">
+                      <CardContent className="p-6">
+                        <h3 className="text-lg font-semibold text-black mb-4">Designer Categories</h3>
+                        
+                        <div className="space-y-4">
+                          <div className="p-4 bg-green-50 border border-green-200 rounded">
+                            <h4 className="font-medium text-green-800 mb-3">Emerging Designers</h4>
+                            <div className="space-y-2">
+                              {[
+                                { designer: 'Jacquemus', specialty: 'French Minimalism', growth: '+89%' },
+                                { designer: 'Ganni', specialty: 'Scandinavian Chic', growth: '+67%' },
+                                { designer: 'Staud', specialty: 'California Cool', growth: '+123%' },
+                                { designer: 'Nanushka', specialty: 'Vegan Luxury', growth: '+78%' }
+                              ].map((designer, index) => (
+                                <div key={index} className="p-3 bg-white border border-green-300 rounded">
+                                  <div className="flex items-center justify-between mb-1">
+                                    <div className="flex items-center space-x-2">
+                                      <input type="checkbox" className="w-4 h-4 text-green-600" />
+                                      <span className="font-medium text-green-800">{designer.designer}</span>
+                                    </div>
+                                    <Badge className="bg-green-100 text-green-800 text-xs">{designer.growth}</Badge>
+                                  </div>
+                                  <p className="text-xs text-green-600">{designer.specialty}</p>
+                                </div>
+                              ))}
+                            </div>
+                          </div>
+
+                          <div className="p-4 bg-orange-50 border border-orange-200 rounded">
+                            <h4 className="font-medium text-orange-800 mb-3">Streetwear & Urban</h4>
+                            <div className="space-y-2">
+                              {[
+                                { brand: 'Off-White', price: '$400-2000', hype: 'Very High' },
+                                { brand: 'Supreme', price: '$150-1500', hype: 'Extreme' },
+                                { brand: 'Stone Island', price: '$300-800', hype: 'High' },
+                                { brand: 'A Bathing Ape', price: '$200-600', hype: 'High' }
+                              ].map((brand, index) => (
+                                <div key={index} className="flex items-center justify-between p-2 bg-white border border-orange-300 rounded">
+                                  <div className="flex items-center space-x-2">
+                                    <input type="checkbox" className="w-4 h-4 text-orange-600" />
+                                    <span className="text-sm font-medium text-orange-800">{brand.brand}</span>
+                                  </div>
+                                  <div className="text-right">
+                                    <div className="text-xs text-orange-600">{brand.price}</div>
+                                    <Badge className={`text-xs ${
+                                      brand.hype === 'Extreme' ? 'bg-red-100 text-red-800' :
+                                      brand.hype === 'Very High' ? 'bg-orange-100 text-orange-800' :
+                                      'bg-yellow-100 text-yellow-800'
+                                    }`}>
+                                      {brand.hype}
+                                    </Badge>
+                                  </div>
+                                </div>
+                              ))}
+                            </div>
+                          </div>
+
+                          <div className="p-3 bg-pink-50 border border-pink-200 rounded">
+                            <h4 className="font-medium text-pink-800 mb-2">Brand Tiers</h4>
+                            <div className="space-y-2">
+                              {[
+                                { tier: 'Ultra Luxury ($2000+)', count: '23 brands', icon: Diamond },
+                                { tier: 'Contemporary ($500-2000)', count: '67 brands', icon: Crown },
+                                { tier: 'Premium ($200-500)', count: '156 brands', icon: Star },
+                                { tier: 'Accessible ($50-200)', count: '289 brands', icon: Tag }
+                              ].map((tier, index) => (
+                                <div key={index} className="flex items-center justify-between p-2 bg-white border border-pink-300 rounded">
+                                  <div className="flex items-center space-x-2">
+                                    <input type="checkbox" className="w-4 h-4 text-pink-600" />
+                                    <tier.icon className="w-4 h-4 text-pink-600" />
+                                    <span className="text-sm text-pink-800">{tier.tier}</span>
+                                  </div>
+                                  <span className="text-xs text-pink-600">{tier.count}</span>
+                                </div>
+                              ))}
+                            </div>
+                          </div>
+                        </div>
+                      </CardContent>
+                    </Card>
+                  </div>
+                </TabsContent>
+
+                {/* Style & Occasion Tab */}
+                <TabsContent value="style-occasion" className="p-6 space-y-6">
+                  <div className="grid grid-cols-2 gap-6">
+                    <Card className="border-2 border-black">
+                      <CardContent className="p-6">
+                        <h3 className="text-lg font-semibold text-black mb-4 flex items-center">
+                          <Shirt className="w-5 h-5 mr-2 text-indigo-500" />
+                          Style Categories
+                        </h3>
+                        
+                        <div className="space-y-4">
+                          <div className="p-4 bg-indigo-50 border border-indigo-200 rounded">
+                            <h4 className="font-medium text-indigo-800 mb-3">Fashion Styles</h4>
+                            <div className="grid grid-cols-2 gap-3">
+                              {[
+                                { style: 'Minimalist', popularity: 'Very High', selected: true },
+                                { style: 'Bohemian', popularity: 'High', selected: false },
+                                { style: 'Streetwear', popularity: 'Very High', selected: false },
+                                { style: 'Classic', popularity: 'High', selected: true },
+                                { style: 'Gothic', popularity: 'Medium', selected: false },
+                                { style: 'Vintage', popularity: 'High', selected: false },
+                                { style: 'Preppy', popularity: 'Medium', selected: false },
+                                { style: 'Romantic', popularity: 'Medium', selected: false }
+                              ].map((style, index) => (
+                                <div key={index} className={`p-3 rounded border cursor-pointer ${
+                                  style.selected 
+                                    ? 'bg-indigo-100 border-indigo-400 text-indigo-800' 
+                                    : 'bg-white border-indigo-300 text-indigo-700'
+                                }`}>
+                                  <div className="flex items-center space-x-2 mb-1">
+                                    <input 
+                                      type="checkbox" 
+                                      defaultChecked={style.selected}
+                                      className="w-4 h-4 text-indigo-600" 
+                                    />
+                                    <span className="text-sm font-medium">{style.style}</span>
+                                  </div>
+                                  <div className="text-xs">{style.popularity}</div>
+                                </div>
+                              ))}
+                            </div>
+                          </div>
+
+                          <div className="p-4 bg-teal-50 border border-teal-200 rounded">
+                            <h4 className="font-medium text-teal-800 mb-3">Aesthetic Vibes</h4>
+                            <div className="space-y-2">
+                              {[
+                                { vibe: 'Dark Academia', trend: 'Rising', mood: '📚' },
+                                { vibe: 'Cottagecore', trend: 'Stable', mood: '🌸' },
+                                { vibe: 'Y2K Revival', trend: 'Hot', mood: '✨' },
+                                { vibe: 'Clean Girl', trend: 'Rising', mood: '🤍' },
+                                { vibe: 'Gorpcore', trend: 'Emerging', mood: '🏔️' }
+                              ].map((vibe, index) => (
+                                <div key={index} className="flex items-center justify-between p-2 bg-white border border-teal-300 rounded">
+                                  <div className="flex items-center space-x-2">
+                                    <input type="checkbox" className="w-4 h-4 text-teal-600" />
+                                    <span className="text-lg">{vibe.mood}</span>
+                                    <span className="text-sm text-teal-800">{vibe.vibe}</span>
+                                  </div>
+                                  <Badge className={`text-xs ${
+                                    vibe.trend === 'Hot' ? 'bg-red-100 text-red-800' :
+                                    vibe.trend === 'Rising' ? 'bg-orange-100 text-orange-800' :
+                                    vibe.trend === 'Emerging' ? 'bg-blue-100 text-blue-800' :
+                                    'bg-gray-100 text-gray-800'
+                                  }`}>
+                                    {vibe.trend}
+                                  </Badge>
+                                </div>
+                              ))}
+                            </div>
+                          </div>
+                        </div>
+                      </CardContent>
+                    </Card>
+
+                    <Card className="border-2 border-black">
+                      <CardContent className="p-6">
+                        <h3 className="text-lg font-semibold text-black mb-4">Occasions & Events</h3>
+                        
+                        <div className="space-y-4">
+                          <div className="p-4 bg-purple-50 border border-purple-200 rounded">
+                            <h4 className="font-medium text-purple-800 mb-3">Professional & Work</h4>
+                            <div className="space-y-2">
+                              {[
+                                { occasion: 'Business Formal', formality: 'Very High', season: 'All Year' },
+                                { occasion: 'Business Casual', formality: 'Medium', season: 'All Year' },
+                                { occasion: 'Office Casual', formality: 'Low', season: 'All Year' },
+                                { occasion: 'Work from Home', formality: 'Very Low', season: 'All Year' }
+                              ].map((occ, index) => (
+                                <div key={index} className="p-2 bg-white border border-purple-300 rounded">
+                                  <div className="flex items-center justify-between mb-1">
+                                    <div className="flex items-center space-x-2">
+                                      <input type="checkbox" className="w-4 h-4 text-purple-600" />
+                                      <span className="text-sm font-medium text-purple-800">{occ.occasion}</span>
+                                    </div>
+                                    <span className="text-xs text-purple-600">{occ.season}</span>
+                                  </div>
+                                  <span className="text-xs text-purple-600">Formality: {occ.formality}</span>
+                                </div>
+                              ))}
+                            </div>
+                          </div>
+
+                          <div className="p-4 bg-pink-50 border border-pink-200 rounded">
+                            <h4 className="font-medium text-pink-800 mb-3">Social & Events</h4>
+                            <div className="space-y-2">
+                              {[
+                                { event: 'Date Night', popularity: 'Very High', season: 'All Year' },
+                                { event: 'Wedding Guest', popularity: 'High', season: 'Spring/Summer' },
+                                { event: 'Cocktail Party', popularity: 'High', season: 'Fall/Winter' },
+                                { event: 'Casual Hangout', popularity: 'Very High', season: 'All Year' },
+                                { event: 'Vacation/Travel', popularity: 'High', season: 'Summer' }
+                              ].map((event, index) => (
+                                <div key={index} className="p-2 bg-white border border-pink-300 rounded">
+                                  <div className="flex items-center justify-between mb-1">
+                                    <div className="flex items-center space-x-2">
+                                      <input type="checkbox" className="w-4 h-4 text-pink-600" />
+                                      <span className="text-sm font-medium text-pink-800">{event.event}</span>
+                                    </div>
+                                    <span className="text-xs text-pink-600">{event.season}</span>
+                                  </div>
+                                  <span className="text-xs text-pink-600">Popularity: {event.popularity}</span>
+                                </div>
+                              ))}
+                            </div>
+                          </div>
+
+                          <div className="p-4 bg-yellow-50 border border-yellow-200 rounded">
+                            <h4 className="font-medium text-yellow-800 mb-3">Seasonal Preferences</h4>
+                            <div className="grid grid-cols-2 gap-3">
+                              {[
+                                { season: 'Spring', temp: '60-75°F', vibe: 'Fresh & Light' },
+                                { season: 'Summer', temp: '75-90°F', vibe: 'Breezy & Bright' },
+                                { season: 'Fall', temp: '45-65°F', vibe: 'Cozy & Layered' },
+                                { season: 'Winter', temp: '20-45°F', vibe: 'Warm & Textured' }
+                              ].map((season, index) => (
+                                <div key={index} className="p-3 bg-white border border-yellow-300 rounded text-center">
+                                  <div className="flex items-center justify-center space-x-2 mb-1">
+                                    <input type="checkbox" className="w-4 h-4 text-yellow-600" />
+                                    <span className="text-sm font-medium text-yellow-800">{season.season}</span>
+                                  </div>
+                                  <div className="text-xs text-yellow-600 mb-1">{season.temp}</div>
+                                  <div className="text-xs text-yellow-600 italic">{season.vibe}</div>
+                                </div>
+                              ))}
+                            </div>
+                          </div>
+                        </div>
+                      </CardContent>
+                    </Card>
+                  </div>
+                </TabsContent>
+
+                {/* Price & Availability Tab */}
+                <TabsContent value="price-availability" className="p-6 space-y-6">
+                  <div className="grid grid-cols-2 gap-6">
+                    <Card className="border-2 border-black">
+                      <CardContent className="p-6">
+                        <h3 className="text-lg font-semibold text-black mb-4 flex items-center">
+                          <DollarSign className="w-5 h-5 mr-2 text-green-500" />
+                          Price & Budget
+                        </h3>
+                        
+                        <div className="space-y-4">
+                          <div className="p-4 bg-green-50 border border-green-200 rounded">
+                            <h4 className="font-medium text-green-800 mb-3">Price Ranges</h4>
+                            <div className="space-y-3">
+                              <div className="grid grid-cols-2 gap-3">
+                                {[
+                                  { range: 'Under $50', count: '234,567', budget: 'Budget' },
+                                  { range: '$50 - $100', count: '189,234', budget: 'Affordable' },
+                                  { range: '$100 - $250', count: '156,789', budget: 'Mid-Range' },
+                                  { range: '$250 - $500', count: '89,456', budget: 'Premium' },
+                                  { range: '$500 - $1000', count: '45,123', budget: 'Luxury' },
+                                  { range: '$1000+', count: '23,456', budget: 'Ultra Luxury' }
+                                ].map((price, index) => (
+                                  <div key={index} className="p-3 bg-white border border-green-300 rounded">
+                                    <div className="flex items-center space-x-2 mb-1">
+                                      <input type="checkbox" className="w-4 h-4 text-green-600" />
+                                      <span className="text-sm font-medium text-green-800">{price.range}</span>
+                                    </div>
+                                    <div className="flex items-center justify-between">
+                                      <span className="text-xs text-green-600">{price.count} items</span>
+                                      <Badge className="bg-green-100 text-green-800 text-xs">{price.budget}</Badge>
+                                    </div>
+                                  </div>
+                                ))}
+                              </div>
+
+                              <div className="pt-3 border-t border-green-300">
+                                <h5 className="text-sm font-medium text-green-800 mb-2">Custom Range</h5>
+                                <div className="flex items-center space-x-2">
+                                  <input 
+                                    type="number" 
+                                    placeholder="Min $"
+                                    className="flex-1 p-2 border border-green-300 rounded text-sm"
+                                  />
+                                  <span className="text-green-600">to</span>
+                                  <input 
+                                    type="number" 
+                                    placeholder="Max $"
+                                    className="flex-1 p-2 border border-green-300 rounded text-sm"
+                                  />
+                                </div>
+                              </div>
+                            </div>
+                          </div>
+
+                          <div className="p-3 bg-blue-50 border border-blue-200 rounded">
+                            <h4 className="font-medium text-blue-800 mb-2">Discounts & Sales</h4>
+                            <div className="space-y-2">
+                              {[
+                                { discount: 'On Sale (Any %)', count: '45,678' },
+                                { discount: '20% Off or More', count: '23,456' },
+                                { discount: '50% Off or More', count: '12,345' },
+                                { discount: 'Clearance Items', count: '8,901' }
+                              ].map((sale, index) => (
+                                <label key={index} className="flex items-center justify-between p-2 bg-white border border-blue-300 rounded">
+                                  <div className="flex items-center space-x-2">
+                                    <input type="checkbox" className="w-4 h-4 text-blue-600" />
+                                    <span className="text-sm text-blue-800">{sale.discount}</span>
+                                  </div>
+                                  <span className="text-xs text-blue-600">{sale.count} items</span>
+                                </label>
+                              ))}
+                            </div>
+                          </div>
+                        </div>
+                      </CardContent>
+                    </Card>
+
+                    <Card className="border-2 border-black">
+                      <CardContent className="p-6">
+                        <h3 className="text-lg font-semibold text-black mb-4">Availability & Shipping</h3>
+                        
+                        <div className="space-y-4">
+                          <div className="p-4 bg-purple-50 border border-purple-200 rounded">
+                            <h4 className="font-medium text-purple-800 mb-3">Stock Status</h4>
+                            <div className="space-y-2">
+                              {[
+                                { status: 'In Stock', count: '1,234,567', color: 'green' },
+                                { status: 'Low Stock (< 5 items)', count: '23,456', color: 'orange' },
+                                { status: 'Pre-Order', count: '12,345', color: 'blue' },
+                                { status: 'Sold Out', count: '89,012', color: 'gray' }
+                              ].map((stock, index) => (
+                                <div key={index} className="flex items-center justify-between p-2 bg-white border border-purple-300 rounded">
+                                  <div className="flex items-center space-x-2">
+                                    <input type="checkbox" className="w-4 h-4 text-purple-600" />
+                                    <div className={`w-3 h-3 rounded-full bg-${stock.color}-500`}></div>
+                                    <span className="text-sm text-purple-800">{stock.status}</span>
+                                  </div>
+                                  <span className="text-xs text-purple-600">{stock.count}</span>
+                                </div>
+                              ))}
+                            </div>
+                          </div>
+
+                          <div className="p-4 bg-orange-50 border border-orange-200 rounded">
+                            <h4 className="font-medium text-orange-800 mb-3">Shipping Options</h4>
+                            <div className="space-y-2">
+                              {[
+                                { shipping: 'Free Shipping', threshold: 'Orders $50+', available: true },
+                                { shipping: 'Same Day Delivery', location: 'Major Cities', available: false },
+                                { shipping: 'Express Shipping', time: '1-2 Business Days', available: true },
+                                { shipping: 'International Shipping', regions: '50+ Countries', available: false }
+                              ].map((ship, index) => (
+                                <label key={index} className="flex items-center justify-between p-2 bg-white border border-orange-300 rounded">
+                                  <div className="flex items-center space-x-2">
+                                    <input 
+                                      type="checkbox" 
+                                      defaultChecked={ship.available}
+                                      className="w-4 h-4 text-orange-600" 
+                                    />
+                                    <span className="text-sm text-orange-800">{ship.shipping}</span>
+                                  </div>
+                                  <span className="text-xs text-orange-600">
+                                    {ship.threshold || ship.location || ship.time || ship.regions}
+                                  </span>
+                                </label>
+                              ))}
+                            </div>
+                          </div>
+
+                          <div className="p-4 bg-teal-50 border border-teal-200 rounded">
+                            <h4 className="font-medium text-teal-800 mb-3">Return Policy</h4>
+                            <div className="space-y-2">
+                              {[
+                                { policy: '30-Day Returns', flexibility: 'Standard' },
+                                { policy: '60-Day Returns', flexibility: 'Extended' },
+                                { policy: '90-Day Returns', flexibility: 'Premium' },
+                                { policy: 'No Returns', flexibility: 'Final Sale' }
+                              ].map((return_policy, index) => (
+                                <label key={index} className="flex items-center justify-between p-2 bg-white border border-teal-300 rounded">
+                                  <div className="flex items-center space-x-2">
+                                    <input type="checkbox" className="w-4 h-4 text-teal-600" />
+                                    <span className="text-sm text-teal-800">{return_policy.policy}</span>
+                                  </div>
+                                  <Badge className={`text-xs ${
+                                    return_policy.flexibility === 'Premium' ? 'bg-green-100 text-green-800' :
+                                    return_policy.flexibility === 'Extended' ? 'bg-blue-100 text-blue-800' :
+                                    return_policy.flexibility === 'Standard' ? 'bg-gray-100 text-gray-800' :
+                                    'bg-red-100 text-red-800'
+                                  }`}>
+                                    {return_policy.flexibility}
+                                  </Badge>
+                                </label>
+                              ))}
+                            </div>
+                          </div>
+
+                          <div className="p-3 bg-yellow-50 border border-yellow-200 rounded">
+                            <h4 className="font-medium text-yellow-800 mb-2">Location Filters</h4>
+                            <div className="space-y-2">
+                              <select className="w-full p-2 border border-yellow-300 rounded text-sm">
+                                <option>Ship to: United States</option>
+                                <option>Ship to: Canada</option>
+                                <option>Ship to: United Kingdom</option>
+                                <option>Ship to: European Union</option>
+                                <option>Ship to: Worldwide</option>
+                              </select>
+                              
+                              <div className="flex items-center space-x-2">
+                                <input type="checkbox" className="w-4 h-4 text-yellow-600" />
+                                <span className="text-sm text-yellow-800">Only show items available in my region</span>
+                              </div>
+                            </div>
+                          </div>
+                        </div>
+                      </CardContent>
+                    </Card>
+                  </div>
+                </TabsContent>
+
+                {/* AI Recommendations Tab */}
+                <TabsContent value="ai-recommendations" className="p-6 space-y-6">
+                  <div className="grid grid-cols-2 gap-6">
+                    <Card className="border-2 border-black">
+                      <CardContent className="p-6">
+                        <h3 className="text-lg font-semibold text-black mb-4 flex items-center">
+                          <Brain className="w-5 h-5 mr-2 text-indigo-500" />
+                          Smart Recommendations
+                        </h3>
+                        
+                        <div className="space-y-4">
+                          <div className="p-4 bg-indigo-50 border border-indigo-200 rounded">
+                            <h4 className="font-medium text-indigo-800 mb-3">AI-Powered Suggestions</h4>
+                            <div className="space-y-3">
+                              <div className="p-3 bg-white border border-indigo-300 rounded">
+                                <h5 className="font-medium text-indigo-800 mb-2">Based on Your Style Profile</h5>
+                                <div className="space-y-2">
+                                  {[
+                                    { suggestion: 'Minimalist blazers in neutral tones', confidence: '94%' },
+                                    { suggestion: 'High-quality leather accessories', confidence: '89%' },
+                                    { suggestion: 'Contemporary designer pieces', confidence: '92%' },
+                                    { suggestion: 'Investment jewelry in gold tones', confidence: '87%' }
+                                  ].map((rec, index) => (
+                                    <div key={index} className="flex items-center justify-between">
+                                      <span className="text-sm text-indigo-700">{rec.suggestion}</span>
+                                      <Badge className="bg-indigo-100 text-indigo-800 text-xs">{rec.confidence}</Badge>
+                                    </div>
+                                  ))}
+                                </div>
+                              </div>
+
+                              <div className="p-3 bg-white border border-indigo-300 rounded">
+                                <h5 className="font-medium text-indigo-800 mb-2">Trending for You</h5>
+                                <div className="space-y-2">
+                                  {[
+                                    { trend: 'Oversized blazers', match: '96%', growth: '+127%' },
+                                    { trend: 'Statement earrings', match: '82%', growth: '+89%' },
+                                    { trend: 'Structured handbags', match: '91%', growth: '+67%' }
+                                  ].map((trend, index) => (
+                                    <div key={index} className="flex items-center justify-between p-2 bg-indigo-50 rounded">
+                                      <div>
+                                        <span className="text-sm font-medium text-indigo-800">{trend.trend}</span>
+                                        <div className="text-xs text-indigo-600">Match: {trend.match}</div>
+                                      </div>
+                                      <Badge className="bg-green-100 text-green-800 text-xs">{trend.growth}</Badge>
+                                    </div>
+                                  ))}
+                                </div>
+                              </div>
+                            </div>
+                          </div>
+
+                          <div className="p-3 bg-green-50 border border-green-200 rounded">
+                            <h4 className="font-medium text-green-800 mb-2">Style DNA Analysis</h4>
+                            <div className="space-y-2">
+                              <div className="flex items-center justify-between p-2 bg-white border border-green-300 rounded">
+                                <span className="text-sm text-green-800">Color Preference</span>
+                                <span className="text-sm text-green-600">Neutrals & Navy</span>
+                              </div>
+                              <div className="flex items-center justify-between p-2 bg-white border border-green-300 rounded">
+                                <span className="text-sm text-green-800">Silhouette Style</span>
+                                <span className="text-sm text-green-600">Structured & Clean</span>
+                              </div>
+                              <div className="flex items-center justify-between p-2 bg-white border border-green-300 rounded">
+                                <span className="text-sm text-green-800">Pattern Preference</span>
+                                <span className="text-sm text-green-600">Minimal & Solid</span>
+                              </div>
+                              <div className="flex items-center justify-between p-2 bg-white border border-green-300 rounded">
+                                <span className="text-sm text-green-800">Investment Level</span>
+                                <span className="text-sm text-green-600">Quality Over Quantity</span>
+                              </div>
+                            </div>
+                          </div>
+                        </div>
+                      </CardContent>
+                    </Card>
+
+                    <Card className="border-2 border-black">
+                      <CardContent className="p-6">
+                        <h3 className="text-lg font-semibold text-black mb-4">Intelligent Filters</h3>
+                        
+                        <div className="space-y-4">
+                          <div className="p-4 bg-purple-50 border border-purple-200 rounded">
+                            <h4 className="font-medium text-purple-800 mb-3">Personalized Categories</h4>
+                            <div className="space-y-3">
+                              {[
+                                {
+                                  category: 'Perfect Work Wardrobe',
+                                  description: 'Professional pieces that match your style',
+                                  items: '234 items',
+                                  confidence: '97%'
+                                },
+                                {
+                                  category: 'Weekend Essentials',
+                                  description: 'Casual luxury for off-duty moments',
+                                  items: '156 items',
+                                  confidence: '92%'
+                                },
+                                {
+                                  category: 'Special Occasion Ready',
+                                  description: 'Statement pieces for important events',
+                                  items: '89 items',
+                                  confidence: '89%'
+                                },
+                                {
+                                  category: 'Investment Pieces',
+                                  description: 'Timeless items worth the splurge',
+                                  items: '67 items',
+                                  confidence: '95%'
+                                }
+                              ].map((cat, index) => (
+                                <div key={index} className="p-3 bg-white border border-purple-300 rounded">
+                                  <div className="flex items-center justify-between mb-2">
+                                    <h5 className="font-medium text-purple-800">{cat.category}</h5>
+                                    <Badge className="bg-purple-100 text-purple-800 text-xs">{cat.confidence}</Badge>
+                                  </div>
+                                  <p className="text-xs text-purple-700 mb-2">{cat.description}</p>
+                                  <div className="flex items-center justify-between">
+                                    <span className="text-xs text-purple-600">{cat.items}</span>
+                                    <Button size="sm" className="bg-purple-600 text-white text-xs">
+                                      <Eye className="w-3 h-3 mr-1" />
+                                      View Items
+                                    </Button>
+                                  </div>
+                                </div>
+                              ))}
+                            </div>
+                          </div>
+
+                          <div className="p-4 bg-orange-50 border border-orange-200 rounded">
+                            <h4 className="font-medium text-orange-800 mb-3">Smart Predictions</h4>
+                            <div className="space-y-2">
+                              {[
+                                { prediction: 'You\'ll love oversized blazers', likelihood: '94%' },
+                                { prediction: 'These shoes will complete your style', likelihood: '87%' },
+                                { prediction: 'This bag fits your lifestyle perfectly', likelihood: '92%' },
+                                { prediction: 'Investment piece you\'ll wear often', likelihood: '89%' }
+                              ].map((pred, index) => (
+                                <div key={index} className="flex items-center justify-between p-2 bg-white border border-orange-300 rounded">
+                                  <span className="text-sm text-orange-800">{pred.prediction}</span>
+                                  <Badge className="bg-orange-100 text-orange-800 text-xs">{pred.likelihood}</Badge>
+                                </div>
+                              ))}
+                            </div>
+                          </div>
+
+                          <div className="p-3 bg-blue-50 border border-blue-200 rounded">
+                            <h4 className="font-medium text-blue-800 mb-2">Filter Presets</h4>
+                            <div className="space-y-2">
+                              {[
+                                'Sophia\'s Top Picks for You',
+                                'Items Similar to Your Purchases',
+                                'Trending in Your Style Category',
+                                'Complete the Look Suggestions',
+                                'Investment Worthy Pieces'
+                              ].map((preset, index) => (
+                                <button key={index} className="w-full text-left p-2 bg-white border border-blue-300 rounded text-sm text-blue-800">
+                                  <Sparkles className="w-3 h-3 inline mr-2" />
+                                  {preset}
+                                </button>
+                              ))}
+                            </div>
+                          </div>
+                        </div>
+                      </CardContent>
+                    </Card>
+                  </div>
+                </TabsContent>
+              </Tabs>
+            </div>
+
+            {/* Filter Actions */}
+            <div className="flex items-center justify-between p-6 border-t border-gray-200 bg-gray-50">
+              <div className="flex items-center space-x-4">
+                <span className="text-sm text-gray-600">1,234,567 items match your criteria</span>
+                <Button variant="outline" size="sm" className="border-gray-400 text-gray-600">
+                  <RefreshCw className="w-4 h-4 mr-1" />
+                  Reset All
+                </Button>
+              </div>
+              <div className="flex items-center space-x-3">
+                <Button variant="outline" size="sm" className="border-black text-black">
+                  <Bookmark className="w-4 h-4 mr-1" />
+                  Save Filter Set
+                </Button>
+                <Button 
+                  size="sm" 
+                  className="bg-black text-white"
+                  onClick={() => setFiltersModal(false)}
+                >
+                  <Filter className="w-4 h-4 mr-1" />
+                  Apply Filters
+                </Button>
+              </div>
             </div>
           </div>
         </div>
