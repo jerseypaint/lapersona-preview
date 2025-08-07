@@ -100,6 +100,7 @@ export default function CelebritySocialAnalysis() {
   const [templateModal, setTemplateModal] = useState<{post: SocialPost, template: any} | null>(null);
   const [reportModal, setReportModal] = useState<SocialPost | null>(null);
   const [hideModal, setHideModal] = useState<SocialPost | null>(null);
+  const [blockModal, setBlockModal] = useState<SocialPost | null>(null);
   const [analysisMode, setAnalysisMode] = useState<"grid" | "detailed">("grid");
   const [isScanning, setIsScanning] = useState(false);
   const [showScanModal, setShowScanModal] = useState(false);
@@ -2108,7 +2109,12 @@ export default function CelebritySocialAnalysis() {
                               <Eye className="w-4 h-4 mr-2" />
                               Hide from Feed
                             </Button>
-                            <Button size="sm" variant="outline" className="w-full border-gray-300 text-gray-600">
+                            <Button 
+                              size="sm" 
+                              variant="outline" 
+                              className="w-full border-gray-300 text-gray-600"
+                              onClick={() => setBlockModal(saveModalPost)}
+                            >
                               <Users className="w-4 h-4 mr-2" />
                               Block User
                             </Button>
@@ -10239,6 +10245,1062 @@ export default function CelebritySocialAnalysis() {
                     <Button className="bg-red-600 text-white px-8 py-3">
                       <EyeOff className="w-5 h-5 mr-2" />
                       Apply Hide Settings
+                    </Button>
+                  </div>
+                </TabsContent>
+              </Tabs>
+            </div>
+          </div>
+        </div>
+      )}
+
+      {/* Block User Modal */}
+      {blockModal && (
+        <div className="fixed inset-0 bg-black bg-opacity-50 flex items-center justify-center z-50 p-4">
+          <div className="bg-white rounded-lg shadow-xl max-w-6xl w-full max-h-[90vh] overflow-hidden">
+            <div className="flex items-center justify-between p-6 border-b border-gray-200">
+              <div className="flex items-center space-x-4">
+                <ShieldX className="w-6 h-6 text-red-500" />
+                <div>
+                  <h2 className="text-2xl font-bold text-black">Block {blockModal.celebrityName}</h2>
+                  <p className="text-gray-600">
+                    Comprehensive user blocking with privacy protection and content filtering
+                  </p>
+                </div>
+              </div>
+              <Button 
+                variant="outline" 
+                size="sm" 
+                onClick={() => setBlockModal(null)}
+                className="border-black text-black"
+              >
+                ✕
+              </Button>
+            </div>
+            
+            <div className="h-[70vh] overflow-y-auto">
+              <Tabs defaultValue="block-options" className="w-full">
+                <TabsList className="grid w-full grid-cols-6 bg-gray-100 p-1 m-4">
+                  <TabsTrigger value="block-options" className="text-black data-[state=active]:bg-white data-[state=active]:text-black">
+                    Block Options
+                  </TabsTrigger>
+                  <TabsTrigger value="privacy" className="text-black data-[state=active]:bg-white data-[state=active]:text-black">
+                    Privacy & Security
+                  </TabsTrigger>
+                  <TabsTrigger value="content-filtering" className="text-black data-[state=active]:bg-white data-[state=active]:text-black">
+                    Content Filtering
+                  </TabsTrigger>
+                  <TabsTrigger value="communication" className="text-black data-[state=active]:bg-white data-[state=active]:text-black">
+                    Communication Control
+                  </TabsTrigger>
+                  <TabsTrigger value="blocked-history" className="text-black data-[state=active]:bg-white data-[state=active]:text-black">
+                    Blocked Users History
+                  </TabsTrigger>
+                  <TabsTrigger value="safety-tools" className="text-black data-[state=active]:bg-white data-[state=active]:text-black">
+                    Safety & Support
+                  </TabsTrigger>
+                </TabsList>
+
+                {/* Block Options Tab */}
+                <TabsContent value="block-options" className="p-6 space-y-6">
+                  <div className="grid grid-cols-2 gap-6">
+                    <Card className="border-2 border-black">
+                      <CardHeader>
+                        <CardTitle className="text-black flex items-center">
+                          <Shield className="w-5 h-5 mr-2" />
+                          Blocking Severity Levels
+                        </CardTitle>
+                      </CardHeader>
+                      <CardContent className="space-y-4">
+                        <div className="space-y-3">
+                          <div className="p-4 border border-gray-300 rounded-lg">
+                            <div className="flex items-start space-x-3">
+                              <input type="radio" name="block-level" className="mt-1" id="soft-block" defaultChecked />
+                              <div className="flex-1">
+                                <label htmlFor="soft-block" className="font-medium text-black cursor-pointer">
+                                  Soft Block (Recommended)
+                                </label>
+                                <p className="text-sm text-gray-600 mt-1">
+                                  Hide {blockModal.celebrityName}'s content without them knowing
+                                </p>
+                                <div className="mt-2 p-2 bg-blue-50 rounded text-xs text-blue-700">
+                                  • Hide all posts from your feed
+                                  • Block direct messages
+                                  • Prevent tags/mentions notifications
+                                  • User won't be notified of the block
+                                </div>
+                              </div>
+                            </div>
+                          </div>
+
+                          <div className="p-4 border border-gray-300 rounded-lg">
+                            <div className="flex items-start space-x-3">
+                              <input type="radio" name="block-level" className="mt-1" id="hard-block" />
+                              <div className="flex-1">
+                                <label htmlFor="hard-block" className="font-medium text-black cursor-pointer">
+                                  Hard Block
+                                </label>
+                                <p className="text-sm text-gray-600 mt-1">
+                                  Complete blocking with enhanced privacy protection
+                                </p>
+                                <div className="mt-2 p-2 bg-orange-50 rounded text-xs text-orange-700">
+                                  • All soft block features
+                                  • Block profile access
+                                  • Prevent mutual friend visibility
+                                  • Hide your activity from them
+                                </div>
+                              </div>
+                            </div>
+                          </div>
+
+                          <div className="p-4 border border-gray-300 rounded-lg">
+                            <div className="flex items-start space-x-3">
+                              <input type="radio" name="block-level" className="mt-1" id="shadow-block" />
+                              <div className="flex-1">
+                                <label htmlFor="shadow-block" className="font-medium text-black cursor-pointer">
+                                  Shadow Block (Advanced)
+                                </label>
+                                <p className="text-sm text-gray-600 mt-1">
+                                  Invisible blocking with AI-powered protection
+                                </p>
+                                <div className="mt-2 p-2 bg-purple-50 rounded text-xs text-purple-700">
+                                  • All hard block features
+                                  • AI monitors for alternative accounts
+                                  • Block similar content patterns
+                                  • Enhanced harassment protection
+                                </div>
+                              </div>
+                            </div>
+                          </div>
+
+                          <div className="p-4 border border-gray-300 rounded-lg">
+                            <div className="flex items-start space-x-3">
+                              <input type="radio" name="block-level" className="mt-1" id="temp-block" />
+                              <div className="flex-1">
+                                <label htmlFor="temp-block" className="font-medium text-black cursor-pointer">
+                                  Temporary Block
+                                </label>
+                                <p className="text-sm text-gray-600 mt-1">
+                                  Block for a specified time period
+                                </p>
+                                <div className="mt-2 p-2 bg-yellow-50 rounded text-xs text-yellow-700">
+                                  • Choose duration: 24h, 7 days, 30 days
+                                  • Auto-unblock after time expires
+                                  • Option to extend or make permanent
+                                </div>
+                                <div className="mt-2">
+                                  <select className="w-full p-2 border border-gray-300 rounded text-sm">
+                                    <option>24 hours</option>
+                                    <option>7 days</option>
+                                    <option>30 days</option>
+                                    <option>3 months</option>
+                                  </select>
+                                </div>
+                              </div>
+                            </div>
+                          </div>
+                        </div>
+                      </CardContent>
+                    </Card>
+
+                    <Card className="border-2 border-black">
+                      <CardHeader>
+                        <CardTitle className="text-black">User Profile & Impact</CardTitle>
+                      </CardHeader>
+                      <CardContent className="space-y-4">
+                        <div className="space-y-4">
+                          <div className="border border-gray-300 rounded-lg overflow-hidden">
+                            <div className="p-4 bg-gray-50 border-b border-gray-200">
+                              <div className="flex items-center space-x-3">
+                                <div className="w-12 h-12 bg-gray-400 rounded-full flex items-center justify-center">
+                                  <User className="w-6 h-6 text-white" />
+                                </div>
+                                <div>
+                                  <h4 className="font-bold text-black">{blockModal.celebrityName}</h4>
+                                  <p className="text-sm text-gray-600">@{blockModal.celebrityName.toLowerCase().replace(' ', '')}</p>
+                                  <p className="text-xs text-gray-500">{blockModal.platform} • {blockModal.followers.toLocaleString()} followers</p>
+                                </div>
+                              </div>
+                            </div>
+                            <div className="p-4">
+                              <h5 className="font-medium text-black mb-3">Blocking Impact Analysis</h5>
+                              <div className="space-y-2 text-sm">
+                                <div className="flex justify-between">
+                                  <span className="text-gray-600">Posts you'll miss:</span>
+                                  <span className="text-black">{Math.floor(Math.random() * 50) + 20}/month</span>
+                                </div>
+                                <div className="flex justify-between">
+                                  <span className="text-gray-600">Feed improvement:</span>
+                                  <span className="text-green-600">+{Math.floor(Math.random() * 15) + 5}%</span>
+                                </div>
+                                <div className="flex justify-between">
+                                  <span className="text-gray-600">Similar accounts:</span>
+                                  <span className="text-blue-600">{Math.floor(Math.random() * 10) + 3} found</span>
+                                </div>
+                                <div className="flex justify-between">
+                                  <span className="text-gray-600">Mutual connections:</span>
+                                  <span className="text-purple-600">{Math.floor(Math.random() * 5) + 1} affected</span>
+                                </div>
+                              </div>
+                            </div>
+                          </div>
+
+                          <div className="p-3 bg-red-50 border border-red-200 rounded">
+                            <h6 className="font-medium text-red-800 mb-2">Block Consequences</h6>
+                            <div className="space-y-1 text-sm text-red-700">
+                              <p>• You won't see their posts or stories</p>
+                              <p>• They won't see your activity</p>
+                              <p>• Direct messages will be blocked</p>
+                              <p>• Mutual friend visibility may be limited</p>
+                            </div>
+                          </div>
+
+                          <div className="p-3 bg-blue-50 border border-blue-200 rounded">
+                            <h6 className="font-medium text-blue-800 mb-2">Alternative Actions</h6>
+                            <div className="space-y-2">
+                              <Button size="sm" variant="outline" className="w-full border-blue-300 text-blue-700">
+                                <Volume2 className="w-4 h-4 mr-2" />
+                                Mute Instead
+                              </Button>
+                              <Button size="sm" variant="outline" className="w-full border-blue-300 text-blue-700">
+                                <EyeOff className="w-4 h-4 mr-2" />
+                                Hide Posts Only
+                              </Button>
+                              <Button size="sm" variant="outline" className="w-full border-blue-300 text-blue-700">
+                                <Settings className="w-4 h-4 mr-2" />
+                                Limit Interactions
+                              </Button>
+                            </div>
+                          </div>
+                        </div>
+                      </CardContent>
+                    </Card>
+                  </div>
+                </TabsContent>
+
+                {/* Privacy & Security Tab */}
+                <TabsContent value="privacy" className="p-6 space-y-6">
+                  <div className="grid grid-cols-2 gap-6">
+                    <Card className="border-2 border-black">
+                      <CardHeader>
+                        <CardTitle className="text-black flex items-center">
+                          <Lock className="w-5 h-5 mr-2" />
+                          Privacy Protection Settings
+                        </CardTitle>
+                      </CardHeader>
+                      <CardContent className="space-y-4">
+                        <div className="space-y-4">
+                          <div>
+                            <h5 className="font-medium text-black mb-3">Information Visibility</h5>
+                            <div className="space-y-2">
+                              <label className="flex items-center space-x-2">
+                                <input type="checkbox" defaultChecked className="text-black" />
+                                <span className="text-sm text-gray-700">Hide my profile from blocked user</span>
+                              </label>
+                              <label className="flex items-center space-x-2">
+                                <input type="checkbox" defaultChecked className="text-black" />
+                                <span className="text-sm text-gray-700">Hide my activity and posts</span>
+                              </label>
+                              <label className="flex items-center space-x-2">
+                                <input type="checkbox" defaultChecked className="text-black" />
+                                <span className="text-sm text-gray-700">Hide mutual friend lists</span>
+                              </label>
+                              <label className="flex items-center space-x-2">
+                                <input type="checkbox" className="text-black" />
+                                <span className="text-sm text-gray-700">Hide online status/activity</span>
+                              </label>
+                              <label className="flex items-center space-x-2">
+                                <input type="checkbox" className="text-black" />
+                                <span className="text-sm text-gray-700">Hide location sharing</span>
+                              </label>
+                            </div>
+                          </div>
+
+                          <div>
+                            <h5 className="font-medium text-black mb-3">Search & Discovery</h5>
+                            <div className="space-y-2">
+                              <label className="flex items-center space-x-2">
+                                <input type="checkbox" defaultChecked className="text-black" />
+                                <span className="text-sm text-gray-700">Remove from their search results</span>
+                              </label>
+                              <label className="flex items-center space-x-2">
+                                <input type="checkbox" defaultChecked className="text-black" />
+                                <span className="text-sm text-gray-700">Hide from "People you may know"</span>
+                              </label>
+                              <label className="flex items-center space-x-2">
+                                <input type="checkbox" className="text-black" />
+                                <span className="text-sm text-gray-700">Block contact list discovery</span>
+                              </label>
+                              <label className="flex items-center space-x-2">
+                                <input type="checkbox" className="text-black" />
+                                <span className="text-sm text-gray-700">Hide from group member lists</span>
+                              </label>
+                            </div>
+                          </div>
+
+                          <div>
+                            <h5 className="font-medium text-black mb-3">Data Protection</h5>
+                            <div className="space-y-2">
+                              <label className="flex items-center space-x-2">
+                                <input type="checkbox" className="text-black" />
+                                <span className="text-sm text-gray-700">Request data deletion from their device</span>
+                              </label>
+                              <label className="flex items-center space-x-2">
+                                <input type="checkbox" className="text-black" />
+                                <span className="text-sm text-gray-700">Block screenshot notifications</span>
+                              </label>
+                              <label className="flex items-center space-x-2">
+                                <input type="checkbox" defaultChecked className="text-black" />
+                                <span className="text-sm text-gray-700">Encrypt communication history</span>
+                              </label>
+                            </div>
+                          </div>
+                        </div>
+                      </CardContent>
+                    </Card>
+
+                    <Card className="border-2 border-black">
+                      <CardHeader>
+                        <CardTitle className="text-black">Security Monitoring</CardTitle>
+                      </CardHeader>
+                      <CardContent className="space-y-4">
+                        <div className="space-y-4">
+                          <div>
+                            <h5 className="font-medium text-black mb-3">Advanced Protection</h5>
+                            <div className="space-y-3">
+                              <div className="p-3 bg-green-50 border border-green-200 rounded">
+                                <h6 className="font-medium text-green-800 mb-1">AI Monitoring</h6>
+                                <p className="text-sm text-green-700">
+                                  Our AI will monitor for potential alternative accounts or circumvention attempts.
+                                </p>
+                                <div className="mt-2">
+                                  <label className="flex items-center space-x-2">
+                                    <input type="checkbox" defaultChecked className="text-black" />
+                                    <span className="text-xs text-green-600">Enable smart detection</span>
+                                  </label>
+                                </div>
+                              </div>
+
+                              <div className="p-3 bg-blue-50 border border-blue-200 rounded">
+                                <h6 className="font-medium text-blue-800 mb-1">Network Protection</h6>
+                                <p className="text-sm text-blue-700">
+                                  Protect against coordinated harassment from associated accounts.
+                                </p>
+                                <div className="mt-2 space-y-1">
+                                  <label className="flex items-center space-x-2">
+                                    <input type="checkbox" className="text-black" />
+                                    <span className="text-xs text-blue-600">Block similar accounts</span>
+                                  </label>
+                                  <label className="flex items-center space-x-2">
+                                    <input type="checkbox" className="text-black" />
+                                    <span className="text-xs text-blue-600">Monitor mutual connections</span>
+                                  </label>
+                                </div>
+                              </div>
+
+                              <div className="p-3 bg-purple-50 border border-purple-200 rounded">
+                                <h6 className="font-medium text-purple-800 mb-1">Behavior Analysis</h6>
+                                <p className="text-sm text-purple-700">
+                                  Track patterns to improve blocking effectiveness.
+                                </p>
+                                <div className="mt-2 text-xs text-purple-600">
+                                  <p>• Success rate: 94%</p>
+                                  <p>• Average block duration: 3.2 months</p>
+                                  <p>• Circumvention attempts: 0.8%</p>
+                                </div>
+                              </div>
+                            </div>
+                          </div>
+
+                          <div>
+                            <h5 className="font-medium text-black mb-3">Alert Preferences</h5>
+                            <div className="space-y-2">
+                              <label className="flex items-center space-x-2">
+                                <input type="checkbox" defaultChecked className="text-black" />
+                                <span className="text-sm text-gray-700">Notify of circumvention attempts</span>
+                              </label>
+                              <label className="flex items-center space-x-2">
+                                <input type="checkbox" className="text-black" />
+                                <span className="text-sm text-gray-700">Weekly security reports</span>
+                              </label>
+                              <label className="flex items-center space-x-2">
+                                <input type="checkbox" className="text-black" />
+                                <span className="text-sm text-gray-700">Suspicious activity alerts</span>
+                              </label>
+                            </div>
+                          </div>
+                        </div>
+                      </CardContent>
+                    </Card>
+                  </div>
+                </TabsContent>
+
+                {/* Content Filtering Tab */}
+                <TabsContent value="content-filtering" className="p-6 space-y-6">
+                  <div className="grid grid-cols-2 gap-6">
+                    <Card className="border-2 border-black">
+                      <CardHeader>
+                        <CardTitle className="text-black flex items-center">
+                          <Filter className="w-5 h-5 mr-2" />
+                          Content Blocking Rules
+                        </CardTitle>
+                      </CardHeader>
+                      <CardContent className="space-y-4">
+                        <div className="space-y-4">
+                          <div>
+                            <h5 className="font-medium text-black mb-3">Direct Content Blocking</h5>
+                            <div className="space-y-2">
+                              <label className="flex items-center space-x-2">
+                                <input type="checkbox" defaultChecked className="text-black" />
+                                <span className="text-sm text-gray-700">Block all posts and stories</span>
+                              </label>
+                              <label className="flex items-center space-x-2">
+                                <input type="checkbox" defaultChecked className="text-black" />
+                                <span className="text-sm text-gray-700">Block live streams and videos</span>
+                              </label>
+                              <label className="flex items-center space-x-2">
+                                <input type="checkbox" defaultChecked className="text-black" />
+                                <span className="text-sm text-gray-700">Block comments on mutual posts</span>
+                              </label>
+                              <label className="flex items-center space-x-2">
+                                <input type="checkbox" className="text-black" />
+                                <span className="text-sm text-gray-700">Block collaborative content</span>
+                              </label>
+                              <label className="flex items-center space-x-2">
+                                <input type="checkbox" className="text-black" />
+                                <span className="text-sm text-gray-700">Block shared media/links</span>
+                              </label>
+                            </div>
+                          </div>
+
+                          <div>
+                            <h5 className="font-medium text-black mb-3">Fashion-Specific Blocking</h5>
+                            <div className="space-y-2">
+                              <label className="flex items-center space-x-2">
+                                <input type="checkbox" className="text-black" />
+                                <span className="text-sm text-gray-700">Block fashion collabs featuring them</span>
+                              </label>
+                              <label className="flex items-center space-x-2">
+                                <input type="checkbox" className="text-black" />
+                                <span className="text-sm text-gray-700">Hide brand partnerships</span>
+                              </label>
+                              <label className="flex items-center space-x-2">
+                                <input type="checkbox" className="text-black" />
+                                <span className="text-sm text-gray-700">Block outfit inspiration posts</span>
+                              </label>
+                              <label className="flex items-center space-x-2">
+                                <input type="checkbox" className="text-black" />
+                                <span className="text-sm text-gray-700">Hide red carpet coverage</span>
+                              </label>
+                              <label className="flex items-center space-x-2">
+                                <input type="checkbox" className="text-black" />
+                                <span className="text-sm text-gray-700">Block shopping recommendations</span>
+                              </label>
+                            </div>
+                          </div>
+
+                          <div>
+                            <h5 className="font-medium text-black mb-3">Third-Party Content</h5>
+                            <div className="space-y-2">
+                              <label className="flex items-center space-x-2">
+                                <input type="checkbox" className="text-black" />
+                                <span className="text-sm text-gray-700">Block mentions by others</span>
+                              </label>
+                              <label className="flex items-center space-x-2">
+                                <input type="checkbox" className="text-black" />
+                                <span className="text-sm text-gray-700">Hide news articles featuring them</span>
+                              </label>
+                              <label className="flex items-center space-x-2">
+                                <input type="checkbox" className="text-black" />
+                                <span className="text-sm text-gray-700">Block fan accounts content</span>
+                              </label>
+                              <label className="flex items-center space-x-2">
+                                <input type="checkbox" className="text-black" />
+                                <span className="text-sm text-gray-700">Hide paparazzi photos</span>
+                              </label>
+                            </div>
+                          </div>
+                        </div>
+                      </CardContent>
+                    </Card>
+
+                    <Card className="border-2 border-black">
+                      <CardHeader>
+                        <CardTitle className="text-black">Smart Filtering</CardTitle>
+                      </CardHeader>
+                      <CardContent className="space-y-4">
+                        <div className="space-y-4">
+                          <div>
+                            <h5 className="font-medium text-black mb-3">AI-Powered Detection</h5>
+                            <div className="space-y-3">
+                              <div className="p-3 bg-blue-50 border border-blue-200 rounded">
+                                <h6 className="font-medium text-blue-800 mb-1">Content Recognition</h6>
+                                <p className="text-sm text-blue-700 mb-2">
+                                  AI automatically identifies and blocks content featuring this user.
+                                </p>
+                                <div className="space-y-1">
+                                  <div className="flex justify-between text-xs">
+                                    <span className="text-blue-600">Image recognition:</span>
+                                    <span className="text-blue-800">97% accurate</span>
+                                  </div>
+                                  <div className="flex justify-between text-xs">
+                                    <span className="text-blue-600">Voice detection:</span>
+                                    <span className="text-blue-800">94% accurate</span>
+                                  </div>
+                                  <div className="flex justify-between text-xs">
+                                    <span className="text-blue-600">Text analysis:</span>
+                                    <span className="text-blue-800">99% accurate</span>
+                                  </div>
+                                </div>
+                              </div>
+
+                              <div className="p-3 bg-green-50 border border-green-200 rounded">
+                                <h6 className="font-medium text-green-800 mb-1">Pattern Learning</h6>
+                                <p className="text-sm text-green-700">
+                                  System learns and adapts to improve blocking effectiveness over time.
+                                </p>
+                                <div className="mt-2 space-y-1">
+                                  <label className="flex items-center space-x-2">
+                                    <input type="checkbox" defaultChecked className="text-black" />
+                                    <span className="text-xs text-green-600">Enable smart learning</span>
+                                  </label>
+                                  <label className="flex items-center space-x-2">
+                                    <input type="checkbox" className="text-black" />
+                                    <span className="text-xs text-green-600">Share patterns anonymously</span>
+                                  </label>
+                                </div>
+                              </div>
+                            </div>
+                          </div>
+
+                          <div>
+                            <h5 className="font-medium text-black mb-3">Filtering Statistics</h5>
+                            <div className="grid grid-cols-2 gap-3 text-sm">
+                              <div className="text-center p-3 bg-red-50 border border-red-200 rounded">
+                                <p className="font-medium text-red-800">Content Blocked</p>
+                                <p className="text-lg font-bold text-red-600">{Math.floor(Math.random() * 1000) + 500}</p>
+                              </div>
+                              <div className="text-center p-3 bg-yellow-50 border border-yellow-200 rounded">
+                                <p className="font-medium text-yellow-800">False Positives</p>
+                                <p className="text-lg font-bold text-yellow-600">{Math.floor(Math.random() * 10) + 2}</p>
+                              </div>
+                              <div className="text-center p-3 bg-green-50 border border-green-200 rounded">
+                                <p className="font-medium text-green-800">Accuracy Rate</p>
+                                <p className="text-lg font-bold text-green-600">{Math.floor(Math.random() * 5) + 95}%</p>
+                              </div>
+                              <div className="text-center p-3 bg-blue-50 border border-blue-200 rounded">
+                                <p className="font-medium text-blue-800">Time Saved</p>
+                                <p className="text-lg font-bold text-blue-600">{Math.floor(Math.random() * 20) + 15}h</p>
+                              </div>
+                            </div>
+                          </div>
+
+                          <div>
+                            <h5 className="font-medium text-black mb-3">Custom Filter Rules</h5>
+                            <div className="space-y-2">
+                              <input 
+                                type="text" 
+                                placeholder="Add custom keywords to block..."
+                                className="w-full p-2 border border-gray-300 rounded text-sm"
+                              />
+                              <textarea 
+                                placeholder="Advanced filtering rules (regex supported)"
+                                className="w-full p-2 border border-gray-300 rounded text-sm h-20 resize-none"
+                              />
+                              <Button size="sm" className="w-full bg-purple-600 text-white">
+                                <Plus className="w-4 h-4 mr-2" />
+                                Add Custom Rule
+                              </Button>
+                            </div>
+                          </div>
+                        </div>
+                      </CardContent>
+                    </Card>
+                  </div>
+                </TabsContent>
+
+                {/* Communication Control Tab */}
+                <TabsContent value="communication" className="p-6 space-y-6">
+                  <div className="grid grid-cols-2 gap-6">
+                    <Card className="border-2 border-black">
+                      <CardHeader>
+                        <CardTitle className="text-black flex items-center">
+                          <MessageSquareX className="w-5 h-5 mr-2" />
+                          Message & Interaction Blocking
+                        </CardTitle>
+                      </CardHeader>
+                      <CardContent className="space-y-4">
+                        <div className="space-y-4">
+                          <div>
+                            <h5 className="font-medium text-black mb-3">Direct Communication</h5>
+                            <div className="space-y-2">
+                              <label className="flex items-center space-x-2">
+                                <input type="checkbox" defaultChecked className="text-black" />
+                                <span className="text-sm text-gray-700">Block direct messages</span>
+                              </label>
+                              <label className="flex items-center space-x-2">
+                                <input type="checkbox" defaultChecked className="text-black" />
+                                <span className="text-sm text-gray-700">Block video/voice calls</span>
+                              </label>
+                              <label className="flex items-center space-x-2">
+                                <input type="checkbox" defaultChecked className="text-black" />
+                                <span className="text-sm text-gray-700">Block group invitations</span>
+                              </label>
+                              <label className="flex items-center space-x-2">
+                                <input type="checkbox" className="text-black" />
+                                <span className="text-sm text-gray-700">Block event invitations</span>
+                              </label>
+                              <label className="flex items-center space-x-2">
+                                <input type="checkbox" className="text-black" />
+                                <span className="text-sm text-gray-700">Block file sharing</span>
+                              </label>
+                            </div>
+                          </div>
+
+                          <div>
+                            <h5 className="font-medium text-black mb-3">Social Interactions</h5>
+                            <div className="space-y-2">
+                              <label className="flex items-center space-x-2">
+                                <input type="checkbox" defaultChecked className="text-black" />
+                                <span className="text-sm text-gray-700">Block mentions and tags</span>
+                              </label>
+                              <label className="flex items-center space-x-2">
+                                <input type="checkbox" defaultChecked className="text-black" />
+                                <span className="text-sm text-gray-700">Block comments on your posts</span>
+                              </label>
+                              <label className="flex items-center space-x-2">
+                                <input type="checkbox" className="text-black" />
+                                <span className="text-sm text-gray-700">Block likes and reactions</span>
+                              </label>
+                              <label className="flex items-center space-x-2">
+                                <input type="checkbox" className="text-black" />
+                                <span className="text-sm text-gray-700">Block sharing your content</span>
+                              </label>
+                              <label className="flex items-center space-x-2">
+                                <input type="checkbox" className="text-black" />
+                                <span className="text-sm text-gray-700">Block story views</span>
+                              </label>
+                            </div>
+                          </div>
+
+                          <div>
+                            <h5 className="font-medium text-black mb-3">Platform-Specific Controls</h5>
+                            <div className="space-y-2">
+                              <div className="p-3 bg-gray-50 rounded">
+                                <p className="font-medium text-black text-sm mb-1">Instagram</p>
+                                <div className="space-y-1">
+                                  <label className="flex items-center space-x-2">
+                                    <input type="checkbox" className="text-black" />
+                                    <span className="text-xs text-gray-700">Block Instagram DMs</span>
+                                  </label>
+                                  <label className="flex items-center space-x-2">
+                                    <input type="checkbox" className="text-black" />
+                                    <span className="text-xs text-gray-700">Block story mentions</span>
+                                  </label>
+                                </div>
+                              </div>
+                              <div className="p-3 bg-gray-50 rounded">
+                                <p className="font-medium text-black text-sm mb-1">TikTok</p>
+                                <div className="space-y-1">
+                                  <label className="flex items-center space-x-2">
+                                    <input type="checkbox" className="text-black" />
+                                    <span className="text-xs text-gray-700">Block TikTok messages</span>
+                                  </label>
+                                  <label className="flex items-center space-x-2">
+                                    <input type="checkbox" className="text-black" />
+                                    <span className="text-xs text-gray-700">Block duet/stitch features</span>
+                                  </label>
+                                </div>
+                              </div>
+                            </div>
+                          </div>
+                        </div>
+                      </CardContent>
+                    </Card>
+
+                    <Card className="border-2 border-black">
+                      <CardHeader>
+                        <CardTitle className="text-black">Communication History</CardTitle>
+                      </CardHeader>
+                      <CardContent className="space-y-4">
+                        <div className="space-y-4">
+                          <div>
+                            <h5 className="font-medium text-black mb-3">Previous Interactions</h5>
+                            <div className="space-y-3">
+                              <div className="p-3 border border-gray-200 rounded">
+                                <div className="flex items-center justify-between mb-2">
+                                  <span className="text-sm font-medium text-black">Direct Messages</span>
+                                  <Badge className="bg-blue-100 text-blue-800">12 conversations</Badge>
+                                </div>
+                                <p className="text-xs text-gray-600 mb-2">Last message: 3 days ago</p>
+                                <div className="flex space-x-2">
+                                  <Button size="sm" variant="outline" className="border-red-300 text-red-700 text-xs px-2 py-1">
+                                    Delete History
+                                  </Button>
+                                  <Button size="sm" variant="outline" className="border-gray-300 text-gray-600 text-xs px-2 py-1">
+                                    Archive
+                                  </Button>
+                                </div>
+                              </div>
+
+                              <div className="p-3 border border-gray-200 rounded">
+                                <div className="flex items-center justify-between mb-2">
+                                  <span className="text-sm font-medium text-black">Comments & Mentions</span>
+                                  <Badge className="bg-green-100 text-green-800">47 interactions</Badge>
+                                </div>
+                                <p className="text-xs text-gray-600 mb-2">Most recent: 1 week ago</p>
+                                <div className="flex space-x-2">
+                                  <Button size="sm" variant="outline" className="border-red-300 text-red-700 text-xs px-2 py-1">
+                                    Hide All
+                                  </Button>
+                                  <Button size="sm" variant="outline" className="border-gray-300 text-gray-600 text-xs px-2 py-1">
+                                    Review
+                                  </Button>
+                                </div>
+                              </div>
+
+                              <div className="p-3 border border-gray-200 rounded">
+                                <div className="flex items-center justify-between mb-2">
+                                  <span className="text-sm font-medium text-black">Shared Content</span>
+                                  <Badge className="bg-purple-100 text-purple-800">8 items</Badge>
+                                </div>
+                                <p className="text-xs text-gray-600 mb-2">Last shared: 2 weeks ago</p>
+                                <div className="flex space-x-2">
+                                  <Button size="sm" variant="outline" className="border-orange-300 text-orange-700 text-xs px-2 py-1">
+                                    Remove Access
+                                  </Button>
+                                  <Button size="sm" variant="outline" className="border-gray-300 text-gray-600 text-xs px-2 py-1">
+                                    View List
+                                  </Button>
+                                </div>
+                              </div>
+                            </div>
+                          </div>
+
+                          <div>
+                            <h5 className="font-medium text-black mb-3">Automated Responses</h5>
+                            <div className="space-y-3">
+                              <div>
+                                <label className="block text-sm font-medium text-black mb-1">Auto-reply Message</label>
+                                <textarea 
+                                  placeholder="Optional: Set an automatic response if they try to contact you"
+                                  className="w-full p-2 border border-gray-300 rounded text-sm h-16 resize-none"
+                                />
+                              </div>
+                              <div className="space-y-2">
+                                <label className="flex items-center space-x-2">
+                                  <input type="checkbox" className="text-black" />
+                                  <span className="text-sm text-gray-700">Send auto-reply once only</span>
+                                </label>
+                                <label className="flex items-center space-x-2">
+                                  <input type="checkbox" className="text-black" />
+                                  <span className="text-sm text-gray-700">Log contact attempts</span>
+                                </label>
+                                <label className="flex items-center space-x-2">
+                                  <input type="checkbox" defaultChecked className="text-black" />
+                                  <span className="text-sm text-gray-700">Notify me of contact attempts</span>
+                                </label>
+                              </div>
+                            </div>
+                          </div>
+
+                          <Button className="w-full bg-red-600 text-white">
+                            <MessageSquareX className="w-4 h-4 mr-2" />
+                            Apply Communication Block
+                          </Button>
+                        </div>
+                      </CardContent>
+                    </Card>
+                  </div>
+                </TabsContent>
+
+                {/* Blocked Users History Tab */}
+                <TabsContent value="blocked-history" className="p-6 space-y-6">
+                  <div className="grid grid-cols-2 gap-6">
+                    <Card className="border-2 border-black">
+                      <CardHeader>
+                        <CardTitle className="text-black flex items-center">
+                          <Users className="w-5 h-5 mr-2" />
+                          Currently Blocked Users
+                        </CardTitle>
+                      </CardHeader>
+                      <CardContent className="space-y-4">
+                        <div className="space-y-3">
+                          {[
+                            { name: 'Previous Celebrity', platform: 'Instagram', date: '2024-01-15', reason: 'Harassment', active: true },
+                            { name: 'Another User', platform: 'TikTok', date: '2024-02-02', reason: 'Spam', active: true },
+                            { name: 'Fashion Account', platform: 'Twitter', date: '2024-01-28', reason: 'Inappropriate content', active: false },
+                            { name: 'Random User', platform: 'Instagram', date: '2024-02-05', reason: 'Privacy concerns', active: true },
+                            { name: 'Brand Account', platform: 'Instagram', date: '2024-01-20', reason: 'Unwanted contact', active: true }
+                          ].map((user, index) => (
+                            <div key={index} className="p-3 border border-gray-200 rounded">
+                              <div className="flex items-center justify-between mb-2">
+                                <div>
+                                  <p className="font-medium text-black text-sm">{user.name}</p>
+                                  <p className="text-xs text-gray-600">{user.platform} • Blocked {user.date}</p>
+                                </div>
+                                <div className="flex items-center space-x-2">
+                                  <Badge className={user.active ? 'bg-red-100 text-red-800' : 'bg-gray-100 text-gray-600'}>
+                                    {user.active ? 'Blocked' : 'Unblocked'}
+                                  </Badge>
+                                  <Button size="sm" variant="outline" className="border-blue-300 text-blue-700 px-2 py-1 text-xs">
+                                    {user.active ? 'Unblock' : 'Re-block'}
+                                  </Button>
+                                </div>
+                              </div>
+                              <p className="text-xs text-gray-500">Reason: {user.reason}</p>
+                            </div>
+                          ))}
+                        </div>
+
+                        <div className="pt-3 border-t border-gray-200">
+                          <Button className="w-full bg-gray-600 text-white">
+                            <List className="w-4 h-4 mr-2" />
+                            View All Blocked Users
+                          </Button>
+                        </div>
+                      </CardContent>
+                    </Card>
+
+                    <Card className="border-2 border-black">
+                      <CardHeader>
+                        <CardTitle className="text-black">Blocking Statistics</CardTitle>
+                      </CardHeader>
+                      <CardContent className="space-y-4">
+                        <div className="space-y-4">
+                          <div className="grid grid-cols-2 gap-3">
+                            <div className="text-center p-3 bg-red-50 border border-red-200 rounded">
+                              <p className="text-lg font-bold text-red-800">{Math.floor(Math.random() * 50) + 20}</p>
+                              <p className="text-xs text-red-600">Total Blocked</p>
+                            </div>
+                            <div className="text-center p-3 bg-green-50 border border-green-200 rounded">
+                              <p className="text-lg font-bold text-green-800">{Math.floor(Math.random() * 10) + 5}</p>
+                              <p className="text-xs text-green-600">This Month</p>
+                            </div>
+                            <div className="text-center p-3 bg-blue-50 border border-blue-200 rounded">
+                              <p className="text-lg font-bold text-blue-800">{Math.floor(Math.random() * 5) + 2}</p>
+                              <p className="text-xs text-blue-600">Unblocked</p>
+                            </div>
+                            <div className="text-center p-3 bg-purple-50 border border-purple-200 rounded">
+                              <p className="text-lg font-bold text-purple-800">{Math.floor(Math.random() * 15) + 85}%</p>
+                              <p className="text-xs text-purple-600">Effective Rate</p>
+                            </div>
+                          </div>
+
+                          <div>
+                            <h5 className="font-medium text-black mb-3">Blocking Patterns</h5>
+                            <div className="space-y-2">
+                              <div className="flex justify-between text-sm">
+                                <span className="text-gray-600">Most common reason:</span>
+                                <span className="text-black">Harassment</span>
+                              </div>
+                              <div className="flex justify-between text-sm">
+                                <span className="text-gray-600">Average block duration:</span>
+                                <span className="text-black">4.2 months</span>
+                              </div>
+                              <div className="flex justify-between text-sm">
+                                <span className="text-gray-600">Most blocked platform:</span>
+                                <span className="text-black">Instagram</span>
+                              </div>
+                              <div className="flex justify-between text-sm">
+                                <span className="text-gray-600">Peak blocking time:</span>
+                                <span className="text-black">Evening hours</span>
+                              </div>
+                            </div>
+                          </div>
+
+                          <div className="p-3 bg-yellow-50 border border-yellow-200 rounded">
+                            <h6 className="font-medium text-yellow-800 mb-2">Weekly Summary</h6>
+                            <div className="space-y-1 text-sm text-yellow-700">
+                              <p>• Blocked {Math.floor(Math.random() * 3) + 1} new users this week</p>
+                              <p>• Unblocked {Math.floor(Math.random() * 2)} users</p>
+                              <p>• {Math.floor(Math.random() * 5) + 2} circumvention attempts detected</p>
+                              <p>• Privacy protection: 98% effective</p>
+                            </div>
+                          </div>
+
+                          <div className="space-y-2">
+                            <Button size="sm" variant="outline" className="w-full border-black text-black">
+                              <Download className="w-4 h-4 mr-2" />
+                              Export Block History
+                            </Button>
+                            <Button size="sm" variant="outline" className="w-full border-orange-300 text-orange-700">
+                              <RefreshCw className="w-4 h-4 mr-2" />
+                              Bulk Unblock Tool
+                            </Button>
+                          </div>
+                        </div>
+                      </CardContent>
+                    </Card>
+                  </div>
+                </TabsContent>
+
+                {/* Safety & Support Tab */}
+                <TabsContent value="safety-tools" className="p-6 space-y-6">
+                  <div className="grid grid-cols-2 gap-6">
+                    <Card className="border-2 border-black">
+                      <CardHeader>
+                        <CardTitle className="text-black flex items-center">
+                          <Shield className="w-5 h-5 mr-2" />
+                          Safety Resources & Support
+                        </CardTitle>
+                      </CardHeader>
+                      <CardContent className="space-y-4">
+                        <div className="space-y-4">
+                          <div>
+                            <h5 className="font-medium text-black mb-3">Immediate Safety Actions</h5>
+                            <div className="space-y-2">
+                              <Button variant="outline" className="w-full border-red-300 text-red-700 justify-start">
+                                <AlertTriangle className="w-4 h-4 mr-2" />
+                                Report to Platform Support
+                              </Button>
+                              <Button variant="outline" className="w-full border-orange-300 text-orange-700 justify-start">
+                                <Phone className="w-4 h-4 mr-2" />
+                                Contact Emergency Services
+                              </Button>
+                              <Button variant="outline" className="w-full border-blue-300 text-blue-700 justify-start">
+                                <MessageCircle className="w-4 h-4 mr-2" />
+                                Chat with Support Agent
+                              </Button>
+                              <Button variant="outline" className="w-full border-purple-300 text-purple-700 justify-start">
+                                <Heart className="w-4 h-4 mr-2" />
+                                Access Mental Health Resources
+                              </Button>
+                            </div>
+                          </div>
+
+                          <div>
+                            <h5 className="font-medium text-black mb-3">Documentation Tools</h5>
+                            <div className="space-y-2">
+                              <Button variant="outline" className="w-full border-gray-300 text-gray-700 justify-start">
+                                <Camera className="w-4 h-4 mr-2" />
+                                Screenshot Evidence
+                              </Button>
+                              <Button variant="outline" className="w-full border-gray-300 text-gray-700 justify-start">
+                                <FileText className="w-4 h-4 mr-2" />
+                                Generate Incident Report
+                              </Button>
+                              <Button variant="outline" className="w-full border-gray-300 text-gray-700 justify-start">
+                                <Archive className="w-4 h-4 mr-2" />
+                                Export Communication History
+                              </Button>
+                              <Button variant="outline" className="w-full border-gray-300 text-gray-700 justify-start">
+                                <Clock className="w-4 h-4 mr-2" />
+                                Create Timeline of Events
+                              </Button>
+                            </div>
+                          </div>
+
+                          <div className="p-3 bg-blue-50 border border-blue-200 rounded">
+                            <h6 className="font-medium text-blue-800 mb-2">Crisis Support</h6>
+                            <p className="text-sm text-blue-700 mb-2">
+                              If you're experiencing harassment or feel unsafe, we're here to help 24/7.
+                            </p>
+                            <div className="space-y-1 text-xs text-blue-600">
+                              <p>• Crisis Hotline: 1-800-XXX-XXXX</p>
+                              <p>• Online Chat: Available 24/7</p>
+                              <p>• Email Support: safety@fashionsense.com</p>
+                            </div>
+                          </div>
+                        </div>
+                      </CardContent>
+                    </Card>
+
+                    <Card className="border-2 border-black">
+                      <CardHeader>
+                        <CardTitle className="text-black">Advanced Protection Options</CardTitle>
+                      </CardHeader>
+                      <CardContent className="space-y-4">
+                        <div className="space-y-4">
+                          <div>
+                            <h5 className="font-medium text-black mb-3">Enhanced Security Features</h5>
+                            <div className="space-y-3">
+                              <div className="p-3 bg-green-50 border border-green-200 rounded">
+                                <h6 className="font-medium text-green-800 mb-1">Two-Factor Authentication</h6>
+                                <p className="text-sm text-green-700 mb-2">
+                                  Add extra security to prevent account compromise.
+                                </p>
+                                <Button size="sm" className="bg-green-600 text-white">
+                                  Enable 2FA
+                                </Button>
+                              </div>
+
+                              <div className="p-3 bg-purple-50 border border-purple-200 rounded">
+                                <h6 className="font-medium text-purple-800 mb-1">Privacy Mode</h6>
+                                <p className="text-sm text-purple-700 mb-2">
+                                  Enhanced privacy settings for maximum protection.
+                                </p>
+                                <div className="space-y-1">
+                                  <label className="flex items-center space-x-2">
+                                    <input type="checkbox" className="text-black" />
+                                    <span className="text-xs text-purple-600">Private profile mode</span>
+                                  </label>
+                                  <label className="flex items-center space-x-2">
+                                    <input type="checkbox" className="text-black" />
+                                    <span className="text-xs text-purple-600">Limited data sharing</span>
+                                  </label>
+                                </div>
+                              </div>
+
+                              <div className="p-3 bg-orange-50 border border-orange-200 rounded">
+                                <h6 className="font-medium text-orange-800 mb-1">Legal Resources</h6>
+                                <p className="text-sm text-orange-700 mb-2">
+                                  Access to legal advice and documentation assistance.
+                                </p>
+                                <Button size="sm" variant="outline" className="border-orange-300 text-orange-700">
+                                  <Scale className="w-3 h-3 mr-1" />
+                                  Legal Help
+                                </Button>
+                              </div>
+                            </div>
+                          </div>
+
+                          <div>
+                            <h5 className="font-medium text-black mb-3">Community Resources</h5>
+                            <div className="space-y-2 text-sm">
+                              <div className="flex items-start space-x-2">
+                                <div className="w-2 h-2 bg-blue-500 rounded-full mt-1.5"></div>
+                                <div>
+                                  <p className="font-medium text-black">Support Groups</p>
+                                  <p className="text-gray-600 text-xs">Connect with others who've experienced similar situations</p>
+                                </div>
+                              </div>
+                              <div className="flex items-start space-x-2">
+                                <div className="w-2 h-2 bg-green-500 rounded-full mt-1.5"></div>
+                                <div>
+                                  <p className="font-medium text-black">Educational Resources</p>
+                                  <p className="text-gray-600 text-xs">Learn about digital safety and privacy protection</p>
+                                </div>
+                              </div>
+                              <div className="flex items-start space-x-2">
+                                <div className="w-2 h-2 bg-purple-500 rounded-full mt-1.5"></div>
+                                <div>
+                                  <p className="font-medium text-black">Professional Counseling</p>
+                                  <p className="text-gray-600 text-xs">Access to licensed mental health professionals</p>
+                                </div>
+                              </div>
+                            </div>
+                          </div>
+
+                          <div className="space-y-2">
+                            <Button size="sm" variant="outline" className="w-full border-black text-black">
+                              <BookOpen className="w-4 h-4 mr-2" />
+                              Safety Guide
+                            </Button>
+                            <Button size="sm" variant="outline" className="w-full border-black text-black">
+                              <Users className="w-4 h-4 mr-2" />
+                              Join Support Community
+                            </Button>
+                          </div>
+                        </div>
+                      </CardContent>
+                    </Card>
+                  </div>
+
+                  <div className="flex justify-center pt-4">
+                    <Button className="bg-red-600 text-white px-8 py-3">
+                      <ShieldX className="w-5 h-5 mr-2" />
+                      Block {blockModal.celebrityName}
                     </Button>
                   </div>
                 </TabsContent>
