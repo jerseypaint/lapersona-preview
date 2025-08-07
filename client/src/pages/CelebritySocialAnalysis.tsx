@@ -9,7 +9,8 @@ import {
   BarChart3, Tag, Filter, Users, DollarSign, Calendar, MapPin, Zap, Star,
   Clock, Globe, Bookmark, Download, ExternalLink,
   Play, Volume2, Image, Video, Sparkles, Crown, Target, Network, Scan,
-  Bell, Plus, ThumbsUp, Repeat, Send, Link, Copy, Flag
+  Bell, Plus, ThumbsUp, Repeat, Send, Link, Copy, Flag,
+  FolderPlus, Archive, BookOpen, Settings, Trash2, PlusCircle
 } from "lucide-react";
 import { 
   SiInstagram, SiTiktok, SiX, SiYoutube, SiFacebook, 
@@ -88,6 +89,7 @@ export default function CelebritySocialAnalysis() {
   const [selectedPost, setSelectedPost] = useState<SocialPost | null>(null);
   const [shoppingModalPost, setShoppingModalPost] = useState<SocialPost | null>(null);
   const [viewPostModal, setViewPostModal] = useState<SocialPost | null>(null);
+  const [saveModalPost, setSaveModalPost] = useState<SocialPost | null>(null);
   const [analysisMode, setAnalysisMode] = useState<"grid" | "detailed">("grid");
   const [isScanning, setIsScanning] = useState(false);
   const [showScanModal, setShowScanModal] = useState(false);
@@ -603,7 +605,10 @@ export default function CelebritySocialAnalysis() {
                           <ShoppingBag className="w-3 h-3 mr-1" />
                           Shop Items
                         </Button>
-                        <Button className="flex-1 bg-gray-100 text-gray-700">
+                        <Button 
+                          className="flex-1 bg-gray-100 text-gray-700"
+                          onClick={() => setSaveModalPost(post)}
+                        >
                           <Bookmark className="w-3 h-3 mr-1" />
                           Save
                         </Button>
@@ -2092,6 +2097,631 @@ export default function CelebritySocialAnalysis() {
                           <div className="pt-3 border-t border-gray-200">
                             <p className="text-xs text-gray-500">
                               These actions help improve your feed experience and support community guidelines.
+                            </p>
+                          </div>
+                        </CardContent>
+                      </Card>
+                    </div>
+                  </div>
+                </TabsContent>
+              </Tabs>
+            </div>
+          </div>
+        </div>
+      )}
+
+      {/* Comprehensive Save Modal */}
+      {saveModalPost && (
+        <div className="fixed inset-0 bg-black/50 z-50 flex items-center justify-center p-4">
+          <div className="bg-white rounded-lg max-w-7xl w-full max-h-[95vh] overflow-hidden border-2 border-black">
+            <div className="p-6 border-b-2 border-black">
+              <div className="flex items-center justify-between">
+                <div className="flex items-center space-x-4">
+                  <div className="bg-black text-white p-3 rounded-lg">
+                    <Bookmark className="w-6 h-6" />
+                  </div>
+                  <div>
+                    <h3 className="text-2xl font-bold text-black">Save {saveModalPost.celebrityName}'s Post</h3>
+                    <p className="text-gray-600">Organize and manage your saved content with collections, notes, and reminders</p>
+                  </div>
+                </div>
+                <button 
+                  onClick={() => setSaveModalPost(null)}
+                  className="text-gray-500 text-2xl p-2 border-2 border-black rounded"
+                >
+                  ×
+                </button>
+              </div>
+            </div>
+            
+            <div className="flex-1 overflow-y-auto">
+              <Tabs defaultValue="save" className="w-full">
+                <TabsList className="grid w-full grid-cols-6 bg-white border-b-2 border-black">
+                  <TabsTrigger value="save" className="text-black data-[state=active]:bg-black data-[state=active]:text-white">
+                    Save Options
+                  </TabsTrigger>
+                  <TabsTrigger value="collections" className="text-black data-[state=active]:bg-black data-[state=active]:text-white">
+                    Collections
+                  </TabsTrigger>
+                  <TabsTrigger value="notes" className="text-black data-[state=active]:bg-black data-[state=active]:text-white">
+                    Notes & Tags
+                  </TabsTrigger>
+                  <TabsTrigger value="reminders" className="text-black data-[state=active]:bg-black data-[state=active]:text-white">
+                    Reminders
+                  </TabsTrigger>
+                  <TabsTrigger value="sharing" className="text-black data-[state=active]:bg-black data-[state=active]:text-white">
+                    Private Sharing
+                  </TabsTrigger>
+                  <TabsTrigger value="history" className="text-black data-[state=active]:bg-black data-[state=active]:text-white">
+                    Saved History
+                  </TabsTrigger>
+                </TabsList>
+
+                {/* Save Options Tab */}
+                <TabsContent value="save" className="p-6 space-y-6">
+                  <div className="grid grid-cols-2 gap-8">
+                    {/* Post Preview */}
+                    <div className="space-y-4">
+                      <div className="relative">
+                        <img 
+                          src={saveModalPost.imageUrl}
+                          alt={`${saveModalPost.celebrityName} post to save`}
+                          className="w-full rounded-lg border-2 border-black object-cover"
+                        />
+                        <div className="absolute top-3 left-3">
+                          <Badge className="bg-green-600 text-white">Ready to Save</Badge>
+                        </div>
+                        <div className="absolute bottom-3 right-3">
+                          <div className="bg-black/70 text-white px-2 py-1 rounded text-sm">
+                            {new Date(saveModalPost.timestamp).toLocaleDateString()}
+                          </div>
+                        </div>
+                      </div>
+
+                      <Card className="border-2 border-black">
+                        <CardHeader>
+                          <CardTitle className="text-black">Post Information</CardTitle>
+                        </CardHeader>
+                        <CardContent className="space-y-3">
+                          <div className="flex justify-between">
+                            <span className="text-gray-600">Celebrity:</span>
+                            <span className="text-black font-medium">{saveModalPost.celebrityName}</span>
+                          </div>
+                          <div className="flex justify-between">
+                            <span className="text-gray-600">Platform:</span>
+                            <span className="text-black font-medium capitalize">{saveModalPost.platform}</span>
+                          </div>
+                          <div className="flex justify-between">
+                            <span className="text-gray-600">Outfit Value:</span>
+                            <span className="text-green-600 font-bold">${saveModalPost.totalOutfitValue.toLocaleString()}</span>
+                          </div>
+                          <div className="flex justify-between">
+                            <span className="text-gray-600">Items Detected:</span>
+                            <span className="text-blue-600 font-medium">{saveModalPost.detectedItems.length} pieces</span>
+                          </div>
+                        </CardContent>
+                      </Card>
+                    </div>
+
+                    {/* Save Options */}
+                    <div className="space-y-6">
+                      <Card className="border-2 border-black">
+                        <CardHeader>
+                          <CardTitle className="text-black">Quick Save Options</CardTitle>
+                        </CardHeader>
+                        <CardContent className="space-y-4">
+                          <div className="grid grid-cols-2 gap-3">
+                            <Button className="bg-green-600 text-white">
+                              <Bookmark className="w-4 h-4 mr-2" />
+                              Save to Favorites
+                            </Button>
+                            <Button variant="outline" className="border-black text-black">
+                              <Heart className="w-4 h-4 mr-2" />
+                              Save to Wishlist
+                            </Button>
+                            <Button variant="outline" className="border-black text-black">
+                              <FolderPlus className="w-4 h-4 mr-2" />
+                              New Collection
+                            </Button>
+                            <Button variant="outline" className="border-black text-black">
+                              <Archive className="w-4 h-4 mr-2" />
+                              Archive Post
+                            </Button>
+                          </div>
+
+                          <div className="space-y-3 pt-4 border-t border-gray-200">
+                            <h5 className="font-medium text-black">Save with Options:</h5>
+                            <div className="space-y-2">
+                              <label className="flex items-center space-x-2 text-sm">
+                                <input type="checkbox" defaultChecked className="rounded" />
+                                <span className="text-gray-700">Save outfit details</span>
+                              </label>
+                              <label className="flex items-center space-x-2 text-sm">
+                                <input type="checkbox" defaultChecked className="rounded" />
+                                <span className="text-gray-700">Save shopping links</span>
+                              </label>
+                              <label className="flex items-center space-x-2 text-sm">
+                                <input type="checkbox" className="rounded" />
+                                <span className="text-gray-700">Get price alerts</span>
+                              </label>
+                              <label className="flex items-center space-x-2 text-sm">
+                                <input type="checkbox" className="rounded" />
+                                <span className="text-gray-700">Track engagement changes</span>
+                              </label>
+                            </div>
+                          </div>
+                        </CardContent>
+                      </Card>
+
+                      <Card className="border-2 border-black">
+                        <CardHeader>
+                          <CardTitle className="text-black">Privacy Settings</CardTitle>
+                        </CardHeader>
+                        <CardContent className="space-y-3">
+                          <div className="space-y-2">
+                            <label className="flex items-center space-x-2 text-sm">
+                              <input type="radio" name="privacy" defaultChecked className="rounded" />
+                              <span className="text-gray-700">Private (only you can see)</span>
+                            </label>
+                            <label className="flex items-center space-x-2 text-sm">
+                              <input type="radio" name="privacy" className="rounded" />
+                              <span className="text-gray-700">Shared with friends</span>
+                            </label>
+                            <label className="flex items-center space-x-2 text-sm">
+                              <input type="radio" name="privacy" className="rounded" />
+                              <span className="text-gray-700">Public collection</span>
+                            </label>
+                          </div>
+                        </CardContent>
+                      </Card>
+                    </div>
+                  </div>
+                </TabsContent>
+
+                {/* Collections Tab */}
+                <TabsContent value="collections" className="p-6 space-y-6">
+                  <div className="grid grid-cols-3 gap-6">
+                    <Card className="border-2 border-black">
+                      <CardHeader>
+                        <CardTitle className="text-black">Existing Collections</CardTitle>
+                      </CardHeader>
+                      <CardContent className="space-y-3">
+                        {[
+                          { name: 'Red Carpet Looks', count: 47, icon: Star, color: 'red' },
+                          { name: 'Everyday Style', count: 89, icon: Users, color: 'blue' },
+                          { name: 'Designer Pieces', count: 23, icon: Crown, color: 'purple' },
+                          { name: 'Inspiration Board', count: 156, icon: Sparkles, color: 'green' },
+                          { name: 'Shopping List', count: 34, icon: ShoppingBag, color: 'orange' }
+                        ].map((collection) => (
+                          <div key={collection.name} className="flex items-center justify-between p-3 border border-gray-200 rounded">
+                            <div className="flex items-center space-x-3">
+                              <collection.icon className={`w-5 h-5 text-${collection.color}-600`} />
+                              <div>
+                                <p className="font-medium text-black">{collection.name}</p>
+                                <p className="text-xs text-gray-600">{collection.count} items</p>
+                              </div>
+                            </div>
+                            <Button size="sm" variant="outline" className="border-black text-black">
+                              Add Here
+                            </Button>
+                          </div>
+                        ))}
+                      </CardContent>
+                    </Card>
+
+                    <Card className="border-2 border-black">
+                      <CardHeader>
+                        <CardTitle className="text-black">Create New Collection</CardTitle>
+                      </CardHeader>
+                      <CardContent className="space-y-4">
+                        <div className="space-y-3">
+                          <div>
+                            <label className="block text-sm font-medium text-black mb-1">Collection Name</label>
+                            <input 
+                              type="text" 
+                              placeholder="e.g., Winter Outfits 2024"
+                              className="w-full p-2 border border-gray-300 rounded text-sm"
+                            />
+                          </div>
+                          <div>
+                            <label className="block text-sm font-medium text-black mb-1">Description</label>
+                            <textarea 
+                              placeholder="Optional description for this collection"
+                              className="w-full p-2 border border-gray-300 rounded text-sm h-20 resize-none"
+                            />
+                          </div>
+                          <div>
+                            <label className="block text-sm font-medium text-black mb-2">Collection Icon</label>
+                            <div className="grid grid-cols-4 gap-2">
+                              {[Star, Heart, Crown, Sparkles, ShoppingBag, Users, Target, Camera].map((Icon, index) => (
+                                <button key={index} className="p-2 border border-gray-300 rounded hover:bg-gray-50">
+                                  <Icon className="w-4 h-4 mx-auto text-gray-600" />
+                                </button>
+                              ))}
+                            </div>
+                          </div>
+                          <Button className="w-full bg-black text-white">
+                            <PlusCircle className="w-4 h-4 mr-2" />
+                            Create & Add Post
+                          </Button>
+                        </div>
+                      </CardContent>
+                    </Card>
+
+                    <Card className="border-2 border-black">
+                      <CardHeader>
+                        <CardTitle className="text-black">Collection Analytics</CardTitle>
+                      </CardHeader>
+                      <CardContent className="space-y-4">
+                        <div className="space-y-3">
+                          <div className="text-center p-3 border border-gray-200 rounded">
+                            <div className="text-2xl font-bold text-black">347</div>
+                            <div className="text-sm text-gray-600">Total Saved Posts</div>
+                          </div>
+                          <div className="text-center p-3 border border-gray-200 rounded">
+                            <div className="text-2xl font-bold text-black">12</div>
+                            <div className="text-sm text-gray-600">Collections Created</div>
+                          </div>
+                          <div className="space-y-2">
+                            <div className="flex justify-between text-sm">
+                              <span className="text-gray-600">Most Active:</span>
+                              <span className="text-black">Everyday Style</span>
+                            </div>
+                            <div className="flex justify-between text-sm">
+                              <span className="text-gray-600">Recent Activity:</span>
+                              <span className="text-black">47 saves this week</span>
+                            </div>
+                            <div className="flex justify-between text-sm">
+                              <span className="text-gray-600">Avg. Collection Size:</span>
+                              <span className="text-black">29 posts</span>
+                            </div>
+                          </div>
+                        </div>
+                      </CardContent>
+                    </Card>
+                  </div>
+                </TabsContent>
+
+                {/* Notes & Tags Tab */}
+                <TabsContent value="notes" className="p-6 space-y-6">
+                  <div className="grid grid-cols-2 gap-6">
+                    <Card className="border-2 border-black">
+                      <CardHeader>
+                        <CardTitle className="text-black">Add Personal Notes</CardTitle>
+                      </CardHeader>
+                      <CardContent className="space-y-4">
+                        <div className="space-y-3">
+                          <div>
+                            <label className="block text-sm font-medium text-black mb-1">Note Title</label>
+                            <input 
+                              type="text" 
+                              placeholder="e.g., Perfect for date night"
+                              className="w-full p-2 border border-gray-300 rounded text-sm"
+                            />
+                          </div>
+                          <div>
+                            <label className="block text-sm font-medium text-black mb-1">Detailed Notes</label>
+                            <textarea 
+                              placeholder="Write your thoughts about this outfit, styling ideas, or any inspiration..."
+                              className="w-full p-2 border border-gray-300 rounded text-sm h-32 resize-none"
+                            />
+                          </div>
+                          <div>
+                            <label className="block text-sm font-medium text-black mb-1">Style Rating</label>
+                            <div className="flex space-x-1">
+                              {[1, 2, 3, 4, 5].map((star) => (
+                                <Star key={star} className="w-6 h-6 text-gray-300 cursor-pointer hover:text-yellow-400" />
+                              ))}
+                            </div>
+                          </div>
+                          <Button className="w-full bg-blue-600 text-white">
+                            <BookOpen className="w-4 h-4 mr-2" />
+                            Save Notes
+                          </Button>
+                        </div>
+                      </CardContent>
+                    </Card>
+
+                    <Card className="border-2 border-black">
+                      <CardHeader>
+                        <CardTitle className="text-black">Tags & Categories</CardTitle>
+                      </CardHeader>
+                      <CardContent className="space-y-4">
+                        <div className="space-y-3">
+                          <div>
+                            <label className="block text-sm font-medium text-black mb-2">Popular Tags</label>
+                            <div className="flex flex-wrap gap-2">
+                              {['formal', 'casual', 'party', 'work', 'weekend', 'date-night', 'red-carpet', 'street-style'].map((tag) => (
+                                <button key={tag} className="px-3 py-1 bg-gray-100 text-gray-700 rounded-full text-xs hover:bg-gray-200">
+                                  #{tag}
+                                </button>
+                              ))}
+                            </div>
+                          </div>
+                          <div>
+                            <label className="block text-sm font-medium text-black mb-1">Custom Tags</label>
+                            <input 
+                              type="text" 
+                              placeholder="Add custom tags separated by commas"
+                              className="w-full p-2 border border-gray-300 rounded text-sm"
+                            />
+                          </div>
+                          <div>
+                            <label className="block text-sm font-medium text-black mb-2">Style Categories</label>
+                            <div className="space-y-2">
+                              {['Minimalist', 'Glamorous', 'Edgy', 'Romantic', 'Bohemian', 'Classic'].map((style) => (
+                                <label key={style} className="flex items-center space-x-2 text-sm">
+                                  <input type="checkbox" className="rounded" />
+                                  <span className="text-gray-700">{style}</span>
+                                </label>
+                              ))}
+                            </div>
+                          </div>
+                        </div>
+                      </CardContent>
+                    </Card>
+                  </div>
+                </TabsContent>
+
+                {/* Reminders Tab */}
+                <TabsContent value="reminders" className="p-6 space-y-6">
+                  <div className="grid grid-cols-2 gap-6">
+                    <Card className="border-2 border-black">
+                      <CardHeader>
+                        <CardTitle className="text-black">Set Reminders</CardTitle>
+                      </CardHeader>
+                      <CardContent className="space-y-4">
+                        <div className="space-y-3">
+                          <div>
+                            <label className="block text-sm font-medium text-black mb-2">Reminder Type</label>
+                            <div className="space-y-2">
+                              <label className="flex items-center space-x-2 text-sm">
+                                <input type="radio" name="reminder-type" defaultChecked className="rounded" />
+                                <span className="text-gray-700">Price drop alert</span>
+                              </label>
+                              <label className="flex items-center space-x-2 text-sm">
+                                <input type="radio" name="reminder-type" className="rounded" />
+                                <span className="text-gray-700">Back in stock notification</span>
+                              </label>
+                              <label className="flex items-center space-x-2 text-sm">
+                                <input type="radio" name="reminder-type" className="rounded" />
+                                <span className="text-gray-700">Style inspiration reminder</span>
+                              </label>
+                              <label className="flex items-center space-x-2 text-sm">
+                                <input type="radio" name="reminder-type" className="rounded" />
+                                <span className="text-gray-700">Similar outfit alert</span>
+                              </label>
+                            </div>
+                          </div>
+                          <div>
+                            <label className="block text-sm font-medium text-black mb-1">Reminder Date</label>
+                            <input 
+                              type="date" 
+                              className="w-full p-2 border border-gray-300 rounded text-sm"
+                            />
+                          </div>
+                          <div>
+                            <label className="block text-sm font-medium text-black mb-1">Custom Message</label>
+                            <textarea 
+                              placeholder="Optional reminder message"
+                              className="w-full p-2 border border-gray-300 rounded text-sm h-20 resize-none"
+                            />
+                          </div>
+                          <Button className="w-full bg-orange-600 text-white">
+                            <Bell className="w-4 h-4 mr-2" />
+                            Set Reminder
+                          </Button>
+                        </div>
+                      </CardContent>
+                    </Card>
+
+                    <Card className="border-2 border-black">
+                      <CardHeader>
+                        <CardTitle className="text-black">Active Reminders</CardTitle>
+                      </CardHeader>
+                      <CardContent className="space-y-4">
+                        <div className="space-y-3">
+                          {[
+                            { type: 'Price Drop', item: 'Designer Dress', date: '2024-02-15', active: true },
+                            { type: 'Back in Stock', item: 'Luxury Handbag', date: '2024-02-20', active: true },
+                            { type: 'Style Reminder', item: 'Summer Outfit', date: '2024-03-01', active: false },
+                            { type: 'Similar Look', item: 'Red Carpet Style', date: '2024-02-25', active: true }
+                          ].map((reminder, index) => (
+                            <div key={index} className="flex items-center justify-between p-3 border border-gray-200 rounded">
+                              <div>
+                                <p className="font-medium text-black text-sm">{reminder.type}</p>
+                                <p className="text-xs text-gray-600">{reminder.item} • {reminder.date}</p>
+                              </div>
+                              <div className="flex items-center space-x-2">
+                                <Badge className={reminder.active ? 'bg-green-100 text-green-800' : 'bg-gray-100 text-gray-600'}>
+                                  {reminder.active ? 'Active' : 'Expired'}
+                                </Badge>
+                                <Button size="sm" variant="outline" className="border-gray-300 text-gray-600">
+                                  <Settings className="w-3 h-3" />
+                                </Button>
+                              </div>
+                            </div>
+                          ))}
+                        </div>
+                      </CardContent>
+                    </Card>
+                  </div>
+                </TabsContent>
+
+                {/* Private Sharing Tab */}
+                <TabsContent value="sharing" className="p-6 space-y-6">
+                  <div className="grid grid-cols-2 gap-6">
+                    <Card className="border-2 border-black">
+                      <CardHeader>
+                        <CardTitle className="text-black">Share with Friends</CardTitle>
+                      </CardHeader>
+                      <CardContent className="space-y-4">
+                        <div className="space-y-3">
+                          <div>
+                            <label className="block text-sm font-medium text-black mb-1">Send to Friends</label>
+                            <input 
+                              type="text" 
+                              placeholder="Search friends by name or username"
+                              className="w-full p-2 border border-gray-300 rounded text-sm"
+                            />
+                          </div>
+                          <div className="space-y-2">
+                            <p className="text-sm font-medium text-black">Recent Contacts:</p>
+                            {['Sarah M.', 'Emily R.', 'Jessica K.', 'Amanda L.'].map((friend) => (
+                              <label key={friend} className="flex items-center space-x-2 text-sm">
+                                <input type="checkbox" className="rounded" />
+                                <div className="w-6 h-6 bg-gray-300 rounded-full"></div>
+                                <span className="text-gray-700">{friend}</span>
+                              </label>
+                            ))}
+                          </div>
+                          <div>
+                            <label className="block text-sm font-medium text-black mb-1">Add Message</label>
+                            <textarea 
+                              placeholder="Optional message to include with your share"
+                              className="w-full p-2 border border-gray-300 rounded text-sm h-20 resize-none"
+                            />
+                          </div>
+                          <Button className="w-full bg-purple-600 text-white">
+                            <Send className="w-4 h-4 mr-2" />
+                            Share Privately
+                          </Button>
+                        </div>
+                      </CardContent>
+                    </Card>
+
+                    <Card className="border-2 border-black">
+                      <CardHeader>
+                        <CardTitle className="text-black">Sharing Settings</CardTitle>
+                      </CardHeader>
+                      <CardContent className="space-y-4">
+                        <div className="space-y-3">
+                          <div>
+                            <p className="text-sm font-medium text-black mb-2">Who can see this:</p>
+                            <div className="space-y-2">
+                              <label className="flex items-center space-x-2 text-sm">
+                                <input type="radio" name="visibility" defaultChecked className="rounded" />
+                                <span className="text-gray-700">Only selected friends</span>
+                              </label>
+                              <label className="flex items-center space-x-2 text-sm">
+                                <input type="radio" name="visibility" className="rounded" />
+                                <span className="text-gray-700">All friends</span>
+                              </label>
+                              <label className="flex items-center space-x-2 text-sm">
+                                <input type="radio" name="visibility" className="rounded" />
+                                <span className="text-gray-700">Friends of friends</span>
+                              </label>
+                            </div>
+                          </div>
+                          <div>
+                            <p className="text-sm font-medium text-black mb-2">Permissions:</p>
+                            <div className="space-y-2">
+                              <label className="flex items-center space-x-2 text-sm">
+                                <input type="checkbox" defaultChecked className="rounded" />
+                                <span className="text-gray-700">Allow comments</span>
+                              </label>
+                              <label className="flex items-center space-x-2 text-sm">
+                                <input type="checkbox" defaultChecked className="rounded" />
+                                <span className="text-gray-700">Allow resharing</span>
+                              </label>
+                              <label className="flex items-center space-x-2 text-sm">
+                                <input type="checkbox" className="rounded" />
+                                <span className="text-gray-700">Notify when viewed</span>
+                              </label>
+                            </div>
+                          </div>
+                          <div className="pt-3 border-t border-gray-200">
+                            <p className="text-xs text-gray-500">
+                              Your saved posts are private by default. Choose how to share this specific item.
+                            </p>
+                          </div>
+                        </div>
+                      </CardContent>
+                    </Card>
+                  </div>
+                </TabsContent>
+
+                {/* Saved History Tab */}
+                <TabsContent value="history" className="p-6 space-y-6">
+                  <div className="space-y-6">
+                    <Card className="border-2 border-black">
+                      <CardHeader>
+                        <CardTitle className="text-black">Recent Activity</CardTitle>
+                      </CardHeader>
+                      <CardContent className="space-y-4">
+                        <div className="space-y-3">
+                          {[
+                            { action: 'Saved to Red Carpet Looks', time: '2 hours ago', post: 'Zendaya Met Gala 2024' },
+                            { action: 'Created new collection', time: '1 day ago', post: 'Winter Coats Collection' },
+                            { action: 'Added note to saved post', time: '2 days ago', post: 'Bella Hadid Street Style' },
+                            { action: 'Set price alert', time: '3 days ago', post: 'Designer Handbag' },
+                            { action: 'Shared with friends', time: '1 week ago', post: 'Taylor Swift Concert Look' }
+                          ].map((activity, index) => (
+                            <div key={index} className="flex items-start space-x-3 p-3 border border-gray-200 rounded">
+                              <div className="w-3 h-3 bg-blue-600 rounded-full mt-1"></div>
+                              <div className="flex-1">
+                                <div className="flex justify-between items-start">
+                                  <h5 className="font-medium text-black text-sm">{activity.action}</h5>
+                                  <span className="text-xs text-gray-500">{activity.time}</span>
+                                </div>
+                                <p className="text-sm text-gray-600 mt-1">{activity.post}</p>
+                              </div>
+                            </div>
+                          ))}
+                        </div>
+                      </CardContent>
+                    </Card>
+
+                    <div className="grid grid-cols-2 gap-6">
+                      <Card className="border-2 border-black">
+                        <CardHeader>
+                          <CardTitle className="text-black">Storage Usage</CardTitle>
+                        </CardHeader>
+                        <CardContent className="space-y-3">
+                          <div className="space-y-2">
+                            <div className="flex justify-between text-sm">
+                              <span className="text-gray-600">Saved Posts:</span>
+                              <span className="text-black">347 / 500</span>
+                            </div>
+                            <div className="w-full bg-gray-200 rounded-full h-2">
+                              <div className="h-2 rounded-full bg-blue-500" style={{ width: '69%' }}></div>
+                            </div>
+                            <div className="flex justify-between text-sm">
+                              <span className="text-gray-600">Collections:</span>
+                              <span className="text-black">12 / 25</span>
+                            </div>
+                            <div className="w-full bg-gray-200 rounded-full h-2">
+                              <div className="h-2 rounded-full bg-green-500" style={{ width: '48%' }}></div>
+                            </div>
+                          </div>
+                          <Button size="sm" className="w-full bg-gray-600 text-white">
+                            Upgrade Storage
+                          </Button>
+                        </CardContent>
+                      </Card>
+
+                      <Card className="border-2 border-black">
+                        <CardHeader>
+                          <CardTitle className="text-black">Manage Saved Items</CardTitle>
+                        </CardHeader>
+                        <CardContent className="space-y-3">
+                          <div className="space-y-2">
+                            <Button size="sm" variant="outline" className="w-full border-gray-300 text-gray-600">
+                              <Download className="w-4 h-4 mr-2" />
+                              Export All Saves
+                            </Button>
+                            <Button size="sm" variant="outline" className="w-full border-gray-300 text-gray-600">
+                              <Archive className="w-4 h-4 mr-2" />
+                              Archive Old Items
+                            </Button>
+                            <Button size="sm" variant="outline" className="w-full border-red-300 text-red-600">
+                              <Trash2 className="w-4 h-4 mr-2" />
+                              Clear All Saves
+                            </Button>
+                          </div>
+                          <div className="pt-3 border-t border-gray-200">
+                            <p className="text-xs text-gray-500">
+                              Manage your saved content and free up storage space.
                             </p>
                           </div>
                         </CardContent>
