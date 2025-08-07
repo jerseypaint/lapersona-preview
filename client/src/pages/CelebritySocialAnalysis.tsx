@@ -9,7 +9,7 @@ import {
   BarChart3, Tag, Filter, Users, DollarSign, Calendar, MapPin, Zap, Star,
   Clock, Globe, Bookmark, Download, ExternalLink,
   Play, Volume2, Image, Video, Sparkles, Crown, Target, Network, Scan,
-  Bell, Plus
+  Bell, Plus, ThumbsUp, Repeat, Send, Link, Copy, Flag
 } from "lucide-react";
 import { 
   SiInstagram, SiTiktok, SiX, SiYoutube, SiFacebook, 
@@ -87,6 +87,7 @@ export default function CelebritySocialAnalysis() {
   const [searchQuery, setSearchQuery] = useState("");
   const [selectedPost, setSelectedPost] = useState<SocialPost | null>(null);
   const [shoppingModalPost, setShoppingModalPost] = useState<SocialPost | null>(null);
+  const [viewPostModal, setViewPostModal] = useState<SocialPost | null>(null);
   const [analysisMode, setAnalysisMode] = useState<"grid" | "detailed">("grid");
   const [isScanning, setIsScanning] = useState(false);
   const [showScanModal, setShowScanModal] = useState(false);
@@ -588,7 +589,10 @@ export default function CelebritySocialAnalysis() {
                         Analyze Full Outfit
                       </Button>
                       <div className="flex items-center space-x-2">
-                        <Button className="flex-1 bg-gray-100 text-gray-700">
+                        <Button 
+                          className="flex-1 bg-gray-100 text-gray-700"
+                          onClick={() => setViewPostModal(post)}
+                        >
                           <ExternalLink className="w-3 h-3 mr-1" />
                           View Post
                         </Button>
@@ -1427,6 +1431,675 @@ export default function CelebritySocialAnalysis() {
                   </div>
                 </div>
               )}
+            </div>
+          </div>
+        </div>
+      )}
+
+      {/* Comprehensive View Post Modal */}
+      {viewPostModal && (
+        <div className="fixed inset-0 bg-black/50 z-50 flex items-center justify-center p-4">
+          <div className="bg-white rounded-lg max-w-7xl w-full max-h-[95vh] overflow-hidden border-2 border-black">
+            <div className="p-6 border-b-2 border-black">
+              <div className="flex items-center justify-between">
+                <div className="flex items-center space-x-4">
+                  <div className="bg-black text-white p-3 rounded-lg">
+                    <ExternalLink className="w-6 h-6" />
+                  </div>
+                  <div>
+                    <h3 className="text-2xl font-bold text-black">{viewPostModal.celebrityName}'s Post</h3>
+                    <p className="text-gray-600">Complete social media post analysis with engagement insights and interactions</p>
+                  </div>
+                </div>
+                <button 
+                  onClick={() => setViewPostModal(null)}
+                  className="text-gray-500 text-2xl p-2 border-2 border-black rounded"
+                >
+                  ×
+                </button>
+              </div>
+            </div>
+            
+            <div className="flex-1 overflow-y-auto">
+              <Tabs defaultValue="post" className="w-full">
+                <TabsList className="grid w-full grid-cols-6 bg-white border-b-2 border-black">
+                  <TabsTrigger value="post" className="text-black data-[state=active]:bg-black data-[state=active]:text-white">
+                    Original Post
+                  </TabsTrigger>
+                  <TabsTrigger value="engagement" className="text-black data-[state=active]:bg-black data-[state=active]:text-white">
+                    Engagement
+                  </TabsTrigger>
+                  <TabsTrigger value="comments" className="text-black data-[state=active]:bg-black data-[state=active]:text-white">
+                    Comments
+                  </TabsTrigger>
+                  <TabsTrigger value="analytics" className="text-black data-[state=active]:bg-black data-[state=active]:text-white">
+                    Analytics
+                  </TabsTrigger>
+                  <TabsTrigger value="share" className="text-black data-[state=active]:bg-black data-[state=active]:text-white">
+                    Share Options
+                  </TabsTrigger>
+                  <TabsTrigger value="history" className="text-black data-[state=active]:bg-black data-[state=active]:text-white">
+                    Post History
+                  </TabsTrigger>
+                </TabsList>
+
+                {/* Original Post Tab */}
+                <TabsContent value="post" className="p-6 space-y-6">
+                  <div className="grid grid-cols-2 gap-8">
+                    {/* Post Image */}
+                    <div className="space-y-4">
+                      <div className="relative">
+                        <img 
+                          src={viewPostModal.imageUrl}
+                          alt={`${viewPostModal.celebrityName} social media post`}
+                          className="w-full rounded-lg border-2 border-black object-cover"
+                        />
+                        <div className="absolute top-3 left-3">
+                          <Badge className="bg-blue-600 text-white">{viewPostModal.platform}</Badge>
+                        </div>
+                        <div className="absolute top-3 right-3">
+                          <Badge className="bg-green-600 text-white">Verified</Badge>
+                        </div>
+                        <div className="absolute bottom-3 right-3">
+                          <div className="bg-black/70 text-white px-2 py-1 rounded text-sm">
+                            {new Date(viewPostModal.timestamp).toLocaleDateString()}
+                          </div>
+                        </div>
+                      </div>
+
+                      <Card className="border-2 border-black">
+                        <CardHeader>
+                          <CardTitle className="text-black">Post Details</CardTitle>
+                        </CardHeader>
+                        <CardContent className="space-y-3">
+                          <div className="flex justify-between">
+                            <span className="text-gray-600">Platform:</span>
+                            <span className="text-black font-medium capitalize">{viewPostModal.platform}</span>
+                          </div>
+                          <div className="flex justify-between">
+                            <span className="text-gray-600">Posted:</span>
+                            <span className="text-black font-medium">{new Date(viewPostModal.timestamp).toLocaleString()}</span>
+                          </div>
+                          <div className="flex justify-between">
+                            <span className="text-gray-600">Content Type:</span>
+                            <span className="text-black font-medium">Fashion Photo</span>
+                          </div>
+                          <div className="flex justify-between">
+                            <span className="text-gray-600">Location:</span>
+                            <span className="text-black font-medium">Red Carpet Event</span>
+                          </div>
+                        </CardContent>
+                      </Card>
+                    </div>
+
+                    {/* Post Content & Interactions */}
+                    <div className="space-y-6">
+                      <Card className="border-2 border-black">
+                        <CardHeader>
+                          <CardTitle className="text-black">Post Caption</CardTitle>
+                        </CardHeader>
+                        <CardContent className="space-y-4">
+                          <p className="text-gray-700 leading-relaxed">
+                            {viewPostModal.caption}
+                          </p>
+                          
+                          <div className="flex flex-wrap gap-2">
+                            {['#fashion', '#redcarpet', '#style', '#glamour', '#designer'].map((tag) => (
+                              <Badge key={tag} className="bg-gray-100 text-gray-800">{tag}</Badge>
+                            ))}
+                          </div>
+
+                          <div className="pt-4 border-t border-gray-200">
+                            <div className="grid grid-cols-4 gap-4 text-center">
+                              <div>
+                                <div className="text-2xl font-bold text-red-600">{viewPostModal.engagement.likes.toLocaleString()}</div>
+                                <div className="text-sm text-gray-600">Likes</div>
+                              </div>
+                              <div>
+                                <div className="text-2xl font-bold text-blue-600">{viewPostModal.engagement.comments.toLocaleString()}</div>
+                                <div className="text-sm text-gray-600">Comments</div>
+                              </div>
+                              <div>
+                                <div className="text-2xl font-bold text-green-600">{viewPostModal.engagement.shares.toLocaleString()}</div>
+                                <div className="text-sm text-gray-600">Shares</div>
+                              </div>
+                              <div>
+                                <div className="text-2xl font-bold text-purple-600">{viewPostModal.engagement.views?.toLocaleString() || 'N/A'}</div>
+                                <div className="text-sm text-gray-600">Views</div>
+                              </div>
+                            </div>
+                          </div>
+                        </CardContent>
+                      </Card>
+
+                      <Card className="border-2 border-black">
+                        <CardHeader>
+                          <CardTitle className="text-black">Quick Actions</CardTitle>
+                        </CardHeader>
+                        <CardContent className="space-y-3">
+                          <div className="grid grid-cols-2 gap-3">
+                            <Button className="bg-red-600 text-white">
+                              <Heart className="w-4 h-4 mr-2" />
+                              Like Post
+                            </Button>
+                            <Button variant="outline" className="border-black text-black">
+                              <MessageCircle className="w-4 h-4 mr-2" />
+                              Comment
+                            </Button>
+                            <Button variant="outline" className="border-black text-black">
+                              <Share2 className="w-4 h-4 mr-2" />
+                              Share
+                            </Button>
+                            <Button variant="outline" className="border-black text-black">
+                              <Bookmark className="w-4 h-4 mr-2" />
+                              Save
+                            </Button>
+                          </div>
+                          
+                          <div className="pt-3 border-t border-gray-200">
+                            <Button className="w-full bg-black text-white">
+                              <ExternalLink className="w-4 h-4 mr-2" />
+                              View on {viewPostModal.platform}
+                            </Button>
+                          </div>
+                        </CardContent>
+                      </Card>
+                    </div>
+                  </div>
+                </TabsContent>
+
+                {/* Engagement Tab */}
+                <TabsContent value="engagement" className="p-6 space-y-6">
+                  <div className="grid grid-cols-3 gap-6">
+                    <Card className="border-2 border-black">
+                      <CardHeader>
+                        <CardTitle className="text-black">Engagement Breakdown</CardTitle>
+                      </CardHeader>
+                      <CardContent className="space-y-4">
+                        <div className="space-y-3">
+                          <div className="flex justify-between items-center">
+                            <span className="text-gray-600">Total Interactions:</span>
+                            <span className="text-2xl font-bold text-black">
+                              {(viewPostModal.engagement.likes + viewPostModal.engagement.comments + viewPostModal.engagement.shares).toLocaleString()}
+                            </span>
+                          </div>
+                          <div className="space-y-2">
+                            <div className="flex justify-between">
+                              <span className="text-gray-600">Likes Rate:</span>
+                              <span className="text-black font-medium">
+                                {((viewPostModal.engagement.likes / (viewPostModal.engagement.views || 1000000)) * 100).toFixed(2)}%
+                              </span>
+                            </div>
+                            <div className="flex justify-between">
+                              <span className="text-gray-600">Comment Rate:</span>
+                              <span className="text-black font-medium">
+                                {((viewPostModal.engagement.comments / (viewPostModal.engagement.views || 1000000)) * 100).toFixed(2)}%
+                              </span>
+                            </div>
+                            <div className="flex justify-between">
+                              <span className="text-gray-600">Share Rate:</span>
+                              <span className="text-black font-medium">
+                                {((viewPostModal.engagement.shares / (viewPostModal.engagement.views || 1000000)) * 100).toFixed(2)}%
+                              </span>
+                            </div>
+                          </div>
+                        </div>
+                      </CardContent>
+                    </Card>
+
+                    <Card className="border-2 border-black">
+                      <CardHeader>
+                        <CardTitle className="text-black">Audience Demographics</CardTitle>
+                      </CardHeader>
+                      <CardContent className="space-y-4">
+                        <div className="space-y-3">
+                          <div>
+                            <h5 className="font-medium text-black mb-2">Age Groups</h5>
+                            <div className="space-y-1">
+                              <div className="flex justify-between text-sm">
+                                <span className="text-gray-600">18-24:</span>
+                                <span className="text-black">32%</span>
+                              </div>
+                              <div className="flex justify-between text-sm">
+                                <span className="text-gray-600">25-34:</span>
+                                <span className="text-black">28%</span>
+                              </div>
+                              <div className="flex justify-between text-sm">
+                                <span className="text-gray-600">35-44:</span>
+                                <span className="text-black">22%</span>
+                              </div>
+                              <div className="flex justify-between text-sm">
+                                <span className="text-gray-600">45+:</span>
+                                <span className="text-black">18%</span>
+                              </div>
+                            </div>
+                          </div>
+                          <div>
+                            <h5 className="font-medium text-black mb-2">Gender Split</h5>
+                            <div className="space-y-1">
+                              <div className="flex justify-between text-sm">
+                                <span className="text-gray-600">Female:</span>
+                                <span className="text-black">73%</span>
+                              </div>
+                              <div className="flex justify-between text-sm">
+                                <span className="text-gray-600">Male:</span>
+                                <span className="text-black">24%</span>
+                              </div>
+                              <div className="flex justify-between text-sm">
+                                <span className="text-gray-600">Other:</span>
+                                <span className="text-black">3%</span>
+                              </div>
+                            </div>
+                          </div>
+                        </div>
+                      </CardContent>
+                    </Card>
+
+                    <Card className="border-2 border-black">
+                      <CardHeader>
+                        <CardTitle className="text-black">Engagement Timeline</CardTitle>
+                      </CardHeader>
+                      <CardContent className="space-y-4">
+                        <div className="space-y-3">
+                          {[
+                            { time: '1 hour', likes: '234K', comments: '5.2K' },
+                            { time: '6 hours', likes: '456K', comments: '12.8K' },
+                            { time: '12 hours', likes: '678K', comments: '18.9K' },
+                            { time: '24 hours', likes: '892K', comments: '23.4K' },
+                            { time: 'Current', likes: viewPostModal.engagement.likes.toLocaleString(), comments: viewPostModal.engagement.comments.toLocaleString() }
+                          ].map((entry, index) => (
+                            <div key={index} className="p-2 border border-gray-200 rounded">
+                              <div className="flex justify-between items-center">
+                                <span className="text-sm font-medium text-black">{entry.time}</span>
+                                <div className="text-xs text-gray-600">
+                                  {entry.likes} likes • {entry.comments} comments
+                                </div>
+                              </div>
+                            </div>
+                          ))}
+                        </div>
+                      </CardContent>
+                    </Card>
+                  </div>
+                </TabsContent>
+
+                {/* Comments Tab */}
+                <TabsContent value="comments" className="p-6 space-y-6">
+                  <div className="grid grid-cols-2 gap-6">
+                    <Card className="border-2 border-black">
+                      <CardHeader>
+                        <CardTitle className="text-black">Top Comments</CardTitle>
+                      </CardHeader>
+                      <CardContent className="space-y-4">
+                        <div className="space-y-4">
+                          {[
+                            { user: '@fashionista_23', comment: 'Absolutely stunning! Where is this dress from?', likes: 1234, time: '2h ago' },
+                            { user: '@style_maven', comment: 'This look is everything! 🔥', likes: 892, time: '4h ago' },
+                            { user: '@celeb_watcher', comment: 'Best dressed at the event!', likes: 756, time: '6h ago' },
+                            { user: '@fashion_daily', comment: 'Need this entire outfit in my closet ASAP', likes: 643, time: '8h ago' },
+                            { user: '@glam_goddess', comment: 'The styling is perfection 👌', likes: 521, time: '12h ago' }
+                          ].map((comment, index) => (
+                            <div key={index} className="p-3 border border-gray-200 rounded">
+                              <div className="flex items-start space-x-3">
+                                <div className="w-8 h-8 bg-gray-300 rounded-full"></div>
+                                <div className="flex-1">
+                                  <div className="flex items-center space-x-2 mb-1">
+                                    <span className="font-medium text-black text-sm">{comment.user}</span>
+                                    <span className="text-xs text-gray-500">{comment.time}</span>
+                                  </div>
+                                  <p className="text-sm text-gray-700 mb-2">{comment.comment}</p>
+                                  <div className="flex items-center space-x-4 text-xs text-gray-500">
+                                    <span className="flex items-center">
+                                      <Heart className="w-3 h-3 mr-1" />
+                                      {comment.likes.toLocaleString()}
+                                    </span>
+                                    <button className="text-blue-600">Reply</button>
+                                  </div>
+                                </div>
+                              </div>
+                            </div>
+                          ))}
+                        </div>
+                      </CardContent>
+                    </Card>
+
+                    <Card className="border-2 border-black">
+                      <CardHeader>
+                        <CardTitle className="text-black">Comment Insights</CardTitle>
+                      </CardHeader>
+                      <CardContent className="space-y-4">
+                        <div className="space-y-4">
+                          <div className="p-3 bg-blue-50 border border-blue-200 rounded">
+                            <h5 className="font-medium text-blue-800 mb-2">Most Mentioned</h5>
+                            <div className="space-y-1">
+                              <div className="flex justify-between text-sm">
+                                <span className="text-blue-700">"stunning":</span>
+                                <span className="text-blue-800">342 mentions</span>
+                              </div>
+                              <div className="flex justify-between text-sm">
+                                <span className="text-blue-700">"gorgeous":</span>
+                                <span className="text-blue-800">289 mentions</span>
+                              </div>
+                              <div className="flex justify-between text-sm">
+                                <span className="text-blue-700">"dress":</span>
+                                <span className="text-blue-800">234 mentions</span>
+                              </div>
+                            </div>
+                          </div>
+
+                          <div className="p-3 bg-green-50 border border-green-200 rounded">
+                            <h5 className="font-medium text-green-800 mb-2">Sentiment Analysis</h5>
+                            <div className="space-y-1">
+                              <div className="flex justify-between text-sm">
+                                <span className="text-green-700">Positive:</span>
+                                <span className="text-green-800">94.2%</span>
+                              </div>
+                              <div className="flex justify-between text-sm">
+                                <span className="text-green-700">Neutral:</span>
+                                <span className="text-green-800">4.8%</span>
+                              </div>
+                              <div className="flex justify-between text-sm">
+                                <span className="text-green-700">Negative:</span>
+                                <span className="text-green-800">1.0%</span>
+                              </div>
+                            </div>
+                          </div>
+
+                          <div className="p-3 bg-purple-50 border border-purple-200 rounded">
+                            <h5 className="font-medium text-purple-800 mb-2">Comment Categories</h5>
+                            <div className="space-y-1">
+                              <div className="flex justify-between text-sm">
+                                <span className="text-purple-700">Outfit Praise:</span>
+                                <span className="text-purple-800">67%</span>
+                              </div>
+                              <div className="flex justify-between text-sm">
+                                <span className="text-purple-700">Shopping Inquiries:</span>
+                                <span className="text-purple-800">18%</span>
+                              </div>
+                              <div className="flex justify-between text-sm">
+                                <span className="text-purple-700">General Support:</span>
+                                <span className="text-purple-800">15%</span>
+                              </div>
+                            </div>
+                          </div>
+                        </div>
+                      </CardContent>
+                    </Card>
+                  </div>
+                </TabsContent>
+
+                {/* Analytics Tab */}
+                <TabsContent value="analytics" className="p-6 space-y-6">
+                  <div className="grid grid-cols-3 gap-6">
+                    <Card className="border-2 border-black">
+                      <CardHeader>
+                        <CardTitle className="text-black">Performance Metrics</CardTitle>
+                      </CardHeader>
+                      <CardContent className="space-y-4">
+                        <div className="text-center">
+                          <div className="text-3xl font-bold text-green-600">8.7/10</div>
+                          <div className="text-sm text-gray-600">Overall Score</div>
+                        </div>
+                        <div className="space-y-3">
+                          {[
+                            { metric: 'Engagement Rate', score: 94, color: 'green' },
+                            { metric: 'Reach Quality', score: 87, color: 'blue' },
+                            { metric: 'Content Relevance', score: 91, color: 'purple' },
+                            { metric: 'Viral Potential', score: 76, color: 'orange' }
+                          ].map((item) => (
+                            <div key={item.metric} className="space-y-1">
+                              <div className="flex justify-between text-sm">
+                                <span className="text-gray-600">{item.metric}:</span>
+                                <span className="text-black font-medium">{item.score}%</span>
+                              </div>
+                              <div className="w-full bg-gray-200 rounded-full h-2">
+                                <div 
+                                  className={`h-2 rounded-full bg-${item.color}-500`}
+                                  style={{ width: `${item.score}%` }}
+                                ></div>
+                              </div>
+                            </div>
+                          ))}
+                        </div>
+                      </CardContent>
+                    </Card>
+
+                    <Card className="border-2 border-black">
+                      <CardHeader>
+                        <CardTitle className="text-black">Reach & Impressions</CardTitle>
+                      </CardHeader>
+                      <CardContent className="space-y-4">
+                        <div className="space-y-3">
+                          <div className="text-center p-3 border border-gray-200 rounded">
+                            <div className="text-2xl font-bold text-blue-600">2.4M</div>
+                            <div className="text-sm text-gray-600">Total Reach</div>
+                          </div>
+                          <div className="text-center p-3 border border-gray-200 rounded">
+                            <div className="text-2xl font-bold text-purple-600">3.8M</div>
+                            <div className="text-sm text-gray-600">Impressions</div>
+                          </div>
+                          <div className="space-y-2">
+                            <div className="flex justify-between text-sm">
+                              <span className="text-gray-600">Organic Reach:</span>
+                              <span className="text-black">1.9M (79%)</span>
+                            </div>
+                            <div className="flex justify-between text-sm">
+                              <span className="text-gray-600">Viral Reach:</span>
+                              <span className="text-black">0.5M (21%)</span>
+                            </div>
+                          </div>
+                        </div>
+                      </CardContent>
+                    </Card>
+
+                    <Card className="border-2 border-black">
+                      <CardHeader>
+                        <CardTitle className="text-black">Comparison Data</CardTitle>
+                      </CardHeader>
+                      <CardContent className="space-y-4">
+                        <div className="space-y-3">
+                          <div className="p-3 bg-green-50 border border-green-200 rounded">
+                            <h5 className="font-medium text-green-800 mb-1">vs. Account Average</h5>
+                            <div className="text-sm text-green-700">
+                              <div>Likes: +23% higher</div>
+                              <div>Comments: +45% higher</div>
+                              <div>Shares: +67% higher</div>
+                            </div>
+                          </div>
+                          <div className="p-3 bg-blue-50 border border-blue-200 rounded">
+                            <h5 className="font-medium text-blue-800 mb-1">vs. Similar Posts</h5>
+                            <div className="text-sm text-blue-700">
+                              <div>Engagement: Top 5%</div>
+                              <div>Reach: Top 10%</div>
+                              <div>Comments: Top 3%</div>
+                            </div>
+                          </div>
+                        </div>
+                      </CardContent>
+                    </Card>
+                  </div>
+                </TabsContent>
+
+                {/* Share Options Tab */}
+                <TabsContent value="share" className="p-6 space-y-6">
+                  <div className="grid grid-cols-2 gap-6">
+                    <Card className="border-2 border-black">
+                      <CardHeader>
+                        <CardTitle className="text-black">Share This Post</CardTitle>
+                      </CardHeader>
+                      <CardContent className="space-y-4">
+                        <div className="grid grid-cols-2 gap-3">
+                          <Button variant="outline" className="border-black text-black">
+                            <SiInstagram className="w-4 h-4 mr-2" />
+                            Instagram
+                          </Button>
+                          <Button variant="outline" className="border-black text-black">
+                            <SiTiktok className="w-4 h-4 mr-2" />
+                            TikTok
+                          </Button>
+                          <Button variant="outline" className="border-black text-black">
+                            <SiX className="w-4 h-4 mr-2" />
+                            Twitter
+                          </Button>
+                          <Button variant="outline" className="border-black text-black">
+                            <SiFacebook className="w-4 h-4 mr-2" />
+                            Facebook
+                          </Button>
+                        </div>
+                        
+                        <div className="pt-4 border-t border-gray-200">
+                          <div className="space-y-3">
+                            <div className="flex items-center space-x-2">
+                              <input 
+                                type="text" 
+                                value={`https://fashionsense.com/post/${viewPostModal.id}`}
+                                readOnly
+                                className="flex-1 p-2 border border-gray-300 rounded text-sm"
+                              />
+                              <Button size="sm" variant="outline" className="border-black text-black">
+                                <Copy className="w-4 h-4" />
+                              </Button>
+                            </div>
+                            <Button className="w-full bg-black text-white">
+                              <Link className="w-4 h-4 mr-2" />
+                              Copy Link
+                            </Button>
+                          </div>
+                        </div>
+                      </CardContent>
+                    </Card>
+
+                    <Card className="border-2 border-black">
+                      <CardHeader>
+                        <CardTitle className="text-black">Embed Options</CardTitle>
+                      </CardHeader>
+                      <CardContent className="space-y-4">
+                        <div className="space-y-3">
+                          <div>
+                            <label className="block text-sm font-medium text-black mb-2">Embed Code</label>
+                            <textarea 
+                              value={`<iframe src="https://fashionsense.com/embed/post/${viewPostModal.id}" width="400" height="600"></iframe>`}
+                              readOnly
+                              className="w-full p-2 border border-gray-300 rounded text-xs h-20 resize-none"
+                            />
+                          </div>
+                          
+                          <div className="grid grid-cols-2 gap-3">
+                            <Button size="sm" variant="outline" className="border-black text-black">
+                              Preview
+                            </Button>
+                            <Button size="sm" variant="outline" className="border-black text-black">
+                              <Copy className="w-4 h-4 mr-1" />
+                              Copy Code
+                            </Button>
+                          </div>
+                        </div>
+                        
+                        <div className="pt-3 border-t border-gray-200">
+                          <h5 className="font-medium text-black mb-2">Embed Settings</h5>
+                          <div className="space-y-2">
+                            <label className="flex items-center space-x-2 text-sm">
+                              <input type="checkbox" defaultChecked className="rounded" />
+                              <span className="text-gray-700">Show engagement metrics</span>
+                            </label>
+                            <label className="flex items-center space-x-2 text-sm">
+                              <input type="checkbox" defaultChecked className="rounded" />
+                              <span className="text-gray-700">Show caption</span>
+                            </label>
+                            <label className="flex items-center space-x-2 text-sm">
+                              <input type="checkbox" className="rounded" />
+                              <span className="text-gray-700">Auto-play media</span>
+                            </label>
+                          </div>
+                        </div>
+                      </CardContent>
+                    </Card>
+                  </div>
+                </TabsContent>
+
+                {/* Post History Tab */}
+                <TabsContent value="history" className="p-6 space-y-6">
+                  <div className="space-y-6">
+                    <Card className="border-2 border-black">
+                      <CardHeader>
+                        <CardTitle className="text-black">Edit History</CardTitle>
+                      </CardHeader>
+                      <CardContent className="space-y-4">
+                        <div className="space-y-3">
+                          {[
+                            { action: 'Post created', time: new Date(viewPostModal.timestamp), details: 'Original post published' },
+                            { action: 'Caption updated', time: new Date(viewPostModal.timestamp.getTime() + 15 * 60000), details: 'Added hashtags and location' },
+                            { action: 'Comments disabled', time: new Date(viewPostModal.timestamp.getTime() + 2 * 60 * 60000), details: 'Temporarily disabled due to high volume' },
+                            { action: 'Comments re-enabled', time: new Date(viewPostModal.timestamp.getTime() + 4 * 60 * 60000), details: 'Re-enabled with moderation' }
+                          ].map((event, index) => (
+                            <div key={index} className="flex items-start space-x-3 p-3 border border-gray-200 rounded">
+                              <div className="w-3 h-3 bg-blue-600 rounded-full mt-1"></div>
+                              <div className="flex-1">
+                                <div className="flex justify-between items-start">
+                                  <h5 className="font-medium text-black">{event.action}</h5>
+                                  <span className="text-sm text-gray-500">{event.time.toLocaleString()}</span>
+                                </div>
+                                <p className="text-sm text-gray-600 mt-1">{event.details}</p>
+                              </div>
+                            </div>
+                          ))}
+                        </div>
+                      </CardContent>
+                    </Card>
+
+                    <div className="grid grid-cols-2 gap-6">
+                      <Card className="border-2 border-black">
+                        <CardHeader>
+                          <CardTitle className="text-black">Related Posts</CardTitle>
+                        </CardHeader>
+                        <CardContent className="space-y-3">
+                          {[
+                            { title: 'Behind the scenes prep', time: '2 days ago', engagement: '456K likes' },
+                            { title: 'Outfit details reveal', time: '1 day ago', engagement: '234K likes' },
+                            { title: 'Thank you message', time: '12 hours ago', engagement: '189K likes' }
+                          ].map((related, index) => (
+                            <div key={index} className="flex items-center space-x-3 p-2 border border-gray-200 rounded">
+                              <div className="w-12 h-12 bg-gray-200 rounded"></div>
+                              <div className="flex-1">
+                                <h6 className="font-medium text-black text-sm">{related.title}</h6>
+                                <p className="text-xs text-gray-600">{related.time} • {related.engagement}</p>
+                              </div>
+                            </div>
+                          ))}
+                        </CardContent>
+                      </Card>
+
+                      <Card className="border-2 border-black">
+                        <CardHeader>
+                          <CardTitle className="text-black">Report & Moderation</CardTitle>
+                        </CardHeader>
+                        <CardContent className="space-y-3">
+                          <div className="space-y-2">
+                            <Button size="sm" variant="outline" className="w-full border-gray-300 text-gray-600">
+                              <Flag className="w-4 h-4 mr-2" />
+                              Report Post
+                            </Button>
+                            <Button size="sm" variant="outline" className="w-full border-gray-300 text-gray-600">
+                              <Eye className="w-4 h-4 mr-2" />
+                              Hide from Feed
+                            </Button>
+                            <Button size="sm" variant="outline" className="w-full border-gray-300 text-gray-600">
+                              <Users className="w-4 h-4 mr-2" />
+                              Block User
+                            </Button>
+                          </div>
+                          
+                          <div className="pt-3 border-t border-gray-200">
+                            <p className="text-xs text-gray-500">
+                              These actions help improve your feed experience and support community guidelines.
+                            </p>
+                          </div>
+                        </CardContent>
+                      </Card>
+                    </div>
+                  </div>
+                </TabsContent>
+              </Tabs>
             </div>
           </div>
         </div>
