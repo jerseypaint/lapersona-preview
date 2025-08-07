@@ -18,7 +18,7 @@ import {
   Tablet, Monitor, Ruler, Brain, Save, Scissors, RotateCw, Palette,
   MessageCircle, Percent, Gift, Coins, TrendingDown, History, 
   CheckSquare, Layers, Calculator, GraduationCap, Building2, 
-  UserCheck, FileCheck
+  UserCheck, FileCheck, Ticket
 } from "lucide-react";
 import { 
   SiInstagram, SiTiktok, SiX, SiYoutube, SiFacebook, 
@@ -119,6 +119,7 @@ export default function CelebritySocialAnalysis() {
   const [promoCodeModal, setPromoCodeModal] = useState<SocialPost | null>(null);
   const [qualifyingItemsModal, setQualifyingItemsModal] = useState<SocialPost | null>(null);
   const [studentVerificationModal, setStudentVerificationModal] = useState<SocialPost | null>(null);
+  const [promoApplyModal, setPromoApplyModal] = useState<SocialPost | null>(null);
   const [analysisMode, setAnalysisMode] = useState<"grid" | "detailed">("grid");
   const [isScanning, setIsScanning] = useState(false);
   const [showScanModal, setShowScanModal] = useState(false);
@@ -5609,7 +5610,10 @@ export default function CelebritySocialAnalysis() {
                               placeholder="Enter promo code"
                               className="flex-1 p-3 border border-gray-300 rounded text-black"
                             />
-                            <Button className="bg-black text-white">
+                            <Button 
+                              className="bg-black text-white"
+                              onClick={() => setPromoApplyModal(cartModalPost)}
+                            >
                               Apply
                             </Button>
                           </div>
@@ -22636,6 +22640,1036 @@ export default FashionSenseEmbed;`}
                             <div className="text-center text-sm text-gray-600">
                               <p>Average response time: <span className="font-medium text-black">2 minutes</span></p>
                               <p>Student satisfaction rate: <span className="font-medium text-green-600">98.5%</span></p>
+                            </div>
+                          </div>
+                        </div>
+                      </CardContent>
+                    </Card>
+                  </div>
+                </TabsContent>
+              </Tabs>
+            </div>
+          </div>
+        </div>
+      )}
+
+      {/* Promo Code Application Modal */}
+      {promoApplyModal && (
+        <div className="fixed inset-0 bg-black bg-opacity-50 flex items-center justify-center z-50 p-4">
+          <div className="bg-white rounded-lg shadow-xl max-w-7xl w-full max-h-[90vh] overflow-hidden">
+            <div className="flex items-center justify-between p-6 border-b border-gray-200">
+              <div className="flex items-center space-x-4">
+                <Ticket className="w-6 h-6 text-purple-500" />
+                <div>
+                  <h2 className="text-2xl font-bold text-black">Promo Code Application Center</h2>
+                  <p className="text-gray-600">Apply codes and unlock exclusive savings</p>
+                </div>
+              </div>
+              <Button 
+                variant="outline" 
+                size="sm" 
+                onClick={() => setPromoApplyModal(null)}
+                className="border-black text-black"
+              >
+                ✕
+              </Button>
+            </div>
+            
+            <div className="h-[75vh] overflow-y-auto">
+              <Tabs defaultValue="code-application" className="w-full">
+                <TabsList className="grid w-full grid-cols-6 bg-gray-100 p-1 m-4">
+                  <TabsTrigger value="code-application" className="text-black data-[state=active]:bg-white data-[state=active]:text-black">
+                    Code Application
+                  </TabsTrigger>
+                  <TabsTrigger value="available-codes" className="text-black data-[state=active]:bg-white data-[state=active]:text-black">
+                    Available Codes
+                  </TabsTrigger>
+                  <TabsTrigger value="discount-calculator" className="text-black data-[state=active]:bg-white data-[state=active]:text-black">
+                    Discount Calculator
+                  </TabsTrigger>
+                  <TabsTrigger value="code-history" className="text-black data-[state=active]:bg-white data-[state=active]:text-black">
+                    Code History
+                  </TabsTrigger>
+                  <TabsTrigger value="smart-suggestions" className="text-black data-[state=active]:bg-white data-[state=active]:text-black">
+                    Smart Suggestions
+                  </TabsTrigger>
+                  <TabsTrigger value="code-sharing" className="text-black data-[state=active]:bg-white data-[state=active]:text-black">
+                    Code Sharing
+                  </TabsTrigger>
+                </TabsList>
+
+                {/* Code Application Tab */}
+                <TabsContent value="code-application" className="p-6 space-y-6">
+                  <div className="grid grid-cols-2 gap-6">
+                    <Card className="border-2 border-black">
+                      <CardHeader>
+                        <CardTitle className="text-black flex items-center">
+                          <Code className="w-5 h-5 mr-2" />
+                          Enter Promo Code
+                        </CardTitle>
+                      </CardHeader>
+                      <CardContent className="space-y-4">
+                        <div className="space-y-4">
+                          <div className="p-4 bg-purple-50 border border-purple-200 rounded-lg">
+                            <h5 className="font-medium text-purple-800 mb-3">Apply Your Code</h5>
+                            <div className="space-y-3">
+                              <input 
+                                type="text" 
+                                placeholder="Enter promo code (e.g., WELCOME15)"
+                                className="w-full p-3 border border-gray-300 rounded text-black text-lg font-mono"
+                              />
+                              <Button className="w-full bg-purple-600 text-white text-lg py-3">
+                                <CheckCircle className="w-5 h-5 mr-2" />
+                                Apply Code
+                              </Button>
+                            </div>
+                          </div>
+
+                          <div className="space-y-3">
+                            <h5 className="font-medium text-black">Quick Apply Codes</h5>
+                            <div className="grid grid-cols-2 gap-3">
+                              {[
+                                { code: 'WELCOME15', discount: '15% OFF', type: 'New Customer' },
+                                { code: 'STYLE20', discount: '20% OFF', type: 'Fashion Items' },
+                                { code: 'CELEB25', discount: '25% OFF', type: 'Celebrity Looks' },
+                                { code: 'SPRING30', discount: '30% OFF', type: 'Spring Sale' }
+                              ].map((promo, index) => (
+                                <div key={index} className="p-3 border border-gray-200 rounded hover:bg-gray-50">
+                                  <div className="text-center">
+                                    <p className="font-bold text-black text-lg">{promo.code}</p>
+                                    <p className="text-sm text-purple-600 font-medium">{promo.discount}</p>
+                                    <p className="text-xs text-gray-600">{promo.type}</p>
+                                    <Button size="sm" className="mt-2 bg-purple-100 text-purple-700 text-xs">
+                                      Apply
+                                    </Button>
+                                  </div>
+                                </div>
+                              ))}
+                            </div>
+                          </div>
+                        </div>
+                      </CardContent>
+                    </Card>
+
+                    <Card className="border-2 border-black">
+                      <CardHeader>
+                        <CardTitle className="text-black">Application Status</CardTitle>
+                      </CardHeader>
+                      <CardContent className="space-y-4">
+                        <div className="space-y-4">
+                          <div className="p-4 bg-green-50 border border-green-200 rounded-lg">
+                            <h5 className="font-medium text-green-800 mb-2">Code Validation</h5>
+                            <div className="space-y-3">
+                              <div className="flex items-center justify-between">
+                                <span className="text-green-700">Code Format:</span>
+                                <Badge className="bg-green-100 text-green-800">Valid</Badge>
+                              </div>
+                              <div className="flex items-center justify-between">
+                                <span className="text-green-700">Expiration:</span>
+                                <Badge className="bg-green-100 text-green-800">Active</Badge>
+                              </div>
+                              <div className="flex items-center justify-between">
+                                <span className="text-green-700">Usage Limit:</span>
+                                <Badge className="bg-green-100 text-green-800">Available</Badge>
+                              </div>
+                              <div className="flex items-center justify-between">
+                                <span className="text-green-700">Eligibility:</span>
+                                <Badge className="bg-green-100 text-green-800">Qualified</Badge>
+                              </div>
+                            </div>
+                          </div>
+
+                          <div className="p-3 bg-blue-50 border border-blue-200 rounded">
+                            <h5 className="font-medium text-blue-800 mb-2">Current Order Summary</h5>
+                            <div className="space-y-2 text-sm">
+                              <div className="flex justify-between">
+                                <span className="text-blue-700">Subtotal:</span>
+                                <span className="text-blue-800 font-medium">${promoApplyModal.totalOutfitValue.toLocaleString()}</span>
+                              </div>
+                              <div className="flex justify-between">
+                                <span className="text-blue-700">Promo Code Discount:</span>
+                                <span className="text-green-600 font-medium">-$0</span>
+                              </div>
+                              <div className="flex justify-between border-t border-blue-300 pt-2">
+                                <span className="text-blue-800 font-medium">New Total:</span>
+                                <span className="text-blue-800 font-bold">${promoApplyModal.totalOutfitValue.toLocaleString()}</span>
+                              </div>
+                            </div>
+                          </div>
+
+                          <div className="space-y-2">
+                            <h5 className="font-medium text-black">Code Compatibility</h5>
+                            <div className="space-y-2">
+                              <div className="flex items-center justify-between text-sm">
+                                <span className="text-gray-600">Student Discount</span>
+                                <Badge className="bg-yellow-100 text-yellow-800 text-xs">Cannot Combine</Badge>
+                              </div>
+                              <div className="flex items-center justify-between text-sm">
+                                <span className="text-gray-600">Free Shipping</span>
+                                <Badge className="bg-green-100 text-green-800 text-xs">Compatible</Badge>
+                              </div>
+                              <div className="flex items-center justify-between text-sm">
+                                <span className="text-gray-600">Bundle Discount</span>
+                                <Badge className="bg-green-100 text-green-800 text-xs">Compatible</Badge>
+                              </div>
+                            </div>
+                          </div>
+                        </div>
+                      </CardContent>
+                    </Card>
+                  </div>
+                </TabsContent>
+
+                {/* Available Codes Tab */}
+                <TabsContent value="available-codes" className="p-6 space-y-6">
+                  <div className="grid grid-cols-2 gap-6">
+                    <Card className="border-2 border-black">
+                      <CardHeader>
+                        <CardTitle className="text-black flex items-center">
+                          <Tag className="w-5 h-5 mr-2" />
+                          Active Promotions
+                        </CardTitle>
+                      </CardHeader>
+                      <CardContent className="space-y-4">
+                        <div className="space-y-4">
+                          {[
+                            {
+                              code: 'WELCOME15',
+                              discount: '15% OFF',
+                              description: 'First-time customer discount',
+                              minSpend: '$50',
+                              expires: '3 days',
+                              category: 'New Customer',
+                              color: 'purple'
+                            },
+                            {
+                              code: 'CELEB25',
+                              discount: '25% OFF',
+                              description: 'Celebrity outfit collections',
+                              minSpend: '$200',
+                              expires: '1 week',
+                              category: 'Celebrity Looks',
+                              color: 'pink'
+                            },
+                            {
+                              code: 'BUNDLE20',
+                              discount: '20% OFF',
+                              description: 'Complete look bundles',
+                              minSpend: '$150',
+                              expires: '2 weeks',
+                              category: 'Bundle Deals',
+                              color: 'blue'
+                            },
+                            {
+                              code: 'SPRING30',
+                              discount: '30% OFF',
+                              description: 'Spring collection items',
+                              minSpend: '$100',
+                              expires: '5 days',
+                              category: 'Seasonal',
+                              color: 'green'
+                            }
+                          ].map((promo, index) => (
+                            <div key={index} className={`p-4 bg-${promo.color}-50 border border-${promo.color}-200 rounded-lg`}>
+                              <div className="flex items-center justify-between mb-3">
+                                <div className="flex items-center space-x-3">
+                                  <div className={`w-12 h-12 bg-${promo.color}-100 rounded-lg flex items-center justify-center`}>
+                                    <Percent className={`w-6 h-6 text-${promo.color}-600`} />
+                                  </div>
+                                  <div>
+                                    <h5 className={`font-bold text-${promo.color}-800 text-lg`}>{promo.code}</h5>
+                                    <p className={`text-${promo.color}-600 font-medium`}>{promo.discount}</p>
+                                  </div>
+                                </div>
+                                <Badge className={`bg-${promo.color}-100 text-${promo.color}-800`}>
+                                  {promo.category}
+                                </Badge>
+                              </div>
+                              
+                              <div className="space-y-2 mb-3">
+                                <p className={`text-sm text-${promo.color}-700`}>{promo.description}</p>
+                                <div className="flex items-center justify-between text-xs">
+                                  <span className={`text-${promo.color}-600`}>Min spend: {promo.minSpend}</span>
+                                  <span className={`text-${promo.color}-600`}>Expires: {promo.expires}</span>
+                                </div>
+                              </div>
+                              
+                              <Button size="sm" className={`w-full bg-${promo.color}-600 text-white`}>
+                                <Copy className="w-4 h-4 mr-2" />
+                                Copy Code
+                              </Button>
+                            </div>
+                          ))}
+                        </div>
+                      </CardContent>
+                    </Card>
+
+                    <Card className="border-2 border-black">
+                      <CardHeader>
+                        <CardTitle className="text-black">Exclusive Member Codes</CardTitle>
+                      </CardHeader>
+                      <CardContent className="space-y-4">
+                        <div className="space-y-4">
+                          <div className="p-4 bg-gold-50 border border-yellow-300 rounded-lg">
+                            <div className="flex items-center space-x-2 mb-3">
+                              <Crown className="w-5 h-5 text-yellow-600" />
+                              <h5 className="font-medium text-yellow-800">VIP Member Exclusive</h5>
+                            </div>
+                            <div className="space-y-3">
+                              <div className="text-center p-3 bg-yellow-100 rounded">
+                                <p className="font-bold text-yellow-800 text-xl">VIP40</p>
+                                <p className="text-yellow-700 font-medium">40% OFF Everything</p>
+                                <p className="text-xs text-yellow-600">VIP members only</p>
+                              </div>
+                              <Button size="sm" className="w-full bg-yellow-600 text-white">
+                                <UserCheck className="w-4 h-4 mr-2" />
+                                Verify VIP Status
+                              </Button>
+                            </div>
+                          </div>
+
+                          <div className="space-y-3">
+                            <h5 className="font-medium text-black">Upcoming Codes</h5>
+                            <div className="space-y-2">
+                              {[
+                                { code: 'FLASH50', discount: '50% OFF', launch: 'Tomorrow 12PM' },
+                                { code: 'WEEKEND35', discount: '35% OFF', launch: 'This Saturday' },
+                                { code: 'EASTER40', discount: '40% OFF', launch: 'March 25th' }
+                              ].map((upcoming, index) => (
+                                <div key={index} className="p-3 border border-gray-200 rounded">
+                                  <div className="flex items-center justify-between">
+                                    <div>
+                                      <p className="font-medium text-black">{upcoming.code}</p>
+                                      <p className="text-sm text-purple-600">{upcoming.discount}</p>
+                                    </div>
+                                    <div className="text-right">
+                                      <p className="text-xs text-gray-600">Launches:</p>
+                                      <p className="text-xs font-medium text-black">{upcoming.launch}</p>
+                                    </div>
+                                  </div>
+                                </div>
+                              ))}
+                            </div>
+                          </div>
+
+                          <div className="p-3 bg-blue-50 border border-blue-200 rounded">
+                            <h5 className="font-medium text-blue-800 mb-2">Code Notifications</h5>
+                            <p className="text-sm text-blue-700 mb-3">
+                              Get notified when new codes become available
+                            </p>
+                            <Button size="sm" variant="outline" className="w-full border-blue-500 text-blue-600">
+                              <Bell className="w-4 h-4 mr-2" />
+                              Enable Notifications
+                            </Button>
+                          </div>
+                        </div>
+                      </CardContent>
+                    </Card>
+                  </div>
+                </TabsContent>
+
+                {/* Discount Calculator Tab */}
+                <TabsContent value="discount-calculator" className="p-6 space-y-6">
+                  <div className="grid grid-cols-2 gap-6">
+                    <Card className="border-2 border-black">
+                      <CardHeader>
+                        <CardTitle className="text-black flex items-center">
+                          <Calculator className="w-5 h-5 mr-2" />
+                          Savings Calculator
+                        </CardTitle>
+                      </CardHeader>
+                      <CardContent className="space-y-4">
+                        <div className="space-y-4">
+                          <div className="p-4 bg-green-50 border border-green-200 rounded-lg">
+                            <h5 className="font-medium text-green-800 mb-3">Current Order Analysis</h5>
+                            <div className="space-y-3">
+                              <div className="flex justify-between items-center">
+                                <span className="text-green-700">Original Total:</span>
+                                <span className="text-green-800 font-bold text-lg">${promoApplyModal.totalOutfitValue.toLocaleString()}</span>
+                              </div>
+                              
+                              <div className="space-y-2 pt-2 border-t border-green-300">
+                                <div className="flex justify-between items-center">
+                                  <span className="text-green-700">WELCOME15 (15%):</span>
+                                  <span className="text-red-600 font-medium">-${Math.round(promoApplyModal.totalOutfitValue * 0.15)}</span>
+                                </div>
+                                <div className="flex justify-between items-center">
+                                  <span className="text-green-700">CELEB25 (25%):</span>
+                                  <span className="text-red-600 font-medium">-${Math.round(promoApplyModal.totalOutfitValue * 0.25)}</span>
+                                </div>
+                                <div className="flex justify-between items-center">
+                                  <span className="text-green-700">SPRING30 (30%):</span>
+                                  <span className="text-red-600 font-bold">-${Math.round(promoApplyModal.totalOutfitValue * 0.30)}</span>
+                                </div>
+                              </div>
+
+                              <div className="pt-2 border-t border-green-400">
+                                <div className="flex justify-between items-center">
+                                  <span className="text-green-800 font-medium">Best Deal (SPRING30):</span>
+                                  <span className="text-green-800 font-bold text-xl">
+                                    ${(promoApplyModal.totalOutfitValue * 0.70).toLocaleString()}
+                                  </span>
+                                </div>
+                              </div>
+                            </div>
+                          </div>
+
+                          <div className="space-y-3">
+                            <h5 className="font-medium text-black">Discount Comparison</h5>
+                            <div className="space-y-2">
+                              {[
+                                { percentage: 15, code: 'WELCOME15', savings: Math.round(promoApplyModal.totalOutfitValue * 0.15) },
+                                { percentage: 20, code: 'BUNDLE20', savings: Math.round(promoApplyModal.totalOutfitValue * 0.20) },
+                                { percentage: 25, code: 'CELEB25', savings: Math.round(promoApplyModal.totalOutfitValue * 0.25) },
+                                { percentage: 30, code: 'SPRING30', savings: Math.round(promoApplyModal.totalOutfitValue * 0.30) }
+                              ].map((discount, index) => (
+                                <div key={index} className="flex items-center justify-between p-2 border border-gray-200 rounded">
+                                  <div className="flex items-center space-x-3">
+                                    <div className="w-8 h-8 bg-blue-100 rounded flex items-center justify-center">
+                                      <span className="text-xs font-bold text-blue-600">{discount.percentage}%</span>
+                                    </div>
+                                    <span className="text-black font-medium">{discount.code}</span>
+                                  </div>
+                                  <div className="text-right">
+                                    <span className="text-green-600 font-bold">${discount.savings}</span>
+                                    <p className="text-xs text-gray-600">saved</p>
+                                  </div>
+                                </div>
+                              ))}
+                            </div>
+                          </div>
+                        </div>
+                      </CardContent>
+                    </Card>
+
+                    <Card className="border-2 border-black">
+                      <CardHeader>
+                        <CardTitle className="text-black">Stackable Discounts</CardTitle>
+                      </CardHeader>
+                      <CardContent className="space-y-4">
+                        <div className="space-y-4">
+                          <div className="p-4 bg-purple-50 border border-purple-200 rounded-lg">
+                            <h5 className="font-medium text-purple-800 mb-3">Combination Calculator</h5>
+                            <div className="space-y-3">
+                              <div className="space-y-2">
+                                <label className="text-sm text-purple-700 font-medium">Primary Discount:</label>
+                                <select className="w-full p-2 border border-purple-300 rounded text-black">
+                                  <option>SPRING30 (30% OFF)</option>
+                                  <option>CELEB25 (25% OFF)</option>
+                                  <option>BUNDLE20 (20% OFF)</option>
+                                  <option>WELCOME15 (15% OFF)</option>
+                                </select>
+                              </div>
+                              
+                              <div className="space-y-2">
+                                <label className="text-sm text-purple-700 font-medium">Additional Offers:</label>
+                                <div className="space-y-1">
+                                  <label className="flex items-center space-x-2">
+                                    <input type="checkbox" className="text-purple-600" />
+                                    <span className="text-sm text-purple-700">Free Shipping ($25 value)</span>
+                                  </label>
+                                  <label className="flex items-center space-x-2">
+                                    <input type="checkbox" className="text-purple-600" />
+                                    <span className="text-sm text-purple-700">Student Discount (10% OFF)</span>
+                                  </label>
+                                  <label className="flex items-center space-x-2">
+                                    <input type="checkbox" className="text-purple-600" />
+                                    <span className="text-sm text-purple-700">Loyalty Points (5% cashback)</span>
+                                  </label>
+                                </div>
+                              </div>
+
+                              <div className="pt-3 border-t border-purple-300">
+                                <div className="flex justify-between items-center">
+                                  <span className="text-purple-800 font-medium">Maximum Savings:</span>
+                                  <span className="text-purple-800 font-bold text-lg">
+                                    ${Math.round(promoApplyModal.totalOutfitValue * 0.40)}
+                                  </span>
+                                </div>
+                              </div>
+                            </div>
+                          </div>
+
+                          <div className="p-3 bg-yellow-50 border border-yellow-200 rounded">
+                            <h5 className="font-medium text-yellow-800 mb-2">Smart Recommendations</h5>
+                            <ul className="text-sm text-yellow-700 space-y-1">
+                              <li>• Add $25 more to qualify for free shipping</li>
+                              <li>• Verify student status for additional 10% off</li>
+                              <li>• Bundle with 2 more items for 20% bundle discount</li>
+                              <li>• Join loyalty program for 5% cashback</li>
+                            </ul>
+                          </div>
+
+                          <div className="space-y-3">
+                            <h5 className="font-medium text-black">Seasonal Multipliers</h5>
+                            <div className="space-y-2">
+                              <div className="p-2 border border-gray-200 rounded">
+                                <div className="flex items-center justify-between">
+                                  <span className="text-black">Spring Sale Event:</span>
+                                  <Badge className="bg-green-100 text-green-800">+5% Extra</Badge>
+                                </div>
+                              </div>
+                              <div className="p-2 border border-gray-200 rounded">
+                                <div className="flex items-center justify-between">
+                                  <span className="text-black">Celebrity Collab Launch:</span>
+                                  <Badge className="bg-pink-100 text-pink-800">+10% Extra</Badge>
+                                </div>
+                              </div>
+                              <div className="p-2 border border-gray-200 rounded">
+                                <div className="flex items-center justify-between">
+                                  <span className="text-black">Weekend Flash Sale:</span>
+                                  <Badge className="bg-purple-100 text-purple-800">+15% Extra</Badge>
+                                </div>
+                              </div>
+                            </div>
+                          </div>
+                        </div>
+                      </CardContent>
+                    </Card>
+                  </div>
+                </TabsContent>
+
+                {/* Code History Tab */}
+                <TabsContent value="code-history" className="p-6 space-y-6">
+                  <div className="grid grid-cols-2 gap-6">
+                    <Card className="border-2 border-black">
+                      <CardHeader>
+                        <CardTitle className="text-black flex items-center">
+                          <History className="w-5 h-5 mr-2" />
+                          Recently Used Codes
+                        </CardTitle>
+                      </CardHeader>
+                      <CardContent className="space-y-4">
+                        <div className="space-y-4">
+                          {[
+                            {
+                              code: 'WELCOME15',
+                              date: '2024-03-15',
+                              savings: 147,
+                              order: '#12345',
+                              status: 'Applied'
+                            },
+                            {
+                              code: 'CELEB25',
+                              date: '2024-03-10',
+                              savings: 285,
+                              order: '#12344',
+                              status: 'Applied'
+                            },
+                            {
+                              code: 'BUNDLE20',
+                              date: '2024-03-05',
+                              savings: 156,
+                              order: '#12343',
+                              status: 'Applied'
+                            },
+                            {
+                              code: 'STUDENT10',
+                              date: '2024-03-01',
+                              savings: 89,
+                              order: '#12342',
+                              status: 'Applied'
+                            }
+                          ].map((usage, index) => (
+                            <div key={index} className="p-3 border border-gray-200 rounded">
+                              <div className="flex items-center justify-between mb-2">
+                                <div className="flex items-center space-x-3">
+                                  <div className="w-10 h-10 bg-green-100 rounded-lg flex items-center justify-center">
+                                    <Ticket className="w-5 h-5 text-green-600" />
+                                  </div>
+                                  <div>
+                                    <p className="font-bold text-black">{usage.code}</p>
+                                    <p className="text-xs text-gray-600">{usage.date}</p>
+                                  </div>
+                                </div>
+                                <Badge className="bg-green-100 text-green-800 text-xs">
+                                  {usage.status}
+                                </Badge>
+                              </div>
+                              
+                              <div className="flex items-center justify-between">
+                                <div>
+                                  <p className="text-sm text-gray-600">Order: {usage.order}</p>
+                                  <p className="text-sm font-medium text-green-600">Saved: ${usage.savings}</p>
+                                </div>
+                                <Button size="sm" variant="outline" className="border-gray-300 text-gray-700 text-xs">
+                                  <RotateCcw className="w-3 h-3 mr-1" />
+                                  Reuse
+                                </Button>
+                              </div>
+                            </div>
+                          ))}
+
+                          <div className="pt-3 border-t border-gray-200">
+                            <div className="text-center">
+                              <p className="text-sm text-gray-600">Total Savings This Year</p>
+                              <p className="text-2xl font-bold text-green-600">$677</p>
+                            </div>
+                          </div>
+                        </div>
+                      </CardContent>
+                    </Card>
+
+                    <Card className="border-2 border-black">
+                      <CardHeader>
+                        <CardTitle className="text-black">Usage Analytics</CardTitle>
+                      </CardHeader>
+                      <CardContent className="space-y-4">
+                        <div className="space-y-4">
+                          <div className="p-4 bg-blue-50 border border-blue-200 rounded-lg">
+                            <h5 className="font-medium text-blue-800 mb-3">Your Discount Profile</h5>
+                            <div className="space-y-3">
+                              <div className="space-y-1">
+                                <div className="flex justify-between items-center">
+                                  <span className="text-blue-700 text-sm">Codes Used:</span>
+                                  <span className="text-blue-800 font-bold">24</span>
+                                </div>
+                                <div className="w-full bg-blue-200 rounded-full h-2">
+                                  <div className="bg-blue-600 h-2 rounded-full" style={{ width: '80%' }}></div>
+                                </div>
+                              </div>
+
+                              <div className="space-y-1">
+                                <div className="flex justify-between items-center">
+                                  <span className="text-blue-700 text-sm">Success Rate:</span>
+                                  <span className="text-blue-800 font-bold">94%</span>
+                                </div>
+                                <div className="w-full bg-blue-200 rounded-full h-2">
+                                  <div className="bg-green-600 h-2 rounded-full" style={{ width: '94%' }}></div>
+                                </div>
+                              </div>
+
+                              <div className="space-y-1">
+                                <div className="flex justify-between items-center">
+                                  <span className="text-blue-700 text-sm">Average Savings:</span>
+                                  <span className="text-blue-800 font-bold">22%</span>
+                                </div>
+                                <div className="w-full bg-blue-200 rounded-full h-2">
+                                  <div className="bg-purple-600 h-2 rounded-full" style={{ width: '22%' }}></div>
+                                </div>
+                              </div>
+                            </div>
+                          </div>
+
+                          <div className="space-y-3">
+                            <h5 className="font-medium text-black">Most Used Categories</h5>
+                            <div className="space-y-2">
+                              {[
+                                { category: 'New Customer', count: 8, percentage: 33 },
+                                { category: 'Seasonal Sales', count: 6, percentage: 25 },
+                                { category: 'Celebrity Looks', count: 5, percentage: 21 },
+                                { category: 'Bundle Deals', count: 3, percentage: 13 },
+                                { category: 'Student Discounts', count: 2, percentage: 8 }
+                              ].map((cat, index) => (
+                                <div key={index} className="flex items-center justify-between p-2 border border-gray-200 rounded">
+                                  <span className="text-black text-sm">{cat.category}</span>
+                                  <div className="flex items-center space-x-2">
+                                    <span className="text-xs text-gray-600">{cat.count} times</span>
+                                    <div className="w-16 bg-gray-200 rounded-full h-1">
+                                      <div className="bg-blue-600 h-1 rounded-full" style={{ width: `${cat.percentage}%` }}></div>
+                                    </div>
+                                  </div>
+                                </div>
+                              ))}
+                            </div>
+                          </div>
+
+                          <div className="p-3 bg-yellow-50 border border-yellow-200 rounded">
+                            <h5 className="font-medium text-yellow-800 mb-2">Savings Milestone</h5>
+                            <p className="text-sm text-yellow-700 mb-2">
+                              You're $23 away from unlocking VIP status!
+                            </p>
+                            <div className="w-full bg-yellow-200 rounded-full h-2">
+                              <div className="bg-yellow-600 h-2 rounded-full" style={{ width: '96%' }}></div>
+                            </div>
+                            <p className="text-xs text-yellow-600 mt-1">$677 / $700 total savings</p>
+                          </div>
+                        </div>
+                      </CardContent>
+                    </Card>
+                  </div>
+                </TabsContent>
+
+                {/* Smart Suggestions Tab */}
+                <TabsContent value="smart-suggestions" className="p-6 space-y-6">
+                  <div className="grid grid-cols-2 gap-6">
+                    <Card className="border-2 border-black">
+                      <CardHeader>
+                        <CardTitle className="text-black flex items-center">
+                          <Brain className="w-5 h-5 mr-2" />
+                          AI Discount Optimizer
+                        </CardTitle>
+                      </CardHeader>
+                      <CardContent className="space-y-4">
+                        <div className="space-y-4">
+                          <div className="p-4 bg-gradient-to-r from-purple-50 to-pink-50 border border-purple-200 rounded-lg">
+                            <h5 className="font-medium text-purple-800 mb-3">Personalized Recommendations</h5>
+                            <div className="space-y-3">
+                              <div className="p-3 bg-white border border-purple-200 rounded">
+                                <div className="flex items-center justify-between mb-2">
+                                  <div className="flex items-center space-x-2">
+                                    <Wand2 className="w-4 h-4 text-purple-600" />
+                                    <span className="font-medium text-purple-800">SPRING30</span>
+                                  </div>
+                                  <Badge className="bg-green-100 text-green-800 text-xs">Best Match</Badge>
+                                </div>
+                                <p className="text-sm text-purple-700">
+                                  Perfect for your current cart. Save $478 instantly!
+                                </p>
+                              </div>
+
+                              <div className="p-3 bg-white border border-purple-200 rounded">
+                                <div className="flex items-center justify-between mb-2">
+                                  <div className="flex items-center space-x-2">
+                                    <Target className="w-4 h-4 text-blue-600" />
+                                    <span className="font-medium text-blue-800">CELEB25</span>
+                                  </div>
+                                  <Badge className="bg-blue-100 text-blue-800 text-xs">Style Match</Badge>
+                                </div>
+                                <p className="text-sm text-blue-700">
+                                  Based on your celebrity fashion preferences
+                                </p>
+                              </div>
+
+                              <div className="p-3 bg-white border border-green-200 rounded">
+                                <div className="flex items-center justify-between mb-2">
+                                  <div className="flex items-center space-x-2">
+                                    <Clock className="w-4 h-4 text-green-600" />
+                                    <span className="font-medium text-green-800">FLASH50</span>
+                                  </div>
+                                  <Badge className="bg-red-100 text-red-800 text-xs">Expires Soon</Badge>
+                                </div>
+                                <p className="text-sm text-green-700">
+                                  Limited time - expires in 2 hours!
+                                </p>
+                              </div>
+                            </div>
+                          </div>
+
+                          <div className="space-y-3">
+                            <h5 className="font-medium text-black">Smart Optimization Tips</h5>
+                            <div className="space-y-2">
+                              {[
+                                {
+                                  icon: <Plus className="w-4 h-4 text-green-600" />,
+                                  tip: 'Add one more item to qualify for BUNDLE20 (20% off)',
+                                  savings: '$156'
+                                },
+                                {
+                                  icon: <UserCheck className="w-4 h-4 text-blue-600" />,
+                                  tip: 'Verify student status for additional 10% discount',
+                                  savings: '$95'
+                                },
+                                {
+                                  icon: <Calendar className="w-4 h-4 text-purple-600" />,
+                                  tip: 'Wait 3 days for WEEKEND35 flash sale',
+                                  savings: '$332'
+                                },
+                                {
+                                  icon: <Share2 className="w-4 h-4 text-pink-600" />,
+                                  tip: 'Refer a friend and both get $25 off',
+                                  savings: '$25'
+                                }
+                              ].map((tip, index) => (
+                                <div key={index} className="flex items-center justify-between p-2 border border-gray-200 rounded">
+                                  <div className="flex items-center space-x-3">
+                                    {tip.icon}
+                                    <span className="text-sm text-black">{tip.tip}</span>
+                                  </div>
+                                  <Badge className="bg-green-100 text-green-800 text-xs">
+                                    Save {tip.savings}
+                                  </Badge>
+                                </div>
+                              ))}
+                            </div>
+                          </div>
+                        </div>
+                      </CardContent>
+                    </Card>
+
+                    <Card className="border-2 border-black">
+                      <CardHeader>
+                        <CardTitle className="text-black">Timing Optimizer</CardTitle>
+                      </CardHeader>
+                      <CardContent className="space-y-4">
+                        <div className="space-y-4">
+                          <div className="p-4 bg-orange-50 border border-orange-200 rounded-lg">
+                            <h5 className="font-medium text-orange-800 mb-3">Best Purchase Timing</h5>
+                            <div className="space-y-3">
+                              <div className="p-3 bg-white border border-orange-200 rounded">
+                                <div className="flex items-center justify-between mb-2">
+                                  <span className="font-medium text-orange-800">Buy Now</span>
+                                  <Badge className="bg-green-100 text-green-800 text-xs">30% Off</Badge>
+                                </div>
+                                <p className="text-sm text-orange-700">
+                                  Current SPRING30 code saves you $478
+                                </p>
+                              </div>
+
+                              <div className="p-3 bg-white border border-orange-200 rounded">
+                                <div className="flex items-center justify-between mb-2">
+                                  <span className="font-medium text-orange-800">Wait 2 Days</span>
+                                  <Badge className="bg-yellow-100 text-yellow-800 text-xs">35% Off</Badge>
+                                </div>
+                                <p className="text-sm text-orange-700">
+                                  Weekend flash sale could save $557
+                                </p>
+                              </div>
+
+                              <div className="p-3 bg-white border border-orange-200 rounded">
+                                <div className="flex items-center justify-between mb-2">
+                                  <span className="font-medium text-orange-800">Wait 1 Week</span>
+                                  <Badge className="bg-red-100 text-red-800 text-xs">40% Off</Badge>
+                                </div>
+                                <p className="text-sm text-orange-700">
+                                  Celebrity collab launch could save $637
+                                </p>
+                              </div>
+                            </div>
+                          </div>
+
+                          <div className="p-3 bg-blue-50 border border-blue-200 rounded">
+                            <h5 className="font-medium text-blue-800 mb-2">Price Prediction</h5>
+                            <p className="text-sm text-blue-700 mb-3">
+                              AI analysis of historical pricing patterns
+                            </p>
+                            <div className="space-y-2 text-sm">
+                              <div className="flex justify-between">
+                                <span className="text-blue-700">Current Price Trend:</span>
+                                <span className="text-green-600 font-medium">↓ Decreasing</span>
+                              </div>
+                              <div className="flex justify-between">
+                                <span className="text-blue-700">Next Sale Probability:</span>
+                                <span className="text-blue-800 font-medium">87%</span>
+                              </div>
+                              <div className="flex justify-between">
+                                <span className="text-blue-700">Best Discount Expected:</span>
+                                <span className="text-purple-600 font-medium">45% off</span>
+                              </div>
+                            </div>
+                          </div>
+
+                          <div className="space-y-3">
+                            <h5 className="font-medium text-black">Code Stacking Opportunities</h5>
+                            <div className="space-y-2">
+                              <div className="p-2 border border-gray-200 rounded">
+                                <div className="flex items-center justify-between">
+                                  <span className="text-sm text-black">SPRING30 + Free Shipping</span>
+                                  <Badge className="bg-green-100 text-green-800 text-xs">Available</Badge>
+                                </div>
+                              </div>
+                              <div className="p-2 border border-gray-200 rounded">
+                                <div className="flex items-center justify-between">
+                                  <span className="text-sm text-black">Student + Loyalty Points</span>
+                                  <Badge className="bg-green-100 text-green-800 text-xs">Available</Badge>
+                                </div>
+                              </div>
+                              <div className="p-2 border border-gray-200 rounded">
+                                <div className="flex items-center justify-between">
+                                  <span className="text-sm text-black">VIP40 + Referral Bonus</span>
+                                  <Badge className="bg-yellow-100 text-yellow-800 text-xs">VIP Required</Badge>
+                                </div>
+                              </div>
+                            </div>
+                          </div>
+
+                          <div className="pt-3 border-t border-gray-200">
+                            <Button className="w-full bg-purple-600 text-white">
+                              <Zap className="w-4 h-4 mr-2" />
+                              Set Smart Alerts
+                            </Button>
+                          </div>
+                        </div>
+                      </CardContent>
+                    </Card>
+                  </div>
+                </TabsContent>
+
+                {/* Code Sharing Tab */}
+                <TabsContent value="code-sharing" className="p-6 space-y-6">
+                  <div className="grid grid-cols-2 gap-6">
+                    <Card className="border-2 border-black">
+                      <CardHeader>
+                        <CardTitle className="text-black flex items-center">
+                          <Share2 className="w-5 h-5 mr-2" />
+                          Share Codes
+                        </CardTitle>
+                      </CardHeader>
+                      <CardContent className="space-y-4">
+                        <div className="space-y-4">
+                          <div className="p-4 bg-pink-50 border border-pink-200 rounded-lg">
+                            <h5 className="font-medium text-pink-800 mb-3">Referral Program</h5>
+                            <div className="space-y-3">
+                              <div className="text-center p-3 bg-pink-100 rounded">
+                                <p className="font-bold text-pink-800 text-xl">FRIEND25</p>
+                                <p className="text-pink-700 font-medium">Your Personal Referral Code</p>
+                                <p className="text-xs text-pink-600">Both you and friend get $25</p>
+                              </div>
+
+                              <div className="flex space-x-2">
+                                <Button className="flex-1 bg-pink-600 text-white">
+                                  <Copy className="w-4 h-4 mr-2" />
+                                  Copy Code
+                                </Button>
+                                <Button variant="outline" className="flex-1 border-pink-500 text-pink-600">
+                                  <Share2 className="w-4 h-4 mr-2" />
+                                  Share Link
+                                </Button>
+                              </div>
+
+                              <div className="pt-3 border-t border-pink-300">
+                                <div className="flex justify-between items-center mb-2">
+                                  <span className="text-pink-700">Friends Referred:</span>
+                                  <span className="text-pink-800 font-bold">7</span>
+                                </div>
+                                <div className="flex justify-between items-center">
+                                  <span className="text-pink-700">Total Earnings:</span>
+                                  <span className="text-pink-800 font-bold">$175</span>
+                                </div>
+                              </div>
+                            </div>
+                          </div>
+
+                          <div className="space-y-3">
+                            <h5 className="font-medium text-black">Social Sharing</h5>
+                            <div className="grid grid-cols-2 gap-3">
+                              <Button variant="outline" className="border-blue-500 text-blue-600">
+                                <MessageCircle className="w-4 h-4 mr-2" />
+                                Text Message
+                              </Button>
+                              <Button variant="outline" className="border-green-500 text-green-600">
+                                <Phone className="w-4 h-4 mr-2" />
+                                WhatsApp
+                              </Button>
+                              <Button variant="outline" className="border-purple-500 text-purple-600">
+                                <Share2 className="w-4 h-4 mr-2" />
+                                Instagram
+                              </Button>
+                              <Button variant="outline" className="border-red-500 text-red-600">
+                                <Share2 className="w-4 h-4 mr-2" />
+                                TikTok
+                              </Button>
+                            </div>
+                          </div>
+                        </div>
+                      </CardContent>
+                    </Card>
+
+                    <Card className="border-2 border-black">
+                      <CardHeader>
+                        <CardTitle className="text-black">Community Codes</CardTitle>
+                      </CardHeader>
+                      <CardContent className="space-y-4">
+                        <div className="space-y-4">
+                          <div className="p-4 bg-blue-50 border border-blue-200 rounded-lg">
+                            <h5 className="font-medium text-blue-800 mb-3">Shared by Community</h5>
+                            <div className="space-y-3">
+                              {[
+                                {
+                                  code: 'STUDENT15',
+                                  sharedBy: '@fashionstudent',
+                                  verified: true,
+                                  uses: 847,
+                                  savings: '15% OFF'
+                                },
+                                {
+                                  code: 'CELEB30',
+                                  sharedBy: '@styleinfluencer',
+                                  verified: true,
+                                  uses: 1205,
+                                  savings: '30% OFF'
+                                },
+                                {
+                                  code: 'SPRING25',
+                                  sharedBy: '@fashionista',
+                                  verified: false,
+                                  uses: 234,
+                                  savings: '25% OFF'
+                                }
+                              ].map((community, index) => (
+                                <div key={index} className="p-3 bg-white border border-blue-200 rounded">
+                                  <div className="flex items-center justify-between mb-2">
+                                    <div className="flex items-center space-x-2">
+                                      <span className="font-bold text-blue-800">{community.code}</span>
+                                      {community.verified && (
+                                        <CheckCircle className="w-4 h-4 text-green-600" />
+                                      )}
+                                    </div>
+                                    <Badge className="bg-blue-100 text-blue-800 text-xs">
+                                      {community.savings}
+                                    </Badge>
+                                  </div>
+                                  <div className="flex items-center justify-between text-sm">
+                                    <span className="text-blue-700">Shared by {community.sharedBy}</span>
+                                    <span className="text-gray-600">{community.uses} uses</span>
+                                  </div>
+                                </div>
+                              ))}
+
+                              <div className="pt-3 border-t border-blue-300">
+                                <Button size="sm" variant="outline" className="w-full border-blue-500 text-blue-600">
+                                  <Plus className="w-4 h-4 mr-2" />
+                                  Share a Code
+                                </Button>
+                              </div>
+                            </div>
+                          </div>
+
+                          <div className="p-3 bg-green-50 border border-green-200 rounded">
+                            <h5 className="font-medium text-green-800 mb-2">Code Verification</h5>
+                            <p className="text-sm text-green-700 mb-3">
+                              Help the community by verifying codes you've tried
+                            </p>
+                            <div className="space-y-2">
+                              <div className="flex items-center justify-between text-sm">
+                                <span className="text-green-700">FASHION20:</span>
+                                <div className="space-x-1">
+                                  <Button size="sm" className="bg-green-600 text-white text-xs px-2 py-1">
+                                    ✓ Works
+                                  </Button>
+                                  <Button size="sm" variant="outline" className="border-red-500 text-red-600 text-xs px-2 py-1">
+                                    ✗ Expired
+                                  </Button>
+                                </div>
+                              </div>
+                            </div>
+                          </div>
+
+                          <div className="p-3 bg-yellow-50 border border-yellow-200 rounded">
+                            <h5 className="font-medium text-yellow-800 mb-2">Earn Rewards</h5>
+                            <p className="text-sm text-yellow-700 mb-2">
+                              Get points for sharing working codes
+                            </p>
+                            <div className="text-sm space-y-1">
+                              <div className="flex justify-between">
+                                <span className="text-yellow-700">Current Points:</span>
+                                <span className="text-yellow-800 font-bold">1,247</span>
+                              </div>
+                              <div className="flex justify-between">
+                                <span className="text-yellow-700">Next Reward:</span>
+                                <span className="text-yellow-800">$10 credit at 1,500 pts</span>
+                              </div>
+                            </div>
+                          </div>
+
+                          <div className="space-y-2">
+                            <h5 className="font-medium text-black">Top Contributors</h5>
+                            <div className="space-y-1">
+                              {[
+                                { user: '@dealfinder', points: 4567, rank: 1 },
+                                { user: '@savingsqueen', points: 3892, rank: 2 },
+                                { user: '@couponking', points: 3445, rank: 3 }
+                              ].map((contributor, index) => (
+                                <div key={index} className="flex items-center justify-between p-2 border border-gray-200 rounded">
+                                  <div className="flex items-center space-x-2">
+                                    <Badge className="bg-yellow-100 text-yellow-800 text-xs">
+                                      #{contributor.rank}
+                                    </Badge>
+                                    <span className="text-sm text-black">{contributor.user}</span>
+                                  </div>
+                                  <span className="text-xs text-gray-600">{contributor.points.toLocaleString()} pts</span>
+                                </div>
+                              ))}
                             </div>
                           </div>
                         </div>
