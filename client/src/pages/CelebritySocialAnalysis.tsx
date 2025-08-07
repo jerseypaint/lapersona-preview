@@ -17,7 +17,8 @@ import {
   ShieldX, AlertTriangle, Scale, Type, EyeOff, Phone, Smartphone,
   Tablet, Monitor, Ruler, Brain, Save, Scissors, RotateCw, Palette,
   MessageCircle, Percent, Gift, Coins, TrendingDown, History, 
-  CheckSquare, Layers, Calculator
+  CheckSquare, Layers, Calculator, GraduationCap, Building2, 
+  UserCheck, FileCheck
 } from "lucide-react";
 import { 
   SiInstagram, SiTiktok, SiX, SiYoutube, SiFacebook, 
@@ -117,6 +118,7 @@ export default function CelebritySocialAnalysis() {
   const [sizeGuideModal, setSizeGuideModal] = useState<SocialPost | null>(null);
   const [promoCodeModal, setPromoCodeModal] = useState<SocialPost | null>(null);
   const [qualifyingItemsModal, setQualifyingItemsModal] = useState<SocialPost | null>(null);
+  const [studentVerificationModal, setStudentVerificationModal] = useState<SocialPost | null>(null);
   const [analysisMode, setAnalysisMode] = useState<"grid" | "detailed">("grid");
   const [isScanning, setIsScanning] = useState(false);
   const [showScanModal, setShowScanModal] = useState(false);
@@ -5582,7 +5584,12 @@ export default function CelebritySocialAnalysis() {
                               <Badge className="bg-orange-100 text-orange-800">10% OFF</Badge>
                             </div>
                             <p className="text-sm text-orange-700 mb-3">Verify your student status for 10% off</p>
-                            <Button size="sm" variant="outline" className="border-orange-500 text-orange-600">
+                            <Button 
+                              size="sm" 
+                              variant="outline" 
+                              className="border-orange-500 text-orange-600"
+                              onClick={() => setStudentVerificationModal(cartModalPost)}
+                            >
                               Verify Student Status
                             </Button>
                           </div>
@@ -21567,6 +21574,1068 @@ export default FashionSenseEmbed;`}
                               <p className="text-sm text-yellow-700">
                                 If the price drops within 30 days, we'll refund the difference automatically
                               </p>
+                            </div>
+                          </div>
+                        </div>
+                      </CardContent>
+                    </Card>
+                  </div>
+                </TabsContent>
+              </Tabs>
+            </div>
+          </div>
+        </div>
+      )}
+
+      {/* Student Verification Modal */}
+      {studentVerificationModal && (
+        <div className="fixed inset-0 bg-black bg-opacity-50 flex items-center justify-center z-50 p-4">
+          <div className="bg-white rounded-lg shadow-xl max-w-7xl w-full max-h-[90vh] overflow-hidden">
+            <div className="flex items-center justify-between p-6 border-b border-gray-200">
+              <div className="flex items-center space-x-4">
+                <GraduationCap className="w-6 h-6 text-orange-500" />
+                <div>
+                  <h2 className="text-2xl font-bold text-black">Student Verification Center</h2>
+                  <p className="text-gray-600">Verify your student status and unlock exclusive 10% discount</p>
+                </div>
+              </div>
+              <Button 
+                variant="outline" 
+                size="sm" 
+                onClick={() => setStudentVerificationModal(null)}
+                className="border-black text-black"
+              >
+                ✕
+              </Button>
+            </div>
+            
+            <div className="h-[75vh] overflow-y-auto">
+              <Tabs defaultValue="verification-process" className="w-full">
+                <TabsList className="grid w-full grid-cols-6 bg-gray-100 p-1 m-4">
+                  <TabsTrigger value="verification-process" className="text-black data-[state=active]:bg-white data-[state=active]:text-black">
+                    Verification Process
+                  </TabsTrigger>
+                  <TabsTrigger value="upload-documents" className="text-black data-[state=active]:bg-white data-[state=active]:text-black">
+                    Upload Documents
+                  </TabsTrigger>
+                  <TabsTrigger value="instant-verification" className="text-black data-[state=active]:bg-white data-[state=active]:text-black">
+                    Instant Verification
+                  </TabsTrigger>
+                  <TabsTrigger value="discount-benefits" className="text-black data-[state=active]:bg-white data-[state=active]:text-black">
+                    Discount Benefits
+                  </TabsTrigger>
+                  <TabsTrigger value="verification-status" className="text-black data-[state=active]:bg-white data-[state=active]:text-black">
+                    Verification Status
+                  </TabsTrigger>
+                  <TabsTrigger value="help-support" className="text-black data-[state=active]:bg-white data-[state=active]:text-black">
+                    Help & Support
+                  </TabsTrigger>
+                </TabsList>
+
+                {/* Verification Process Tab */}
+                <TabsContent value="verification-process" className="p-6 space-y-6">
+                  <div className="grid grid-cols-2 gap-6">
+                    <Card className="border-2 border-black">
+                      <CardHeader>
+                        <CardTitle className="text-black flex items-center">
+                          <UserCheck className="w-5 h-5 mr-2" />
+                          How Student Verification Works
+                        </CardTitle>
+                      </CardHeader>
+                      <CardContent className="space-y-4">
+                        <div className="space-y-4">
+                          <div className="p-4 bg-orange-50 border-2 border-orange-500 rounded-lg">
+                            <div className="flex items-center justify-between mb-3">
+                              <h5 className="font-medium text-orange-800">Student Discount Program</h5>
+                              <Badge className="bg-orange-600 text-white">10% OFF</Badge>
+                            </div>
+                            <p className="text-sm text-orange-700 mb-2">
+                              Get instant access to student pricing on all fashion items
+                            </p>
+                            <div className="text-center p-3 bg-orange-100 rounded">
+                              <p className="text-2xl font-bold text-orange-800">
+                                Save ${Math.round(studentVerificationModal.totalOutfitValue * 0.1)}
+                              </p>
+                              <p className="text-sm text-orange-700">on this {studentVerificationModal.celebrityName} look</p>
+                            </div>
+                          </div>
+
+                          <div className="space-y-3">
+                            <h5 className="font-medium text-black">Verification Steps</h5>
+                            
+                            {[
+                              {
+                                step: 1,
+                                title: 'Choose Verification Method',
+                                description: 'Select from multiple verification options',
+                                icon: <FileCheck className="w-5 h-5 text-blue-600" />,
+                                time: '2 minutes'
+                              },
+                              {
+                                step: 2,
+                                title: 'Upload Required Documents',
+                                description: 'Provide student ID or enrollment proof',
+                                icon: <Upload className="w-5 h-5 text-green-600" />,
+                                time: '3 minutes'
+                              },
+                              {
+                                step: 3,
+                                title: 'Automated Verification',
+                                description: 'Our system verifies your status instantly',
+                                icon: <Zap className="w-5 h-5 text-purple-600" />,
+                                time: '30 seconds'
+                              },
+                              {
+                                step: 4,
+                                title: 'Discount Activated',
+                                description: 'Start shopping with student pricing',
+                                icon: <CheckCircle className="w-5 h-5 text-orange-600" />,
+                                time: 'Instant'
+                              }
+                            ].map((stepItem) => (
+                              <div key={stepItem.step} className="p-3 border border-gray-200 rounded-lg">
+                                <div className="flex items-center justify-between mb-2">
+                                  <div className="flex items-center space-x-3">
+                                    <div className="w-8 h-8 bg-gray-100 rounded-full flex items-center justify-center">
+                                      <span className="text-sm font-bold text-gray-700">{stepItem.step}</span>
+                                    </div>
+                                    <div>
+                                      <h6 className="font-medium text-black">{stepItem.title}</h6>
+                                      <p className="text-xs text-gray-600">{stepItem.description}</p>
+                                    </div>
+                                  </div>
+                                  <div className="flex items-center space-x-2">
+                                    {stepItem.icon}
+                                    <span className="text-xs text-gray-500">{stepItem.time}</span>
+                                  </div>
+                                </div>
+                              </div>
+                            ))}
+                          </div>
+
+                          <div className="pt-4 border-t border-gray-200">
+                            <div className="p-3 bg-green-50 border border-green-200 rounded">
+                              <h5 className="font-medium text-green-800 mb-2">Verification Partners</h5>
+                              <div className="grid grid-cols-3 gap-2 text-center">
+                                <div className="p-2 bg-white rounded">
+                                  <Building2 className="w-6 h-6 mx-auto mb-1 text-blue-600" />
+                                  <p className="text-xs text-gray-600">SheerID</p>
+                                </div>
+                                <div className="p-2 bg-white rounded">
+                                  <Shield className="w-6 h-6 mx-auto mb-1 text-green-600" />
+                                  <p className="text-xs text-gray-600">UNiDAYS</p>
+                                </div>
+                                <div className="p-2 bg-white rounded">
+                                  <GraduationCap className="w-6 h-6 mx-auto mb-1 text-purple-600" />
+                                  <p className="text-xs text-gray-600">Student Beans</p>
+                                </div>
+                              </div>
+                            </div>
+                          </div>
+                        </div>
+                      </CardContent>
+                    </Card>
+
+                    <Card className="border-2 border-black">
+                      <CardHeader>
+                        <CardTitle className="text-black">Accepted Documents</CardTitle>
+                      </CardHeader>
+                      <CardContent className="space-y-4">
+                        <div className="space-y-4">
+                          <div className="p-3 bg-gray-50 border border-gray-200 rounded">
+                            <h5 className="font-medium text-black mb-2">Primary Documents (Any One)</h5>
+                            <div className="space-y-2">
+                              {[
+                                'Current Student ID Card',
+                                'Official Enrollment Letter',
+                                'Class Schedule/Transcript',
+                                'Tuition Receipt (Current Semester)',
+                                'Student Email Verification'
+                              ].map((doc, index) => (
+                                <div key={index} className="flex items-center space-x-2">
+                                  <CheckCircle className="w-4 h-4 text-green-600" />
+                                  <span className="text-sm text-gray-700">{doc}</span>
+                                </div>
+                              ))}
+                            </div>
+                          </div>
+
+                          <div className="p-3 bg-blue-50 border border-blue-200 rounded">
+                            <h5 className="font-medium text-blue-800 mb-2">Institution Requirements</h5>
+                            <div className="space-y-2 text-sm">
+                              <div className="flex justify-between">
+                                <span className="text-blue-700">Accredited Universities:</span>
+                                <Badge className="bg-green-100 text-green-800 text-xs">✓ Accepted</Badge>
+                              </div>
+                              <div className="flex justify-between">
+                                <span className="text-blue-700">Community Colleges:</span>
+                                <Badge className="bg-green-100 text-green-800 text-xs">✓ Accepted</Badge>
+                              </div>
+                              <div className="flex justify-between">
+                                <span className="text-blue-700">Graduate Programs:</span>
+                                <Badge className="bg-green-100 text-green-800 text-xs">✓ Accepted</Badge>
+                              </div>
+                              <div className="flex justify-between">
+                                <span className="text-blue-700">Online Universities:</span>
+                                <Badge className="bg-green-100 text-green-800 text-xs">✓ Accepted</Badge>
+                              </div>
+                              <div className="flex justify-between">
+                                <span className="text-blue-700">International Students:</span>
+                                <Badge className="bg-green-100 text-green-800 text-xs">✓ Accepted</Badge>
+                              </div>
+                            </div>
+                          </div>
+
+                          <div className="space-y-3">
+                            <h5 className="font-medium text-black">Document Guidelines</h5>
+                            <div className="space-y-2 text-sm text-gray-700">
+                              <p className="flex items-start space-x-2">
+                                <span className="text-orange-600 font-bold">•</span>
+                                <span>Documents must be current (within 12 months)</span>
+                              </p>
+                              <p className="flex items-start space-x-2">
+                                <span className="text-orange-600 font-bold">•</span>
+                                <span>Clear, high-resolution photos or scans</span>
+                              </p>
+                              <p className="flex items-start space-x-2">
+                                <span className="text-orange-600 font-bold">•</span>
+                                <span>Must show your name and institution</span>
+                              </p>
+                              <p className="flex items-start space-x-2">
+                                <span className="text-orange-600 font-bold">•</span>
+                                <span>Accepted formats: JPG, PNG, PDF</span>
+                              </p>
+                              <p className="flex items-start space-x-2">
+                                <span className="text-orange-600 font-bold">•</span>
+                                <span>Maximum file size: 10MB</span>
+                              </p>
+                            </div>
+                          </div>
+
+                          <div className="pt-3 border-t border-gray-200">
+                            <Button className="w-full bg-orange-600 text-white">
+                              <FileCheck className="w-4 h-4 mr-2" />
+                              Start Verification Process
+                            </Button>
+                          </div>
+                        </div>
+                      </CardContent>
+                    </Card>
+                  </div>
+                </TabsContent>
+
+                {/* Upload Documents Tab */}
+                <TabsContent value="upload-documents" className="p-6 space-y-6">
+                  <div className="grid grid-cols-2 gap-6">
+                    <Card className="border-2 border-black">
+                      <CardHeader>
+                        <CardTitle className="text-black flex items-center">
+                          <Upload className="w-5 h-5 mr-2" />
+                          Document Upload Center
+                        </CardTitle>
+                      </CardHeader>
+                      <CardContent className="space-y-4">
+                        <div className="space-y-4">
+                          <div className="p-4 border-2 border-dashed border-gray-300 rounded-lg text-center">
+                            <Upload className="w-12 h-12 mx-auto mb-3 text-gray-400" />
+                            <h5 className="font-medium text-black mb-2">Upload Your Student Document</h5>
+                            <p className="text-sm text-gray-600 mb-4">
+                              Drag and drop your file here, or click to browse
+                            </p>
+                            <input type="file" className="hidden" id="student-doc" accept=".jpg,.png,.pdf" />
+                            <label htmlFor="student-doc">
+                              <Button className="bg-blue-600 text-white cursor-pointer">
+                                Choose File
+                              </Button>
+                            </label>
+                          </div>
+
+                          <div className="p-3 bg-yellow-50 border border-yellow-200 rounded">
+                            <h5 className="font-medium text-yellow-800 mb-2">Quick Upload Options</h5>
+                            <div className="grid grid-cols-2 gap-2">
+                              <Button variant="outline" className="border-gray-300 text-gray-700">
+                                <Camera className="w-4 h-4 mr-2" />
+                                Take Photo
+                              </Button>
+                              <Button variant="outline" className="border-gray-300 text-gray-700">
+                                <Scan className="w-4 h-4 mr-2" />
+                                Scan Document
+                              </Button>
+                            </div>
+                          </div>
+
+                          <div className="space-y-3">
+                            <h5 className="font-medium text-black">Upload Progress</h5>
+                            <div className="space-y-2">
+                              <div className="p-2 border border-gray-200 rounded">
+                                <div className="flex items-center justify-between mb-1">
+                                  <span className="text-sm font-medium text-black">Student_ID_Card.jpg</span>
+                                  <Badge className="bg-green-100 text-green-800 text-xs">Ready</Badge>
+                                </div>
+                                <div className="w-full bg-gray-200 rounded-full h-2">
+                                  <div className="bg-green-600 h-2 rounded-full" style={{ width: '100%' }}></div>
+                                </div>
+                              </div>
+                            </div>
+                          </div>
+
+                          <div className="p-3 bg-green-50 border border-green-200 rounded">
+                            <h5 className="font-medium text-green-800 mb-2">Document Checklist</h5>
+                            <div className="space-y-1">
+                              {[
+                                { item: 'High resolution image', checked: true },
+                                { item: 'Name clearly visible', checked: true },
+                                { item: 'Institution name visible', checked: true },
+                                { item: 'Current validity date', checked: false }
+                              ].map((check, index) => (
+                                <div key={index} className="flex items-center space-x-2">
+                                  {check.checked ? (
+                                    <CheckCircle className="w-4 h-4 text-green-600" />
+                                  ) : (
+                                    <div className="w-4 h-4 border border-gray-300 rounded"></div>
+                                  )}
+                                  <span className={`text-sm ${check.checked ? 'text-green-700' : 'text-gray-600'}`}>
+                                    {check.item}
+                                  </span>
+                                </div>
+                              ))}
+                            </div>
+                          </div>
+                        </div>
+                      </CardContent>
+                    </Card>
+
+                    <Card className="border-2 border-black">
+                      <CardHeader>
+                        <CardTitle className="text-black">Personal Information</CardTitle>
+                      </CardHeader>
+                      <CardContent className="space-y-4">
+                        <div className="space-y-4">
+                          <div className="p-3 bg-gray-50 border border-gray-200 rounded">
+                            <h5 className="font-medium text-black mb-3">Student Details</h5>
+                            <div className="space-y-3">
+                              <div>
+                                <label className="text-sm font-medium text-black mb-1 block">Full Name</label>
+                                <input 
+                                  type="text" 
+                                  placeholder="Enter your full name as shown on student ID"
+                                  className="w-full p-3 border border-gray-300 rounded text-black"
+                                />
+                              </div>
+                              <div>
+                                <label className="text-sm font-medium text-black mb-1 block">Student ID Number</label>
+                                <input 
+                                  type="text" 
+                                  placeholder="Student identification number"
+                                  className="w-full p-3 border border-gray-300 rounded text-black"
+                                />
+                              </div>
+                              <div>
+                                <label className="text-sm font-medium text-black mb-1 block">Institution Name</label>
+                                <input 
+                                  type="text" 
+                                  placeholder="University or college name"
+                                  className="w-full p-3 border border-gray-300 rounded text-black"
+                                />
+                              </div>
+                            </div>
+                          </div>
+
+                          <div className="p-3 bg-blue-50 border border-blue-200 rounded">
+                            <h5 className="font-medium text-blue-800 mb-3">Academic Information</h5>
+                            <div className="space-y-3">
+                              <div>
+                                <label className="text-sm font-medium text-black mb-1 block">Program/Major</label>
+                                <input 
+                                  type="text" 
+                                  placeholder="Your field of study"
+                                  className="w-full p-3 border border-gray-300 rounded text-black"
+                                />
+                              </div>
+                              <div className="grid grid-cols-2 gap-3">
+                                <div>
+                                  <label className="text-sm font-medium text-black mb-1 block">Year Level</label>
+                                  <select className="w-full p-3 border border-gray-300 rounded text-black">
+                                    <option>Select year</option>
+                                    <option>Freshman</option>
+                                    <option>Sophomore</option>
+                                    <option>Junior</option>
+                                    <option>Senior</option>
+                                    <option>Graduate</option>
+                                  </select>
+                                </div>
+                                <div>
+                                  <label className="text-sm font-medium text-black mb-1 block">Expected Graduation</label>
+                                  <input 
+                                    type="date" 
+                                    className="w-full p-3 border border-gray-300 rounded text-black"
+                                  />
+                                </div>
+                              </div>
+                            </div>
+                          </div>
+
+                          <div className="p-3 bg-purple-50 border border-purple-200 rounded">
+                            <h5 className="font-medium text-purple-800 mb-2">Contact Information</h5>
+                            <div className="space-y-3">
+                              <div>
+                                <label className="text-sm font-medium text-black mb-1 block">Student Email</label>
+                                <input 
+                                  type="email" 
+                                  placeholder="yourname@university.edu"
+                                  className="w-full p-3 border border-gray-300 rounded text-black"
+                                />
+                                <p className="text-xs text-purple-600 mt-1">
+                                  We'll send verification confirmation to this email
+                                </p>
+                              </div>
+                            </div>
+                          </div>
+
+                          <div className="pt-3 border-t border-gray-200">
+                            <Button className="w-full bg-purple-600 text-white">
+                              <UserCheck className="w-4 h-4 mr-2" />
+                              Submit for Verification
+                            </Button>
+                          </div>
+                        </div>
+                      </CardContent>
+                    </Card>
+                  </div>
+                </TabsContent>
+
+                {/* Instant Verification Tab */}
+                <TabsContent value="instant-verification" className="p-6 space-y-6">
+                  <div className="grid grid-cols-2 gap-6">
+                    <Card className="border-2 border-black">
+                      <CardHeader>
+                        <CardTitle className="text-black flex items-center">
+                          <Zap className="w-5 h-5 mr-2" />
+                          Instant Verification Options
+                        </CardTitle>
+                      </CardHeader>
+                      <CardContent className="space-y-4">
+                        <div className="space-y-4">
+                          <div className="p-4 bg-green-50 border-2 border-green-500 rounded-lg">
+                            <div className="flex items-center justify-between mb-3">
+                              <h5 className="font-medium text-green-800">Email Verification</h5>
+                              <Badge className="bg-green-600 text-white">FASTEST</Badge>
+                            </div>
+                            <p className="text-sm text-green-700 mb-3">
+                              Verify instantly using your .edu email address
+                            </p>
+                            <div className="flex space-x-2">
+                              <input 
+                                type="email" 
+                                placeholder="yourname@university.edu"
+                                className="flex-1 p-3 border border-gray-300 rounded text-black"
+                              />
+                              <Button className="bg-green-600 text-white">
+                                <Zap className="w-4 h-4 mr-2" />
+                                Verify
+                              </Button>
+                            </div>
+                          </div>
+
+                          <div className="p-4 bg-blue-50 border border-blue-200 rounded-lg">
+                            <div className="flex items-center justify-between mb-3">
+                              <h5 className="font-medium text-blue-800">SheerID Integration</h5>
+                              <Badge className="bg-blue-100 text-blue-800">SECURE</Badge>
+                            </div>
+                            <p className="text-sm text-blue-700 mb-3">
+                              Connect with our trusted verification partner
+                            </p>
+                            <Button className="w-full bg-blue-600 text-white">
+                              <Building2 className="w-4 h-4 mr-2" />
+                              Verify with SheerID
+                            </Button>
+                          </div>
+
+                          <div className="p-4 bg-purple-50 border border-purple-200 rounded-lg">
+                            <div className="flex items-center justify-between mb-3">
+                              <h5 className="font-medium text-purple-800">UNiDAYS Account</h5>
+                              <Badge className="bg-purple-100 text-purple-800">POPULAR</Badge>
+                            </div>
+                            <p className="text-sm text-purple-700 mb-3">
+                              Already verified with UNiDAYS? Connect your account
+                            </p>
+                            <Button className="w-full bg-purple-600 text-white">
+                              <UserCheck className="w-4 h-4 mr-2" />
+                              Connect UNiDAYS
+                            </Button>
+                          </div>
+
+                          <div className="p-3 bg-yellow-50 border border-yellow-200 rounded">
+                            <h5 className="font-medium text-yellow-800 mb-2">Verification Speed</h5>
+                            <div className="space-y-2 text-sm">
+                              <div className="flex justify-between">
+                                <span className="text-yellow-700">Email Verification:</span>
+                                <span className="text-yellow-800 font-medium">30 seconds</span>
+                              </div>
+                              <div className="flex justify-between">
+                                <span className="text-yellow-700">Partner Integration:</span>
+                                <span className="text-yellow-800 font-medium">2 minutes</span>
+                              </div>
+                              <div className="flex justify-between">
+                                <span className="text-yellow-700">Document Upload:</span>
+                                <span className="text-yellow-800 font-medium">5-15 minutes</span>
+                              </div>
+                            </div>
+                          </div>
+                        </div>
+                      </CardContent>
+                    </Card>
+
+                    <Card className="border-2 border-black">
+                      <CardHeader>
+                        <CardTitle className="text-black">Verification Status</CardTitle>
+                      </CardHeader>
+                      <CardContent className="space-y-4">
+                        <div className="space-y-4">
+                          <div className="text-center p-4 bg-gray-50 border border-gray-200 rounded-lg">
+                            <UserCheck className="w-16 h-16 mx-auto mb-3 text-gray-400" />
+                            <h5 className="font-medium text-black mb-2">Not Verified</h5>
+                            <p className="text-sm text-gray-600">
+                              Choose a verification method to unlock your student discount
+                            </p>
+                          </div>
+
+                          <div className="space-y-3">
+                            <h5 className="font-medium text-black">What happens next?</h5>
+                            
+                            {[
+                              {
+                                step: 'Instant Approval',
+                                description: 'Most verifications complete within minutes',
+                                time: '2-5 minutes'
+                              },
+                              {
+                                step: 'Discount Activation',
+                                description: 'Student pricing automatically applied',
+                                time: 'Immediate'
+                              },
+                              {
+                                step: 'Email Confirmation',
+                                description: 'Verification status sent to your email',
+                                time: 'Within 1 hour'
+                              }
+                            ].map((item, index) => (
+                              <div key={index} className="p-3 border border-gray-200 rounded">
+                                <div className="flex items-center justify-between">
+                                  <div>
+                                    <h6 className="font-medium text-black">{item.step}</h6>
+                                    <p className="text-xs text-gray-600">{item.description}</p>
+                                  </div>
+                                  <span className="text-xs text-blue-600 font-medium">{item.time}</span>
+                                </div>
+                              </div>
+                            ))}
+                          </div>
+
+                          <div className="p-3 bg-orange-50 border border-orange-200 rounded">
+                            <h5 className="font-medium text-orange-800 mb-2">Your Savings Preview</h5>
+                            <div className="space-y-2 text-sm">
+                              <div className="flex justify-between">
+                                <span className="text-orange-700">Current Total:</span>
+                                <span className="text-orange-700 line-through">
+                                  ${studentVerificationModal.totalOutfitValue.toLocaleString()}
+                                </span>
+                              </div>
+                              <div className="flex justify-between">
+                                <span className="text-orange-700">Student Price:</span>
+                                <span className="text-orange-800 font-bold">
+                                  ${Math.round(studentVerificationModal.totalOutfitValue * 0.9).toLocaleString()}
+                                </span>
+                              </div>
+                              <div className="flex justify-between text-base font-bold border-t border-orange-200 pt-2">
+                                <span className="text-orange-800">You Save:</span>
+                                <span className="text-orange-800">
+                                  ${Math.round(studentVerificationModal.totalOutfitValue * 0.1).toLocaleString()}
+                                </span>
+                              </div>
+                            </div>
+                          </div>
+
+                          <div className="pt-3 border-t border-gray-200">
+                            <Button className="w-full bg-green-600 text-white">
+                              <Calendar className="w-4 h-4 mr-2" />
+                              Apply Discount Now
+                            </Button>
+                          </div>
+                        </div>
+                      </CardContent>
+                    </Card>
+                  </div>
+                </TabsContent>
+
+                {/* Discount Benefits Tab */}
+                <TabsContent value="discount-benefits" className="p-6 space-y-6">
+                  <div className="grid grid-cols-2 gap-6">
+                    <Card className="border-2 border-black">
+                      <CardHeader>
+                        <CardTitle className="text-black flex items-center">
+                          <Gift className="w-5 h-5 mr-2" />
+                          Student Discount Benefits
+                        </CardTitle>
+                      </CardHeader>
+                      <CardContent className="space-y-4">
+                        <div className="space-y-4">
+                          <div className="p-4 bg-orange-50 border-2 border-orange-500 rounded-lg">
+                            <div className="flex items-center justify-between mb-3">
+                              <h5 className="font-medium text-orange-800">Current Savings</h5>
+                              <Badge className="bg-orange-600 text-white">10% OFF</Badge>
+                            </div>
+                            <div className="text-center p-3 bg-orange-100 rounded">
+                              <p className="text-3xl font-bold text-orange-800">
+                                ${Math.round(studentVerificationModal.totalOutfitValue * 0.1).toLocaleString()}
+                              </p>
+                              <p className="text-sm text-orange-700">Immediate savings on this outfit</p>
+                            </div>
+                          </div>
+
+                          <div className="space-y-3">
+                            <h5 className="font-medium text-black">Exclusive Student Perks</h5>
+                            
+                            {[
+                              {
+                                icon: <Percent className="w-5 h-5 text-green-600" />,
+                                title: '10% Off Everything',
+                                description: 'Discount applies to all regular-priced items',
+                                color: 'green'
+                              },
+                              {
+                                icon: <Truck className="w-5 h-5 text-blue-600" />,
+                                title: 'Free Standard Shipping',
+                                description: 'No minimum order required for students',
+                                color: 'blue'
+                              },
+                              {
+                                icon: <Calendar className="w-5 h-5 text-purple-600" />,
+                                title: 'Early Sale Access',
+                                description: '24-hour early access to seasonal sales',
+                                color: 'purple'
+                              },
+                              {
+                                icon: <Crown className="w-5 h-5 text-yellow-600" />,
+                                title: 'Student VIP Status',
+                                description: 'Priority customer support and returns',
+                                color: 'yellow'
+                              }
+                            ].map((benefit, index) => (
+                              <div key={index} className={`p-3 bg-${benefit.color}-50 border border-${benefit.color}-200 rounded`}>
+                                <div className="flex items-center space-x-3 mb-2">
+                                  {benefit.icon}
+                                  <h6 className="font-medium text-black">{benefit.title}</h6>
+                                </div>
+                                <p className="text-sm text-gray-700 ml-8">{benefit.description}</p>
+                              </div>
+                            ))}
+                          </div>
+
+                          <div className="pt-4 border-t border-gray-200">
+                            <div className="p-3 bg-pink-50 border border-pink-200 rounded">
+                              <h5 className="font-medium text-pink-800 mb-2">Additional Promotions</h5>
+                              <div className="space-y-1 text-sm">
+                                <div className="flex justify-between">
+                                  <span className="text-pink-700">Back-to-School Bonus:</span>
+                                  <Badge className="bg-pink-100 text-pink-800 text-xs">Extra 5% in August</Badge>
+                                </div>
+                                <div className="flex justify-between">
+                                  <span className="text-pink-700">Finals Week Special:</span>
+                                  <Badge className="bg-pink-100 text-pink-800 text-xs">Free expedited shipping</Badge>
+                                </div>
+                                <div className="flex justify-between">
+                                  <span className="text-pink-700">Graduation Gift:</span>
+                                  <Badge className="bg-pink-100 text-pink-800 text-xs">15% off ceremony outfits</Badge>
+                                </div>
+                              </div>
+                            </div>
+                          </div>
+                        </div>
+                      </CardContent>
+                    </Card>
+
+                    <Card className="border-2 border-black">
+                      <CardHeader>
+                        <CardTitle className="text-black">Savings Calculator</CardTitle>
+                      </CardHeader>
+                      <CardContent className="space-y-4">
+                        <div className="space-y-4">
+                          <div className="p-4 bg-gray-50 border border-gray-200 rounded-lg">
+                            <h5 className="font-medium text-black mb-3">Annual Savings Estimate</h5>
+                            <div className="space-y-3">
+                              <div className="flex justify-between text-sm">
+                                <span className="text-gray-600">Average monthly fashion spending:</span>
+                                <span className="text-black font-medium">$200</span>
+                              </div>
+                              <div className="flex justify-between text-sm">
+                                <span className="text-gray-600">Student discount (10%):</span>
+                                <span className="text-green-600 font-medium">-$20/month</span>
+                              </div>
+                              <div className="flex justify-between text-sm">
+                                <span className="text-gray-600">Free shipping saved:</span>
+                                <span className="text-green-600 font-medium">-$8/month</span>
+                              </div>
+                              <div className="flex justify-between text-lg font-bold border-t border-gray-200 pt-2">
+                                <span className="text-black">Annual Savings:</span>
+                                <span className="text-green-800">$336</span>
+                              </div>
+                            </div>
+                          </div>
+
+                          <div className="p-3 bg-blue-50 border border-blue-200 rounded">
+                            <h5 className="font-medium text-blue-800 mb-2">Spending Categories</h5>
+                            <div className="space-y-2">
+                              {[
+                                { category: 'Everyday Wear', savings: '$156', percentage: 47 },
+                                { category: 'Professional Attire', savings: '$89', percentage: 26 },
+                                { category: 'Special Occasions', savings: '$64', percentage: 19 },
+                                { category: 'Accessories', savings: '$27', percentage: 8 }
+                              ].map((item, index) => (
+                                <div key={index} className="space-y-1">
+                                  <div className="flex justify-between text-sm">
+                                    <span className="text-blue-700">{item.category}:</span>
+                                    <span className="text-blue-800 font-medium">{item.savings}</span>
+                                  </div>
+                                  <div className="w-full bg-blue-200 rounded-full h-2">
+                                    <div 
+                                      className="bg-blue-600 h-2 rounded-full" 
+                                      style={{ width: `${item.percentage}%` }}
+                                    ></div>
+                                  </div>
+                                </div>
+                              ))}
+                            </div>
+                          </div>
+
+                          <div className="space-y-3">
+                            <h5 className="font-medium text-black">ROI Comparison</h5>
+                            <div className="space-y-2">
+                              <div className="p-2 bg-white border border-gray-200 rounded">
+                                <div className="flex justify-between items-center">
+                                  <span className="text-sm text-gray-700">Regular Customer</span>
+                                  <span className="text-sm text-black">$2,400/year</span>
+                                </div>
+                              </div>
+                              <div className="p-2 bg-green-50 border border-green-200 rounded">
+                                <div className="flex justify-between items-center">
+                                  <span className="text-sm text-green-700">Student Member</span>
+                                  <span className="text-sm text-green-800 font-bold">$2,064/year</span>
+                                </div>
+                              </div>
+                            </div>
+                            <div className="text-center p-3 bg-yellow-50 border border-yellow-200 rounded">
+                              <p className="text-sm text-yellow-800">
+                                That's <span className="font-bold">14% more value</span> for your fashion budget!
+                              </p>
+                            </div>
+                          </div>
+                        </div>
+                      </CardContent>
+                    </Card>
+                  </div>
+                </TabsContent>
+
+                {/* Verification Status Tab */}
+                <TabsContent value="verification-status" className="p-6 space-y-6">
+                  <div className="grid grid-cols-2 gap-6">
+                    <Card className="border-2 border-black">
+                      <CardHeader>
+                        <CardTitle className="text-black flex items-center">
+                          <FileCheck className="w-5 h-5 mr-2" />
+                          Current Status
+                        </CardTitle>
+                      </CardHeader>
+                      <CardContent className="space-y-4">
+                        <div className="space-y-4">
+                          <div className="text-center p-6 bg-orange-50 border-2 border-orange-500 rounded-lg">
+                            <div className="w-16 h-16 mx-auto mb-4 bg-orange-100 rounded-full flex items-center justify-center">
+                              <GraduationCap className="w-8 h-8 text-orange-600" />
+                            </div>
+                            <h5 className="text-xl font-bold text-orange-800 mb-2">Pending Verification</h5>
+                            <p className="text-sm text-orange-700">
+                              Complete your verification to unlock student pricing
+                            </p>
+                          </div>
+
+                          <div className="space-y-3">
+                            <h5 className="font-medium text-black">Verification Timeline</h5>
+                            
+                            {[
+                              {
+                                status: 'Application Started',
+                                time: '5 minutes ago',
+                                completed: true,
+                                description: 'Student verification process initiated'
+                              },
+                              {
+                                status: 'Document Upload',
+                                time: 'In Progress',
+                                completed: false,
+                                description: 'Upload student ID or enrollment proof'
+                              },
+                              {
+                                status: 'Automated Review',
+                                time: 'Pending',
+                                completed: false,
+                                description: 'System verification of submitted documents'
+                              },
+                              {
+                                status: 'Verification Complete',
+                                time: 'Pending',
+                                completed: false,
+                                description: 'Student status confirmed and discount activated'
+                              }
+                            ].map((item, index) => (
+                              <div key={index} className={`p-3 border rounded-lg ${
+                                item.completed 
+                                  ? 'border-green-300 bg-green-50' 
+                                  : index === 1 
+                                    ? 'border-orange-300 bg-orange-50' 
+                                    : 'border-gray-300 bg-gray-50'
+                              }`}>
+                                <div className="flex items-center justify-between mb-2">
+                                  <div className="flex items-center space-x-3">
+                                    <div className={`w-6 h-6 rounded-full flex items-center justify-center ${
+                                      item.completed 
+                                        ? 'bg-green-600 text-white' 
+                                        : index === 1 
+                                          ? 'bg-orange-600 text-white' 
+                                          : 'bg-gray-400 text-white'
+                                    }`}>
+                                      {item.completed ? (
+                                        <CheckCircle className="w-4 h-4" />
+                                      ) : (
+                                        <span className="text-xs font-bold">{index + 1}</span>
+                                      )}
+                                    </div>
+                                    <div>
+                                      <h6 className="font-medium text-black">{item.status}</h6>
+                                      <p className="text-xs text-gray-600">{item.description}</p>
+                                    </div>
+                                  </div>
+                                  <span className="text-xs text-gray-500">{item.time}</span>
+                                </div>
+                              </div>
+                            ))}
+                          </div>
+
+                          <div className="pt-4 border-t border-gray-200">
+                            <Button className="w-full bg-orange-600 text-white">
+                              <Upload className="w-4 h-4 mr-2" />
+                              Continue Verification
+                            </Button>
+                          </div>
+                        </div>
+                      </CardContent>
+                    </Card>
+
+                    <Card className="border-2 border-black">
+                      <CardHeader>
+                        <CardTitle className="text-black">Account Benefits</CardTitle>
+                      </CardHeader>
+                      <CardContent className="space-y-4">
+                        <div className="space-y-4">
+                          <div className="p-3 bg-gray-50 border border-gray-200 rounded">
+                            <h5 className="font-medium text-black mb-2">Verification Benefits</h5>
+                            <p className="text-sm text-gray-600">
+                              Once verified, these benefits will be automatically applied to your account
+                            </p>
+                          </div>
+
+                          <div className="space-y-3">
+                            {[
+                              {
+                                feature: 'Student Pricing',
+                                status: 'Locked',
+                                description: '10% discount on all items',
+                                icon: <Percent className="w-4 h-4 text-gray-400" />
+                              },
+                              {
+                                feature: 'Free Shipping',
+                                status: 'Locked',
+                                description: 'No minimum order required',
+                                icon: <Truck className="w-4 h-4 text-gray-400" />
+                              },
+                              {
+                                feature: 'Early Access',
+                                status: 'Locked',
+                                description: 'Preview sales 24 hours early',
+                                icon: <Calendar className="w-4 h-4 text-gray-400" />
+                              },
+                              {
+                                feature: 'VIP Support',
+                                status: 'Locked',
+                                description: 'Priority customer service',
+                                icon: <Crown className="w-4 h-4 text-gray-400" />
+                              }
+                            ].map((benefit, index) => (
+                              <div key={index} className="p-3 border border-gray-200 rounded">
+                                <div className="flex items-center justify-between">
+                                  <div className="flex items-center space-x-3">
+                                    {benefit.icon}
+                                    <div>
+                                      <h6 className="font-medium text-black">{benefit.feature}</h6>
+                                      <p className="text-xs text-gray-600">{benefit.description}</p>
+                                    </div>
+                                  </div>
+                                  <Badge className="bg-gray-100 text-gray-600 text-xs">
+                                    {benefit.status}
+                                  </Badge>
+                                </div>
+                              </div>
+                            ))}
+                          </div>
+
+                          <div className="p-3 bg-blue-50 border border-blue-200 rounded">
+                            <h5 className="font-medium text-blue-800 mb-2">Verification Reminder</h5>
+                            <p className="text-sm text-blue-700 mb-3">
+                              Student verification expires annually and needs renewal
+                            </p>
+                            <div className="text-sm text-blue-700">
+                              <span className="font-medium">Next renewal:</span> August 2025
+                            </div>
+                          </div>
+
+                          <div className="pt-3 border-t border-gray-200">
+                            <Button variant="outline" className="w-full border-blue-500 text-blue-600">
+                              <Bell className="w-4 h-4 mr-2" />
+                              Set Renewal Reminder
+                            </Button>
+                          </div>
+                        </div>
+                      </CardContent>
+                    </Card>
+                  </div>
+                </TabsContent>
+
+                {/* Help & Support Tab */}
+                <TabsContent value="help-support" className="p-6 space-y-6">
+                  <div className="grid grid-cols-2 gap-6">
+                    <Card className="border-2 border-black">
+                      <CardHeader>
+                        <CardTitle className="text-black flex items-center">
+                          <MessageCircle className="w-5 h-5 mr-2" />
+                          Frequently Asked Questions
+                        </CardTitle>
+                      </CardHeader>
+                      <CardContent className="space-y-4">
+                        <div className="space-y-4">
+                          {[
+                            {
+                              question: 'How long does verification take?',
+                              answer: 'Email verification takes 30 seconds, document upload typically processes within 5-15 minutes during business hours.'
+                            },
+                            {
+                              question: 'What if my school email doesn\'t work?',
+                              answer: 'You can upload official documents instead. We accept student IDs, enrollment letters, transcripts, and tuition receipts.'
+                            },
+                            {
+                              question: 'Can international students get verified?',
+                              answer: 'Yes! We accept international student IDs and enrollment documents from accredited institutions worldwide.'
+                            },
+                            {
+                              question: 'Does the discount expire?',
+                              answer: 'Student verification is valid for one academic year and must be renewed annually to maintain discount eligibility.'
+                            },
+                            {
+                              question: 'Can I share my student discount?',
+                              answer: 'Student discounts are personal and non-transferable. Each account requires individual verification.'
+                            }
+                          ].map((faq, index) => (
+                            <div key={index} className="p-3 border border-gray-200 rounded">
+                              <h6 className="font-medium text-black mb-2">{faq.question}</h6>
+                              <p className="text-sm text-gray-700">{faq.answer}</p>
+                            </div>
+                          ))}
+
+                          <div className="pt-3 border-t border-gray-200">
+                            <Button variant="outline" className="w-full border-blue-500 text-blue-600">
+                              <MessageCircle className="w-4 h-4 mr-2" />
+                              View All FAQs
+                            </Button>
+                          </div>
+                        </div>
+                      </CardContent>
+                    </Card>
+
+                    <Card className="border-2 border-black">
+                      <CardHeader>
+                        <CardTitle className="text-black">Contact Support</CardTitle>
+                      </CardHeader>
+                      <CardContent className="space-y-4">
+                        <div className="space-y-4">
+                          <div className="p-3 bg-green-50 border border-green-200 rounded">
+                            <h5 className="font-medium text-green-800 mb-2">Student Support Team</h5>
+                            <p className="text-sm text-green-700 mb-3">
+                              Specialized team for student verification assistance
+                            </p>
+                            <div className="space-y-2 text-sm">
+                              <div className="flex items-center space-x-2">
+                                <MessageCircle className="w-4 h-4 text-green-600" />
+                                <span className="text-green-700">Live Chat: Available 24/7</span>
+                              </div>
+                              <div className="flex items-center space-x-2">
+                                <Phone className="w-4 h-4 text-green-600" />
+                                <span className="text-green-700">Phone: 1-800-STUDENT</span>
+                              </div>
+                            </div>
+                          </div>
+
+                          <div className="space-y-3">
+                            <h5 className="font-medium text-black">Quick Contact Options</h5>
+                            
+                            <div className="space-y-2">
+                              <Button className="w-full justify-start bg-blue-600 text-white">
+                                <MessageCircle className="w-4 h-4 mr-2" />
+                                Start Live Chat
+                              </Button>
+                              <Button variant="outline" className="w-full justify-start border-gray-300 text-gray-700">
+                                <Phone className="w-4 h-4 mr-2" />
+                                Request Callback
+                              </Button>
+                              <Button variant="outline" className="w-full justify-start border-gray-300 text-gray-700">
+                                <MessageCircle className="w-4 h-4 mr-2" />
+                                Send Email
+                              </Button>
+                            </div>
+                          </div>
+
+                          <div className="p-3 bg-yellow-50 border border-yellow-200 rounded">
+                            <h5 className="font-medium text-yellow-800 mb-2">Verification Issues?</h5>
+                            <p className="text-sm text-yellow-700 mb-2">
+                              Having trouble with your student verification?
+                            </p>
+                            <ul className="text-xs text-yellow-700 space-y-1">
+                              <li>• Check document image quality</li>
+                              <li>• Ensure all information is visible</li>
+                              <li>• Verify email address is correct</li>
+                              <li>• Contact support for manual review</li>
+                            </ul>
+                          </div>
+
+                          <div className="p-3 bg-purple-50 border border-purple-200 rounded">
+                            <h5 className="font-medium text-purple-800 mb-2">Resources</h5>
+                            <div className="space-y-1">
+                              <a href="#" className="text-sm text-purple-700 underline block">
+                                Student Verification Guide
+                              </a>
+                              <a href="#" className="text-sm text-purple-700 underline block">
+                                Accepted Documents List
+                              </a>
+                              <a href="#" className="text-sm text-purple-700 underline block">
+                                Troubleshooting Tips
+                              </a>
+                              <a href="#" className="text-sm text-purple-700 underline block">
+                                Privacy Policy
+                              </a>
+                            </div>
+                          </div>
+
+                          <div className="pt-3 border-t border-gray-200">
+                            <div className="text-center text-sm text-gray-600">
+                              <p>Average response time: <span className="font-medium text-black">2 minutes</span></p>
+                              <p>Student satisfaction rate: <span className="font-medium text-green-600">98.5%</span></p>
                             </div>
                           </div>
                         </div>
