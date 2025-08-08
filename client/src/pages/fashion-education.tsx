@@ -1350,19 +1350,7 @@ export default function FashionEducation() {
     return matchesCategory && matchesLevel && matchesSearch;
   });
 
-  const handleEnrollCourse = (courseId: string) => {
-    toast({
-      title: "Enrolled Successfully",
-      description: "You've been enrolled in the course. Start learning now!",
-    });
-  };
 
-  const handleCertificateDownload = (courseId: string) => {
-    toast({
-      title: "Certificate Downloaded",
-      description: "Your certificate has been downloaded successfully",
-    });
-  };
 
   return (
     <div className="min-h-screen bg-black text-white">

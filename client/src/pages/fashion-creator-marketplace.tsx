@@ -8,7 +8,6 @@ import { Progress } from "@/components/ui/progress";
 import { Dialog, DialogContent, DialogHeader, DialogTitle, DialogTrigger } from "@/components/ui/dialog";
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select";
 import { useToast } from "@/hooks/use-toast";
-import Header from "@/components/header";
 import { 
   Star, 
   TrendingUp, 
@@ -74,202 +73,202 @@ const mockCampaigns: Campaign[] = [
     budget: '$5,000 - $15,000',
     duration: '3 weeks',
     platforms: ['Instagram', 'TikTok', 'YouTube'],
-    contentTypes: ['Posts', 'Stories', 'Reels', 'Videos'],
+    contentTypes: ['Posts', 'Stories', 'Reels', 'IGTV'],
     requirements: {
-      followers: '50K+',
-      engagement: '3%+',
+      followers: '100K+',
+      engagement: '5%+',
       niche: ['Fashion', 'Lifestyle', 'Luxury']
     },
-    deliverables: ['10 Instagram Posts', '5 Reels', '20 Stories', '2 YouTube Videos'],
+    deliverables: ['10 Instagram Posts', '20 Stories', '5 Reels', '2 IGTV Videos'],
     paymentType: 'fixed',
     status: 'open',
     applicants: 47,
-    spotsAvailable: 8,
-    deadline: '2024-02-15',
-    tags: ['Fashion', 'Luxury', 'Spring', 'Collection'],
+    spotsAvailable: 3,
+    deadline: '2024-03-15',
+    tags: ['luxury', 'spring', 'fashion', 'lifestyle'],
+    verified: true
+  },
+  {
+    id: '2',
+    brandName: 'Sustainable Fashion Co.',
+    title: 'Eco-Friendly Apparel Campaign',
+    description: 'Partner with us to promote sustainable fashion and eco-conscious lifestyle choices.',
+    budget: '$2,000 - $8,000',
+    duration: '4 weeks',
+    platforms: ['Instagram', 'TikTok'],
+    contentTypes: ['Posts', 'Stories', 'Reels'],
+    requirements: {
+      followers: '50K+',
+      engagement: '4%+',
+      niche: ['Sustainability', 'Fashion', 'Environment']
+    },
+    deliverables: ['8 Instagram Posts', '15 Stories', '6 Reels'],
+    paymentType: 'performance',
+    status: 'open',
+    applicants: 23,
+    spotsAvailable: 5,
+    deadline: '2024-03-20',
+    tags: ['sustainable', 'eco-friendly', 'green', 'ethical'],
     verified: true
   }
 ];
 
 export default function FashionCreatorMarketplace() {
-  const [activeTab, setActiveTab] = useState("campaigns");
-  const [searchTerm, setSearchTerm] = useState("");
+  const [selectedFilter, setSelectedFilter] = useState('all');
+  const [searchQuery, setSearchQuery] = useState('');
   const [selectedCampaign, setSelectedCampaign] = useState<Campaign | null>(null);
   const { toast } = useToast();
 
-  const handleSubmitApplication = () => {
+  const handleApply = (campaignId: string) => {
     toast({
-      title: "Application Submitted",
-      description: "Your campaign application has been submitted successfully!",
+      title: "Application Submitted!",
+      description: "Your application has been sent to the brand. You'll hear back within 24-48 hours.",
     });
-    setSelectedCampaign(null);
   };
 
-  const filteredCampaigns = mockCampaigns.filter(campaign =>
-    campaign.title.toLowerCase().includes(searchTerm.toLowerCase()) ||
-    campaign.brandName.toLowerCase().includes(searchTerm.toLowerCase()) ||
-    campaign.tags.some(tag => tag.toLowerCase().includes(searchTerm.toLowerCase()))
-  );
+  const filteredCampaigns = mockCampaigns.filter(campaign => {
+    const matchesSearch = campaign.title.toLowerCase().includes(searchQuery.toLowerCase()) ||
+                         campaign.brandName.toLowerCase().includes(searchQuery.toLowerCase()) ||
+                         campaign.tags.some(tag => tag.toLowerCase().includes(searchQuery.toLowerCase()));
+    
+    const matchesFilter = selectedFilter === 'all' || 
+                         (selectedFilter === 'verified' && campaign.verified) ||
+                         (selectedFilter === 'high-paying' && parseInt(campaign.budget.split(' - ')[1].replace(/[^0-9]/g, '')) > 10000);
+    
+    return matchesSearch && matchesFilter;
+  });
 
   return (
     <div className="min-h-screen bg-white">
-      <Header />
-      
       <div className="max-w-7xl mx-auto px-4 py-8">
-        {/* Header Section */}
+        {/* Header */}
         <div className="mb-8">
-          <h1 className="text-4xl font-bold text-black mb-4">Creator Marketplace</h1>
-          <p className="text-gray-600 text-lg">Connect with brands and monetize your creative talent</p>
+          <h1 className="text-4xl font-bold text-black mb-4">Fashion Creator Marketplace</h1>
+          <p className="text-gray-600 text-lg">Connect with top fashion brands and monetize your creativity</p>
         </div>
 
-        {/* Search & Filters */}
-        <div className="mb-8 flex flex-col sm:flex-row gap-4">
-          <div className="relative flex-1">
-            <Search className="absolute left-3 top-1/2 transform -translate-y-1/2 text-gray-400 h-4 w-4" />
-            <Input
-              placeholder="Search campaigns, brands, or categories..."
-              value={searchTerm}
-              onChange={(e) => setSearchTerm(e.target.value)}
-              className="pl-10 border-gray-300"
-            />
+        {/* Filters and Search */}
+        <div className="mb-8 flex flex-col md:flex-row gap-4">
+          <div className="flex-1">
+            <div className="relative">
+              <Search className="absolute left-3 top-1/2 transform -translate-y-1/2 text-gray-400 h-4 w-4" />
+              <Input
+                placeholder="Search campaigns, brands, or tags..."
+                value={searchQuery}
+                onChange={(e) => setSearchQuery(e.target.value)}
+                className="pl-10"
+              />
+            </div>
           </div>
-          <Button variant="outline" className="border-black text-black">
-            <Filter className="h-4 w-4 mr-2" />
-            Filters
-          </Button>
+          <Select value={selectedFilter} onValueChange={setSelectedFilter}>
+            <SelectTrigger className="w-full md:w-48">
+              <SelectValue placeholder="Filter campaigns" />
+            </SelectTrigger>
+            <SelectContent>
+              <SelectItem value="all">All Campaigns</SelectItem>
+              <SelectItem value="verified">Verified Only</SelectItem>
+              <SelectItem value="high-paying">High Paying</SelectItem>
+            </SelectContent>
+          </Select>
         </div>
 
-        {/* Main Content */}
-        <Tabs value={activeTab} onValueChange={setActiveTab} className="w-full">
-          <TabsList className="grid w-full grid-cols-4 mb-8">
-            <TabsTrigger value="campaigns" className="text-black">Active Campaigns</TabsTrigger>
-            <TabsTrigger value="applications" className="text-black">My Applications</TabsTrigger>
-            <TabsTrigger value="earnings" className="text-black">Earnings</TabsTrigger>
-            <TabsTrigger value="profile" className="text-black">Creator Profile</TabsTrigger>
+        <Tabs defaultValue="campaigns" className="space-y-6">
+          <TabsList className="grid w-full grid-cols-4">
+            <TabsTrigger value="campaigns">Available Campaigns</TabsTrigger>
+            <TabsTrigger value="applications">My Applications</TabsTrigger>
+            <TabsTrigger value="earnings">Earnings</TabsTrigger>
+            <TabsTrigger value="profile">Profile</TabsTrigger>
           </TabsList>
 
-          {/* Active Campaigns Tab */}
-          <TabsContent value="campaigns" className="space-y-6">
+          <TabsContent value="campaigns">
             <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
               {filteredCampaigns.map((campaign) => (
-                <Card key={campaign.id} className="border border-gray-300 hover:border-black transition-colors">
-                  <CardHeader className="pb-4">
-                    <div className="flex justify-between items-start mb-2">
-                      <div className="flex items-center gap-2">
-                        <div className="w-10 h-10 bg-black rounded-full flex items-center justify-center">
-                          <span className="text-white font-bold text-sm">
-                            {campaign.brandName.charAt(0)}
-                          </span>
-                        </div>
-                        <div>
-                          <p className="font-semibold text-sm text-black">{campaign.brandName}</p>
-                          {campaign.verified && (
-                            <div className="flex items-center gap-1">
-                              <CheckCircle className="h-3 w-3 text-blue-600" />
-                              <span className="text-xs text-blue-600">Verified</span>
-                            </div>
-                          )}
+                <Card key={campaign.id} className="border border-gray-200 hover:border-gray-400 transition-colors">
+                  <CardHeader>
+                    <div className="flex items-start justify-between">
+                      <div className="flex-1">
+                        <CardTitle className="text-lg mb-2 text-black">{campaign.title}</CardTitle>
+                        <div className="flex items-center gap-2 mb-2">
+                          <Badge variant="secondary" className="text-xs">{campaign.brandName}</Badge>
+                          {campaign.verified && <CheckCircle className="h-4 w-4 text-green-500" />}
                         </div>
                       </div>
-                      <Badge variant="secondary" className="bg-green-100 text-green-800">
-                        {campaign.status}
-                      </Badge>
                     </div>
-                    <CardTitle className="text-lg text-black leading-tight">
-                      {campaign.title}
-                    </CardTitle>
-                    <CardDescription className="text-sm text-gray-600">
+                    <CardDescription className="text-sm line-clamp-3">
                       {campaign.description}
                     </CardDescription>
                   </CardHeader>
-
                   <CardContent className="space-y-4">
-                    {/* Campaign Details */}
-                    <div className="space-y-2">
-                      <div className="flex justify-between text-sm">
+                    <div className="grid grid-cols-2 gap-4 text-sm">
+                      <div>
                         <span className="text-gray-500">Budget:</span>
-                        <span className="font-semibold text-black">{campaign.budget}</span>
+                        <p className="font-semibold text-green-600">{campaign.budget}</p>
                       </div>
-                      <div className="flex justify-between text-sm">
+                      <div>
                         <span className="text-gray-500">Duration:</span>
-                        <span className="font-semibold text-black">{campaign.duration}</span>
-                      </div>
-                      <div className="flex justify-between text-sm">
-                        <span className="text-gray-500">Spots Available:</span>
-                        <span className="font-semibold text-black">
-                          {campaign.spotsAvailable} / {campaign.applicants + campaign.spotsAvailable}
-                        </span>
+                        <p className="font-semibold">{campaign.duration}</p>
                       </div>
                     </div>
 
-                    {/* Platforms */}
-                    <div className="flex flex-wrap gap-2">
+                    <div className="flex flex-wrap gap-1">
                       {campaign.platforms.map((platform) => (
-                        <Badge key={platform} variant="outline" className="text-xs border-gray-300">
-                          {platform === "Instagram" && <SiInstagram className="h-3 w-3 mr-1 text-pink-400" />}
-                          {platform === "TikTok" && <SiTiktok className="h-3 w-3 mr-1 text-black" />}
-                          {platform === "YouTube" && <SiYoutube className="h-3 w-3 mr-1 text-red-400" />}
-                          {platform === "Facebook" && <SiFacebook className="h-3 w-3 mr-1 text-blue-400" />}
+                        <Badge key={platform} variant="outline" className="text-xs">
                           {platform}
                         </Badge>
                       ))}
                     </div>
 
-                    {/* Apply Button */}
-                    <Dialog>
-                      <DialogTrigger asChild>
-                        <Button 
-                          className="w-full bg-black text-white hover:bg-gray-800"
-                          onClick={() => setSelectedCampaign(campaign)}
-                        >
-                          <Send className="h-4 w-4 mr-2" />
-                          Apply Now
-                        </Button>
-                      </DialogTrigger>
-                      <DialogContent className="max-w-2xl">
-                        <DialogHeader>
-                          <DialogTitle>Apply to Campaign</DialogTitle>
-                        </DialogHeader>
-                        {selectedCampaign && (
-                          <div className="space-y-6">
-                            <div>
-                              <h3 className="font-semibold mb-2">{selectedCampaign.title}</h3>
-                              <p className="text-sm text-gray-600">{selectedCampaign.description}</p>
-                            </div>
-                            
-                            <div className="space-y-4">
-                              <div>
-                                <label className="block text-sm font-medium mb-2">Why are you perfect for this campaign?</label>
-                                <textarea 
-                                  className="w-full p-3 border rounded-md min-h-[100px]"
-                                  placeholder="Describe your experience and why you'd be great for this campaign..."
-                                />
-                              </div>
+                    <div className="flex items-center justify-between text-sm text-gray-500">
+                      <span>{campaign.applicants} applicants</span>
+                      <span>{campaign.spotsAvailable} spots left</span>
+                    </div>
 
+                    <div className="flex gap-2">
+                      <Dialog>
+                        <DialogTrigger asChild>
+                          <Button variant="outline" size="sm" className="flex-1" onClick={() => setSelectedCampaign(campaign)}>
+                            <Eye className="h-4 w-4 mr-1" />
+                            View Details
+                          </Button>
+                        </DialogTrigger>
+                        <DialogContent className="max-w-2xl">
+                          <DialogHeader>
+                            <DialogTitle>{selectedCampaign?.title}</DialogTitle>
+                          </DialogHeader>
+                          <div className="space-y-4">
+                            <p>{selectedCampaign?.description}</p>
+                            <div className="grid grid-cols-2 gap-4">
                               <div>
-                                <label className="block text-sm font-medium mb-2">Portfolio Links</label>
-                                <Input placeholder="Add links to your best work..." />
+                                <h4 className="font-semibold mb-2">Requirements</h4>
+                                <ul className="text-sm space-y-1">
+                                  <li>Followers: {selectedCampaign?.requirements.followers}</li>
+                                  <li>Engagement: {selectedCampaign?.requirements.engagement}</li>
+                                  <li>Niche: {selectedCampaign?.requirements.niche.join(', ')}</li>
+                                </ul>
                               </div>
-
-                              <div className="flex gap-3 justify-end">
-                                <Button variant="outline">Cancel</Button>
-                                <Button onClick={handleSubmitApplication} className="bg-black text-white">
-                                  <Send className="h-4 w-4 mr-2" />
-                                  Submit Application
-                                </Button>
+                              <div>
+                                <h4 className="font-semibold mb-2">Deliverables</h4>
+                                <ul className="text-sm space-y-1">
+                                  {selectedCampaign?.deliverables.map((item, index) => (
+                                    <li key={index}>• {item}</li>
+                                  ))}
+                                </ul>
                               </div>
                             </div>
                           </div>
-                        )}
-                      </DialogContent>
-                    </Dialog>
+                        </DialogContent>
+                      </Dialog>
+                      <Button size="sm" className="flex-1 bg-black text-white" onClick={() => handleApply(campaign.id)}>
+                        <Send className="h-4 w-4 mr-1" />
+                        Apply Now
+                      </Button>
+                    </div>
                   </CardContent>
                 </Card>
               ))}
             </div>
           </TabsContent>
 
-          {/* Other Tabs - Simplified for now */}
           <TabsContent value="applications">
             <Card className="border border-gray-300">
               <CardHeader>
