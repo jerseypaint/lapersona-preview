@@ -55,6 +55,8 @@ export default function MyCreatorProfile() {
   const [showCreateRoom, setShowCreateRoom] = useState(false);
   const [showSupportProject, setShowSupportProject] = useState(false);
   const [selectedFundraiser, setSelectedFundraiser] = useState<any>(null);
+  const [showNFTDetails, setShowNFTDetails] = useState(false);
+  const [selectedNFT, setSelectedNFT] = useState<any>(null);
   const [profileData, setProfileData] = useState({
     displayName: "Your Creator Profile",
     username: "@yourhandle",
@@ -745,7 +747,14 @@ export default function MyCreatorProfile() {
                             <p className="text-sm font-medium text-purple-600">{nft.rarity}</p>
                           </div>
                         </div>
-                        <Button className="w-full bg-black hover:bg-gray-800 text-white" size="sm">
+                        <Button 
+                          onClick={() => {
+                            setSelectedNFT(nft);
+                            setShowNFTDetails(true);
+                          }}
+                          className="w-full bg-black text-white" 
+                          size="sm"
+                        >
                           View Details
                         </Button>
                       </div>
@@ -6718,6 +6727,872 @@ export default function MyCreatorProfile() {
           )}
         </DialogContent>
       </Dialog>
+
+      {/* NFT Details Modal */}
+      {showNFTDetails && selectedNFT && (
+        <div className="fixed inset-0 bg-black bg-opacity-50 flex items-center justify-center z-50 p-4">
+          <div className="bg-white rounded-lg shadow-xl max-w-7xl w-full max-h-[90vh] overflow-hidden">
+            <div className="flex items-center justify-between p-6 border-b border-gray-200">
+              <div className="flex items-center space-x-4">
+                <div className="w-12 h-12 bg-gradient-to-br from-purple-500 to-blue-600 rounded-xl flex items-center justify-center">
+                  <Diamond className="w-6 h-6 text-white" />
+                </div>
+                <div>
+                  <h2 className="text-2xl font-bold text-black">{selectedNFT.name}</h2>
+                  <p className="text-gray-600">Comprehensive NFT Information & Analytics</p>
+                </div>
+              </div>
+              <Button 
+                variant="outline" 
+                size="sm" 
+                onClick={() => setShowNFTDetails(false)}
+                className="border-black text-black"
+              >
+                ✕
+              </Button>
+            </div>
+            
+            <div className="h-[75vh] overflow-y-auto">
+              <Tabs defaultValue="overview" className="w-full">
+                <TabsList className="grid w-full grid-cols-6 bg-gray-100 p-1 m-4">
+                  <TabsTrigger value="overview" className="text-black data-[state=active]:bg-white data-[state=active]:text-black">
+                    Overview
+                  </TabsTrigger>
+                  <TabsTrigger value="details" className="text-black data-[state=active]:bg-white data-[state=active]:text-black">
+                    Details
+                  </TabsTrigger>
+                  <TabsTrigger value="history" className="text-black data-[state=active]:bg-white data-[state=active]:text-black">
+                    History
+                  </TabsTrigger>
+                  <TabsTrigger value="analytics" className="text-black data-[state=active]:bg-white data-[state=active]:text-black">
+                    Analytics
+                  </TabsTrigger>
+                  <TabsTrigger value="utility" className="text-black data-[state=active]:bg-white data-[state=active]:text-black">
+                    Utility
+                  </TabsTrigger>
+                  <TabsTrigger value="marketplace" className="text-black data-[state=active]:bg-white data-[state=active]:text-black">
+                    Marketplace
+                  </TabsTrigger>
+                </TabsList>
+
+                {/* Overview Tab */}
+                <TabsContent value="overview" className="p-6 space-y-6">
+                  <div className="grid grid-cols-1 lg:grid-cols-2 gap-6">
+                    {/* NFT Visual */}
+                    <Card className="border-2 border-black">
+                      <CardContent className="p-6">
+                        <div className="relative mb-4">
+                          <img 
+                            src={selectedNFT.image} 
+                            alt={selectedNFT.name}
+                            className="w-full h-80 object-cover rounded-lg border-2 border-gray-200"
+                          />
+                          <div className="absolute top-3 right-3">
+                            <Badge className="bg-purple-500 text-white">#{selectedNFT.edition}</Badge>
+                          </div>
+                          <div className="absolute bottom-3 left-3 right-3">
+                            <div className="bg-black/80 text-white p-3 rounded-lg backdrop-blur-sm">
+                              <h3 className="font-bold text-lg">{selectedNFT.name}</h3>
+                              <p className="text-gray-200">Rarity: {selectedNFT.rarity}</p>
+                            </div>
+                          </div>
+                        </div>
+                        
+                        <div className="space-y-3">
+                          <div className="flex items-center justify-between p-3 bg-blue-50 border border-blue-200 rounded">
+                            <span className="font-medium text-blue-800">Current Price</span>
+                            <span className="text-xl font-bold text-blue-600">{selectedNFT.price} ETH</span>
+                          </div>
+                          
+                          <div className="flex items-center justify-between p-3 bg-purple-50 border border-purple-200 rounded">
+                            <span className="font-medium text-purple-800">USD Value</span>
+                            <span className="text-lg font-bold text-purple-600">${(parseFloat(selectedNFT.price) * 2340).toLocaleString()}</span>
+                          </div>
+                          
+                          <div className="flex items-center justify-between p-3 bg-green-50 border border-green-200 rounded">
+                            <span className="font-medium text-green-800">Last Sale</span>
+                            <span className="text-lg font-bold text-green-600">{(parseFloat(selectedNFT.price) * 0.85).toFixed(1)} ETH</span>
+                          </div>
+                        </div>
+                      </CardContent>
+                    </Card>
+
+                    {/* Quick Stats */}
+                    <Card className="border-2 border-black">
+                      <CardContent className="p-6">
+                        <h3 className="text-lg font-semibold text-black mb-4 flex items-center">
+                          <TrendingUp className="w-5 h-5 mr-2 text-green-500" />
+                          Quick Statistics
+                        </h3>
+                        
+                        <div className="space-y-4">
+                          <div className="grid grid-cols-2 gap-4">
+                            <div className="p-4 bg-orange-50 border border-orange-200 rounded text-center">
+                              <h4 className="text-2xl font-bold text-orange-600">73</h4>
+                              <p className="text-sm text-orange-800">Rarity Rank</p>
+                            </div>
+                            <div className="p-4 bg-indigo-50 border border-indigo-200 rounded text-center">
+                              <h4 className="text-2xl font-bold text-indigo-600">2.1K</h4>
+                              <p className="text-sm text-indigo-800">Collection Size</p>
+                            </div>
+                          </div>
+                          
+                          <div className="space-y-3">
+                            <div className="flex items-center justify-between p-3 bg-gray-50 border border-gray-200 rounded">
+                              <span className="text-sm text-gray-700">Creator</span>
+                              <span className="font-medium text-black">Emma Thompson</span>
+                            </div>
+                            <div className="flex items-center justify-between p-3 bg-gray-50 border border-gray-200 rounded">
+                              <span className="text-sm text-gray-700">Blockchain</span>
+                              <span className="font-medium text-black">Ethereum</span>
+                            </div>
+                            <div className="flex items-center justify-between p-3 bg-gray-50 border border-gray-200 rounded">
+                              <span className="text-sm text-gray-700">Token Standard</span>
+                              <span className="font-medium text-black">ERC-721</span>
+                            </div>
+                            <div className="flex items-center justify-between p-3 bg-gray-50 border border-gray-200 rounded">
+                              <span className="text-sm text-gray-700">Mint Date</span>
+                              <span className="font-medium text-black">March 15, 2024</span>
+                            </div>
+                          </div>
+                          
+                          <div className="pt-3 border-t border-gray-200">
+                            <div className="flex items-center justify-between mb-2">
+                              <span className="text-sm text-gray-700">Ownership History</span>
+                              <Badge className="bg-gray-100 text-gray-800">4 owners</Badge>
+                            </div>
+                            <div className="space-y-2">
+                              <div className="flex items-center justify-between text-sm">
+                                <span className="text-gray-600">Current Owner</span>
+                                <span className="font-medium">You</span>
+                              </div>
+                              <div className="flex items-center justify-between text-sm">
+                                <span className="text-gray-600">Previous Owner</span>
+                                <span className="text-gray-800">@fashion_collector</span>
+                              </div>
+                            </div>
+                          </div>
+                        </div>
+                      </CardContent>
+                    </Card>
+                  </div>
+                </TabsContent>
+
+                {/* Details Tab */}
+                <TabsContent value="details" className="p-6 space-y-6">
+                  <div className="grid grid-cols-1 lg:grid-cols-2 gap-6">
+                    <Card className="border-2 border-black">
+                      <CardContent className="p-6">
+                        <h3 className="text-lg font-semibold text-black mb-4 flex items-center">
+                          <FileText className="w-5 h-5 mr-2 text-blue-500" />
+                          Metadata & Attributes
+                        </h3>
+                        
+                        <div className="space-y-4">
+                          <div className="p-4 bg-blue-50 border border-blue-200 rounded">
+                            <h4 className="font-medium text-blue-800 mb-3">Core Attributes</h4>
+                            <div className="grid grid-cols-2 gap-3">
+                              {[
+                                { trait: 'Background', value: 'Gradient Purple', rarity: '12%' },
+                                { trait: 'Style', value: 'Avant-Garde', rarity: '8%' },
+                                { trait: 'Accessory', value: 'Diamond Earrings', rarity: '4%' },
+                                { trait: 'Pose', value: 'Confident Stance', rarity: '15%' },
+                                { trait: 'Lighting', value: 'Studio Pro', rarity: '6%' },
+                                { trait: 'Expression', value: 'Fierce', rarity: '11%' }
+                              ].map((attr, index) => (
+                                <div key={index} className="p-3 bg-white border border-blue-300 rounded">
+                                  <p className="text-sm font-medium text-blue-800">{attr.trait}</p>
+                                  <p className="text-xs text-blue-600">{attr.value}</p>
+                                  <Badge className="bg-blue-100 text-blue-800 text-xs mt-1">{attr.rarity}</Badge>
+                                </div>
+                              ))}
+                            </div>
+                          </div>
+
+                          <div className="p-4 bg-green-50 border border-green-200 rounded">
+                            <h4 className="font-medium text-green-800 mb-3">Technical Specifications</h4>
+                            <div className="space-y-2">
+                              {[
+                                { spec: 'Resolution', value: '4096 x 4096 pixels' },
+                                { spec: 'File Format', value: 'PNG with metadata' },
+                                { spec: 'File Size', value: '12.4 MB' },
+                                { spec: 'Color Space', value: 'sRGB' },
+                                { spec: 'Animation', value: 'Static Image' },
+                                { spec: 'Hash', value: 'QmX7Y8Z9...' }
+                              ].map((spec, index) => (
+                                <div key={index} className="flex items-center justify-between p-2 bg-white border border-green-300 rounded">
+                                  <span className="text-sm text-green-800">{spec.spec}</span>
+                                  <span className="text-sm font-medium text-green-600">{spec.value}</span>
+                                </div>
+                              ))}
+                            </div>
+                          </div>
+                        </div>
+                      </CardContent>
+                    </Card>
+
+                    <Card className="border-2 border-black">
+                      <CardContent className="p-6">
+                        <h3 className="text-lg font-semibold text-black mb-4">Collection Information</h3>
+                        
+                        <div className="space-y-4">
+                          <div className="p-4 bg-purple-50 border border-purple-200 rounded">
+                            <h4 className="font-medium text-purple-800 mb-3">Fashion Forward Collection</h4>
+                            <div className="space-y-3">
+                              <div className="flex items-center justify-between">
+                                <span className="text-sm text-purple-700">Total Items</span>
+                                <span className="font-medium text-purple-800">2,100 NFTs</span>
+                              </div>
+                              <div className="flex items-center justify-between">
+                                <span className="text-sm text-purple-700">Floor Price</span>
+                                <span className="font-medium text-purple-800">1.2 ETH</span>
+                              </div>
+                              <div className="flex items-center justify-between">
+                                <span className="text-sm text-purple-700">Total Volume</span>
+                                <span className="font-medium text-purple-800">4,567 ETH</span>
+                              </div>
+                              <div className="flex items-center justify-between">
+                                <span className="text-sm text-purple-700">Unique Owners</span>
+                                <span className="font-medium text-purple-800">1,456</span>
+                              </div>
+                            </div>
+                          </div>
+
+                          <div className="p-4 bg-yellow-50 border border-yellow-200 rounded">
+                            <h4 className="font-medium text-yellow-800 mb-3">Rarity Breakdown</h4>
+                            <div className="space-y-2">
+                              {[
+                                { rarity: 'Legendary', count: '21 (1%)', color: 'text-red-600' },
+                                { rarity: 'Ultra Rare', count: '105 (5%)', color: 'text-purple-600' },
+                                { rarity: 'Rare', count: '315 (15%)', color: 'text-blue-600' },
+                                { rarity: 'Uncommon', count: '630 (30%)', color: 'text-green-600' },
+                                { rarity: 'Common', count: '1,029 (49%)', color: 'text-gray-600' }
+                              ].map((item, index) => (
+                                <div key={index} className="flex items-center justify-between p-2 bg-white border border-yellow-300 rounded">
+                                  <span className="text-sm text-yellow-800">{item.rarity}</span>
+                                  <span className={`text-sm font-medium ${item.color}`}>{item.count}</span>
+                                </div>
+                              ))}
+                            </div>
+                          </div>
+
+                          <div className="p-3 bg-orange-50 border border-orange-200 rounded">
+                            <h4 className="font-medium text-orange-800 mb-2">Creator Royalties</h4>
+                            <div className="space-y-2">
+                              <div className="flex items-center justify-between">
+                                <span className="text-sm text-orange-700">Creator Fee</span>
+                                <span className="font-medium text-orange-800">7.5%</span>
+                              </div>
+                              <div className="flex items-center justify-between">
+                                <span className="text-sm text-orange-700">Platform Fee</span>
+                                <span className="font-medium text-orange-800">2.5%</span>
+                              </div>
+                            </div>
+                          </div>
+                        </div>
+                      </CardContent>
+                    </Card>
+                  </div>
+                </TabsContent>
+
+                {/* History Tab */}
+                <TabsContent value="history" className="p-6 space-y-6">
+                  <div className="grid grid-cols-1 lg:grid-cols-2 gap-6">
+                    <Card className="border-2 border-black">
+                      <CardContent className="p-6">
+                        <h3 className="text-lg font-semibold text-black mb-4 flex items-center">
+                          <Clock className="w-5 h-5 mr-2 text-green-500" />
+                          Transaction History
+                        </h3>
+                        
+                        <div className="space-y-3">
+                          {[
+                            {
+                              type: 'Purchase',
+                              from: '@fashion_collector',
+                              to: 'You',
+                              price: '2.5 ETH',
+                              date: 'Oct 15, 2024',
+                              status: 'Completed',
+                              hash: '0x7d8f...'
+                            },
+                            {
+                              type: 'Sale',
+                              from: '@style_maven',
+                              to: '@fashion_collector',
+                              price: '2.1 ETH',
+                              date: 'Sep 22, 2024',
+                              status: 'Completed',
+                              hash: '0x9a2b...'
+                            },
+                            {
+                              type: 'Transfer',
+                              from: '@art_enthusiast',
+                              to: '@style_maven',
+                              price: '0 ETH',
+                              date: 'Aug 30, 2024',
+                              status: 'Completed',
+                              hash: '0x3c5e...'
+                            },
+                            {
+                              type: 'Mint',
+                              from: 'Emma Thompson',
+                              to: '@art_enthusiast',
+                              price: '1.8 ETH',
+                              date: 'Mar 15, 2024',
+                              status: 'Completed',
+                              hash: '0x1f4d...'
+                            }
+                          ].map((tx, index) => (
+                            <div key={index} className="p-4 bg-gray-50 border border-gray-200 rounded">
+                              <div className="flex items-center justify-between mb-2">
+                                <div className="flex items-center space-x-2">
+                                  <Badge className={`${
+                                    tx.type === 'Purchase' ? 'bg-blue-100 text-blue-800' :
+                                    tx.type === 'Sale' ? 'bg-green-100 text-green-800' :
+                                    tx.type === 'Transfer' ? 'bg-yellow-100 text-yellow-800' :
+                                    'bg-purple-100 text-purple-800'
+                                  }`}>
+                                    {tx.type}
+                                  </Badge>
+                                  <span className="text-sm font-medium">{tx.price}</span>
+                                </div>
+                                <span className="text-xs text-gray-500">{tx.date}</span>
+                              </div>
+                              <div className="text-sm text-gray-600">
+                                <p>From: <span className="font-medium">{tx.from}</span></p>
+                                <p>To: <span className="font-medium">{tx.to}</span></p>
+                                <p className="text-xs text-gray-500 mt-1">Tx: {tx.hash}</p>
+                              </div>
+                            </div>
+                          ))}
+                        </div>
+                      </CardContent>
+                    </Card>
+
+                    <Card className="border-2 border-black">
+                      <CardContent className="p-6">
+                        <h3 className="text-lg font-semibold text-black mb-4">Price History Chart</h3>
+                        
+                        <div className="space-y-4">
+                          <div className="p-4 bg-blue-50 border border-blue-200 rounded">
+                            <h4 className="font-medium text-blue-800 mb-3">Price Performance</h4>
+                            <div className="space-y-3">
+                              <div className="flex items-center justify-between">
+                                <span className="text-sm text-blue-700">All-Time High</span>
+                                <span className="font-bold text-blue-800">3.2 ETH</span>
+                              </div>
+                              <div className="flex items-center justify-between">
+                                <span className="text-sm text-blue-700">All-Time Low</span>
+                                <span className="font-bold text-blue-800">1.8 ETH</span>
+                              </div>
+                              <div className="flex items-center justify-between">
+                                <span className="text-sm text-blue-700">30-Day Change</span>
+                                <span className="font-bold text-green-600">+19.4%</span>
+                              </div>
+                              <div className="flex items-center justify-between">
+                                <span className="text-sm text-blue-700">7-Day Change</span>
+                                <span className="font-bold text-green-600">+8.7%</span>
+                              </div>
+                            </div>
+                          </div>
+
+                          <div className="p-4 bg-green-50 border border-green-200 rounded">
+                            <h4 className="font-medium text-green-800 mb-3">Market Activity</h4>
+                            <div className="space-y-2">
+                              {[
+                                { period: 'Last 24h', volume: '12.4 ETH', trades: '8 sales' },
+                                { period: 'Last 7d', volume: '89.2 ETH', trades: '34 sales' },
+                                { period: 'Last 30d', volume: '267.8 ETH', trades: '156 sales' },
+                                { period: 'All Time', volume: '4,567 ETH', trades: '1,234 sales' }
+                              ].map((activity, index) => (
+                                <div key={index} className="flex items-center justify-between p-2 bg-white border border-green-300 rounded">
+                                  <span className="text-sm text-green-800">{activity.period}</span>
+                                  <div className="text-right">
+                                    <p className="text-sm font-medium text-green-600">{activity.volume}</p>
+                                    <p className="text-xs text-green-500">{activity.trades}</p>
+                                  </div>
+                                </div>
+                              ))}
+                            </div>
+                          </div>
+
+                          <div className="p-3 bg-purple-50 border border-purple-200 rounded">
+                            <h4 className="font-medium text-purple-800 mb-2">Listing History</h4>
+                            <div className="space-y-2">
+                              <div className="flex items-center justify-between text-sm">
+                                <span className="text-purple-700">Currently Listed</span>
+                                <Badge className="bg-red-100 text-red-800">No</Badge>
+                              </div>
+                              <div className="flex items-center justify-between text-sm">
+                                <span className="text-purple-700">Last Listed</span>
+                                <span className="text-purple-600">Sep 20, 2024</span>
+                              </div>
+                              <div className="flex items-center justify-between text-sm">
+                                <span className="text-purple-700">Listing Price</span>
+                                <span className="text-purple-600">2.8 ETH</span>
+                              </div>
+                            </div>
+                          </div>
+                        </div>
+                      </CardContent>
+                    </Card>
+                  </div>
+                </TabsContent>
+
+                {/* Analytics Tab */}
+                <TabsContent value="analytics" className="p-6 space-y-6">
+                  <div className="grid grid-cols-1 lg:grid-cols-2 gap-6">
+                    <Card className="border-2 border-black">
+                      <CardContent className="p-6">
+                        <h3 className="text-lg font-semibold text-black mb-4 flex items-center">
+                          <BarChart3 className="w-5 h-5 mr-2 text-indigo-500" />
+                          Performance Analytics
+                        </h3>
+                        
+                        <div className="space-y-4">
+                          <div className="p-4 bg-indigo-50 border border-indigo-200 rounded">
+                            <h4 className="font-medium text-indigo-800 mb-3">Investment Performance</h4>
+                            <div className="grid grid-cols-2 gap-3">
+                              <div className="p-3 bg-white border border-indigo-300 rounded text-center">
+                                <h5 className="text-2xl font-bold text-indigo-600">+38.9%</h5>
+                                <p className="text-xs text-indigo-700">Total Return</p>
+                              </div>
+                              <div className="p-3 bg-white border border-indigo-300 rounded text-center">
+                                <h5 className="text-2xl font-bold text-green-600">+$1,247</h5>
+                                <p className="text-xs text-indigo-700">Profit (USD)</p>
+                              </div>
+                              <div className="p-3 bg-white border border-indigo-300 rounded text-center">
+                                <h5 className="text-2xl font-bold text-indigo-600">234 days</h5>
+                                <p className="text-xs text-indigo-700">Hold Period</p>
+                              </div>
+                              <div className="p-3 bg-white border border-indigo-300 rounded text-center">
+                                <h5 className="text-2xl font-bold text-orange-600">8.2/10</h5>
+                                <p className="text-xs text-indigo-700">Rarity Score</p>
+                              </div>
+                            </div>
+                          </div>
+
+                          <div className="p-4 bg-orange-50 border border-orange-200 rounded">
+                            <h4 className="font-medium text-orange-800 mb-3">Market Comparison</h4>
+                            <div className="space-y-2">
+                              {[
+                                { metric: 'vs. Collection Floor', performance: '+108%', status: 'outperforming' },
+                                { metric: 'vs. Collection Average', performance: '+67%', status: 'outperforming' },
+                                { metric: 'vs. ETH Price', performance: '+12%', status: 'outperforming' },
+                                { metric: 'vs. NFT Market', performance: '+23%', status: 'outperforming' }
+                              ].map((comp, index) => (
+                                <div key={index} className="flex items-center justify-between p-2 bg-white border border-orange-300 rounded">
+                                  <span className="text-sm text-orange-800">{comp.metric}</span>
+                                  <div className="flex items-center space-x-2">
+                                    <span className="text-sm font-medium text-green-600">{comp.performance}</span>
+                                    <TrendingUp className="w-3 h-3 text-green-500" />
+                                  </div>
+                                </div>
+                              ))}
+                            </div>
+                          </div>
+                        </div>
+                      </CardContent>
+                    </Card>
+
+                    <Card className="border-2 border-black">
+                      <CardContent className="p-6">
+                        <h3 className="text-lg font-semibold text-black mb-4">Predictive Analytics</h3>
+                        
+                        <div className="space-y-4">
+                          <div className="p-4 bg-purple-50 border border-purple-200 rounded">
+                            <h4 className="font-medium text-purple-800 mb-3">AI Price Predictions</h4>
+                            <div className="space-y-3">
+                              {[
+                                { timeframe: '7 Days', prediction: '2.7 ETH', confidence: '78%', trend: 'up' },
+                                { timeframe: '30 Days', prediction: '2.9 ETH', confidence: '65%', trend: 'up' },
+                                { timeframe: '90 Days', prediction: '3.1 ETH', confidence: '52%', trend: 'up' },
+                                { timeframe: '1 Year', prediction: '3.8 ETH', confidence: '34%', trend: 'up' }
+                              ].map((pred, index) => (
+                                <div key={index} className="p-3 bg-white border border-purple-300 rounded">
+                                  <div className="flex items-center justify-between mb-1">
+                                    <span className="text-sm font-medium text-purple-800">{pred.timeframe}</span>
+                                    <div className="flex items-center space-x-1">
+                                      <span className="text-sm font-bold text-purple-600">{pred.prediction}</span>
+                                      <TrendingUp className="w-3 h-3 text-green-500" />
+                                    </div>
+                                  </div>
+                                  <div className="flex items-center justify-between">
+                                    <span className="text-xs text-purple-600">Confidence</span>
+                                    <Badge className="bg-purple-100 text-purple-800 text-xs">{pred.confidence}</Badge>
+                                  </div>
+                                </div>
+                              ))}
+                            </div>
+                          </div>
+
+                          <div className="p-4 bg-yellow-50 border border-yellow-200 rounded">
+                            <h4 className="font-medium text-yellow-800 mb-3">Market Insights</h4>
+                            <div className="space-y-2">
+                              {[
+                                { insight: 'High collector interest', status: 'positive' },
+                                { insight: 'Trending in fashion NFTs', status: 'positive' },
+                                { insight: 'Limited supply advantage', status: 'positive' },
+                                { insight: 'Strong creator reputation', status: 'positive' },
+                                { insight: 'Growing collection value', status: 'positive' }
+                              ].map((insight, index) => (
+                                <div key={index} className="flex items-center justify-between p-2 bg-white border border-yellow-300 rounded">
+                                  <span className="text-sm text-yellow-800">{insight.insight}</span>
+                                  <Badge className="bg-green-100 text-green-800 text-xs">✓</Badge>
+                                </div>
+                              ))}
+                            </div>
+                          </div>
+
+                          <div className="p-3 bg-teal-50 border border-teal-200 rounded">
+                            <h4 className="font-medium text-teal-800 mb-2">Risk Assessment</h4>
+                            <div className="space-y-2">
+                              <div className="flex items-center justify-between">
+                                <span className="text-sm text-teal-700">Liquidity Risk</span>
+                                <Badge className="bg-green-100 text-green-800 text-xs">Low</Badge>
+                              </div>
+                              <div className="flex items-center justify-between">
+                                <span className="text-sm text-teal-700">Market Risk</span>
+                                <Badge className="bg-yellow-100 text-yellow-800 text-xs">Medium</Badge>
+                              </div>
+                              <div className="flex items-center justify-between">
+                                <span className="text-sm text-teal-700">Collection Risk</span>
+                                <Badge className="bg-green-100 text-green-800 text-xs">Low</Badge>
+                              </div>
+                            </div>
+                          </div>
+                        </div>
+                      </CardContent>
+                    </Card>
+                  </div>
+                </TabsContent>
+
+                {/* Utility Tab */}
+                <TabsContent value="utility" className="p-6 space-y-6">
+                  <div className="grid grid-cols-1 lg:grid-cols-2 gap-6">
+                    <Card className="border-2 border-black">
+                      <CardContent className="p-6">
+                        <h3 className="text-lg font-semibold text-black mb-4 flex items-center">
+                          <Zap className="w-5 h-5 mr-2 text-yellow-500" />
+                          NFT Utilities & Benefits
+                        </h3>
+                        
+                        <div className="space-y-4">
+                          <div className="p-4 bg-yellow-50 border border-yellow-200 rounded">
+                            <h4 className="font-medium text-yellow-800 mb-3">Exclusive Access</h4>
+                            <div className="space-y-2">
+                              {[
+                                { benefit: 'VIP Creator Chat Access', status: 'active', icon: '💬' },
+                                { benefit: 'Early Product Drops', status: 'active', icon: '🛍️' },
+                                { benefit: 'Fashion Week Invites', status: 'active', icon: '👗' },
+                                { benefit: 'Private Styling Sessions', status: 'active', icon: '✨' },
+                                { benefit: 'Backstage Content', status: 'active', icon: '🎭' }
+                              ].map((benefit, index) => (
+                                <div key={index} className="flex items-center justify-between p-3 bg-white border border-yellow-300 rounded">
+                                  <div className="flex items-center space-x-2">
+                                    <span className="text-lg">{benefit.icon}</span>
+                                    <span className="text-sm text-yellow-800">{benefit.benefit}</span>
+                                  </div>
+                                  <Badge className="bg-green-100 text-green-800 text-xs">Active</Badge>
+                                </div>
+                              ))}
+                            </div>
+                          </div>
+
+                          <div className="p-4 bg-blue-50 border border-blue-200 rounded">
+                            <h4 className="font-medium text-blue-800 mb-3">Token Rewards</h4>
+                            <div className="space-y-2">
+                              {[
+                                { reward: 'Monthly EMMA Tokens', amount: '50 EMMA', earned: '450 EMMA' },
+                                { reward: 'Engagement Bonus', amount: '25 EMMA', earned: '200 EMMA' },
+                                { reward: 'Referral Rewards', amount: '100 EMMA', earned: '300 EMMA' },
+                                { reward: 'Collection Bonus', amount: '200 EMMA', earned: '200 EMMA' }
+                              ].map((reward, index) => (
+                                <div key={index} className="p-2 bg-white border border-blue-300 rounded">
+                                  <div className="flex items-center justify-between mb-1">
+                                    <span className="text-sm font-medium text-blue-800">{reward.reward}</span>
+                                    <span className="text-sm text-blue-600">{reward.amount}/month</span>
+                                  </div>
+                                  <div className="flex items-center justify-between">
+                                    <span className="text-xs text-blue-600">Total Earned</span>
+                                    <span className="text-xs font-bold text-blue-800">{reward.earned}</span>
+                                  </div>
+                                </div>
+                              ))}
+                            </div>
+                          </div>
+                        </div>
+                      </CardContent>
+                    </Card>
+
+                    <Card className="border-2 border-black">
+                      <CardContent className="p-6">
+                        <h3 className="text-lg font-semibold text-black mb-4">Future Utilities</h3>
+                        
+                        <div className="space-y-4">
+                          <div className="p-4 bg-purple-50 border border-purple-200 rounded">
+                            <h4 className="font-medium text-purple-800 mb-3">Upcoming Features</h4>
+                            <div className="space-y-3">
+                              {[
+                                { feature: 'Virtual Fashion Shows', eta: 'Q1 2025', status: 'development' },
+                                { feature: 'AR Try-On Integration', eta: 'Q2 2025', status: 'planning' },
+                                { feature: 'Metaverse Wearables', eta: 'Q3 2025', status: 'concept' },
+                                { feature: 'AI Style Assistant', eta: 'Q4 2025', status: 'research' }
+                              ].map((feature, index) => (
+                                <div key={index} className="p-3 bg-white border border-purple-300 rounded">
+                                  <div className="flex items-center justify-between mb-1">
+                                    <span className="text-sm font-medium text-purple-800">{feature.feature}</span>
+                                    <Badge className={`text-xs ${
+                                      feature.status === 'development' ? 'bg-blue-100 text-blue-800' :
+                                      feature.status === 'planning' ? 'bg-yellow-100 text-yellow-800' :
+                                      feature.status === 'concept' ? 'bg-orange-100 text-orange-800' :
+                                      'bg-gray-100 text-gray-800'
+                                    }`}>
+                                      {feature.status}
+                                    </Badge>
+                                  </div>
+                                  <span className="text-xs text-purple-600">ETA: {feature.eta}</span>
+                                </div>
+                              ))}
+                            </div>
+                          </div>
+
+                          <div className="p-4 bg-green-50 border border-green-200 rounded">
+                            <h4 className="font-medium text-green-800 mb-3">Staking Rewards</h4>
+                            <div className="space-y-2">
+                              <div className="p-3 bg-white border border-green-300 rounded">
+                                <div className="flex items-center justify-between mb-2">
+                                  <span className="text-sm font-medium text-green-800">Stake NFT for Rewards</span>
+                                  <Badge className="bg-green-100 text-green-800 text-xs">Available</Badge>
+                                </div>
+                                <div className="space-y-1">
+                                  <div className="flex items-center justify-between text-xs">
+                                    <span className="text-green-700">Daily Rewards</span>
+                                    <span className="font-medium text-green-600">10 EMMA</span>
+                                  </div>
+                                  <div className="flex items-center justify-between text-xs">
+                                    <span className="text-green-700">APY</span>
+                                    <span className="font-medium text-green-600">15.7%</span>
+                                  </div>
+                                  <div className="flex items-center justify-between text-xs">
+                                    <span className="text-green-700">Lock Period</span>
+                                    <span className="font-medium text-green-600">30 days min</span>
+                                  </div>
+                                </div>
+                              </div>
+                            </div>
+                          </div>
+
+                          <div className="p-3 bg-orange-50 border border-orange-200 rounded">
+                            <h4 className="font-medium text-orange-800 mb-2">Governance Rights</h4>
+                            <div className="space-y-2">
+                              <div className="flex items-center justify-between text-sm">
+                                <span className="text-orange-700">Voting Power</span>
+                                <span className="font-medium text-orange-600">1.2x weight</span>
+                              </div>
+                              <div className="flex items-center justify-between text-sm">
+                                <span className="text-orange-700">Proposal Submission</span>
+                                <Badge className="bg-green-100 text-green-800 text-xs">Enabled</Badge>
+                              </div>
+                              <div className="flex items-center justify-between text-sm">
+                                <span className="text-orange-700">Community Treasury</span>
+                                <Badge className="bg-blue-100 text-blue-800 text-xs">Access</Badge>
+                              </div>
+                            </div>
+                          </div>
+                        </div>
+                      </CardContent>
+                    </Card>
+                  </div>
+                </TabsContent>
+
+                {/* Marketplace Tab */}
+                <TabsContent value="marketplace" className="p-6 space-y-6">
+                  <div className="grid grid-cols-1 lg:grid-cols-2 gap-6">
+                    <Card className="border-2 border-black">
+                      <CardContent className="p-6">
+                        <h3 className="text-lg font-semibold text-black mb-4 flex items-center">
+                          <ShoppingBag className="w-5 h-5 mr-2 text-green-500" />
+                          Marketplace Actions
+                        </h3>
+                        
+                        <div className="space-y-4">
+                          <div className="p-4 bg-green-50 border border-green-200 rounded">
+                            <h4 className="font-medium text-green-800 mb-3">Listing Options</h4>
+                            <div className="space-y-3">
+                              <Button className="w-full bg-blue-600 text-white">
+                                <Tag className="w-4 h-4 mr-2" />
+                                List for Fixed Price
+                              </Button>
+                              <Button className="w-full bg-purple-600 text-white">
+                                <TrendingUp className="w-4 h-4 mr-2" />
+                                Start Auction
+                              </Button>
+                              <Button className="w-full bg-orange-600 text-white">
+                                <Users className="w-4 h-4 mr-2" />
+                                Accept Offers
+                              </Button>
+                            </div>
+                            
+                            <div className="mt-4 p-3 bg-white border border-green-300 rounded">
+                              <h5 className="text-sm font-medium text-green-800 mb-2">Suggested Pricing</h5>
+                              <div className="space-y-1">
+                                <div className="flex items-center justify-between text-xs">
+                                  <span className="text-green-700">Floor Price</span>
+                                  <span className="font-medium text-green-600">1.2 ETH</span>
+                                </div>
+                                <div className="flex items-center justify-between text-xs">
+                                  <span className="text-green-700">Suggested Price</span>
+                                  <span className="font-medium text-green-600">2.8-3.2 ETH</span>
+                                </div>
+                                <div className="flex items-center justify-between text-xs">
+                                  <span className="text-green-700">Quick Sale</span>
+                                  <span className="font-medium text-green-600">2.3 ETH</span>
+                                </div>
+                              </div>
+                            </div>
+                          </div>
+
+                          <div className="p-4 bg-blue-50 border border-blue-200 rounded">
+                            <h4 className="font-medium text-blue-800 mb-3">Current Offers</h4>
+                            <div className="space-y-2">
+                              {[
+                                { user: '@crypto_collector', amount: '2.3 ETH', expires: '3 days' },
+                                { user: '@fashion_investor', amount: '2.1 ETH', expires: '1 week' },
+                                { user: '@nft_enthusiast', amount: '2.0 ETH', expires: '2 days' }
+                              ].map((offer, index) => (
+                                <div key={index} className="p-3 bg-white border border-blue-300 rounded">
+                                  <div className="flex items-center justify-between mb-1">
+                                    <span className="text-sm font-medium text-blue-800">{offer.user}</span>
+                                    <span className="text-sm text-blue-600">{offer.amount}</span>
+                                  </div>
+                                  <div className="flex items-center justify-between">
+                                    <span className="text-xs text-blue-600">Expires in {offer.expires}</span>
+                                    <div className="flex space-x-1">
+                                      <Button size="sm" className="bg-green-600 text-white text-xs px-2 py-1">
+                                        Accept
+                                      </Button>
+                                      <Button size="sm" className="bg-red-600 text-white text-xs px-2 py-1">
+                                        Decline
+                                      </Button>
+                                    </div>
+                                  </div>
+                                </div>
+                              ))}
+                            </div>
+                          </div>
+                        </div>
+                      </CardContent>
+                    </Card>
+
+                    <Card className="border-2 border-black">
+                      <CardContent className="p-6">
+                        <h3 className="text-lg font-semibold text-black mb-4">Similar NFTs & Market</h3>
+                        
+                        <div className="space-y-4">
+                          <div className="p-4 bg-purple-50 border border-purple-200 rounded">
+                            <h4 className="font-medium text-purple-800 mb-3">Similar Items</h4>
+                            <div className="space-y-3">
+                              {[
+                                { name: 'Fashion Forward #023', price: '2.8 ETH', rarity: 'Ultra Rare' },
+                                { name: 'Fashion Forward #057', price: '2.6 ETH', rarity: 'Rare' },
+                                { name: 'Fashion Forward #134', price: '3.1 ETH', rarity: 'Ultra Rare' }
+                              ].map((similar, index) => (
+                                <div key={index} className="p-3 bg-white border border-purple-300 rounded">
+                                  <div className="flex items-center justify-between mb-1">
+                                    <span className="text-sm font-medium text-purple-800">{similar.name}</span>
+                                    <span className="text-sm text-purple-600">{similar.price}</span>
+                                  </div>
+                                  <div className="flex items-center justify-between">
+                                    <Badge className="bg-purple-100 text-purple-800 text-xs">{similar.rarity}</Badge>
+                                    <Button size="sm" className="bg-purple-600 text-white text-xs px-2 py-1">
+                                      View
+                                    </Button>
+                                  </div>
+                                </div>
+                              ))}
+                            </div>
+                          </div>
+
+                          <div className="p-4 bg-yellow-50 border border-yellow-200 rounded">
+                            <h4 className="font-medium text-yellow-800 mb-3">Market Activity</h4>
+                            <div className="space-y-2">
+                              {[
+                                { activity: 'Fashion Forward #089 sold', price: '2.7 ETH', time: '2h ago' },
+                                { activity: 'Fashion Forward #156 listed', price: '3.0 ETH', time: '4h ago' },
+                                { activity: 'Fashion Forward #201 sold', price: '2.4 ETH', time: '6h ago' }
+                              ].map((activity, index) => (
+                                <div key={index} className="p-2 bg-white border border-yellow-300 rounded">
+                                  <div className="flex items-center justify-between mb-1">
+                                    <span className="text-xs text-yellow-800">{activity.activity}</span>
+                                    <span className="text-xs text-yellow-600">{activity.time}</span>
+                                  </div>
+                                  <span className="text-xs font-medium text-yellow-700">{activity.price}</span>
+                                </div>
+                              ))}
+                            </div>
+                          </div>
+
+                          <div className="p-3 bg-orange-50 border border-orange-200 rounded">
+                            <h4 className="font-medium text-orange-800 mb-2">Quick Actions</h4>
+                            <div className="grid grid-cols-2 gap-2">
+                              <Button size="sm" className="bg-orange-600 text-white text-xs">
+                                <Share className="w-3 h-3 mr-1" />
+                                Share NFT
+                              </Button>
+                              <Button size="sm" className="bg-orange-600 text-white text-xs">
+                                <Download className="w-3 h-3 mr-1" />
+                                Download
+                              </Button>
+                              <Button size="sm" className="bg-orange-600 text-white text-xs">
+                                <Heart className="w-3 h-3 mr-1" />
+                                Add to Wishlist
+                              </Button>
+                              <Button size="sm" className="bg-orange-600 text-white text-xs">
+                                <Gift className="w-3 h-3 mr-1" />
+                                Gift NFT
+                              </Button>
+                            </div>
+                          </div>
+                        </div>
+                      </CardContent>
+                    </Card>
+                  </div>
+                </TabsContent>
+              </Tabs>
+            </div>
+
+            {/* Modal Actions */}
+            <div className="flex items-center justify-between p-6 border-t border-gray-200 bg-gray-50">
+              <div className="flex items-center space-x-4">
+                <div className="flex items-center space-x-2">
+                  <Badge className="bg-purple-100 text-purple-800">Ultra Rare</Badge>
+                  <span className="text-sm text-gray-600">Edition #{selectedNFT.edition} of {selectedNFT.name}</span>
+                </div>
+              </div>
+              <div className="flex items-center space-x-3">
+                <Button variant="outline" size="sm" className="border-black text-black">
+                  <Share className="w-4 h-4 mr-1" />
+                  Share NFT
+                </Button>
+                <Button variant="outline" size="sm" className="border-black text-black">
+                  <Heart className="w-4 h-4 mr-1" />
+                  Add to Favorites
+                </Button>
+                <Button 
+                  size="sm" 
+                  className="bg-black text-white"
+                  onClick={() => setShowNFTDetails(false)}
+                >
+                  <Eye className="w-4 h-4 mr-1" />
+                  Close Details
+                </Button>
+              </div>
+            </div>
+          </div>
+        </div>
+      )}
     </div>
   );
 }
