@@ -29,7 +29,8 @@ import {
   Hash, AtSign, UserPlus, UserMinus, UserCheck, Bell, BellOff,
   Lock, Unlock, Key, Mail, MailOpen, Image, FileImage, Film,
   FileVideo, Folder, File, Save, Printer, ScanLine, Code,
-  Terminal, Database, Server, Cloud, CloudUpload, CloudDownload
+  Terminal, Database, Server, Cloud, CloudUpload, CloudDownload,
+  MoreHorizontal
 } from 'lucide-react';
 
 // Enhanced interfaces with more detailed properties
@@ -762,7 +763,7 @@ export default function TalentHub() {
           <div className="absolute bottom-3 left-3">
             <Badge className={`
               ${post.type === 'design' ? 'bg-purple-600' : ''}
-              ${post.type === 'styling' ? 'bg-blue-600' : ''}
+              ${post.type === 'outfit' ? 'bg-blue-600' : ''}
               ${post.type === 'tutorial' ? 'bg-green-600' : ''}
               ${post.type === 'live' ? 'bg-red-600' : ''}
               ${post.type === 'challenge' ? 'bg-orange-600' : ''}
