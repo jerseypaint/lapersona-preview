@@ -24,7 +24,7 @@ import {
   ArrowDown, ArrowLeft, ArrowRight, Hash, AtSign, DollarSign,
   Home, Compass, Library, History, Clock as WatchLater, Users as Subscriptions,
   Radio as LiveTv, Video as VideoLibrary, Podcast, Cast, MessageSquare as ClosedCaption, BarChart3,
-  Tablet, Activity, HardDrive, Folder
+  Tablet, Activity, HardDrive, Folder, ShoppingBag
 } from "lucide-react";
 
 // Enhanced interfaces for sophisticated video platform
@@ -3255,7 +3255,7 @@ export default function FashionVideos() {
                                 </Button>
                               </div>
                               <Badge variant="outline" className="text-xs border-gray-300 text-gray-600">
-                                {series.genre}
+                                {series.category}
                               </Badge>
                             </div>
                           </div>
