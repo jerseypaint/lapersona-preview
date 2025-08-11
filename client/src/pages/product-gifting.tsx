@@ -306,12 +306,412 @@ export default function ProductGifting() {
             </div>
           </TabsContent>
 
-          <TabsContent value="analytics" className="space-y-6">
-            <div className="text-center py-12">
-              <BarChart3 className="h-12 w-12 text-gray-400 mx-auto mb-4" />
-              <h3 className="text-xl font-semibold text-black mb-2">Analytics Coming Soon</h3>
-              <p className="text-gray-600">Track your application success rate and campaign performance.</p>
+          <TabsContent value="analytics" className="space-y-8">
+            {/* Analytics Overview Header */}
+            <div className="text-center mb-8">
+              <h2 className="text-3xl font-bold text-black mb-4">Performance Analytics</h2>
+              <p className="text-lg text-gray-600 max-w-3xl mx-auto">
+                Track your gifting campaign performance, application success rates, and optimize your strategy with data-driven insights.
+              </p>
             </div>
+
+            {/* Key Performance Metrics */}
+            <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
+              <Card className="border-2 border-black">
+                <CardContent className="p-6">
+                  <div className="flex items-center justify-between">
+                    <div>
+                      <p className="text-sm font-medium text-gray-600">Total Applications</p>
+                      <p className="text-3xl font-bold text-black">47</p>
+                      <p className="text-xs text-green-600 flex items-center gap-1 mt-1">
+                        <ArrowUp className="h-3 w-3" />
+                        +12% this month
+                      </p>
+                    </div>
+                    <div className="w-12 h-12 bg-blue-100 rounded-full flex items-center justify-center">
+                      <FileText className="h-6 w-6 text-blue-600" />
+                    </div>
+                  </div>
+                </CardContent>
+              </Card>
+
+              <Card className="border-2 border-black">
+                <CardContent className="p-6">
+                  <div className="flex items-center justify-between">
+                    <div>
+                      <p className="text-sm font-medium text-gray-600">Approved</p>
+                      <p className="text-3xl font-bold text-black">23</p>
+                      <p className="text-xs text-green-600 flex items-center gap-1 mt-1">
+                        <ArrowUp className="h-3 w-3" />
+                        +18% this month
+                      </p>
+                    </div>
+                    <div className="w-12 h-12 bg-green-100 rounded-full flex items-center justify-center">
+                      <CheckCircle className="h-6 w-6 text-green-600" />
+                    </div>
+                  </div>
+                </CardContent>
+              </Card>
+
+              <Card className="border-2 border-black">
+                <CardContent className="p-6">
+                  <div className="flex items-center justify-between">
+                    <div>
+                      <p className="text-sm font-medium text-gray-600">Success Rate</p>
+                      <p className="text-3xl font-bold text-black">68%</p>
+                      <p className="text-xs text-green-600 flex items-center gap-1 mt-1">
+                        <ArrowUp className="h-3 w-3" />
+                        +5% this month
+                      </p>
+                    </div>
+                    <div className="w-12 h-12 bg-purple-100 rounded-full flex items-center justify-center">
+                      <Target className="h-6 w-6 text-purple-600" />
+                    </div>
+                  </div>
+                </CardContent>
+              </Card>
+
+              <Card className="border-2 border-black">
+                <CardContent className="p-6">
+                  <div className="flex items-center justify-between">
+                    <div>
+                      <p className="text-sm font-medium text-gray-600">Total Value</p>
+                      <p className="text-3xl font-bold text-black">$15.2K</p>
+                      <p className="text-xs text-green-600 flex items-center gap-1 mt-1">
+                        <ArrowUp className="h-3 w-3" />
+                        +34% this month
+                      </p>
+                    </div>
+                    <div className="w-12 h-12 bg-yellow-100 rounded-full flex items-center justify-center">
+                      <DollarSign className="h-6 w-6 text-yellow-600" />
+                    </div>
+                  </div>
+                </CardContent>
+              </Card>
+            </div>
+
+            {/* Application Status Overview */}
+            <Card className="border-2 border-black">
+              <CardHeader>
+                <CardTitle className="text-black text-xl flex items-center gap-2">
+                  <PieChart className="h-6 w-6" />
+                  Application Status Breakdown
+                </CardTitle>
+              </CardHeader>
+              <CardContent>
+                <div className="grid md:grid-cols-2 gap-6">
+                  <div className="space-y-4">
+                    <div className="flex items-center justify-between p-4 bg-green-50 rounded-lg border border-green-200">
+                      <div className="flex items-center gap-3">
+                        <div className="w-4 h-4 bg-green-500 rounded-full"></div>
+                        <span className="font-medium text-black">Approved</span>
+                      </div>
+                      <div className="text-right">
+                        <div className="font-bold text-green-700">23</div>
+                        <div className="text-sm text-green-600">49%</div>
+                      </div>
+                    </div>
+
+                    <div className="flex items-center justify-between p-4 bg-blue-50 rounded-lg border border-blue-200">
+                      <div className="flex items-center gap-3">
+                        <div className="w-4 h-4 bg-blue-500 rounded-full"></div>
+                        <span className="font-medium text-black">Pending</span>
+                      </div>
+                      <div className="text-right">
+                        <div className="font-bold text-blue-700">16</div>
+                        <div className="text-sm text-blue-600">34%</div>
+                      </div>
+                    </div>
+
+                    <div className="flex items-center justify-between p-4 bg-red-50 rounded-lg border border-red-200">
+                      <div className="flex items-center gap-3">
+                        <div className="w-4 h-4 bg-red-500 rounded-full"></div>
+                        <span className="font-medium text-black">Rejected</span>
+                      </div>
+                      <div className="text-right">
+                        <div className="font-bold text-red-700">8</div>
+                        <div className="text-sm text-red-600">17%</div>
+                      </div>
+                    </div>
+                  </div>
+
+                  <div className="space-y-4">
+                    <h4 className="font-semibold text-black">Performance Insights</h4>
+                    <div className="space-y-3 text-sm">
+                      <div className="flex items-start gap-2">
+                        <TrendingUp className="h-4 w-4 text-green-600 mt-0.5" />
+                        <span className="text-gray-600">Your success rate is 18% above platform average</span>
+                      </div>
+                      <div className="flex items-start gap-2">
+                        <Star className="h-4 w-4 text-yellow-600 mt-0.5" />
+                        <span className="text-gray-600">Beauty campaigns show highest approval rate (78%)</span>
+                      </div>
+                      <div className="flex items-start gap-2">
+                        <Calendar className="h-4 w-4 text-blue-600 mt-0.5" />
+                        <span className="text-gray-600">Best application time: Monday-Wednesday mornings</span>
+                      </div>
+                      <div className="flex items-start gap-2">
+                        <Users className="h-4 w-4 text-purple-600 mt-0.5" />
+                        <span className="text-gray-600">Campaigns requiring 5K-15K followers have best success</span>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+              </CardContent>
+            </Card>
+
+            {/* Category Performance */}
+            <Card className="border-2 border-black">
+              <CardHeader>
+                <CardTitle className="text-black text-xl flex items-center gap-2">
+                  <BarChart3 className="h-6 w-6" />
+                  Performance by Category
+                </CardTitle>
+              </CardHeader>
+              <CardContent>
+                <div className="space-y-6">
+                  <div className="space-y-4">
+                    <div className="flex items-center justify-between">
+                      <span className="font-medium text-black">Beauty</span>
+                      <span className="text-sm text-gray-600">18 applications • 78% success</span>
+                    </div>
+                    <div className="w-full bg-gray-200 rounded-full h-2">
+                      <div className="bg-pink-500 h-2 rounded-full" style={{width: '78%'}}></div>
+                    </div>
+                    <div className="flex justify-between text-sm text-gray-600">
+                      <span>14 approved • $4.2K value</span>
+                      <span>Avg: $300/campaign</span>
+                    </div>
+                  </div>
+
+                  <div className="space-y-4">
+                    <div className="flex items-center justify-between">
+                      <span className="font-medium text-black">Fashion</span>
+                      <span className="text-sm text-gray-600">19 applications • 63% success</span>
+                    </div>
+                    <div className="w-full bg-gray-200 rounded-full h-2">
+                      <div className="bg-blue-500 h-2 rounded-full" style={{width: '63%'}}></div>
+                    </div>
+                    <div className="flex justify-between text-sm text-gray-600">
+                      <span>12 approved • $7.8K value</span>
+                      <span>Avg: $650/campaign</span>
+                    </div>
+                  </div>
+
+                  <div className="space-y-4">
+                    <div className="flex items-center justify-between">
+                      <span className="font-medium text-black">Lifestyle</span>
+                      <span className="text-sm text-gray-600">10 applications • 60% success</span>
+                    </div>
+                    <div className="w-full bg-gray-200 rounded-full h-2">
+                      <div className="bg-green-500 h-2 rounded-full" style={{width: '60%'}}></div>
+                    </div>
+                    <div className="flex justify-between text-sm text-gray-600">
+                      <span>6 approved • $3.2K value</span>
+                      <span>Avg: $533/campaign</span>
+                    </div>
+                  </div>
+                </div>
+              </CardContent>
+            </Card>
+
+            {/* Monthly Performance Trend */}
+            <Card className="border-2 border-black">
+              <CardHeader>
+                <CardTitle className="text-black text-xl flex items-center gap-2">
+                  <Activity className="h-6 w-6" />
+                  Monthly Performance Trend
+                </CardTitle>
+              </CardHeader>
+              <CardContent>
+                <div className="grid md:grid-cols-3 gap-6">
+                  <div className="space-y-2">
+                    <h4 className="font-semibold text-black">December 2024</h4>
+                    <div className="space-y-2 text-sm">
+                      <div className="flex justify-between">
+                        <span className="text-gray-600">Applications:</span>
+                        <span className="font-medium text-black">12</span>
+                      </div>
+                      <div className="flex justify-between">
+                        <span className="text-gray-600">Approved:</span>
+                        <span className="font-medium text-green-600">7</span>
+                      </div>
+                      <div className="flex justify-between">
+                        <span className="text-gray-600">Success Rate:</span>
+                        <span className="font-medium text-black">58%</span>
+                      </div>
+                      <div className="flex justify-between">
+                        <span className="text-gray-600">Value:</span>
+                        <span className="font-medium text-black">$3.1K</span>
+                      </div>
+                    </div>
+                  </div>
+
+                  <div className="space-y-2">
+                    <h4 className="font-semibold text-black">January 2025</h4>
+                    <div className="space-y-2 text-sm">
+                      <div className="flex justify-between">
+                        <span className="text-gray-600">Applications:</span>
+                        <span className="font-medium text-black">18</span>
+                      </div>
+                      <div className="flex justify-between">
+                        <span className="text-gray-600">Approved:</span>
+                        <span className="font-medium text-green-600">11</span>
+                      </div>
+                      <div className="flex justify-between">
+                        <span className="text-gray-600">Success Rate:</span>
+                        <span className="font-medium text-black">61%</span>
+                      </div>
+                      <div className="flex justify-between">
+                        <span className="text-gray-600">Value:</span>
+                        <span className="font-medium text-black">$5.8K</span>
+                      </div>
+                    </div>
+                  </div>
+
+                  <div className="space-y-2">
+                    <h4 className="font-semibold text-black">February 2025</h4>
+                    <div className="space-y-2 text-sm">
+                      <div className="flex justify-between">
+                        <span className="text-gray-600">Applications:</span>
+                        <span className="font-medium text-black">17</span>
+                      </div>
+                      <div className="flex justify-between">
+                        <span className="text-gray-600">Approved:</span>
+                        <span className="font-medium text-green-600">12</span>
+                      </div>
+                      <div className="flex justify-between">
+                        <span className="text-gray-600">Success Rate:</span>
+                        <span className="font-medium text-black">71%</span>
+                      </div>
+                      <div className="flex justify-between">
+                        <span className="text-gray-600">Value:</span>
+                        <span className="font-medium text-black">$6.3K</span>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+              </CardContent>
+            </Card>
+
+            {/* Top Performing Brands */}
+            <Card className="border-2 border-black">
+              <CardHeader>
+                <CardTitle className="text-black text-xl flex items-center gap-2">
+                  <Award className="h-6 w-6" />
+                  Top Performing Brands
+                </CardTitle>
+                <CardDescription className="text-gray-600">
+                  Brands with highest approval rates and product values
+                </CardDescription>
+              </CardHeader>
+              <CardContent>
+                <div className="space-y-4">
+                  <div className="flex items-center justify-between p-4 bg-yellow-50 rounded-lg border border-yellow-200">
+                    <div className="flex items-center gap-3">
+                      <div className="w-8 h-8 bg-black text-white rounded-full flex items-center justify-center font-bold text-sm">
+                        G
+                      </div>
+                      <div>
+                        <h4 className="font-medium text-black">Glossier</h4>
+                        <p className="text-sm text-gray-600">Beauty • 4 applications</p>
+                      </div>
+                    </div>
+                    <div className="text-right">
+                      <div className="font-bold text-green-600">100% approval</div>
+                      <div className="text-sm text-gray-600">Avg. $150 value</div>
+                    </div>
+                  </div>
+
+                  <div className="flex items-center justify-between p-4 bg-blue-50 rounded-lg border border-blue-200">
+                    <div className="flex items-center gap-3">
+                      <div className="w-8 h-8 bg-black text-white rounded-full flex items-center justify-center font-bold text-sm">
+                        R
+                      </div>
+                      <div>
+                        <h4 className="font-medium text-black">Reformation</h4>
+                        <p className="text-sm text-gray-600">Fashion • 3 applications</p>
+                      </div>
+                    </div>
+                    <div className="text-right">
+                      <div className="font-bold text-green-600">100% approval</div>
+                      <div className="text-sm text-gray-600">Avg. $298 value</div>
+                    </div>
+                  </div>
+
+                  <div className="flex items-center justify-between p-4 bg-purple-50 rounded-lg border border-purple-200">
+                    <div className="flex items-center gap-3">
+                      <div className="w-8 h-8 bg-black text-white rounded-full flex items-center justify-center font-bold text-sm">
+                        A
+                      </div>
+                      <div>
+                        <h4 className="font-medium text-black">Away</h4>
+                        <p className="text-sm text-gray-600">Lifestyle • 2 applications</p>
+                      </div>
+                    </div>
+                    <div className="text-right">
+                      <div className="font-bold text-green-600">50% approval</div>
+                      <div className="text-sm text-gray-600">Avg. $445 value</div>
+                    </div>
+                  </div>
+                </div>
+              </CardContent>
+            </Card>
+
+            {/* Optimization Recommendations */}
+            <Card className="border-2 border-black bg-gray-50">
+              <CardHeader>
+                <CardTitle className="text-black text-xl flex items-center gap-2">
+                  <Zap className="h-6 w-6" />
+                  Optimization Recommendations
+                </CardTitle>
+              </CardHeader>
+              <CardContent>
+                <div className="grid md:grid-cols-2 gap-6">
+                  <div className="space-y-4">
+                    <h4 className="font-semibold text-black flex items-center gap-2">
+                      <TrendingUp className="h-5 w-5 text-green-600" />
+                      Opportunities
+                    </h4>
+                    <ul className="space-y-3 text-sm">
+                      <li className="flex items-start gap-2">
+                        <ArrowUp className="h-4 w-4 text-green-600 mt-0.5" />
+                        <span className="text-gray-600">Focus on beauty campaigns - your approval rate is 20% higher than average</span>
+                      </li>
+                      <li className="flex items-start gap-2">
+                        <Clock className="h-4 w-4 text-blue-600 mt-0.5" />
+                        <span className="text-gray-600">Apply early in the week for 15% better success rates</span>
+                      </li>
+                      <li className="flex items-start gap-2">
+                        <Target className="h-4 w-4 text-purple-600 mt-0.5" />
+                        <span className="text-gray-600">Target campaigns requiring 5K-15K followers for optimal matching</span>
+                      </li>
+                    </ul>
+                  </div>
+
+                  <div className="space-y-4">
+                    <h4 className="font-semibold text-black flex items-center gap-2">
+                      <AlertCircle className="h-5 w-5 text-orange-600" />
+                      Areas to Improve
+                    </h4>
+                    <ul className="space-y-3 text-sm">
+                      <li className="flex items-start gap-2">
+                        <ArrowDown className="h-4 w-4 text-orange-600 mt-0.5" />
+                        <span className="text-gray-600">Lifestyle campaign success below average - consider refining your pitch</span>
+                      </li>
+                      <li className="flex items-start gap-2">
+                        <MessageSquare className="h-4 w-4 text-blue-600 mt-0.5" />
+                        <span className="text-gray-600">Personalize application messages more - generic applications have 30% lower success</span>
+                      </li>
+                      <li className="flex items-start gap-2">
+                        <Camera className="h-4 w-4 text-green-600 mt-0.5" />
+                        <span className="text-gray-600">Update your portfolio with recent high-quality content</span>
+                      </li>
+                    </ul>
+                  </div>
+                </div>
+              </CardContent>
+            </Card>
           </TabsContent>
 
           <TabsContent value="guide" className="space-y-8">
