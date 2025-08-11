@@ -314,12 +314,300 @@ export default function ProductGifting() {
             </div>
           </TabsContent>
 
-          <TabsContent value="guide" className="space-y-6">
-            <div className="text-center py-12">
-              <BookmarkPlus className="h-12 w-12 text-gray-400 mx-auto mb-4" />
-              <h3 className="text-xl font-semibold text-black mb-2">Getting Started Guide</h3>
-              <p className="text-gray-600">Learn how to maximize your success in product gifting campaigns.</p>
+          <TabsContent value="guide" className="space-y-8">
+            {/* How It Works Overview */}
+            <div className="text-center mb-8">
+              <h2 className="text-3xl font-bold text-black mb-4">How Product Gifting Works</h2>
+              <p className="text-lg text-gray-600 max-w-3xl mx-auto">
+                Connect with premium brands, receive free products, and create authentic content. 
+                Here's your complete guide to successful product gifting campaigns.
+              </p>
             </div>
+
+            {/* Step-by-Step Process */}
+            <Card className="border-2 border-black">
+              <CardHeader>
+                <CardTitle className="text-black text-xl flex items-center gap-2">
+                  <Target className="h-6 w-6" />
+                  5-Step Process to Success
+                </CardTitle>
+                <CardDescription className="text-gray-600">
+                  Follow these steps to maximize your product gifting opportunities
+                </CardDescription>
+              </CardHeader>
+              <CardContent className="space-y-6">
+                <div className="space-y-6">
+                  <div className="flex gap-4">
+                    <div className="w-10 h-10 rounded-full bg-black text-white flex items-center justify-center font-bold flex-shrink-0">
+                      1
+                    </div>
+                    <div>
+                      <h4 className="font-semibold text-black mb-2">Browse & Discover Campaigns</h4>
+                      <p className="text-gray-600 mb-3">
+                        Explore campaigns from verified brands across beauty, fashion, and lifestyle categories. 
+                        Use filters to find opportunities that match your audience and engagement level.
+                      </p>
+                      <div className="flex flex-wrap gap-2">
+                        <Badge variant="outline" className="border-black text-black">Filter by Category</Badge>
+                        <Badge variant="outline" className="border-black text-black">Check Requirements</Badge>
+                        <Badge variant="outline" className="border-black text-black">View Product Value</Badge>
+                      </div>
+                    </div>
+                  </div>
+
+                  <div className="flex gap-4">
+                    <div className="w-10 h-10 rounded-full bg-black text-white flex items-center justify-center font-bold flex-shrink-0">
+                      2
+                    </div>
+                    <div>
+                      <h4 className="font-semibold text-black mb-2">Submit Your Application</h4>
+                      <p className="text-gray-600 mb-3">
+                        Complete your profile with authentic follower counts, engagement rates, and explain 
+                        why you're the perfect fit for the campaign. Be genuine and specific.
+                      </p>
+                      <div className="flex flex-wrap gap-2">
+                        <Badge variant="outline" className="border-black text-black">Social Media Handle</Badge>
+                        <Badge variant="outline" className="border-black text-black">Follower Count</Badge>
+                        <Badge variant="outline" className="border-black text-black">Engagement Rate</Badge>
+                        <Badge variant="outline" className="border-black text-black">Personal Message</Badge>
+                      </div>
+                    </div>
+                  </div>
+
+                  <div className="flex gap-4">
+                    <div className="w-10 h-10 rounded-full bg-black text-white flex items-center justify-center font-bold flex-shrink-0">
+                      3
+                    </div>
+                    <div>
+                      <h4 className="font-semibold text-black mb-2">Wait for Brand Approval</h4>
+                      <p className="text-gray-600 mb-3">
+                        Brands typically review applications within 24-48 hours. They consider your audience 
+                        alignment, content quality, and engagement authenticity.
+                      </p>
+                      <div className="p-3 bg-blue-50 rounded-lg border border-blue-200">
+                        <div className="flex items-center gap-2">
+                          <Clock className="h-4 w-4 text-blue-600" />
+                          <span className="text-sm font-medium text-blue-900">
+                            Average approval time: 24-48 hours
+                          </span>
+                        </div>
+                      </div>
+                    </div>
+                  </div>
+
+                  <div className="flex gap-4">
+                    <div className="w-10 h-10 rounded-full bg-black text-white flex items-center justify-center font-bold flex-shrink-0">
+                      4
+                    </div>
+                    <div>
+                      <h4 className="font-semibold text-black mb-2">Receive Your Gift</h4>
+                      <p className="text-gray-600 mb-3">
+                        Once approved, provide your shipping details. Products are sent directly from the brand, 
+                        usually within 3-5 business days.
+                      </p>
+                      <div className="flex flex-wrap gap-2">
+                        <Badge variant="outline" className="border-black text-black">Free Shipping</Badge>
+                        <Badge variant="outline" className="border-black text-black">Direct from Brand</Badge>
+                        <Badge variant="outline" className="border-black text-black">3-5 Days Delivery</Badge>
+                      </div>
+                    </div>
+                  </div>
+
+                  <div className="flex gap-4">
+                    <div className="w-10 h-10 rounded-full bg-black text-white flex items-center justify-center font-bold flex-shrink-0">
+                      5
+                    </div>
+                    <div>
+                      <h4 className="font-semibold text-black mb-2">Create Content (If Required)</h4>
+                      <p className="text-gray-600 mb-3">
+                        Some campaigns require posts, others are "no strings attached" gifts. 
+                        Always check requirements and follow brand guidelines for content creation.
+                      </p>
+                      <div className="grid grid-cols-2 gap-3">
+                        <div className="p-3 bg-green-50 rounded-lg border border-green-200">
+                          <div className="flex items-center gap-2">
+                            <Check className="h-4 w-4 text-green-600" />
+                            <span className="text-sm font-medium text-green-900">Content Required</span>
+                          </div>
+                        </div>
+                        <div className="p-3 bg-purple-50 rounded-lg border border-purple-200">
+                          <div className="flex items-center gap-2">
+                            <Gift className="h-4 w-4 text-purple-600" />
+                            <span className="text-sm font-medium text-purple-900">No Strings Attached</span>
+                          </div>
+                        </div>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+              </CardContent>
+            </Card>
+
+            {/* Requirements & Guidelines */}
+            <Card className="border-2 border-black">
+              <CardHeader>
+                <CardTitle className="text-black text-xl flex items-center gap-2">
+                  <Shield className="h-6 w-6" />
+                  Requirements & Guidelines
+                </CardTitle>
+              </CardHeader>
+              <CardContent className="space-y-6">
+                <div className="grid md:grid-cols-2 gap-6">
+                  <div className="space-y-4">
+                    <h4 className="font-semibold text-black flex items-center gap-2">
+                      <Users className="h-5 w-5" />
+                      Audience Requirements
+                    </h4>
+                    <ul className="space-y-2 text-gray-600">
+                      <li className="flex items-start gap-2">
+                        <Check className="h-4 w-4 text-green-600 mt-0.5" />
+                        <span>Minimum follower counts vary by campaign (typically 1K-50K+)</span>
+                      </li>
+                      <li className="flex items-start gap-2">
+                        <Check className="h-4 w-4 text-green-600 mt-0.5" />
+                        <span>Engagement rate of 2-10% is generally expected</span>
+                      </li>
+                      <li className="flex items-start gap-2">
+                        <Check className="h-4 w-4 text-green-600 mt-0.5" />
+                        <span>Authentic, active audience with real engagement</span>
+                      </li>
+                      <li className="flex items-start gap-2">
+                        <Check className="h-4 w-4 text-green-600 mt-0.5" />
+                        <span>Content style aligned with brand aesthetic</span>
+                      </li>
+                    </ul>
+                  </div>
+
+                  <div className="space-y-4">
+                    <h4 className="font-semibold text-black flex items-center gap-2">
+                      <Camera className="h-5 w-5" />
+                      Content Guidelines
+                    </h4>
+                    <ul className="space-y-2 text-gray-600">
+                      <li className="flex items-start gap-2">
+                        <Check className="h-4 w-4 text-green-600 mt-0.5" />
+                        <span>High-quality photos and videos</span>
+                      </li>
+                      <li className="flex items-start gap-2">
+                        <Check className="h-4 w-4 text-green-600 mt-0.5" />
+                        <span>Authentic product usage and reviews</span>
+                      </li>
+                      <li className="flex items-start gap-2">
+                        <Check className="h-4 w-4 text-green-600 mt-0.5" />
+                        <span>Include required hashtags and mentions</span>
+                      </li>
+                      <li className="flex items-start gap-2">
+                        <Check className="h-4 w-4 text-green-600 mt-0.5" />
+                        <span>Post within specified timeframes</span>
+                      </li>
+                    </ul>
+                  </div>
+                </div>
+              </CardContent>
+            </Card>
+
+            {/* Success Tips */}
+            <Card className="border-2 border-black">
+              <CardHeader>
+                <CardTitle className="text-black text-xl flex items-center gap-2">
+                  <Trophy className="h-6 w-6" />
+                  Tips for Success
+                </CardTitle>
+              </CardHeader>
+              <CardContent>
+                <div className="grid md:grid-cols-3 gap-6">
+                  <div className="space-y-3">
+                    <div className="w-12 h-12 bg-blue-100 rounded-full flex items-center justify-center">
+                      <Star className="h-6 w-6 text-blue-600" />
+                    </div>
+                    <h4 className="font-semibold text-black">Build Authentic Engagement</h4>
+                    <p className="text-sm text-gray-600">
+                      Focus on genuine interactions rather than follower count. Brands value quality over quantity.
+                    </p>
+                  </div>
+
+                  <div className="space-y-3">
+                    <div className="w-12 h-12 bg-green-100 rounded-full flex items-center justify-center">
+                      <Palette className="h-6 w-6 text-green-600" />
+                    </div>
+                    <h4 className="font-semibold text-black">Develop Your Aesthetic</h4>
+                    <p className="text-sm text-gray-600">
+                      Create a consistent visual style that brands can easily identify and align with.
+                    </p>
+                  </div>
+
+                  <div className="space-y-3">
+                    <div className="w-12 h-12 bg-purple-100 rounded-full flex items-center justify-center">
+                      <MessageSquare className="h-6 w-6 text-purple-600" />
+                    </div>
+                    <h4 className="font-semibold text-black">Personalize Applications</h4>
+                    <p className="text-sm text-gray-600">
+                      Explain why you genuinely want the product and how it fits your content style.
+                    </p>
+                  </div>
+                </div>
+              </CardContent>
+            </Card>
+
+            {/* Platform Stats */}
+            <Card className="border-2 border-black bg-gray-50">
+              <CardHeader>
+                <CardTitle className="text-black text-xl flex items-center gap-2">
+                  <Activity className="h-6 w-6" />
+                  Platform Statistics
+                </CardTitle>
+              </CardHeader>
+              <CardContent>
+                <div className="grid grid-cols-2 md:grid-cols-4 gap-6">
+                  <div className="text-center">
+                    <div className="text-2xl font-bold text-black">500+</div>
+                    <div className="text-sm text-gray-600">Active Brands</div>
+                  </div>
+                  <div className="text-center">
+                    <div className="text-2xl font-bold text-black">50K+</div>
+                    <div className="text-sm text-gray-600">Registered Creators</div>
+                  </div>
+                  <div className="text-center">
+                    <div className="text-2xl font-bold text-black">$2M+</div>
+                    <div className="text-sm text-gray-600">Products Gifted</div>
+                  </div>
+                  <div className="text-center">
+                    <div className="text-2xl font-bold text-black">85%</div>
+                    <div className="text-sm text-gray-600">Success Rate</div>
+                  </div>
+                </div>
+              </CardContent>
+            </Card>
+
+            {/* FAQ */}
+            <Card className="border-2 border-black">
+              <CardHeader>
+                <CardTitle className="text-black text-xl flex items-center gap-2">
+                  <AlertCircle className="h-6 w-6" />
+                  Frequently Asked Questions
+                </CardTitle>
+              </CardHeader>
+              <CardContent className="space-y-4">
+                <div className="space-y-4">
+                  <div className="p-4 border border-gray-200 rounded-lg">
+                    <h4 className="font-semibold text-black mb-2">Do I have to pay anything?</h4>
+                    <p className="text-gray-600">No, product gifting is completely free. You receive products at no cost in exchange for potential content creation.</p>
+                  </div>
+                  <div className="p-4 border border-gray-200 rounded-lg">
+                    <h4 className="font-semibold text-black mb-2">What if I don't get approved?</h4>
+                    <p className="text-gray-600">Keep applying to different campaigns. Each brand has different criteria, so rejection from one doesn't mean rejection from all.</p>
+                  </div>
+                  <div className="p-4 border border-gray-200 rounded-lg">
+                    <h4 className="font-semibold text-black mb-2">Can I sell the gifted products?</h4>
+                    <p className="text-gray-600">Most brands prefer you keep and use the products authentically. Check individual campaign terms for specific guidelines.</p>
+                  </div>
+                  <div className="p-4 border border-gray-200 rounded-lg">
+                    <h4 className="font-semibold text-black mb-2">How often can I apply?</h4>
+                    <p className="text-gray-600">You can apply to multiple campaigns simultaneously. There's no limit, but focus on campaigns that truly align with your audience.</p>
+                  </div>
+                </div>
+              </CardContent>
+            </Card>
           </TabsContent>
         </Tabs>
 
