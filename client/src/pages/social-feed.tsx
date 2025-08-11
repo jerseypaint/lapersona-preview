@@ -528,7 +528,7 @@ export default function SocialFeed() {
             </div>
 
             {/* Live Activity Bar */}
-            <Card className="mb-6 bg-gradient-to-r from-purple-100 to-pink-100 border-2 border-purple-200">
+            <Card className="mb-6 bg-white border-2 border-black">
               <CardContent className="p-4">
                 <div className="flex items-center justify-between">
                   <div className="flex items-center space-x-6">
