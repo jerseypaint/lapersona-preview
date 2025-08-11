@@ -1267,125 +1267,51 @@ export default function LiveStreams() {
     }
   };
 
+  // Enhanced modal states
+  const [showProfileModal, setShowProfileModal] = useState(false);
+  const [showNotificationsModal, setShowNotificationsModal] = useState(false);
+  const [showRewardsModal, setShowRewardsModal] = useState(false);
+  const [showNetworkModal, setShowNetworkModal] = useState(false);
+
   // Quick Actions handlers
   const handleProfileSettings = () => {
+    setShowProfileModal(true);
     toast({
       title: "Profile Settings",
-      description: "Opening your profile settings where you can update your streaming preferences, personal information, and privacy settings."
+      description: "Opening your comprehensive profile settings dashboard"
     });
-    // In a real app, this would navigate to a profile settings page or modal
-    setTimeout(() => {
-      alert(`Profile Settings Features:
-• Update personal information (name, bio, avatar)
-• Streaming preferences and quality settings
-• Privacy and visibility controls
-• Social media account linking
-• Notification preferences
-• Account security settings
-• Streaming history and analytics access`);
-    }, 500);
   };
 
   const handleNotifications = () => {
+    setShowNotificationsModal(true);
     toast({
       title: "Notifications Center",
-      description: "Managing your notification preferences and viewing recent alerts."
+      description: "Managing your notification preferences and viewing recent alerts"
     });
-    setTimeout(() => {
-      alert(`Notification Features:
-• Stream start alerts from followed creators
-• New follower notifications
-• Comment and interaction alerts
-• Trending content recommendations
-• Live event announcements
-• System updates and maintenance notices
-• Revenue and analytics reports
-• Community activity summaries
-
-Current Settings:
-• Email notifications: Enabled
-• Push notifications: Enabled  
-• SMS alerts: Disabled
-• In-app notifications: Enabled`);
-    }, 500);
   };
 
   const handleMyAnalytics = () => {
+    setShowAnalyticsModal(true);
     toast({
       title: "My Analytics Dashboard",
-      description: "Loading your comprehensive streaming analytics and performance metrics."
+      description: "Loading your comprehensive streaming analytics and performance metrics"
     });
-    setTimeout(() => {
-      alert(`Your Analytics Overview:
-• Total watch time: 2,847 hours
-• Streams joined: 156 sessions
-• Average session length: 45 minutes
-• Favorite categories: Fashion Shows (34%), Styling (28%), Tutorials (22%)
-• Peak viewing hours: 7-9 PM EST
-• Most engaged with streamers: @fashionista_pro, @style_guru_live
-• Comments posted: 1,247 messages
-• Likes given: 3,892 reactions
-• Shares generated: 234 social shares
-• Revenue generated: $156 (affiliate commissions)`);
-    }, 500);
   };
 
   const handleRewards = () => {
+    setShowRewardsModal(true);
     toast({
       title: "Rewards Program",
-      description: "Accessing your rewards, badges, and loyalty program benefits."
+      description: "Accessing your rewards, badges, and loyalty program benefits"
     });
-    setTimeout(() => {
-      alert(`Your Rewards Status:
-• Current tier: Gold Member (2,847 points)
-• Next tier: Platinum (requires 5,000 points)
-• Available rewards to redeem:
-  - 15% off fashion purchases (500 points)
-  - Exclusive stream access pass (750 points)
-  - Custom avatar frames (300 points)
-  - Priority customer support (200 points)
-
-• Badges earned: 12/25
-  - Fashion Expert ✓
-  - Community Helper ✓
-  - Trend Spotter ✓
-  - Stream Supporter ✓
-  - Social Butterfly ✓
-
-• Ways to earn more points:
-  - Watch live streams (+10 per hour)
-  - Engage with content (+5 per comment/like)
-  - Share streams (+20 per share)
-  - Make purchases (+1 per dollar spent)`);
-    }, 500);
   };
 
   const handleMyNetwork = () => {
+    setShowNetworkModal(true);
     toast({
       title: "My Network",
-      description: "Managing your connections, follows, and social network within the platform."
+      description: "Managing your connections, follows, and social network within the platform"
     });
-    setTimeout(() => {
-      alert(`Your Fashion Network:
-• Following: 47 creators
-• Followers: 234 users
-• Mutual connections: 18 people
-• Recent activity from network:
-  - @fashionista_pro started a new stream 2h ago
-  - @style_guru_live shared a tutorial 5h ago
-  - @trendsetter_jane posted new content yesterday
-
-• Network recommendations:
-  - @luxury_lifestyle (92% match)
-  - @vintage_vibes (88% match)
-  - @sustainable_style (85% match)
-
-• Network features:
-  - Direct messaging with mutual follows
-  - Collaborative wishlists and collections
-  - Group watch parties and events
-  - Network-exclusive content and deals`);
-    }, 500);
   };
 
 
@@ -3118,6 +3044,853 @@ Current Settings:
                   </div>
                 </div>
               )}
+            </DialogContent>
+          </Dialog>
+
+          {/* Profile Settings Modal */}
+          <Dialog open={showProfileModal} onOpenChange={setShowProfileModal}>
+            <DialogContent className="max-w-4xl max-h-[80vh] overflow-y-auto bg-white">
+              <DialogHeader>
+                <DialogTitle className="text-black flex items-center">
+                  <Settings className="h-5 w-5 mr-2" />
+                  Profile Settings
+                </DialogTitle>
+                <DialogDescription className="text-gray-600">
+                  Manage your streaming profile, preferences, and account settings
+                </DialogDescription>
+              </DialogHeader>
+              
+              <Tabs defaultValue="profile" className="space-y-4">
+                <TabsList className="grid w-full grid-cols-4 bg-gray-100">
+                  <TabsTrigger value="profile" className="text-black data-[state=active]:bg-white">Profile</TabsTrigger>
+                  <TabsTrigger value="streaming" className="text-black data-[state=active]:bg-white">Streaming</TabsTrigger>
+                  <TabsTrigger value="privacy" className="text-black data-[state=active]:bg-white">Privacy</TabsTrigger>
+                  <TabsTrigger value="security" className="text-black data-[state=active]:bg-white">Security</TabsTrigger>
+                </TabsList>
+
+                <TabsContent value="profile" className="space-y-4">
+                  <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
+                    <Card className="bg-white border-gray-200">
+                      <CardHeader>
+                        <CardTitle className="text-black">Personal Information</CardTitle>
+                      </CardHeader>
+                      <CardContent className="space-y-4">
+                        <div>
+                          <Label className="text-black">Display Name</Label>
+                          <Input defaultValue="Fashion Explorer" className="bg-white border-gray-200 text-black" />
+                        </div>
+                        <div>
+                          <Label className="text-black">Username</Label>
+                          <Input defaultValue="@fashionexplorer" className="bg-white border-gray-200 text-black" />
+                        </div>
+                        <div>
+                          <Label className="text-black">Bio</Label>
+                          <textarea 
+                            className="w-full p-2 border border-gray-200 rounded text-black" 
+                            rows={3}
+                            defaultValue="Fashion enthusiast and trend spotter. Always discovering the latest styles and sharing my finds!"
+                          />
+                        </div>
+                        <div>
+                          <Label className="text-black">Location</Label>
+                          <Input defaultValue="New York, NY" className="bg-white border-gray-200 text-black" />
+                        </div>
+                      </CardContent>
+                    </Card>
+
+                    <Card className="bg-white border-gray-200">
+                      <CardHeader>
+                        <CardTitle className="text-black">Social Media Links</CardTitle>
+                      </CardHeader>
+                      <CardContent className="space-y-4">
+                        <div>
+                          <Label className="text-black flex items-center">
+                            <FaInstagram className="mr-2" /> Instagram
+                          </Label>
+                          <Input placeholder="@yourusername" className="bg-white border-gray-200 text-black" />
+                        </div>
+                        <div>
+                          <Label className="text-black flex items-center">
+                            <FaTiktok className="mr-2" /> TikTok
+                          </Label>
+                          <Input placeholder="@yourusername" className="bg-white border-gray-200 text-black" />
+                        </div>
+                        <div>
+                          <Label className="text-black flex items-center">
+                            <FaYoutube className="mr-2" /> YouTube
+                          </Label>
+                          <Input placeholder="Channel Name" className="bg-white border-gray-200 text-black" />
+                        </div>
+                        <div>
+                          <Label className="text-black flex items-center">
+                            <FaTwitter className="mr-2" /> Twitter
+                          </Label>
+                          <Input placeholder="@yourusername" className="bg-white border-gray-200 text-black" />
+                        </div>
+                      </CardContent>
+                    </Card>
+                  </div>
+                </TabsContent>
+
+                <TabsContent value="streaming" className="space-y-4">
+                  <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
+                    <Card className="bg-white border-gray-200">
+                      <CardHeader>
+                        <CardTitle className="text-black">Streaming Preferences</CardTitle>
+                      </CardHeader>
+                      <CardContent className="space-y-4">
+                        <div>
+                          <Label className="text-black">Default Stream Quality</Label>
+                          <Select defaultValue="1080p">
+                            <SelectTrigger className="bg-white border-gray-200 text-black">
+                              <SelectValue />
+                            </SelectTrigger>
+                            <SelectContent className="bg-white border-gray-200">
+                              <SelectItem value="4K">4K Ultra HD</SelectItem>
+                              <SelectItem value="1080p">1080p Full HD</SelectItem>
+                              <SelectItem value="720p">720p HD</SelectItem>
+                            </SelectContent>
+                          </Select>
+                        </div>
+                        <div className="flex items-center space-x-2">
+                          <Switch className="data-[state=checked]:bg-black" />
+                          <Label className="text-black">Auto-start streams when available</Label>
+                        </div>
+                        <div className="flex items-center space-x-2">
+                          <Switch className="data-[state=checked]:bg-black" />
+                          <Label className="text-black">Enable notifications for followed streamers</Label>
+                        </div>
+                        <div className="flex items-center space-x-2">
+                          <Switch className="data-[state=checked]:bg-black" />
+                          <Label className="text-black">Show viewer count publicly</Label>
+                        </div>
+                      </CardContent>
+                    </Card>
+
+                    <Card className="bg-white border-gray-200">
+                      <CardHeader>
+                        <CardTitle className="text-black">Interaction Settings</CardTitle>
+                      </CardHeader>
+                      <CardContent className="space-y-4">
+                        <div className="flex items-center space-x-2">
+                          <Switch defaultChecked className="data-[state=checked]:bg-black" />
+                          <Label className="text-black">Enable chat participation</Label>
+                        </div>
+                        <div className="flex items-center space-x-2">
+                          <Switch defaultChecked className="data-[state=checked]:bg-black" />
+                          <Label className="text-black">Allow direct messages</Label>
+                        </div>
+                        <div className="flex items-center space-x-2">
+                          <Switch className="data-[state=checked]:bg-black" />
+                          <Label className="text-black">Appear in viewer lists</Label>
+                        </div>
+                        <div className="flex items-center space-x-2">
+                          <Switch defaultChecked className="data-[state=checked]:bg-black" />
+                          <Label className="text-black">Enable reaction emojis</Label>
+                        </div>
+                      </CardContent>
+                    </Card>
+                  </div>
+                </TabsContent>
+
+                <TabsContent value="privacy" className="space-y-4">
+                  <Card className="bg-white border-gray-200">
+                    <CardHeader>
+                      <CardTitle className="text-black">Privacy Controls</CardTitle>
+                    </CardHeader>
+                    <CardContent className="space-y-4">
+                      <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
+                        <div className="space-y-4">
+                          <h4 className="font-medium text-black">Profile Visibility</h4>
+                          <div className="flex items-center space-x-2">
+                            <Switch defaultChecked className="data-[state=checked]:bg-black" />
+                            <Label className="text-black">Public profile</Label>
+                          </div>
+                          <div className="flex items-center space-x-2">
+                            <Switch className="data-[state=checked]:bg-black" />
+                            <Label className="text-black">Show viewing history</Label>
+                          </div>
+                          <div className="flex items-center space-x-2">
+                            <Switch defaultChecked className="data-[state=checked]:bg-black" />
+                            <Label className="text-black">Allow profile discovery</Label>
+                          </div>
+                        </div>
+                        <div className="space-y-4">
+                          <h4 className="font-medium text-black">Data Sharing</h4>
+                          <div className="flex items-center space-x-2">
+                            <Switch className="data-[state=checked]:bg-black" />
+                            <Label className="text-black">Analytics data sharing</Label>
+                          </div>
+                          <div className="flex items-center space-x-2">
+                            <Switch className="data-[state=checked]:bg-black" />
+                            <Label className="text-black">Personalized recommendations</Label>
+                          </div>
+                          <div className="flex items-center space-x-2">
+                            <Switch className="data-[state=checked]:bg-black" />
+                            <Label className="text-black">Third-party integrations</Label>
+                          </div>
+                        </div>
+                      </div>
+                    </CardContent>
+                  </Card>
+                </TabsContent>
+
+                <TabsContent value="security" className="space-y-4">
+                  <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
+                    <Card className="bg-white border-gray-200">
+                      <CardHeader>
+                        <CardTitle className="text-black">Account Security</CardTitle>
+                      </CardHeader>
+                      <CardContent className="space-y-4">
+                        <Button variant="outline" className="w-full border-black text-black">
+                          Change Password
+                        </Button>
+                        <Button variant="outline" className="w-full border-black text-black">
+                          Enable Two-Factor Authentication
+                        </Button>
+                        <Button variant="outline" className="w-full border-black text-black">
+                          View Login History
+                        </Button>
+                        <Button variant="outline" className="w-full border-black text-black">
+                          Manage Connected Apps
+                        </Button>
+                      </CardContent>
+                    </Card>
+
+                    <Card className="bg-white border-gray-200">
+                      <CardHeader>
+                        <CardTitle className="text-black">Data Management</CardTitle>
+                      </CardHeader>
+                      <CardContent className="space-y-4">
+                        <Button variant="outline" className="w-full border-black text-black">
+                          Download Your Data
+                        </Button>
+                        <Button variant="outline" className="w-full border-black text-black">
+                          Delete Account
+                        </Button>
+                        <Button variant="outline" className="w-full border-black text-black">
+                          Privacy Policy
+                        </Button>
+                        <Button variant="outline" className="w-full border-black text-black">
+                          Terms of Service
+                        </Button>
+                      </CardContent>
+                    </Card>
+                  </div>
+                </TabsContent>
+              </Tabs>
+            </DialogContent>
+          </Dialog>
+
+          {/* Notifications Modal */}
+          <Dialog open={showNotificationsModal} onOpenChange={setShowNotificationsModal}>
+            <DialogContent className="max-w-4xl max-h-[80vh] overflow-y-auto bg-white">
+              <DialogHeader>
+                <DialogTitle className="text-black flex items-center">
+                  <Bell className="h-5 w-5 mr-2" />
+                  Notifications Center
+                </DialogTitle>
+                <DialogDescription className="text-gray-600">
+                  Manage your notification preferences and view recent alerts
+                </DialogDescription>
+              </DialogHeader>
+              
+              <Tabs defaultValue="recent" className="space-y-4">
+                <TabsList className="grid w-full grid-cols-3 bg-gray-100">
+                  <TabsTrigger value="recent" className="text-black data-[state=active]:bg-white">Recent</TabsTrigger>
+                  <TabsTrigger value="settings" className="text-black data-[state=active]:bg-white">Settings</TabsTrigger>
+                  <TabsTrigger value="schedule" className="text-black data-[state=active]:bg-white">Schedule</TabsTrigger>
+                </TabsList>
+
+                <TabsContent value="recent" className="space-y-4">
+                  <div className="space-y-3">
+                    {[
+                      { icon: Radio, title: "@fashionista_pro started a new stream", time: "2 minutes ago", type: "live" },
+                      { icon: Heart, title: "Your stream received 50 new likes", time: "15 minutes ago", type: "engagement" },
+                      { icon: Users, title: "3 new followers joined your network", time: "1 hour ago", type: "social" },
+                      { icon: DollarSign, title: "You earned $12.50 in affiliate commissions", time: "2 hours ago", type: "revenue" },
+                      { icon: Star, title: "Your stream was featured in trending", time: "3 hours ago", type: "achievement" },
+                      { icon: MessageCircle, title: "New comment on your saved stream", time: "5 hours ago", type: "comment" },
+                    ].map((notification, index) => (
+                      <Card key={index} className="bg-white border-gray-200">
+                        <CardContent className="p-4 flex items-center space-x-3">
+                          <notification.icon className="h-5 w-5 text-gray-600" />
+                          <div className="flex-1">
+                            <p className="text-black font-medium">{notification.title}</p>
+                            <p className="text-sm text-gray-500">{notification.time}</p>
+                          </div>
+                          <Badge variant="outline" className="border-gray-300 text-gray-600">
+                            {notification.type}
+                          </Badge>
+                        </CardContent>
+                      </Card>
+                    ))}
+                  </div>
+                </TabsContent>
+
+                <TabsContent value="settings" className="space-y-4">
+                  <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
+                    <Card className="bg-white border-gray-200">
+                      <CardHeader>
+                        <CardTitle className="text-black">Notification Types</CardTitle>
+                      </CardHeader>
+                      <CardContent className="space-y-4">
+                        <div className="flex items-center justify-between">
+                          <div>
+                            <Label className="text-black">Stream Alerts</Label>
+                            <p className="text-sm text-gray-500">When followed creators start streaming</p>
+                          </div>
+                          <Switch defaultChecked className="data-[state=checked]:bg-black" />
+                        </div>
+                        <div className="flex items-center justify-between">
+                          <div>
+                            <Label className="text-black">Engagement</Label>
+                            <p className="text-sm text-gray-500">Likes, comments, and interactions</p>
+                          </div>
+                          <Switch defaultChecked className="data-[state=checked]:bg-black" />
+                        </div>
+                        <div className="flex items-center justify-between">
+                          <div>
+                            <Label className="text-black">Social Updates</Label>
+                            <p className="text-sm text-gray-500">New followers and network activity</p>
+                          </div>
+                          <Switch defaultChecked className="data-[state=checked]:bg-black" />
+                        </div>
+                        <div className="flex items-center justify-between">
+                          <div>
+                            <Label className="text-black">Revenue Reports</Label>
+                            <p className="text-sm text-gray-500">Earnings and commission updates</p>
+                          </div>
+                          <Switch className="data-[state=checked]:bg-black" />
+                        </div>
+                      </CardContent>
+                    </Card>
+
+                    <Card className="bg-white border-gray-200">
+                      <CardHeader>
+                        <CardTitle className="text-black">Delivery Methods</CardTitle>
+                      </CardHeader>
+                      <CardContent className="space-y-4">
+                        <div className="flex items-center justify-between">
+                          <div>
+                            <Label className="text-black">Email Notifications</Label>
+                            <p className="text-sm text-gray-500">Send to your registered email</p>
+                          </div>
+                          <Switch defaultChecked className="data-[state=checked]:bg-black" />
+                        </div>
+                        <div className="flex items-center justify-between">
+                          <div>
+                            <Label className="text-black">Push Notifications</Label>
+                            <p className="text-sm text-gray-500">Browser and mobile alerts</p>
+                          </div>
+                          <Switch defaultChecked className="data-[state=checked]:bg-black" />
+                        </div>
+                        <div className="flex items-center justify-between">
+                          <div>
+                            <Label className="text-black">SMS Alerts</Label>
+                            <p className="text-sm text-gray-500">Text messages for urgent updates</p>
+                          </div>
+                          <Switch className="data-[state=checked]:bg-black" />
+                        </div>
+                        <div className="flex items-center justify-between">
+                          <div>
+                            <Label className="text-black">In-App Notifications</Label>
+                            <p className="text-sm text-gray-500">Notifications within the platform</p>
+                          </div>
+                          <Switch defaultChecked className="data-[state=checked]:bg-black" />
+                        </div>
+                      </CardContent>
+                    </Card>
+                  </div>
+                </TabsContent>
+
+                <TabsContent value="schedule" className="space-y-4">
+                  <Card className="bg-white border-gray-200">
+                    <CardHeader>
+                      <CardTitle className="text-black">Notification Schedule</CardTitle>
+                      <CardDescription className="text-gray-600">
+                        Set quiet hours and frequency limits
+                      </CardDescription>
+                    </CardHeader>
+                    <CardContent className="space-y-4">
+                      <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
+                        <div>
+                          <Label className="text-black">Quiet Hours Start</Label>
+                          <Input type="time" defaultValue="22:00" className="bg-white border-gray-200 text-black" />
+                        </div>
+                        <div>
+                          <Label className="text-black">Quiet Hours End</Label>
+                          <Input type="time" defaultValue="08:00" className="bg-white border-gray-200 text-black" />
+                        </div>
+                        <div>
+                          <Label className="text-black">Max Daily Notifications</Label>
+                          <Select defaultValue="20">
+                            <SelectTrigger className="bg-white border-gray-200 text-black">
+                              <SelectValue />
+                            </SelectTrigger>
+                            <SelectContent className="bg-white border-gray-200">
+                              <SelectItem value="5">5 notifications</SelectItem>
+                              <SelectItem value="10">10 notifications</SelectItem>
+                              <SelectItem value="20">20 notifications</SelectItem>
+                              <SelectItem value="unlimited">Unlimited</SelectItem>
+                            </SelectContent>
+                          </Select>
+                        </div>
+                        <div>
+                          <Label className="text-black">Timezone</Label>
+                          <Select defaultValue="EST">
+                            <SelectTrigger className="bg-white border-gray-200 text-black">
+                              <SelectValue />
+                            </SelectTrigger>
+                            <SelectContent className="bg-white border-gray-200">
+                              <SelectItem value="EST">Eastern Time</SelectItem>
+                              <SelectItem value="CST">Central Time</SelectItem>
+                              <SelectItem value="MST">Mountain Time</SelectItem>
+                              <SelectItem value="PST">Pacific Time</SelectItem>
+                            </SelectContent>
+                          </Select>
+                        </div>
+                      </div>
+                    </CardContent>
+                  </Card>
+                </TabsContent>
+              </Tabs>
+            </DialogContent>
+          </Dialog>
+
+          {/* Analytics Modal */}
+          <Dialog open={showAnalyticsModal} onOpenChange={setShowAnalyticsModal}>
+            <DialogContent className="max-w-6xl max-h-[80vh] overflow-y-auto bg-white">
+              <DialogHeader>
+                <DialogTitle className="text-black flex items-center">
+                  <BarChart3 className="h-5 w-5 mr-2" />
+                  My Analytics Dashboard
+                </DialogTitle>
+                <DialogDescription className="text-gray-600">
+                  Comprehensive streaming analytics and performance metrics
+                </DialogDescription>
+              </DialogHeader>
+              
+              <Tabs defaultValue="overview" className="space-y-4">
+                <TabsList className="grid w-full grid-cols-5 bg-gray-100">
+                  <TabsTrigger value="overview" className="text-black data-[state=active]:bg-white">Overview</TabsTrigger>
+                  <TabsTrigger value="engagement" className="text-black data-[state=active]:bg-white">Engagement</TabsTrigger>
+                  <TabsTrigger value="audience" className="text-black data-[state=active]:bg-white">Audience</TabsTrigger>
+                  <TabsTrigger value="revenue" className="text-black data-[state=active]:bg-white">Revenue</TabsTrigger>
+                  <TabsTrigger value="trends" className="text-black data-[state=active]:bg-white">Trends</TabsTrigger>
+                </TabsList>
+
+                <TabsContent value="overview" className="space-y-4">
+                  <div className="grid grid-cols-1 md:grid-cols-4 gap-4">
+                    <Card className="bg-white border-gray-200">
+                      <CardContent className="p-4 text-center">
+                        <Clock className="h-8 w-8 mx-auto mb-2 text-blue-600" />
+                        <div className="text-2xl font-bold text-black">2,847</div>
+                        <div className="text-sm text-gray-600">Total Watch Hours</div>
+                      </CardContent>
+                    </Card>
+                    <Card className="bg-white border-gray-200">
+                      <CardContent className="p-4 text-center">
+                        <Play className="h-8 w-8 mx-auto mb-2 text-green-600" />
+                        <div className="text-2xl font-bold text-black">156</div>
+                        <div className="text-sm text-gray-600">Streams Joined</div>
+                      </CardContent>
+                    </Card>
+                    <Card className="bg-white border-gray-200">
+                      <CardContent className="p-4 text-center">
+                        <Timer className="h-8 w-8 mx-auto mb-2 text-purple-600" />
+                        <div className="text-2xl font-bold text-black">45</div>
+                        <div className="text-sm text-gray-600">Avg Session (min)</div>
+                      </CardContent>
+                    </Card>
+                    <Card className="bg-white border-gray-200">
+                      <CardContent className="p-4 text-center">
+                        <TrendingUp className="h-8 w-8 mx-auto mb-2 text-orange-600" />
+                        <div className="text-2xl font-bold text-black">89.4%</div>
+                        <div className="text-sm text-gray-600">Engagement Rate</div>
+                      </CardContent>
+                    </Card>
+                  </div>
+
+                  <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
+                    <Card className="bg-white border-gray-200">
+                      <CardHeader>
+                        <CardTitle className="text-black">Favorite Categories</CardTitle>
+                      </CardHeader>
+                      <CardContent>
+                        <div className="space-y-3">
+                          <div className="flex justify-between items-center">
+                            <span className="text-black">Fashion Shows</span>
+                            <div className="flex items-center space-x-2">
+                              <div className="w-24 bg-gray-200 rounded-full h-2">
+                                <div className="bg-blue-600 h-2 rounded-full" style={{width: '34%'}}></div>
+                              </div>
+                              <span className="text-sm text-gray-600">34%</span>
+                            </div>
+                          </div>
+                          <div className="flex justify-between items-center">
+                            <span className="text-black">Styling Sessions</span>
+                            <div className="flex items-center space-x-2">
+                              <div className="w-24 bg-gray-200 rounded-full h-2">
+                                <div className="bg-green-600 h-2 rounded-full" style={{width: '28%'}}></div>
+                              </div>
+                              <span className="text-sm text-gray-600">28%</span>
+                            </div>
+                          </div>
+                          <div className="flex justify-between items-center">
+                            <span className="text-black">Tutorials</span>
+                            <div className="flex items-center space-x-2">
+                              <div className="w-24 bg-gray-200 rounded-full h-2">
+                                <div className="bg-purple-600 h-2 rounded-full" style={{width: '22%'}}></div>
+                              </div>
+                              <span className="text-sm text-gray-600">22%</span>
+                            </div>
+                          </div>
+                        </div>
+                      </CardContent>
+                    </Card>
+
+                    <Card className="bg-white border-gray-200">
+                      <CardHeader>
+                        <CardTitle className="text-black">Peak Activity Hours</CardTitle>
+                      </CardHeader>
+                      <CardContent>
+                        <div className="space-y-2 text-sm">
+                          <div className="flex justify-between">
+                            <span className="text-gray-600">Most Active:</span>
+                            <span className="text-black font-medium">7-9 PM EST</span>
+                          </div>
+                          <div className="flex justify-between">
+                            <span className="text-gray-600">Least Active:</span>
+                            <span className="text-black font-medium">3-6 AM EST</span>
+                          </div>
+                          <div className="flex justify-between">
+                            <span className="text-gray-600">Weekend Activity:</span>
+                            <span className="text-black font-medium">+47% vs Weekday</span>
+                          </div>
+                          <div className="flex justify-between">
+                            <span className="text-gray-600">Best Day:</span>
+                            <span className="text-black font-medium">Saturday</span>
+                          </div>
+                        </div>
+                      </CardContent>
+                    </Card>
+                  </div>
+                </TabsContent>
+
+                <TabsContent value="engagement" className="space-y-4">
+                  <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
+                    <Card className="bg-white border-gray-200">
+                      <CardContent className="p-4 text-center">
+                        <MessageCircle className="h-8 w-8 mx-auto mb-2 text-blue-600" />
+                        <div className="text-2xl font-bold text-black">1,247</div>
+                        <div className="text-sm text-gray-600">Comments Posted</div>
+                      </CardContent>
+                    </Card>
+                    <Card className="bg-white border-gray-200">
+                      <CardContent className="p-4 text-center">
+                        <Heart className="h-8 w-8 mx-auto mb-2 text-red-600" />
+                        <div className="text-2xl font-bold text-black">3,892</div>
+                        <div className="text-sm text-gray-600">Likes Given</div>
+                      </CardContent>
+                    </Card>
+                    <Card className="bg-white border-gray-200">
+                      <CardContent className="p-4 text-center">
+                        <Share2 className="h-8 w-8 mx-auto mb-2 text-green-600" />
+                        <div className="text-2xl font-bold text-black">234</div>
+                        <div className="text-sm text-gray-600">Shares Generated</div>
+                      </CardContent>
+                    </Card>
+                  </div>
+
+                  <Card className="bg-white border-gray-200">
+                    <CardHeader>
+                      <CardTitle className="text-black">Top Engaged Streamers</CardTitle>
+                    </CardHeader>
+                    <CardContent>
+                      <div className="space-y-3">
+                        {[
+                          { name: "@fashionista_pro", interactions: 342, avatar: "👑" },
+                          { name: "@style_guru_live", interactions: 289, avatar: "✨" },
+                          { name: "@trendsetter_jane", interactions: 234, avatar: "💎" },
+                          { name: "@luxury_lifestyle", interactions: 198, avatar: "🌟" },
+                        ].map((streamer, index) => (
+                          <div key={index} className="flex items-center justify-between p-3 bg-gray-50 rounded">
+                            <div className="flex items-center space-x-3">
+                              <span className="text-xl">{streamer.avatar}</span>
+                              <span className="font-medium text-black">{streamer.name}</span>
+                            </div>
+                            <span className="text-sm text-gray-600">{streamer.interactions} interactions</span>
+                          </div>
+                        ))}
+                      </div>
+                    </CardContent>
+                  </Card>
+                </TabsContent>
+
+                <TabsContent value="revenue" className="space-y-4">
+                  <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
+                    <Card className="bg-white border-gray-200">
+                      <CardContent className="p-4 text-center">
+                        <DollarSign className="h-8 w-8 mx-auto mb-2 text-green-600" />
+                        <div className="text-2xl font-bold text-black">$156.50</div>
+                        <div className="text-sm text-gray-600">Total Earnings</div>
+                      </CardContent>
+                    </Card>
+                    <Card className="bg-white border-gray-200">
+                      <CardContent className="p-4 text-center">
+                        <Percent className="h-8 w-8 mx-auto mb-2 text-blue-600" />
+                        <div className="text-2xl font-bold text-black">4.2%</div>
+                        <div className="text-sm text-gray-600">Avg Commission</div>
+                      </CardContent>
+                    </Card>
+                    <Card className="bg-white border-gray-200">
+                      <CardContent className="p-4 text-center">
+                        <TrendingUp className="h-8 w-8 mx-auto mb-2 text-purple-600" />
+                        <div className="text-2xl font-bold text-black">+23%</div>
+                        <div className="text-sm text-gray-600">Monthly Growth</div>
+                      </CardContent>
+                    </Card>
+                  </div>
+                </TabsContent>
+              </Tabs>
+            </DialogContent>
+          </Dialog>
+
+          {/* Rewards Modal */}
+          <Dialog open={showRewardsModal} onOpenChange={setShowRewardsModal}>
+            <DialogContent className="max-w-4xl max-h-[80vh] overflow-y-auto bg-white">
+              <DialogHeader>
+                <DialogTitle className="text-black flex items-center">
+                  <Gift className="h-5 w-5 mr-2" />
+                  Rewards Program
+                </DialogTitle>
+                <DialogDescription className="text-gray-600">
+                  Your rewards, badges, and loyalty program benefits
+                </DialogDescription>
+              </DialogHeader>
+              
+              <div className="space-y-6">
+                {/* Current Status */}
+                <Card className="bg-gradient-to-r from-yellow-50 to-orange-50 border-yellow-200">
+                  <CardContent className="p-6">
+                    <div className="flex items-center justify-between mb-4">
+                      <div>
+                        <h3 className="text-xl font-bold text-black">Gold Member</h3>
+                        <p className="text-gray-600">2,847 points earned</p>
+                      </div>
+                      <div className="text-right">
+                        <div className="text-2xl font-bold text-black">2,153</div>
+                        <div className="text-sm text-gray-600">points to Platinum</div>
+                      </div>
+                    </div>
+                    <Progress value={57} className="h-2" />
+                    <p className="text-sm text-gray-600 mt-2">57% to next tier</p>
+                  </CardContent>
+                </Card>
+
+                <Tabs defaultValue="redeem" className="space-y-4">
+                  <TabsList className="grid w-full grid-cols-3 bg-gray-100">
+                    <TabsTrigger value="redeem" className="text-black data-[state=active]:bg-white">Redeem</TabsTrigger>
+                    <TabsTrigger value="badges" className="text-black data-[state=active]:bg-white">Badges</TabsTrigger>
+                    <TabsTrigger value="earn" className="text-black data-[state=active]:bg-white">Earn Points</TabsTrigger>
+                  </TabsList>
+
+                  <TabsContent value="redeem" className="space-y-4">
+                    <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
+                      {[
+                        { title: "15% Fashion Purchase Discount", points: 500, available: true, description: "Save on any fashion purchase" },
+                        { title: "Exclusive Stream Access Pass", points: 750, available: true, description: "Access premium content for 30 days" },
+                        { title: "Custom Avatar Frame", points: 300, available: true, description: "Personalize your profile" },
+                        { title: "Priority Customer Support", points: 200, available: true, description: "Skip the queue for help" },
+                        { title: "VIP Event Invitation", points: 1000, available: false, description: "Exclusive fashion events access" },
+                        { title: "Personal Stylist Consultation", points: 1500, available: false, description: "30-minute session with expert" },
+                      ].map((reward, index) => (
+                        <Card key={index} className={`bg-white border-gray-200 ${!reward.available ? 'opacity-50' : ''}`}>
+                          <CardContent className="p-4">
+                            <div className="flex items-start justify-between mb-2">
+                              <h4 className="font-medium text-black">{reward.title}</h4>
+                              <Badge variant={reward.available ? "default" : "secondary"} className="ml-2">
+                                {reward.points} pts
+                              </Badge>
+                            </div>
+                            <p className="text-sm text-gray-600 mb-3">{reward.description}</p>
+                            <Button 
+                              size="sm" 
+                              className="w-full"
+                              disabled={!reward.available}
+                              variant={reward.available ? "default" : "outline"}
+                            >
+                              {reward.available ? "Redeem" : "Need More Points"}
+                            </Button>
+                          </CardContent>
+                        </Card>
+                      ))}
+                    </div>
+                  </TabsContent>
+
+                  <TabsContent value="badges" className="space-y-4">
+                    <div className="grid grid-cols-2 md:grid-cols-4 gap-4">
+                      {[
+                        { name: "Fashion Expert", earned: true, icon: "👗" },
+                        { name: "Community Helper", earned: true, icon: "🤝" },
+                        { name: "Trend Spotter", earned: true, icon: "👀" },
+                        { name: "Stream Supporter", earned: true, icon: "📺" },
+                        { name: "Social Butterfly", earned: true, icon: "🦋" },
+                        { name: "Early Adopter", earned: false, icon: "🚀" },
+                        { name: "Influencer", earned: false, icon: "⭐" },
+                        { name: "VIP Member", earned: false, icon: "💎" },
+                      ].map((badge, index) => (
+                        <Card key={index} className={`bg-white border-gray-200 ${!badge.earned ? 'opacity-50' : ''}`}>
+                          <CardContent className="p-4 text-center">
+                            <div className="text-3xl mb-2">{badge.icon}</div>
+                            <h4 className="font-medium text-black text-sm">{badge.name}</h4>
+                            {badge.earned && <CheckCircle className="w-4 h-4 text-green-600 mx-auto mt-2" />}
+                          </CardContent>
+                        </Card>
+                      ))}
+                    </div>
+                  </TabsContent>
+
+                  <TabsContent value="earn" className="space-y-4">
+                    <Card className="bg-white border-gray-200">
+                      <CardHeader>
+                        <CardTitle className="text-black">Ways to Earn Points</CardTitle>
+                      </CardHeader>
+                      <CardContent>
+                        <div className="space-y-3">
+                          {[
+                            { activity: "Watch live streams", points: "+10 per hour", icon: Play },
+                            { activity: "Engage with content", points: "+5 per comment/like", icon: Heart },
+                            { activity: "Share streams", points: "+20 per share", icon: Share2 },
+                            { activity: "Make purchases", points: "+1 per dollar spent", icon: DollarSign },
+                            { activity: "Refer friends", points: "+100 per successful referral", icon: Users },
+                            { activity: "Daily login", points: "+5 per day", icon: Calendar },
+                          ].map((item, index) => (
+                            <div key={index} className="flex items-center justify-between p-3 bg-gray-50 rounded">
+                              <div className="flex items-center space-x-3">
+                                <item.icon className="w-5 h-5 text-gray-600" />
+                                <span className="text-black">{item.activity}</span>
+                              </div>
+                              <span className="text-sm font-medium text-green-600">{item.points}</span>
+                            </div>
+                          ))}
+                        </div>
+                      </CardContent>
+                    </Card>
+                  </TabsContent>
+                </Tabs>
+              </div>
+            </DialogContent>
+          </Dialog>
+
+          {/* Network Modal */}
+          <Dialog open={showNetworkModal} onOpenChange={setShowNetworkModal}>
+            <DialogContent className="max-w-4xl max-h-[80vh] overflow-y-auto bg-white">
+              <DialogHeader>
+                <DialogTitle className="text-black flex items-center">
+                  <Users className="h-5 w-5 mr-2" />
+                  My Network
+                </DialogTitle>
+                <DialogDescription className="text-gray-600">
+                  Manage your connections, follows, and social network
+                </DialogDescription>
+              </DialogHeader>
+              
+              <Tabs defaultValue="overview" className="space-y-4">
+                <TabsList className="grid w-full grid-cols-4 bg-gray-100">
+                  <TabsTrigger value="overview" className="text-black data-[state=active]:bg-white">Overview</TabsTrigger>
+                  <TabsTrigger value="following" className="text-black data-[state=active]:bg-white">Following</TabsTrigger>
+                  <TabsTrigger value="followers" className="text-black data-[state=active]:bg-white">Followers</TabsTrigger>
+                  <TabsTrigger value="discover" className="text-black data-[state=active]:bg-white">Discover</TabsTrigger>
+                </TabsList>
+
+                <TabsContent value="overview" className="space-y-4">
+                  <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
+                    <Card className="bg-white border-gray-200">
+                      <CardContent className="p-4 text-center">
+                        <Users className="h-8 w-8 mx-auto mb-2 text-blue-600" />
+                        <div className="text-2xl font-bold text-black">47</div>
+                        <div className="text-sm text-gray-600">Following</div>
+                      </CardContent>
+                    </Card>
+                    <Card className="bg-white border-gray-200">
+                      <CardContent className="p-4 text-center">
+                        <Heart className="h-8 w-8 mx-auto mb-2 text-red-600" />
+                        <div className="text-2xl font-bold text-black">234</div>
+                        <div className="text-sm text-gray-600">Followers</div>
+                      </CardContent>
+                    </Card>
+                    <Card className="bg-white border-gray-200">
+                      <CardContent className="p-4 text-center">
+                        <Users className="h-8 w-8 mx-auto mb-2 text-green-600" />
+                        <div className="text-2xl font-bold text-black">18</div>
+                        <div className="text-sm text-gray-600">Mutual Connections</div>
+                      </CardContent>
+                    </Card>
+                  </div>
+
+                  <Card className="bg-white border-gray-200">
+                    <CardHeader>
+                      <CardTitle className="text-black">Recent Network Activity</CardTitle>
+                    </CardHeader>
+                    <CardContent>
+                      <div className="space-y-3">
+                        {[
+                          { user: "@fashionista_pro", action: "started a new stream", time: "2h ago", avatar: "👑" },
+                          { user: "@style_guru_live", action: "shared a tutorial", time: "5h ago", avatar: "✨" },
+                          { user: "@trendsetter_jane", action: "posted new content", time: "yesterday", avatar: "💎" },
+                          { user: "@luxury_lifestyle", action: "went live", time: "2 days ago", avatar: "🌟" },
+                        ].map((activity, index) => (
+                          <div key={index} className="flex items-center space-x-3 p-3 bg-gray-50 rounded">
+                            <span className="text-xl">{activity.avatar}</span>
+                            <div className="flex-1">
+                              <p className="text-black">
+                                <span className="font-medium">{activity.user}</span> {activity.action}
+                              </p>
+                              <p className="text-sm text-gray-500">{activity.time}</p>
+                            </div>
+                          </div>
+                        ))}
+                      </div>
+                    </CardContent>
+                  </Card>
+                </TabsContent>
+
+                <TabsContent value="discover" className="space-y-4">
+                  <Card className="bg-white border-gray-200">
+                    <CardHeader>
+                      <CardTitle className="text-black">Recommended Connections</CardTitle>
+                      <CardDescription className="text-gray-600">
+                        Based on your interests and activity
+                      </CardDescription>
+                    </CardHeader>
+                    <CardContent>
+                      <div className="space-y-3">
+                        {[
+                          { name: "@luxury_lifestyle", match: "92%", followers: "15.2K", avatar: "🌟" },
+                          { name: "@vintage_vibes", match: "88%", followers: "8.7K", avatar: "📸" },
+                          { name: "@sustainable_style", match: "85%", followers: "12.1K", avatar: "🌱" },
+                          { name: "@streetwear_king", match: "82%", followers: "22.3K", avatar: "👟" },
+                        ].map((user, index) => (
+                          <div key={index} className="flex items-center justify-between p-3 bg-gray-50 rounded">
+                            <div className="flex items-center space-x-3">
+                              <span className="text-xl">{user.avatar}</span>
+                              <div>
+                                <p className="font-medium text-black">{user.name}</p>
+                                <p className="text-sm text-gray-500">{user.followers} followers • {user.match} match</p>
+                              </div>
+                            </div>
+                            <Button size="sm" variant="outline" className="border-black text-black">
+                              Follow
+                            </Button>
+                          </div>
+                        ))}
+                      </div>
+                    </CardContent>
+                  </Card>
+                </TabsContent>
+              </Tabs>
             </DialogContent>
           </Dialog>
         </div>
