@@ -27,7 +27,7 @@ import {
   Database, Server, Cloud, Wifi, Signal, Battery, BluetoothIcon,
   Layers, Grid, List, Hash, AtSign, UserPlus, UserMinus, UserCheck,
   BellOff, LockIcon, Unlock, Key, ShieldCheck, AlertTriangle,
-  Info, HelpCircle, BookOpen, FileText, Send,
+  Info, HelpCircle, BookOpen, FileText, Send, Truck,
   Image, FileImage, Film, FileVideo, Folder, File, Save, Printer
 } from 'lucide-react';
 
@@ -1204,32 +1204,93 @@ export default function CelebrityAuctions() {
 
   return (
     <div className="min-h-screen bg-white">
-      {/* Hero Section with Elegant Header */}
-      <div className="bg-gradient-to-b from-gray-50 to-white border-b-2 border-black">
-        <div className="max-w-7xl mx-auto px-8 py-16">
-          <div className="grid grid-cols-1 lg:grid-cols-2 gap-12 items-center">
-            <div className="space-y-8">
-              <div className="space-y-6">
-                <div className="inline-flex items-center gap-2 px-4 py-2 bg-black text-white rounded-full text-sm font-medium">
-                  <Radio className="h-4 w-4" />
-                  LIVE AUCTIONS
+      {/* Sophisticated Hero Section */}
+      <div className="relative overflow-hidden">
+        {/* Background Pattern */}
+        <div className="absolute inset-0 bg-white">
+          <div className="absolute inset-0" style={{
+            backgroundImage: `radial-gradient(circle at 25% 25%, rgba(0,0,0,0.02) 1px, transparent 1px)`,
+            backgroundSize: '40px 40px'
+          }}></div>
+        </div>
+        
+        <div className="relative max-w-7xl mx-auto px-8 py-20">
+          <div className="grid grid-cols-1 lg:grid-cols-5 gap-16 items-center">
+            {/* Left Content - Enhanced */}
+            <div className="lg:col-span-3 space-y-10">
+              <div className="space-y-8">
+                {/* Status Badge */}
+                <div className="inline-flex items-center gap-3 px-6 py-3 bg-black text-white rounded-full text-sm font-semibold shadow-lg">
+                  <div className="w-2 h-2 bg-red-500 rounded-full animate-pulse"></div>
+                  LIVE AUCTIONS NOW
+                  <Badge className="bg-red-600 text-white ml-2">ACTIVE</Badge>
                 </div>
-                <h1 className="text-6xl lg:text-7xl font-bold text-black leading-tight">
-                  Celebrity Fashion
-                  <span className="block text-gray-600">Auctions</span>
-                </h1>
-                <p className="text-xl text-gray-600 leading-relaxed max-w-lg">
-                  Discover and bid on authentic pieces from your favorite celebrities and fashion icons. 
-                  Every item comes with verified provenance and authentication.
-                </p>
+                
+                {/* Main Heading with Enhanced Typography */}
+                <div className="space-y-6">
+                  <h1 className="text-7xl lg:text-8xl font-bold text-black leading-[0.9] tracking-tight">
+                    Celebrity
+                    <span className="block bg-gradient-to-r from-gray-800 to-gray-600 bg-clip-text text-transparent">
+                      Fashion
+                    </span>
+                    <span className="block text-gray-900">Auctions</span>
+                  </h1>
+                  
+                  <div className="w-24 h-1 bg-black"></div>
+                  
+                  <p className="text-2xl text-gray-700 leading-relaxed max-w-2xl font-light">
+                    Bid on authenticated pieces from A-list celebrities and fashion icons. 
+                    <span className="block mt-3 text-xl text-gray-600">
+                      Every item comes with verified provenance and professional authentication.
+                    </span>
+                  </p>
+                </div>
+                
+                {/* Enhanced Trust Indicators */}
+                <div className="flex items-center gap-8 pt-6">
+                  <div className="flex items-center gap-3">
+                    <div className="w-12 h-12 bg-black rounded-full flex items-center justify-center">
+                      <Shield className="h-6 w-6 text-white" />
+                    </div>
+                    <div>
+                      <p className="font-bold text-black">100% Authenticated</p>
+                      <p className="text-sm text-gray-600">Expert verified</p>
+                    </div>
+                  </div>
+                  
+                  <div className="flex items-center gap-3">
+                    <div className="w-12 h-12 bg-black rounded-full flex items-center justify-center">
+                      <Award className="h-6 w-6 text-white" />
+                    </div>
+                    <div>
+                      <p className="font-bold text-black">Celebrity Owned</p>
+                      <p className="text-sm text-gray-600">Direct from celebrities</p>
+                    </div>
+                  </div>
+                  
+                  <div className="flex items-center gap-3">
+                    <div className="w-12 h-12 bg-black rounded-full flex items-center justify-center">
+                      <Truck className="h-6 w-6 text-white" />
+                    </div>
+                    <div>
+                      <p className="font-bold text-black">Global Shipping</p>
+                      <p className="text-sm text-gray-600">Insured delivery</p>
+                    </div>
+                  </div>
+                </div>
               </div>
               
-              <div className="flex flex-col sm:flex-row gap-4">
+              {/* Enhanced Action Buttons */}
+              <div className="flex flex-col sm:flex-row gap-6 pt-8">
                 <Dialog open={showLiveStreamModal} onOpenChange={setShowLiveStreamModal}>
                   <DialogTrigger asChild>
-                    <Button size="lg" className="bg-black text-white px-8 py-4 text-lg font-semibold">
-                      <Radio className="h-5 w-5 mr-3" />
+                    <Button 
+                      size="lg" 
+                      className="bg-gradient-to-r from-black to-gray-800 text-white px-12 py-6 text-xl font-bold shadow-2xl hover:shadow-3xl transition-all duration-300 group rounded-2xl"
+                    >
+                      <Radio className="h-6 w-6 mr-4 group-hover:animate-pulse text-red-400" />
                       Join Live Stream
+                      <ArrowRight className="h-5 w-5 ml-4 group-hover:translate-x-1 transition-transform" />
                     </Button>
                   </DialogTrigger>
                   <DialogContent className="max-w-7xl bg-white border-2 border-black">
@@ -1922,10 +1983,181 @@ export default function CelebrityAuctions() {
                     </div>
                   </DialogContent>
                 </Dialog>
+                
+                <Dialog open={showAnalyticsModal} onOpenChange={setShowAnalyticsModal}>
+                  <DialogTrigger asChild>
+                    <Button 
+                      variant="outline" 
+                      size="lg" 
+                      className="border-3 border-black text-black bg-white px-12 py-6 text-xl font-bold hover:bg-gray-50 transition-all duration-300 rounded-2xl group"
+                    >
+                      <BarChart3 className="h-6 w-6 mr-4 group-hover:text-blue-600 transition-colors" />
+                      Market Analytics
+                    </Button>
+                  </DialogTrigger>
+                </Dialog>
+              </div>
+              
+              {/* Secondary Actions - Enhanced */}
+              <div className="flex items-center justify-between pt-12 border-t-2 border-gray-100">
+                <div className="flex items-center gap-12">
+                  <Dialog open={showWatchlistModal} onOpenChange={setShowWatchlistModal}>
+                    <DialogTrigger asChild>
+                      <Button variant="ghost" className="text-gray-800 hover:text-black px-0 text-lg group">
+                        <Heart className="h-6 w-6 mr-3 group-hover:text-red-500 transition-colors" />
+                        My Watchlist
+                      </Button>
+                    </DialogTrigger>
+                  </Dialog>
+                  
+                  <Button variant="ghost" className="text-gray-800 hover:text-black px-0 text-lg group">
+                    <Shield className="h-6 w-6 mr-3 group-hover:text-blue-500 transition-colors" />
+                    Authentication Guide
+                  </Button>
+                  
+                  <Button variant="ghost" className="text-gray-800 hover:text-black px-0 text-lg group">
+                    <HelpCircle className="h-6 w-6 mr-3 group-hover:text-green-500 transition-colors" />
+                    How it Works
+                  </Button>
+                </div>
+                
+                {/* Trust Indicators */}
+                <div className="flex items-center gap-8 text-sm text-gray-600">
+                  <div className="flex items-center gap-2">
+                    <div className="w-2 h-2 bg-green-500 rounded-full"></div>
+                    <span>500+ Verified Celebrities</span>
+                  </div>
+                  <div className="flex items-center gap-2">
+                    <div className="w-2 h-2 bg-blue-500 rounded-full"></div>
+                    <span>$50M+ in Sales</span>
+                  </div>
+                  <div className="flex items-center gap-2">
+                    <div className="w-2 h-2 bg-purple-500 rounded-full"></div>
+                    <span>99.8% Authentic Items</span>
+                  </div>
+                </div>
               </div>
             </div>
+            
+            {/* Right Side - Premium Stats Dashboard */}
+            <div className="lg:col-span-2 space-y-8">
+              {/* Main Stats Card */}
+              <Card className="border-4 border-black bg-white shadow-2xl hover:shadow-3xl transition-all duration-500 rounded-3xl overflow-hidden">
+                <div className="bg-gradient-to-r from-black via-gray-800 to-black text-white px-8 py-6">
+                  <CardTitle className="text-3xl font-black flex items-center gap-4">
+                    <TrendingUp className="h-8 w-8" />
+                    Live Market Command Center
+                    <Badge className="bg-red-600 text-white ml-auto animate-pulse text-sm px-3 py-1">
+                      <div className="w-2 h-2 bg-white rounded-full animate-ping mr-2"></div>
+                      LIVE
+                    </Badge>
+                  </CardTitle>
+                </div>
+                
+                <CardContent className="p-8 space-y-10">
+                  {/* Premium Stats Grid */}
+                  <div className="space-y-6">
+                    <div className="text-center p-8 bg-gradient-to-br from-red-50 via-red-100 to-red-200 rounded-3xl border-3 border-red-300 shadow-lg">
+                      <div className="text-5xl font-black text-red-800 mb-3">{liveViewers.toLocaleString()}</div>
+                      <div className="text-lg font-bold text-red-700 mb-2">Live Viewers</div>
+                      <div className="text-sm font-bold bg-green-200 text-green-800 px-4 py-2 rounded-full inline-block">
+                        ↗️ +1,247 in last hour
+                      </div>
+                    </div>
+                    
+                    <div className="grid grid-cols-2 gap-4">
+                      <div className="text-center p-6 bg-gradient-to-br from-blue-50 to-blue-100 rounded-2xl border-3 border-blue-200">
+                        <div className="text-3xl font-black text-blue-800 mb-2">345</div>
+                        <div className="text-sm font-bold text-blue-700">Active Auctions</div>
+                        <div className="text-xs text-orange-800 font-bold bg-orange-100 px-3 py-1 rounded-full mt-2">87 ending soon</div>
+                      </div>
+                      
+                      <div className="text-center p-6 bg-gradient-to-br from-green-50 to-green-100 rounded-2xl border-3 border-green-200">
+                        <div className="text-3xl font-black text-green-800 mb-2">$2.4M</div>
+                        <div className="text-sm font-bold text-green-700">Total Value</div>
+                        <div className="text-xs text-green-800 font-bold bg-green-200 px-3 py-1 rounded-full mt-2">+23% today</div>
+                      </div>
+                    </div>
+                  </div>
+                  
+                  {/* Featured Live Auction - Enhanced */}
+                  <div className="bg-gradient-to-br from-gray-50 to-gray-100 rounded-3xl p-8 border-3 border-gray-300 shadow-inner">
+                    <div className="flex items-center gap-4 mb-8">
+                      <div className="w-6 h-6 bg-red-500 rounded-full animate-pulse shadow-lg"></div>
+                      <span className="text-2xl font-black text-black">🔥 HOTTEST AUCTION NOW</span>
+                      <Badge className="bg-red-500 text-white animate-bounce text-lg px-4 py-2 font-bold">LIVE</Badge>
+                    </div>
+                    
+                    <div className="flex items-center gap-8">
+                      <div className="w-28 h-28 bg-gray-300 rounded-3xl overflow-hidden shadow-2xl border-4 border-black">
+                        <img 
+                          src="https://images.unsplash.com/photo-1595777457583-95e059d581b8?w=150&h=150&fit=crop" 
+                          alt="Featured auction" 
+                          className="w-full h-full object-cover"
+                        />
+                      </div>
+                      <div className="flex-1">
+                        <h4 className="text-2xl font-black text-black mb-2">Versace Met Gala Gown</h4>
+                        <p className="text-lg text-gray-700 font-semibold mb-4">From Bella Hadid's Personal Archive</p>
+                        <div className="flex items-center justify-between">
+                          <div>
+                            <span className="text-4xl font-black text-green-700">${liveBidAmount || '52,750'}</span>
+                            <span className="text-lg text-gray-600 ml-2 font-semibold">current bid</span>
+                          </div>
+                          <div className="text-right">
+                            <div className="text-2xl font-black text-red-600">03:42</div>
+                            <div className="text-sm text-red-500 font-bold">TIME LEFT</div>
+                          </div>
+                        </div>
+                      </div>
+                    </div>
+                    
+                    <div className="flex items-center justify-between mt-6 pt-4 border-t-2 border-gray-300">
+                      <div className="text-sm text-gray-600">
+                        <span className="font-bold">47 bids</span> • <span className="font-bold">1.2k watching</span>
+                      </div>
+                      <Button size="sm" className="bg-black text-white px-6 py-2 font-bold rounded-full">
+                        🎯 Place Bid
+                      </Button>
+                    </div>
+                  </div>
+                  
+                  {/* Action Buttons */}
+                  <div className="space-y-4">
+                    <Button className="w-full bg-gradient-to-r from-black via-gray-800 to-black text-white py-6 text-2xl font-black rounded-3xl shadow-2xl hover:shadow-3xl transition-all duration-300 group">
+                      <Eye className="h-7 w-7 mr-4 group-hover:scale-110 transition-transform" />
+                      View All Live Auctions
+                      <ArrowRight className="h-6 w-6 ml-4 group-hover:translate-x-2 transition-transform" />
+                    </Button>
+                    
+                    <Button variant="outline" className="w-full border-3 border-black text-black py-4 text-lg font-bold rounded-2xl hover:bg-gray-50 transition-all duration-300">
+                      <Bell className="h-5 w-5 mr-3" />
+                      Set Price Alert
+                    </Button>
+                  </div>
+                </CardContent>
+              </Card>
+              
+              {/* Quick Stats Mini Cards */}
+              <div className="grid grid-cols-2 gap-6">
+                <Card className="border-3 border-black bg-white p-6 text-center hover:shadow-xl transition-all duration-300 rounded-2xl">
+                  <div className="text-3xl font-black text-purple-700 mb-1">89</div>
+                  <div className="text-sm font-bold text-gray-700">Sales Today</div>
+                  <div className="text-xs text-purple-700 font-bold mt-2 bg-purple-100 px-2 py-1 rounded-full">Record High 🚀</div>
+                </Card>
+                <Card className="border-3 border-black bg-white p-6 text-center hover:shadow-xl transition-all duration-300 rounded-2xl">
+                  <div className="text-3xl font-black text-indigo-700 mb-1">98.7%</div>
+                  <div className="text-sm font-bold text-gray-700">Success Rate</div>
+                  <div className="text-xs text-indigo-700 font-bold mt-2 bg-indigo-100 px-2 py-1 rounded-full">This Month ⭐</div>
+                </Card>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
 
-            {/* Real-time Stats Bar */}
+      {/* Real-time Stats Bar */}
+      <div className="max-w-7xl mx-auto px-8 py-8">
             <Card className="mb-8 bg-white border-2 border-black">
               <CardContent className="p-6">
                 <div className="flex items-center justify-between">
@@ -1971,9 +2203,10 @@ export default function CelebrityAuctions() {
                 </div>
               </CardContent>
             </Card>
-          </div>
+      </div>
 
-          {/* Enhanced Navigation */}
+      {/* Enhanced Navigation */}
+      <div className="max-w-7xl mx-auto px-8">
           <Tabs value={activeTab} onValueChange={setActiveTab} className="space-y-8">
             <div className="flex items-center justify-between">
               <TabsList className="grid w-full max-w-5xl grid-cols-6 bg-white border-2 border-black h-14">
@@ -4535,7 +4768,6 @@ export default function CelebrityAuctions() {
               </DialogContent>
             </Dialog>
           </Tabs>
-        </div>
       </div>
     </div>
   );
