@@ -495,7 +495,7 @@ export default function SocialFeed() {
           <div className="mb-8">
             <div className="flex items-center justify-between mb-6">
               <div>
-                <h1 className="text-4xl font-bold bg-gradient-to-r from-purple-600 via-pink-600 to-blue-600 bg-clip-text text-transparent mb-2">
+                <h1 className="text-4xl font-bold text-black mb-2">
                   Fashion Social Hub
                 </h1>
                 <p className="text-lg text-black">Discover, create, and share your style journey with the fashion community</p>
